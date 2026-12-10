@@ -14,6 +14,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
+import { hitPulseRgb } from '../../../src/world/bodies/plan';
 import { FROST, HOLY, MOUNT, WING, holyStage, poseAt, riderPainter, wingState } from '../../../src/world/rider/index';
 import type { FrameBook, Proof } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
@@ -152,6 +153,18 @@ describe('the painter with the wing', () => {
     expect(at).toBeGreaterThan(0);
     expect(holy[at - 1]!.frame).toBe(`${MOUNT}/flash-${pose.mane}`);
     expect(holy[at]!.alpha).toBe(holy[at - 1]!.alpha);
+  });
+
+  // THE COLOUR OF HIS FLASH (the mapper's row O1889, a working pick: src/world/rider/index.ts, riderPlan, `flashRgb`;
+  // the knight's own shapes: painter.test.ts): the data's HitFlash_rgb, read by the bodies' one reader, typed nowhere.
+  it('lays the wing\'s stored shape in a hit in the colour of the data\'s HitFlash_rgb, as the mane\'s under it: with Flashing on and reduced', () => {
+    for (const flags of [FLAG.flash, FLAG.hitTint]) {
+      const holy = paint({ look: LOOK, flags }, 3);
+      const pose = poseAt(item({ flags }), 3);
+      const at = holy.map((l) => l.frame).lastIndexOf(`${MOUNT}/flash-${WING}-${wing.rest}-horse-${pose.state}`);
+      expect(at).toBeGreaterThan(0);
+      expect([holy[at - 1]!.tint, holy[at]!.tint]).toEqual([hitPulseRgb(), hitPulseRgb()]);
+    }
   });
 
   it('draws the hurt\'s outline round the horse with its wing: the wing\'s white shape laid as often and as far out as the horse\'s, in both lines', () => {

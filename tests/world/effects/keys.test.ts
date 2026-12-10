@@ -67,7 +67,7 @@ const packed = (parts: readonly string[]): Map<string, FrameFacts> => {
 const NEW = packed(PARTS), OLD = packed(OLD_PARTS);
 /** The pack as it will be: the parts of before and the three new ones. */
 const book: FrameBook = (name) => NEW.get(name) ?? OLD.get(name) ?? null;
-/** The pack as it is today: without the three parts. */
+/** A book without the three parts (the pack as it was before them). */
 const bookBefore: FrameBook = (name) => OLD.get(name) ?? null;
 /** The sides of a laid, unturned picture on the ground, whatever its anchor. */
 const boxOf = (p: Laid): [number, number, number, number] => {
@@ -342,10 +342,15 @@ describe('the rot\'s splash at a death, from take 3\'s keys', () => {
     expect(run(rotBurst(book, bright, () => null), burst({ t: 0.2, size: 0 }))).toEqual([]);
     expect(run(rotBurst(book, bright, () => ({ left: 0, right: 0, up: 1, down: 1 })), burst({ t: 0.2 }))).toEqual([]);
   });
-  it('until the pack carries the part: the Blight Curse\'s strike, as it was', () => {
-    const laid = run(rotBurst(bookBefore, bright, () => BOXES[0]!), burst({ t: 0.1 }));
-    expect(laid.length).toBeGreaterThan(1);
-    for (const p of laid) expect(p.frame).toBe(`${CURSE_PART}/strike`);
+  it('a book without the keys lays nothing, at every share of the death and under every word of Flashing: no other part\'s picture stands in (O2533; until Dec 10, 2026 it was the Blight Curse\'s strike)', () => {
+    expect(bookBefore(`${CURSE_PART}/strike`)).not.toBeNull();
+    for (const box of BOXES) {
+      const painter = rotBurst(bookBefore, bright, () => box);
+      for (const flashing of [undefined, 'reduced', 'off']) for (const t of SHARES) expect(run(painter, burst({ t }), 0, flashing), `share ${t}`).toEqual([]);
+    }
+    // and with one key of the three missing, as with none
+    const two: FrameBook = (name) => (name === KEYS[1] ? null : book(name));
+    for (const t of SHARES) expect(run(rotBurst(two, bright, () => BOXES[0]!), burst({ t }))).toEqual([]);
   });
 });
 
@@ -379,10 +384,14 @@ describe('the stain a rotted death leaves, from take 1\'s piece', () => {
     expect(seen).toBeGreaterThan(10);
     expect(run(sporePuff(book, bright, R, cap), { ...spread, x2: spread.x, y2: spread.y }).filter((p) => p.frame === `${ROT_PART}/stain`)).toEqual([]);
   });
-  it('until the pack carries the part: the Blight Curse\'s strike as a dark shape, as it was', () => {
-    const laid = run(sporePuff(bookBefore, bright, R, cap), spread);
-    expect(laid.map((p) => p.frame)).toEqual([PUFF_FRAME, `${CURSE_PART}/strike`]);
-    expect(laid[1]!.tint).toBe(PUFF.stainTint);
+  it('a book without the part lays the curls alone, at every share of the life: no other part\'s picture stands in for the stain (O2533; until Dec 10, 2026 it was the Blight Curse\'s strike as a dark shape)', () => {
+    expect(bookBefore(`${CURSE_PART}/strike`)).not.toBeNull();
+    let seen = 0;
+    for (const t of SHARES) {
+      const laid = run(sporePuff(bookBefore, bright, R, cap), { ...spread, t });
+      if (t < 1) { expect(laid.map((p) => p.frame), `share ${t}`).toEqual([PUFF_FRAME]); seen++; } else expect(laid).toEqual([]);
+    }
+    expect(seen).toBe(SHARES.length - 1);
   });
 });
 
@@ -505,7 +514,6 @@ describe('the steel line\'s streaks by a pushed body, from take 2\'s bundle', ()
 
 describe('the frost line\'s breath, from its keys', () => {
   const stages = frostStagesOfTheData();
-  const gust: WorldPainter = (it0, sink) => sink.picture('the-gust-of-before', it0.x, it0.y, 1, 1, 0, WHITE, 1);
   const cone = (s: { deg: number; lengthL: number }, t: number, o: Partial<WorldItem> = {}): WorldItem => item({ look: MUTATION_FROST, shape: 'sector', id: 5, x: 2, y: 3, x2: 2, y2: 3, size: s.lengthL, angle: 0.7, arc: (s.deg * Math.PI) / 360, t, ...o });
   const kind = (p: Laid): string => p.frame.split('/')[1]!.split('-')[0]!;
   const ofCone = (laid: Laid[]): Laid[] => laid.filter((p) => kind(p) !== 'fall');
@@ -517,7 +525,7 @@ describe('the frost line\'s breath, from its keys', () => {
   };
   it('THE MEASURE: at every stage and every share of its life the breath\'s paint is at the most FROST.most (the lead\'s ruling: 0.45): the cone\'s pictures as one, and the fall, which lies where the cone\'s keys have no paint (measure.py); paint and no light, in its own colours', () => {
     expect(FROST.most).toBe(0.45);
-    const painter = frostBreath(book, bright, stages, gust);
+    const painter = frostBreath(book, bright, stages);
     for (const s of stages) {
       for (const t of SHARES) {
         const laid = run(painter, cone(s, t));
@@ -541,7 +549,7 @@ describe('the frost line\'s breath, from its keys', () => {
     }
   });
   it('the cone is laid from the knight\'s place along the cone, at the size of the rules\' length and the width of the rules\' angle, the key of the stage whose angle is nearest', () => {
-    const painter = frostBreath(book, bright, stages, gust);
+    const painter = frostBreath(book, bright, stages);
     for (const s of stages) {
       for (const [size, arc] of [[s.lengthL, (s.deg * Math.PI) / 360], [s.lengthL * 0.5, ((s.deg + 2) * Math.PI) / 360]] as const) {
         const laid = ofCone(run(painter, cone(s, 0.4, { size, arc })));
@@ -560,7 +568,7 @@ describe('the frost line\'s breath, from its keys', () => {
     }
   });
   it('THE BREATH FOLLOWS THE PICTURE, RIGHT OR LEFT (BUILD-57): to the left every picture is the right one\'s true mirror about the knight, never a picture turned upside down', () => {
-    const painter = frostBreath(book, bright, stages, gust);
+    const painter = frostBreath(book, bright, stages);
     for (const s of stages) {
       for (const t of [0, 0.2, 0.45, 0.8]) {
         const right = run(painter, cone(s, t, { angle: 0 })), left = run(painter, cone(s, t, { angle: Math.PI }));
@@ -582,7 +590,7 @@ describe('the frost line\'s breath, from its keys', () => {
     }
   });
   it('THE PAINT BEGINS AT THE MUZZLE (BUILD-57, point 8): the fall is laid with its anchor on the muzzle, the muzzle of the keys where the item names none, as large as cut where the breath is as long as its stage, and as strong as the cone\'s near part', () => {
-    const painter = frostBreath(book, bright, stages, gust);
+    const painter = frostBreath(book, bright, stages);
     const [mx, my] = frostPlaces.muzzleL as [number, number];
     for (const s of stages) {
       const f = book(`${FROST_PART}/fall-${s.deg}`)!;
@@ -604,7 +612,7 @@ describe('the frost line\'s breath, from its keys', () => {
     }
   });
   it('the fall ends on the cone\'s upper side whatever muzzle it is GIVEN and whatever the rules\' reach: where the item names another place than the knight\'s (x2, y2), the fall is laid there, unturned, one scale both ways: as much larger or smaller as that muzzle stands higher or lower over the cone\'s upper side than the keys\' own; a muzzle under that side has no fall', () => {
-    const painter = frostBreath(book, bright, stages, gust);
+    const painter = frostBreath(book, bright, stages);
     const [mx, my] = frostPlaces.muzzleL as [number, number];
     const [lo, hi] = settingNumbers('mutation_reach_mult_bounds') as [number, number];
     for (const s of stages) {
@@ -642,7 +650,7 @@ describe('the frost line\'s breath, from its keys', () => {
   });
   it('runs out, stands, and goes from the knight outward: the front alone on the tick it is laid, the whole key from FROST.outBy, and from FROST.tailFrom the near part thins while the far part stays, the whole losing FROST.fade of its opacity by its end', () => {
     const s = stages[stages.length - 1]!;
-    const painter = frostBreath(book, bright, stages, gust);
+    const painter = frostBreath(book, bright, stages);
     const laidAt = (t: number): Laid[] => ofCone(run(painter, cone(s, t)));
     const names = (t: number): string[] => laidAt(t).map(kind);
     const first = laidAt(0);
@@ -682,22 +690,27 @@ describe('the frost line\'s breath, from its keys', () => {
   it('obeys the slider, and never over the most', () => {
     const s = stages[0]!;
     for (const t of [0, 0.2, 0.45, 0.8]) {
-      const full = run(frostBreath(book, bright, stages, gust), cone(s, t)), more = run(frostBreath(book, over, stages, gust), cone(s, t)), half = run(frostBreath(book, dim, stages, gust), cone(s, t));
+      const full = run(frostBreath(book, bright, stages), cone(s, t)), more = run(frostBreath(book, over, stages), cone(s, t)), half = run(frostBreath(book, dim, stages), cone(s, t));
       expect(more).toEqual(full);
       expect(ofCone(half).reduce((a, p) => together(a, p.alpha), 0)).toBeCloseTo(ofCone(full).reduce((a, p) => together(a, p.alpha), 0) / 2, 12);
       expect(fallOf(half)[0]!.alpha).toBeCloseTo(fallOf(full)[0]!.alpha / 2, 12);
     }
-    expect(run(frostBreath(book, () => ({ blood: true, brightness: 0 }), stages, gust), cone(s, 0.2))).toEqual([]);
-    expect(run(frostBreath(book, bright, stages, gust), cone(s, 0.2, { size: 0 }))).toEqual([]);
-    expect(run(frostBreath(book, bright, stages, gust), cone(s, 0.2, { arc: 0 }))).toEqual([]);
-    expect(run(frostBreath(book, bright, [], gust), cone(s, 0.2))).toEqual([]);
+    expect(run(frostBreath(book, () => ({ blood: true, brightness: 0 }), stages), cone(s, 0.2))).toEqual([]);
+    expect(run(frostBreath(book, bright, stages), cone(s, 0.2, { size: 0 }))).toEqual([]);
+    expect(run(frostBreath(book, bright, stages), cone(s, 0.2, { arc: 0 }))).toEqual([]);
+    expect(run(frostBreath(book, bright, []), cone(s, 0.2))).toEqual([]);
   });
-  it('until the pack carries the part: the gust of before, on every picture', () => {
-    for (const t of [0, 0.3, 0.9]) expect(run(frostBreath(bookBefore, bright, stages, gust), cone(stages[0]!, t)).map((p) => p.frame)).toEqual(['the-gust-of-before']);
+  it('a book without the keys lays nothing, at every stage and every share of the life: no other part\'s picture stands in (O2533; until Dec 10, 2026 it was the Frost Horn\'s gust)', () => {
+    expect([...OLD.keys()].some((k) => k.startsWith('fx-horn/'))).toBe(true);
+    for (const s of stages) for (const t of SHARES) expect(run(frostBreath(bookBefore, bright, stages), cone(s, t)), `stage ${s.deg}, share ${t}`).toEqual([]);
+    // and with one key of a stage missing, as with none
+    const s = stages[0]!;
+    const less: FrameBook = (name) => (name === `${FROST_PART}/fall-${s.deg}` ? null : book(name));
+    for (const t of SHARES) expect(run(frostBreath(less, bright, stages), cone(s, t))).toEqual([]);
   });
   it('R94: on the last tick a scene that names `keptUntil` lists a kept breath (the whole of its life) the far part is still seen: the tail alone, at FROST.most less FROST.fade of it, and no fall; past it nothing', () => {
     const s = stages[stages.length - 1]!;
-    const painter = frostBreath(book, bright, stages, gust);
+    const painter = frostBreath(book, bright, stages);
     const last = run(painter, cone(s, 1));
     expect(last.map((p) => p.frame)).toEqual([`${FROST_PART}/tail-${s.deg}`]);
     expect(last[0]!.alpha).toBeCloseTo(FROST.most * (1 - FROST.fade), 12);
@@ -715,9 +728,8 @@ describe('the frost line\'s breath, from its keys', () => {
     expect(run(painter, it0, 300).map((p) => p.frame)).toEqual([`${FROST_PART}/front-${s.deg}`, `${FROST_PART}/fall-${s.deg}`]);
     expect(ofCone(run(painter, it0, 300 + LIFE - 1)).map((p) => p.frame)).toEqual([`${FROST_PART}/breath-${s.deg}`, `${FROST_PART}/tail-${s.deg}`]);
     expect(run(painter, it0, 300 + LIFE)).toEqual([]);
-    // with the pack of today, the register lays the Frost Horn's gust as before
+    // with a book without the part the register lays nothing: the Frost Horn's gust stands in no longer (O2533)
     const before = mutationLines(bookBefore).find((l) => l.look === MUTATION_FROST)!.painter;
-    for (const p of run(before, it0, 300 + 1)) expect(p.frame.startsWith('fx-horn/')).toBe(true);
-    expect(run(before, it0, 300 + 1).length).toBeGreaterThan(0);
+    for (let now = 300; now <= 300 + LIFE; now++) expect(run(before, it0, now), `tick ${now}`).toEqual([]);
   });
 });

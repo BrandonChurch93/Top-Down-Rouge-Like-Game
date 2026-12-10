@@ -3,6 +3,233 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## The red at the join of round C cured: Bramble Cutoff asks no wall of a ride (2:29 AM MT Dec 10, clock read)
+
+THE RED (the landing builder's mail of 2:13 AM, the lead's el6 of 2:18 AM): on trial/t63-join 01ed7086 (main
+817cc4b7 + 36 heads), tests/lands/la2/level-7-ride.test.ts 1 failed and 9 passed of 10: "the Hart linked a wall
+on this ride: expected 0 to be greater than 0" (signs.ts l.132). MEASURED here on 01ed7086 as it is, alone,
+niced, 2:18:22 to 2:20:45 AM: the same, 1 failed, 9 passed, exit 1.
+WHAT IT IS: no difference of the plan and the game, so no expected fail of R47 and no other owner's cure. The
+plan (game-plan/boss-cards/LA2-blackwood-weald.md l.168): "A link is legal only when that gap is within the
+rider's reach in the 0.9 s tell (2.4 L) or he is already on the Hart's side of the wall, and no disc lies
+under the knight ... An R1 without a legal link uses the normal damage marks and patch behaviour." The case
+of mine asked that the ride link a wall: a happening of one ride, not a line of the plan. The ride moved at
+the join (which of the 36 heads moved it: UNKNOWN, not searched) and the Hart's four R1 were all plain.
+THE CURE, tests/lands/la2/signs.ts alone, one commit over f500a852:
+- the asking "the Hart linked a wall on this ride" is out of the first case; every line held on a wall
+  stands as it was, word for word (PICK, marked in the file with l.168 and its undo);
+- a second case holds the other half of l.168 on the marks the Hart's body made: every mark of R1 is a ring
+  of R1's radius and class; a spill's rings are laid on one tick, no more than R1's count, in one line, rim
+  to rim; no disc of a wall stands on a ring's place; and the log says how many R1 were a wall and how many
+  a plain spill, and NO WALL LINKED ON THIS RIDE by name where none was.
+MEASURED on 01ed7086 with the cure (the working tree; each alone, niced):
+- level-7-ride.test.ts, 2:22:33 to 2:25:04 AM: 11 passed, 0 failed. LA2.7: R1 played 4 times in a fight of
+  2,257 ticks: 0 linked into a wall, 4 plain spills (20 rings). NO WALL LINKED ON THIS RIDE.
+- level-5-ride.test.ts, 2:26:43 to 2:28:58 AM: 11 passed, 0 failed. LA2.5: R1 played 4 times in a fight of
+  2,227 ticks: 1 wall (3 discs of 5, short at the ring's wall, on tick 27368), 3 plain spills (15 rings).
+- tests/sim/boss/runner-la2.test.ts (the signature's own bed, the boss roles'; not mine, read only), 2:28:58
+  to 2:29:03 AM: 38 passed: the link and its gap hold on the join.
+- tsc --noEmit exit 0 (2:26 AM); node tools/skips.mjs --check exit 0, 147 rows.
+SO, for the keeper's row O2396: on the join Bramble Cutoff's wall is drawn by ONE ride of the land (LA2.5);
+LA2.3 (its call taken out by the enemies builder with my yes, 4cf8f568) and LA2.7 draw the plain spill alone.
+NOT DONE: the call on level 3 is not put back (the file is in another hand's head of this round); the head
+of this file's own top comment still says three rides draw the wall alike. NOT RUN: the other fifteen level
+files, the whole npm test, npm run build. src/data/MANIFEST.json and the stored rides not moved.
+MY CLONE: assets-src is out of the sparse checkout but for its .json (the pictures drew 6 GB of the disk);
+free 7,755 MB.
+
+## Land 2 whole at a view of 1.00 (the overlay), green; two elites of Land 2 have no card for a knight at their feet (11:00 PM MT Dec 9, clock read)
+
+THE ORDER (the lead's ld2k, 10:00 PM MT): "Owed by your own list before that round: a bot ride or a real loop
+with one of the four, and Land 2 at a view of 1.00."
+THE OVERLAY: src/data/settings.json, the block "field_zoom_start", its raw "0.75" to "1.00" and its value 0.75
+to 1; committed nowhere; put back by git checkout at 10:55:34 PM MT, git status clean after (MEASURED).
+WHAT IT MOVES HERE, said plainly: the seventeen level files lay their rides at a view of 1 BY NAME (ZOOM_NONE,
+tests/lands/la2/ride.ts `startOf`), and the Stag's three do too, at both values; the overlay moves what
+reads the data's start: tests/lands/la2/finds-app-save.test.ts (the app's own start) and whatever the
+modules read of the setting themselves.
+MEASURED under the overlay, on the tree of 227d9aa8 (10:34 to 10:52 PM MT, each lane niced, the level files
+three at a time):
+- the 17 level files of tests/lands/la2: every one exit 0; 166 passed, 0 failed, no expected fail.
+- the five other files of tests/lands/la2 with tests/tools/skips.test.ts,
+  tests/sim/contract/writers-named.test.ts, tests/sim/enemies/plunderer.test.ts: 8 files, 48 passed, 2
+  expected fail (D8, row O2465; D9, row O2466), 0 failed.
+The same counts as at the data's own view on a3b7bec2 (the entry below).
+node tools/skips.mjs --check exit 0 (141 rows), 10:59 PM MT, at the data's own view.
+NOT RUN: the whole npm test; build; the bots; the stored rides on this tree; the 0.67 and 0.83 choices.
+
+FOUND BESIDE IT, the elites' own measure (work/reports/elites_builder.md, ELITES 58): of Land 2's two named
+elites, a knight kept at the feet meets NO card of either, by the plan's own lines: the Alpha Dire Wolf (row
+O2499) and the Elder Briar Witch (1.00 L of her, 2,472 ticks of the bed: game-plan/ENEMIES-elites.md l.140
+Crossed Hex-Wands "within 2.00 to 4.80 L"; l.151 Briar Ring Call needs a site "at least 1.50 L from rider").
+No cure (the lead, 10:52 PM MT: "No cure: the game does what the plans lines say; whether a knight may stand
+inside the least reach of every card is the plans question and goes to Brandon with a recommendation"); one
+row with the keeper beside O2499. On a ride of the real loop of Land 2 it is NOT measured.
+
+## The enemies builder's Level 4 cure merged under the head; D2 is plain; Land 2 ridden whole on it (9:50 PM MT Dec 9, clock read)
+
+THE ORDER (the lead's ld2j, 8:59 PM MT): "tests/lands/la2/level-4-ride.test.ts still holds the expected fail
+D2 (row O2359) on your head ...; the enemies builder's cure 807f9be3 with its record
+28978bd8f70ebde7ad75e84954862ff7dca93d1d writes the five expected fails of Lands 2, 3, 6 and 7 plain and takes
+their rows out: merge 28978bd8 under your head, your land's tests, the new ONE head to me."
+DONE: the merge a3b7bec2111cbe75627cb9296848b52f38b7f523 (parents 30a669db, the elites' cure of the third
+ruling, and 28978bd8), `git merge --no-ff -X no-renames`, 67 paths of his; free disk 2,494 MB after it.
+src/data/MANIFEST.json MOVES BY THIS MERGE (his head lies over the data head 4e5452e1).
+ONE CONFLICT, tests/tools/skips.list.ts, resolved by hand: his lift of the five rows (Land 2 D2, Land 3 D3
+twice, Land 6 D2, Land 7 D1) taken; Land 2's rows of D8 and D9 kept; the row of D5 (level-1-kiter), which his
+side still bore from the base and this head took out with D5's cure, stays out. node tools/skips.mjs --check
+exit 0: 141 rows.
+tests/lands/la2/level-4-ride.test.ts is his form (the mark D2 out, the test plain): not edited by me.
+MEASURED on a3b7bec2, each lane niced, the level files three at a time (9:29 to 9:47 PM MT):
+- tsc exit 0.
+- the 17 level files of tests/lands/la2: every one exit 0; 166 passed, 0 failed, no expected fail.
+  level-4-ride 10 passed: D2 holds plain.
+- the five other files of tests/lands/la2 (the Stag's three, the chevrons, finds-app-save) with
+  tests/tools/skips.test.ts, tests/sim/contract/writers-named.test.ts, tests/sim/enemies/plunderer.test.ts:
+  8 files, 48 passed, 2 expected fail (D8, row O2465, the rider and field builder's; D9, row O2466, the
+  enemies builder's), 0 failed.
+THE VIEW: as the files stand (the data's field_zoom_start; each file says its own); a view of 1.00 by an
+overlay was NOT RUN on this tree.
+NOT RUN: the whole npm test; build; the bots; the stored rides on this tree; tests/data and pipeline/tests of
+his head (his to say).
+STILL CARRIED on this head: D8 and D9, each with its row; nothing else of Land 2 is an expected fail.
+
+## O2398 held: the finds of Land 2 through the app and the save; O2396's remainder named test by test (7:31 PM MT Dec 9, clock read)
+
+O2398. tests/lands/la2/finds-app-save.test.ts: the app's own core (src/app/core.ts) on a save in memory
+(createSaves over memoryDoor), three tests, each with a time limit of its own; what is the land's is read
+from the data (unlockOf, the reveal schedule, the land after), the plan's three ids named once.
+1. The data's unlocks of Land 2 are the plan's three (GAME-PLAN-catalogue.md l.23, l.38, l.144): one found
+   weapon on the schedule's level, a mount and an armour of the lord's first fall on the last level.
+2. THE FOUND WEAPON (exact-rules l.67 E1, l.71 E3). A save with Land 1 whole and LA2's levels before the
+   lending one; by the road of the screens (Title, Main, the map, the land's plaque, Enter, the Loadout, Ride
+   out) the ride is the lending level with the loan; nothing is revealed at the ride's first step; on the step
+   the first hand shows the loan the save holds `revealed` and `fresh`, the weapon is not owned, and the
+   Store of the same page stocks it at a price. HOLDS, MEASURED.
+3. THE LORD'S FIRST FALL (ENEMIES-lords.md l.137; exact-rules l.89 F6, l.127 H5). A save with Land 1 whole
+   and LA2.1 to LA2.9; before, the armour stands under the lord's lock and the mount is not owned. LA2.10 is
+   begun by core.rideAt (as the Ride screen begins it, with the rules' test switch keptAlive) and ridden by
+   the bed's fighter through core.press and core.step to its end. HOLDS, MEASURED: the end is a Clear; the
+   lord's module names the data's mount and the next land; one receipt with mount_awarded_id; the mount
+   owned; the level in the clears; the Victory owed; CONTINUE shows the mount won, its CONTINUE the World Map
+   with the fog lifting over the next land, which is open; nothing owed after; the armour for sale at a price.
+   What the log said (STATED until a test holds a figure): 70,968 steps of at most 108,000, "The Horned
+   Warden", mount_war_wolf, opensLand 3.
+A NOTE, no difference: on the first form of test 2 the road without the plaque rode LA1.10: the knight of a
+save with no ride settled stands on the land of the first ride (src/ui/binders/world_map.ts viewOf), the
+shape of my laid save. The road now presses the land's plaque.
+THE VIEW: the rides are the app's, at the data's field_zoom_start as it stands (the app lays the start);
+NOT RUN at the other view (an overlay on src/data/settings.json was not made).
+NOT HELD HERE: the Stable's tile of the mount, the Armoury and the Loadout's sale of the found weapon, the
+results' line of the reveal (tests/app/reveal-flag.test.ts holds it for Land 1's level; not run by me), the
+price's figure against the plan's cell (the data's own tests).
+
+O2396, THE REMAINDER. No rider of mine does the deed each clause asks (strike the Thane in a wolf's
+recovery, ride across the Sentinel's seam and back, hit the Hart's hinge from the inside flank, stand beyond
+the Huntmistress's tether), so none is ridden on the level rides. Each is held by a test of its role on the
+role's own bed (the signatures' builders', by the subjects of the files' commits; none is mine), MEASURED green on this head (7:19 PM MT: the eight
+files tests/sim/boss/*-la2*.test.ts, 167 passed, 0 failed):
+- Broken Hunt Count: the second wolf, the first loop's extra, the hit, the blanked count, the opening:
+  warlord-la2.test.ts ("with two living wolves the second lane shows only after the first wolf's whole
+  recovery", "after her Rallying Roar the first living wolf shows its lane for wolfmother.hunt.tell_s and the
+  first loop's extension", "struck in the first wolf's recovery she blanks the count: open for
+  wolfmother.hunt.open_s from the hit, and no second lane").
+- Crossed Graft, the opening of the crossed roots: breaker-la2.test.ts ("a ride across the seam and back
+  before the fill ends opens the Sentinel for sentinel.graft.open_s as the fill ends"); breaker-la2-ride
+  rides the seam among the grounds on the real loop.
+- Thorn Stakes, both darts miss and the tether's cut: marksman-la2.test.ts ("both miss: ...", "through the
+  role: the rider on the far side of the tether; the Burst's first shot flies across the vine: the tether is
+  cut on the tick its flight is over").
+- Bramble Cutoff, the gap and the hinge: runner-la2.test.ts ("the gap is way_out_clear_L clear of the ring's
+  wall", "a hit on the hinge from the inside flank ... open for hart.cutoff.open_s").
+MY PICK for the row: it stands as "held on the roles' beds, not ridden on the real loop by a bot"; a bot that
+plays to a card is the riders builder's to make, not a rider of a test of mine.
+
+MEASURED for this head (7:28 to 7:31 PM MT, niced, alone): tsc exit 0; tests/lands/la2/finds-app-save.test.ts
+3 passed, 0 failed (164 s). No other file changed since 830794c8 (the 17 level files and the rest as measured
+there, not run again). Free disk 2523 MB.
+
+## O2397, the rest: the Relic Stag's burst and its kick ridden; a clause of mine put right by one tick (7:18 PM MT Dec 9, clock read)
+
+WHAT WAS NOT RIDDEN at 516d1b57 (0 bursts on 17 runners, no kick) is ridden now on a chase of its own:
+tests/lands/la2/relic-stag-chase.test.ts, the real loop with the real enemies and field and the stubs of the
+director, the weapons and the cards (the Stag alone with the knight, not killed), on the land's first Open
+Field level from the one that first meets the runner on (LA2.7, read from the data, typed nowhere), at a view
+of one by name (ZOOM_NONE), each test with a time limit of its own. A knight rides at the Stag at full tilt
+while it is farther off than the reach of its kick (the card's range_L) and lets the stick go inside it, for
+the whole escape clock; the same watcher (ride.ts) and the same clause (waves.ts burstFaults) as the level
+rides read it. Two tests, a plain Stag and a tougher one (the contract's SpawnRequest.tougher).
+HELD, MEASURED: one runner seen, of the tier asked; more than one burst; each burst no longer than the data's
+plunderer_burst_s and each rest no shorter than its tier's (the card's tougher_burstRest_s for the tougher;
+ENEMIES-behaviours.md l.488, l.500); one warning of the Back Kick and no more, with the knight inside the
+kick's range tick after tick (l.492 "Once per life, one warning"); the knight alive and the run live at the
+clock's end. What the log said (STATED until a test holds a figure; none is typed): 4 bursts each, 1 warning.
+
+A CLAUSE OF MINE PUT RIGHT, said plainly because it makes a clause ask less: burstFaults (waves.ts) asked
+that the next burst be first seen AFTER the tick of the rest's end; the plan asks a Run of "at least"
+plunderer_burst_rest_s (l.488), and the hand (src/sim/enemies/plunderer.ts gaitAt, READ) Sprints on the ticks
+before burstUntil and Runs on those from it to before restUntil, so a burst begun on the tick restUntil has
+had the whole rest. The first form asked one tick more than the plan and went red on the chase (MEASURED:
+"the next burst seen on tick 744, the rest ends on 744"); it is now "not before". No difference of the build.
+On the 17 level rides the line asked nothing before and asks nothing now (0 bursts there).
+
+NOT A DIFFERENCE, read on the way: a knight who rides INTO the Stag takes the ordinary touch of a regular's
+body each contact_damage_interval_s (ENEMIES-behaviours.md l.27, l.756; BALANCE.md l.87) and MEASURED on the
+first form of the chaser lost the run before the clock's end; the plan's rider answer says so (l.498, "A
+straight chase is the one angle it can ward off"). The kick is counted where its warning begins: a regular's
+Back Kick lays no mark (l.493) and its strike is spent in the step that lands it, so the hazards after a step
+never held it (MEASURED: 0 hazards of the Stag on the watcher's list).
+
+THE KEEPER'S NUMBERS: D8 is O2465, D9 is O2466 (phase1_mapper, rev 224, 6:57 PM MT); the two rows of
+tests/tools/skips.list.ts name them in `lifts`.
+
+MEASURED for this head (7:02 to 7:17 PM MT, niced, the level files three at a time, nothing else running):
+tsc exit 0; relic-stag-chase, relic-stag-purse, relic-stag-left-behind, antler-rush-chevrons, tests/tools/skips,
+tests/sim/contract/writers-named, tests/sim/enemies/plunderer: 7 files, 45 passed, 2 expected fail (D8, D9),
+0 failed; the 17 level files of both riders, each exit 0: 165 passed, 1 expected fail (D2, level 4), 0 failed;
+after the two `lifts` of skips.list.ts: tests/tools/skips.test.ts 14 passed, node tools/skips.mjs --check exit 0
+(146 places, 146 rows). Free disk 2525 MB.
+NOT RUN: tests/sim/enemies/elites and the nine others of D6 (no file of theirs changed since 516d1b57), the
+rest of tests/sim, scenes, capture, bots, the whole npm test, the build.
+STILL OWED OF O2397: the gold spill, which is D8 (O2465, expected fail); the removal, D9 (O2466).
+
+## O2399: the snag's share and its starts a minute read off the rides, for the play review; no test (7:18 PM MT Dec 9, clock read)
+
+The plan (ENEMIES-behaviours.md l.527, levels 4 to 10): Briar Snags "50 to 70% of completed carrier attack
+sequences", "4 to 7" visible starts per active crowd minute; l.535: "These are play-review targets, not
+measured frequencies or per-source RNG." MY PICK, as the lead ruled for Land 5's kin (O2394, his word of
+3:42 PM as that team gives it, STATED): a line of this report for the play review, no red test.
+HOW READ: by a probe of my own over the watcher's dumps of this head's rides (out/work/la2/seen, not
+committed), outside the fights: the strikes of a regular Briar Thrall's Hook, Thorn Archer's Single Bolt and
+Bramble Pod's Shell Snap that the watcher saw go live; the snags of those three bodies (the hazards of the
+site's rest left out); the snags of other makers (elites, a giant); the minutes are the ride's whole length to
+its end, fights and all, so the starts a minute read low against "active crowd minute". A strike seen live is
+not quite a completed sequence (a bolt that ends out of the watcher's sight is not seen). Every figure below
+is of one ride a level a rider, STATED until a test holds it, and typed nowhere else.
+```
+LA2.1        11.03 min | Hook   7, Single Bolt   0, Shell Snap   0 | snags of them   4 (4, 0, 0), of other makers  3 | share 0.57 | starts a minute 0.63
+LA2.1-kiter  15.37 min | Hook  21, Single Bolt   0, Shell Snap   0 | snags of them  18 (18, 0, 0), of other makers  0 | share 0.86 | starts a minute 1.17
+LA2.2        10.90 min | Hook  16, Single Bolt 140, Shell Snap   0 | snags of them  54 (8, 46, 0), of other makers  1 | share 0.35 | starts a minute 5.04
+LA2.2-kiter  14.30 min | Hook  21, Single Bolt  95, Shell Snap   0 | snags of them  64 (16, 48, 0), of other makers  1 | share 0.55 | starts a minute 4.55
+LA2.3        11.43 min | Hook  11, Single Bolt 103, Shell Snap   6 | snags of them  46 (6, 36, 4), of other makers  3 | share 0.38 | starts a minute 4.29
+LA2.3-kiter  14.58 min | Hook  12, Single Bolt  89, Shell Snap   7 | snags of them  42 (6, 33, 3), of other makers  5 | share 0.39 | starts a minute 3.22
+LA2.4        11.72 min | Hook  21, Single Bolt  83, Shell Snap   0 | snags of them  62 (9, 53, 0), of other makers  8 | share 0.60 | starts a minute 5.97
+LA2.5        12.01 min | Hook  21, Single Bolt  77, Shell Snap   1 | snags of them  57 (10, 46, 1), of other makers  4 | share 0.58 | starts a minute 5.08
+LA2.5-kiter  15.09 min | Hook  28, Single Bolt  58, Shell Snap   0 | snags of them  62 (20, 42, 0), of other makers  1 | share 0.72 | starts a minute 4.17
+LA2.6        12.09 min | Hook  22, Single Bolt  65, Shell Snap   5 | snags of them  46 (11, 34, 1), of other makers 13 | share 0.50 | starts a minute 4.88
+LA2.6-kiter  20.00 min | Hook  15, Single Bolt  54, Shell Snap   5 | snags of them  49 (11, 34, 4), of other makers 16 | share 0.66 | starts a minute 3.25
+LA2.7        12.39 min | Hook  25, Single Bolt  80, Shell Snap   3 | snags of them  61 (14, 46, 1), of other makers 12 | share 0.56 | starts a minute 5.89
+LA2.7-kiter  19.86 min | Hook  22, Single Bolt  49, Shell Snap   1 | snags of them  69 (20, 48, 1), of other makers  3 | share 0.96 | starts a minute 3.63
+LA2.8        12.23 min | Hook  27, Single Bolt  70, Shell Snap   2 | snags of them  59 (14, 44, 1), of other makers 13 | share 0.60 | starts a minute 5.89
+LA2.9        12.42 min | Hook  31, Single Bolt  78, Shell Snap   3 | snags of them  61 (16, 44, 1), of other makers 15 | share 0.54 | starts a minute 6.12
+LA2.9-kiter  17.29 min | Hook  19, Single Bolt  61, Shell Snap   3 | snags of them  58 (13, 43, 2), of other makers 11 | share 0.70 | starts a minute 3.99
+LA2.10       19.93 min | Hook  24, Single Bolt 123, Shell Snap  14 | snags of them 106 (17, 80, 9), of other makers  2 | share 0.66 | starts a minute 5.42
+```
+READING, levels 4 to 10. The close fighter's seven rides: share 0.50 to 0.66, starts 4.88 to 6.12 a minute:
+inside both bands. The kiter's four rides (LA2.5, 6, 7, 9): share 0.66 to 0.96, over the band on LA2.7 (0.96)
+and at its top on LA2.5 and LA2.9; starts 3.25 to 4.17 a minute over the whole ride. Levels 1 to 3 (the cap
+of one, no band named for them): share 0.35 to 0.86. For the play review; nothing asked of a builder.
+
 ## O2397: the waves and the gold runner held on every ride; D8 and D9 found; the enemies' ONE sha under; D6 cured (6:55 PM MT Dec 9, clock read)
 
 UNDER THIS HEAD: the enemies builder's ONE sha 2e38a8a59eec77807fd60c078df157a1c2320568 (agent/enemies-lands),

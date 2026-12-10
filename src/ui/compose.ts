@@ -10,8 +10,9 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
+import { headTitles } from './head-room';
 import { seatOf } from './seat';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
@@ -838,7 +839,7 @@ const barUnit = (family: Family): number => (rules.shapes as unknown as Record<s
  * pixels of one layout unit there. Both are pills (their radius half the width). The thumb's gold is the first
  * colour of the record's gradient, as every gradient of this composer is (the header of this file).
  */
-function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number): { items: Item[]; track: Rect; thumb: Rect } | null {
+function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number, held: boolean): { items: Item[]; track: Rect; thumb: Rect } | null {
   const trackPaint = parsePaint(BAR.track);
   const thumbPaint = parsePaint(BAR.thumb);
   if (trackPaint === null || thumbPaint === null || over <= 0) return null;
@@ -847,8 +848,12 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
   const length = Math.max(Math.min(box.height, BAR.min_thumb * barUnit(family) * scale), box.height * box.height / rows);
   const track: Rect = { x: box.x + box.width - width, y: box.y, width, height: box.height };
   const thumb: Rect = { x: track.x, y: box.y + (box.height - length) * (at / over), width, height: length };
-  const pill = (rect: Rect, fill: Paint): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha });
-  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint)], track, thumb };
+  const pill = (rect: Rect, fill: Paint, piece?: Piece): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha, ...(piece === undefined ? {} : { piece }) });
+  // THE THUMB IS THE KIT'S PICTURE where the kit holds it (`held`: the look sample's settings.173; STAND-INS.md
+  // "settings 173", entry 3.17: "Thumb: pointed ends fixed, run plain, 36 px wide. Track by code"): the kit's
+  // strip laid STANDING in the thumb's box (`Piece.upright`), over the gold pill, which is its face until the
+  // picture has come and where the kit has let it go. The track stays by code, by the same entry.
+  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint, held ? { part: BAR_THUMB, pt: scale, upright: true } : undefined)], track, thumb };
 }
 
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
@@ -1078,7 +1083,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
   // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
-  const tall = tallPlates(tallKinds(slotsClear(carried), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
+  const tall = tallPlates(tallKinds(slotsClear(headTitles(carried)), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const platedAs = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
@@ -1117,6 +1122,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return said === null || el.size === undefined ? null : wordInk(said, sizeAt(el, stripped), textPaint(el.style).weight);
   };
   const stats = statWords(stripped, clearIn, sidesIn);
+  // Then the figure of a pill beside its coin and its rule stands in the middle of the room they leave (the lead's
+  // ruling (C) of the words rule; `coinFigures`): the pill's inner rims as the register lays the part on its box.
+  const coined = coinFigures(stats, (el, box) => faceEnds(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box));
   // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
   // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
   // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
@@ -1125,7 +1133,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
     return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
   };
-  const paired = pairWords(stats, wideIn, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
+  const paired = pairWords(coined, wideIn, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
   // Then a plate's own word that keeps the same room at both ends stands in the middle of the plate (the same
   // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
   // Then the pieces on both sides of a line frame's word stand with it, as one group, in the middle of the frame
@@ -1529,7 +1537,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // no arrow caps"), by the record's rule (research/round7/compose/SCHEMA.md l.157; compose.py l.1438): at the
         // box's right edge, inside it, the family's `scrollbar_w` wide; the track as high as the box; the thumb as
         // long as the box is of the rows, never under `min_thumb`, and as far down as the list has been moved.
-        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
@@ -1570,7 +1578,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
         for (let i = from; i < items.length; i++) carry(items[i]!, by.x, by.y);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
-        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
         // A control of the window: where the thing must stand for it to be whole in the window (as a list's, above), in the first window's pixels.
@@ -1668,6 +1676,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
     ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
     frame: (item) => (item.kind !== 'text' && item.piece !== undefined ? frameRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    toggle: (item) => item.kind !== 'text' && item.piece?.part === TOGGLE_TRACK,
     wide: (item) => wides.get(item) ?? null,
     rows: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;

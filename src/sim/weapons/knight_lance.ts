@@ -122,13 +122,13 @@ function tick(f: Fire): void {
       // thrust's hit span opens, and carries no Smite (the named bonus is on couched hits).
       f.own['burst'] = true;
       const radius = sized(f, row(f, 'burst_radius_L'));
-      beat(f, 'burst', { x: endX, y: r.pos.y });
-      flash(f, `burst@${startAt}`, { kind: 'circle', x: endX, y: r.pos.y, r: radius });
-      strikeProps(f, (b) => inCircle(b, endX, r.pos.y, radius));
+      beat(f, 'burst', { x: endX, y: endY });
+      flash(f, `burst@${startAt}`, { kind: 'circle', x: endX, y: endY, r: radius });
+      strikeProps(f, (b) => inCircle(b, endX, endY, radius));
       for (const e of foes(f.state)) {
         // PICK (BALANCE-weapons.md l.210, "the light burst"; l.50 gives the Lance the one kind, line): for a
         // guard the burst at the line's end is an area hit from its own centre, as a burst is.
-        if (inCircle(e, endX, r.pos.y, radius)) hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share'), from: { x: endX, y: r.pos.y }, area: true });
+        if (inCircle(e, endX, endY, radius)) hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share'), from: { x: endX, y: endY }, area: true });
       }
     }
   } else {

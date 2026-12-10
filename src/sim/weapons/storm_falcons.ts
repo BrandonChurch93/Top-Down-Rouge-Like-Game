@@ -31,7 +31,7 @@ interface Dive extends JsonObject {
   until: Tick; fromX: number; fromY: number;
   /** The foes this dive has hit. */
   taken: number[];
-  /** Taken when the dive starts (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
+  /** Taken when the dive starts (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
   damage: number; step: number; radius: number; shock: boolean; bolt: number; boltRadius: number;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added the falcon, and its round. */
   share: number; extra: boolean; round: number;
@@ -190,7 +190,7 @@ export function flock(f: Fire, spec: Flock): void {
   f.own['birds'] = count;
   // One clock for the flock: a round is one dive of every falcon, the falcon k of count leaving k / count of
   // the dive cooldown into it (l.137, "spread evenly across the dive cooldown"), so each falcon dives once a
-  // cooldown. PICK (BALANCE-weapons.md l.71): the first round starts on the first tick the weapon is carried.
+  // cooldown. PICK (BALANCE-weapons.md l.75): the first round starts on the first tick the weapon is carried.
   let roundAt = ownNumber(f.own, 'roundAt', f.now);
   let round = ownNumber(f.own, 'round', 0);
   let k = ownNumber(f.own, 'next', 0);

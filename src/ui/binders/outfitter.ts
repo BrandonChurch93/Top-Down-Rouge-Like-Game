@@ -5,6 +5,7 @@
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { needOf } from '../own-words';
 import { nameOf, words } from '../words';
 import { FOUND_TAB, ITEMS, LORD_TAB, deedTarget, kindOf, stateOf as stockState, tabControl, tabOn } from './store';
 import type { Item } from './store';
@@ -12,6 +13,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { layLines, topIn } from './g2/row-lines';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -115,6 +117,8 @@ export const momentOf = (view: OutfitView, moments: readonly string[] = []): str
 };
 
 type Loose = LayoutElement & Record<string, unknown>;
+/** The places of a box's top and height in its four lengths (src/ui/layouts/SCHEMA.md: x, y, width, height). */
+const [BAR_TOP, BAR_TALL] = [1, 3] as const;
 const TILE = 'tile ';
 const LOOK = 'look ';
 const tail = (k: LayoutElement, word: string): boolean => k.name.endsWith(` ${word}`);
@@ -174,7 +178,7 @@ function lay(elements: LayoutElement[], looks: Item[]): void {
 }
 
 /** Show a view on a file's elements, in place. */
-export function show(elements: LayoutElement[], view: OutfitView, sibling: (moment: string) => LayoutFile | null = () => null): void {
+export function show(elements: LayoutElement[], view: OutfitView, sibling: (moment: string) => LayoutFile | null = () => null, file?: Pick<LayoutFile, 'shape' | 'text_scale'>): void {
   for (const el of elements) if (el.name === 'wallet') setText(el, view.gold === null ? NO_VALUE : count(view.gold));
 
   // The tabs: the view's is the one picked, in the look the file gives the two.
@@ -264,6 +268,21 @@ export function show(elements: LayoutElement[], view: OutfitView, sibling: (mome
       const need = deedTarget(lock.deed), amount = need === null ? NO_VALUE : count(need);
       const done = Math.max(0, Math.min(view.deeds[lock.deed] ?? 0, need ?? 0));
       if (more !== null) say(more, 'menu.store.achievement_task', { goal: words(`achievement.${lock.deed}.task`, { count: amount }), done: count(done), count: amount });
+      // THE TITLE AND ITS TASK TOGETHER IN THE MIDDLE OF THE FOOT (the lead's order of Dec 9, 2026, 6:47 AM MT, (3);
+      // tests/ui/binders/outfitter-foot-lines.test.ts): the file gives the task a room of the lines it may take
+      // under the title, from the foot's top pad; a task of fewer lines stood in the middle of that room for
+      // itself, and the two together 6 to 38 px high on the foot. NOW the task's room closes to the lines its own
+      // words take (src/ui/own-words.ts `needOf`), so it stands right under its title as the file lays a task
+      // that fills its room, and the two move together onto the middle of the foot's painted face
+      // (./g2/row-lines.ts `layLines`: the foot's plate is laid beside them, so they are told from where it
+      // stands). Without the file (a caller that gives none) and before the table of widths has come they stand
+      // as laid.
+      const bar = named(elements, 'foot bar');
+      const takes = file === undefined || more?.box === undefined ? null : needOf(more, file);
+      if (file !== undefined && bar?.box !== undefined && more !== null && takes !== null) {
+        if (takes.height < more.box![BAR_TALL]!) more.box = more.box!.map((n, i) => (i === BAR_TALL ? takes.height : n));
+        layLines(bar, [why, more], file, bar.box[BAR_TOP]!, (topIn(elements, bar) ?? bar.box[BAR_TOP]!) - bar.box[BAR_TOP]!);
+      }
     }
   }
 }
@@ -282,7 +301,7 @@ export function newSaveView(tab: string): OutfitView {
 const laid: Binder = (elements, ctx) => {
   const given = viewIn<OutfitView>(ctx), tab = tabOn(elements);
   const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? null;
-  if (given !== undefined) show(elements, given, sibling); else if (tab !== undefined) show(elements, newSaveView(tab), sibling);
+  if (given !== undefined) show(elements, given, sibling, ctx.file); else if (tab !== undefined) show(elements, newSaveView(tab), sibling, ctx.file);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
 export const bind: Binder = walleted(laid);

@@ -214,6 +214,17 @@ export function deadFightBodyListedTicks(form: Enemy['form']): number {
   return form === 'boss' ? Math.max(own, ticksOf(settingNumber('lord_death_s'))) : own;
 }
 
+/**
+ * THE WHOLE FLINCH OF A BOSS AND OF A LORD, IN TICKS (the lead's order sc42 of Dec 9, 2026, 12:24 PM MT):
+ * `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228).
+ * PICK (game-plan/ENEMIES-lords.md l.40 names no time of a lord's flinch, and the item's form tells no lord
+ * from a boss): the same length for a lord, as the lords' painter picked (src/world/bodies/lord.ts l.126 to
+ * l.127). To undo: another setting's name here, read by the fight's role.
+ */
+export function flinchTicks(): number {
+  return ticksOf(settingNumber('boss_flinch_s'));
+}
+
 /** The ticks a dead body of the form `form` stays on the scene's list. */
 export function deadBodyListedTicks(form: Enemy['form']): number {
   return FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());
@@ -248,6 +259,8 @@ interface Memo {
   /** The first tick (EnemyAct.since) of the wind-up whose first step was looked at; undefined outside a wind-up and a strike. */
   windSince: number | undefined;
   hitAt: number | undefined;
+  /** The tick of the hit that began the flinch in course, or the last one that ran out (hit, below). */
+  flinchAt: number | undefined;
   since: number | undefined;
   radius: number;
   body: string;
@@ -262,6 +275,15 @@ interface Memo {
   frozen: boolean;
   /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
   frozenSince: number | undefined;
+  /**
+   * THE THAW (kit/REQUESTS.md R211): the first tick the scene saw the word of the ice gone from a body it had
+   * seen held (Enemy.shown, STATUS_FROZEN), and the place the body was shown at as that tick began, where its
+   * ice stood (Enemy.prev at that tick). Undefined where it was never held, while it is held anew, and where
+   * the hold ended under ground (POSE_UNDER: no ice was shown, row O1217).
+   */
+  thawAt: number | undefined;
+  thawX: number;
+  thawY: number;
   /** The first tick of the hold that stands (the rules' Enemy.stunUntil past the tick: a stun, a Freeze), as the scene saw it; undefined while nothing holds it. */
   heldSince: number | undefined;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
@@ -360,6 +382,8 @@ export interface DeadBody {
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
+  /** The tick of the hit that began its last flinch, as its memo held it at the death (BodyMoments.hit). */
+  flinchAt: number | undefined;
   /**
    * Whether it died inside a Freeze (kit/REQUESTS.md R105): the rules showed it `frozen` at the last tick
    * the scene saw it alive. A Freeze laid on the very tick of the death is not seen: the scene looks at a
@@ -457,6 +481,7 @@ export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
   private readonly deadShare = facingDeadShare();
   private readonly hold = ticksOf(enemyTurnHoldS());
+  private readonly flinch = flinchTicks();
   /** The bodies that died and are still listed, the oldest first. */
   readonly dead: DeadBody[] = [];
   /** The bodies that perished at their own live blast and are still listed, the oldest first. */
@@ -506,14 +531,21 @@ export class BodyMoments {
     return m && m.body !== '' ? m.radius : undefined;
   }
 
-  /** A hit of the body that no guard halved, at `tick`. */
+  /**
+   * A hit of the body that no guard halved, at `tick`. It is the body's last hit; and it begins a flinch
+   * where none is in course (the lead's ruling of Dec 9, 2026, 12:24 PM MT: "a hit inside a flinch in course
+   * does not begin it anew"): a flinch is in course on the `flinchTicks` ticks from the hit that began it,
+   * that hit's own tick the first of them. The clock runs by the hits alone, whatever the body does and
+   * whatever its painter shows of it.
+   */
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
+    if (m.flinchAt === undefined || tick - m.flinchAt >= this.flinch) m.flinchAt = tick;
   }
 
   /**
@@ -536,6 +568,7 @@ export class BodyMoments {
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
+      flinchAt: m ? m.flinchAt : undefined,
       frozen: m !== undefined && m.frozen,
       air: m !== undefined && m.air,
       open: m !== undefined && m.open,
@@ -585,7 +618,7 @@ export class BodyMoments {
       if (!by) continue;
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
-        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt,
+        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
         frozen: m.frozen, air: m.air, open: false, stand: m.stand,
       };
       let at = this.dead.length;
@@ -608,7 +641,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -647,8 +680,24 @@ export class BodyMoments {
       m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
       // laid anew after a thaw has its own first tick.
-      if (!m.frozen) m.frozenSince = undefined;
-      else if (m.frozenSince === undefined) m.frozenSince = now;
+      // THE THAW (kit/REQUESTS.md R211): it begins on the first tick the word of the ice is gone from a body
+      // seen held, at the place its ice stood; a hold laid anew ends it.
+      // PICK (src/world/bodies/ice.ts l.613, "the body's shown place AT THE THAW'S TICK (the ice falls where
+      // it stood)"; a body freed on a tick may walk on that very tick): the place it is shown at as the
+      // thaw's tick begins, Enemy.prev, where the last picture of the hold showed its ice. To undo: Enemy.pos.
+      // PICK (the row names a dead body and a body held anew; row O1217 lists no ice under ground): a hold
+      // that ends under ground has no thaw. To undo: the condition by the pose here.
+      if (!m.frozen) {
+        if (m.frozenSince !== undefined) {
+          m.thawAt = e.pose === POSE_UNDER ? undefined : now;
+          m.thawX = e.prev.x;
+          m.thawY = e.prev.y;
+        }
+        m.frozenSince = undefined;
+      } else {
+        if (m.frozenSince === undefined) m.frozenSince = now;
+        m.thawAt = undefined;
+      }
       // The same of every hold of the rules, a stun's as a Freeze's (the health mark's eased lift, model.ts).
       if (e.stunUntil <= now) m.heldSince = undefined;
       else if (m.heldSince === undefined) m.heldSince = now;
@@ -718,6 +767,23 @@ export class BodyMoments {
   }
 
   /**
+   * The tick the thaw of a living body began (kit/REQUESTS.md R211: the first tick the scene saw the word of
+   * its ice gone), or undefined: it was never held, it is held anew, or its hold ended under ground. It
+   * stands until the next hold; how long the thaw is shown is the reader's (model.ts).
+   */
+  thawAtOf(id: number): number | undefined {
+    return this.memo.get(id)?.thawAt;
+  }
+
+  /** The place the body's ice stood as its thaw began (thawAtOf); 0 where no thaw stands. */
+  thawXOf(id: number): number {
+    return this.memo.get(id)?.thawX ?? 0;
+  }
+  thawYOf(id: number): number {
+    return this.memo.get(id)?.thawY ?? 0;
+  }
+
+  /**
    * The first tick of the hold a living body is in (the rules' Enemy.stunUntil past the tick), as the scene
    * saw it, or undefined: nothing holds it, or the scene has not looked at it yet.
    */
@@ -738,5 +804,10 @@ export class BodyMoments {
   /** The tick of the body's last hit, where it was hit. */
   hitAtOf(id: number): number | undefined {
     return this.memo.get(id)?.hitAt;
+  }
+
+  /** The tick of the hit that began the body's flinch in course, or its last one where none is; undefined where it was never hit. */
+  flinchAtOf(id: number): number | undefined {
+    return this.memo.get(id)?.flinchAt;
   }
 }

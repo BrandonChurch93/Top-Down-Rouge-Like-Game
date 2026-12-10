@@ -1,0 +1,214 @@
+{
+  "note": "Written by assets-src/ui-kit-hand/well.lined/make.py; never by hand. A WORKING PICTURE, not approved. What the binder needs: `part`, `file`, `kind`, `size`, `slice`, `slice_pt`, `middle`. The rest is what the piece was read from and what the script measured on it.",
+  "part": "well.lined",
+  "file": "well.lined.png",
+  "kind": "frame",
+  "middle": "own",
+  "status": "not approved",
+  "size": [
+    100,
+    100
+  ],
+  "slice": {
+    "left": 18,
+    "top": 18,
+    "right": 18,
+    "bottom": 18
+  },
+  "run": [
+    64,
+    64
+  ],
+  "px_per_pt": 3,
+  "slice_pt": 6.0,
+  "painted_for": "sideways_phone",
+  "rim_px": 3,
+  "radius_px": 12.0,
+  "read_from": {
+    "layout": "src/ui/layouts/settings/focus_group_tab_sideways_phone.json",
+    "element": "display well",
+    "fill": "rgba(12,9,6,.55)",
+    "stroke": "rgba(181,138,46,.45)",
+    "stroke_w": 1,
+    "radius": 4.0
+  },
+  "wells_held_to_it": 429,
+  "screens": [
+    "delete_save",
+    "import_save",
+    "remap_keys",
+    "save_notices",
+    "settings"
+  ],
+  "radius_pt": {
+    "computer": [
+      5.5
+    ],
+    "ipad": [
+      4.0
+    ],
+    "sideways_phone": [
+      4.0
+    ]
+  },
+  "plate": {
+    "row": "plate.lesson",
+    "original": "assets-src/ui-kit/original/redraw/plate.lesson.frame.png",
+    "sha256": "4fece874c96d89607523f0d4191a86e9a826019ee82369549ffbf77200f9130c",
+    "rim_rows": [
+      1,
+      7
+    ],
+    "relief": [
+      1.1411,
+      1.3156,
+      0.5433
+    ]
+  },
+  "well": {
+    "row": "well.art.field",
+    "original": "assets-src/ui-kit/original/redraw/well.art.normal.png",
+    "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+    "line_rows": [
+      13,
+      14
+    ],
+    "ends_at_row": 28,
+    "shade": [
+      0.6993,
+      0.8217,
+      0.2491,
+      0.0903,
+      0.0872,
+      0.0934,
+      0.0664,
+      0.0582,
+      0.0363,
+      0.0291,
+      0.0291,
+      0.0229,
+      0.0229,
+      0.0,
+      0.0
+    ]
+  },
+  "measured": {
+    "middle_rgba": [
+      12,
+      9,
+      6,
+      140
+    ],
+    "rim_rgba_from_outside": [
+      [
+        128,
+        98,
+        34,
+        192
+      ],
+      [
+        147,
+        112,
+        39,
+        192
+      ],
+      [
+        64,
+        48,
+        17,
+        192
+      ],
+      [
+        12,
+        9,
+        6,
+        220
+      ],
+      [
+        12,
+        9,
+        6,
+        235
+      ],
+      [
+        12,
+        9,
+        6,
+        169
+      ],
+      [
+        12,
+        9,
+        6,
+        151
+      ],
+      [
+        12,
+        9,
+        6,
+        150
+      ],
+      [
+        12,
+        9,
+        6,
+        151
+      ],
+      [
+        12,
+        9,
+        6,
+        148
+      ],
+      [
+        12,
+        9,
+        6,
+        147
+      ],
+      [
+        12,
+        9,
+        6,
+        144
+      ],
+      [
+        12,
+        9,
+        6,
+        144
+      ],
+      [
+        12,
+        9,
+        6,
+        144
+      ],
+      [
+        12,
+        9,
+        6,
+        143
+      ],
+      [
+        12,
+        9,
+        6,
+        143
+      ],
+      [
+        12,
+        9,
+        6,
+        140
+      ],
+      [
+        12,
+        9,
+        6,
+        140
+      ]
+    ]
+  },
+  "px_sha256": "9ebea85de7cb40145b070a5c0bef41a3c1ade0567c4e6be7887903f806dc4133"
+}

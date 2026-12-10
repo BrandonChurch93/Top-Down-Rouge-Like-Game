@@ -2,6 +2,569 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 1:22 AM (clock read) MT: the hand-paint row made again on the merged main 817cc4b7, its three OWED rows made plain (the lead's PR20: "Your offer: YES")
+
+WHAT IT IS. One head over 9ec53a09f (taken for round C by the lead's PR20 of 1:08 AM), branch agent/packs-t62.
+Commits: cac72df87 (main 817cc4b7 merged under my line), the row made again (red first), bfc285050 (the three
+rows plain), this record. Beside the merge: tests/doorways/hand-paint.row.json, hand-paint.test.ts and this
+record alone.
+
+MY PICK, WITH ITS REASON: MAIN 817cc4b7 (round B2 of T62) IS MERGED UNDER MY LINE BEFORE THE ROW IS COUNTED. The
+lead's word: "merge it under your line only where your order says so or your next piece needs it; never rebase".
+The piece needs it: the row is of the tree it is counted on (a ride of the built page to the first hand), and B2
+moves the data set and the stored rides. A row counted on c0a13e39's data would be of a tree that lands no more.
+The merge was clean, no path in conflict; no file of tests/doorways or src/app/doorways came with it;
+pipeline/PICTURE-MEMORY.tsv and PICTURE-MEMORY.page.json came as main holds them (not made by me). Easiest to
+undo: the head stands on 9ec53a09f without the merge, and the row is counted again there.
+
+THE ROW. `node tests/doorways/hand-paint-check.mjs --write`, ALONE, Dec 10, 1:10:02 to 1:11:03 AM, EXIT 0, on the
+whole build of cac72df87 (`npm run build`, 1:09:08 to 1:09:54 AM, exit 0, 1,010 files, 159,803,153 B). MEASURED,
+each window laying its own family, the hand opening at one step in the ride that draws nothing and the ride
+that draws:
+
+| window | first hand at step | textures (line 20) | worked out in script (line 0) | texts written (line 100) | draws (line) | the picture after |
+| --- | --- | --- | --- | --- | --- | --- |
+| wide | 471 | 20 | 0 | 66 | 22 (30) | 0 |
+| ipad | 539 | 18 | 0 | 64 | 26 (42) | 0 |
+| phoneUpright | 474 | 20 | 0 | 64 | 28 (46) | 0 |
+| phoneSideways | 473 | 18 | 0 | 63 | 24 (38) | 0 |
+
+The row before it was of Dec 6 (tree 2ced2aef): 39 to 45 textures, 2 to 4 worked out in script, 186 to 218
+texts written. TWO WINDOWS STAND ON THEIR LINE, with no room: wide and phoneUpright make 20 textures of 20. One
+texture more in a hand's first picture there is red.
+
+RED FIRST. With the row made again, `npx vitest run tests/doorways/hand-paint.test.ts` at 1:11 AM: 3 failed, 11
+passed ("Expect test to fail": the three `it.fails` OWED rows hold today). THE CURE: the three are plain
+tests (no script picture; the textures within their line; the texts written within their line); the file's
+head says when and why. After it: 14 passed.
+
+RUNS ON THIS HEAD (the merged tree, the build of 1:09 AM), each ALONE, MEASURED:
+- `npx tsc --noEmit` exit 0 (1:12 AM); `npx vitest run tests/doorways` 27 files, 193 passed, none expected to
+  fail (1:12:11 to 1:12:36 AM).
+- `node src/app/doorways/picture-memory.mjs --check`: PASS. 388 pictures, peak 297.1 MB of 300 MB (the base
+  79.6 MB; LA1 by its heaviest level 128.9 MB); played: ipad 125.0 MB beside its land, 253.9 MB of the
+  tripwire of 290 MB. THE ROOM UNDER THE 300 LINE IS 2.9 MB on this main.
+- the stand-in check, four windows, 1:12:48 to 1:20:43 AM: EXIT 0, 86 PASS, 0 FAIL. The third ride's fall, its
+  route read from the stored death ride that B2 moved, ends on Defeat in every window.
+- the lost-context check, 1:20:54 to 1:22:17 AM: EXIT 0, 29 PASS, 0 FAIL.
+NOT RUN on this head: the whole test list (the lead names one red on main, tests/world/bodies/ice-phial.test.ts
+l.90, the bodies' builder's: NOT RUN by me), the ride-first measure, the self-pause probe, the picture-memory
+check's played ride, the draw cost, the page check. Free disk 5,694 MB.
+
+NOT DONE, BY THE LEAD'S WORD: pipeline/PICTURE-MEMORY.tsv is made anew "when I name the next trial line, not
+before". The played ride with `--write` waits with it.
+
+THE KEEPER'S MAIL of 12:57 AM (rev 234): O2087 is not closed by him, a9ccbf06 being on no main; answered in one
+line at 1:13 AM (it is handed in, under 9ec53a09f, taken for round C). O1666 waits on the screens' app builder
+by name. O1927 stays on nothing: the page check is NOT RUN by me.
+
+## Dec 10, 2026, 12:24 AM (clock read) MT: row O1666, the files asked of the net at a ride's first step named, and which of them must come then (none); four rows I called mine are not mine
+
+WHAT IT IS. One head over a9ccbf067 (mailed 12:03 AM), branch agent/packs-t62, on the lead's pr19 of 11:04 PM,
+Dec 9 (RULE 24). tests/doorways/ and this record alone: no path of src/, public/, the plan, a stored ride or
+the ledger. Commits: cb9088a09 (red first), c1e592cf3 (the measure), this record.
+
+A CORRECTION of my two entries below. They said "MY ROWS STILL OPEN ON NOTHING: O612, O790, O1335, O1357 ...".
+READ AGAIN in the keeper's rev 229 (origin/agent/phase2-map work/OWED.md, the owners' lines): O612 is the marks'
+painter's, O790 the boss roles' builder's, O1335 the capture's builder's, O1357 the screens app builder's; none
+of the four names me in any cell. The keeper's line of my own rows holds nine: O164, O1364, O1391, O1587, O1666,
+O1926, O1927, O2087, O2440. So the lead's "eight rows not begun" stood on my wrong line: four were mine. Nothing
+is done by me on the other four, and nothing is owed by me on them.
+
+ROW O1666 ("to name the files asked of the net at a ride's first step and say which of them must come then; the
+cure after it is the apps' builder's"): ANSWERED BY A MEASURE. The row's origin: 7 files, 7,279,376 B at the
+ride's step 1 on main c2535c66 against 4 files, 3,521,422 B on 1fe21cdc (the third screens' helper's, STATED).
+
+THE TOOL. tests/doorways/ride-first-measure.mjs counted the menus' files alone, by the time its server sent
+them. It now reads the browser's word of EVERY asking of the page and sorts them by the press of RIDE, in the
+wait from the press to the first step, and from that step to the ride's end, each file once
+(tests/doorways/asked-when.mjs, held by asked-when.test.ts, 7 tests, RED FIRST at 12:17 AM: no test ran, the
+module not being made). `named=1` names each file asked from the first step; `ridden=<ms>` rides that long.
+MY PICKS, WITH THEIR REASONS:
+1. The time of an asking is the page's, not the server's row. A browser sends for six files of one site at a
+   time: MEASURED, a file of the menus asked 131 ms after the step was sent for 2,967 ms after it.
+2. "From the first step" begins at the last painted frame that held no step: the page asks at the step, before
+   the frame that shows it is painted.
+3. A file asked twice is told once (11 askings a window were of a file asked before; the server sent each once).
+
+MEASURED Dec 10, 2026, 12:18:04 to 12:22:25 AM, ALONE on the machine, EXIT 0: `node
+tests/doorways/ride-first-measure.mjs dist=dist named=1 ridden=20000`, the build of 10:19 PM, Dec 9 (main
+c0a13e39 under my head), a fresh page and a fresh save in each of the four judged windows, each laying its own
+family, a line of 1,500,000 B a second, level 1 of LA1, the ride ridden 20.8 to 21.8 s after its first step.
+
+| window | by the press | in the wait | from the first step to the end |
+| --- | --- | --- | --- |
+| wide | 96 files, 14,005,313 B | 227 files, 41,367,114 B | 80 files, 15,414,076 B |
+| ipad | 95 files, 13,948,181 B | 229 files, 41,425,614 B | 79 files, 15,356,954 B |
+| phoneUpright | 95 files, 13,845,456 B | 235 files, 41,924,358 B | 73 files, 14,738,130 B |
+| phoneSideways | 95 files, 13,907,766 B | 235 files, 41,952,358 B | 73 files, 14,738,130 B |
+
+WHAT IS ASKED AT THE FIRST STEP, in all four windows the same two kinds:
+- SEVEN SHEETS OF THE LAND, 7,166,366 B, all asked in one frame, 28 to 54 ms after the frame before the step:
+  la1-7.webp 257,742 B; la1-8.webp 669,190 B; la1-10.webp 912,454 B; la1-21.webp 1,099,552 B; la1-22.webp
+  1,595,590 B; la1-24.webp 834,182 B; la1-25.webp 1,797,656 B. The last came 7.9 to 8.5 s after the step.
+  READ IN THE CODE, not proven by a ride to the next level: they are the next level's sheets, fetched ahead
+  (src/app/world.ts `stepped` and `ahead`, the lead's ruling of Dec 5, 9:10 PM; src/world/index.ts `ahead`:
+  the groups of the level after, that do not stand). These are the row's "7 files": the count is the same,
+  the bytes 113,010 fewer today than the helper's figure of Dec 5.
+- THE MENUS' ROWS LEFT, 79 files, 9,315,565 B in every window, of which 66 to 73 fell after the frame before
+  the step (7,571,764 to 8,247,710 B) and 6 to 13 before it (1,067,855 to 1,743,801 B): `Kit.bring`
+  (src/app/game.ts, the lead's ruling of Dec 6, 12:29 PM: the bytes alone, a gang of six, no picture made).
+  It begins on the first picture on which the ride may step, so its first gang falls a frame to either side
+  of the step: that is why the split differs by window and by run, and why "6 of them not come by that step"
+  is said of the wait in two windows (MEASURED, named: all six are files of the menus). The last was asked
+  9.2 to 9.3 s after the step and came 10.2 s after it.
+Nothing else was asked from the first step to the end of a ride of 21 s: no script, no file of assets/items,
+of assets/common or of assets/ui outside the menus' group.
+
+WHICH OF THEM MUST COME THEN: NONE.
+- The seven sheets: nothing waits for them (READ: `ahead` "returns nothing ... NO WAIT INSIDE A RIDE"; a plain
+  fetch, not decoded, nothing to the card). They are wanted at the NEXT level's beginning.
+- The menus' files: nothing in the ride waits for them (READ: `void kit.bring?.()`). They are wanted at the
+  ride's END, where the way back to the menu waits for what has not come.
+- MEASURED, the ride goes on without them: on the four rides of 12:10:13 to 12:13:45 AM (the same command
+  without `ridden=`, EXIT 0) the ride was ended 2.9 to 3.4 s after its first step with 11 or 12 of the files
+  asked from the step not come, and the road was walked to the menu in every window.
+- What must have come BY the first step is what the wait asked: 227 to 235 files, 41.4 to 42.0 MB (the land's
+  pack and nine sheets 16,508,114 B; assets/ui 144 or 145 files, 14.8 MB; assets/common 2 files, 4,863,752 B;
+  42 item icons 2,486,304 B; 23 scripts 1.5 to 1.6 MB; the menus' as above). All of them HAD come by the step
+  but the bring's first gang. WHICH of these the step waits for by a rule I read for the land, the ride's own
+  pictures and the layouts alone (src/app/game.ts `asksLand`); for the rest NOT READ.
+
+A FINDING BESIDE IT, for the apps' builder, whose the cure is (no pick of mine): THE SEVEN SHEETS STAND IN THE
+LINE BEFORE THE MENUS' FILES. On this line, once the sheets were asked, no file of the menus was sent for
+until 2.7 to 3.1 s after the step (the rides of 12:10 AM). MEASURED: a ride ended about 3 s after its
+first step laid the menu 7,029 to 7,448 ms after the end (64 to 71 files of the menus, 7.4 to 8.0 MB, asked
+from the end on); a ride ended 21 s after it laid the menu 901 to 1,310 ms after the end (none asked from the
+end). So a player who leaves a ride in its first ten seconds on a line this slow waits for the next level's
+sheets, which that ride never uses. UNKNOWN: the same on a real device and a real line; a line faster than
+this one (NOT RUN: `rate=` was left at 1,500,000).
+
+WHAT THIS DOES NOT PROVE: that the seven sheets are the next level's by a ride that reaches it; a ride that is
+not the first of its page (the browser keeps the answers: a second ride asks less); a land other than LA1; a
+real device. How many steps a ride took in its 21 s is not counted here: the row of the card's heaviest
+moment stood at step 140, 193 and 116 in three windows, so those rides stepped at least so far; the upright
+phone's stood at step 14 on the leave prompt (that ride paused itself).
+
+RUNS OF THIS HEAD, each alone, MEASURED: `npx vitest run tests/doorways/asked-when.test.ts` 7 passed (12:17 AM);
+`npx tsc --noEmit` exit 0 (12:22 AM); `npx vitest run tests/doorways` 27 files, 190 passed, 3 expected fail
+(12:22:55 to 12:23:13 AM; the three are the OWED rows of hand-paint.test.ts, as before). NOT RUN: the whole
+build, the whole test list, the draw cost, the stand-in check and the picture-memory check on this head (no
+file of theirs is changed by it). Free disk 5,842 MB.
+
+ROW O1926 (which piece of T55's cut added 0.3 MB to the played row): NOT LOOKED FOR; the row is mine "if the
+lead asks it", and he has not.
+
+STILL WITH ME, NOT DONE: pipeline/PICTURE-MEMORY.tsv made anew and the played ride with `--write` over the
+joined head (none is with me yet; main stands at c0a13e39 by a fetch at 12:23 AM). OFFERED, no word yet:
+tests/doorways/hand-paint.row.json made again and the three OWED rows of hand-paint.test.ts made plain.
+
+## Dec 10, 2026, 12:03 AM (clock read) MT: row O2087, the played checks open a judged window as its device opens it; row O1927 answered by today's runs
+
+WHAT IT IS. One head over 80dc3fb82 (taken by the lead's pr19 of 11:04 PM, Dec 9), branch agent/packs-t62.
+tests/doorways/ and this record alone: no path of src/, public/, the plan, a stored ride or the ledger.
+
+ROW O2087 ("the hand-paint check opens its windows by pixels: its rows for the iPad and the phones prove the
+computer's family"): CLOSED BY ME, and the row's words are HALF RIGHT.
+- MEASURED first, by a probe of mine (in no commit), Dec 9, 11:00:55 to 11:01:23 PM, the built page, the four
+  judged windows each opened four ways, `window.game.layout().family` read:
+  - the driven drive (`?mode=capture&window=<name>&scene=game`) opened by pixels: the window's OWN family in
+    all four. The driven drive lays the window by its name (src/capture/frame-interface.ts `namedWindow`: the
+    family, the px a point and the touch are the reference window's). So the row's words do NOT hold of the
+    hand-paint check, nor of the picture-memory check: their rows were of the true families.
+  - the address alone opened by pixels: the COMPUTER family in all four (ipad at scale 1.0667, the upright
+    phone at 0.6141, the sideways phone at 1.0917). So the row's words DO hold of three other files of mine:
+    the stand-in check, the ride-first measure and the self-pause probe. EVERY RUN OF THE STAND-IN CHECK
+    BEFORE THIS HEAD, in the iPad's and the phones' windows, proved the computer's family in a window of that
+    size, and so did the ride-first measure's lines for those windows in this record. Their wide rows stand.
+- MY PICKS, WITH THEIR REASONS.
+  1. The three checks at the address alone open each judged window by `openedAs(name).context`
+     (tests/doorways/window-opened.mjs, over the apps' builder's tests/app/true-window.mjs: points, px a
+     point, touch). One reckoning for both folders, so the two cannot part.
+  2. The two driven checks keep the browser's window they had: the page reads nothing of it there, and the
+     ledger's played rows were ridden so. They SAY the family laid, a judged line a window, so a change of the
+     drive would be red at once.
+  3. Every one of the five says the family the page lays beside the window's own.
+  4. The draw-cost check and the lost-context check are left: the first rides one window by the tools' own
+     seam (`SEAM.url`, the tools' builder's), the second no judged window by its px.
+- THE COMMITS. 7c101f00e (red first: tests/doorways/window-opened.test.ts 8 failed of 11, 11:04:32 to 11:04:36
+  PM) and 46d454e3e (the cure: 11 passed of 11).
+- MEASURED on 46d454e3e, each run alone, the built page of 10:19 PM (no path of src/ moved since):
+  - `node tests/doorways/stand-in-check.mjs trace`, 11:06:17 to 11:14:12 PM: EXIT 0, 86 PASS, 0 FAIL, last line
+    `stand-in: PASS`. The family laid: computer, ipad, upright_phone, sideways_phone. The check now reads other
+    screens than it did: the upright phone's Main menu stands with 5 pictures of the menus' own sizes, where
+    the same window opened by its px stood with 8 (the run of 10:49 PM). Line 7 (Defeat, row O2440) in the
+    true families: 10, 10, 11, 10 frames laid as Defeat before the way back, all with the ride in hand.
+  - `node tests/doorways/hand-paint-check.mjs` (no `--write`), 11:14:30 to 11:15:24 PM: EXIT 0, 13 PASS, 0 FAIL.
+  - `node tests/doorways/ride-first-measure.mjs dist=dist`, 11:30:59 to 11:34:31 PM: EXIT 0 (a measure, it
+    judges nothing). The four families laid. The Main menu laid with its controls 7,580 (wide), 7,225 (ipad),
+    7,384 (phoneUpright), 7,196 ms (phoneSideways) after the ride's end; 0 frames of the way back short of the
+    menu's pictures after its first row. The pointer's presses are taken in a window of touch.
+  - `node tests/doorways/self-pause-probe.mjs --rides=1 --seconds=10`, 11:34:38 to 11:35:38 PM: EXIT 0 (a
+    probe). 2 of 4 rides laid Pause with no press (the two phones, `focusLost` by the rules' own input; frames
+    of this software card over half a second apart). One ride a window: no figure to lean on.
+  - `node tests/doorways/picture-memory-check.mjs` (no `--write`), 11:36:32 PM to 12:00:36 AM: EXIT 0, 123
+    PASS, 0 FAIL, last line `picture-memory: PASS`. The heavy ride beside its land against the ledger's row:
+    wide 111,502,516 B (49,148 under), ipad 119,739,564 B (733,180 under), phoneUpright 119,555,248 B
+    (6,316,028 under), phoneSideways 120,124,584 B (2,306,044 under). NOTHING WRITTEN to the ledger.
+  - `npx tsc --noEmit`: exit 0. `npx vitest run tests/doorways`: 26 files passed, 183 tests passed, 3 expected
+    fails (hand-paint.test.ts's OWED rows).
+
+TWO THINGS FOUND ON THE WAY, both in the ride-first measure, both mended in 46d454e3e.
+- Its line "frames of the way back laid on the menu with fewer of its pictures than it stands with" said 1 in
+  three windows. LOOKED AT, since a menu shown short of its pictures is a fault by the ruling of row O732. It is
+  NO FAULT OF THE PAGE: the measure's watching begins before the page's own loop, so a row is read before its
+  frame is painted. MEASURED by the browser's own cast of what it shows, the wide window, 11:28:59 to 11:29:56
+  PM, one run: the row that first says the menu is laid held 1 of its 8 pictures; the picture shown for it was
+  still the frame before (the End the run panel); the next picture shown was the menu whole. The line now says
+  that first row apart. UNKNOWN, not looked for: whether a press in that one frame would fall on the menu's
+  controls under the old picture.
+- "What the menu stands with" was the last row after a fixed wait, and read 1 (ipad) and 0 (phoneUpright) in
+  two runs. It is now taken when two rows a rest apart count the same.
+- SEEN, NOT ACTED ON: the hand-paint check's counts on today's page are within every line (textures made 18 to
+  20 of 20, texts written 63 to 66 of 100, 0 pictures worked out in script), while its stored row
+  tests/doorways/hand-paint.row.json is of Dec 6 (tree 2ced2aef: 39 to 45 textures, 186 to 218 texts) and three
+  tests stand as expected fails on it. The row was not made again here (`--write` not run): it belongs to the
+  row of the new hand, not to O2087.
+
+ROW O1927 (five checks not run on the head of T55's trial): ANSWERED, for the keeper to close. T55's head is long
+under main; what a check says of it is said by the checks on the heads since. RUN BY ME on this head (main
+c0a13e39 under it): the stand-in check (above, PASS), the played ride without its writing (above, PASS), and
+`node tests/doorways/lost-context-check.mjs`, 12:01:12 to 12:02:27 AM: EXIT 0, 29 PASS, 0 FAIL, last line
+`lost-context: PASS` (it is red by design no more). The draw cost was run on main 82bb6099 (my mail of Dec 7,
+4:05 AM); NOT RUN again. The page check (tests/app/page-check.mjs, the apps' builder's) is NOT RUN by me: T57's
+landing commit d84a114e says 768 PASS, 0 FAIL of it, STATED there.
+
+A FACT GIVEN ME, 11:13 PM, Dec 9, by the kit builder (STATED by him, not measured by me): his KIT 127
+(78d6e9ed) moves ribbon.card to the hold `run` and to kit/ribbon.card.png; by my tool the peak goes 292.7 to
+292.9 MB of 300 and pipeline/PICTURE-MEMORY.tsv is "not current: make it again"; he did not touch the table.
+It is made anew over the joined head (the screens app builder has my yes to make it by the script alone; the
+played ride with `--write` stays mine). NOT DONE: no joined head is with me yet.
+
+MY ROWS STILL OPEN ON NOTHING: O612, O790, O1335, O1357, O1666, O1926. NOT BEGUN.
+
+## Dec 9, 2026, 10:59 PM (clock read) MT: row O2440 closed by a fall on the page, and the four rows of pr17 that wait on nothing (O164, O1364, O1391, O1587) read against today's main
+
+WHAT IT IS. One head over ce6b520b5 (what origin held of agent/packs-t62), on the lead's pr17 and pr18 (RULE 24:
+my rows on nothing, my picks with their reasons here). Main c0a13e39 (rounds A and B1) is merged under it
+(0c9805dd0, automatic). No path of src/, of public/, of the plan, of a stored ride or of the ledger is moved:
+tests/doorways/ and this record alone.
+
+ROW O2440 (the stand-in check stands on no Defeat since c21f4cb6): CLOSED BY ME, for the keeper to read.
+- THE ROW'S CURE AS LAID, AND WHAT I FOUND. The row says the check stands on Defeat again by the stored ride
+  replays/la1-1-death.json, "whether that stored ride serves the check is its owner's to try". TRIED, and it does
+  NOT serve on this machine: the ride is 13,599 steps and the check plays the page by the clock on the software
+  card. MEASURED alone, the sideways phone's window: a first run had not come to the death 835 s into the ride;
+  a second, with the steps counted, played 1,679 of the 13,599 steps in 3 min 2 s, 10:40 to 10:43 PM (stretches
+  of about 14 steps a second, stretches of under 2). Four windows of that are hours. No stored death ride is
+  shorter (every one I found is 13,599 steps or more). The try is kept beside the tree, in no commit:
+  /tmp/k1-o2440-stored-ride-cure.patch and /tmp/k1-standin-phoneSideways.stored-ride.log.
+- MY PICK, WITH ITS REASON. The third ride of the check ends by a fall BY THE CHECK'S OWN HAND: the two fields
+  of tests/doorways/end-road.mjs `FALL` laid to nothing on the page, then the page's own clock to Defeat. It is
+  the way the heavy ride falls since ad6f1f6fc and the lead's ruling of 3:57 AM, Dec 9 ("a real death by the
+  tests hand ... Defeat by the route death"). The rules' own death, the death moment and the Defeat screen are
+  the page's; only the blow is the check's. The route Defeat must be come to by is READ from the stored death
+  ride's end (replays/la1-1-death.json), not typed. WHAT THIS DOES NOT PROVE: that a death by an enemy's blow in
+  a long ride comes to the same screen; that stays with the stored ride and the tests of the app's core.
+- SECOND PICK. Defeat is looked at for as many frames as the menu is (the check's `FRAMES_SEEN`) before the way
+  back is pressed. The first green run read 1 frame of it, which judges little.
+- THE COMMITS. c19d18add (red first, the stored-ride road), e853b0a1a (red again, the fall: tests/doorways/
+  stand-in-roads.test.ts 4 failed of 4, 10:44:56 to 10:45:03 PM), 66ddffba9 (the cure). The roads of the check
+  now stand in tests/doorways/stand-in-roads.mjs, three of them, and the test holds that the check types no
+  press of a road and no field of the fall itself.
+- MEASURED on 66ddffba9, each run alone:
+  - `npx vitest run tests/doorways/stand-in-roads.test.ts tests/doorways/end-road.test.ts`, 10:46:32 to
+    10:46:40 PM: 2 files, 7 passed of 7.
+  - `node tests/doorways/stand-in-check.mjs trace`, the four windows, 10:49:23 to 10:56:57 PM: EXIT 0, 82 PASS
+    lines, 0 FAIL, last line `stand-in: PASS`. The new line 7, ride 3, in each window: route death; frames laid
+    as Defeat up to the press on the way back 11 (wide), 10 (ipad), 10 (phoneUpright), 10 (phoneSideways), every
+    one with the ride in hand, 0 holding a picture of the menus' own sizes, every one holding a land's. From the
+    fall to the last frame looked at: 9,260, 12,537, 11,535, 13,095 ms. The menu's first frame after the press
+    on Defeat's way back: 808, 1,758, 1,073, 1,659 ms; 0 frames of ride 3 hold the menus' pictures and a land's
+    together (of 55, 53, 52, 53). The fall is laid as soon as the land stands: the ride was left after 1 of the
+    rules' steps in each window, so ride 3 is a SHORT ride.
+  - `npx tsc --noEmit`, 10:57:03 to 10:57:21 PM: exit 0.
+  - `npx vitest run tests/doorways` (the folder), 10:57:26 to 10:57:41 PM: 25 files passed, 172 tests passed,
+    3 expected fails (the three OWED rows of hand-paint.test.ts, as before).
+- NOT RUN: the whole build after the cure (dist/ is the build of 10:19 PM; no path of src/ moved since), the
+  whole test list, the ride-first measure, the picture-memory check, the draw cost. Free disk 5,845 MB.
+
+THE FOUR ROWS OF pr17. Each was found ALREADY BUILT OR MEASURED under main; nothing new is built for them. What
+is below is what I read and ran today, 10:57:48 to 10:57:56 PM, on this head. The keeper may close them by this.
+- O164 (the store build's wordings: into src/data, or a made file). MY PICK STANDS: the made file
+  src/app/doorways/app-wordings.json, written by `node src/app/doorways/touch-wordings.mjs --write`. Reason:
+  src/data/text.json is itself made from the plan's text file, and STORES.md section 16 says the wordings are
+  "not edited into the other plan files now"; a made file with a `--check` cannot drift unseen. Held by
+  tests/doorways/app-wordings.test.ts (50253cac). RUN: `--check` says "is current", exit 0; the test passes.
+- O1587 (the draw cost's tool owes two prints and a switch). BUILT in 64ac790be: the frame by the body
+  (`byTheBody`), the mean of the measures (`meanOf`), the switch `--slow <rate>`, in tests/doorways/draw-cost.mjs
+  and draw-cost-check.mjs. Held by tests/doorways/draw-cost-slow.test.ts. RUN: that test and draw-cost.test.ts
+  pass.
+- O1364 (the draw cost on the main T47 leaves; the cut packs' own number). DONE in this record: the entry of
+  Dec 5, 11:40 AM (main 1fe21cdc: middle 95th 526.70 ms, 24.22 draw calls, 3.09 ms by the body) and the join
+  11bc7acd, the cut packs, beside main T46 in the entry of Dec 5, 8:40 AM. Those figures are of Dec 5 and are
+  not measured again. NOT RUN: the draw cost on today's main c0a13e39 (about 13 minutes alone; no row asks it).
+- O1391 (the ledger judges by the heaviest level). BUILT in e8272a70 (src/app/doorways/level-table.mjs,
+  tests/doorways/level-row.test.ts) and c0b7a975 (the played check through a change of level), under main since
+  T48. RUN: level-row.test.ts and level-held.test.ts pass; `node src/app/doorways/picture-memory.mjs --check`
+  exit 0, last line `picture-ledger: PASS`, peak 291.0 MB of 300, the played row 248.5 of 290 (ipad, LA1 by its
+  heaviest level LA1.10). The five test files together: 5 passed, 36 tests passed.
+
+A WORD GIVEN, 10:40 PM. The screens app builder asked whether he may make pipeline/PICTURE-MEMORY.tsv again by
+my script alone, as its own commit on his head 959784fa. I said YES: the played rows stay as last ridden, and
+the played ride with `--write` on the joined tree stays mine. His figures (292.9 of 300, 248.5 of 290) are
+STATED by him, not measured by me.
+
+MY ROWS STILL OPEN ON NOTHING (the keeper's rev 229): O612, O790, O1335, O1357, O1666, O1926, O1927, O2087.
+NOT BEGUN.
+
+## Dec 9, 2026, 5:25 PM (clock read) MT: what the base holds by family, the peak, and where 10 MB can be won (the lead's R58)
+
+A MEASURE AND PICKS, NOTHING BUILT. No file of the game, of the kit, of a pack or of the ledger is touched; this
+record alone. The lead rules on the table.
+
+THE TREE READ. Round A's, 29b3b8793c9e28484b87b7f01823c2af09a63e22 (agent/packs-t62a; its tree 527202ce). A MB is
+the ledger's, the decimal one. WHAT IS MEASURED AND WHAT IS STATED: the sums and rows of
+pipeline/PICTURE-MEMORY.tsv are the ledger's own, MEASURED by its tool and held by its tests. Every split and
+every win below is a figure of a PROBE OF MINE (three scripts under /tmp, in no commit; they read the ledger's
+rows, public/assets/common/pack.json, public/assets/ui/kit/register.json, the layouts of src/ui/layouts with
+px_per_pt of src/data/ui/rules.json, and the pictures' own alpha): STATED until a test holds it. The kit
+builder's 296.8 MB of 300 on his tree 31f07c9c is STATED by him and by the screens app builder (5:11 PM:
+"peak 296.2 to 296.8 MB of 300"); not read by me.
+
+THE PLAN LINE THAT SETS THE CAP: game-plan/STORES.md l.175, "A written ledger of picture memory, with a danger
+line at about 300 MB." (the ledger's l.4 says it: "# danger line 300 MB"; the tool reads the number from that
+sentence and types it nowhere). THE TRIPWIRE OF 290 MB IS SET BY NO PLAN LINE: it is the lead's ruling of Dec 4,
+2026, 8:33 PM MT ("judged against 290 MB on the iPad"), held in src/app/doorways/picture-memory.mjs l.148 to
+l.152 (`TRIPWIRE`, window ipad).
+
+THE PEAK, ITS MOMENT AND ITS WINDOW
+- The ledger's peak is 290.5 MB of 300 (the ledger's l.429). IT IS A SUM OF WORST CASES AND HAS NO MOMENT: the
+  base 74.4 + the pictures marked over 22.2 + the pictures marked asked 37.6 + the kept bytes of the let-go
+  files 18.8 (the menus' 12.8, over 2.3, asked 3.7) + the page's own textures in a ride 9.4 + LA1 by its
+  heaviest level LA1.10 128.0. Its window is the iPad (the page's row is the heaviest window's, the iPad's
+  9,441,304 B). Room to the cap: 9.5 MB.
+- The PLAYED peak (the rows written on this tree, MEASURED by the played check): the highest of the four
+  windows is phoneUpright, 125,871,276 B beside its land at leave_prompt; the judged window, the iPad, holds
+  120,997,032 B beside its land at end_run_confirm; with LA1.10's 128.0 MB that is 249.0 MB of the tripwire
+  of 290. On the new road out of a ride (pr7, an older base): the iPad's highest count is at chest/chest_open
+  (117,689,132 B), the computer's and the sideways phone's at pause/pause_build, the upright phone's at
+  chest/chest_lands. So the played line has about 41 MB of room; THE THIN ROOM IS THE LEDGER'S SUM, and only
+  bytes taken out of a counted group (or a ruling on what a group counts) widen it.
+
+THE BASE BY FAMILY, 74.4 MB, 124 files (what stays loaded a whole ride)
+| Family | MB | What |
+| --- | --- | --- |
+| the kit, other than the HUD | 45.6 | 111 files of assets/ui/kit less the HUD's below |
+| the HUD | 10.4 | 20 files a layout of the HUD asks 4.0; the boss bar's own 6 files 2.2; the bars' rims and wells, 11 files with no row of the register, 4.2 |
+| the knight | 4.2 | of the common pack: the destrier 173 frames 3.0, the rider 27 frames 1.2 |
+| the weapons | 0 in the base | their pictures are the 56 item files of the group asked, 36.5 MB (432 by 432, 0.75 MB each) |
+| the effects | 13.3 | of the common pack, 27 families fx-*: horn 1.8 (4 frames), greatsword 1.3, bulwark 1.3 (1 frame), cathedral 1.1 (1 frame), frost 1.1, steel 1.0, comet 0.9, censer 0.9, fireball 0.9, rings 0.8, the other 17 together 2.1 |
+| the marks | 0.2 | of the common pack: status-mark 0.05, the kit's 13 small frames 0.12 |
+| the rest | 0.8 | of the common pack: the body of ice 0.76, the shadow 0.01 |
+The common pack is two sheets, 18.4 MB (common-0 2048 by 2036, common-1 240 by 1796), 324 frames, 94.8% of
+its area painted frames; a family's MB is its share of the sheets by its frames' area.
+The kit of the base by name, the heaviest: floor 12.2 (floor.iron 6.3, asked by Defeat alone; floor.parchment
+5.9, asked by the chest alone), bar 8.4, button 6.9, chest 6.3 (the three chests seen from the front), plate
+3.5, banner 2.7, panel 2.3, section 2.1, box 1.9, well 1.8, header 1.3, pill 1.3.
+The kit of the base by who asks (the register's `asked_by`): by no layout 10.9 (24 files: the three chest
+fronts 6.3, laid by src/ui/binders/chest.ts; section.strip.iron.tall 1.7; the rest small); by the chest alone
+7.0; by Defeat alone 6.3; by Level up alone 3.0; by the boss bar alone 2.2; by two screens 7.2; by three or
+more 10.9.
+THE OTHER GROUPS OF THE PEAK: over 22.2 (frame.page.corners.t2 4.8 and frame.page.rails.t1 4.8, asked by the
+campaign's ending and Mount won alone; cap.trigger.wide 2.6; panel.parchment.frame 2.1; header.bar 1.2;
+tooltip 1.0); asked 37.6 (items 36.5, mutations 1.1).
+
+PICKS: WHERE 10 MB CAN BE WON WITH NO CHANGE A PLAYER SEES (STATED, my probe; in my order of worth)
+- W1. PICTURES THAT HOLD A CLEAR MIDDLE: 13.4 MB of fully clear pixels (alpha 0) stand in the middle of 12
+  files (over 10.4, base 3.0). The two page frames alone: frame.page.rails.t1 is 1499 by 800 with a clear
+  middle of 1435 by 688 (3.95 of its 4.80 MB), frame.page.corners.t2 1500 by 800 with 1443 by 674 clear (3.89
+  of 4.80): 7.8 MB. Then panel.parchment.frame 1.75 of 2.08, panel.frame 1.40 of 2.11, tooltip 0.59,
+  bar.boss.track.rim 0.36, bar.escape.track.rim 0.35, card.frame.evolved 0.32, the other four 0.78. THE CUT:
+  the kit's tool writes a frame's band as its strips (the corners and the rails) and the drawer lays them where
+  they stood; no painted pixel moves. MY PICK, FIRST: the two page frames (7.8 MB, two files, two screens).
+- W2. THE ITEMS IN TWO CUTS: every item file is 432 px (the largest any layout draws: the chest's burst), 0.75
+  MB each, 56 of them counted. By the layouts' boxes, the screens of a ride draw an item at 290 px at most
+  (Level up; Pause 225; the HUD 72; Victory and Defeat 99) but for the chest (5 different items over 290 px
+  in one layout at most), Evolution and Fusion (2) and the teaching captions (3); of the menus the store and
+  its confirm draw 6 large. A cut of 290 px is 0.34 MB: 56 of them 18.8 MB, and six of the large cut held
+  while a screen that draws them large stands 4.5 MB: 23.3 against 36.5, 13.2 MB won, less the kept bytes of
+  56 small files (about 2 MB, UNKNOWN until cut). Never drawn larger than its file, as now.
+- W3. SMALLER CUTS FOR KIT PIECES DRAWN SMALL: by the layouts' boxes times px_per_pt (the phones' 3 the
+  largest), about 6.7 MB: cap.trigger.wide (over) is 1405 by 462 and is drawn 143 by 89 px at most: 2.5 of its
+  2.6 MB; button.disabled.run970 0.9; bar.boss.track 0.6; bar.boss.dread 0.6; pips.square (two files, 236 px,
+  drawn 30 px) 0.4; bar.health.track 0.3; bar.escape.track 0.3; cap.small 0.3; flourish.rule 0.3;
+  tooltip.pointer 0.2; plate.wallet 0.2; plate.level 0.2. Plates whose run is drawn wider than the cut would
+  leave (bar.xp.track) and frames whose middle I could not tell are left out. MY PICK: cap.trigger.wide first.
+- W4. PIECES THAT ONE SCREEN DRAWS, LOADED WITH THAT SCREEN: IT WINS NOTHING IN THE SUM AS THE LEDGER COUNTS
+  TODAY (the word "over" already lets them go at a land's load; the ledger counts the group whole beside the
+  land, the worst case). It wins only by a ruling of the lead: "of the screens that cannot stand together the
+  ledger counts the heaviest". Then: the chest 13.2 (floor.parchment and its four, the three fronts), Defeat
+  6.9 (floor.iron), Mount won and the ending 10.5 (the page frames), Level up 3.0 are 33.6 MB in the sum and
+  would be 13.2: 20.4 MB. NOT MY PICK NOW: the chest and Level up open in a going ride, so a load there must be
+  awaited and a player could see the wait; Defeat and Mount won are safe (they are awaited today).
+- W5. PICTURES HELD TWICE: no two files of the ledger are the same bytes (sha256 of every file: 0 groups).
+  The same plate at two cuts: button.disabled (2048 by 210, 1.72) and button.disabled.run970 (1724 by 180,
+  1.24), both in the base. A bar's track and its rim are two files of one size (the rim's clear middle is in
+  W1).
+- NOT OFFERED: the kept bytes (18.8 MB) are counted by the lead's ruling of Dec 3, 3:30 PM and are no picture
+  memory of the graphics process; taking them out is a ruling, not a cut. The effects of weapons a ride does
+  not hold (fx-horn 1.8, fx-bulwark 1.3, fx-cathedral 1.1 and the like) stay loaded all ride: UNKNOWN what a
+  load at the pick of a weapon would show.
+- UNKNOWN, the kit builder's to say: five names stand in no layout and in no source file but the table of
+  edges (section.strip.gold 0.37, pips.square 0.45, badge.gold 0.19, toggle.track.on 0.10, divider.arm 0.09;
+  1.2 MB); a name built by code (a state) may still draw them.
+- THE KIT BUILDER'S OWN LIST (STATED by him, his mail of 5:24 PM, a probe by the kit's holdsOf on his head
+  8e35abf42, KIT 121; no test holds it): held for a run 115 files of public/assets/ui, 53,889,532 B; of them
+  25 files, 11,384,800 B, are named or awaited by the layouts of ONE screen: the chest 7 files 8,233,528 B,
+  the boss bar 11 files 2,202,768 B, the boss warning 1 file 686,400 B (banner.danger.tall), the rest 6 files
+  262,104 B. ONE PICTURE HELD TWICE ON HIS HEAD: section.strip.iron.tall and its bare twin
+  (section.strip.iron.tall.bare, new in KIT 120), 1,744,320 B each, both for the chest: "when the second
+  screens helper's chest binder lays the bare one, the other may be one no chest draws any more" (1.7 MB; the
+  second screens helper's to say). His list holds no floor: on round A's tree the register says floor.iron is
+  asked by Defeat alone and floor.parchment by the chest alone, both held for a run (12.2 MB); which of the
+  two readings stands on the joined tree is UNKNOWN to me.
+W1's page frames and W3's cap.trigger.wide are 10.3 MB in three files, all of the group over; with W1 whole and
+W2 it is 26.6 MB.
+
+NOT RUN: no build, no played check, no test for this piece; the kit's tree 31f07c9c and the joined tree of
+round B not read. The probes are not in the repo.
+
+## Dec 9, 2026, 5:12 PM MT: the three doorway scripts walk End the run to the Main menu (the lead's pr7), over c21f4cb6
+
+WHAT IT IS. A head of its own over pr6 5378dc7428664b9e2e0ea0488d460ee5e94bc37e, branch agent/packs-t62, with the
+screens app builder's road c21f4cb6bc6f7480fb36b55b01c5a7b7dd7a85c6 (agent/screens-t58-one: "End the run now leaves
+to Main, no Defeat between") merged under it (merge e637ac291250802b8bc9af131aabdf359864792a, fetched by its full
+sha at 7,561 MB free; automatic, 77 paths). src/data/MANIFEST.json not moved by me; no stored ride moved or made.
+The three scripts are mine by the git log (the keeper's reading, the lead's mail of 3:00 PM): his record's section
+4 READ them broken and RAN none.
+
+THE COMMITS over the merge
+- 25983b836, RED FIRST: tests/doorways/end-road.mjs (with its .d.mts), the one place where the played checks say
+  their road out of a ride (PAUSE, END_ROAD, MENU, END_ON, WAY_BACK, FALL_ON, FALL_BACK, RESUME, FALL), and
+  tests/doorways/end-road.test.ts, which walks that road on the app's own core. MEASURED `npx vitest run
+  tests/doorways/end-road.test.ts tests/doorways/heavy-ride.test.ts` on it: 2 failed, both "expected 'main_menu'
+  to be 'defeat'", 6 passed.
+- ad6f1f6fc, THE CURE (8 paths of tests/doorways/, 196 lines in, 32 out). stand-in-check.mjs: the road out is the
+  leaving alone, its last press is the press on the way back, the Main menu is what must stand. ride-first-
+  measure.mjs: after the leaving it takes whichever stands first, the menu or (a build from before c21f4cb6) the
+  result screen; `endToResultMs` and `resultToPressMs` are null where no result screen stood. heavy-ride.mjs: the
+  Pause and the Settings over it are ridden as before, then the ride is resumed and the knight falls BY THE
+  CHECK'S OWN HAND (`reviveLeft` and `hp` laid to nought, the way of tests/app/helpers.ts `toDefeat`), stepped to
+  Defeat. picture-memory-check.mjs: one line's words ("the knight kept alive until his fall by the check's own
+  hand"). MEASURED the same vitest command on it, 3:11:59 PM: 2 files, 8 passed, 0 failed.
+  The test's loop to Defeat was mended in this commit (it steps whatever `core.step()` answers, since a ride that
+  has ended still counts its death moment out): NO EXPECT MOVED; with the mended loop the red head's values are
+  still red, 2 of 3.
+
+MEASURED ON ad6f1f6fc (each run niced, to its exit; the machine otherwise idle but where said)
+- `node tools/build.mjs`: exit 0, 3:15 to 3:16 PM (plan values, tsc, the page built). So tsc is clean on this
+  head with `assets-src/**/*.json` checked out (the first build, without them, failed at tsc with 94 lines, all
+  of tests/world/effects: my checkout's fault, not the head's).
+- `node tests/doorways/stand-in-check.mjs`: EXIT 0, 3:32:33 to 3:39:21 PM, alone: 55 PASS lines, 0 FAIL, last
+  line `stand-in: PASS`. In each window the leaving ends on the Main menu ("the hold answers and the menu stands
+  (main_menu/early_locked)").
+- `node tests/doorways/ride-first-measure.mjs dist=dist`: EXIT 0, 3:39:21 to 3:43:17 PM, alone. A measure, it
+  judges nothing. Each of the four windows: "no result screen stood (End the run leaves to the main_menu: its
+  last press is the way back)"; the Main menu laid with its controls 6585 (wide), 6172 (ipad), 6917
+  (phoneUpright), 6806 ms (phoneSideways) after the ride's end; 0 frames held the menus' and a land's pictures
+  together.
+- `node tests/doorways/picture-memory-check.mjs` (no `--write`): EXIT 0, 4:45:57 to 5:10:31 PM, alone: 120 PASS
+  lines, 0 FAIL, last line `picture-memory: PASS`; the heavy ride measured in 4 of the 4 windows. What it held
+  beside its land at its highest count, against the row of the old road: wide 109,976,372 B at pause/pause_build
+  (49,148 under the row), ipad 117,689,132 B at chest/chest_open (1,257,468 under), phoneUpright 117,504,816 B
+  at chest/chest_lands (6,316,028 under), phoneSideways 118,598,440 B at pause/pause_build (2,306,044 under).
+  (A first run of it, 3:43:17 PM on, was KILLED by me at 3:53:54 PM with two windows read, 50 PASS, 0 FAIL, to
+  put round A's rows first by the lead's pr9; it is no measure.)
+- `nice -n 15 npx vitest run tests/doorways`, 5:10:31 to 5:10:48 PM, alone: EXIT 1: 24 files, 166 passed,
+  2 failed, 3 expected fail. THE TWO REDS ARE pr6's OWN, not this piece's: tests/doorways/picture-memory.test.ts
+  (M12.8, "the ledger file is current") and tests/doorways/picture-forecast.test.ts (the forecast of every land):
+  pipeline/PICTURE-MEMORY.tsv says 118.8 MB where the page's record of pr6 says 118.9 (7 lines), named in the
+  record of 12:54 PM below; the table is the sheets builder's to make over my sha (the lead's order of Dec 9,
+  12:24 PM) and neither file is touched here. SO THIS SHA DOES NOT LAND ALONE: it goes under the sheets
+  builder's one head, as pr6 did. The other 22 files, with end-road.test.ts and heavy-ride.test.ts, are green.
+
+PICKS (mine, inside my piece; each with its plan line or ruling)
+- P1. The heavy ride reaches Defeat by a fall by the check's hand, in the one ride, after Pause and Settings.
+  Reason: the lead's ruling of Dec 4, 8:33 PM names Defeat among the heavy moments; after c21f4cb6 End the run
+  no longer shows it; game-plan/GAME-PLAN-exact-rules.md l.113 and l.224 (J18) give Defeat to a death; the
+  lead's ruling of Dec 9, 3:57 AM ("a real death by the tests hand ... Defeat by the route death"). One ride, so
+  no count on the Main menu is read as "beside the land". The leave prompts are no longer counted: they are no
+  moment of the ruling. To undo: DOORS.road and DOORS.fall of heavy-ride.mjs.
+- P2. The stand-in check no longer stands on Defeat: it is played by the clock with a person's presses alone, and
+  no press leads there but a death. COVERAGE LOST, named: the Defeat screen's own stand-in frames are read by no
+  played check of mine now.
+- P3. ride-first-measure walks both roads (menu first, or result screen first), so a build from before the road
+  changed and one after are read by the same script.
+
+WHAT THE ROWS OF pipeline/PICTURE-MEMORY.page.json SAY ON THIS HEAD. They were written by the old road (pr6): the
+row's moment is `end_run_confirm` (wide, ipad, phoneSideways) or `leave_prompt` (phoneUpright), which the heavy
+ride no longer counts. Without `--write` the check holds the page to the row as an upper bound (a tenth of a MB
+more is red), so it passes while the new ride holds less. THE ROWS ARE NOT WRITTEN ANEW ON THIS HEAD: by the
+sheets builder's pick (his mail of 3:50 PM) he takes this head under his one head (about 6:30 PM) and I write
+the rows once over it.
+
+NOT DONE / NOT RUN
+- The three scripts on the bare merge e637ac29 in the browser (their red): NOT RUN; the red is held by the vitest
+  test of 25983b836.
+- Whole `npm test` on this head: NOT RUN (the lead's pr9 put round A's rows before this piece).
+- tests/world/sheets/bitmaps-check.mjs walks the same broken road and is the sheets builder's (his pk13).
+
+A FAULT OF MINE, said: three mails of mine (to the sheets builder "3:44 PM", to the landing builder "3:47 PM", to
+the keeper "3:56 PM") were stamped with no read of the clock; by this machine they went between 3:38:47 and
+3:48:41 PM. Corrected to each in my next mail.
+
+ROWS OF THE KEEPER: O2367 is this piece's row (rev 220, 159b34c0). Of rev 219: O164 (the store build's wordings stay in the made file until the data builder
+names a place) and O1587 (the draw cost tool's two prints and its switch): mine, waiting on nothing, my picks
+stand; neither is built on this head.
+
+## Dec 9, 2026, 12:54 PM MT: the played row made anew over the sheets builder's head (179327d9), by the lead's order pr6
+
+WHAT IT IS. One commit over 179327d9a7dac1ce9a6aa2e32ebc666600573517 (tree d8152dae06b9907045d30bd99b6b7884617950bd,
+agent/world-sheets-row, which holds main 8c47a60e and my 279b5d56). Fetched by its full sha (free disk 2,081 MB said
+to the lead before it). Branch agent/packs-t61. Two paths: pipeline/PICTURE-MEMORY.page.json, written by the check's
+own command on the built page, and this report. src/data/MANIFEST.json not moved by me. No stored ride moved.
+THE TABLE IS NOT IN IT: pipeline/PICTURE-MEMORY.tsv is the sheets builder's to make again over this sha (the lead's
+order of Dec 9, 12:24 PM). SO THIS SHA ALONE IS RED IN TWO TESTS until he has: see below. It does not land alone.
+
+MEASURED on 179327d9, each alone and niced, nothing beside, command and exit:
+- `node src/app/doorways/picture-memory.mjs --check` 0 as the head came (peak 288.4 MB of the ledger's 300).
+- `npm run build` 0: 1,008 files, 157,101,954 B.
+- `node tests/doorways/picture-memory-check.mjs --write`, 12:26:19 to 12:51:08 PM: exit 0, 110 clauses PASS, 0 FAIL
+  (wide 23, ipad 37, phoneUpright 23, phoneSideways 23, 4 of no window). Next and Retry ridden on the iPad from
+  judged/la1-1-none-seed-20261202-ipad.json (48,197 steps); the lord's Victory on LA1.10 left by Retry and by Continue.
+- `npx tsc --noEmit` 0.
+
+ONE ROW MOVED, UP, by the same bytes in every window; `shown` and `ride` are 0 apart in all four.
+`played`, what a ride holds beside its land, at the same moments as before:
+- wide 109,860,272 to 110,025,520 B (at end_run_confirm)
+- ipad 118,781,352 to 118,946,600 B (at end_run_confirm)
+- phoneUpright 123,655,596 to 123,820,844 B (at leave_prompt)
+- phoneSideways 120,739,236 to 120,904,484 B (at end_run_confirm)
+each 165,248 B more. WHY, MEASURED by the ledger's own rows: the base's sheet assets/common/common-0.webp is
+2040 by 2004 px, 16,352,640 B loaded, on this head and was 2048 by 1976 px, 16,187,392 B, on 279b5d56: 165,248 B
+more, the same bytes. (The lead's word names the growth as from 2004 by 1956: that pair I did not find; STATED.)
+
+THE TWO REDS OF THIS SHA ALONE, MEASURED with the file written and the table as the head holds it:
+- `node src/app/doorways/picture-memory.mjs --check` prints "FAIL pipeline/PICTURE-MEMORY.tsv is not current".
+- the quick list with tests/no-clock.test.ts, 12:51:47 to 12:52:27 PM: exit 1, 36 files, 245 passed, 2 failed,
+  3 expected fail: tests/doorways/picture-memory.test.ts (M12.8, the ledger file is current) and
+  tests/doorways/picture-forecast.test.ts (the ledger holds the forecast of every land). Both read the table.
+THE CURE, MEASURED in my working tree and then put back, in no commit: the table made again
+(`node src/app/doorways/picture-memory.mjs`, exit 0; 7 lines out, 7 in: the two `played` rows and the five
+forecast lines that name the played ride); `--check` PASS; the same quick list exit 0: 36 files, 247 passed,
+0 failed, 3 expected fail. What the table then reads: the peak 288.4 MB of 300, not moved; the iPad's judged sum
+246.8 to 247.0 MB of the lead's line for a played ride on the iPad, 290 MB.
+
+THE HIGHEST PLAYED MEMORY, by window, against its line:
+- the heavy ride of LA1.1, held in all: wide 175.0 MB, ipad 184.0 MB, phoneUpright 188.8 MB, phoneSideways
+  185.9 MB. The ride of LA1.10: wide 232.7 MB, phoneUpright 235.7 MB, phoneSideways 235.2 MB: under the danger line
+  of the plan, about 300 MB (game-plan/STORES.md l.175).
+- ipad: 183.7 MB through Next, 176.6 MB through Retry, 236.4 MB in the ride of LA1.10; the PLAYED PEAK 240.0 MB
+  (240,001,892 B) at the lord's Victory on LA1.10 (128,014,416 B on this head): under the lead's 290 MB.
+NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check, the check without
+--write on this sha, the build after the write (the file is no part of the page). Free disk 1,688 MB.
+
 ## Dec 8, 2026, 4:49 PM MT: the played rows written on the capture builder's making for T60 (53802fe8)
 
 WHAT IT IS. One commit over 53802fe89f5d759f2c5e74332164cbdba3650ebe (tree 65f8196be0583d3c282aa9f76d8ed5923b2083e7), the

@@ -1,8 +1,10 @@
 // The three riders' starts. The counts are read from the model's own output and the data.
 import { describe, expect, it } from 'vitest';
-import { firstRideStart, viewOf } from '../../src/sim/contract/index';
+import { firstRideStart, levelId, viewOf } from '../../src/sim/contract/index';
+import { REVEAL_SCHEDULE, loanAt } from '../../src/sim/cards/pool';
+import { withUnlocks } from '../../bots/command';
 import { expectedRanks, riderStart, upgradeKinds, upgradeRanks } from '../../bots/riders';
-import { readModelOutput } from '../../bots/plan';
+import { RIDER_NAMES, readModelOutput } from '../../bots/plan';
 import { LEVEL_ID, data, level, modelOutputText } from './files';
 import { PACK_MS } from './limits';
 
@@ -52,5 +54,44 @@ describe('the three riders', () => {
     a.permanentRanks[upgradeKinds()[0]!] = 0;
     expect(start('all').view).toEqual(view);
     expect(start('all').permanentRanks[upgradeKinds()[0]!]).toBe(upgradeRanks());
+  }, PACK_MS);
+});
+
+// The find a level lends (game-plan/GAME-PLAN-exact-rules.md l.67, E1: "If not bought at Ride, add only that
+// level's loan"; l.75, E5: "Before purchase, every later Ride on this reveal level lends it again; no other
+// level lends it"). The app lays it at Ride (src/app/core.ts, start.loan = loanAt(start.level,
+// start.poolUnlocks)); a rider of the tables starts the level as a player of the app does. The lords' builder's
+// failing test for Land 5 (tests/lands/la5/find.test.ts at b9dffb18 on agent/land-5) asks the same of one land.
+describe('the find a level lends', () => {
+  const everyLevel = data.tables.levels.flatMap((land) => land.levels.map((row) => levelId({ land: land.number, level: row.level })));
+  const at = (rider: (typeof RIDER_NAMES)[number], level: (typeof everyLevel)[number]) => riderStart(rider, { level, view, modelWay: false, data });
+
+  it('is laid in each rider\'s start as the app lays it at Ride, on every level of the data', () => {
+    expect(REVEAL_SCHEDULE.length).toBeGreaterThan(0);
+    let lent = 0;
+    for (const id of everyLevel) {
+      for (const rider of RIDER_NAMES) {
+        const begun = at(rider, id);
+        expect(begun.loan, `${rider} on ${id}`).toBe(loanAt(id, begun.poolUnlocks));
+        if (begun.loan !== null) lent += 1;
+      }
+    }
+    // No rider has bought a find, so every level of the reveal schedule lends its own to each of them.
+    for (const { level: id, weapon } of REVEAL_SCHEDULE) for (const rider of RIDER_NAMES) expect(at(rider, id).loan, `${rider} on ${id}`).toBe(weapon);
+    expect(lent).toBe(REVEAL_SCHEDULE.length * RIDER_NAMES.length);
+  }, PACK_MS);
+
+  it('is not lent to a start of --unlock that holds the weapon bought, and stays under every other unlock', () => {
+    const { level: id, weapon } = REVEAL_SCHEDULE[0]!;
+    const other = REVEAL_SCHEDULE.find((row) => row.weapon !== weapon)!.weapon;
+    for (const rider of RIDER_NAMES) {
+      const begun = at(rider, id);
+      const bought = withUnlocks(begun, [weapon]);
+      expect(bought.poolUnlocks).toContain(weapon);
+      expect(bought.loan, rider).toBeNull();
+      expect(bought.loan, rider).toBe(loanAt(id, bought.poolUnlocks));
+      expect(withUnlocks(begun, [other]).loan, rider).toBe(weapon);
+      expect(withUnlocks(begun, undefined)).toBe(begun);
+    }
   }, PACK_MS);
 });

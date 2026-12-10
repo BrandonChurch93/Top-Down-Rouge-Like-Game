@@ -17,8 +17,13 @@ const json = <T,>(p: string): T => JSON.parse(readFileSync(join(ROOT, p), 'utf8'
 type Part = { part: string; pack: string; size: { px: number; L: number; closer?: string } };
 /** The two the ruling's list names that are folders of mine. */
 const PARTS = ['assets-src/body-la1-brigand-crossbowman/part.json', 'assets-src/body-la1-warhorn-herald/part.json'];
-/** Not in the lead's list (the sheets builder's pick, mailed to the lead: they stay at the pack's cut until he says). */
-const NOT_ASKED = ['assets-src/body-la1-brigand-crossbowman-tougher/part.json', 'assets-src/body-la1-warhorn-herald-tougher/part.json'];
+/**
+ * The tougher form of each, beside its regular (row O1918 of work/OWED.md; the painter's pick of Dec 9, 2026, by rule 24):
+ * a tougher form is its regular's keys in another picture and stands in the same rows of a level, so it says what its
+ * regular says; make.py of each tougher folder copies the regular's `size` whole. Whether it is packed closer is, as
+ * for the regulars, the sheets builder's (his row of `closer_waits`, or his pack).
+ */
+const TOUGHER: [string, string][] = PARTS.map((p) => [p.replace('/part.json', '-tougher/part.json'), p]);
 const WORD = 'field_zoom_start';
 
 describe('the closer cut of the Brigand Crossbowman and the Warhorn Herald', () => {
@@ -36,7 +41,11 @@ describe('the closer cut of the Brigand Crossbowman and the Warhorn Herald', () 
     }
   });
 
-  it('the two tougher, which the ruling\'s list does not name, say no word', () => {
-    for (const p of NOT_ASKED) expect(json<Part>(p).size.closer, p).toBeUndefined();
+  it('each tougher form says the word its regular says, and holds its regular\'s size', () => {
+    for (const [tougher, regular] of TOUGHER) {
+      const t = json<Part>(tougher).size, r = json<Part>(regular).size;
+      expect(t.closer, tougher).toBe(r.closer);
+      expect([t.px, t.L], tougher).toEqual([r.px, r.L]);
+    }
   });
 });

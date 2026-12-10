@@ -4,6 +4,7 @@
   "size": {
     "px": 362,
     "L": 0.78,
+    "closer": "field_zoom_start",
     "pick": "The regular's own size, read from assets-src/body-la1-warhorn-herald/part.json and never typed here (the lead's ruling of Dec 5, 2026, 4:20 AM MT: the same keys and the same size; a tougher tier gets no larger body). There: game-plan/BALANCE-feel.md l.237: Medium, drawn length 0.78 L, and no setting holds it (game-plan/ENEMIES-rosters.md l.83 names the Warhorn Herald Medium); 362 px is THE SOLDIER of EN2-1 on the approved sheet, helm to boots, to which cut-keys.py scales every key (the lead's ruling of Dec 4, 2026, 9:32 and 9:56 AM MT: the factor is from the soldier, the size stands); the banner and the raised horn stand over that length."
   },
   "anchor": [

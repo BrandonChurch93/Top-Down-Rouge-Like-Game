@@ -129,6 +129,8 @@ interface CameraOwn {
   ax: number;
   ay: number;
   up?: number;
+  /** The room that stood when an ease began in a ring; there only for that ease (the room eases with the weights). */
+  upFrom?: number;
   /** The foot the hold at a top wall stands under (heldFoot); kept only on a map that has bounds. */
   foot?: HeldFoot;
   /** The field's zoom while it is under 1.00, and the crowd's smoothed count (field-zoom.ts, FieldZoomKept). */
@@ -516,6 +518,15 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     delete cam.slip;
   }
   if (zoomTo !== cam.zoomTo || onXTo !== cam.onXTo || onYTo !== cam.onYTo) {
+    // THE KNIGHT'S ROOM EASES WITH THE WEIGHTS (the lead's ruling of Dec 9, 2026, 10:08 AM MT, on a rim that
+    // moves: "the whole view steps at once while a wall comes in, and the ruling says no jump ... the knights
+    // room above a fitted ring eased with the weights, over boss_camera_ease_s"; ENEMIES-lords.md l.411). An
+    // ease that begins where a ring's view already stands (a rim that came in or opened again, a window
+    // that changed in a fight) keeps the room that stood, and the room goes from it to the new view's by the
+    // ease's own share (below). One that begins from the field keeps nothing: there the room grows with the
+    // zoom, as it did, and no key is written, so no state of a ride whose ring's fit stands moves.
+    if (ring !== null && (cam.onXTo !== 0 || cam.onYTo !== 0)) cam.upFrom = cam.up ?? 0;
+    else delete cam.upFrom;
     cam.zoomFrom = cam.zoom;
     cam.onXFrom = cam.onX;
     cam.onYFrom = cam.onY;
@@ -578,6 +589,16 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     } else if (boxed !== null) {
       up = Math.max(0, Math.min(boxed.room, (base.h - base.hudTop) * zoom - boxed.outer)) / 2;
     }
+    // The room of an ease that began in a ring: from the room that stood to the room of the view the ease
+    // goes to (a fitted ring's at the zoom it goes to, so that it goes one way and does not fall away and
+    // come back with the zoom), by the ease's share; the ease over, it is this tick's again, the same.
+    if (cam.upFrom !== undefined) {
+      if (t >= 1) delete cam.upFrom;
+      else {
+        const end = boxed !== null ? Math.max(0, Math.min(boxed.room, (base.h - base.hudTop) * boxed.zoom - boxed.outer)) / 2 : up;
+        up = cam.upFrom + (end - cam.upFrom) * share;
+      }
+    }
     if (up !== 0) cam.up = up;
     else delete cam.up;
   }
@@ -633,8 +654,14 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     leadX *= leadMost / lead;
     leadY *= leadMost / lead;
   }
-  const toX = r.pos.x + rest.x + leadX * (1 - onX);
-  let toY = r.pos.y + rest.y + leadY * (1 - onY);
+  // NO LEAD ON A BLENDED AXIS (the lead's ruling of Dec 9, 2026, 8:56 AM MT, on BALANCE-feel.md l.173 and
+  // l.176; OWED O2308): "The blend of BALANCE-feel.md l.176 is of the knights PLACE and the rings centre and
+  // names no lead ... no ring that the camera fit frames carries a lead on either axis; the upright phone
+  // keeps the whole lead". So the lead is taken by how far the axis is framed (`framed` below), not by the
+  // ring's weight: a blended axis loses it whole, as a locked one does, and an axis the camera follows him
+  // on (the upright phone) keeps it whole.
+  const toX = r.pos.x + rest.x + leadX * (1 - framed(cam.onXTo, cam.onXFrom, onX));
+  let toY = r.pos.y + rest.y + leadY * (1 - framed(cam.onYTo, cam.onYFrom, onY));
   // THE TOP WALL OF A RING ON THE UPRIGHT PHONE (RING_TOP_STOP above; with the lever off none of this is
   // read): where the camera follows him in a ring (l.176, the upright phone), the place it goes to is never
   // so low that the top of the outer ring (the floor and its band, at the camera's aim: through a warning
@@ -829,6 +856,19 @@ function heldFoot(state: State, cam: CameraOwn, easeTicks: number, still: boolea
 function blended(to: number, from: number, now: number): number {
   const part = (weight: number): boolean => weight > 0 && weight < 1;
   const whole = part(to) ? to : to === 0 && part(from) ? from : 0;
+  return whole > 0 ? Math.min(1, now / whole) : 0;
+}
+
+/**
+ * How far a ring frames an axis, for the lead (BALANCE-feel.md l.173, l.176; the lead's ruling of Dec 9, 2026,
+ * 8:56 AM MT): none on an axis the camera follows him on, all on one a ring frames, by the lock or by the
+ * blend, and between the two the ease's own share, so that the lead goes and comes back by no jump. On the
+ * way in from the field it is the weight's share of the weight it goes to; on the way back, of the weight it
+ * left; and between a blend and a lock, either way, it stays all. An axis that goes from none to the lock
+ * and back is framed by its weight itself, as before the ruling.
+ */
+function framed(to: number, from: number, now: number): number {
+  const whole = to > 0 ? (from > 0 ? Math.min(to, from) : to) : from;
   return whole > 0 ? Math.min(1, now / whole) : 0;
 }
 
@@ -1326,7 +1366,8 @@ function roundBodies(state: State, ctx: Ctx, shoves: readonly Shove[], shoved: V
  *    way would be against the thumb, and his own riding would take it back on the next tick: he would
  *    rock in the corner. He is out the free side from the tick he lets go or steers any other way.
  *  - Both are free and they are one way (they end on one spot: from where he stands the wall stops no
- *    more of the shove): the side that way lies on, whatever he steers; his riding is his own.
+ *    more of the shove): the side that way lies on, whatever he steers; his riding is his own. On the
+ *    rim to a hair, where neither way has a length: the side that leads away from the body's middle.
  *  - Both are free and his steer has a part along the wall: his way.
  *    PICK (addendum 008, rule 2, "a part along the wall", and its leave to build a pick where a measure
  *    speaks against a bound): the wall's line is taken under the body, from the one way's end to the
@@ -1363,8 +1404,16 @@ function sideOf(state: State, ctx: Ctx, s: Shove, tx: number, ty: number): Side 
   const ly = left.at.y - right.at.y;
   const line = Math.sqrt(lx * lx + ly * ly);
   // The two ways are one: from here on the wall stops nothing of the shove, and what it stopped on this
-  // tick goes the side that way lies on.
-  if (!(line > s.reach * WAY_TIE)) return (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty < 0 ? -1 : 1;
+  // tick goes the side that way lies on. On the rim to a hair (standingWay) neither way has a length and
+  // the way lies on no side: then the side that leads away from the body's middle, where the rim is a
+  // hair off (rule 2: "the way that brings him clear soonest"). The other side's step along the wall ends
+  // on the far rim, through the body: MEASURED before this line, Dec 9, 2026, at a long wall with a prop
+  // down it, the middle a hand down the wall and the thumb held down: carried back under the body every
+  // 24 ticks (tests/sim/rider/shove-round-clauses.test.ts, "on the rim to a hair").
+  if (!(line > s.reach * WAY_TIE)) {
+    const lies = left.far > 0 ? (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty : (r.pos.x - s.body.pos.x) * tx + (r.pos.y - s.body.pos.y) * ty;
+    return lies < 0 ? -1 : 1;
+  }
   const thumb = (steer.x * lx + steer.y * ly) / line;
   // How far the body's middle lies toward the left way's end along that line, from where he stands: a
   // thumb that points back under the body turns no shove (backUnder).

@@ -1,0 +1,32 @@
+{
+  "part": "fx-mire",
+  "pack": "common",
+  "size": {
+    "px": 490.0,
+    "setting": "w_mire_radius_L_evolved",
+    "times": 2.1214285714285714,
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "pool",
+      "anchor": [
+        484.9,
+        482.1
+      ],
+      "file": "pieces/pool.png",
+      "from": "original/t1_mire_pool.png"
+    },
+    {
+      "name": "fen",
+      "anchor": [
+        491.7,
+        491.8
+      ],
+      "file": "pieces/fen.png",
+      "from": "original/t1_fen_surface.png"
+    }
+  ]
+}

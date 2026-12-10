@@ -1,0 +1,30 @@
+{
+ "note": "ribbon.card, A WORKING PICTURE, NOT APPROVED: the row of the kit's trial of the painter (tests/world/kit/stills.mjs --trial), by which the look sheet was made. Bound in NO row of the game. Written by lay.py from ribbon.json.",
+ "parts": {
+  "ribbon.card": {
+   "file": "trial/ribbon.card.png",
+   "size": [
+    555,
+    108
+   ],
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 555,
+    "h": 108
+   },
+   "kind": "plate",
+   "caps": [
+    76,
+    76
+   ],
+   "run": 403,
+   "clear_from": [
+    48,
+    48
+   ],
+   "status": "not approved",
+   "from": "assets-src/ui-ribbon-card/ribbon.card.png"
+  }
+ }
+}

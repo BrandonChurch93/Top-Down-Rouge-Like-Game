@@ -531,6 +531,16 @@ export function shotStrays(hazard: Hazard): boolean {
   return hazard.flown !== undefined && !(hazard.flown >= 0 && Number.isFinite(hazard.flown));
 }
 
+/**
+ * Hazard.strikeBeat (row O2229 of work/OWED.md; Dec 9, 2026): true when a mark says a beat that is no
+ * whole number of one or more. False for a hazard that says none. The bed asks it of every hazard of
+ * every ride.
+ */
+export function strikeBeatStrays(hazard: Hazard): boolean {
+  const beat: unknown = hazard.strikeBeat;
+  return beat !== undefined && !(typeof beat === 'number' && Number.isInteger(beat) && beat > 0);
+}
+
 /** T49: the entry marks of a call the fight tells now (BossFight.entryMarks), or null: no fight, or no call told. */
 export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
   return fight?.entryMarks ?? null;
@@ -544,11 +554,14 @@ export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
  * the loop moves the clock first), true also when the marks' end is that tick or behind it: the key is
  * taken off in the step of the tick `endAt` (the sentence at BossFight.entryMarks), so the state of the
  * tick `endAt` is the first without it. With no tick the form alone is judged.
+ * EntryMarks.form (Dec 9, 2026): true also when the marks name a form that is no word of one letter or
+ * more; marks that name none are judged as before the key.
  */
 export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   const told = entryMarksOf(fight);
   if (told === null) return false;
   if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
+  if (told.form !== undefined && !(typeof told.form === 'string' && told.form.length > 0)) return true;
   return tick !== undefined && told.endAt <= tick;
 }
 
