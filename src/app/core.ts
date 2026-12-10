@@ -1910,11 +1910,14 @@ export function createCore(options: CoreOptions): Core {
       const view = settingsView();
       return [undefined, ...GROOVE_ENDS].some((along) => { const step = pressSetting(view, control, along); return step !== null && step.kind === 'deed' && step.deed.type === SET; });
     }
-    if (!readsOnly()) return false;
+    // A page with no save reads no code and imports none; a page that reads only neither (l.129, H6).
+    if (saves !== null && !readsOnly()) return false;
     const road = roads[menu.id];
     if (road === undefined) return false;
     const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
     if (step === null || step.kind !== 'deed') return false;
+    if ((Object.values(CODE_DEED) as string[]).includes(step.deed.type)) return true;
+    if (saves === null) return false;
     if (step.deed.type === DEED.ride || step.deed.type === DELETE_ALL) return true;
     // The kept ride is not taken up, abandoned or discarded by a page that reads only (l.129, H6).
     if ((Object.values(KEPT_RIDE) as string[]).includes(step.deed.type)) return true;
