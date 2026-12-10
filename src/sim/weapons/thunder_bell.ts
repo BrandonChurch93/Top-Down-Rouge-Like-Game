@@ -22,8 +22,8 @@ interface Bolt extends JsonObject {
   until: Tick; taken: number[];
   /** Its target's id, and the amount its first hit sent to that body (-1 while it has not landed one). */
   target: number; first: number;
-  /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its peal. */
-  share: number; extra: boolean; peal: number;
+  /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its peal; then what it took as it landed (the note at the end of this file). */
+  share: number; extra: boolean; peal: number; damage: number; gain: number; radius: number; shock: boolean; chain: number; range: number;
   /** The tick its chain jumps; -1 when it has no chain or the jump is done. */
   jumpAt: Tick;
   /** The tick it landed, and its own number for the scene (frame.ts, nameOf). */
@@ -52,7 +52,7 @@ function land(f: Fire, bolts: Bolt[], liveS: number): void {
     bolts.push({
       x: t.pos.x, y: t.pos.y, until: f.now + f.ctx.ticks(liveS), taken: [], target: t.id, first: -1,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, peal: ownNumber(f.own, 'attackNo', 0),
-      jumpAt: chains && !extra ? f.now + gap : -1, born: f.now, n: nameOf(f),
+      jumpAt: chains && !extra ? f.now + gap : -1, born: f.now, n: nameOf(f), damage: row(f, 'damage'), gain: f.d.damageMult, radius: sized(f, num('w_bell_strike_radius_L')), shock: rowFlag(f, 'shock'), chain: chains ? row(f, 'chain_share') : 0, range: chains ? row(f, 'chain_range_L') : 0,
     });
   }
 }
@@ -63,17 +63,17 @@ function jump(f: Fire, b: Bolt): void {
   const alive = target !== undefined && !target.gone && target.hp > 0;
   // Measured from the body last hit (l.101); where that body is gone, from where the bolt struck.
   const from = alive ? target.pos : { x: b.x, y: b.y };
-  const next = nearest(foes(f.state), from, row(f, 'chain_range_L'), b.taken);
+  const next = nearest(foes(f.state), from, b.range, b.taken);
   if (next) {
     b.taken.push(next.id);
     // The beat `jump` (game-plan/SOUND.md l.311): the bolt jumps to the next foe, or returns on a lone target.
     beat(f, 'jump', next.pos);
     // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT names a bolt from the sky; a jump is not from the
     // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck.
-    hit(f, next, row(f, 'damage'), { local: b.share * row(f, 'chain_share'), from });
+    hit(f, next, b.damage, { local: b.share * b.chain, gain: b.gain, from });
     // PICK (BALANCE-weapons.md l.671, l.103): a jump is a hit of its bolt and lays the row's Shock; only a
     // return adds no status.
-    if (rowFlag(f, 'shock')) addShock(f, next);
+    if (b.shock) addShock(f, next);
     return;
   }
   // Nowhere to go: the one unused jump returns to the bolt's target, if it still stands and the bolt hit it.
@@ -96,17 +96,17 @@ function tick(f: Fire): void {
   }
   // Quiver's hits on one foe in one peal (quiver_extra_same_target_cap): pairs of peal and foe.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);
-  const radius = sized(f, num('w_bell_strike_radius_L'));
-  const damage = row(f, 'damage');
-  const shocks = rowFlag(f, 'shock');
+  // The strike circle, the row's hit with the build's Damage, the row's Shock and the chain's share and
+  // range are each bolt's own, taken as it landed (`land`; BALANCE-build.md l.30; the note at the end of
+  // this file): read from the bolt below and in `jump`.
   for (const b of bolts) {
     if (f.now < b.until) {
       // For the scene (contract 3, W1): the bolt's strike circle while it is live.
-      show(f, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: radius }, { from: b.born, until: b.until - 1 });
-      strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
+      show(f, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.born, until: b.until - 1 });
+      strikeProps(f, (p) => inCircle(p, b.x, b.y, b.radius));
       // Its target first, then the others in its circle, the nearer to its centre first.
       const met = foes(f.state)
-        .filter((e) => !b.taken.includes(e.id) && inCircle(e, b.x, b.y, radius))
+        .filter((e) => !b.taken.includes(e.id) && inCircle(e, b.x, b.y, b.radius))
         .sort((p, q) => Number(q.id === b.target) - Number(p.id === b.target) || byNearThenOld(b)(p, q));
       for (const e of met) {
         if (b.extra) {
@@ -116,9 +116,9 @@ function tick(f: Fire): void {
         b.taken.push(e.id);
         // For a guard: a bolt from the sky, a direct hit with no place on the ground: it passes (the lead's
         // pick of Dec 2, 2026, 10:47 PM MT).
-        const result = hit(f, e, damage, { local: b.share, from: null });
+        const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: null });
         if (e.id === b.target) b.first = result.amount;
-        if (shocks) addShock(f, e);
+        if (b.shock) addShock(f, e);
       }
     }
     if (b.jumpAt >= 0 && f.now >= b.jumpAt) {
@@ -144,3 +144,12 @@ export const thunderBell: WeaponDef = {
 // 2026, 8:00 PM MT. The note stands here and not at the line of `land` it speaks of, so that no line of this
 // file moves under the tests and records that name one. To undo: `if (targets.length === 0) return;` alone on
 // that line.
+
+// NOTE to what a bolt takes as it lands (l.26, l.55; read at l.67, l.74, l.77 and in `tick`; the keeper's row
+// O2532; tests/sim/weapons/launch_values_landed.test.ts, clauses 1, 2, 4 and 5): BALANCE-build.md l.30,
+// "Active projectile hit, speed and shape values snapshot at launch". PICK (l.30 names no tick for a thing
+// that has no flight): a bolt is sent on the tick it lands (`land`), the tick it takes its foe (the PICK of
+// l.36); from there it is live for the hit span and, under the last row, jumps a gap later. Its strike
+// circle, the row's hit, the build's Damage, the row's Shock and the chain's share and range are those of
+// that tick, for every hit of its span and for its jump. The chance of a critical hit is read on the tick of
+// the hit, as before (PICK L4 of longbow.ts). To undo: read each from the row and the build where it is used.

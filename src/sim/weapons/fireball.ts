@@ -62,9 +62,9 @@ export function blastsAt(f: Fire, spot: Vec, landsAt: number, share: number, chi
 /** The live blasts of this tick: each foe once a blast, the push from the blast's centre, Burn where the row has it. */
 export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, pushL: number, burn: boolean): Blast[] {
   let landed = false;
-  for (const b of blasts) {
+  for (const raw of blasts) { const b = sent(f, raw, radius, damage, pushL, burn); // What it took at its cast: the note at the end of this file.
     // For the scene (contract 3, W1): the blast's circle, a tell while the ball is in the air, live while it hits.
-    show(f, `blast${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: radius }, { from: b.cast, until: b.to - 1, phase: f.now < b.from ? 'tell' : 'live' });
+    show(f, `blast${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.cast, until: b.to - 1, phase: f.now < b.from ? 'tell' : 'live' });
     if (f.now < b.from) continue;
     // PICK (game-plan/SOUND.md l.287, "The ball lands", l.288, "five blasts land together"): the beat `land`
     // is sent once on a tick, at the first of the blasts that land on it, however many land together.
@@ -72,18 +72,18 @@ export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, 
       landed = true;
       beat(f, 'land', b);
     }
-    strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
+    strikeProps(f, (p) => inCircle(p, b.x, b.y, b.radius));
     for (const e of foes(f.state)) {
-      if (b.taken.includes(e.id) || !inCircle(e, b.x, b.y, radius)) continue;
+      if (b.taken.includes(e.id) || !inCircle(e, b.x, b.y, b.radius)) continue;
       // The Quiver's hits on one foe of one cast (quiver_extra_same_target_cap): a Quiver's blast passes by a
       // foe the Quiver's blasts of its cast have struck that often, and strikes every other foe it holds. The
       // blasts of a cast land together and are read in the order they were thrown ("in spawn order").
       if (isQuiver(b) && blasts.filter((o) => isQuiver(o) && o.cast === b.cast && o.taken.includes(e.id)).length >= num('quiver_extra_same_target_cap')) continue;
       b.taken.push(e.id);
       // For a guard: a burst, an area hit from the blast's centre.
-      const result = hit(f, e, damage, { local: b.share, from: b, area: true });
-      push(f, e, b, pushL);
-      if (burn) addBurn(f, e, result.basis);
+      const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: b, area: true });
+      push(f, e, b, b.push);
+      if (b.burn) addBurn(f, e, result.basis);
     }
   }
   return blasts.filter((b) => f.now + 1 < b.to);
@@ -149,3 +149,25 @@ export const fireball: WeaponDef = {
   id: 'fireball', key: 'fireball', prefix: 'w', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'more.quiverHitShare'],
 };
+
+/** A blast with what it took at its cast (the note below). */
+type Sent = Blast & { radius: number; damage: number; gain: number; push: number; burn: boolean };
+
+/**
+ * WHAT A BLAST TAKES AT ITS CAST (the keeper's row O2532; tests/sim/weapons/launch_values_landed.test.ts,
+ * clauses 1, 2, 4, 5 and 6): game-plan/BALANCE-build.md l.30, "Active projectile hit, speed and shape values
+ * snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT on F-b. `burst` is called on every tick
+ * of its weapon, the tick of a cast too, after the cast's blasts are made; a blast that holds no `gain` is
+ * one made on this tick, and takes this tick's radius, the row's hit, the build's Damage, the row's push and
+ * its Burn. From there `burst` reads them from the blast: its tell, its circle, its hits. The ball's landing
+ * tick was taken at the cast before (the row's lob under the build's Projectile speed).
+ * PICK (l.30 names "launch"; the plan names no tick of a cast for it): the cast's first tick, the tick the
+ * blast is made and its spot and landing tick are chosen (the PICK of WPN l.128 in `tick`). To undo: read
+ * the five from `burst`'s own words in the loop.
+ * The Comet Flail's balls (comet_flail.ts) are made by `blastsAt` and read by `burst`: they take theirs here.
+ * The chance of a critical hit is read on the tick of the hit, as before (PICK L4 of longbow.ts).
+ */
+function sent(f: Fire, b: Blast, radius: number, damage: number, pushL: number, burn: boolean): Sent {
+  if (b['gain'] === undefined) Object.assign(b, { radius, damage, gain: f.d.damageMult, push: pushL, burn });
+  return b as Sent;
+}
