@@ -9,7 +9,11 @@
 // "What the guard S1 cannot see").
 // HELD HERE, on the contract's stubs, one clause a test: the fault is named for a barrier with no end whose
 // named maker is listed no more, in a world tick and in the settling; none is named while the maker is
-// listed, for a barrier that has an end, or for one that names no maker.
+// listed, or for a barrier that has an end.
+// AND, row O2071, its clause "a no-end barrier that names no maker" (my line to the lead of Dec 9, 2026,
+// 5:16 AM MT): a barrier with no end that a body's module owns (`owner` 'boss' or 'enemies') and that names
+// no maker is a fault, with or without a body beside it, for nobody can be held to lower it; one of the
+// field's or the director's is none (no body makes it), and neither is one that has an end.
 // NOT HELD: "a second barrier where one should stand" (the plan names no count for each kind).
 // The whole rides of the bed ask the same watch at every tick. This file is not about the view: its bed is
 // laid at a view of 1 by name. No number of the game is typed.
@@ -34,6 +38,11 @@ const A_WHILE_S = settingNumber('victory_settle_s');
 const SHARE = settingNumber('revive_health');
 /** The words the watch's line holds. */
 const WORDS = 'has no end';
+/** The words of the line for a barrier that names nobody. */
+const NOBODY = 'names no maker';
+/** The owners of a barrier (Barrier.owner): the modules whose bodies make one, and the two that have no body. */
+const OF_BODIES: readonly Barrier['owner'][] = ['boss', 'enemies'];
+const OF_NO_BODY: readonly Barrier['owner'][] = ['field', 'director'];
 
 interface Bed {
   f: Fixture;
@@ -60,10 +69,10 @@ function aMaker(b: Bed): Enemy {
   return b.f.modules.enemies.spawn(b.f.state, b.f.ctx, { body: 'none', form: 'boss', pos: { x: at.x + BODY + BODY + BODY, y: at.y }, hpMult: SHARE, hp: null, slot: NO_SLOT });
 }
 
-/** A barrier raised through the field's own door where the maker stands, with the end and the maker given. */
-function raised(b: Bed, maker: Enemy, until: number, named: boolean): Barrier {
+/** A barrier raised through the field's own door where the maker stands, with the end and the maker given; a boss's where no owner is said. */
+function raised(b: Bed, maker: Enemy, until: number, named: boolean, owner: Barrier['owner'] = 'boss'): Barrier {
   const id = b.f.modules.field.raise!(b.f.state, b.f.ctx, {
-    shape: solidCircle(maker.pos.x, maker.pos.y, BODY), until, owner: 'boss', ...(named ? { ownerId: maker.id } : {}),
+    shape: solidCircle(maker.pos.x, maker.pos.y, BODY), until, owner, ...(named ? { ownerId: maker.id } : {}),
   });
   expect(isBarrierId(id)).toBe(true);
   return b.f.state.field.barriers!.find((barrier) => barrier.id === id)!;
@@ -122,11 +131,52 @@ describe('the bed\'s watch, S2: a barrier with no end does not outlive its maker
     expect(b.look()).toEqual([]);
   });
 
-  it('a barrier with no end that names no maker gives no fault: the watch knows nobody to ask for', () => {
+});
+
+describe('the bed\'s watch, S2: a barrier with no end names its maker', () => {
+  it.each(OF_BODIES)('a barrier with no end of the module %s that names no maker is a fault, named with the barrier, while a body stands beside it', (owner) => {
+    const b = bed();
+    const barrier = raised(b, aMaker(b), NO_END, false, owner);
+    const faults = b.look();
+    expect(faults.length).toBe(ONE);
+    expect(faults[faults.length - ONE]).toContain(WORDS);
+    expect(faults[faults.length - ONE]).toContain(NOBODY);
+    expect(faults[faults.length - ONE]).toContain(`the barrier ${barrier.id}`);
+  });
+
+  it.each(OF_BODIES)('the same of the module %s once every body has left the list, and in the settling too', (owner) => {
     const b = bed();
     const maker = aMaker(b);
-    raised(b, maker, NO_END, false);
+    raised(b, maker, NO_END, false, owner);
     leaves(b, maker);
+    expect(b.look().filter((fault) => fault.includes(NOBODY)).length).toBe(ONE);
+    expect(b.look(false).filter((fault) => fault.includes(NOBODY)).length).toBe(ONE);
+  });
+
+  it('it is named on every tick it stands so, and no more once it is lowered', () => {
+    const b = bed();
+    const barrier = raised(b, aMaker(b), NO_END, false);
+    expect(b.look().length).toBe(ONE);
+    expect(b.look().length).toBe(ONE);
+    expect(b.f.modules.field.lower!(b.f.state, b.f.ctx, barrier.id)).toBe(true);
     expect(b.look()).toEqual([]);
+  });
+
+  it.each(OF_NO_BODY)('a barrier with no end of the module %s that names no maker gives no fault: no body makes it', (owner) => {
+    const b = bed();
+    raised(b, aMaker(b), NO_END, false, owner);
+    expect(b.look()).toEqual([]);
+  });
+
+  it.each(OF_BODIES)('a barrier of the module %s that has an end and names no maker gives no fault: S1 holds it to its `until`', (owner) => {
+    const b = bed();
+    raised(b, aMaker(b), b.f.state.clock.tick + b.f.ctx.ticks(A_WHILE_S), false, owner);
+    expect(b.look()).toEqual([]);
+  });
+
+  it('a barrier with no end that names its maker gives no line of this kind', () => {
+    const b = bed();
+    raised(b, aMaker(b), NO_END, true);
+    expect(b.look().filter((fault) => fault.includes(NOBODY))).toEqual([]);
   });
 });

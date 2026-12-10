@@ -2,6 +2,44 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 53: the veteran Judicator's Star-Turn after a Cross that landed, found by Land 8 (Dec 9, 2026, 4:37 PM MT, clock read)
+
+FOUND BY the team of Land 8 (/root/cards_chests_builder, 4:10 PM; their tests/lands/la8/judicator-ride.test.ts
+at d2d8b606 on agent/land-8, a ride of LA8.6): the Star-Turn's tell beats name marks that stand on no step
+and no arm of it strikes. game-plan/ENEMIES-elites.md l.521 ("Heavy once") and l.525 ("a fresh 0.95 s tell
+... Hit once, 4 Strike keys").
+
+THE CAUSE, read and then MEASURED: in src/sim/enemies/elites/cards.ts the veteran's Star-Turn (the Cross's
+second act) laid its four arms under the Cross's own group of one hit. The contract's H2
+(src/sim/contract/types.ts, Hazard.group: "a mark laid under the same number after the hit landed is spent
+from its first tick") and this hand's own count (play.ts `tend`) then spent the star on the tick it was
+laid whenever the Cross had hit the rider. The trims' own tests ride a bed with no rider to be hit, so
+they did not see it. No other card of the sixteen, plain or veteran, shares a group across two acts
+(MEASURED by the new test's first clause).
+
+RED FIRST: tests/sim/enemies/elites/judicator-star-after-hit.test.ts, 3 tests, MEASURED 3 failed of 3
+without the cure, each for its own reason ("act 1 lays under group 1 of an act before it"; "the
+Star-Turn's arms that stood on a tick: expected +0 to be 4", twice). Committed alone, red, before the cure.
+
+THE CURE: the star's marks go under a group of their own (one word of cards.ts and its comment). MEASURED
+with it: tests/sim/enemies/elites/ 57 files, 57 passed; 2747 tests: 2746 passed, 0 failed, 1 skipped (the
+one of glamour-pair that stood before); tsc --noEmit exit 0. The whole folder was run once before the
+test's last form (56 files passed, the new file red on a clause of MINE that was wrong: a hit that lands
+on the first live tick spends the four arms on that tick, so they are not seen live after the step; the
+clause now holds the whole tell tick by tick and the hit on the tick the tell ends, and a second ride
+where he stays between the arms holds the arms live their whole strike).
+
+NOT CURED BY THIS, and why (STATED by reading, not measured): Land 8's FIRST clause, "every strike beat of
+the Cross names a mark that stands on the step it is said". The rider spends every live mark of a group
+on the tick its hit lands (H2; src/sim/rider/words.ts), which is the strike's first tick, so a strike
+beat said on that step names marks already spent at the step's end. That is the contract's rule and the
+beat's timing, not this card.
+
+NOT RUN: the whole npm test, npm run build, the riders' expected file, the stored rides, the app's rides,
+Land 8's own test (their folder is not on my line). STATED, not measured: a stored ride in which a veteran
+Judicator's Cross lands on the rider may move, since the star now stands and can hit. No stored file
+changed by me; src/data/MANIFEST.json not moved.
+
 ## ELITES 52: ELITES 50 and 51 as ONE sha over the T55 trial head; the stored rides that move on that tree; a judged ride that moves on the trial head itself (Dec 6, 2026, 11:05 PM MT, clock read)
 
 THE CODE SHA 848e1b8bd72df07f7e8d5509b12a552a8f9b2e04 on agent/elites: the merge of trial/t55

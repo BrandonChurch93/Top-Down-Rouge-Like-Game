@@ -1674,6 +1674,22 @@ export function eliteComingFromL(): number {
 }
 
 /**
+ * The plan's border for a marker on the edge of the view, as its two insets in L of the ground
+ * (game-plan/BALANCE-feel.md l.405, the HUD-safe edge-marker boundary: "an inner rectangle inset 0.50 L
+ * from left, right, and bottom edges and 0.30 L below the bottom of the top HUD strip"): `sides`, inside the
+ * left, the right and the foot edge; `underStrip`, under the foot of the top strip.
+ * Read where the other markers read them (src/ui/edge-marker.ts, hudSafe: the data's two names), so that the
+ * chest's marker and the gold cue of an elite coming on stand on one border (the lead's ruling of Dec 9,
+ * 2026, 4:55 AM MT: "Whether you call it or read the two numbers where it reads them is yours; copy no
+ * figure"). PICK: the two numbers read here and not hudSafe called, since no file of the scene reads the
+ * HUD's (src/ui/ reads the scene's); tests/scenes/level/coming-border.test.ts holds the cue's place to
+ * hudSafe's own rectangle in the four windows. To undo: hudSafe called in model.ts.
+ */
+export function edgeMarkerInsetsL(): { sides: number; underStrip: number } {
+  return { sides: proseNumber('edge_marker_inset_sides_bottom_L'), underStrip: proseNumber('edge_marker_inset_below_top_hud_L') };
+}
+
+/**
  * The looks, on the kind `shape`, of the knight's weapons' shapes that lie on the ground: a trail, a smoke.
  * The model lists them under the bodies; every other shape over them (kit/REQUESTS.md R60; the lead's
  * ruling of Dec 3, 2026, 9:02 AM MT: "a shape that lies on the ground (looks mutation_fire and censer) is
