@@ -5,6 +5,15 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 125'S ONE STILL THAT DID NOT MOVE IS READ: THE CARRY'S OWN LAYOUT LEAVES THE TWO TRIGGER CAPS OUT THERE (written 2:02 AM MT by the clock, Dec 10, 2026); words alone, nothing built
+
+Of the cap's sixteen pairs of KIT 125 (agent/world-kit-w3 b3df8abe, `assets-src/ui-kit/proof/KIT 125 W3 cap.trigger.wide, the script's table of the sixteen pairs.tsv`) one was the same before and after the cut, 0 differing px: store/focus_tab_stock_buy on the sideways phone at Text 150. I wrote "why UNKNOWN". IT IS KNOWN NOW, MEASURED by reading the carried layouts of this head with a script of mine (not kept):
+- src/ui/layouts/store/focus_tab_stock_buy_sideways_phone_t150.json holds NO element of part `cap.trigger.wide`. Its row of hints holds three caps: "cap LB" and "cap RB" (cap.bumper) and "cap B" (cap.round). The same moment at Text 100 and at Text 125 on the sideways phone holds five: LB, RB, "cap LT" and "cap RT" (cap.trigger.wide), B.
+- Counted over every layout of the Store by family (files that hold the part, of the family's files): the computer 1 of 30 at each text size; the iPad 2 of 30; the upright phone 2 of 30, 2 of 31, 2 of 31; the sideways phone 2 of 30 at Text 100, 2 of 30 at Text 125, 0 OF 30 AT TEXT 150. Loadout, Outfitter, Stable and Remap keys hold it in every family at every text size.
+- So the still could not move: the picture is not drawn there. No fault of the cut and none of the kit.
+WHAT IS NOT KNOWN: why the carry leaves LT and RT out of the Store's hints at Text 150 on the sideways phone (room, by my guess; no line read says it). WHETHER IT IS A FAULT is not mine to say: the layouts are the carry's, byte for byte (the lead, Dec 6), and a fault of lay is cured by a rule of the composer. One line for the lead in my next mail. Not of the first ten minutes: the Store, with a controller, at the largest text, on a phone held sideways.
+
+
 ## KIT 130, A SHEET AND A QUESTION, NOTHING BUILT: icon.arrow AND icon.plus, THE TWO ROWS BY CODE THAT NO WORD KEEPS (O1712, what is left of it) (written 1:59 AM MT by the clock, Dec 10, 2026); branch agent/world-kit-glyphs over 7f11d16a (KIT 129 and its block of the 28)
 
 FIRST LINES. (1) Nothing of the kit moves: no row, no pack, no test; a script and its sheet in my folder, and this block. `node pipeline/art/ui_kit.base_table.mjs --check` was run on KIT 129's measured sha and is not run again here: no file it reads moves. (2) WHICH MAIN: the old c0a13e39; 817cc4b7 is not under it.
