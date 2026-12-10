@@ -6543,34 +6543,64 @@
     "pips.square.empty": {
       "file": "kit/pips.square.empty.webp",
       "size": [
-        236,
-        239
+        40,
+        40
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 236,
-        "h": 239
+        "w": 40,
+        "h": 40
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          236,
+          239
+        ],
+        "of": "assets-src/ui-kit/original/pips.square_empty.webp",
+        "scale": 0.16736401673640167,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "buy_confirm/single_purchase_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 236 x 239 px at 40 x 40: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/pips.square_empty.webp",
       "hold": "over"
     },
     "pips.square.filled": {
       "file": "kit/pips.square.filled.webp",
       "size": [
-        236,
-        238
+        40,
+        40
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 236,
-        "h": 238
+        "w": 40,
+        "h": 40
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          236,
+          238
+        ],
+        "of": "assets-src/ui-kit/original/pips.square_filled.webp",
+        "scale": 0.16806722689075632,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "buy_confirm/upgrade_rank_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 236 x 238 px at 40 x 40: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/pips.square_filled.webp",
       "hold": "over"
     },
