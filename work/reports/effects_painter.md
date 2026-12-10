@@ -1,5 +1,34 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 2:27 AM MT: A FAULT OF THE FIRST TEN MINUTES, SEEN ON THE GAME'S OWN STILLS: THE BLIGHT CURSE'S THREAD IS LAID THROUGH THE KNIGHT; THE CURE IS THE SCENE'S ORDER, ASKED; ONE LEAF; NO CODE OF THE GAME MOVED (rule 24 (6) and (2))
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working picture; nothing here is called finished or judged.
+
+WHY THIS ROW: the lead's fx49 (2:18 AM): 9e2f4c78 taken for the round after the third; "Next by your own list." Every open row of mine waits on another's head (the Maelstrom on 95c99a0e; the game's leaves of the Hunt's mark, the shards and the barbs on 4fe61d6b with 0b50959b). MY PICK (rule 24 (6); fx20, the look sample first): the one fault of my own look at level 1 (the entry of 12:28 AM below) that is a thing through a body: "the Blight Curse's thread ... a bright green bolt through the knight". There it was one crop of a dev ride; here it is read on the game's own page.
+
+WHAT WAS RUN (2:20 to 2:24 AM, ONE job at a time): a ride of the real rules with the Blight Curse from the start (assets-src/fx-falcon/falcon_ride.mjs, LA1.1, the wide window, seed 20261202, kept; it clears the level: 40,640 steps, route `clear`); ONE build of 9e2f4c78 (exit 0, clean tree); 28 stills of the built page in two jobs (16, then 12).
+
+WHAT THE RULES SAY (the scan, STATED from it): 625 threads leave the knight's own place in the ride (265 in the base form, 360 evolved); 50 of them are longer than 1.8 L and within 25 degrees of straight up the screen. The first thread of all is laid on step 72.
+
+WHAT I SAW (my eye, on 8 crops at the window's own pixels, one of which held a card screen and no thread, and on the leaf; nothing measured on a picture):
+- a thread that runs UP the screen is drawn from the horse's feet across the horse and the rider to the foe: a bright green vine through the knight (steps 2849, 2852, 3394, 8779; kit/FAULTS.md: parts pass through each other). The first of these was laid 46 seconds into the run (the world's tick 2766).
+- a thread that runs DOWN the screen leaves from under the hooves and crosses nothing of him (step 75); a short one to a foe beside him crosses the horse's legs (step 372).
+- the cause is not in my painter: the rules root the thread at his place on the ground (as the plan has it: from where the curse leaves to the body struck), the painter lays the vine between the two ends it is handed, and the scene lists the shape over every body.
+
+IT IS THE LANCE'S FAULT OVER AGAIN: src/scenes/level/kinds.ts, `SHAPES_UNDER_THE_KNIGHT` (R124), holds the Lance's capsule by the lead's order of Dec 5, 10:01 PM after Brandon's word of 9:31 PM ("the Lances beam laid under the knight where it would cross his picture"), the Charge's capsule and the Horn's cone beside it. The curse's capsule is rooted the same way and is not in the list.
+
+MY PICK OF THE CURE, NOT MINE TO BUILD (rule 24 (2); his file, and the lead's O1036: "do not edit his file"): the pair `['blight_curse', 'capsule']` joins `SHAPES_UNDER_THE_KNIGHT`: under the knight, over every enemy and its marks. The vine is then seen wherever his picture is not, the strike stays over the foe it lands on, a jump from foe to foe and a return are as they are now but under him where they cross him. ASKED of the scene's builder direct at the time of this entry, and said to the lead in one line with the leaf (his rule: a fault a player would meet in the first ten minutes, one line at once). Nothing of mine waits on it: no painter of mine changes with it.
+WHETHER A FIRST RUN MEETS IT: the Blight Curse is one of the data's 18 weapons a hand may offer; how often a first run holds it in its first ten minutes is UNKNOWN to me.
+NOT LOOKED AT: the upright phone, the palest paving, the evolved form's bursts, a jump from foe to foe through the foe it leaves (the same root, the same order: likely the same, not seen).
+
+THE LEAF (assets-src/fx-curse/proof/, by assets-src/fx-curse/thread_look.py; 1936x796, 925,741 B): three cells, the stills of 9e2f4c78 over main 817cc4b7 with a clean tree (the script breaks otherwise). It sets no two states side by side and claims no size or place of the picture; the lines over its cells are the rules' own.
+
+MEASURED: nothing of the game moved, so no test, tsc or build is owed for this entry beyond the one build above (exit 0); `python3 -m py_compile` of the script exit 0. MANIFEST not moved; no stored ride moved.
+
+Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 2:14 AM MT: THE STORMWARD SNARES OFF THE LIST OF LOOKS THAT WAIT (the keeper's row O2557): main 817cc4b7 merged under, a failing test first, the cure, FOUR LEAVES OF THE GAME'S OWN STILLS; ONE HEAD FOR THE ROUND AFTER C
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

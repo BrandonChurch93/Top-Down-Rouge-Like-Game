@@ -61,3 +61,12 @@ Lower piece, the strike where the curse lands: a perfectly round splash of brigh
 
 Only blight colours: yellow-green, acid green, dark green. No purple, no orange, no blue, no red, no brown. Each piece glows against the black and its light falls off softly to pure black.
 ```
+
+## The thread laid through the knight, Dec 10, 2026, 2:27 AM MT: one leaf of the game's own stills (a fault's row, no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working picture under the guard (fx20). No take was made. `thread_look.py` makes the leaf under proof/ from three stills of the game's own built page; its head says how (the ride by assets-src/fx-falcon/falcon_ride.mjs with `--weapon blight_curse --name curse`, the stills by assets-src/fx-pyre/pyre_views.mjs at each moment's step + 3, then the script with `--moments 2846,3391,8776`). The script breaks unless the stills are of the head named with a clean tree, each moment is a step on which the rules list ONE thread from the knight's own place, and that thread runs up the screen. It measures nothing on the picture and the leaf says so: the lines over the cells are the rules' own (the scan).
+
+PICKS: AFTER 3 steps (the vine has grown out, the strike is laid); CELL 640 by 480 of the window's own pixels about the thread's middle; three moments of the first two and a half minutes of the ride, each a thread longer than 1.8 L within 25 degrees of straight up.
+
