@@ -161,7 +161,8 @@ def main():
                     return 'the first picture after the thaw'
                 return ("THE THAW'S FIRST TICK" if n == 0 else f'tick {n} of the thaw') + (', Reduce Motion' if way == 'reduce' else '')
 
-            kind = f"A PACK: {s['neighbours']} others that thaw on the same tick stand near" if i == 0 else f"A BODY WITH {s['neighbours']} such neighbours"
+            kind = (f"OF THE BODIES FOLLOWED THE ONE WITH THE MOST NEIGHBOURS: {s['neighbours']} others that thaw on the same tick stand near" if i == 0
+                    else f"THE ONE WITH THE FEWEST: {s['neighbours']} such neighbours")
             parts.append((
                 f"body {s['id']} of the ride ({s['look']}, {s['form']}; part {s['part']}). {kind}. WITH MOTION, each cut at 100 percent, on the place the body stood: the ice breaks on the first tick and its pieces fall there while the body walks on.",
                 P.SMALL, S.TITLE, P.beside([P.captioned(cuts[k], word(k)) for k in row])))
