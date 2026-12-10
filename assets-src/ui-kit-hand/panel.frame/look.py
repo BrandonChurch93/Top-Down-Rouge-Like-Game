@@ -5,6 +5,8 @@ whole and with its eight joins (the slice lines on its four rails) at 300 percen
     python3 assets-src/ui-kit-hand/panel.frame/look.py            makes the sheet beside this file
     python3 assets-src/ui-kit-hand/panel.frame/look.py --check    makes it again in memory and compares, px for px
     ... --of look-second.json                                     the same of the sheet that file names (the second take laid under the first)
+    ... --of look-third.json                                      the kept picture, the second take and the third take under it
+    ... --of look-fourth.json                                     the kept picture, the second, the third and the fourth take under it
 
 The lay is the register's rule as src/ui/kit-register.ts says it (the band `slice_pt` units of the layout thick,
 capped where the box is smaller than the corners; the corners at that scale, the runs stretched). The boxes are
@@ -94,7 +96,7 @@ def sheet():
     gap, label, tick, c, z = N['gap'], N['label'], N['tick'], N['join'], N['zoom']
     tile = c * z
     pictures = [('kept (status fault, the joins)', Image.open(ROOT / N['kept']).convert('RGBA')),
-                ('new (a working picture, not approved)', Image.open(HERE / N['new']).convert('RGBA'))]
+                (N.get('new_label', 'new (a working picture, not approved)'), Image.open(HERE / N['new']).convert('RGBA'))]
     pictures += [(title, Image.open(HERE / name).convert('RGBA')) for title, name in N.get('more', [])]
     rows = boxes()
     line_h = label + tile + 2 * tick

@@ -622,7 +622,7 @@ export interface HitOptions {
    * PICK (ENEMIES-behaviours.md l.163, "weapons flagged as piercing bypass guard", names no source of the
    * pierce; the lead's pick of Dec 2, 2026, 10:47 PM MT): a relic's pierce counts as a row's does.
    */
-  pierces?: boolean;
+  pierces?: boolean; /** The build's gain of Damage as a shot took it at its launch (the note at this file's end). */ gain?: number;
 }
 
 /**
@@ -800,7 +800,7 @@ export function credit(state: State, weapon: DataId, dealt: number): void {
  * opening bonus is the boss module's. The damage goes through enemies.damage and is counted by weapon.
  */
 export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {}): HitResult {
-  const basis = rowHit * f.d.damageMult * (options.local ?? 1);
+  const basis = rowHit * (options.gain ?? f.d.damageMult) * (options.local ?? 1);
   let amount = basis;
   let crit = false;
   let smote = false;
@@ -1654,3 +1654,12 @@ export function ownList<T extends Json>(own: JsonObject, name: string): T[] {
 }
 
 export type { SettingName };
+
+// THE BUILD'S GAIN OF A SHOT IN FLIGHT (HitOptions.gain; BALANCE-build.md l.30, "Active projectile hit, speed and
+// shape values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b).
+// A weapon whose shot is in flight (a shape it lists with the contract's `flight`: longbow.ts,
+// cinder_hatchets.ts, rime_glaive.ts, rune_stones.ts, the_wild_hunt.ts) writes the build's gain of Damage into
+// the shot's record on the tick it leaves and hands it to `hit` as `gain`; `hit` then multiplies the row's hit
+// by it in the place of the build's gain of this tick. Absent, `hit` reads the build's gain of this tick, as
+// every hit that is no shot's does. The order of BALANCE-build.md l.45 is not moved: the same factor stands in
+// the same place. The note stands at the file's end so that no line above it moves.

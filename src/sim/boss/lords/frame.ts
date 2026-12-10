@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -83,7 +83,7 @@ export type LordOwn = {
    * The marks that outlive their card into the named Hit follow-up (l.33): the hazard's id, the code of the
    * card that laid it and the tick it drains.
    */
-  held: { id: number; card: string; until: number }[];
+  held: { id: number; card: string; until: number; cast?: number }[];
   /** The tick a strike of his last landed on the rider; -1 when none has. */
   landedAt: number;
   /** His helpers: the body's id and the tick it stepped out. */
@@ -95,6 +95,13 @@ export type LordOwn = {
   breakFrom: { x: number; y: number };
   /** The card's own memory, emptied when a card ends. */
   mem: JsonObject;
+  /**
+   * The number the marks of the card under way are laid under (the contract's Hazard.group; types.ts, H2: "The
+   * number is its maker's, taken once for the whole cast (a hazard id of the cast serves)"): the id of the
+   * first mark this play of the card laid. Absent until the play lays a mark, and taken away with the card's
+   * memory (`forget`), so that the next play, of this card or another, takes a number of its own.
+   */
+  cast?: number;
   /**
    * The lord's own memory that outlives a card (`mem` is emptied at each tell): the frame never reads it and
    * never empties it; it lasts the fight. Absent until a lord writes it, so a fight that keeps nothing
@@ -315,8 +322,35 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
     raw: lordRaw(c.ctx.data, c.kit, c.state.meta.level.level, card.cls),
     own: { card: card.code },
   });
+  // The marks of one play of a card are one cast (l.34 "One damage event per card, even if more than one
+  // patch overlaps the rider"; types.ts, H2): a landed hit spends its live fellows in the rider's own step,
+  // and the scene hands the boxes of the cast as one board and its discs as one wash (src/contracts/world.ts,
+  // `board`, `cast`).
+  // PICK (the contract builder's ask of Dec 9, 2026, 7:56 PM MT names "the cards whose boxes make one board
+  // (R4 Marble Sentence first)"; l.34 says it of every card): every mark of every card carries the number,
+  // so that no card is told from another here. To undo: write the number in the card that asks it.
+  // No `groupUntil` (types.ts, H2: a later `once` mark of the cast "sets `groupUntil` past the step that mark
+  // goes live: the duty is the maker's"): a later mark of a card whose hit has landed is ended by this frame
+  // on the tick after the hit, before the rider's step reads it (noteLanded, endFellows), and one laid to be
+  // seen to its strike's end keeps the group spent while it stands.
+  c.own.cast ??= h.id;
+  h.group = c.own.cast;
   c.own.hazards.push(h.id);
   return h;
+}
+
+/**
+ * The beats a card's marks strike on, as the contract counts them (types.ts, Hazard.strikeBeat: "1 on the marks
+ * that go live first, 2 on those that go live second"): places of a count, no numbers of the game. A card
+ * whose tell counts the sign of its beats writes them on its marks as it lays them.
+ */
+export const FIRST_BEAT = 1;
+export const SECOND_BEAT = 2;
+
+/** The card's own memory is emptied, and the number of its cast with it (LordOwn.cast). */
+function forget(own: LordOwn): void {
+  own.mem = {};
+  delete own.cast;
 }
 
 /** The contract's word of a hazard laid to be seen to the end of its strike (types.ts, HAZARD_SEENS: its first). */
@@ -459,7 +493,8 @@ export function laid(c: CardCtx): Hazard[] {
 export function hold(c: CardCtx, h: Hazard, until: Tick): void {
   if (!c.own.hazards.includes(h.id)) throw new Error(`${c.own.card} holds a mark that is not its own`);
   c.own.hazards = c.own.hazards.filter((id) => id !== h.id);
-  c.own.held.push({ id: h.id, card: c.own.card, until });
+  // The number of its cast goes with it (beats.ts, one hit a cast): `own.cast` is the next card's by then.
+  c.own.held.push({ id: h.id, card: c.own.card, until, ...(h.group === undefined ? {} : { cast: h.group }) });
   h.endAt = until;
 }
 
@@ -593,12 +628,55 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
 }
 
 /**
- * THE SEAM (seam.ts, ask 1e): a helper may start no attack outside the post-call rest. Today's contract gives
- * the boss's owner one way to hold a body of the enemies', `stunUntil`, which stops its pacing too.
+ * A helper may start no attack outside the post-call rest (l.41), and paces on: "if none qualify, keep pacing
+ * and recheck while time remains"; l.135 and l.558, "The other paces". The frame holds it back from a tell
+ * by the contract's word (Enemy.holdAttackUntil, E7 (c): "the body starts no tell before this tick"), to the
+ * end of its life; its feet stay its own, and Enemy.stunUntil stays the weapons'.
+ * "Outside that window helpers never attack, deal contact damage" (l.41): a body that walks has its `contact`
+ * written by its owner on every step, so the touch is held off by the contract's word for it
+ * (Enemy.harmlessUntil: "the body's touch lands no hit on the rider"), to the same tick.
  */
 function holdHelper(c: CardCtx, e: Enemy): void {
   const born = c.own.helpers.find((h) => h.id === e.id)?.born ?? c.state.clock.tick;
-  e.stunUntil = Math.max(e.stunUntil, born + c.ctx.ticks(c.kit.helperLifeS));
+  const until = born + c.ctx.ticks(c.kit.helperLifeS) + LAST_STEP;
+  e.holdAttackUntil = Math.max(e.holdAttackUntil ?? 0, until);
+  e.harmlessUntil = Math.max(e.harmlessUntil ?? 0, until);
+}
+
+/**
+ * The hold of a helper stands over the tick its life runs out: the loop's step 6 calls enemies.move before
+ * boss.move, so on that tick the body takes one step more before the frame takes it off (tendHelpers), and
+ * the contract's words end ON the tick they name ("the body starts no tell before this tick"). FOUND by the
+ * Land 7 builder on the real loop (his mail of Dec 9, 2026, 9:24 PM MT): the first-born said a tell of its
+ * own on the very tick it was taken off; l.41 "Outside that window helpers never attack". A count of the
+ * loop's order, no number of the game.
+ */
+const LAST_STEP = 1;
+
+/**
+ * A helper whose own tell or strike still stands when the window shuts: "no reservation crosses the next
+ * lord tell" (l.41). Its marks are spent and the body is stopped where it is to the end of its life.
+ * PICK (l.41 names no way a helper's card under way ends at the lord's tell): THE SEAM (seam.ts, NOT DONE):
+ * Enemy.holdAttackUntil lets a card under way go on, and the contract gives the lord no word that ends a card
+ * of the enemies', so the frame stops this one body by `stunUntil`, as it held every helper before the word.
+ * A card under way is known two ways. A hazard of the body's that is not spent: the mark of its tell or the
+ * blow of its strike. A blow that is told and not yet laid (`told`, the contract's EnemiesModule.toldBlows):
+ * the tell of a card that lays no mark, whose strike would be laid after the shut, "Outside that window
+ * helpers never attack" (l.41). FOUND on the real loop of Land 2 (helper-told-cut.test.ts): the Dire Wolf let
+ * go began its Cut-in on the last tick of the rest and the blow was laid while the lord approached.
+ * A body stopped in its tell stays in it (the enemies' word: "A body held in its tell ... keeps its entry
+ * with the thaw counted in"), and its hold ends with its life, so the blow is never laid.
+ * A helper with no card under way is not stopped: it paces. To undo: the line that writes `stunUntil` here,
+ * the day the enemies' module ends a card at a word of the lord's.
+ */
+function cutHelper(c: CardCtx, e: Enemy, told: readonly ToldBlow[]): void {
+  let cut = told.some((blow) => blow.ownerId === e.id);
+  for (const z of c.state.hazards) {
+    if (z.ownerId !== e.id || z.phase === 'spent') continue;
+    z.phase = 'spent';
+    cut = true;
+  }
+  if (cut) e.stunUntil = Math.max(e.stunUntil, e.holdAttackUntil ?? 0);
 }
 
 /** His living helpers' bodies, first-born first. */
@@ -613,11 +691,14 @@ export function helperBodies(c: CardCtx): Enemy[] {
 
 /**
  * A card paces a helper toward a place, harmless (W5 l.185 "Living wolves pace to opposite flanks harmlessly").
- * THE SEAM (seam.ts, ask 1e): a held helper does not pace by its own gait today, so the frame steps its body.
  * PICK (the card names no pace, and the regular's gait is the enemies' module's to read): at the lord's own
- * Walk (l.34 "Walk or Slow between marks unless listed"), held inside the ring.
+ * Walk (l.34 "Walk or Slow between marks unless listed"), held inside the ring. The frame steps the body, and
+ * stands its own feet still while it does (Enemy.pausedUntil, read by its owner one tick later: the feet
+ * alone), so that the body's own chase is not laid on the card's step; the pause runs out by itself on the
+ * tick after the card paces it no more.
  */
 export function paceHelper(c: CardCtx, e: Enemy, to: Vec): void {
+  e.pausedUntil = c.state.clock.tick + PACED_TICKS;
   const away = dist(e.pos, to);
   if (away <= 0) return;
   const stride = Math.min(away, (c.kit.walkLs * e.slowMult) / c.ctx.data.stepHz);
@@ -625,6 +706,13 @@ export function paceHelper(c: CardCtx, e: Enemy, to: Vec): void {
   e.pos.y += ((to.y - e.pos.y) / away) * stride;
   holdInRing(c.fight, e);
 }
+
+/**
+ * How far ahead a paced helper's pause is written: over the owner's next step and no further (the loop's
+ * step 6 calls enemies.move before boss.move, so the word is read one tick after it is written). A count of
+ * the loop's order, no number of the game.
+ */
+const PACED_TICKS = 2;
 
 // ---------------------------------------------------------------------------------------------------
 // The field clearing and the entrance
@@ -1153,7 +1241,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.face = own.aim;
   own.card = card.code;
   own.fallback = fallback;
-  own.mem = {};
+  forget(own);
   // A card that lays no mark in its tell asks no way out (answerable): the way of the card before is not its.
   own.way = null;
   // A card's shield does not outlive its card.
@@ -1181,7 +1269,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
       // "If no safe layout exists, wait for the old area to expire, then try the plain fallback once" (l.33).
       own.card = plain.code;
       own.fallback = true;
-      own.mem = {};
+      forget(own);
       own.step = 'wait';
       own.from = tick;
       own.until = Math.max(tick, ...own.held.map((m) => m.until));
@@ -1271,7 +1359,7 @@ function nextStep(c: CardCtx): void {
     case 'rest': {
       closeWindow(c);
       own.card = '';
-      own.mem = {};
+      forget(own);
       own.slot += 1;
       if (own.slot >= slotsOf(c).length) {
         own.slot = 0;
@@ -1452,12 +1540,15 @@ function closeWindow(c: CardCtx): void {
   if (!own.window && own.reserved < 0) return;
   own.window = false;
   own.reserved = -1;
+  if (own.helpers.length === 0) return;
+  // Asked once a shut, after the enemies' move of the tick (the loop's step 6: enemies.move, then boss.move).
+  const told = c.ctx.modules.enemies.toldBlows?.(state, c.ctx) ?? [];
   for (const h of own.helpers) {
     const e = enemyById(state, h.id);
     if (!e || e.gone) continue;
     holdHelper(c, e);
     // A helper's own tell or strike that still stands ends with the window.
-    for (const z of state.hazards) if (z.ownerId === e.id && z.phase !== 'spent') z.phase = 'spent';
+    cutHelper(c, e, told);
   }
 }
 
@@ -1497,14 +1588,16 @@ function tendHelpers(c: CardCtx): void {
   own.helpers = still;
   if (own.reserved >= 0 && !still.some((h) => h.id === own.reserved)) own.reserved = -1;
   // "Reserve one helper at a time through its full regular tell, strike and recovery" (l.41): in the window
-  // the first-born living helper is let go; the others stay held.
+  // the first-born living helper is let go (its hold ends on this tick; a weapon's stun on it stands); the
+  // others stay held back and pace.
   // PICK (l.41 "Eligible helpers check range, cooldown and the rider's safe route before starting"): those
   // checks are the regular card's own, in the enemies' module; the frame gives the reservation to the
   // first-born and does not pass it on while that helper lives.
   if (own.window && own.reserved < 0 && still.length > 0 && tick >= own.landedAt + ctx.ticks(kit.hitGraceS)) {
     const first = enemyById(state, still[0]!.id)!;
     own.reserved = first.id;
-    first.stunUntil = Math.min(first.stunUntil, tick);
+    first.holdAttackUntil = tick;
+    first.harmlessUntil = tick;
     // Contract 3 (V3): the lords' moment, a helper let go to attack.
     moment(ctx, c.body, 'helperReleased');
   }
@@ -1523,7 +1616,7 @@ function cancel(c: CardCtx, helpersSay: boolean): void {
   own.held = [];
   endNeutral(c);
   sinkProps(c, () => true);
-  own.mem = {};
+  forget(own);
   own.card = '';
   own.fallback = false;
   // A card's hold on the knight's mending goes with its card ("at every end of the fight", the lead's mail
@@ -1669,7 +1762,7 @@ function stoodMarks(state: State, ctx: Ctx): StoodMark[] {
   if (!isLordFight(fight)) return [];
   const own = lordOwn(fight);
   const cards = lordOf(ctx, own.land).cards;
-  return marksOf(state, own.hazards, own.card, own.held, (code) => cards[code]?.name ?? code);
+  return marksOf(state, own.hazards, own.card, own.cast, own.held, (code) => cards[code]?.name ?? code);
 }
 
 /** After a step of the module for a lord: the beats of his marks and their ends, by what changed in the step. */
@@ -1891,7 +1984,7 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   own.held = [];
   endNeutral(c);
   sinkProps(c, () => true);
-  own.mem = {};
+  forget(own);
   // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.
   if (own.shielded) shield(c, false);
   // And a card's hold on the knight's mending (holdMend): "taken away ... at a Rise again" (the lead's mail

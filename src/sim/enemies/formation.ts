@@ -26,7 +26,7 @@
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
-import { enemyCardNumber, proseNumber } from '../../data/index';
+import { enemyCardNumber, landRuleAttackNumber, proseNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
@@ -94,14 +94,12 @@ export function formationMeasures(): { boltSide: number; ramSide: number; ramFro
 
 /**
  * How near the rider a file is let go (l.608, "release each member to its usual chase within 2.00 L of
- * rider"; the table at l.734 names it `column_release_L`). PICK (the data holds that name in the plan's
- * table alone, as prose, and names no measure of the card's Strike): it is read as the first length of the
- * Strike, by place. To undo: this place, when the data names it.
+ * rider"; the table at l.734 names it `column_release_L`): asked of the data by its name
+ * (views.landRuleAttacks, `landRuleAttackNumber`; the map's row O1882), not read by its place in the card's
+ * Strike (tests/sim/enemies/land-rule-measures-by-name.test.ts).
  */
 export function fileRelease(): number {
-  const v = measure(cardOf(CARD), 'Strike', 'L', 0);
-  if (v === null) throw new Error(`The card "${CARD}" holds no length in its Strike`);
-  return v;
+  return landRuleAttackNumber(CARD, 'release_L');
 }
 
 /** "up to three bodies per file" (l.605): the count, by its word on the card. */
@@ -183,9 +181,19 @@ const stageAt = (word: (typeof FILE_STAGES)[number]): number => FILE_STAGES.inde
  * part of the way through the run, and the Ram travels on with none): the hazards alone (ruleland.ts,
  * giantInCard) end the pattern early. The boss says the end of its inherited attack as its recovery begins
  * (EnemiesModule.landRuleEnded, R89; LandRule.ended), and the pattern stands until that word.
- * PICK (l.605 names the end of the pattern and not who says it; the seam says an end "never for a cancelled
- * one"): a Ram cut short says no end, and its pattern stands until the giant is gone or is asked its next
- * aim with no hazard of its own standing (giantAim). To undo: the `laid` stage, and `ended` below.
+ * A RAM CUT SHORT (the map's row O1627; the seam says an end "never for a cancelled one"; MEASURED in the
+ * real loop before this, formation.giant.loop.test.ts: the knight rose again while a ruled Ram travelled,
+ * and the rule counted the giant on every tick to its next card, with no Ram of it on the field): a Rise
+ * again takes the Ram away and sets the boss to its rest (game-plan/ENEMIES-bosses.md l.196, "every enemy
+ * attack in flight ... is removed, and every mark is cleared. ... The boss returns to its rest pose"), and
+ * no end is said of it. The body's own act shows it (the contract's E15, Enemy.act, written by the boss on
+ * every tick of its fight and at a Rise again): it says no card.
+ * PICK (l.605, "each through the end of its pattern", names the end and not who says it): a lane laid
+ * whose body's act says 'move' was cut short, and its pattern ended there; the rule's next tick closes the
+ * lane, and the axis with it (giantLanes, `cutShort`). An act not written is read as the contract reads it
+ * ("absent = 'move'"). A giant asked its next aim with no hazard of its own standing closes an open lane
+ * as before (giantAim): a second net, for a lane the rule's tick has not yet looked at.
+ * To undo: `cutShort` and its line in giantLanes; the pattern then stands until the giant's next asking.
  */
 const LANE_STAGES = ['none', 'asked', 'laid'] as const;
 const LANE_KEY = 'lane';
@@ -428,7 +436,8 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
  */
 function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
   // A giant whose own card still stands on the field starts nothing; nothing is noted. A lane left open
-  // with no hazard standing is a Ram that was cut short (LANE_STAGES): this asking closes it.
+  // with no hazard standing is a Ram that was cut short (LANE_STAGES): this asking closes it, where the
+  // rule's own tick has not (giantLanes, `cutShort`).
   const old = e.ai[KEY] as Note | undefined;
   if (old && old.at >= 0 && !e.gone && giantInCard(state, e, old.at)) return plain;
   const note = noteOf(e);
@@ -451,6 +460,14 @@ function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
 }
 
 /**
+ * True when a giant's body plays no card on this tick, by its own act (E15, Enemy.act: 'tell', 'strike' and
+ * 'recover' through a card, 'move' in every other phase; "absent = 'move'"). Read only for a lane that
+ * stands laid (LANE_STAGES): the boss says a completed Ram's end before its act leaves the card, so a lane
+ * still laid under a body that moves is a Ram that was cut short.
+ */
+const cutShort = (e: Enemy): boolean => (e.act?.state ?? 'move') === 'move';
+
+/**
  * Once a tick, before any body thinks: the giants' lanes (LANE_STAGES). An axis the rule gave on an earlier
  * tick is looked at once: where a card of the boss's stands for the body, told no earlier than the axis was
  * given and laid down that axis (giantRam), the lane is laid and stands until its end is said; where none
@@ -462,6 +479,7 @@ function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
  * standing gives its axis up (`at`), so no later card of the giant's reads as the Ram of an old axis.
  * PICK (l.605, "each through the end of its pattern"): the end of the lane is the end of the axis given.
  * To undo: the lines that write `at` here and in `ended`.
+ * A lane laid is closed here too where its Ram was cut short (the map's row O1627; LANE_STAGES, `cutShort`).
  */
 function giantLanes(state: State): void {
   for (const e of state.enemies) {
@@ -469,6 +487,8 @@ function giantLanes(state: State): void {
     const note = e.ai[KEY] as Note | undefined;
     if (!note || note.at < 0 || state.clock.tick <= note.at) continue;
     if (laneOf(note) === laneAt('asked')) note[LANE_KEY] = giantRam(state, e, note) ? laneAt('laid') : laneAt('none');
+    // A lane laid whose body plays no card was cut short: its pattern is over with no end said (LANE_STAGES).
+    else if (laneOf(note) === laneAt('laid') && cutShort(e)) note[LANE_KEY] = laneAt('none');
     if (note[LANE_KEY] !== undefined && laneOf(note) === laneAt('none') && !giantRam(state, e, note)) note.at = -1;
   }
 }

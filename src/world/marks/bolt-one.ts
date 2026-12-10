@@ -37,12 +37,18 @@
 // pieces lay ONE fill along the whole line and one head line, each its share (boltFront). `boltOver`, how
 // many of the thing's first pieces are over: the piece the number names is parted at its joint toward the
 // mouth no more, so it lays that end whole and round, with its outline, as a capsule's.
-// IN THE FLIGHT, AS THE SCENE LISTS IT TODAY (MEASURED, tests/world/marks/bolt-lure.test.ts): a piece the
-// bolt is on is listed as the shot and not on the ground, and is not counted over, so the first piece on
-// the ground stands one or two pieces after the count and no item can tell which. Such a piece is parted
-// at its joint toward the mouth as in the tell: the line on the ground begins straight, on the line that
-// halves the bend there, under the bolt's head. The round closed end waits on a count that names the first
-// piece on the ground (said in the report; a word of the contract, not of this file).
+// IN THE FLIGHT (MARKS 202, Dec 9, 2026; WorldItem.boltGround, the contract builder's 92e5f46b, pushed
+// with the lead's yes as his mail of 7:43 PM MT says): a piece the bolt is on is listed as the shot and not on the ground, and is
+// not counted over (MEASURED, tests/world/marks/bolt-lure.test.ts), so `boltOver` cannot name the first
+// piece on the ground. `boltGround` does: "the place of boltPath at which the first piece still listed on
+// the ground begins ... a whole number from boltOver to the list's places less one ... With it a painter of
+// the mark on the ground lays nothing under a piece that flies: the line on the ground begins at the place
+// of boltPath that the number names". So THE LINE ON THE GROUND BEGINS at the piece `boltGround` names
+// where it says one, at the piece `boltOver` names where it says none ("Absent: ... a painter begins the
+// ground line at boltOver as before the number"), and that piece lays its end toward the mouth whole and
+// round. Where the scene writes no `boltGround` yet, a piece after the count is parted at its joint toward
+// the mouth as in the tell: the line on the ground begins straight, on the line that halves the bend
+// there, under the bolt's head.
 // It reads no clock and keeps nothing. It never throws.
 import type { WorldItem } from '../../contracts/world';
 import { lessOf, type Cutter } from './hole';
@@ -55,11 +61,14 @@ const PLACE = 2;
 /** A piece of a list: its way, the length of its middle line and that line's two ends. */
 interface Piece { readonly ux: number; readonly uy: number; readonly len: number; readonly ax: number; readonly ay: number; readonly bx: number; readonly by: number }
 
-/** A line as one of its pieces reads it: every piece of the list (null: one of no length), the piece's own place in it, and how many of its first pieces are over. */
+/** A line as one of its pieces reads it: every piece of the list (null: one of no length), the piece's own place in it, and `over`, the piece the line on the ground begins at: how many of its first pieces are on the ground no more (over, or flying as the shot). */
 interface Read { readonly all: readonly (Piece | null)[]; readonly own: number; readonly me: Piece; readonly r: number; readonly over: number; readonly even: Even | null }
 
 /** An even line on a circle (even): how far the circle's middle lies from the middle of a piece, in L (no end to it on a straight line), and the tangent of half the bend of every joint. */
 interface Even { readonly apothem: number; readonly tan: number }
+
+/** WorldItem.boltGround as the item carries it, whatever it is (read, `ground`). */
+const groundOf = (it: WorldItem): unknown => (it as { readonly boltGround?: unknown }).boltGround;
 
 /**
  * The line an item is a piece of, or null where it is no piece of a line this file can read: a card that is
@@ -68,6 +77,13 @@ interface Even { readonly apothem: number; readonly tan: number }
  * `over` (WorldItem.boltOver): PICK (the contract: "a whole number from 0 to the list's places less one"):
  * a count that is no whole number from 0 to the pieces of the list is no word, and none is over. To undo:
  * the one test of tests/world/marks/bolt-told.test.ts that names it.
+ * `ground` (WorldItem.boltGround; this file's head): PICK (the contract: "a whole number from boltOver to
+ * the list's places less one"): a number that is no whole number from the count over to the pieces of the
+ * list is no word, and the line begins at the count over. To undo: the one test of bolt-told.test.ts that
+ * names it.
+ * READ BY ITS NAME OFF THE ITEM (groundOf): the word stands in the contract's sha named above and not yet
+ * in the src/contracts/world.ts of this tree; once a main brings it under this head, `it.boltGround` reads
+ * the same thing and the cast can go.
  */
 function read(it: WorldItem, card: Card): Read | null {
   if (card.kind !== 'lane' || card.square) return null;
@@ -103,7 +119,9 @@ function read(it: WorldItem, card: Card): Read | null {
   if (!me) return null;
   const count: unknown = it.boltOver;
   const over = typeof count === 'number' && Number.isInteger(count) && count >= 0 && count <= pieces ? count : 0;
-  return { all, own, me, r, over, even: even(path, all) };
+  const ground = groundOf(it);
+  const begin = typeof ground === 'number' && Number.isInteger(ground) && ground >= over && ground <= pieces ? ground : over;
+  return { all, own, me, r, over: begin, even: even(path, all) };
 }
 
 /**
@@ -159,8 +177,9 @@ function parted(line: Read, a: Piece, b: Piece, painted: number): boolean {
 /**
  * What cuts a piece's paint down to its share of its line: one cut for each of its two joints the line can
  * be parted at, none where it has none. Null where the item is no piece of a line this file can read (read).
- * THE CLOSED END (WorldItem.boltOver): the piece the count names is the line's first that stands, and its
- * joint toward the mouth is cut no more: nothing lies beside it there.
+ * THE CLOSED END (WorldItem.boltOver, WorldItem.boltGround; read): the piece the line on the ground begins
+ * at is the line's first that stands there, and its joint toward the mouth is cut no more: nothing lies
+ * beside it there.
  * PICK (the contract: "the places before it are laid no more"; BUILD-57, "NO PART OF A DANGER MARK IS HIDDEN"):
  * a piece BEFORE the count that the scene lists in its tell all the same is no piece of the line: null, and
  * it is painted whole. To undo: the one test of bolt-told.test.ts that names it.
@@ -261,7 +280,8 @@ function leaves(px: number, py: number, dx: number, dy: number, p: Piece, big: n
  * head that turns at one of its joints, its whole fill less what lies ahead of the head (the half of the
  * turn before the line that halves the bend is the earlier piece's, the half after it the later one's).
  * The head's line is said to every piece it may touch: each lays it cut to its share (paint.ts).
- * WITH PIECES OVER (WorldItem.boltOver, 1 or more) the thing is told: the share is read as whole.
+ * WITH PIECES OVER OR FLYING (the line on the ground begins after its first piece) the thing is told: the
+ * share is read as whole.
  * Null, and the piece is filled by its own `t` as before the number, where:
  *   - the item is no piece of a line this file can read, or one before the count of those over (boltShare);
  *   - `boltTold` is no number (PICK: one outside 0 to 1 is held to 0 or 1, as an item's own `t` is);

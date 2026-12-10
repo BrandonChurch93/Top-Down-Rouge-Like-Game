@@ -1,4 +1,4 @@
-// LAND 4, THE TWO SUN-MIRRORS OF THE JACKAL SUN-ARCHER DO NOT SAY WHAT THEY ARE (the team of Land 4; the gap
+// LAND 4, THE TWO SUN-MIRRORS OF THE JACKAL SUN-ARCHER SAY WHAT THEY ARE (the team of Land 4; the gap
 // was READ and named to this team by the team of Land 2, whose stake has the same: their D5).
 // game-plan/boss-cards/LA4-scorched-wastes.md l.70, the signature's Sees: "Two large bronze-framed sun-mirrors
 // (1.0 L wide, 0.3 L thick, polished gold front face, dark matte slate back) stand 3.5 L left and right of
@@ -13,19 +13,18 @@
 // THE CLAUSES HELD, two, a test each:
 //   1. the fight stands its mirrors as barriers of the field, the boss's own (l.70);
 //   2. each of them says the word 'mirror' (T49).
-// Clause 2 is red on the day it was written (Dec 9, 2026): src/sim/boss/marksman-la4.ts, `stand`, asks the
-// field for the solid with no `what`. Clause 1 holds on this ride and stands for the cure.
+// Clause 2 was red on the day it was written (Dec 9, 2026): src/sim/boss/marksman-la4.ts, `stand`, asked the
+// field for the solid with no `what`. Clause 1 held on that ride and stood for the cure.
 // THE RIDE (the way of sandkhan-outriders.test.ts beside it): createSim with every real module, the first
 // level of the data that holds the Sun-Archer's fight, from one tick before the fight's mark; the knight
 // stands, carries no weapon, and his health is made whole before every step. The mirrors are read on the
 // first tick the fight stands.
 // No number of the game is typed: the card is named by the plan's words, the level, the fight and the
 // warning's length are the data's, the word is the contract's own list's.
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
-// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
-// what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the contract asks and
-// fails FOR ITS OWN REASON. THE OWNER OF THE CURE takes the mark and the row out in the sha of the cure: write
-// `it` for `it.fails`; vitest reds the expected fail once the cure has made the clause hold.
+// CURED (Dec 9, 2026, the team of Land 4, in src/sim/boss/marksman-la4.ts, `stand`: the ask says `what`), over
+// the boss builder's round B head fac5da5b, merged under the land's line before the file was edited. It was
+// carried as EXPECTED FAIL D5 by the lead's rule R47 of 3:41 PM MT; mark and row are out in the sha of the cure,
+// and no expect of this file moved.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { mirrorOwn } from '../../../src/sim/boss/marksman-la4';
@@ -116,7 +115,7 @@ describe('LA4: the sun-mirrors of the Jackal Sun-Archer (boss-cards/LA4-scorched
     expect(s.solids.filter((b) => b.owner !== 'boss'), says).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL D5 (src/sim/contract/types.ts T49, l.1848 to l.1859; game-plan/boss-cards/LA4-scorched-wastes.md l.70; the cure is of the Land 4 team, src/sim/boss/marksman-la4.ts): every mirror of the Sun-Mirror Flank says to the field what it is, the word mirror', () => {
+  it('D5, cured (src/sim/contract/types.ts T49, l.1848 to l.1859; game-plan/boss-cards/LA4-scorched-wastes.md l.70): every mirror of the Sun-Mirror Flank says to the field what it is, the word mirror', () => {
     const s = ride();
     const says = told(s);
     expect(MIRROR, 'the contract names the word').toBeDefined();

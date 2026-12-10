@@ -130,7 +130,7 @@ describe('Land 2, the Open Field: the Relic Stag is not taken from the field whi
     expect(r.riderHp).toBeGreaterThan(NONE);
   });
 
-  it.fails('EXPECTED FAIL D9 (game-plan/ENEMIES-behaviours.md l.29, l.488, BALANCE.md l.197; the cure is in the folder of enemies_builder, src/sim/enemies/index.ts cleanUp): ridden away from at full tilt, the Stag is not gone before its clock is over', { timeout: LIMIT_MS }, () => {
+  it('ridden away from at full tilt, the Stag is not gone before its clock is over', { timeout: LIMIT_MS }, () => {
     const r = ride(AWAY);
     if (r.goneAt >= NONE) expect(r.goneAt).toBeGreaterThanOrEqual(r.over);
   });

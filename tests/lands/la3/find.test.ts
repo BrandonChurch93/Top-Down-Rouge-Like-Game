@@ -6,8 +6,9 @@
 // ... before other draws"); game-plan/GAME-PLAN-catalogue.md l.24 (the Store's "Reveal in LA3 level 3").
 // Which weapon a level lends is held by tests/sim/cards/loan.test.ts and what the cards do with a loan by
 // the cards' own tests. This file holds the land's own case in THE REAL LOOP, with the start laid as the app
-// lays it at Ride (src/app/core.ts: `start.loan = loanAt(start.level, start.poolUnlocks)`), because no ride
-// of the bots lays a loan: their tables of Land 3 never show the find (said to the riders' builder).
+// lays it at Ride (src/app/core.ts: `start.loan = loanAt(start.level, start.poolUnlocks)`). It was written
+// when no ride of the bots laid a loan; since the round B2 (main 817cc4b7) the riders' start lays it by the
+// same function (bots/riders.ts, `riderStart`), and this file stays the land's own hold of the first hand.
 // The bed is laid at a view of 1 by name. Every number of the game is read from the data.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
