@@ -49,7 +49,9 @@ CUT_L = 2.4     # a cut is this many L a side
 UP_L = 0.5      # and its middle this many L above the body's ground point
 FOOT_L = 1.0    # the floor under a body: the square this many L a side about its ground point
 ZOOM = 3
-SEEN = 0.1      # the share of a cut's pixels the added lay must change for its body to be shown
+SEEN = 0.1      # the share of the pixels of the body's own square (FOOT_L a side about the cut's middle) the added lay must
+                # change for its body to be shown. Of the whole cut until Dec 10, 2026: MEASURED on the upright phone's ride
+                # of main 57b00891 a body that stands alone and whole changes 0.03 of its cut, so none of 20 was shown.
 WAYS = {
     'tint': "THE COLOUR ALONE (the game, clear of a mark): the body's own picture in the ice's colour",
     'all': "THE FIFTH WAY ON EVERY HELD BODY: the same, and the body's own picture ADDED at the wash's strength",
@@ -149,8 +151,9 @@ def main():
             if x0 < 0 or y0 < 0 or x0 + side > W or y0 + side > H:
                 continue
             # a body the level hides (under an effect's light, behind its neighbours) shows nothing of its veil: its cut
-            # must change in SEEN of its pixels between the colour alone and the fifth way
-            if (np.abs(pics['all'][y0:y0 + side, x0:x0 + side].astype(np.int16) - pics['tint'][y0:y0 + side, x0:x0 + side].astype(np.int16)).max(axis=2) > 0).mean() < SEEN:
+            # must change in SEEN of the pixels of the body's own square between the colour alone and the fifth way
+            bx, by = x0 + (side - foot) // 2, y0 + (side - foot) // 2
+            if (np.abs(pics['all'][by:by + foot, bx:bx + foot].astype(np.int16) - pics['tint'][by:by + foot, bx:bx + foot].astype(np.int16)).max(axis=2) > 0).mean() < SEEN:
                 continue
             fx, fy = round(b['px'] - foot / 2), round(b['py'] - foot / 2)
             found.append((float(floor_l[fy:fy + foot, fx:fx + foot].mean()), b['id'], b, x0, y0))
