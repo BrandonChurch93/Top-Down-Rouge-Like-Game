@@ -4,7 +4,7 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
-## A PROMPT'S SEAL CLEAR OF THE DIMMED HEAD (O2659), THE POINTED RULE ON THIRTEEN MENUS (O2373), THE NAMES' MADE TABLE (O2754), OVER 05dfed5e (2:47 PM MT Dec 10, 2026, clock read)
+## A PROMPT'S SEAL CLEAR OF THE DIMMED HEAD (O2659), THE POINTED RULE ON TWELVE MENUS (O2373), THE NAMES' MADE TABLE (O2754), OVER 05dfed5e (2:47 PM MT Dec 10, 2026, clock read)
 
 One head over 05dfed5ed3dfe9ed6c76f4173df5f85392942b9d (handed in 1:47 PM Dec 10, listed by the lead's s2ao), main
 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it (no new join of main). The full sha is in the mail: this file is
@@ -46,6 +46,11 @@ PICKS (rule 24 (1), inside my files and the lent hunk):
   the module lays it, and the Pause beneath leaves its head word and its rule out whole (the Pause's own `cover`
   state). SEEN on the still: the Pause's crest (its seal and sprigs) stays on the Pause's top edge with no word
   under it, the prompt's seal below it. It is the frame's ornament and no word is covered; it is not judged.
+- (e) THE LINE OF A PAUSE THE GAME LAID goes out with the head in that one window (`run.pause.stalled` stands by
+  the head; src/ui/binders/pause.ts lays it where the head is): the clause of tests/ui/binders/pause-stalled.test.ts
+  now holds it present in every file that holds the Pause's head (59 of 60), absent with the head in the one
+  (leave_prompt sideways phone Text 150), and never absent on the Pause itself. Reason: the player read it on the
+  Pause before the prompt opened, and it stands again when the prompt closes.
 - (d) carry-layouts' count "the build's own" counts the in-place moments with the build's other moments.
 SEEN, NOT MINE TO MOVE HERE (STATED, by stills of the built page): where a prompt's head is one line, the diamond of
 the rule under it touches the capitals of the head word. It stands so in the planning's own windows on main
@@ -59,12 +64,21 @@ and the build's below at true size (each under 1.1 MB, the script proves the two
 twenty-four made small. The stills are the built page's, each file opened from outside (window.showcase.openScreen);
 "before" is a build of this head with the twelve copies of 05dfed5e laid back for that build alone, then restored.
 
-### O2373 (taken by rule 24 (6)): the pointed rule on thirteen menus
-- 843d7130 RED, 6895dbb9 CURE: new `src/ui/binders/g2/pointed.ts`; thirteen menus' `bind` lay the kit's pointed rule
-  once, after every other hand. tests/ui/binders/g2-pointed-rule.test.ts 3 of 3. MEASURED by the test: 1605 files,
-  4430 stand-in rules, 0 kept, 4318 laid.
+### O2373 (taken by rule 24 (6)): the pointed rule on twelve menus
+- 843d7130 RED, 6895dbb9 CURE: new `src/ui/binders/g2/pointed.ts`; the menus' `bind` lay the kit's pointed rule
+  once, after every other hand. tests/ui/binders/g2-pointed-rule.test.ts 3 of 3.
+- MY FAULT, FOUND BY THE WHOLE LIST BEFORE ANY MAIL: 6895dbb9 was pushed on its own test alone and turned ten test
+  files red (41 clauses: each held a bound file to the file as composed, and the rule is laid now). CURED in the
+  commit after the record's: nine of them read the composed side with the rule laid (`ruled` of g2-kit.ts, or
+  `layPointedRules` where the test builds its own showing); no assertion is dropped.
+- TWELVE, NOT THIRTEEN: src/ui/binders/abandon_confirm.ts is G3's file and his own piece lays the rule there
+  (`layOwnPointedRules`); my wrap of its `bind` is taken out again (the file is as at 05dfed5e) and its test is
+  untouched. MEASURED by the test: 1567 files, 4335 stand-in rules, 0 kept, 4223 laid.
 - PICK: the Title is not in it: floor reader 7's b965de97e1ee8efd38d1acc3856a53f22b2ee27c holds the Title's and is
   not on main; I take it after it lands.
+- WHERE IT MEETS G3 (said to him 2:54 PM, his answer 3:04 PM): his tests/ui/binders/g3-pointed-rules.test.ts turns
+  red by its own design the day Loadout and Main lay their rule; the cure (names out of COPIED_RULES) is his, when
+  my head stands under his line.
 - Sheet (scratch): /tmp/one/nh/rule-sheet.jpg.
 
 ### O2754 (d): what is in this head and what is not
