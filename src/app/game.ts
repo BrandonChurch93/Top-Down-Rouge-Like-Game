@@ -2146,7 +2146,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
-    lists() { refresh(); return stale ? [] : listBoxes(composed); },
+    lists() { refresh(); return stale ? [] : listBoxes(composed, kit.register.list_fade?.pt); },
     capsShown() {
       refresh();
       if (composed === null) return [];

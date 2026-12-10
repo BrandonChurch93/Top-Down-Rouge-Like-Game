@@ -1058,11 +1058,16 @@ try {
   // down and is longer than its box (the page's door `lists()`): the canvas is read, the wheel is turned over
   // the list's middle by half the list's height, and the canvas is read again. Above the list's top and under
   // its foot, in the rows of the canvas no list of the screen stands in, NO PIXEL MAY DIFFER: what moves with a
-  // list is inside its window. The canvas is read twice before the wheel as well: a page that does not stand
+  // list is inside its window. A list's rows here are its box and one soft end's length over and under it (the
+  // page's door names the length, `soft`): at an end that cuts nothing the painter's mask reaches that far, so
+  // that the glow of a lit row and a row's shadow stand whole past the box (src/ui/paint.ts `endBands`); MEASURED
+  // on the upright phone, Upgrades at its top: the lit first row's glow stands 21 px over the list's box. The canvas is read twice before the wheel as well: a page that does not stand
   // still there (a part that plays) is a NOTE and is not judged. No number of the game is typed: the boxes
   // are the page's.
   if (only === null || only === 'cut') {
-    for (const [name] of windows) {
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    const oneScreen = process.argv.find((a) => a.startsWith('screen='))?.slice('screen='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
       const page = await context.newPage();
       const faults = [];
@@ -1079,15 +1084,17 @@ try {
         });
         return { ...got, picture: decodePng(new Uint8Array(Buffer.from(got.url.split(',')[1], 'base64'))) };
       };
-      /** The rows of the canvas no list of the screen stands in (a list's box grown to whole pixels), and the pixels of them that differ between two readings. */
+      /** The rows of the canvas no list of the screen stands in (a list's box and its soft end's reach, grown to whole pixels), and the pixels of them that differ between two readings. */
       const differ = (a, b, lists) => {
         if (a.picture.width !== b.picture.width || a.picture.height !== b.picture.height) return { rows: 0, pixels: -1, first: null };
         const { width, height, data } = a.picture;
+        // The soft end's length the page names of a list a thing of which is cut (`soft`), the longest of them.
+        const reach = Math.max(0, ...lists.map((l) => l.soft ?? 0));
         let rows = 0;
         let pixels = 0;
         let first = null;
         for (let y = 0; y < height; y += 1) {
-          if (lists.some((l) => y >= Math.floor(l.y) && y < Math.ceil(l.y + l.height))) continue;
+          if (lists.some((l) => y >= Math.floor(l.y - reach) && y < Math.ceil(l.y + l.height + reach))) continue;
           rows += 1;
           for (let x = 0; x < width; x += 1) {
             const i = (y * width + x) * 4;
@@ -1103,7 +1110,7 @@ try {
       let judged = 0;
       for (const m of moments) {
         const [id, moment] = m.split('/');
-        if (done.has(id)) continue;
+        if (done.has(id) || (oneScreen !== null && id !== oneScreen)) continue;
         const ok = await page.evaluate(([i, mo]) => { try { window.game.openScreen(i, mo); return window.game.screen().id === i; } catch { return false; } }, [id, moment]);
         if (!ok) continue;
         const rest = await read();
@@ -1113,15 +1120,21 @@ try {
         const again = await read();
         const still = differ(rest, again, rest.lists);
         if (still.pixels !== 0) { console.log(`page-check: NOTE  ${name}: cut: ${m} does not stand still before the wheel (${still.pixels} pixels differ outside its lists): not judged`); continue; }
-        await page.mouse.move(rest.left + (list.x + list.width / 2) * rest.kx, rest.top + (list.y + list.height / 2) * rest.ky);
+        // The pointer rests at the canvas's corner at both readings and stands over the list only to turn the
+        // wheel: what a pointer lights as it rests on a row (and what a screen says of the row it rests on) is
+        // then the same in both.
+        await page.mouse.move(rest.left, rest.top);
         const hovered = await read();
+        await page.mouse.move(rest.left + (list.x + list.width / 2) * rest.kx, rest.top + (list.y + list.height / 2) * rest.ky);
         await page.mouse.wheel(0, (list.height / 2) * rest.ky);
+        await page.mouse.move(rest.left, rest.top);
         const turned = await read();
         const now = turned.lists.find((l) => l.name === list.name) ?? null;
         if (now === null || now.at === list.at) { console.log(`page-check: NOTE  ${name}: cut: ${m}: the wheel did not move the list ${list.name}: not judged`); continue; }
-        const out = differ(hovered, turned, [...hovered.lists, ...turned.lists]);
+        const past = differ(hovered, turned, [...hovered.lists, ...turned.lists]);
         judged += 1;
-        say(out.pixels === 0 && faults.length === 0, `${name}: cut: ${m}: the list ${list.name} wheeled from ${list.at} to ${now.at}: outside the rows of its lists (${out.rows} rows of the canvas) ${out.pixels} pixels differ${out.first === null ? '' : `, the first at ${out.first.x}, ${out.first.y}`}${faults.length ? `; faults: ${faults.join('; ').slice(0, 200)}` : ''}`);
+        if (stills && past.pixels !== 0) for (const [word, got] of [['before', hovered], ['after', turned]]) writeFileSync(`${out}/cut--${name}--${id}--${moment}--${word}.png`, Buffer.from(got.url.split(',')[1], 'base64'));
+        say(past.pixels === 0 && faults.length === 0, `${name}: cut: ${m}: the list ${list.name} wheeled from ${list.at} to ${now.at}: outside the rows of its lists (${[...hovered.lists, ...turned.lists].map((l) => `${l.name} ${l.axis} ${Math.round(l.x)},${Math.round(l.y)} ${Math.round(l.width)}x${Math.round(l.height)} soft ${l.soft === undefined ? 'none' : Math.round(l.soft)}`).filter((w, i, all) => all.indexOf(w) === i).join('; ')}; ${past.rows} rows of the canvas) ${past.pixels} pixels differ${past.first === null ? '' : `, the first at ${past.first.x}, ${past.first.y}`}${faults.length ? `; faults: ${faults.join('; ').slice(0, 200)}` : ''}`);
       }
       say(judged > 0, `${name}: cut: ${judged} screens with a list longer than its box were wheeled and judged`);
       await context.close();
