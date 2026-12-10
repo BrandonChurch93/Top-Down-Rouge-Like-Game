@@ -372,8 +372,14 @@ export function shapeFacts(): ShapeFacts {
  * Every picture it lays, the trap's and the Thunder Bell's, stands in the common pack
  * (tests/world/effects/stormward.test.ts holds the three). The Maelstrom's words `ice` and `fire` stand on main
  * with it; its ice ring's two frames do not, so it stays. A working look, as the others.
+ * THE FROSTFIRE MAELSTROM HAS LEFT IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): both
+ * things it waited on stand on main 57b00891, merged under this tree: the rules write `ice` and `fire` on its
+ * two rings (src/sim/weapons/frostfire_maelstrom.ts) and the ice ring's two frames stand in the common pack
+ * (public/assets/common/pack.json, `fx-horn/front-a` and `front-b`; tests/world/effects/maelstrom.test.ts holds
+ * both). The scene lists the shatter's item where a painter answers the look, which is from this line on. The
+ * list is empty; it stays for the next look that must wait. A working look, as the others.
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['frostfire_maelstrom'];
+export const WAITS_ON_A_LOOK: readonly string[] = [];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):

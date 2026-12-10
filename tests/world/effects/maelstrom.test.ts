@@ -375,7 +375,6 @@ describe('the Frostfire Maelstrom in the game\'s register', () => {
     }
   }
   for (const t of [0, 0.5]) EVERY.push([`the shatter at ${t} of its life`, item({ shape: 'circle', state: MAELSTROM_SHATTER, size: 0, size2: 0, t, id: -1024 }), 500]);
-  const isIce = (f: string): boolean => HALVES.includes(f);
   const isFire = (f: string): boolean => f.startsWith(`${TRAIL_PART}/`) || f.startsWith(`${FIREBALL_PART}/`);
 
   it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT (RED before the build: the list held it and the register was handed no line): the game\'s register is handed the look\'s one painter for every form, for the common pack, with the word of a look held down inside a danger mark (l.1208), and it lays for each ring and for the shatter what the look\'s own line lays', () => {
