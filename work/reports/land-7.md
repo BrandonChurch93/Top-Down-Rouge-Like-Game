@@ -3,6 +3,97 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 16: THE KNIGHT WHO ONLY RIDES AWAY, AND THE THIRD PLACE (Dec 9, 2026; written 8:06 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. It takes up two lines pieces
+13 to 15 named NOT DONE: the knight who rides round the wall away from the giant, and addendum 011's far
+slot of the third place ("none met" till now: this knight meets it). Keeper's numbers since piece 15: row N
+is O2473, row O (the Blight Curse's return) is O2475; the lead ruled O at 7:58 PM: it stands as built.
+
+### What the sha holds
+
+- `tests/lands/la7/giant-loop.test.ts` grows from 72 tests to 118, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The tests of pieces 13 to 15 are as they were (the far way's keep their names).
+- A third way, ROUND, three giants, two seeds, four loops each: from the ring's lock the knight only rides
+  away, at full speed, out to the wall on the side away from the giant, then round it. His steer is the
+  boss builder's `kites` (`tests/sim/boss/giant-heavy-level.test.ts`), mark for mark, read not edited.
+- Held on ROUND, as on FAR (kit/addenda/005, rules 1 to 4; l.614; LR67): the loop comes round four times,
+  each with its opening; no loop tells more than three; the added attack only last; each tell its time;
+  where both inherited slots passed the added attack is told two slots and two rests on; the opening's time.
+- Held new, on FAR and ROUND both (kit/addenda/010 rule 4; kit/addenda/011 rules 3 and 4), in the loops
+  from the second on in which the giant stood under no freeze:
+  - the third place tells one attack at most; where the knight is not beyond the far end of the added
+    attack's When on its first tick, the attack is told on that tick; beyond it, inside the place's time;
+  - where the knight is beyond that end on the place's first tick and nothing is told in it, he was beyond
+    it on every tick of the added attack's own time (tell, strike and recovery at their plain values), and
+    the fight says open on the tick that time ends, for the opening's time;
+  - the Giant Heavy's rides ROUND hold such a place (addendum 011's own subject).
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-loop.test.ts` | 118 passed, 14.16 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 12 files, 374 passed, 2 expected fail (D1, D2), 99.30 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites, 1 | the added attack's own time made one tick longer in the file, the file run, the file put back | 2 failed, 116 passed |
+| the test bites, 2 | a passed slot made one tick longer in the count of the third place, the file run, the file put back (`cmp` same) | 8 failed, 110 passed |
+
+NO RED FIRST: the new tests passed at their first run (a reading was printed before they were written, so
+they were written to what the addenda say and the rides then read the same). The two bites stand for it.
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides ROUND read (MEASURED, `LA7_SAY=1`; a loop's told attacks, i the inherited move, A the added)
+
+| Giant | Seed | Loop 1 | Loop 2 | Loop 3 | Loop 4 | Third places that told nothing |
+| --- | --- | --- | --- | --- | --- | --- |
+| Swarmer | 20261202 | A | A | A | A | 0 |
+| Swarmer | 20261203 | i A | i A | i A | i A | 0 |
+| Pack Flanker | 20261202 | i A | i A | i A | A | 0 |
+| Pack Flanker | 20261203 | i A | i A | i A | i A | 0 |
+| Heavy | 20261202 | i A | i | A | A | 1 (loop 2) |
+| Heavy | 20261203 | i | A | i | A | 2 (loops 1 and 3; loop 1 read, not judged) |
+
+- THE THIRD PLACE, 34 loops read of the 36 from the second on (two stood under a freeze): 26 told the added
+  attack on the place's first tick, 6 the inherited move on it (the knight at the touch, 0.96 L: the swap
+  of l.144, as piece 13 met it), 2 told nothing. No attack was told later than its place's first tick.
+- THE TWO THAT TOLD NOTHING are the Heavy's: the knight 5.09 L and 5.08 L off on the first tick (the Slam's
+  When ends at 4 L), never nearer than 4.37 L in the 168 ticks of the Slam's own time (60, 48 and 60), the
+  fight open on tick 168 for 120. So the rider who only rides away is handed the Heavy's opening with no
+  Slam in 3 loops of 8 (loop 1 of seed 20261203 reads the same, 604 ticks to its opening; not judged, its
+  first tick is not read off the state). Addendum 011 names that UNKNOWN ("How often a rider can keep
+  beyond 4 L for the whole slot") and its lever Brandon's (rule 7): a row for the keeper, marked nowhere.
+- The Pounce Chain against a rider beyond 6 L (addendum 011's second UNKNOWN): not met. At the first tick
+  of the Hound's third place the knight was 2.5 to 4.7 L off in all eleven loops read; the chain was told.
+- The loop is not stalled: every one of the 24 loops ROUND came to its opening; the longest ran 604 ticks
+  to it (Heavy, loop 1), the shortest 372 (Swarmer).
+- THE FREEZE: one ride ROUND (Hound, seed 20261202, 23 ticks, in loop 1).
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file)
+
+- ROUND is the boss builder's rider copied, not a new one: one knight for both his readings and mine.
+- The third place's first tick is counted from the loop's start (a move told while its slot stood open fills
+  its place to its recovery's end; a passed slot runs its length; the land's rest after each). A loop under
+  a freeze slides and is not read (counted: 2); the first loop is not read (its first tick is not on the
+  ring's lock).
+- "Beyond" is asked of the knight's distance before and after a tick both, middle to middle.
+- "Such a place is met" is asked of the Heavy ROUND alone: the addendum's own subject. Of the others it is
+  counted.
+- Nothing told in a third place with the knight too near (addendum 010's rest in the place): not met, not
+  held.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the first loop's places to the tick; the bonus on the FAR and ROUND ways; a second Slam ridden
+  round behind; a knight who turns while riding.
+- UNKNOWN: which weapon of the bed's freezes; the Pounce Chain beyond 6 L (not met).
+- Parked as before: D1 (O2359), D2 (the lords' 915f2457, not taken yet by the lead's word of 7:58 PM), the
+  lure and runner todos, O1380 step 3, E3 and E4, the wide window, the open cue (O2473), O2435, the Level
+  Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 15: THE OPENING'S BONUS ON THE REAL LOOP (Dec 9, 2026; written 7:55 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
