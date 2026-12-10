@@ -129,6 +129,10 @@ export const bind: Binder = (elements, { state }) => {
   // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
   // Laid before all else, so that a file shown with no run on hand wears it too.
   layPointedRules(elements);
+  // The rule over a card's closing line (the look sample's line 146; src/ui/plain-rule.ts): the kit's plain rule
+  // in the place of the file's hair line by code. With a run and with none, and before a line's fate is told, so
+  // that a rule that goes with its line goes as the kit's piece too.
+  for (const card of [...each(elements)].filter(isCard)) for (const el of each([card])) if (el.name === RULE) layPlainRule(el);
   if (state === null) return;
   bindHud(elements, state);
   const overlay = chestOf(state);
@@ -149,10 +153,6 @@ export const bind: Binder = (elements, { state }) => {
     if (again === undefined) { place.set(card.name, at); next += 1; }
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
-    // The rule over the closing line (the look sample's line 146; src/ui/plain-rule.ts): the kit's plain rule in
-    // the place of the file's hair line by code, laid before the line's fate is told so that a rule that goes
-    // with its line goes as the kit's piece too.
-    for (const el of each([card])) if (el.name === RULE) layPlainRule(el);
     bindChange(card, change, state, overlay.choices);
     // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
     // picture the card still shows, so not under a cue's that was taken off above.

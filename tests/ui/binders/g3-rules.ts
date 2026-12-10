@@ -4,6 +4,7 @@
 import { each, kids } from '../../../src/ui/bind';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement } from '../../../src/ui/layouts';
+import { layPlainRule } from '../../../src/ui/plain-rule';
 import { RULE_ARM, RULE_STAR, layPointedRules } from '../../../src/ui/pointed-rule';
 
 /** The kit's piece of the diamond a rule by code holds, and the word of its state. */
@@ -56,5 +57,11 @@ export function pointedFaults(rule: LayoutElement): string[] {
 export function ruled(elements: LayoutElement[]): LayoutElement[] {
   const copy = structuredClone(elements);
   layPointedRules(copy);
+  return copy;
+}
+/** A tree as carried, every hair line `rule` of a card of it laid as the kit's plain rule (src/ui/plain-rule.ts): what the binder of the choice of a change leaves of a card it tells nothing. */
+export function plainRuled(elements: LayoutElement[]): LayoutElement[] {
+  const copy = structuredClone(elements);
+  for (const card of [...each(copy)].filter((el) => el.name.startsWith('card '))) for (const el of each([card])) if (el.name === 'rule') layPlainRule(el);
   return copy;
 }
