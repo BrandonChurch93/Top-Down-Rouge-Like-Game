@@ -2,6 +2,61 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 5: `src/sim/boss/runner-la8.ts`
+
+Written Dec 10, 2026, 8:49 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 4.
+306 mutants, 237 killed, 69 live.
+
+- THE FIRST SWEEP (MEASURED, alone, 8:14:38 to 8:34:20 AM MT; beside it only reads and two mails on O2696)
+  against the file's two test files (`tests/sim/boss/runner-la8.test.ts`, 59 tests, and
+  `runner-la8-pillars.test.ts`, 14): 212 killed, 94 lived.
+- TESTS ADDED, one new file, `tests/sim/boss/runner-la8-back.test.ts` (10 tests, limit 60,000 ms by name). No
+  rule is new in it; each says of a place the fixtures never came to what the card and the file's PICKs say:
+  - a ring off the floor's origin (the fixture's stands on it): which stretches are laid, and the ride back
+    to a rail and along it, are the same, moved with the ring (l.257, l.258, l.337, l.359);
+  - a pillar that only touches the chariot at a quarter's end takes no stretch ending there (l.262); a long
+    solid along a quarter's middle, its ends far off the rail, takes the quarter at the place nearest its
+    spine (l.265, six mutants);
+  - back to the nearest rail from every side: the quarter it comes onto is named by the point behind it
+    (l.313); beside a spoke the spoke is the nearest rail, each of the four (l.337 to l.339: before this
+    no test came back to the rails at a spoke other than north's, and a mutant that never offered the
+    other three lived); by a junction whose spoke and whose quarter are not laid it takes the junction's
+    other quarter (l.345, l.348);
+  - a stride that ends on a junction leaves it on the leg it took there (l.360, both ends of a spoke;
+    HAND-SET state, said so in the test);
+  - a solid on its way back to the rails is rounded and never entered (l.460: the mutant walked through).
+- THE RERUN of the 94 against the new file (MEASURED, alone, 8:43:23 to 8:48:09 AM MT): 25 more killed, the
+  25 the tests were written for; 69 live. After each sweep `git status` named no source file.
+- THE 69 THAT LIVE (STATED, each read):
+  - 22 are a `+ 0` made `- 0`, the nought's sign alone.
+  - 13 are the same program: `leg.way > 0` made `>=` (6; a way is 1 or -1), a `*` by a way or by CLOCKWISE
+    made `/` (6; both are 1 or -1), and l.167's half turn added or taken (1; `aimOf` wraps to one point).
+  - 11 in the reckoning of a quarter among solids (l.261 to l.281) answer the same: the edge of a quarter is
+    its end, asked first (l.261 twice); a spine of no length or one through the ring's middle gives a place
+    that is no number, which holds nothing (l.265 `>`, l.270, l.273 twice, l.277's `continue`); a spine that
+    only touches the circle is caught at its nearest place (l.277 `<`); the two roots are one pair (l.280);
+    a crossing at a spine's very end is the end's own place, asked first (l.281 twice).
+  - 5 answer the same in `nearest`: a fifth point is the first again and as near (l.335, l.346); l.338's
+    three differ only for a chariot on the ring's very middle, where the inner circle is offered first and
+    is as near.
+  - 2 are the same by the file's own order: on and a leg are set and cleared together (l.401's last `||`,
+    l.445).
+  - 12 are NOT HELD, the edge of a rounding: they differ only where two reckoned lengths are equal to the
+    last bit or lie within SAME of each other (l.314, l.315, l.324, l.357, l.360 three times, l.452 twice,
+    l.473 twice, l.495). No test of mine sets such an equality.
+  - 3 are NOT HELD, guards of `halt` (l.401's first three `||`): they differ only for a fight on a leg whose
+    data names no rails, or whose ring or body is gone. UNKNOWN whether the frame calls `halt` on one.
+  - 1 is NOT HELD: l.471, five hops made four. It differs only for a stride that passes five junctions; the
+    fixture's stride is far from a quarter of the inner circle (HAND-SET lengths, the stand-ins of the test
+    files: MEASURED by a probe since removed, a step of 0.04 L on the fight's first tick against a quarter
+    of 4.7 L). UNKNOWN for the game's own data, which does not name the rails yet.
+- MEASURED at the end, alone: `npx tsc --noEmit` 8:48:40 to 8:49:00 AM MT, exit 1, 105 lines, none outside
+  tests/world/effects (not mine); the three runner files with the scanners (tests/no-clock, engine-math,
+  tools/picks, tools/picks-unnamed, data/picks, tools/skips), 9 files, 166 passed, 8:49:00 to 8:49:09 AM MT;
+  `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole `npm test`, the build, any stored ride. `src/data/MANIFEST.json` does not move; no
+  stored ride moves. Free disk 5,026 MB.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 4: `src/sim/boss/bombardier-la8.ts`
 
 Written Dec 10, 2026, 8:14 AM MT (clock read). No line of the source is changed (the pipeline builder's loan of
@@ -212,7 +267,7 @@ file). Every sweep ran alone on the machine, nothing beside it.
   - 3 need the world's tick 0: l.451 and l.516 (a giant's axis given on tick 0), l.673 (a body first in view
     on tick 0).
   - 2 are a tie of two bodies of one file level on its bearing: l.654, l.655 (the file's first and last).
-  - 1 is the same program in the module's own order (MENDED Dec 10, 2026, 8:40 AM MT: I first wrote it NOT
+  - 1 is the same program in the module's own order (MENDED Dec 10, 2026, 8:39 AM MT: I first wrote it NOT
     HELD with an UNKNOWN, and that was wrong; the keeper's O2696, read by the floors builder at 8:32 AM MT
     and by me): l.318, the guard of `lanesInPlay` (`o.id === but ||` made `&&`). It could differ in two
     places and does in neither. A body neither the enemies' nor a giant: `gridPart` answers null for it
