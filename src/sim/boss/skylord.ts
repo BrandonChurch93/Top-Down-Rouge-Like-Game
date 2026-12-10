@@ -445,6 +445,17 @@ export interface SkylordSeams extends BeatSeams {
    * the perch's place. The role takes the block off the floor.
    */
   crashed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, lane: Lane, block: Block): { at: Vec; openS: number };
+  /**
+   * Asked last on every tick of the role's move, a held tick too: true while the land's card lets no helper
+   * of the fight begin an attack (LA3-blighted-mire.md l.96 "They never take part in the Feeding Reach beat
+   * and may not attack during it"; l.116 "no Plague Mosquito attack tells or other attacks may overlap
+   * it"). The role then writes the contract's hold on every living helper (`Enemy.holdAttackUntil`), to the
+   * tick after the helpers' next step, tick for tick: a helper begins no card while the answer stands, and
+   * "a card under way goes on" (the contract's words), so a signature answers true early enough for a card
+   * told before to be over. The hold ends of itself with the answer: the role takes none off, and leaves a
+   * hold that stands longer (a beat's grace, the frame's) as it is. False, or no seam: nobody is held.
+   */
+  quiet?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
 }
 
 const NO_LANE: Lane = { x0: 0, y0: 0, x1: 0, y1: 0, length: 0 };
