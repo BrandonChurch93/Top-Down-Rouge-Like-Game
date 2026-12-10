@@ -2094,8 +2094,14 @@ function paysNothing(e: Enemy): boolean {
  * (Host.hurt, with `died`: its hand plays the cards of a death, as for a kill).
  * PICK (ENEMIES-behaviours.md l.59, "On health reaching zero ... drop the regular's ordinary class experience
  * gem at its feet"; l.283 says "not a rider kill" of the Sapper itself and nothing of the bodies its blast
- * kills): such a body leaves what the Sapper leaves, its gems and its coins where it fell and an elite its
- * chest, with no credit of a kill: no event of a kill is sent, no count of the run's kills rises.
+ * kills): such a body leaves what the Sapper leaves, its gems and its coins where it fell, with no credit
+ * of a kill: no event of a kill is sent, no count of the run's kills rises (the lead's word en22 of Dec 9,
+ * 2026, 8:59 PM MT: the pick stands).
+ * An elite so felled leaves nothing (ENEMIES-elites.md l.21, "Only an actual rider kill drops the elite's
+ * reward: one upgrade chest ..., plus elite experience and `pouch` gold"; the lead's ruling en22: "an elite
+ * felled by anything but the rider leaves none of the chest, the elite experience and the pouch gold"): the
+ * field's drop is not asked for it (an elite's is its elite gem and its pouch, src/sim/field, drop), nor
+ * the chest.
  */
 function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   if (e.gone) return;
@@ -2107,10 +2113,7 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
     cinderFall(state, ctx, hostOf(state, ctx), e);
     rulesDied(state, ctx, hostOf(state, ctx), e);
   }
-  if (!paysNothing(e)) {
-    ctx.modules.field.drop(state, ctx, e, false);
-    if (isElite(e)) ctx.modules.chests.drop(state, ctx, { x: e.pos.x, y: e.pos.y }, 'elite');
-  }
+  if (!paysNothing(e) && !isElite(e)) ctx.modules.field.drop(state, ctx, e, false);
   noteDeparture(state, e, false, null);
 }
 
