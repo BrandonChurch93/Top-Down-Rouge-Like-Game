@@ -86,9 +86,29 @@ export const lengthOf = (a: Act): number => a.until - a.since;
 type Capsule = Extract<HazardShape, { kind: 'capsule' }>;
 type Circle = Extract<HazardShape, { kind: 'circle' }>;
 type Sector = Extract<HazardShape, { kind: 'sector' }>;
+/**
+ * A lane's line: a capsule as it is, and the contract's box (the card's rectangle a lane hurts by) read as
+ * the capsule that lies in it, its two round ends drawn in by its half width, or laid across it where it is
+ * shorter than it is wide. No other shape is a line.
+ */
+export function laneLine(shape: HazardShape): Capsule | null {
+  if (shape.kind === 'capsule') return shape;
+  if (shape.kind !== 'box') return null;
+  const half = Math.hypot(shape.hx, shape.hy);
+  if (!(half > 0)) return { kind: 'capsule', x0: shape.x, y0: shape.y, x1: shape.x, y1: shape.y, r: 0 };
+  const ux = shape.hx / half;
+  const uy = shape.hy / half;
+  if (half >= shape.w) {
+    const reach = half - shape.w;
+    return { kind: 'capsule', x0: shape.x - ux * reach, y0: shape.y - uy * reach, x1: shape.x + ux * reach, y1: shape.y + uy * reach, r: shape.w };
+  }
+  const reach = shape.w - half;
+  return { kind: 'capsule', x0: shape.x + uy * reach, y0: shape.y - ux * reach, x1: shape.x - uy * reach, y1: shape.y + ux * reach, r: half };
+}
 export function capsule(m: Mark): Capsule {
-  if (m.shape.kind !== 'capsule') throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
-  return m.shape;
+  const line = laneLine(m.shape);
+  if (!line) throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
+  return line;
 }
 function circle(m: Mark): Circle {
   if (m.shape.kind !== 'circle') throw new Error(`${m.attack}: a ${m.shape.kind}, no ring`);

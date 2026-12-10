@@ -164,7 +164,9 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     expect(printedLane(h)).toEqual(lane);
     expect(h.group).toBeUndefined();
     expect(h.mark?.from).toBe(f.state.clock.tick);
-    expect(h.shape.kind).toBe('capsule');
+    // The crack hurts on the rectangle itself, the contract's box (lane.ts, laneTold; the row O779).
+    expect(h.shape).toEqual(h.mark?.shape);
+    expect(h.shape.kind).toBe('box');
     expect(inside(h.shape, { x: (lane.x0 + lane.x1) / 2, y: (lane.y0 + lane.y1) / 2 })).toBe(true);
     expect(h.liveAt).toBe(f.state.clock.tick);
     expect(h.endAt).toBe(c.hotUntil);
