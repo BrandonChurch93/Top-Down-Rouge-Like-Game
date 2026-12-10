@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""
+What a weapon's ride (rooted_ride.mjs) says of the shapes it roots at the knight's place, and the moments the
+sweep's stills are made at.
+
+  python3 assets-src/fx-curse/rooted_moments.py <scan.json> [--jumps] > <moments.json>
+
+READ FROM THE RULES' OWN SHAPES, form by form: every kind of shape the weapon lists (with its word and its
+phase), on how many steps, and how far its ROOT stands from the knight's place on those steps. The root of a
+capsule is its first end; of a sector its point; of a box the nearest of its two ends and its middle; of a
+circle or a ring its middle. A shape is ROOTED AT THE KNIGHT on a step where that gap is no more than the
+knight's own body (`rider_body_radius_L` of src/data/settings.json, read by name). A LINE is a capsule, a
+sector or a box (the lead's words: a line, a beam, a cone or a thread); a circle or a ring about him is counted
+and not swept.
+
+THE MOMENTS: for each form and each kind of rooted line, four ways (the foe to the right, down the screen, to
+the left, up the screen: the world's y runs down the screen): the EARLIEST shape of the ride whose way lies
+within NEAR degrees of that way, else within WIDE, else the nearest there is (said as `off`). The still's step
+is the middle of the steps the rules list that shape alive (not its tell); a shape of ONE step is shown AFTER
+steps later, as its look lingers. No step under an overlay is taken.
+--jumps (the Blight Curse): also threads NOT rooted at the knight that run up the screen (a jump from foe to
+foe), the first two, and the first that passes within the knight's body of his place.
+"""
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+NEAR, WIDE = 15, 35      # PICK, degrees: how near a way must lie to be called that way
+AFTER = 3                # PICK, steps: a shape of one step is shown this many steps later
+WAYS = {'right': 0, 'down': 90, 'left': 180, 'up': -90}
+LINES = ('capsule', 'sector', 'box')
+
+
+def turn(a, b):
+    d = (a - b + 180) % 360 - 180
+    return abs(d)
+
+
+def root_of(shape, kx, ky):
+    """(gap from the knight, way in degrees, reach) of a shape's root against the knight's place."""
+    k = shape['kind']
+    if k == 'capsule':
+        dx, dy = shape['x1'] - shape['x0'], shape['y1'] - shape['y0']
+        return math.hypot(shape['x0'] - kx, shape['y0'] - ky), math.degrees(math.atan2(dy, dx)), math.hypot(dx, dy)
+    if k == 'sector':
+        return math.hypot(shape['x'] - kx, shape['y'] - ky), math.degrees(shape['dir']), shape['rOuter']
+    if k == 'box':
+        hx, hy = shape['hx'], shape['hy']
+        ends = [(math.hypot(shape['x'] - hx - kx, shape['y'] - hy - ky), math.degrees(math.atan2(hy, hx)), 2 * math.hypot(hx, hy)),
+                (math.hypot(shape['x'] + hx - kx, shape['y'] + hy - ky), math.degrees(math.atan2(-hy, -hx)), 2 * math.hypot(hx, hy)),
+                (math.hypot(shape['x'] - kx, shape['y'] - ky), math.degrees(math.atan2(hy, hx)), math.hypot(hx, hy))]
+        return min(ends, key=lambda e: e[0])
+    return math.hypot(shape['x'] - kx, shape['y'] - ky), None, shape.get('r', shape.get('rOuter'))
+
+
+def main():
+    scan = json.load(open(sys.argv[1]))
+    body = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))['rider_body_radius_L']['value']
+    track, covered = scan['track'], set(scan['covered'])
+    kinds, lives = {}, {}
+    for l in scan['lines']:
+        kx, ky = track[l['step'] - 1][0], track[l['step'] - 1][1]
+        for s in l['shapes']:
+            gap, way, reach = root_of(s['shape'], kx, ky)
+            key = (l['form'], s['shape']['kind'], s.get('what'), s['phase'])
+            row = kinds.setdefault(key, {'steps': 0, 'rooted': 0, 'least': gap, 'most': gap})
+            row['steps'] += 1
+            row['rooted'] += gap <= body
+            row['least'], row['most'] = min(row['least'], gap), max(row['most'], gap)
+            if s['shape']['kind'] in LINES and s['phase'] != 'tell':
+                lives.setdefault((l['form'], s['shape']['kind'], s['id']), []).append((l['step'], l['tick'], l['rank'], gap, way, reach, s['shape']))
+    moments, jumps = [], []
+    by = {}
+    for (form, kind, sid), steps in lives.items():
+        steps.sort()
+        first = steps[0]
+        mid = steps[len(steps) // 2]
+        show = mid[0] if len(steps) > 1 else first[0] + AFTER
+        if show > scan['steps'] or any(st in covered for st in range(first[0], show + 1)):
+            continue
+        at = mid if len(steps) > 1 else first
+        entry = {'form': form, 'kind': kind, 'id': sid, 'laid': first[0], 'show': show, 'tick': at[1], 'rank': at[2], 'gap': at[3], 'way': at[4], 'reach': at[5], 'listed': len(steps), 'shape': at[6]}
+        if at[3] <= body:
+            by.setdefault((form, kind), []).append(entry)
+        elif '--jumps' in sys.argv and kind == 'capsule':
+            jumps.append(entry)
+    for (form, kind), entries in sorted(by.items()):
+        entries.sort(key=lambda e: e['laid'])
+        for name, angle in WAYS.items():
+            pick = next((e for e in entries if turn(e['way'], angle) <= NEAR and e['reach'] > 0), None) \
+                or next((e for e in entries if turn(e['way'], angle) <= WIDE and e['reach'] > 0), None) \
+                or min(entries, key=lambda e: turn(e['way'], angle))
+            moments.append({**pick, 'asked': name, 'off': round(turn(pick['way'], angle), 1)})
+    if '--jumps' in sys.argv:
+        jumps.sort(key=lambda e: e['laid'])
+        ups = [e for e in jumps if turn(e['way'], -90) <= 25 and e['reach'] > 1.2][:2]
+        for e in ups:
+            moments.append({**e, 'asked': 'jump-up', 'off': round(turn(e['way'], -90), 1)})
+        for e in jumps:
+            s = e['shape']
+            kx, ky = track[e['laid'] - 1][0], track[e['laid'] - 1][1]
+            dx, dy = s['x1'] - s['x0'], s['y1'] - s['y0']
+            l2 = dx * dx + dy * dy
+            u = max(0.0, min(1.0, ((kx - s['x0']) * dx + (ky - s['y0']) * dy) / l2)) if l2 > 0 else 0.0
+            if math.hypot(kx - (s['x0'] + u * dx), ky - (s['y0'] + u * dy)) <= body and e not in ups:
+                moments.append({**e, 'asked': 'jump-past', 'off': None})
+                break
+    for m in moments:
+        t = track[m['show'] - 1]
+        m['knight'] = [t[0], t[1]]
+        m['view'] = {'x': t[2], 'y': t[3], 'w': t[4], 'h': t[5]}
+    out = {'weapon': scan['weapon'], 'level': scan['level'], 'window': scan['window'], 'seed': scan['seed'], 'steps': scan['steps'], 'until': scan['until'],
+           'end': scan['end'], 'forms': scan['forms'], 'body': body,
+           'kinds': [{'form': k[0], 'kind': k[1], 'what': k[2], 'phase': k[3], **{n: (round(v, 4) if isinstance(v, float) else v) for n, v in row.items()}} for k, row in sorted(kinds.items(), key=lambda kv: tuple(str(x) for x in kv[0]))],
+           'moments': moments}
+    json.dump(out, sys.stdout)
+
+
+if __name__ == '__main__':
+    main()
