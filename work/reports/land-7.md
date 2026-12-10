@@ -3,6 +3,97 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 10: THE LAND'S OTHER TWO GIANTS' CARDS RIDDEN: THE WARCRY RALLY AND THE BULWARK SLAM (Dec 9, 2026; written 7:04 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. With this piece each of the
+land's three giants (read of the data: LA7.1, LA7.2, LA7.4) has its added card ridden on the real loop.
+
+### What the sha holds
+
+- NEW `tests/lands/la7/giant-rings.test.ts`: 58 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The plan's lines: game-plan/ENEMIES-bosses.md card G1 l.625 to l.633, card G4
+  l.656 to l.664, l.108.
+- The fights are asked of the data: the Giant Redcap Cutthroat (made of the Swarmer, LA7.1 at 300 s, the
+  Warcry Rally) and the Giant Blackthorn Knight (made of the Heavy, LA7.4 at 210 s, the Bulwark Slam). The
+  hand is elite-ride.ts's. Between two cards the knight keeps the middle of the card's struck ground from the
+  giant; from a card's tell to its recovery he goes one of two ways, both seeds of the bed: STAND, and OUT
+  (rides out past the far end and three of his hurt radii). A ride ends at the third card's recovery.
+- Held for both cards, on each of the 8 rides: 3 cards told, each to its recovery; the mark told from the
+  giant's middle over the struck ground (G1 a ring 0 to `to_L`; G4 an arc `from_L` to its far end with the
+  gap behind, its line at the knight), of the card's code and class; the tell the card's or the first loop's
+  longer one; the strike the card's; the recovery said on the tick the strike ends; in the strike a band no
+  thicker than the card's grows from the near end to the far end and no farther; a hurt is of the card's
+  class, in the strike, and where the band reaches his hurt circle; the STAND knight is hurt by each card;
+  the OUT knight, clear of the far end by his hurt radius through the strike, is not hurt.
+- Held for the Rally alone: no hurt of it moves the knight who stands (l.630, LR69); no two Rallies with no
+  other tell between (l.627 "once per loop"); as many entry marks as the cap, on the ring's wall, from the
+  tell to the strike's end (l.628); as the strike begins the land's own regular (the Redcap Cutthroat, by the
+  roster's Behaviour) comes as helpers that fill the cap, each at least `boss_helper_clearance_L` from the
+  knight (l.627, l.630, l.108); never more helpers alive than the cap.
+- Held for the Slam alone: told with the knight within the When's range, middle to middle (l.658); no helper.
+
+### MEASURED
+
+- 7:00 PM: `nice -n 15 npx tsc --noEmit` exit 0; `LA7_SAY=1 nice -n 15 npx vitest run
+  tests/lands/la7/giant-rings.test.ts`: 58 passed, 7.20 s.
+- 7:02 PM, alone on the machine: `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 11
+  files, 222 passed, 2 expected fail (D1, D2 as before), 0 failed, 95.05 s.
+- 7:03 PM: `nice -n 15 npm run build` exit 0; `node tools/skips.mjs --check` exit 0 read of the command
+  itself, 140 rows. A CORRECTION of how LAND-7 9 read it: there the exit was read behind a pipe to `tail`
+  (the tool's line said PASS, the exit was the pipe's); the list is the same in both heads, so 7:03 PM's
+  reading stands for both.
+- NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### What the rides read (the ring locked at tick 182 in all 8)
+
+| card, way, seed | told at ticks | tells | hurts a card | helpers came |
+|---|---|---|---|---|
+| Rally STAND 20261202 | 507, 1011, 1503 | 66, 54, 54 | 15, 14, 15 | 6, 6, 6 |
+| Rally STAND 20261203 | 508, 1012, 1966 | 66, 54, 54 | 15, 15, 15 | 6, 6, 6 |
+| Rally OUT 20261202 | 507, 1055, 1569 | 66, 54, 54 | 0, 0, 0 | 6, 6, 6 |
+| Rally OUT 20261203 | 508, 1012, 1966 | 66, 54, 54 | 0, 0, 0 | 6, 6, 5 and 1 felled in the step it came |
+| Slam STAND 20261202 | 538, 1122, 1694 | 72, 60, 60 | 20, 20, 20 | none |
+| Slam STAND 20261203 | 537, 1121, 2713 | 72, 60, 60 | 20, 20, 20 | none |
+| Slam OUT 20261202 | 538, 1169, 1787 | 72, 60, 60 | 0, 0, 0 | none |
+| Slam OUT 20261203 | 537, 1123, 2716 | 72, 60, 60 | 0, 0, 0 | none |
+
+- The hurts are many a card because the hand puts the safety after a hit out: the band hurt him on every tick
+  it lay on him (the Rally's 0.6 L band 14 or 15 ticks of its 30, the Slam's 20 of its 48). "Once" is the
+  safety's, not held here. No hurt moved him (0 L on all 209 hurts, the Slam's too).
+- The Rally: strike 30 ticks, the band [0, 0.08] to [1.9, 2.5] L; 6 marks within 2e-15 L of the wall; the
+  helpers all `enemy_la7_redcap_cutthroat`, the nearest 2.12 L from the knight (the clearance is 2 L), the
+  farthest off its mark 0.46 L. The Slam: strike 48 ticks, the band [1, 1.06] to [3.4, 4] L; its line within
+  7e-16 radians of the knight; told with him 2.35 to 2.38 L away.
+- The STAND knight stood 1.10 to 1.20 L (Rally) and 2.35 to 2.42 L (Slam) from the mark's middle; the OUT
+  knight was 3.41 L or more (Rally, far end 2.5) and 4.91 L or more (Slam, far end 4) through the strike.
+- The order of his tells was two inherited, then the card, on seed 20261202. On seed 20261203 one loop of
+  the Rally's and two of the Slam's went by with an inherited tell in the card's place (the same in both
+  ways). STATED of the boss's code, not measured: a card whose way-out check or When fails falls to the
+  plain attack. Which it was is UNKNOWN to a test of this folder.
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- Three cards a ride (`TIMES`), two ways, the first level that holds each giant. To undo: the names.
+- Home is the middle of the struck ground; OUT's place is the far end and three hurt radii; where the ring's
+  wall is in the way the place is turned round the giant by twelfths of a half turn. To undo: `place`.
+- The band is read after the step, so a hurt's place is held within one tick of the band's growth.
+- "Six regulars enter" is held as: those alive before, those that came and those felled in the step they
+  came in fill the cap.
+- "At least 2 L from the rider" is held from where the knight was before the step or after it, the farther.
+- The knight "is not moved" is held for the Rally (the card says it); for the Slam it is only measured.
+- "Once per loop" is held as no two Rallies in a row among his tells: a loop's bounds are not in the events.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the Slam's open back (l.662) and the knight who rides round behind it (l.663); a knight who
+  turns hard after each lunge of the Pounce Chain (l.643); the Snap on the judged window `wide`; the three
+  giants' inherited moves (Giant Hook, Giant Cut-in, Giant Shield Shove) are told in these rides and not held.
+- The lords' cure of D2 is pushed (915f2457, his mail of 6:59 PM, "NOT for B2"). Not merged: the lead's
+  ld7f binds the merge to his naming it TAKEN for this head's round. D2's mark and row stand.
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
 ## LAND-7 9: THE GIANT GLOAM HOUND'S POUNCE CHAIN RIDDEN; THE ECHO FILE FOLDED ONTO THE SHARED HAND (Dec 9, 2026; written 6:52 PM MT, the clock read)
 
 Without the lead's word (rule 24). Two things in one head; no stored ride and no MANIFEST moved; no file
