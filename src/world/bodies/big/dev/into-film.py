@@ -181,7 +181,9 @@ def main():
         for k, text in enumerate((f"the ride: {os.path.basename(four[0][0]['replay'])}: {ride['start']['level']}, {ride['steps']} steps", ride_word, pack, f'main {main_text}',
                                   'under each frame: the step, what the rules said, the key the body\'s own code named for the item handed, the side it was drawn to')):
             dd.text((12, sh - foot + 6 + 24 * k), fit(dd, text, small, sw - 24), font=small, fill=DIM)
-        sheet = f'Dusk Knight - Work In Progress - {body}, {what}, before above after - {sw}x{sh}.jpg'
+        # the sheet's name says its own laying, not the film's
+        told = what[:-len(', before beside after')] if what.endswith(', before beside after') else what
+        sheet = f'Dusk Knight - Work In Progress - {body}, {told}, frames before above after - {sw}x{sh}.jpg'
         im.save(os.path.join(out_dir, sheet), quality=92)
         if os.path.getsize(os.path.join(out_dir, sheet)) > MOST:
             sys.exit(f'{sheet}: more than {MOST} bytes')
