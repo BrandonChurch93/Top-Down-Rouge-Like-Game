@@ -7,8 +7,11 @@
 // lies in the hand's folder (no copy of it in the kit's folder):
 //   - `panel.frame` (THE SWAP, the lead's ruling R56 of Dec 9, 2026, 4:53 PM MT: "the redraw of panel.frame takes the
 //     place of the faulty picture under the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha;
-//     no second row panel.frame.anew stands in the kit"): the panel's frame drawn anew from the approved kit sheet (the tools builder, his second
-//     take), in the place of the record's picture of that name (a fault: its joins), with the slices and the scale
+//     no second row panel.frame.anew stands in the kit"): the panel's frame drawn anew from the approved kit sheet (the tools builder, his FOURTH
+//     take, his cc14b8b7, asked after the readers' second look of Dec 9, 2026: the third's stone and one-toned gold line inside the second's
+//     outline to the px, the band no wider, the right run in its corners' tone; the second was the one bound in KIT 121; the lead's kt15:
+//     "bound in a later head after a readers look"),
+//     in the place of the record's picture of that name (a fault: its joins), with the slices and the scale
 //     that picture shipped with, and what lies behind it the record's row's own; every screen that asks the row gets
 //     it, and it is of a run as before;
 //   - `well.lined`: the lined well of Settings and the save's screens (the scaffold builder), a frame that paints its
@@ -45,7 +48,7 @@ const ARM = 'divider.arm';
 const SWAPPED = 'panel.frame';
 /** Each piece: its row, the hand's folder (from the repo's root), its file, the hand's record of it where he wrote one, the screens that wait for it, its script. */
 const HANDS = {
-  'panel.frame': { folder: 'assets-src/ui-kit-hand/panel.frame', file: 'panel.frame.second.png', record: null, kind: 'frame', screens: null, checks: [['make.py', '--check']] },
+  'panel.frame': { folder: 'assets-src/ui-kit-hand/panel.frame', file: 'panel.frame.fourth.png', record: null, kind: 'frame', screens: null, checks: [['make.py', '--check']] },
   'well.lined': { folder: 'assets-src/ui-kit-hand/well.lined', file: 'well.lined.png', record: 'well.lined.json', kind: 'frame', screens: 'screens', checks: [['make.py', '--check']] },
   'ribbon.card': { folder: 'assets-src/ui-ribbon-card', file: 'ribbon.card.png', record: 'ribbon.json', kind: 'plate', screens: null, checks: [['make.py', '--check']] },
   'divider.plain': { folder: 'assets-src/ui-kit-hand/divider.plain', file: 'divider.plain.png', record: 'divider.plain.json', kind: 'plate', screens: null, checks: [['make.py', '--check']] },
