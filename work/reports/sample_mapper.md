@@ -6,6 +6,16 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## MEASURED AGAIN ON THE NEW MAIN (round A landed): F1 is gone; the list stands at its eighteenth text, 18 of the 74 lines still stand (Dec 9, 2026, 6:05 PM MT, clock read)
+
+- ORDER, STATED: the lead's mails of 5:27 PM (sm14: Brandon has picked the Title's lettering, take 1) and 5:44 PM (sm15: main is `29327d4d17f780b551a3475fda78c420125915fb`, round A landed; round B1 lands next).
+- DONE: main fetched by its full sha (free disk said first, 3,526 MB) and merged into `agent/look-sample` (a merge, no rebase); `npm run build` exit 0; the list's texts seventeen and eighteen, the eighteenth at `26d9ebcb072035c829f30d1b0735ade8c9d6c657`; the lead mailed at 6:05 PM.
+- MEASURED by me on that main, the four judged tapes of LA1.1 each in its own window, one run at a time: the views `none` and `standins` compared pixel by pixel: the wide tape 148 steps, the iPad and the two phones 30 steps each, none differs (F1 is gone); the page's list of the scene's stand-ins names `level.weapon.trace` alone in all four windows; in `parts/PARTS.json` no line flagged for the sample moved against `988badfc`.
+- THE LIMITS: the first step sampled after the page opens still reads the long list; one step in 400 or in 1600 misses what lives a few ticks. My probes lie outside the repo.
+- STATED: Brandon's pick of take 1 (the lead's mail; not read by me); the giants' painter's `e31731a2d9d6d63664a9405187575dc380e771f4` (take 1 made ready, not bound, not laid).
+- NOT RUN: no test of the repo. NOT DRAWN ANEW: the sheet and the second leaf (they wait on round B1's landed head by the lead's order).
+- OPEN: round B1's landed head, then the leaves anew; the owners' heads of tonight (the latest forecast about 10:00 PM); the four stills and the one final mail when the list is whole; O1882 and O1554 (the enemies' builder's carve is not checked on this main yet). Update 38, reader 6's table 28 and the effects painter's line for `kit/REQUESTS.md` still wait for the lead's order.
+
 ## THE LEAF IS RULED; the list stands at its sixteenth text, 18 of the 74 lines still stand, the latest forecast about 10:00 PM (Dec 9, 2026, 5:06 PM MT, clock read)
 
 - ORDER, STATED: the lead's mails of 3:17 PM (sm8: his ruling on my second leaf), 4:37 PM (sm9: say in at most eight lines what the sample still lacks; draw the leaves anew from the landed head), 4:42 PM (sm10, R55), 4:55 PM (sm11, R56) and 5:05 PM (sm12: R56 stands, send the sixteenth text).
