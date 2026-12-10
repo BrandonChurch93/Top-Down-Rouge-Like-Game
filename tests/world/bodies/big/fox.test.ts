@@ -3,6 +3,7 @@
 // lays of two layers. Every number here is read by name from the data, from the kit or from the part.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PART as SPRAY_PART } from '../../../../src/world/effects/steel';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { runnerKit } from '../../../../src/sim/boss/runner';
 import { buildData } from '../../../../src/sim/contract/data';
@@ -320,9 +321,15 @@ describe('the Fox Plunder-Rider\'s painter', () => {
       expect(lay(item({ state: word, stateSince: T0, until: T0 + times.rest, hitAt: T0, speed: 0 }), now), `${word} stood at ${now}`).toBe(4);
     }
     expect([...asked].filter((name) => name.startsWith(`${P}/flinch-`)).sort()).toEqual(named('flinch').map((k) => `${P}/${k}`));
+    // alive he asks only for frames his part holds
+    for (const name of asked) expect(held.has(name), name).toBe(true);
     for (let now = 0; now < times.deathHitstop + times.deathFall; now++) expect(lay(item({ deadAt: 0 }), now)).toBeGreaterThanOrEqual(4);
     expect(lay(item({ deadAt: 0 }), times.deathHitstop + times.deathFall)).toBe(0);
-    for (const name of asked) expect(held.has(name), name).toBe(true);
+    // dead, beside his own: the pieces of the spray his death ends in, which are the effects' part's and are asked
+    // of the book by the effects' own painter (./death-spray.test.ts; this book holds none, so none is laid here)
+    const beside = [...asked].filter((name) => !held.has(name));
+    expect(beside.length).toBeGreaterThan(0);
+    for (const name of beside) expect(name.startsWith(`${SPRAY_PART}/`), name).toBe(true);
     const painted = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-'));
     expect(painted.filter((k) => !asked.has(`${P}/${k}`))).toEqual(NOT_LAID);
     for (const k of WAIT) expect(waiting.has(k), k).toBe(true);
