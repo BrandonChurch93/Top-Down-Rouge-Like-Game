@@ -14,7 +14,7 @@
 // is never mended by hand. To write it: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { attackCardsOf, bossAttackCards, catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
+import { attackCardsOf, bossAttackCards, catalogue, dataTable, fusions, kitCards, levels, soundCues, unlockOf, weapons } from '../../../src/data/index';
 import type { SoundCueId } from '../../../src/data/index';
 import type { WeaponBeat } from '../../../src/sim/contract/index';
 import { LINE, PICKUP } from '../../../src/sim/field/index';
@@ -375,9 +375,15 @@ const BY_HAND: Record<string, Pair[]> = {
   // PICK (game-plan/SOUND.md l.1706: "At the last kill of levels 1 to 9, as the gems sweep in before Victory"): the run's end by
   // a clear. Phase 1 (src/sound/cues.ts) paired it with fieldCleared, the field's clearing at a boss warning.
   S023: [pair('runEnded', 'clear')],
-  // PICK (game-plan/SOUND.md l.1694, S027: "from the Title on, through Main and every menu that has no track of its own"): it
-  // starts at the Title and at Main, so that it is back at Main after a screen with a track of its own (the map, the Store).
-  S024: [pair('app.screen', 'victory')], S025: [pair('runEnded', 'death')], S026: [pair('app.screen', 'defeat')], S027: [pair('app.screen', 'title'), pair('app.screen', 'main')],
+  // PICK (game-plan/SOUND.md l.1694, S027: "from the Title on, through Main and every menu that has no track of its own"; l.2319
+  // names those menus under S027: Upgrades, the Codex, the Stable, the Outfitter, the Loadout, the Settings; work/OWED.md O2602,
+  // the lead's wh13 of Dec 10, 2026, 5:43 AM MT: "a rule of the pairing and a test"): it starts at the Title, at Main and at each
+  // of the six, so that it is back there after a screen with a track of its own (the map, the Store, the results).
+  // NOT PAIRED: Remap keys, the Resume panel and the save views of l.2319 are panels, for which the app sends no screen: what
+  // sounds under them goes on. The Settings over a paused run send no screen either: the pick of the app's map, in its file
+  // (src/app/sound-signals.ts, `overRun`), not of the pairing.
+  S024: [pair('app.screen', 'victory')], S025: [pair('runEnded', 'death')], S026: [pair('app.screen', 'defeat')],
+  S027: [pair('app.screen', 'title'), pair('app.screen', 'main'), ...['upgrades', 'codex', 'stable', 'outfitter', 'loadout', 'settings'].map((screen) => pair('app.screen', screen))],
   S028: [pair('app.screen', 'map')], S029: [pair('app.screen', 'store')], S030: [pair('app.mountWon', ANY)], S031: [pair('app.landOpens')],
   S032: [pair('app.screen', 'ending')], S033: [pair('app.screen', 'credits')],
 };
@@ -468,7 +474,9 @@ export function makePairing(): Made {
       if (voice) {
         const mount = mountOf(voice[1]!);
         if (!mount) throw new Error(`${id}: "${voice[1]}" is no mount of the Stable`);
-        out = [pair('runEnded.mount', key('death', mount)), pair('app.mountWon', mount), pair('app.stablePick', mount)];
+        // O2601 (the lead's ruling pm179, Dec 10, 2026, 4:10 AM MT): the reveal is paired only for a mount a land gives
+        // (`unlockOf(mount).land`, the data's own); the mount of the start is won from no lord and has no reveal.
+        out = [pair('runEnded.mount', key('death', mount)), ...(unlockOf(mount).land !== null ? [pair('app.mountWon', mount)] : []), pair('app.stablePick', mount)];
       } else {
         const mounts = (members.get(id) ?? []).map((m) => mountOf(m.thing)).filter((m): m is string => !!m);
         if (mounts.length > 0) out = each('riderMoved.mount', mounts);

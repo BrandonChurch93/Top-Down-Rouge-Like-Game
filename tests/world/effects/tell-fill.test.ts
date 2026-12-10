@@ -153,21 +153,25 @@ describe('the tell of a lane (a capsule of the rules: a thrust, a lane that ends
       expect(near(s.rot, 0.4)).toBe(true);
       expect(s.colour).toBe(REACH.colour);
       expect(s.sy).toBeLessThanOrEqual(2 * LANE.size + 1e-9);
-      // its middle on the lane's line, and its near end on the lane's near end
+      // its middle on the lane's line; it begins after the lane's near end by the share of the half width it is narrower by on a side, as the Lance's
+      // band does (reach.test.ts, NO RULED LINE AT HIS HOOVES): the widest on the near end itself, no two on one line
       const dx = s.x - LANE.x, dy = s.y - LANE.y;
       expect(Math.abs(dx * uy - dy * ux)).toBeLessThan(1e-9);
-      expect(near(dx * ux + dy * uy, s.sx / 2)).toBe(true);
+      expect(near(dx * ux + dy * uy - s.sx / 2, LANE.size - s.sy / 2)).toBe(true);
     }
+    expect(new Set(tell.shapes.map((s) => ((s.x - LANE.x) * ux + (s.y - LANE.y) * uy - s.sx / 2).toFixed(9))).size).toBe(REACH.bandLayers);
     expect(near(Math.max(...tell.shapes.map((s) => s.sy)), 2 * LANE.size)).toBe(true);
     expect(near(stacked(tell.shapes), REACH.alpha * REACH.band)).toBe(true);
   });
   it('lays no paint outside the rules\' lane: each box\'s far corners stand on the lane\'s round end or before it, and the longest reaches past the lane\'s far point', () => {
     const tell = run(tellFill(), item(LANE));
+    const ux = (LANE.x2 - LANE.x) / laneLong, uy = (LANE.y2 - LANE.y) / laneLong;
+    const far = (s: { x: number; y: number; sx: number }): number => (s.x - LANE.x) * ux + (s.y - LANE.y) * uy + s.sx / 2;   // where the box ends along the lane, from its near end
     for (const s of tell.shapes) {
-      const beyond = s.sx - laneLong;           // how far the box's far end lies past the lane's far point
+      const beyond = far(s) - laneLong;         // how far the box's far end lies past the lane's far point
       expect(Math.hypot(Math.max(beyond, 0), s.sy / 2)).toBeLessThanOrEqual(LANE.size + 1e-9);
     }
-    expect(Math.max(...tell.shapes.map((s) => s.sx))).toBeGreaterThan(laneLong);
+    expect(Math.max(...tell.shapes.map(far))).toBeGreaterThan(laneLong);
   });
 });
 
