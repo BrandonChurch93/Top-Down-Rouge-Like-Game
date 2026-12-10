@@ -11,7 +11,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | --- | --- | --- |
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null) |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`), `guardAt` (asked by Land 4, O2379: who steps out at an entry mark of a Call to Arms, by the roster's word of a behaviour; null or none named: the kit's rule; THE WARLORD'S SEAM `guardAt` below) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt; the role writes the contract's `Hazard.pieceOf`, the first piece's id, on every further piece it lays: FOR T54, below) |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below; `{ skip: true }`; `{ plain: true }` since THE PLAIN ANSWER, below, f2973803: the Keg Lob takes the attack's place at once, l.144, l.145, the attack not asked again), `rings`, `locked`, `calls` and `called` (THE CALL'S TWO SEAMS, below: asked at a call of helpers for the marks; told each helper born), `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
@@ -99,6 +99,72 @@ so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Mar
 the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
+
+## J2: THE WARLORD'S SEAM `guardAt`: a land's signature names who steps out at a mark of a Call to Arms (asked by the team of Land 4, 5:21 PM MT, Dec 9, 2026; the keeper's row O2379; written 5:35 PM MT)
+
+Branch `agent/boss-2-warlord-guards`, over my head e48cc4a845ef75b0b3b277e11fb026d4bf3e1970 (the call's two
+seams below, taken for B2), which stands over the boss builder's round-B head
+fac5da5b155386e23b836b4d04047dfb832df95d (no rebase). Two files: src/sim/boss/warlord.ts and
+tests/sim/boss/warlord-guard-at.test.ts, and this report.
+
+WHY. Land 4's card (game-plan/boss-cards/LA4-scorched-wastes.md l.148: "two linked Jackal Outriders and up
+to two regular guards"; l.157: "Each arm delivers one named Jackal Outrider ... plus one regular guard")
+names who comes by each arm of the Sand-Khan's Summons. His failing test is
+tests/lands/la4/sandkhan-outriders.test.ts on his head da4864a22a350973c6735030193c1a0bdda739b9. The role's
+call (callGuards) chose every guard by the kit's order alone (ENEMIES-bosses.md l.105): a land could lay
+the marks (`marksOf`) and could not say who comes at them. No `if` of a land is taken here: only the seam.
+
+THE SEAM (WarlordSeams, optional):
+- `guardAt(state, ctx, fight, body, mark, nth): string | null`: asked at the strike of a Call to Arms, on
+  the tick its guards step in, once for each entry mark of the call in the marks' order (the kit's, or the
+  land's by `marksOf`, less those left out for the rider's clearance) while the cap leaves room (l.107).
+  `mark` is the mark's place as the bag holds it; `nth` its number among those marks, from nought. The
+  answer is the roster's word of a behaviour: that body is born at the mark by the frame's own door
+  (Frame.helper; no new door of Frame) and stands in the bag as `{ id, kind }` under the word named. Null
+  at a mark, or no seam: the kit's rule at that mark, which counts the guards the land named among those
+  it has.
+
+THE TEST, red first (329e66cea5; the cure 6d6f83a6df, which adds the sixth case). Red before the cure,
+MEASURED alone at 5:34 PM with warlord.ts of e48cc4a8 in the tree's place and then put back: 6 failed, 1
+passed (the seventh: the kit alone); with the cure, 7 of 7 at the same minute. STATED: tsc red on the
+door's name before the cure (seen at 5:26 PM, not run again). The seven: asked on the tick the guards step in, once a mark in the marks'
+order, with the mark and its number; null at every mark leaves the kit's guards at the kit's marks; the
+behaviour named steps out at its mark and stands in the bag under that word, and a mark answered null takes
+the kit's rule, which counts the named guards; a named kind is not held to the kit's even share, the cap
+holds, and with no room the seam is not asked; a named kind the land has no body of leaves its mark empty;
+the marks a land lays by `marksOf` are asked in the order laid, and where the cap is short the last of them
+go without; a signature that answers no `guardAt` rides as the kit alone (the same asks of the frame on the
+same ticks).
+
+MEASURED, alone (`pgrep` 0 before; niced), 5:27:01 to 5:33:36 PM MT, on the tree of 6d6f83a6df (this sha
+less this report):
+- `npx vitest run` of the 58 test files of tests/sim/boss that name the Warlord (60 files name him; two are
+  helpers, not tests): exit 0; 57 files passed, 1 skipped; 1121 tests: 1103 passed, 0 failed, 14 skipped,
+  4 todo; 361.44 s. The new file among them: 7 of 7.
+- `npx tsc --noEmit -p .`: exit 0, 0 lines.
+- `node tools/skips.mjs --check`: exit 0 (139 rows; none added, none taken).
+- `npm run build`: exit 0, "dist/ holds 1008 files, 156943376 bytes".
+- NOT RUN: the whole `npm test` (T51); the other files of tests/sim/boss; any ride; any test of
+  tests/lands/ (Land 4's test stands on his own head and is not on this one).
+- STATED, not measured: no stored ride and no MANIFEST moves (no signature of the tree answers `guardAt`,
+  and the seventh case holds that such a fight asks the frame as before; no data file is touched).
+- Free disk: 6241 MB at 5:33 PM.
+
+PICKS:
+1. (LA4-scorched-wastes.md l.157) A kind named that cannot be born at its mark (the land has no body of
+   it, or the frame gives none there) leaves the mark empty; the kit's rule does not fill it. Reason: the
+   card names who comes by each arm and no other body in his place. To undo: fall through to the rule in
+   callGuards.
+2. (ENEMIES-bosses.md l.105) A kind the land names is not held to the kit's even share of the cap
+   (`perGuard`). Reason: l.105's "two each" is the rule "where a land card does not name a boss's helpers";
+   the cap of l.107 still holds. To undo: one test of the count before the birth in callGuards.
+3. The branch's name is mine (no line names one).
+
+WHAT A PLAYER SEES: nothing new at this sha (no land answers the seam). With Land 4's cure in
+warlord-la4.ts over it, both Outriders of the Sand-Khan's Summons are Jackal Raiders, one by each arm, each
+with a regular guard, within the cap.
+
+OWED AFTER: Land 4's cure, his mark D4 and its row (O2379) out in his own sha.
 
 ## J2: THE CALL'S TWO SEAMS: a signature may move the marks of a call of helpers and is told each helper born (asked by the team of Land 8, 4:10 PM MT, Dec 9, 2026; written 4:41 PM MT)
 
