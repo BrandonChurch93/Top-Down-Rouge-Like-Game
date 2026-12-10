@@ -3,6 +3,16 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## The turn of the two pins merged with main: 3dff4a57 in place of bcced742 (4:19 PM MT Dec 10, clock read)
+
+Main caf5e0f3 holds 9e1989fb, the same words as 18631f25 under agent/land-2-bulwark-turn, and bcced742 knotted
+with it in burst-sign.test.ts, ride.ts and signs.ts (the data builder's mail of 3:33 PM). Main's three files are
+18631f25's to the byte (blobs 77650d20, 3ee93e16, f8271834), so the turn's own three stand whole
+(dc570b4f, b6cc4ee0, 7dc13979, as on bcced742). One merge: 3dff4a57aed556a334364a4fb637e94a46682a4b.
+MEASURED on it, 4:06:03 to 4:10:02 PM: level-3-kiter, level-7-ride, level-3-ride, level-5-ride and burst-sign,
+5 files, 51 passed, 0 failed, 0 skipped; tsc exit 0; skips --check 0. NOT RUN: the other rides of Land 2, the
+rider's join bf290bc3, npm test whole, the build.
+
 ## Two pins of rides turned for the rider's two rulings: the ring the Bulwark turns, the wall of one disc (3:20 PM MT Dec 10, clock read)
 
 THE ASK (the rider-field builder's mail of 2:50 PM): two files of mine red on his join. (a) level-3-kiter l.65,

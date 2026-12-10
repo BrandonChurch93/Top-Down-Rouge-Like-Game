@@ -2,6 +2,81 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 83: a sweep of forty small changes over my src: 27 caught, 13 stood, nine gaps now held by eleven tests; no cure of the far return; the knot of the Land 2 turn with main cured (Dec 10, 2026, written 4:19 PM Mountain Time, clock read)
+
+The lead's el32 (3:28 PM): (1) the far return of a chest elite, "if anything of it is still not as
+ENEMIES-elites.md l.18 has it ... build the cure now"; (2) "a sweep of small changes over your own src against
+its fast tests: name each change no test catches and write the missing test, tests alone".
+
+(1) No cure. The fresh gold edge arrow and the fresh grace are as l.18 (held by b8298e15,
+tests/sim/enemies/elites/far-return-real-loop.test.ts). l.18 names no event; the contract's events hold none for
+a re-entry (eliteReturned is sent by the director at the return after a boss withdrawal, l.19); the scene's own
+pick (src/scenes/level/kinds.ts, "the re-entry none") reads the body. The sound L003 at a far return is the
+keeper's row O2843, under the lead.
+
+(2) The sweep. Tool: /tmp/m3/sweep/sweep.py (scratch, committed nowhere). It finds the places of fifteen signs
+(`<=` and `<`, `>=` and `>`, `&&` and `||`, `===` and `!==`, ` + ` and ` - `, return true and false, Math.max
+and min, `if (!`) outside comments, strings and throws: 1,083 places on 485 lines of src/sim/enemies/elites
+(948 in play.ts, 120 cards.ts, 10 reads.ts, 2 way.ts, 3 words.ts). Seed 1 took 40 of them, one a band of the
+file (24 play.ts, 12 cards.ts, 2 reads.ts, 2 way.ts), laid each alone, ran the folder's fast tests (no
+real-loop file, no soak) with --bail=1, and put the file back. MEASURED 3:30:34 to 3:51:00 PM on main
+57b00891: 27 caught, 13 stood, 0 timed out; the tree clean after. Baseline of the same list before it,
+3:29:20 to 3:30:02 PM: 59 files, 2723 passed, 0 failed, 1 skipped.
+
+The thirteen that stood (line numbers of main 57b00891):
+
+| # | place | change | what it is | now |
+|---|---|---|---|---|
+| 1 | play.ts 260 flockOf | `m.group > 0` to `>= 0` | a shot of no group would fly in a flock of the act's ungrouped shots; no ride differs while every act holds one (the Warlock's orbs, the only ones) | red: "a shot of no group flies in no flock" |
+| 2 | play.ts 648 moved | `e === null \|\| host === null` to `&&` | equal: only the shots in flight are moved with no host (l.2365), and a body's motion is a rush's alone | the fact held: "a body's own motion is a rush's alone" |
+| 3 | play.ts 715 tend | `m.tell > 0 &&` to `>= 0` | equal: no mark of any card has a tell of 0 | the fact held: "every mark of every card warns for a tick at least" |
+| 4 | play.ts 833 plant | `part.maxHp > 0 ?` to `>= 0` | a guard: a part born with no health would give the staff Infinity | red: "expected Infinity to be 20" |
+| 5 | play.ts 1237 clearLane | `act.rush <= 0` to `< 0` | equal: the host's way of a push of nothing is whole (src/sim/enemies/clip.ts l.33, l.56; the bed's the same) | STATED by reading; not my file, not held |
+| 6 | play.ts 2123 think | `tick < rootUntil` to `<=` | a root would halt a lunge on the tick it ends | red: "expected 'recover' to be 'strike'" |
+| 7 | play.ts 2331 tick | `tick >= h.endAt` to `>` | equal: the module spends a hazard at its endAt before any hand's tick (src/sim/enemies/index.ts l.2304; the bed's step the same), so no loosed shot reaches the line at its end | STATED by reading; not my file, not held |
+| 8 | cards.ts 908 Wolf again | `look.d <= again_L` to `<` | the re-check "within 3.00 L" (l.108) at the length itself | red: "expected null not to be null" |
+| 9 | cards.ts 940 Witch gate | `look.d <= trimWithin_L` to `<` | "if rider stays in 4.80 L" (l.147) at the length itself | red, the same |
+| 10 | cards.ts 1325 Cinder Burst | `l.oy + l.uy * d` to `-` | the ring's y on a bearing that leans on y | red: "expected 10.948978606800438 to be close to 20.251021393199565" |
+| 11 | cards.ts 1451 Judicator when | `l.ax - l.ox` to `+` | the axis from his boots, where he stands off the origin | red: "the rider 2.3 L down (0, 1) of his boots: expected null" |
+| 12 | cards.ts 1456 Judicator when | `rx * a.x + ry * a.y` to `-` | a march down y went up it | red: "expected { x: +0, y: -1 } to deeply equal { x: +0, y: 1 }" |
+| 13 | cards.ts 1565 births | `p.x - l.ax` to `+` | the clear length from a rider off the axes | red: "Kennel Call, Houndmaster, the rider on circle 0" |
+
+The cause of 10 to 13 (and of 9's kin): every bed of this folder lays the elite at the ground's origin and
+the rider on its x (./bed.ts makeEliteBed, PLAYS), so a sign of the body's own place, of a bearing's y or of
+the rider's x changed nothing a test read. The new tests stand off both axes.
+
+Beside row 9: the same words stand in five more acts (Heavy Cleave, Triple Briar Lunge's fourth, Obsidian
+Lance-Charge, Judgement Halberd-Cross; Chain-Collar Lash as `look.d > ... return null`) and the Huntsman's
+inward reel reads `inner_L` the same way. All seven lines, changed by hand one at a time and put back, are red
+under the new tests for their own reason. Whether an older test already held the six unswept ones is UNKNOWN:
+they were not swept.
+
+The head: agent/elites-sweep 1767e0b442bca06dd4caf8486b66d6b6bbf42503 (f4665459 the tests, 0f975c8c the merge
+of main caf5e0f3, 1767e0b4 the trims' ranges). One new file, tests/sim/enemies/elites/sweep-edges.test.ts,
+11 tests, each with a named limit of 60,000 ms; no file of src. MEASURED on it: the new file with
+tests/engine-math.test.ts 4:02:54 to 4:02:56 PM, 2 files, 25 passed; the fast folder 4:03:11 to 4:03:54 PM,
+63 files, 2778 passed, 0 failed, 1 skipped; tsc exit 0; skips --check 0; plan-values --check 0. The nine
+changes laid again on caf5e0f3's src, each red; the four equal ones green.
+
+NOT RUN: npm test whole, npm run build, the real-loop and soak files, any ride. NOT SWEPT: 1,043 of the 1,083
+places; `*` and `/` are no sign of the tool; words.ts is gone on main.
+
+A fault of mine, cured: I typed the merge of main with GIT_NO_LAZY_FETCH=1. It stopped half way ("could not
+fetch 3668611d from promisor remote") after it had taken 13 files main deletes out of the tree; nothing was
+committed. The same merge without the variable ended clean and the status was empty. A merge is a checkout I
+mean (K1's rule): typed without it from now.
+
+The knot of the Land 2 turn with main (the data builder's 3:33 PM): main caf5e0f3 holds 9e1989fb, the same
+words as 18631f25 under agent/land-2-bulwark-turn, so bcced742 knotted with it in burst-sign.test.ts, ride.ts
+and signs.ts. Main's three are 18631f25's to the byte (blobs 77650d20, 3ee93e16, f8271834): the turn's own
+three stand whole. One merge, 3dff4a57aed556a334364a4fb637e94a46682a4b, in place of bcced742. MEASURED on it:
+the five of Land 2 4:06:03 to 4:10:02 PM, 5 files, 51 passed; knight-at-the-feet-real-loop, band-on-cooldown,
+rally-under-strip, snag-one-cap-real-module, rule-carriers-lessons and engine-math 4:10:02 to 4:18:01 PM, 6
+files, 52 passed; tsc exit 0; skips --check 0. Mailed as el51; the sweep as el50 (4:04 PM).
+
+The keeper's rev 263 (4:02 PM): O2843 the sound L003 at a far return (under the lead), O2844 the Reliquary
+Hart's wall of one disc (on Brandon, a look; BUILD-22 stands).
+
 ## ELITES 82: the far return of a chest elite on the real loop: the grace anew and the scene's gold cue anew, both MET on main; and the knot of the knight at the feet cured (Dec 10, 2026, written 3:20 PM Mountain Time, clock read)
 
 THE ROW (the lead's el30 (2), 2:39 PM): floor reader 4 MEASURED on ac42d558, LA5.6, a veteran ride, that
