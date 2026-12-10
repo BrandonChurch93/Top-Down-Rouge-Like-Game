@@ -462,7 +462,12 @@ describe('Pin the Shadow, Never (LA7 l.196)', () => {
     expect(f.calls.spawned.length).toBe(spawned);
   });
 
-  it.todo('its hounds\' copies cannot be pinned (l.196): a Fae Glamour copy is the hounds\' land rule; only the Horse-Thief\'s own body carries this shadow');
+  // WHAT WAITED HERE AS A TODO, and waits no longer: "its hounds' copies cannot be pinned" (l.196). This file's
+  // made fight holds no hound and no copy; the real loop does, and the Land 7 team's test holds the clause there:
+  // tests/lands/la7/runner-copies.test.ts (a knight put on a hound's copy beside the stretched shadow pops the copy
+  // and pins nothing; put on the head of the Horse-Thief's own shadow in the same stretch, he pins it). WHAT THAT
+  // TEST DOES NOT HOLD: a line of runner-la7.ts that would pin under a knight over a STANDING copy is not caught
+  // by it, since the copy's pop comes first on the tick and no copy stands under him when a pin is asked.
 });
 
 describe('Pin the Shadow, the stronger form and the role (LA7 l.199)', () => {

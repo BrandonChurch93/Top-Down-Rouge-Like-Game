@@ -4,7 +4,7 @@
 // shadow belongs to the boss itself, not to any copy"; l.194: "if the knight's footprint covers the centre of
 // the shadow's head while the shadow is stretched, the shadow is pinned ... It is open").
 //
-// The land's file's own test leaves it as a todo (tests/sim/boss/runner-la7.test.ts, "its hounds' copies
+// The land's file's own test left it as a todo until this one (tests/sim/boss/runner-la7.test.ts, "its hounds' copies
 // cannot be pinned (l.196): a Fae Glamour copy is the hounds' land rule; only the Horse-Thief's own body
 // carries this shadow"): its made fight holds no hound and no copy. On the real loop both stand: at
 // `runner.helpers_at_s` he lets loose his hounds (l.199), each forms its copy (src/sim/enemies/glamour.ts,
