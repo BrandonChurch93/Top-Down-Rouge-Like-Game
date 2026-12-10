@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:05 AM MT: THE RED OF THE LISTED HEAD CURED: THE TWO ROWS LAID IN tests/tools/skips.list.ts BY THE YES OF ITS OWNER AND OF THE LEAD
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE YES, both in writing: the tools' builder's mail of 8:02 AM MT ("YES: commit the patch on your own line", by the file's own rule l.10) and the lead's fb25 of 8:03 AM MT ("QUESTION 1: YES to you"). The lead's word was ONE commit over e8debbe4; the report's commit 51323dbb (the block under this one, my report alone) stood over it already, so the rows lie one commit further, over 51323dbb.
+- WHAT IS LAID, tests/tools/skips.list.ts alone of another's folder: two rows (`it.fails` of tests/scenes/level/gate-leaving-game.test.ts, owner scene_builder, lifts O1082; `it.fails` of tests/world/floors/runner-gate-under-bar.test.ts, owner screens_app_builder, lifts O2652) and the ADDED note. TO HOLD, the tools' builder's two words: a row's title stays letter for letter the test's title (a change moves both in one sha); the owner of each cure takes the mark and the row out in the sha of the cure.
+- MEASURED on this tree, 8:03 to 8:04 AM MT, alone on my machine: `node tools/skips.mjs --check` PASS (151 places, 151 rows); `node tools/pre-push.mjs tests/tools tests/sim/contract`: tests/tools 40 files, 751 passed, 0 failed; tests/sim/contract 123 files, 907 passed, 0 failed; the data set EQUAL (13368c2d699c, 23 stored rides); PASS. No whole run, no build, no tsc on this commit (no file of code moves but the list).
+- O2678 (Q2 of FB20): the lead's fb25: my pick stands, one row for kit/REQUESTS.md after the look sample, nothing built now; the one line goes to the keeper.
+
 ## Dec 10, 2026, 8:02 AM MT: THE KEEPER'S THREE ROWS OF THE VIEW AND THE CAMERA (O1374, O853, O799) READ ON MAIN; NOTHING WRITTEN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
