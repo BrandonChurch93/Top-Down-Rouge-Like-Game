@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:57 PM MT, Dec 9: THE LIST, rev 222 handed in: 531bd2eb03f1f00051668e751002900d1a92a314
+
+- HANDED IN by mail to the lead at 5:56 PM MT: `work/OWED.md` alone, one commit over rev 221 (e3c13743) on `agent/phase2-map`, pushed 5:55 PM MT (MEASURED by `git ls-remote` after the push). `src/data/MANIFEST.json` not moved; no ride stored, none moved.
+- COUNTS (MEASURED on the page and in its store): 1,279 open of 2,439; nothing 503, the lead 379, another owner 200, Brandon 83, not owed 81, UNKNOWN 31, the data 2. First ten minutes: 47 open rows (21 stated, 26 by a reading), 3 unknown.
+- MEASURED at 5:56 PM MT on `agent/parts` 8bb264b4, niced, alone: `npm run parts -- --check` PASS; `npx vitest run tests/tools/parts` 9 files, 72 passed, 0 failed, 0 skipped. The whole npm test, tsc and the build: NOT RUN.
+- PICK, with its reason: O2414 is laid on nothing under the sheets' builder, as he and the capture's builder say the stored death ride is on main; the lead's R59 names that ride the capture's builder's after the cut of B2. The difference is said on the row and in the hand-in, for the lead to overrule.
+- OWNER MAILS, once each, at 5:57 PM MT: the screens' app builder (O2437), the lords' builder (O2434 is the lead's by k205; O2260, O2436, O2433, O2432, O2411), the elites' builder (O2439), the cards and chests' builder (O2428), the giants' painter (O2403), the sheets' builder (O2414), the data's builder (his rows, one line a row, his ask of 5:29 PM).
+- NUMBERS GIVEN AHEAD for rev 223, beyond those of the block below: O2447 (Land 3's D4: the Skylord's helpers are not held during the Feeding Reach; told its finder at 5:55 PM MT), O2448 to O2450 (the data's builder's three rows for owners).
+- KEPT FOR REV 223: sixteen mails of 5:17 to 5:56 PM MT, each a file. Rev 223 is the landing rev: a fetch, a merge of main 29327d4d (STATED by the lead, not yet read by me), the rows of round A closed by ancestry measured by me.
+- FREE DISK: 1,261 MB at 5:56 PM MT (MEASURED by `df`). No new tree.
+
 ## 5:45 PM MT, Dec 9: THE LIST, rev 222: its store made, its page in the making; main moved, so rev 223 is a landing rev
 
 - THE STORE OF REV 222 (MEASURED by its script at 5:32 PM MT): 1,279 open of 2,439; nine new rows (O2431 to O2439), two closed (O1582, O2411), fourteen under another wait; nothing 503, the lead 379, another owner 200, Brandon 83, not owed 81, UNKNOWN 31, the data 2. The mark of the first ten minutes stands on 47 open rows, one newly by my reading (O2417).
