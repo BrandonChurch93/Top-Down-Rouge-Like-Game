@@ -42,10 +42,10 @@ import { referenceWindow } from '../ui/window-rule';
 import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
-import { BACK, createCore, SETTINGS } from './core';
+import { BACK, createCore } from './core';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
-import { PAD, PadReader } from './inputs/gamepad';
+import { PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { listBoxes } from './list-boxes';
@@ -64,7 +64,7 @@ import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
-import { Focus, listens, oneEach, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
 import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
@@ -251,8 +251,6 @@ const SHAKE_DOOR = DISPLAY_DOORS.find((door) => door.member === 'setScreenShake'
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
 /** The control of a card of the hand, by its place: the id a number key sends (src/app/inputs/intents.ts, `quick`). */
 const cardOf = (position: number): string => `card:${position}`;
-/** The controller's Confirm button among the presses that wait for their lift (`lifts`): no key's code is this word. */
-const PAD_CONFIRM = 'pad.confirm';
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
 function readInsets(): Insets {
@@ -524,6 +522,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
+  /** The attached controller's own word (W3C Gamepad `id`), where the browser gives one. */
+  let padId: string | undefined;
   let keysThere = false;
   let dead = false;
   const clock = frameClock();
@@ -1457,25 +1457,35 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
     const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
-    if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
+    // Which controller it is goes with it (its own word, W3C Gamepad `id`): the caps' family is read off it where the player's setting leaves it to the controller (src/app/inputs/gamepad.ts `promptsFamily`).
+    if ((found !== undefined) !== padThere || (found !== undefined && found.id !== padId)) {
+      padThere = found !== undefined;
+      padId = found?.id;
+      core.setAttached({ controller: padThere, ...(found?.id !== undefined ? { pad: found.id } : {}) });
+    }
     if (!found) {
       padAim = null;
-      lifts.drop(PAD_CONFIRM);
+      // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
+      for (const source of PAD_SOURCES) lifts.drop(source);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
     }
     const riding = ground() === 'ride';
-    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS, core.bindings(), ground() === 'listen');
+    // The shoulders are the tabs' on every screen that holds tabs (src/app/inputs/intents.ts `tabbed`: GAME-PLAN-settings.md l.288, l.294, l.296, l.297).
+    const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
-    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) {
-      // The Confirm button on a card of the open hand waits for its lift (`lifts`, above).
+    if (read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
+      // A button's press on a card of the open hand (Confirm; a quick pick set on a button) waits for the lift
+      // of THAT button, under its own word (row O2642; floor reader 9's `PadRead.by`, `padSource`).
       const card = liftCard(i);
-      if (card !== null) lifts.press(PAD_CONFIRM, card.id, handKey()); else intent(i);
+      const by = read.by[n] ?? null;
+      if (card !== null && by !== null) lifts.press(padSource(by), card.id, handKey()); else intent(i);
     }
-    if (lifts.holds(PAD_CONFIRM) && found.buttons[PAD.a]?.pressed !== true) liftOf(PAD_CONFIRM);
+    // The buttons lifted since the reading before: the one a press waits under chooses its card (`PadRead.lifted`).
+    for (const place of read.lifted) if (lifts.holds(padSource(place))) liftOf(padSource(place));
   }
 
   function steerFromKeys(): void {

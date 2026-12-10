@@ -153,12 +153,20 @@ const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some
  * PICK (l.307, "rather than leaving an action unbound"; it does not say what the other row takes where the
  * slot set held nothing): the two slots change what they hold, so the other slot is then empty; its row is
  * set again in the same view.
+ * PICK (l.307, "swaps the two bindings"; it does not say what the other row takes where the key the slot set
+ * held is a third row's too: the plan itself gives the controller's `Menu` to Pause, l.266, and to Open
+ * Settings, l.291): the other slot takes that key only where no row read on a screen its own row is read on
+ * holds it still; else it is empty, as above. So Open Settings set on a tab's button leaves `Menu` Pause's
+ * alone, and no button is handed to a row beside one that says another deed on the same screen.
  */
 export function bound(keys: Keys, action: string, slot: number, key: string): Keys {
   const was = keys[action]?.[slot];
   if (was === undefined) return keys;
+  /** True where the key the slot set held stays, after the set, with a row read on a screen this row is read on. */
+  const stays = (other: string): boolean =>
+    was !== null && Object.entries(keys).some(([row, caps]) => shareGround(row, other) && caps.some((cap, i) => cap === was && !(row === action && i === slot)));
   const after: Record<string, (string | null)[]> = {};
-  for (const [row, caps] of Object.entries(keys)) after[row] = caps.map((cap, i) => (row === action && i === slot ? key : cap === key && shareGround(row, action) ? was : cap));
+  for (const [row, caps] of Object.entries(keys)) after[row] = caps.map((cap, i) => (row === action && i === slot ? key : cap === key && shareGround(row, action) ? (stays(row) ? null : was) : cap));
   return after;
 }
 
