@@ -123,3 +123,6 @@ export function settingsFault(value: unknown, portable: boolean): string | null 
   }
   return null;
 }
+
+/** The settings whose value is a map from an action to its keys (the plan's unit `map`; l.55, `key_bindings`). */
+export const keyMapRules = (): SettingRule[] => settingRules().filter((rule) => rule.unit === UNIT_MAP);
