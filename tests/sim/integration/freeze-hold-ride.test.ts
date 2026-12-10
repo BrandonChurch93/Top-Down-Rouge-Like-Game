@@ -28,7 +28,9 @@
 // step of the moves (after it: the same of the same bodies); the rider's `takeHits` (the events
 // `riderHit` it sends that name a frozen body); and the weapons' `fire`, the step that writes
 // `Enemy.shown` (after it: the events `statusLaid` of a Freeze, which name who laid it, and what every
-// body shows). The last ride is ridden again on the plain modules: its end is the watched ride's.
+// body shows). The moves also read the events `attackBeat` they send (the loop's list of the step's
+// events, read and not written). The last ride is ridden again on the plain modules: its end is the
+// watched ride's.
 // A FREEZE, for the clauses of its length, is a hold that rose between two moves (`Enemy.stunUntil` greater
 // before a move than before the last one) and that a `statusLaid` of the status `freeze` on that body
 // names, on the step it rose or on the next (the Phial's is told on the next: counted). It is LAID on the
@@ -55,9 +57,20 @@
 //   "Its danger marks stay as they are and stop filling": a hazard of its own in its tell is after the
 //     move in its tell, of the same shape, its `liveAt` and `endAt` each one step later;
 //   "Shots already loosed fly on": a live hazard of its own either stands with it (the same shape, both
-//     clocks one step later) or runs on live time (both clocks as they were); one of a single hit
-//     (`Hazard.once`, "a shot") that runs on live time is of another shape after the move, it flies;
-//     none is spent in a move before its `endAt`, and none is half the one and half the other;
+//     clocks one step later), or stands with it written back to its tell (the same shape, its `endAt`
+//     one step later, its `liveAt` the step after the move: the shape the cure of the ruling's (b) gives
+//     a held strike, MY PICK of Dec 10, 2026, 1:59 PM MT on the cards and chests' builder's question,
+//     since `tell` "cannot hurt yet", src/sim/contract/types.ts), or runs on live time (both clocks as
+//     they were); one of a single hit (`Hazard.once`, "a shot") that runs on live time is of another
+//     shape after the move, it flies; none is spent in a move before its `endAt`, and none is half the
+//     one and half the other;
+//   "At the thaw ... marks resume from the same point": a hazard that stood with its held body and still
+//     stands has, after the first move its body is not held on, as long to run as when it stood; a strike
+//     (it stood live, or was written back) is live; a mark is in its tell with the `liveAt` it had, or
+//     live. A STRIKE THAT STOOD is also a live hazard that stood through the one first move of a hold on
+//     which the Freeze was not yet shown (the Phial's, the stage's), kept once the body shows it;
+//   "all its clocks stop": the moves send no `attackBeat` of a body that stands frozen on them, and no
+//     hazard of a body that stood frozen is named by a second beat `strike`;
 //   no hazard of a frozen body appears in a move;
 //   "Freeze itself runs on live time so it can end": the end of the hold, `Enemy.stunUntil`, is after
 //     the move what it was;
@@ -80,15 +93,31 @@
 //     not held has, after the move, every hazard of its own that was in its tell with the `liveAt` and
 //     the `endAt` it had;
 //   the watch moved nothing; and the bed's guards find no fault.
-// TWO CLAUSES STAND AS EXPECTED FAILURES, the failing test first (the lead's ruling ct65 of Dec 10, 2026,
-// 1:16 PM MT, on LR80; the keeper's rows not yet numbered; the cure is the enemies', in
-// src/sim/enemies/index.ts), each one test over all the rides, since a ride that met none would pass:
+// THREE CLAUSES STAND AS EXPECTED FAILURES, the failing test first (the lead's rulings ct65 and ct69 of
+// Dec 10, 2026, 1:16 and 1:57 PM MT, on LR80; the keeper's rows not yet numbered; the cure is the
+// enemies', in src/sim/enemies/index.ts), each one test over all the rides, since a ride that met none
+// would pass; each has its row in tests/tools/skips.list.ts:
 //   (a) "the enemy-to-enemy separation moves no frozen body": a frozen body in no part of a card, with no
 //     push waiting on it, stands after the move where it stood (the clause above of a body in a part of
 //     its card, asked of the rest);
 //   (b) "a frozen body lands no strike": no `riderHit` names a body that stands frozen on that step with
 //     an attack that is not a touch (`RiderHit.attack`, 'contact' "for a body's touch",
-//     src/sim/contract/modules.ts). A touch is ruled no fault and is counted as before.
+//     src/sim/contract/modules.ts) and of which a hazard of that body STOOD live with it. A touch is
+//     ruled no fault and is counted as before. A hit of a hazard that ran on live time is a shot loosed
+//     ("Shots already loosed fly on") and is counted apart; so is a hit on the step a Freeze was laid
+//     after the moves (the weapons' step, the field's): the enemies have no step between, the cards and
+//     chests' builder names it NOT CURED, and it is before the lead, asked nothing here;
+//   the event's: "the body of an event is what its class says, a regular for LR80" (ct69): on the stage a
+//     body of an event it froze, with no push waiting, stands after the move where it stood (what
+//     carried it is `holdGap`, the ring's lane of BALANCE.md l.326, traced 2:02 PM MT; ct70 (1): "holdGap
+//     moves no held body: it asks the hold").
+// A CLAUSE OF THE THAW OF SUCH A BODY, plain (the lead's ct70 (3) and ct71 (4), 2:14 and 2:39 PM MT: "At
+// the thaw a body inside the lane is not set to its side in one step", "none farther in a step than the
+// cap of the separation"): on the stage, on the first move a body of an event is not held on, with no
+// push waiting, it goes no farther than its own travel of that move (`Enemy.vel` over the step rate), the
+// separation's cap and one step out of the lane of that same cap together. Green on today's tree, where
+// the lane carries the body all through its hold; red on a cure that sets it at the lane's side on the
+// first step it is not held.
 // On the cure each reports "Expect test to fail": that is the cure's green, and `it.fails` then turns to
 // `it` in the head that carries it.
 // THE STAGE (added Dec 10, 2026, 1:36 PM MT, a fault of my own design set right: the four rides met (a)
@@ -103,13 +132,12 @@
 // is one the hand froze, while it is held: from the first move, whether it shows the Freeze yet or not
 // ("the freeze holds from the step it lands", the same ruling). The two clauses are asked of the four
 // rides and of the stage together; a clause of its own asks that the stage laid what they need. The stage
-// writes the state by its hand and is asked nothing else: no guard, no hash. On the stage (a) is asked of
-// "a regular or an elite" (LR80's words: the forms `regular`, `elite`, `namedElite`) and of a move
-// farther than the slack of a sum of floats. A body of an event (the form `event`) that the stage froze
-// and that moved is COUNTED and asked nothing: MEASURED 1:46 PM MT under a throwaway that lets `separate`
-// move no held body, 1,210 such moves stayed, one body the same 0.066 L a step along one line, more than
-// the separation's cap: something that is not the separation carries it, not traced, and it is before
-// the lead.
+// is the watch and the hand together: the watch's clauses of a mark in its tell, of a live hazard, of the
+// thaw of a hazard and of the beats are asked of it too, in one test; no guard and no hash are, since
+// the hand writes the state. On the stage (a) is asked of "a regular or an elite" (LR80's words: the
+// forms `regular`, `elite`, `namedElite`) and of a move farther than the slack of a sum of floats. The
+// hand also lays where a body of an event stands in no part of a card, for the event's clause and the
+// clause of its thaw.
 // NOT HELD HERE: the multiplier of a mutation's Freeze under its cap; the two stacks of Chill a body takes
 // in its immunity; that a hard body in a committed tell takes the slow in the Freeze's place (the moves
 // of a hard body at that very slow are counted); how the immunity runs for a Freeze the Phial laid over
@@ -117,8 +145,11 @@
 // its burst: counted where met); Chill's own strength and length; a root; of the ruling's (a),
 // that the neighbour "takes the whole of the parting, under the same cap and never through a wall or
 // prop", and the parting of a body on the one first move of the Phial's hold, when it shows no Freeze
-// yet; of its (b), that "at the thaw the strike goes on from the same point" (the clause of the thaw
-// asks the part and its length, not the hit); a frozen body's touch (ruled no fault: counted); the cooldowns, the arrival grace,
+// yet; of its (b), that the strike that goes on at the thaw lands (the clauses of the thaw ask the part,
+// the hazard and their lengths, not the hit), and a body with a strike that stood and a shot loosed of
+// one attack's name at once (the hit is then read as the strike's); a hit on the step a Freeze is laid
+// after the moves (counted, before the lead); of the thaw of a body of an event, the steps after the
+// first; a frozen body's touch (ruled no fault: counted); the cooldowns, the arrival grace,
 // a rally's link, a land rule's step (the module's own bag: tests/sim/enemies); a lord, a part, a helper;
 // other levels and lands; anything painted or heard.
 // No number of the game is typed: the cap and the lengths are the data's, the levels are the roster's and
@@ -151,6 +182,8 @@ const TOUCH = 'contact';
 const OGRE = 'Ogre-Knight';
 /** The farthest the separation carries a body in one step (BALANCE-feel.md l.248), read. */
 const PARTED = data.number('enemy_sep_push_L_s') / data.stepHz;
+/** The farthest a thawed body is set out of a ring's lane in one step (the lead's ruling ct71 of Dec 10, 2026, 2:39 PM MT: "none farther in a step than the cap of the separation"), read. */
+const LANE_STEP = PARTED;
 
 /** The lengths the plan names (BALANCE-build.md l.87, l.102, l.125, l.194), read; `LAST` is a list's last place. */
 const FREEZE_S = data.number('status_freeze_s');
@@ -184,7 +217,9 @@ const HARD: readonly string[] = ['giant', 'boss'];
 const ASKED: readonly string[] = ['regular', 'elite', 'namedElite'];
 
 /** A hazard of a body as the watch keeps it. */
-interface Kept { phase: string; liveAt: number; endAt: number; shape: string; once: boolean }
+interface Kept { phase: string; liveAt: number; endAt: number; shape: string; once: boolean; attack: string }
+/** A hazard that stood with a held body: its body, how long it had to run from the step after the move, its phase and `liveAt` after the move, and whether it is a strike (it stood live, or was live before a held move). */
+interface Stood { body: number; form: string; left: number; attack: string; phase: string; liveAt: number; strike: boolean }
 /** A frozen body before a move. */
 interface Before {
   id: number; form: string; x: number; y: number; pushed: boolean; part: string; card: string | null; until: number | null; hold: number;
@@ -204,6 +239,12 @@ interface Seen {
   hold: string[]; thaw: string[]; thaws: number; hard: string[]; hardMoves: number;
   /** The ruling's (a) and (b): a frozen body in no part of a card that moved with no push waiting; a strike of a frozen body that landed. */
   crowd: string[]; struck: string[];
+  /** A live strike written back to its tell with its held body; the thaws of a hazard that stood; the beats `strike` the moves sent; and the finds of the two clauses. */
+  heldBack: number; resumes: number; resumed: string[]; strikeBeats: number; beats: string[];
+  /** A live hazard that stood through the one first move of a hold, before the Freeze was shown; and the thaws of a strike. */
+  unshown: number; resumesStrike: number;
+  /** Hits of a frozen body that are no touch and no strike that stood: of a hazard that ran on live time (a shot loosed); on the step the Freeze was laid, after the moves. */
+  loosed: number; sameStep: number;
   /** The hits the knight took that name a body frozen on that step: the attack's name and the count. */
   hits: Map<string, number>;
   /** The Freezes laid, by the body's form, who laid it and its length in steps. */
@@ -221,13 +262,14 @@ function newSeen(): Seen {
     live: [], standing: NONE, onLiveTime: NONE, flying: NONE, appeared: [], hold: [], thaw: [], thaws: NONE, hard: [], hardMoves: NONE, hits: new Map(),
     lays: new Map(), toldLate: NONE, untold: NONE, within: NONE, length: [], shown: [], shownSteps: NONE, immune: [], again: NONE, soonest: Number.POSITIVE_INFINITY, chill: [],
     hurt: NONE, slowed: [], slowedMarks: NONE, hardSlowed: NONE, crowd: [], struck: [],
+    heldBack: NONE, resumes: NONE, resumed: [], unshown: NONE, resumesStrike: NONE, strikeBeats: NONE, beats: [], loosed: NONE, sameStep: NONE,
   };
 }
 const frozenNow = (state: State, e: Enemy): boolean => !e.gone && state.clock.tick < e.stunUntil && (e.shown ?? []).includes(FROZEN);
 const partOf = (e: Enemy): string => (e.act === undefined || e.act.state === 'move' ? 'none' : e.act.state);
 function hazardsOf(state: State, id: number): Map<number, Kept> {
   const out = new Map<number, Kept>();
-  for (const h of state.hazards) if (h.ownerId === id && h.phase !== 'spent') out.set(h.id, { phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.stringify(h.shape), once: h.once });
+  for (const h of state.hazards) if (h.ownerId === id && h.phase !== 'spent') out.set(h.id, { phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.stringify(h.shape), once: h.once, attack: h.attack });
   return out;
 }
 function bump(map: Map<string, number>, key: string): void {
@@ -248,6 +290,17 @@ function watched(): { modules: Modules; seen: Seen } {
   const spell = new Map<number, { by: string; until: number }>();
   const ended = new Map<number, number>();
   const hpWas = new Map<number, number>();
+  /** The hazards that stood with a frozen body, each with how long it had to run; those whose body thaws on this move; the beats `strike` a hazard was named by; the hazards of a body that stood frozen; where the step's events stood before the moves. */
+  const stood = new Map<number, Stood>();
+  /** The live hazards of a body held and not yet showing its Freeze, before a move; and those of them that stood, until the step that writes what a body shows. */
+  let unshownBefore: { id: number; form: string; hazards: Map<number, Kept> }[] = [];
+  let pending: (Stood & { id: number })[] = [];
+  /** The step of the last move each body stood frozen on. */
+  const movedFrozenAt = new Map<number, number>();
+  let thawing: (Stood & { id: number })[] = [];
+  const struckBeats = new Map<number, number>();
+  const ofFrozen = new Set<number>();
+  let beatsFrom = NONE;
   /** The bodies slowed and not held before a move, each with the clocks of its hazards in their tell. */
   let slowedBefore: { id: number; form: string; marks: Map<number, Kept> }[] = [];
   const modules: Modules = {
@@ -259,6 +312,19 @@ function watched(): { modules: Modules; seen: Seen } {
         before = [];
         rose = [];
         slowedBefore = [];
+        beatsFrom = ((ctx as Ctx & { events?: readonly SimEvent[] }).events ?? []).length;
+        // A hazard that stood with a frozen body and still stands, whose body is not frozen on this move: its thaw.
+        thawing = [];
+        for (const [id, st] of [...stood]) {
+          const e = state.enemies.find((x) => x.id === st.body);
+          if (e === undefined || e.gone || !hazardsOf(state, st.body).has(id)) stood.delete(id);
+          else if (!(tick < e.stunUntil)) {
+            thawing.push({ id, ...st });
+            stood.delete(id);
+          }
+        }
+        unshownBefore = state.enemies.filter((e) => !e.gone && tick < e.stunUntil && !frozenNow(state, e) && SOFT.includes(e.form))
+          .map((e) => ({ id: e.id, form: e.form, hazards: new Map([...hazardsOf(state, e.id)].filter(([, h]) => h.phase === 'live')) }));
         for (const e of state.enemies) {
           if (e.gone) continue;
           const frozen = frozenNow(state, e);
@@ -326,6 +392,8 @@ function watched(): { modules: Modules; seen: Seen } {
           if (b.part !== 'none' && b.until !== null && e.act?.until !== b.until + ONCE) seen.clock.push(`${who}: the part's end was ${b.until}, after the move ${e.act?.until ?? null}`);
           if (e.stunUntil !== b.hold) seen.hold.push(`${who}: the hold's end was ${b.hold}, after the move ${e.stunUntil}`);
           const after = hazardsOf(state, b.id);
+          for (const id of b.hazards.keys()) ofFrozen.add(id);
+          movedFrozenAt.set(b.id, tick);
           for (const [id, h] of b.hazards) {
             const now = after.get(id);
             const said = `${who}, its hazard ${id}, ${h.phase}, liveAt ${h.liveAt}, endAt ${h.endAt}`;
@@ -334,13 +402,21 @@ function watched(): { modules: Modules; seen: Seen } {
             if (h.phase === 'tell') {
               seen.markMoves += ONCE;
               if (now === undefined) seen.marks.push(`${said}: gone or spent after the move`);
-              else if (now.phase !== 'tell' || !later || now.shape !== h.shape) seen.marks.push(`${said}: after the move ${now.phase}, liveAt ${now.liveAt}, endAt ${now.endAt}, the shape ${now.shape === h.shape ? 'as it was' : 'another'}`);
+              else if (now.phase === 'tell' && later && now.shape === h.shape) stood.set(id, { body: b.id, form: b.form, left: now.endAt - tick - ONCE, attack: now.attack, phase: now.phase, liveAt: now.liveAt, strike: stood.get(id)?.strike ?? false });
+              else seen.marks.push(`${said}: after the move ${now.phase}, liveAt ${now.liveAt}, endAt ${now.endAt}, the shape ${now.shape === h.shape ? 'as it was' : 'another'}`);
               continue;
             }
             if (now === undefined) {
               if (tick < h.endAt) seen.live.push(`${said}: gone or spent after the move, before its end`);
               else seen.onLiveTime += ONCE;
-            } else if (later && now.shape === h.shape && now.phase === h.phase) seen.standing += ONCE;
+            } else if (later && now.shape === h.shape && now.phase === h.phase) {
+              seen.standing += ONCE;
+              stood.set(id, { body: b.id, form: b.form, left: now.endAt - tick - ONCE, attack: now.attack, phase: now.phase, liveAt: now.liveAt, strike: true });
+            } else if (now.phase === 'tell' && now.shape === h.shape && now.endAt === h.endAt + ONCE && now.liveAt === tick + ONCE) {
+              // The strike held with its body (the cure of the ruling's (b), the key chosen Dec 10, 2026, 1:59 PM MT): it cannot hurt, so it is a `tell`.
+              seen.heldBack += ONCE;
+              stood.set(id, { body: b.id, form: b.form, left: now.endAt - tick - ONCE, attack: now.attack, phase: now.phase, liveAt: now.liveAt, strike: true });
+            }
             else if (same && now.phase === h.phase && (now.shape !== h.shape || !h.once)) {
               seen.onLiveTime += ONCE;
               if (now.shape !== h.shape) seen.flying += ONCE;
@@ -352,6 +428,42 @@ function watched(): { modules: Modules; seen: Seen } {
             const committed = [...b.hazards.values()].filter((h) => h.phase === 'tell' || h.phase === 'live').length;
             if (b.part === 'tell' || b.part === 'strike' || committed > NONE) seen.hard.push(`${who}: a hard body frozen with ${committed} hazards of its own in a tell or live`);
           }
+        }
+        // The thaw of a hazard that stood with its body: after the first move the body is not held on.
+        for (const t of thawing) {
+          const e = state.enemies.find((x) => x.id === t.body);
+          if (e === undefined || e.gone) continue;
+          const now = hazardsOf(state, t.body).get(t.id);
+          seen.resumes += ONCE;
+          if (t.strike) seen.resumesStrike += ONCE;
+          const whole = now === undefined ? t.left <= NONE : now.endAt - tick === t.left
+            && (t.strike ? now.phase === 'live' : now.phase === 'live' || (now.phase === 'tell' && now.liveAt === t.liveAt));
+          if (!whole) {
+            seen.resumed.push(`the step ${tick}, body ${t.body}, ${t.form}, thawed, its hazard ${t.id}, ${t.strike ? 'a strike' : 'a mark'} that stood ${t.phase}, liveAt ${t.liveAt}, with ${t.left} steps to run from the step after: after the move ${now === undefined ? 'gone or spent' : `${now.phase}, liveAt ${now.liveAt}, with ${now.endAt - tick}`}`);
+          }
+        }
+        // A live hazard of a body held and not yet showing its Freeze, that stood through the move: kept until the step that writes what a body shows.
+        for (const u of unshownBefore) {
+          const e = state.enemies.find((x) => x.id === u.id);
+          if (e === undefined || e.gone) continue;
+          const after = hazardsOf(state, u.id);
+          for (const [id, h] of u.hazards) {
+            const now = after.get(id);
+            if (now !== undefined && now.endAt === h.endAt + ONCE && now.shape === h.shape) pending.push({ id, body: u.id, form: u.form, left: now.endAt - tick - ONCE, attack: now.attack, phase: now.phase, liveAt: now.liveAt, strike: true });
+          }
+        }
+        unshownBefore = [];
+        thawing = [];
+        // The beats of the moves: none of a body that stood frozen on this move, and no second `strike` of a hazard of a body that stood frozen.
+        const held = new Set(before.map((b) => b.id));
+        for (const event of ((ctx as Ctx & { events?: readonly SimEvent[] }).events ?? []).slice(beatsFrom)) {
+          if (event.type !== 'attackBeat') continue;
+          if (held.has(event.id)) seen.beats.push(`the step ${tick}, body ${event.id}, frozen: the beat ${event.beat} of ${event.attack}, hazard ${event.hazard}, sent in the move`);
+          if (event.beat !== 'strike' || event.hazard < NONE) continue;
+          seen.strikeBeats += ONCE;
+          const sent = struckBeats.get(event.hazard) ?? NONE;
+          struckBeats.set(event.hazard, sent + ONCE);
+          if (sent > NONE && ofFrozen.has(event.hazard)) seen.beats.push(`the step ${tick}, body ${event.id}: the beat strike of ${event.attack} names the hazard ${event.hazard} of a body that stood frozen again, ${sent} sent before`);
         }
         before = [];
         for (const b of slowedBefore) {
@@ -373,6 +485,15 @@ function watched(): { modules: Modules; seen: Seen } {
         const from = sent.length;
         real.weapons.fire(state, ctx);
         const tick = state.clock.tick;
+        // What stood through the first move of a hold is a Freeze's if the body shows it now.
+        for (const st of pending) {
+          const e = state.enemies.find((x) => x.id === st.body);
+          if (e === undefined || !frozenNow(state, e)) continue;
+          seen.unshown += ONCE;
+          const { id, ...rest } = st;
+          stood.set(id, rest);
+        }
+        pending = [];
         for (const event of sent.slice(from)) if (event.type === 'statusLaid' && event.status === FREEZE) told.set(event.id, { by: event.weapon, at: tick });
         // The holds that rose before this step's move, each named by a telling of the step it rose or of this one.
         for (const r of rose) {
@@ -437,7 +558,11 @@ function watched(): { modules: Modules; seen: Seen } {
           const e = state.enemies.find((x) => x.id === event.from);
           if (e === undefined || !frozenNow(state, e)) continue;
           bump(seen.hits, `${e.form} in ${partOf(e)}, ${event.attack}`);
-          if (event.attack !== TOUCH) seen.struck.push(`the step ${state.clock.tick}, body ${e.id}, ${e.form}, in ${partOf(e)}: its ${event.attack} landed on the knight, ${event.taken} taken of ${event.raw}`);
+          if (event.attack === TOUCH) continue;
+          // A strike, for the ruling's (b), is a hazard of that attack that stood with the body on a frozen move; one that ran on live time is a shot loosed, and flies on.
+          if ([...stood.values()].some((st) => st.body === e.id && st.attack === event.attack && st.phase === 'live')) seen.struck.push(`the step ${state.clock.tick}, body ${e.id}, ${e.form}, in ${partOf(e)}: its ${event.attack}, a hazard that stood with it, landed on the knight, ${event.taken} taken of ${event.raw}`);
+          else if (movedFrozenAt.get(e.id) === state.clock.tick) seen.loosed += ONCE;
+          else seen.sameStep += ONCE;
         }
       },
     },
@@ -446,50 +571,73 @@ function watched(): { modules: Modules; seen: Seen } {
 }
 
 /** What the stage saw: the layings of the hand, the bodies they held, what the field held at a laying, the moves and the hits of a staged body, and the two clauses' finds. */
-interface Staged { lays: number; bodies: number; pairs: number; strikes: number; moves: number; touches: number; dust: number; eventMoves: number; eventFarthest: number; crowd: string[]; struck: string[] }
+interface Staged {
+  lays: number; bodies: number; pairs: number; strikes: number; events: number; moves: number; eventHeld: number; touches: number; dust: number; eventFarthest: number;
+  crowd: string[]; ring: string[]; late: string[];
+  /** The thaws of a body of an event the stage froze: how many, the farthest one went past its own travel on that move, and the finds of the clause. */
+  eventThaws: number; thawOver: number; leap: string[];
+}
 const pushWaits = (e: Enemy): boolean => (e.status as { push?: unknown } | undefined)?.push !== undefined;
 /** The stage: the real modules, and the test's hand that lays the Phial's Freeze after the field's `collect`. */
-function staged(): { modules: Modules; seen: Staged } {
-  const real = buildModules();
-  const seen: Staged = { lays: NONE, bodies: NONE, pairs: NONE, strikes: NONE, moves: NONE, touches: NONE, dust: NONE, eventMoves: NONE, eventFarthest: NONE, crowd: [], struck: [] };
+function staged(): { modules: Modules; seen: Staged; watch: Seen } {
+  const watch = watched();
+  const base = watch.modules;
+  const seen: Staged = { lays: NONE, bodies: NONE, pairs: NONE, strikes: NONE, events: NONE, moves: NONE, eventHeld: NONE, touches: NONE, dust: NONE, eventFarthest: NONE, crowd: [], ring: [], late: [], eventThaws: NONE, thawOver: NONE, leap: [] };
   /** The bodies the hand froze, and the step the last of its holds ends on. */
   const mine = new Set<number>();
   let standsTo = NONE;
   let before: { id: number; form: string; part: string; x: number; y: number; pushed: boolean }[] = [];
+  /** The bodies of an event that stood staged on the last move, and those of them not held on this one: their thaw. */
+  let heldLast = new Set<number>();
+  let thawed: { id: number; form: string; part: string; x: number; y: number; pushed: boolean }[] = [];
   const stagedNow = (state: State, e: Enemy): boolean => !e.gone && mine.has(e.id) && state.clock.tick < e.stunUntil && SOFT.includes(e.form);
   const modules: Modules = {
-    ...real,
+    ...base,
     enemies: {
-      ...real.enemies,
+      ...base.enemies,
       move(state, ctx) {
         before = state.enemies.filter((e) => stagedNow(state, e)).map((e) => ({ id: e.id, form: e.form, part: partOf(e), x: e.pos.x, y: e.pos.y, pushed: pushWaits(e) }));
-        real.enemies.move(state, ctx);
+        thawed = state.enemies.filter((e) => !e.gone && heldLast.has(e.id) && !(state.clock.tick < e.stunUntil)).map((e) => ({ id: e.id, form: e.form, part: partOf(e), x: e.pos.x, y: e.pos.y, pushed: pushWaits(e) }));
+        heldLast = new Set(before.filter((b) => !ASKED.includes(b.form)).map((b) => b.id));
+        base.enemies.move(state, ctx);
       },
     },
     boss: {
-      ...real.boss,
+      ...base.boss,
       move(state, ctx) {
-        real.boss.move(state, ctx);
+        base.boss.move(state, ctx);
         for (const b of before) {
           const e = state.enemies.find((x) => x.id === b.id);
           if (e === undefined || e.gone) continue;
           seen.moves += ONCE;
+          if (!ASKED.includes(b.form)) seen.eventHeld += ONCE;
           const far = hypot(e.pos.x - b.x, e.pos.y - b.y);
           if (b.pushed || far === NONE) continue;
           if (!(far > SLACK)) seen.dust += ONCE;
           else if (!ASKED.includes(b.form)) {
-            seen.eventMoves += ONCE;
             seen.eventFarthest = Math.max(seen.eventFarthest, far);
+            seen.ring.push(`the step ${state.clock.tick}, body ${b.id}, ${b.form}, in ${b.part}, frozen by the stage: moved ${far} L with no push waiting`);
           } else seen.crowd.push(`the step ${state.clock.tick}, body ${b.id}, ${b.form}, in ${b.part}, frozen by the stage: moved ${far} L with no push waiting`);
         }
         before = [];
+        // The thaw of a body of an event: on the first move it is not held on it goes no farther than its own travel, what parts it from its neighbours and one step out of the gap's lane.
+        for (const t of thawed) {
+          const e = state.enemies.find((x) => x.id === t.id);
+          if (e === undefined || e.gone || t.pushed) continue;
+          seen.eventThaws += ONCE;
+          const far = hypot(e.pos.x - t.x, e.pos.y - t.y);
+          const own = hypot(e.vel.x, e.vel.y) / data.stepHz;
+          seen.thawOver = Math.max(seen.thawOver, far - own);
+          if (far > own + PARTED + LANE_STEP + SLACK) seen.leap.push(`the step ${state.clock.tick}, body ${t.id}, ${t.form}, in ${t.part}, thawed of the stage's Freeze: moved ${far} L in the move, its own travel ${own} L, the separation's cap ${PARTED} L, a step out of the lane ${LANE_STEP} L`);
+        }
+        thawed = [];
       },
     },
     field: {
-      ...real.field,
+      ...base.field,
       collect(state, ctx) {
-        real.field.collect(state, ctx);
-        const freeze = real.weapons.freeze;
+        base.field.collect(state, ctx);
+        const freeze = base.weapons.freeze;
         const tick = state.clock.tick;
         if (freeze === undefined || state.run.phase !== 'live' || tick < standsTo) return;
         const v = state.view;
@@ -501,10 +649,12 @@ function staged(): { modules: Modules; seen: Staged } {
           for (const b of loose.slice(i + ONCE)) if (hypot(b.pos.x - a.pos.x, b.pos.y - a.pos.y) < (a.radius + b.radius) * KEPT_APART - SLACK) pairs += ONCE;
         });
         const strikes = free.filter((e) => partOf(e) === 'strike' && [...hazardsOf(state, e.id).values()].some((h) => h.phase === 'live')).length;
-        if (pairs === NONE && strikes === NONE) return;
+        const events = free.filter((e) => !ASKED.includes(e.form) && partOf(e) === 'none' && !pushWaits(e)).length;
+        if (pairs === NONE && strikes === NONE && events === NONE) return;
         seen.lays += ONCE;
         seen.pairs += pairs;
         seen.strikes += strikes;
+        seen.events += events;
         for (const e of inView) freeze(state, ctx, e.id, PHIAL_S, PHIAL_SLOW, PHIAL_SLOW_S, PICKUP.phial);
         for (const e of inView) {
           if (!(tick < e.stunUntil) || !SOFT.includes(e.form)) continue;
@@ -515,22 +665,23 @@ function staged(): { modules: Modules; seen: Staged } {
       },
     },
     rider: {
-      ...real.rider,
+      ...base.rider,
       takeHits(state, ctx) {
         const sent = (ctx as Ctx & { events?: readonly SimEvent[] }).events ?? [];
         const from = sent.length;
-        real.rider.takeHits(state, ctx);
+        base.rider.takeHits(state, ctx);
         for (const event of sent.slice(from)) {
           if (event.type !== 'riderHit') continue;
           const e = state.enemies.find((x) => x.id === event.from);
           if (e === undefined || !stagedNow(state, e)) continue;
           if (event.attack === TOUCH) seen.touches += ONCE;
-          else seen.struck.push(`the step ${state.clock.tick}, body ${e.id}, ${e.form}, in ${partOf(e)}, frozen by the stage: its ${event.attack} landed on the knight, ${event.taken} taken of ${event.raw}`);
+          // A hit that is no touch, of a body the hand froze on this very step, after the moves: the Freeze is not shown yet, and the watch does not take it.
+          else if (!frozenNow(state, e)) seen.late.push(`the step ${state.clock.tick}, body ${e.id}, ${e.form}, in ${partOf(e)}, frozen by the stage on this step: its ${event.attack} landed on the knight, ${event.taken} taken of ${event.raw}`);
         }
       },
     },
   };
-  return { modules, seen };
+  return { modules, seen, watch: watch.seen };
 }
 
 /** The bed's start with a level in its place, no save's first run, a view of 1 by name, the knight kept alive. */
@@ -554,7 +705,7 @@ const STAGE = (() => {
   const seed = BED_SEEDS[NONE]!;
   const stage = staged();
   const run = bedRun(`a Freeze laid by the test's hand on ${level}, the bed's fighter, seed ${seed}`, seed, new FightRider(), { start: startOn(level), capSteps: watchOf(level), modules: stage.modules });
-  return { level, seed, seen: stage.seen, run };
+  return { level, seed, seen: stage.seen, watch: stage.watch, run };
 })();
 /** The last ride again on the plain modules, ridden once. */
 let plain: BedRun | null = null;
@@ -592,7 +743,7 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
       console.log(
         `a Freeze on ${ride.level}, seed ${ride.seed}: ${ride.run.steps} steps; moves a body stood frozen on: ${moves === '' ? 'none' : moves}`
         + `; held with no Freeze shown ${seen.otherHolds}; in no part of a card and parted by the crowd on ${seen.partedMoves} moves, the farthest ${seen.partedFarthest} L (the cap of a step ${PARTED} L)`
-        + `; marks in their tell ${seen.markMoves}; live hazards that stood with the body ${seen.standing}, on live time ${seen.onLiveTime} (of another shape after the move ${seen.flying})`
+        + `; marks in their tell ${seen.markMoves}; live hazards that stood with the body ${seen.standing} (written back to their tell ${seen.heldBack}; thaws of one ${seen.resumes}; beats strike sent in the moves ${seen.strikeBeats}), on live time ${seen.onLiveTime} (of another shape after the move ${seen.flying})`
         + `; thaws of a body caught in a part of its card ${seen.thaws}; moves of a hard body ${seen.hardMoves}; hits on the knight that name a frozen body: ${hits === '' ? 'none' : hits}`
         + `; Freezes laid (the form, who, the steps): ${[...seen.lays].sort().map(([key, n]) => `${key}: ${n}`).join(', ') || 'none'}; told a step late ${seen.toldLate}; holds that rose with no telling ${seen.untold}, within a Freeze ${seen.within}`
         + `; steps a Freeze was asked to show ${seen.shownSteps}; laid again on a body after its last ${seen.again}, the soonest ${seen.soonest} steps after its end (the immunity ${IMMUNE})`
@@ -606,6 +757,7 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     for (const part of ['tell', 'strike', 'recover', 'none']) expect(met((form, p) => SOFT.includes(form) && p === part), `a frozen body in ${part}`).toBeGreaterThan(NONE);
     expect(sum((s) => s.markMoves), 'a mark in its tell on a frozen body').toBeGreaterThan(NONE);
     expect(sum((s) => s.thaws), 'a thaw of a body caught in a part of its card').toBeGreaterThan(NONE);
+    expect(sum((s) => s.strikeBeats), 'a beat strike sent in the moves').toBeGreaterThan(NONE);
     const laid = (take: (form: string, kind: string) => boolean): number => RIDES.reduce((total, ride) => total + [...ride.seen.lays].reduce((n, [key, count]) => {
       const [form, , kind] = key.split(/ by | \(|\) /);
       return take(form ?? '', kind ?? '') ? n + count : n;
@@ -650,8 +802,16 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
       expect(first(seen.marks)).toBe('');
     });
 
-    it('"Shots already loosed fly on": a live hazard of its own stands with it or runs on live time, one of a single hit that runs on flies, and none is spent in a move before its end', () => {
+    it('"Shots already loosed fly on": a live hazard of its own stands with it (live, or written back to its tell with its liveAt the step after the move, the same shape, its end one step later) or runs on live time, one of a single hit that runs on flies, and none is spent in a move before its end', () => {
       expect(first(seen.live)).toBe('');
+    });
+
+    it('"At the thaw ... marks resume from the same point": a hazard that stood with its held body and still stands has, after the first move its body is not held on, as long to run as when it stood; a strike is live, a mark is in its tell with the `liveAt` it had, or live', () => {
+      expect(first(seen.resumed)).toBe('');
+    });
+
+    it('"all its clocks stop": a body sends no beat of an attack in a move it stands frozen on, and no hazard of a body that stood frozen is named by a second beat `strike`', () => {
+      expect(first(seen.beats)).toBe('');
     });
 
     it('no hazard of a frozen body appears in a move', () => {
@@ -697,29 +857,55 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
   });
 
   const EXPECTED = 'EXPECTED FAIL (the lead\'s ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80; the keeper\'s row not yet numbered; the cure is the enemies\', in src/sim/enemies/index.ts';
+  const EVENT = 'EXPECTED FAIL (the lead\'s ruling ct69 of Dec 10, 2026, 1:57 PM MT, on LR80 and BALANCE.md l.325; the keeper\'s row not yet numbered; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `holdGap`, and stands on the cure of (a), `separate`, too)';
   /** The first finds of a clause on each of the four rides and on the stage, each with its ride. */
-  const all = (of: (seen: Seen | Staged) => readonly string[]): string => [...RIDES, STAGE].flatMap((ride) => of(ride.seen).slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}, ${line}`)).join('\n');
+  const all = (of: (seen: Seen) => readonly string[], staged: readonly string[]): string => [...RIDES.map((ride) => ({ level: ride.level, seed: ride.seed, said: of(ride.seen) })), { level: STAGE.level, seed: STAGE.seed, said: staged }]
+    .flatMap((ride) => ride.said.slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}, ${line}`)).join('\n');
 
-  it('the stage is whole: the test\'s hand laid the Phial\'s Freeze on two regulars or elites closer than the separation keeps them and on a soft body in its strike with a live hazard, and a staged body stood through a move', () => {
+  it('the stage is whole: the test\'s hand laid the Phial\'s Freeze on two regulars or elites closer than the separation keeps them, on a soft body in its strike with a live hazard and on a body of an event, and a staged body stood through a move', () => {
     const seen = STAGE.seen;
+    const watch = STAGE.watch;
     console.log(
       `the stage on ${STAGE.level}, seed ${STAGE.seed}: ${STAGE.run.steps} steps; layings ${seen.lays}, soft bodies they held ${seen.bodies}`
       + `; at a laying, pairs in no part of a card closer than the separation keeps them ${seen.pairs}, bodies in a strike with a live hazard ${seen.strikes}`
-      + `; moves a staged body was held on ${seen.moves}, of them with no push waiting: a regular or an elite moved ${seen.crowd.length}, a body of an event moved ${seen.eventMoves} (the farthest ${seen.eventFarthest} L), moved no farther than the floats' slack ${seen.dust}; hits on the knight that name a staged body: a touch ${seen.touches}, a strike ${seen.struck.length}`
-      + `; the four rides: parted moves ${sum((s) => s.crowd.length)}, strikes ${sum((s) => s.struck.length)}`,
+      + `; moves a staged body was held on ${seen.moves}, of them with no push waiting: a regular or an elite moved ${seen.crowd.length}, a body of an event moved ${seen.ring.length} (the farthest ${seen.eventFarthest} L, of ${seen.eventHeld} moves it was held on; ${seen.events} such bodies in no part of a card at a laying; thaws of one with no push waiting ${seen.eventThaws}, the farthest past its own travel ${seen.thawOver} L, farther than the two caps ${seen.leap.length}), moved no farther than the floats' slack ${seen.dust}; hits on the knight that name a staged body: a touch ${seen.touches}, on the step of its laying one that is no touch ${seen.late.length}`
+      + `; the watch on the stage: live hazards that stood with the body ${watch.standing} (written back to their tell ${watch.heldBack}; through the one first move of a hold, the Freeze not yet shown ${watch.unshown}); thaws of a hazard that stood ${watch.resumes}, of them of a strike ${watch.resumesStrike}; marks in their tell ${watch.markMoves}, on live time ${watch.onLiveTime}`
+      + `; hits of a body that shows its Freeze: of a strike that stood ${watch.struck.length}, of a shot loosed ${watch.loosed}, on the step it was laid ${watch.sameStep}`
+      + `; the four rides: parted moves ${sum((s) => s.crowd.length)}, strikes that stood ${sum((s) => s.struck.length)}, shots loosed ${sum((s) => s.loosed)}, on the step it was laid ${sum((s) => s.sameStep)}`,
     );
     expect(STAGE.run.steps).toBe(watchOf(STAGE.level));
     expect(seen.pairs, 'a pair closer than the separation keeps them, frozen by the stage').toBeGreaterThan(NONE);
     expect(seen.strikes, 'a body in its strike with a live hazard, frozen by the stage').toBeGreaterThan(NONE);
     expect(seen.moves, 'a move a staged body was held on').toBeGreaterThan(NONE);
+    expect(seen.eventHeld, 'a move a staged body of an event was held on').toBeGreaterThan(NONE);
+    expect(watch.standing + watch.heldBack + watch.unshown, 'a live hazard that stood with its held body').toBeGreaterThan(NONE);
+    expect(watch.resumesStrike, 'a thaw of a strike that stood with its body').toBeGreaterThan(NONE);
+    expect(seen.eventThaws, 'a thaw of a body of an event the stage froze').toBeGreaterThan(NONE);
+  });
+
+  it('on the stage the strike stands with its body, as on the rides: the clauses of a mark in its tell, of a live hazard, of its thaw and of the beats find nothing', () => {
+    const watch = STAGE.watch;
+    const first = (said: readonly string[]): string => said.slice(NONE, SAID).join('\n');
+    expect(first(watch.marks), 'a hazard in its tell').toBe('');
+    expect(first(watch.live), 'a live hazard').toBe('');
+    expect(first(watch.resumed), 'the thaw of a hazard that stood').toBe('');
+    expect(first(watch.beats), 'the beats').toBe('');
   });
 
   it.fails(`${EXPECTED}, \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood`, () => {
-    expect(all((s) => s.crowd)).toBe('');
+    expect(all((s) => s.crowd, STAGE.seen.crowd)).toBe('');
   });
 
   it.fails(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
-    expect(all((s) => s.struck)).toBe('');
+    expect(all((s) => s.struck, STAGE.watch.struck)).toBe('');
+  });
+
+  it.fails(`${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood`, () => {
+    expect(STAGE.seen.ring.slice(NONE, SAID).join('\n')).toBe('');
+  });
+
+  it('at the thaw a body of an event "is not set to its side in one step" (the lead\'s rulings ct70 and ct71 of Dec 10, 2026, 2:14 and 2:39 PM MT): on the stage, on the first move it is not held on, with no push waiting, it goes no farther than its own travel of that move, the separation\'s cap and one step out of the lane of that same cap together', () => {
+    expect(STAGE.seen.leap.slice(NONE, SAID).join('\n')).toBe('');
   });
 
   it('the watch moved nothing: the last ride on the plain modules ends as the watched one', () => {
