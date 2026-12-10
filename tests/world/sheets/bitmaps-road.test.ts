@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { DEATH_RIDE, DEATH_ROUTE, DEFEAT, DRIVEN_MOMENTS, JUDGED_DRIVEN, JUDGED_LEFT, JUDGED_STANDING, LIVE_MOMENTS, drivenAddress } from './bitmaps-road.mjs';
+import { DEATH_RIDE, DEATH_ROUTE, DEFEAT, DRIVEN_MOMENTS, HAND_CARD, JUDGED_DRIVEN, JUDGED_LEFT, JUDGED_PLAYED_DEFEAT, JUDGED_STANDING, LIVE_MOMENTS, PAUSE_RESUME, PLAYED_DEATH_MOMENTS, drivenAddress } from './bitmaps-road.mjs';
 
 const ROOT = process.cwd();
 const SCRIPT = readFileSync(join(ROOT, 'tests/world/sheets/bitmaps-check.mjs'), 'utf8');
@@ -23,6 +23,21 @@ describe('the roads of the bitmaps\' check', () => {
     expect(JUDGED_STANDING).toEqual([LIVE_MOMENTS[1], LIVE_MOMENTS[2]]);
     expect(LIVE_MOMENTS).toContain(JUDGED_LEFT);
     expect(DEFEAT).toBe('defeat');
+  });
+
+  it('judges that none is alive at Defeat on the played page too, reached by the stored ride (the lead\'s YES of Dec 9, 2026, 7:35 PM MT)', () => {
+    const defeat = (PLAYED_DEATH_MOMENTS as string[]).filter((m) => m.startsWith('the Defeat screen'));
+    expect(defeat).toEqual([JUDGED_PLAYED_DEFEAT]);
+    // a moment of its own: neither the driven Defeat (said, not judged for none alive) nor a moment of the live road
+    expect([...(LIVE_MOMENTS as string[]), ...(DRIVEN_MOMENTS as string[])]).not.toContain(JUDGED_PLAYED_DEFEAT);
+    // the script reads the words, judges the moment with the land's standing ones (none alive), rides the played address
+    for (const word of ['PLAYED_DEATH_MOMENTS', 'JUDGED_PLAYED_DEFEAT', 'PAUSE_RESUME', 'HAND_CARD']) expect(SCRIPT, word).toContain(word);
+    expect(SCRIPT).toContain('[...JUDGED_STANDING, JUDGED_PLAYED_DEFEAT]');
+    expect(SCRIPT.includes(`'${JUDGED_PLAYED_DEFEAT}'`)).toBe(false);
+    expect(SCRIPT.includes(`'${PAUSE_RESUME}'`) || SCRIPT.includes(`'${HAND_CARD}'`)).toBe(false);
+    // the played road hands the ride by the contract's own words and never turns the devices off
+    for (const word of ['window.game.seedNextRun', 'window.game.queueInputs', 'window.game.replay()']) expect(SCRIPT, word).toContain(word);
+    expect(SCRIPT.includes('playback')).toBe(false);
   });
 
   it('is read by the script: every moment it counts and judges is one of these lists, none typed beside them', () => {

@@ -46,6 +46,20 @@
 //      NOT JUDGED on the driven page: that none is alive. The driven drive is never told that a sheet is on the
 //      card (the lead's order of Dec 7, 2026, 2:29 AM MT, src/app/world.ts `card`: "in the played game alone (the
 //      driven drive is never told)"), so each sheet sent keeps its bitmap there by that order; the count is said.
+//   4. played to a Defeat (the lead's YES of Dec 9, 2026, 7:35 PM MT: "none alive at Defeat judged on the played
+//      page by the stored ride as well ... in the sha after the bake"): a THIRD ROAD on a page of its own, the
+//      PLAYED game's (the address a player opens, the clock's drive, the devices heard). The ride's seed is told
+//      (window.game.seedNextRun), RIDE is pressed by the pointer, the ride's inputs are handed at the first frame a
+//      ride stands (window.game.queueInputs) and the clock rides them. Where the page lays a Pause of itself (its
+//      frames came far apart: software drawing) the Pause's own Resume is pressed by the pointer, as a player
+//      would; a hand that stands longer than the check's wait (the ride's own picks are past) gets its first card
+//      pressed. So the ride is the page's own under the file's inputs, the file's only where no Pause came: the
+//      line says which, with the step of the death. Judged: the ride ended in a death and Defeat stands, and AT
+//      DEFEAT NONE IS ALIVE (the played game is told that a sheet is on the card). A window where no Defeat
+//      stands within the wait is said NOT RIDDEN TO A DEFEAT and fails. PICK (the contract says of seedNextRun
+//      "`driven` only", src/contracts/game.ts; the word is the played page's game's too and takes the seed there,
+//      MEASURED Dec 9, 2026, 9:26 PM MT, wide: a death at the page's step 5945 after 355 s): the same two words as
+//      the driven road, asked of the played game. Easiest to undo: leave the third road out.
 // A PICK of the prober, kept: the common sheet (assets/common/, group base, the same loader) is judged with the
 // land's: it is on the card at every one of the moments. Easiest to undo: leave its files out of SHEET_FILES.
 // The live page is the played game's (the address a player opens, the clock's drive, presses by the pointer);
@@ -58,7 +72,7 @@ import { launch, serveDist } from '../../../tools/browser.mjs';
 import { at, config } from '../../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT } from '../../../src/app/doorways/picture-memory.mjs';
 import { liveScreens } from '../../doorways/live-screens.mjs';
-import { DEATH_RIDE, DEATH_ROUTE, DEFEAT, DRIVEN_MOMENTS, JUDGED_DRIVEN, JUDGED_LEFT, JUDGED_STANDING, LIVE_MOMENTS, drivenAddress } from './bitmaps-road.mjs';
+import { DEATH_RIDE, DEATH_ROUTE, DEFEAT, DRIVEN_MOMENTS, HAND_CARD, JUDGED_DRIVEN, JUDGED_LEFT, JUDGED_PLAYED_DEFEAT, JUDGED_STANDING, LIVE_MOMENTS, PAUSE_RESUME, PLAYED_DEATH_MOMENTS, drivenAddress } from './bitmaps-road.mjs';
 
 const arg = (name, fallback = null) => process.argv.find((a) => a.startsWith(`${name}=`))?.slice(name.length + 1) ?? fallback;
 const dir = process.env.DIST ? normalize(resolve(process.cwd(), process.env.DIST)) : at('dist');
@@ -69,6 +83,10 @@ const REST_MS = 20;
 const RIDDEN_MS = Number(arg('ridden', '2000'));
 const SETTLE_MS = 1500;
 const AGAIN_MS = 2000;
+/** The played road to a Defeat: how long a window is waited for its death, the rest between two looks, how long a hand may stand before its first card is pressed. */
+const DEATH_MS = Number(arg('death', '1200000'));
+const LOOK_MS = 250;
+const HAND_MS = 60000;
 const PIXEL_BYTES = 4;
 const COLLECTINGS = 3;
 if (!existsSync(join(dir, 'index.html'))) { console.log(`bitmaps: no built site at ${dir}`); process.exit(1); }
@@ -148,14 +166,18 @@ try {
       return row;
     };
     const lost = (why) => { failed += 1; console.log(`bitmaps: FAIL  ${name}: ${why}; faults ${JSON.stringify(faults)}`); };
-    await page.goto(site.url, { waitUntil: 'commit' });
-    const stood = await page.evaluate(async (patience) => {
-      const until = Date.now() + patience;
-      while (!(window.game && window.game.controls) && Date.now() < until) await new Promise((d) => setTimeout(d, 10));
-      if (!(window.game && window.game.controls)) return { fault: 'no window.game' };
-      try { await window.showcase?.ready; } catch (e) { return { fault: String(e?.message ?? e) }; }
-      return { at: Date.now() };
-    }, PATIENCE_MS).catch((e) => ({ fault: String(e.message ?? e).slice(0, 200) }));
+    // The played game's page until its Title stands (the live road and the played road to a Defeat open it alike).
+    const title = async () => {
+      await page.goto(site.url, { waitUntil: 'commit' });
+      return page.evaluate(async (patience) => {
+        const until = Date.now() + patience;
+        while (!(window.game && window.game.controls) && Date.now() < until) await new Promise((d) => setTimeout(d, 10));
+        if (!(window.game && window.game.controls)) return { fault: 'no window.game' };
+        try { await window.showcase?.ready; } catch (e) { return { fault: String(e?.message ?? e) }; }
+        return { at: Date.now() };
+      }, PATIENCE_MS).catch((e) => ({ fault: String(e.message ?? e).slice(0, 200) }));
+    };
+    const stood = await title();
     if (stood.fault) { lost(`the Title did not stand: ${stood.fault}`); await context.close(); continue; }
     await count(LIVE_MOMENTS[0]);
 
@@ -266,9 +288,52 @@ try {
     await count(DRIVEN_MOMENTS[1]);
     console.log(`bitmaps: ${name}: DRIVEN to ${stands.id}/${stands.moment}: ${how}; the death at step ${run?.step ?? 'none'} of the file's ${RIDE.steps}, the end's route ${run?.end?.route ?? 'none'}${apart.length === 0 ? `, ended as the file ends: ${same(RIDE.end, run?.end ?? null) && run?.step === RIDE.steps}` : ''}`);
     judge(run?.end?.route === DEATH_ROUTE, `${name}: the driven ride ended in a death and ${DEFEAT} stands: the end's route ${run?.end?.route ?? 'none'}`);
+    await context.close();
+
+    // THE PLAYED ROAD to a Defeat (the header's line 4): the played game's own page, the clock's drive, the devices heard.
+    ({ context, page, cdp } = await open());
+    const again = await title();
+    if (again.fault) { lost(`the Title did not stand on the page of the played road to a Defeat: ${again.fault}`); await context.close(); continue; }
+    const lacks = await page.evaluate(() => ['seedNextRun', 'queueInputs', 'replay'].filter((w) => typeof window.game[w] !== 'function'));
+    if (lacks.length > 0) { lost(`the played game lacks ${lacks.join(', ')}`); await context.close(); continue; }
+    await page.evaluate((seed) => window.game.seedNextRun(seed), RIDE.seed);
+    // The inputs are handed in the page itself, in the first frame a ride stands: the step they are handed at is said.
+    const handing = page.evaluate(([inputs, patience]) => new Promise((done) => {
+      const until = Date.now() + patience;
+      const look = () => { const s = window.game.state(); if (s !== null) { window.game.queueInputs(inputs); done(window.game.replay()?.steps ?? s.clock.tick); } else if (Date.now() > until) done(null); else requestAnimationFrame(look); };
+      look();
+    }), [RIDE.inputs, PATIENCE_MS]).catch(() => null);
+    const rode = await press('title', TITLE_RIDE, false);
+    // The pointer is taken off the button's place after each press of this road (PICK: it would lie over the field).
+    const off = () => page.mouse.move(1, 1);
+    await off();
+    const handed = rode === null ? null : await handing;
+    if (handed === null) { lost(`the played ride to a Defeat did not begin (RIDE pressed: ${rode !== null})`); await context.close(); continue; }
+    const tardy = RIDE.inputs.find((input) => input.tick < handed) ?? null;
+    if (tardy !== null) { lost(`the played ride stood at step ${handed} before the inputs could be handed, and ${DEATH_RIDE} holds an input of tick ${tardy.tick}`); await context.close(); continue; }
+    const began = Date.now();
+    let [on, since, resumed, cards] = [null, began, 0, 0];
+    while (Date.now() - began < DEATH_MS) {
+      const now = await page.evaluate(() => window.game.screen().id);
+      if (now !== on) { on = now; since = Date.now(); }
+      if (on === DEFEAT) break;
+      const id = on === 'pause' ? PAUSE_RESUME : !LIVE.includes(on) && Date.now() - since > HAND_MS ? HAND_CARD : null;
+      const box = id === null ? null : await boxOf(id);
+      if (box !== null) { await page.mouse.click(box.x, box.y); await off(); if (id === PAUSE_RESUME) resumed += 1; else { cards += 1; since = Date.now(); } }
+      await page.waitForTimeout(LOOK_MS);
+    }
+    const took = Math.round((Date.now() - began) / 1000);
+    const played = await page.evaluate(() => { const r = window.game.replay(); return r === null ? null : { steps: r.steps, end: r.end, seed: r.seed, capRow: r.capRow }; });
+    const sameEnd = played !== null && played.steps === RIDE.steps && same(RIDE.end, played.end ?? null);
+    const which = `${sameEnd ? `the ride of ${DEATH_RIDE} itself, ended as the file ends` : `the page's own ride under the inputs of ${DEATH_RIDE}, NOT the file's`} (the seed ${played?.seed === RIDE.seed ? 'the file\'s' : `NOT the file's: ${played?.seed}`}; Resume pressed ${resumed} times after a Pause the page laid of itself, a hand's first card pressed ${cards} times)`;
+    if (on !== DEFEAT) { lost(`NOT RIDDEN TO A DEFEAT, played: ${on} stands after ${took} s at step ${played?.steps ?? 'none'} of the file's ${RIDE.steps}; ${which}`); await context.close(); continue; }
+    await page.waitForTimeout(SETTLE_MS);
+    await count(PLAYED_DEATH_MOMENTS[0]);
+    console.log(`bitmaps: ${name}: PLAYED to ${DEFEAT} by the clock's drive in ${took} s: ${which}; the death at step ${played?.steps ?? 'none'} of the file's ${RIDE.steps}, the end's route ${played?.end?.route ?? 'none'}`);
+    judge(played?.end?.route === DEATH_ROUTE && played?.seed === RIDE.seed, `${name}: the played ride, of the stored ride's seed, ended in a death and ${DEFEAT} stands: the end's route ${played?.end?.route ?? 'none'}`);
 
     const sumOf = (m) => m.sheets.reduce((x, e) => ({ n: x.n + e.n, bytes: x.bytes + e.bytes }), { n: 0, bytes: 0 });
-    for (const m of moments.filter((r) => JUDGED_STANDING.includes(r.moment))) {
+    for (const m of moments.filter((r) => [...JUDGED_STANDING, JUDGED_PLAYED_DEFEAT].includes(r.moment))) {
       const t = sumOf(m);
       judge(t.n === 0, `${name}: ${m.moment}: no sheet's bitmap that is on the card is alive and not closed: ${t.n} are, ${t.bytes} B${t.n === 0 ? '' : `: ${m.sheets.map((e) => `${e.files[0]?.split('/').pop() ?? e.key} ${e.bytes} B`).join(', ')}`}`);
     }

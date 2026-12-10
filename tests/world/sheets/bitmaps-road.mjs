@@ -28,6 +28,20 @@ export const JUDGED_STANDING = ['a land is laid', 'in the ride'];
  * land laid and 12 at Defeat, the same bytes). The count itself is said by every run.
  */
 export const JUDGED_DRIVEN = { from: 'a land is laid, driven', at: 'the Defeat screen after a death, driven' };
+/**
+ * The moment of the PLAYED road to a Defeat (the lead's YES of Dec 9, 2026, 7:35 PM MT to "none alive at Defeat
+ * judged on the played page by the stored ride as well": "in the sha after the bake"): the played game's own
+ * page, the clock's drive, the stored ride's seed told and its inputs handed, ridden until Defeat stands.
+ */
+export const PLAYED_DEATH_MOMENTS = ['the Defeat screen after a death, played'];
+/**
+ * Judged on the played road to a Defeat: NONE IS ALIVE. The played game is told that a sheet is on the card
+ * (src/app/world.ts `card`), so each sheet's bitmap is closed there; a death and its screen bring none back.
+ */
+export const JUDGED_PLAYED_DEFEAT = 'the Defeat screen after a death, played';
+/** The Pause's own button that takes the ride up again, and the first card of a hand (the ids of the screens' controls). */
+export const PAUSE_RESUME = 'run.pause.resume';
+export const HAND_CARD = 'card:0';
 /** Judged after the land is left: none is alive, and each whose picture the card no longer holds is named. */
 export const JUDGED_LEFT = 'back at the Main menu';
 /** The screen a death ends on, and the route a stored ride of a death says at its end. */
