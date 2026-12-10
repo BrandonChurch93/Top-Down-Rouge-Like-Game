@@ -2,7 +2,217 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 4:05 AM (clock read) MT: row O1927, pr24 (1): the five checks of the page run on the tree of main 817cc4b7, all exit 0: the stand-in check, the lost-context check, the page check, the draw cost, the played ride without its writing
+
+THE LEAD'S pr24 (1) of 1:53 AM: "your row that waits on nothing by the keepers rev 235 ... by your own pick". PICK
+(RULE 24): O1927, the oldest of mine; its rev 234 says "the page check is named not run, and the head is not main".
+Now all five are run on one tree, by me, tonight. NOTHING OF THE GAME IS TOUCHED; this record alone.
+
+THE TREE (MEASURED 4:04 AM): my line agent/packs-t62 at b490b0d6 and after (0fc4e074, 6813f7a5: records alone).
+Against main 817cc4b7e9933ebde92fd85ac76a8306f95982e7, which is origin/main at the fetch of 4:04 AM, it differs in
+20 files and in no file of the game: 18 under tests/doorways, tests/tools/skips.list.ts, this record. The build
+in dist is the whole build of cac72df8 (main 817cc4b7 merged under my line); the files of the game are the same
+since. OF THE FIVE CHECK FILES, three are main's own byte for byte (tests/app/page-check.mjs, the draw cost check,
+the lost-context check) and TWO ARE MY LINE'S, not main's: tests/doorways/stand-in-check.mjs and
+tests/doorways/picture-memory-check.mjs. So for those two the runs say what my line's check says of main's game;
+main's own two files on this build: NOT RUN.
+
+| the check | when (clock, from its log) | alone | what it said |
+|---|---|---|---|
+| the stand-in check (all) | 1:12:48 to 1:20:43 AM | not written down then: take it as NOT STRICTLY | EXIT 0, 86 PASS, 0 FAIL (/tmp/k1-standin-all.log) |
+| the lost-context check | 1:20:54 to 1:22:17 AM | not written down then: take it as NOT STRICTLY | EXIT 0, 29 PASS, 0 FAIL (/tmp/k1-lostctx.log) |
+| the page check, `node tests/app/page-check.mjs` | 1:54:27 to 2:33:20 AM | NOT STRICTLY: text, mails and light git reads beside it | EXIT 0, "all passed": 822 PASS, 0 FAIL, 7 NOTE, 43 lines of stalls (/tmp/k1-pagecheck.log) |
+| the draw cost, `node tests/doorways/draw-cost-check.mjs` | 2:33:28 to 3:00:05 AM | yes | EXIT 0, PASS; figures below (/tmp/k1-drawcost.log) |
+| the played ride, `node tests/doorways/picture-memory-check.mjs`, no `--write` | 3:31:12 to 3:57:56 AM | NOT STRICTLY: text, mails, `date`, one curl of two source files of git, `git count-objects` and `ls` beside it; no build, no test, no clone | EXIT 0, 123 PASS, 0 FAIL, 0 NOTE; the heavy ride measured in 4 of the 4 windows (/tmp/k1-played.log) |
+
+THE DRAW COST (MEASURED, SwiftShader, the browser 159.0.8154.6; a software drawing, so the frame times say nothing
+of a real card): the densest ride is judged/la1-1-none-seed-20261202-ipad.json, 166 bodies at step 41720; draw
+calls a frame 25.20 in each of the 3 runs; frame time at the 95th of 100: 655.60, 600.20, 632.50 ms, the middle
+632.50 ms; by the body 4.39 ms; the step of the rules: mean 3.80 ms against 16.67, 3 of 300 over.
+
+THE PLAYED RIDE (MEASURED; picture memory held by the page, the ledger's peak being 297.1 MB, of which 19.2 MB are
+kept files and no textures): the ride of LA1.10, the land's heaviest level by pipeline/art/LEVELS.tsv, holds at
+its peak wide 240.9 MB, ipad 244.5 MB, phoneUpright 243.9 MB, phoneSideways 243.3 MB; in each window the next ride
+loads the land again and holds no second copy; on ipad the lord's Victory by Retry and by Continue peak at
+249.2 MB, the land let go on Continue (0.0 MB of its own sheets at the world map). The 298.4 MB of my pr25 entry
+was read on the TRIAL head 01ed7086, not here.
+
+WHAT IS NOT MEASURED: any of the five on a real graphics card or a real device; the five on the trial head
+01ed7086 or on a main after 817cc4b7 (the third round has not landed by what I hold); the two check files of main
+itself where mine differ; the page check and the played ride strictly alone (the page check's 43 lines of stalls
+may owe something to that; 0 FAIL). `npm test` whole: NOT RUN in this piece.
+
+THE ROW: O1927 is ANSWERED for main 817cc4b7 by these five runs, with the two limits above said. O2582 and O2583
+stand held by 0fc4e074.
+
+## Dec 10, 2026, 4:04 AM (clock read) MT: A FAULT OF MY pr28 PROOF, found by the tools builder: the first plain commit after the cure fetches the whole checkout back; the second making of the script holds the checkout, proven in a scratch clone
+
+MY MISS, PLAIN. The entry of 3:13 AM below says "A blobless clone never NEEDS a blob in its store for a file that
+lies checked out and unchanged: `git status`, `git add`, `git commit`, `git push` read the working file, not the
+store" and "The commit and the push of this record are made from the cured clone". The second is true and I did not
+read df after it; the first is FALSE for `git commit`. The headline of that entry (8,355 MB to 33 MB) held for two
+minutes: my own commit of 3:15 AM fetched one pack of 292,317,286 bytes (MEASURED 3:39 AM: 11 packs, size-pack
+324,442 KiB). The script of that entry is SUPERSEDED by the one below; nothing was lost on any seat.
+
+WHO FOUND IT: the tools builder, 3:37 AM (STATED by his mail): seven minutes after his cure one plain `git commit` of
+two small files ran about three minutes and fetched 22,053 objects in one pack of 6,393 MB (free 8,622 to 2,226 MB),
+the child being `git -c fetch.negotiationAlgorithm=noop fetch origin --no-tags --no-write-fetch-head
+--recurse-submodules=no --filter=blob:none --stdin`.
+
+THE CAUSE (git v2.53.0, source READ at https://raw.githubusercontent.com/git/git/v2.53.0/cache-tree.c l.251-253 and
+l.474-488, read-cache.c l.3731-3751): `cache_tree_update()`, called by every command that writes the index's tree
+(commit, merge, cherry-pick, stash), does `if (!(flags & WRITE_TREE_MISSING_OK) && repo_has_promisor_remote(...))
+prefetch_cache_entries(istate, must_check_existence)`; `must_check_existence` is true for every index entry that
+is not skip-worktree. So git asks the remote, in one call, for the content of EVERY FILE CHECKED OUT that the store
+lacks; the files a sparse line leaves out are not asked for (the tools builder: 77,380 entries less 53,946 skipped
+= 23,434 checked out, 22,053 fetched). His reading was mended in that one point by my mail of 3:41 AM.
+
+WHAT THE CURE TRULY WINS: the OLD VERSIONS only = the store before, less the packed content of what is checked out
+now, less the 35 MB of history. Tools builder: 7,270 MB before, 6,431 MB after his commit: 839 MB (STATED by him).
+Mine: 8,355 MB to 327 MB (MEASURED 4:03 AM, objects folder 335,127 KB; my sparse lines leave the pictures of
+assets-src out). The kit builder (821 to 14,584 MB free at 3:39 AM, STATED): his next commit takes his checkout
+back, size UNKNOWN to me. And with the first script that first commit needs the network, minutes and the free
+room of the checkout.
+
+THE SECOND MAKING (/tmp/k1-pack-cure-2.sh, 80 lines, sha256
+29b0e3e102994429bbae5cb086b109dde1dbdd157ac6bca03dde4422937784a5; whole below). What is new:
+- it lists the content of every file checked out in every worktree (`git ls-files -s -t`, the entries not marked S)
+  and KEEPS what the clone holds of it;
+- if the disk has room for a second copy of that content while it runs (its packed size and a quarter more, with
+  CURE_FLOOR_MB, 600 by default, left free), the content goes into the one new pack; if not, every pack that holds
+  some of it STAYS whole (no room needed, a smaller win);
+- it weighs the win BEFORE anything is laid in or moved: under CURE_WORTH_MB (100 by default) it stops and changes
+  nothing;
+- after, it proves that every checked-out file's content held before is held, and says how many checked-out files
+  the next commit will still ask for.
+
+PROVEN IN A SCRATCH CLONE (MEASURED 3:59 to 4:03 AM; a fresh blobless clone of origin, sparse lines /src/ /kit/
+/config/ /tools/ /public/, the last main before Dec 6 (d4c2891d) checked out first and then main 817cc4b7: 7 packs, objects
+189,930 KB, 5,664 files checked out, 71,613 left out; five copies of it; each commit is one small file, never
+pushed, traced by GIT_TRACE2_EVENT, the fetch children counted):
+| the run | objects after the cure | fetches at the plain commit | objects after the commit |
+|---|---|---|---|
+| A. THE FAILING ONE: the first script, then a plain commit | 21,212 KB | one fetch of 5,650 objects, 5.7 s | 129,494 KB |
+| B. the second making, then a plain commit | 128,984 KB ("HELD IN THE NEW PACK: 5650 files' content, 105 MB"; "THE WIN: 58 MB") | NONE, 1.3 s | 129,010 KB |
+| C. the second making with no room allowed (CURE_FLOOR_MB=999999) | STOP "the win would be -1 MB ... nothing is changed": 4 of the 7 packs hold checked-out content and stay; objects 189,926 KB before and after, status clean | not run | |
+| D. the first script, THEN the checkout narrowed (`git sparse-checkout set` without /public/), then a plain commit | 21,212 KB; the narrowing: exit 0, NO fetch, 5,255 files left checked out | one fetch of 5,243 objects | 35,078 KB |
+| E. the checkout narrowed FIRST, then the second making, then a plain commit | 34,584 KB ("HELD ... 5243 files' content, 12 MB"; "THE WIN: 151 MB") | NONE | 34,610 KB |
+| F. the first script, then a commit by plumbing (`git write-tree --missing-ok`, `git commit-tree -p HEAD`, `git update-ref HEAD`), then a plain commit | 21,212 KB; after the plumbing commit 21,238 KB, NO fetch, status clean | the plain commit after it: one fetch | 129,467 KB |
+So: B holds; D shows that a seat ALREADY cured by the first script can narrow its checkout before its next commit
+and pay only for what stays checked out; E is the best order for a seat not yet cured; F shows the tools builder's
+way round works for one commit and that the next plain commit asks again: it is NOT a cure.
+ON MY OWN CLONE (three worktrees, 4:03 AM, 34 s): the second making listed 11,500 checked-out contents of the three
+trees, 10,957 held, and STOPPED: "the win would be 13 MB (313 MB of packs would go, the new pack is 300 MB): nothing
+is changed"; objects 335,127 KB before and after, free 11,352 MB, status clean. (543 contents of the other two
+worktrees are not held: a commit made IN them would fetch those.)
+
+FOR A SEAT (the terms of the lead's pr29 stand: under 1,600 MB free, every commit pushed and read back, no other git
+in the clone, the last lines mailed to me):
+1. First narrow the checkout to what the seat works on (the floors builder's lines for other builders' proof
+   sheets, with `/assets-src/**/*.json` and `/assets-src/*/proof/*.tsv` kept last): what a sparse line leaves out
+   is never asked for and is what the cure can win.
+2. Then the second making. It needs: under 100 MB if the checked-out content cannot be copied (it then keeps those
+   packs whole and may stop with nothing won), or the packed size of the checked-out content and a quarter more,
+   over 600 MB left free.
+3. A seat cured by the FIRST script that has not committed since (the kit builder): narrow first (run D), or have
+   the room of the checkout free at the first commit.
+
+NOT MEASURED, NOT DONE: the second making on another seat's clone; a clone with a multi-pack-index (it stops); the
+case "no room" on a clone of hundreds of packs (in the scratch clone of 7 packs it won nothing; how the checked-out
+content is spread over 316 packs is UNKNOWN); a merge after the cure (the source says it asks as a commit does;
+NOT RUN); the loose objects (the lead's pr29: they stay as they are until a cure is proven; NOT STARTED).
+
+TWO TIMES TYPED UNREAD (my slip, again): my mails headed "3:33 AM" (to the floors builder) and "3:35 AM" (to the
+tools builder and the lead) were sent about 3:30 to 3:31 AM by the clock; the heads were typed, not read.
+
+THE SCRIPT, WHOLE:
+```sh
+# THE CURE OF A CLONE OF MANY PACKS, SECOND MAKING (K1, Dec 10). Run from the top folder of the clone, line by line or whole.
+# What it wins is the OLD versions only. The content of the files CHECKED OUT now is HELD (git asks for all of it at the next plain commit).
+# It stops at the first thing that is not as it must be; until the last line (rm -rf) every step is undone by BACK below.
+set -eu
+export GIT_NO_LAZY_FETCH=1 LC_ALL=C
+G=$(cd "$(git rev-parse --git-common-dir)" && pwd); P=$G/objects/pack; H=$G/held-packs; N=$G/new-pack; T=$G/cure-lists
+FLOOR=${CURE_FLOOR_MB:-600}   # the free room, in MB, that must be left while the new pack is written
+stop() { echo "STOP: $*"; exit 1; }
+pgrep -x git >/dev/null && stop "another git runs on this machine"
+[ "$(git config remote.origin.promisor)" = true ] || stop "not a partial clone of origin"
+[ -e "$P/multi-pack-index" ] && stop "a multi-pack-index is there (not proven: write to the K1 prober)"
+[ -e "$H" ] && stop "$H is there from an earlier run"
+mkdir -p "$T" "$N"
+# 1. BEFORE: what the clone alone holds, every commit and tree it can walk, what the lines of the remote reach, the state of each tree,
+#    and the content of every file checked out in every tree (the index entries that no sparse line leaves out)
+git rev-list --all --objects --exclude-promisor-objects | sort > "$T/local-before"
+git rev-list --all --objects --missing=allow-promisor --filter=blob:none | cut -d' ' -f1 | sort > "$T/walk-before"
+git rev-list --remotes --objects --missing=print | sed 's/^?//' | cut -d' ' -f1 | sort -u > "$T/remote-reach"
+git worktree list --porcelain | sed -n 's/^worktree //p' > "$T/trees"
+while read -r w; do git -C "$w" status --porcelain; done < "$T/trees" > "$T/status-before"
+git for-each-ref > "$T/refs-before"
+while read -r w; do git -C "$w" ls-files -s -t | awk '$1!="S" && $2!="160000"{print $3}'; done < "$T/trees" | sort -u > "$T/checkout"
+git cat-file --batch-check='%(objecttype) %(objectname)' < "$T/checkout" | awk '$1=="blob"{print $2}' | sort > "$T/checkout-held-before"
+# 2. THE PACKS THAT GO: every pack with a .promisor beside it and no .keep, .mtimes or .bitmap. Its objects by kind.
+: > "$T/go"; : > "$T/where"
+for idx in "$P"/*.idx; do b=${idx%.idx}; n=$(basename "$b")
+  [ -e "$b.promisor" ] || continue
+  [ -e "$b.keep" ] || [ -e "$b.mtimes" ] || [ -e "$b.bitmap" ] && continue
+  echo "$n" >> "$T/go"; git show-index < "$idx" | cut -d' ' -f2 | sed "s/^/$n /" >> "$T/where"
+done
+[ -s "$T/go" ] || stop "no pack with a .promisor"
+cut -d' ' -f2 "$T/where" | sort -u | git cat-file --batch-check='%(objecttype) %(objectname)' > "$T/kinds"
+awk '$1!="blob"{print $2}' "$T/kinds" | sort > "$T/keep"       # every commit, tree and tag of those packs: KEPT, in the new pack
+awk '$1=="blob"{print $2}' "$T/kinds" | sort > "$T/blobs"      # their blobs
+comm -12 "$T/blobs" "$T/checkout" > "$T/hold"                   # of these, the content of the files checked out: KEPT
+comm -23 "$T/blobs" "$T/checkout" > "$T/old"                    # the rest, the old versions: these go
+# 3. GUARD: a blob goes only if a line of the remote reaches it (the remote holds it). A pack with a blob no line reaches STAYS whole.
+comm -23 "$T/old" "$T/remote-reach" > "$T/not-on-remote"
+: > "$T/stay"
+if [ -s "$T/not-on-remote" ]; then
+  awk 'NR==FNR{bad[$1]=1; next} ($2 in bad){print $1}' "$T/not-on-remote" "$T/where" | sort -u > "$T/stay"
+  echo "KEPT WHOLE: $(wc -l < "$T/stay") packs hold $(wc -l < "$T/not-on-remote") blobs that no line of the remote reaches ($T/not-on-remote)"
+fi
+# 3b. THE ROOM: the checked-out content is written into the new pack if the disk has room for a second copy of it while the
+#     script runs; if not, every pack that holds some of it STAYS whole (no room needed, a smaller win).
+holdkb=$(git cat-file --batch-check='%(objectsize:disk)' < "$T/hold" | awk '{s+=$1} END{printf "%d", s/1024}')
+freekb=$(df -Pk "$G" | awk 'NR==2{print $4}')
+if [ $((freekb - holdkb - holdkb / 4)) -ge $((FLOOR * 1024)) ]; then
+  sort -m "$T/keep" "$T/hold" > "$T/keep2"; mv "$T/keep2" "$T/keep"
+  echo "HELD IN THE NEW PACK: $(wc -l < "$T/hold") files' content, $((holdkb / 1024)) MB (free $((freekb / 1024)) MB)"
+else
+  awk 'NR==FNR{h[$1]=1; next} ($2 in h){print $1}' "$T/hold" "$T/where" | sort -u > "$T/stay-checkout"
+  sort -u "$T/stay" "$T/stay-checkout" > "$T/stay2"; mv "$T/stay2" "$T/stay"
+  echo "NO ROOM FOR A SECOND COPY ($((holdkb / 1024)) MB of checked-out content, $((freekb / 1024)) MB free, $FLOOR MB to be left): $(wc -l < "$T/stay-checkout") packs that hold it STAY whole"
+fi
+if [ -s "$T/stay" ]; then grep -vxF -f "$T/stay" "$T/go" > "$T/go2" || true; mv "$T/go2" "$T/go"; fi
+[ -s "$T/go" ] || stop "no pack may go: narrow the checkout by a sparse line first, or win room for a second copy"
+# 4. ONE NEW PACK of every commit and tree (and the checked-out content, if there was room), proven before it is laid in
+new=$(git pack-objects -q "$N/pack" < "$T/keep")
+git verify-pack "$N/pack-$new.idx"
+git show-index < "$N/pack-$new.idx" | cut -d' ' -f2 | sort | cmp - "$T/keep" || stop "the new pack does not hold what was asked"
+gokb=$(while read -r p; do du -k "$P/$p.pack" | cut -f1; done < "$T/go" | awk '{s+=$1} END{print s+0}'); newkb=$(du -k "$N/pack-$new.pack" | cut -f1)
+[ $((gokb - newkb)) -ge $((${CURE_WORTH_MB:-100} * 1024)) ] || { rm -f "$N"/pack-$new.*; stop "the win would be $(( (gokb - newkb) / 1024 )) MB ($((gokb / 1024)) MB of packs would go, the new pack is $((newkb / 1024)) MB): nothing is changed. Narrow the checkout by a sparse line first."; }
+echo "THE WIN: $(( (gokb - newkb) / 1024 )) MB ($(wc -l < "$T/go") packs of $((gokb / 1024)) MB go, the new pack is $((newkb / 1024)) MB)"
+mv "$N/pack-$new.pack" "$N/pack-$new.idx" "$P/"; [ -e "$N/pack-$new.rev" ] && mv "$N/pack-$new.rev" "$P/"; : > "$P/pack-$new.promisor"
+# 5. THE OLD PACKS ASIDE (a move in the same disk: no room needed, nothing deleted yet)
+mkdir "$H"; while read -r p; do [ "$p" = "pack-$new" ] && continue; for e in pack idx rev promisor; do [ -e "$P/$p.$e" ] && mv "$P/$p.$e" "$H/"; done; done < "$T/go"
+# 6. AFTER: the same clone
+git rev-list --all --objects --exclude-promisor-objects | sort > "$T/local-after"
+[ -z "$(comm -23 "$T/local-before" "$T/local-after")" ] || stop "an object of the clone's own is gone: BACK"
+git rev-list --all --objects --missing=allow-promisor --filter=blob:none | cut -d' ' -f1 | sort | cmp - "$T/walk-before" || stop "a commit or tree is gone: BACK"
+git for-each-ref | cmp - "$T/refs-before" || stop "a name moved: BACK"
+while read -r w; do git -C "$w" status --porcelain; done < "$T/trees" | cmp - "$T/status-before" || stop "a tree's state changed: BACK"
+git cat-file --batch-check='%(objecttype) %(objectname)' < "$T/checkout" | awk '$1=="blob"{print $2}' | sort | cmp - "$T/checkout-held-before" || stop "content of a checked-out file is gone: BACK"
+git fsck --connectivity-only > "$T/fsck" 2>&1 || true
+grep -E '^(error|fatal)|missing|broken' "$T/fsck" | grep -v 'resolve-undo' && stop "fsck names more than the index's memory of an old conflict: BACK"
+lack=$(( $(wc -l < "$T/checkout") - $(wc -l < "$T/checkout-held-before") ))
+echo "PROVEN. The old packs wait in $H ($(du -sm "$H" | cut -f1) MB): rm -rf \"$H\" \"$N\" wins the room."
+echo "The next plain commit will ask the remote for the content of $lack checked-out files (those this clone did not hold before the cure either)."
+# BACK (any time before the rm):  mv "$H"/* "$P"/ && rmdir "$H"     (the new pack may stay: it holds nothing the old ones do not)
+```
+
 ## Dec 10, 2026, 3:13 AM (clock read) MT: pr28: the cure of a clone of many packs under the disk line, proven on this clone: 8,355 MB of objects to 33 MB, free room 5,490 to 13,754 MB, under 100 MB of room needed and nothing of the clone's own lost
+
+CORRECTED by the entry above headed "A FAULT OF MY pr28 PROOF": the first plain commit after this cure fetches the
+whole checkout back; the sentence "never NEEDS a blob ... `git commit`" below is FALSE; the script below is SUPERSEDED.
 
 A PROOF ON MY OWN CLONE AND IN A SCRATCH CLONE. NOTHING OF THE GAME IS TOUCHED AND NOTHING IS BUILT FOR IT; this
 record alone. The lead's pr28 of 2:40 AM: "prove on your own machine, with your guards, the safe cure for a clone of
