@@ -472,7 +472,7 @@ try {
         let b = null;
         if (h.counts.length > 0) { try { b = besideTheLand(h.counts, land, rows, LIVE); } catch (e) { h.fault ??= String(e.message ?? e); } }
         const stood = !h.fault && faults2.length === 0 && b !== null && b.lacking.length === 0;
-        say(stood, `${name}: the heavy ride stood on each of its moments (${HEAVY.join(', ')}): ${h.counts.length} counts in ${h.stepped} steps of ${m.level}, the knight kept alive${h.tabs ? `, ${h.tabs.length} groups of the Settings shown over Pause` : ''}${h.end ? `, ended on ${h.end}` : ''}; the ride took ${tookMs} ms of this check${b && b.lacking.length ? `; never stood on ${b.lacking.join(', ')}` : ''}${h.fault ? `: ${h.fault}` : ''}${faults2.length ? `: ${faults2.join(' | ').slice(0, 300)}` : ''}`);
+        say(stood, `${name}: the heavy ride stood on each of its moments (${HEAVY.join(', ')}): ${h.counts.length} counts in ${h.stepped} steps of ${m.level}, the knight kept alive until his fall by the check's own hand${h.tabs ? `, ${h.tabs.length} groups of the Settings shown over Pause` : ''}${h.end ? `, ended on ${h.end}` : ''}; the ride took ${tookMs} ms of this check${b && b.lacking.length ? `; never stood on ${b.lacking.join(', ')}` : ''}${h.fault ? `: ${h.fault}` : ''}${faults2.length ? `: ${faults2.join(' | ').slice(0, 300)}` : ''}`);
         if (b !== null) {
           const most = Math.max(...h.counts.map((c) => c.liveBytes));
           const trips = name === TRIPWIRE.window;

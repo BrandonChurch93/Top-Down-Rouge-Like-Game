@@ -399,17 +399,22 @@ try {
       const limit = g.handLimitSteps();
       for (let n = 0; g.screen().id !== 'hud' && n < limit; n++) g.advance(1);
       g.advance(1);
+      // End the run goes to the Main menu (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3); exact-rules
+      // l.113): no ride stands after it, so its end is heard at the ending step, beside the page's own listener.
+      const heard = g.core.onStep;
+      let end = null;
+      g.core.onStep = (state, events) => { heard?.(state, events); for (const e of events) if (e.type === 'runEnded') end = { route: e.route, gold: e.bankedGold }; };
       for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { g.pressControl(id); g.advance(1); }
+      g.core.onStep = heard;
       await g.draw();
-      const end = g.state().run.end;
-      return { screen: g.screen().id, end: end === null ? null : { route: end.route, gold: end.bankedGold } };
+      return { screen: g.screen().id, ride: g.state() !== null, end };
     });
     // The save writes when the page's task ends (its asks are answered in turn): by the next call of the page it has.
     const after = await stored();
     const prefix = `${config().slug}.`;
-    say(fresh.id === 'title' && fresh.moment === 'first_ride' && ridden.end?.route === 'endRun' && after.keys.length > 0 && after.keys.every((k) => k.startsWith(prefix))
+    say(fresh.id === 'title' && fresh.moment === 'first_ride' && ridden.end?.route === 'endRun' && ridden.screen === 'main_menu' && ridden.ride === false && after.keys.length > 0 && after.keys.every((k) => k.startsWith(prefix))
       && after.account?.rides === 1 && after.account.receipts.length === 1 && after.account.receipts[0].route === ridden.end.route && after.account.receipts[0].gold === ridden.end.gold && after.account.gold === ridden.end.gold,
-      `save: a ride from the Title, ended, is settled in the page's storage under ${prefix}: ${JSON.stringify({ fresh, ridden, after }).slice(0, 500)}`);
+      `save: a ride from the Title, ended by End the run, leaves for Main and is settled in the page's storage under ${prefix}: ${JSON.stringify({ fresh, ridden, after }).slice(0, 500)}`);
 
     await page.goto(kept);
     const again = await opens();

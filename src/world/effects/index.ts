@@ -47,6 +47,7 @@ import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons'
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
+import { huntArrow } from './hunt';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART_SETTING, CATHEDRAL_TICK_SETTING, cathedralSmoke, cathedralStar } from './cathedral';
@@ -325,8 +326,17 @@ export function shapeFacts(): ShapeFacts {
  * sheet from the pack, after the Ray)"). Its two pictures, the one-sided flame and the Fireball's embers, stand
  * in the common pack (tests/world/effects/pyre.test.ts holds both). A working look, as every look of this list
  * that has left it: none is called finished before Brandon has approved the look sample (the same mail's guard).
+ * THE WILD HUNT NEVER STOOD ON IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): every
+ * picture it lays stood in the common pack before its painter was named (the falcon and its edge, the Thunder
+ * Bell's crackle, the Longbow's arrow; tests/world/effects/hunt.test.ts holds it). A working look as the others.
+ * THE STORMWARD SNARES HAVE JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
+ * bolt is told from a sprung snare by the rules' word `bolt` alone (WeaponShape.what, the contract builder's
+ * 25420c13), which no shape says before the weapons builder's sha, and its snares lie on the ground by the
+ * scene's row to come: until both stand, a bolt would be drawn as a sprung snare. The trap's frame stands in
+ * the shared pack since the sheets builder's f7e6cb2c. It leaves in one sha with its test and a sheet
+ * (tests/world/effects/stormward.test.ts holds the wait).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
@@ -394,6 +404,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     comet: (s, blast) => cometFlail(book, s, { partRadiusL: cometPartRadiusL(), ballRadiusL: settingNumber(COMET_PART_SETTING), blastRadiusL: settingNumber(COMET_BLAST_SETTING) }, blast),
     cathedralSmoke: (s) => cathedralSmoke(book, s, cathedralPartRadiusL(), cathedralTurnTicks(), settingNumber(CATHEDRAL_MOST_SETTING)),
     cathedralStar: (s) => cathedralStar(book, s),
+    huntArrow: (s) => huntArrow(book, s, settingNumber(ARROW_PART_SETTING)),
   }, effects, shapeFacts());
 }
 

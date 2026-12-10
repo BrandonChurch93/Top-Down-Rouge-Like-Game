@@ -734,7 +734,7 @@
     {"id":"comet_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"frostfire_maelstrom","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"stormward_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"the_wild_hunt","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"the_wild_hunt","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"unbroken_charge","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"relic_whetstone","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"relic_barding","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
