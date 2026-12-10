@@ -18,7 +18,7 @@ import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
-import { footingOf, isPart } from './role';
+import { footingOf, isPart, namedOrNull } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
@@ -2716,16 +2716,8 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       shape = warcryShape(boss, kit, 1, true);
       // The way-out check (LR29): no place clear of the cry in reach, and the giant plays its plain attack.
       if (!wayOut(state, ctx, fight, kit, rider, tellS, roundMark({ x: boss.pos.x, y: boss.pos.y, r: kit.giant.warcry.radiusL }))) return startTell(state, ctx, fight, boss, plainOf(own));
-      // The entry marks: as many as the cap, evenly round the ring wall (card G1).
-      // PICK (ENEMIES-bosses.md l.628 gives "six points of the ring wall" and no angles): the first mark stands
-      // half a step round from the line to the rider, the others at even steps from it.
-      const ring = fight.ring!;
-      const n = kit.giant.helperCap;
-      own.marks = [];
-      for (let k = 0; k < n; k++) {
-        const a = own.aim + ((k + 1 / 2) * TURN) / n;
-        own.marks.push({ x: ring.x + cos(a) * ring.r, y: ring.y + sin(a) * ring.r });
-      }
+      // The entry marks: as many as the cap, evenly round the ring wall (card G1), each where a helper can stand.
+      own.marks = callMarks(state, ctx, fight, kit, own.aim);
       break;
     }
     case 'charge': {
@@ -3107,6 +3099,80 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
   }
   if (skipRest) return beginStep(state, ctx, fight, boss, own.step + 1);
   restBegins(state, ctx, fight);
+}
+
+/**
+ * The entry marks of a Warcry Rally: as many as the cap, evenly round the ring wall (card G1), each where a
+ * helper can stand.
+ * PICK (ENEMIES-bosses.md l.628 gives "six points of the ring wall" and no angles): the first mark's point is
+ * half a step round from the line to the rider, the others at even steps from it.
+ * The fault this cures (a seam named by the roles' builder on the keeper's row O2753, Dec 10, 2026, 1:26 PM
+ * MT; tests/sim/boss/giant-marks-free.test.ts): no word of the field was asked of a mark, so one was told on
+ * a solid of the field, and the helper was born at the field's nearest free place beside the mark that was
+ * told (src/sim/enemies/index.ts, spawn; the field's freePlace).
+ * PICK (l.628 and l.108 "Helpers enter ... on an entry mark" name no rule for a solid that stands on such a
+ * point; ENEMIES-behaviours.md l.29 "Skip blocked or unsafe points"; the walk of entryPlace above for the
+ * boss's own entry; the roles' builder's entryMarks of warlord.ts for the same row, his pick taken by his
+ * word): a mark whose point is no free place for the body of the regular the giant calls is tried round the
+ * wall from its point, that body's radius of wall at a step, to the one side and the other by turns, and
+ * stands at the first point that is free. It leaves its own share of the wall at no step, and stays a step
+ * short of the share's end, so that two marks never stand nearer than two helpers side by side. With no
+ * such point in its share the mark is left out (l.29), and the call brings one helper fewer. A field that
+ * answers no freePlace, or a land whose regular has no radius by the data, has no solid to answer for: the
+ * marks stand on their points. The rider's clearance is asked at the birth as before (entryOf), not here.
+ * To undo: lay every mark on its point again.
+ */
+function callMarks(state: State, ctx: Ctx, fight: BossFight, kit: Kit, aim: number): Vec[] {
+  const ring = fight.ring!;
+  const n = kit.giant.helperCap;
+  const share = TURN / n;
+  const free = ctx.modules.field.freePlace;
+  const bodyR = free ? calledRadius(state, ctx, fight) : 0;
+  // A mark's point, in the words it was always laid by (not a bit of a ride moves where no mark is covered).
+  const at = (a: number): Vec => ({ x: ring.x + cos(a) * ring.r, y: ring.y + sin(a) * ring.r });
+  const stands = (p: Vec): boolean => {
+    if (!free || bodyR <= 0) return true;
+    const to = free(state, ctx, p, bodyR);
+    return to.x === p.x && to.y === p.y;
+  };
+  const marks: Vec[] = [];
+  for (let k = 0; k < n; k++) {
+    const point = aim + ((k + 1 / 2) * TURN) / n;
+    const mark = at(point);
+    if (stands(mark)) {
+      marks.push(mark);
+      continue;
+    }
+    const step = bodyR / ring.r;
+    let found: Vec | null = null;
+    for (let m = 1; found === null && (m + 1) * step <= share / 2; m++) {
+      for (const way of [m, -m]) {
+        const p = at(point + way * step);
+        if (stands(p)) {
+          found = p;
+          break;
+        }
+      }
+    }
+    if (found) marks.push(found);
+  }
+  return marks;
+}
+
+/**
+ * The body radius of the regular a giant calls: the land's body of the behaviour it is the giant of (as
+ * helperOn finds it), by its health class (the settings enemy_<class>_body_radius_L, as
+ * src/sim/enemies/bodies.ts reads a regular's). Nothing where the land has no such body or the data no such
+ * radius.
+ */
+function calledRadius(state: State, ctx: Ctx, fight: BossFight): number {
+  const level = ctx.data.level(state.meta.start.level);
+  const behaviour = level.fights[fight.fight]?.row.giantOf?.[0];
+  if (behaviour === undefined) return 0;
+  const land = ctx.data.tables.rosters.find((l) => l.number === level.land);
+  const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
+  const size = body?.fields['Stats']?.classes?.['health']?.class;
+  return size ? namedOrNull(ctx.data, `enemy_${size.toLowerCase()}_body_radius_L`) ?? 0 : 0;
 }
 
 /**
