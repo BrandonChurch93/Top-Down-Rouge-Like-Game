@@ -26,8 +26,8 @@ const STEEL = 'mutation_steel';
 const FROST = 'mutation_frost';
 /** The Blight Curse's name, and so the look of its thread (src/sim/weapons/blight_curse.ts). */
 const CURSE = 'blight_curse';
-/** The pairs of the effects' painter's sweep (his mails of Dec 10, 2026, 3:40 AM, 4:27 AM and 6:08 AM MT; sweep-under.test.ts), each a weapon's name and the kind of its shape. */
-const SWEEP = ['saints_ray box', 'cathedral_of_dawn box', 'spiked_flail circle', 'comet_flail circle', 'fireball circle', 'thunder_bell circle'] as const;
+/** The pairs of the effects' painter's sweep (his mails of Dec 10, 2026, 3:40 AM, 4:27 AM, 6:08 AM and 7:07 AM MT; sweep-under.test.ts), each a weapon's name and the kind of its shape. */
+const SWEEP = ['saints_ray box', 'cathedral_of_dawn box', 'spiked_flail circle', 'comet_flail circle', 'fireball circle', 'thunder_bell circle', 'mutation_storm circle'] as const;
 /** A made-up run that reads no file: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT). No number of the game. */
 const ORDER_TEST_MS = 60_000;
 

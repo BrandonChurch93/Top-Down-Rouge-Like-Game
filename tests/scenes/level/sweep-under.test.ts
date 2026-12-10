@@ -20,6 +20,13 @@
 // the failing test first, one head over main"):
 //   6. the Thunder Bell's circle: the bolt's strike at the struck place (thunder_bell.ts l.105, `bolt<n>`);
 //      where the foe it strikes stands at the knight it was drawn over him.
+// AND ONE MORE (his mail of Dec 10, 2026, 7:07 AM MT, by the lead's order fx57 of 7:06 AM MT, in the lead's
+// words as he gives them: "the pair mutation_storm with circle goes under the knight and over the enemies, as
+// mutation_steel with circle and mutation_frost with sector lie in SHAPES_UNDER_THE_KNIGHT ... Owner the
+// scene builder, failing test first"):
+//   7. the Storm line's circle: the scan that sparked, at the knight's place (src/sim/weapons/mutation.ts
+//      l.451, `sparks@<tick>`); it was drawn over the horse and the rider. Its arc and its jumps are capsules
+//      and are not of the row.
 // The state is the scene's demo state with the shapes laid by hand as the weapons lay them
 // (src/sim/weapons/frame.ts, show and flash). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
@@ -61,6 +68,7 @@ const PAIRS: readonly { look: string; kind: Kind; what: string }[] = [
   { look: 'comet_flail', kind: 'circle', what: 'the Comet Flail\'s ball' },
   { look: 'fireball', kind: 'circle', what: 'the Fireball\'s blast' },
   { look: 'thunder_bell', kind: 'circle', what: 'the Thunder Bell\'s bolt' },
+  { look: 'mutation_storm', kind: 'circle', what: 'the Storm line\'s scan that sparked' },
 ];
 
 /** A shape of the pair as the rules lay it about the knight: a beam from his place up the screen, a ball up the screen from him. */
