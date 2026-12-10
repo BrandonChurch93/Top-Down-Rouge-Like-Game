@@ -445,3 +445,132 @@ else's; they are marked "by 026 (a)". Row O1256 holds them as one work.
   attack takes off the body comes back in the rest or opening that follows, never during a tell";
   `game-plan/sound/cues.tsv` main l.322, B010: "the kegs come back onto the frame in the recovery". The
   build stands on the bosses' line as a marked PICK (STATED).
+
+## Rows 121 to 156 (O1360 through O1627), the last of part 1, written Dec 10, 2026, 4:32 AM MT
+
+MANY OF THESE WAIT ON ONE DATE, NOT ON A RULING: the look sample of Phase 3 (and the guard that no painted
+look of Lands 2 to 8 is judged before Brandon has approved it). They are marked "E-date, the look sample";
+one word of the lead to the keeper, that such rows wait on the phase and not on him, would move them all
+out of his count.
+
+- O1360 (scaffold_builder), THE KEPT RIDE: a reload or a closed page loses the ride. **E-date, the
+  landing.** 28aa4e58 stands in the lead's list of the round after the third (his mail of 3:33 AM MT, Dec
+  10, STATED), in the place of 3ec856f4, the code at 3032de74. None of the three is in my clone; nothing of
+  it is read by me. `tests/app/resume-road.test.ts`, 30 cases, by his measure.
+- O1367 (riders_builder), the expected rider falls on two levels of land 6. **E-date.** The tuning,
+  whose phase the row does not name; no work now, by the lead's word of 12:41 AM MT, Dec 5 (STATED).
+- O1377 (floors_builder), a side gate that reads as bars standing. **E-date, the look sample.** Ruled by
+  the lead, 2:36 PM MT, Dec 7: no third take, no shade laid by script, nothing more built now (STATED).
+- O1380 (enemies_builder), a signal of the rules for the second cue of Backlog Brood. **A for step 2;
+  E-act (a naming) for step 3.** e16d85b0 is under main; it lays `pipeline/elite-move-sounds.where.tsv`,
+  whose main l.11 is the row `secondCue`, "Start the second cue ... (game-plan/ENEMIES-behaviours.md,
+  Backlog Brood, When)", and it moves `src/data/MANIFEST.json`. Left: the sound's play of it, "named by no
+  row of the sound's plan": an owner to name.
+- O1382 (knight_painter), a named elite's figure lies over the knight through the rise, and its bar reads
+  as his. **E-date, the look sample.** The order of bodies and the bar are the scene's, not the painter's.
+- O1383 (cards_chests_builder, this agent), the guard of the rides made outside the players' way.
+  **E-ruling, small; A for what stands.** bf89ce9a and 00d48544 are under main. Of my part,
+  `tests/sim/cards/outside-rides.test.ts` and `tests/sim/cards/outside-rides.list.ts` are on main. The
+  question: what of the guard stays after T47. My pick, if asked: it stays as it is, a list every new ride
+  made outside the players' way is added to; nothing is built until a ride is found outside it.
+- O1403 (screens_helper_3), the field drawn anew under a standing hand. **E-date, then D.** Phase 3, not
+  built now; it waits on Brandon's word or a measure on a real card (the lead's ruling of 2:43 AM MT, Dec
+  5, STATED).
+- O1408 (the lead), `ASSETS.md`: the rows that stand twice and are not byte-equal. **E-ruling, his own.**
+  The list is the data builder's; the row's source is `kit/PROGRESS.md` main l.1262 (Decision 280) and
+  l.3109 (item 178). `ASSETS.md` is a file of the plan: which of each pair stands is his, or Brandon's if
+  the two differ in a thing of the game.
+- O1411 (riders_builder), Level 1 hurts the test riders less than its bands ask. **E-date; E-act for the
+  line.** The tuning, with the pack mend as its first lever; a line to Brandon in a status (Decision 280
+  (ae), STATED). Whether that line has gone: UNKNOWN.
+- O1412 (knight_painter), the hurt outline's fourth fault. **E-date, the look sample.** No cure built now
+  (Decision 280 (ai), STATED). Beside O673, whose flash lies on trial/t63.
+- O1413 (the lead), a Frozen Burrower as built: the manager's ruling kept in its sense and departed from in
+  its letter. **E-act, to D.** To be named once to Brandon in a status; the build stays, a marked pick of
+  the weapons builder (Decision 280 (aj), STATED).
+- O1414 (the lead), the film's addendum, written from Brandon's words before Phase 6. **D, then E-act.**
+  It needs his words first; the final render is not made while he is away (STATED).
+- O1426 (bodies_builder), the tougher tier is a row of land 1's sample. **E-ruling.** 17fae168 is under
+  main. The question: his word for a take of the tougher parts of the roles their owner names unpainted;
+  the bodies builder builds after it, the tougher form's sheet beside the plain form.
+- O1452 (scene_builder), three things the scene still makes on the card inside a ride. **A for the
+  second.** All seventeen shas of the row (1a18063d through 8a199b39) are under main, though the row says
+  of each "not in my clone". `tests/scenes/level/no-wait.test.ts` main l.329: "AFTER A LOST DRAWING CONTEXT
+  (row O1452, the second of its three ...". The row is "closed for building by the lead" (STATED); the two
+  things left by his ruling are row O2214.
+- O1457 (enemies_builder), the crowd on the upright phone still reads as one clump after the pack's mend.
+  **C, then D.** The room between bodies is a number of the plan (the lead's own words, STATED): a look
+  first, and a change of that number is Brandon's. The sheet is not named in the row.
+- O1458 (effects_painter), the Unbroken Charge's ready crescent fails the contour's gauge at wide and on
+  the upright phone over land 1's mid-tone floor. **E-date, the look sample; E-act for the take.** The
+  cure, a take of the piece at the size it is drawn, "is spent on the lead's word alone".
+- O1465 (effects_painter), the Gargoyle's falling block in the air is drawn by nothing. **E-date, the look
+  sample.** Not built, not of level 1; one line to the scene builder after it (owner's pick).
+- O1466 (effects_painter), the bright crack on the fallen block's face. **E-date, the look sample, as
+  O1465.**
+- O1478 (bodies_builder), the pale gold rim glow on the Warchief's guards. **A for the lead's part.** The
+  line of the kit's requests is laid: `kit/REQUESTS.md` main l.158, R142, "ruled YES by the lead 4:17 AM
+  MT ... The rules hand the bodies' painter the word of a hasted guard: `hasted` stands only in the
+  Warlord's bag ... open: logged". What is left is not the lead's: the boss agent's word (or the
+  contract's), then the rim by code.
+- O1484 (marks_painter), the fuse marks' findings. **A on trial/t63, not yet on main.** 25a0e0b7 is under
+  t63 and not under main; it moves `src/world/marks/paint.ts` and `tests/world/marks/fuse.test.ts` (C5, the
+  ash that ended short of the cord's end). C2, C3 and C4 are ruled looks (STATED): the look sample.
+- O1486 (sheets_builder), whether a body is a group on a device's card. **E-date; a naming.** Phase 3's
+  look pass; who reads it on a device's card is not said. A real card is Brandon's, as O816.
+- O1491 (no owner named), the Rally's ring stands whole for one step alone. **E-act (a naming).** "Its
+  ruling of the owner, to come" (the lead's own words, STATED). Seen by the scene builder; the ring is a
+  mark, so the marks painter or the scene: not ruled.
+- O1497 (knight_painter), the Fox's own faults of FOX 6. **E-date.** Read by the lead with its form check
+  whole (his mail of 3:19 AM MT, Dec 10, STATED), a later head in the place of eb52722f, which is not in
+  my clone; it reaches the game when the sheets builder packs land 1 again; the takes wait on the look
+  sample. The last key against the card is row O2607.
+- O1507 (sample_mapper), Fae Glamour: a mutation line's true box pops no copy. **E-ruling.** The question:
+  whether the contract gets a word on a weapon's shape that says whether a line's picture is its box; the
+  request stands in his hand-in; the word would be the contract builder's to add.
+- O1514 (lords_builder), two stale comments of the ridges' file. **A on trial/t63, not yet on main.**
+  7c7a2208 is under t63 and not under main; it moves `src/sim/enemies/ridges.ts` (`routeRound` at t63
+  l.203, `routeOpen` at l.256) and the Land 5 report, words alone by its owner's line.
+- O1537 (giants_painter), at the steepest aims up no arm shows under the Quarrelmaster's raised bow.
+  **E-date, the look sample; D for the cure.** The cure, "if Brandon's eye asks", a small layer of two
+  raised forearms from one take, not now.
+- O1551 (knight_painter), three faults on the sheet of the Crossbowman and the Herald. **E-date, the look
+  sample.** The second fault stays a row, no takes now, by the lead's word of 3:06 AM MT, Dec 10 (STATED).
+- O1558 (giants_painter), the Powder-Badger is painted and at play on his painter's branch. **E-ruling.**
+  His picks stand as questions, each with its pick, built on; and a word of the contract for the Badger's
+  own blast (four painted keys shown by no state). The row still names the round T48, long landed; whether
+  his branch is under main: not looked at (no sha in the row).
+- O1563 (kit_builder), KIT 34, five pictures of the kit painted again larger. **E-ruling, two, each with
+  its pick; then C and D.** (1) The swords' part of a px: his pick, it stays at 84 x 78. (2) The escape
+  track's studs and the castle: his pick, both stay for Brandon's look. Then his own whole run and
+  hand-in, not run.
+- O1565 (knight_painter), Castellan Vane and his pikes, ten faults. **E-date, the look sample, for (2),
+  (3), (5).** 723191b7 and 807b6289 are under main ((4), done as far as ruled); (1) is left as built by
+  ruling; (6) and (8) wait on the lord's ward of flagstones; (7) and (9) are the laying's (STATED).
+- O1568 (knight_painter), the plinth's turn shows two of its eight stops. **E-date (Phase 4, the screens'
+  unit), then D.** RULED TO THE LIST by the lead at 9:22 AM MT, Dec 5: his word for a take, and Brandon's
+  eye on a first look (STATED).
+- O1569 (knight_painter), the rider on the plinth holds the lance whatever weapon is chosen. **E-date, as
+  O1568.**
+- O1577 (enemies_builder), on the densest crowd the rules' step is dearer on this main than on the last.
+  **E-act.** c2535c66 is under main and far behind it. His word, or the sandbox prober's measure, on a
+  main of today; the cure was the first of T48's order and no line names its sha: an owner's one line
+  would close it.
+- O1583 (screens_helper_3), the seat as built: six faults of the look. **C.** The sheet is that of row
+  O1582. Of the six, the first, fourth and sixth are the kit's by his own words, the fifth the planning's
+  (so D for that one); the socket's picture is the kit's working picture and not approved.
+- O1604 (bodies_builder), Castellan Vane's line and his painter. **A, by another sha.** The row's 6baca1f4
+  is not in my clone, so it is under neither main nor trial/t63. What it is said to hold stands on main
+  all the same: `src/world/bodies/lord.ts` main l.177 `readonly flinchAt?: number | undefined;`, read at
+  l.190; `src/contracts/world.ts` main l.265. Under which sha it landed: UNKNOWN to me; the bodies builder
+  can say in one line.
+- O1627 (sample_mapper), a giant's Ram cut short says no end, and the formation counts it. **A on
+  trial/t63, not yet on main.** cd5cc344, cdc9d16a and 77ab9b39 are under t63 and not under main; 77ab9b39
+  moves `src/sim/enemies/formation.ts` and `tests/sim/enemies/formation.giant.loop.test.ts`, whose t63
+  l.350 reads "a Ram cut short by a Rise again is in the rule's count on no tick after it, though the boss
+  says no end of it". Not run by me.
+
+## The whole of part 1
+
+156 rows, O16 through O1627. The counts by first bin are made by script from this file and mailed with the
+head; they are not typed here.
