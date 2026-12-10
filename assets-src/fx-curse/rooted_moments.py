@@ -3,7 +3,7 @@
 What a weapon's ride (rooted_ride.mjs) says of the shapes it roots at the knight's place, and the moments the
 sweep's stills are made at.
 
-  python3 assets-src/fx-curse/rooted_moments.py <scan.json> [--jumps] > <moments.json>
+  python3 assets-src/fx-curse/rooted_moments.py <scan.json> [--jumps] [--balls] [--after N] > <moments.json>
 
 READ FROM THE RULES' OWN SHAPES, form by form: every kind of shape the weapon lists (with its word and its
 phase), on how many steps, and how far its ROOT stands from the knight's place on those steps. The root of a
@@ -37,7 +37,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 NEAR, WIDE = 15, 35      # PICK, degrees: how near a way must lie to be called that way
-AFTER = 3                # PICK, steps: a shape of one step is shown this many steps later
+AFTER = 3                # PICK, steps: a shape of one step is shown this many steps later (the Blight Curse's vine has grown out by then)
+if '--after' in sys.argv:    # --after 0: the Cathedral of Dawn's star is whole on its one step and fades from the middle on the next
+    AFTER = int(sys.argv[sys.argv.index('--after') + 1])
 WAYS = {'right': 0, 'down': 90, 'left': 180, 'up': -90}
 LINES = ('capsule', 'sector', 'box')
 
