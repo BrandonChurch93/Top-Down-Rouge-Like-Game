@@ -3,6 +3,85 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 12: THE KNIGHT WHO TURNS HARD AFTER EACH LUNGE OF THE POUNCE CHAIN (Dec 9, 2026; written 7:25 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. It takes up the line piece 9
+named NOT DONE: game-plan/ENEMIES-bosses.md l.643, "turn hard after each lunge".
+
+### What the sha holds
+
+- `tests/lands/la7/giant-pounce.test.ts` grows from 34 tests to 52, all pass, no expected fail, no new row
+  in `tests/tools/skips.list.ts`. HOLD's and STAND's tests are as they were.
+- A third way, TURN, both seeds, three Chains each: as STAND through the first lunge; from each lunge's end
+  the knight rides at a right angle off the line of the lane whose lunge is next, to the side of it the
+  ring's middle lies on, to the Chain's recovery. The 8 tests each way holds (the When, the lane's form, the
+  tell, the lanes' count and spacing, the aim, the lunge's pace, the hurt's place) run on TURN as well.
+- Held on TURN (l.643): a later lane that reached the place he stood on as the first lunge ended, and did
+  not hurt him, is one he rode clear of (his widest gap from it in its lunge at least his hurt radius), and
+  each ride has one. The STAND test beside it holds that every such lane hurts the knight who stands: so a
+  lane that did not hurt this knight was left by his turn.
+- NOT held, and said in the file's head: that the turn always saves him (below), and "a straight line away
+  loses to three lunges" (the keeper's row O2464).
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-pounce.test.ts` | 52 passed, 5.29 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 11 files, 256 passed, 2 expected fail (D1, D2), 93.76 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites | TURN made to stand in place of turning, the file run, the file put back (`cmp` same) | 2 failed, 50 passed |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`, the file's own say)
+
+| Way | Seed | Chains | Later lanes that reached where he stood | Hurt by them | Not hurt |
+| --- | --- | --- | --- | --- | --- |
+| STAND | 20261202 | 3 | 2 | 2 | 0 |
+| STAND | 20261203 | 3 | 3 | 3 | 0 |
+| TURN | 20261202 | 3 | 3 | 1 | 2 |
+| TURN | 20261203 | 3 | 3 | 1 | 2 |
+
+- The four lanes the turn saved him from: 12 or 13 ticks of lunge (a whole lane is 18), their told shape
+  0.12 to 0.17 L from his middle where he stood; his widest gap in the lunge 0.80 to 0.85 L.
+- The two it did not: the shortest lanes, 9 and 11 ticks of lunge, their told shape 0.02 and 0.08 L from
+  his middle where he stood; he was hurt 0.07 L from where the lunge's first tick found him, his gap 0.17
+  and 0.18 L
+  (his hurt radius is 0.32 L). From a lunge's end to the next lunge's first tick are 9 ticks, the crouch
+  (`crouch_s`, l.641): all a Chain's lanes are told before its first lunge begins, so the turn bends no
+  lane, it only leaves one; at the rounded end of a lane cut short at his feet 9 ticks are not enough.
+  A row for the keeper (sent with this piece), no mark in the code (the lead's ld7h).
+- MEASURED on the way to this form: with the turn taken to the side the knight is on (a hair off the line,
+  by rounding), 3 of 6 Chains hurt him: where he holds, the ring's wall is at his back, and the turn slid
+  him along the wall toward the giant (his steer -999, 44; his step -0.015, -0.026 a tick). Hence the pick
+  of the ring's middle's side.
+- HOLD (as piece 9): not hurt, 3 Chains each seed.
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- "Turn hard after each lunge" is ridden as: stand through the first lunge, then from each lunge's end at a
+  right angle off the next lane's line. To undo: `turn`.
+- The side is the ring's middle's (on the line itself: his own). To undo: one line of `turn`.
+- "Reached where he stood" is the told shape under his hurt radius from his place on the step the first
+  lunge ended; "rode clear" is his widest gap in the lunge at least his hurt radius.
+- The test holds that the turn saves him at least once a ride, not each time: the two misses are a question
+  of the plan (l.641's crouch against l.643's answer), sent to the keeper, marked nowhere.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: a knight who turns while riding (these three ways stand or hold through the first lunge); a
+  Chain of three lanes on TURN (each TURN Chain had two: the third was cancelled, cause not read here); the
+  Snap on the judged window `wide`; the giants' inherited moves (Giant Hook, Giant Cut-in, Giant Shield
+  Shove) are told in these rides and not held; a second Slam ridden round; critical blows on the open back.
+- The lords' cure of D2 (915f2457) is not merged: it waits the lead's TAKEN for this head's round. D1 (the
+  enemies' cure, O2359) and D2 stand, marks and rows.
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
 ## LAND-7 11: THE KNIGHT WHO RIDES ROUND BEHIND THE BULWARK SLAM, AND ITS OPEN BACK (Dec 9, 2026; written 7:15 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`

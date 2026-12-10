@@ -10,6 +10,7 @@
 //   l.641, Timeline: "Between lunges it lands and crouches for 0.15 s ... If a later lane fails the way-out
 //     check when it would show, that lane and the ones after it are cancelled and recovery starts after the
 //     last lunge."
+//   l.643, What the rider does: "turn hard after each lunge; a straight line away loses to three lunges."
 //   l.608: the Giant Pack Flanker's added attack is the Pounce Chain; the kit's addendum 010, rule 6: "A
 //     When's range is measured from the giant's middle to the rider's middle".
 //   The land's fight: the level of the land whose list of fights holds a giant made of the Pack Flanker (the
@@ -23,10 +24,16 @@
 // the fight's second and the fights before it marked done, the levels given, his health filled, the giant's
 // health filled so that his weapons do not fell it, the safety after a hit put out; each said there). The
 // bed's rider steers the knight till the fight's ring is locked; from then he is moved by his inputs alone,
-// one of two ways:
+// one of three ways:
 //   - HOLD: on every tick he rides to the middle of the When's band, on his own side of the giant.
 //   - STAND: the same, but from the tick a Chain's first lane is told to the tick its recovery is said he
 //     stands where he stood.
+//   - TURN: as STAND through the first lunge; from each lunge's end he rides at a right angle off the line
+//     of the lane whose lunge is next, to the side of it the ring's middle lies on (he stands on the line:
+//     the lane was aimed at him; and where he holds the ring's wall is often at his back, MEASURED: the
+//     other side slid him along the wall and into the lunge), to the Chain's recovery. All of a Chain's
+//     lanes are told before its first lunge begins (l.641: lane 3 shows as lunge 1 starts), so the turn
+//     bends no lane: it leaves one.
 // A ride ends when the TIMES-th Chain's recovery is said, or the fight is over.
 //
 // WHAT A LANE IS READ BY: the mark's box is the lane as the plan draws it, square-ended from the giant's feet
@@ -38,6 +45,14 @@
 // "fails the way-out check" (l.641) or, by the boss's PICK, where a wall or a solid leaves it no run
 // (src/sim/boss/index.ts, showNextLane), and a lane is cut where a solid stands in it; neither test can be
 // read by a test of this folder. The lanes of each Chain are counted and said in the report.
+//
+// OF l.643 THIS FILE HOLDS: a later lane that reached the place he stood on does not hurt the knight who
+// turned and rode clear of it, and each ride has one (the STAND knight is hurt by each such lane). NOT
+// HELD, said so: that the turn always saves him. Between a lunge's end and the next lunge's first tick is
+// the crouch alone (l.641), and where the next lane reaches deep over him, at the end of a lane a solid
+// or the wall cut, he is hurt before he is out (counted in the report, LAND-7 12; a row for the keeper,
+// no mark here). Nor the second half, "a straight line away loses to three lunges": the HOLD knight, who
+// backs straight away, is not hurt in these rides (the keeper's row O2464).
 //
 // No number of the game is typed here: each time and length is the kit's, read of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -74,7 +89,7 @@ const EPS = 1e-9;
 const HOLD_L = (P.fromL + P.toL) / 2;
 const SLACK_L = P.wideL / 8;
 
-type Way = 'hold' | 'stand';
+type Way = 'hold' | 'stand' | 'turn';
 
 /** The land's first level whose list of fights holds a giant made of the Pack Flanker, and that fight's place in it. */
 const WHERE = (() => {
@@ -124,6 +139,8 @@ interface Chain {
   lanes: Lane[];
   /** The tick its recovery was said; -1: not said in the ride. */
   rest: number;
+  /** Where the knight was as its first lunge ended; null: it has not. */
+  stood: Vec | null;
 }
 interface Ride {
   seed: number;
@@ -153,10 +170,28 @@ function gapOf(l: Lane, p: Vec): number {
   return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy) - r;
 }
 
+/** TURN, from the first lunge's end: at a right angle off the line of the lane whose lunge is next, to the side of the ring's middle. */
+function turn(state: State, chain: Chain): InputBody[] {
+  const tick = state.clock.tick;
+  const first = chain.lanes[0];
+  if (first === undefined || tick < first.endAt) return steer(0, 0);
+  const next = chain.lanes.find((l) => l !== first && tick < l.endAt);
+  if (next === undefined) return steer(0, 0);
+  const d = long(next);
+  if (!(d > 0)) return steer(0, 0);
+  const ax = (next.to.x - next.from.x) / d;
+  const ay = (next.to.y - next.from.y) / d;
+  const side = (q: Vec): number => ax * (q.y - next.from.y) - ay * (q.x - next.from.x);
+  const mid = state.boss?.ring ?? null;
+  const s = (mid !== null && side(mid) !== 0 ? side(mid) : side(state.rider.pos)) >= 0 ? 1 : -1;
+  return steer(-ay * s, ax * s);
+}
+
 /** The knight's inputs once the ring is locked; null where the bed's rider answers (a hand). */
 function inputs(state: State, way: Way, giant: Vec | undefined, chain: Chain | undefined): InputBody[] | null {
   if (state.run.overlay !== null || giant === undefined) return null;
   if (way === 'stand' && chain !== undefined && chain.rest < 0) return steer(0, 0);
+  if (way === 'turn' && chain !== undefined && chain.rest < 0) return turn(state, chain);
   const at = state.rider.pos;
   const d = dist(at, giant);
   const ux = d > 0 ? (at.x - giant.x) / d : 1;
@@ -188,6 +223,8 @@ function ride(seed: number, way: Way): Ride {
       l.shift = Math.max(l.shift, dist(was, l.at));
       l.gap = Math.max(l.gap, gapOf(l, was));
     }
+    const open = out.chains[out.chains.length - 1];
+    if (open !== undefined && open.stood === null && open.lanes[0] !== undefined && tick >= open.lanes[0].endAt) open.stood = was;
     let over = false;
     for (const e of events) {
       if ((e.type === 'bossKilled' || e.type === 'bossEscaped') && id >= 0) over = true;
@@ -226,7 +263,7 @@ function ride(seed: number, way: Way): Ride {
       }
       let chain = out.chains[out.chains.length - 1];
       if (chain === undefined || chain.rest >= 0) {
-        chain = { lanes: [], rest: -1 };
+        chain = { lanes: [], rest: -1, stood: null };
         out.chains.push(chain);
       }
       chain.lanes.push({
@@ -263,7 +300,7 @@ const ridden = (seed: number, way: Way): Ride => {
   RIDES.set(k, made);
   return made;
 };
-const WAYS = ['hold', 'stand'] as const;
+const WAYS = ['hold', 'stand', 'turn'] as const;
 const lanesOf = (r: Ride): Lane[] => r.chains.flatMap((c) => c.lanes);
 
 const unit = (a: Vec, b: Vec): Vec => {
@@ -374,5 +411,15 @@ describe(`the ${P.name} (card ${P.code}) of the ${WHERE.card}, ${AT.level}, the 
     const stood = lanesOf(ridden(seed, 'stand')).filter((l) => l.at !== null && l.shift <= EPS && l.gap < HURT - EPS);
     expect(stood.length, 'lanes whose told shape reached the standing knight').toBeGreaterThan(0);
     for (const l of stood) expect(l.hits, `the lane told at tick ${l.told}`).toBe(1);
+  });
+
+  it.each(SEEDS)('$name, TURN, l.643 "turn hard after each lunge": a later lane that reached where he stood does not hurt the knight who turned and rode clear of it, and one such is in the ride', ({ seed }) => {
+    const r = ridden(seed, 'turn');
+    // A lane that reached where he stood hurts the knight who stands, each one (the STAND test above); so one
+    // that did not hurt this knight was left by his turn.
+    const reached = r.chains.flatMap((c) => c.lanes.slice(1).filter((l) => c.stood !== null && gapOf(l, c.stood) < HURT - EPS));
+    const saved = reached.filter((l) => l.hits === 0);
+    expect(saved.length, `later lanes that reached where he stood (${reached.length}) and did not hurt him`).toBeGreaterThan(0);
+    for (const l of saved) expect(l.gap, `the lane told at tick ${l.told}: his widest gap from it in its lunge`).toBeGreaterThanOrEqual(HURT);
   });
 });
