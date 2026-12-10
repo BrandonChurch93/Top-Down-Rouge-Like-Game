@@ -475,18 +475,25 @@ function groupBy<V>(list: V[], key: (v: V) => number): V[][] {
   return [...map.values()];
 }
 
-/** The way the boss rode over the ticks before this one, in degrees; null where it stood. */
+/**
+ * The way the sled points as this tick begins, in degrees: its last stride BEFORE the tick, a stand looked
+ * through; null where it never rode, or where the fight does not hold the tick.
+ * Why not the stride of the tick itself: a card locks its marks on the tell's first tick, behind the sled as
+ * it stands then, and the step of that same tick may go another way (game-plan/ENEMIES-bosses.md l.581, "the
+ * opening (1.5 s), then it turns and runs"; ./sled-heading.test.ts holds this reading on made fights).
+ * PICK (l.556 "in a line behind it" names no heading for a sled that stands): a sled that stands points the
+ * way it last rode.
+ */
 export function headingAt(f: Fight, tick: number): number | null {
-  const now = tockAt(f, tick);
-  for (let back = 1; back <= STRIDES; back += 1) {
-    const then = tockAt(f, tick - back);
+  if (!tockAt(f, tick)) return null;
+  for (let t = tick - 1; ; t -= 1) {
+    const now = tockAt(f, t);
+    const then = tockAt(f, t - 1);
     if (!now || !then) return null;
     if (dist(now.boss, then.boss) > STRIDE_SEEN) return deg(Math.atan2(now.boss.y - then.boss.y, now.boss.x - then.boss.x));
   }
-  return null;
 }
-/** The watch's own: how many ticks back a heading is looked for, and the least way that counts as riding. */
-const STRIDES = 6;
+/** The watch's own: the least way that counts as riding. */
 const STRIDE_SEEN = 1e-3;
 /** A heading read from a stride lags a sled that turns: so many degrees are let go. */
 const HEADING_SLACK = 1;
