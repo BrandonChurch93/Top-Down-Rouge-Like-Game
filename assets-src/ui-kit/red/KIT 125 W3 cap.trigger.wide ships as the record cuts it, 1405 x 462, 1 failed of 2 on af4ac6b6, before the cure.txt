@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.small.test.ts (2 tests | 1 failed) 8ms
+   ❯ the kit's pieces outside the base that are drawn small ship at their widest draw (W3) (2)
+     ✓ builds with no fault, with its trims and without 3ms
+     × cap.trigger.wide: outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window, its cuts the plan's 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.small.test.ts > the kit's pieces outside the base that are drawn small ship at their widest draw (W3) > cap.trigger.wide: outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window, its cuts the plan's
+AssertionError: expected [ 'kit/badge.iron.png' ] to include 'kit/cap.trigger.wide.png'
+ ❯ tests/world/kit/ui_kit.small.test.ts:51:29
+     49|     const was = cut.register.parts[name]!;
+     50|     expect(row.hold).not.toBe(BASE);
+     51|     expect(BESIDE_THE_BASE).toContain(row.file);
+       |                             ^
+     52|     const plan = plans[row.file];
+     53|     expect(plan, `${row.file}: no row of ${SRC}/${ASKED}`).toBeDefined…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:28:13
+   Duration  5.66s (import 99%, transform 1%)
+
+
+THE PICTURE MEMORY BEFORE, by node src/app/doorways/picture-memory.mjs --check on af4ac6b6:
+picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again
+picture-ledger: 391 pictures under public/ and 6 left out (the browser's own, 1.5 MB); peak 293.5 MB of 300 MB (the base 76.5 MB, the kept bytes of the let-go files 19.6 MB, the pictures marked over 22.3 MB, the pictures marked asked 37.6 MB, the page's own textures 9.4 MB and LA1 by its heaviest level LA1.10 128.0 MB (whole 187.3 MB); the menus 99 pictures, 102.6 MB, of the pictures of one window alone those of ipad, the heaviest; 3 of another window in no sum, 23.8 MB); sheet side at most 4096 px (game-plan/STORES.md l.175)
+picture-ledger: played: ipad held 120.5 MB beside its land at end_run_confirm/end_run_confirm; with the heaviest land (LA1, its heaviest level LA1.10, 128.0 MB) 248.5 MB of the tripwire of 290 MB
+picture-ledger: FAIL
