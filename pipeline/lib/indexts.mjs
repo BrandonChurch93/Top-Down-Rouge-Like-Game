@@ -239,6 +239,10 @@ export type LordWordCard =${union([...views.lordWords.order])};
 /** The keys of the lords' words: each the code of another card of the same lord, as the card writes it. */
 export type LordWordName =${union([...views.lordWords.names])};
 export interface LordWords { heading: LordWordCard; file: string; words: Partial<Record<LordWordName, string>> }
+/** A named elite whose own card plants a breakable part, by the name in the heading of its section. */
+export type ElitePlanterName =${union([...views.elitePlanters.order])};
+/** A planter: its name, its land, the card that plants the part (the plan's heading) and the plan's words of the part. */
+export interface ElitePlanter { name: ElitePlanterName; land: string; file: string; card: string; part: string }
 /** An elite's card that lists bodies in brackets the view reads by a key of pipeline/elite-names.where.tsv. */
 export type EliteNameCard =${union([...views.eliteNames.order])};
 /** The keys of the elites' lists of bodies: each the names a card lists in brackets, in the card's order. */
@@ -412,6 +416,7 @@ export interface Views {
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   lordWords: { order: LordWordCard[]; names: LordWordName[]; cards: Record<LordWordCard, LordWords> };
   eliteNames: { order: EliteNameCard[]; names: EliteNameKey[]; cards: Record<EliteNameCard, EliteNames> };
+  elitePlanters: { order: ElitePlanterName[]; elites: Record<ElitePlanterName, ElitePlanter> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; wordNames: EliteBodyWord[]; elites: Record<EliteBodyName, EliteBody> };
@@ -794,6 +799,8 @@ export function lordWord(card: LordWordCard, name: LordWordName): string {
   if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
   return v;
 }
+/** The named elites whose own card plants a breakable part (views.elitePlanters), by their shown names, in the order of the plan's sections. */
+export function elitePartPlanters(): readonly string[] { return [...views.elitePlanters.order]; }
 /** True when the elite's card holds this list of bodies. */
 export function eliteNameListHas(card: EliteNameCard, key: EliteNameKey): boolean { return views.eliteNames.cards[card].lists[key] !== undefined; }
 /** One list of bodies of an elite's card by its key: the names the card lists in brackets, in the card's order (views.eliteNames). Throws when the card holds none. */

@@ -31,7 +31,9 @@ test('a planter is the caster of a card whose words plant a breakable part: a na
 test('a card that plants a part with no row, words that are gone, a caster that is no named elite, a card of no file, a figure in the pattern and an elite twice each stop the read by name', () => {
   const fails = (rows, re, c = cards) => assert.throws(() => readElitePlanters(c, prov, file, where(rows)), (e) => e instanceof ElitePlanterError && re.test(e.message));
   fails([], /names no card/);
-  fails(['Cadence, Ringer\tTell/(Motes)/'], /Bell-Staff, Ringer.*no row/);
+  // a second card that writes the words of a part some row read, in another field, and has no row of its own
+  const second = { cards: [...cards.cards.slice(0, 4), card('Cadence, Ringer', { Tell: 'Motes.', Strike: `It leaves a second ${PART}.` })] };
+  fails([ROW], /Strike of the card "Cadence, Ringer".*no row/, second);
   fails(['Bell-Staff, Ringer\tTell/as a moving (breakable support prop)/'], /no longer holds/);
   fails(['Bell-Staff, Ringer\tTell/1 (breakable support prop)/'], /holds a figure/);
   fails([ROW, 'No Card, Ringer\tTell/(x)/'], /holds no card/);

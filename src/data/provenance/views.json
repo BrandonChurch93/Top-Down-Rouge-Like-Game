@@ -12546,6 +12546,28 @@
     "line": 117,
     "where": "pipeline/elite-names.where.tsv"
   },
+  "elitePlanters": {
+    "counts": {
+      "elites": 1
+    },
+    "elites": {
+      "Chime Caller": {
+        "field": "Tell",
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the caster of the card whose Tell holds the plan's words of a planted part at the group of the pattern /as a stationary, targetable, non-solid (breakable support prop)/",
+        "line": 541,
+        "read": "Tell/as a stationary, targetable, non-solid (breakable support prop)/",
+        "where": {
+          "file": "pipeline/elite-planters.where.tsv",
+          "line": 2
+        }
+      }
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the cards of the where file: the caster of each (the words after the last \", \" of its heading), a named elite with a section of its own, by the plan's words of a planted part at the one group of the row's pattern",
+    "line": 541,
+    "where": "pipeline/elite-planters.where.tsv"
+  },
   "eliteSummons": {
     "cards": {
       "Briar Ring Call, Elder Briar Witch": {

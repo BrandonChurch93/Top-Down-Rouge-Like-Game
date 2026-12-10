@@ -56,6 +56,7 @@ import { readLandRuleNames, LandRuleNameError } from './landrulenames.mjs';
 import { readLandRuleWords, LandRuleWordError } from './landrulewords.mjs';
 import { readLordWords, LordWordError } from './lordwords.mjs';
 import { readEliteNames, EliteNameError } from './elitenames.mjs';
+import { readElitePlanters, ElitePlanterError } from './eliteplanters.mjs';
 import { readLawful, checkLawful } from './lawful.mjs';
 import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
@@ -949,6 +950,19 @@ export function buildData(root, opt = {}) {
     views.provenance.eliteNames = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: eliteNamesWhere, how: 'the cards of the where file: each key by its read, the plan\'s words of one field of the card as a pattern, the list of bodies at its one group (whole in its brackets, parted by ", "), each a body of the caster\'s land or the child of one', counts: r.counts, cards: r.provenance };
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof EliteNameError) throw new BuildError(e.message); throw e; }
+
+  // The named elites whose own card plants a breakable part (views.elitePlanters), by the elite's name: the
+  // caster of a card of pipeline/elite-planters.where.tsv, whose words the row's pattern reads. For the scene's
+  // builder (the row O2257 of the list of what is owed; his file bore the one name typed). PICK
+  // (game-plan/ENEMIES-elites.md l.541): "plants a part" is read from the words "breakable support prop".
+  const elitePlantersWhere = 'pipeline/elite-planters.where.tsv';
+  try {
+    const r = readElitePlanters(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`, { path: elitePlantersWhere, text: fs.readFileSync(path.join(root, elitePlantersWhere), 'utf8') });
+    views.values.elitePlanters = r.value;
+    views.counts.views++;
+    views.provenance.elitePlanters = { file: r.provenance[r.value.order[0]].file, line: r.provenance[r.value.order[0]].line, where: elitePlantersWhere, how: 'the cards of the where file: the caster of each (the words after the last ", " of its heading), a named elite with a section of its own, by the plan\'s words of a planted part at the one group of the row\'s pattern', counts: r.counts, elites: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof ElitePlanterError) throw new BuildError(e.message); throw e; }
 
   // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
   // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.

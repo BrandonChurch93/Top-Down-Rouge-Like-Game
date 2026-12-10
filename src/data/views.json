@@ -6893,6 +6893,20 @@
       "Pack Snarl, Alpha Dire Wolf"
     ]
   },
+  "elitePlanters": {
+    "elites": {
+      "Chime Caller": {
+        "card": "Resonant Chime-Staff, Chime Caller",
+        "file": "game-plan/ENEMIES-elites.md",
+        "land": "LA8",
+        "name": "Chime Caller",
+        "part": "breakable support prop"
+      }
+    },
+    "order": [
+      "Chime Caller"
+    ]
+  },
   "eliteSummons": {
     "cards": {
       "Briar Ring Call, Elder Briar Witch": {
