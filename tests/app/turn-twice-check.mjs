@@ -1,4 +1,4 @@
-// node tests/app/turn-twice-check.mjs [window=<name>] [part=<told|twice>] [gap=<ms>]      (after `npm run build`)
+// node tests/app/turn-twice-check.mjs [window=<name>] [screen=<store|outfitter|loadout>] [part=<told|twice>] [gap=<ms>]      (after `npm run build`)
 // AFTER A TURN OF THE PLINTH THE PAGE TELLS NO CONTROL FOR A MOMENT, AND A SECOND TAP ON THE ARROW LANDS ON NOTHING
 // (work/OWED.md O2786; by floor reader 4, Dec 10, 2026: his own finding beside row O2723, named for a row by the
 // app's builder at 12:34 PM MT: "after the first turn of a plinth from the front window.game.controls() is empty
@@ -12,27 +12,29 @@
 // `prose`, `reduce_motion_plinth_snap_deg`: "Crisp 45 deg angle snaps on button press"). None is typed.
 //
 // WHY A PAGE AND NO FILE OF VITEST: the moment is the page's (what `window.game.controls()` tells between two
-// frames of the page while the Store is laid anew after a turn), which no test of Node loads; the binder's own
+// frames of the page while the screen is laid anew after a turn), which no test of Node loads; the binder's own
 // step is held already (tests/ui/binders, the two arrows) and is not what fails.
 //
-// WHAT IS HELD, in each reference window, on the Store at a tab whose thing stands on the plinth (the first tab
-// that shows the two arrows), reached as a player reaches it (the returning Title, Main, the Store), the figure
-// at its front, the two arrows live:
+// WHAT IS HELD, in each reference window, on each screen of the plan's row that the returning save reaches as a
+// player reaches it: the Store (the returning Title, Main, the Store; the first tab that shows the two arrows),
+// the Loadout (Main, Level Select, Enter, Start) and the Outfitter (the Loadout's door); the figure at its
+// front, the two arrows live. THE STABLE IS NOT RIDDEN: its row of Main is locked on that save.
 //  0. a guard: a click on the right arrow turns the figure one step;
 //  1. told: from that click on, for WATCH_MS, every reading of the page's controls tells the two arrows, live
 //     (read every frame of the page, between the frames by a timer of the page, and at once after the click); and the same of the turn after it;
 //  2. twice (a page of its own): two clicks on the right arrow, one after the other with no wait between (TAP_MS;
 //     `gap=<ms>` asks another), turn the figure two steps; then two on the left arrow turn it two steps back.
-// WHAT IS PINNED NOT: how the Store is laid anew, and what else the page tells in the moment (only the two
+// WHAT IS PINNED NOT: how a screen is laid anew, and what else the page tells in the moment (only the two
 // arrows are asked); how long a turn's own motion takes.
 // ON MAIN 57b00891's BUILT PAGE, MEASURED by this check on floor reader 4's seat (a page drawn without a card,
-// a frame 36 to 120 ms by the window), in each of the four reference windows: after the FIRST click from the
-// front the page tells no control at all at once; the two arrows stand again by the page's next frame (4 to
-// 18 ms later by the page's timer in the runs read), and a second click inside that moment lands on nothing:
-// two clicks with no wait turn ONE step (in the wide window 0 ms and 40 ms apart one step, 80 ms and 120 ms
-// apart two). The turn after the first tells the arrows throughout, and two clicks on it land (the left pair
-// of part 2 is green). HOW LONG THE MOMENT IS ON A PLAYER'S SCREEN IS NOT MEASURED HERE: it ends with a frame
-// of the page, whatever a frame is there.
+// a frame 36 to 120 ms by the window), in each of the four reference windows: ON THE STORE AND ON THE OUTFITTER
+// after the FIRST click from the front the page tells no control at all at once; the two arrows stand again by
+// the page's next frame (some milliseconds later by the page's timer; the print of the run says how many), and
+// a second click inside that moment lands on nothing: two clicks with no wait turn ONE step (the Store in the
+// wide window: 0 ms and 40 ms apart one step, 80 ms and 120 ms apart two). The turn after the first tells the
+// arrows throughout, and two clicks on it land (the left pair of part 2 is green). ON THE LOADOUT every line is
+// green: it is ridden so that a cure keeps it. HOW LONG THE MOMENT IS ON A PLAYER'S SCREEN IS NOT MEASURED
+// HERE: it ends with a frame of the page, whatever a frame is there.
 // The patience and the allowances below are this check's own; no number of the game is typed.
 import { existsSync } from 'node:fs';
 import { launch, serveDist } from '../../tools/browser.mjs';
@@ -42,6 +44,7 @@ const NAME = 'turn-twice-check';
 const arg = (name) => process.argv.find((a) => a.startsWith(`${name}=`))?.slice(name.length + 1) ?? null;
 const wantWindow = arg('window');
 const wantPart = arg('part');
+const wantScreen = arg('screen');
 if (!existsSync(at('dist', 'index.html'))) { console.log(`${NAME}: no built site: run npm run build first`); process.exit(1); }
 const windows = Object.entries(config().windows).filter(([name, w]) => typeof w === 'object' && (wantWindow === null || name === wantWindow));
 /** The plan's step, by its name in the data. */
@@ -53,8 +56,13 @@ let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`${NAME}: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 
 const ARROWS = { left: 'turn_left', right: 'turn_right' };
-const ROAD = ['menu.title.main_menu', 'menu.main.store'];
-const TAB = 'menu.store.tab_';
+/** The road of a player to each screen from the returning Title, and the head of the screen's tabs where the first tab may show no figure. */
+const TO_LOADOUT = ['menu.title.main_menu', 'level_select', 'menu.map.enter', 'menu.land.start'];
+const SCREENS = Object.entries({
+  store: { road: ['menu.title.main_menu', 'menu.main.store'], tabs: 'menu.store.tab_' },
+  outfitter: { road: [...TO_LOADOUT, 'menu.loadout.outfitter'], tabs: null },
+  loadout: { road: TO_LOADOUT, tabs: null },
+}).filter(([id]) => wantScreen === null || id === wantScreen);
 /** The check's own patience and allowances, no number of the game. */
 const OPEN_MS = 30000;
 const SETTLE_MS = 5000;          // how long the two arrows are waited for before the first tap and between the pairs
@@ -65,8 +73,8 @@ const STILL_MS = 600;            // how long the figure is given after the last 
 const PARTS = ['told', 'twice'].filter((p) => wantPart === null || p === wantPart);
 
 for (const [name, size] of windows) {
-  for (const part of PARTS) {
-    const tag = `${name}: ${part}`;
+  for (const [screen, to] of SCREENS) for (const part of PARTS) {
+    const tag = `${name}: ${screen}: ${part}`;
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -84,9 +92,9 @@ for (const [name, size] of windows) {
     });
 
     await page.goto(`${site.url}?mode=live`);
-    // The Store as a player reaches it (tests/app/page-check.mjs, HOW THE PAGES OF THIS PART RIDE: the page by
+    // The screen as a player reaches it (tests/app/page-check.mjs, HOW THE PAGES OF THIS PART RIDE: the page by
     // the clock, laid for the reference window by its name and then in points, one pixel a point).
-    const opened = await run(async ([road, tabHead, arrows, ms, name]) => {
+    const opened = await run(async ([road, tabHead, arrows, ms, name, screen]) => {
       await window.showcase.ready;
       const g = window.game;
       g.setWindow(name);
@@ -103,9 +111,9 @@ for (const [name, size] of windows) {
       const liveNow = (id) => g.controls().some((c) => c.id === id && c.enabled && !c.unseen);
       const wait = async (is) => { while (!is() && performance.now() - t0 < ms) { await new Promise((r) => setTimeout(r, 50)); await g.draw(); } return is(); };
       for (const id of road) { if (!(await wait(() => liveNow(id)))) return { lay, stuck: id, screen: g.screen() }; g.pressControl(id); await g.draw(); }
-      if (!(await wait(() => g.screen().id === 'store' && g.controls().some((c) => c.id.startsWith(tabHead))))) return { lay, stuck: 'store', screen: g.screen() };
-      const tabs = g.controls().filter((c) => c.id.startsWith(tabHead)).map((c) => c.id);
       const both = () => liveNow(arrows.left) && liveNow(arrows.right);
+      if (!(await wait(() => g.screen().id === screen && (tabHead === null ? both() : g.controls().some((c) => c.id.startsWith(tabHead)))))) return { lay, stuck: screen, screen: g.screen() };
+      const tabs = tabHead === null ? [] : g.controls().filter((c) => c.id.startsWith(tabHead)).map((c) => c.id);
       let tab = null;
       for (const id of tabs) {
         if (both()) break;
@@ -116,12 +124,12 @@ for (const [name, size] of windows) {
         await wait(() => g.controls().some((c) => c.id.startsWith(tabHead)));
       }
       return { lay, screen: g.screen(), tab, arrows: both(), turn: g.core.view()?.turn ?? 0 };
-    }, [ROAD, TAB, ARROWS, OPEN_MS, name]);
-    const stands = !opened.fault && opened.stuck === undefined && opened.screen.id === 'store' && opened.arrows === true && opened.turn === 0
+    }, [to.road, to.tabs, ARROWS, OPEN_MS, name, screen]);
+    const stands = !opened.fault && opened.stuck === undefined && opened.screen.id === screen && opened.arrows === true && opened.turn === 0
       && opened.lay.whole.widthPx === size.width && opened.lay.whole.heightPx === size.height && opened.lay.family === opened.lay.whole.family;
-    say(stands, `${tag}: the Store stands at a tab with the two arrows, the figure at its front, the window laid in its family: ${JSON.stringify(opened).slice(0, 400)}`);
+    say(stands, `${tag}: the screen stands with the two arrows, the figure at its front, the window laid in its family: ${JSON.stringify(opened).slice(0, 400)}`);
     if (!stands) { await context.close(); continue; }
-    // The Store at rest: the two arrows told, live, for a while before the first tap (the opening's own laying is not this row's).
+    // The screen at rest: the two arrows told, live, for a while before the first tap (the opening's own laying is not this row's).
     const settle = () => page.waitForFunction(([l, r]) => [l, r].every((id) => window.game.controls().some((c) => c.id === id && c.enabled && !c.unseen)), [ARROWS.left, ARROWS.right], { timeout: SETTLE_MS }).then(() => true, () => false);
     await page.waitForTimeout(STILL_MS);
     const rested = await settle();
