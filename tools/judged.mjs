@@ -897,10 +897,10 @@ async function ride(units, cfg, rules, ask) {
   // the set waits for it at the place it rode it itself. The pool rides a ride once: a ride asked before the set
   // comes to it (below) is the ride the set then waits for.
   const pool = ask.pool ?? null;
-  const asked = (rider, window, seed, level) => ({ level, rider, seed, window, buildCommit: ask.buildCommit });
+  const askFor = (rider, window, seed, level) => ({ level, rider, seed, window, buildCommit: ask.buildCommit });
   const rideOnce = pool === null
-    ? (rider, window, seed, level) => rideWhole(rules, cfg, io, measures, asked(rider, window, seed, level))
-    : (rider, window, seed, level) => pool.ask(asked(rider, window, seed, level));
+    ? (rider, window, seed, level) => rideWhole(rules, cfg, io, measures, askFor(rider, window, seed, level))
+    : (rider, window, seed, level) => pool.ask(askFor(rider, window, seed, level));
   const say = (r, tail) => console.log(`judged:   ${r.level}, ${r.window}, rider ${r.rider}, seed ${r.seed}: ${r.how}${tail}; ${r.seconds.toFixed(1)} s`);
   // A view's moment in a ride by its rule; a rule that asks a moment of the screen at the ride's end
   // (`endMoment`) is held against the screen the game's page picks there, and a ride that ends elsewhere lacks it.
@@ -923,7 +923,7 @@ async function ride(units, cfg, rules, ask) {
     let lacks = null;
     // With `--jobs`: every ride of this seed is asked now, so that the hands ride them side by side; the loop
     // below waits for each in its own order and keeps or passes over as it did.
-    if (pool !== null) for (const key of wanted.keys()) { const [rider, window, ofLevel] = key.split('\n'); void pool.ask(asked(rider, window, seed, ofLevel)); }
+    if (pool !== null) for (const key of wanted.keys()) { const [rider, window, ofLevel] = key.split('\n'); void pool.ask(askFor(rider, window, seed, ofLevel)); }
     for (const [key, list] of wanted) {
       const [rider, window, ofLevel] = key.split('\n');
       const made = await rideOnce(rider, window, seed, ofLevel);
@@ -960,7 +960,7 @@ async function ride(units, cfg, rules, ask) {
     for (const unit of units) {
       for (const view of Object.keys(planOf(unit).views)) {
         const apart = apartOf(unit, view);
-        if (apart !== null) void pool.ask(asked(apart.rider, windows[unit][view], oneSeed + 1, levelOf(unit, view)));
+        if (apart !== null) void pool.ask(askFor(apart.rider, windows[unit][view], oneSeed + 1, levelOf(unit, view)));
       }
     }
   }
@@ -983,7 +983,7 @@ async function ride(units, cfg, rules, ask) {
         const known = others.find((r) => r.name === name);
         // With `--jobs`: the seed after this one is ridden AHEAD, behind every ride asked for itself: it is the
         // ride this view asks next if this one lacks it, and no ride of the set if this one shows it.
-        if (pool !== null && !known && n < ask.tries) void pool.ask(asked(apart.rider, window, seed + 1, ofLevel), { ahead: true });
+        if (pool !== null && !known && n < ask.tries) void pool.ask(askFor(apart.rider, window, seed + 1, ofLevel), { ahead: true });
         const made = known ?? await rideOnce(apart.rider, window, seed, ofLevel);
         try {
           made.moments.push({ unit, view, rule, ...findIn({ unit, view, rule }, made) });
