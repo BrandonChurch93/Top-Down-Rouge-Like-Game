@@ -51,7 +51,7 @@ MEASURED by the game's own composer and its own rule of laying a picture (`pipel
 
 The widest draw of a file is its own width times the largest scale it is drawn at (px of the screen for one px of the file). A whole picture: its drawn size over its own. A frame or a plate, whose middle is stretched by design: the scale of its corners and caps. A floor, laid at its own scale and cropped: that scale, and how much of the file is ever shown. `stand-in`: the page draws a stand-in still, and the picture is laid in the stand-in's box. `role`: the page draws no picture for the role yet, and the picture is laid by the record's rule. The px a file has over its widest draw is its width less that: under 0, the file is drawn larger than it is cut.
 
-CUT WIDER THAN ANY USE: 22 files, 10,212,084 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,524,336 B, 1,687,748 B less (1.7 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
+CUT WIDER THAN ANY USE: 22 files, 10,212,084 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,525,808 B, 1,686,276 B less (1.7 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
 DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 32. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 19.
 
@@ -70,7 +70,7 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 | `kit/bar.health.track.well.under.png` | 168 x 130 | 135 | 33 | 87,360 | 56,160 | 31,200 |
 | `kit/plate.row.webp` | 748 x 176 | 730 | 18 | 526,592 | 502,240 | 24,352 |
 | `kit/bar.boss.track.well.under.png` | 160 x 94 | 130 | 30 | 60,160 | 39,520 | 20,640 |
-| `kit/scroll.thumb.png` | 36 x 127 | 22 | 14 | 18,288 | 6,688 | 11,600 |
+| `kit/scroll.thumb.png` | 36 x 127 | 24 | 12 | 18,288 | 8,160 | 10,128 |
 | `kit/chest.front.open.png` | 816 x 674 | 815 | 1 | 2,199,936 | 2,193,980 | 5,956 |
 | `kit/stepper.plate.webp` | 1146 x 132 | 1140 | 6 | 605,088 | 601,920 | 3,168 |
 | `kit/panel.crest.png` | 350 x 98 | 347 | 3 | 137,200 | 134,636 | 2,564 |
@@ -240,7 +240,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/divider.webp` | 391 x 60 | 93,840 | 386 (0.985; 1290 x 2796; buy_confirm/single_purchase_upright_phone) | 352 | 5 |  | chest, evolution, fusion, teach_captions |  | buy_confirm, mount_won, refund_confirm, upgrades |  |
 | `kit/slot.hud.final.png` | 144 x 144 | 82,944 | 144 (1.000; 3840 x 2160; fusion/fusion_m4_computer) | 88 | 0 |  | fusion, level_up |  |  |  |
 | `kit/card.frame.default.png` | 146 x 127 | 74,168 | 250 (1.706; 3840 x 2160; banish_confirm/banish_carried_computer) | 187 | -104 |  | banish_confirm, evolution, fusion, level_up, teach_captions |  |  |  |
-| `kit/card.frame.gold.png` | 126 x 124 | 62,496 | 125 (0.985; 1290 x 2796; evolve_fuse_choice/choice_many_scrolling_upright_phone) | 114 | 1 |  | evolve_fuse_choice |  |  |  |
+| `kit/card.frame.gold.png` | 126 x 124 | 62,496 | 125 (0.985; 1290 x 2796; evolve_fuse_choice/choice_one_evolution_upright_phone) | 114 | 1 |  | evolve_fuse_choice |  |  |  |
 | `kit/cap.bumper.webp` | 164 x 78 | 51,168 | 164 (1.000; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 140 | 0 |  | controller_lost | remap_keys, settings | buy_confirm |  |
 | `kit/seal.star.wax.png` | 108 x 112 | 48,384 | 107 (0.991; 3840 x 2160; abandon_confirm/abandon_and_ride_computer) | 83 | 1 |  | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
 | `kit/icon.controller_lost.png` | 132 x 87 | 45,936 | 132 (0.995; 1290 x 2796; controller_lost/ctrl_lost_live_upright_phone) | 120 | 0 |  | controller_lost |  |  |  |
@@ -261,7 +261,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/icon.banish.png` | 72 x 72 | 20,736 | 86 (1.194; 2752 x 2064; level_up/hand_fallback_only_ipad) | 78 | -14 |  | banish_confirm, level_up, teach_captions |  |  |  |
 | `kit/icon.skip.png` | 75 x 62 | 18,600 | 105 (1.387; 2752 x 2064; chest/chest_burst_ipad) | 95 | -30 |  | banish_confirm, chest, evolution, fusion, level_up, teach_captions |  |  |  |
 | `kit/icon.hold.png` | 61 x 75 | 18,300 | 70 (1.147; 2752 x 2064; banish_confirm/banish_carried_ipad) | 64 | -9 |  | banish_confirm, level_up, teach_captions |  |  |  |
-| `kit/scroll.thumb.png` | 36 x 127 | 18,288 | 22 (0.597; 2752 x 2064; world_map/focus_land_ipad_t150) | 18 | 14 |  | chest (awaited), controller_lost (awaited), evolution (awaited), evolve_fuse_choice (awaited), fusion (awaited), pause (awaited) | credits (awaited), end_run_confirm (awaited), leave_prompt (awaited), remap_keys (awaited), restart_confirm (awaited), settings (awaited) | defeat (awaited), refund_confirm (awaited), upgrades (awaited), victory (awaited) |  |
+| `kit/scroll.thumb.png` | 36 x 127 | 18,288 | 24 (0.667; 3840 x 2160; abandon_confirm/abandon_and_ride_computer_t150) | 18 | 12 |  | chest (awaited), controller_lost (awaited), evolution (awaited), fusion (awaited), pause (awaited) | credits (awaited), end_run_confirm (awaited), leave_prompt (awaited), remap_keys (awaited), restart_confirm (awaited), settings (awaited) | defeat (awaited), refund_confirm (awaited), upgrades (awaited), victory (awaited) |  |
 | `kit/icon.reroll.png` | 69 x 65 | 17,940 | 115 (1.654; 2752 x 2064; chest/chest_summary_one_ipad) | 90 | -46 |  | banish_confirm, chest, level_up, teach_captions |  |  |  |
 | `kit/icon.back.png` | 79 x 54 | 17,064 | 79 (0.997; 1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 72 | 0 |  | save_notices | credits, remap_keys, save_notices, settings | buy_confirm, refund_confirm, upgrades |  |
 | `kit/icon.step_left.png` | 51 x 66 | 13,464 | 51 (0.995; 1290 x 2796; save_notices/controller_lost_menu_upright_phone) | 47 | 0 |  | save_notices | settings |  |  |

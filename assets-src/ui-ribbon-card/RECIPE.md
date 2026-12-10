@@ -55,6 +55,10 @@ The stills are the game's own composer and painter, through the kit's trial of i
 
 At the boxes of today the word stands over the notches: the pill's ends take less of a tag's room than the ribbon's notches do. `lay-wider.json` lays each state tag wider by that difference and sets the row over a card anew about its middle. It is a look of what the ribbon asks of a layout, not a layout.
 
+## The look's stills made again by main's tool: the same bytes (Dec 9, 2026, 10:19 PM MT; row O2404 of work/OWED.md)
+
+MEASURED: `tests/world/kit/stills.mjs` as main 988badfcc1f3260a6bc346f61221a67cef699955 holds it (read by gh api, no fetch; sha256 `29e0cc0dfcfd7ef196f96339f330d704e52e5cc5caa4b30686b5fe2ba809be4f`; it differs from this tree's in four lines for two, inside the path of `--other`) was laid as a scratch file beside the floors' tests, its bytes untouched, and the three runs above were made with it on the tree c4cf3f5a055fec21fad9fbb502d1bacaa98957cc. Each of the six stills (before, after, wider; the computer and the iPad) is, to the byte, the still the sheet was made of (the sha256 of each in `proof/look-sheet.json`). The scratch file and the stills are deleted; nothing of the kit's folder was written. The sheet stands on a run now, not on a reading.
+
 ## Not done
 
 - No row of ASSETS.md: the sha holds this folder and the floors builder's record alone (the lead, Dec 9, 3:17 PM MT). A row is due when the picture is bound.

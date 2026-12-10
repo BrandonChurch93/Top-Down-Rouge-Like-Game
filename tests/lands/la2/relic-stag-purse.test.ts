@@ -24,6 +24,10 @@
 // out in the sha of the cure"). It fails for its own reason: it asserts what the plan asks, and the test
 // beside it holds that the kill itself is a true kill that leaves its gem. TO LIFT IT: write `it` for
 // `it.fails`, take EXPECTED FAIL and its brackets out of the name, and take its row out of the kept list.
+// LIFTED (Dec 10, 2026, at the join of round C, asked by the landing builder at 2:57 AM MT): the cure is the
+// rider and field builder's dca60c03 ("D8 (O2465): a caught gold runner leaves its purse"), whose own tree did
+// not hold this file; the mark and its row are out here. What is written above of the build is how it stood
+// before that cure.
 //
 // The bed is the real loop (createSim) with the real enemies and the real field and a rider that stands, as
 // tests/sim/enemies/under-ground-death.test.ts lays it; the kill is a made hit of the body's whole health,
@@ -88,7 +92,7 @@ describe('Land 2: a caught Relic Stag pays its gem and its purse (BALANCE.md l.1
     expect(gems[gems.length - ONE]!.xp).toBe(settingNumber(`xp_${b.e.hpClass.toLowerCase()}` as SettingName));
   });
 
-  it.fails('EXPECTED FAIL D8 (game-plan/BALANCE.md l.197, l.398, BALANCE-build.md l.127, ENEMIES-behaviours.md l.488; the cure is in the folder of rider_field_builder, src/sim/field/index.ts drop): killed by a hit, the Stag leaves one coin of the line purse on the ground, holding the purse of the data', { timeout: LIMIT_MS }, () => {
+  it('killed by a hit, the Stag leaves one coin of the line purse on the ground, holding the purse of the data (game-plan/BALANCE.md l.197, l.398, BALANCE-build.md l.127, ENEMIES-behaviours.md l.488)', { timeout: LIMIT_MS }, () => {
     const b = bed();
     const was = kill(b);
     expect(was.killed).toBe(true);

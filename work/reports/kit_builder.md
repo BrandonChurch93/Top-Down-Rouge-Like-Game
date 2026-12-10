@@ -5,6 +5,45 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 122, KIT 124 AND KIT 125 WAIT FOR MAIN WITH B2, AND A SEAT WITH ROOM JOINS THEM: THE SEAT'S LINES AND THE HEADS' OWN WORDS (written 10:48 PM MT by the clock, Dec 9, 2026)
+
+FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in the list the seat runs (assets-src/ui-kit/join/checks.sh): no test of `npm test` holds the base table. (2) WHICH MAIN: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 under all three as pushed; main with B2 is NOT under them. (3) I MEASURED NONE OF THE THREE ALONE. What stands below as MEASURED is a pre-run, not alone, on the sha named beside it. (4) The lead's kt24 of 10:23 PM MT: "NO fetch of main by you. When B2 is main a seat with room merges it under your heads (KIT 122, then KIT 124 and KIT 125 over it) and runs what you name". The lines are assets-src/ui-kit/join/JOIN.md, with measure.sh, checks.sh and others.txt beside it. My disk: 1,132 MB free at 10:47 PM MT; the floor is 900.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+KIT 122, agent/world-kit-boss-plate, e13a32b76e7ada742dae6ffd0cf85724719d43bb and the one commit that brings this block:
+- THE TITLE'S RIDER, A WORKING PICTURE, NOT APPROVED: rider.png 1382 x 1050, sha256 49db9bc4b232eed643e19255c1351867c2edac54743d85d9ce551dc634f876a2, of the take t11_title.png, sha256 ec2162b62a26f8ee2a5ef0573abb0a9af2f8362180a3b42819146f1375a89e06 (model gpt-image-2.6-flare, STATED by its maker's record, not by me); shipped as kit/art.title.rider.webp, 1,153,964 B, sha256 e37e0c6138118da8bffc1075beb6f6217886edb84bfaade85abafcaba9f871d0. The row holds `bleed` {0, 0, 0, 103} and `on_painting`, six shares a family. NO `least_pt`: the first cure (e77ffef8) carried it and f93b9cf39 took it out, on the lead's no. The cut KN1-1 ships in no row.
+- THE REDS, written before the cure: assets-src/ui-kit/red/KIT 122 ... (the rider: 6 failed of 7 on 8c4431a1; the portraits' pre-run red on 7b6c0ccf).
+- src/ui/part-edges.json: one row moved, by the helper's own tests/ui/fit/part-edges.py, no hand in it (7b6c0ccf1). A file outside my folders.
+- THE PACK (MEASURED on e13a32b7, `node pipeline/art/ui_kit.mjs --check`): "257 parts on 255 pictures, 7 by code, 0 lacking, 260 files, 29667790 bytes, whole". PICTURE MEMORY by the keeper's tool (`node src/app/doorways/picture-memory.mjs --check`): peak 293.5 MB of 300 (292.7 before), played 248.5 of the tripwire 290. Its first line says pipeline/PICTURE-MEMORY.tsv is not current: the table is its keeper's and I do not touch it.
+- THE HEAD ALSO HOLDS: the commits of KIT 123 and their revert; the merges of the tools builder's 1383eafa and the knight's 038ccc41.
+- KNOWN RED, NOT MINE, word for word the two names of tests/ui/binders/codex_bestiary.test.ts: "THE PANEL GROWS ..." and "the measured frame made smaller as the kit makes its smallest names the four it names as cut ...". Cured by the third screens helper's 440bf727.
+- src/data/MANIFEST.json and the stored rides: I store no ride and edit no file of src/data; whether one moves on the joined head is UNKNOWN until the seat's run (`npm run marks`, its last line).
+
+KIT 124, agent/world-kit-frame-4, eb18cf1b03ef2e54c367e38d7af16a1c1aceaf81, over KIT 122: panel.frame, THE FOURTH TAKE, A WORKING PICTURE, NOT APPROVED (the lead's kt22: "one commit undoes it if he says the second"; that commit is the revert of b8e3f84e8 and af4ac6b63, then the remake). The red: assets-src/ui-kit/red/KIT 124 ... 1 failed of 8 on 27d9a3d8. The pack af4ac6b63: 29,694,825 B; kit/panel.frame.png 175,923 B; the take panel.frame.fourth.png sha256 d6be8fcda9e4d9ad3516214475d36cecd649f8530b1acd486ab1b971e78a5b6f. It holds the merge of the tools builder's cc14b8b7. THE LOOK, by five readers on 234 pairs of stills (222 differ, 12 the same, the 12 without panel.frame; each reader's script proved its stills differ): the named fault of R56 gone or less on every pair, nowhere the same or worse; the outline and the band kept. Nine sheets in assets-src/ui-kit/proof/ ("Dusk Knight - KIT 124 panel.frame fourth take ...").
+
+MY LIST OF FAULTS FOR THE LOOK SAMPLE, panel.frame's fourth take (the lead's kt22 and kt23; no fifth take is ordered):
+1. small slate-grey patches low on the RIGHT run (four readers; one measured near-neutral px on 2.8 % of the right run's stone, none in the second take);
+2. a pale smooth bar on the top run, right of the top left corner (one reader);
+3. the run does not close on itself: where a length is repeated the join steps 7.2 to 10.0 against 2.5 to 4.6 inside the run (MEASURED by assets-src/ui-kit/strips/working.py on agent/world-kit-strips; a figure of my own probe, STATED until a test holds it);
+4. the streaks of the long runs more marked (four readers; one reads them finer), and the short right run a ladder of dashes: for the repeat of R210 to cure, looked at again when it is in;
+5. the rim greyer and rougher, the gold line thinner and paler: a question of the look, Brandon's.
+
+KIT 125 (W3), agent/world-kit-w3, b3df8abe7dee705bb29d97e68ce16d6831e63b20, over KIT 124: three pictures cut to the size they are drawn at, by `BESIDE_THE_BASE` and `--only <file>` of pipeline/art/ui_kit.trim.mjs. kit/cap.trigger.wide.webp 1405 x 462 to 312 x 102, 509,968 to 27,856 B, sha256 514d3542678abb0eb53a8c98b4ce37ee39ea41ede5c0fb437d86470e021005c3; kit/pips.square.empty.webp 236 px to 40 x 40, 71,826 to 2,542 B, sha256 529a39355134e79dd539147d76aeb71141595da28fb3632d5d5a0539f2676bb0; kit/pips.square.filled.webp 86,626 to 3,196 B, sha256 a0ec8280b4deb7751fbdeeb46d84d853d4cbccf79a25095b6429ea44e38ac6db. The pack 29,062,084 B. THE MEGABYTES, MEASURED by the keeper's tool: peak 293.5 (af4ac6b6) to 290.5 (the cap) to 289.9 MB of 300 (the pips); played 248.5, unchanged. The reds: assets-src/ui-kit/red/KIT 125 ... . src/ui/part-edges.json: three rows moved by the helper's tool. The stills (proved to differ by the script): the cap 16 pairs, 15 differ, 1 the same; the pips 8 pairs, 7 differ, 1 the same (buy_confirm on the sideways phone, where the box covers the pips). SEEN by me, judged by no reader: the cap's gold rim dimmer and smoother; the pips softer, the rim's thin light line and the pins fainter. PRE-RUNS, NOT ALONE: on f6e8411b tsc 0, tests/world/kit and the two quick files 55 files, 385 passed, 15 expected fail; on b3df8abe tsc 0, the others with ui_kit.test and ui_kit.small 2 failed (the two known of codex_bestiary), 451 passed, 1 expected fail, 3 skipped.
+
+NOT RUN BY ME on any of the three: a measure alone, `npm run build`, `npm run marks`, the whole `npm test`.
+
+SLIPS I OWN, this stretch:
+- my mail of 8:31 PM summed the readers' pairs wrongly (corrected in the next);
+- an earlier block of this file named a wrong path of the picture-memory tool; it is `node src/app/doorways/picture-memory.mjs --check`;
+- my first rewrite of assets-src/ui-kit/binds.json laid its rows out anew (undone before the commit);
+- `least_pt` built and then taken out;
+- two commands of mine printed far more than was needed;
+- a mail to the tools builder carried a time I had not read from the clock;
+- the pips' test was written red with a PNG reader on a WebP file: red for the wrong reason, cured with the cure;
+- the cap's one still that came out the same (store, sideways phone, Text 150) I threw away unread: why it is the same is UNKNOWN;
+- my R209 called the first figure of ribbon.card's `face_inset` "each end"; the word is [top, bottom]. The share 1.32 stands as a pick, not as a measured air of an end (see KIT 127 on agent/world-kit-ribbon).
+
 ## KIT 121, THE CHILD OVER MAIN c0a13e39 (round B1): THE SAME REGISTER AND PACK, BYTE FOR BYTE, AS b5ff7055; ONE FAULT OF MINE IN b5ff7055 CURED, A TEST THAT WAS RED IN A SPARSE CLONE (written 7:49 PM MT by the clock, Dec 9, 2026); measured sha bb26b555c8b3efdd5af8d849b29d8c8d56d5d836, the handed sha is its one child with this block alone
 
 FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` and `python3 assets-src/ui-kit/badges/make.py --check` are in my list before every hand-in and were run on the measured sha: no test of `npm test` holds the base table. (2) WHICH MAIN: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 (round B1 of T62), merged under b5ff7055 in 45c1defd6; main 29327d4d lies under it. (3) IT GOES IN THE PLACE OF b5ff7055 (the lead's kt15 of 7:35 PM MT: "the child goes in the place of b5ff7055, TOGETHER with the ONE head of screens helper 3 ...: both or neither"). (4) All four pieces of the hands stay WORKING PICTURES, NOT APPROVED; the fault of the frame drawn anew stands as named in the block below. No take was made, no model called.

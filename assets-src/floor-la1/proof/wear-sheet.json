@@ -1,0 +1,316 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_wear.py",
+ "tree": "a2890accfcf8a845855fa63955690f4fa2f0a064",
+ "the_stills_tree": "a2890accfcf8a845855fa63955690f4fa2f0a064",
+ "main": "main d84a114e (T57, Dec 7, 2:13 PM MT)",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_mild_step": {
+  "blur_px": 1.2,
+  "times": 0.9
+ },
+ "the_tile_offered_sha256": "f4cc17210bb56852687cec75edfd58fcebdf2a417551f2465b37321692faf595",
+ "the_five_pieces_of_wear": {
+  "wear_a": {
+   "px": [
+    985,
+    335
+   ],
+   "bytes_in_use": 754971,
+   "bytes_offered": 853332,
+   "sha256_offered": "d5cb16560892010ee596f160398ea76af109bdf4fe9f46e5ebbffadaefd9de9f",
+   "see_through_part_equal_to_the_byte": true,
+   "px_seen": 184622,
+   "px_seen_whose_colour_differs": 166044
+  },
+  "wear_b": {
+   "px": [
+    690,
+    296
+   ],
+   "bytes_in_use": 464063,
+   "bytes_offered": 524090,
+   "sha256_offered": "119c97f738dca920297ff8d93065e0d2e38f0fd395d66abe5a821f6b25db0233",
+   "see_through_part_equal_to_the_byte": true,
+   "px_seen": 111215,
+   "px_seen_whose_colour_differs": 99760
+  },
+  "wear_c": {
+   "px": [
+    591,
+    414
+   ],
+   "bytes_in_use": 557534,
+   "bytes_offered": 630283,
+   "sha256_offered": "e6b702313708dded30cde0aa399ed4dede25652a691a700ad28262ec8312c657",
+   "see_through_part_equal_to_the_byte": true,
+   "px_seen": 130400,
+   "px_seen_whose_colour_differs": 117121
+  },
+  "wear_d": {
+   "px": [
+    394,
+    296
+   ],
+   "bytes_in_use": 270377,
+   "bytes_offered": 304318,
+   "sha256_offered": "a85652b449ebf69eb459ebe5072847292f27a3e3c65974d70730fbc7340f7c81",
+   "see_through_part_equal_to_the_byte": true,
+   "px_seen": 74371,
+   "px_seen_whose_colour_differs": 67053
+  },
+  "wear_e": {
+   "px": [
+    256,
+    197
+   ],
+   "bytes_in_use": 116914,
+   "bytes_offered": 131711,
+   "sha256_offered": "0442a7b3a5d7da0f0062061b2e19eaccd0b82dfaf4f74eabaf50a53973ab32ea",
+   "see_through_part_equal_to_the_byte": true,
+   "px_seen": 32269,
+   "px_seen_whose_colour_differs": 28982
+  }
+ },
+ "the_five_files_bytes": {
+  "in_use": 2163859,
+  "offered": 2443734
+ },
+ "nothing_packed_no_file_of_the_game": true,
+ "windows": {
+  "ipad": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -4.322903732061257,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.38,
+   "the_knight_on_the_still_px": [
+    1024.0,
+    836.7
+   ],
+   "px_of_the_window": 3145728,
+   "px_by_their_colour_on_todays_still": {
+    "worn_earth": 1018625,
+    "paving": 144698,
+    "grass": 1982405
+   },
+   "px_that_differ": {
+    "today and grass": 2703514,
+    "today and both": 2778475,
+    "grass and both": 1033393
+   },
+   "share_that_differs_between_the_two_offers": {
+    "of_the_worn_earth": 0.758,
+    "of_the_grass": 0.129,
+    "of_the_paving": 0.038
+   },
+   "mean_step_between_neighbours": {
+    "in_the_worn_earth": {
+     "today": 4.95,
+     "grass": 6.17,
+     "both": 6.88
+    },
+    "in_the_grass": {
+     "today": 4.67,
+     "grass": 7.41,
+     "both": 7.42
+    }
+   },
+   "the_earth_as_a_share_of_the_grass": {
+    "today": 1.06,
+    "grass": 0.833,
+    "both": 0.927
+   },
+   "the_still_with_no_picture_laid_sha256_in_all_three_runs": "eebbcd849c16d18237dc6d63a0ea3d41a07ef53d93c8e690048eb294be090053",
+   "the_box_of_the_wear_and_the_paving": {
+    "box": [
+     0,
+     182,
+     286,
+     372
+    ],
+    "shares_paving_earth_grass_today": [
+     0.171,
+     0.162,
+     0.668
+    ]
+   },
+   "the_box_of_the_worn_earth_at_300_percent": {
+    "box": [
+     60,
+     1380,
+     300,
+     1530
+    ],
+    "share_of_worn_earth_today": 0.814
+   },
+   "stills": {
+    "today": {
+     "file": "out/work/floors/wear-today/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "0868991d3671fb4ab2ae640566efbedd64f77043bd13ec61117715f751fd8fb6"
+    },
+    "grass": {
+     "file": "out/work/floors/wear-mild/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "cb66176a5183447fa8240e2a9d4b1f3872e90e6ae7ce3ee43bcbc14a8a5469fa"
+    },
+    "both": {
+     "file": "out/work/floors/wear-both/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "4b743b63e36e202a500793a5fcc2eef9778205a7bcc0e43bfcaa7a205f6ec16c"
+    }
+   }
+  },
+  "phoneUpright": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -3.258931153670189,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.59,
+   "the_knight_on_the_still_px": [
+    589.5,
+    1208.4
+   ],
+   "px_of_the_window": 3013524,
+   "px_by_their_colour_on_todays_still": {
+    "worn_earth": 989385,
+    "paving": 131203,
+    "grass": 1892936
+   },
+   "px_that_differ": {
+    "today and grass": 2600734,
+    "today and both": 2677478,
+    "grass and both": 1006701
+   },
+   "share_that_differs_between_the_two_offers": {
+    "of_the_worn_earth": 0.766,
+    "of_the_grass": 0.129,
+    "of_the_paving": 0.039
+   },
+   "mean_step_between_neighbours": {
+    "in_the_worn_earth": {
+     "today": 4.81,
+     "grass": 5.9,
+     "both": 6.64
+    },
+    "in_the_grass": {
+     "today": 4.44,
+     "grass": 6.95,
+     "both": 6.96
+    }
+   },
+   "the_earth_as_a_share_of_the_grass": {
+    "today": 1.083,
+    "grass": 0.849,
+    "both": 0.954
+   },
+   "the_still_with_no_picture_laid_sha256_in_all_three_runs": "0e0e140e4cf601dd38570dad54b4f84c5c71f735dd509d309ca49cc88a7b3fc1",
+   "the_box_of_the_wear_and_the_paving": {
+    "box": [
+     416,
+     52,
+     702,
+     242
+    ],
+    "shares_paving_earth_grass_today": [
+     0.175,
+     0.644,
+     0.18
+    ]
+   },
+   "the_box_of_the_worn_earth_at_300_percent": {
+    "box": [
+     680,
+     20,
+     920,
+     170
+    ],
+    "share_of_worn_earth_today": 0.872
+   },
+   "stills": {
+    "today": {
+     "file": "out/work/floors/wear-today/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "b8defc9a690c395b39ad7fdf02c7cd4d6d54f1ba60962f23ce1c47a1c0b43e55"
+    },
+    "grass": {
+     "file": "out/work/floors/wear-mild/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "f98f05e92a1f80034bdc3f4740ace9bb5188f5c511e66956baa7f8ff15645157"
+    },
+    "both": {
+     "file": "out/work/floors/wear-both/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "ee076ba88351cc872938ec0236e0b90c515dba2536f475078e007e45fd345ca4"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The worn earth with the mild step, a trial, today beside the grass alone and both, LA1.3, the closer start at true size, page 1 of 2, the iPad, main d84a114e (T57, Dec 7, 2:13 PM MT) - 2244x3299.jpg",
+   "bytes": 2377159,
+   "quality": 92,
+   "size": [
+    2244,
+    3299
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The worn earth with the mild step, a trial, today beside the grass alone and both, LA1.3, the closer start at true size, page 2 of 2, the upright phone, main d84a114e (T57, Dec 7, 2:13 PM MT) - 2244x3372.jpg",
+   "bytes": 2345278,
+   "quality": 92,
+   "size": [
+    2244,
+    3372
+   ]
+  }
+ ],
+ "fault": "(1) THE GAIN IS SMALL (blurry where it should be sharp): at true size the step gives the worn earth a fine grain, its small stones and cracks show a little, and no more; the earth is still painted coarser than it is drawn here (a piece of wear is drawn about one and a third times its own px at the iPad's closer start), so even with the step it is softer than the grass beside it, and a fresh eye may not see the step at all without the 300 percent panel. (2) WITHOUT THE STEP THE EARTH IS THE SOFT PART OF THE GROUND (blurry where it should be sharp): in the middle panel the grass has blades and the brown patches beside it are smooth, cloudy stains; that is what the grass's step alone would leave. (3) THE EARTH STILL READS AS A STAIN, NOT AS TRODDEN GROUND (flat or plastic material; one thing reads as another): sharpened or not, the patches are flat ochre with soft frayed edges, with no ruts, hoof marks or depth; the step does not mend what was painted. (4) THE EDGE OF EACH PATCH IS AS SOFT AS IT WAS (visible seam or edge, the other way round: no edge at all): the see-through part is untouched by the lead's word, so the earth fades into the grass over many px in all three panels. (5) THE PAVING AND THE SMALL STONES ARE NOW THE ONLY THINGS NOT SHARPENED, and they are harder than both grounds already (does not match): they were not asked and not tried. (6) THE SHEET'S OWN CUTS: the closer start alone, the iPad and the upright phone alone, ONE tick of ONE ride, no enemy, the knight standing in his ride's place; the whole view and the ground while the view moves are not on this sheet (looked at on stills of the same tree, and said under WHAT IS SEEN as STATED, not proved by this script); the \"worn earth\" of the measures is told by colour on today's still, so thin earth over grass counts as either. (7) THE STILLS ARE DRAWN BY SOFTWARE (SwiftShader), not by a device's own chip: UNKNOWN on a device. The page is a JPEG of quality 92 and blurs the finest grain of every panel a little, the third panel's gain with it.",
+ "seen": "LOOKED AT, at their own px, each panel of both pages from the stills themselves and the pages for their layout (halved) and their headings. AT TRUE SIZE: in the middle panel (the grass alone) the grass has blades and the earth between them is smooth; in the right panel (both) the earth carries a fine grain, the pebbles and small cracks of the take show, and the two read as one ground painted by one hand; the gain is small and it is a gain; no pale flecks, no dark rims and no hard edge came with it, on the iPad or on the phone. AT 300 PERCENT the earth of the right panel is plainly finer than the middle's and still softer than the grass. BY MEASURE the earth's step between neighbours stands, as a share of the grass's, above it today, well under it with the grass alone and nearer it with both (the figures under PROVED). OFF THIS SHEET, STATED (my own probe on stills of the same tree, not held by a test): at the whole view, on the computer and the upright phone, six steps of the rules with both offered: the ground reads as one at true size, and in the patch followed in the motion sheet the change of the earth's px between two steps is about one twentieth greater with the step than with the grass alone (the grass's own change equal), in every pair alike: no shimmer of its own was found; a moving eye has not looked. MY PICK: THE STEP ON THE FIVE PIECES IS KEPT, with the grass's, as one working look under the guard: it reads as one ground with the grass, it adds no px, no frame and no byte of picture memory (each piece keeps its px), and the see-through part of each piece is the same to the byte. What it does not mend is named first in the faults: the earth is still the softer of the two and still reads as a stain. Not approved: Brandon has seen none of it.",
+ "the_panels_cuts": {
+  "ipad": {
+   "about_the_knight": [
+    664,
+    465,
+    1384,
+    1065
+   ],
+   "the_wear_and_the_paving": [
+    0,
+    87,
+    720,
+    467
+   ],
+   "the_worn_earth_at_300_percent": [
+    60,
+    1380,
+    300,
+    1530
+   ]
+  },
+  "phoneUpright": {
+   "about_the_knight": [
+    230,
+    836,
+    950,
+    1436
+   ],
+   "the_wear_and_the_paving": [
+    199,
+    0,
+    919,
+    380
+   ],
+   "the_worn_earth_at_300_percent": [
+    680,
+    20,
+    920,
+    170
+   ]
+  }
+ }
+}

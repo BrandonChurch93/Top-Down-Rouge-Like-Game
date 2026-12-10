@@ -12,16 +12,17 @@
 // ball is, live, for as long as the weapon is carried (the Flail's own `swing`); and for each fireball hurled ONE
 // circle at the landing place, r the blast's, a tell while the ball is in the air and live while it hurts (the
 // Fireball's own `burst`). Every circle names the knight's shown place as x2, y2.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import cometCut from '../../../assets-src/fx-comet/pieces/index.json';
 import cometPart from '../../../assets-src/fx-comet/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { COMET, COMET_AREA_CAP_SETTING, COMET_BALL, COMET_BLAST_SETTING, COMET_CUT, COMET_LOOK, COMET_PART, COMET_PART_SETTING, COMET_WREATH, cometTail } from '../../../src/world/effects/comet';
-import { WAITS_ON_A_LOOK, cometPartRadiusL, weaponLines } from '../../../src/world/effects/index';
+import { PACK, WAITS_ON_A_LOOK, installEffects, cometPartRadiusL, weaponLines } from '../../../src/world/effects/index';
 import { FLAIL, FLAIL_PART } from '../../../src/world/effects/starters';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -118,9 +119,6 @@ describe('the Comet Flail in the weapons\' register', () => {
     expect(line().painter.dimInMark).toBe(true);
     expect(line().forms).toBeUndefined();
   });
-  it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT: "Each new look goes on the list of looks that wait on my look and rides in no round before it")', () => {
-    expect(WAITS_ON_A_LOOK).toContain(COMET_LOOK);
-  });
   it('NO TAKE, ONE PART: cut by script from the fusion\'s own icon (assets-src/fx-comet/cut.py) into the ball, its wreath and the tail\'s straight pieces; the part\'s radius stands for THE LARGEST BALL THE RULES CAN LAY, read by name (the comet\'s radius by the cap of Area); the ball\'s paint inside the circle that hits and the wreath\'s outside it; the painter\'s shares and colours are the cut\'s own', () => {
     expect(cometPart.part).toBe(COMET_PART);
     expect(cometPart.pack).toBe('common');
@@ -150,6 +148,67 @@ describe('the Comet Flail in the weapons\' register', () => {
   it('a shape the rules do not lay for the look lays nothing, nor a circle of no size', () => {
     for (const shape of ['sector', 'capsule', 'ring', 'box']) expect(lay(ball(SINCE + 9, 0.7, { shape } as Partial<WorldItem>), SINCE + 9), shape).toEqual({ pics: [], parts: [] });
     expect(lay(ball(SINCE + 9, 0.7, { size: 0 }), SINCE + 9)).toEqual({ pics: [], parts: [] });
+  });
+});
+
+// THE COMET FLAIL HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT: "(1) YOU
+// DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your files"; "(4) ... A question of yours
+// still open with me that lies inside your piece: your own pick stands, build on it"; my record of 1:41 PM (5):
+// "Each look leaves the list in one sha with its test and a sheet from the pack, as the Falcons did"). Its ten
+// frames stand in the shared pack since the sheets builder's f7e6cb2c, with the Flail's chain and the Fireball's
+// three. The comet is no ground look (l.1211 does not name it): the scene lays it where it lays a weapon's own
+// shape, and holds it down inside a danger mark by the painter's word (l.1208). A WORKING LOOK under the guard of
+// the lead's fx20 (1:51 PM MT), never a finished one.
+describe('the Comet Flail in the game\'s register', () => {
+  const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
+  const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+  /** Every state of the look: the ball's, and the fireball of a full circle from its cast to its blast's last tick. */
+  const states: [string, WorldItem, number][] = [
+    ...every,
+    ...[CAST, CAST + WINDUP + 2, LANDS - 1, LANDS, LANDS + HIT - 1].map((now): [string, WorldItem, number] => [`the fireball of a full circle on tick ${now}`, blast(now), now]),
+  ];
+
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, it says the word of a look held down inside a danger mark (l.1208, "and all six fusions"), and it lays in every state of the ball and of its fireball what this file\'s clauses measure, the ball a picture and never the ball of code', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(COMET_LOOK);
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    const handed = got.get(`shape|${COMET_LOOK}|*`);
+    expect(handed).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${COMET_LOOK}|`))).toEqual([`shape|${COMET_LOOK}|*`]);
+    expect(handed!.pack).toBe(PACK);
+    expect((handed!.painter as { dimInMark?: boolean }).dimInMark).toBe(true);
+    for (const [what, it, now] of states) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      expect(a.laid, what).toEqual(lay(it, now, {}, packed));
+    }
+    for (const [what, it, now] of every) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      expect(a.laid.pics.filter((p) => p.frame === COMET_BALL).length, what).toBe(1);
+      expect(a.laid.pics.filter((p) => p.frame === COMET_WREATH).length, what).toBeGreaterThan(0);
+    }
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the comet\'s ten, the Flail\'s chain and the Fireball\'s own, and no other; the comet\'s each as the pack\'s own script cuts it from its part', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    expect(COMMON.parts[COMET_PART]).toBeDefined();
+    const seen = new Set<string>();
+    for (const [what, it, now] of states) {
+      const laid = lay(it, now, {}, packed);
+      for (const pic of laid.pics) {
+        seen.add(pic.frame);
+        expect(COMMON.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(COMMON.sheets[COMMON.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    const comets = [COMET_BALL, COMET_WREATH, ...TAILS];
+    for (const frame of comets) expect(seen.has(frame), frame).toBe(true);
+    expect(seen.has(`${FLAIL_PART}/chain`)).toBe(true);
+    for (const frame of seen) expect(comets.includes(frame) || frame === `${FLAIL_PART}/chain` || frame.startsWith(`${FIREBALL_PART}/`), frame).toBe(true);
+    for (const frame of comets) {
+      const f = COMMON.frames[frame]!, own = FRAMES.get(frame)!;
+      expect([f.wL, f.hL, f.ax, f.ay].every((v, i) => near(v, [own.wL, own.hL, own.ax, own.ay][i]!, 1e-6)), frame).toBe(true);
+    }
   });
 });
 

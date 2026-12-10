@@ -1,5 +1,386 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## A TOOL THAT LOADED THE RULES BUILT A STALE dist/ WITH VITE'S DEV WORD TRUE (THE SHEETS BUILDER'S FINDING): MEASURED AGAIN, A CURE IN TWO FILES THAT ARE NOT MINE, STANDING BY THE LEAD'S YES (Dec 10, 2026; written 12:40 AM MT)
+
+Why: the sheets builder's mail to me of 12:13 AM MT, Dec 10 ("A FAULT IN YOUR FILES ... asked of you direct
+(rule 24)"). Branch agent/tools-build-env, three commits over the second head f0a005e8; main c0a13e39 is not
+merged under. src/data/MANIFEST.json does not move; no ride is touched; no file of src/ changes.
+
+WHOSE THE FILES ARE (STATED, read): tools/load-ts.mjs is the lead's (kit/PROGRESS.md l.814, l.3373: commit
+793cc729, Dec 2); tools/build.mjs is the scaffold's and the lead's wiring, lent to me once by an order (this
+file's older block, "tools/build.mjs (lent by the order)"); tools/browser.mjs (`ensureBuilt`) is the scaffold's.
+None is mine. I changed the first two on my pick, in ONE commit of their own (0ade1e35), so that a no of the
+lead's takes them out whole; tools/browser.mjs is not touched.
+
+THE FAULT, MEASURED AGAIN on f0a005e8 (12:15 AM MT; scripts of mine in /tmp, not in the repo):
+- `env -u NODE_ENV node leak.mjs` (it prints the word, calls `openTs()`, prints it, closes, prints it):
+  undefined, then "development", then "development". Vite's createServer writes the word and leaves it.
+- One bundle of the site by vite.config.ts with nothing written (the child of tests/tools/build-same.test.ts),
+  four times: NODE_ENV unset and NODE_ENV=production give the same 595 lines of the build's sum;
+  NODE_ENV=development and NODE_ENV=test each move 58 lines of the two lists set side by side (59,251,829
+  bytes of chunks against 59,240,164). So every word but `production` builds with DEV true.
+- The 43, 67 and 82 files before the Title, and the 24 bars' scripts, are the sheets builder's measures on his
+  tree 76673ba8 (STATED: not measured here; this tree's index.html carries no `data-list`).
+- WHO IS HIT (STATED, by rg): the tools that open the rules and then call `ensureBuilt`: view, views,
+  playproof, determinism, judged, rates. The gate itself opens no rules (it imports `committedReplays` alone)
+  and its M1 runs `npm run build` in its own environment: a gate's own build was not hit. A dist/ so built is
+  "fresh" by its date, so a later tool that only reads dist/ (budget, the walk, the boot check) read it too.
+
+THE CURE (red first 4890819b: 2 failed of 6; then 0ade1e35):
+- tools/lib/build-env.mjs (new, mine): `siteEnv(env)`, the caller's environment with NODE_ENV taken out;
+  `keepingNodeEnv(step)`, a step that may write the word, with the word put back as it was found.
+- tools/build.mjs (NOT MINE): step 3, `vite build`, is started with `siteEnv(process.env)`. Whatever the
+  caller's word, Vite sets it itself, as in a clean shell. Steps 1 and 2 (the plan's values, tsc) keep the
+  caller's environment.
+- tools/load-ts.mjs (NOT MINE): `createServer` rides inside `keepingNodeEnv`, so the tool's process holds the
+  word it held. The loaded rules are not changed by it: 21 of 21 replays equal (below).
+- tests/tools/build-env.test.ts (new, 6 tests, limit 120,000 ms): the environment; that build.mjs hands it to
+  the one step that bundles (read from the file: the build runs at import, so no test can call it); that a
+  process so started sees no word; the step that writes; `openTs` leaves none where there was none, and the
+  old one where there was one, and still loads a module.
+
+MEASURED with the cure in the tree (f0a005e8 and the four files, alone each time):
+- 12:17:58 to 12:19:42 AM, four whole builds: (1) `env -u NODE_ENV node tools/build.mjs`: exit 0, 1,008 files,
+  156,940,522 bytes, the sum of dist/ (tools/lib/dist-sum.mjs) 5d03a374705c4fc0eaf1010fdf4ca853681614e747d047134fc9de2446ee5a09;
+  (2) `NODE_ENV=development node tools/build.mjs`: exit 0, THE SAME SUM; (3) as it was,
+  `NODE_ENV=development node node_modules/vite/bin/vite.js build`: 1,002 files (no replays copied),
+  155,632,821 bytes, sum 59dc27d5...: another build; (4) the first again, to leave a clean dist/: the same sum
+  as (1).
+- 12:19:53 to 12:21:26 AM: tsc exit 0; `npx vitest run tests/tools`: 38 files, 718 passed, 0 failed;
+  `node tools/skips.mjs --check` PASS.
+- 12:22:20 to 12:39:56 AM, `env -u NODE_ENV node tools/replay.mjs --json /tmp/g/dev/replay.json`: exit 0,
+  "21 of 21 replays equal at every checkpoint and at the end" (the 6 of replays/ and the 15 of judged/).
+- Free disk 1,962 MB after (dist/ of this clone is written anew, 150 MB).
+
+PICKS (1): the cure stands in tools/build.mjs and tools/load-ts.mjs, not in `ensureBuilt` alone, so that ANY
+caller's word is harmless (a shell that exports NODE_ENV, vitest's `test`), and the loader leaves no word to a
+later child of any tool. No number is picked. To undo: revert 0ade1e35.
+
+NOT DONE, said:
+- The whole `npm test`; a gate of any phase; the boot check and the count of scripts before the Title on a
+  build made by a tool (the sheets builder's measure, not mine); `--twice` and the picture rates of the
+  replays; the riders of bots/ (levels, campaign: hours) under the changed loader.
+- What else of the dev pages rides with DEV true: not looked at (the sheets builder's UNKNOWN stands).
+- tests/tools/build-same.test.ts still takes NODE_ENV out by its own hand; left as it is.
+- No test builds the whole site under NODE_ENV=development: the build writes dist/ of the tree it stands in.
+  The four builds above are by hand.
+
+## RULE 24, SECOND HEAD: THREE TRIES WERE NOT ENOUGH FOR THE HOST'S LISTING (M15 FAIL AGAIN, 3 CUT OF 3), A TREE WHOSE WHOLE ANSWER DOES NOT COME IS LISTED BY ITS FOLDERS; THE FETCH BY NAME ASKS AGAIN (O2510) (Dec 9, 2026; written 11:11 PM MT)
+
+Why: the lead's tl14 of 10:52 PM MT: "Read your own there and take the next by your own pick ... ONE head over
+your last". work/OWED.md read at 8489affb (rev 230) by the host's raw answer, no fetch: 17 open rows are mine.
+src/data/MANIFEST.json does not move; no ride is touched; no file of src/ changes. Four commits over the first
+head 0c8ddcea (taken by the lead's tl13); main c0a13e39 is not merged under.
+
+MY ROWS IN REV 230 (STATED from the page, each by its own "Waits on"):
+- Not owed, by the page: O151, O153, O222. The lead's, by the page: O152, O387, O459, O727, O941, O992, O1026,
+  O1934. Other owners': O1932. A landing's: O1994 (B2), O2510 (the round after B2).
+- "On nothing", by the page: O1179, O1557, O1561. I said the three done to the keeper at 10:13 PM; rev 230 laid
+  my two other lines of that mail and not these. Read again tonight on main c0a13e39 itself (MEASURED: this
+  file as main holds it, by the host's raw answer): O1561's proof is the block at l.758 ("T53: THE PROOF AGAIN
+  OF THE GATE BY RECORDS, ON THE LANDED MAIN OF T50 06f459f6: MADE, EQUAL"), its line at l.765 to 768 ("40
+  lines, 27 held by a record, 0 differences"); O1557's ride is the block at l.1081 ("T48: ... THE WHOLE TEST
+  UNDER THE GATE'S M1 WORDS ON T47'S TREES"), l.1121 to 1122 ("npm test EXIT 0, 3,791.6 s: 1,286 files, 1,286
+  passed; 21,180 tests: 21,068 passed"). So no row of mine waits on nothing but what O2510 names not done,
+  taken here.
+
+THE FAULT THAT THE FIRST HEAD DID NOT CURE (MEASURED):
+- A probe of phase 0 on cd349cf3 (the first head and the fetch's mend, pushed), alone, clean, 11:01:45 to
+  11:02:50 PM, `PATH=<a stand-in npm>:$PATH node tools/gate.mjs --phase 0`: M15 FAIL, "the call
+  05d12392...?recursive of the host's listing failed 3 times of 3: unexpected end of JSON input". Three tries,
+  the pick of the first head, were not enough.
+- By hand at 11:03 PM, `gh api repos/.../git/trees/05d12392...?recursive=1`, four times: exit 1 after 10.2 s,
+  exit 0 (16,091,158 bytes) in 2.1 s, exit 0 in 3.5 s, exit 1 after 9.6 s. Two cut of four; at 10:04 PM it was
+  one of four. Why the host or the way to it cuts the answer at about ten seconds: UNKNOWN.
+- That answer, when it comes, says `truncated` (51,342 entries of the 76,493 files and their folders): the
+  gate then lists the tree folder by folder in any case. The one call that is cut is a call whose answer
+  the gate does not use.
+
+THE MEND (red first, 481582b1: 3 tests failed of 10; then 53b69cb1):
+- tools/lib/host-listing.mjs: a tree whose whole answer comes at none of its tries is listed as a tree the
+  host calls too large, by its own entries, each folder again whole where it can be (and by its own folders
+  where its whole answer does not come either). Only a call of a tree's OWN entries that fails every time
+  stops the listing, and M15 is FAIL then as before. `listingOf` gives `byFolder` (the trees so listed, with
+  what the giving up said) and `againWords` says them in the first minutes' note.
+- tools/gate.mjs: `remoteSizes` hands `byFolder` and `tries` to the note.
+- MEASURED after: the same probe on 53b69cb1 (pushed), alone, clean, four times, 11:06:36 to 11:09:52 PM: M15
+  PASS x4, "the sizes of 76493 files of commit 53b69cb1d were read from the host's tree listing, 0 of the
+  tracked files are not in it". No cut answer was met in the four.
+- MEASURED on the real host with the root's whole answer made to fail by a script of my own (/tmp, not in the
+  repo; `listingOf` with a call that throws for the root tree asked whole, every other call the gh command's),
+  11:10 PM: 76,493 files in 23 calls (3 of them the made cuts), 15 s; the words: "1 tree gave no whole answer
+  in 3 tries and was listed folder by folder". A REAL answer cut three times and then listed by folders by the
+  GATE itself: not met; held by the three tests and by this script (STATED for the gate).
+
+THE FETCH BY NAME ASKS AGAIN (the first head's NOT DONE; red first, 2ab68ff0: 10 tests failed of 10; then
+cd349cf3):
+- tools/lib/git-hold.mjs: `askOrigin` (the one call of `git fetch origin --stdin`, as it was) and `fetchByName`
+  (new): the call is asked again for what is STILL MISSING alone, `HOST_TRIES` times at the most, and says the
+  last call's exit code and word and how often it asked. `holdBlobs` and `holdShas` ride it;
+  tools/lib/gate-keys.mjs `holdUnheld` (M15's text files) rides it. Each gives `again`, and the five notes of
+  the gate's first minutes that say "N fetched by name" say where a fetch was asked again
+  (tools/gate.mjs). tools/GATE-2.md l.36 and l.44 say it.
+- No rule of a gate's line changes: a remote that cuts every call is the fault it was, with "; asked 3 times"
+  in its words. With `--no-remote` nothing is asked, as before.
+- tests/tools/fetch-again.test.ts (new, 10 tests, each on a small remote and clone of its own, limit 120,000
+  ms): once where the first call brings all; again where it was cut; the second call asks for the missing
+  alone; gives up after the count; one try is as before; the three holds each.
+- A real `git fetch` of the remote cut and asked again: NOT MET (in the probes of this head the clone lacked
+  no blob: "0 of their 24187 blobs were not in this clone"). Held by the tests alone (STATED).
+- My own guard caught my own test: the first form of fetch-again.test.ts asked `git cat-file -e` itself and
+  the walk of tests/tools/git-reads.test.ts named it a reader with no row (MEASURED: 1 failed of 709). It now
+  reads what the clone holds by the tool's `missingOf`; no row of the register moves.
+
+PICKS (2, both in comments that open with the word):
+- tools/lib/host-listing.mjs `HOST_TRIES` = 3, no wait (the first head's, stands by the lead's tl13). What is
+  new is no number: a tree that gave no whole answer is listed by its folders.
+- tools/lib/git-hold.mjs `fetchByName`: the fetch by name is asked again the listing's own count of times, no
+  wait, and a cut call is not told apart from a blob the remote does not hold (both are asked again). To undo:
+  `tries: 1`.
+
+MEASURED alone on the head (the command, the numbers): see the mail's line; the run's log is
+/tmp/g/owed230/m4.log of this machine (tsc, `npx vitest run tests/tools`, `node tools/skips.mjs --check`).
+
+NOT DONE, said:
+- The whole `npm test`, `npm run build`, a real gate of any phase with real npm and the remote asked (the
+  probe's M1, M3 and M6 are the stand-in npm's reds). No file of src/ changed.
+- Why the answer is cut: UNKNOWN. A wait between tries: none.
+- The join with 00ead7e8 (O1994, taken for B2) is not made here. It changes tools/lib/git-hold.mjs from l.331
+  on and tools/GATE-2.md at l.98; this head changes git-hold.mjs up to l.172 and GATE-2.md l.36 and l.44.
+  MEASURED, between 11:10 and 11:11 PM, on the report's own commit before this line: `GIT_NO_LAZY_FETCH=1 git merge-tree
+  --write-tree -X no-renames --name-only HEAD 00ead7e8...`, exit 0, no path named in conflict (a merge
+  made in the object store alone, no file of the working tree touched). No test was run on that joined tree.
+- The gate's kept record (out/work/gate/phase-N.json) does not carry `again` or `byFolder`: the note of the
+  first minutes alone says them.
+
+## RULE 24, THE FOUR ROWS THAT WAIT ON NOTHING (O1179, O1557, O1561, O1994): THREE ARE DONE AND SAID TO THE KEEPER; O1179'S LEFTOVER RIDDEN, A RED FOUND AND MENDED (Dec 9, 2026; written 10:13 PM MT)
+
+Why: the lead's tl12 of 10:00 PM MT: "you own 4 rows that wait on nothing: O1179, O1557, O1561 and O1994. Take
+them now in your own order ... a failing test first where a rule is held ... A row you find stale, done or not
+yours: one line to the keeper." The rows read in work/OWED.md at 70c8016c (rev 227), each by its own line.
+src/data/MANIFEST.json does not move; no ride is touched; no file of src/ changes. Built over TL1 rev 4
+(cc14b8b7), on main 988badfc; main c0a13e39 is not merged under (the lead's word of 6:26 PM).
+
+THE FOUR ROWS, each read against this file's own older blocks (STATED: read, not run again):
+- O1557 (the whole npm test once under the gate's own launch words before a closing gate; "the tools' builder
+  rides it now on T47's join"): DONE Dec 5. The block "T48: THE GATE AND THE MAKER RIDE WITH GIT_NO_LAZY_FETCH=1
+  THEMSELVES; THE WHOLE TEST UNDER THE GATE'S M1 WORDS ON T47'S TREES": ridden alone on trial/t47 11bc7acd (exit
+  1, two reds mailed and cured by their owners) and on trial/t47b e540cad4, the tree of main 1fe21cdc (exit 0,
+  1,286 files, 21,068 passed). From T48 the gate and the maker of a record set the word themselves.
+- O1561 (a gate by records closes no phase until its proof of equality is made): DONE Dec 6. The block "T53: THE
+  PROOF AGAIN OF THE GATE BY RECORDS, ON THE LANDED MAIN OF T50 06f459f6: MADE, EQUAL": `node
+  tools/gate-record.mjs equal` exit 0, 40 lines, 27 held by a record, 0 differences; five real records (tests,
+  replay, held, programs, levels); the whole-length side the scaffold builder's (8 h 28 min, 0 red of 40).
+- O1994 (the walk's word rule takes any quoted `show`): MADE, NOT ON MAIN. agent/tools-o1994-walk 00ead7e8,
+  handed in and taken for B2 by the lead (tl9, 6:26 PM MT). MEASURED 10:01 PM by the host's compare of 00ead7e8
+  with main c0a13e39: diverged, main lacks its 3 commits. It waits on B2's landing, not on nothing.
+- O1179 (M15's false red mended; "the measure is not read again by a gate"; the files not checked out not
+  sized): DONE IN ITS WORDS. Read again PASS by the whole gates of d45fe8dc (T46), 1fe21cdc (T50, both) and
+  06f459f6 (T53, both; out/work/gate/phase-2.json of Dec 6, 1:31 PM: "the sizes of 71732 files of commit
+  06f459f60 were read from the host's tree listing, 0 of the tracked files are not in it"). The search of the
+  files not checked out is T51's (agent/gate-t51 c0fc0741, under main). ITS LEFTOVER, said NOT DONE in T51 and
+  T53 and in no row: no gate had ridden T51's M15 with the remote asked. Ridden now, below.
+
+THE LEFTOVER RIDDEN, AND WHAT IT FOUND. A probe, not a phase's gate: `node tools/gate.mjs --phase 0` with a
+stand-in for npm first on the PATH (M1, M3 and M6 are red by the stand-in, as in T51's probe; the first minutes,
+the host's listing, the fetch by name and M15 are the gate's own), WITHOUT --no-remote, alone, tree clean.
+- MEASURED on main 988badfc, detached, 10:04:00 to 10:04:28 PM MT: M15 FAIL. "the host's listing could not be
+  read: unexpected end of JSON input"; so no size was known, nothing was fetched, "6 text files are NOT
+  SEARCHED: their blobs are not in this clone".
+- THE CAUSE, MEASURED by hand: the one call `gh api repos/.../git/trees/<the root tree>?recursive=1` (16 MB,
+  truncated) exits 1 with those words after about 10 s, and answers whole in 2 to 5 s when asked again: 1 cut
+  of 4 tries in a row; cut once more in a script of mine. The gate asked each call once.
+- WHAT A CLOSING GATE WOULD HAVE MET: the listing is read in the first minutes and M15 is the phase's last
+  machine line: one cut answer of the host, and the gate is red after its hours.
+
+THE MEND (red first, c215ca78: 1 file failed, no module; then 9a3bda21):
+- tools/lib/host-listing.mjs, new: `listingOf({ api, tree, tries })` is the walk of the listing that stood in
+  tools/gate.mjs, with every call asked again where its answer does not come whole (the call fails, the answer
+  cannot be read, or it holds no list of entries), HOST_TRIES times at the most; it returns the sizes, the count
+  of calls and the calls that answered only at a later try. A call that fails every time stops the listing by
+  name ("the call ... failed 3 times of 3: ...") and M15 is FAIL, as before. `againWords` are the note's words.
+- tools/gate.mjs: `remoteSizes` reads by it (the call of gh stays in the gate); the first minutes' note of the
+  listing names every call asked again. No line of the gate changes its rule.
+- tests/tools/host-listing.test.ts, new, 7 tests, on a host written in the test: whole answers; a cut answer
+  asked again; given up by name after the count; an answer without entries; the note's words; the count named;
+  the gate's wiring.
+
+MEASURED after the mend, the same probe on 9a3bda21 (pushed, so the host lists it), alone, three times, 10:09:26
+to 10:11:15 PM MT: M15 PASS in all three. The first: "76492 files of commit 9a3bda217" listed; "4 of their 24187
+blobs were not in this clone, 4 fetched by name"; "37437 text files were searched from this clone's objects
+(24187 blobs, 596.878 MiB; 4 of the blobs were fetched by name in the gate's first minutes), 16498 are binary by
+name and 2 are larger than 8 MiB and were not searched): 0 found; 1 more thing ... named no secret in
+tools/KEYS-READ.json". The second and third: 0 blobs lacking, 0 fetched. Free disk 2,141 MB before and after.
+NOT MET in the three: a cut answer. The asking again is held by the tests alone; no real cut answer has been
+cured by it yet (STATED, by the rules).
+MEASURED alone on 9a3bda21: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/tools` 36 files, 699 passed, 0
+failed, 0 skipped (49 s); `node tools/skips.mjs --check` PASS.
+
+PICKS (1, marked in code): HOST_TRIES = 3 in tools/lib/host-listing.mjs (no line of the plan says how often a
+host that answers cut is asked again; no wait between the tries; to undo: 1).
+
+NOT DONE, NOT MEASURED: a whole-length gate, or a real phase 0 gate with the real npm, with the remote asked
+(the whole npm test is not ridden: no file of src/ changes; the probe's M1, M3 and M6 are the stand-in's reds).
+Why the host cuts the answer (its own limit of time, or the proxy's): UNKNOWN. A cut answer of the fetch by
+name itself (one call of git, not asked again): not seen, not mended. The whole `npm test` and `npm run build`.
+The other machines' gates: whether theirs met the cut answer is not known to me.
+
+## TL1 REV 4: A FOURTH TAKE OF panel.frame: THE THIRD'S STONE AND LINE INSIDE THE SECOND'S CUT, THE HUE OF THE RUNS HELD TO THE CORNERS' (Dec 9, 2026; written 8:43 PM MT)
+
+Why: the kit builder's mail of 8:32 PM MT (his pick, said to the lead at 8:31 PM, who may still say no). His five
+readers (5 to 9; 30 screens, four windows, Text 100 and 150) looked at the third take bound on his 319a6f0e; it is
+not bound now (his c5f52582). STATED by him as cured and to keep: the straight step where a corner plate ends is
+gone, the gold line is of one tone through corner and run, the pale band of the runs is gone. THE LIST: (1) the
+third is drawn inside the second's outline (opaque box 1..747 by 1..698 against 0..751 by 0..700; the rim's outer
+edge at the middle of the runs 10, 739, 13, 687 against 8, 744, 11, 690); (2) the band the kit reads on the picture
+is wider (47, 44, 47, 47 px against 44, 41, 41, 43); (3) the right run carries blue-green patches against brown
+corners (reader 5: 7.2 in a hundred of its stone px with green above red, 0.7 or less elsewhere). A WORKING
+PICTURE, as the three. The first, second and third are the same files, byte for byte (a91973a5...e45a,
+1836e09f...fc36, e93221fc...70da), and their three sheets too. All of it in assets-src/ui-kit-hand/panel.frame/;
+src/data/MANIFEST.json does not move; no ride is touched; no file of src/, tests/, tools/, public/, pipeline/
+changes. Built over rev 3 (1383eafa), on main 988badfc.
+
+WHAT THE FOURTH TAKE IS (third.py's `take(M, 'fourth', cut)`; make.json's block "fourth" holds what stands in
+place of the third's numbers; panel.frame.fourth.png, sha256
+d6be8fcda9e4d9ad3516214475d36cecd649f8530b1acd486ab1b971e78a5b6f):
+- (1), (2) THE CUT IS THE FIRST AND SECOND TAKE'S, PX FOR PX. The take is made on the first take's scale (1.2),
+  place (moved in by 0) and fade, so its own alpha comes out as theirs; nothing is cut to fit, and make.py stops
+  where one px of the alpha differs from the first's or the second's. The outline, the four plates and the band
+  are therefore the second's.
+- THE STONE, THE LINE: as the third (the sheet's own rail px laid from both corners, the lays crossed with the
+  grain kept; the gold line one shape painted in one ramp). On this scale the top run's two lays end about the run's
+  px 226 and 274, so its third piece is the sheet's x 250 back to 152, crossed over 32 px at px 208 and 293. The
+  bottom rail's gold line is 2 px here (the others 3), its middle on a px edge: the band goes half a px outward
+  to a px centre, as the other three lie, or its core would be painted two px wide.
+- (3) THE HUE. The cause, MEASURED: the tone is moved colour by colour to the kept picture's rail, and the kept
+  picture's own right and bottom runs hold such px (see the counts). After the tone, no stone px of a run holds
+  green or blue further over red than 95 in 100 of the stone px of its two corners do as the sheet drew them
+  (before the tone); a corner is held to its own. The light of a px is kept. Moved px: left 1,616, right 1,489,
+  top 1,155, bottom 2,444 of the runs.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` (exit 0) and `... make.py --check` (PASS for the
+four pictures), each a proof make.py stops on:
+- the fourth's alpha against the first's and against the second's: 0 px differ; reach 44, 41, 41, 43 px;
+- stone px with green above red, in a hundred, by third.py's `green` (whole px, not gold, in a run before the
+  rail's gold line): fourth 0 in all four runs and all four corners; no run over its two corners by 0.5;
+- each run 514 lines, the cut the same in all; the stone changes over the slice lines by 5.46 and 7.07 (top), 6.18
+  and 3.80 (bottom), 2.17 and 2.33 (left), 6.12 and 7.61 (right) of 255, where 0.98 of the run's own lines change
+  by under 10.21, 11.89, 10.76, 12.00;
+- grain 5.04, 3.82, 6.52, 5.47 (third 4.96, 3.6, 6.37, 5.35; kept 10.4, 10.09, 9.73, 8.43);
+- the gold line's median colour (227, 189, 97) in the four runs and the four corners, differing by 0; the gold
+  line and its dark lines the same in every line of a run; the window clear.
+MEASURED by probes of mine, no test holds them (STATED by the rules):
+- the kit builder's own two measures, alpha of 128 and over: fourth opaque box 0..751 by 0..700, the outer edge at
+  the middle of the runs 8, 744, 11, 690: the second's, to the px;
+- the same count of green above red on the other pictures, left, top, right, bottom run / the four corners:
+  third 1.34, 0.86, 4.67, 2.84 / 0.95, 0.58, 1.65, 0.63; second 0.59, 0.33, 1.01, 0.57 / 0.88, 0.46, 0.73, 0.83;
+  the kept picture 0.14, 0.57, 2.51, 3.21 / 1.01, 0.95, 0.71, 0.67; the fourth before the hue is held 3.02, 0.38,
+  3.71, 6.09 / 1.03, 0.59, 3.33, 1.41. Reader 5's 7.2 is by his own reading of what stone is: not mine.
+`look.py --check`, `--of look-second.json --check`, `--of look-third.json --check`: PASS, the same three files.
+`look.py --of look-fourth.json --check`: PASS.
+
+THE SHEET: "Dusk Knight - panel.frame drawn anew, second, third and fourth take, at the sizes of banish_confirm,
+joins at 300 percent, not approved - 1694x6134.png": the seven boxes, kept above, then second, third, fourth.
+
+SEEN by me on the sheet and on crops at 2 to 4 times, judged by nobody: the fourth's outline and plates are the
+second's; its right run reads grey-olive with rust flecks, of the left run's tone, and I find no blue-green patch;
+the stone of the runs is the third's (a little larger in the picture, the scale being 1.2 against 1.23); the gold
+line is one bar round the frame. The runs still read a little greyer than their brown corners, left and right
+alike.
+
+PICKS (3 more, inside the piece; none marked in code, no plan line settles them):
+11. The hue is held by a share (95 in 100) of the sheet's own corner px, on all four runs and on the corners too
+    (asked: the right run alone). Easiest to undo: the block `hue` of make.json's "fourth"; without it the take is
+    made with no hue held.
+12. The bottom rail's gold band half a px outward (gold.middle_on_px), so the four rails are painted alike.
+13. The fourth holds the cut of the first take as a PROOF, not by cutting: a change of scale, place or fade that
+    moves one px of the alpha stops make.py.
+
+NOT DONE, NOT MEASURED: the drawn-out streaks of the stone on long runs (not asked of me: the stretch of one run).
+Whether the right run reads of its corners' tone on a screen: the readers', not mine. The band in points and the
+kit's own read of the picture: his. main (c0a13e39 or later) is not merged in, by the lead's word of 6:26 PM. The
+whole `npm test` and `npm run build` are not run (no file of src, tests, tools, public changes). Another machine's
+Pillow or numpy: UNKNOWN.
+
+## TL1 REV 3: A THIRD TAKE OF panel.frame BESIDE THE TWO: THE STONE'S OWN GRAIN ON THE RUNS, ONE GOLD LINE THROUGH THE CORNERS (Dec 9, 2026; written 6:17 PM MT)
+
+Why: the kit builder's mail of 5:51 PM MT, by the lead's kt14: the readers' one list of the second take (F1 the
+runs a smooth paler band beside corners of cracked stone, the grain stopping in a straight step; F2 the gold line
+flat on the runs and shaded on the slant, and one bright fleck on the bottom run; F3 the runs 1 to 4 px further out
+and the rim 2 to 4 px thinner than the record's; F4 the right run's gold darker than the left's; F5 the top run
+paler; F6 short and tall frames of two grains). Asked: "a third take beside the two, same size 752x701 and slices
+120, 96, 120, 93, in your folder with make.py --check, by sha to me." A WORKING PICTURE, as the two. The first and
+the second are the same files, byte for byte (a91973a5...e45a, 1836e09f...fc36), and their two sheets too. All of it
+in assets-src/ui-kit-hand/panel.frame/; src/data/MANIFEST.json does not move; no ride is touched; no file of src/,
+tests/, tools/, public/, pipeline/ changes. Built on main 988badfc (main is c0a13e39 now: not held, see NOT DONE).
+
+WHAT THE THIRD TAKE IS (third.py, new; its numbers in make.json's block "third"; make.py makes and checks it):
+- THE STONE OF A RUN is the approved sheet's own rail at the one scale, no median, no blur. Each run is laid from
+  its two corners inward: the same px the corner itself is cut from, so the grain runs on through the slice line.
+  Where two lays meet (the middle of the run) they cross over 64 px with the grain's strength kept (what each holds
+  over the rail's cross-section is added and divided by the root of the squared shares). The top run's two lays end
+  where the seal and the leaves begin, so a third piece of its own clear rail (the sheet's x 250 back to 170,
+  mirrored) lies between them, crossed over 32 px at the run's px 215 and 281.
+- THE GOLD LINE IS ONE SHAPE, PAINTED ONCE. Found as the gold px joined to the middle of each run's line (a boss
+  or a vein is not of it), widened by 1.25 px each way (to the kept one's 6, 5, 6, 5 px on the mean), and joined
+  with a band 5.5 px wide along the line's own middle: the middle of each rail's line, and in each corner the
+  straight line closest to the px of its slant. The band fills the flecks of light the sheet's line holds (F2's
+  fleck was one). The shape is painted at 3 times the size in ONE ramp from the kept line's rim (164, 94, 3) to its
+  core (251, 224, 132) by how far a px stands inside it: the same colours on every run and through every slant.
+- THE PLACE: one scale 1.23 (the first take's is 1.2) and each side moved in by its own px (left 2, top 2, right 5,
+  bottom 3). The plates still end inside their slices (px 111/92, 115/93, 108/87, 114/87 of 120/96 and 120/93).
+- THE TONE of the stone moved rail by rail to the kept picture's own rail (five shares of the run's middle third),
+  turned from one rail's to the next across each corner.
+- The cut (alpha) is made as the first take's, on this scale and place.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` (exit 0) and `... make.py --check` (PASS for the
+three pictures; the third's sha256 e93221fc9106614c86a7ba11721e9a7d84337d3037863288bc394a5dc66270da), each a proof
+make.py stops on:
+- each run 514 lines, the cut the same in all and through both slice lines;
+- the stone changes over the slice lines by 2.72 and 2.67 (top), 4.77 and 6.59 (bottom), 3.28 and 3.37 (left), 4.92
+  and 5.85 (right) of 255, where 0.98 of the run's own lines change by under 10.28, 11.19, 9.83, 12.76: a slice
+  line is not seen among the run's own lines (F1);
+- the gold line and its dark lines the same in every line of a run (from 4 lines inside each slice line; before
+  them a change of 7 of 255 at the most, on the bottom run);
+- GRAIN, the mean change of the stone from a line of a run to the next, of 255, left, top, right, bottom:
+  third 4.96, 3.6, 6.37, 5.35; second 1.95, 1.73, 1.69, 1.41; kept 10.4, 10.09, 9.73, 8.43 (F1, F6);
+- the gold line's median colour in the four runs and the four corners: (227, 189, 97) in all eight, differing by 0
+  (F2, F4);
+- the window clear; reach 47, 44, 47, 47 px, the rail beginning at px 10, 13, 11, 13 (floor's inset 34.76 px).
+MEASURED by a probe of mine, no test holds it (STATED by the rules): where each rail stands at the middle of its
+run, first px and one past the last with alpha over half: kept left 10 to 46, top 13 to 46, right 11 to 47,
+bottom 13 to 46; third 10 to 46, 13 to 44, 12 to 46, 13 to 47; second 8 to 43, 11 to 41, 7 to 40, 10 to 43 (F3).
+In points at 29 for 96 px: third 13.90, 13.29, 13.90, 14.20 against the record's 13.92, 13.92, 14.21, 13.63.
+`look.py --check` and `look.py --of look-second.json --check`: PASS, the same two files.
+`look.py --of look-third.json --check`: PASS.
+
+THE SHEET: "Dusk Knight - panel.frame drawn anew, second and third take, at the sizes of banish_confirm, joins at 300
+percent, not approved - 1694x4650.png": the seven boxes of banish_confirm, kept above, second under it, third under
+that (look.py reads a label `new_label` for the second row; without it the two older sheets are the same px).
+
+SEEN by me on the sheet and on crops at 2 to 8 times, judged by nobody: the stone of a run reads as the corner's
+stone (cracks, pale edge lines and orange flecks run on through the slice line; I find no step); the gold line is
+one flat bar of one tone round the whole frame with no fleck; the joins in the middle of the runs I do not find.
+The third's stone is the approved sheet's (larger soft patches, pale scratches), not the kept one's fine dark
+pattern: its grain is about half the kept one's and 2.5 to 3.8 times the second's.
+
+PICKS (3 more, inside the piece; none marked in code, no plan line settles them):
+8. The gold line is partly DRAWN: a band along the line's own middle joined to the sheet's gold px (rev 2's pick 7
+   was to spread the sheet's px alone). Without it the sheet's flecks of light stay holes in the line. Easiest to
+   undo: gold.slant_least over the px a slant holds stops it; the band is one block of third.py.
+9. The stone is not sharpened to the kept one's grain: it stays the sheet's px at the one scale.
+10. Where the sheet's rail is thinner than the kept one's (top by 2 px, right by 2 px) the px are shared: the top
+    begins where the kept one's does and ends 2 px short; the right begins 1 px in and ends 1 px short.
+
+NOT DONE, NOT MEASURED: F3 in full (the top band 2 px, 0.63 pt, under the record's; the bottom 1 px over; the
+right 1 px under). F5: the top run's stone is moved to the kept top's tone, which is itself paler than the sides';
+whether it still reads pink-white on wide is not judged. F6 on a tall frame: not laid beside a short one but on
+the sheet's seven boxes. `proof_rims.py` of the kit builder and his five readers' sheets: not read, his branch
+with KIT 121 was not named to me. main c0a13e39 is not merged in: I was not told main moved, and my disk is at
+2,157 MB (a fetch under 4 GB waits for the lead's word); the rev writes one folder of mine and this file. The
+whole `npm test` and `npm run build` are not run (no file of src, tests, tools, public changes). Another machine's
+Pillow or numpy: UNKNOWN (LANCZOS and BICUBIC of Pillow 13.0.0, numpy 2.5.5's svd for the slants).
+
 ## TL1 REV 2: A SECOND TAKE OF panel.frame BESIDE THE FIRST, WIDER IN ITS GOLD AND IN THE KEPT ONE'S TONE (Dec 9, 2026; written 4:05 PM MT)
 
 Why: the lead's read of rev 1's sheet (tl2, 3:42 PM MT): the joins clean at every size, "the piece reads greyer and

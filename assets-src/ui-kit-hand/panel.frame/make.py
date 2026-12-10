@@ -5,8 +5,10 @@
     python3 assets-src/ui-kit-hand/panel.frame/make.py --check    makes it again in memory and compares, px for px
     ... --measure-kept                                            prints the kept picture's figures that make.json holds
 
-It makes two pictures: panel.frame.png, the first take, and panel.frame.second.png, a second take beside it for
-the kit builder to weigh (see THE SECOND TAKE below). --check compares both.
+It makes four pictures: panel.frame.png, the first take; panel.frame.second.png, a second take beside it for
+the kit builder to weigh (see THE SECOND TAKE below); panel.frame.third.png, a third take asked on the readers'
+list of the second; and panel.frame.fourth.png, a fourth asked on their list of the third (third.py, beside this
+file, says what the two do). --check compares all four.
 
 THE FAULT IT CURES. The kept picture's joins: a nine-slice lays each corner at its shape and stretches each run,
 so a plate that crosses its slice line is stretched with the run, and paint that changes at the line shows a seam
@@ -38,6 +40,9 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import third  # noqa: E402  (the third take, beside this file)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -431,13 +436,19 @@ def second(px):
     return out, said
 
 
-def kept_figures():
-    """-> (tone, gold) of the kept picture make.json names, or None where the file is not the one measured."""
+def kept_px():
+    """-> the kept picture make.json names, or None where the file is not the one measured."""
     like = N['second']['like']
     path = ROOT / like['file']
     if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != like['sha256']:
         return None
-    return measure(np.asarray(Image.open(path).convert('RGBA')))
+    return np.asarray(Image.open(path).convert('RGBA'))
+
+
+def kept_figures():
+    """-> (tone, gold) of the kept picture make.json names, or None where the file is not the one measured."""
+    px = kept_px()
+    return None if px is None else measure(px)
 
 
 def main(argv):
@@ -446,6 +457,7 @@ def main(argv):
         if got is None:
             fail('--measure-kept: the kept picture is not the one make.json names')
         print(json.dumps({'tone': {'kept': got[0]}, 'gold': {'kept_px': got[1]}}))
+        print(json.dumps({'third': {'kept': third.kept_block(sys.modules[__name__], kept_px())}}))
         return
     px, ends = draw()
     said = prove(px)
@@ -463,7 +475,19 @@ def main(argv):
         fail(f'the kept picture measures {got}, make.json says {S["tone"]["kept"]} and {S["gold"]["kept_px"]}')
     else:
         said2.append('the kept picture measured again: its figures are make.json\'s')
-    for what, pic, lines in ((N['out']['file'], px, said), (S['file'], px2, said2)):
+    px3, said3 = third.take(sys.modules[__name__])
+    said3.append('grain of the second take, measured the same way: ' + ', '.join(f'{v:g}' for v in third.grains(sys.modules[__name__], px2).values()))
+    if got is None:
+        said3.append('the kept picture on this tree is not the one measured: its figures are make.json\'s, not measured again')
+    elif third.kept_block(sys.modules[__name__], kept_px()) != N['third']['kept']:
+        fail('the kept picture\'s figures of the third take are not make.json\'s: run --measure-kept')
+    else:
+        said3.append('the kept picture measured again: its figures are make.json\'s')
+    px4, said4 = third.take(sys.modules[__name__], 'fourth', cut=px[..., 3])
+    if not (px4[..., 3] == px2[..., 3]).all():
+        fail('the fourth take\'s cut is not the second take\'s, px for px')
+    said4.append('the cut is the second take\'s too, px for px (the kit reads the band on the picture: the second\'s band is this one\'s)')
+    for what, pic, lines in ((N['out']['file'], px, said), (S['file'], px2, said2), (N['third']['file'], px3, said3), (N['fourth']['file'], px4, said4)):
         path = HERE / what
         if '--check' in argv:
             if not path.exists():
