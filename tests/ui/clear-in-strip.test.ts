@@ -31,8 +31,10 @@ import { describe, expect, it, beforeAll } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { levels } from '../../src/data/index';
 import { buildData, levelId } from '../../src/sim/contract/index';
-import * as bossBar from '../../src/ui/binders/boss_bar';
+import type { State } from '../../src/sim/contract/index';
+import { bind, clearOf, screens } from '../../src/ui/binders/boss_bar';
 import { fightName } from '../../src/ui/binders/boss_warning';
+import { freshRunUi } from '../../src/ui/flow';
 import type { Item } from '../../src/ui/compose';
 import { barKindOf, barMomentFile, bossBarFile, stripBottomPx, type BarKind } from '../../src/ui/hud-top';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -40,6 +42,7 @@ import tailPlates from '../../src/ui/tail-plates.json';
 import { layoutWindow, textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { WINDOW_NAMES, windowOf } from '../app/helpers';
+import { runState } from './binders/boss_helpers';
 import { bottom, composed, holds, ready, right, WHOLE_PX, type Word } from './warning-walk';
 
 /** The limit of each test here, its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT): carried files are read and composed. */
@@ -58,9 +61,6 @@ const BAR_HEADS = Object.values(NAME_BARS);
 const LORD: BarKind = 'captioned';
 /** The clear's words (game-plan/GAME-PLAN-text.md l.199), by their key. */
 const CLEAR_KEY = 'run.boss.stage_clear';
-/** The binder's word for the clear of a fight (src/ui/binders/boss_bar.ts `clearOf`), read loosely so that this file is red by its expects and not by its types. */
-type ClearOf = (elements: LayoutElement[], lord: boolean) => void;
-const clearOf = (bossBar as unknown as { clearOf?: ClearOf }).clearOf;
 const plain = (said: string): string => said.replace(/\s+/g, ' ').trim();
 
 /** The foot of the boss's block as the composer draws it: the lowest foot of what stands in the bar's columns in the upper half of the window (tests/ui/bar-in-strip.test.ts, the same reading). */
@@ -96,7 +96,7 @@ function saidIn(items: Item[], heightPx: number): string[] {
 interface Row { window: string; shape: string; pct: number; kind: BarKind; name: string | null; foot: number; under: number; lines: number; plate: string | null; said: string[] }
 const rows: Row[] = [];
 /** The shown name of every level's last fight, each with its card's name and the kind of bar the rules were told for it. */
-const lastOf = new Map<string, { card: string; kind: BarKind }>();
+const lastOf = new Map<string, { card: string; kind: BarKind; level: State['meta']['start']['level'] }>();
 let levelsRead = 0;
 
 beforeAll(async () => {
@@ -106,11 +106,14 @@ beforeAll(async () => {
     for (const row of land.levels) {
       levelsRead += 1;
       for (const fight of data.level(levelId({ land: land.number, level: row.level })).fights) {
-        if (fight.last) lastOf.set(fightName(fight, land.number), { card: fight.card, kind: barKindOf(fight) });
+        if (fight.last) lastOf.set(fightName(fight, land.number), { card: fight.card, kind: barKindOf(fight), level: levelId({ land: land.number, level: row.level }) });
       }
     }
   }
   const kinds = [...new Set([...lastOf.values()].map((l) => l.kind))];
+  const cleared = runState();
+  cleared.boss = null;
+  cleared.run.phase = 'settling';
   for (const window of WINDOWS) {
     const lay = layoutWindow(windowOf(window));
     for (const scale of textScales()) {
@@ -119,16 +122,13 @@ beforeAll(async () => {
       const strip = new Map(kinds.map((kind) => [kind, stripBottomPx(bossBarFile(lay, pct, kind), lay, ['row', 'boss'])]));
       const sample = composed(file);
       for (const kind of kinds) rows.push({ window, shape: file.shape, pct, kind, name: null, foot: drawnFoot(sample, lay.heightPx), under: drawnFoot(sample, lay.heightPx) - strip.get(kind)!, lines: linesOn(sample), plate: wordOn(sample)?.text ?? null, said: saidIn(sample, lay.heightPx) });
-      const word = nameOn(file);
-      const slot = Object.keys(word?.vars ?? {});
-      if (word === null || slot.length !== 1) throw new Error(`${window} Text ${pct}: the clear's file lays no one name on a plate`);
-      // A key that sets words of its own before the name is fed the cards' names; a key that is the name alone, the shown names.
-      const own = words(word.text_key!, { [slot[0]!]: '' }) !== '';
+      if (nameOn(file) === null) throw new Error(`${window} Text ${pct}: the clear's file lays no one name on a plate`);
+      // The clear as the game lays it: the level cleared and the boss's record gone (src/ui/flow.ts lays the
+      // clear's file then), the file bound by the boss bar's binder for the level of each last fight.
       for (const [shown, last] of lastOf) {
-        const fed = own ? last.card : shown;
-        // The carried file with the fight's name, then the clear as the binder lays it for that fight.
-        const elements = structuredClone(file.elements.map((el) => (el === word ? { ...el, vars: { [slot[0]!]: fed } } : el)));
-        clearOf?.(elements, last.kind === LORD);
+        cleared.meta.start.level = last.level;
+        const elements = structuredClone(file.elements);
+        bind(elements, { screen: screens[0], state: cleared, ui: freshRunUi(), file });
         const items = composed({ ...file, elements } as LayoutFile);
         rows.push({ window, shape: file.shape, pct, kind: last.kind, name: shown, foot: drawnFoot(items, lay.heightPx), under: drawnFoot(items, lay.heightPx) - strip.get(last.kind)!, lines: linesOn(items), plate: wordOn(items)?.text ?? null, said: saidIn(items, lay.heightPx) });
       }
@@ -169,14 +169,13 @@ describe('`Level clear` under the bar of a level\'s last fight, against the top 
   }, CLEAR_MS);
 
   it('a lord\'s clear is the file\'s own: the binder\'s word moves no element of it, his name stands on the plate and `Level clear` under the bar', () => {
-    expect(typeof clearOf, 'the boss bar\'s binder names its word for the clear (src/ui/binders/boss_bar.ts `clearOf`)').toBe('function');
     let seen = 0;
     for (const window of WINDOWS) {
       const lay = layoutWindow(windowOf(window));
       for (const scale of textScales()) {
         const file = barMomentFile(lay, scale * PCT, MOMENT);
         const elements = structuredClone(file.elements);
-        clearOf?.(elements, true);
+        clearOf(elements, true);
         expect(elements, `${window} Text ${scale * PCT}`).toEqual(file.elements);
         seen += 1;
       }
