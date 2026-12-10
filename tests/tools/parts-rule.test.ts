@@ -35,6 +35,7 @@ import type { WorldItem, WorldPainter } from '../../src/contracts/world';
 import { ITEM_IDS, composedPicture, itemAddress, itemOf } from '../../src/ui/item-art';
 import { COMMITTED, lay, rowOf } from '../../src/ui/kit-register';
 import { installEffects } from '../../src/world/effects/index';
+import * as weaponWords from '../../src/world/effects/weapons';
 import { SHARED } from '../../src/world/index';
 import { MOUNT, PACK as RIDER_PACK, installRider } from '../../src/world/rider/index';
 import RIG from '../../src/world/rider/rig.json';
@@ -64,6 +65,9 @@ const lines: Line[] = [];
 const door = { paint: (pack: string, kind: string, look: string, form: string, painter: WorldPainter): void => { lines.push({ pack, kind, look, form, painter }); }, frameInfo: book, ANY };
 installEffects(door as never);
 installRider(door as never);
+
+/** Every word a look's shapes can be told by: the exported lower-case words of the weapons' own file, none typed here (as tests/world/effects/held-by.test.ts reads them). */
+const WORDS = (Object.values(weaponWords) as unknown[]).filter((v): v is string => typeof v === 'string' && /^[a-z]+$/.test(v));
 
 /** What a line asks of the pack and lays from it, painted on every shape the rules lay, in every form, at moments of its life. */
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: 0, flags: 0, ...over } as WorldItem);
@@ -206,6 +210,24 @@ const mine = live.filter((p) => p.kind in RULES);
 const says = new Map(mine.map((p) => [`${p.kind}:${p.id}`, RULES[p.kind]!(p.id)]));
 
 describe('the parts register and the one rule', () => {
+  it('the probe lays every shape with every word a look\'s shapes are told by, as the rules\' word and as the scene\'s state, each read from the weapons\' own file', () => {
+    // a look whose shapes are told apart by a word lays nothing for a shape that says none (the two rings of one
+    // look on the same steps): a probe that says no word sees no picture of it and holds a painted look a stand-in
+    expect(WORDS.length, 'src/world/effects/weapons.ts exports the words its shapes are told by').toBeGreaterThan(0);
+    const told: WorldPainter = (it, sink) => {
+      const said = it as unknown as { what?: string; state?: string };
+      if (said.what !== undefined) sink.picture(`what/${said.what}` as never, 0 as never, 0 as never);
+      if (said.state !== undefined) sink.picture(`state/${said.state}` as never, 0 as never, 0 as never);
+      if (said.what !== undefined && said.state !== undefined) sink.picture(`both/${said.what}/${said.state}` as never, 0 as never, 0 as never);
+    };
+    const { laid } = painted({ pack: SHARED, kind: 'shape', look: 'the probe\'s own', form: ANY, painter: told });
+    const lacking = WORDS.flatMap((w) => [`what/${w}`, `state/${w}`, ...WORDS.map((s) => `both/${w}/${s}`)]).filter((f) => !laid.includes(f));
+    expect(lacking, `the probe never says ${lacking.length} of the words (first: ${lacking[0]})`).toEqual([]);
+    // and still the shape that says no word, in the state every shape lives in
+    expect(laid).toContain('state/live');
+    expect(laid.some((f) => f.startsWith('what/') && !WORDS.includes(f.slice(5))), 'the probe says no word that the weapons\' file does not export').toBe(false);
+  });
+
   it('a kind enters by one line that names its table, and each kind this file rules has its line', () => {
     expect(Array.isArray(RULED), 'pipeline/parts.mjs exports RULED').toBe(true);
     const on = new Set((KINDS as { kind: string; on: boolean }[]).filter((k) => k.on).map((k) => k.kind));
