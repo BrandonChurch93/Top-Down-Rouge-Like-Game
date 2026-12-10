@@ -1,5 +1,125 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## AFTER THE NODE_ENV CURE: THE READERS' PROOF RIDE DROPPED, LENT TO THE SCREENS APP BUILDER (THE GUARD OF THE TESTS' TIME LIMITS, TEN ROWS READ, HIS QUICK LIST), AND A FAULT OF THE PACK CURE FOUND (Dec 10, 2026; written 5:09 AM MT)
+
+Why: the lead's tl16 to tl21 (1:08 to 1:54 AM MT), then rule 24: lent to the screens app builder, who gave the
+rows. This entry lies on a line of its own over de2c973c (agent/tools-record); de2c973c is TAKEN for round C
+and is not touched. The lent work is on agent/tools_builder-lent and was handed to him, sha by sha.
+src/data/MANIFEST.json and the stored rides did not move in any of it. No file of src/ was edited by me.
+
+### 1. Before the loan (1:08 to 1:59 AM MT)
+
+- STATED (the lead, tl16): tools/build.mjs and tools/load-ts.mjs lent by name for the one cure; de2c973c
+  taken for round C in the place of f0a005e8.
+- MEASURED between 1:08 and 1:13 AM (the host's compare, no fetch): 00ead7e8, 30e57426, b551e0e4 and 8d0ac5e0
+  lie under main 817cc4b7 (behind_by 0); de2c973c is 15 ahead of main and 1,198 behind, base 988badfc. Of the
+  29 paths de2c973c changes over its base, 27 are unchanged on main since the base; 2 moved on both sides
+  (tools/GATE-2.md, tools/lib/git-hold.mjs): `git merge-file` of each exit 0, no marker.
+- MEASURED 1:11 to 1:13 AM, alone: a scratch merge (never committed, never pushed) of de2c973c with 00ead7e8,
+  b551e0e4 and 30e57426: clean; tsc 0; tests/tools 39 files, 733 passed; skips PASS. NOT a merge with main.
+- MEASURED: rg for NODE_ENV over src, tools, tests, pipeline and vite.config.ts on de2c973c: read by no file
+  but tools/lib/build-env.mjs and its test. STATED: what node_modules reads of it after `openTs` is not searched.
+- THE PROOF RIDE OF FOUR READERS on main 817cc4b7 (the lead's yes, tl17): reader 4 gave PASS 3 of 3 (STATED,
+  his record: twice 578 s, rates 1,374 s, tests 418 s; 18 files, 199 passed); readers 1 to 3 were called to
+  round C before they ended. No gather of four was possible: DROPPED, no record. It may be ordered again.
+- A SLIP: I fetched at 1:15 AM as the lead's no (tl18, 1:16 AM) crossed; 2,113 to 1,353 MB free.
+- PICK (the lead's tl19, row O387): the gate does not run tests/app/save/hidden-page-check.mjs; the easiest to
+  undo; the prober's run of it at 802bebfa is STATED (exit 0, 11 PASS).
+
+### 2. The lent line: five hand-ins to the screens app builder
+
+Each is one full sha on agent/tools_builder-lent, pushed and read back; every test file was run ALONE (no whole
+list on my machine before 3:50 AM: under 1,600 MB free).
+
+| hand-in | sha | what it holds |
+|---|---|---|
+| 1, 2:27 AM | 739327eb5331faffa40cac46fe49ba896be07640 | tests/ui/patience.test.ts, THE GUARD (O884): a child run of vitest asks every test of tests/ui and tests/app its time limit; none may stand under 60,000 ms but the files of a KEPT list, which only shrinks. Cures of code-marks, dead-words, map-focus. tests/ui/element-line-rules.test.ts (O1600: 6 tests) |
+| 2, 2:33 AM | ede2a08bc514937a80a6af334dcc1f797477b8a0 | cures of focus-ring, lift-choice, touch-chase, touch-rows, compose-treatment; KEPT 19 files, 84 tests |
+| 3, 2:56 AM | 974b0ca8037c819e15a293e3bb20014c3412780b | over his 12e25f35: O207-held, O539-held, O844-held (new tests) |
+| 4, 3:26 AM | 791638a57f46ef3aeaf09cb950da4e58aad619a6 | over his aadd5988 (merged under): O499-held, O572-held, O573-held, O904-held (new tests) |
+| 5, 3:49 AM | 1f680f2c45db5408c46d40f00e60d78c0a6394f2 | tests/app/hand-ahead and hand-ahead-file take a named limit (red first, ac23fc7f: the guard 1 failed of 5), their two lines struck from KEPT: 17 files, 77 tests left |
+
+MEASURED on 1f680f2c's tree: tsc --noEmit 0; the guard 5 passed (467 test files, 5,548 tests asked);
+hand-ahead 6 passed, hand-ahead-file 10 passed; limits3 2 passed.
+PICK (one, in tests/ui/patience.test.ts above the KEPT list): the lead's rule of named limits names no list of
+files let off; the list is held by name so that the guard is green on the tree it was laid on and red on
+anything new. To undo: empty the list.
+NOT DONE: no mutation run of the seven *-held tests (each holds what is; none was seen red). The mutation of
+O1600's test was by a mock in a scratch copy (3 of 6 failed), not on the tree.
+
+### 3. The ten rows read for him (said to the keeper; they close at the landing of his head, not before)
+
+All MEASURED on his joined head (12e25f35 for the first five, 791638a5 for the second five), not on main.
+- O207, O597, O539, O844, O583: HELD. O207-held (3,471 carried files; 134,039 items tell a part, 46,281 with
+  a state), O539-held (156 Stable files, 195 mirrored), O844-held (cap.trigger.wide 230 times on five screens).
+- O499 HELD: on Pause's 24 files 144 words ask an icon and 144 carry it; 7 icons, each a row of the register.
+- O572 HELD: 993 files lay a bar's fill, each a row of `by_code`; the experience bar's fill is bar.fill.cyan in
+  every file, the health bar's bar.fill.red; 587 fills told with their track's well.
+- O573 HELD: 1,036 files name a part in a dim state; dimmed twice 0, by nothing 0 (750 by the painter's look,
+  927 plates painted dead, 360 by the state's own picture).
+- O629 HELD BY TEST ONLY (outline-join 1, paint-treatment 26, compose-treatment 6 passed). The record against
+  a page is a still: NOT LOOKED AT by me, UNKNOWN.
+- O904 STANDS in two kinds and no other (of 18,544 plain elements with a gradient fill, 84 flat): the chest's
+  ribbons, 60 in 12 files (src/ui/compose.ts l.1388, a piece with a stroke of its own); the boss bar's hatches,
+  24 in 24 files (a repeating gradient `washOf` does not read): a lord's held fill and a Runner's paused clock
+  lie under one flat cream where game-plan/SCREENS-run.md l.983 says a steady hatch. The cure is his.
+
+### 4. His quick list on the joined head b3eaf5efb28dbbcdb42b6e06a3520aa3677aa9aa
+
+MEASURED, alone, niced, 3:50:21 to 5:02:09 AM (4,276.74 s): `nice -n 15 npx vitest run tests/*.test.ts tests/ui
+tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts
+--exclude tests/app/level-up-show.test.ts`. Files 826: 823 passed, 2 failed, 1 skipped. Tests 8,254: 8,193
+passed, 5 failed, 5 expected fail, 46 skipped, 5 todo.
+- RED, stands alone too: tests/ui/hud-over.test.ts l.175 (`'slot '` in src/app/core.ts: the word is in four
+  comments of his remap lines, l.258, l.260, l.1122, l.1124). His to cure.
+- RED IN THE WHOLE RUN ONLY, cause UNKNOWN: tests/app/hand-title-seal.test.ts l.137, 4 failed of 38 (the rank
+  words of the card at place 3 end 4.4, 4.5 or 10.0 px under the card, on the iPad and the phones at the larger
+  Text sizes). Alone twice 38 passed; beside seven other files 38 passed. Not a time limit (32,320 ms).
+
+### 5. The four files of the KEPT list that had no owner
+
+MEASURED (git log --diff-filter=A, rg of work/reports): tests/ui/chest-show-look (70abb02e) and chest-show-edge
+(c15279ea) are named in work/reports/screens_helper_2.md; tests/app/hand-ahead (185c9a0d) and hand-ahead-file
+(29c7942c) are named in no report and came under the screens app's branch. The lead ruled so (tb166b); the two
+hand-ahead files are cured in hand-in 5. A SLIP OF MINE: I passed the name of the cards and chests builder on
+at 2:33 AM as it was given to me, unchecked; he is told it was not his.
+
+### 6. The cure of a clone of many packs (the prober's k1-pack-cure.sh): what I measured, and its fault
+
+- MEASURED, first run (between 3:26 and 3:30 AM, by the lead's tb166a, all pushed, nothing beside): objects folder 7,270
+  to 35 MB, free disk 1,384 to 8,622 MB, 322 packs to 3; PROVEN, no STOP; status and HEAD the same.
+- THE FAULT, MEASURED between 3:33 and 3:37 AM: the first PLAIN `git commit` after it (two small files) fetched 22,053
+  objects in one pack of 6,393 MB by itself; free disk 8,622 to 2,226 MB. The prober then read the cause in
+  git 2.53's source (STATED, his: cache_tree_update asks for every checked-out file not held unless the tree is
+  written with missing-ok) and made it again in a scratch clone. The lasting win on my clone: 839 MB.
+- MEASURED, with the files out of the store (the second run stood half done, by the lead's tb167; then his
+  tb168 withdrew it and I moved the old packs back, nothing removed): a commit by plumbing (git add,
+  write-tree --missing-ok, commit-tree -p HEAD -F, update-ref) brought NO pack (df 2,193 to 2,193, packs 3 to
+  3); diff-index --cached --quiet HEAD exit 0; its push went. 1f680f2c is that commit.
+- So on a cured clone: git add, a commit by plumbing, push, log, a fetch by sha, a lazy read of one file are
+  MEASURED safe; a plain commit brings the checkout back. NOT MEASURED by me: merge, stash, a switch of head.
+- THIS ENTRY'S OWN COMMIT is made the same way on a temporary index (read-tree of de2c973c, the one file added,
+  write-tree --missing-ok), with no checkout: the store holds my files again, so it proves nothing new.
+- Now: about 2,186 MB free.
+
+### 7. Slips owned, beside the two above
+
+- 3:02 AM: a merge that failed, with `git commit --amend` chained after it by `;`, rewrote my own last commit's
+  message locally. Cured by `git reset --soft 974b0ca8`; nothing of it was pushed. I chain no commit after a
+  merge or a test since.
+- The entry below this one's second head says "Four commits"; there were five.
+- A mail to the keeper said "10:56 PM" without a read of the clock; my two mails of 2:02 AM were stamped
+  without a fresh read. Every hour in this entry but those quoted from others' mails was read at the sending.
+- My hand-in 5 says of tests/ui/limits.test.ts "exit 0" with no count: two files named limits.test.ts wrote one
+  log; its exit 0 is MEASURED, its count on that tree is not.
+
+### 8. NOT DONE, and what waits
+
+- O1096: no test of main named yet, so it stays open. O459: ask the landing builder after round three. O1934:
+  the lines for tools/after-push.mjs come from the lead at the landing of round three.
+- O2581 (view.mjs, views.mjs l.753, game-page.mjs): the capture builder's files, not mine; said to the keeper.
+- No whole `npm test`, no `npm run build`, no gate was run by me in this stretch.
+
 ## A TOOL THAT LOADED THE RULES BUILT A STALE dist/ WITH VITE'S DEV WORD TRUE (THE SHEETS BUILDER'S FINDING): MEASURED AGAIN, A CURE IN TWO FILES THAT ARE NOT MINE, STANDING BY THE LEAD'S YES (Dec 10, 2026; written 12:40 AM MT)
 
 Why: the sheets builder's mail to me of 12:13 AM MT, Dec 10 ("A FAULT IN YOUR FILES ... asked of you direct
