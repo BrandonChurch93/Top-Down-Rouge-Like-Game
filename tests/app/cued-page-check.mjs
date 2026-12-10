@@ -24,11 +24,25 @@
 //      not named by the scene (so an elite the scene names has none);
 //   6. NEVER NONE: on every watched step every elite whose centre lies outside the view's rectangle is named by
 //      the scene or has an arrow of the app (counted: the arrows are no fewer than those out of view and not named);
-//   7. GUIDE ARROWS OFF, on the step the scene first names him: the scene is told off, names nobody, and the app
-//      lays no gold marker; on again, the scene is told on and names him again;
+//   7. GUIDE ARROWS OFF, on the step the scene first names him, read at the SECOND drawing after the change
+//      (see THE SECOND DRAWING): the scene is told off, names nobody, and the app lays no gold marker; on
+//      again, read the same way: the scene is told on and names him again, and the app lays no arrow on him;
 //   8. the page threw nothing.
 // SAID AND HELD BY NO LINE: how many watched steps had the scene's cue, how many the app's arrow, how many none
-// (an elite in view).
+// (an elite in view); and what the FIRST drawing after each change of the Guide arrows read.
+//
+// THE SECOND DRAWING (src/app/game.ts, draw: the picture is laid, `refresh`, and after it the scene is told the
+// player's word, `tellArrows`; tests/app/page-check.mjs says the same of it: the scene "takes each word at the
+// next drawing"). So the first drawing after a change is laid with what the scene said before it was told, and
+// the scene has the word from the second. No step is made between the two: a player changes the word on the
+// Settings, which is drawn before he rides on. The first drawing is printed and held by no line.
+//
+// PICKS of this check (its own, no number of the game):
+// - PICK (game-plan/GAME-PLAN-settings.md l.39, `offscreen_arrows`, names no window): ONE window where none is
+//   named, `wide`; another by --window. To undo: name each window of config in a loop.
+// - PICK (game-plan/ENEMIES-behaviours.md l.676 to l.684, the elites' slots, name no ride to watch one on): the
+//   ride is begun from the start of the stored ride REPLAY, kept alive, with the seed SEED, and the first
+//   elite that comes is the one watched. To undo: another stored ride's name, another seed by --seed.
 // Last line: `cued-page-check: PASS` or `cued-page-check: FAIL`; exit code 0 only on PASS.
 // No number of the game is typed: the elite's forms and the marker's name are read from the app's own file
 // (src/ui/edge-marker.ts), the view from the rules' state.
@@ -42,8 +56,10 @@ const LIMIT_MS = 480_000;
 const REPLAY = 'la1-1-all-seed-0';
 const SEED = 1;
 /** The check's own patience (no number of the game): the steps it rides for a first elite before it gives up, and the steps it watches from his coming. */
+// WATCH is short for the time's sake: a watched step is a drawing of the page, and 1,235 of them took the check
+// to 456 s of its 480 s (MEASURED Dec 10, 2026, on the builder's machine); the coming cue stood 61 steps.
 const FAR = 20_000;
-const WATCH = 1_800;
+const WATCH = 300;
 const WINDOW = 'wide';
 /** The app's own words, read from its file: the name its arrow to an elite begins with, and the forms of a body that is an elite. */
 const MARKERS_FILE = ['src', 'ui', 'edge-marker.ts'];
@@ -125,12 +141,17 @@ try {
         rows.push({ step: now.step, screen: g.screen().id, stand, cued: cues.cued, arrows });
         // GUIDE ARROWS OFF, once, on the step the scene first names an elite that stands; then on again.
         if (off === null && cues.cued.some((id) => stand.some((e) => e.id === id))) {
+          const read = () => { const c = g.edgeCues(); return { told: g.world().guideArrows, cued: c.cued, markers: c.markers, arrows: c.markers.filter((m) => m.startsWith(marker)).length }; };
           g.setGuideArrows(false);
           await g.draw();
-          const dark = { told: g.world().guideArrows, ...g.edgeCues() };
+          const darkFirst = read();
+          await g.draw();
+          const dark = read();
           g.setGuideArrows(true);
           await g.draw();
-          off = { step: now.step, named: cues.cued, dark, lit: { told: g.world().guideArrows, ...g.edgeCues() } };
+          const litFirst = read();
+          await g.draw();
+          off = { step: now.step, named: cues.cued, stand: stand.length, dark, lit: read(), first: { dark: darkFirst, lit: litFirst } };
         }
       }
       return { came, rode, rows, off, left: show.clock() };
@@ -153,8 +174,10 @@ try {
       const bare = rows.filter((row) => row.arrows.length < row.stand.filter((e) => e.out && !row.cued.includes(e.id)).length);
       say(bare.length === 0, `${name}: 6. never none: every elite out of the view is named by the scene or has an arrow of the app${bare.length === 0 ? '' : `: not so on ${bare.length} steps, the first ${brief(bare[0])}`}`);
       const off = seen.off;
-      say(off !== null && off.dark.told === false && off.dark.cued.length === 0 && off.dark.markers.length === 0 && off.lit.told === true && off.named.every((id) => off.lit.cued.includes(id)),
-        `${name}: 7. Guide arrows off on the step the scene first names him: told off, nobody named, no gold marker; on again, told on and named again: ${JSON.stringify(off)}`);
+      const offHolds = off !== null && off.dark.told === false && off.dark.cued.length === 0 && off.dark.markers.length === 0
+        && off.lit.told === true && off.named.every((id) => off.lit.cued.includes(id)) && off.lit.arrows <= off.stand - off.named.length;
+      say(offHolds, `${name}: 7. Guide arrows off on the step the scene first names him, at the second drawing after the change: told off, nobody named, no gold marker; on again: told on, named again, no arrow of the app on him: ${JSON.stringify(off === null ? null : { step: off.step, named: off.named, stand: off.stand, dark: off.dark, lit: off.lit })}`);
+      if (off !== null) console.log(`SAID  ${name}: the first drawing after each change, laid before the scene is told, held by no line: ${JSON.stringify(off.first)}`);
     }
   }
   say(faults.length === 0, `${name}: 8. the page threw nothing${faults.length === 0 ? '' : `: ${faults.join(' | ')}`}`);
