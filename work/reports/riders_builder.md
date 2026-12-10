@@ -3,6 +3,111 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BJ: THE 13 ROWS THAT WAIT ON NOTHING (ld6i, RULE 24): A CLEARED PROP IS LAID AND STOPS NO STEER (O247); THE LOCKED RING'S STAND COUNT ON TODAY'S RIDER (O1042); THE OTHER ELEVEN, EACH WITH ITS WORD (Dec 9, 2026, 10:14 PM MT)
+
+The lead's ld6i of 10:00 PM MT: "you own 13 rows that wait on nothing: O247, O403, O647 and O808 first. Take
+them now in your own order ... a failing test first where a rule is held; you decide inside your piece and keep
+your record; ONE head over your last". The rows are read from the keeper's rev 227 (work/OWED.md at
+70c8016c1ec6a8e36b5ef014f64147ae4e1f930a, part 2.1, by `gh api`). One commit over RIDERS-BI
+d7157d91a0a7fd7c0078c8fbd226a470b8a7ddc0 (TAKEN for B2 by ld6h, 6:26 PM MT), which holds main
+988badfcc1f3260a6bc346f61221a67cef699955; main is NOT merged under (the lead's disk warning of 6:26 PM MT; no
+file of this sha needs it). The files of this sha: tests/bots/solids.test.ts and this report. NO FILE OF bots/
+MOVES, so no ride and no table moves; RIDES_WITH stays empty; no lever is pulled.
+
+### 1. O247: a prop a lord's ring cleared stops no rider's steer (the test the row asks; MEASURED)
+
+The rule held (kit/addenda/009-a-lords-ring.md, rule 2; src/sim/contract/types.ts, Solid.clearedAt): a cleared
+prop stays in state.field.solids for its picture and blocks no body; solidsOf(state) leaves it out. The row:
+"No test of mine lays a cleared prop". Now tests/bots/solids.test.ts lays one, four tests more (17 before, 21 now):
+- three scenes (a medium round solid, a small round solid, a long solid lying across his way), each between him
+  and a chest: with the prop STANDING he leaves the straight heading on some tick and still comes to the chest;
+  with the same prop CLEARED (in the state's list, not in the one reader's) every steer of the whole ride equals
+  the open field's, tick for tick, and he ends on the open field's place;
+- one test of the files: no file of bots/ reads `.solids` or `.barriers`, and bots/policy.ts alone calls
+  `solidsOf(`.
+RED FIRST, as far as it can be: the rule was already kept by the code (RIDERS, Dec 3: the one reader, by `rg`), so
+no red of the code's exists to show. What is MEASURED instead is that the tests BITE: with the one line of
+bots/policy.ts read bare (`state.field.solids ?? []` for `solidsOf(state)`, a scratch, restored, `git status`
+clean of it) 4 of 21 fail, the three scenes and the test of the files; restored, 21 of 21 pass.
+A FAULT OF MY OWN FIRST DRAFT, named: I first asked that his FIRST steer leave the straight heading while the
+prop stands; on the small round solid it does not (he turns later in the ride), and that expect was the test's
+own wrong belief, not a fault of the code. The test now asks what the rule says: over the ride his steers part
+from the open field's while it stands, and do not once it is cleared. No expect of an older test is touched.
+
+### 2. O1042: the locked ring's stand count, on today's rider (MEASURED, four rides; the other 316 NOT RUN)
+
+The old probe (this file, "8. The locked ring's stand count on the OLD rider", Dec 4, before the mends of rows
+O1073 and O1129): of 240 rides 37 held a stay of 600 ticks or more within half a length of one place while a
+ring was locked; the four longest are named there. Those four rides ridden anew today on this tree by the
+levels' own ride (bots/levels-ride.ts, the kept-alive test rider, seed 0; a scratch, /tmp/t63/stand.mjs, not
+committed; four side by side, 10:04:19 to 10:06:45 PM MT), the same measure:
+
+| ride | the old rider's longest stay (ticks) | today's longest stay (ticks) | stays of 600 ticks or more today | locked ticks today | end |
+|---|---|---|---|---|---|
+| LA6.5, ipad | 4,241 | 101 | 0 | 8,689 | clear |
+| LA8.4, wide | 4,174 | 341 | 0 | 8,294 | clear |
+| LA6.5, wide | 3,428 | 213 | 0 | 9,787 | clear |
+| LA7.7, ipad | 2,691 | 255 | 0 | 12,684 | clear |
+
+So on the four rides where the old rider stood longest, today's rider holds no stay of 600 ticks. MY PICK: the
+count is closed on these four; the 320 rides whole are NOT RUN (four rides took 146 s side by side, so the 320
+are about three hours of this machine, and the levels' table is ridden once after B2 in any case). What holds
+the mends against a return is not this probe but the tests: tests/bots/round.test.ts ("holds no chest as his
+goal that his look ahead cannot come to", "rides for no place past the wall round a boss that stands at it").
+UNKNOWN: whether a stay of 600 ticks stands in a ride of the other 316. The harm of these rides is that of a
+test rider who is blind to a wind-up with no mark.
+
+### 3. The other eleven rows, each with its word (to the keeper in one mail)
+
+- O403 (the riders before and after ENEMIES BUDGET, parted from the rest). MY PICK: NOT MADE, and it will not
+  be. Reason: the budget landed on Dec 3; a "before" needs the enemies' module of that day changed by hand on a
+  tree nobody plays, and the two columns would measure rules that are many landings gone. STALE by my word.
+- O647 (BUILD-25's three lines, measured with the harmless marks counted, never made anew). MY PICK: the same:
+  NOT MADE. They compared a budget lifted by hand in a scratch of trial/t30. Every other thing of the row was
+  made after the mend (this file, the section of Dec 3, 9:52 PM MT). STALE by my word.
+- O808 (the levels' table of main fc03d98d not ridden). My pick stands as written in RIDERS-BF/BG, section 4:
+  not ridden, and it will not be. The levels' table has been ridden since on later mains: bots/out/levels.md
+  is of 031308003 (Dec 8, 8:04 AM MT; 80 of 80 levels, 320 of 320 rides, MEASURED by the file's own line).
+- O1310 (the tables by level made anew after T44). DONE since, more than once: bots/out/levels.md and
+  bots/out/held.md by 031308003 (Dec 8), bots/out/LA1.1.md by 99d9c6220 on the join of T60 (Dec 8, 11:35 PM MT,
+  data 0147251e). The next ride of them is the ONE after B2 (ld6e/ld6f; row O2419 hands the land's gold to
+  levels-ride.ts and record.ts first), at the lead's word: that is row O2419's wait, not this row's.
+- O1065 (the Moth's mend). DONE and on main: `Mind.shown` of bots/policy.ts; held by tests/bots/lane.test.ts
+  (4 tests) and tests/bots/lane-ride.test.ts.
+- O1073 (a chest in a locked ring he cannot come to) and O1129 (the point round a boss past the wall). DONE and
+  on main: bots/policy.ts, the PICKs at l.640, l.667 and l.723; held by tests/bots/round.test.ts (3 tests).
+  The "second thing" of O1129 (wedged between a solid and a boss's barrier): not seen in the four rides of
+  section 2 (longest stay 341 ticks); no test of mine lays that pocket: STATED for the pocket itself.
+- O1178 (M5's table and LEVELS LA3.6 of the gate on t38). STALE: both lines were answered by tables that are
+  on main since Dec 4 (the keeper's own row says so); the table of LA1.1 has been made anew on every join since.
+- O1709 (no rider plays the middle player after the first level). DONE and on main: `expectedRanks` and the
+  campaign (bots/riders.ts, bots/campaign-ride.ts; tests/bots/expected-rider.test.ts, campaign.test.ts), and
+  since RIDERS-BG the rider expected comes to a land with the model's gold (tests/bots/arrival.test.ts).
+- O1710 (a time below nothing for a fight whose boss got away). DONE and on main: `gotAway` of bots/play.ts,
+  held by tests/bots/got-away.test.ts (5 tests, the Runner through the real boss module).
+- O1888 (the lord of Land 1: too soft or the riders too sure). ANSWERED in RIDERS-AW (Dec 7): on sixty rides
+  the lord killed no one; the test rider is blind to a wind-up with no mark, which makes him less sure than a
+  player; so the lord's fight is the softer side, and twenty rides are no ground for a lever. It is read anew
+  with the R50 table after B2 (LA1.10 against its band, BALANCE.md l.48), at the lead's word; nothing is ridden
+  for it now.
+
+### 4. Read and not built on (no answer was owed)
+
+- The giants' painter, 9:07 PM MT (STATED by him, not ridden by me): in six rides of Land 6 the rules never
+  began the Giant Hellhound's Pounce Chain nor the Giant Iron Juggernaut's Wall Breaker: the rider stood nearer
+  than the attack's When nearly every time ("the riders of bots/ do not ride off"). A LIMIT OF MY TABLES, named: no table of bots/ shows those two attacks, so
+  no row of harm of a giant's fight counts them. No rider is built for it in this sha.
+- Land 4, 7:15 PM MT (STATED by him): tests/bots/courtier-ride.test.ts is red on the tree of fac5da5b alone (the
+  stored ride of LA7.5 parts at tick 14,906); the stored rides are taken anew once after B2. Not run by me.
+
+### MEASURED on this sha's tree; NOT RUN
+
+- `npx tsc --noEmit -p .`: exit 0, no line (10:08:35 to 10:08:52 PM MT).
+- `NO_COLOR=1 npx vitest run tests/bots`, alone: exit 0, 40 files passed of 40, 449 tests passed of 449 (445 at RIDERS-BI and the four of section 1), 10:08:52 to 10:13:51 PM MT, 294.57 s by its own line; nothing ran beside it.
+- NOT RUN: the whole `npm test` (no owner runs it before handing in); `npm run build`; `node bots/run.mjs
+  --check`; `npm run levels`; the campaign; any table of bots/out/; no stored ride recorded.
+- Free disk: 3,990 MB.
+
 ## RIDERS-BI: THE RULES' REACH, A SWITCH OF THE MIND, OFF (O1941); WHY THE BED'S KITER IS CAPPED ON LAND 2 (O2420) (Dec 9, 2026, 6:04 PM MT)
 
 The next of my owed list (the lead's ld6f, 4:37 PM MT: "Your owed list stands in its order"; RIDERS-BH e787f88b
