@@ -23,8 +23,9 @@
 // takeHits of the loop's step 10 is called through a watch that changes nothing: before the call it reads
 // every hazard of the Cut-in that is live and hurting (the contract's reading of spent, seenSpent) and
 // measures the gap from its shape to the knight's hurt circle over the step he took (his place before the
-// step to his place after it); after the call it reads whether a hit was counted (State.stats.hitsTaken)
-// and such a hazard was spent by it. So a Cut-in is read twice, by its shape and by the hit, and the
+// step to his place after it; a lane is read as a capsule or as a box, whichever the tree lays: the
+// enemies' builder's O778 made it a box, his mail of Dec 10, 2026, 3:33 PM MT); after the call it reads
+// whether a hit was counted (State.stats.hitsTaken) and such a hazard was spent by it. So a Cut-in is read twice, by its shape and by the hit, and the
 // first reading stands where one of the knight's safety timers would hide the second.
 // One clause a test, and each block of tests is one turn:
 //   the rides are whole: each started on the scout's step and met a crouch; every turn was given inside its
@@ -49,7 +50,7 @@ import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import { NO_TICK, STEER_GRID, ZOOM_NONE, buildModules, seenSpent, ticksOf } from '../../../src/sim/index';
-import type { Ctx, InputBody, Modules, RunStart, State } from '../../../src/sim/index';
+import type { BoxShape, Ctx, InputBody, Modules, RunStart, State } from '../../../src/sim/index';
 import { BED_SEEDS, StandRider, bedRun, start } from './bed';
 import type { BedRider } from './bed';
 import { rideLimit } from './limits';
@@ -120,6 +121,31 @@ function stretchToStretch(a: Pair, b: Pair, c: Pair, d: Pair): number {
   const crossed = sideOf(c, a, b) * sideOf(d, a, b) < NONE && sideOf(a, c, d) * sideOf(b, c, d) < NONE;
   if (crossed) return NONE;
   return Math.min(pointToStretch(a, c, d), pointToStretch(b, c, d), pointToStretch(c, a, b), pointToStretch(d, a, b));
+}
+/**
+ * The least distance from the stretch from `a` to `b` to a box (the contract's BoxShape: a middle, half its
+ * length as a vector along its way, `w` half its width): nought where an end of the stretch lies in the box
+ * or the stretch crosses an edge of it, else the least to one of its four edges. A box of no length is its
+ * middle point alone, as the rider's own readers read it (src/sim/rider/geometry.ts, boxTouchesRider).
+ */
+function stretchToBox(a: Pair, b: Pair, box: BoxShape): number {
+  const len = hypot(box.hx, box.hy);
+  if (len === NONE) return pointToStretch([box.x, box.y], a, b);
+  const within = (p: Pair): boolean => {
+    const dx = p[NONE] - box.x;
+    const dy = p[ONCE] - box.y;
+    return Math.abs(dx * box.hx + dy * box.hy) / len <= len && Math.abs(dy * box.hx - dx * box.hy) / len <= box.w;
+  };
+  if (within(a) || within(b)) return NONE;
+  const nx = (-box.hy / len) * box.w;
+  const ny = (box.hx / len) * box.w;
+  const corners: Pair[] = [
+    [box.x - box.hx + nx, box.y - box.hy + ny],
+    [box.x + box.hx + nx, box.y + box.hy + ny],
+    [box.x + box.hx - nx, box.y + box.hy - ny],
+    [box.x - box.hx - nx, box.y - box.hy - ny],
+  ];
+  return Math.min(...corners.map((corner, i) => stretchToStretch(a, b, corner, corners[(i + ONCE) % corners.length]!)));
 }
 
 /**
@@ -227,12 +253,15 @@ function watched(rider: TurnRider): Modules {
             continue;
           }
           const shape = h.shape;
-          if (shape.kind !== 'capsule') {
+          // A Cut-in's lane is a capsule on one tree and a box on another (the enemies' builder's O778): both are read.
+          if (shape.kind !== 'capsule' && shape.kind !== 'box') {
             rider.unread += ONCE;
             continue;
           }
           c.live += ONCE;
-          const gap = stretchToStretch([him.prev.x, him.prev.y], [him.pos.x, him.pos.y], [shape.x0, shape.y0], [shape.x1, shape.y1]) - shape.r - HURT;
+          const was: Pair = [him.prev.x, him.prev.y];
+          const is: Pair = [him.pos.x, him.pos.y];
+          const gap = (shape.kind === 'box' ? stretchToBox(was, is, shape) : stretchToStretch(was, is, [shape.x0, shape.y0], [shape.x1, shape.y1]) - shape.r) - HURT;
           if (gap < c.gap) c.gap = gap;
         }
         const before = state.stats.hitsTaken;

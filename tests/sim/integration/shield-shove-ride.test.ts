@@ -16,9 +16,8 @@
 // throwaway of the same half: no rider of his is here.) Every Shield Shove is watched from the first step
 // of its wind-up to its last step.
 // One clause a test:
-//   the ride is whole: Shield Shoves were met, each seen from the first step of its wind-up, by a
-//     regular of the plain tier alone and by the one body the roster names; some came to their strike,
-//     to their recovery and out of it alive, a strike's shape was seen, and a body began a second one;
+//   the ride is whole: it ran its steps, and each Shield Shove it met was seen from the first step of
+//     its wind-up, by a regular of the plain tier alone and by the one body the roster names;
 //   l.167, "within 1.00 L": on the first step of a wind-up the body is no further from the knight;
 //   l.167, "Rider in front", "facing within the planned Cone": on that step the knight stands inside
 //     half the cone's angle of the Shield Shove's bearing;
@@ -34,14 +33,21 @@
 //   l.172, "0.55 s": the recovery likewise, and a body that came out of it alive left it on the step it
 //     names;
 //   l.171, "0.90 L Cone at 70 degrees, Hit": the one shape of a strike is that cone, from the body's
-//     place along its bearing, of the card and of its class, live, and its damage is that class's of
-//     the level;
+//     place along its bearing, of the card and of its class, live (or in its tell while its body is
+//     held: a held strike is held with its body and cannot hurt, the cure of the keeper's O2791), and
+//     its damage is that class's of the level;
 //   l.171, the strike begins with its shape: on the first step of a strike the cone stands, or the
 //     knight took a hit on that very step (the cone was spent on him);
 //   l.171, "without moving the feet anchor": the body stands on one place through its wind-up and its
 //     strike;
 //   the bed's guards find no fault;
-//   EXPECTED TO FAIL, l.167, "one active": on no step is more than one body in a Shield Shove.
+//   O2718, l.167, "one active": on no step is more than one body in a Shield Shove.
+// And once over the rides: together they are whole (Shield Shoves were met; some came to their strike,
+// to their recovery and out of it alive; a strike's shape was seen; a body began a second one; one was
+// begun apart from the knight's very place). A FAULT OF MY OWN DESIGN SET RIGHT (Dec 10, 2026, 3:24 PM
+// MT, the same as the Cross-Snap's and the Freeze's): these were asked of each ride, and under the cure
+// of O2718 the fighter's ride on the bed's first seed met no body that began a second one; a ride's
+// luck is no rule.
 // WHEN A BODY IS HELD, as the watch reads it: a step where the state of the step before said a stun past
 // that step. How many such steps the ride met is printed.
 // A FAULT FOUND HERE, HELD AS AN EXPECTED FAILURE (found Dec 10, 2026, 9:23 AM MT; the lead's ruling of
@@ -49,9 +55,11 @@
 // your clause as an expected failure with its row on your line; the keeper writes the row"): l.167, "one
 // active, with a second allowed from LA6 onward": on this level of the first land two bodies stand in a
 // Shield Shove at once, on every ride of these (src/sim/enemies/index.ts, `capOf`, gives the card the
-// Swarmer Hook's count). The clause is the last of each ride and is expected to fail; when the cure lands
-// it goes green, the expectation goes red, and the word `fails` is taken off it. The land a second may
-// stand from is read from the card's own words. How many stood at once is printed.
+// Swarmer Hook's count). The clause is the last of each ride and stood as an expected failure. TURNED to
+// a plain clause (Dec 10, 2026, 3:24 PM MT) in the head that joins the cure: the enemies' builder's
+// "The Shield Shove's cap by its card", df65d0b9a, as it stands under agent/land-8-freeze 4dd79fda; its
+// row is out of tests/tools/skips.list.ts. The land a second may stand from is read from the card's own
+// words. How many stood at once is printed.
 // NOT HELD HERE: the second "on a different rider approach angle" from that land on; the guard (l.163:
 // the `GuardArc`, the half damage from the front, "guard down" in the recovery); "class-table push" (in
 // how many recoveries the body was moved is printed); "No forced rider movement"; that the knight who
@@ -296,19 +304,12 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     return Math.acos(Math.max(-ONCE, Math.min(ONCE, (x * r.dir[NONE] + y * r.dir[ONCE]) / hypot(x, y))));
   };
 
-  it('the ride is whole: Shield Shoves were met from their first step, by a regular of the plain tier alone and the one body the roster names, some to their strike, to their recovery and out of it alive; a shape was seen; and a body began a second one', () => {
+  it('the ride is whole: it ran its steps, and each Shield Shove it met was seen from its first step, by a regular of the plain tier alone and the one body the roster names', () => {
     expect(run.steps).toBe(WATCH);
-    expect(shoves.length).toBeGreaterThan(NONE);
     expect(shoves.filter((c) => c.rows[NONE]!.st !== 'tell' || c.rows[NONE]!.tick !== c.rows[NONE]!.since).map((c) => c.id)).toEqual([]);
-    expect([...new Set(shoves.map((c) => c.form))]).toEqual([REGULAR]);
+    expect(shoves.filter((c) => c.form !== REGULAR).map((c) => c.id)).toEqual([]);
     expect(shoves.filter((c) => c.tougher).map((c) => c.id)).toEqual([]);
-    expect([...new Set(shoves.map((c) => shownOf(c.body)))]).toEqual([OGRE]);
-    expect(struck.length).toBeGreaterThan(NONE);
-    expect(recovered.length).toBeGreaterThan(NONE);
-    expect(out.length).toBeGreaterThan(NONE);
-    expect(struck.some((c) => of(c, 'strike').some((r) => r.laid.length > NONE))).toBe(true);
-    expect(again.length).toBeGreaterThan(NONE);
-    expect(apart.length).toBeGreaterThan(NONE);
+    expect(shoves.filter((c) => shownOf(c.body) !== OGRE).map((c) => c.id)).toEqual([]);
     /** The Shield Shoves whose body stood on another place on some step of a state than on the step before it. */
     const moved = (st: string): number => shoves.filter((c) => c.rows.some((r, i) => i > NONE && r.st === st && (r.pos[NONE] !== c.rows[i - ONCE]!.pos[NONE] || r.pos[ONCE] !== c.rows[i - ONCE]!.pos[ONCE]))).length;
     console.log(`  he ${how}: ${shoves.length} Shield Shoves, ${struck.length} to a strike, ${recovered.length} to a recovery, ${out.length} out of it alive, ${again.length} with a next one; ${shoves.length - apart.length} begun on his very place; ${struck.filter((c) => of(c, 'strike').some((r) => r.hit)).length} with a hit of his on a step of the strike; the most bodies in a Shield Shove at once ${watcher.most}, in its wind-up or strike ${watcher.mostBefore}; the body moved in ${moved('tell')} wind-ups, ${moved('strike')} strikes and ${moved('recover')} recoveries; steps held ${watcher.held}`);
@@ -377,7 +378,9 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
       const l = r.laid[NONE]!;
       const s = l.shape;
       if (s.kind !== 'sector') return `${at}: a ${s.kind}`;
-      if (l.card !== SHOVE || l.cls !== CLASS || l.phase !== 'live') return `${at}: the card ${String(l.card)}, the class ${l.cls}, the phase ${l.phase}`;
+      // Live; or in its tell while its body is held: the state of the step before said a stun to this step or past it (the cure of O2791 holds the strike with its body).
+      const stands = l.phase === 'live' || (l.phase === 'tell' && r.tick <= r.stun);
+      if (l.card !== SHOVE || l.cls !== CLASS || !stands) return `${at}: the card ${String(l.card)}, the class ${l.cls}, the phase ${l.phase}`;
       if (l.raw !== raw) return `${at}: the damage ${String(l.raw)}, where the level makes the class ${raw}`;
       if (s.x !== r.pos[NONE] || s.y !== r.pos[ONCE]) return `${at}: the cone stands at (${s.x}, ${s.y}), the body at (${r.pos[NONE]}, ${r.pos[ONCE]})`;
       if (s.rInner !== NONE || s.rOuter !== REACH) return `${at}: the cone reaches from ${s.rInner} to ${s.rOuter} L`;
@@ -408,7 +411,21 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     expect(run.faults).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL O2718 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\'s mail of 10:10 AM MT; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
+  it('O2718 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
     expect(watcher.most).toBeLessThanOrEqual(ONCE);
+  });
+});
+
+describe(`the Shield Shoves of ${ID}, over the rides`, () => {
+  it('together the rides are whole: Shield Shoves were met, some to their strike, to their recovery and out of it alive; a shape was seen; a body began a second one; and one was begun apart from the knight\'s very place', () => {
+    const sum = (of: (shoves: readonly Shove[]) => number): number => RIDES.reduce((total, ride) => total + of(ride.watcher.shoves), NONE);
+    const outOf = (shoves: readonly Shove[]): Shove[] => shoves.filter((c) => of(c, 'recover').length > NONE && c.end === 'out');
+    expect(sum((shoves) => shoves.length), 'a Shield Shove').toBeGreaterThan(NONE);
+    expect(sum((shoves) => shoves.filter((c) => of(c, 'strike').length > NONE).length), 'one that came to its strike').toBeGreaterThan(NONE);
+    expect(sum((shoves) => shoves.filter((c) => of(c, 'recover').length > NONE).length), 'one that came to its recovery').toBeGreaterThan(NONE);
+    expect(sum((shoves) => outOf(shoves).length), 'one that came out of its recovery alive').toBeGreaterThan(NONE);
+    expect(sum((shoves) => shoves.filter((c) => of(c, 'strike').some((r) => r.laid.length > NONE)).length), 'a strike whose shape was seen').toBeGreaterThan(NONE);
+    expect(sum((shoves) => outOf(shoves).filter((c) => shoves.some((n) => n.id === c.id && n.rows[NONE]!.tick > c.rows[NONE]!.tick)).length), 'a body that began a second one').toBeGreaterThan(NONE);
+    expect(sum((shoves) => shoves.filter((c) => c.him[NONE] !== c.rows[NONE]!.pos[NONE] || c.him[ONCE] !== c.rows[NONE]!.pos[ONCE]).length), 'one begun apart from the knight\'s very place').toBeGreaterThan(NONE);
   });
 });

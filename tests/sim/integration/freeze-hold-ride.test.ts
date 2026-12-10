@@ -139,6 +139,22 @@
 // forms `regular`, `elite`, `namedElite`) and of a move farther than the slack of a sum of floats. The
 // hand also lays where a body of an event stands in no part of a card, for the event's clause and the
 // clause of its thaw.
+// A FOURTH EXPECTED FAILURE, THE STAGE OF ONE STEP (the lead's ruling ct72 (2) of Dec 10, 2026, 3:24 PM
+// MT: "a Freeze laid after the enemies move leaves a standing strike live for the riders step of that
+// same step. LR80 says a Freeze stops the body and all its clocks, so that strike should not land: a
+// FAULT, a small one"; the keeper's row O2842 by his mail of 3:29 PM MT; the cure is the enemies'
+// builder's). The loop's order is the cause to be read: the bodies move, then the weapons fire and the
+// field collects, then the knight takes the hits; a Freeze of a weapon or of the Phial is laid after the
+// bodies' move of its step. On the fifth ride the hand holds nearly every body, so no strike of a body
+// not yet held lands there (counted: none). So: the first ride of the four is the scout as well, behind
+// three doors more that read and write nothing, and finds every step on which a strike that stands with
+// its body (a hazard of the body, of the hit's attack, with the shape it had before the move, or laid in
+// that move) landed on the knight, of a soft body in view that no hold held. A sixth ride plays the
+// same level and seed on the plain modules to the first such step, and there, after the field's
+// `collect`, the hand lays the Phial's Freeze once on every living body in view. Up to that call the
+// ride is the scout's, step for step. The clause: no strike that stands with its body lands on the
+// knight on that step of a body the hand froze on it. A clause of its own asks that the scout found
+// such a step, that the ride ran to it, that the hand laid once and that the scout's body stood held.
 // NOT HELD HERE: the multiplier of a mutation's Freeze under its cap; the two stacks of Chill a body takes
 // in its immunity; that a hard body in a committed tell takes the slow in the Freeze's place (the moves
 // of a hard body at that very slow are counted); how the immunity runs for a Freeze the Phial laid over
@@ -148,9 +164,12 @@
 // prop", and the parting of a body on the one first move of the Phial's hold, when it shows no Freeze
 // yet; of its (b), that the strike that goes on at the thaw lands (the clauses of the thaw ask the part,
 // the hazard and their lengths, not the hit), and a body with a strike that stood and a shot loosed of
-// one attack's name at once (the hit is then read as the strike's); a hit on the step a Freeze is laid
-// after the moves (counted, before the lead); of the thaw of a body of an event, the steps after the
-// first; a frozen body's touch (ruled no fault: counted); the cooldowns, the arrival grace,
+// one attack's name at once (the hit is then read as the strike's); of the Freeze laid after the moves
+// (O2842), a weapon's or a pickup's own in the rides (the watch counts such hits: none met), a body in
+// the tell of its card on that step, a shot (taken by the name of its attack: an attack a hazard of
+// which had another shape after a move than before it on the scout's ride is left out whole, its
+// standing hazards too), and any step but the first the scout found; of the thaw of a body of an
+// event, the steps after the first; a frozen body's touch (ruled no fault: counted); the cooldowns, the arrival grace,
 // a rally's link, a land rule's step (the module's own bag: tests/sim/enemies); a lord, a part, a helper;
 // other levels and lands; anything painted or heard.
 // No number of the game is typed: the cap and the lengths are the data's, the levels are the roster's and
@@ -162,7 +181,7 @@ import { PICKUP } from '../../../src/sim/field/index';
 import { ZOOM_NONE, buildModules, levelId, ticksOf } from '../../../src/sim/index';
 import type { Ctx, Enemy, LevelId, Modules, RunStart, SimEvent, State } from '../../../src/sim/index';
 import { BED_SEEDS, FightRider, bedRun, data, start } from './bed';
-import type { BedRun } from './bed';
+import type { BedRider, BedRun } from './bed';
 import { rideLimit } from './limits';
 
 rideLimit();
@@ -685,6 +704,119 @@ function staged(): { modules: Modules; seen: Staged; watch: Seen } {
   return { modules, seen, watch: watch.seen };
 }
 
+/** A rider behind a count of the loop's steps: the bed asks its rider once a step, so the count on a step is that step's number. */
+function counted(rider: BedRider): BedRider & { steps: number } {
+  return { steps: NONE, inputs(state) { this.steps += ONCE; return rider.inputs(state); } };
+}
+const inViewOf = (state: State, e: Enemy): boolean => Math.abs(e.pos.x - state.view.x) <= state.view.w / TWO + e.radius && Math.abs(e.pos.y - state.view.y) <= state.view.h / TWO + e.radius;
+const shapesOf = (state: State): Map<number, string> => new Map(state.hazards.map((h) => [h.id, JSON.stringify(h.shape)]));
+/**
+ * A strike that stands with its body, for the clause of the Freeze laid after the moves (O2842): a hazard of the body, of
+ * the hit's attack, with the shape it had before the move, or laid in this move by an attack that is no shot. A shot in
+ * flight has another shape after a move than before it, and flies on (LR80).
+ */
+function standsWith(state: State, shapes: ReadonlyMap<number, string>, shots: ReadonlySet<string>, body: number, attack: string): boolean {
+  return attack !== TOUCH && state.hazards.some((h) => h.ownerId === body && h.attack === attack && (shapes.has(h.id) ? shapes.get(h.id) === JSON.stringify(h.shape) : !shots.has(h.attack)));
+}
+/** A step of a ride on which a strike that stands with its body landed on the knight, of a soft body in view that no hold held. */
+interface Due { step: number; tick: number; body: number; form: string; attack: string }
+/**
+ * The scout: a ride's modules behind three doors that read and write nothing. What it finds: every such step
+ * (its `standsWith` takes no attack for a shot: the list is cut by `flew` when the ride is whole), and the attacks
+ * a hazard of which had another shape after a move than before it.
+ */
+function scouted(base: Modules, rider: { readonly steps: number }): { modules: Modules; due: Due[]; flew: Set<string> } {
+  const due: Due[] = [];
+  const flew = new Set<string>();
+  let shapes = new Map<number, string>();
+  const modules: Modules = {
+    ...base,
+    enemies: {
+      ...base.enemies,
+      move(state, ctx) {
+        shapes = shapesOf(state);
+        base.enemies.move(state, ctx);
+      },
+    },
+    boss: {
+      ...base.boss,
+      move(state, ctx) {
+        base.boss.move(state, ctx);
+        for (const h of state.hazards) if (shapes.has(h.id) && shapes.get(h.id) !== JSON.stringify(h.shape)) flew.add(h.attack);
+      },
+    },
+    rider: {
+      ...base.rider,
+      takeHits(state, ctx) {
+        const sent = (ctx as Ctx & { events?: readonly SimEvent[] }).events ?? [];
+        const from = sent.length;
+        base.rider.takeHits(state, ctx);
+        for (const event of sent.slice(from)) {
+          if (event.type !== 'riderHit') continue;
+          const e = state.enemies.find((x) => x.id === event.from);
+          if (e === undefined || e.gone || !SOFT.includes(e.form) || state.clock.tick < e.stunUntil || !inViewOf(state, e)) continue;
+          if (standsWith(state, shapes, flew, e.id, event.attack)) due.push({ step: rider.steps, tick: state.clock.tick, body: e.id, form: e.form, attack: event.attack });
+        }
+      },
+    },
+  };
+  return { modules, due, flew };
+}
+/** What the stage of one step saw: the layings of the hand, whether the scout's body stood held by it, and the hits of that step of a body it froze. */
+interface OneStep { laid: number; held: boolean; late: string[]; loosed: number }
+/**
+ * The stage of one step (the lead's ruling ct72 (2) of Dec 10, 2026, 3:24 PM MT; the keeper's O2842): the plain modules,
+ * and the test's hand that lays the Phial's Freeze once, after the field's `collect` of the step the scout found, by the
+ * very call the field makes at a Phial's touch. Up to that call the ride is the scout's, step for step.
+ */
+function laidOnce(due: Due, shots: ReadonlySet<string>): { modules: Modules; seen: OneStep } {
+  const base = buildModules();
+  const seen: OneStep = { laid: NONE, held: false, late: [], loosed: NONE };
+  const mine = new Set<number>();
+  let shapes = new Map<number, string>();
+  const modules: Modules = {
+    ...base,
+    enemies: {
+      ...base.enemies,
+      move(state, ctx) {
+        shapes = shapesOf(state);
+        base.enemies.move(state, ctx);
+      },
+    },
+    field: {
+      ...base.field,
+      collect(state, ctx) {
+        base.field.collect(state, ctx);
+        const freeze = base.weapons.freeze;
+        const tick = state.clock.tick;
+        if (freeze === undefined || tick !== due.tick || seen.laid > NONE) return;
+        seen.laid += ONCE;
+        const inView = state.enemies.filter((e) => !e.gone && inViewOf(state, e));
+        for (const e of inView) freeze(state, ctx, e.id, PHIAL_S, PHIAL_SLOW, PHIAL_SLOW_S, PICKUP.phial);
+        for (const e of inView) if (tick < e.stunUntil && SOFT.includes(e.form)) mine.add(e.id);
+        seen.held = mine.has(due.body);
+      },
+    },
+    rider: {
+      ...base.rider,
+      takeHits(state, ctx) {
+        const sent = (ctx as Ctx & { events?: readonly SimEvent[] }).events ?? [];
+        const from = sent.length;
+        base.rider.takeHits(state, ctx);
+        if (state.clock.tick !== due.tick || seen.laid === NONE) return;
+        for (const event of sent.slice(from)) {
+          if (event.type !== 'riderHit' || event.attack === TOUCH) continue;
+          const e = state.enemies.find((x) => x.id === event.from);
+          if (e === undefined || !mine.has(e.id) || !(state.clock.tick < e.stunUntil)) continue;
+          if (standsWith(state, shapes, shots, e.id, event.attack)) seen.late.push(`the step ${state.clock.tick}, body ${e.id}, ${e.form}, in ${partOf(e)}, frozen by the test's hand on this step, after the moves: its ${event.attack} landed on the knight, ${event.taken} taken of ${event.raw}`);
+          else seen.loosed += ONCE;
+        }
+      },
+    },
+  };
+  return { modules, seen };
+}
+
 /** The bed's start with a level in its place, no save's first run, a view of 1 by name, the knight kept alive. */
 function startOn(level: LevelId): RunStart {
   return { ...start, level, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE };
@@ -697,9 +829,24 @@ function watchOf(level: LevelId): number {
 /** The rides: each level on each seed of the bed, the bed's fighter, behind the watch. */
 const RIDES = LEVELS.flatMap((level) => BED_SEEDS.map((seed) => {
   const watch = watched();
-  const run = bedRun(`a Freeze on ${level}, the bed's fighter, seed ${seed}`, seed, new FightRider(), { start: startOn(level), capSteps: watchOf(level), modules: watch.modules });
-  return { level, seed, seen: watch.seen, run };
+  // The first ride is the scout of the stage of one step too: three doors more that read, and a count of its steps.
+  const rider = counted(new FightRider());
+  const scout = level === LEVELS[NONE] && seed === BED_SEEDS[NONE] ? scouted(watch.modules, rider) : null;
+  const run = bedRun(`a Freeze on ${level}, the bed's fighter, seed ${seed}`, seed, rider, { start: startOn(level), capSteps: watchOf(level), modules: scout?.modules ?? watch.modules });
+  return { level, seed, seen: watch.seen, run, scout, counted: rider.steps };
 }));
+/** The stage of one step: the first ride again on the plain modules, to the first step its scout found, the hand laying once on it. Null where the scout found none. */
+const ONE = (() => {
+  const first = RIDES[NONE];
+  const scout = first?.scout ?? null;
+  if (first === undefined || scout === null) return null;
+  const all = scout.due.filter((d) => !scout.flew.has(d.attack));
+  const due = all[NONE];
+  if (due === undefined) return null;
+  const stage = laidOnce(due, scout.flew);
+  const run = bedRun(`a Freeze laid once by the test's hand on ${first.level}, the bed's fighter, seed ${first.seed}, on the step ${due.step}`, first.seed, new FightRider(), { start: startOn(first.level), capSteps: due.step, modules: stage.modules });
+  return { level: first.level, seed: first.seed, due, found: all.length, shots: [...scout.flew].sort(), counted: first.counted, steps: first.run.steps, seen: stage.seen, run };
+})();
 /** The stage: the first level on the bed's first seed, the bed's fighter, the same half, the test's hand laying the Phial's Freeze. */
 const STAGE = (() => {
   const level = LEVELS[NONE]!;
@@ -908,6 +1055,20 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
 
   it('at the thaw a body of an event "is not set to its side in one step" (the lead\'s rulings ct70 and ct71 of Dec 10, 2026, 2:14 and 2:39 PM MT): on the stage, on the first move it is not held on, with no push waiting, it goes no farther than its own travel of that move, the separation\'s cap and one step out of the lane of that same cap together', () => {
     expect(STAGE.seen.leap.slice(NONE, SAID).join('\n')).toBe('');
+  });
+
+  it('the stage of one step is whole: the scout found a step on which a strike that stands with its body landed of a soft body no hold held, the ride ran to that step, the hand laid the Phial\'s Freeze once on it after the moves, and that body stood held by it', () => {
+    expect(ONE, 'a step the scout found').not.toBeNull();
+    const one = ONE!;
+    console.log(`the stage of one step on ${one.level}, seed ${one.seed}: the scout found ${one.found} such steps on its ride (the attacks that are shots: ${one.shots.join(', ') || 'none'}); the first is the step ${one.due.step}, tick ${one.due.tick}, body ${one.due.body}, ${one.due.form}, its ${one.due.attack}; the ride ran ${one.run.steps} steps, the hand laid ${one.seen.laid}, the body held ${String(one.seen.held)}; hits on that step of a body the hand froze: of a strike that stands with its body ${one.seen.late.length}, of a shot loosed ${one.seen.loosed}`);
+    expect(one.counted, 'the count of the rider\'s calls is the ride\'s steps').toBe(one.steps);
+    expect(one.run.steps).toBe(one.due.step);
+    expect(one.seen.laid).toBe(ONCE);
+    expect(one.seen.held).toBe(true);
+  });
+
+  it.fails(`EXPECTED FAIL O2842 (the lead's ruling ct72 (2) of Dec 10, 2026, 3:24 PM MT, on LR80; the row by the keeper's mail of 3:29 PM MT; the cure is the enemies' builder's): "a Freeze laid after the enemies' move leaves a standing strike live for the rider's step of that same step ... that strike should not land": on the stage of one step no strike that stands with its body lands on the knight of a body the hand froze on that step`, () => {
+    expect(ONE!.seen.late.join('\n')).toBe('');
   });
 
   it('the watch moved nothing: the last ride on the plain modules ends as the watched one', () => {
