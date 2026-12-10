@@ -104,6 +104,7 @@ import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../gl
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
+import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hunt';
 import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
@@ -996,8 +997,17 @@ const HUNT_MARK_BASE = Number.MAX_SAFE_INTEGER - 9000;
  * no place of the ring is stronger than the strength said.
  */
 const HUNT_MARK = { arcs: 4, halfRad: 0.5, over: 1.2, edgeWideL: 0.075, coreWideL: 0.035, pale: 0xd9ccff, firm: 0.55 } as const;
-type HuntMarkWay = 'cap' | 'firm' | 'twin';
+type HuntMarkWay = 'cap' | 'firm' | 'twin' | 'game';
 let huntMarkWay: HuntMarkWay | null = null;
+/**
+ * THE WAY `game` (Dec 9, 2026, 10:30 PM MT; the mark's own painter is built, ../hunt.ts huntMark, and waits on the rules' word reaching a main): the twin is
+ * listed as before, in the Pyre Nova's ring's layer, with the mark's own ticks and the foe's own body radius, and THE GAME'S OWN PAINTER is handed it with the
+ * rules' word, at the plan's cap. `huntMarkLeft`: for a sheet of the fade, the ticks the mark has left on the tick drawn (this one counted), laid by hand on
+ * every marked foe; null: the rules' own time left. Nothing of it in the game.
+ */
+let huntMarkLeft: number | null = null;
+const huntMarkLife = (): number => ticksOf(settingNumber('f_wildhunt_mark_s'));
+const gameHuntMark = huntMark(effects, settingNumber('weapon_ground_alpha_max'));
 let huntMarkBefore: { painter: WorldPainter | null } | null = null;
 const isHuntMark = (id: number): boolean => id <= HUNT_MARK_BASE && id > HUNT_MARK_BASE - 1000;
 /** The foes the rules hold marked on this tick: each with the tick its mark ends. */
@@ -1015,7 +1025,12 @@ function huntMarked(st: State): { foe: State['enemies'][number]; until: number }
 function withHuntMarks(st: State): State {
   if (!huntMarkWay) return st;
   const now = st.clock.tick;
-  const twins = huntMarked(st).map(({ foe }) => ({ id: HUNT_MARK_BASE - (foe.id % 1000), slot: 0, weapon: PYRE_LOOK, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'ring', x: foe.pos.x, y: foe.pos.y, rInner: 0, rOuter: foe.radius * HUNT_MARK.over } }));
+  const game = huntMarkWay === 'game', life = huntMarkLife();
+  const twins = huntMarked(st).map(({ foe, until }) => {
+    // the rules' `until` is the first tick the foe is marked no more (huntMarked reads `> now`): the mark's last tick is the one before
+    const last = game ? (huntMarkLeft !== null ? now + huntMarkLeft - 1 : until - 1) : now;
+    return { id: HUNT_MARK_BASE - (foe.id % 1000), slot: 0, weapon: PYRE_LOOK, form: 'base', from: game ? last - life + 1 : now, until: last, phase: 'live', shape: { kind: 'ring', x: foe.pos.x, y: foe.pos.y, rInner: 0, rOuter: game ? foe.radius : foe.radius * HUNT_MARK.over } };
+  });
   return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
 }
 /** The mark laid on a twin: the separated arcs, each a dark edge, a pale core and a dark edge side by side; as paint alone, at the strength said. */
@@ -1883,17 +1898,24 @@ const effectsDev = {
     });
   },
   /**
-   * THE WILD HUNT'S MARK, A SHEET'S STAND-IN (see `withHuntMarks`): `cap` and `firm` list the twins and paint the mark on them at that strength (HUNT_MARK), `twin` lists them and paints nothing,
+   * THE WILD HUNT'S MARK, A SHEET'S STAND-IN (see `withHuntMarks`): `cap` and `firm` list the twins and paint the mark on them at that strength (HUNT_MARK), `game` hands them to the game's own painter (../hunt.ts) with `left` ticks left (null: the rules' own), `twin` lists them and paints nothing,
    * null takes them away. Every other ring of the Pyre Nova's look goes to the painter it had.
    */
-  huntMarks(way: HuntMarkWay | null): void {
+  /** The mark's whole time and the ticks of its fade, as the game's painter counts them (../hunt.ts, MARK.fadeLast): for a sheet's choice of the ticks left it lays. */
+  huntMarkTimes(): { life: number; fade: number } {
+    const life = huntMarkLife();
+    return { life, fade: Math.round(life * MARK_LOOK.fadeLast) };
+  },
+  huntMarks(way: HuntMarkWay | null, left: number | null = null): void {
     huntMarkWay = way;
+    huntMarkLeft = way === 'game' ? left : null;
     const before = (huntMarkBefore ??= { painter: lookFor('shape', PYRE_LOOK, ANY) }).painter;
     if (!way) { if (before) register('shape', PYRE_LOOK, ANY, before); return; }
     register('shape', PYRE_LOOK, ANY, Object.assign((item: WorldItem, sink: WorldSink): void => {
       if (!isHuntMark(item.id)) { before?.(item, sink); return; }
       if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
       else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
+      else if (huntMarkWay === 'game') gameHuntMark({ ...item, what: HUNT_MARK_WORD }, sink);
     }, { dimInMark: true as const }));
   },
   /**
