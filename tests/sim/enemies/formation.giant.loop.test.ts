@@ -7,6 +7,10 @@
 // little off the giant's row, within the rule's bound to the side, runs along a grid axis and not at him.
 // The knight is steered off the row by the rider's own module and then left; his health is made whole before
 // every step; he carries no weapon. Every number of the game is read from the data.
+// A LANE IS READ FROM ITS HAZARD'S MARK (laneOfMark: the card's rectangle, which the mark carries for the
+// paint), never from the shape the hazard is told by: that shape was a capsule while the stand-in of
+// BUILD-36 stood and is the contract's box after it (src/sim/boss/lane.ts, laneTold), and this file holds
+// the same on either.
 // THE COUNT (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern"):
 // a Ram the rule gave its axis is one place of the rule's cap on every tick from its tell until the boss
 // says its end (EnemiesModule.landRuleEnded, heard here by a wrap of the door that hands every word on).
@@ -20,6 +24,7 @@ import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '
 import type { InputBody, LevelId, Vec } from '../../../src/sim/index';
 import { levels } from '../../../src/data/index';
 import { FORMATION_GIANTS, GRID_AXES, formationInPlay, formationMeasures, inPattern } from '../../../src/sim/enemies/formation';
+import { laneOfMark } from '../../../src/sim/boss/lane';
 
 /**
  * The time limit of one test of this file, in the machine's milliseconds (the lead's rule of Dec 4, 2026,
@@ -101,8 +106,9 @@ function ride(): { reached: boolean; lanes: Lane[] } {
     for (const h of state.hazards) {
       if (h.owner !== 'boss' || h.ownerId !== body.id || seen.has(h.id)) continue;
       seen.add(h.id);
-      if (h.shape.kind !== 'capsule') continue;
-      lanes.push({ dir: unit(h.shape.x1 - h.shape.x0, h.shape.y1 - h.shape.y0), plain: unit(state.rider.pos.x - body.pos.x, state.rider.pos.y - body.pos.y) });
+      const lane = laneOfMark(h);
+      if (lane === null) continue;
+      lanes.push({ dir: unit(lane.x1 - lane.x0, lane.y1 - lane.y0), plain: unit(state.rider.pos.x - body.pos.x, state.rider.pos.y - body.pos.y) });
     }
   }
   return { reached, lanes };
@@ -167,7 +173,7 @@ function counted(): Counted {
     for (const h of state.hazards) {
       if (h.owner !== 'boss' || h.ownerId !== body.id || seen.has(h.id)) continue;
       seen.add(h.id);
-      if (h.shape.kind !== 'capsule' || note === undefined || note.at < 0 || h.tellAt !== note.at) continue;
+      if (laneOfMark(h) === null || note === undefined || note.at < 0 || h.tellAt !== note.at) continue;
       out.ruled += 1;
       open = true;
     }
@@ -327,7 +333,7 @@ function risen(): Risen {
       if (h.owner !== 'boss' || h.ownerId !== body.id || seen.has(h.id)) continue;
       seen.add(h.id);
       told = true;
-      if (!rose && h.shape.kind === 'capsule' && note !== undefined && note.at >= 0 && h.tellAt === note.at) ram = h.id;
+      if (!rose && laneOfMark(h) !== null && note !== undefined && note.at >= 0 && h.tellAt === note.at) ram = h.id;
     }
     if (rose) {
       // The giant's next card is told: the ride's reading is over.
