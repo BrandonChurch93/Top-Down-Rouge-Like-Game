@@ -2,6 +2,7 @@
 // expected upgrades, all upgrades. All three ride with the same skill; only their permanent ranks differ.
 import { dataTableIds, dataTableNumber, pricePerRankWeights, settings } from '../src/data/index';
 import type { DataTableId } from '../src/data/index';
+import { loanAt } from '../src/sim/cards/index';
 import { firstRideStart } from '../src/sim/contract/index';
 import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
 import type { CampaignRule, RiderName } from './plan';
@@ -172,9 +173,19 @@ export interface RiderStartOptions {
   rodeBefore?: boolean;
 }
 
-/** The start of a rider on a level. Everything but the ranks, the Revive, the first run and the model's way is a new save's first Ride. */
+/**
+ * The start of a rider on a level. Everything but the ranks, the Revive, the first run, the model's way and the
+ * find the level lends is a new save's first Ride.
+ * PICK (game-plan/GAME-PLAN-exact-rules.md l.67, E1, "If not bought at Ride, add only that level's loan", and
+ * l.75, E5, "Before purchase, every later Ride on this reveal level lends it again", speak of a Ride of the
+ * game; no line says a rider of the tables is lent it): the rider starts the level as a player of the app does,
+ * the loan laid by the rules' own function as the app lays it (src/app/core.ts, start.loan = loanAt(start.level,
+ * start.poolUnlocks)). No rider has bought a find, so every level of the reveal schedule lends its own. To undo:
+ * drop `loan` from `base`.
+ */
 export function riderStart(rider: RiderName, options: RiderStartOptions): RunStart {
-  const base: RunStart = { ...firstRideStart(options.data), level: options.level, view: { ...options.view }, modelWay: options.modelWay };
+  const first = firstRideStart(options.data);
+  const base: RunStart = { ...first, level: options.level, view: { ...options.view }, modelWay: options.modelWay, loan: loanAt(options.level, first.poolUnlocks) };
   if (rider === 'none') return base;
   if (rider === 'expected') {
     const banked = options.banked ?? 0;

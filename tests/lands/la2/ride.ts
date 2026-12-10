@@ -17,6 +17,7 @@
 import { NO_TICK, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
 import type { DataId, InputBody, LevelData, RunStart, State } from '../../../src/sim/index';
 import type { LevelFight } from '../../../src/sim/contract/index';
+import type { Play as RunnerPlay } from '../../../src/sim/enemies/plunderer';
 import { proseNumber } from '../../../src/data/index';
 import { bodyIdOf } from '../../../src/sim/boss/kit';
 import { loanAt } from '../../../src/sim/cards/index';
@@ -117,6 +118,8 @@ export interface SeenBarrier {
   lastTick: number;
   /** The stage of the fight that stood when it was first seen; null with no fight. */
   stage: string | null;
+  /** The ring of the fight that stood when it was first seen (its middle and its radius in L); null with none. */
+  ring: { x: number; y: number; r: number } | null;
 }
 
 /** A neutral ground of a fight's signature (the contract's BossFight.grounds, FightGround) as the watcher saw it. */
@@ -136,6 +139,64 @@ export interface SeenGround {
   side: number | null;
 }
 
+/**
+ * The plan's word for the role of the gold runner (game-plan/ENEMIES-behaviours.md l.486, "### Plunderer"), as
+ * a body carries it in `role`, and the name of its hand's bag on the body (src/sim/enemies/plunderer.ts,
+ * playOf). Words, no number of the game.
+ */
+export const RUNNER_ROLE = 'Plunderer';
+const RUNNER_BAG = 'plunderer';
+/** The line of the gold a killed runner leaves (src/sim/field/index.ts; BALANCE.md l.197, "a purse"). */
+export const PURSE_LINE = 'purse';
+
+/** A burst of a gold runner as the watcher first saw it stand in the body's bag. */
+export interface SeenBurst {
+  /** The first tick the watcher saw it (the hand starts it in the step before). */
+  tick: number;
+  /** The tick the Sprint ends and the tick the rest after it ends, as they last stood (a freeze shifts both). */
+  until: number;
+  restUntil: number;
+  /** How far the rider stood from the body's middle on that tick, in L. */
+  away: number;
+}
+
+/** A gold runner (the land's Plunderer) as the watcher followed it from its first tick to its last. */
+export interface SeenRunner {
+  id: number;
+  body: DataId;
+  tougher: boolean;
+  hpClass: string;
+  /** The world's tick and the wave clock's tick it was first seen on, and last. */
+  tick: number;
+  wave: number;
+  lastTick: number;
+  lastWave: number;
+  /** The tick its hand first saw it in the view (the start of its escape clock), as it last stood; NO_TICK while it was not. */
+  seenAt: number;
+  /** Its health when last seen, of its most. */
+  lastHp: number;
+  maxHp: number;
+  /** Where it last stood. */
+  x: number;
+  y: number;
+  /** True once its one kick was spent. */
+  kicked: boolean;
+  bursts: SeenBurst[];
+  /** The most runners that stood on the field at once while it lived, itself counted. */
+  mostAtOnce: number;
+  /** True while a fight stood (warning to the ring's fall) on its last tick. */
+  lastInFight: boolean;
+}
+
+/** A purse of gold on the ground as the watcher first saw it. */
+export interface SeenPurse {
+  id: number;
+  tick: number;
+  gold: number;
+  x: number;
+  y: number;
+}
+
 /** A hand as the watcher first saw it open. */
 export interface SeenHand {
   handNo: number;
@@ -152,10 +213,19 @@ export interface Seen {
   barriers: SeenBarrier[];
   /** The neutral grounds of the fights' signatures, in the order they were first seen. */
   grounds: SeenGround[];
+  /** The gold runners, in the order they were first seen, and the purses of gold laid on the ground. */
+  runners: SeenRunner[];
+  purses: SeenPurse[];
   /** For each effect word: the most hazards of it standing at once (tell or live), and the tick. */
   mostAtOnce: Record<string, { count: number; tick: number }>;
   /** The gate ticks the watcher was asked on. */
   asked: number;
+}
+
+/** The ring of the fight that stands, as three plain numbers; null with no fight or no ring. */
+function ringOf(state: State): { x: number; y: number; r: number } | null {
+  const ring = state.boss?.ring ?? null;
+  return ring === null ? null : { x: ring.x, y: ring.y, r: ring.r };
 }
 
 /**
@@ -171,7 +241,9 @@ export class Watcher implements BedRider {
   private readonly handNos = new Set<number>();
   private readonly barrierById = new Map<number, SeenBarrier>();
   private readonly groundByKey = new Map<string, SeenGround>();
-  readonly seen: Seen = { bodies: [], hazards: [], hands: [], barriers: [], grounds: [], mostAtOnce: {}, asked: NONE };
+  private readonly runnerById = new Map<number, SeenRunner>();
+  private readonly purseIds = new Set<number>();
+  readonly seen: Seen = { bodies: [], hazards: [], hands: [], barriers: [], grounds: [], runners: [], purses: [], mostAtOnce: {}, asked: NONE };
 
   inputs(state: State): InputBody[] {
     this.read(state);
@@ -197,10 +269,48 @@ export class Watcher implements BedRider {
         parentBody: parent?.body ?? null, tick, wave, maxHp: e.maxHp, radius: e.radius,
       });
     }
+    // The gold runners, every tick they stand: the watcher reads the body and its hand's bag and makes neither.
+    const runners = state.enemies.filter((e) => e.role === RUNNER_ROLE && !e.gone);
+    for (const e of runners) {
+      let was = this.runnerById.get(e.id);
+      if (was === undefined) {
+        was = {
+          id: e.id, body: e.body, tougher: e.tougher === true, hpClass: e.hpClass, tick, wave, lastTick: tick, lastWave: wave,
+          seenAt: NO_TICK, lastHp: e.hp, maxHp: e.maxHp, x: e.pos.x, y: e.pos.y, kicked: false, bursts: [], mostAtOnce: NONE, lastInFight: false,
+        };
+        this.runnerById.set(e.id, was);
+        seen.runners.push(was);
+      }
+      was.lastTick = tick;
+      was.lastWave = wave;
+      was.lastHp = e.hp;
+      was.x = e.pos.x;
+      was.y = e.pos.y;
+      was.lastInFight = state.boss !== null;
+      was.mostAtOnce = Math.max(was.mostAtOnce, runners.length);
+      const play = e.ai[RUNNER_BAG] as RunnerPlay | undefined;
+      if (play === undefined) continue;
+      was.seenAt = play.seenAt >= NONE ? play.seenAt : NO_TICK;
+      was.kicked = play.kicked;
+      const last = was.bursts[was.bursts.length - ONE];
+      // A burst is a new one when its end lies past the rest of the last one seen: the hand starts none sooner
+      // (plunderer.ts, gaitAt), and a freeze shifts a burst and its rest by the same tick (hold).
+      if (play.burstUntil > tick && (last === undefined || play.burstUntil > last.restUntil)) {
+        was.bursts.push({ tick, until: play.burstUntil, restUntil: play.restUntil, away: Math.hypot(e.pos.x - state.rider.pos.x, e.pos.y - state.rider.pos.y) });
+      } else if (last !== undefined && play.restUntil >= last.restUntil && play.burstUntil <= last.restUntil) {
+        last.until = play.burstUntil;
+        last.restUntil = play.restUntil;
+      }
+    }
+    for (const c of state.field.coins) {
+      if (c.line !== PURSE_LINE || this.purseIds.has(c.id)) continue;
+      this.purseIds.add(c.id);
+      seen.purses.push({ id: c.id, tick, gold: c.gold, x: c.pos.x, y: c.pos.y });
+    }
     for (const b of state.field.barriers ?? []) {
       let was = this.barrierById.get(b.id);
       if (was === undefined) {
-        was = { id: b.id, owner: b.owner, what: b.what ?? null, shape: JSON.parse(JSON.stringify(b.shape)) as unknown, tick, until: b.until, lastTick: tick, stage: state.boss?.stage ?? null };
+        was = { id: b.id, owner: b.owner, what: b.what ?? null, shape: JSON.parse(JSON.stringify(b.shape)) as unknown, tick, until: b.until, lastTick: tick, stage: state.boss?.stage ?? null, ring: ringOf(state) };
         this.barrierById.set(b.id, was);
         seen.barriers.push(was);
       }

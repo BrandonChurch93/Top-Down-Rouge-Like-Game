@@ -12,7 +12,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BoxShape, DangerMarkKind, Hazard, Shape } from '../../../../src/sim/contract/index';
 import { enter, kit, lordFixture, rideRound, tick, toPhase } from './helpers';
-import { takeWords } from './plan-lords';
+import { planCard, takeWords } from './plan-lords';
 
 /** The cards of lands 5 to 8 whose Tell is a lane or a line with a length and a width (ENEMIES-lords.md), by land. */
 const LANES: readonly (readonly [number, string])[] = [
@@ -30,7 +30,19 @@ const LANES: readonly (readonly [number, string])[] = [
 ];
 /** The plan's word for a lane's family in a Tell, and the contract's word for it (types.ts, DANGER_MARK_KINDS). */
 const WORDS: Record<string, DangerMarkKind> = { 'Charge lane': 'lane', Stampede: 'stampede', Bolt: 'boltLine', Fissure: 'fissure' };
-const familyOf = (heading: string): DangerMarkKind => WORDS[takeWords(heading, 'Tell', `(${Object.keys(WORDS).join('|')})`)[0]!]!;
+/**
+ * T50 and the lead's ruling on the keeper's row O2260 (types.ts, DANGER_MARK_KINDS: "'chevrons': a lane whose
+ * tell is the plan's way A, travelling chevrons ... Its maker writes it in place of 'lane'"; "chevrons grows
+ * by a lane whose own card words chevrons"): a Charge lane in whose Tell the plan names chevrons says
+ * 'chevrons' in place of 'lane'. Of these lanes the plan names them in the Low Diamonds' alone (l.420, "FX6-2
+ * chevrons chase along the snow cuts"), which a test below holds.
+ */
+const CHEVRONS: DangerMarkKind = 'chevrons';
+const namesChevrons = (heading: string): boolean => /\bchevrons\b/.test(planCard(heading)['Tell']!.text);
+const familyOf = (heading: string): DangerMarkKind => {
+  const family = WORDS[takeWords(heading, 'Tell', `(${Object.keys(WORDS).join('|')})`)[0]!]!;
+  return family === 'lane' && namesChevrons(heading) ? CHEVRONS : family;
+};
 const nameOf = (heading: string): string => heading.slice(heading.indexOf('. ') + 2, heading.indexOf(','));
 
 /** The rides: how far from the lord the rider circles, in parts of the ring, and his turn a tick, in parts of a turn. */
@@ -63,6 +75,11 @@ function inBox(c: Capsule, b: BoxShape): { back: number; front: number; side: nu
 }
 
 describe('a lord\'s lane of lands 5 to 8 carries its card\'s rectangle in its mark, and what is told or hurts lies inside it (O822, BUILD-36)', () => {
+  it('of these lanes the plan words chevrons in the Tell of the Low Diamonds alone, a Charge lane (l.420; O2260)', () => {
+    expect(LANES.filter(([, heading]) => namesChevrons(heading)).map(([, heading]) => nameOf(heading))).toEqual(['Low Diamonds']);
+    expect(familyOf(LANES.find(([, heading]) => namesChevrons(heading))![1])).toBe(CHEVRONS);
+  });
+
   for (const land of [5, 6, 7, 8]) {
     const cards = LANES.filter(([l]) => l === land).map(([, heading]) => ({ name: nameOf(heading), family: familyOf(heading) }));
     it(`land ${land}, ${RIDES.length} rides through every phase: ${cards.map((c) => `${c.name} (${c.family})`).join(', ')}`, () => {

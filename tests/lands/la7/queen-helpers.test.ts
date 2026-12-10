@@ -28,7 +28,9 @@
 // of the waves, and that kill leaves its pay on the field. The control of the land rule is the Horse-Thief's
 // hounds, which form their copy (tests/lands/la7/fights-ride.test.ts).
 //
-// ONE DIFFERENCE, an expected fail by rule R47: D2, "The other paces" (the keeper's row O2434).
+// NO DIFFERENCE IS LEFT. D2, "The other paces" (the keeper's row O2434), was an expected fail by rule R47
+// until the lords builder's cure (agent/land-5 d7090934, src/sim/boss/lords/frame.ts holdHelper) was merged
+// under this line by the lead's word (ld7n, 10:00 PM MT, Dec 9, 2026); it is a plain test since.
 //
 // No number of the game is typed here: each time, count and length is asked of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -357,13 +359,13 @@ describe('the Queen\'s hounds on the real loop, nothing of the knight\'s hitting
     });
   }
 
-  // RULE R47 (the lead, 3:41 PM MT, Dec 9, 2026): a difference is an expected fail that names its code, its
-  // lines of the plan and the owner of its cure; its row stands in tests/tools/skips.list.ts. The owner of
-  // the cure writes `it` for `it.fails` and takes the row out in the sha of the cure.
-  // WHAT IT HOLDS: the hound that is not let go stands on its entry place from its first tick to its
-  // removal, on each seed. The lords' frame holds a helper by Enemy.stunUntil, "which stops its pacing too"
-  // (src/sim/boss/lords/frame.ts, holdHelper); the contract's Enemy.holdAttackUntil stands since.
-  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-lords.md l.558, l.41; the cure is lords_builder\'s, the lords\' frame): the other hound paces', () => {
+  // D2, CURED (game-plan/ENEMIES-lords.md l.558, l.41). It was an expected fail by RULE R47 (the lead,
+  // 3:41 PM MT, Dec 9, 2026): the hound that is not let go stood on its entry place from its first tick to
+  // its removal, on each seed, held by Enemy.stunUntil. The lords builder's cure (agent/land-5 d7090934,
+  // src/sim/boss/lords/frame.ts, holdHelper) holds it by the contract's Enemy.holdAttackUntil, which leaves
+  // it its gait. Under RULE R53 and the lead's word (ld7n) the cure is merged under this line and the mark
+  // and its row of tests/tools/skips.list.ts are out in this sha, by the Land 7 team.
+  it('D2, cured (game-plan/ENEMIES-lords.md l.558, l.41; the lords\' frame): the other hound paces', () => {
     for (const { seed, name } of SEEDS) expect(rides.get(seed)!.hounds[1]!.path, name).toBeGreaterThan(0);
   });
 });

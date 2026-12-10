@@ -78,6 +78,57 @@ function keptThenBack(fight: number, off: number, gap: (feelers: number) => numb
   return { f, s, feelers };
 }
 
+/** The ticks of each leg of the walk of the test of the ids; the test's own, no number of the game. */
+const LEG_TICKS = 600;
+
+/**
+ * THE SIGN OF A SOLID'S ID (the contract builder's finding of Dec 7, 2026, 1:46 PM MT: a barrier's id of the
+ * real field is under zero, src/sim/field/barriers.ts, nextId, the first of a level -1; the bag's `roundOf`
+ * says -1 for none). A walk of three legs past a Medium solid of the id handed: at the knight beyond the
+ * solid, back at him on the side it came from, and at him beyond it again; on the second leg the kept turn is
+ * turned once to the other side, as the ring's wall turns it. What it did on each tick, and what it kept.
+ */
+function walkPast(fight: number, off: number, id: number): { trace: string[]; kept: number; dropped: number; metAgain: number } {
+  const f = bossFixture();
+  enter(f, fight);
+  const b = bossBody(f);
+  const ring = ringOf(f);
+  const s: Solid = { id, class: 'medium', shape: solidCircle(ring.x, ring.y + off * b.radius, f.data.number('prop_medium_radius_L')) };
+  f.state.field.solids = [s];
+  const from = at(ring, Math.PI, ring.r / 2);
+  let x = from.x;
+  while (solidGap(s.shape, x + GRID_L, from.y, b.radius) > 0) x += GRID_L;
+  b.pos = { x, y: from.y };
+  b.prev = { ...b.pos };
+  const trace: string[] = [];
+  let kept = 0;
+  let dropped = 0;
+  let metAgain = 0;
+  let was = false;
+  let once = false;
+  for (const [leg, angle] of [0, Math.PI, 0].entries()) {
+    rideTo(f, at(ring, angle, ring.r / 2));
+    let turned = false;
+    for (let i = 0; i < LEG_TICKS; i++) {
+      tick(f);
+      const o = own(f);
+      const keeps = o.round !== 0 && o.roundOf === id;
+      if (keeps) kept += 1;
+      if (keeps && !was && once) metAgain += 1;
+      if (!keeps && was) dropped += 1;
+      if (keeps) once = true;
+      was = keeps;
+      if (leg === 1 && keeps && !turned) {
+        o.round = -o.round;
+        o.roundTurned = true;
+        turned = true;
+      }
+      trace.push(`${b.pos.x} ${b.pos.y} ${o.round} ${o.roundTurned} ${keeps} ${o.phase}`);
+    }
+  }
+  return { trace, kept, dropped, metAgain };
+}
+
 /** The next tick on which the boss walks (a rest, or a giant's approach): where it stood before it. */
 function walkingTick(f: BossFixture, what: string): Vec {
   const b = bossBody(f);
@@ -93,6 +144,28 @@ function walkingTick(f: BossFixture, what: string): Vec {
   }
   throw new Error(`${what}: it never walked`);
 }
+
+describe('J KEPT TURN: the sign of the solid\'s id is nothing to the walk', () => {
+  it('a boss walks past a solid whose id is -1, the id of the real field\'s first barrier and the bag\'s word for none, tick for tick as past one whose id is over zero: the turn kept, dropped, kept again and turned once', () => {
+    let cases = 0;
+    for (const fight of [0, 1]) {
+      for (const off of [-1, 0, 1]) {
+        const what = `fight ${fight}, off ${off}`;
+        const over = walkPast(fight, off, 1);
+        const under = walkPast(fight, off, -1);
+        const deep = walkPast(fight, off, -2);
+        // The walk is one that keeps a turn, drops it and meets the solid again: else the test says nothing.
+        expect(over.kept, what).toBeGreaterThan(0);
+        expect(over.dropped, what).toBeGreaterThan(0);
+        expect(over.metAgain, what).toBeGreaterThan(0);
+        expect(under.trace, what).toEqual(over.trace);
+        expect(deep.trace, what).toEqual(over.trace);
+        cases += 1;
+      }
+    }
+    expect(cases).toBeGreaterThan(0);
+  });
+});
 
 describe('J KEPT TURN: the turn kept round a solid is dropped where the solid lies beyond the feelers', () => {
   it('a boss that keeps a turn round a solid and is then farther from it than the feelers reach, by a step of the grid, walks straight at the knight, the solid still between them', () => {

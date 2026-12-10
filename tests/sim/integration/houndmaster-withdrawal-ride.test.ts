@@ -56,17 +56,18 @@
 //   the return is whole: the fight ended inside the ride, one of his body came back and the director
 //     holds none, and an act of his began after;
 //   l.69, "Returns ... after a middle boss": he is born no sooner than the step the fight is over on;
+//   l.69, "Returns 0.50 s after a middle boss": he is born the return's gap (the setting) after that step
+//     (the director's cure of the enemies builder, 3ad9e850; the lead's ruling of Dec 9, 2026, 8:58 AM MT);
 //   l.69, "preserving health": he comes back with the health and the full health of the step before the
 //     warning;
 //   l.71 of the bosses, "each waits 0.40 s before it may attack": no act of his begins inside the
 //     arrival grace of his return;
 //   l.697 of the behaviours, "never restore an old aimed strike": his first act after it is a tell begun
 //     after it.
-// NOT HELD HERE: "Returns 0.50 s after a middle boss", the half second itself (seen: one step; named to
-// the lead Dec 9, 2026, 8:24 AM MT, and waits for his ruling); "preserving ... cooldown" (on neither ride
-// is a cooldown of his still running when the warning begins: both meet him inside a tell); "summoned
-// hounds are cleared by the arena boundary with no drops" (no hound of a call is alive at any of the
-// seven warnings that met him alive in the probe's rides); the edge he leaves by and returns through, and its cue; the
+// NOT HELD HERE: "preserving ... cooldown" (on neither ride is a cooldown of his still running when the
+// warning begins: both meet him inside a tell); "summoned hounds are cleared by the arena boundary with no
+// drops" (no hound of a call is alive at a warning beside these two riders: held with the kiter by
+// hounds-cleared-ride.test.ts); the edge he leaves by and returns through, and its cue; the
 // order and the gap of two elites held at once; a boss that ends the level; every other elite.
 // SHOWN RED (throwaway changes of the director's and the boss's files, each restored at once, Dec 9, 2026,
 // 8:31 to 8:37 AM MT): every clause of the list but four. The four not shown red: the two that say a ride
@@ -96,6 +97,8 @@ const MASTER = KENNEL.slice(KENNEL.indexOf(',') + TWO);
 /** The warning's length and the grace of an arrival, in steps (the settings). */
 const WARNING = ticksOf(data.number('boss_warning_s'));
 const GRACE = ticksOf(data.number('arrival_grace_s'));
+/** The plan's wait of a held elite's return (ENEMIES-elites.md l.69, "Returns 0.50 s after a middle boss"), in steps (the setting). */
+const GAP = ticksOf(data.number('elite_return_gap_s'));
 
 /** The levels a label of the plan's table holds ("2", "6 to 9"). */
 function levelsOf(label: string): number[] {
@@ -303,6 +306,10 @@ describe(`${MASTER}'s return after the first fight of ${RETURNS.level} beside a 
   it('l.69, "Returns ... after a middle boss": he is born no sooner than the step the fight is over on', () => {
     expect(watcher.back?.born).toBeGreaterThanOrEqual(watcher.over);
     expect(watcher.back?.tick).toBe(watcher.back?.born);
+  });
+
+  it('l.69, "Returns 0.50 s after a middle boss": he is born the return\'s gap after the step the fight is over on', () => {
+    expect(watcher.back!.born - watcher.over).toBe(GAP);
   });
 
   it('l.69, "preserving health": he comes back with the health and the full health of the step before the warning', () => {

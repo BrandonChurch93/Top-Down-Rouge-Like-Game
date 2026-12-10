@@ -245,6 +245,13 @@ describe('Sees (l.80): every blast of Bo1, Bo2 and Bo3 leaves a solid cluster at
     expect(barriers(p)).toEqual([]);
   });
 
+  it('a cluster says what it is: the contract\'s word for the Bombardier\'s land\'s spikes (T49, BARRIER_WHATS)', () => {
+    const m = mortarman();
+    const f = m.f;
+    m.burst('ring', 0, shell(f, at(middle(f), 0, 1)));
+    expect(barriers(f).map((b) => b.what)).toEqual(['cluster']);
+  });
+
   it('a cluster stands its life and is forgotten when it melts; nothing is laid and nothing is said at its end', () => {
     const m = mortarman();
     const f = m.f;
@@ -263,7 +270,7 @@ describe('Sees (l.80): every blast of Bo1, Bo2 and Bo3 leaves a solid cluster at
     expect(mine(f).spikes).toEqual([]);
     expect(barriers(f)).toEqual([]);
     expect(f.state.hazards).toEqual([]);
-    expect(f.ctx.events).toHaveLength(events);
+    expect(f.ctx.events.slice(events).map((e) => (e.type === 'barrierEnded' ? e.how : e.type))).toEqual(['spent']); // T49: the field's own one word of that barrier's end; the boss says none
   });
 });
 

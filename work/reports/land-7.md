@@ -3,6 +3,73 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 25: D2 LIFTED OVER THE LORDS BUILDER'S CURE, MERGED UNDER THIS LINE (Dec 9, 2026; written 10:06 PM MT, the clock read)
+
+A merge and two files of mine. The lead named the lords builder's ONE head
+`d7090934dbf8768895a208713f44b432a2d73289` (agent/land-5) to me in ld7n, 10:00 PM MT: "Merge it the same
+road, lift the expected fail of D2 if it passes plain, and hand ONE head after." It is merged under
+`agent/land-7` (no rebase; fetched by its full sha, free disk read first: 5,350 MB). D2 passes plain: its
+mark is out of `tests/lands/la7/queen-helpers.test.ts` and its row is out of `tests/tools/skips.list.ts`, in
+this sha (rule R53). No expected fail is left in `tests/lands/la7/`.
+
+`src/data/MANIFEST.json` is not moved by this sha (MEASURED: `git diff --cached --name-only HEAD`, 162
+paths, none of that name). No stored ride moved by my hand; the merge brings 21 new files under
+`tests/lands/la5/rides/`, all added, all the lords builder's (by name; none read by me).
+
+### What the sha holds
+
+- The merge of `d7090934` over `34dde4a0` (LAND-7 24). By name against my head: 162 paths, 79 added, 78
+  changed, 5 gone (`src/world/marks/dev/block-*`, `tests/world/marks/block.test.ts`: gone in his head, not
+  by me). STATED of his mail of 9:37 PM: under it the contract `8e47081d`, so a ride's hash of a lord fight
+  moves; nothing of mine holds such a hash.
+- One clash, `tests/tools/skips.list.ts`, closed by hand the way I had measured it on `7ced841a`: his rows
+  kept (`la2/relic-stag-left-behind` D9, `la2/relic-stag-purse` D8, `la5/sign-hit-place` D5); the rows my
+  side had taken out with their cures stay out (la2 level-4-ride D2, la3 D3 twice, la6 D2, la7 D1); the row
+  his side took out stays out (la2 level-1-kiter D5). Then my row of D2 out by hand, with a TAKEN OUT note
+  in the list's head, in the form the teams of Land 2 and Land 5 wrote. 142 rows.
+- `tests/lands/la7/queen-helpers.test.ts`: `it.fails('EXPECTED FAIL D2 ...')` is `it('D2, cured ...')`, the
+  same expect untouched ("the other hound paces": the path of the hound not let go is above nothing, each
+  seed); the note above it and the file's head say whose cure and whose word.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| what | command | result |
+|---|---|---|
+| red first, before the cure | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` on `34dde4a0` (LAND-7 24) | 630 passed, 1 expected fail (D2: its expect failed), exit 0 |
+| the cure under it, the mark still on | `npx vitest run tests/lands/la7/queen-helpers.test.ts` on the merge, list closed | 18 passed, 1 failed: D2 alone, "Expect test to fail"; 32.13 s, exit 1 |
+| the list after the clash, D2's row in | `node tools/skips.mjs --check` | exit 0, 143 rows |
+| the list, D2's row out, the mark out | `node tools/skips.mjs --check` | exit 0, 142 rows, 0 of `tests/lands/la7` |
+| types | `npx tsc --noEmit` | exit 0 |
+| my lands tests and the tool's | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 16 files, 631 passed, no expected fail, 110.14 s, exit 0 |
+| build | `npm run build` | exit 0 |
+
+NOT RUN: the whole `npm test`; `tests/lands/la5` and every other folder (the lead's word: "your lands tests
+alone, the lords folder not run by you"); any ride of the tables.
+
+### Readings
+
+- The second run of the file (18 passed, D2 alone failing with "Expect test to fail") is the measure that
+  the cure lifts D2 and breaks nothing else of the Queen's hounds: the 4 failures I met on `7ced841a` (the
+  tell on the last tick, the keeper's row O2503) are gone on `d7090934`. STATED of the code: `holdHelper`
+  holds a helper by the contract's `Enemy.holdAttackUntil` to its life's end and one step (`LAST_STEP`).
+- All 16 files of my lands tests pass over the contract `8e47081d` with no change of mine: the six bosses'
+  loops, the Giant's, the Queen's and the signatures read the same.
+
+### PICKS
+
+- The plain test's name: "D2, cured (game-plan/ENEMIES-lords.md l.558, l.41; the lords' frame): the other
+  hound paces". The plan's lines stay in it so the test still says what it holds; easy to rename.
+- The row is taken out by me, not by the owner of the cure: the lead's word in ld7l and ld7n, and R53's
+  first road ("the land merges the cure under its line and takes mark and row out").
+
+### NOT HELD, NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the Runner's loop (next, begun by reading only).
+- UNKNOWN: O2503's row with the keeper (the cure is the lords builder's to hand in); whether the 23 tables
+  of `tests/lands/la7/rides/` name the tree's data set after this merge (O2501: no ride by me).
+- Parked as before: the lure and runner todos, O1380 step 3, E3 and E4, the wide window, O2473, O2435,
+  O2476, O2484, O2501, O2502, the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 24: THE BREAKER'S LOOP ON THE REAL LOOP (Dec 9, 2026; written 9:59 PM MT, the clock read)
 
 One new file, `tests/lands/la7/breaker-loop.test.ts`. No stored ride and no `src/data/MANIFEST.json` moved

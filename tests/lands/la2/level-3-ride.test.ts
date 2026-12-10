@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 import { REVEAL_SCHEDULE } from '../../../src/sim/cards/index';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
 import { landLevel, rideOf } from './level';
+import { brambleCutoff } from './signs';
 import { land, levelAt, startOf } from './ride';
 
 rideLimit();
@@ -42,3 +43,6 @@ describe('the plan against the ride of the third level: the land\'s found weapon
     expect(first!.items).toContain(lent);
   }, BED_MS);
 });
+
+/** The Reliquary Hart's signature, drawn on this ride (signs.ts says what is held and what is not). */
+brambleCutoff(THIRD);

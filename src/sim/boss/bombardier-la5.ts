@@ -172,7 +172,8 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
         }
         const until = tick + ctx.ticks(ctx.data.number('mortarman.spike_life_s'));
         const solid = ctx.modules.field.raise?.(state, ctx, {
-          shape: clusterOf(ctx, blast), until, owner: 'boss', ownerId: body.id, passUntilClear: true,
+          // T49: what the solid is, by the contract's own word for this land's spikes (BARRIER_WHATS, 'cluster').
+          shape: clusterOf(ctx, blast), until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: 'cluster',
         }) ?? -1;
         const lit = hypot(blast.x - body.pos.x, blast.y - body.pos.y) <= ctx.data.number('mortarman.box_radius_L');
         own.spikes.push({ x: blast.x, y: blast.y, attack: blast.attack, nth: blast.nth, lob: lob ? own.lobs : NO_LOB, solid, until, lit });
