@@ -624,6 +624,27 @@ describe('OWED O1360, H6 l.129: "starting, resuming ... is disabled there"; "Aft
     expect(a.core.act(RESUME_CARD)).toBe('none');
     expect(a.core.state()).toBeNull();
   });
+
+  it('a page whose claim is taken while its panel stands open takes up nothing and settles nothing: whatever its RESUME and its ABANDON answer, no ride is on hand there, and the store holds the ride, the wallet and the receipts as the page that took over holds them', async () => {
+    const { a, b } = await two();
+    openPanel(a.core);
+    for (const offer of OFFERS.other_tab) expect(b.core.act(offer), offer).toBe('screen');
+    await vi.waitFor(() => expect(b.saves.status()).toBe('saved'));
+    await vi.waitFor(() => expect(a.saves.status()).toBe('elsewhere'));
+    const before = await bytes(b);
+    const kept = hashState(offered(b.saves));
+    a.core.screen();
+    a.core.act(RESUME);
+    a.core.step();
+    expect(a.core.state(), 'no ride is taken up on the page that reads only').toBeNull();
+    a.core.act(ABANDON);
+    a.core.act(ACTION);
+    a.core.step();
+    await settled(a.saves);
+    expect(await bytes(b)).toBe(before);
+    expect(hashState(offered(b.saves))).toBe(kept);
+    expect(Object.keys(b.saves.account().receipts)).toEqual([]);
+  });
 });
 
 describe('the wallet and the rides of a page with no ride saved are as before', () => {
