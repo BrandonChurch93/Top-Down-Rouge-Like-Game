@@ -1,5 +1,43 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 10:40 PM MT: THE HUNT'S MARK: A FAULT OF ITS LAST TICK FOUND ON ITS OWN STILLS AND CURED, RED FIRST; A SHEET OF THE FADE BY THE GAME'S OWN PAINTER; NOT HANDED IN (it rides in my one sha after B2)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished.
+
+WHY THIS NOW (rule 24 (1), my pick): the mark's painter was built at 10:18 PM on tests alone. A fade is the kind of thing a list of parts cannot show to an eye (the kinds "flicker or pop"), and the stills need no build, only the dev page: made while my disk still allows a still job, and the script is ready for the game's own page once the weapons' word and R215 are main.
+
+THE FAULT FOUND (MEASURED on the stills, 10:33 PM): the mark laid with ONE tick left was on no still at all (0 pixels against the twin), and the picture at the first tick of the fade's stretch was not the whole mark (382 px differ, by up to 3 of 255). THE CAUSE: the scene's sink says the rules' tick AND the share of the step past it (src/scenes/level/view.ts l.887, `clock.tick + shareOf`); the painter let the mark go at the first share past its last tick, so in the game the ring was cut a step early, at up to a thirtieth of its strength (a small pop, 0.012 of opacity at the cap; a player would hardly meet it, so no line of the first ten minutes).
+THE CURE: `huntMark` lays the mark until the step of its last tick is over (the sink's tick at or past until + 1); the fade now runs to nothing with no cut. One line. RED 0569d9dbf (tests/world/effects/hunt-mark.test.ts: 1 failed, 15 passed of 16), GREEN a4b54cdfa4206dded3c6cc0eaca5e5de0fe867aa.
+
+THE DEV PAGE (nothing of the game): the way `game` of `effectsDev.huntMarks` (1c1280b8c: the twin with the mark's own ticks and the foe's own radius, handed to the game's painter with the rules' word); `huntMarkTimes`; `huntMarkDrawn` (the share of a step the page draws at, read from the sink the painter was handed); still.mjs `--huntfade`.
+
+THE SHEET: `assets-src/fx-hunt/proof/Dusk Knight - The Wild Hunt's mark by the game's painter, whole and through its fade, the item a dev page stand-in - main 988badfc - 2212x3140.jpg` (2,909,245 B, quality 85), by `assets-src/fx-hunt/hunt_fade_sheet.py` on stills of the dev page of a4b54cdf over main 988badfc, seed 20261202, each ride replayed in its own window: the darkest floor (LA1.1) and the palest paving (LA1.5), the computer and the upright phone, alone and in a crowd of marked and unmarked foes: 8 moments, six cells each (whole; 23, 15, 8 of the fade's 30 ticks left; its last tick; no mark laid), every cell at the window's own pixels.
+MEASURED by the script before the sheet was written (it breaks where one fails):
+- every cell with the mark differs from its twin; no two of the 56 cells are equal pixel for pixel;
+- the whole ring read on the still, 8 of 8 read for the place (0 faint or covered): its middle against the foe's place, worst offset 0.62 px (0 wanted); its radius, worst 0.66 px off; no laid pixel within 8 degrees of a diagonal; none outside its band;
+- whole until the fade: the first tick of the fade's stretch equals the whole mark pixel for pixel, 8 of 8;
+- the fade: on the pixels the whole ring lays, the mean colour step against the twin (CIE76) falls at every cell in every row: 100, 75 to 76, 47 to 49, 23 to 25, 2 to 3 of 100 of the whole ring's, where the strength laid is 100, 77, 50, 27, 3; more than nothing on the last tick;
+- gone when its last step is over: that picture equals the twin pixel for pixel, 8 of 8;
+- the built ring against the stand-in at the cap that the lead looked at (fx29): equal pixel for pixel, 8 of 8 (greatest difference 0).
+The ticks on the sheet are those the PAINTER SAW (the page draws a tick at the end of its step; the job lays one more), not those laid into the state.
+
+MEASURED (10:36 PM, the tree of a4b54cdf): tests/world/effects + the quick list: 62 files, 1,047 passed, 0 failed, 0 skipped, 5 expected fail; tsc exit 0. No build, no whole list. Four still jobs, two at a time, none beside a tsc. MANIFEST not moved. A STORED RIDE: none moves (the painter's line answers to no circle of today's main with the word). Free disk 1,639 MB before and after (the stills and the copied packs in memory, the packs removed after each job).
+
+A SLIP OF MINE, said: the first two still jobs were given an --out outside the repo and died at the pack ("Failed to fetch": the page is served from the repo's root); cured by a link under out/work, written into the RECIPE. And I wrote a time into two comments without reading the clock (10:50 PM); corrected in this commit to the RED commit's own 10:35 PM.
+
+MY PICKS (inside my piece): (1) the mark stands to the END of its last tick, not to its start: the rules list the circle through that tick, and a fade that reaches nothing is the reason for the fade; (2) the sheet shows the ticks the painter saw; (3) the three shares of the fade shown are 3/4, 1/2 and 1/4; (4) no sheet of the mark under a foe's danger mark here: the dimming there is the scene's (dimInMark) and was shown on the sheet of 5:19 PM with the same paint, equal pixel for pixel to today's.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds; no number):
+- one thing reads as another / empty area: at the plan's cap the whole ring is faint on both floors and hardly found in a crowd; on the computer a hound's own body covers most of it (398 of 553 px laid alone on the darkest floor). The cap is ruled (fx29); named, not cured.
+- flat material: three flat bands, no texture; a ground mark, by design.
+- flicker or pop: none seen in the six cells of a row; the last cell is next to nothing, as it should be. Not judged in motion: no film.
+- does not match the approved picture: no approved picture of this mark exists.
+- NOT SHOWN: the mark laid by the rules' own item on the game's page (waits on 14e03ea5 and R215 reaching a main); the mark laid again on a foe already marked (the tests hold that the old circle lays nothing on that tick; not on a still).
+
+TAKES: 0 new; 41 in all since Dec 3, 2026, 2:32 AM MT.
+
 ## Dec 9, 2026, 10:26 PM MT: O2505, THE PENNANT'S DARK BARBS AT THE TAILS' POINTS: CURED, RED FIRST, PROVED OFFLINE; NOT HANDED IN (it rides in my one sha after B2, with a leaf of the game)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

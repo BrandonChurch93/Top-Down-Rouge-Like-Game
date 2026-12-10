@@ -158,7 +158,7 @@ describe('the Wild Hunt\'s mark: a ring of four arcs at the marked foe\'s feet, 
   });
 
   it('between two ticks it does not pop either: the scene\'s sink says the tick AND the share of the step past it (view.ts: clock.tick + shareOf), and on the mark\'s last tick it is still seen at every share short of the whole step, weaker as the share grows, and gone when that step is over', () => {
-    // found on the fade's own stills (Dec 9, 2026, 10:50 PM MT): the dev page draws a tick at the END of its step (share 1), and the mark laid with one tick left was not on the still at all
+    // found on the fade's own stills (Dec 9, 2026, 10:35 PM MT, this clause's own commit): the dev page draws a tick at the END of its step (share 1), and the mark laid with one tick left was not on the still at all
     let before = strongest(lay(mark(), UNTIL));
     expect(before).toBeGreaterThan(0);
     for (const share of [0.25, 0.5, 0.75, 0.99]) {

@@ -1006,7 +1006,7 @@ let huntMarkWay: HuntMarkWay | null = null;
  * every marked foe; null: the rules' own time left. Nothing of it in the game.
  * THE MOMENT DRAWN: the page draws a tick at the END of its step (scene.draw(state, 1): the sink's tick is the state's and the share past it), so the painter
  * sees less time left than the ticks laid, by that share; `huntMarkDrawn` holds what the game's painter was last handed (the sink's tick less the state's), for
- * the sheet to say the moment it shows and not the one it was laid for (found Dec 9, 2026, 10:50 PM MT: the mark laid with one tick left was on no still).
+ * the sheet to say the moment it shows and not the one it was laid for (found Dec 9, 2026, 10:35 PM MT: the mark laid with one tick left was on no still).
  */
 let huntMarkLeft: number | null = null;
 let huntMarkDrawn: number | null = null;
