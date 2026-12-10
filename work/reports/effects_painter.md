@@ -1,5 +1,42 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 11:52 PM MT: FX37 rev 1, MY ONE HEAD, HANDED IN ON THE LEAD'S WORD OF 11:44 PM (his fx39: "OWED BY YOU: your ONE head by full sha ... pairs with the weapons 63b62048 ... both in one round or neither"): THE WILD HUNT'S MARK, THE SHATTER'S SHARDS, THE PENNANT'S BARBS, THE TABLE OF WHO DRAWS EACH FX PART
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): each look here is a working look; none is called finished before Brandon has approved the look sample.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 681ac293bd2aeb8d4d568235112d48d08c6568c0; this commit adds these lines and nothing else. Under it FX36 066ce3e0708c7e1725428d7039bade72fe692ced (TAKEN) and FX35 3bb590a0fe004730e2d4e1518e74fda6fb5b3d00 (TAKEN). Main (c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0, read at 11:44 PM; B2 is not main) is NOT merged under: the lead's disk warning of fx29 ("do not merge main under without need"), and 066ce3e0 was taken so. MY PICK; if he wants main under, one line and I merge it by its full sha.
+
+WHAT IT HOLDS OVER 066ce3e0 (each built red first; each with its entry below):
+- THE WILD HUNT'S MARK (10:18 PM, 10:40 PM): `huntMark` in hunt.ts on the rules' word `mark`: a ring of four arcs at the marked foe's feet, paint alone, every part at the plan's cap of a ground effect, fading to nothing over the last eighth of its own life, standing to the end of its last tick. RED 27936238, GREEN 96f724c3; the last tick RED 0569d9db, GREEN a4b54cdf.
+- THE SHATTER'S SHARDS (10:04 PM; O2489, the lead's R214): `iceShatter` in maelstrom.ts on the scene's item. RED b132d1a6, GREEN ae0f4a66.
+- THE PENNANT'S BARBS (10:26 PM; O2505): the outline's point one edge past the cloth's. RED 7b80ee90, GREEN 4f9b4547.
+- THE TABLE (10:53 PM): `src/world/effects/held-by.json`, for the sheets builder's groups. RED 5ff3a468, GREEN 681ac293.
+- the dev page's way `game` for the mark and still.mjs `--huntfade` (nothing of the game).
+
+THE PAIR, READ AGAINST THE WEAPONS' NEW SHA (11:45 PM, by gh api, no pack): 63b62048b37c1f472142d1bf26199c411f48877c is 14e03ea5 and four commits (the build's gain of a shot in flight, BALANCE-build.md l.30); its src/sim/weapons/shape_hits.ts l.34 still says `MARK = 'mark'` and l.64 lists it `always` for the_wild_hunt: the word my painter answers to is unmoved. MEASURED on the file; the two trees were not run together by me. Without the weapons' sha my line lays nothing new; without mine his circle would be laid as nothing by today's main (a word the look does not know): so the pair, as ruled.
+
+MEASURED ON THE TREE OF 681ac293 (11:46 to 11:51 PM; this commit adds words alone):
+- the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, skips): 66 files, 1,077 passed / 0 failed / 0 skipped, 5 expected fail; `node tools/skips.mjs --check` PASS;
+- the 18 other test files that read world/effects: 204 passed / 0 / 0; the six readers: 6 files, 196 passed / 0 / 0;
+- `npx tsc --noEmit -p .` exit 0; `node tools/build.mjs` exit 0 (1,009 files, 151.68 MiB, written into memory by a link and removed); `node tools/marks.mjs` exit 0 (1,173 pictures; no ASSETS.md row and no `original` moved); `node pipeline/parts.mjs --check` PASS.
+- The whole npm test was not run (the lead's rule). src/data/MANIFEST.json NOT MOVED. NO STORED RIDE MOVES by this head alone: src/sim is untouched and a painter changes nothing of the state. STATED, not mine to measure: a ride whose knight holds the Wild Hunt moves with the weapons' sha (a new listed circle), which is his to say.
+- Free disk 1,630 MB after.
+
+THE SHEETS (three, already committed; no game page holds these items yet, and each name says so):
+- `assets-src/fx-hunt/proof/Dusk Knight - The Wild Hunt's mark by the game's painter, whole and through its fade, the item a dev page stand-in - main 988badfc - 2212x3140.jpg`: MEASURED by its script: 8 moments, 8 read for the place; worst offset 0.62 px (0 wanted), radius 0.66 px off; every cell differs from its twin; the fade falls at every cell; gone when its last step is over, equal to the twin pixel for pixel 8 of 8.
+- `assets-src/fx-horn/proof/Dusk Knight - Frostfire shatter burst as the painter lays it, offline, no still of the game - 2739x1133.png`.
+- `assets-src/fx-banner/proof/Dusk Knight - Rally pennant tail points before and after as the painter lays it, offline, no still of the game - 2796x1426.png`.
+
+PICKS: 31, all inside my piece, in the entries below: 10 of the shards (10:04 PM), 8 of the mark (10:18 PM), 4 of the barbs (10:26 PM), 4 of the fade (10:40 PM), 5 of the table (10:53 PM). None typed into work/PICKS.md.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds, no number): the mark at the cap is faint and hardly found in a crowd, as good as gone inside a danger mark (one thing reads as another; the cap is ruled); a mark laid again jumps back to full on that tick (flicker or pop; by the rules, not seen moving); the shards and the barbs are judged on no floor of the game, over no body, not moving.
+
+NOT DONE: the Stormward Snares and the Frostfire Maelstrom stay on `WAITS_ON_A_LOOK` (they open when B2 is main: the pack of the Horn's fronts and the weapons' words); the leaves of the game's own page for the mark, the shards and the barbs (they need the weapons' and the scene's shas under one tree); the mark's layer under the danger marks is the scene's (his 0b50959b, the lead's R215).
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new; 9,920 working minutes.
+
 ## Dec 9, 2026, 10:53 PM MT: WHICH WEAPONS DRAW EACH FX PART OF THE SHARED PACK: A TABLE AND ITS TEST, FOR THE SHEETS BUILDER'S GROUPS (his ask of 10:43 PM); NOT HANDED IN (it rides in my one sha after B2)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
