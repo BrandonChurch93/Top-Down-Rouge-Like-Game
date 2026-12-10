@@ -1102,8 +1102,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const plated = noticePlates(named, (el) => {
     const of = wideOf(el);
     if (of === null) return null;
-    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width (two lines told, so the words wrap).
-    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * WRAPPED], lines: WRAPPED, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
+    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width, told as many lines as the sentence has words
+    // (the most it can take broken at its spaces, never fewer than two, so the words wrap): the plate follows its words, so the breaker may take the line more
+    // that keeps a hyphened name whole (game-plan/rulings/LR496.md l.13: "the plate grows by that line"; research/round7/compose/look/boss_bar/RULES.md l.167:
+    // "the name breaks at its space and the plate grows by one line of its words"; src/ui/line-break.ts `broken`; the keepers' row O1844).
+    const most = Math.max(WRAPPED, of.said.split(' ').length);
+    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * most], lines: most, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
     return { ...of, linesIn };
   });
   const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
