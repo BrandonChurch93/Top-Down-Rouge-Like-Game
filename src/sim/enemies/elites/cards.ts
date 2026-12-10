@@ -11,9 +11,8 @@ import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
 import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
-import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
+import { eliteChild, eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
-import { eliteChildClass, eliteChildGait } from './words';
 import { eliteLaneChevrons } from './way';
 
 /** The form of a card or of a mark, as this folder names it to the data agent (DATA2). */
@@ -176,15 +175,18 @@ export interface Clear {
 }
 
 export interface Summon {
-  /** The child's name in the catalogue, in the elite's own land. */
+  /**
+   * The child's name in the catalogue, in the elite's own land: the name the card's Strike line says in its
+   * clamped batch, as the data's view gives it (./reads.ts, eliteChild; views.eliteSummons). None is typed here.
+   */
   child: string;
   /**
-   * The health class the card's Strike line names of its child (./words.ts, eliteChildClass; l.21, l.77): the
+   * The health class the card's Strike line names of its child (./reads.ts, eliteChild; l.21, l.77): the
    * word the births hand to Host.spawnChild. Null: the line names none, and the roster's class stands.
    */
   childClass: string | null;
   /**
-   * The gait the card's Strike line names of its child (./words.ts, eliteChildGait; l.21, l.77). The hand
+   * The gait the card's Strike line names of its child (./reads.ts, eliteChild; l.21, l.77). The hand
    * hands it to nobody: a child is born with the roster's gait (Host.spawnChild), and the roster's is this
    * word (tests/sim/enemies/elites/children-gait.test.ts). Null: the line names none.
    */
@@ -779,16 +781,16 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   };
 
   /** A summon: a neutral circle a child for the tell, the births at the strike's first tick. */
-  const summonOf = (h: string, child: string, turns: readonly number[]): Summon => {
+  const summonOf = (h: string, turns: readonly number[]): Summon => {
     const n = (k: string): number => eliteNumber(h, k);
     return {
-      child, childClass: eliteChildClass(h), childGait: eliteChildGait(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      ...eliteChild(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => turns.map((a) => { const u = turn(l.ux, l.uy, a); return { x: l.ox + u.x * n('spot_L'), y: l.oy + u.y * n('spot_L') }; }),
     };
   };
-  const summonCard = (h: string, line: number, child: string, turns: readonly number[], waits: string[]): void => {
+  const summonCard = (h: string, line: number, turns: readonly number[], waits: string[]): void => {
     const n = (k: string): number => eliteNumber(h, k);
-    const summon = summonOf(h, child, turns);
+    const summon = summonOf(h, turns);
     add({
       heading: h, line, form: 'summon', forms: 'summon', waits,
       acts: [{ tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0, marks: [] }],
@@ -839,7 +841,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   }
 
   // 2. Houndmaster (l.64).
-  summonCard('Kennel Call, Houndmaster', 72, 'Gargoyle Hound', [LEFT, RIGHT, FORWARD_LEFT], []);
+  summonCard('Kennel Call, Houndmaster', 72, [LEFT, RIGHT, FORWARD_LEFT], []);
   {
     const h = 'Chain-Collar Lash, Houndmaster';
     const n = (k: string): number => eliteNumber(h, k);
@@ -960,7 +962,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // sites lie spot_L from her centre on the bearing and spot_deg to each side of it.
     const c = 'Briar Ring Call, Elder Briar Witch';
     const side = radians(eliteNumber(c, 'spot_deg'));
-    summonCard(c, 149, 'Briar Thrall', [AHEAD, -side, side], []);
+    summonCard(c, 149, [AHEAD, -side, side], []);
   }
 
   // 5. Bile-Belly Troll (l.164).
@@ -1032,7 +1034,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const h = 'Drowned Toll, Coven Mire-Witch';
     const n = (k: string): number => eliteNumber(h, k);
     // PICK (l.206 "around her raft at 1.05 L": the plan names no bearings): left, right and behind her.
-    const summon = summonOf(h, 'Bog Drowned', [LEFT, RIGHT, BEHIND]);
+    const summon = summonOf(h, [LEFT, RIGHT, BEHIND]);
     add({
       heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: [],
       acts: [{
@@ -1261,7 +1263,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts,
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
-    summonCard('Drift Summon, Blizzard Caller', 347, 'Frost Draugr', [LEFT, RIGHT, FORWARD_LEFT], []);
+    summonCard('Drift Summon, Blizzard Caller', 347, [LEFT, RIGHT, FORWARD_LEFT], []);
   }
 
   // 11. Dread Champion (l.362).
@@ -1336,7 +1338,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       again: (look) => (inRange(h, look) ? look.lock() : null),
     });
     // PICK (l.415 "1.10 L around his hovering robes": the plan names no bearings): left, right and behind him.
-    summonCard('Cinder Muster, Brimstone Warlock', 413, 'Ash Thrall', [LEFT, RIGHT, BEHIND], []);
+    summonCard('Cinder Muster, Brimstone Warlock', 413, [LEFT, RIGHT, BEHIND], []);
   }
 
   // 13. Huntsman of the Glade (l.428).
@@ -1387,7 +1389,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // PICK (l.472 "containing the clamped count (1 to 3) of neutral inner spawn spots": the plan names no places): the
     // disk's centre and, to each side of it, the place where a spawn circle touches the disk's rim from inside.
     const summon: Summon = {
-      child: 'Redcap Cutthroat', childClass: eliteChildClass(h), childGait: eliteChildGait(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      ...eliteChild(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => [AHEAD, LEFT, RIGHT].map((a, i) => {
         const u = turn(l.ux, l.uy, a);
         const off = i === 0 ? 0 : n('reach_L') - n('mark_L');

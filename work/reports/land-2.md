@@ -3,6 +3,30 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## After the third round: the D8 mark lifted, the call of Bramble Cutoff on level 3, the top of signs.ts (Dec 10, 2026, 3:56 AM MT, clock read)
+
+- THE D8 MARK IS OUT (the landing builder's asking of 2:57 AM): 1ccebdf8, one commit over c3e82d13, takes
+  `it.fails` and "EXPECTED FAIL D8" out of tests/lands/la2/relic-stag-purse.test.ts and its row out of
+  tests/tools/skips.list.ts; the cure is the rider and field builder's dca60c03, in the join. MEASURED on the
+  join with it, 2:59 AM: relic-stag-purse.test.ts 2 passed; node tools/skips.mjs --check exit 0, 146 places;
+  tsc 0. Its merge with the join conflicts in tests/tools/skips.list.ts alone, settled by the landing builder
+  (the lead's LB42). 1ccebdf8 is TAKEN as the one Land 2 head of the round (the landing builder, 3:04 AM; the
+  lead's el7, 3:06 AM).
+- THE CALL ON LEVEL 3 (the lead's el8), on agent/elites-o2449 over 1ccebdf8: on this tree
+  level-3-ride.test.ts still calls brambleCutoff(THIRD); the enemies' builder took the call out in his
+  4cf8f568 (in the join; by my yes of 12:26 AM), because that ride draws no wall since the ruling en22. Since
+  c3e82d13 the case asks no wall of a ride, so the call stands on a ride that draws none. Here the comment over
+  the call says so. AT THE MERGE of the new main the lead will name, the file conflicts or his removal wins:
+  the call is put back there, and levels 3, 5 and 7 are ridden again.
+  MEASURED on this tree, alone, niced, 3:54:08 to 3:55:55 AM: level-3-ride.test.ts 12 passed, 0 failed.
+  LA2.3: R1 played 4 times in a fight of 1,656 ticks: 1 wall (3 discs of 5, short at the ring's wall, on tick
+  12936), 3 plain spills (15 rings). On the join the same ride draws no wall (STATED by the enemies'
+  builder on bf076112; not ridden by me on the join with the call in place: NOT MEASURED).
+- THE TOP OF signs.ts said three levels' rides draw the wall alike. It says now what is held: each R1 the
+  Hart plays on the three rides, the linked wall where a ride draws one and the plain spill where it draws
+  none.
+What a player sees: nothing; tests and comments only.
+
 ## The red at the join of round C cured: Bramble Cutoff asks no wall of a ride (2:29 AM MT Dec 10, clock read)
 
 THE RED (the landing builder's mail of 2:13 AM, the lead's el6 of 2:18 AM): on trial/t63-join 01ed7086 (main

@@ -44,5 +44,10 @@ describe('the plan against the ride of the third level: the land\'s found weapon
   }, BED_MS);
 });
 
-/** The Reliquary Hart's signature, drawn on this ride (signs.ts says what is held and what is not). */
+/**
+ * The Reliquary Hart's signature on this ride: every R1 it plays here is the linked wall or the plain spill
+ * (signs.ts says what is held of each and what is not; the log says how many of each this ride drew). The
+ * case asks no wall of the ride (signs.ts, the PICK of boss-cards/LA2-blackwood-weald.md l.168), so it
+ * stands on this level whichever the ride draws.
+ */
 brambleCutoff(THIRD);

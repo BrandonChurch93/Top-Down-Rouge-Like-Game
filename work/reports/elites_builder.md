@@ -2,6 +2,65 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 60: O2449, what a summoning card raises is read from the data's view; and the record of the lent work (Dec 10, 2026, 3:56 AM MT, clock read)
+
+The lead's el8 of 3:47 AM: O2449 on a new line of my own, agent/elites-o2449, over 1ccebdf8 (my head of the
+third round, which stays where it is until the round is landed). Two commits: red first, then the cure with
+this record.
+
+WHAT A PLAYER SEES: nothing new. The same six elites raise the same children, of the same health class, at
+the same gait. No rule of play moves; src/data/MANIFEST.json and no stored ride move.
+
+O2449, THE ROW: six children's names of the elites' cards were typed in src/sim/enemies/elites/cards.ts, and
+the child's class and gait were read from the card's Strike line by a pick of this folder (words.ts), where
+the data now gives all three by name (src/data/views.ts, eliteSummon; views.eliteSummons; game-plan/
+ENEMIES-elites.md l.21 and each card's Strike line, l.77 for the Houndmaster).
+RED FIRST, 2ceb3cdd: tests/sim/enemies/elites/summon-of-the-data.test.ts, 4 cases, each with its own limit of
+60,000 ms (it reads the made data and two files of the code). MEASURED on 1ccebdf8, 3:49 AM, alone, niced:
+exit 1, 2 passed (the hand's summoning cards are the view's, one for one; each carries the view's child,
+class and gait: so the typed names and the read words already said what the view says), 2 failed, each for
+its own reason: "the children's names typed in the file of the cards: expected [ ...(6) ] to deeply equal []"
+and "src/sim/enemies/elites/words.ts stands: expected true to be false".
+THE CURE (this sha):
+- reads.ts: eliteChild(heading), NEW: the child's name, its class and its gait from the data's eliteSummon;
+  throws for a card the view does not hold.
+- cards.ts: summonOf and summonCard take no child; the five calls and the Armillary Countess's own Summon
+  read eliteChild(h); the import of ./words is out; the Summon's comments name ./reads.ts.
+- words.ts: GONE, with its two picks (eliteChildClass, eliteChildGait; their undo was this view).
+- The Pack Snarl's list (cards.ts, SNARL_PACK; ENEMIES-elites.md l.119) still names three bodies: another
+  card's list, which no view of the data holds. NOT DONE, and no row asks it; the test leaves it out by name.
+PICKS: none new. PICK lines in src/sim/enemies/elites: 89 on 1ccebdf8, 87 now (MEASURED by a count of the
+word in the folder's .ts files; the two of words.ts are gone).
+MEASURED on the cure's tree, each alone, niced, GIT_NO_LAZY_FETCH=1:
+- tests/sim/enemies/elites (64 files) with tests/data/elite-summons.test.ts, 3:50:16 to 3:53:56 AM: 65 files
+  passed, 2,800 tests passed, 0 failed, 1 skipped (glamour-pair.test.ts, as before; its row is in the list).
+  The new file: 4 passed.
+- tsc --noEmit: exit 0. node tools/skips.mjs --check: exit 0 (140 rows on this tree's own list).
+NOT RUN: the whole npm test, npm run build (the lead's order: no owner runs the whole list), the stored
+rides of other folders, the page.
+A STALE COMMENT, not mine to edit: tests/data/elite-summons.test.ts l.6 names
+src/sim/enemies/elites/words.ts as where the hand reads today; told to the data's builder by a low mail.
+
+THE LENT WORK, RECORDED (the loan to the screens app builder, begun and ended by the lead; ended 3:43 AM):
+- O441, a measure only: tests/app/flashing-word.test.ts on main 817cc4b7: 3 passed.
+- O920, the page check of the two edge cues of an elite out of view (the scene's gold marker and the app's
+  arrow): one path, tests/app/cued-page-check.mjs, on agent/elites_builder-lent: f59fc44f (red first) and
+  9a5224ea07e7fb3c8ab8e653d613c16723e13a77 (mended), over main 817cc4b7. He laid it in his head b3eaf5ef
+  (agent/screens-t62-hands) and STATED there: PASS, 8 of 8.
+  MEASURED by me: red on main, which has no door window.game.edgeCues (2:06 to 2:07 AM); on his 0a3b4bd9 with
+  the file, 2:45:45 to 2:48:23 AM: 8 PASS, 158 s; the elite 374 stands from step 5520; 279 watched steps; the
+  scene's cue on 61 of them, the app's arrow on 0. With a watch of 1,800 steps the run took 456 s of its
+  480,000 ms, so the watch is 300. Red against a scene without setGuideArrows and cuedBodies (an overlay,
+  committed nowhere and put back): lines 3 and 7 FAIL; his page-check only=live on the same overlay: 84 PASS,
+  4 FAIL (his strict line, in four windows). tsc 0.
+  PICKS of the check, marked in the file: one window, `wide` (GAME-PLAN-settings.md l.39); the stored start
+  la1-1-all-seed-0 with seed 1 (ENEMIES-behaviours.md l.676 to 684).
+  A FINDING, weighed by him, no cure ordered: the first drawing after a change of Guide arrows is laid before
+  the scene is told (src/app/game.ts, draw: the refresh, then the telling), so for one drawing the scene's
+  marker of the old setting stands. Line 7 of the check holds the second drawing and SAYS the first.
+- The merge of his 8fe02343 under my red was begun and aborted: it conflicted in parts/PARTS.json and
+  pipeline/PICTURE-MEMORY.tsv, neither mine; he gave 0a3b4bd9 in its place.
+
 ## ELITES 59, third: the other four of the five at the feet on the real loop, a PROBE (Dec 9, 2026, 11:41 PM MT, clock read)
 
 No src and no test in this sha. A PROBE, held by no test: every figure of this entry is STATED until a test
