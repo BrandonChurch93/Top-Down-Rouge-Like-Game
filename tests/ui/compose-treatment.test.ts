@@ -5,6 +5,7 @@
 // label's where a state changes it)"). The painter lays the row's layers; this test holds the name alone.
 // research/round7/compose/SCHEMA.md l.265: "The label of a `disabled` or `locked` control is drawn in the
 // disabled label colour by the tool, whatever its style". Every name and colour here is read from styles.json.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import styles from '../../src/data/ui/styles.json';
 import tailPlates from '../../src/ui/tail-plates.json';

@@ -34,12 +34,13 @@
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
-import { artSize } from './art-size';
+import { artSprite } from './art-fill';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
@@ -167,6 +168,8 @@ export interface Kit {
    */
   short?(): Promise<void>;
   bring?(): Promise<void>;
+  /** The rows left whose bytes `bring` would ask for now, in its order: none where no row was skipped, each has come, or the loader keeps no bytes. Absent on a kit that tells none. */
+  toBring?(): readonly string[];
   /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
   lacks?(addresses: readonly string[]): string[];
   /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
@@ -576,10 +579,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (queue === null) { begin(); next(); }
     return round;
   };
+  /** The rows `bring` asks for now (`Kit.toBring`): those skipped by the cut that are neither held, on their way nor failed. */
+  const toBring = (): string[] => io === null || io.keep === undefined ? [] : skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
   const bring = (): Promise<void> => {
     if (io === null || io.keep === undefined) return Promise.resolve();
     const keep = (address: string): Promise<void> => io.keep!(address).catch(() => undefined);
-    const list = skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
+    const list = toBring();
     return new Promise<void>((done) => {
       let flying = 0;
       let reachedOf = 0;
@@ -753,7 +758,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -1023,8 +1028,11 @@ export class Guested extends Container {
   }
 }
 
-/** A band of a fade's mask: its box, and how much of the row shows at its left and at its right edge (0 none, 1 all). */
-export interface Band { rect: Rect; from: number; to: number }
+/**
+ * A band of a fade's mask: its box, and how much of the row shows at its left and at its right edge (0 none, 1 all);
+ * with `down`, a band of a list's soft ends (`endBands`), at its top and at its foot.
+ */
+export interface Band { rect: Rect; from: number; to: number; down?: true }
 
 /**
  * The bands of the mask of a row that fades at its window's sides (src/ui/compose.ts, `Fade`; research/round7/
@@ -1045,6 +1053,33 @@ export function fadeBands(fade: Fade, top: number, height: number): Band[] {
   return bands;
 }
 
+/**
+ * THE SOFT END OF A CUT LIST (row O1740 of work/OWED.md; src/ui/compose.ts, `SoftEnds`; the lead's ruling of Dec 6,
+ * 2026, 4:21 AM MT, as the row holds it: "a soft fade over the last 24 px at a cut edge"; of 4:27 AM MT: "a rule
+ * of the painter, drawn by code"): the bands of the mask of a list that scrolls up and down, from `left` across
+ * `width`. At an edge that cuts a thing of the list, a straight ramp `length` long (the kit's length at the
+ * list's scale, public/assets/ui/kit/register.json `list_fade.pt`; no number of it is typed here), clear at the
+ * window's edge and whole at that length inward, so that none of the list stands on its last row (the kit's own
+ * measure of it: tests/world/kit/lay_measure.mjs, `softEnd`); the whole middle between. An edge that cuts nothing
+ * has no ramp, and the whole band reaches one length past it (what the painter lays past a box there, a shadow
+ * or a glow, stays as it was). Two ramps longer than the window between them meet in its middle.
+ */
+export function endBands(ends: SoftEnds, length: number, left: number, width: number): Band[] {
+  const { y, height } = ends.rect;
+  const long = Math.max(0, length);
+  const asked = (ends.top ? long : 0) + (ends.bottom ? long : 0);
+  const fit = asked > height && asked > 0 ? height / asked : 1;
+  const top = ends.top ? long * fit : 0;
+  const foot = ends.bottom ? long * fit : 0;
+  const start = ends.top ? y + top : y - long;
+  const end = ends.bottom ? y + height - foot : y + height + long;
+  const bands: Band[] = [];
+  if (top > 0) bands.push({ rect: { x: left, y, width, height: top }, from: 0, to: 1, down: true });
+  if (end - start > 0) bands.push({ rect: { x: left, y: start, width, height: end - start }, from: 1, to: 1, down: true });
+  if (foot > 0) bands.push({ rect: { x: left, y: y + height - foot, width, height: foot }, from: 1, to: 0, down: true });
+  return bands;
+}
+
 /** The mask's two inks: none of the row shows under the first, all of it under the second (Pixi's mask reads the red). */
 const CLEAR = 0x000000;
 const WHOLE = 0xffffff;
@@ -1055,16 +1090,36 @@ const bytesOf = (ink: number): number[] => [(ink >> 16) & 0xff, (ink >> 8) & 0xf
  * The two ramps of a mask, as pictures: one row of three dots (clear, whole, clear), and of it the stretch from the
  * middle of a dot to the middle of the next. Stretched over a band, the picture's own smoothing is the straight
  * ramp from the one ink to the other, edge to edge. Made of bytes, so it asks no canvas; one for every mask.
+ * `down`: the same three dots one under another, for the ramps of a list's soft ends (`endBands`), which run down.
  */
-let rampPictures: { rise: Texture; fall: Texture } | null = null;
-function rampsOf(): { rise: Texture; fall: Texture } {
+interface Ramps { rise: Texture; fall: Texture }
+let rampPictures: (Ramps & { down: Ramps }) | null = null;
+function rampsOf(): Ramps & { down: Ramps } {
   if (rampPictures === null) {
     const dots = [CLEAR, WHOLE, CLEAR];
-    const source = new BufferImageSource({ resource: new Uint8Array(dots.flatMap(bytesOf)), width: dots.length, height: 1, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
+    const bytes = (): Uint8Array => new Uint8Array(dots.flatMap(bytesOf));
+    const source = new BufferImageSource({ resource: bytes(), width: dots.length, height: 1, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
+    const upright = new BufferImageSource({ resource: bytes(), width: 1, height: dots.length, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
     const half = 1 / 2;
-    rampPictures = { rise: new Texture({ source, frame: new Rectangle(half, 0, 1, 1) }), fall: new Texture({ source, frame: new Rectangle(1 + half, 0, 1, 1) }) };
+    rampPictures = {
+      rise: new Texture({ source, frame: new Rectangle(half, 0, 1, 1) }), fall: new Texture({ source, frame: new Rectangle(1 + half, 0, 1, 1) }),
+      down: { rise: new Texture({ source: upright, frame: new Rectangle(0, half, 1, 1) }), fall: new Texture({ source: upright, frame: new Rectangle(0, 1 + half, 1, 1) }) },
+    };
   }
   return rampPictures;
+}
+/** The pieces of a mask, one a band on the band's box: a ramp's picture where the band's two edges differ, a plain shape where they do not. */
+function layBands(ramp: Container, bands: readonly Band[]): void {
+  for (const band of bands) {
+    const { x, y, width, height } = band.rect;
+    if (band.from === band.to) { ramp.addChild(new Graphics().rect(x, y, width, height).fill(inkOf(band.from))); continue; }
+    const ramps = band.down === true ? rampsOf().down : rampsOf();
+    const piece = new Sprite(band.from < band.to ? ramps.rise : ramps.fall);
+    piece.position.set(x, y);
+    piece.width = width;
+    piece.height = height;
+    ramp.addChild(piece);
+  }
 }
 
 /**
@@ -1100,15 +1155,49 @@ export class Faded extends Container {
   close(): void {
     const reach = this.fade.rect.height;
     this.bands = fadeBands(this.fade, this.top - reach, this.bottom - this.top + reach + reach);
-    for (const band of this.bands) {
-      const { x, y, width, height } = band.rect;
-      if (band.from === band.to) { this.ramp.addChild(new Graphics().rect(x, y, width, height).fill(inkOf(band.from))); continue; }
-      const ramp = new Sprite(band.from < band.to ? rampsOf().rise : rampsOf().fall);
-      ramp.position.set(x, y);
-      ramp.width = width;
-      ramp.height = height;
-      this.ramp.addChild(ramp);
-    }
+    layBands(this.ramp, this.bands);
+    this.addChild(this.ramp);
+    this.addEffect(this.by);
+  }
+}
+
+/**
+ * The holder of the things a list that scrolls up and down keeps where its window cuts a thing of it (`Item.ends`,
+ * the same object on each of them; row O1740 of work/OWED.md): one mask a list, laid as a fading row's is
+ * (`Faded`): the things are drawn as they would be without it, each cut word or part in its own `Cut`; the mask
+ * is the holder's last child (`ramp`), a piece a band of `bands` (`endBands`), laid on the holder by its light
+ * (`by`), so nothing is laid over the ground and what lies under the list shows through as it is. `length`: the
+ * kit's length of a soft end at this list's scale, in px.
+ * PICK (research/round7/compose/SCHEMA.md l.627 names no reach for what hangs out, and its fade is a row's; the
+ * ruling of the row names the length alone): the mask is as wide as the things it holds and the window, and one
+ * soft end's length more at each side, for a shadow or a glow the painter lays past a box. Not the window's own
+ * width, which a fading row's holder takes of its height: Pixi draws the mask into a picture of its own size on
+ * every frame, and a list is most of a page wide. Cost: what the painter lays further than that past a row of a
+ * list is cut there. To undo: `reach` below.
+ * NOT MEASURED: what the one more masked picture a list costs a frame on a phone (the page was not ridden).
+ */
+export class Ended extends Container {
+  readonly ramp = new Container();
+  readonly by: AlphaMask;
+  bands: Band[] = [];
+  private left: number;
+  private right: number;
+  constructor(readonly ends: SoftEnds, readonly length: number) {
+    super();
+    this.left = ends.rect.x;
+    this.right = ends.rect.x + ends.rect.width;
+    this.by = new AlphaMask({ mask: this.ramp });
+  }
+  /** One more thing of the list is held: the mask reaches as far to each side as its box. */
+  keep(item: Item): void {
+    this.left = Math.min(this.left, item.rect.x);
+    this.right = Math.max(this.right, item.rect.x + item.rect.width);
+  }
+  /** The mask laid, after the last thing of the list. */
+  close(): void {
+    const reach = this.length;
+    this.bands = endBands(this.ends, this.length, this.left - reach, this.right - this.left + reach + reach);
+    layBands(this.ramp, this.bands);
     this.addChild(this.ramp);
     this.addEffect(this.by);
   }
@@ -1260,9 +1349,9 @@ export class Moved extends Container {
   }
 }
 
-/** What a painter has laid, in its order, with the things a fading row's holder and a moved depth's holder keep in the holder's place. */
+/** What a painter has laid, in its order, with the things a fading row's holder, a soft-ended list's holder and a moved depth's holder keep in the holder's place. */
 export function laidOf(root: Container): Container[] {
-  return root.children.flatMap((child) => (child instanceof Moved ? laidOf(child) : child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
+  return root.children.flatMap((child) => (child instanceof Moved ? laidOf(child) : child instanceof Faded || child instanceof Ended ? child.children.filter((inner) => inner !== child.ramp) : [child]));
 }
 
 /**
@@ -1639,7 +1728,7 @@ export class ScreenPainter {
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
       // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
-      if (child instanceof Faded) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
+      if (child instanceof Faded || child instanceof Ended) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
       put(child);
     };
     for (const child of this.root.removeChildren()) free(child);
@@ -1705,11 +1794,16 @@ export class ScreenPainter {
     /** Where the items are laid: the root, or the holder of the moved depth that stands open (`hold`). */
     let base: Container = this.root;
     let into: Container = this.root;
-    let row: Faded | null = null;
-    const turn = (fade: Fade | undefined): void => {
-      if ((row?.fade ?? undefined) === fade) return;
+    let row: Faded | Ended | null = null;
+    // THE SOFT END OF A CUT LIST (`Ended`): the kit's length, by name. A kit that names none leaves the hard cut of before.
+    const softPt = this.kit.register.list_fade?.pt;
+    const turn = (fade: Fade | undefined, ends?: SoftEnds): void => {
+      // A row that fades at its sides keeps its own holder; a list cut at no edge, or a kit with no length, has none.
+      const soft = fade === undefined && ends !== undefined && softPt !== undefined && (ends.top || ends.bottom) ? ends : undefined;
+      const now = row instanceof Faded ? row.fade : row instanceof Ended ? row.ends : undefined;
+      if (now === (fade ?? soft)) return;
       if (row !== null) row.close();
-      row = fade === undefined ? null : new Faded(fade);
+      row = fade !== undefined ? new Faded(fade) : soft !== undefined && softPt !== undefined ? new Ended(soft, softPt * soft.unit) : null;
       if (row !== null) base.addChild(row);
       into = row ?? base;
       g = null;
@@ -1754,8 +1848,8 @@ export class ScreenPainter {
       seat(i);
       const begins = open === null ? moving.find((d) => i >= d.from && i < d.to) : undefined;
       if (begins !== undefined) hold(begins);
-      turn(item.fade);
-      (row as Faded | null)?.keep(item);
+      turn(item.fade, item.ends);
+      (row as Faded | Ended | null)?.keep(item);
       if (item.kind === 'text') {
         const made = item.icon !== undefined ? this.seated(item, item.icon, items, i) ?? this.beside(item, item.icon) : this.dressed(item, this.underSeat(item, items, i) ?? this.word(item));
         // The word itself, where a guest is cut to its letters: the last of its layers (its shadows lie under it).
@@ -1813,11 +1907,8 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
-    const drawn = new Sprite(texture);
-    const size = artSize(item.rect, texture);
+    const drawn = artSprite(texture, item.rect, art.fit === 'cover');
     drawn.label = art.address;
-    drawn.setSize(size.width, size.height);
-    drawn.position.set(item.rect.x + (item.rect.width - drawn.width) / 2, item.rect.y + (item.rect.height - drawn.height) / 2);
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
     drawn.tint = (level << 16) | (level << 8) | level;
@@ -1830,7 +1921,7 @@ export class ScreenPainter {
    */
   private painted(item: Item): Container[] | null {
     const piece = pieceOf(item);
-    const laid = lay(this.kit.register, piece, item.rect);
+    const laid = lay(this.kit.register, piece, boxDrawn(this.kit.register, piece, item.rect));
     if (laid.kind === 'stand_in') return this.coded(item, piece);
     const texture = this.kit.texture(laid.address);
     if (texture === undefined) return null;
@@ -2065,9 +2156,11 @@ export class ScreenPainter {
   private wellOver(item: Item): Container | null {
     const track = trackOf(item);
     if (track === undefined) return null;
-    const laid = wellShape(this.kit.register, track.piece, track.rect);
+    // The track's box as the track itself is drawn (`boxDrawn`): its shape and its rim lie where it lies.
+    const on = boxDrawn(this.kit.register, track.piece, track.rect);
+    const laid = wellShape(this.kit.register, track.piece, on);
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
-    const rim = rimOf(this.kit.register, track.piece, track.rect);
+    const rim = rimOf(this.kit.register, track.piece, on);
     if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
@@ -2085,9 +2178,11 @@ export class ScreenPainter {
   private rimOver(item: Item): Rimmed | null {
     const track = trackOf(item);
     if (track === undefined) return null;
-    const under = fillUnder(this.kit.register, track.piece, track.rect, item.rect);
-    const laid = under === null ? null : rimOf(this.kit.register, track.piece, track.rect);
-    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, track.rect);
+    // The track's box as the track itself is drawn (`boxDrawn`): its rim and its shape lie where it lies.
+    const on = boxDrawn(this.kit.register, track.piece, track.rect);
+    const under = fillUnder(this.kit.register, track.piece, on, item.rect);
+    const laid = under === null ? null : rimOf(this.kit.register, track.piece, on);
+    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, on);
     if (under === null || laid === null || shape === null) return null;
     const texture = this.kit.texture(laid.address);
     if (texture === undefined || this.kit.texture(shape.address) === undefined) return null;
@@ -2560,6 +2655,37 @@ function partOf(texture: Texture, from: number, width: number): Texture {
   return strip;
 }
 
+/** Pixi's word for a crop that lies in its file a quarter turned with the clock (its groupD8; what a packer's `rotated` is read as). */
+const LYING = 2;
+/**
+ * The crop of a picture at a box of its own px, kept by the picture: a crop is made once. One that lies a quarter
+ * turned with the clock in its file (a side strip of a pack) is read upright: as wide as its box is high.
+ */
+function cropOf(texture: Texture, box: Rect, lying: boolean): Texture {
+  const key = `crop/${box.x}/${box.y}/${box.width}/${box.height}/${lying}`;
+  let cut = strips.get(texture);
+  if (cut === undefined) { cut = new Map(); strips.set(texture, cut); }
+  let crop = cut.get(key);
+  if (crop === undefined) {
+    const frame = new Rectangle(texture.frame.x + box.x, texture.frame.y + box.y, box.width, box.height);
+    crop = lying ? new Texture({ source: texture.source, frame, orig: new Rectangle(0, 0, box.height, box.width), rotate: LYING }) : new Texture({ source: texture.source, frame });
+    cut.set(key, crop);
+  }
+  return crop;
+}
+
+/**
+ * THE BOX A PART IS DRAWN ON (src/ui/whole-px.ts; tests/ui/paint-whole-px.test.ts): a picture laid by its slices
+ * (a frame, a plate) stands on the box of whole pixels, so its rim, about one pixel thick as drawn, lies in a
+ * row of the canvas and not between two; every other part (a picture laid whole, tiles, a stand-in) on its box
+ * as it came. The box is the element's own, before the picture's bleed: the rim is painted at its edge.
+ */
+function boxDrawn(register: KitRegister, piece: Piece | undefined, rect: Rect): Rect {
+  if (lay(register, piece, rect).kind !== 'slices') return rect;
+  const to = wholeBox(rect);
+  return to === rect || lay(register, piece, to).kind !== 'slices' ? rect : to;
+}
+
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */
 function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture: Texture): Container {
   // A turned part's file stands upright and is read lying down, its top at the left (the compose tool turns
@@ -2569,6 +2695,9 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   const turned = laid.turned === true;
   let part: Container;
   let foot = laid.height;
+  // The crops the register lays the picture by (kit/REQUESTS.md R210; src/ui/kit-register.ts `framePieces`):
+  // none of a row with no such word, and none of a turned one (no row is both).
+  const crops = turned ? [] : framePieces(laid, [texture.width, texture.height]);
   if (laid.kind === 'slices' && laid.units !== undefined && !turned) {
     // A plate painted as one unit over and over (the register's `unit`): the two caps whole and the run piece by
     // piece, each at its painted size, in the picture's own px; the whole is drawn at the plate's scale.
@@ -2587,6 +2716,27 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
     put(texture.width - laid.cut.right, laid.cut.right, laid.width - laid.cut.right);
     run.scale.set(laid.scale);
     part = run;
+  } else if (crops.length > 0) {
+    // A picture drawn by its crops (tests/ui/paint-crops.test.ts): a frame with `repeat`, its corners as painted
+    // and each run in repeated lengths, in the place of the nine slices, whose one run is stretched; a piece or
+    // a frame written as `strips`, whose file is the pack and is never drawn whole. Each crop over its place,
+    // mirrored where the register says so.
+    // PICK (no line of the plan names a pixel; the third screens helper's finding of Dec 9, 2026, 11:40 PM MT,
+    // proved by him on stills against the nine slices): the crops are laid inside the picture's box by their
+    // shares as the register tells them, none rounded by itself, so two crops that meet share their edge and no
+    // seam opens. The box of a frame is the box of whole pixels as before (`boxDrawn`). To undo: this branch.
+    const frame = new Container();
+    for (const tile of crops) {
+      const crop = new Sprite(cropOf(texture, tile.source, tile.turned === true));
+      crop.anchor.set(0.5);
+      crop.width = tile.rect.width;
+      crop.height = tile.rect.height;
+      if (tile.flipX) crop.scale.x = -crop.scale.x;
+      if (tile.flipY) crop.scale.y = -crop.scale.y;
+      crop.position.set(tile.rect.x - laid.x + tile.rect.width / 2, tile.rect.y - laid.y + tile.rect.height / 2);
+      frame.addChild(crop);
+    }
+    part = frame;
   } else if (laid.kind === 'slices') {
     const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
     const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });

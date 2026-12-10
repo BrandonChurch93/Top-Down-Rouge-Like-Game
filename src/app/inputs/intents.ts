@@ -1,9 +1,13 @@
 // What a key, a button of a controller or a tap means, before it becomes an input of the rules: one small
 // set of intents, the same for the three devices, and how each is taken on the screen that shows.
-// The bindings are game-plan/GAME-PLAN-settings.md l.276 to l.295 (the default map; key_bindings = defaults).
+// The bindings are game-plan/GAME-PLAN-settings.md l.276 to l.295 (the default map), read by ./keyboard and
+// ./gamepad from what the app holds of the keys the player set (Remap keys, l.303; `Core.bindings`).
 import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
+import { TURN } from '../../ui/binders/g2/turn';
+import { screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
+import type { RemapView } from '../../ui/binders/remap_keys';
 import { settingControl } from '../../ui/binders/settings';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
@@ -18,7 +22,17 @@ export type Intent =
   | { kind: 'focus'; step: 1 | -1; across?: boolean }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
-  | { kind: 'tab'; step: 1 | -1 };
+  | { kind: 'tab'; step: 1 | -1 }
+  /** A step of the figure's turn on its plinth, -1 to the left and 1 to the right (game-plan/GAME-PLAN-settings.md l.264, l.265). */
+  | { kind: 'turn'; step: 1 | -1 }
+  /** A key or a button pressed while a slot of Remap keys listens, by the word of its cap (game-plan/GAME-PLAN-settings.md l.306). */
+  | { kind: 'heard'; key: string }
+  /**
+   * Open Settings (game-plan/GAME-PLAN-settings.md l.291, the Title and Main: "`G` opens Settings", "`Menu` opens
+   * Settings"). `pause`: the button is Pause's too (the plan's own `Menu`, l.266): where no gear takes a press
+   * it is the Pause's.
+   */
+  | { kind: 'settings'; pause?: boolean };
 
 export interface ControlLike { id: string; enabled: boolean; aside?: boolean }
 
@@ -123,6 +137,15 @@ const HAND = ['level_up', 'banish_confirm'];
 const PROMPTS = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
 const LIVE = LIVE_SCREENS;
 
+/**
+ * True while a slot of Remap keys listens (src/ui/binders/remap_keys.ts, `RemapView.listening`: "while it is
+ * set the capture prompt is up and the inputs hand the next key to `heard`"): the ground of the next key is the
+ * slot's (./keyboard, `listen`).
+ */
+export function listens(core: Core): boolean {
+  if (!REMAP_SCREENS.some((id) => id === core.screen().id)) return false;
+  return ((core.view() as RemapView | undefined)?.listening ?? null) !== null;
+}
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
@@ -160,6 +183,24 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       }
       if (screen.id !== 'pause') return 'none';
       return core.act(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
+    case 'turn': {
+      // GAME-PLAN-settings.md l.295, "Store, Outfitter, Loadout, Stable | Turn the plinth": the key and the
+      // trigger are the tap on the curved arrow of that way, where the screen shows it and it takes a press
+      // (src/ui/binders/g2/turn.ts); on every other screen, and where nothing stands on the plinth, nothing.
+      // PICK (GAME-PLAN-settings.md l.295 names the step and no focus): the focus stays where it is, the
+      // press being on no control in focus.
+      const arrow = intent.step > 0 ? TURN.right : TURN.left;
+      return has(arrow) ? core.act(arrow) : 'none';
+    }
+    // l.306: the key is the slot's that listens; with no slot listening it is nobody's.
+    case 'heard': return listens(core) ? core.heard(intent.key) : 'none';
+    case 'settings':
+      // l.291: the key and the button are the tap on the gear, where the screen shows it and it takes a press (the
+      // Title and Main; src/app/core.ts opens the Settings from those two alone). Elsewhere a button that is
+      // Pause's too is the Pause's, and a key or a button that is Open Settings' alone is nothing.
+      // PICK (l.291 names the deed and no focus): the focus stays where it is, as for the turn.
+      if (has(SETTINGS)) return core.act(SETTINGS);
+      return intent.pause === true ? takeIntent(core, focus, controls, { kind: 'pause' }) : 'none';
     case 'pause':
     case 'back':
       // Esc or P, Menu or B: Pause from live play; resume from Pause; cancel from its prompts; nothing on a hand or a chest (LR28).

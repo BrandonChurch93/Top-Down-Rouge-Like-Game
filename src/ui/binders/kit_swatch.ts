@@ -3,10 +3,12 @@
 // numbers as the lists composed them; nothing of an account or a run is laid over it, and no road of the
 // game leads to it. See src/ui/bind.ts for a binder's shape.
 import type { Binder } from '../bind';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['kit_swatch'] as const;
 
 /** The one moment of the sheet. */
 export const MOMENT = 'swatch';
 
-export const bind: Binder = () => {};
+/** No value is laid; the one thing bound is the look of a rule: every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts). */
+export const bind: Binder = (elements) => { layPointedRules(elements); };

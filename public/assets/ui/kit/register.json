@@ -5791,6 +5791,7 @@
         ],
         "fault": "The joins failed the phone-size test."
       },
+      "repeat": "mirror",
       "band_pt": [
         13.29,
         12.39,
@@ -7510,7 +7511,7 @@
       "hold": "menus"
     },
     "ribbon.card": {
-      "file": "kit/ribbon.card.webp",
+      "file": "kit/ribbon.card.png",
       "size": [
         555,
         108
@@ -7564,7 +7565,7 @@
       "awaited_by": [
         "level_up"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "ring.medallion": {
       "file": "kit/ring.medallion.webp",
@@ -9171,7 +9172,10 @@
       "ink": "the label's colour",
       "glyph": "<path d='M9.5 4.5 17 12l-7.5 7.5' fill='none' stroke-width='3'/><path d='M16.5 12H4' fill='none' stroke-width='3'/>",
       "record": "research/round7/compose/icons.json",
-      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
+      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13",
+      "status": "kept by the lead",
+      "ruled": "the lead, Dec 10, 2026, 2:04 AM MT (his mail kt29), on the sheet of KIT 130: \"icon.arrow and icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished before the look sample is approved\"",
+      "record_status": "placeholder"
     },
     "icon.plus": {
       "kind": "glyph",
@@ -9190,7 +9194,10 @@
       "ink": "the label's colour",
       "glyph": "<path d='M12 4.5v15M4.5 12h15' fill='none' stroke-width='3'/>",
       "record": "research/round7/compose/icons.json",
-      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
+      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13",
+      "status": "kept by the lead",
+      "ruled": "the lead, Dec 10, 2026, 2:04 AM MT (his mail kt29), on the sheet of KIT 130: \"icon.arrow and icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished before the look sample is approved\"",
+      "record_status": "placeholder"
     }
   },
   "lacking": [],
