@@ -21,7 +21,7 @@ import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binder
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
-import { hasLayout, layoutMoments } from '../ui/layouts';
+import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
@@ -37,6 +37,7 @@ import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
+import { GOLD_LOST, createAppSounds, roleOn, watchApp } from './sound-signals';
 import { createEliteCues } from './elite-cue';
 import { createSlotsUnder } from './slots-under';
 import type { Leaving } from '../ui/edge-marker';
@@ -62,7 +63,7 @@ import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
-import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
+import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
@@ -135,6 +136,8 @@ export interface CoreOptions {
    * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
    */
   resultsRise?: boolean;
+  /** The count of the sitting's sound, where the page brings its own (src/app/sound-door.ts, HeardSession: the one its engine hears). Absent: one that counts and is not heard. */
+  sounds?: SoundSession;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -465,7 +468,9 @@ export function createCore(options: CoreOptions): Core {
   const roads: Readonly<Record<string, RoadScreen>> = review === null ? ROADS : { ...ROADS, ...review.roads };
   const savedSettings = saves !== null ? savedStore(saves) : null;
   const store: Store = savedSettings ?? createStore();
-  const sounds = new SoundSession();
+  const sounds = options.sounds ?? new SoundSession();
+  // THE SCREENS' SIGNALS TO THE SOUND (src/app/sound-signals.ts; work/OWED.md O73): the map from a press, a deed and a screen that stands to the sound's lines.
+  const heard = createAppSounds((signal) => { sounds.signal(signal); }, { back: BACK, destructive: [DELETE_ALL] });
   const cues = createEliteCues();
   const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
@@ -1148,6 +1153,7 @@ export function createCore(options: CoreOptions): Core {
           return 'screen';
         }
         if (!done(step.deed)) return 'none';
+        heard.deed(step.deed);
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
           const again = seen(id, road, step.view);
@@ -1684,6 +1690,7 @@ export function createCore(options: CoreOptions): Core {
     // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
     // after the moment's own count, so it ends on the very step the hand stops taking presses.
     restStep();
+    watch.look();
     return took;
   }
   function stepRules(): boolean {
@@ -2337,5 +2344,15 @@ export function createCore(options: CoreOptions): Core {
     soundCounts: () => sounds.counts(),
     standInCards: () => options.modules === undefined && xpIsStandIn(buildModules()),
   };
+  // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
+  const watch = watchApp(heard, {
+    screen: () => core.screen(), view: () => core.view(), banner: () => troubleNow() ?? null,
+    role: (on, control) => (on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
+    // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
+    // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.
+    results: () => (sim === null || sim.state.run.end === null ? null : { run: sim, lost: goldLines(sim.state)?.[GOLD_LOST] ?? 0, won: 0 }),
+  });
+  const walk = core.act;
+  core.act = (control, along) => watch.press(control, () => walk(control, along));
   return core;
 }

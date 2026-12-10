@@ -61,6 +61,7 @@ import { overRide, withPaintings } from './title-art';
 import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
+import { HeardSession, createSoundDoor } from './sound-door';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
@@ -301,6 +302,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const doors = createDoorways();
   // The door to the layouts (src/app/forms.ts, O1392): what is asked for is waited for where a drawing waits (`pending`).
   const forms = formsOf({ asked: (coming) => { pending.add(coming); void coming.finally(() => pending.delete(coming)); } });
+  // THE SOUND'S ENGINE IS THE PAGE'S TO MAKE (work/OWED.md O73; src/app/sound-door.ts): made over the page's audio
+  // context where the browser has one, started by the first press and by nothing before it (game-plan/SOUND.md
+  // l.216). The door reads no setting until that press, so it may stand before the core whose store it reads.
+  // What the core counts of the sitting is what the engine hears (HeardSession).
+  const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
+  const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const core = createCore({
     window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
     // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
@@ -313,6 +320,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A RESULTS SCREEN RISES (kit/addenda/043): counted by the same page, for the same reason (a still of
     // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
     resultsRise: !driven,
+    sounds: soundSession,
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
@@ -1312,6 +1320,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the focus comes to it (LR363: a list longer than its box scrolls; a wheel or a drag after it moves the list freely).
     const at = id === null ? null : `${core.screen().id}/${core.screen().moment}/${id}`;
     if (at !== followed) {
+      // The ring went to another control of the screen that stood (game-plan/SOUND.md, the screens' triggers: `app.focusMove`).
+      const place = (of: string | null): string | null => (of === null ? null : of.slice(0, of.lastIndexOf('/')));
+      if (at !== null && followed !== null && place(at) === place(followed)) soundSession.app('focusMove');
       followed = at;
       const moved = listsFor(on, scrollAt);
       if (moved !== null) {
@@ -1564,6 +1575,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
 
   const onKeyDown = (e: KeyboardEvent): void => {
+    soundDoor.tap();
     if (e.repeat) { e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
     if (!core.pressed()) return;
@@ -1624,6 +1636,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
   const onPointerDown = (e: PointerEvent): void => {
+    soundDoor.tap();
     if (!core.pressed()) return;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
@@ -1857,7 +1870,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (paused !== null) void keep(paused.state, paused.why);
   };
   /** The page hidden: only the held input goes here; the pause and the save are the watch's (src/app/save/page-hidden.ts, wired at boot). */
-  const onHide = (): void => { if (document.hidden) letGo(); };
+  const onHide = (): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); };
   let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
   const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
@@ -1866,6 +1879,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function loop(t: number): void {
     if (dead) return;
     pictureAt = t;
+    // The three volumes and Mute in background as the store holds them now (src/app/sound-door.ts): three reads a picture.
+    soundDoor.settingsMoved();
     // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
     // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
     // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
