@@ -9,7 +9,7 @@ import { PACK_MS } from './limits';
 const view = viewOf(2, data);
 const start = (rider: 'none' | 'expected' | 'all', modelWay = false) => riderStart(rider, { level: LEVEL_ID, view, modelWay, data });
 const model = readModelOutput(modelOutputText, level);
-const ranksCell = (rider: 'none' | 'expected' | 'all') => Number(model.cells[rider].cells['Ranks']);
+const ranksCell = (rider: 'none' | 'expected' | 'all') => Number(model.cells![rider].cells['Ranks']);
 
 describe('the three riders', () => {
   it('rides a new save\'s first Ride with no upgrades, the model\'s way off', () => {

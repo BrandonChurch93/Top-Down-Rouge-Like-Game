@@ -238,15 +238,27 @@ function lineOf(text: string, re: RegExp, file: string): { line: number; match: 
   throw new Error(`${file}: no line matches ${re}`);
 }
 
+/** What the model's column of a table says of a level the model prints no cell for. Words of the table, no number. */
+export const NO_CELL = 'no cell of the model for this level';
+
 /** The model's printed output, read for one level. */
 export interface ModelOutput {
-  cells: Record<RiderName, ModelCell>;
+  /**
+   * The model's row of each rider; null where the model prints no cell for the level.
+   * PICK (game-plan/BALANCE.md l.520 to l.522 name the model's cells and give no rule for a level without one; the lead's
+   * order of Dec 9, 2026, 1:51 PM MT asks a table of every level of a land): such a level is ridden and its
+   * table printed with the riders' rows whole, the model's column saying NO_CELL. Before, the reader threw and
+   * the command refused the level. To undo: throw here again where no rider has a row.
+   */
+  cells: Record<RiderName, ModelCell> | null;
+  /** The line of the header of the model's cells table: what a reading of a level with no cell cites. */
+  cellsLine: number;
   /** The dodge shares of the model's first lines, by kind. */
   dodge: Cited<{ contact: number; tell: number; boss: number; lord: number }>;
-  /** Rider level by minute (the median of all runs, an ended run counting as 0), expected rider. */
-  levelByMinute: Cited<number[]>;
-  /** Kills on the HUD at each whole minute from 1:00 (the median of clearing runs), expected rider. */
-  killsByMinute: Cited<number[]>;
+  /** Rider level by minute (the median of all runs, an ended run counting as 0), expected rider. Null where the model prints no cell. */
+  levelByMinute: Cited<number[]> | null;
+  /** Kills on the HUD at each whole minute from 1:00 (the median of clearing runs), expected rider. Null where the model prints no cell. */
+  killsByMinute: Cited<number[]> | null;
   /** The opening minute: the first card, and the bodies alive (least, median, most) at each clock in seconds. Null off land 1 level 1. */
   opening: Cited<{ seeds: number; firstCardS: number; firstCardLoS: number; firstCardHiS: number; alive: { atS: number; least: number; median: number; most: number }[] }> | null;
   /** The first chest of the same runs, in seconds. */
@@ -263,18 +275,25 @@ export function readModelOutput(text: string, level: LevelFacts): ModelOutput {
   const landCol = column(table, file, 'Land');
   const levelCol = column(table, file, 'Level');
   const riderCol = column(table, file, 'Rider');
-  const cells = {} as Record<RiderName, ModelCell>;
-  for (const rider of RIDER_NAMES) {
-    const row = table.rows.find((r) => Number(r.cells[landCol]) === level.land && Number(r.cells[levelCol]) === level.level && r.cells[riderCol] === rider);
-    if (!row) throw new Error(`${file}: the cells table has no row for land ${level.land}, level ${level.level}, rider ${rider}`);
-    cells[rider] = { rider, line: row.line, seeds: Number(seeds[1]), cells: Object.fromEntries(table.header.map((h, i) => [h, row.cells[i] ?? ''])) };
+  // A level the model prints no cell for has no row of any rider (ModelOutput.cells, the PICK there); a level
+  // with a row for one rider and none for another is a broken file and throws as before.
+  const ofLevel = table.rows.filter((r) => Number(r.cells[landCol]) === level.land && Number(r.cells[levelCol]) === level.level);
+  let cells: Record<RiderName, ModelCell> | null = null;
+  if (ofLevel.length > 0) {
+    cells = {} as Record<RiderName, ModelCell>;
+    for (const rider of RIDER_NAMES) {
+      const row = ofLevel.find((r) => r.cells[riderCol] === rider);
+      if (!row) throw new Error(`${file}: the cells table has no row for land ${level.land}, level ${level.level}, rider ${rider}`);
+      cells[rider] = { rider, line: row.line, seeds: Number(seeds[1]), cells: Object.fromEntries(table.header.map((h, i) => [h, row.cells[i] ?? ''])) };
+    }
   }
 
   const d = lineOf(text, /contact (\d+(?:\.\d+)?), tells (\d+(?:\.\d+)?), bosses (\d+(?:\.\d+)?), lords (\d+(?:\.\d+)?)/, file);
   const dodge = { value: { contact: Number(d.match[1]), tell: Number(d.match[2]), boss: Number(d.match[3]), lord: Number(d.match[4]) }, file, line: d.line };
 
   const cellName = `L${level.land} level ${level.level}`;
-  const byMinute = (first: string): Cited<number[]> => {
+  const byMinute = (first: string): Cited<number[]> | null => {
+    if (cells === null) return null;
     const t = tablesOf(text).find((x) => x.header[0] === 'Cell' && x.header[1] === first);
     const row = t?.rows.find((r) => r.cells[0] === cellName);
     if (!t || !row) throw new Error(`${file}: no by-minute table starting at ${first} holds the cell ${cellName}`);
@@ -295,7 +314,7 @@ export function readModelOutput(text: string, level: LevelFacts): ModelOutput {
     const c = /earliest (\d+:\d\d), median (\d+:\d\d), latest (\d+:\d\d)/.exec(chestLine);
     if (c) firstChest = { value: { earliestS: clock(c[1]!), medianS: clock(c[2]!), latestS: clock(c[3]!) }, file, line: o + 2 };
   }
-  return { cells, dodge, levelByMinute: byMinute('0:00'), killsByMinute: byMinute('1:00'), opening, firstChest };
+  return { cells, cellsLine: table.headerLine, dodge, levelByMinute: byMinute('0:00'), killsByMinute: byMinute('1:00'), opening, firstChest };
 }
 
 /** The column of the model's cells table that answers a measure. */
@@ -320,6 +339,7 @@ function cellOf(cell: ModelCell, start: string): string {
 /** The model's reading of a measure for a rider on the level. The opening minute's rows are the no-upgrades rider's and are given for all three. */
 export function modelReading(model: ModelOutput, measure: Measure, rider: RiderName, level: LevelFacts): ModelReading {
   const file = MODEL_OUTPUT_FILE;
+  if (model.cells === null) return { value: null, text: NO_CELL, seeds: null, file, line: model.cellsLine };
   const cell = model.cells[rider];
   if (measure === 'firstCardS') {
     if (!model.opening) return { value: null, text: 'not printed', seeds: null, file, line: cell.line };
@@ -340,7 +360,8 @@ export function modelReading(model: ModelOutput, measure: Measure, rider: RiderN
 }
 
 /** The gold the model prints for a rider on the level: banked on a clear and on a defeat (null where it prints a dash). */
-export function modelGold(model: ModelOutput, rider: RiderName): { clear: number | null; defeat: number | null; line: number; seeds: number } {
+export function modelGold(model: ModelOutput, rider: RiderName): { clear: number | null; defeat: number | null; line: number; seeds: number | null } {
+  if (model.cells === null) return { clear: null, defeat: null, line: model.cellsLine, seeds: null };
   const cell = model.cells[rider];
   return { clear: num(cellOf(cell, 'Gold on clear')), defeat: num(cellOf(cell, 'Gold on defeat')), line: cell.line, seeds: cell.seeds };
 }

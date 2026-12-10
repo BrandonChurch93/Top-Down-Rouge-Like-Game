@@ -1,0 +1,85 @@
+{
+  "note": "Written by assets-src/ui-kit-hand/divider.plain/make.py; never by hand. A WORKING PICTURE, not approved. What the binder needs: `part`, `file`, `kind`, `size`, `caps`. For the composer: `body_middle_px` and `gold_middle_px` are where the middle of the whole rule (the gold and the dark line round it) and of its lit gold lie at the rule's middle, in px from the picture's top edge (the picture's own middle is `size[1]` / 2), and `gold_share_of_height` is the share of a box's height the gold is thick at the rule's middle; the dark line round the gold fills the rest. The rest is what the piece was made from and what the script measured on it.",
+  "part": "divider.plain",
+  "file": "divider.plain.png",
+  "kind": "plate",
+  "status": "not approved",
+  "size": [
+    1840,
+    44
+  ],
+  "caps": [
+    6,
+    6
+  ],
+  "body_middle_px": 21.5,
+  "gold_middle_px": 19.5,
+  "gold_share_of_height": 0.6591,
+  "made_from": {
+    "row": "divider.arm",
+    "original": "assets-src/ui-kit/pieces/divider.arm.png",
+    "sha256": "8d7a41657d7a3c9efc1c706b0a08cad3447654ac2e6f7486d25cb5e9cd17306f",
+    "size": [
+      961,
+      155
+    ],
+    "caps": [
+      6,
+      17
+    ]
+  },
+  "cut": {
+    "column": 920,
+    "why": "the arm's notched end begins at column 928 (read leftward from the arm's largest step, at column 945, the first column whose step is no more than 0.15 of it is column 927); the cut lies 8 columns before it, where the cross-section is whole and as thick as any kept column. Columns 0 to 919 are kept and mirrored.",
+    "end_begins_at": 928,
+    "largest_step_at": 945,
+    "steps": {
+      "largest": 21.5418,
+      "at_cut": 1.4588,
+      "largest_kept": 2.5663
+    }
+  },
+  "rows": {
+    "kept": [
+      54,
+      97
+    ],
+    "alpha_share": 0.1,
+    "why": "the rows of the arm in which a kept px has an alpha of at least 0.1 of the whole; one run of rows"
+  },
+  "measured": {
+    "body_at_middle": {
+      "rows": [
+        0,
+        42
+      ],
+      "px_thick": 43,
+      "middle_px": 21.5
+    },
+    "gold_at_middle": {
+      "rows": [
+        5,
+        33
+      ],
+      "px_thick": 29,
+      "middle_px": 19.5
+    },
+    "body_at_cap": {
+      "rows": [
+        19,
+        26
+      ],
+      "px_thick": 8,
+      "middle_px": 23.0
+    },
+    "gold_at_cap": {
+      "rows": [
+        19,
+        26
+      ],
+      "px_thick": 8,
+      "middle_px": 23.0
+    }
+  },
+  "px_sha256": "276f3714d13fa883cf984233047b3ecc6dbb3d78d905ecf58a5c624d381bc004"
+}

@@ -1,0 +1,640 @@
+{
+ "made by": "assets-src/fx-falcon/falcon_edge.py leaf",
+ "main": "988badfc",
+ "seen": 24,
+ "hard": 96,
+ "trueCellPx": [
+  250,
+  210
+ ],
+ "enlargedFromPx": [
+  166,
+  140
+ ],
+ "times": 3,
+ "softLight": {
+  "trial": "the edge as a soft light",
+  "peak": 0.85,
+  "reach": 0.19,
+  "rim": "65e6fc9e888783fb0810508eb2eaf27ed3996847309a3fccb091b4bebbf16fb4",
+  "falcon-rim": "d678d4f707cade7985937cf9d816081e10113c60d5a3ad08724f1b86520109d2"
+ },
+ "rows": [
+  {
+   "row": "THE FALCON, alone, the darkest floor",
+   "run": "la1-1",
+   "level": "LA1.1",
+   "form": "base",
+   "case": "alone",
+   "step": 20910,
+   "tick": 20485,
+   "stateHash": "9daa2cf9795a91f5",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    568,
+    430,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "b78477b8d1133aeb6c3f3ea2dcc991997d29376be36747fbc6db3b744a30b825",
+    "soft": "7b426ce04edb82ffdb6ad1a3e146d54718a5751225c15cc4200828fd5bc17050",
+    "none": "5efd5a1dff7f5719d256f61fc226a582e4c8ca1ddf103f207496dd74a3af62bc"
+   },
+   "band against soft, px that differ": 1417,
+   "band against none, px that differ": 1479,
+   "soft against none, px that differ": 1339,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1117,
+     "px over HARD": 641,
+     "strongest of 255": 215,
+     "mean of the px over SEEN": 111.4,
+     "middle in the window px": [
+      693.0,
+      535.4
+     ]
+    },
+    "soft": {
+     "px over SEEN": 726,
+     "px over HARD": 151,
+     "strongest of 255": 150,
+     "mean of the px over SEEN": 66.9,
+     "middle in the window px": [
+      692.0,
+      535.2
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    -1.0,
+    -0.2
+   ],
+   "marksAtTheBird": []
+  },
+  {
+   "row": "THE FALCON at a crowd's edge, the darkest floor",
+   "run": "la1-1",
+   "level": "LA1.1",
+   "form": "base",
+   "case": "crowd",
+   "step": 24812,
+   "tick": 24367,
+   "stateHash": "9be18d923e694799",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    624,
+    320,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "811f1751bea94d0d4d053a84552410534733de4521dd3c4b168d0898652b8d99",
+    "soft": "89105c5a66c763148d3dd35f76937b61d2c1917ff35d2f0217fcce5fb4b9a967",
+    "none": "9d842cc644bb48a9ce6770df137c9f6eee5463d3074768bdd7e9d2ba91f90f30"
+   },
+   "band against soft, px that differ": 1419,
+   "band against none, px that differ": 1471,
+   "soft against none, px that differ": 1331,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1139,
+     "px over HARD": 684,
+     "strongest of 255": 222,
+     "mean of the px over SEEN": 117.1,
+     "middle in the window px": [
+      748.8,
+      425.4
+     ]
+    },
+    "soft": {
+     "px over SEEN": 740,
+     "px over HARD": 187,
+     "strongest of 255": 154,
+     "mean of the px over SEEN": 70.3,
+     "middle in the window px": [
+      747.8,
+      425.3
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    -1.0,
+    -0.1
+   ],
+   "marksAtTheBird": []
+  },
+  {
+   "row": "THE EAGLE, alone, the darkest floor",
+   "run": "la1-1",
+   "level": "LA1.1",
+   "form": "evolved",
+   "case": "alone",
+   "step": 26711,
+   "tick": 26184,
+   "stateHash": "6a595731bc7bda05",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    664,
+    619,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "198f9ba44578db07f214226f1c843f1dfc8ff84eea48db2e226945f048eaf0c3",
+    "soft": "6a14f23273a32f8f2cc38740ce3ebfffd105f2675908ccb97f5fe00438c0ab37",
+    "none": "47d9816dd2b1b8af3a648998369b94e9904e13794d6a68d814ee5eb48099b7b2"
+   },
+   "band against soft, px that differ": 2071,
+   "band against none, px that differ": 2160,
+   "soft against none, px that differ": 2009,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1669,
+     "px over HARD": 1010,
+     "strongest of 255": 207,
+     "mean of the px over SEEN": 117.4,
+     "middle in the window px": [
+      788.6,
+      723.8
+     ]
+    },
+    "soft": {
+     "px over SEEN": 1111,
+     "px over HARD": 312,
+     "strongest of 255": 141,
+     "mean of the px over SEEN": 72.4,
+     "middle in the window px": [
+      788.0,
+      724.9
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    -0.6,
+    1.1
+   ],
+   "marksAtTheBird": null
+  },
+  {
+   "row": "THE EAGLE at a crowd's edge, the darkest floor",
+   "run": "la1-1",
+   "level": "LA1.1",
+   "form": "evolved",
+   "case": "crowd",
+   "step": 35184,
+   "tick": 34596,
+   "stateHash": "5dc20eb43bae0677",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    953,
+    697,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "ad41561b3222b5b8b6c1e41015c340b3222fad6a087959a279a9a538d995267d",
+    "soft": "d48684e59b576409b349738ae97406d98c56f6d3099a0ac05c19f8258a89c58f",
+    "none": "d469256a5e0b5452ac5ca07897bf107f9a6bf1ae5699f376f8f3c79bc201c078"
+   },
+   "band against soft, px that differ": 2101,
+   "band against none, px that differ": 2194,
+   "soft against none, px that differ": 2030,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1690,
+     "px over HARD": 1046,
+     "strongest of 255": 225,
+     "mean of the px over SEEN": 122.8,
+     "middle in the window px": [
+      1077.6,
+      801.7
+     ]
+    },
+    "soft": {
+     "px over SEEN": 1146,
+     "px over HARD": 335,
+     "strongest of 255": 158,
+     "mean of the px over SEEN": 74.6,
+     "middle in the window px": [
+      1077.5,
+      802.6
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    -0.1,
+    0.9
+   ],
+   "marksAtTheBird": []
+  },
+  {
+   "row": "THE FALCON, alone, the palest paving",
+   "run": "la1-5",
+   "level": "LA1.5",
+   "form": "base",
+   "case": "alone",
+   "step": 12867,
+   "tick": 12646,
+   "stateHash": "ca58c9c1dbcf3f5f",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "boss_warning",
+    "moment": "warning_giant"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    1156,
+    452,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "c8e1040f32aef911fd9a9455792dc18ba2d89ab87cdeeadccd463a752af9b2fc",
+    "soft": "81d2c1d9b6ef5af1093083f37a487bc707e0f783319e77fcd8b30d88a0e2c6fa",
+    "none": "eb95576c8be4ff0b71a96a2103a8a00557f2b1334c653a9371103f5b406bac5e"
+   },
+   "band against soft, px that differ": 1239,
+   "band against none, px that differ": 1284,
+   "soft against none, px that differ": 1183,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 989,
+     "px over HARD": 609,
+     "strongest of 255": 222,
+     "mean of the px over SEEN": 115.5,
+     "middle in the window px": [
+      1280.9,
+      556.6
+     ]
+    },
+    "soft": {
+     "px over SEEN": 642,
+     "px over HARD": 146,
+     "strongest of 255": 157,
+     "mean of the px over SEEN": 69.5,
+     "middle in the window px": [
+      1281.6,
+      556.2
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    0.7,
+    -0.4
+   ],
+   "marksAtTheBird": []
+  },
+  {
+   "row": "THE FALCON at a crowd's edge, the palest paving",
+   "run": "la1-5",
+   "level": "LA1.5",
+   "form": "base",
+   "case": "crowd",
+   "step": 26378,
+   "tick": 25892,
+   "stateHash": "119ced91fc48f14c",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    1122,
+    652,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "17423babe183f1fbaa0a30b89e749a8b4f77feb8f165850594399e19f25b7057",
+    "soft": "15cd78f1fa76c94ea8f4b563dea7da47df0c5fb2d332576fc8b01c01003a6be4",
+    "none": "8e4d2ea87b6a5f47abfc94df360185de86fd52a5fb52e37750a113a48bb43a4d"
+   },
+   "band against soft, px that differ": 1427,
+   "band against none, px that differ": 1491,
+   "soft against none, px that differ": 1362,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1131,
+     "px over HARD": 685,
+     "strongest of 255": 216,
+     "mean of the px over SEEN": 115.6,
+     "middle in the window px": [
+      1247.1,
+      756.7
+     ]
+    },
+    "soft": {
+     "px over SEEN": 741,
+     "px over HARD": 174,
+     "strongest of 255": 156,
+     "mean of the px over SEEN": 69.1,
+     "middle in the window px": [
+      1248.1,
+      756.9
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    1.0,
+    0.2
+   ],
+   "marksAtTheBird": null
+  },
+  {
+   "row": "THE EAGLE, alone, the palest paving",
+   "run": "la1-5",
+   "level": "LA1.5",
+   "form": "evolved",
+   "case": "alone",
+   "step": 30454,
+   "tick": 29845,
+   "stateHash": "1ec6e9ceef576e05",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    984,
+    668,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "ab1d50c1757859e6dc635ba69dc6e5905602e5db2d3ba7c0cb1a7fe666d87b2b",
+    "soft": "c80d7523299bfd961a9b010ada350b9150f3866984db47c03740dc3d1cafb327",
+    "none": "3c0ab1407551c13c3bddb4aa6fdeb68016e6a5f35f0d676e73488670676424aa"
+   },
+   "band against soft, px that differ": 2069,
+   "band against none, px that differ": 2145,
+   "soft against none, px that differ": 1997,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1642,
+     "px over HARD": 954,
+     "strongest of 255": 215,
+     "mean of the px over SEEN": 111.3,
+     "middle in the window px": [
+      1109.4,
+      773.0
+     ]
+    },
+    "soft": {
+     "px over SEEN": 1080,
+     "px over HARD": 235,
+     "strongest of 255": 147,
+     "mean of the px over SEEN": 69.0,
+     "middle in the window px": [
+      1110.6,
+      772.6
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    1.2,
+    -0.4
+   ],
+   "marksAtTheBird": []
+  },
+  {
+   "row": "THE EAGLE at a crowd's edge, the palest paving",
+   "run": "la1-5",
+   "level": "LA1.5",
+   "form": "evolved",
+   "case": "crowd",
+   "step": 36604,
+   "tick": 35873,
+   "stateHash": "7548070d11efd199",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "the setting's own",
+   "cellAtWindowPx": [
+    1053,
+    502,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "9430a7e85771be16034e52b33d0e20c53a4c78bfe6bc837258a3f362d14a6f16",
+    "soft": "a4a8a63e5209bf3ffaca205215d40d2e5d088c75bdbab8ae9d8c03c949c3b03f",
+    "none": "23fc498823c6d75c261d393caa916233a7aa776e5ab2ce105f98bb5bf0ba0221"
+   },
+   "band against soft, px that differ": 2077,
+   "band against none, px that differ": 2176,
+   "soft against none, px that differ": 1999,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1645,
+     "px over HARD": 863,
+     "strongest of 255": 208,
+     "mean of the px over SEEN": 103.9,
+     "middle in the window px": [
+      1177.6,
+      606.7
+     ]
+    },
+    "soft": {
+     "px over SEEN": 1075,
+     "px over HARD": 186,
+     "strongest of 255": 135,
+     "mean of the px over SEEN": 64.8,
+     "middle in the window px": [
+      1177.6,
+      606.3
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    0.0,
+    -0.4
+   ],
+   "marksAtTheBird": null
+  },
+  {
+   "row": "THE RED AND GREEN SET: the falcon BESIDE a foe's danger mark (a Heavy Cleave), on its line, its place by the rules still outside it; the darkest floor",
+   "run": "la1-1-rg",
+   "level": "LA1.1",
+   "form": "base",
+   "case": "mark884",
+   "step": 8238,
+   "tick": 8098,
+   "stateHash": "0cdfe70a51e405bc",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "red_green",
+   "cellAtWindowPx": [
+    919,
+    538,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "ecca8859499abb962c6e9e77e55b38dd03334739a08adb0a02c88de937395c55",
+    "soft": "b80a201688bf08c24ff09b3c51d7f438120e67b42e4720a26a1c6d324c2610a0",
+    "none": "3a37f1c2de334ee97668a62d4ec710364b123d0af0e6fdd720d493dac1f8854d"
+   },
+   "band against soft, px that differ": 1877,
+   "band against none, px that differ": 1961,
+   "soft against none, px that differ": 1786,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1346,
+     "px over HARD": 582,
+     "strongest of 255": 197,
+     "mean of the px over SEEN": 89.9,
+     "middle in the window px": [
+      1043.7,
+      642.7
+     ]
+    },
+    "soft": {
+     "px over SEEN": 744,
+     "px over HARD": 66,
+     "strongest of 255": 143,
+     "mean of the px over SEEN": 59.1,
+     "middle in the window px": [
+      1044.5,
+      644.5
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    0.8,
+    1.8
+   ],
+   "marksAtTheBird": [],
+   "the set on the drawn still (the whole crop, the column with no edge)": {
+    "px whose blue stands over their red by more than 40 and over their green": 12553,
+    "of": 728640,
+    "says": "the mark's fill and line are blue: the red and green set took (the setting's own set paints a mark red)"
+   }
+  },
+  {
+   "row": "THE RED AND GREEN SET: the same falcon INSIDE the mark",
+   "run": "la1-1-rg",
+   "level": "LA1.1",
+   "form": "base",
+   "case": "mark884",
+   "step": 8243,
+   "tick": 8103,
+   "stateHash": "11351901f9ff9e67",
+   "stateEqual": "checkpoints",
+   "screen": {
+    "id": "hud",
+    "moment": "hud_wave"
+   },
+   "palette": "red_green",
+   "cellAtWindowPx": [
+    1033,
+    568,
+    250,
+    210
+   ],
+   "stillSha256": {
+    "band": "fba9aae67511859ba01a6bb8f883fc1d0151b27e6b1b43051b502274e889fa66",
+    "soft": "c83823930efdf010bf515db60007019a2c88b1a78fbd313d3d36d8556c91cfcb",
+    "none": "997c63be74905c4bc7d79a2497a714cc985fe2a775ddabee14b89ade2f224a4f"
+   },
+   "band against soft, px that differ": 2098,
+   "band against none, px that differ": 2185,
+   "soft against none, px that differ": 1989,
+   "edge over the still with none": {
+    "band": {
+     "px over SEEN": 1624,
+     "px over HARD": 819,
+     "strongest of 255": 173,
+     "mean of the px over SEEN": 91.6,
+     "middle in the window px": [
+      1158.3,
+      673.1
+     ]
+    },
+    "soft": {
+     "px over SEEN": 982,
+     "px over HARD": 42,
+     "strongest of 255": 126,
+     "mean of the px over SEEN": 57.3,
+     "middle in the window px": [
+      1159.4,
+      673.8
+     ]
+    }
+   },
+   "the soft light's middle from the band's, px (0 wanted)": [
+    1.1,
+    0.7
+   ],
+   "marksAtTheBird": [
+    [
+     "Heavy Cleave",
+     "tell",
+     "sector",
+     null
+    ]
+   ],
+   "the set on the drawn still (the whole crop, the column with no edge)": {
+    "px whose blue stands over their red by more than 40 and over their green": 12941,
+    "of": 728640,
+    "says": "the mark's fill and line are blue: the red and green set took (the setting's own set paints a mark red)"
+   }
+  }
+ ],
+ "stills": {
+  "by": "assets-src/fx-pyre/pyre_views.mjs on the built page of a scratch over the commit named (the working tree dirty by the scratch: the look's name off the list of looks that wait, the look's frames scratch-laid)",
+  "commit": "b2fa9667161e233bd9178564e889a5ac9827ef2e",
+  "dirty": true,
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": [
+   1920,
+   1080
+  ],
+  "made": [
+   "Dec 9, 2026, 8:05 AM MT",
+   "Dec 9, 2026, 8:06 AM MT",
+   "Dec 9, 2026, 8:08 AM MT",
+   "Dec 9, 2026, 8:10 AM MT",
+   "Dec 9, 2026, 8:13 AM MT",
+   "Dec 9, 2026, 8:14 AM MT"
+  ]
+ },
+ "leaf": {
+  "file": "assets-src/fx-falcon/proof/Dusk Knight - Storm Falcons rev 3, the edge three ways (as built, the soft light, no edge), computer at true size and enlarged 3 times - main 988badfc - 2642x4655.jpg",
+  "bytes": 2577626,
+  "sha256": "3dbc29723628f1d6fb5632979a270af2048db0680d7ea304df7b08bc0875833a",
+  "px": [
+   2642,
+   4655
+  ],
+  "quality": 82
+ }
+}

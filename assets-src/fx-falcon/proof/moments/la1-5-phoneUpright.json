@@ -1,0 +1,1129 @@
+{
+ "level": "LA1.5",
+ "window": "phoneUpright",
+ "cases": {
+  "base": {
+   "alone": {
+    "id": 2874,
+    "form": "base",
+    "rank": 5,
+    "r": 0.4,
+    "whole": true,
+    "inWindow": true,
+    "bolt": null,
+    "flightSteps": 30,
+    "strikeSteps": 5,
+    "flown": 5.950612283506123,
+    "near": 0,
+    "secondGap": 1000000000.0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "firstStep": 23209,
+    "steps": [
+     {
+      "col": "flight-first",
+      "step": 23210,
+      "tick": 22848,
+      "x": 61.01714273842727,
+      "y": 9.558912327336689,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 0.39999999941386105,
+      "knight": [
+       60.53914788564743,
+       8.872389861099087
+      ],
+      "speed": 4,
+      "view": {
+       "x": 60.235189450475914,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     },
+     {
+      "col": "flight-last",
+      "step": 23238,
+      "tick": 22876,
+      "x": 57.97598117430586,
+      "y": 4.913824541596614,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 5.950612283506123,
+      "knight": [
+       58.71821007204493,
+       8.795807664390429
+      ],
+      "speed": 4,
+      "view": {
+       "x": 58.42090031755276,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": []
+     },
+     {
+      "col": "strike-first",
+      "step": 23239,
+      "tick": 22877,
+      "x": 57.837151003725936,
+      "y": 4.870181475812936,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       58.65154340537826,
+       8.795807664390429
+      ],
+      "speed": 4,
+      "view": {
+       "x": 58.35351175726745,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     },
+     {
+      "col": "strike-mid",
+      "step": 23241,
+      "tick": 22879,
+      "x": 57.837151003725936,
+      "y": 4.870181475812936,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       58.52329105571873,
+       8.770280265487543
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 58.22603954779761,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     },
+     {
+      "col": "strike-last",
+      "step": 23243,
+      "tick": 22881,
+      "x": 57.837151003725936,
+      "y": 4.870181475812936,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       58.400119689733,
+       8.71922546768177
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 58.105378748239694,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     },
+     {
+      "col": "after",
+      "step": 23246,
+      "tick": 22884,
+      "x": 57.837151003725936,
+      "y": 4.870181475812936,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       58.215362640754414,
+       8.642643270973112
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 57.92362152987457,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     }
+    ],
+    "scan": "out/work/falcon/rides/falcon-la1-5-phoneUpright-seed-20261202-none.scan.json"
+   },
+   "crowd": {
+    "id": 3227,
+    "form": "base",
+    "rank": 5,
+    "r": 0.4,
+    "whole": true,
+    "inWindow": true,
+    "bolt": null,
+    "flightSteps": 19,
+    "strikeSteps": 5,
+    "flown": 3.799900246936648,
+    "near": 17,
+    "secondGap": 0.61,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "firstStep": 25632,
+    "steps": [
+     {
+      "col": "flight-first",
+      "step": 25633,
+      "tick": 25168,
+      "x": 18.579829481683433,
+      "y": 2.681002640437205,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 0.3999998531763777,
+      "knight": [
+       17.99131664315401,
+       2.0029838151782995
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 18.054852289994553,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     },
+     {
+      "col": "flight-last",
+      "step": 25650,
+      "tick": 25185,
+      "x": 19.860978356706983,
+      "y": -0.4683004805499605,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 3.799900246936648,
+      "knight": [
+       18.118953637668433,
+       3.1109122301426155
+      ],
+      "speed": 4,
+      "view": {
+       "x": 18.149609769721284,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 17,
+      "marks": []
+     },
+     {
+      "col": "strike-first",
+      "step": 25651,
+      "tick": 25186,
+      "x": 19.875508091697554,
+      "y": -0.5117031220108733,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       18.118953637668433,
+       3.1775788968092824
+      ],
+      "speed": 4,
+      "view": {
+       "x": 18.146924575671207,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 17,
+      "marks": []
+     },
+     {
+      "col": "strike-mid",
+      "step": 25653,
+      "tick": 25188,
+      "x": 19.875508091697554,
+      "y": -0.5117031220108733,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       18.118953637668433,
+       3.310912230142616
+      ],
+      "speed": 4,
+      "view": {
+       "x": 18.142239180981687,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 17,
+      "marks": []
+     },
+     {
+      "col": "strike-last",
+      "step": 25655,
+      "tick": 25190,
+      "x": 19.875508091697554,
+      "y": -0.5117031220108733,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       18.118953637668433,
+       3.44424556347595
+      ],
+      "speed": 4,
+      "view": {
+       "x": 18.138338633886278,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 17,
+      "marks": []
+     },
+     {
+      "col": "after",
+      "step": 25658,
+      "tick": 25193,
+      "x": 19.875508091697554,
+      "y": -0.5117031220108733,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       18.118953637668433,
+       3.6442455634759505
+      ],
+      "speed": 4,
+      "view": {
+       "x": 18.13367794040433,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     }
+    ],
+    "scan": "out/work/falcon/rides/falcon-la1-5-phoneUpright-seed-20261202-none.scan.json"
+   },
+   "mark": {
+    "id": 4057,
+    "form": "base",
+    "rank": 5,
+    "r": 0.4,
+    "whole": true,
+    "inWindow": true,
+    "bolt": null,
+    "flightSteps": 11,
+    "strikeSteps": 5,
+    "flown": 2.1983053101355514,
+    "near": 1,
+    "secondGap": 1000000000.0,
+    "markSteps": 5,
+    "markAt": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "firstStep": 30689,
+    "steps": [
+     {
+      "col": "flight-first",
+      "step": 30690,
+      "tick": 30205,
+      "x": 147.1450489817481,
+      "y": 3.030716698884086,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 0.3999990306242262,
+      "knight": [
+       146.34406227743497,
+       3.207140681411213
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 146.2653069060103,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": [
+       [
+        "Block Drop",
+        "tell",
+        "circle",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "flight-last",
+      "step": 30699,
+      "tick": 30214,
+      "x": 145.69728003607466,
+      "y": 4.098074766837453,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 2.1983053101355514,
+      "knight": [
+       146.11431568730904,
+       2.6528695344754487
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 146.0140763869431,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": [
+       [
+        "Block Drop",
+        "tell",
+        "circle",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "strike-first",
+      "step": 30700,
+      "tick": 30215,
+      "x": 145.6073766929591,
+      "y": 4.201094212020928,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       146.08878828840616,
+       2.591283851482586
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 145.98708099365555,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": [
+       [
+        "Block Drop",
+        "tell",
+        "circle",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "strike-mid",
+      "step": 30702,
+      "tick": 30217,
+      "x": 145.6073766929591,
+      "y": 4.201094212020928,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       146.01612043742418,
+       2.48255771641062
+      ],
+      "speed": 4.000000000000001,
+      "view": {
+       "x": 145.90317503097867,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": [
+       [
+        "Block Drop",
+        "tell",
+        "circle",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "strike-last",
+      "step": 30704,
+      "tick": 30219,
+      "x": 145.6073766929591,
+      "y": 4.201094212020928,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       145.92183953326597,
+       2.3882768122524136
+      ],
+      "speed": 4.000000000000001,
+      "view": {
+       "x": 145.79162188658978,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": [
+       [
+        "Block Drop",
+        "tell",
+        "circle",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "after",
+      "step": 30707,
+      "tick": 30222,
+      "x": 145.6073766929591,
+      "y": 4.201094212020928,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       145.78041817702865,
+       2.246855456015104
+      ],
+      "speed": 4.000000000000001,
+      "view": {
+       "x": 145.6295622415451,
+       "y": -0.7515302299438034,
+       "w": 12.22500324030027,
+       "h": 26.503060459887607
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     }
+    ],
+    "scan": "out/work/falcon/rides/falcon-la1-5-phoneUpright-seed-20261202-none.scan.json"
+   }
+  },
+  "evolved": {
+   "alone": {
+    "id": 4227,
+    "form": "evolved",
+    "rank": 5,
+    "r": 0.4,
+    "whole": true,
+    "inWindow": true,
+    "bolt": 1,
+    "flightSteps": 21,
+    "strikeSteps": 5,
+    "flown": 4.196033473333879,
+    "near": 1,
+    "secondGap": 1000000000.0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "firstStep": 31681,
+    "steps": [
+     {
+      "col": "flight-first",
+      "step": 31682,
+      "tick": 31094,
+      "x": 136.00631718698273,
+      "y": 9.24161969483434,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 0.3999999056920217,
+      "knight": [
+       136.29608821681416,
+       8.384026592196602
+      ],
+      "speed": 4,
+      "view": {
+       "x": 136.36627583349423,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     },
+     {
+      "col": "flight-last",
+      "step": 31701,
+      "tick": 31113,
+      "x": 133.14778895226854,
+      "y": 6.743390089680971,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 4.196033473333879,
+      "knight": [
+       136.3726704135228,
+       9.635450307841854
+      ],
+      "speed": 4,
+      "view": {
+       "x": 136.3943328605315,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": []
+     },
+     {
+      "col": "strike-first",
+      "step": 31702,
+      "tick": 31114,
+      "x": 132.97469543264367,
+      "y": 6.654342888599119,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       136.3726704135228,
+       9.70211697450852
+      ],
+      "speed": 4,
+      "view": {
+       "x": 136.39243543023215,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": []
+     },
+     {
+      "col": "strike-mid",
+      "step": 31704,
+      "tick": 31116,
+      "x": 132.97469543264367,
+      "y": 6.654342888599119,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       136.3726704135228,
+       9.835450307841853
+      ],
+      "speed": 4,
+      "view": {
+       "x": 136.38912460439144,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": []
+     },
+     {
+      "col": "strike-last",
+      "step": 31706,
+      "tick": 31118,
+      "x": 132.97469543264367,
+      "y": 6.654342888599119,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       136.3726704135228,
+       9.968783641175186
+      ],
+      "speed": 4,
+      "view": {
+       "x": 136.38636837295908,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": []
+     },
+     {
+      "col": "after",
+      "step": 31709,
+      "tick": 31121,
+      "x": 132.97469543264367,
+      "y": 6.654342888599119,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       136.3726704135228,
+       10.168783641175185
+      ],
+      "speed": 4,
+      "view": {
+       "x": 136.38307500165567,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     }
+    ],
+    "scan": "out/work/falcon/rides/falcon-la1-5-phoneUpright-seed-20261202-none.scan.json"
+   },
+   "crowd": {
+    "id": 6001,
+    "form": "evolved",
+    "rank": 5,
+    "r": 0.4,
+    "whole": true,
+    "inWindow": true,
+    "bolt": 1,
+    "flightSteps": 22,
+    "strikeSteps": 5,
+    "flown": 4.395033763463424,
+    "near": 15,
+    "secondGap": 0.45,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "firstStep": 39122,
+    "steps": [
+     {
+      "col": "flight-first",
+      "step": 39123,
+      "tick": 38474,
+      "x": 145.37261563683145,
+      "y": 7.696965402362315,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 0.39999999986509127,
+      "knight": [
+       146.63242718942547,
+       8.096906657177474
+      ],
+      "speed": 4,
+      "view": {
+       "x": 146.9296820860582,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 1,
+      "marks": []
+     },
+     {
+      "col": "flight-last",
+      "step": 39143,
+      "tick": 38494,
+      "x": 145.5987861202413,
+      "y": 3.708054773950905,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 4.395033763463424,
+      "knight": [
+       147.95051757173735,
+       8.173488853886132
+      ],
+      "speed": 4,
+      "view": {
+       "x": 148.25179516573598,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 19,
+      "marks": []
+     },
+     {
+      "col": "strike-first",
+      "step": 39144,
+      "tick": 38495,
+      "x": 145.66259179054396,
+      "y": 3.5297977705465016,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       148.017184238404,
+       8.173488853886132
+      ],
+      "speed": 4,
+      "view": {
+       "x": 148.3188361799246,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 15,
+      "marks": []
+     },
+     {
+      "col": "strike-mid",
+      "step": 39146,
+      "tick": 38497,
+      "x": 145.66259179054396,
+      "y": 3.5297977705465016,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       148.15051757173734,
+       8.173488853886132
+      ],
+      "speed": 4,
+      "view": {
+       "x": 148.45282271219205,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 15,
+      "marks": []
+     },
+     {
+      "col": "strike-last",
+      "step": 39148,
+      "tick": 38499,
+      "x": 145.66259179054396,
+      "y": 3.5297977705465016,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       148.28385090507066,
+       8.173488853886132
+      ],
+      "speed": 4,
+      "view": {
+       "x": 148.58669982750618,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 16,
+      "marks": []
+     },
+     {
+      "col": "after",
+      "step": 39151,
+      "tick": 38502,
+      "x": 145.66259179054396,
+      "y": 3.5297977705465016,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       148.48385090507065,
+       8.173488853886132
+      ],
+      "speed": 4,
+      "view": {
+       "x": 148.78734958280245,
+       "y": -0.7515000000000001,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     }
+    ],
+    "scan": "out/work/falcon/rides/falcon-la1-5-phoneUpright-seed-20261202-none.scan.json"
+   },
+   "mark": {
+    "id": 5845,
+    "form": "evolved",
+    "rank": 5,
+    "r": 0.4,
+    "whole": true,
+    "inWindow": true,
+    "bolt": 1,
+    "flightSteps": 30,
+    "strikeSteps": 5,
+    "flown": 5.991637629669055,
+    "near": 5,
+    "secondGap": 0.43,
+    "markSteps": 4,
+    "markAt": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "firstStep": 38482,
+    "steps": [
+     {
+      "col": "flight-first",
+      "step": 38483,
+      "tick": 37834,
+      "x": 156.41767820142667,
+      "y": -5.546599173700579,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 0.39999999696572935,
+      "knight": [
+       155.63584203437296,
+       -5.569164413142771
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 155.55399836651412,
+       "y": -4.988144753814728,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     },
+     {
+      "col": "flight-last",
+      "step": 38511,
+      "tick": 37862,
+      "x": 151.01568724871927,
+      "y": -4.101726068901953,
+      "r": 0.4,
+      "flight": true,
+      "sinceTurn": 5.991637629669055,
+      "knight": [
+       155.41905063341986,
+       -6.723579640988068
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 155.39713536129372,
+       "y": -5.8275,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 5,
+      "marks": [
+       [
+        "Ring",
+        "tell",
+        "sector",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "strike-first",
+      "step": 38512,
+      "tick": 37863,
+      "x": 150.98120020131117,
+      "y": -4.118481188888252,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       155.48063631641273,
+       -6.749107039890954
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 155.48536432985165,
+       "y": -5.8275,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 5,
+      "marks": [
+       [
+        "Ring",
+        "tell",
+        "sector",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "strike-mid",
+      "step": 38514,
+      "tick": 37865,
+      "x": 150.98120020131117,
+      "y": -4.118481188888252,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       155.58021010806283,
+       -6.796113020844521
+      ],
+      "speed": 0.88471223016901,
+      "view": {
+       "x": 155.56876744730582,
+       "y": -5.8275,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 5,
+      "marks": [
+       [
+        "Ring",
+        "tell",
+        "sector",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "strike-last",
+      "step": 38516,
+      "tick": 37867,
+      "x": 150.98120020131117,
+      "y": -4.118481188888252,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       155.51607599122667,
+       -6.837312501252153
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 155.48105704070736,
+       "y": -5.8275,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 4,
+      "marks": [
+       [
+        "Ring",
+        "tell",
+        "sector",
+        null
+       ]
+      ]
+     },
+     {
+      "col": "after",
+      "step": 38519,
+      "tick": 37870,
+      "x": 150.98120020131117,
+      "y": -4.118481188888252,
+      "r": 0.4,
+      "flight": false,
+      "sinceTurn": null,
+      "knight": [
+       155.36737722633805,
+       -6.949952982050789
+      ],
+      "speed": 3.9999999999999996,
+      "view": {
+       "x": 155.2873893783515,
+       "y": -5.8275,
+       "w": 12.225,
+       "h": 26.503
+      },
+      "phase": "live",
+      "overlay": null,
+      "near": 0,
+      "marks": []
+     }
+    ],
+    "scan": "out/work/falcon/rides/falcon-la1-5-phoneUpright-seed-20261202-none.scan.json"
+   }
+  }
+ }
+}

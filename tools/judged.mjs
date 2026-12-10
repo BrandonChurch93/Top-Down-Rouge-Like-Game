@@ -8,6 +8,10 @@
 //   node tools/judged.mjs --set sample --trial <dir>   the same into <dir> (the replays and a views file for
 //                                                      `node tools/views.mjs <unit> --views <dir>/<unit>.json`);
 //                                                      nothing of the repo is written
+//   node tools/judged.mjs --set land-2 --trial <dir>   a land beyond the first, by its unit's name: the first
+//                                                      land's plan ridden in the unit's own land (planOf,
+//                                                      levelsOfUnit), its rider LAND_BEYOND_RIDER. `all` does
+//                                                      not hold these units: each is set by its name
 //   node tools/judged.mjs --check                      no ride: every view of the config that this command set
 //                                                      is found again in its committed replay and held against
 //                                                      the config, and every view of a screen is opened on the
@@ -238,6 +242,94 @@ export const PLAN = {
   },
 };
 
+/** The unit of the plan that stands for a land: the first land's. Every other land's unit rides its plan. */
+export const LAND_PLAN = 'land-1';
+/** What the name of a land's unit begins with in config/showcase.json: the plan's land unit without its count. */
+const LAND_UNIT_HEAD = LAND_PLAN.slice(0, LAND_PLAN.lastIndexOf('-') + 1);
+/**
+ * The rider of a land beyond the first: the rider of the expected purchases (bots/plan.ts, RIDER_NAMES).
+ * PICK (kit/07-QUALITY-BAR.md l.97 leaves the ride of a view to the Builder; the first land rides as the rider
+ * who has bought nothing, the start of a new save, and no new save stands in a later land; the lead's word of
+ * Dec 9, 2026, 1:06 AM MT: "YES as a pick, to undo in one table ... It is ruled for good when the views of land
+ * 2 are set"): to undo, name another rider here. The view that rides apart keeps the rider its line names.
+ */
+export const LAND_BEYOND_RIDER = 'expected';
+/** The plan of a land beyond the first: the first land's, view for view and word for word, with the rider above. */
+const LAND_BEYOND = { ...PLAN[LAND_PLAN], rider: LAND_BEYOND_RIDER };
+
+/**
+ * The plan of a unit: its own (PLAN), or the first land's for the unit of a land beyond the first (the lead's
+ * word of Dec 9, 2026, 1:06 AM MT: "the plan of a land by its unit (land-2 to land-8 as land-1 is)"), where the
+ * words of a level are read in the unit's own land (levelsOfUnit). Undefined for a unit with no plan. A unit is
+ * a land's here by its name's beginning; that the config holds it and that its land is in the data is asked
+ * where a unit is set (unitsAsked, landOfUnit).
+ * @param {string} unit
+ */
+export function planOf(unit) {
+  if (Object.hasOwn(PLAN, unit)) return PLAN[unit];
+  if (typeof unit === 'string' && unit !== LAND_PLAN && unit.startsWith(LAND_UNIT_HEAD) && unit.length > LAND_UNIT_HEAD.length) return LAND_BEYOND;
+  return undefined;
+}
+
+/**
+ * The land of the data a unit of the config stands for: the land whose name is the unit's name
+ * (config/showcase.json, units.<id>.name; the data's lands, `tables.levels[].name`), or null for a unit of no
+ * land. No count of a land is read from the unit's own name.
+ * @param {string} unit
+ * @param {{ units?: Record<string, { name?: string }> }} cfg config/showcase.json
+ * @param {{ tables: { levels: { name: string }[] } }} data the rules' data
+ */
+export function landOfUnit(unit, cfg, data) {
+  const name = cfg.units?.[unit]?.name;
+  if (typeof name !== 'string') return null;
+  return data.tables.levels.find((land) => land.name === name) ?? null;
+}
+
+/**
+ * The levels of the land a unit stands for, in the data's order, by the riders' own naming of a level
+ * (bots/levels-ride.ts, everyLevel, asked of one land). Throws in a plain sentence for a unit the config does
+ * not hold and for a unit of no land.
+ * @param {string} unit
+ * @param {object} cfg config/showcase.json
+ * @param {{ tables: { levels: object[] } }} data the rules' data
+ * @param {(data: any) => string[]} everyLevel
+ */
+export function levelsOfUnit(unit, cfg, data, everyLevel) {
+  if (!cfg.units?.[unit]) throw new Error(`There is no unit "${unit}" in ${CONFIG}.`);
+  const land = landOfUnit(unit, cfg, data);
+  if (land === null) throw new Error(`The unit ${unit} (${cfg.units[unit].name ?? 'no name'}) names no land of the data (${data.tables.levels.map((l) => l.name).join(', ')}).`);
+  const levels = everyLevel({ ...data, tables: { ...data.tables, levels: [land] } });
+  if (levels.length === 0) throw new Error(`The land ${land.name} of the unit ${unit} holds no level.`);
+  return levels;
+}
+
+/**
+ * Every unit the command can set or check: the units with a plan of their own, then the units of the config
+ * that stand for a land beyond the first, in the config's order.
+ * @param {object} cfg config/showcase.json
+ * @param {object} data the rules' data
+ */
+export function plannedUnits(cfg, data) {
+  return [...Object.keys(PLAN), ...Object.keys(cfg.units ?? {}).filter((u) => !Object.hasOwn(PLAN, u) && planOf(u) !== undefined && landOfUnit(u, cfg, data) !== null)];
+}
+
+/**
+ * The units a word of `--set` asks for. `all` is every unit with a plan of its own, as it was before a land
+ * beyond the first had one: the lands beyond are set by their names alone (the lead's ruling of Dec 4, 2026,
+ * 3:27 PM MT sets a land's views before the unit's first round, not with the others). A unit with no plan is
+ * refused in a plain sentence that names the units there are.
+ * @param {string} word `all`, or unit names with commas between
+ * @param {object} cfg config/showcase.json
+ * @param {object} data the rules' data
+ */
+export function unitsAsked(word, cfg, data) {
+  const known = plannedUnits(cfg, data);
+  const units = word === ALL ? Object.keys(PLAN) : String(word).split(',').map((s) => s.trim()).filter(Boolean);
+  const unknown = units.filter((u) => !known.includes(u));
+  if (units.length === 0 || unknown.length) throw new Error(`This command sets ${known.join(', ')}${unknown.length ? `; it has no plan for "${unknown.join('", "')}" yet` : ''}.`);
+  return units;
+}
+
 /**
  * The level a planned view rides: the data's first level, a new save's first Ride, unless the plan gives the
  * view a word (`level`). MIDDLE_OF_LAND is, of the levels of the first level's land in the data's order, the
@@ -287,7 +379,7 @@ export function levelOfWord(word, first, land, lordOf, firstBossOf) {
 export const firstBossRowOf = (data) => (level) => data.level(level).fights[0]?.row ?? null;
 
 /** The plan's word for the level of a unit's view, or undefined where it rides the data's first. */
-export const levelWordOf = (unit, view) => PLAN[unit]?.level?.[view];
+export const levelWordOf = (unit, view) => planOf(unit)?.level?.[view];
 
 /**
  * The levels of the land that holds a level, in the data's order, by the riders' own naming of a level
@@ -332,14 +424,14 @@ const roundSecond = (step, hz) => {
 const lengthOf = (steps, hz) => Number(secondOfStep(steps, hz).toFixed(SECOND_PLACES));
 
 /** A view's own ride where the plan lists it as riding apart from the one seed ({ rider, ask? }), else null. */
-export const apartOf = (unit, view) => PLAN[unit]?.apart?.[view] ?? null;
+export const apartOf = (unit, view) => planOf(unit)?.apart?.[view] ?? null;
 
 /**
  * What a unit's rules are asked with: the length of its clip in steps, where the plan gives the unit one, and
  * for a view that rides apart what its own line of the plan asks.
  */
 export const askOf = (unit, hz, view) => ({
-  ...(PLAN[unit].clipSeconds > 0 ? { clipSteps: stepOfSecond(PLAN[unit].clipSeconds, hz) } : {}),
+  ...(planOf(unit).clipSeconds > 0 ? { clipSteps: stepOfSecond(planOf(unit).clipSeconds, hz) } : {}),
   ...(apartOf(unit, view)?.ask ?? {}),
 });
 
@@ -350,7 +442,7 @@ export function windowsOfUnit(unit, cfg) {
   const first = Object.entries(views).find(([name, v]) => kindOf(name) === 'still' && v && typeof v.window === 'string');
   if (!first) throw new Error(`No still of ${unit} names a window.`);
   const out = {};
-  for (const name of Object.keys(PLAN[unit].views)) {
+  for (const name of Object.keys(planOf(unit).views)) {
     if (!views[name]) throw new Error(`units.${unit}.views holds no view "${name}".`);
     out[name] = typeof views[name].window === 'string' ? views[name].window : first[1].window;
   }
@@ -369,7 +461,7 @@ export function windowsOfUnit(unit, cfg) {
 export function routeWindowOf(unit, cfg, takesFinger) {
   const views = cfg.units?.[unit]?.views;
   if (!views) throw new Error(`There is no unit "${unit}" with views in ${CONFIG}.`);
-  const planned = Object.entries(PLAN[unit]?.views ?? {}).find(([, rule]) => isRouteRule(rule));
+  const planned = Object.entries(planOf(unit)?.views ?? {}).find(([, rule]) => isRouteRule(rule));
   if (!planned) throw new Error(`The plan of ${unit} holds no clip of a route.`);
   const own = views[planned[0]]?.window;
   if (typeof own === 'string') return own;
@@ -441,7 +533,7 @@ export function routeViews(cfg, takesFinger) {
  * @returns {string | null}
  */
 export function routeRideOf(row, level, named) {
-  const name = replayName(level, PLAN[row.unit].rider, row.seed, row.window);
+  const name = replayName(level, planOf(row.unit).rider, row.seed, row.window);
   return named.find((path) => typeof path === 'string' && path.slice(path.lastIndexOf('/') + 1) === name) ?? null;
 }
 
@@ -646,7 +738,15 @@ async function ride(units, cfg, rules, ask) {
   const level = rules.sim.firstRideStart(rules.data).level;
   const bots = await rules.load(BOTS);
   const land = landOf(rules.data, bots.everyLevel, level);
-  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), level, land, (l) => bots.levelFactsOf(l, rules.data).lord, firstBossRowOf(rules.data));
+  // A unit of a land beyond the first rides its own land: the land's first level where the plan gives the view no
+  // word, and the word read in that land's levels (planOf, levelsOfUnit).
+  const landsOf = new Map();
+  const levelsOf = (unit) => {
+    if (Object.hasOwn(PLAN, unit)) return land;
+    if (!landsOf.has(unit)) landsOf.set(unit, levelsOfUnit(unit, cfg, rules.data, bots.everyLevel));
+    return landsOf.get(unit);
+  };
+  const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), Object.hasOwn(PLAN, unit) ? level : levelsOf(unit)[0], levelsOf(unit), (l) => bots.levelFactsOf(l, rules.data).lord, firstBossRowOf(rules.data));
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules), chestShow: await chestShowOf(rules) };
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
@@ -656,9 +756,9 @@ async function ride(units, cfg, rules, ask) {
   const windows = {};
   for (const unit of units) {
     windows[unit] = windowsOfUnit(unit, cfg);
-    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+    for (const [view, rule] of Object.entries(planOf(unit).views)) {
       if (isScreenRule(rule) || isRouteRule(rule) || apartOf(unit, view) !== null) continue;
-      const key = `${PLAN[unit].rider}\n${windows[unit][view]}\n${levelOf(unit, view)}`;
+      const key = `${planOf(unit).rider}\n${windows[unit][view]}\n${levelOf(unit, view)}`;
       if (!wanted.has(key)) wanted.set(key, []);
       wanted.get(key).push({ unit, view, rule });
     }
@@ -736,7 +836,7 @@ async function ride(units, cfg, rules, ask) {
   // from here, and the ride is not ridden a second time.
   const lackedBefore = new Map();
   for (const unit of units) {
-    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+    for (const [view, rule] of Object.entries(planOf(unit).views)) {
       const apart = apartOf(unit, view);
       if (apart === null) continue;
       const window = windows[unit][view];
@@ -765,7 +865,7 @@ async function ride(units, cfg, rules, ask) {
       }
       if (kept === null) throw new Error(`No seed of ${ask.tries} after ${oneSeed} gives a ride of ${ofLevel} (rider ${apart.rider}, ${window}) that shows ${unit} ${view} (${rule}):\n  ${lacked.join('\n  ')}`);
       if (!others.includes(kept)) others.push(kept);
-      (kept.apart ??= []).push({ unit, view, after: oneSeed, said: PLAN[unit].apartSaid, lacked });
+      (kept.apart ??= []).push({ unit, view, after: oneSeed, said: planOf(unit).apartSaid, lacked });
     }
   }
   rides.push(...others);
@@ -777,7 +877,7 @@ async function ride(units, cfg, rules, ask) {
     }
   }
   for (const unit of units) {
-    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+    for (const [view, rule] of Object.entries(planOf(unit).views)) {
       if (!isScreenRule(rule)) continue;
       const id = screenOfRule(rule);
       found[unit][view] = { window: windows[unit][view], rule, ...(await pageScreen(windows[unit][view], cfg, id === null ? null : { id, moment: firstMomentOf(io, id) })) };
@@ -787,9 +887,9 @@ async function ride(units, cfg, rules, ask) {
   // ride, so no seed is passed over for it; to undo, give it the one seed of the rides), the unit's clip length;
   // and the route walked once on the built page, which must pass the screens the plan names and enter a level.
   for (const unit of units) {
-    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+    for (const [view, rule] of Object.entries(planOf(unit).views)) {
       if (!isRouteRule(rule)) continue;
-      const row = { unit, view, rule, route: routeOfRule(rule), window: routeWindowOf(unit, cfg, takesFingerIn(cfg)), seed: ask.seed, lengthSeconds: PLAN[unit].clipSeconds, passes: [...(PLAN[unit].passes?.[view] ?? [])] };
+      const row = { unit, view, rule, route: routeOfRule(rule), window: routeWindowOf(unit, cfg, takesFingerIn(cfg)), seed: ask.seed, lengthSeconds: planOf(unit).clipSeconds, passes: [...(planOf(unit).passes?.[view] ?? [])] };
       const [stands] = await pageRoutes([{ window: row.window, route: row.route, seed: row.seed }], cfg);
       const fault = routeFault(row, stands);
       if (fault !== null) throw new Error(`${unit} ${view} (${rule}): ${fault}`);
@@ -848,9 +948,9 @@ export function movedWords(before, after, earlier, now) {
  * @param {Record<string, { seed?: number, ride?: { rider: string } }>} found the unit's views as found
  */
 export function apartWords(unit, found) {
-  const names = Object.keys(PLAN[unit]?.apart ?? {}).filter((name) => found[name]);
+  const names = Object.keys(planOf(unit)?.apart ?? {}).filter((name) => found[name]);
   if (names.length === 0) return '';
-  return ` By ${PLAN[unit].apartSaid}, ${names.map((name) => `${name} (seed ${found[name].seed}, rider ${found[name].ride.rider})`).join(' and ')} ride${names.length === 1 ? 's' : ''} apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's.`;
+  return ` By ${planOf(unit).apartSaid}, ${names.map((name) => `${name} (seed ${found[name].seed}, rider ${found[name].ride.rider})`).join(' and ')} ride${names.length === 1 ? 's' : ''} apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's.`;
 }
 
 /**
@@ -861,7 +961,7 @@ export function apartWords(unit, found) {
  * @param {string} unit
  */
 export function ruledWords(unit) {
-  return Object.entries(PLAN[unit]?.ruled ?? {}).map(([name, r]) => ` By ${r.said}, ${name} ${r.moved}; the move is logged as that ruling's.`).join('');
+  return Object.entries(planOf(unit)?.ruled ?? {}).map(([name, r]) => ` By ${r.said}, ${name} ${r.moved}; the move is logged as that ruling's.`).join('');
 }
 
 /** A unit's views as the config holds them once set: the table's words kept, the values found, `waitsOn` gone. */
@@ -883,7 +983,7 @@ export function viewsSet(unit, cfg, found, folder) {
       out[name] = { ...rest, window: f.window, seed: f.seed, level: f.level, second: ROUTE_LEVEL_SECOND, lengthSeconds: f.lengthSeconds, route: f.route, ...(typeof f.ride === 'string' ? { ride: f.ride } : {}) };
     }
     else {
-      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? PLAN[unit].clipSeconds } : {}), ...(Number.isInteger(f.afterEnd) ? { afterEnd: f.afterEnd } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.endMoment === 'string' ? { endMoment: f.endMoment } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
+      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? planOf(unit).clipSeconds } : {}), ...(Number.isInteger(f.afterEnd) ? { afterEnd: f.afterEnd } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.endMoment === 'string' ? { endMoment: f.endMoment } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
     }
   }
   return out;
@@ -956,9 +1056,7 @@ export function replaysNamed(cfg, folder) {
 
 async function set(a) {
   // `all` is every unit with a plan: the one way that keeps one seed over every window and every unit.
-  const units = a.set === ALL ? Object.keys(PLAN) : String(a.set).split(',').map((s) => s.trim()).filter(Boolean);
-  const unknown = units.filter((u) => !Object.hasOwn(PLAN, u));
-  if (units.length === 0 || unknown.length) throw new Error(`This command sets ${Object.keys(PLAN).join(', ')}${unknown.length ? `; it has no plan for "${unknown.join('", "')}" yet` : ''}.`);
+  // A land beyond the first is set by its name alone (unitsAsked).
   const cfg = readJson(CONFIG);
   const trial = typeof a.trial === 'string' ? a.trial.replace(/\/+$/, '') : null;
   const folder = trial === null ? FOLDER : `${trial}/replays`;
@@ -967,6 +1065,7 @@ async function set(a) {
   if (!Number.isInteger(seed) || !Number.isInteger(tries) || tries < 1) throw new Error('--seed and --tries take whole numbers.');
   const rules = await openRules();
   try {
+    const units = unitsAsked(a.set, cfg, rules.data);
     console.log(`judged: ${units.join(', ')} on data ${rules.data.hash.slice(0, 12)}, from seed ${seed}${trial === null ? '' : ` (a trial into ${trial}/: nothing of the repo is written)`}`);
     const buildCommit = git('rev-parse', '--short', 'HEAD');
     const made = await ride(units, cfg, rules, { seed, tries, buildCommit });
@@ -1037,7 +1136,7 @@ async function check() {
   const faults = [];
   let held = 0;
   try {
-    for (const [unit, plan] of Object.entries(PLAN)) {
+    for (const [unit, plan] of plannedUnits(cfg, rules.data).map((u) => [u, planOf(u)])) {
       for (const [name, rule] of Object.entries(plan.views)) {
         const view = cfg.units?.[unit]?.views?.[name];
         if (!view || typeof view.replay !== 'string' || isScreenRule(rule)) continue;
