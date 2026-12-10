@@ -348,7 +348,14 @@ function jarl(seen: () => Seen): void {
     if (rest !== null) expect(rest).toBeGreaterThanOrEqual(ticksOf(n(CLEAVE, 'cooldown_s')));
   });
 
-  it('Frost-Wake Drag, When: the rider is in the card\'s range in front, and a Glacial Cleave told before it in the same stay is on its cooldown (l.317)', () => {
+  // "while Glacial Cleave is on cooldown" (l.317), AS THE LEAD RULED THE WORD for the six second cards whose
+  // When names the rider (src/sim/enemies/elites/cards.ts, `Card.after`, where his words stand): "after the
+  // first card means once that card has been made in this fight; from then the second card comes whenever
+  // its own When holds and its own Cooldown is over". So a Drag is held to begin no sooner than the end of a
+  // Cleave made before it in the same stay, and to no latest tick after it: this test held the Cleave's
+  // cooldown as that latest tick until the ruling was built (the elites' builder's two commits in the third
+  // round's join), and a ride of the join shows a Drag told after the Cleave had cooled.
+  it('Frost-Wake Drag, When: the rider is in the card\'s range in front, and a Glacial Cleave made before it in the same stay is over (l.317)', () => {
     let after = 0;
     for (const stay of staysOf(seen(), JARL)) {
       for (const c of stay.casts.filter((d) => d.card === DRAG)) {
@@ -360,8 +367,7 @@ function jarl(seen: () => Seen): void {
         const done = cleave?.phases.at(-1);
         if (!done || done.state !== 'recover') continue;
         after += 1;
-        expect(c.at).toBeGreaterThanOrEqual(done.until);
-        expect(c.at).toBeLessThan(done.until + ticksOf(n(CLEAVE, 'cooldown_s')));
+        expect(c.at, 'the Drag\'s first tick, against the end of the Cleave made before it').toBeGreaterThanOrEqual(done.until);
       }
     }
     expect(after).toBeGreaterThan(0);
