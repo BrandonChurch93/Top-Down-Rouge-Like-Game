@@ -93,10 +93,13 @@
 //     not held has, after the move, every hazard of its own that was in its tell with the `liveAt` and
 //     the `endAt` it had;
 //   the watch moved nothing; and the bed's guards find no fault.
-// THREE CLAUSES STAND AS EXPECTED FAILURES, the failing test first (the lead's rulings ct65 and ct69 of
-// Dec 10, 2026, 1:16 and 1:57 PM MT, on LR80; the keeper's rows not yet numbered; the cure is the
-// enemies', in src/sim/enemies/index.ts), each one test over all the rides, since a ride that met none
-// would pass; each has its row in tests/tools/skips.list.ts:
+// THREE CLAUSES STOOD AS EXPECTED FAILURES, the failing test first (the lead's rulings ct65 and ct69 of
+// Dec 10, 2026, 1:16 and 1:57 PM MT, on LR80), each one test over all the rides, since a ride that met
+// none would pass. The keeper's rows (his mail of 3:03 PM MT): O2778 (a), O2791 (b), O2816 the event's.
+// TURNED to plain clauses in the head that joins the cure (Dec 10, 2026, 3:16 PM MT; the lead's ct67):
+// the cure is the cards and chests' builder's, in src/sim/enemies/index.ts (`separate`, the held strike,
+// `holdGap`), his head 4dd79fda2cd7258ea62e19b0b6afab813324901b on agent/land-8-freeze; their three rows
+// are out of tests/tools/skips.list.ts. On a tree without that cure the three are red, and say the fault:
 //   (a) "the enemy-to-enemy separation moves no frozen body": a frozen body in no part of a card, with no
 //     push waiting on it, stands after the move where it stood (the clause above of a body in a part of
 //     its card, asked of the rest);
@@ -115,11 +118,9 @@
 // the thaw a body inside the lane is not set to its side in one step", "none farther in a step than the
 // cap of the separation"): on the stage, on the first move a body of an event is not held on, with no
 // push waiting, it goes no farther than its own travel of that move (`Enemy.vel` over the step rate), the
-// separation's cap and one step out of the lane of that same cap together. Green on today's tree, where
-// the lane carries the body all through its hold; red on a cure that sets it at the lane's side on the
-// first step it is not held.
-// On the cure each reports "Expect test to fail": that is the cure's green, and `it.fails` then turns to
-// `it` in the head that carries it.
+// separation's cap and one step out of the lane of that same cap together. It was red on the cure's first
+// head (4ad6792b: one thaw of 70 set a body 0.689 L in the step) and is green on 4dd79fda, where a body
+// that stood held in the lane is set no farther a step than the separation's cap until it is out of it.
 // THE STAGE (added Dec 10, 2026, 1:36 PM MT, a fault of my own design set right: the four rides met (a)
 // on one ride alone, by one Phial, and under another seat's cure that ride changed and met none, so the
 // expected failure passed with the fault uncured). A fifth ride, the first level on the bed's first seed,
@@ -856,8 +857,9 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     });
   });
 
-  const EXPECTED = 'EXPECTED FAIL (the lead\'s ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80; the keeper\'s row not yet numbered; the cure is the enemies\', in src/sim/enemies/index.ts';
-  const EVENT = 'EXPECTED FAIL (the lead\'s ruling ct69 of Dec 10, 2026, 1:57 PM MT, on LR80 and BALANCE.md l.325; the keeper\'s row not yet numbered; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `holdGap`, and stands on the cure of (a), `separate`, too)';
+  /** The ruling the first two clauses stand on; each names its row of the keeper. */
+  const RULED = 'the lead\'s ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80';
+  const EVENT = 'O2816 (the lead\'s ruling ct69 of Dec 10, 2026, 1:57 PM MT, on LR80 and BALANCE.md l.325; `holdGap`)';
   /** The first finds of a clause on each of the four rides and on the stage, each with its ride. */
   const all = (of: (seen: Seen) => readonly string[], staged: readonly string[]): string => [...RIDES.map((ride) => ({ level: ride.level, seed: ride.seed, said: of(ride.seen) })), { level: STAGE.level, seed: STAGE.seed, said: staged }]
     .flatMap((ride) => ride.said.slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}, ${line}`)).join('\n');
@@ -892,15 +894,15 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     expect(first(watch.beats), 'the beats').toBe('');
   });
 
-  it.fails(`${EXPECTED}, \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood`, () => {
+  it(`O2778 (${RULED}; \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood`, () => {
     expect(all((s) => s.crowd, STAGE.seen.crowd)).toBe('');
   });
 
-  it.fails(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
+  it(`O2791 (${RULED}; the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
     expect(all((s) => s.struck, STAGE.watch.struck)).toBe('');
   });
 
-  it.fails(`${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood`, () => {
+  it(`${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood`, () => {
     expect(STAGE.seen.ring.slice(NONE, SAID).join('\n')).toBe('');
   });
 
