@@ -4,6 +4,43 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R212: A HELD LIVING BODY'S ITEM SAYS heldSince AND heldUntil AND WEARS reduceMotion (the lead's sc58; written Dec 9, 9:31 PM MT by my clock)
+
+The row: kit/REQUESTS.md l.228 at e278afebda097232e69001bcbb3b5063ccbeb4bd. The two words are the contract
+builder's, read by git show and not under this branch: src/contracts/world.ts l.1041, l.1042 at
+41350033a465b7e72be9bc1fe2a67f8893ccec7e. Main under this branch 988badfcc1f3260a6bc346f61221a67cef699955; no merge.
+RED 94399a0d035a2f3d162d82b5641b43856d4aef67 (5 of 5 fail; tsc 0), the cure
+89c1c8494ae96eeb9f204e118c3d0c5df60f8c53, over the record a697341a064980f4fc63793f6a195da10acc5af7.
+- src/scenes/level/kinds.ts l.520, l.521 (DrawItem.heldSince, heldUntil); src/scenes/level/model.ts l.4320 to
+  l.4329 (the body's item), l.4393 (his status marks).
+- tests/scenes/level/held-ticks.test.ts, 5 cases, 5 pass. tests/scenes/level/seam-rider.test.ts l.188: its
+  sentence "on no body" now lets a held living body wear the bit.
+- MEASURED: 79 files, 824 passed, 15 skipped; tsc 0; `npm run parts -- --check` PASS.
+- src/data/MANIFEST.json does not move (MEASURED: 4 paths over a697341a). No ride is stored. The whole list,
+  the build, the stills and the stored rides: NOT RUN (disk 1,251 MB, under the lead's 1,600).
+- By this head model.ts stands 11 lines lower under l.4320: entryForm at l.5195 to l.5201, strikeBeat at
+  l.5651 to l.5660 (the entry below names them as they stood at a697341a).
+
+TWO FAULTS OF MY RED TEST, NAMED AND MENDED IN THE CURE: the frozen case counted one picture short of its own
+loop; the dead case registered no painter, so no dead item was listed. Both cases failed in the RED for the
+row's reason first (no heldSince).
+
+PICKS (rule 24, inside my files):
+1. His status marks (frozen, the stun's, slowed) are handed his bits less reduceMotion, as before the row
+   (model.ts l.4393): the row names "a held living body's item" and no mark of his. To undo: the mask there.
+2. An elite going off says neither word: he is listed from the scene's memory (model.ts, goings), not from
+   state.enemies, and wears no bit stunned. The contract builder's pick (world.ts at 41350033 l.1039) holds
+   with no line of mine.
+3. The words are on every living body that is held, whatever its form (regular, elite, boss, part). To undo:
+   one condition at model.ts l.4324.
+
+BEYOND MY PIECE, SAID TO THE LEAD: the contract's sentence on the bit reduceMotion names the rider's item
+(STATED by the contract builder at 9:21 PM, asked of the lead by him); the row R212 names the held body.
+I built the row.
+
+WHAT A PLAYER SEES: nothing new yet. No painter reads the two words yet (the bodies' builder's painter reads
+them by a type of its own, inert until now: STATED in the row). With it: the ice of a long hold tells its end.
+
 ## THE SCENE HANDS entryForm AND strikeBeat ON THE ITEM, ROWS O2238 AND O2229 (the lead's sc58, sc59, sc60; written Dec 9, 9:21 PM MT by my clock)
 
 The words are the contract builder's, read by git show and not under this branch: src/contracts/world.ts l.984
