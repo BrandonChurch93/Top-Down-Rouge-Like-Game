@@ -2,6 +2,24 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 11:51 AM MT: A CLAIM OF MINE SET RIGHT: the list of the settings no file names held two names with no reading on a1cf2b22 (the two of the Revive ring); two rows cure it. Beside it: two pieces handed to their owners, and what the lists will ask at the laying together. The data set does not move.
+
+**Why.** MEASURED here on a1cf2b22: `node pipeline/settings-unread.mjs` printed "Names the list cannot place that have no reading (2)": `revive_prompt_ring_across_L` and `revive_prompt_ring_points`, the two settings of the piece of 10:55 AM. Seven blocks of this report say "the three unread lists exit 0", which is true of the exit codes and says nothing of the counts; my notes of the morning say "unread 0", and by them my mail to the lead of 11:21 AM named the lists clean (its words are not before me: STATED): for this list that was WRONG from the piece of 10:55 AM on. I read the count of one list (the data's offers) and the exit of the other two. The list is no gate (its own first lines), so no test was red.
+
+**What.** Two rows at the end of `pipeline/settings-unread.read.tsv`, kind `unbuilt`: the ring is drawn by nothing (STATED, the lead's pm190; row O2727 of work/OWED.md, the screens app builder's cure with floor reader 6's failing test); the data lays the two settings and no file of src/ or tests/ outside the data names either (MEASURED by rg).
+
+**MEASURED.** After: the settings' list "Not built (6)", "Readings that no longer stand (0)", "Names the list cannot place that have no reading (0)", "Readings of a name the list now places (0)"; the data's list "Offers no file of the game takes that have no reading (0)"; the words' list "Keys no file names that have no reading (0)"; every "no longer stand" and "now takes" heading of the three at 0. `node pipeline/data.mjs --check` OK, the data set `f3dbd172...` unmoved; `node --test pipeline/tests/` 327 of 327; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts in one run alone: 146 files, 919 passed.
+
+**Handed to their owners, not to the lead (each ONE commit, made over the owner's own head, in no head of mine).**
+- `agent/pipeline_builder-o789` 9be17e29503772d72395c51e543bcfededd7300d, only parent the bodies' builder's 27d1494b: `tests/world/bodies/page-rows-all-tools.test.ts` (row O789: every tool of the bodies that opens the dev page names a row of the cap; tests alone, by his yes of 11:28 AM). MEASURED on his tools: 27 tools, 32 starts, 5 of 5; two red controls shown and taken back. He takes it under his next head.
+- `agent/pipeline_builder-t64-recipe` 4264c8f6020e423d66c0152ab612c62c3c65b8a3, only parent the join 932aadc7: the recipe of the mutation pictures made anew for the join (its count of the places of src/ui/layouts, 98 to 131) and the recipe's sum in `public/assets/mutations/pack.json`; no picture and no row of ASSETS-ROWS.md moves. MEASURED: `node pipeline/mutation-pictures.mjs --check` 0; tests/data/mutation-pictures.test.ts 15 of 15. The landing builder lays it.
+
+**What the lists will ask at the laying together (MEASURED on a scratch join of a1cf2b22 with 4264c8f6, never pushed, gone).** `git merge-tree`: no conflict. `node pipeline/data.mjs --check` OK, the data set `f3dbd172...` as on this head; `node --test pipeline/tests/` 327 of 327; `npx tsc --noEmit -p .` 0; tests/data with the two quick files, one run alone: 146 files, 919 passed. The hand-read lists there: 8 rows of `pipeline/data-unread.read.tsv` may go (the owners' swaps stand in the join: landRuleWords, lordNumbers, lordWords, cueNumbers, settingOfLand, eliteSummons, eliteNames, landRuleCarriers); 45 rows of `pipeline/settings-unread.read.tsv` name a line that has moved (44 to be pointed anew, 1 that may go). None is a red.
+
+**PICKS.** PICK: the rows that may go and the lines that moved are mended once, over the main the round lands as, not here: on this head each row still stands. PICK: no gate is made of the list; its own header says a list and no gate, and a gate would redden every owner's head that moves a line.
+
+**NOT DONE.** The 53 rows of the laying together. The ring itself.
+
 ## Dec 10, 2026, 11:12 AM MT: the test of the chest's ground reads the carried styles from a copy every seat holds (`tests/data/carried/styles.json`), held to the build's own sha256. The data set does not move.
 
 **Why.** STATED (the lead, pb31, Dec 10, 11:02 AM MT): "tests/data/chest-show-ground.test.ts fails with ENOENT on research/round7/compose/styles.json on a seat that holds no file of research/ (the sound builder met it on his join of your 942bd540; 141 of 142 files green beside it) ... If the test is yours: let it read what it needs from a place every seat holds (src/data, game-plan or a file under tests/), failing first as always; your pick how." The test is mine (DV-T54j, Dec 6).
