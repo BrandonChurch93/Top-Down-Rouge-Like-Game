@@ -50,6 +50,8 @@ const CLIP = SAID.clips[0];
 const WANT = CLIP.keys[0];
 /** His phase, by the key's own name (pN-...). */
 const PHASE = Number((/^p([0-9]+)-/.exec(WANT) ?? [])[1]);
+/** The card's code in the rules, by the beginning of its keys' names (pN-vM- is card VM). */
+const CARD = ((/^p[0-9]+-([a-z0-9]+)-/.exec(CLIP.card) ?? [])[1] ?? '').toUpperCase();
 /** PICKS of this script, none a number of the game. The wall the rider is steered to, in degrees of the window (0 to the right, 90 down): DOWN, the ring's south, where his whole figure stands inside the wide window and the upright phone (MEASURED Dec 10, 2026, a probe: at the north wall the wide window's top edge cuts his head off, his feet 106 px under it). */
 const BEARING = 90;
 /** PICK: how far from him, in L, the page's rider stands before a still is taken (the page's rider is a stand-in of that page and stood in front of him in the first stills). */
@@ -120,37 +122,40 @@ try {
       const wx = Math.cos((bearing * Math.PI) / 180), wy = Math.sin((bearing * Math.PI) / 180);
       for (let i = 0; i < most; i++) {
         const f = B.fightBody();
-        if (!f) return null;
+        if (!f) return { over: 'the page holds no lord of the fight' };
         const s = B.solids();
         // the two bearings: the round's (dev.ts, inputs: the tick over the round's ticks, a whole turn) and the one at him
         const turn = (f.tick / (roundS * hz)) * 2 * Math.PI;
         const mx = f.px - s.rider.px, my = f.py - s.rider.py, m = Math.hypot(mx, my) || 1;
         B.ride(how === 'leave' || Math.cos(turn) * wx + Math.sin(turn) * wy >= (mx / m) * wx + (my / m) * wy ? 'round' : 'meet');
         const r = B.rideTo((f.tick + 1) / hz), g = B.fightBody();
-        if (!g || r.end === 'runOver') return null;
-        if (one || g.pose !== f.pose) return { tick: g.tick, pose: g.pose, id: g.id };
+        if (r.end === 'runOver') return { over: 'the run is over' };
+        if (!g) return { over: `he is gone after tick ${f.tick}, his hp ${f.hp} a tick before` };
+        if (one || g.pose !== f.pose) return { tick: g.tick, pose: g.pose, id: g.id, card: g.act ? g.act.card : '' };
       }
-      return null;
+      return { over: 'the most ticks of a step' };
     }, [how, one, ROUND_S, hz, BEARING, 2 * WITHIN_S * hz]);
 
     // to Phase III as clip-stills.mjs rides: the page's meeting rider, from step to step of the fight
     let step = null;
     do { step = await page.evaluate(([w]) => window.bodiesDev.rideToPose(w, 0), [WITHIN_S]); } while (step && step.phase !== PHASE);
     const steps = [];
-    let got = null, how = 'hold', loops = 0, lastTell = '';
+    let got = null, how = 'hold', loops = 0, lastTell = '', over = '';
     while (step && !got && loops < MOST_LOOPS) {
       const r = await rideOn(how, false);
-      if (!r) break;
+      if (r.over) { over = r.over; break; }
       let s = await look(r.id);
-      if (!s.at) break;
-      const key = s.at.key;
-      steps.push(`${r.tick}:${r.pose}:${key}:${how}`);
+      // the page lays him only where he stands in the window (the upright phone's view follows the rider): the rider
+      // is steered by the rules' own card of the step, which needs no picture
+      const key = s.at ? s.at.key : '';
+      steps.push(`${r.tick}:${r.pose}:${r.card}:${key || 'outside the window'}:${how}`);
       if (r.pose === 'tell') {
         // a thrust told after a thrust: the fallback in the last slot (or, a card early, the order's own after a first slot that fell back)
-        how = key.startsWith(CLIP.card) && lastTell.startsWith(CLIP.card) ? 'leave' : 'hold';
-        lastTell = key;
+        how = r.card === CARD && lastTell === CARD ? 'leave' : 'hold';
+        // a loop of his is counted where another card is told after a thrust (once a loop, whichever slot fell back)
+        if (lastTell === CARD && r.card !== CARD) loops++;
+        lastTell = r.card;
       } else if (r.pose !== 'strike' && r.pose !== 'recovery') how = 'hold';
-      if (r.pose === 'recovery' && /-recopen-/.test(key)) { loops++; lastTell = ''; }
       if (key !== WANT) continue;
       // through the open recovery and the guard he picks up at its end, a tick at a time
       const hold = {};
@@ -164,7 +169,7 @@ try {
         }
         if (hold[WANT] && hold[CLIP.guard]) break;
         const n = await rideOn('leave', true);
-        if (!n) break;
+        if (n.over) { over = n.over; break; }
         tick = n.tick;
         s = await look(r.id);
         if (!s.at) break;
@@ -174,7 +179,7 @@ try {
       how = 'hold';
     }
     said[name] = steps;
-    if (!got) { failed = true; console.error(`vane open stills: ${name}: ${WANT} was not stilled in ${loops} loops; the steps: ${steps.slice(-40).join(' ')}`); }
+    if (!got) { failed = true; console.error(`vane open stills: ${name}: ${WANT} was not stilled in ${loops} loops${over ? ` (${over})` : ''}; the steps: ${steps.slice(-40).join(' ')}`); }
     else {
       [CLIP.guard, WANT].forEach((k, i) => {
         const m = got[k];
