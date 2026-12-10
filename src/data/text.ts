@@ -287,6 +287,7 @@ export type TextKey =
   | "menu.common.continue"
   | "menu.credits.title"
   | "menu.credits.to_map"
+  | "menu.end_run.receipt"
   | "menu.ending.title"
   | "menu.fault.back_title"
   | "menu.fault.head"

@@ -105,14 +105,6 @@ describe(`Land ${LAND}: the first meetings of a level come in the order of the p
 
   /** The lessons of a cell: its roles less those the row of the first second teaches (l.646). */
   const lessonsOf = (cell: { level: number; roles: string[] }): string[] => cell.roles.filter((role) => !taughtAtZero(cell.level).includes(role));
-  /** The place of a role's body in the land's roster, as the catalogue lists the bestiary. */
-  const rosterPlace = (role: string): number => catalogue[`Bestiary / ${CODE}: ${land.name}`]!.order.indexOf(bodyOf(role)!);
-  /** True where the difference D2 shows: the roster writes the level's lessons in another order than the plan's cell. */
-  const shows = (cell: { level: number; roles: string[] }): boolean => {
-    const lessons = lessonsOf(cell);
-    return lessons.some((role, k) => k > 0 && rosterPlace(role) < rosterPlace(lessons[k - 1]!));
-  };
-
   for (const cell of cells()) {
     const id = `${CODE}.${cell.level}` as LevelId;
     it(`${id}, "${cell.roles.join(', ')}": every role of the cell is met as a regular before the level's first fight`, () => {
@@ -135,7 +127,6 @@ describe(`Land ${LAND}: the first meetings of a level come in the order of the p
       }
     };
     const holds = `${id}, "${cell.roles.join(', ')}": first met in that order, each lesson in the row that names it`;
-    if (shows(cell)) it.fails(`EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.711, l.646; the cure is enemies_builder's, the director): ${holds}`, held, LOOP_MS);
-    else it(holds, held, LOOP_MS);
+    it(holds, held, LOOP_MS);
   }
 });
