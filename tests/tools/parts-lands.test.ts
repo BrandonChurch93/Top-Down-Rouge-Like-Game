@@ -44,11 +44,18 @@ const text = readFileSync(join(root, SCENE_STAND_INS_FILE), 'utf8');
 const keyOf = (id: string) => `${FALLBACK_KIND}:${id}`;
 const STAND_IN = 'stand-in';
 
-/** Two lines of the scene that are fallbacks of no list: the first two the scene's file gives. */
-const free = STAND_INS.map((s) => s.id).filter((id) => !FALLBACKS.includes(id) && live.some((p) => p.kind === FALLBACK_KIND && p.id === id && p.state === STAND_IN));
-const [one, two] = free as [string, string];
 /** The scene's own list as its module gives it: a file that names none reads as none. */
 const ofTheScene: Record<string, readonly string[]> = (scene as { FALLBACKS_BY_LAND?: Record<string, readonly string[]> }).FALLBACKS_BY_LAND ?? {};
+/** The ids the scene's own list names in any land: the register holds a state by land for each already. */
+const namedByLand = new Set(Object.values(ofTheScene).flat());
+/**
+ * Two lines of the scene that are fallbacks of no list, neither of FALLBACKS nor of the list by land: the first
+ * two the scene's file gives. A line the scene's own list names in a land is left out, for the register counts
+ * it a fallback there before a test of this file moves it (the landing's builder's mail of Dec 9, 2026, 6:12 PM MT:
+ * on the join that holds the scene's list the first free line was one the list names in the first land).
+ */
+const free = STAND_INS.map((s) => s.id).filter((id) => !FALLBACKS.includes(id) && !namedByLand.has(id) && live.some((p) => p.kind === FALLBACK_KIND && p.id === id && p.state === STAND_IN && !p.by_land));
+const [one, two] = free as [string, string];
 /** The scene's file without a list by land of its own, and with one made here. */
 const bare = text.replace(/export const FALLBACKS_BY_LAND[^=]*=\s*\{[\s\S]*?\};\n/, '');
 const withList = (body: string) => `${bare}\nexport const FALLBACKS_BY_LAND: Readonly<Record<string, readonly string[]>> = {\n${body}};\n`;
@@ -177,10 +184,14 @@ describe('the parts register and a state by land', () => {
     const now = byLandLines(register, mine) as string[];
     expect(now.length).toBe(mine.length ? 1 : 0);
     for (const l of now) expect(l).not.toContain('--state');
-    expect(ruleLines(register, null, [], null, mine)).toEqual([...ruleLines(register, null, []), ...now]);
-    // a list made here beside a register that agrees with it
+    // the head with the list is the head of the same parts with no state by land and no list, and the line after it
+    // (asked with no list, a register that holds a state by land is told of it in a line of its own: see below)
+    const noLands = { ...register, parts: register.parts.map(({ by_land: _none, ...rest }) => rest) };
+    expect(ruleLines(register, null, [], null, mine)).toEqual([...ruleLines(noLands, null, []), ...now]);
+    expect(ruleLines(register, null, []).length).toBe(ruleLines(noLands, null, []).length + (live.some((p) => p.by_land) ? 1 : 0));
+    // a list made here beside a register that agrees with it and holds no other state by land
     const list: InLand[] = [{ key: keyOf(one), id: one, land: first }, { key: keyOf(one), id: one, land: codes[1]! }, { key: keyOf(two), id: two, land: first }];
-    const agreed = { parts: register.parts.map((p) => (p.kind !== FALLBACK_KIND ? p : p.id === one ? { ...p, by_land: { [first]: FALLBACK_STATE, [codes[1]!]: FALLBACK_STATE } } : p.id === two ? { ...p, by_land: { [first]: FALLBACK_STATE } } : p)) };
+    const agreed = { parts: noLands.parts.map((p) => (p.kind !== FALLBACK_KIND ? p : p.id === one ? { ...p, by_land: { [first]: FALLBACK_STATE, [codes[1]!]: FALLBACK_STATE } } : p.id === two ? { ...p, by_land: { [first]: FALLBACK_STATE } } : p)) };
     const lines = byLandLines(agreed, list) as string[];
     expect(lines.length).toBe(1);
     expect(lines[0]!.startsWith(`parts: ${BY_LAND_HEAD}, 2 of the parts `)).toBe(true);
@@ -191,10 +202,10 @@ describe('the parts register and a state by land', () => {
     for (const land of [first, codes[1]!]) expect(lines[0]).toContain(`in ${land}: ${Object.entries(statesIn(agreed.parts, land) as Record<string, number>).map(([s, n]) => `${s} ${n}`).join(', ')}`);
     expect(ruleLines(agreed, null, [], null, list)).toContain(lines[0]);
     // a register that counts one otherwise is told so in the line, with the command that mends it
-    expect((byLandLines(register, list) as string[])[0]).toContain(stateCommand([at(one, first), at(one, codes[1]!)], FALLBACK_STATE));
+    expect((byLandLines(noLands, list) as string[])[0]).toContain(stateCommand([at(one, first), at(one, codes[1]!)], FALLBACK_STATE));
     // a register that holds a land the list does not name is told so too
     expect((byLandLines(agreed, list.slice(0, 2)) as string[])[0]).toContain(stateCommand([at(two, first)], STAND_IN));
     // no list and no state by land in the register: no line
-    expect(byLandLines({ parts: register.parts.map(({ by_land: _none, ...rest }) => rest) }, [])).toEqual([]);
+    expect(byLandLines(noLands, [])).toEqual([]);
   });
 });
