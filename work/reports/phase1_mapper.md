@@ -1,5 +1,30 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:18 PM MT, Dec 9: REV 229 handed in: 3dc075e246a5979399e4b09ad76b2a3fbb695725
+
+- REV 229 on `agent/phase2-map`, one commit over rev 228 b58fd288, `work/OWED.md` alone; pushed 10:16 PM MT, handed in 10:17 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` before the push (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
+- COUNTS (MEASURED by the script that wrote the page): 1282 open rows of 2508 ids; nothing 458, the lead 395, another owner 197, not owed 108, Brandon 91, UNKNOWN 31, the data 2; 4 new (O2505 to O2508), 2 closed (O2486, O2502), 3 from nothing to the lead (O2455, O2485, O2498); 50 marked for the first ten minutes (24 stated, 26 on my reading), O2507 new.
+- REV 227 70c8016c AND REV 228 b58fd288: both taken by the lead, rev 228 the head in the place of rev 227 (his pm165 of 10:00 PM MT, STATED).
+- WHAT IT LAYS: five mails, each kept as a file and quoted: the effects' painter's (9:49 PM MT), the elites' builder's (9:51 PM MT), the capture's builder's (9:52 PM MT), the lead's pm165 and the Land 4 team's line (10:00 PM MT), at which the scope closed.
+- KNOWN WRONG ON THE PAGE, said in the hand-in: the lead's pm166 of 10:12 PM MT came after the scope and after the page was begun (10:08 PM MT). By it the six skipped stored rides (O2508) are the boss roles' builder's, not the boss' builder's, and the second Cut-in tell (O2503) is ended; Land 7's 2c95cce8 and the enemies' b1c4043b are taken. Rev 229 holds none of this; rev 230 turns it.
+- A SLIP OF MINE ON THE PAGE, said in the hand-in: the faults line of rev 229 says the script of the rev writes the line of section 2.3 for an empty list. NOT SO at rev 229: the line was written because three rows moved. The script is mended after the push (`gen230.py`, one line for an empty list; kept in my scratch, no file of the repo); rev 230 says it.
+- STAMPS NOT READ, in my scratch notes only: three notes of kept mails bear 10:17 PM and 10:18 PM written before the clock said so (the clock read 10:16 PM MT at the push). No mail and no page bears them.
+- PICK 1, with its reason: the scope closed at 10:00 PM MT with the lead's pm165 and the Land 4 team's line taken in though they came while the rev was being made: the first takes two revs and seven heads and turns rows the rev lays; later mails are kept for rev 230, or the rev would never close.
+- PICK 2, with its reason: the Pack Snarl (O2486) closes on the reason its owner gives, the lead having said the row stayed open until it came; the figures of the reason are its owner's own probe, STATED.
+- PICK 3, with its reason: the hound's touch inside the window (O2502) closes as ruled the plan's; what is left, the loosening of the Land 7 team's test, stands on row O2435.
+- PICK 4, with its reason: the second Cut-in tell (O2503) stayed the lords' builder's, on nothing: the lead had asked him whether the cure ends the row and no answer was in my hands at the scope. Overtaken by pm166.
+- PICK 5, with its reason: what the effects' painter names and does not cure of the pennant is a row of its own (O2505), so that the landing does not close it with the cure; no mark of the first ten minutes, the lead's line marking the read that the cure answers.
+- PICK 6, with its reason: the capture's finding (O2506) is the lead's row for his word, no cure being asked of its finder; no mark.
+- PICK 7, with its reason: the second screens helper's fault (O2507) is marked for the first ten minutes as STATED by the lead and stands on nothing under the helper, on the lead's line alone, the helper's own mail not being in my hands.
+- PICK 8, with its reason: the six skipped stored rides (O2508) were laid under the boss' builder on the lead's words of 10:00 PM MT alone. Overtaken by pm166.
+- PICK 9, with its reason: the test of the Star-Turn (O2455) goes under the lead on his taking of the Land 8 team's head; the cause of the one refusal, UNKNOWN and not sought by its owner, is written into its wait and is no row of its own.
+- PICK 10, with its reason: the heads the lead names that no line places on a row (the Land 7 team's, the riders' table, the kit's, the giants' painter's sheet) are laid on row O1685 alone.
+- PICK 11, with its reason: the still of the pennant's cloth (O1683) stands as it stood: whether it is taken with the later head no line says.
+- PICK 12, with its reason: my own list NOT RUN on this rev's commit and no test run at all: a rev of the list alone; the free space was 1,278 MB after the push (MEASURED; the floor of a rev 800 MB, of a test run 1,200 MB, of a whole run 1,600 MB).
+- PICK 13, made after the page, with its reason: rev 229 was pushed and handed in as made, with the two things pm166 turns named wrong in the hand-in, and not made anew: a new chain and page is about fifteen minutes, the push was due by 10:24 PM MT, and fourteen mails wait for rev 230 in any case.
+- OWNER MAILS, once each, 10:17 PM MT: the effects' painter (O2505 new, his, on nothing; O2498 under the lead), the second screens helper (O2507 new, his, on nothing, marked). The boss roles' builder is mailed on O2508 when rev 230 lays it under his name.
+- NOT DONE: rev 230 with the fourteen mails kept from 10:01 PM to 10:16 PM MT (pm166; the owners' answers on their stale rows by the lead's order; the hand-ins of the enemies', the land rules', the rider field's builders and of Land 7); the 37 rows of the cut of O2010 without a reading.
+
 ## 9:55 PM MT, Dec 9: REV 228 handed in: b58fd288331b1806f294fa9658f063eb214a752f
 
 - REV 228 on `agent/phase2-map`, one commit over rev 227 70c8016c, `work/OWED.md` alone; pushed 9:54 PM MT, handed in 9:54 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` at 9:54 PM MT (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
