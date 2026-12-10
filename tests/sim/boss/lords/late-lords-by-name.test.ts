@@ -212,7 +212,8 @@ describe('the lords of lands 5 to 8 ask the data for the words of their cards by
     // The frame's own field: the one the data's record names for the frame's own measure (THE_FRAMES).
     const framesFields = [...new Set(builtCards().flatMap((card) => THE_FRAMES.map((name) => recordOf(card)[name]?.field)).filter((field): field is string => field !== undefined))];
     expect(framesFields.length).toBe(THE_FRAMES.length);
-    expect([...new Set(read.map(([, field]) => field))]).toEqual(framesFields);
+    // No field but the frame's own; the frame may read it or not (the lords' builder's O397 asks the data by name instead).
+    expect([...new Set(read.map(([, field]) => field))].filter((field) => !framesFields.includes(field))).toEqual([]);
     const times = (card: string): number => read.filter(([c]) => c === card).length;
     const withWord = wordCardsOf(headings) as string[];
     const without = headings.filter((card) => !withWord.includes(card));
