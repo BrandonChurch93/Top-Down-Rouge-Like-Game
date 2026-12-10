@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { DEATH_RIDE, DEATH_ROUTE, DEFEAT, DRIVEN_MOMENTS, HAND_CARD, JUDGED_DRIVEN, JUDGED_LEFT, JUDGED_PLAYED_DEFEAT, JUDGED_STANDING, LIVE_MOMENTS, PAUSE_RESUME, PLAYED_DEATH_MOMENTS, drivenAddress } from './bitmaps-road.mjs';
+import { DEATH_RIDE, DEATH_ROUTE, DEFEAT, DRIVEN_MOMENTS, HAND_CARD, JUDGED_DRIVEN, JUDGED_LEFT, JUDGED_PLAYED_DEFEAT, JUDGED_STANDING, LIVE_MOMENTS, PAUSE_RESUME, PLAYED_DEATH_MOMENTS, ROAD_DEFEAT, drivenAddress } from './bitmaps-road.mjs';
 
 const ROOT = process.cwd();
 const SCRIPT = readFileSync(join(ROOT, 'tests/world/sheets/bitmaps-check.mjs'), 'utf8');
@@ -32,12 +32,26 @@ describe('the roads of the bitmaps\' check', () => {
     expect([...(LIVE_MOMENTS as string[]), ...(DRIVEN_MOMENTS as string[])]).not.toContain(JUDGED_PLAYED_DEFEAT);
     // the script reads the words, judges the moment with the land's standing ones (none alive), rides the played address
     for (const word of ['PLAYED_DEATH_MOMENTS', 'JUDGED_PLAYED_DEFEAT', 'PAUSE_RESUME', 'HAND_CARD']) expect(SCRIPT, word).toContain(word);
-    expect(SCRIPT).toContain('[...JUDGED_STANDING, JUDGED_PLAYED_DEFEAT]');
+    expect(SCRIPT).toContain('standing([JUDGED_PLAYED_DEFEAT]);');
     expect(SCRIPT.includes(`'${JUDGED_PLAYED_DEFEAT}'`)).toBe(false);
     expect(SCRIPT.includes(`'${PAUSE_RESUME}'`) || SCRIPT.includes(`'${HAND_CARD}'`)).toBe(false);
     // the played road hands the ride by the contract's own words and never turns the devices off
     for (const word of ['window.game.seedNextRun', 'window.game.queueInputs', 'window.game.replay()']) expect(SCRIPT, word).toContain(word);
     expect(SCRIPT.includes('playback')).toBe(false);
+  });
+
+  it('rides the played road to a Defeat by its own command alone, in no whole list (the lead\'s ruling of Dec 9, 2026, 10:52 PM MT)', () => {
+    expect(ROAD_DEFEAT).toBe('defeat');
+    expect(SCRIPT).toContain("const ROAD = arg('road');");
+    // the third road and its judge stand inside the asked road's branch, which ends the window; the other two roads' judge names the standing moments alone
+    const branch = SCRIPT.slice(SCRIPT.indexOf('if (ROAD === ROAD_DEFEAT) {'), SCRIPT.indexOf("const pressed = await press('title', TITLE_RIDE, false);"));
+    expect(branch.length).toBeGreaterThan(0);
+    for (const word of ['PLAYED_DEATH_MOMENTS[0]', 'standing([JUDGED_PLAYED_DEFEAT]);', 'window.game.seedNextRun', 'window.game.queueInputs', 'continue;\n    }']) expect(branch, word).toContain(word);
+    const rest = SCRIPT.replace(branch, '').split('\n').filter((line) => !line.trim().startsWith('//')).join('\n');
+    for (const word of ['PLAYED_DEATH_MOMENTS[', 'JUDGED_PLAYED_DEFEAT]', 'window.game.seedNextRun', 'window.game.queueInputs']) expect(rest.includes(word), word).toBe(false);
+    expect(rest).toContain('standing(JUDGED_STANDING);');
+    // no script of package.json names the long road (a landing's closing checks are the landing builder's list: told to him)
+    expect(readFileSync(join(ROOT, 'package.json'), 'utf8').includes(`road=${ROAD_DEFEAT}`)).toBe(false);
   });
 
   it('is read by the script: every moment it counts and judges is one of these lists, none typed beside them', () => {

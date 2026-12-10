@@ -39,6 +39,12 @@ export const PLAYED_DEATH_MOMENTS = ['the Defeat screen after a death, played'];
  * (src/app/world.ts `card`), so each sheet's bitmap is closed there; a death and its screen bring none back.
  */
 export const JUDGED_PLAYED_DEFEAT = 'the Defeat screen after a death, played';
+/**
+ * The word of the played road to a Defeat as the check's argument, `road=defeat` (the lead's ruling of Dec 9,
+ * 2026, 10:52 PM MT: "the third road of the bitmaps check ... rides by its own command alone; it is in no whole
+ * list and in no closing checks of a landing"). With no `road` the check rides the live and the driven road.
+ */
+export const ROAD_DEFEAT = 'defeat';
 /** The Pause's own button that takes the ride up again, and the first card of a hand (the ids of the screens' controls). */
 export const PAUSE_RESUME = 'run.pause.resume';
 export const HAND_CARD = 'card:0';
