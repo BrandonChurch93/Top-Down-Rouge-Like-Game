@@ -12,8 +12,8 @@ import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../d
 import type { SettingName } from '../../data/index';
 import { barriersStepTold, lowerBarrierTold, raiseBarrier } from './barriers';
 import { clearSolids, freePlace, freePlaceAlong, gatesNear, solidsNear, solidsWindow } from './solids';
-import { borderInside, boundsOf, nearestOnBorder, wallGap, wallsOf } from './maps';
-import type { Walls } from './maps';
+import { borderInside, boundsOf, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
+import type { Gate, Walls } from './maps';
 
 // ---------------------------------------------------------------------------------------------------
 // Names. Code words and the plan's own gold lines; none is a number of the game.
@@ -780,6 +780,8 @@ type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'sol
    * the field's (MODULE_NAMES) and holds the view at the map's edge from tick 0.
    */
   bounds(state: State, ctx: Ctx): Bounds | null;
+  /** The escape gates of the run's level whose middle lies within x0 to x1 along x (./maps.ts). A stand-in as walls is. */
+  gates(state: State, ctx: Ctx, x0?: number, x1?: number): Gate[];
 };
 
 export const field: BuiltField = {
@@ -1134,6 +1136,11 @@ export const field: BuiltField = {
 
   bounds(state, ctx) {
     return boundsOf(state, ctx);
+  },
+
+  /** The escape gates on those walls (BALANCE-feel.md l.307). */
+  gates(state, ctx, x0, x1) {
+    return gatesOf(state, ctx, x0, x1);
   },
 
   /**

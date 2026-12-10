@@ -4,9 +4,9 @@
 //
 // The contract carries the walls (asked as L1 of CONTRACT 3, Dec 3, 2026, 12:32 AM MT): the bounds in the
 // state (state.field.bounds) and the solids' classes wall, pillar and gate, and the gates are handed on by
-// its one door, field.gatesNear (solids.ts, gatesNear). The field's object still carries `walls` and
-// `bounds` of its own (index.ts, BuiltField). A call `gates` beside them and a `nearestGate` here stood
-// until Dec 9, 2026 (OWED O2268): no file under src called either, and they are taken out.
+// its one door, field.gatesNear (solids.ts, gatesNear). The field's object still carries `walls`, `gates`
+// and `bounds` of its own (index.ts, BuiltField): its tests read them. A `nearestGate` stood here until
+// Dec 9, 2026 (OWED O2268): no file under src called it, and it is taken out.
 //
 // The Courtyard's eight pillars (l.305) are solids of the field: solids.ts, courtyardSolids.
 //

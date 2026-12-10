@@ -302,15 +302,18 @@ describe('the field\'s own readers leave a gate to the bounds, as a wall', () =>
   });
 });
 
-describe('one door (OWED O2268; the contract, src/sim/contract/modules.ts, gatesNear: "a reader asks through gatesNear of ground.ts and never by the module\'s own files")', () => {
-  it('the field hands its gates on by field.gatesNear alone: it carries no call `gates` of its own beside it, and its maps keep no nearest gate that no step of the loop asks', () => {
-    // Before the gate's rev the field carried a stand-in call, `gates`, and its maps a `nearestGate`; no
-    // file under src called either (the sweep of Dec 9, 2026; the lead's mail of 6:02 AM MT: "keep or take
-    // out"). The Plunderer picks its gate itself from what gatesNear hands it (src/sim/enemies/plunderer.ts).
-    expect(typeof field.gatesNear).toBe('function');
-    expect('gates' in field).toBe(false);
+describe('no nearest gate of the maps (OWED O2268; the contract, src/sim/contract/modules.ts, gatesNear: "a reader asks through gatesNear of ground.ts and never by the module\'s own files")', () => {
+  it('the maps keep no nearest gate that no step of the loop asks; the field hands its gates on by field.gatesNear, and its own call `gates` reads the same list', () => {
+    // The maps carried a `nearestGate` that no file under src called (the sweep of Dec 9, 2026; the lead's
+    // mail of 6:02 AM MT: "keep or take out"): taken out. The Plunderer picks its gate itself from what
+    // gatesNear hands it (src/sim/enemies/plunderer.ts). The field's own call `gates` is KEPT: another
+    // owner's test names it beside `walls` as the field's own door that its tests read
+    // (tests/sim/integration/stub-beside-real.test.ts, the field's list of doors the stub does not hold).
     expect('nearestGate' in maps).toBe(false);
-    // What the one door reads stands: the plan's gates, by the maps' own list.
-    expect(typeof maps.gatesOf).toBe('function');
+    expect(typeof field.gatesNear).toBe('function');
+    // What both read stands: the plan's gates, by the maps' own list.
+    const f = court();
+    expect(field.gates(f.state, f.ctx)).toEqual(maps.gatesOf(f.state, f.ctx));
+    expect(field.gates(f.state, f.ctx).length).toBeGreaterThan(0);
   });
 });

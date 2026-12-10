@@ -127,6 +127,7 @@ describe('the escape gates', () => {
   it('an Open Field has none', () => {
     const f = fixture(levelOf(OPEN_FIELD));
     expect(gatesOf(f.state, f.ctx)).toEqual([]);
+    expect(field.gates(f.state, f.ctx)).toEqual([]);
   });
 
   it('the Courtyard: the plan\'s count of gates, by the plan\'s IDs and places, each centred on its wall', () => {
@@ -154,6 +155,7 @@ describe('the escape gates', () => {
       expect(g.along === 'x' ? g.x : g.y).toBe(0);
       expect(Math.abs(g.along === 'x' ? g.y : g.x)).toBe(COURT / TWO);
     }
+    expect(field.gates(f.state, f.ctx)).toEqual(gates);
     // Asked for between two places, only those there.
     expect(gatesOf(f.state, f.ctx, 1, COURT).map((g) => g.id)).toEqual([gates.find((g) => g.x > 0)!.id]);
   });
@@ -193,6 +195,7 @@ describe('the escape gates', () => {
       const same = gates.find((x) => x.id === g.id);
       if (same) expect(same).toEqual(g);
     }
+    expect(field.gates(f.state, f.ctx, from, to)).toEqual(gates);
   });
 
   it('the Bridge is endless: its gates are asked for between two places', () => {
@@ -201,8 +204,8 @@ describe('the escape gates', () => {
   });
 
   it('"a reachable gate away from the knight always lies nearby": on the Bridge a gate\'s middle is never farther along it than half the stagger', () => {
-    // The plan's clause (BALANCE-feel.md l.307), asked of the maps' own list, which the one door of the
-    // loop hands on (field.gatesNear; ./gates.test.ts holds the two together). Until OWED O2268 it was asked
+    // The plan's clause (BALANCE-feel.md l.307), asked of the maps' own list, which the door of the loop
+    // hands on (field.gatesNear; ./gates.test.ts holds the two together). Until OWED O2268 it was asked
     // through `nearestGate`, which no file under src called and which is taken out.
     const f = bridge();
     const reach = SPACING / TWO / TWO;
