@@ -39,7 +39,7 @@ WHAT A PLAYER SEES: inside the warning of the Stampede, the Ring and a Landing t
 mutation lines are thinner, as inside a danger mark (as before; now held by a test). A ground look that was
 laid at the layer's most is now thinner inside a mark too. Where no part asks over the most, no picture moves.
 
-THE JOIN (MEASURED Dec 9, about 6:20 PM MT): main is c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 (round B1 of
+THE JOIN (MEASURED Dec 9, between my clock's 6:11 PM and 6:26 PM MT; no hour was read at the merge): main is c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 (round B1 of
 T62; holds 29327d4d; holds none of 1303b6ab, 04f976f1, 31777ebd). A trial merge of it under 7f9e7675:
 ONE clash, work/reports/enemies_builder.md l.3 to l.445 (its owner's word of 6:09 PM: both sides kept, his
 9:19 AM entry between 10:41 AM and 7:41 AM, no line changed). parts/PARTS.json merges with no clash:
