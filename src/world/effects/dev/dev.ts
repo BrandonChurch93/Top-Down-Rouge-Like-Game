@@ -1236,6 +1236,8 @@ const ringsMuted = new Set<RingLook>();
 let raysStill = false;
 /** For a sheet alone (`noRays`): the Smite's spark is painted by nothing, so that a still with and a still without tell what the cross painted and where. */
 let raysNone = false;
+/** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
+const shapesMuted = new Set<string>();
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1250,6 +1252,7 @@ function reRing(): void {
     }
   }
   for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
+  for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
   const plain = hitSpark(frameInfo, effects, paintedForL());
   const rays = smiteSparkPainter(frameInfo);
@@ -3109,6 +3112,8 @@ const effectsDev = {
    * painted and where is read from the drawn pictures. Answers the looks left out.
    */
   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
+  /** The weapons' shapes of these looks painted by nothing (a control of a measure: the still with them set beside the still without). */
+  muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
