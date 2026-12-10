@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 14 takes made, 35 keys cut of 35 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la6_giant_hellhound",
  "name": "Giant Hellhound",
  "land": 6,
@@ -551,6 +551,85 @@
    "background": "transparent"
   }
  ],
+ "built": {
+  "keys": 35,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-crouch-1",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-strike-1",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "pounce-travel-1",
+   "rest-1",
+   "rest-2"
+  ],
+  "sheets": [
+   "original/t1_cutinrecovery.png",
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncestrike.png",
+   "original/t1_pouncetell.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 3,
+   "pace": 3,
+   "entry": 3,
+   "rest": 2,
+   "open": 2,
+   "flinch": 2,
+   "cutin-tell": 3,
+   "cutin-strike": 2,
+   "cutin-recovery": 3,
+   "pounce-tell": 3,
+   "pounce-travel": 1,
+   "pounce-strike": 1,
+   "pounce-crouch": 1,
+   "pounce-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-hellhound-crop.png",
+   "measure": "width",
+   "px": 523,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "mass"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -575,6 +654,305 @@
    "sha256": "e67809d7179b7c637b832e67f160c007f61863b35a9220c9277062911c66ea2c",
    "kept": true,
    "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the cracked black hide with its molten-orange cracks, the ridge of pale spines taller and more jagged, the paws oversized with long pale claws. STATED, my eye: it stands in the low prowl asked, all four paws down, the head lower than the shoulders, the fangs bared; the tail hangs down and curls in beside the hind legs, so the body fills the picture; the glow of the cracks does not spill onto the background. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2138,
+   "h": 735,
+   "bytes": 1066872,
+   "sha256": "e05dfaedee71075903ba2b7859c776fb18c0d78c2f24e268d20a97ade3da84ca",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: three keys of a lope: gathered with the four paws close under the body and the back arched; the spring, stretched long and level off the hind paws with the forelegs reaching and the tail straight out; the landing on both forepaws with the hind legs swung under. The stretched key is leaner and its cracks are dimmer than the look's. MEASURED: the tool gave 2138x735 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2169,
+   "h": 725,
+   "bytes": 1057542,
+   "sha256": "76617dbd574256b570d0431bc10c04b8cc3ba4067e2c7bc12aa1dd753e5881b8",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: three keys of a prowling walk, the head low and the tail low: the near foreleg forward; the legs near to straight under the body with a forepaw lifted; the far foreleg forward. The three are near to one another, as a slow walk is. MEASURED: the tool gave 2169x725 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1112508,
+   "sha256": "fc187946de9057001047ae04df719865229ce772c0e96db821e97a4315ee24e5",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the bound, stretched long in the air with the forepaws tucked and the tail streamed out; braked in a wide crouch with the forelegs stiff, the fangs bared and the spines up; creeping low with the tail straight out behind. The bound is leaner than the look. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1301287,
+   "sha256": "95d5ab0daa76af14c4d22c3262fa40c4800754f27e533686d6341cdf6da4ae97",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of the low crouch: the chin close to the ground, the tail low; then the weight on the near forepaw, the lips drawn back, the tail swung up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1217994,
+   "sha256": "e97927ac2e2ddb445f9bb998823c2b52a7e58b7302ab621f604455fb5cd5f2da",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of one spent pose, the belly down and the forelegs splayed out in front: the jaws open with the tongue out and the cracks bright; then the chin on the ground, the ribs showing and the cracks gone dim. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2135,
+   "h": 736,
+   "bytes": 1293969,
+   "sha256": "ae590f9ecd9caf3455314d764e24eb00322202031a8652bbee003cd7616ca936",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: knocked back, long and low with the hindquarters down, the forelegs stiff out in front and the head jerked up with the jaws open; then down on all four with the hind legs braced far back, glaring. It does not sit upright. MEASURED: the tool gave 2135x736 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutintell",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1557590,
+   "sha256": "1a32b33327466c3444d39d0e60fbc8902034ac1604177b7984142f1de60ceeaa",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: chest down with the haunches up and the ears back; chest down still, the hind legs drawn under, the jaws wide and the tail straight out stiff; coiled low and short with the muzzle shut and level. The three are smaller than the reference pose beside them. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1295927,
+   "sha256": "6ac68891594a721378b5e5c0707d348fc9cee62631c27cee9396779a02687b07",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: stretched long and level in the air with the forelegs reaching and the jaws wide; the forepaws slammed down with the head thrust down between them and the haunches high in the air behind. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1122792,
+   "sha256": "301142df319e7c18bb64d90594269ff6b7ed34e5d8e5c69406ba1418918e4ea2",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: all four legs braced wide with the head up; the hind legs stepped in under the hips, the jaws shut; the low stance with the head turned back over the near shoulder, so that its face is seen from the front. Every body is seen from the look's side. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetell",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1738184,
+   "sha256": "790b7949b0ea20f69c406ea0f3595918d0a6654ef120cdb523257a1ea8a761c3",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the body swung round over planted forepaws with the head already to the right; the haunches sunk and the chest propped high, the fangs bared and the cracks of the ribs flared bright, as asked; drawn taut with the weight back and the spines up. The chest lies on the ground in none. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncestrike",
+   "w": 2137,
+   "h": 736,
+   "bytes": 1111130,
+   "sha256": "a41b501e7ebb576c7e26c56e557b23d1b9c4c17f969fa1996549202ecdb6b9c4",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: three keys: the high leap with the back arched, the forelegs reaching down and the jaws wide; touched down on the forepaws with the hind legs off the ground; the spring crouch, the four paws close together and the body pressed short. The crouch is seen nearer to the front than the look. MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 998015,
+   "sha256": "873f664906a69a56f4408304e129e2934eb9663236a7448f353cbaca569a1abd",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: sliding on chest and belly with the forelegs out in front and the hind legs trailing; sprawled with the tongue out, the ears drooped; pushed up on straight forelegs with the hind legs still folded, the head lifted to the right. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-hellhound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2142,
+   "h": 734,
+   "bytes": 889082,
+   "sha256": "def5bfa1535e0bf5cfeef5c9bce6ed6a90bd0aefbbfc13641432b1bbc9c4c7e7",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the forelegs buckled with the chest going down, the cracks cooled to grey; stretched on its flank, every crack dark, the eye dark; flatter and smaller, cracked through into pieces of dark stone that lie in its shape. Nothing glows in the last two. MEASURED: the tool gave 2142x734 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [
