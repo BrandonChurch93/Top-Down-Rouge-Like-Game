@@ -1174,7 +1174,12 @@ export function createCore(options: CoreOptions): Core {
   /** Where the road stands, for a screen's row (src/app/roads.ts). */
   function where(id: string): Where {
     const moments = layoutMoments(lay.family).filter((m) => m.startsWith(`${id}/`)).map((m) => m.slice(id.length + 1));
-    return { family: lay.family, moments, paused: aside, bindings: handed(), padAlone: win.touch && attached.controller && !attached.keyboard };
+    // What is attached, for Remap keys (game-plan/GAME-PLAN-settings.md l.309: "with one of the two the view holds
+    // that one list and no tabs, with both the two tabs"; the keeper's O2640): a window that is not a touch
+    // window has its keyboard; a touch window has what was told it (setAttached).
+    const [keys, pad] = KEY_DEVICES;
+    const devices = [...(!win.touch || attached.keyboard ? [keys] : []), ...(attached.controller ? [pad] : [])];
+    return { family: lay.family, moments, paused: aside, bindings: { ...handed(), attached: devices }, padAlone: win.touch && attached.controller && !attached.keyboard };
   }
   /**
    * Stand on a screen of the road with a view: on the composed moment of the view, or on `keep` where the screen
