@@ -10,6 +10,7 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
+import { badgeFit } from './g2/badge-plate';
 
 export const screens = ['evolve_fuse_choice'] as const;
 
@@ -120,6 +121,7 @@ export const bind: Binder = (elements, { state }) => {
   bindHud(elements, state);
   const overlay = chestOf(state);
   if (overlay === null) return;
+  const fitBadges = badgeFit(elements);
   const changes = overlay.choices.map(changeOf);
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
@@ -145,4 +147,6 @@ export const bind: Binder = (elements, { state }) => {
     const id = at === undefined ? undefined : overlay.choices[at];
     if (id !== undefined) card.name = `card ${id}`;
   }
+  // A badge is as wide as the file composes the badge of the word it now says (row CP2; src/ui/binders/g2/badge-plate.ts).
+  fitBadges(elements);
 };
