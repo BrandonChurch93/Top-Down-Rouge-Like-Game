@@ -42,6 +42,94 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 217: THE SWEEP GOES ON (THE KEEPER'S ROWS O2686 AND O2699): FOUR MORE FILES OF MINE SWEPT AND JUDGED, shock.ts, toll.ts, dive.ts, teeth.ts; FOUR NEW TEST FILES, 44 TESTS, TESTS ALONE, NO FILE OF src MOVED. FLOOR READER 2'S TWO FILES (O2684, O2685) STAND ON MY LINE BY ONE MERGE OF HIS HEAD 344771e1. TWO FAULTS FOUND AND NOT CURED, THE LEAD'S TO ORDER: ticksRoom TAKES A WAY THAT IS NO NUMBER; cutSink DROPS THE TWELFTH WORD OF A PICTURE.
+
+Dec 10, 2026. Clock reads (`TZ=America/Boise date`): 9:33:31, 9:40:13, 9:41:51, 9:42:23, 9:43:03, 9:44:19, 9:57:28, 10:00:20, 10:05:48, 10:10:08, 10:15:11, 10:18:41, 10:19:31, 10:27:38, 10:28:31 AM, 10:36:37 AM. Working pictures: none made in this block.
+
+THE HEAD: one commit (the four test files and this record) over a3f9944b84fafe2a5a471d6f1b10730009dd384a, which is ONE merge (no fast forward, no rebase, no force) of floor reader 2's 344771e1ebfdcdfd10b7cc04718148851e8d7029 (tree 2c533454, his branch agent/floor_reader_2-lent-6: 25058f79 O2684 and 344771e1 O2685, both over my fb7356cd) into my 7174ce8c (MARKS 216). Main is not merged anew: the line stands over main 57b00891 as fb7356cd did.
+
+### WHAT WAS DONE
+
+The sweep (MARKS 213's tool, out/work/marks/a20/, NOT committed, as ruled by mp170): every copy of a file with one change is run against the fast tests of the marks' list that reach the changed line; a copy every such test passes "lived". For each file I read every copy that lived, wrote a test file that asks the child itself (not through `hazard`) with widths of the test's own, and then laid each copy that lived in a copy of the tree and ran the new file alone on it.
+
+MEASURED (out/work/marks/a20/results/<file>.jsonl and <file>.kill.jsonl):
+
+| file | copies | failed a test before | timed out | lived | the new file | now fail | live still |
+|---|---|---|---|---|---|---|---|
+| shock.ts | 217 | 141 | 2 | 74 | shock-room.test.ts, 11 tests | 37 | 37 |
+| toll.ts | 239 | 174 | 2 | 63 | toll-room.test.ts, 9 tests | 29 (4 of them by never ending) | 34 |
+| dive.ts | 239 | 186 | 0 | 53 | dive-room.test.ts, 8 tests | 34 | 19 |
+| teeth.ts | 243 | 173 | 0 | 70 | teeth-room.test.ts, 16 tests | 42 | 28 |
+| the four | 938 | 674 | 4 | 260 | 44 tests | 142 | 118 |
+
+Each of the 118 that live still is named in the head of its test file by line, with the reason it shows nothing: a guard behind a guard, the same number to the last bit, the same picture laid another way, or a number of the data that is what it is. The slow tests the reach map names: shock's 37 (quake-wired.test.ts) all green on the copies, 1,850 s; dive's one (l.122) green; toll's none; teeth's one (l.45) NOT RUN.
+
+What the new files hold that no test held (all green on the true file; NO RED FIRST is claimed: nothing was cured):
+- shock-room: which marks wear the Quake's ticks and which do not, each refusal alone, the count on an arc and on a ring said as a wedge, the last circle on the hole's line, a ring too short for three.
+- toll-room: which fans wear the Toll's two signs, each refusal alone, the dark stripes' breadth and reach, the dots alike to both sides.
+- dive-room: which rings wear the Dive's break and pair, each refusal alone, the least ring, the break with its two closed ends inside the most turn, the rim's one part and its ends, the round surround.
+- teeth-room: what laneTeeth SAYS (true or false: no test read it), the count at a quotient the machine rounds short, each refusal alone, where a tooth begins behind the head and how fast it comes up, the breadth a whole tooth needs to a hair on eight lanes (two with a tip past a lane's end), and the teeth coming up sooner where the head's travel is short.
+
+Floor reader 2's two files, read and run by me on this tree before the chain: box-fade-reach.test.ts (27 tests on six stored rides; my own run of its first form at 9:33:31 to 9:41:40 took 486.87 s and found the limits guard red, READ limit named where the RIDE limit is owed; he mended it) and statements-reach.test.ts (13 tests, about 4.5 s by his word; with limits.test.ts and my four: 210 passed, 5.79 s).
+
+### TWO FAULTS FOUND, NOT CURED (the sweep is tests alone, mp168; the order is the lead's)
+
+1. `ticksRoom` (src/world/marks/shock.ts) does not refuse an arc of a ring whose `dir` or `half` is no number. MEASURED by a probe (out/work/marks/a22/probe.scratch.ts, not committed): an arc with `dir` NaN or without end gets a room, and 21 of 21 arrowheads are then laid at places that are no number; `half` NaN gives a whole ring's 24 ways. The file's head says "It never throws" and every other child of mine says no to such a card. The cure is one term in the sum that asks the numbers; no test of the new file holds the fault as law, and none is red for it.
+2. `cutSink` (src/world/marks/hole.ts l.754) passes 11 words of a picture on and DROPS the twelfth, `cutFoot` (src/contracts/world.ts l.1177). The finder is floor reader 2 (his mail of 10:15 AM); STATED by my reading of the two lines, not measured. Who is touched today: by my reading no one. cutSink is called at src/world/effects/muster.ts l.129 and src/scenes/level/stood-cut.ts l.186 (`lineSink`, "the sink a mark's line is laid through"), and a mark lays no picture. The cure is one word; his test asks the 11 only.
+
+Smaller: dive.ts l.97 makes `ux` and `uy`, which nothing reads (two copies that lived). Floor reader 2's two other finds are STATED by him and NOT WEIGHED by me: a round its line fills, where the straight boxes and the ramp's flat runs lie over one another and the strength rises up to 0.23 on a sliver at the rim; the side box of a wedge not grown, which pokes past the rim by about w squared over 2r.
+
+### THE CONE (mp173, answered to the keeper about 9:53 AM, high; the minute is not a clock read)
+
+MEASURED on la1-1-all-seed-0: at step 5770 the ride's first cone (`sector.Heavy`, tell, t 0, size 2.5, half 0.96 rad) makes `hazard` lay 38 parts (13 `sector`, 25 `box`) in 10 different made shapes by (p0, p1), none of them asked before in the ride; at steps 5771 and 5772 none is new. The making of a shape is the scene's (src/scenes/level/shapes.ts l.199 on), not a file of mine. The time is NOT measured by me.
+
+### THE CHAIN
+
+MEASURED on the tree of this head (out/work/marks/a23/chk/; started 10:28:31, read 10:36:37 AM):
+- `tsc --noEmit`: exit 0.
+- THE LIST, 272 files (MARKS 215's 266, floor reader 2's two, my four): 272 passed, 4,548 tests, exit 0, 449.29 s.
+- `node tools/skips.mjs --check`: PASS, 149 rows, exit 0.
+- `npm run build`: exit 0; dist/ removed after.
+- limits.test.ts is in the list and reads the six new files.
+A FIRST chain on the same tree less one line (10:19:31 to 10:27:38 AM, out/work/marks/a23/chk-first/): the list 272 passed, 4,548 tests, 450.18 s, skips PASS; tsc exit 1 and the build exit 1 by the one line said under MY OWN FAULTS. The whole `npm test` is not run (the rule).
+
+### PICKS
+
+- PICK 136: floor reader 2's two files STAY in my folder and join THE LIST (his choice (a)): they read my files alone and hold my statements. Reason against: the list grows by about 450 s for box-fade-reach.test.ts alone.
+- PICK 137: his line comes in by ONE merge of his last head. A first merge of 25058f79 (aa75c239, local, never pushed) was undone by a reset of my own tree when the second head came, so the line shows one merge and not two. Nothing pushed was rewritten.
+- PICK 138: the new files ask the children themselves with widths of the test's own (edge lines of 2 L, a surround of 0.3 of a breadth, a `behind` of 3 L). Reason: with the game's widths the guards never speak, which is why 260 copies lived. Each such number is named in the file's head as no number of the game.
+- PICK 139: a copy that differs from the true file only at one exact number (a sum to the last bit) is left alive and named, not chased with a test that would hang on the machine's rounding.
+- PICK 140: the two faults are NOT cured and no test is written red for them. Reason: mp168 (tests alone). Reason against: the first is one term and a child of mine that breaks its own word.
+- PICK 141: teeth's one copy that slow tests reach (l.45, the count's slack doubled) is not run on them: eleven slow files for a change that needs a quotient between 1e-9 and 2e-9 short of a whole number.
+- PICK 142: floor reader 2's finds 2 and 3 are passed on as his, unweighed, rather than held back until I measure them.
+- PICK 143: a LOAN to the boss roles' builder, YES (his mail of 10:32 AM; the keeper's row O783, a lane of the roles that hurts as its card's rectangle): ONE function by name, `reach` in tests/world/marks/ring-fence-wired.test.ts, the box arm of his patch o783-marks.patch (9 lines: the farthest of the box's four corners plus the outset), to ride in his one head 9e1e3621's line, since each is red without the other. READ by me, not run: I hold no copy of his head. I do not touch that file in this head.
+
+### MY OWN FAULTS
+
+- I told floor reader 2 and the lead that limits.test.ts "is the same file on main" without reading main's. It is not: main's lacks the `storedRide(` clause (my MARKS 208 guard). Corrected to both about 9:45 to 9:47 AM.
+- The first chain on this tree was RED at tsc and the build (one line: shock-room.test.ts l.130, a helper typed as the whole `Card` where a round is meant). I had run the new files by vitest alone, which reads no types, and not tsc. Mended (the helper's type, nothing else) and the whole chain run again.
+- teeth-room.test.ts was not green at its first run: 2 of 16 red by the test's own faults (a sameness asked to the last bit; a margin of 0.1 L where the lane gives 0.075 L). Said in its head.
+- I started one kill check with the wrong form of a detached job; the shell stopped it and I started a second while the first still stood: two ran on one copy of the tree for seconds. Both killed, the copy's file laid anew, the check run once more alone; its numbers are of that run.
+- The reach map is MARKS 213's: tests added since are not asked of a copy, so "lived" is said against an older list. The set of changes the tool makes is my own choice, and a file with no copy alive is not thereby proven.
+- The kill checks ran beside other jobs of mine (the sweep of the next file, the slow tests). A copy that "never ends" (4 of toll's) is judged by a limit of 180 s under that load.
+- Tool outputs too long again (rows of the keeper's file, the cone's scratch).
+- Earlier slips of this day, already corrected: reckoned times written as read at 9:03 to 9:04; "over main" and "204 to 215" told wrongly to floor reader 2.
+
+### LOOKED AT / NOT
+
+LOOKED AT: every one of the 260 copies that lived, by its line and its change; the four files' heads against their code; floor reader 2's two files' heads and their runs; hole.ts l.745 to l.760 and the two callers of cutSink.
+NOT: no picture made or looked at; no ride run for the four files; the slow tests on teeth's one; floor reader 2's 54 turns not repeated by me; his finds 2 and 3; the whole `npm test` (the rule).
+
+### OWED, NAMED TO THE KEEPER
+
+- O2686 and O2699 (the sweep): four more files judged. Left with copies: numbers 265, fissure 331, trail 349, chevrons 565, bolt-one 603, gust 741, wall-cut 757, status 850, sweep 918, shapes 1107, edge-ends 1351, hole 1691, edge-fade 2066, paint 3708 (seam.ts and status-words.ts make none). Next in my order: numbers, fissure, trail.
+- O2684 and O2685: both files stand in this head; the closing is the keeper's and the lead's.
+- NEW, two rows asked: ticksRoom's way that is no number; cutSink's dropped `cutFoot` (finder: floor reader 2).
+- O2572 (the bent shot at the mirror): the lead's word on a cure by three owners is owed, no hurry (mp173).
+- The loan of PICK 143 (ring-fence-wired.test.ts, `reach`) stands with the boss roles' builder until his head lands.
+- Mails read: floor reader 2 (9:32, 9:45, 9:55, 10:15 AM), the lead's mp173 (9:50 AM), the boss roles' builder (10:32 AM, answered).
+
+
 ## MARKS 216: THREE ROWS LOOKED AT IN STILLS OF MY OWN; NO FILE OF CODE MOVED. O2571 (THE LURE BOLT'S BEADS) IS NOT ON MAIN: THE FINDER'S HEAD HELD NO MARKS 200. O2560 (THE BANDS UNDER FLYING BOLTS AND KNIVES): NOTHING BROKEN IN THE PAINT. O2572 (THE BENT SHOT AT THE MIRROR): SEEN ON THIS HEAD, WITH A SECOND FAULT THE ROW DOES NOT NAME (TWO FILLS AT ONCE); MY PAINTER CANNOT CURE IT ALONE. A RECORD ONLY, ONE COMMIT OVER MARKS 215 (fb7356cd); MAIN IS STILL 57b00891.
 
 THE ORDER, STATED by the lead: mp170 (7:54 AM MT, Dec 10): "rows first, in your own order." mp171 (8:21 AM): "Carry on from your record where you stood." My order was PICK 130: O2571, then O2560. O2572 came into the same stills and is said here.
