@@ -9,7 +9,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 
 | Interface | File | Seams |
 | --- | --- | --- |
-| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null) |
+| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid), `groundLaid` (THE DOORS AFTER HOOK 2, below: told of every Ground asked for, its ids and clock, or null); `hit` takes one more word since THE HIT ITSELF, below, 99c49e7e: the `EnemyHit` the frame handed, absent where it hands none) |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed` (answers `target?: { radiusL }`: the hot slab's part, `BLOCK_PART`), `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`), `guardAt` (asked by Land 4, O2379: who steps out at an entry mark of a Call to Arms, by the roster's word of a behaviour; null or none named: the kit's rule; THE WARLORD'S SEAM `guardAt` below) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
@@ -99,6 +99,58 @@ so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Mar
 the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
+
+## J2: THE HIT ITSELF: a signature's seam `hit` is told the hit the frame handed (the keeper's row O2432; the difference D5 of Land 5; the lead's ld3p of 1:08 AM MT, Dec 10, 2026: "Go on by your own picks"; written 1:44 AM MT, Dec 10, 2026)
+
+ONE PIECE, ONE HEAD. Under the line, said as the order asks: main `817cc4b7e9933ebde92fd85ac76a8306f95982e7`
+(round B2; merge `2ddfdbf0`, no conflict) and my own Land 3 r6 `cc5e44c50551683e0087bf9f8d466e6d3210fa6b`
+(merge `6a180d3d`, no conflict), so that tests/lands/ stands in this line and a cure can take its mark out.
+
+WHAT A PLAYER SEES: nothing yet. The two signatures of Land 5 (the Crag Wyvern Matriarch's breath, the Rime
+Mammoth's crew) still take the rider's place for the blow's until the Land 5 team reads the new word; then a
+hatchet that turns back into her from behind counts as a blow from behind.
+
+THE FAULT (READ): the frame hands a role's `hit` the contract's `EnemyHit` (role.ts, `Role.hit`); the beats
+told a signature's seam `hit` the damage and the beat under way and dropped the hit, so no signature could
+read where a blow came from (`EnemyHit.from`).
+
+RED FIRST: `557b6618fd`, tests/sim/boss/hit-word.test.ts, every role that plays beats (Skylord, Warlord,
+Bombardier, Marksman, Runner) with a signature of the test's own. MEASURED on that tree: 15 tests, 5 failed
+(hold 1 of each role: six words told, the hit not among them), 10 passed (holds 2 and 3).
+
+THE CURE: `99c49e7ee8e7a775304c0ffa83d32af5d77208b2`, src/sim/boss/beat.ts alone of src: `BeatSeams.hit` takes
+one more word after the beat under way, `hit?: EnemyHit`, the very words the frame handed, absent where it
+hands none. A status's tick is told to no signature, as before. No role file, no land file.
+By R47 mark and row go out in the cure's sha: tests/lands/la5/sign-hit-place.test.ts is `it.each` again
+(its head words say so), its row is out of tests/tools/skips.list.ts.
+
+MEASURED on 99c49e7e's tree (1:27:31 to 1:43:49 AM MT; no other run on the machine; beside it I read files
+with rg, sed and python and wrote /tmp, nothing more): tsc exit 0; vitest tests/sim/boss +
+tests/lands/la5/sign-hit-place.test.ts + tests/tools/skips.test.ts: 325 files (320 passed, 5 skipped), 5365
+tests (5257 passed, 0 failed, 98 skipped, 10 todo), 900.87 s; `node tools/skips.mjs --check` exit 0 (160
+rows); `npm run build` exit 0; free 5,337 MB.
+NOT RUN: the whole `npm test` (T51); tests/lands/la5 but the one file; no ride on the real loop (the seam
+moves no play: a signature that reads none of the word rides as before).
+THE DATA SET AND THE STORED RIDES: not moved (no file of src/data, replays/ or judged/ is touched; the cure
+writes nothing into the state).
+
+PICKS (2):
+- PICK (LA5-frostpeak-pass.md l.107, l.133 ask where the blow fell and name no way the role says it): the
+  whole `EnemyHit` is handed on as it came, not its place alone, so that a signature reads the weapon and
+  the kind by the same word and no second seam is owed for them. src/sim/boss/beat.ts, at `BeatSeams.hit`.
+- PICK (no line of the plan): the word stands last, after `now`, so that every signature written before it
+  compiles and rides unchanged. Same place.
+
+TWO PICKS OF THIS HOUR THAT BUILD NOTHING (the lead's ld3q of 1:39 AM MT):
+- The cue's three places (role.ts `momentCount`, `entryKeyOf`; skylord-la7.ts `keyAfter`): THEY WAIT for the
+  main of the third round, where `cueNumber` stands. Not built over the pipeline's d732d089 now: the move is
+  a change of reading that no player meets, and a head of mine with his under it is one knot more at the
+  landing for no gain.
+- The data builder's finding of 1:32 AM MT on `entryKeyOf` (B219 and B262 read nought, B613 reads 3; no place
+  of the code asks those three, his measure): NOT cured alone. It goes with the cue's three places, where
+  `entryKeyOf` becomes `cueNumber(cue, 'entryKey')` behind `cueNumberHas` and the two patterns leave role.ts.
+
+NOT DONE of the order, next in this line: D4 (O2447), the trails as grounds (O2238), O1987.
 
 ## J2: THE LOOK OF THE BOLT LINE'S MARK, READ BY FLOOR READER 7 (his sheet fr7a of 12:28 AM MT, Dec 10, 2026, on b92e5fbb, seed 0; the lead's ld3o: "A LOOK IS OWED before the piece is called finished"; written written 12:51 AM MT)
 
