@@ -2,6 +2,13 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 8:16 AM MT: the enemies' lent line (O2540, O2542) lies under the data's line by one merge, and the one test of the data it turned red is cured
+
+**Why.** The lead listed 3e4dfc09 (`agent/pipeline_builder-lent-enemies`, the director's two hands asking the data by name) beside bb6ccb08, not under it (his pb26, 7:54 AM MT, STATED). MEASURED in a scratch join, never pushed (bb6ccb08 with one merge each of the weapons' helper's 1344fdf2, of 35ef224d, 439165c1, 29698a06 and 3e4dfc09): every merge joins with no conflict, `--check` OK, tsc 0, and of 149 files (tests/data, the two quick, the tests the loans bring, tests/sound/ends and pairing) ONE test is red: tests/data/seam-names-in-play.test.ts, the Crow Sweep. The test of the data's line took the setting out and asked the card's own count word; the lent line's hand reads the setting alone and stops by name (the owner's row O2542: "the fall-back may go"). Neither head is red alone; the two together are.
+
+**What.** One merge of 3e4dfc09 under this line (bda9447b, red in that one test), then the cure of the test: with the setting taken out, `sweepLimitPerBlock` throws and names `crow_sweep_limit_per_block`. No file of the director is touched over the lent line; no data is made anew; THE DATA SET DOES NOT MOVE (f1b4fb7e...).
+
+**MEASURED.** tsc 0; tests/data, tests/sim/director/reads-by-name.test.ts and the two quick: 142 files, 910 tests green; `--check` OK; the three lists of unread exit 0. NOT RUN: the whole npm test, the stored rides. NOT DONE: nothing of this piece.
 ## Dec 10, 2026, 7:57 AM MT: a loop that starts as a body goes under the ground ends when the LAST body of its kind under the ground comes up (a new trigger `lastUp.body`), asked by the sound's builder. THE DATA SET MOVES: `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871` to `b82af4df728c750639d1d73b5ba5b446fe7669576eb2d392c676146e797618c6`. THIS HEAD IS RED WITHOUT THE SOUND'S SIDE and is named to its builder alone: he hands the lead the green join.
 
 **Why.** STATED (the sound's builder, 7:46 AM MT, MEASURED by him on main 57b00891): a burrower's travel loop (E032, E097, E098, E099) is one voice a kind, and the data ended it at `enemyBeat <body>|surface`, the FIRST body's coming up, so the loop was cut while others of its kind were still under the ground ("E032 38 times on one kept ride of LA2.5, E099 35 times on LA5.6").
