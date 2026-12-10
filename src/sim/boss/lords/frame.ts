@@ -320,6 +320,12 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
     // spends its fellows of the same card on the next tick (noteLanded).
     once: true,
     raw: lordRaw(c.ctx.data, c.kit, c.state.meta.level.level, card.cls),
+    // The contract's word of the card a mark plays (types.ts, H8: "the code of the card it plays, the key the
+    // data's tables of the cards are read by"), as the entry mark says it (neutralMark): what a hand outside
+    // this frame reads a lord's mark by (the scene's marks row; the lead's order LD5Q of Dec 10, 2026,
+    // 1:08 AM MT, the keeper's row O2565: the two signs of B5 The Toll Returns had no card to be read by).
+    // The own bag keeps the same code for this frame's own readers.
+    card: card.code,
     own: { card: card.code },
   });
   // The marks of one play of a card are one cast (l.34 "One damage event per card, even if more than one

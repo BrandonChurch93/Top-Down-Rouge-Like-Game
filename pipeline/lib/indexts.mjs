@@ -224,11 +224,21 @@ export type LandRuleAttackCard =${union([...views.landRuleAttacks.order])};
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =${union([...views.landRuleAttacks.names])};
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A land rule's own card that holds a word the view reads by a key of pipeline/landrule-words.where.tsv. */
+export type LandRuleWordCard =${union([...views.landRuleWords.order])};
+/** The keys of the land rules' words: each the name of a body of the rosters, as the card writes it. */
+export type LandRuleWordName =${union([...views.landRuleWords.names])};
+export interface LandRuleWords { heading: LandRuleWordCard; file: string; words: Partial<Record<LandRuleWordName, string>> }
 /** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
 export type LordNumberCard =${union([...views.lordNumbers.order])};
 /** The keys of the lords' measures: _L in L, _s in seconds, _deg in degrees. */
 export type LordNumberName =${union([...views.lordNumbers.names])};
 export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
+/** A lord's card that holds a word the view reads by a key of pipeline/lord-words.where.tsv. */
+export type LordWordCard =${union([...views.lordWords.order])};
+/** The keys of the lords' words: each the code of another card of the same lord, as the card writes it. */
+export type LordWordName =${union([...views.lordWords.names])};
+export interface LordWords { heading: LordWordCard; file: string; words: Partial<Record<LordWordName, string>> }
 /** A cue of the plan's sound list whose row names a number in its words, read by the keys of pipeline/cue-numbers.where.tsv. */
 export type CueNumberCue =${union([...views.cueNumbers.order])};
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
@@ -385,7 +395,9 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  landRuleWords: { order: LandRuleWordCard[]; names: LandRuleWordName[]; cards: Record<LandRuleWordCard, LandRuleWords> };
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
+  lordWords: { order: LordWordCard[]; names: LordWordName[]; cards: Record<LordWordCard, LordWords> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
@@ -738,6 +750,12 @@ export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAtt
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
+/** One word of a land rule's own card by its key: the name of a body of the rosters as the card writes it (views.landRuleWords). Throws when the card holds none. */
+export function landRuleAttackWord(card: LandRuleWordCard, name: LandRuleWordName): string {
+  const v = views.landRuleWords.cards[card].words[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
+  return v;
+}
 /** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
 export function lordNumbers(card: LordNumberCard): LordNumbers { return views.lordNumbers.cards[card]; }
 /** True when the card of the lords' file holds this key. */
@@ -746,6 +764,14 @@ export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boole
 export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
   const v = views.lordNumbers.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the lord's card holds this word. */
+export function lordWordHas(card: LordWordCard, name: LordWordName): boolean { return views.lordWords.cards[card].words[name] !== undefined; }
+/** One word of a lord's card by its key: the code of another card of the same lord as the card writes it (views.lordWords). Throws when the card holds none. */
+export function lordWord(card: LordWordCard, name: LordWordName): string {
+  const v = views.lordWords.cards[card].words[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
   return v;
 }
 /** True when the cue's row of the plan's sound list names this number. */

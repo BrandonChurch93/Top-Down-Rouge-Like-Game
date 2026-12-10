@@ -15173,6 +15173,35 @@
       }
     }
   },
+  "landRuleWords": {
+    "cards": {
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 603,
+        "names": {
+          "fileBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^(.+?) may use the waves' rostered column budget/, the name of a body of the rosters",
+            "line": 605,
+            "read": "When/^(.+?) may use the waves' rostered column budget/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "cards": 1,
+      "words": 1
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the name of a body of the rosters at its one group",
+    "line": 603,
+    "where": "pipeline/landrule-words.where.tsv"
+  },
   "lineBreakRules": {
     "file": "research/round7/compose/dk/measure.py",
     "how": "little: the words of the line \"LITTLE = frozenset((...))\", in the order of the letters (asWritten keeps the line's own); sentenceKeys: as sentence_lines() of the record reads them, the keys of the text file with words and no blank that SENTENCE_LINES names or whose cell Fills holds the mark of SENTENCE_LINES_MARK, and every other key of the same words. Read from the record's code as text, never run",
@@ -18066,6 +18095,86 @@
     },
     "how": "four sentences of the lords' file, each found by its own words: the two gates' shares, the keys of a gate, the keys of the death, the base rest by land",
     "line": 38
+  },
+  "lordWords": {
+    "cards": {
+      "A5. Ember Litany, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 517,
+        "names": {
+          "followUp": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /If followed by (\\w+) /, the code of another card of the same lord",
+            "line": 523,
+            "read": "Recovery/If followed by (\\w+) /",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 3
+            }
+          }
+        }
+      },
+      "D6. The Two Sand Glasses, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 350,
+        "names": {
+          "followUp": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /If followed by (\\w+) /, the code of another card of the same lord",
+            "line": 356,
+            "read": "Recovery/If followed by (\\w+) /",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      },
+      "G7. Silver Footfall, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 628,
+        "names": {
+          "followUp": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /If followed by (\\w+) /, the code of another card of the same lord",
+            "line": 633,
+            "read": "Strike/If followed by (\\w+) /",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 4
+            }
+          }
+        }
+      },
+      "R8. A Terrace Apart, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 739,
+        "names": {
+          "followUp": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern / if followed by (\\w+);/, the code of another card of the same lord",
+            "line": 744,
+            "read": "Strike/ if followed by (\\w+);/",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 5
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "cards": 4,
+      "words": 4
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the code of another card of the same lord at its one group",
+    "line": 350,
+    "where": "pipeline/lord-words.where.tsv"
   },
   "minutePattern": {
     "clauses": {
