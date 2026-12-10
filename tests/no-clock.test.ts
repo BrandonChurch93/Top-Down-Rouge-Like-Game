@@ -6,6 +6,7 @@
 // MILLISECONDS OF ITS OWN [...] none stands on vitest's own 5,000"): the search reads every file of src/, so it
 // stands on the least limit of a test that reads files (tests/ui/fit/patience.ts, READS_FILES_MS), and its last
 // clause asks vitest what it holds for this file.
+import './ui/fit/limit-files';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
