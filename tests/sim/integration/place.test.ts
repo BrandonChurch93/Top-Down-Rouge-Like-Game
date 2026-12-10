@@ -16,17 +16,21 @@
 //  - the owner's bound (2): a ride with no such fight prints, letter for letter, what it printed before;
 //  - the bed asks the family of every step of a ride (bed.ts, bedRun) and prints its lines (factLines).
 //
-// THE READER. The contract has no word of the standard's place (the owner's bound (3): the bed's own reader
-// reaches into no module's bag). The family takes its reader by hand, as way.ts takes the reader of the held
-// starts; the reader handed HERE is the signature's own (src/sim/boss/warlord-la8.ts, squareOwn), which is
-// where the place is found and kept. STANDARD of ./place.ts is the bed's: null until the word is cut.
+// THE READER. The bed's own reader, STANDARD of ./place.ts, reads the contract's word alone, BossFight.standard
+// (src/sim/contract/types.ts; the lead's ct73 and the word of the bed's owner, Dec 10, 2026, 4:09 PM MT):
+// absent = no such rule, or not sought yet; null = sought and none passes; a place = the standard's place.
+// It reaches into no module's bag (the owner's bound (3)). NO FILE OF THE RULES WRITES THAT WORD YET, so on
+// the real loop the bed's own reader says nothing and the bed prints no line. Until the boss's module writes
+// it, the rides of this file hand the family the signature's own word (src/sim/boss/warlord-la8.ts, squareOwn),
+// which is where the place is found and kept; the bed's own reader is held on states that carry the word as
+// the contract says it, each a copy the test makes, and against the signature's word where the rules write it.
 //
 // No number of the game is typed: the yard's walls, the ring, the body and the level's length are the
 // state's and the data's.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { BREAK_THE_SQUARE_KEY, squareOwn } from '../../../src/sim/boss/warlord-la8';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { standardStray, ticksOf } from '../../../src/sim/contract/index';
 import type { LevelId, Vec } from '../../../src/sim/contract/index';
 import { mapShape, walledLevel } from '../../../src/sim/field/maps';
 import { buildModules, createSim } from '../../../src/sim/index';
@@ -125,6 +129,33 @@ function byTheCorner(state: State): Vec[] {
 }
 
 const YARD = warlordOf(LAND, true);
+
+/** The state of the fight on the real loop at the step its ring locks, the knight stood at `stand` and kept alive. */
+function locked(where: { level: LevelId; fight: number }, stand: (state: State) => Vec): State {
+  const row = data.level(where.level);
+  const sim = createSim({ ...start, level: where.level, firstRun: false }, SEED, 'computer', buildModules());
+  const state = sim.state;
+  state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < where.fight);
+  state.clock.wave = ticksOf(row.fights[where.fight]!.atS) - 1;
+  const at = stand(state);
+  for (let steps = 0, cap = ticksOf(row.lengthS) * HALF; steps < cap && (state.boss === null || state.boss.stage !== 'fight' || state.boss.ring === null); steps++) {
+    state.rider.hp = state.rider.maxHp;
+    state.rider.pos = { x: at.x, y: at.y };
+    sim.step([]);
+  }
+  return state;
+}
+
+/**
+ * A copy of the state whose fight carries the contract's word as given (undefined: the key absent). The
+ * state handed in is not written: the copy is of the state's top and of its fight alone.
+ */
+function withWord(state: State, word: Vec | null | undefined): State {
+  const fight = { ...state.boss! };
+  if (word === undefined) delete fight.standard;
+  else fight.standard = word === null ? null : { x: word.x, y: word.y };
+  return { ...state, boss: fight };
+}
 
 /** The first place by the corner whose ring holds no place for the standard, by the signature's own word; null where every ring holds one. */
 function noPlaceStand(): Vec | null {
@@ -229,9 +260,61 @@ describe('the bed\'s line of a Hierarch\'s fight with no place for its standard 
     expect(lines).toHaveLength(plain.length + 1);
   });
 
-  it('the bed\'s own reader: none while the contract has no word of the standard\'s place', () => {
-    // The owner's bound (3). When the word is cut (or the owner names another reader) this line is rewritten
-    // with STANDARD of ./place.ts, in the same commit.
-    expect(STANDARD).toBeNull();
+  it('the bed\'s own reader is the contract\'s word, BossFight.standard: absent says nothing, null is the fight of rule 4 and the bed prints its line, a place prints none', () => {
+    const stand = noPlaceStand();
+    expect(stand).not.toBeNull();
+    const state = locked(YARD, () => stand!);
+    const fight = state.boss!;
+    const ring = { x: fight.ring!.x, y: fight.ring!.y };
+    expect(STANDARD).not.toBeNull();
+    // Absent: nothing is sought, nothing is written.
+    const absent = newPlaceFacts();
+    notePlace(absent, withWord(state, undefined));
+    expect([absent.looks, absent.sought, absent.none]).toEqual([1, 0, []]);
+    // Null: the fight rule 4 names, counted once however often it is looked at.
+    const none = newPlaceFacts();
+    const nulled = withWord(state, null);
+    expect(standardStray(nulled.boss)).toBe(false);
+    for (let look = 0; look < AFTER; look++) notePlace(none, nulled);
+    expect([none.looks, none.sought]).toEqual([AFTER, 1]);
+    expect(none.none).toEqual([{ level: YARD.level, seed: SEED, field: mapShape(state), fight: YARD.fight, ring }]);
+    // A place (the ring's own middle stands in for one: no number typed): sought, and no line.
+    const found = newPlaceFacts();
+    const placed = withWord(state, ring);
+    expect(standardStray(placed.boss)).toBe(false);
+    notePlace(found, placed);
+    expect([found.sought, found.none]).toEqual([1, []]);
+    // And the bed prints the one line, after its posts'.
+    const run = bedRun('no place', SEED, { inputs: () => [] }, { capSteps: BED_STEPS });
+    const plain = factLines('no place', realModules(), run.facts);
+    const lines = factLines('no place', realModules(), { ...run.facts, place: none });
+    expect(lines).toEqual([...plain, ...placeLines(none)]);
+    expect(lines).toHaveLength(plain.length + 1);
+    for (const word of [YARD.level, String(SEED), mapShape(state), String(ring.x), String(ring.y), 'addendum 014, rule 4']) expect(lines[lines.length - 1]).toContain(word);
+    // The copies were the test's: the state of the ride carries what the rules gave it, no more.
+    expect(state.boss).toBe(fight);
+  });
+
+  it('where the rules write the contract\'s word it is the signature\'s own word, by a corner and in the yard\'s middle, and the contract\'s guard passes it', () => {
+    const stand = noPlaceStand();
+    expect(stand).not.toBeNull();
+    const middle = (state: State): Vec => {
+      const b = state.field.bounds!;
+      return { x: b.x0! + (b.x1! - b.x0!) * HALF, y: b.y0! + (b.y1! - b.y0!) * HALF };
+    };
+    const said: string[] = [];
+    for (const [name, at] of [['by the corner', () => stand!], ['in the middle', middle]] as const) {
+      const state = locked(YARD, at);
+      const fight = state.boss!;
+      expect(fight.ring).not.toBeNull();
+      expect(standardStray(fight)).toBe(false);
+      const own = SIGNATURE(state);
+      expect(own).not.toBeUndefined();
+      const word = STANDARD === null ? undefined : STANDARD(state);
+      said.push(`${name}: the signature's own word ${own === null ? 'NO PLACE' : `(${own!.x}, ${own!.y})`}, the contract's word ${word === undefined ? 'NOT WRITTEN' : word === null ? 'NO PLACE' : `(${word.x}, ${word.y})`}`);
+      // The clause bites from the commit in which the boss's module writes the word.
+      if (word !== undefined) expect(word).toEqual(own);
+    }
+    console.log(`THE CONTRACT'S WORD OF THE STANDARD ON THE REAL LOOP, ${YARD.level} fight ${YARD.fight}, seed ${SEED}: ${said.join('; ')}`);
   });
 });
