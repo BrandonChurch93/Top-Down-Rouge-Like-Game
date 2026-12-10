@@ -8,6 +8,17 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 2:18 PM MT, ROW O2763: THE JUDGE OVER THE FLOORS' 56612ec5. No commit of code. Takes none.
+
+- Tree: a scratch merge never pushed, 28b86a3e = the floors' 56612ec517d285da5be0f827a7038db5918e7b29 over ecc18e33 (round T64). His files alone differ.
+- MEASURED 1:48 to 2:17 PM, alone, exit 0 (still.mjs, painted-proof.py, outline-still.mjs --judge, outline-judge.py):
+  whole floor 0 of 112 (body, window) under the gate 2.0; lowest 2.14, the Carrion Crow-Swarm, wide, at (901, 901) (before: 1.97).
+  cuts 448 numbers, lowest 2.27 (Gargoyle Hound, wide); palest and darkest 224 numbers, lowest 2.26 (Boar Raider, wide).
+  against a solid: the same 11 (body, window) as in 02401b9c, lowest 1.75 (Warhorn Herald, iPad); places moved in 2 (Warhorn Herald and Carrion Crow-Swarm, upright phone, both now against small 5).
+- tests/world/bodies/outline-judge.test.ts on that record: 2 failed of 25, both the named lists (the Crow-Swarm gone from the whole floor; the moved places). As meant.
+- OWED on the landing builder's cut of the round after: the record anew, NAMED_WHOLE emptied, the solids' named figures, the comment of l.72 to l.77. The record of this run is scratch, not committed.
+- Mailed: the lead (bod183), the floors' builder. Disk 7,410 MB free.
+
 ## Dec 10, 2026, 1:48 PM MT, ROW O1448: THE POSES A SECOND OF A REGULAR'S WALK FROM THE DATA'S VIEW. cdfc1571 over ec996001. Working minutes 10325. Takes none.
 
 - PICK (rule 24 (6)): O1448 before O1216, the smaller row; O1216 stays next.
