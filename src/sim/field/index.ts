@@ -5,7 +5,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data. Another module is reached only through ctx.modules.
-import { PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
+import { NO_TICK, PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
 import type { BossStage, Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
@@ -796,6 +796,44 @@ type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'sol
   gates(state: State, ctx: Ctx, x0?: number, x1?: number): Gate[];
 };
 
+/**
+ * The id of the chest on the ground that is not yet touched, on this tick: the chest of the boss that died
+ * last, while its death still plays; undefined when none is held.
+ *
+ * PICK (game-plan/GAME-PLAN-systems.md l.68: "each drops a chest when killed", game-plan/BALANCE-build.md
+ * l.118: "Drops stay until taken", and game-plan/BALANCE-feel.md l.193, the touch radius of a chest, name no
+ * tick from which a dropped chest is touched; the lead's sc173 of Dec 10, 2026: "a chest that the knight can
+ * take must be seen", and the scene shows a boss's chest "from the fade of the last death picture; the rules
+ * own moment of the drop unchanged"): the chest of a boss or a war chest is touched from the tick the scene
+ * first shows it and not before: the death's tick, and the hitstop, the fall less one key, and the tick
+ * after, each in whole ticks (game-plan/ENEMIES-bosses.md l.223: "A boss's death plays 0.12 s of hitstop (a
+ * tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s"; l.231: "the four keys take
+ * 0.25 s each of the 1.0 s fall and fade"; the scene's own sum, src/scenes/level/bodies.ts,
+ * deadFightLastKeyTicks). Before it, a knight on a dying boss's place opened its chest on the tick of the
+ * kill, in no picture (MEASURED by the floors' builder, tests/world/floors/giant-chest-after-fall.test.ts).
+ * An elite's chest is touched at once, as before. The reading easiest to undo: this one function; with it
+ * gone the loop of collect is what it was. The other reading: no rule moves and the scene shows the chest
+ * from its drop.
+ *
+ * Nothing new is kept, so no state moves but where a chest was taken early: the death's tick is the boss's
+ * own record (state.stats.bossKillTicks, written by its death on the tick of the drop, before this step 9),
+ * and the held chest is the youngest chest of a fight on the ground (chests are never taken off the list;
+ * ids rise with the drops). An older chest of a fight does not wait again. A Runner that got away leaves no
+ * tick on the record (NO_TICK), and nothing is held after it. The boss that ends a level drops no chest
+ * (ENEMIES-bosses.md l.185) and its death clears the clock (Clock.held, `cleared`): nothing is held after it.
+ */
+function heldChest(state: State, ctx: Ctx): number | undefined {
+  const kills = state.stats.bossKillTicks;
+  const died = kills.length > 0 ? kills[kills.length - 1]! : NO_TICK;
+  if (died <= NO_TICK || state.clock.held === 'cleared') return undefined;
+  const shown = died + ctx.ticks(ctx.data.number('boss_death_hitstop_s'))
+    + Math.max(0, ctx.ticks(ctx.data.number('boss_death_fall_s')) - ctx.ticks(ctx.data.number('boss_death_key_s'))) + 1;
+  if (state.clock.tick >= shown) return undefined;
+  let held: number | undefined;
+  for (const c of state.field.chests) if (c.source !== 'elite') held = c.id;
+  return held;
+}
+
 export const field: BuiltField = {
   init(state, ctx) {
     const own: FieldOwn = {
@@ -964,9 +1002,12 @@ export const field: BuiltField = {
       }
     }
 
-    // A touched chest is noted, oldest first; step 13 opens it (exact-rules F1).
+    // A touched chest is noted, oldest first; step 13 opens it (exact-rules F1). A boss's chest waits till
+    // it is shown (heldChest).
+    const held = heldChest(state, ctx);
     for (const c of f.chests) {
       if (c.opened || c.touched || distSq(c.pos, at) > touchSq) continue;
+      if (c.id === held) continue;
       c.touched = true;
       f.touchedChests.push(c.id);
     }

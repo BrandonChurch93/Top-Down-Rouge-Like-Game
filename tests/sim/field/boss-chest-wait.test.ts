@@ -103,6 +103,18 @@ describe('a boss\'s chest is not taken before it is shown (the lead\'s sc173; EN
     expect(touchedAt(f, id)).toBe(died);
   });
 
+  it('an elite\'s chest that drops under the knight while a boss\'s chest waits is touched on the tick it drops, and the boss\'s chest still waits', () => {
+    const f = fieldFixture();
+    tick(f, WAIT);
+    const died = dies(f);
+    const fight = lay(f, 'boss', f.state.rider.pos);
+    tick(f);
+    const elite = lay(f, 'elite', f.state.rider.pos);
+    field.collect(f.state, f.ctx);
+    expect(f.state.field.touchedChests).toEqual([elite]);
+    expect(touchedAt(f, fight)).toBe(died + WAIT);
+  });
+
   it.each(OF_A_FIGHT)('a %s chest with no death of a boss on record is touched at once (a chest a test or a save lays: nothing waits on a death that is not told)', (source) => {
     const f = fieldFixture();
     tick(f, WAIT);
@@ -148,6 +160,18 @@ describe('a boss\'s chest is not taken before it is shown (the lead\'s sc173; EN
     tick(f, TWO * WAIT);
     f.state.stats.bossKillTicks.push(NO_TICK);
     const now = f.state.clock.tick;
+    f.state.field.chests[old]!.pos = { ...f.state.rider.pos };
+    expect(touchedAt(f, old)).toBe(now);
+  });
+
+  it('the boss that ends a level drops no chest (ENEMIES-bosses.md l.185) and clears the clock: the chest of an earlier boss is touched at once after its death', () => {
+    const f = fieldFixture();
+    tick(f, WAIT);
+    dies(f);
+    const old = lay(f, 'boss', far(f));
+    tick(f, TWO * WAIT);
+    const now = dies(f);
+    f.state.clock.held = 'cleared';
     f.state.field.chests[old]!.pos = { ...f.state.rider.pos };
     expect(touchedAt(f, old)).toBe(now);
   });
