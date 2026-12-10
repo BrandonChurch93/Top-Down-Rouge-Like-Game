@@ -431,7 +431,7 @@ export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: nu
   // the half under a rimmed body is no ice worn yet: its painter tells the box and lays the other half
   if (half === 'under' || !(w > 0) || !(h > 0) || !(alpha > 0)) return;
   if (last !== null && last.id === id && last.now === (sink.now ?? 0) && last.held) last.iced = true;
-  else last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: true, held: true, within: false };
+  else last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: true, held: true, within: false, moves: false };
 }
 
 /**
@@ -468,11 +468,12 @@ export function layCrystals(sink: WorldSink, cx: number, cy: number, w: number, 
 
 /**
  * The one body a painter told of last: whose it was, at which moment of the rules, the box it stands in and
- * whether its ice is laid. It lives from a body's painting to the scene's `frozen` item listed right after it
+ * whether its ice is laid, and whether its painter said that motion is on (`moves`: the bit reduceMotion read
+ * off the body's own item and found clear; a painter that says nothing of it has not said so). It lives from a body's painting to the scene's `frozen` item listed right after it
  * in the same picture, and is asked by the body's id and the picture's moment: so the same list gives the
  * same picture, and nothing is carried from one moment to the next.
  */
-let last: { id: number; now: number; cx: number; cy: number; w: number; h: number; alpha: number; iced: boolean; held: boolean; within: boolean } | null = null;
+let last: { id: number; now: number; cx: number; cy: number; w: number; h: number; alpha: number; iced: boolean; held: boolean; within: boolean; moves: boolean } | null = null;
 
 /**
  * The box the ice was laid round last: the body's id, the box's middle and its sides in L, the body's opacity;
@@ -496,9 +497,9 @@ export function icedBox(): { id: number; cx: number; cy: number; w: number; h: n
  * that stood under it is not laid (the thaw's item comes after its body: what stood behind the body would
  * step before it); a body told without it wore its ice whole over it, and the whole fades.
  */
-export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w: number, h: number, alpha: number, held = true, within = false): void {
-  if (last === null) { last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: false, held, within }; return; }
-  last.id = id; last.now = sink.now ?? 0; last.cx = cx; last.cy = cy; last.w = w; last.h = h; last.alpha = alpha; last.iced = false; last.held = held; last.within = within;
+export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w: number, h: number, alpha: number, held = true, within = false, moves = false): void {
+  if (last === null) { last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: false, held, within, moves }; return; }
+  last.id = id; last.now = sink.now ?? 0; last.cx = cx; last.cy = cy; last.w = w; last.h = h; last.alpha = alpha; last.iced = false; last.held = held; last.within = within; last.moves = moves;
 }
 
 /**
@@ -523,7 +524,12 @@ export function frozenMarkOf(book: IceBook | null): WorldPainter {
     const told = last !== null && last.id === item.id && last.now === (sink.now ?? 0) && last.held ? last : null;
     const back = item.facing < 0 ? 1 : -1;
     // the item's own two ticks are the hold's (the scene's model: `stateSince` the hold's first tick, `until` its end; R104)
-    const end = holdEndAt(item.stateSince, item.until, sink.now ?? 0, (item.flags & FLAG.reduceMotion) !== 0);
+    // PICK (kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.30, "Under Reduce Motion the telling is a still
+    // change and no shake"; src/contracts/world.ts, WorldFlags, reduceMotion: the bit stands on a held living body's
+    // own item and on the thaw's, NOT on this one): this ice shakes only where the body's own painter said, in this
+    // picture, that motion is on (noteBody, `moves`). Round a body no painter told of, and round a body whose painter
+    // says nothing of motion, the telling is the still change: an ice that shakes under the option is the worse fault.
+    const end = holdEndAt(item.stateSince, item.until, sink.now ?? 0, !(told !== null && told.moves));
     if (told === null) layIce(sink, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1, 'whole', book, back, end);
     else if (!told.iced) layIce(sink, told.cx, told.cy, told.w, told.h, item.id, told.alpha, 'whole', book, back, end);
   };

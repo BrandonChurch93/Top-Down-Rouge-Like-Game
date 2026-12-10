@@ -191,7 +191,7 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
     expect(holdEndSee(holdEndAt(SINCE, SINCE + PHIAL, SINCE + PHIAL - 1, true))).toBeCloseTo(THAW.fadeFrom, 12);
   });
 
-  it('the scene\'s `frozen` item tells for a body no painter iced (a stand-in, a helper): by its own two ticks, the ice of code and the painted ice alike', () => {
+  it('the scene\'s `frozen` item tells for a body no painter told of (a stand-in): by its own two ticks, the ice of code and the painted ice alike; nobody said the option to it, so it never shakes: the still change (ice.ts, frozenMarkOf; tests/world/bodies/hold-end-scene.test.ts holds the body a painter told of)', () => {
     const first = SINCE + PHIAL - FREEZE;
     const mark = (now: number, book: FrameBook | null, told: boolean, id: number) => {
       const s = sink(now);
@@ -206,17 +206,17 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
       const calm = mark(SINCE, book, true, id), bare0 = mark(SINCE, book, false, id);
       expect(calm.pics).toEqual(bare0.pics);
       expect(calm.shapes).toEqual(bare0.shapes);
-      let moved = 0;
+      let thinned = 0;
       for (let now = first; now < SINCE + PHIAL; now++) {
         const h = mark(now, book, true, id), bare = mark(now, book, false, id);
-        const want = holdEndShiftL(holdEndAt(SINCE, SINCE + PHIAL, now, false), 2 * 0.5 * (1 + 2 * ICE.pad), id);
+        const see = holdEndSee(holdEndAt(SINCE, SINCE + PHIAL, now, true));
         expect(h.pics.length).toBe(bare.pics.length);
         expect(h.shapes.length).toBe(bare.shapes.length);
-        h.pics.forEach((p, k) => expect(p.x - bare.pics[k]!.x).toBeCloseTo(want, 9));
-        h.shapes.forEach((p, k) => expect(p.x - bare.shapes[k]!.x).toBeCloseTo(want, 9));
-        if (Math.abs(want) > 0) moved++;
+        h.pics.forEach((p, k) => { expect(p.x).toBe(bare.pics[k]!.x); expect(p.alpha).toBeCloseTo(bare.pics[k]!.alpha * see, 12); });
+        h.shapes.forEach((p, k) => { expect(p.x).toBe(bare.shapes[k]!.x); expect(p.alpha).toBeCloseTo(bare.shapes[k]!.alpha * see, 12); });
+        if (see < 1) thinned++;
       }
-      expect(moved).toBeGreaterThan(FREEZE / 2);
+      expect(thinned).toBeGreaterThan(FREEZE / 2);
     }
   });
 

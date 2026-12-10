@@ -386,7 +386,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // the box the body stood in: ice.ts, thawMarkOf) finds the body it is of.
     const stunned = (item.flags & FLAG.stunned) !== 0;
     // and whether it stands a held body IN its ice (the half under it laid above): the thaw's plain fade reads it
-    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
+    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames), (item.flags & FLAG.reduceMotion) === 0);
     if (stunned) {
       if (within) {
         // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice

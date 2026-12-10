@@ -422,7 +422,7 @@ export function battlementPainter(frames: FrameBook): WorldPainter {
     }
     if ((item.flags & FLAG.stunned) !== 0) {
       const [cx, cy, w, hgt] = boxOf(f, { ...item, y }, scale, tall);
-      noteBody(sink, item.id, cx, cy, w, hgt, p.alpha);
+      noteBody(sink, item.id, cx, cy, w, hgt, p.alpha, true, false, (item.flags & FLAG.reduceMotion) === 0);
     }
   };
 }
