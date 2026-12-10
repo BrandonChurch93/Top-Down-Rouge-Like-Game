@@ -29,12 +29,12 @@ import { HANDS, handOf } from './hands';
 import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
-import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
+import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
-import { onPost, outward, postOf } from './post';
-import type { Post } from './post';
+import { keptOut, onPost, outward, postOf, roundShare, wayPast } from './post';
+import type { Post, Round } from './post';
 import { holdSummon, inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
@@ -1315,7 +1315,10 @@ function takePush(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): v
   if (!shared.push) return;
   // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
   // a solid of the field.
-  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
+  // And, for a guard with a post, at the body it guards (row O2428; ./post.ts, roundShare).
+  const round = postOf(e) ? guarded(state, ctx, e) : null;
+  const clip = clipShare(state, e, shared.push, solids);
+  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * (round === null ? clip : Math.min(clip, roundShare(e.pos, shared.push, round)));
   e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
   delete shared.push;
 }
@@ -1405,6 +1408,21 @@ function runLane(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): vo
 }
 
 /**
+ * The body a guard with a post guards, as the round place its walk keeps out of (./post.ts, wayPast): the
+ * fight's own body (LA8-dawnreach-terrace.md l.170, the posts lie "on a square ... centred on the Hierarch";
+ * the post is written by the fight's boss alone, the contract's R73), at the distance BALANCE-feel.md l.248
+ * names for two centres ("at least `enemy_sep_factor` ... times `(body_rA + body_rB)` apart"). Null where no
+ * body of a fight stands (the warning, the body fallen).
+ */
+function guarded(state: State, ctx: Ctx, e: Enemy): Round | null {
+  const fight = state.boss;
+  if (!fight || fight.enemyId < 0 || fight.enemyId === e.id) return null;
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone) return null;
+  return { x: body.pos.x, y: body.pos.y, r: ctx.data.number('enemy_sep_factor') * (body.radius + e.radius) };
+}
+
+/**
  * A guard between its attacks (LA8-dawnreach-terrace.md l.170): "called guards do not run at the rider.
  * They take posts"; they "walk to their posts at their normal gait; a guard whose post lies within 2 L of
  * the knight waits where it is until the post is clear". On its post it stands and faces outward (l.171).
@@ -1436,7 +1454,11 @@ function toPost(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
   } else {
     // "waits where it is until the post is clear".
     if (!post.clear) return;
-    const way = wayRound(solids, e, ai, post, (post.x - was.x) / d, (post.y - was.y) / d, d);
+    // Round the body it guards (row O2428), then round a solid as in any walk.
+    const round = guarded(state, ctx, e);
+    const straight = { x: (post.x - was.x) / d, y: (post.y - was.y) / d };
+    const past = round === null ? straight : wayPast(was, post, straight.x, straight.y, d, round, ai.side);
+    const way = wayRound(solids, e, ai, post, past.x, past.y, d);
     e.pos = moveRound(solids, was.x, was.y, e.radius, way.x * reach, way.y * reach);
     ai.fx = way.x;
     ai.fy = way.y;
@@ -2097,7 +2119,7 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
  * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
  * strike or a recovery is anchored and is not moved. A body under the soil is no body of the crowd.
  */
-function separate(ctx: Ctx, all: Enemy[], tick: number): void {
+function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   // PICK (ENEMIES-behaviours.md l.462, "Underground, body has no contact and ordinary hits miss", says it of
   // the rider's touch and of hits and names no crowd; BALANCE-feel.md l.248 names "enemy centres"): a
   // Burrower under the soil is out of the separation both ways, neither pushed by the bodies above it nor
@@ -2187,7 +2209,10 @@ function separate(ctx: Ctx, all: Enemy[], tick: number): void {
     // or a carry of the rider's is not this step and moves it as on any tick.
     if (pausedAt(e, tick)) continue;
     const k = Math.min(len, most) / len;
-    e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
+    const to = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
+    // A guard on the way to its post is not pushed into the body it guards (row O2428; ./post.ts, keptOut).
+    const round = post ? guarded(state, ctx, e) : null;
+    e.pos = round === null ? to : keptOut(e.pos, to, round);
   }
 }
 
@@ -2309,7 +2334,7 @@ export const enemies: EnemiesModule = {
       });
       pack = null;
       const mine = all.filter((e) => !e.gone);
-      separate(ctx, mine, tick);
+      separate(state, ctx, mine, tick);
       holdGap(state, ctx, mine);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.
@@ -2374,7 +2399,14 @@ export const enemies: EnemiesModule = {
       // has the Plunderer leave a field with walls by a gate alone, "never through a wall or merely out of
       // view ... no disappearance short of it", and his gate may lie farther off than that margin): a
       // Plunderer between walls is not taken by the far removal. To undo: `gateRunner(state, e)` here.
-      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || pastEdge(state, e.pos, e.radius) <= margin) {
+      // And on any field (l.29, "Do not cull ... a Plunderer in its own escape sequence"; row O2466): a
+      // runner whose escape has begun (plunderer.ts, escaping) is not culled: on the Open Field it leaves
+      // by its escape alone, off the camera when its clock is over (l.488, "no disappearance short of it").
+      // PICK (ENEMIES-behaviours.md l.29 goes on, "Never discard a chest elite: ... re-enter it", which is
+      // no cull): an elite's coming back to the spawn edge stands as it was for an elite of that role in
+      // its escape on the Open Field. To undo: `!isElite(e)` here.
+      const spared = escaping(e) && !isElite(e);
+      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || spared || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
         continue;
       }

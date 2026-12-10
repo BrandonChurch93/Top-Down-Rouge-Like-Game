@@ -10,7 +10,7 @@
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
 import { addHazard, wholeOf } from '../../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../../contract/index';
-import { eliteAttackNumber } from '../../../data/index';
+import { proseNumber, views } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { rosterBody } from '../bodies';
 import type { Host } from '../frame';
@@ -21,19 +21,13 @@ import { NEUTRAL_CLASS } from '../reads';
 const REST = 'landrule.rest';
 
 /**
- * The card that names the measures every land rule shares. PICK (ENEMIES-behaviours.md l.523, "Levels 1 to 3
- * use a cap of one across the land ... `LandRule.SiteRest` 1.50 s"; ENEMIES-elites.md l.26, LR52, "the exact
- * ... caps ... of the carrier card"): the data names the cap of the first levels, the level the later cap
- * holds from, the site's rest and the snag's width on no card of the behaviours and in no setting; it names
- * them on the Alpha Dire Wolf's card, which uses the rule as the regulars do, and they are read there (the
- * lead's word of Dec 3, 2026, 8:46 AM MT: until the data names them on the rule's own card). To undo: the
- * four reads of this constant.
+ * The rest of a rule's site in seconds (ENEMIES-behaviours.md l.523, "use `LandRule.SiteRest` 1.50 s from the
+ * end of the live phase before the same footprint may host another instance"): the data's own value of the
+ * plan's prose by that name (the keeper's row O2450). Until the data named it, it was read on the Alpha Dire
+ * Wolf's card, a pick that is retired with this read.
  */
-const SHARED = 'Triple Briar Lunge, Alpha Dire Wolf';
-
-/** The rest of a rule's site in seconds (l.523, `LandRule.SiteRest`), read where the shared measures are named (SHARED). */
 export function siteRestSeconds(): number {
-  return eliteAttackNumber(SHARED, 'snagSiteRest_s');
+  return proseNumber('LandRule.SiteRest');
 }
 
 /**
@@ -42,7 +36,11 @@ export function siteRestSeconds(): number {
  * rule's own setting from level 4 on).
  */
 export function ruleCap(state: State, ctx: Ctx, setting: SettingName): number {
-  return state.meta.level.level < eliteAttackNumber(SHARED, 'snagCapLaterFromLevel') ? eliteAttackNumber(SHARED, 'snagCap') : ctx.data.number(setting);
+  // The table's own levels and the cap of the levels under them, by the data's view of the plan's table of
+  // the land rules (views.landRuleTargets: "The table gives starting settings for levels 4 to 10", "Levels 1
+  // to 3 use a cap of one across the land"; row O2450), no card of an elite.
+  const table = views.landRuleTargets;
+  return state.meta.level.level < table.levels.from ? table.lowLevels.cap : ctx.data.number(setting);
 }
 
 /** True for a rule's effect that is pending or live (no rest of a site, nothing spent). */

@@ -2795,6 +2795,9 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
   return got === null ? null : { dir: got.dir, halfL: got.halfL, fromL: got.fromL, toL: got.toL };
 }
 
+/** No further fans: the tell of every card but a Quake with a land's own gap set (layTell, `more`). */
+const NO_FANS: readonly Shape[] = Object.freeze([]);
+
 /**
  * A tell begins: its mark is laid for the seconds of the tell, and the strike that follows it is as long as given.
  * A run's lane (`printed`: the Breaker Charge, both runs of the Twin Charge) is kept on the hazard as its
@@ -2814,7 +2817,6 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
  * four gaps", fans that do not join): no fan says Hazard.pieceOf, and each is painted as a mark of its own
  * under the word `ticks`. To undo: write `pieceOf` beside PIECE_OF below.
  */
-const NO_FANS: readonly Shape[] = Object.freeze([]);
 function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: HazardShape, tellS: number, strikeS: number, printed: Lane | null = null, ticks: Shape | null = null, more: readonly Shape[] = NO_FANS): void {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
