@@ -40,6 +40,12 @@ function walk(f: F, model: SceneModel, holds: () => boolean, what: string): void
   until(f, () => { model.tick(f.state, []); return holds(); }, what);
 }
 
+/**
+ * The limit of a test of this file, in milliseconds: each rides the real rules on a fixture (the lead's rule 1
+ * of Dec 4, 2026, 1:22 AM MT: a test that rides the real rules names its limit). A named number of its own.
+ */
+const RIDE_MS = 240_000;
+
 describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture', () => {
   it('the cross\'s second lane: whole as a preview and through its own tell, then kept from the herd\'s back to its far end', () => {
     // The stronger form: its loop holds the Swoop and the Cross Swoop both (game-plan/ENEMIES-bosses.md l.462).
@@ -99,7 +105,7 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
     expect(seen.live).toBeGreaterThan(0);
     expect(seen.cut).toBeGreaterThan(0);
     expect(startBefore).toBeGreaterThan(len / 2);
-  });
+  }, RIDE_MS);
 
   it('a Stampede lane with no mark (the Swoop\'s, the cross\'s first) is drawn from what hurts, as before the mark; with one, by the same rule', () => {
     // The stronger form: its loop holds the Swoop and the Cross Swoop both (game-plan/ENEMIES-bosses.md l.462).
@@ -133,5 +139,5 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
       }, `the first lane of ${attack} is spent`);
       expect(live, attack).toBeGreaterThan(0);
     }
-  });
+  }, RIDE_MS);
 });

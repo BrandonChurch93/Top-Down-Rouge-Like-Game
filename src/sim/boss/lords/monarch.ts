@@ -13,7 +13,7 @@
 import { atan2 } from '../../../core/math';
 import { wholeOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
-import { followedBy, frontFoot, hold, holdInRing, laid, lay, layLane, spend } from './frame';
+import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, hold, holdInRing, laid, lay, layLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { QUARTER, base, crossing, firstLegal, steerOf } from './late';
@@ -183,8 +183,12 @@ function bellowsClose(code: string, heading: string): LordCard {
       // about the arena's middle; the gate axis turns his picture and no shape.
       const outer = lay(c, this, { kind: 'ring', x: ring.x, y: ring.y, rInner: outerTo, rOuter: outerFrom }, strikeAt, of);
       outer.own['part'] = 'outer';
+      // "The first is an outer dashed stripe ... The second is striped twice" (l.498): the beat each ring
+      // strikes on, for the picture (the contract's Hazard.strikeBeat), written once, here.
+      outer.strikeBeat = FIRST_BEAT;
       const inner = lay(c, this, { kind: 'ring', x: ring.x, y: ring.y, rInner: innerTo, rOuter: innerFrom }, strikeAt, of);
       inner.own['part'] = 'inner';
+      inner.strikeBeat = SECOND_BEAT;
       // Each band is PRINTED, whole, from this tick to its front's last live tick (l.28 "Marks never track
       // after lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
       // frame"; l.498 "the unfilled middle band is visible"; the lead's ruling of Dec 6, 2026, 10:16 AM MT):
@@ -275,10 +279,15 @@ function emberLitany(code: string, heading: string): LordCard {
       const of = c.ctx.ticks(strikeS);
       // PICK (l.519 "drop illegal points" does not say what makes a point illegal): a point outside the
       // ring's wall, as F2's is taken.
-      const ringAt = (q: Vec, group: string): Hazard | null => {
+      const ringAt = (q: Vec, group: 'first' | 'second'): Hazard | null => {
         if (dist(q, ring) > ring.r) return null;
         const h = lay(c, this, { kind: 'circle', x: q.x, y: q.y, r }, strikeAt, of);
         h.own['part'] = group;
+        // "Four Landing rings in two groups ... Falling dashes count beats" (l.520): the beat the ring's
+        // group strikes on, for the picture (the contract's Hazard.strikeBeat), written once, here.
+        // PICK (l.520 says the dashes count and not how many a group): one on the first group, two on the
+        // second, as every other card of the plan counts its two beats. To undo: this line.
+        h.strikeBeat = group === 'first' ? FIRST_BEAT : SECOND_BEAT;
         return h;
       };
       ringAt(p, 'first');
@@ -327,7 +336,11 @@ function hungChain(code: string, heading: string): LordCard {
     tell(c, strikeAt) {
       const p = c.state.rider.pos;
       const of = c.ctx.ticks(strikeS);
-      lay(c, this, { kind: 'circle', x: p.x, y: p.y, r: diskR }, strikeAt, of).own['part'] = 'disk';
+      const disk = lay(c, this, { kind: 'circle', x: p.x, y: p.y, r: diskR }, strikeAt, of);
+      disk.own['part'] = 'disk';
+      // "One notch marks the disk, two the sweep" (l.531): the beat each strikes on, for the picture (the
+      // contract's Hazard.strikeBeat), written once, here.
+      disk.strikeBeat = FIRST_BEAT;
       // PICK (l.530 "a 100-degree cone to 3.1 L on the opposite side of his facing" names no point the cone
       // is drawn from; l.29 "a card shape placed behind him or opposite his facing (A1, A6) uses that
       // bearing"): the middle of his body, the cone pointing straight away from the locked rider, as A1's
@@ -336,6 +349,7 @@ function hungChain(code: string, heading: string): LordCard {
       c.own.mem['y'] = c.body.pos.y;
       const sweep = lay(c, this, fan(c.body.pos, c.own.aim + TURN / 2, full / 2, reach), strikeAt, of);
       sweep.own['part'] = 'sweep';
+      sweep.strikeBeat = SECOND_BEAT;
       // The fan's mark (the contract's T53, DANGER_MARK_KINDS; the lead's order of Dec 6, 2026, 10:42 AM
       // MT): the WHOLE fan as laid at this lock, from this tick, kept to the hazard's last tick (l.31 "Marks
       // that outlast the wind-up remain as an active outline until the last damaging frame"). The strike
@@ -428,6 +442,9 @@ function lastDraught(code: string, heading: string): LordCard {
         const h = lay(c, this, funnel(c, axis, hub, rim), strikeAt, of);
         h.own['part'] = i === 0 ? 'first' : 'second';
         h.own['axis'] = axis;
+        // "one notch on the first and two on the second" (l.542): the beat the funnel strikes on, for the
+        // picture (the contract's Hazard.strikeBeat), written once, here.
+        h.strikeBeat = i === 0 ? FIRST_BEAT : SECOND_BEAT;
         // Each funnel is PRINTED, whole, from this tick to its front's last live tick, as A2's fan is (l.28,
         // l.31; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the front that hurts runs inside it (rush,
         // above). The word is the contract's of a fan whose front travels inside it: a funnel is a sector.

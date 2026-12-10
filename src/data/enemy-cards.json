@@ -216,7 +216,8 @@
           ],
           "raw": "This file owns its regular attack and movement settings unless it points to another owner. Use `attack.<card>.<field>` for each card's range, path, width, time, cap, sound, frame count and hold, and `move.<behaviour>.<field>` for its steering and approach distances. For a regular, `attack.<card>.ground_mark_for_regular = none` on Hook, Cut-in, Shield Shove, Single Bolt, Acid Glob (the glob before release; the puddle keeps its ring), Shell Snap, Back Kick and the Cantor's cardinal bolt in Geometric Formation; each of those cards keeps its mark shape as the mark when an elite, a giant, a boss or a lord uses the move (LR467 (5); LR473). `regular_mark_min_travel_L` is 2.0 L: a regular's attack that travels that far or more along the ground keeps its ground mark (LR467 (1) point 2). References to settings from other files use the owner's names. Each numeral is a starting setting, not a final commitment. In each card, `W`, `S` and `R` are numbered painted poses for Wind-up, Strike and Recovery. Space wind-up keys across the authored tell; use at least three and at least one per 0.35 s of that authored duration, rounded up (LR39). A pause or boss kit's first-loop hold adds no key (LR79, LR80). Each linked tell gets its own set. Hit poses land on every damage beat. The first Strike pose is onset unless the card names a delayed impact. Split remaining Strike time evenly unless the card gives a hold; an elite's fourth key is usually an overshoot or settle. Use at least three Recovery keys, evenly spaced unless specified, holding the opening silhouette with motion. Ease independently painted arms, weapon, head, cloak or wings between keys; cloth, breath or glow keeps any image from sitting frozen for over 0.25 s. If no target range is given for a passive event, the trigger is its condition. Start cooldown at the end of Recovery unless the card says otherwise. Ranges are from feet or, for fliers, the centre of the ground shadow. A Cone's angle is the full angle, a lane is length by width, a ring's damage is inside the named radius unless called a moving band. A card's sizes are the hit geometry; the floor shows them grown by `mark_paint_outset_L` (LR333 point 3; the setting is in `BALANCE-feel.md`). Provide exactly the warning lead listed, not just the final pose hold. Use the listed warning unchanged in every land (LR50).",
           "settings": [
-            "mark_paint_outset_L"
+            "mark_paint_outset_L",
+            "regular_mark_min_travel_L"
           ]
         },
         "Keep a way out": {
@@ -302,7 +303,8 @@
           ],
           "raw": "Who gets a ground mark is a PROPOSAL of Project Planner on Brandon's words of Nov 30, 2026, quoted at the head of this file (LR467 (1)). A ground mark is danger paint on the floor that shows a hit before it lands: lane, ring, cone, strip, box or line. Every attack of an elite (scheduled or named), a giant, a boss or a lord keeps the mark its card names (HIS: \"elite and bosses\"). For those bodies the earlier rule stands: every hit of theirs reaching beyond 1 L shows its exact danger shape before it can hurt (LR467 (1) point 1: nothing changes on those cards). A regular enemy's attack has a ground mark only when its body cannot show the hit: it travels 2.0 L or more along the ground (`regular_mark_min_travel_L` 2.0 L): Ram, the Crow Sweep event (HIS: \"when it actually go across the map\"); it lands from the air or from under the ground: Dive, Erupt (HIS: \"things that happen fast you can't really predict\"); it is a blast or burst wider than a close strike: Lit Fuse, the LA7 Fairy-ring Raise; or it is a land's own ground effect: the LA3 bile pool and acid puddle, the LA5 Shatter Shards, the LA6 Cinder Fall. A regular enemy's close strike has no ground mark; a close strike starts at the body and reaches less than 2.0 L: Hook, Shield Shove, Shell Snap, Back Kick, Cut-in (HIS: \"just a swing in front of them\"). A regular enemy's shot has no ground mark before release: Single Bolt, Acid Glob, the LA8 Cantor's cardinal bolt; the shot is seen in flight, with its dark edge and ground shadow (HIS: \"aren't projectiles either\"). Harmless cues are not danger marks and stay as their cards say (LR467 (1) point 5). For those close strikes and shots the wind-up is the warning: the same painted wind-up keys (W1 to W3), the same tell length and the same wind-up sound as the card has; the body stays planted for the tell and the aim stays locked from its first frame; no red is added to the body (LR467 (2)). Only the paint changes on those cards: tell length, `TellFloor`, hit shape, damage class, cooldown, the per-behaviour caps, `StartGap`, the hit-once rules, the frames to draw and the lesson beats' timing do not move (LR467 (3)). Every floor mark that can hurt the rider is painted as the card's shape grown outward by `mark_paint_outset_L` on every side; that painted footprint is the exact danger shape the rider is shown before a marked hit can hurt (LR333 point 3). The hit rule does not change: marks, moving fronts, shots and touch test the rider's hurt circle against the card's shape or the other body's circle (LR333 point 2). `GAME-PLAN-settings.md`, `Danger marks in colour`, owns the paint: a dark outer and pale inner edge, both inside the footprint, a translucent `MarkFill`, a separate pale progress front, and broken neutral art for non-damaging cues. Keep the card's size, lock, geometry and timing unchanged. No body, prop or player effect uses the active danger colour. Put danger outlines above ground clutter, not over the rider silhouette or under pickups; keep the mark's shape, direction and timer readable with sound off, reduced effects, or in grey.",
           "settings": [
-            "mark_paint_outset_L"
+            "mark_paint_outset_L",
+            "regular_mark_min_travel_L"
           ]
         }
       },
@@ -647,7 +649,9 @@
         "When": {
           "measures": [],
           "raw": "In Borderland Keep once the event is unlocked, when its wave calls for a sweep and a safe crossing is available. One sweep per wave block (`crow_sweep_limit_per_block`); one event in play. The group forms outside one screen edge, not in the middle of a crowd. No Hook, no independent crow contacts.",
-          "settings": []
+          "settings": [
+            "crow_sweep_limit_per_block"
+          ]
         },
         "Wind-up": {
           "measures": [],
@@ -2282,7 +2286,9 @@
             }
           ],
           "raw": "Once on lethal damage, excluding boss clear or road despawn. Two children unless the roster names three. Choose positions at `split_child_offset_L` 0.85 L from the corpse, equally spaced in angle, with first position pointing away from the rider at death. Choose clear ground not inside the rider or a live hazard; move an invalid position along that same circle to the nearest clear quarter turn, otherwise skip it. Up to two active broods; use the wave's child slot count first. If capped, reduce the new brood instead of creating an invisible wait.",
-          "settings": []
+          "settings": [
+            "split_child_offset_L"
+          ]
         },
         "Wind-up": {
           "measures": [],
@@ -2797,7 +2803,9 @@
             }
           ],
           "raw": "No direct harm. Over 0.18 s, snapshot up to four targets inside radius 2.40 L at S1. Raise their Walk to Run or Slow to Walk (already Run stays Run). Raise only the damage class of their next authored Graze strike to Hit; never raise contact or any other strike, never shorten a warning or speed a travel attack. Show the attacker rising a little taller with a small ragged pennant above it. Keep the link until `rally_duration_s` 3.00 s or death of the Banner. S1 banner or horn jerks high; S2 fabric cracks sideways or chest pulses; S3 drops the lower edge into the lap. Elite S4 sweeps the hand beyond the ring for the cut-off.",
-          "settings": []
+          "settings": [
+            "rally_duration_s"
+          ]
         },
         "Tell": {
           "measures": [
@@ -3025,7 +3033,10 @@
             }
           ],
           "raw": "Rider from 1.25 to 3.30 L from its ground shadow, with landable ground. `cooldown_s` 3.35 s. One dive through LA3, two from LA4 if rings do not overlap. Choose the ground point from the rider's position plus `dive_lead_s` 0.20 s of its last velocity, with the lead capped at `dive_lead_cap_L` 0.60 L. If the point is blocked, choose the nearest open point within that same offset, otherwise wait. Lock it for the full tell.",
-          "settings": []
+          "settings": [
+            "dive_lead_cap_L",
+            "dive_lead_s"
+          ]
         },
         "Wind-up": {
           "measures": [],
@@ -3164,7 +3175,9 @@
             }
           ],
           "raw": "Tougher tier stays Medium, strip 2.20 L long by 0.72 L wide and 3.85 s `burrower_dig_cooldown_s`. An elite uses Double Break.",
-          "settings": []
+          "settings": [
+            "burrower_dig_cooldown_s"
+          ]
         },
         "Frames to draw": {
           "measures": [],

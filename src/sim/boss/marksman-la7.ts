@@ -68,7 +68,7 @@
 import { TAU, cos, hypot, sin } from '../../core/math';
 import { bossSignature } from '../../data/index';
 import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
-import { CLOCKWISE, wholeOf } from '../contract/index';
+import { CLOCKWISE, isHoled, touchesHoled } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import { inShape } from './lords/geometry';
 import { marksmanKit, marksmanOwn } from './marksman';
@@ -253,14 +253,20 @@ function footprint(ctx: Ctx): number {
 }
 
 /**
- * "if any mark is live or showing there" (l.85): a mark that hurts (a hazard with no `effect`: types.ts,
+ * "if any mark is live or showing there" (l.85; l.84 of the card as it stands on main today, this file's
+ * lines of the card reading one above it): a mark that hurts (a hazard with no `effect`: types.ts,
  * HAZARD_EFFECTS never hurt), in its tell or live, that touches his footprint at the place. A mark with a
- * hole is read whole (shapes.ts, wholeOf: wrong toward the wilt only).
+ * hole is tested by the contract's one rule of it (shapes.ts, touchesHoled; the keeper's row O1979): the
+ * floor a mark leaves unfilled is shown clear from the first frame of its tell (the same card, l.56 today,
+ * of the Boggart's strip), so no mark is live or showing there, and a footprint wholly inside the hole
+ * meets none; one over its edge meets the mark. Until Dec 9, 2026 the hole was filled (wholeOf), which
+ * was wrong toward the wilt only.
  */
 function marked(state: State, at: Vec, r: number): boolean {
   for (const h of state.hazards) {
     if (h.phase === 'spent' || h.effect !== undefined) continue;
-    if (inShape(wholeOf(h.shape), at, r)) return true;
+    const shape = h.shape;
+    if (isHoled(shape) ? touchesHoled(shape, at.x, at.y, r, (whole) => inShape(whole, at, r)) : inShape(shape, at, r)) return true;
   }
   return false;
 }

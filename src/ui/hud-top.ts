@@ -107,6 +107,17 @@ export function barMomentFile(lay: WindowLayout, textPct: number, moment: string
 }
 
 /**
+ * The composed file of a top bar that stands on a screen of live play, for a window at a Text size: the HUD's
+ * own (hud/hud_wave) or a moment of the boss's bar; null for any other screen, and where the page does not
+ * hold the file yet. For the app's memory of what a body stands under (src/app/slots-under.ts): the pieces of
+ * the top strip are laid alike in the HUD's file and in every bar's (tests/ui/bar-under-body.test.ts holds it).
+ */
+export function topFileOf(lay: WindowLayout, textPct: number, id: string = HUD[0], moment: string = HUD[1]): LayoutFile | null {
+  if (id === HUD[0] ? moment !== HUD[1] : id !== SCREEN || !moment.startsWith(BAR_HEAD)) return null;
+  return barAt(layoutPath(id, moment, lay.family, textPct)) ?? null;
+}
+
+/**
  * The composed layout a kind of bar is measured on, for a family at a text size: of the kind's moments the
  * one whose block ends lowest in this window (the first of them where they end alike).
  */
@@ -313,17 +324,140 @@ const HALF_OF = 2; // a box as wide as high about its middle: half its side
  * (src/scenes/level/model.ts `bodyBox`): as high as its class is drawn, as wide as high, its feet at its place.
  */
 export function partsUnderBody(state: State): string[] {
-  const rows = hudOverGround(state);
-  if (rows.length === 0) return [];
+  return underBigBody(state, hudOverGround(state));
+}
+
+/** A big body (the ruling's list, above): none that is gone. `named` is the body the fight on hand names. */
+const isBig = (e: State['enemies'][number], named: number | undefined): boolean => !e.gone && (e.form === 'boss' || e.form === 'giant' || e.hpClass === 'Lord' || e.id === named);
+
+/** True while a big body stands on the field: the one case in which a row of slots or a piece of the boss's block may be thinned. */
+export function bigBodyStands(state: State): boolean {
+  const named = state.boss?.enemyId;
+  return state.enemies.some((e) => isBig(e, named));
+}
+
+/** The parts of `rects`, rectangles on the ground, that the box of a big body meets now, in the order of their names. */
+function underBigBody(state: State, rects: readonly HudRect[]): string[] {
+  if (rects.length === 0) return [];
   const named = state.boss?.enemyId;
   const met = new Set<string>();
   for (const e of state.enemies) {
-    if (e.gone || !(e.form === 'boss' || e.form === 'giant' || e.hpClass === 'Lord' || e.id === named)) continue;
+    if (!isBig(e, named)) continue;
     const high = drawnHeightL(e.radius);
     const left = e.pos.x - high / HALF_OF, right = e.pos.x + high / HALF_OF, up = e.pos.y - high, down = e.pos.y;
-    for (const r of rows) if (left < r.x + r.w && right > r.x && up < r.y + r.h && down > r.y) met.add(r.part);
+    for (const r of rects) if (left < r.x + r.w && right > r.x && up < r.y + r.h && down > r.y) met.add(r.part);
   }
   return [...met].sort();
+}
+
+/**
+ * THE BOSS'S BLOCK OVER A BIG BODY (R48; a fault of a ride, the lead's sa24 of Dec 9, 2026, 3:52 PM MT: "At
+ * the first step of the fight of the lord on LA1.10 ... the lord stands wholly under the clock, the name plate
+ * and the bar on the sideways phone, and his head and halberd under the bar on the computer";
+ * game-plan/SCREENS-run.md l.993: the bar never covers the knight or the silhouette of the lord; his cure:
+ * "the plates of the bar drawn at UNDER_BODY_SHARE over a big body, as the slot rows are today ... a drawing
+ * alone, no rule, no camera, no stored ride"). A working pick that goes to Brandon with the rows'.
+ *
+ * The pieces of the block, each by the words the names of its laid pieces begin with in the carried files of
+ * the boss's bar (as HUD_OVER_PARTS names the rows of slots). A piece is what reads as one thing:
+ *  - the name on its plate;
+ *  - the bar: its track and fill with what is drawn on them (a stronger form's floor, a lord's notches, the
+ *    hatch of `Guarded`, the Twins' pin);
+ *  - each caption under the bar, with its pill: a lord's phase tag, `Guarded`, the Twins' line, the clear's
+ *    caption; a Runner's gate as ONE (its tile, its clock in each state, `Escaping` and its chevrons: they
+ *    stand in one row and read as one clock);
+ *  - the passing notice that a boss got away.
+ * PICK (the order says "each piece of the boss's block (the name plate, the bar with its fill and captions
+ * ...; one piece is what reads as one thing)"; the screens and app builder's yes of 4:01 PM MT): a caption is
+ * a piece of its own, since it lies under the bar and a body under the bar alone need not thin it. To undo:
+ * its words into the bar's line.
+ * NOT WIDENED: the clock and Pause keep their whole strength over a big body (the ruling of Dec 5); they thin
+ * over an elite in his tell alone (src/ui/slots-thin.ts). The boss's own marker at the border is no piece.
+ * The bar's fill is its bar's child and is thinned with it, never hidden: it reads its amount.
+ */
+export const BLOCK_PIECES = {
+  bossName: /^boss name\b/,
+  bossBar: /^(boss health bar$|Dread bar |phase notch |Guarded hatch |Twin pin )/,
+  phaseTag: /^phase tag\b/,
+  guarded: /^Guarded( pill)?$/,
+  gate: /^(gate |Escaping$|chevrons (before|after) Escaping$)/,
+  twinLine: /^One health for both\b/,
+  levelClear: /^Level clear\b/,
+  bossAway: /^boss got away\b/,
+} as const;
+export type BlockPiece = keyof typeof BLOCK_PIECES;
+
+/** The piece of the block a laid piece belongs to: one pinned to the window's top whose name a piece's words begin. */
+export function blockPieceOf(el: LayoutElement): BlockPiece | undefined {
+  if (el.pin === undefined || !TOP_PINS.includes(el.pin as Pin)) return undefined;
+  return (Object.keys(BLOCK_PIECES) as BlockPiece[]).find((piece) => BLOCK_PIECES[piece].test(el.name));
+}
+
+const blockTold = new WeakMap<LayoutFile, WeakMap<WindowLayout, HudRect[]>>();
+
+/**
+ * The pieces of the block as rectangles of the window, each side as its SHARE of the window (x and w of its
+ * width, y and h of its height, from the upper left corner, y down): each the union of its laid pieces' boxes
+ * in the layout handed in, as the window rule pins them (as src/ui/slots-thin.ts `stripShares` gives the
+ * strip's). A layout that holds no piece of a name gives no rectangle for it. The file is the caller's: the
+ * bar's moment that stands. The same answer is given for the same file and window without being reckoned again.
+ */
+export function blockShares(file: LayoutFile, lay: WindowLayout): HudRect[] {
+  let ofFile = blockTold.get(file);
+  if (ofFile === undefined) blockTold.set(file, (ofFile = new WeakMap()));
+  const known = ofFile.get(lay);
+  if (known !== undefined) return known;
+  const out: HudRect[] = [];
+  for (const piece of Object.keys(BLOCK_PIECES) as BlockPiece[]) {
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const el of file.elements) {
+      if (el.box === undefined || blockPieceOf(el) !== piece) continue;
+      const [x, y, width, height] = el.box as [number, number, number, number];
+      const rect = pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
+      left = Math.min(left, rect.x);
+      top = Math.min(top, rect.y);
+      right = Math.max(right, rect.x + rect.width);
+      bottom = Math.max(bottom, rect.y + rect.height);
+    }
+    if (right > left && bottom > top) out.push({ part: piece, x: left / lay.widthPx, y: top / lay.heightPx, w: (right - left) / lay.widthPx, h: (bottom - top) / lay.heightPx });
+  }
+  ofFile.set(lay, out);
+  return out;
+}
+
+/**
+ * Rectangles of the window (each side its share of it) as shares of the view's rectangle, where the scene
+ * shows them: "The logical view fills the canvas with no bar: where the two shapes differ the larger scale
+ * holds" (src/scenes/level/view.ts, `lay`), about the view's middle. In a window's own ride the two shapes are
+ * one and the list comes back as it was handed in; they differ where a replay is played in a window it was
+ * not recorded in (tools/view.mjs, "NOT this window's own replay").
+ * PICK (R48, the lead's sa24 of Dec 9, 3:52 PM MT, names the lord under the bar on the sideways phone and the
+ * computer in such stills; no file says which laying a rule of the page reads): the block is laid as the scene
+ * shows it, so that the piece thinned is the piece the body is drawn under. The rows of slots (hudOverGround,
+ * the rules' own rectangles) and the strip's pieces (src/ui/slots-thin.ts, piecesUnderTell) are laid as they
+ * were. To undo: the one call of this in src/app/slots-under.ts.
+ */
+export function blockAsShown(block: readonly HudRect[], view: { w: number; h: number }, lay: WindowLayout): readonly HudRect[] {
+  // The side of the view the window shows, as a share of it: the whole of one side, the less of the other.
+  const k = Math.max(lay.widthPx / view.w, lay.heightPx / view.h);
+  const across = lay.widthPx / k / view.w, down = lay.heightPx / k / view.h;
+  const ALL = 1; // the whole of a side: a unit
+  if (across === ALL && down === ALL) return block;
+  const mid = ALL / HALF_OF;
+  return block.map((p) => ({ part: p.part, x: mid + (p.x - mid) * across, y: mid + (p.y - mid) * down, w: p.w * across, h: p.h * down }));
+}
+
+/**
+ * The pieces of the block (blockShares) that a big body stands under now, in the order of their names: the
+ * same bodies and the same box as partsUnderBody reads for the rows of slots, no other list. The pieces are
+ * laid on the ground the view shows now, each share handed in a share of the view (blockAsShown gives them
+ * from the window's).
+ */
+export function blockUnderBody(state: State, block: readonly HudRect[]): string[] {
+  if (block.length === 0) return [];
+  const v = state.view;
+  const viewLeft = v.x - v.w / HALF_OF, viewTop = v.y - v.h / HALF_OF;
+  return underBigBody(state, block.map((p) => ({ part: p.part, x: viewLeft + p.x * v.w, y: viewTop + p.y * v.h, w: p.w * v.w, h: p.h * v.h })));
 }
 
 /** The same in L at 1.00x on a view of that window: each side as its share of the window, laid on the view's. */

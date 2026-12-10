@@ -140,6 +140,10 @@ function placesOf(ctx: Ctx, fight: BossFight): { x: number; y: number; nx: numbe
  * They stand for the whole fight: raised once, to no tick of their own (the field's `until` is given the
  * last whole number there is, as the Breaker's stand of land 7: no number of the game), and lowered by
  * `ended`. A body a mirror is raised on passes it until once clear (the field's own rule).
+ * Each says what it is to the field (the contract's T49, src/sim/contract/types.ts, BARRIER_WHATS: "'stake',
+ * 'mirror', the Marksman's lands'"; Barrier.what, "said by its maker in the ask (BarrierAsk.what) and copied by
+ * the field. Absent: unsaid, and the barrier is drawn as before the word"), so that the scene and the painters
+ * know a sun-mirror from a nameless solid (the team of Land 4, Dec 9, 2026; tests/lands/la4/sunarcher-mirrors).
  */
 function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
   if (!fight.ring) return;
@@ -149,7 +153,7 @@ function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
   own.mirrors = placesOf(ctx, fight).map((p) => {
     // Its length lies across the way its face looks.
     const laid = ctx.modules.field.raise?.(state, ctx, {
-      shape: solidCapsule(p.x, p.y, width, thick, atan2(p.ny, p.nx) + PI / 2), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: body.id, passUntilClear: true,
+      shape: solidCapsule(p.x, p.y, width, thick, atan2(p.ny, p.nx) + PI / 2), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: body.id, passUntilClear: true, what: 'mirror',
     });
     // A field that lays none holds no mirror: the id is whatever number the field gave, of either sign.
     return laid === undefined ? { ...p } : { ...p, solid: laid };

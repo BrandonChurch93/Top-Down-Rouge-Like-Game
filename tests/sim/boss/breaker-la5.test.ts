@@ -7,7 +7,7 @@ import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { TWO_HEAD_QUARREL_KEY, blindMid, fromGap, inBlindSide, quarrelOwn, twoHeadQuarrel } from '../../../src/sim/boss/breaker-la5';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, hazard, hit, inside, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 /**
@@ -189,10 +189,21 @@ describe('Two-Head Quarrel: the hold and the quarrel (l.29, l.30)', () => {
     until(f, () => q(f).ready, 'the hold is whole');
     const spent = own(f).phase;
     expect(spent).not.toBe('rest');
-    until(f, () => own(f).phase !== 'tell' && own(f).phase !== 'strike' && own(f).phase !== 'recovery', 'the Smash is over');
+    // Whether the Ettin stood open as the tick before the quarrel ended: in the Smash's open recovery (card B2).
+    let wasOpen = false;
+    until(f, () => {
+      const over = own(f).phase !== 'tell' && own(f).phase !== 'strike' && own(f).phase !== 'recovery';
+      if (!over) wasOpen = f.state.boss!.open;
+      return over;
+    }, 'the Smash is over');
     expect(own(f).phase).toBe('earned');
     expect(own(f).sign).toBe(SIGN.name);
     expect(f.state.boss!.open).toBe(true);
+    // The Smash's open recovery runs into the quarrel: ONE stretch of open (the lead's en20 of Dec 9, 2026:
+    // "one bossOpen true at the start of a stretch of open and one false at its end, none between while
+    // state.boss.open stays true"): open on both sides of this tick, and no `bossOpen` on it.
+    expect(wasOpen).toBe(true);
+    expect(events(f, 'bossOpen').filter((e) => e.tick === f.state.clock.tick)).toEqual([]);
     expect(f.state.boss!.pose).toBe('quarrel');
     expect(q(f).quarrelled).toBe(true);
     expect(q(f).ready).toBe(false);
