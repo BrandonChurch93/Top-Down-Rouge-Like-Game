@@ -10,6 +10,7 @@ import { BINDERS } from '../../../src/ui/bound';
 import { words } from '../../../src/ui/words';
 import { fallen, rideOn, uiWith } from './run_screens_helpers';
 import { ROAD_BACK, WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 const SCREEN = screens[0];
 const files = everyFile(SCREEN);
@@ -67,7 +68,7 @@ describe('the binder of the revive prompt', () => {
       expect(byKey(elements, 'run.hud.gold').map(said)).toEqual([words('run.hud.gold', { gold: count(state.gold.collected) })]);
       expect(byKey(elements, 'run.hud.kills').map(said)).toEqual([words('run.hud.kills', { kills: count(state.stats.kills) })]);
       expect(wordFaults(elements)).toEqual([]);
-      expect(boundBy(bind, SCREEN, file)).toEqual(file.elements);
+      expect(boundBy(bind, SCREEN, file)).toEqual(ruled(file.elements));
     }
   });
 });

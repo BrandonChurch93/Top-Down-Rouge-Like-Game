@@ -14,6 +14,7 @@ import type { LayoutElement } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { FUSE, FUSION, PARENT_A, PARENT_B, chestWith, rideOn, uiWith } from './run_screens_helpers';
 import { ROAD_BACK, WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, showing, wordFaults } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 const SCREEN = screens[0];
 const files = everyFile(SCREEN);
@@ -154,9 +155,9 @@ describe('the binder of a fusion\'s reveal', () => {
     const others = [chestWith([EVOLVE]).state, chestWith([]).state, rideOn().state];
     const own = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.name_id !== undefined || /^(part \d+|card .*|new card.*)$/.test(el.name));
     for (const { file } of files) {
-      expect(boundBy(bind, SCREEN, file)).toEqual(file.elements);
+      expect(boundBy(bind, SCREEN, file)).toEqual(ruled(file.elements));
       expect(own(file.elements).length).toBeGreaterThan(0);
-      for (const state of others) expect(own(boundBy(bind, SCREEN, file, state))).toEqual(own(file.elements));
+      for (const state of others) expect(own(boundBy(bind, SCREEN, file, state))).toEqual(own(ruled(file.elements)));
     }
   });
 });

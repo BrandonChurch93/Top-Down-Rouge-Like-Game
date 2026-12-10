@@ -6,6 +6,8 @@ The lead's ruling of Dec 6, 2026, 12:49 AM MT (the proof) and of 12:53 AM MT (th
   python3 assets-src/body-common/baked-proof.py ledger <two|baked> [<part> ...]
       on a tree where `npm run art`, the levels and the picture ledger were made: writes
       out/work/bodies/baked/<way>/LEDGER.json (the megabytes the pack and the ledger say of that tree)
+  python3 assets-src/body-common/baked-proof.py ledger baked --of <sha> <folder>
+      the same of another owner's head, its two files read into <folder> with no checkout (see `ledger`)
   python3 assets-src/body-common/baked-proof.py sheet --two <folder> --baked <folder> --main <short sha> [--out <folder>]
       the two folders of src/world/bodies/dev/baked-still.mjs (each with BAKED.json and, where measured, LEDGER.json):
       proves the stills of the two ways differ, measures every pair, and lays the sheet with its legend
@@ -38,10 +40,17 @@ ELITE_SHOWN = ('standing', 'at a hit, flashing on', 'frozen')
 LEAVE_OUT = ()
 
 
-def ledger(way, only=()):
-    pack = json.load(open(os.path.join(ROOT, 'public', 'assets', 'la1', 'pack.json')))
+def ledger(way, only=(), of=None):
+    # `of` = (sha, folder): THE PACK OF ANOTHER OWNER'S HEAD, READ WITH NO CHECKOUT (the lead's bod168 of Dec 10, 2026,
+    # 4:53 AM MT: "Make the record anew over that head"; the sheets' builder's agent/world-sheets-table): the folder
+    # holds that head's public/assets/la1/pack.json and pipeline/PICTURE-MEMORY.tsv, read file by file from the host
+    # (no pack of git is fetched for two files); the record names that head as its tree. The side the record held
+    # until then stays in it as `<way>Before`, a part's too where its bytes moved: a tree whose pack is still of the
+    # lay before (this painter's own, until that head lands) is held by tests/world/bodies/baked.test.ts to that side.
+    root = ROOT if of is None else of[1]
+    pack = json.load(open(os.path.join(root, 'public', 'assets', 'la1', 'pack.json')))
     peak = None
-    for line in open(os.path.join(ROOT, 'pipeline', 'PICTURE-MEMORY.tsv'), encoding='utf8'):
+    for line in open(os.path.join(root, 'pipeline', 'PICTURE-MEMORY.tsv'), encoding='utf8'):
         r = line.rstrip('\n').split('\t')
         if r[0] == '# peak':
             peak = {'counts': r[1], 'MB': float(r[2].split()[0]), 'of': r[3]}
@@ -67,14 +76,29 @@ def ledger(way, only=()):
                     'framesMB': round(sum(pack['frames'][n]['w'] * pack['frames'][n]['h'] * 4 for n in names) / MB, 3),
                     'groupMB': None if g is None else round(g['memoryBytes'] / MB, 3),
                     'groupSheets': None if g is None else [[pack['sheets'][i]['width'], pack['sheets'][i]['height']] for i in g['sheets']]}
-    tree = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    tree = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip() if of is None else of[0]
     out = {'way': way, 'tree': tree, 'la1MB': round(pack['memoryBytes'] / MB, 3), 'peak': peak, 'parts': parts}
     path = os.path.join(ROOT, 'out', 'work', 'bodies', 'baked', way, 'LEDGER.json')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(out, open(path, 'w'), indent=1)
     dirty = subprocess.run(['git', 'status', '--porcelain', '--', 'assets-src', 'src', 'pipeline/art'], cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
+    if of is not None:
+        dirty = []
+        # the side as it stood stays, where this one is of another tree
+        if rec.get(way, {}).get('tree') not in (None, tree):
+            rec[way + 'Before'] = rec[way]
+            for p in listed:
+                if way in rec['parts'].get(p, {}) and rec['parts'][p][way]['bytes'] != pack['groups'][p]['memoryBytes']:
+                    rec['parts'][p][way + 'Before'] = rec['parts'][p][way]
+    else:
+        # a side measured on this tree itself: the side before it is no pack of this tree any more
+        rec.pop(way + 'Before', None)
+        for p in listed:
+            rec['parts'].get(p, {}).pop(way + 'Before', None)
     rec['what'] = "The megabytes of the baked edge, MEASURED by the pack and the picture ledger (python3 assets-src/body-common/baked-proof.py ledger <two|baked>, after npm run art, pipeline/art/dev/levels.mjs --write and src/app/doorways/picture-memory.mjs): `two` is the tree named with every listed part's edge a frame of its own again (bake.py --undo, in the working tree alone), `baked` the tree as committed. A part's bytes are its own sheets' as the pack says them (groups.<part>.memoryBytes)."
     rec[way] = {'tree': tree, 'changedInTheWorkingTree': len([d for d in dirty if not d.endswith('proof/baked-ledger.json')]), 'la1Bytes': pack['memoryBytes'], 'peakMB': peak['MB'], 'peakOf': peak['of'], 'peakCounts': peak['counts']}
+    if of is not None:
+        rec[way]['readWithNoCheckout'] = ['public/assets/la1/pack.json', 'pipeline/PICTURE-MEMORY.tsv']
     for p in listed:
         names = [n for n in pack['frames'] if n.startswith(p + '/')]
         side = {'frames': len(names), 'edgeFrames': sum('/edge-' in n for n in names), 'bytes': pack['groups'][p]['memoryBytes']}
@@ -410,7 +434,11 @@ def level(args):
 
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == 'ledger':
-        ledger(sys.argv[2], sys.argv[3:])
+        rest = sys.argv[3:]
+        if rest[:1] == ['--of']:
+            ledger(sys.argv[2], rest[3:], (rest[1], rest[2]))
+        else:
+            ledger(sys.argv[2], rest)
     elif len(sys.argv) >= 2 and sys.argv[1] == 'sheet':
         main(sys.argv[2:])
     elif len(sys.argv) >= 2 and sys.argv[1] == 'level':

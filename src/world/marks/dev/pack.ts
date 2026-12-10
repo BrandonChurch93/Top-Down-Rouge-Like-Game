@@ -40,6 +40,8 @@ import { backOf, sweepCardOf } from './sweep-lay';
 import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
+import { tollHanded, tollOver } from './toll-hand';
+import { tollCardOf, tollTicks } from './toll-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { shareOf } from '../../../scenes/level/model';
 import { statusDrawnAt, statusHanded, statusOver, statusRowsHanded, statusRowsLaid } from './status-hand';
@@ -167,6 +169,8 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   // `wired`: the word stands in the state and nothing is handed by hand; Reduce Motion is then the scene's own.
   teethOver(asked.lay === 'teeth' && asked.word !== false && asked.wired !== true, asked.reduce === true);
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
+  // The card of The Toll Returns by hand (dev/toll-hand.ts): asked of the lay `toll` alone, and not with `word` false.
+  tollOver(asked.lay === 'toll' && asked.word !== false, asked.reduce === true);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
@@ -305,6 +309,13 @@ const packDev = {
   },
   /** How many lanes the page handed the painter with the word of the teeth since it began (dev/teeth-hand.ts). */
   teethHanded,
+  /** How many rows the page handed the painter with the card of The Toll Returns since it began (dev/toll-hand.ts). */
+  tollHanded,
+  /** Of the lay `toll` (dev/toll-lay.ts): the card's name, its reach and notch, the rules' ticks in a second and the ticks of its tell, its strike, the wake's end and the crest's start. */
+  tollCard(): { name: string; reach: number; depth: number; notchDeg: number; hz: number; tell: number; strike: number; outEnd: number; backAt: number } {
+    const card = tollCardOf();
+    return { name: card.name, reach: card.reach, depth: card.depth, notchDeg: (card.notch * 180) / Math.PI, hz: settingNumber('sim_step_hz'), ...tollTicks(card) };
+  },
   /** Of the lay `teeth` (dev/teeth-lay.ts): the card's name, its gap and breadth in L, the rules' ticks in a second, how many its tell lasts and how many of its strike pass before its rows hurt. */
   teethCard(): { name: string; gap: number; wide: number; hz: number; tell: number; stamp: number } {
     const hz = settingNumber('sim_step_hz');

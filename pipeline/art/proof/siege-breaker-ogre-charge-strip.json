@@ -1,0 +1,492 @@
+{
+  "made": "node src/world/sheets/dev/strip.mjs --look enemy_la1_siege_breaker_ogre --what \"Siege-Breaker Ogre\" --replay judged/la1-1-none-seed-20261203-wide.json --teller boss --card \"B1\" --clips charge",
+  "tree": "f5f91c8ff44d37b6deca812b3285712bb992d83b",
+  "head": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "browser": "156.0.8078.48",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261203,
+  "ride": {
+    "path": "judged/la1-1-none-seed-20261203-wide.json",
+    "sha256": "e32871c5c55c6f6490d2749821a28f84cc199bdfea7394d23d2b38d96f05fafd",
+    "steps": 39739,
+    "checkpoints": {
+      "passed": 118,
+      "equal": 118,
+      "of": 121
+    }
+  },
+  "door": {
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true
+  },
+  "act": {
+    "id": 6083,
+    "body": "enemy_la1_siege_breaker_ogre",
+    "card": "B1",
+    "since": 37531,
+    "until": 37609
+  },
+  "part": "body-la1-siege-breaker-ogre",
+  "asked": [
+    "body-la1-siege-breaker-ogre/charge-recovery-1",
+    "body-la1-siege-breaker-ogre/charge-recovery-2",
+    "body-la1-siege-breaker-ogre/charge-recovery-3",
+    "body-la1-siege-breaker-ogre/charge-strike-1",
+    "body-la1-siege-breaker-ogre/charge-strike-2",
+    "body-la1-siege-breaker-ogre/charge-strike-3",
+    "body-la1-siege-breaker-ogre/charge-strike-4",
+    "body-la1-siege-breaker-ogre/charge-strike-5",
+    "body-la1-siege-breaker-ogre/charge-tell-1",
+    "body-la1-siege-breaker-ogre/charge-tell-2",
+    "body-la1-siege-breaker-ogre/charge-tell-3",
+    "body-la1-siege-breaker-ogre/charge-tell-4"
+  ],
+  "never": [],
+  "radii": 5,
+  "times": 2,
+  "laid": [
+    {
+      "tick": 37531,
+      "key": "charge-tell-1",
+      "state": "tell",
+      "card": "B1"
+    },
+    {
+      "tick": 37549,
+      "key": "charge-tell-2",
+      "state": "tell",
+      "card": "B1"
+    },
+    {
+      "tick": 37566,
+      "key": "charge-tell-3",
+      "state": "tell",
+      "card": "B1"
+    },
+    {
+      "tick": 37584,
+      "key": "charge-tell-4",
+      "state": "tell",
+      "card": "B1"
+    },
+    {
+      "tick": 37609,
+      "key": "charge-strike-1",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37613,
+      "key": "charge-strike-2",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37618,
+      "key": "charge-strike-3",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37622,
+      "key": "charge-strike-4",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37626,
+      "key": "charge-strike-1",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37630,
+      "key": "charge-strike-2",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37635,
+      "key": "charge-strike-3",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37639,
+      "key": "charge-strike-4",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37643,
+      "key": "charge-strike-1",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37648,
+      "key": "charge-strike-2",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37652,
+      "key": "charge-strike-3",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37656,
+      "key": "charge-strike-4",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37660,
+      "key": "charge-strike-1",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37661,
+      "key": "charge-strike-5",
+      "state": "strike",
+      "card": "B1"
+    },
+    {
+      "tick": 37669,
+      "key": "charge-recovery-1",
+      "state": "recovery",
+      "card": "B1"
+    },
+    {
+      "tick": 37683,
+      "key": "charge-recovery-2",
+      "state": "recovery",
+      "card": "B1"
+    },
+    {
+      "tick": 37697,
+      "key": "charge-recovery-3",
+      "state": "recovery",
+      "card": "B1"
+    }
+  ],
+  "kept": [
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-tell-1",
+      "tick": 37531,
+      "state": "tell",
+      "card": "B1",
+      "share": 0.00641025641025641,
+      "px": 609.4419642857144,
+      "py": 664.5238095238095,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-tell-1",
+        "body-la1-siege-breaker-ogre/edge-charge-tell-1"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-tell-1-tick-37531.png",
+      "bytes": 5792717,
+      "sha256": "a7666e19b3878b34f62129002cb7232b1c0dd2b97d2ffa41154064c8c917b230",
+      "cut": [
+        512,
+        528,
+        707,
+        723
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-tell-2",
+      "tick": 37549,
+      "state": "tell",
+      "card": "B1",
+      "share": 0.23717948717948717,
+      "px": 609.4419642857144,
+      "py": 664.5238095238095,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-tell-2",
+        "body-la1-siege-breaker-ogre/edge-charge-tell-2"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-tell-2-tick-37549.png",
+      "bytes": 5784954,
+      "sha256": "8f60f79519283fae8adba0afdacc3018e284733fa41f4a2084149400252ddf32",
+      "cut": [
+        512,
+        528,
+        707,
+        723
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-tell-3",
+      "tick": 37566,
+      "state": "tell",
+      "card": "B1",
+      "share": 0.4551282051282051,
+      "px": 609.4419642857144,
+      "py": 664.5238095238095,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-tell-3",
+        "body-la1-siege-breaker-ogre/edge-charge-tell-3"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-tell-3-tick-37566.png",
+      "bytes": 5781148,
+      "sha256": "1a916dc1d9389faa84e0fd54cc71346e14447e03a243aee6787605e3adc6f86d",
+      "cut": [
+        512,
+        528,
+        707,
+        723
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-tell-4",
+      "tick": 37584,
+      "state": "tell",
+      "card": "B1",
+      "share": 0.6858974358974359,
+      "px": 609.4419642857144,
+      "py": 664.5238095238095,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-tell-4",
+        "body-la1-siege-breaker-ogre/edge-charge-tell-4"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-tell-4-tick-37584.png",
+      "bytes": 5779503,
+      "sha256": "f111b7dde10588cdf90444b1cd33a3b3f69ffed2e5dc5b23c32cf41dfff4fd4b",
+      "cut": [
+        512,
+        528,
+        707,
+        723
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-strike-1",
+      "tick": 37609,
+      "state": "strike",
+      "card": "B1",
+      "share": 0.008333333333333333,
+      "px": 612.9055308873972,
+      "py": 667.1188481719697,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-strike-1",
+        "body-la1-siege-breaker-ogre/edge-charge-strike-1"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-strike-1-tick-37609.png",
+      "bytes": 5770177,
+      "sha256": "f49b95f0423dc0bbc2c09fac7e0c40e79ab51e109d5d1269dfc1d30e5355d394",
+      "cut": [
+        515,
+        531,
+        710,
+        726
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-strike-2",
+      "tick": 37613,
+      "state": "strike",
+      "card": "B1",
+      "share": 0.075,
+      "px": 640.6140637008577,
+      "py": 687.8791573572516,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-strike-2",
+        "body-la1-siege-breaker-ogre/edge-charge-strike-2"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-strike-2-tick-37613.png",
+      "bytes": 5772788,
+      "sha256": "7a8dbb4b4093bfec2011a0653d643153496ebff5e5be8e8a5e8bf3c1da4f5a7d",
+      "cut": [
+        543,
+        551,
+        738,
+        746
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-strike-3",
+      "tick": 37618,
+      "state": "strike",
+      "card": "B1",
+      "share": 0.15833333333333333,
+      "px": 675.2497297176828,
+      "py": 713.829543838854,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-strike-3",
+        "body-la1-siege-breaker-ogre/edge-charge-strike-3"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-strike-3-tick-37618.png",
+      "bytes": 5773671,
+      "sha256": "983f13de5318f3b62ffc9d52616930f61f51c3a7cdfc264dd7b01455d1307c4c",
+      "cut": [
+        578,
+        577,
+        773,
+        772
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-strike-4",
+      "tick": 37622,
+      "state": "strike",
+      "card": "B1",
+      "share": 0.225,
+      "px": 702.9582625311434,
+      "py": 734.5898530241359,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-strike-4",
+        "body-la1-siege-breaker-ogre/edge-charge-strike-4"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-strike-4-tick-37622.png",
+      "bytes": 5776983,
+      "sha256": "a0cee99c7fadc94e2387c4da4c2200d48bd3aaf4c73a235132df01b43aecb010",
+      "cut": [
+        605,
+        598,
+        800,
+        793
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-strike-5",
+      "tick": 37661,
+      "state": "strike",
+      "card": "B1",
+      "share": 0.875,
+      "px": 973.1164574623841,
+      "py": 937.0028675806341,
+      "rPx": 38.950892857142854,
+      "facing": 1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-strike-5",
+        "body-la1-siege-breaker-ogre/edge-charge-strike-5"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-strike-5-tick-37661.png",
+      "bytes": 5791593,
+      "sha256": "6f52ede7a59fb3d7b49ca8b4be158ae77d4df8b3c48c4c4f6fe7cda375d32900",
+      "cut": [
+        876,
+        801,
+        1071,
+        996
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-recovery-1",
+      "tick": 37669,
+      "state": "recovery",
+      "card": "B1",
+      "share": 0.011904761904761904,
+      "px": 1025.0699564876224,
+      "py": 975.9284473030375,
+      "rPx": 38.950892857142854,
+      "facing": -1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-recovery-1",
+        "body-la1-siege-breaker-ogre/edge-charge-recovery-1"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-recovery-1-tick-37669.png",
+      "bytes": 5802305,
+      "sha256": "fa46cdc528dee1fd592ea57ea1b6ba6cefc1c726047a6d049d7e6dce8a31ebb1",
+      "cut": [
+        928,
+        839,
+        1123,
+        1034
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-recovery-2",
+      "tick": 37683,
+      "state": "recovery",
+      "card": "B1",
+      "share": 0.34523809523809523,
+      "px": 1025.0699564876224,
+      "py": 975.9284473030375,
+      "rPx": 38.950892857142854,
+      "facing": -1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-recovery-2",
+        "body-la1-siege-breaker-ogre/edge-charge-recovery-2"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-recovery-2-tick-37683.png",
+      "bytes": 5803879,
+      "sha256": "bea3a5f0ee25cf532bcc570aa703515c426e9ca3b6b00c59fb4f779b6affaf5a",
+      "cut": [
+        928,
+        839,
+        1123,
+        1034
+      ]
+    },
+    {
+      "key": "body-la1-siege-breaker-ogre/charge-recovery-3",
+      "tick": 37697,
+      "state": "recovery",
+      "card": "B1",
+      "share": 0.6785714285714286,
+      "px": 1025.0699564876224,
+      "py": 975.9284473030375,
+      "rPx": 38.950892857142854,
+      "facing": -1,
+      "frames": [
+        "body-common/shadow",
+        "body-la1-siege-breaker-ogre/charge-recovery-3",
+        "body-la1-siege-breaker-ogre/edge-charge-recovery-3"
+      ],
+      "still": "out/work/sheets/strip/body-la1-siege-breaker-ogre--charge-recovery-3-tick-37697.png",
+      "bytes": 5802468,
+      "sha256": "5076a446342fcd8ed9801c86141b995623fba2e75499cb920a490f6b78ded6d2",
+      "cut": [
+        928,
+        839,
+        1123,
+        1034
+      ]
+    }
+  ],
+  "outside": 0,
+  "errors": [],
+  "sheet": {
+    "file": "../../../../tmp/sc/o/strip/Dusk Knight - Siege-Breaker Ogre, every key of its charge through the door, seed 20261203 ticks 37531 to 37697 - 2396x1138.jpg",
+    "bytes": 945853,
+    "side": 195,
+    "cell": 390
+  }
+}
