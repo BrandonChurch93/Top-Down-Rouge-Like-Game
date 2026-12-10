@@ -9,9 +9,9 @@
 // WHAT IS HELD:
 //  1. the hand's summoning cards are the view's cards, one for one;
 //  2. each carries the view's child, the view's class and the view's gait (Summon.child, childClass, childGait);
-//  3. the file of the cards (src/sim/enemies/elites/cards.ts) quotes no child's name of the view, but where the
-//     list of the Alpha Dire Wolf's Pack Snarl names a body (l.119, "(Briar Thrall, Dire Wolf, Briarling)":
-//     another card's list, which no view of the data holds);
+//  3. the file of the cards (src/sim/enemies/elites/cards.ts) quotes no child's name of the view, anywhere (the
+//     Alpha Dire Wolf's Pack Snarl, l.119, once typed a list of bodies there: the data gives it now, and
+//     ./names-of-the-data.test.ts holds it);
 //  4. the file that read the class and the gait from a card's words (./words.ts) is gone, and the cards'
 //     file asks no card's words.
 // No rule of play moves: a player sees the same children, of the same class, at the same gait.
@@ -32,8 +32,6 @@ const summons = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz).filter(
 const source = (name: string): URL => new URL(`../../../../src/sim/enemies/elites/${name}`, import.meta.url);
 const CARDS_FILE = 'cards.ts';
 const WORDS_FILE = 'words.ts';
-/** The one list of the cards' file that names bodies and is no summon's: the Pack Snarl's (cards.ts, SNARL_PACK). */
-const OTHER_LIST = /const SNARL_PACK\b[^;]*;/;
 
 describe('what a summoning card of an elite raises is the data\'s word', () => {
   it('the hand\'s summoning cards are the cards of the data\'s view, one for one', { timeout: READS_FILES_MS }, () => {
@@ -51,15 +49,14 @@ describe('what a summoning card of an elite raises is the data\'s word', () => {
     }
   });
 
-  it('the file of the cards quotes no child\'s name of the view, but in the Pack Snarl\'s list', { timeout: READS_FILES_MS }, () => {
+  it('the file of the cards quotes no child\'s name of the view', { timeout: READS_FILES_MS }, () => {
     const text = readFileSync(source(CARDS_FILE), 'utf8');
-    const other = OTHER_LIST.exec(text)?.[NONE] ?? '';
     const count = (hay: string, needle: string): number => hay.split(needle).length - 1;
     const typed: string[] = [];
     for (const heading of views.eliteSummons.order) {
       const child = eliteSummon(heading)!.child;
       for (const quoted of [`'${child}'`, `"${child}"`, `\`${child}\``]) {
-        const more = count(text, quoted) - count(other, quoted);
+        const more = count(text, quoted);
         if (more > NONE) typed.push(`${quoted} ${more} times (the child of ${heading})`);
       }
     }

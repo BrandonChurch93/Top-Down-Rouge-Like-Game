@@ -11,7 +11,7 @@ import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
 import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
-import { eliteChild, eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
+import { eliteChild, eliteClass, eliteHas, eliteListed, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
 import { eliteLaneChevrons } from './way';
 
@@ -216,14 +216,15 @@ export interface Whom {
 /** "eligible unlinked walking regular" (l.42): a walker of any land. */
 const WALKERS: Whom = { gaits: ['Walk'], ownLand: false, names: null };
 /**
- * "eligible walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)" (l.119): the Weald is the
- * Alpha's own land, and the brackets are the card's list (the manager's BUILD-31, item 7a: "Pack Snarl links
- * Briar Thrall, Dire Wolf and Briarling and no other"). The Briarling is a Bramble Pod's child
+ * "eligible walking or running Weald regular (...)" (l.119): the Weald is the Alpha's own land, and the
+ * brackets are the card's list (the manager's BUILD-31, item 7a: "Pack Snarl links Briar Thrall, Dire Wolf and
+ * Briarling and no other"). The names are the data's, asked by the card's heading (./reads.ts, `eliteListed`;
+ * views.eliteNames, the key rallyBodies: the keeper's row O2449, its remainder) and typed nowhere here: held by
+ * tests/sim/enemies/elites/names-of-the-data.test.ts. One of them is a Bramble Pod's child
  * (ENEMIES-rosters.md l.198, "splits into 3 Briarling children on death"), which the shared rally leaves out
- * (ENEMIES-behaviours.md l.414, "pets or children") and this card names. The names are held to the data's
- * When line of the card by tests/sim/enemies/elites/rallies.test.ts.
+ * (ENEMIES-behaviours.md l.414, "pets or children") and this card names: tests/sim/enemies/elites/rallies.test.ts.
  */
-const SNARL_PACK: Whom = { gaits: ['Walk', 'Run'], ownLand: true, names: ['Briar Thrall', 'Dire Wolf', 'Briarling'] };
+const snarlPack = (heading: string): Whom => ({ gaits: ['Walk', 'Run'], ownLand: true, names: eliteListed(heading) });
 /**
  * "at least one unlinked mire regular is inside 3.00 L" (l.206, the toll's gate): the mire is the Witch's own
  * land, and the line names no gait. Whom the toll links is `WALKERS` above: "snapshots up to 5 eligible walking
@@ -914,7 +915,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // ring, radius 3.20 L, pulses outward with jagged fang-notches for 0.80 s" (l.120), "plus howling ring and
     // ally speed-streak overlay" (l.124); the lead's ruling of Dec 5, 2026, 5:56 AM MT, "both 'aura' ... each a
     // broken ring that never hurts". The fang notches are the painter's, by the card.
-    rallyCard(s, 117, SNARL_PACK, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link'], false, '', null, 'aura');
+    rallyCard(s, 117, snarlPack(s), eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link'], false, '', null, 'aura');
   }
 
   // 4. Elder Briar Witch (l.130).
