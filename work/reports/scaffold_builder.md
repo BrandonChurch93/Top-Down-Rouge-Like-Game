@@ -1,5 +1,41 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 6:31 AM MT: sb16, ONE HEAD OVER MAIN 57b00891 (round C): THE SAVE'S ROWS, FLOOR READER 9's NINE LINES, THE LINED WELL OF SETTINGS (settings.172, THE RIM MEASURED CURED), THE APP BUILDER'S CURE OF THE HANDS' RED UNDER IT; A SLIP OF MINE FOUND AND MENDED (tests/ui/hud-over)
+
+MANIFEST not moved by me (main's round C moves it; it comes under with main). Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The code head:** b6800c9e41a3376ef4cd7f36673fe359663e4fe8 on `agent/signs-b-b319`; this report is one commit over it and moves no code. First parents over 1a337548 (sb15's report):
+- 2322ec74: merge of d80a210782259f7968a73c575c156d3b51378e15 (`agent/signs-b-b319-well`, the lined well, over G2's 2f66ce1e), with G2's yes of 5:08 AM MT ("YES to your pick: lay d80a2107 over your line and offer it to the lead as ONE head"). Two knots: `tests/tools/skips.list.ts` (both notes kept) and `parts/PARTS.json` (made again by its tool).
+- a9cf3e46: merge of the screens app builder's 3f875a4449a3b908a581333e37f536a81ac1723f, ONCE. It brings his cure of hand-title-seal (red 72d0d2a0, green dc49fd79, `src/ui/binders/level_up.ts`), his three comments of my core.ts (fff2c7ad, no line of code), floor readers 7, 8 and 10's tests, AND main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (round C). I did not lay main twice: a first merge of main alone was begun and taken back (git merge --abort) when he named the head with main under it. Two knots, no file of src crossed: `tests/tools/skips.list.ts` (his file, which is main's, and floor reader 9's note and row of remap-pad-alone kept) and `parts/PARTS.json` (made again). `pipeline/PICTURE-MEMORY.tsv` had no knot but his was not current on the joined tree (`--check` FAIL); made again by `node src/app/doorways/picture-memory.mjs`: PASS, peak 298.6 MB of 300 MB (main stood at 298.4 by its landing's word, STATED; 1.4 MB of room now).
+- 6b8542b8 GREEN: one word of a comment of mine in core.ts (below, THE SLIP).
+- b6800c9e: `parts/PARTS.json`, six parts main holds built (weapon:plague_mire, fusion:cathedral_of_dawn, fusion:comet_flail and their three weapon_effect rows) stood as stand-ins in the app builder's file and so in my join: `tests/tools/parts-rule.test.ts` red (1). Written by `node pipeline/parts.mjs --state`, the command the test names. The two screens this line holds built (resume_panel, codex_armoury) and the icons marks.arrow, marks.plus stand built. THE SAME RED STANDS ON HIS 3f875a44 (READ: his file holds the six as stand-ins); told to him.
+
+**THE SLIP, MINE:** `tests/ui/hud-over.test.ts` l.175 lets `src/app/core.ts` hold no `slot ` (the word and a space). My comment of a1a19d70 (O1360, sb10) held "its slot is". So that test was RED on every head of mine since, 28aa4e58 (in the lead's list) and a1e43d5a among them; I did not ride tests/ui on them and did not see it. The app builder found the same word in three comments of his and told me. Red on a9cf3e46 (1 of 10), green on 6b8542b8 (10 of 10). What I do from now: tests/ui whole rides before a head of mine that moves core.ts.
+
+**settings.172, THE RIM OF THE LINED WELL: CURED.** MEASURED on the built page of b6800c9e (software drawing, 24 stills, the six groups of Settings in four windows, no fault of the page, 0 requests to another site; the same figures on 2322ec74 before the merge):
+- computer 1920x1080: rim rows y 235 and y 935 (1,036 px each), rim columns x 610 and x 1651 (695 px each), the same in all six groups. At x 1131: y 234 (34,29,26), y 235 (119,91,35); on Dec 9 y 235 read (36,27,13), the rim lost.
+- iPad 2048x1536: rows y 372 and y 1409 (1,346 px), columns x 588 and x 1947 (1,024 px), all six groups; each side a bright line and a half line, alike on the four sides.
+- sideways phone 2556x1179: rows y 498 and y 1048 (2,071 px), columns x 235 and x 2320 (535 and 536 px), all six groups.
+- upright phone: its layouts hold no well (no such element in `group_*_upright_phone.json`); nothing to read.
+- SEEN by me: the Display group on the computer and on the sideways phone, the rim whole on four sides. The stills are scratch (`out/work/sb15/`, in no commit).
+What cured it I did not prove by taking it out: READ, the painter's line 289d3673 (`src/ui/whole-px.ts`, `boxDrawn`), which G2 named on Dec 9 as what the well waited on, is in the tree; no line of my five files changed since the fault was measured. THE GUARD stands: a working look, not called finished before Brandon approves the look sample.
+G2's line, to be said with this head (STATED, 5:08 AM MT): "your head and my 9cb0e4ed both hold 2f66ce1e, so they join clean there; what my 9cb0e4ed lays after 2f66ce1e (O2521, O2546, O2568, the kit's made files) is not in yours."
+
+**MEASURED on b6800c9e, niced 15, one at a time, nothing else running beside each, tree clean:**
+- `npx tsc --noEmit -p .` exit 0.
+- tests/app whole: 172 files passed; 2,508 passed, 2 todo; 425 s. The hands' four of hand-title-seal are green (the red of sb14 and sb15 is gone with dc49fd79). Run twice (once on 6b8542b8: the same counts).
+- tests/ui whole (binders among them): 356 files passed, 1 skipped; 3,623 passed, 5 expected fail, 6 skipped; 2,034 s.
+- The quick list (tests/page, core, engine-math, no-clock, scenes/level/standins, tools, doorways, packs/save-ids, packs/rules, data/worked-settings-equal): 79 files passed, 1,116 passed; 100 s.
+- `node tools/skips.mjs --check` PASS (150 rows); `node pipeline/parts.mjs --check` PASS; `node src/app/doorways/picture-memory.mjs --check` PASS.
+- `node tools/build.mjs` exit 0; 0 outside addresses that could be loaded.
+- NOT RUN on this head: the whole `npm test`, the gate, replay, the stored rides' check, hostcheck, the seams, tests/sim, tests/lands, tests/world, tests/scenes but the stand-ins, the pipeline's tests, the browser checks but my 24 stills.
+
+**What this head holds over main 57b00891 (by `git diff` against 3f875a44, 28 paths):** the save's rows as in sb14 (O286 and O354's doors, U020: `src/app/earned-doors.ts`, `earnDoors` in core.ts, the tests), floor reader 9's nine lines (sb15) and his tests (d48c3634, e5132c9e), the well (`src/ui/lined-well.ts`, three lines of `src/ui/binders/settings.ts`, `tests/ui/binders/g2-lined-well.test.ts`, lent lines of G2's two tests), the made tables. The two working picks stand as the lead ruled (a boss is any fight of a level's list; the stage a ride begins with opens no door).
+
+**DISK:** 2,141 MB free at the end. Main's round C weighed 992 files, 327 MB raw (by the trees' sizes, before the merge); free space fell from 2,633 to 2,125 MB with it. Said to the lead before each of the two fetches (5:24 and 5:30 AM MT). My cone stays whole (a narrower checkout is the lead's word to give).
+
+**HELD, NOT LAID (lines for my files that came while this head was measured; the app builder decides when):** floor reader 7's eight lines of core.ts for O1365 (the deaf moment; his f9f3a1b5, `src/app/deaf-moment.ts`); floor reader 10's row O2600 (the ending owed after the last lord: settle.ts l.45, roads.ts, core.ts; his red 5fe705ed, `tests/app/ending-road.test.ts`, 6 failed of 8 by his measure, STATED). Both after this head.
+
 ## Dec 10, 2026, 5:06 AM MT: sb15, FLOOR READER 9's NINE LINES LAID IN core.ts AND roads.ts (the family of the controller's caps; a controller alone opens its own list; GAME-PLAN-settings.md l.309), HIS TESTS; THE APP BUILDER'S f5df2a4c UNDER; THE HANDS' RED STANDS, SO THIS HEAD IS NOT HANDED TO THE LEAD
 
 MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
