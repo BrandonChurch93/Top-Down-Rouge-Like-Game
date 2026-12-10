@@ -374,7 +374,7 @@ export interface WorldItem {
    * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
    * plays none. Each is absent where the rules do not write it, on a dead body but for the one word 'aloft'
-   * (below) and on one going off, and
+   * and the two ticks of a death in its opening (below) and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
    * and `until`, status (R104, the last paragraph here), the warning of a fight's neutral ground (the
    * ground's own `state`, `stateSince` and `until` and never a `card`; the last paragraph at `since`),
@@ -412,6 +412,15 @@ export interface WorldItem {
    * item says the bit `open` of `flags` where, at the last tick the scene saw it alive, its fight was open
    * on it and its living item's `state` was the word `opening` (the fight's own body: a giant, a boss, a
    * lord; a death in an open recovery or a wall stun says none); it says no word of `state` for it.
+   * AN ITEM THAT SAYS THAT BIT SAYS TOO `stateSince` and `until` (the lead's ct46 of Dec 10, 2026,
+   * 2:02 AM MT), as its living item said them at that tick: the first tick of the state it stood in and the
+   * tick that state was to end (the opening's own, where its owner's step is the opening). With `deadAt` a
+   * painter reckons what the body showed at the blow, `until` less `deadAt` as `until` less the picture's
+   * tick of a living body (game-plan/ENEMIES-bosses.md l.223, "a tiny freeze", which holds the picture of
+   * the blow). Each is absent where the living item said none, and on every dead body that does not say the
+   * bit; where such an item says the word 'aloft' the two ticks are these. No name of a key and no `card`
+   * comes with them. Written by the scene from the sha of that order on; before it no dead item says
+   * either. To undo: the clause.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;

@@ -72,7 +72,7 @@ describe('a dead body\'s item: the word \'aloft\' of `state`', () => {
     expect([aloft.state, aloft.stateSince, aloft.until, aloft.card]).toEqual(['aloft', undefined, undefined, undefined]);
     const said = sentence('readonly state?: string | undefined;');
     for (const bound of [
-      'on a dead body but for the one word \'aloft\' (below)',
+      'on a dead body but for the one word \'aloft\' and the two ticks of a death in its opening (below)',
       'On a dead body (an item with `deadAt`',
       '`state` \'aloft\' where its owner said the body aloft (Enemy.pose \'air\') at the last tick the scene saw it alive, with no `stateSince`, `until` or `card`',
       'a body that died on the ground says no state, as before',
