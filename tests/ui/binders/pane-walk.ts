@@ -13,12 +13,41 @@ export interface Shown { address: string; x: number; y: number; whole: boolean }
 /** A window is walked in steps of this part of its own length: a picture no longer than that is whole at one stop. */
 export const PART = 2;
 
-/** A look at rest: where its windows stand is not asked. STAND-IN of the red: nothing is walked. */
+/** Two places of one picture, read at two stops, lie within this of each other (the stops are not whole pixels). */
+const NEAR = 1;
+
+/**
+ * The pictures of a look: `draw` composes it with its windows moved as told (none told: at rest). It is read at
+ * rest, and then with each window that moves (and follows no other: a window that does moves with its lead) set
+ * at every stop of its way: a `PART`th of its own length on from the last, and its end. A picture that meets a
+ * moved window is taken for a thing the window shows, and its place is told as the window at rest would show it.
+ */
 export function picturesAcross(draw: (scroll: Record<string, number>) => Composed): Shown[] {
   const out: Shown[] = [];
-  for (const item of draw({}).items) {
-    if (item.kind === 'text' || item.art === undefined) continue;
-    out.push({ address: item.art.address, x: item.rect.x, y: item.rect.y, whole: item.clip === undefined });
+  const read = (made: Composed): void => {
+    const moved = made.scrolls.filter((list) => list.at > 0);
+    for (const item of made.items) {
+      if (item.kind === 'text' || item.art === undefined) continue;
+      const r = item.rect;
+      const by = moved.find((list) => r.x < list.rect.x + list.rect.width && r.x + r.width > list.rect.x && r.y < list.rect.y + list.rect.height && r.y + r.height > list.rect.y);
+      const x = r.x + (by !== undefined && by.axis === 'x' ? by.at : 0);
+      const y = r.y + (by !== undefined && by.axis !== 'x' ? by.at : 0);
+      const address = item.art.address;
+      const had = out.find((p) => p.address === address && Math.abs(p.x - x) < NEAR && Math.abs(p.y - y) < NEAR);
+      if (had === undefined) out.push({ address, x, y, whole: item.clip === undefined });
+      else if (item.clip === undefined) had.whole = true;
+    }
+  };
+  const rest = draw({});
+  read(rest);
+  for (const list of rest.scrolls) {
+    if (list.lead !== undefined || list.over <= 0) continue;
+    const step = (list.axis === 'x' ? list.rect.width : list.rect.height) / PART;
+    for (let stop = step; ; stop += step) {
+      const to = Math.min(stop, list.over);
+      read(draw({ [list.name]: to }));
+      if (to >= list.over) break;
+    }
   }
   return out;
 }
