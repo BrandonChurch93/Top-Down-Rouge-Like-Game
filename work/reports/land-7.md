@@ -3,6 +3,920 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 12: THE KNIGHT WHO TURNS HARD AFTER EACH LUNGE OF THE POUNCE CHAIN (Dec 9, 2026; written 7:25 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. It takes up the line piece 9
+named NOT DONE: game-plan/ENEMIES-bosses.md l.643, "turn hard after each lunge".
+
+### What the sha holds
+
+- `tests/lands/la7/giant-pounce.test.ts` grows from 34 tests to 52, all pass, no expected fail, no new row
+  in `tests/tools/skips.list.ts`. HOLD's and STAND's tests are as they were.
+- A third way, TURN, both seeds, three Chains each: as STAND through the first lunge; from each lunge's end
+  the knight rides at a right angle off the line of the lane whose lunge is next, to the side of it the
+  ring's middle lies on, to the Chain's recovery. The 8 tests each way holds (the When, the lane's form, the
+  tell, the lanes' count and spacing, the aim, the lunge's pace, the hurt's place) run on TURN as well.
+- Held on TURN (l.643): a later lane that reached the place he stood on as the first lunge ended, and did
+  not hurt him, is one he rode clear of (his widest gap from it in its lunge at least his hurt radius), and
+  each ride has one. The STAND test beside it holds that every such lane hurts the knight who stands: so a
+  lane that did not hurt this knight was left by his turn.
+- NOT held, and said in the file's head: that the turn always saves him (below), and "a straight line away
+  loses to three lunges" (the keeper's row O2464).
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-pounce.test.ts` | 52 passed, 5.29 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 11 files, 256 passed, 2 expected fail (D1, D2), 93.76 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites | TURN made to stand in place of turning, the file run, the file put back (`cmp` same) | 2 failed, 50 passed |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`, the file's own say)
+
+| Way | Seed | Chains | Later lanes that reached where he stood | Hurt by them | Not hurt |
+| --- | --- | --- | --- | --- | --- |
+| STAND | 20261202 | 3 | 2 | 2 | 0 |
+| STAND | 20261203 | 3 | 3 | 3 | 0 |
+| TURN | 20261202 | 3 | 3 | 1 | 2 |
+| TURN | 20261203 | 3 | 3 | 1 | 2 |
+
+- The four lanes the turn saved him from: 12 or 13 ticks of lunge (a whole lane is 18), their told shape
+  0.12 to 0.17 L from his middle where he stood; his widest gap in the lunge 0.80 to 0.85 L.
+- The two it did not: the shortest lanes, 9 and 11 ticks of lunge, their told shape 0.02 and 0.08 L from
+  his middle where he stood; he was hurt 0.07 L from where the lunge's first tick found him, his gap 0.17
+  and 0.18 L
+  (his hurt radius is 0.32 L). From a lunge's end to the next lunge's first tick are 9 ticks, the crouch
+  (`crouch_s`, l.641): all a Chain's lanes are told before its first lunge begins, so the turn bends no
+  lane, it only leaves one; at the rounded end of a lane cut short at his feet 9 ticks are not enough.
+  A row for the keeper (sent with this piece), no mark in the code (the lead's ld7h).
+- MEASURED on the way to this form: with the turn taken to the side the knight is on (a hair off the line,
+  by rounding), 3 of 6 Chains hurt him: where he holds, the ring's wall is at his back, and the turn slid
+  him along the wall toward the giant (his steer -999, 44; his step -0.015, -0.026 a tick). Hence the pick
+  of the ring's middle's side.
+- HOLD (as piece 9): not hurt, 3 Chains each seed.
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- "Turn hard after each lunge" is ridden as: stand through the first lunge, then from each lunge's end at a
+  right angle off the next lane's line. To undo: `turn`.
+- The side is the ring's middle's (on the line itself: his own). To undo: one line of `turn`.
+- "Reached where he stood" is the told shape under his hurt radius from his place on the step the first
+  lunge ended; "rode clear" is his widest gap in the lunge at least his hurt radius.
+- The test holds that the turn saves him at least once a ride, not each time: the two misses are a question
+  of the plan (l.641's crouch against l.643's answer), sent to the keeper, marked nowhere.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: a knight who turns while riding (these three ways stand or hold through the first lunge); a
+  Chain of three lanes on TURN (each TURN Chain had two: the third was cancelled, cause not read here); the
+  Snap on the judged window `wide`; the giants' inherited moves (Giant Hook, Giant Cut-in, Giant Shield
+  Shove) are told in these rides and not held; a second Slam ridden round; critical blows on the open back.
+- The lords' cure of D2 (915f2457) is not merged: it waits the lead's TAKEN for this head's round. D1 (the
+  enemies' cure, O2359) and D2 stand, marks and rows.
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
+## LAND-7 11: THE KNIGHT WHO RIDES ROUND BEHIND THE BULWARK SLAM, AND ITS OPEN BACK (Dec 9, 2026; written 7:15 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. It takes up the two lines piece
+10 named NOT DONE: game-plan/ENEMIES-bosses.md l.662 (the open back) and l.663 ("ride round behind it").
+
+### What the sha holds
+
+- `tests/lands/la7/giant-rings.test.ts` grows from 58 tests to 74, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The Rally's tests and the Slam's STAND and OUT tests are as they were, but a
+  Slam ride now ends at the last card's recovery's end (`recovery_s` of the kit), not at its first tick.
+- A third way for the Slam alone, ROUND, both seeds: between cards the knight keeps `from_L` and one band's
+  thickness from the giant; from the tell he rides round the mark's middle at that distance, the way whose
+  quarter point is nearer the ring's middle, a twelfth of a turn ahead of himself each step, to the point
+  dead behind, and stays to the recovery's end. Ridden to ONE card (see the picks).
+- Held on ROUND (l.659 the gap, l.663): the card told once, to its recovery; the mark, the tell, the strike,
+  the band and the hurts by the same tests as the other ways; a side is taken; through the whole strike his
+  middle is past the arc's edge (`deep` over 0), between the card's near and far ends; hurts 0.
+- Held on ROUND (l.662 "its back is open"): each blow of his on the giant in the recovery falls while the
+  fight says open, from the half behind; each that has a plain amount of its weapon in the ride is a plain
+  amount and `open_bonus_giant`; at least one is judged.
+- Held on STAND (l.662 "hits from the front land on the planted shield at normal damage"): each blow of the
+  recovery falls while open, from the front; each is a plain amount or a plain amount and the bonus, nothing
+  else; a weapon is found whose blows there are plain alone, and in the same seed's ROUND that weapon's
+  blows of the recovery all took the bonus; at least one weapon struck from both sides.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-rings.test.ts` | 74 passed, 7.59 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 11 files, 238 passed, 2 expected fail (D1, D2), 94.21 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites | the bonus taken out of the ROUND test's line, the file run, the file put back (`cmp` same) | 2 failed, 72 passed |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`, the file's own say)
+
+| Seed | Told at tick | Tell | Side | Least angle past the arc's edge | From the giant | Hurts | Blows in the recovery |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261202 | 536 | 72 | -1 | 0.77 rad | 1.59 L | 0 | 20, all 3.13 rad off the mark's line |
+| 20261203 | 535 | 72 | 1 | 0.76 rad | 1.58 L | 0 | 20, all 3.12 rad off the mark's line |
+
+- ROUND, blows of the recovery against the ride's plain amounts (not critical): seed 20261202, 20 judged,
+  20 a plain amount and the bonus (Greatsword 22.68 over 15.12, Longbow 24.3 over 16.2, Fireball 30.78 over
+  20.52; 13 ticks of a status; 4 of the Blight Curse). Seed 20261203, 20 judged, 20 with the bonus
+  (Greatsword 38.49 over 25.66, Iron Bulwark 40.63 over 27.09, Fireball 32.08 over 21.38, the Censer 6.42
+  over 4.28; 14 ticks of a status; 2 of the Blight Curse).
+- STAND, the same from the front: seed 20261202, 28 blows in 3 recoveries: Longbow 3 and Fireball 2 plain
+  alone; 12 ticks of a status (the Fire mutation's) with the bonus; the Blight Curse 4 with the bonus and 7
+  that fit either way. Seed 20261203, 37 blows: Iron Bulwark 3 and Fireball 3 plain alone; 20 ticks of a
+  status with the bonus; the Blight Curse 1 with the bonus and 10 that fit either way.
+- So the same weapon is plain on the shield and takes the bonus from behind: Longbow and Fireball on seed
+  20261202, Iron Bulwark and Fireball on seed 20261203. The bonus read of the kit is 0.5.
+- From the front, a tick of a status and a blow of the Blight Curse take the bonus. STATED (read of
+  src/sim/boss/index.ts, onShield, and src/sim/contract/hits.ts, hitOrigin): a strike with no place on the
+  ground has no side and takes the bonus, the boss's marked PICK on l.662. No row sent: it is his marked
+  pick, not a new finding. The event enemyHit names no place of a knight's blow (its `from` is a foe's
+  blow's), so the test cannot tell such a blow from a cut, and holds the front as written above.
+- UNKNOWN: why the Blight Curse's plain amounts hold a pair one and a half times apart (0.257 and 0.385;
+  0.339 and 0.508) with nothing open before the step or after it. Its small blows fit either way for that.
+- MEASURED with the probe before this file's form (not with the handed file): a knight who keeps 1.6 L is
+  seldom told the Slam again: seed 20261202, 3 Slams in 14,307 steps; seed 20261203, 1 in 36,000 (the cap).
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- ROUND keeps `from_L` and `band_L` from the giant (1.6 L): inside the arc's ground, so the way round is
+  short enough for the tell at the knight's ride speed. To undo: `ROUND_L`.
+- ROUND is ridden to one card (`ROUND_TIMES`): so near, the giant seldom tells the Slam again (above).
+- The side is the one whose quarter point is nearer the ring's middle; the lead ahead is a twelfth of a turn.
+- A blow's side is where the knight stood before the step: the event names no place of his blow.
+- A weapon's plain amounts are those of its blows in the same ride with nothing open before the step or
+  after it, not critical, cut by no guard; a blow of a weapon with none is not judged. No amount is typed.
+- The front is held as "plain, or plain and the bonus, and a weapon plain there takes the bonus behind":
+  the boss's pick lets a strike with no place take the bonus in front, and the event does not name it.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: a knight who turns hard after each lunge of the Pounce Chain (l.643); the Snap on the judged
+  window `wide`; the giants' inherited moves (Giant Hook, Giant Cut-in, Giant Shield Shove) are told in
+  these rides and not held; a second Slam ridden round; critical blows on the open back.
+- The lords' cure of D2 (915f2457, his mail, "NOT for B2") is not merged: the lead's ld7f binds the merge
+  to his naming it TAKEN for this head's round. D1 (the enemies' cure, O2359) and D2 stand, marks and rows.
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
+## LAND-7 10: THE LAND'S OTHER TWO GIANTS' CARDS RIDDEN: THE WARCRY RALLY AND THE BULWARK SLAM (Dec 9, 2026; written 7:04 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. With this piece each of the
+land's three giants (read of the data: LA7.1, LA7.2, LA7.4) has its added card ridden on the real loop.
+
+### What the sha holds
+
+- NEW `tests/lands/la7/giant-rings.test.ts`: 58 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The plan's lines: game-plan/ENEMIES-bosses.md card G1 l.625 to l.633, card G4
+  l.656 to l.664, l.108.
+- The fights are asked of the data: the Giant Redcap Cutthroat (made of the Swarmer, LA7.1 at 300 s, the
+  Warcry Rally) and the Giant Blackthorn Knight (made of the Heavy, LA7.4 at 210 s, the Bulwark Slam). The
+  hand is elite-ride.ts's. Between two cards the knight keeps the middle of the card's struck ground from the
+  giant; from a card's tell to its recovery he goes one of two ways, both seeds of the bed: STAND, and OUT
+  (rides out past the far end and three of his hurt radii). A ride ends at the third card's recovery.
+- Held for both cards, on each of the 8 rides: 3 cards told, each to its recovery; the mark told from the
+  giant's middle over the struck ground (G1 a ring 0 to `to_L`; G4 an arc `from_L` to its far end with the
+  gap behind, its line at the knight), of the card's code and class; the tell the card's or the first loop's
+  longer one; the strike the card's; the recovery said on the tick the strike ends; in the strike a band no
+  thicker than the card's grows from the near end to the far end and no farther; a hurt is of the card's
+  class, in the strike, and where the band reaches his hurt circle; the STAND knight is hurt by each card;
+  the OUT knight, clear of the far end by his hurt radius through the strike, is not hurt.
+- Held for the Rally alone: no hurt of it moves the knight who stands (l.630, LR69); no two Rallies with no
+  other tell between (l.627 "once per loop"); as many entry marks as the cap, on the ring's wall, from the
+  tell to the strike's end (l.628); as the strike begins the land's own regular (the Redcap Cutthroat, by the
+  roster's Behaviour) comes as helpers that fill the cap, each at least `boss_helper_clearance_L` from the
+  knight (l.627, l.630, l.108); never more helpers alive than the cap.
+- Held for the Slam alone: told with the knight within the When's range, middle to middle (l.658); no helper.
+
+### MEASURED
+
+- 7:00 PM: `nice -n 15 npx tsc --noEmit` exit 0; `LA7_SAY=1 nice -n 15 npx vitest run
+  tests/lands/la7/giant-rings.test.ts`: 58 passed, 7.20 s.
+- 7:02 PM, alone on the machine: `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 11
+  files, 222 passed, 2 expected fail (D1, D2 as before), 0 failed, 95.05 s.
+- 7:03 PM: `nice -n 15 npm run build` exit 0; `node tools/skips.mjs --check` exit 0 read of the command
+  itself, 140 rows. A CORRECTION of how LAND-7 9 read it: there the exit was read behind a pipe to `tail`
+  (the tool's line said PASS, the exit was the pipe's); the list is the same in both heads, so 7:03 PM's
+  reading stands for both.
+- NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### What the rides read (the ring locked at tick 182 in all 8)
+
+| card, way, seed | told at ticks | tells | hurts a card | helpers came |
+|---|---|---|---|---|
+| Rally STAND 20261202 | 507, 1011, 1503 | 66, 54, 54 | 15, 14, 15 | 6, 6, 6 |
+| Rally STAND 20261203 | 508, 1012, 1966 | 66, 54, 54 | 15, 15, 15 | 6, 6, 6 |
+| Rally OUT 20261202 | 507, 1055, 1569 | 66, 54, 54 | 0, 0, 0 | 6, 6, 6 |
+| Rally OUT 20261203 | 508, 1012, 1966 | 66, 54, 54 | 0, 0, 0 | 6, 6, 5 and 1 felled in the step it came |
+| Slam STAND 20261202 | 538, 1122, 1694 | 72, 60, 60 | 20, 20, 20 | none |
+| Slam STAND 20261203 | 537, 1121, 2713 | 72, 60, 60 | 20, 20, 20 | none |
+| Slam OUT 20261202 | 538, 1169, 1787 | 72, 60, 60 | 0, 0, 0 | none |
+| Slam OUT 20261203 | 537, 1123, 2716 | 72, 60, 60 | 0, 0, 0 | none |
+
+- The hurts are many a card because the hand puts the safety after a hit out: the band hurt him on every tick
+  it lay on him (the Rally's 0.6 L band 14 or 15 ticks of its 30, the Slam's 20 of its 48). "Once" is the
+  safety's, not held here. No hurt moved him (0 L on all 209 hurts, the Slam's too).
+- The Rally: strike 30 ticks, the band [0, 0.08] to [1.9, 2.5] L; 6 marks within 2e-15 L of the wall; the
+  helpers all `enemy_la7_redcap_cutthroat`, the nearest 2.12 L from the knight (the clearance is 2 L), the
+  farthest off its mark 0.46 L. The Slam: strike 48 ticks, the band [1, 1.06] to [3.4, 4] L; its line within
+  7e-16 radians of the knight; told with him 2.35 to 2.38 L away.
+- The STAND knight stood 1.10 to 1.20 L (Rally) and 2.35 to 2.42 L (Slam) from the mark's middle; the OUT
+  knight was 3.41 L or more (Rally, far end 2.5) and 4.91 L or more (Slam, far end 4) through the strike.
+- The order of his tells was two inherited, then the card, on seed 20261202. On seed 20261203 one loop of
+  the Rally's and two of the Slam's went by with an inherited tell in the card's place (the same in both
+  ways). STATED of the boss's code, not measured: a card whose way-out check or When fails falls to the
+  plain attack. Which it was is UNKNOWN to a test of this folder.
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- Three cards a ride (`TIMES`), two ways, the first level that holds each giant. To undo: the names.
+- Home is the middle of the struck ground; OUT's place is the far end and three hurt radii; where the ring's
+  wall is in the way the place is turned round the giant by twelfths of a half turn. To undo: `place`.
+- The band is read after the step, so a hurt's place is held within one tick of the band's growth.
+- "Six regulars enter" is held as: those alive before, those that came and those felled in the step they
+  came in fill the cap.
+- "At least 2 L from the rider" is held from where the knight was before the step or after it, the farther.
+- The knight "is not moved" is held for the Rally (the card says it); for the Slam it is only measured.
+- "Once per loop" is held as no two Rallies in a row among his tells: a loop's bounds are not in the events.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the Slam's open back (l.662) and the knight who rides round behind it (l.663); a knight who
+  turns hard after each lunge of the Pounce Chain (l.643); the Snap on the judged window `wide`; the three
+  giants' inherited moves (Giant Hook, Giant Cut-in, Giant Shield Shove) are told in these rides and not held.
+- The lords' cure of D2 is pushed (915f2457, his mail of 6:59 PM, "NOT for B2"). Not merged: the lead's
+  ld7f binds the merge to his naming it TAKEN for this head's round. D2's mark and row stand.
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
+## LAND-7 9: THE GIANT GLOAM HOUND'S POUNCE CHAIN RIDDEN; THE ECHO FILE FOLDED ONTO THE SHARED HAND (Dec 9, 2026; written 6:52 PM MT, the clock read)
+
+Without the lead's word (rule 24). Two things in one head; no stored ride and no MANIFEST moved; no file
+outside `tests/lands/la7/` and this report touched; no boss land file edited, so no head merged under.
+
+### What the sha holds
+
+- THE FOLD (commit d2f70900): `tests/lands/la7/countess-echo.test.ts` now rides on the hand of
+  `tests/lands/la7/elite-ride.ts` in place of its own copy (the NOT DONE of LAND-7 8). `elite-ride.ts`
+  gained `earliestOf` (the earliest slot, the echo's choice), `Window` and `wholeIn`. No test changed.
+- NEW `tests/lands/la7/giant-pounce.test.ts`: 34 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The plan's lines: game-plan/ENEMIES-bosses.md card G2, l.635 to l.644, l.608.
+- The fight is asked of the data: the land's first level whose list of fights holds a giant made of the Pack
+  Flanker (LA7.2, the fight at 300 s, the Giant Gloam Hound). The hand is elite-ride.ts's, put one tick
+  before the fight's second. The bed's rider steers till the ring is locked; then the knight rides one of two
+  ways, both seeds of the bed: HOLD (each tick to the middle of the When's band, 4 L, on his own side of the
+  giant) and STAND (the same, but he stands from a Chain's first lane to its recovery). A ride ends at the
+  third Chain's recovery.
+- Held, on each of the 4 rides: the fight is come to and 3 Chains are told, each to its recovery; each Chain
+  begins with the knight `from_L` to `to_L` from the giant, middle to middle (l.637); each lane is marked
+  'chevrons' with a box as wide as the card says and no longer than it says, of the card's code and class
+  (l.638); a lane's tell is the card's or the first loop's longer one, the same for a Chain's lanes, the
+  longer never after a plain one; a Chain has 1 to `lanes` lanes, each shown a lunge and a crouch after the
+  last (l.638 "0.45 s apart", l.641); the first lane runs from the giant's middle at the knight, each next
+  from the end of the last at the knight where he then is (l.638); a lunge's ticks are its lane's length at
+  the card's pace, a whole lane in the card's time (l.640), and the recovery is said on the tick the last
+  lunge ends (l.641); a hurt by the card is of its class, in a lane's lunge, once a lane, and where the told
+  shape reaches his hurt circle (l.640 "Hit each").
+- Held on STAND alone: a lunge whose told shape reaches the knight who stands hurts him once, and there is
+  such a lane in each ride.
+- No number of the game is typed: every time and length is the kit's (`kitOf(data, 7).giant.pounce`), the
+  first loop's time `firstLoopExtraTellS`, the hurt radius `rider_hurt_radius_L`.
+
+### MEASURED
+
+- 6:37 PM, the fold: `npx tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest run tests/lands/la7/countess-echo.test.ts`
+  25 passed, 27.71 s; the say of its 12 rides compared with the say before the fold, `cmp`: the same bytes.
+- 6:47 PM: `nice -n 15 npx tsc --noEmit` exit 0; `LA7_SAY=1 nice -n 15 npx vitest run
+  tests/lands/la7/giant-pounce.test.ts`: 34 passed, 4.85 s.
+- 6:50 PM, alone on the machine: `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 10
+  files, 164 passed, 2 expected fail (D1, D2 as before), 0 failed, 93.62 s.
+- 6:50 PM: `node tools/skips.mjs --check` exit 0, 140 rows. 6:51 PM: `nice -n 15 npm run build` exit 0.
+- NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### What the rides read (LA7.2, seeds 20261202 and 20261203; the ring locked at tick 182 each time)
+
+| ride | Chains by lanes | lanes told | hurts by the card |
+|---|---|---|---|
+| HOLD 20261202 | 2, 1, 2 | 5 | 0 |
+| HOLD 20261203 | 3, 3, 3 | 9 | 0 |
+| STAND 20261202 | 2, 1, 2 | 5 | 2 (lane 2 of the first and of the third Chain) |
+| STAND 20261203 | 2, 2, 2 | 6 | 3 (lane 2 of each Chain) |
+
+- The card IS told to a knight who keeps the When's distance: 12 Chains, 25 lanes in the 4 rides; the first
+  lane told with him 2.92 to 3.87 L away. One Giant Cut-in was told before the first Chain in each ride. This
+  is the answer the rides give to the keeper's row O2383 (told 0 times in the ten stored rides, whose rider
+  rides nearer than the When's near end).
+- Tells: 66 ticks in the first Chain (54 and the first loop's 12), 54 after; lanes 27 ticks apart; a whole
+  lane 2.25 L in 18 ticks; cut lanes 0.67 to 1.89 L in 6 to 16 ticks. No mark slid (no hold of his met).
+- The geometry is exact: a lane's start lay within 2e-15 L of the giant's middle or the last lane's end, and
+  its line within 2e-15 of the line to the knight.
+- 12 of the 25 lanes were cut short, and 9 of the 12 Chains had fewer than three lanes. STATED of the boss's
+  code (src/sim/boss/index.ts, lungeFrom, showNextLane), not measured by a test: a lane ends at the ring's
+  wall or at a solid, and a later lane with no run, or one that leaves no way out, is cancelled with those
+  after it. Which of the two it was each time is UNKNOWN: a test of this folder cannot read it.
+- The HOLD knight was never hurt in 6 Chains, 14 lanes: he rides straight away from the giant as it lunges.
+  The plan's l.643 says "a straight line away loses to three lunges". Not a rule of the card, so no expected
+  fail; sent to the keeper as a question of the play test.
+- The STAND knight was hurt by lane 2 five times (the told shape 0.08 to 0.29 L from his middle, his hurt
+  radius 0.32 L) and never by lane 1 (2.25 L long, told with him 2.94 L or more away).
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- Three Chains a ride (`TIMES`), two ways, the first level that holds the giant. To undo: the names in the file.
+- The knight holds the middle of the When's band, within an eighth of the lane's width. To undo: `HOLD_L`,
+  `SLACK_L`.
+- A lane's length and width are read off the mark's box (the lane as the plan draws it), the hurt off the
+  hazard's capsule (the boss's stand-in for the box). When the box becomes the shape, `gapOf` is the one
+  place to change.
+- That a Chain has three lanes is NOT held, only counted: the way out and the wall cannot be read here.
+- "Each lane ... toward the rider at the moment it appears" is held on the places as they stand after the
+  step in which the lane is laid (they agreed to 2e-15 L).
+- The longer tell is held as "the card's tell and the kit's first-loop time, and never after a plain Chain",
+  not as "the first Chain's": which Chain falls in the first loop is the giant's loop's matter.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the Snap on the judged window `wide`. A third way of the Chain (a knight who turns hard after
+  each lunge, l.643). The land's other two giants' added cards, ridden this way: the Giant Redcap Cutthroat
+  (made of the Swarmer, LA7.1 at 300 s) and the Giant Blackthorn Knight (made of the Heavy, LA7.4 at 210 s),
+  both read of the data just before this was written.
+- UNKNOWN: why the standing knight drifted 0.08 L in the first lunge of two Chains (seed 20261203); what cut
+  each short lane; why no Vault was told to the plain Huntsman of LA7.1 (LAND-7 8).
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules); the D2
+  mark and row, till the lords' cure is named TAKEN for this head's round.
+
+## LAND-7 8: THE VETERAN HUNTSMAN'S INWARD CHAIN SNAP RIDDEN; HE GOES STILL BESIDE A KNIGHT WHO STAYS NEAR (Dec 9, 2026; written 6:31 PM MT, the clock read)
+
+Without the lead's word (rule 24). A CORRECTION of the mail of LAND-7 7 first: its NEXT ("the land's cosmetics'
+prices read against the plan") was stale. The armour's and the mount's lock and price are held since piece 3
+(`tests/lands/la7/finds.test.ts`), and the store's side waits under the lead's ld7c ("write no test of the
+store now"). The piece built in its place is the second veteran trim of the land's named elites.
+
+### What the sha holds
+
+- NEW `tests/lands/la7/huntsman-snap.test.ts`: 16 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The plan's lines: game-plan/ENEMIES-elites.md l.448 to l.457, l.24.
+- NEW `tests/lands/la7/elite-ride.ts`: the hand of a ride that meets one named elite, shared (the lords' ride
+  suite's hand: the clock put one tick before his slot, 30 levels given through the real cards.gainXp, his
+  health and the knight's filled, the safety after a hit put out; each said in the file). NOT DONE:
+  `countess-echo.test.ts` still holds its own copy of the same hand.
+- The rides: the bed's rider steers the knight till a Chain-Snare Orbit is told; in its span he rides one of
+  four ways along the line from the Huntsman's boots to where he was. STAY (dives into the hollow and stays),
+  OUT (the same dive, rides out when a Snap is told), BAND (stands in the band), PAST (rides past the reach).
+  STAY and OUT on every level of the veteran's that holds him (LA7.6 to LA7.10, asked of the data), both
+  seeds of the bed; BAND and PAST on LA7.6; THE CONTROL, the plain Huntsman of LA7.1, the STAY knight.
+- Held: the Orbit is the card's (tell and strike as laid, a ring round his boots from `inner_L` to `reach_L`,
+  the card's class, clipped at walls, told within `range_L`); the hollow is safe; the band hurts once; past
+  the reach nothing hurts. The Snap is told only to a knight in the hollow, on the tick the Orbit ends, with
+  the trim's own tell and strike, whole in the window: a solid disk of `trimRadius_L` round the same boots,
+  the trim's class, clipped by nothing; it hurts the knight who stays once; the knight past its rim (his hurt
+  circle clear of it) is not hurt; the plain Huntsman tells none.
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the two new files and this report.
+
+### MEASURED (Dec 9, 2026, between 6:26 PM and 6:35 PM MT, niced, one at a time, nothing beside)
+
+| What | Command | Result |
+| --- | --- | --- |
+| Types | `nice -n 15 npx tsc --noEmit` | exit 0 |
+| The file alone | `LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7/huntsman-snap.test.ts` | 16 passed, 93.82 s |
+| The land's folder and the list's test | `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 9 files, 130 passed, 2 expected fails (D1, D2), 95.20 s |
+| The list | `node tools/skips.mjs --check` | exit 0, 140 rows, PASS |
+| The build | `nice -n 15 npm run build` | exit 0 |
+
+The types, the folder, the list and the build were run again after the last change (words of three comments);
+the numbers above are of that last run, the file alone of the run before it.
+NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### The readings of the rides (MEASURED, the file's own say, `LA7_SAY=1`)
+
+- By the data: Orbit tell 57 ticks, strike 15; Snap tell 51, strike 10; hollow 2.10 L, reach 3.10 L, Snap
+  1.60 L; the knight's hurt radius 0.32 L. The Huntsman's slots: LA7.1 at 90 s; LA7.2 at 375 s; LA7.3 to
+  LA7.5 at 165 s; LA7.6 to LA7.9 at 375 s; LA7.10 at 240 s.
+- STAY, 10 rides: 8 Orbits met (none on LA7.7 seed 20261202 nor on LA7.10 seed 20261203 before he withdrew).
+  The knight stood 0.84 to 0.89 L from his boots at each Orbit's end; 0 hits by an Orbit. 5 Snaps told, each
+  on the tick the Orbit ended, each hurt him once (Hit). After 3 Orbits no Snap was told (LA7.6 seed
+  20261202; LA7.8, both seeds).
+- OUT, 10 rides: the same 8 Orbits and 5 Snaps; he stood 2.53 to 2.58 L out when each Snap went live; 0 hits.
+- BAND (LA7.6): at 2.66 and 2.53 L, one Hit an Orbit, no Snap. PAST: at 3.79 and 3.78 L, 0 hits, no Snap.
+- CONTROL (LA7.1): 2 Orbits with the knight at 0.83 L, no Snap, 0 hits.
+- A ride is 952 to 4,230 steps: it ends after its first Orbit's span, or with him gone from the field (the
+  two rides with no Orbit: 3,330 steps on LA7.7, 4,230 on LA7.10). STATED, not read: that he goes at a
+  fight's warning (the plan's l.433, "On boss warning (LR4) ... withdraws").
+
+### WHY 3 SNAPS OF 8 WERE NOT TOLD (MEASURED by a probe that is NOT in the sha)
+
+One line of say put for one run into the elites' hand where an act's next act is asked
+(src/sim/enemies/elites/play.ts, the `pivot`), then taken out again (`git status` clean of it before the
+measures above). On the 8 Orbits of the STAY rides: the gate (the knight in the hollow), the lane, the sight
+and the shape whole in the window said yes all 8 times; the hand's test of the way out (`hasRoom`) said no
+3 times, and those are the 3 with no Snap. That is the plan's own second condition (l.457, "a clean outward
+exit past 1.60 L passes `EscapeGap`"). No row. What stood in the way each time is UNKNOWN (not read).
+
+### A QUESTION FOUND ON THE WAY (a row to the keeper; MEASURED by probes NOT in the sha)
+
+HE GOES STILL BESIDE A KNIGHT WHO STAYS NEAR. With the knight standing from the Huntsman's arrival on (the
+same hand, no bed's rider after he comes):
+- LA7.1, plain, both seeds: he walked onto the knight (0.00 L between them from tick 160 or so) and told NO
+  card in 13,230 steps. Both cards' cooldowns stood at 0, his hand idle, his Fae Glamour over (the copy popped
+  at tick 75).
+- LA7.10, veteran, seed 20261202: one Spear-Vault, one Orbit and its Snap, then nothing in some 4,000 steps,
+  the knight 0.03 L from him.
+- The cause, STATED (read, not run through): the Spear-Vault's When asks the knight between `rangeFrom_L` and
+  `range_L` (1.5 and 4.2 L by the data); the Orbit's When is coded `look.cool(0)`, the Vault on cooldown
+  (src/sim/enemies/elites/cards.ts l.1295; the plan's l.449: "after Glamour Spear-Vault or while Spear-Vault is
+  on cooldown"). A knight nearer than 1.5 L is told no Vault; with no Vault there is no cooldown, and so no
+  Orbit. The plan's Rider answer (l.456, "dive inside 2.10 L beside his boots ... to deal free melee hits")
+  and l.457 ("forcing a crisp dive-in, punish, dive-out rhythm") read as if the Orbit came again to a knight
+  who stays in; by the code it comes once a Vault, and a knight who hugs him is told nothing more.
+- Whose: the plan's line is the lead's or Brandon's to read; the `when` is the elites' builder's. Not marked
+  as an expected fail: the code does what l.449 says by one reading of it. UNKNOWN: whether other elites
+  whose first card has a `rangeFrom_L` and whose second waits on its cooldown do the same (MEASURED by a
+  search: the data's views name a `rangeFrom_L` on 30 cards, and cards.ts asks `look.cool(` in 7 places; none
+  of the others ridden here).
+
+### A SECOND READING, UNDER THE ROW OF LAND-7 6 (the hold)
+
+On seed 20261202 the Orbit's tell stood 79 ticks, not 57, on LA7.8, LA7.9 and LA7.10 (22 ticks slid each
+time, by a hold of his: a stun of the knight's weapons). The plan's l.450 says "0.95 s (constant per LR50)".
+The file reads a mark's tell as it was laid and its ticks as they stand, so it passes either way. It is the
+same question as the keeper's row of LAND-7 6 (a stun holds an elite and slides the mark); no new row.
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- The veteran's level of a ride is every level of the veteran's that holds him, not the one of his earliest
+  slot (that is LA7.10, where he is gone 4,230 steps after he comes). To undo: `meetingOf` in elite-ride.ts.
+- A ride ends after its first Orbit's span (he is told one Orbit, seldom two, before he withdraws). To undo:
+  `TIMES` in the file.
+- The knight's places are parts of the card's own lengths and his hurt radius: the hollow's middle clear of
+  the band; the band's middle; the reach and twice his hurt radius; the middle between the Snap's rim and the
+  reach. To undo: the four names under the card's numbers in the file.
+- "The trim lives" is held as more than one Snap told over the ten STAY rides (5 MEASURED), since the way out
+  cannot be read by a test. To undo: the count in that test.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: countess-echo.test.ts folded onto elite-ride.ts. The Giant Gloam Hound's Pounce Chain (not met
+  in the rides). The Snap on the judged window `wide` (the echo's gate is ridden there; this one is not).
+- UNKNOWN: what stood in the way out the 3 times; why no Vault was told to the plain Huntsman of LA7.1 as he
+  walked in from 8 L (his hand idle, the copy popped; not read further).
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
+## LAND-7 7: THE ECHO'S GATE ON THE WIDE WINDOW, BOTH BRANCHES RIDDEN; THE 26 ABSENT ECHOES OF THE STORED TABLES ARE ALL THE WINDOW'S (Dec 9, 2026; written 6:06 PM MT, the clock read)
+
+Without the lead's word (rule 24), as said in the mail of LAND-7 6: "the wide-window ride of the gate (which
+absent rings the window hid)". It closes what LAND-7 6 left UNKNOWN.
+
+### What the sha holds
+
+- `tests/lands/la7/countess-echo.test.ts`: 25 tests now (the 16 of piece 6 and 9 new), all pass, no expected
+  fail, no new row in `tests/tools/skips.list.ts`.
+- NEW, the block THE GATE'S TWO BRANCHES: the veteran Countess of LA7.6, both seeds of the bed, on the judged
+  window `wide` of config/showcase.json. Its view and its cap row are the app's own (bots/levels-ride.ts,
+  `rideWindows`, with the app's window rule of tests/bots/doubles.ts): no number of it is typed. Two ways:
+  OVER, the knight rides to the rim straight over the disk's middle; UNDER, straight under it. The UNDER ride
+  is ridden as many steps as the OVER ride of its seed.
+- Read on each seed: the gate holds both ways (a ring is told where it lies whole in the window, read on the
+  due tick and on the one before, and only there); OVER the ring is whole, is told, and hurts the knight on
+  the rim once a ring, a Graze; UNDER the window hides a part of the ring, it is not told, and the knight on
+  the rim is not hurt by the card.
+- CHANGED in the rides of piece 6, with its reason MEASURED: the rim's place. It was the middle of the whole
+  band (1.40 to 2.10 L); a knight who stopped at 1.72 L from the middle was reached by the disk's pulse as
+  well (seed 20261202, the first OVER ride: disk 1, ring 1), because the rules hurt him where a shape reaches
+  the circle of `rider_hurt_radius_L` (the disk's reach and his radius, by the data, come to 1.72 L). The
+  place is now the middle of the part of the band where his hurt circle is clear of the disk, and each test
+  of a place asks it by that radius. Nothing else of piece 6 changed but two fields of the record (the
+  window's reading one tick earlier; her tells counted by card and class).
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the one test file and this report.
+
+### MEASURED (Dec 9, 2026, between 6:02 PM and 6:05 PM MT, niced, one at a time, nothing beside)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/lands/la7/countess-echo.test.ts`: exit 0, 25 passed, 28.59 s.
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: exit 0, 8 files, 114 passed and 2
+  expected fails (D1, D2, as handed), 62.13 s.
+- `node tools/skips.mjs --check`: exit 0, 140 rows.
+- `nice -n 15 npm run build`: exit 0.
+- NOT RUN: the whole `npm test` (the lead's rule).
+
+### The readings on the wide window (MEASURED, LA7.6, both seeds)
+
+| Way | Snares in the ride | Ring whole, the two ticks | Ring told | He stands, L | By the ring | By the disk |
+| --- | --- | --- | --- | --- | --- | --- |
+| OVER, seed 20261202 | 2 | yes, yes | 2 of 2 (12, 51, 9 ticks) | 1.91 to 1.94 | 2 | 0 |
+| OVER, seed 20261203 | 2 | yes, yes | 2 of 2 (12, 51, 9 ticks) | 1.91 to 1.92 | 2 | 0 |
+| UNDER, seed 20261202 | 1 in the same 1,513 steps | no, no | 0 of 1 | 1.93 | 0 | 0 |
+| UNDER, seed 20261203 | 1 in the same 1,425 steps | no, no | 0 of 1 | 1.92 | 0 | 0 |
+
+- The bed's rides after the change of the rim's place: rim 1.85 to 1.93 L, ring 4 of 4, disk 0 of 4; inside
+  0.63 to 0.69 L, disk 4 of 4, ring 0; away 3.90 to 3.92 L, 0 hits; the plain Countess no ring, 0 hits.
+- UNDER HER SHE TELLS NO SECOND SNARE: in as many steps as the OVER knight met two Snares the UNDER knight
+  met one (and in an earlier ride that went on to 3,330 steps, still one), while her Ring-Volley was told
+  as often as OVER (8 tells of a bolt each way). The cause is NOT MEASURED (UNKNOWN): whether the same rule of
+  l.37 holds the disk back where the window would hide it is the elites builder's to say.
+
+### THE 26 ABSENT ECHOES OF THE STORED TABLES: ALL THE WINDOW'S (MEASURED by a probe, not in the sha)
+
+The probe: the land's own `rideOf` (the riders' test rider `kept-alive`, window `wide`, the model's first
+seed: the ride the stored tables of piece 2 were made by), each level to its end, the state read after each
+world tick. The ends are the stored ones (LA7.10: clear, tick 78,758).
+
+| Level | Veteran Snares | Ring told | Absent | Absent and she lived | Absent and the ring not whole, both ticks | The ride |
+| --- | --- | --- | --- | --- | --- | --- |
+| LA7.6 | 24 | 15 | 9 | 9 | 9 | 114 s |
+| LA7.7 | 20 | 11 | 9 | 9 | 9 | 122 s |
+| LA7.8 | 17 | 13 | 4 | 4 | 4 | 125 s |
+| LA7.9 | 13 | 11 | 2 | 2 | 2 | 125 s |
+| LA7.10 | 6 | 4 | 2 | 2 | 2 | 223 s |
+| All | 80 | 54 | 26 | 26 | 26 | |
+
+- The counts are those counted from the stored tables in LAND-7 6. Each of the 54 told rings lay whole on
+  both ticks and was told 12 ticks after its Snare's strike. Each of the 26 absent: she lived on the due
+  tick, and the ring did not lie whole in the window on the due tick nor on the one before. None is a ring
+  she did not outlive. No hold moved a disk in these rides.
+- The window as the state holds it: 18.00 by 10.13 L at zoom 0.75; the ring with its paint is over 4.2 L
+  across, and the strip of the HUD lies over the window's top.
+- This closes "The echo is absent after some Snares: its gate was not read" (LAND-7 2) and "which of the 26
+  the window hid" (LAND-7 6).
+
+### WHAT A PLAYER MEETS, a question sent to the keeper and not a difference named by me
+
+On the wide window about a third of the veteran's Snares come without their echo (26 of 80 for the test
+rider), and the knight who hugs the rim under the disk is not punished where the knight over it is. The plan
+has both lines: ENEMIES-elites.md l.468 "hugging its perimeter is punished" and ENEMIES-behaviours.md l.37 "A
+tell starts only when the full hurt shape is readable"; the elites' PICK under l.37 drops the tell the window
+hides. Which line wins on a window wider than tall is the lead's or Brandon's to say. No test marks it.
+
+### PICKS (mine inside my piece, rule 24; each with its reason and its undo)
+
+- The window: `wide`, by its name in config/showcase.json, the window of the land's stored tables. To undo:
+  `WIDE_NAME`.
+- OVER and UNDER: the rim straight over and straight under the disk's middle. Reason: on a window wider than
+  tall with a strip over its top these are the two places that split the gate. To undo: the two ways.
+- The UNDER ride is as long as the OVER ride of its seed. Reason: she tells him no second Snare, and the two
+  counts are then of the same length. Its tests read the first Snare alone, and ask only that there is one.
+- The rim's place by the hurt radius (above). To undo: `RIM_L`, `SLACK_L`.
+- The window is read on two ticks, the due one and the one before. Reason: the knight rides, and the window
+  with him; the test asks that the two agree, and they do in every ride here and in the 80 of the probe.
+- The picks of piece 6 stand (the ride-suite hand, her health filled, the safety put out, two Snares a ride).
+
+### NOT DONE
+
+- The wide-window probe of the five levels is not a test of the sha: a level is 114 to 223 s, too long for
+  `npm test`. It could stand behind the land's own switch (`LA7_MET`) if the lead wants it kept.
+- The lifting of D2 (waits for the lords builder's sha and the lead's TAKEN, R53). The land's cosmetics'
+  prices. Parked as before: the lure and the runner's todos (after round B); O1380 step 3; the Level Up cue
+  (Brandon); the store ride (after round B); E3, E4; the note O2435; the question of the hold (LAND-7 6).
+
+## LAND-7 6: THE COUNTESS'S CLOSING RIM ECHO RIDDEN ON THE REAL LOOP; NO DIFFERENCE FOUND (Dec 9, 2026; written 5:41 PM MT, the clock read)
+
+The lead's words of 4:42 PM and 5:23 PM MT (ld7d, ld7f): Land 7 is mine to build on without his word; "Head by
+6:30 PM taken". This piece closes the line carried since LAND-7 2: "UNKNOWN: the Countess's Closing Rim echo
+gate".
+
+### What the sha holds
+
+- `tests/lands/la7/countess-echo.test.ts`, new, 16 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The real loop with every real module of the registry, both seeds of the bed
+  (20261202, 20261203), the bed's window. Eight rides: the veteran Countess on LA7.6 three ways a seed (the
+  knight stands away; rides to the middle of the ring's band; rides into the disk), and THE CONTROL, the plain
+  Countess on LA7.2 with the knight on the rim. Each ride is ridden to two Snares.
+- Read on each seed (ENEMIES-elites.md l.479, l.468, l.475, l.24; ENEMIES-behaviours.md l.37): she arrives in
+  veteran trim; each Snare is followed by its ring, told the trim's time after S1, for the trim's tell, live
+  for the trim's strike; the ring lies round the disk's own middle from the disk's rim to the trim's outer
+  rim, of the trim's class, clipped at walls; a ring is told where it lies whole in the window on the tick it
+  is due; the knight past the outer rim is not hurt by the card; the knight on the rim is clear of the disk's
+  pulse and is hurt once by each ring, a Graze; the knight in the disk takes the disk's one pulse and is not
+  hurt by the ring; the plain Countess tells no ring and the rim does not hurt him.
+- No number of the game is typed: the times and lengths are asked of the data by name (`eliteNumber`,
+  `eliteTrimOf`, `elite_veteran_from_level`, `mark_paint_outset_L`), and the two levels are found from the
+  data (the level from, and the level under, the veteran's level on which her slot comes earliest).
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the one new test file and this report.
+
+### MEASURED (Dec 9, 2026, between 5:35 PM and 5:38 PM MT, niced, one at a time, nothing beside)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/lands/la7/countess-echo.test.ts`: exit 0, 16 passed, 21.54 s.
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: exit 0, 8 files, 105 passed and 2
+  expected fails (D1, D2, as handed in pieces 3 and 5), 63.59 s.
+- `node tools/skips.mjs --check`: exit 0, 140 rows.
+- `nice -n 15 npm run build`: exit 0.
+- NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### The readings (MEASURED, the same on both seeds; ticks of the ride)
+
+| What | Ticks | The data's seconds |
+| --- | --- | --- |
+| The ring told after the Snare's strike | 12 | 0.20 |
+| The ring's tell | 51 | 0.85 |
+| The ring live | 9 | 0.14 |
+| The disk live | 11 | (the card's own strike) |
+
+- The knight who stands away is 3.90 to 3.92 L from the disk's middle: 0 hits of the card in 4 Snares.
+- The knight on the rim stands 1.78 to 1.82 L out: hurt by 4 rings of 4, each once, each a Graze; by the disk
+  0 of 4.
+- The knight inside stands 0.74 to 0.75 L out: hurt by the disk 4 of 4, each once; by the ring 0 of 4.
+- The plain Countess of LA7.2, the knight 1.77 to 1.82 L out: no ring after 4 Snares of 4, 0 hits.
+- Every ring of the eight rides lay whole in the bed's window, and every one was told.
+
+### A READING OF THE RULES, not a difference: the safety after a hit turns the ring away
+
+MEASURED with the safety left as the rules run it (the same file with its one line of the safety taken out,
+exit 1): the rim knight was hurt by 1 ring of 4 (seed 20261202: 0 of 2; seed 20261203: 1 of 2) and the inside
+knight by the disk 2 of 2 on seed 20261202 and 0 of 2 on seed 20261203. The cause is STATED from the code
+(`src/sim/rider/index.ts`, ruling O13: "safetyUntil turns away every hit"): a wave's body hurts him and the
+`safety_after_hit_s` that hit starts turns the card's pulse away. So in play a knight just hurt by a body is
+not punished by the ring as well. That is the plan's safety at work; I name no row for it.
+
+### A SECOND READING, A QUESTION AND NOT A DIFFERENCE: a hold of her slides the ring's pulse
+
+MEASURED by a probe (not in the sha; the safety left standing, seed 20261202, the rim knight): the ring was
+laid with its pulse from tick 241 to tick 250; from tick 242 to tick 262 its start and end each moved one tick
+a tick; it hurt him on tick 263, the tick his safety ended: 22 ticks after it went live, 13 after the end it
+was laid with. STATED from the code: only a hold moves a mark so (`src/sim/enemies/elites/play.ts`, `hold`,
+under ENEMIES-elites.md l.20: Freeze "pauses the elite, all its clocks, and its marks in place until thaw"),
+and the hold is called while a stun of his weapons stands on her (`src/sim/enemies/index.ts`, `thinkHand`).
+UNKNOWN: whether a ring held one tick into its pulse hurts a knight who rides into it through the hold, or
+only from the thaw; l.20 does not say. The ride could not tell (he was safe till the tick it hurt him). Sent
+to the keeper as a question in the elites builder's file; no test of it here.
+A LIMIT OF THIS FILE that follows: it reads a pulse's ticks where the mark is first seen. With the safety out
+the hit lands on the first live tick, so a hold cannot move a hit out of its span here (0 stray, MEASURED).
+
+### THE GATE, STATED from the elites' code (not mine; read, not edited)
+
+- `src/sim/enemies/elites/play.ts`, `hiddenLate` and `shown`: a mark laid late in its card is laid only where
+  its painted shape, with `mark_paint_outset_L` round it, lies inside `state.view`, under the top strip and
+  under no rectangle of `hudOverGround`. It is the elites' PICK under ENEMIES-behaviours.md l.37 ("a tell the
+  window hides is as one its own check refused: none of its marks is laid").
+- The same file empties `bag.later` when she is felled or withdraws: no ring follows a Snare she did not
+  outlive by the trim's time. In this file her health is filled, so this branch is not ridden.
+
+### What stays UNKNOWN
+
+- THE ABSENT BRANCH OF THE GATE IS NOT RIDDEN HERE: on the bed's window every ring was whole. Counted from
+  the stored tables of piece 2 (MEASURED by a count of their rows; the rider `kept-alive`, window `wide`, seed
+  0): a veteran Snare with no ring after it is 9 of 24 on LA7.6, 9 of 20 on LA7.7, 4 of 17 on LA7.8, 2 of 13
+  on LA7.9 and 2 of 6 on LA7.10; 26 of 80 in all. Which of the 26 the window hid and which she did not
+  outlive is NOT MEASURED. A ride on the wide window that reads the gate on each is my next piece.
+- Whether about a third of the echoes missing on a wide window is what Brandon wants is not mine to say: the
+  plan's l.37 and the elites' PICK allow it. No row sent before the cause is measured.
+
+### PICKS (mine inside my piece, rule 24; each with its reason and its undo)
+
+- The hand of the ride is the lords' `ride-suite.ts` hand (the wave's clock put one tick before her slot, the
+  fights before it marked done, 30 levels given through the real `cards.gainXp`, his health filled each
+  tick). Reason: from the level's first tick the same file is 127.12 s (MEASURED, 16 passed); so it is 21.54 s
+  and rides in every `npm test`. The cost: his build is given, not earned. To undo: the two lines of the clock.
+- Her health is filled each tick. Reason: his weapons fell her before the second Snare otherwise. To undo:
+  the line of `held.hp`.
+- The safety after a hit is put out before each tick. Reason and measure above. To undo: its one line.
+- Where he stands: the middle of the band, and half the disk's radius, on his own side; near enough is a
+  quarter of the band. Two Snares a ride. All are parts of the card's own lengths, none a number of the game.
+- The levels: LA7.6 and LA7.2, found from the data, not typed.
+
+### NOT DONE
+
+- The wide-window ride of the gate (next). The lifting of D2 (waits for the lords builder's sha and the lead's
+  TAKEN, R53). The land's cosmetics' prices. Parked as before: the lure and the runner's todos (after round
+  B); O1380 step 3; the Level Up cue (Brandon); the store ride (after round B); E3, E4; the note O2435.
+
+## LAND-7 5: THE QUEEN'S HOUNDS RIDDEN ON THE REAL LOOP; ONE DIFFERENCE, D2: THE OTHER HOUND DOES NOT PACE (Dec 9, 2026; written 5:16 PM MT, the clock read)
+
+The lead's word of 5:05 PM MT (ld7e): piece 4 (0aa1ab0c) TAKEN for B2; "Your next (the helpers of the Queen
+ridden by the rider of the bots under a switch, head by 6:15 PM): yes."
+
+A PICK OF THE WAY, mine inside my piece (rule 24): NOT the bots' rider under a switch. The ride is the hand of
+the lords' own `tests/sim/boss/lords/ride-suite.ts` (her fight from her warning; 30 levels given through the
+real cards.gainXp; health filled each tick), which needs no switch and rides in every `npm test`. Reason: a
+whole LA7.10 by the bots' rider is minutes long and would sit behind a switch nobody throws; this is 32 s.
+What the pick costs: the knight's build is 30 given levels, not a build earned by play. To undo: `knight()`.
+
+### What the sha holds
+
+- `tests/lands/la7/queen-helpers.test.ts`, new, 19 tests (18 pass, 1 expected fail). The real loop with every
+  real module of the registry, both seeds of the bed (20261202, 20261203). Two rides a seed:
+  THE ARMED ride to her death (his weapons kill the hounds); THE UNARMED ride (his weapons are taken away on
+  the tick the hounds step out, the hand of `tests/sim/boss/lords/union-ride.ts`; ridden to their leaving).
+  In both he circles her, and rides at the first-born living hound to the middle of its card's own range.
+- Armed, a seed (ENEMIES-lords.md l.558, l.556): she calls once in the fight, in the phase her Fight order
+  gives an entry card; the data's cap of hounds step out, each the land's regular as a helper, none tougher,
+  never more; a hound he kills leaves no gem, coin, pickup or chest, moves no gold, says no experience, and
+  counts 1 in the run's kills; no hound lays a copy of Fae Glamour.
+- THE CONTROL of the pay: the same knight on the same level from its first tick kills a regular Gloam Hound
+  of the waves, and that step leaves a gem. (The control of the land rule is the Horse-Thief's hounds, which
+  form their copy: `fights-ride.test.ts`, there since piece 2.)
+- Unarmed, a seed (l.558, l.41): one rest after the call, as long as the data's post-call rest; only the
+  first-born attacks, by the regular card of its body, told once, and no beat of it is said from the rest's
+  end on; a hound hurts him by that card alone, inside the rest; each hound is taken off
+  `lord_helper_lifetime_s` after it stepped out, with no kill and no pay; the first-born moves in the rest.
+- EXPECTED FAIL D2 (R47), one place: "the other hound paces". Its row in `tests/tools/skips.list.ts` in this
+  sha: owner lords_builder, lifts O2434. My row of D1 is as it was.
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the test, the one new row and its note
+  in `tests/tools/skips.list.ts` (R47), this report.
+
+### THE DIFFERENCE D2 (the keeper's row O2434; the cure is the lords builder's, his word of 5:14 PM MT)
+
+- THE PLAN: ENEMIES-lords.md l.558 "one legal Cut-in from the first-born eligible hound. The other paces";
+  l.41 "if none qualify, keep pacing and recheck while time remains".
+- MEASURED: the Queen's second-born Gloam Hound moves 0 L from its entry to its removal 540 ticks (9.0 s)
+  later, on both seeds of the unarmed ride. The first-born moves only from its release to the rest's end
+  (2.78 L and 2.84 L in 92 ticks) and stands again.
+- THE CAUSE, STATED from the code: `src/sim/boss/lords/frame.ts`, holdHelper, holds a helper by
+  `Enemy.stunUntil`, "which stops its pacing too"; the contract's `Enemy.holdAttackUntil` (E7 c: "a helper
+  paces while its boss tells") stands since. Every lord with helpers has it, STATED, not ridden.
+- THE CURE: the lords builder's ("The cure is MINE ... I begin it now: the hold moves to holdAttackUntil ...
+  on agent/land-5 over round B's fac5da5b; it moves every lord's helpers, so the hash of a lord fight with
+  helpers moves. When it is measured I send you its sha; by the lead's R53 you merge it under your line and
+  take your mark and row out"). So it lands after round B. I have not read R53: I do as his sha comes.
+
+### MEASURED (all on this tree, niced 15, one after the other, nothing beside any of them on the machine)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0, 5:13 PM MT.
+- `LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 7 files passed, 89 tests
+  passed and 2 expected fails (D1, D2), 61.47 s, exit 0, 5:14 PM MT. In it `queen-helpers.test.ts`: 19 tests,
+  31.7 s. Alone at 5:12 PM MT (D2 then one place a seed): 18 passed, 2 expected fails, 32.65 s, exit 0.
+- `node tools/skips.mjs --check`: exit 0, "PASS", 140 rows (139 before), 5:15 PM MT.
+- `nice -n 15 npm run build`: exit 0, 5:15 PM MT.
+- Free disk 5,416 MB at 5:15 PM MT.
+
+### The readings (MEASURED from the rides the test says under `LA7_SAY=1`; 60 ticks a second; world ticks of the ride)
+
+| Ride | Seed | Called | The rest | Hound 2, the first-born | Hound 3, the other |
+|---|---|---|---|---|---|
+| armed, 30,776 steps | 20261202 | 10684, phase 2 | 10740 to 10833 | told 10810, killed 10821, pays 0 | killed 10983, pays 0 |
+| armed, 31,980 steps | 20261203 | 10628, phase 2 | 10684 to 10777 | told 10727, struck 10771, killed 10785, pays 0 | killed 10938, pays 0 |
+| unarmed, 11,853 steps | 20261202 | 10684 | 10740 to 10833 | told 10766, struck 10810, hit 10818, recovery 10826; off 11224 | 0 L; off 11224 |
+| unarmed, 11,797 steps | 20261203 | 10628 | 10684 to 10777 | told 10727, struck 10771, cut at 10777; off 11168 | 0 L; off 11168 |
+
+- The rest is 93 ticks (1.55 s) on every ride; the hounds are born on the call's strike; 2 of them, base, no
+  copy; the most alive 2. AGREES with l.558.
+- A killed hound: 0 gems, 0 coins, 0 pickups, 0 chests, 0 gold, no experience said, the run's kills +1, the
+  event says helper and credit. 4 kills in the two armed rides. The control: a regular Gloam Hound killed at
+  tick 3729 (seed 20261202) and 3842 (seed 20261203) leaves 1 gem. AGREES with l.558 and l.41.
+- Removal: 540 ticks (9.0 s) after it stepped out, said `helperRemoved`, no kill. AGREES with l.41.
+- With the first-born killed in the rest, the other is let go on the next tick (the armed way, seed
+  20261202: `helperReleased` again at 10822; MEASURED in a probe at 5:10 PM MT, the test does not hold it).
+  The frame's own word: it "does not pass it on while that helper lives".
+- A NOTE FOR A RULING, no test (the keeper's row O2435): the rest holds one Cut-in only for a knight who
+  rides to the hound. The Cut-in is 44 + 16 + 27 ticks (0.72 + 0.26 + 0.45 s), its range 1.6 L; the hound
+  steps out 2 L or more from the knight and is let go 1 tick into the 93. A knight who circles her or stands
+  still: 0 Cut-ins told in 4 probe rides (5:06 to 5:08 PM MT, a probe file not kept). A knight who rides at
+  the hound: told 25 ticks after the release and the strike lands, its recovery cut by her next tell; or told
+  42 ticks after and cut 6 ticks into its strike. The frame ends a helper's tell or strike with the rest
+  (closeWindow) and cites l.41 "no reservation crosses the next lord tell" (the lords builder, 5:14 PM MT).
+  Whether a Cut-in that cannot end before her next tell may begin is not settled by l.41. Not mine to rule.
+
+### STATED or UNKNOWN
+
+- UNKNOWN: "Kills of helpers still count for weapons that act on a kill" beyond the run's kill count: no
+  weapon's effect on a kill was ridden. "neither can hide behind copies" (her body copies): not read.
+  "never ... block the rider's escape" (l.41): not read.
+- STATED: the entry places 2 L or more from the knight (`tests/sim/boss/lords/queen-cards.test.ts`, the
+  lords' units), not run here.
+- STATED (the keeper, 5:10 PM MT): ROW F (the Pounce Chain) is O2383; ROW G is O2434; ROW H is O2435.
+
+### PICKS (each of the test, none of a rule; each the easiest to undo)
+
+- The way of the ride (above). 30 levels given and the circle 1 L from her body's edge: ride-suite.ts's own.
+- He stands to a hound at the middle of its card's range (between its `minL` and `rangeL`): so the hound is
+  in range and not inside its least range. To undo: `STAND_L`.
+- The unarmed ride takes his weapons away from the tick the hounds step out: union-ride.ts's hand.
+- "G4 calls them once" is read on one fight a seed, with no Rise again in it.
+- "kills still count" is read as the run's kills (state.stats.kills) and the event's `credit`.
+- D2 is one place for both seeds (a place a seed would be two rows of one difference).
+
+### NOT RUN
+
+- The whole `npm test` (the lead's rule). The lords' folder's own tests.
+
+### NOT DONE, and why
+
+- The cure of D2: the lords builder's, after round B. The ruling of O2435: not mine.
+- Still parked: the lure and the runner's todos and any edit of a boss land file (after round B); the store
+  ride (asked of the capture builder, after round B); O1380 step 3; the Level Up cue (Brandon's).
+
+## LAND-7 4: THE BOGGART'S TANTRUM AND THE COURTIER CAUGHT, RIDDEN ON THE REAL LOOP, EACH WITH ITS CONTROL (Dec 9, 2026; written 5:01 PM MT, the clock read)
+
+The lead's word of 4:42 PM MT (ld7d): "Land 7 is yours to build on without my word (rule 24). Say in one line
+what of Land 7 is still to build after 451e6156 and the hour of your next head, and go on with it."
+
+MY LINE of 4:44 PM MT named three signatures no ride had met (the Boggart's tantrum, the Courtier caught, the
+Herald toppled) and the Queen's helpers line. CORRECTION: the Herald's topple was ridden on the real loop
+already by its own file, `tests/sim/boss/warlord-la7-ride.test.ts`; I ran it and did not ride it twice. So
+this piece holds TWO new signatures, not three. No difference of a rule was found: no expected fail is added.
+
+### What the sha holds
+
+- `tests/lands/la7/signatures.test.ts`, new, 38 tests. The real loop with every real module of the registry
+  (`createSim` and `buildModules`, in the form of the Herald's ride file); no role and no signature is handed
+  in by the test. Each signature is ridden in its plain and its stronger form on both seeds of the bed
+  (20261202, 20261203), to 2 signatures a ride, by a rider moved by his inputs alone.
+- The Boggart (boss card l.53 to l.55; LA7.2 plain, LA7.7 stronger), 14 tests: a strip was shown, he stood in
+  it as the band passed the stone, the tantrum came; it stands open `boggart.tantrum_open_s` or longer; in the
+  plain form the normal opening follows at once (open for both, `boss_opening_s` more).
+- The Courtier (l.82 to l.84; LA7.3 plain, LA7.6 stronger), 24 tests: the arches formed and she was caught;
+  the pass takes `courtier.arch_pass_s`; he comes out on the exit asked, `courtier.arch_exit_behind_L` behind
+  her; nothing can hurt him for `courtier.arch_arrival_grace_s`; she stands open `courtier.caught_open_s`.
+- THE CONTROL, 8 of the 38: a second rider of each ride goes the same way to the answer's door and does not
+  go in (out of the strip by its side as it is shown; to the far arch, never into the near one's mouth). His
+  ride must hold as many strips and arches, and no tantrum and no catch. So it is the answer that earns it.
+- Nothing else is touched: this report and that one file. `src/data/MANIFEST.json` NOT moved; no stored ride
+  moved; my row of `tests/tools/skips.list.ts` as it was.
+
+### MEASURED (all on this tree, niced 15, one after the other, nothing beside any of them on the machine)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0, 4:58 PM MT.
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 6 files passed, 71 tests passed and
+  1 expected fail (D1, as before), 62.83 s, exit 0, 4:59 PM MT. In it `signatures.test.ts`: 38 tests, 6.34 s.
+- `node tools/skips.mjs --check`: exit 0, "PASS", 139 rows, 5:00 PM MT.
+- `nice -n 15 npm run build`: exit 0, 5:00 PM MT.
+- `nice -n 15 npx vitest run tests/sim/boss/warlord-la7-ride.test.ts` (the Herald's topple, not my file):
+  15 of 15 passed, 7.20 s, 4:52 PM MT.
+- Free disk 5,416 MB at 5:00 PM MT.
+
+### The readings (MEASURED, `LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7/signatures.test.ts`, 4:55 PM MT; 60 ticks a second; every line AGREES with the card)
+
+| Signature | Form, level | Seed | Fought | The answering rider | The control |
+|---|---|---|---|---|---|
+| Standing Stone | plain, LA7.2 | 20261202 | 1,471 ticks | 2 strips, 2 inside, 2 tantrums, open 210 | 3 strips, 2 bands, 0 |
+| Standing Stone | plain, LA7.2 | 20261203 | 1,643 ticks | 2 strips, 2 inside, 2 tantrums, open 210 | 3 strips, 2 bands, 0 |
+| Standing Stone | stronger, LA7.7 | 20261202 | 4,746 ticks | 2 strips, 2 inside, 2 tantrums, open 90 | 3 strips, 2 bands, 0 |
+| Standing Stone | stronger, LA7.7 | 20261203 | 1,656 ticks | 2 strips, 2 inside, 2 tantrums, open 90 | 3 strips, 2 bands, 0 |
+| Follow Her Through | plain, LA7.3 | both | 1,351 ticks | 2 arches, 2 followed, 2 caught, open 120 | 3 arches, 3 unused, 0 |
+| Follow Her Through | stronger, LA7.6 | both | 1,549 ticks | 2 arches, 2 followed, 2 caught, open 120 | 3 arches, 3 unused, 0 |
+
+- The Boggart, plain: open 210 ticks = 90 (`boggart.tantrum_open_s`, 1.5 s) + 120 (`boss_opening_s`): the
+  normal opening follows the tantrum with no tick between (l.54). Stronger: open 90, then its next attack.
+- The Courtier: the pass 15 ticks (0.25 s); out on the exit asked (0 L off it), 1.0 L behind her; safe
+  24 ticks (0.4 s); she stood open 120 ticks (2.0 s). 0 refused, 0 unused, 0 aside in the answering rides.
+- The Courtier's rides are the same tick for tick on both seeds (the Boggart's are not). STATED, not looked
+  into: her fight with this rider draws nothing of the seed that moves a tick. No fault read in it.
+- HOW THE TEST BITES, beside the control (MEASURED 4:48 PM to 4:55 PM MT, on earlier forms of the rider):
+  a rider who kites and comes only at the answer: 0 arches formed in 36,000 ticks (she Falls Back only from
+  a knight near her) and 1 tantrum in 36,000 ticks of the stronger Boggart (no stone is planted on a knight
+  out of the Smash's reach); a rider who stands at the Boggart all the fight: 0 strips in 36,000 ticks (the
+  strip is shown only to a knight who can reach it, l.53); a rider sent to the far arch for 36,000 ticks:
+  48 arches and 48 unused (plain), 39 and 38 (stronger), 0 caught. Each reads as the card says. None of it
+  is a fault of the rules.
+- A FAULT OF MY OWN STEERING, cured in the file, not the game's: the bed's `clearSteer`, asked of a free way
+  to a place by the ring's wall, turned the rider between two opposite ways (5 of 7 arches unused). The rider
+  now steers straight and asks `clearSteer` only where a solid stands between.
+- The Queen's helpers line (ENEMIES-lords.md l.558, l.595 to l.600) read on the kept ride LA7.10, seed 0, of
+  piece 1: the gate reached at tick 72749, the break ends 72869 (120 ticks); the call told 72869, struck
+  72935 (66 ticks, 1.10 s), the helpers called on the strike; the recovery from 72959 (the strike 24 ticks,
+  0.40 s); the helpers released 72992 (the tick after the recovery's 0.53 s); the next tell 73084 (recovery
+  32 + the rest after a call 93 ticks, 1.55 s). AGREES. The call was told once in that fight.
+
+### STATED or UNKNOWN
+
+- UNKNOWN: that the Queen's called helpers pay no experience, no gold and no chest, are two at the most and
+  carry no land rule, ON THE REAL LOOP. The kept ride does not tell them from the wave's foes. A probe with
+  the bed's kiter left her at 50,401.164 of 50,401.164 health over 60,000 steps: that rider never brings
+  her to phase II. A ride by the bots' rider under a switch is the way; it is the next piece.
+- STATED (the riders builder, 4:59 PM MT): every table of Land 7 ridden before e787f88b on agent/riders-t62
+  (handed, not on main) is of a rider who filled the Quake's hole and kept clear of the Boggart's strip
+  (row O1847). So the tables of piece 1 are of that rider. The rides of this piece are not: their rider is
+  steered by the test.
+- STATED: the units of each signature (`tests/sim/boss/breaker-la7*.test.ts`, `marksman-la7*.test.ts`): not
+  run in this piece.
+- UNKNOWN still: E3 and E4 (the store; the lead's word, no test now); the Countess's Closing Rim echo gate.
+
+### PICKS (each of the test, none of a rule; each the easiest to undo)
+
+- The place the answering rider takes in the strip: the place of its middle line nearest him where his body
+  stands clear of the stone and inside the wall, the place the signature itself asks that he can reach
+  (`src/sim/boss/breaker-la7.ts`, its PICK of l.53). To undo: the `aim` of the Boggart's describe.
+- The place he takes in the near arch: its middle (the card: "within 0.5 L of its centre"). To undo: `aim`.
+- 2 signatures a ride (`TIMES`), both seeds of the bed, the land's first level whose fight is the role's.
+- The control's way: out of the strip by its side, two body radii clear of its edge, on the side of the
+  ring's middle; and to the far arch. To undo: `beside` and `past`.
+- His health is filled before every tick, as the Herald's ride file has it: whether he lives is not asked.
+
+### NOT RUN
+
+- The whole `npm test` (the lead's rule: no owner runs the whole before handing in). The units of the boss
+  folder but the Herald's ride.
+
+### NOT DONE, and why
+
+- The Queen's helpers on the real loop (above): next. The lure and the runner's todos, and any edit of a
+  boss land file: after round B, over the boss builder's head. The store ride: asked of the capture builder
+  4:26 PM MT, lands after round B. O1380 step 3: after e16d85b0 lands. The Level Up cue: Brandon's.
+
 ## LAND-7 3: THE FINDS OF THE LAND HELD BY A TEST; ITS ELITES, GIANTS, BOSSES AND LORD READ TICK BY TICK AGAINST THE RIDES (Dec 9, 2026; written 4:05 PM MT, the clock read)
 
 The lead's word of 3:52 PM MT: "NEXT: what is left of unit land-7 that does not hang on round B, your pick;
