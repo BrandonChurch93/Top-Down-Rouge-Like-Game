@@ -2,6 +2,43 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 3:50 PM MT: PIECE 15: THE ROW'S WORD OF ITS LAND, the loader's half (R225 of kit/REQUESTS.md, the lead's g3p24 of 2:39 PM MT) (over piece 14, bf1c550a81dad4e340328cb5f230b573786cdbe4; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
+
+THE ROW AS THE LEAD WROTE IT TO ME (the text of R225 itself I have not read: it is in the lead's rows head, the kit builder's word of 3:09 PM MT): "a row bearing the word land is loaded only while that land is the one the standing screen shows, and is let go at a change of land ... the eight whole land pictures of 1672 x 941 (44,053,856 B loaded for seven more) cannot stand in the menus all at once".
+
+THE FORM, settled with the kit builder (his YES of 3:09 PM MT) and the prober (his word of 3:12 PM MT):
+ - on a row of `parts` of public/assets/ui/kit/register.json, beside `hold` and `window`: `"land": "LA2"`, ONE land's `code` of src/data/levels.json, a string. The kit builder's rows will be `ground.LA2` to `ground.LA8`, `hold: menus` (his pick); his maker copies the word from assets-src/ui-kit/binds.json and writes it on the row of public/assets/ui/pack.json too, where the prober's ledger reads it (the ledger takes a list as well; my string fits inside it). His seven of the World Map (`map.LA2..8`) carry no word.
+ - a word that is no land's code is said among the register's faults and the row is read as a row without it (the kit builder's maker and the prober's ledger each fault it too).
+ - ONE LAND'S ROWS ALONE AT EVERY INSTANT. My first form (the new land first, the left land gone when it has come, as a window that turned) held two lands for a moment; the prober's ledger counts one land alone, so I struck it on his word and the left land goes first: the screen stands on its stand-in until the new painting has come.
+
+COMMITS (all over bf1c550a):
+ 74e0279bc RED: tests/ui/paint-land.test.ts (new): 21 failed, 16 passed (MEASURED).
+ 8008bbdbf CURE: src/ui/kit-register.ts (`KitPart.land`, `LAND_KEY`, the fault, `addressesOf(register, family, land)`, `heldIn(register, word, family, land)`: land left out = every row as before; null = no row with the word; a code = no row of another land) and src/ui/paint.ts (`LandTeller`, the last parameter of `kitOf` and `committedKit`; read at boot, at every telling, at the rest, in the count; `take`, `lacks`, `ask` leave a row of a land not told alone). MEASURED alone 3:11:48 to 3:29:13 PM MT: the 61 test files of tests/ui and tests/app that name kitOf, addressesOf, heldIn, readRegister or committedKit and tests/ui/limits3.test.ts: 62 files, 895 passed, none failed; tsc 0.
+ 08f109650 RED: the left land goes first (the prober's word): one clause turned, three new: 4 failed, 37 passed (MEASURED).
+ 1d350ab7a CURE: src/ui/paint.ts alone: at a telling the rows of a land that is not the one told go before the told land's are fetched; a row of a left land still on its way is not held when it comes; the pictures a land leaves the kit are worked out once a land. MEASURED: alone 3:34:01 to 3:51:33 PM MT, the same 62 files: 899 passed, none failed; tsc 0.
+
+PICKS (rule 24 (1); each with its reason):
+ PICK W1: the word is a string, never a list. Reason: a painting is one land's; the kit builder's yes.
+ PICK W2: a kit given no teller of the land, and one whose teller names none, fetches NO row with the word (the window's word loads all where no teller is given). Reason: the reason of this word is the memory; a tool or a test that makes a kit without a teller must not load eight paintings.
+ PICK W3: the left land's rows go BEFORE the new land's are fetched. Reason: the prober's ledger counts one land alone (the lead's pr44); two for a moment would stand over it. Cost: the stand-in ground for the time of one fetch and decode.
+ PICK W4: by address: a picture that a row without the word reads too stays under every land and under none. Reason: as the window's word.
+ PICK W5: a row of a land not told is not taken ahead, not named among what a screen lacks, not fetched at a screen's asking, not in the kit's count. Reason: else a screen laid for another land (a list behind, a tool) brings it back.
+ PICK W6: the land is told by a teller the kit reads, as the window's family, not by a new word of `Kit.hold`. Reason: `Kit.hold`'s form is read by the app and by 61 test files; a teller moves none of them (MEASURED: none moved).
+
+NOT DONE, not mine (said to the screens app builder in one line): the TELLING. src/app gives `kitOf` no teller of the land yet, so on this head a row with the word is never fetched and stays its stand-in; no row carries the word yet (the kit builder writes none "before the word is on main"). The app's half: a teller that names the code of the land the standing screen shows, a telling (`kit.hold`) at a change of land (after the whole kit has come only a telling fetches), and the same for a screen opened from outside (the kit builder's stills tool, `window.showcase.openScreen`).
+NOT MINE TO GIVE: LA1's whole (`picture.LA1`, public/assets/pictures/pack.json) is another pack's row; it goes by a screen's asking (`Kit.ask`), one picture at a time already. Whether it gets the word is the lead's with that pack's owner (the kit builder's word).
+NO PICTURE: nothing a player sees moves on this head (no row carries the word; no teller is given), so no sheet.
+MANIFEST.json: not moved. A stored ride: none moved (no file a ride reads moved; `kitOf` given no teller fetches what it fetched).
+FILES OUTSIDE MY FOLDERS: none (src/ui/kit-register.ts and the kit's loader in src/ui/paint.ts are mine by R144 and R151).
+
+READ DURING THIS PIECE, no answer owed:
+ - the screens app builder, 3:07 PM MT: piece 14's lent lines within his yes; the red of tests/app/prompt-shade-whole.test.ts is his, cured in 4ed8dd734d47468891619538eb80036f505b7e25; YES to the second jump piece after R225 (the section's head at the list's top; the place of an element that is no control worked out in compose.ts on my lend; one more word read by `pressedAt`); `pressControl` taken as his.
+ - the lead's g3p25, 3:24 PM MT: bf1c550a HELD, lands with or after the app builder's ONE head; the lit chip following a moved list waits on the app builder's pick; floor reader 10's 73a4c1de listed.
+ - floor reader 9, 3:08 PM MT (O2487): over 319048f1 the off rows at Text 100 are my 23 known and no other; one row cured (the sideways phone's settings/save_export_done, 0 px). A FIND at Text 125 in a ride (the computer, replays/la1-1-death-revive.json, pause/pause_build): three rows of plate.row 2.5 to 3 px low. OPEN, mine to judge; not Text 100, so behind the second jump piece by my pick.
+ - floor reader 10, 2:53 and 3:30 PM MT: rides 5 and 6 of 24; la7-5 step 14792 boss_bar long twice with no test and no question first (cause UNKNOWN), step 26430 evolve_fuse_choice not steady. OPEN, both screens mine.
+ - the scaffold builder, 2:27 PM MT: `receipt.evidence.evolved` on his 46a38c5b for the Armoury's forms made, when it lands.
+ - G2, 2:54 PM MT: O2373 `pointed`; my YES at 3:04 PM MT; the join's cure (names out of COPIED_RULES) is owed when his sha comes.
+
 ## Dec 10, 2026, 2:15 PM MT: PIECE 14: THE ARMOURY'S SECTION CHIPS (the chip lit, the list jumps); LEVEL CLEAR INSIDE THE STRIP (O1992, the lead's g3p22) (over piece 13, 319048f1; over the screens app builder's ONE sha 6a90f24b688a7d005b72714a40f36524c78a3f13, which holds main 57b00891)
 
 WHAT IT STANDS ON, and why not on main alone: the app builder's lend of 12:33 PM MT names his 6a90f24b ("not over main: hud-top.ts moved on my line by O2423"); floor reader 8's two failing tests stand over the app builder's line. d195282a7 is the merge of 6a90f24b (one meeting, tests/tools/skips.list.ts: both blocks kept), 5ada4d32b the merge of floor reader 8's 0715fd20fa1e563a0143faecec1abd302a7921f8 (his two files, red as handed). 0787f0582 is the merge of his 42dddf1afa82ef19d70f1df69f8b1e95abc54756, the head under his gate (36 commits over 6a90f24b; it moves src/ui/compose.ts, src/ui/flow.ts and src/ui/layouts.ts, the three files of his and of the lend that this piece moves too: no meeting, tsc 0, the skips' check PASS at 152 rows), taken so that the piece is measured where he joins it (his word of 1:43 PM MT: "your piece 14 joins the head after it"). The three sheets were made before that merge, from builds over 6a90f24b, as their names say. PIECE 14 MUST LAND WITH OR AFTER 42dddf1a.
