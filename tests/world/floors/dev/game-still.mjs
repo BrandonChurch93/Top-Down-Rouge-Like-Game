@@ -19,6 +19,16 @@
 //   --side           the wall of the least x: the goal lies --in inside it, --along from the start along y
 //   --name <word>    a word in the files' names (two rides of one level)
 //   --seed 20261202  --row computer   --out out/work/floors/game-still   --interface off (the field alone, too)
+//   --calm S[,Q]     after the stand, stand on (S seconds of the rules' clock at the most) until Q seconds (default 1)
+//                    have run in which the knight's health did not fall and no enemy's fell and none was gone: the
+//                    scene shakes the whole picture at a hit (it moves and rolls it about its centre), and a wall at
+//                    true size is not read from a rolled picture. FACTS says the tick it was calm at (`calm`), or
+//                    that it never was; the page gives no reading of the shake, so a sheet reads it from the picture.
+//   --source         the page from the SOURCE and not from a built site (source-site.mjs: Vite's own server over
+//                    index.html and src/ as they lie; no dist/ is built or read). For a seat with no room for a build.
+//   --pack <dir>     with --source: the page's packs answered from this folder (the game's own packer's, e.g.
+//                    `node pipeline/art/pack.mjs --out out/work/floors/assets`); a pack it lacks is public/assets/'s.
+//                    FACTS says which packs came from where (`site`), and each gate's shape as the rules hold it.
 // THE RIDE IS THIS SCRIPT'S OWN (no committed replay): from the level's start the rider steers straight at
 // the goal each step and answers an open reward with its first choice, as the walls' dev page rides. The
 // lengths and the seconds are the rider's way, no number of the game. It reads no clock of the machine but to
@@ -29,6 +39,7 @@ import { args, at, config } from '../../../../tools/lib.mjs';
 import { ensureBuilt, launch, pngBytes, serveDist } from '../../../../tools/browser.mjs';
 import { call, openGamePage, sha256, windowsAsked } from '../../../../tools/lib/game-page.mjs';
 import { openRules } from '../../../../tools/lib/replay-run.mjs';
+import { serveSource } from './source-site.mjs';
 
 const a = args();
 const cfg = config();
@@ -49,11 +60,17 @@ const markShare = a.mark ? (typeof a.mark === 'string' ? Number(a.mark) : 0.6) :
 const past = typeof a.past === 'string' ? Number(a.past) : 0.3;
 const [roundS, roundL] = typeof a.round === 'string' ? a.round.split(',').map(Number) : [0, 0];
 const patrol = typeof a.patrol === 'string' ? Number(a.patrol) : 0;
+/** --calm: the most seconds stood on, and the quiet seconds asked; [0, 0] where it is not asked. The rider's way, no number of the game. */
+const [calmS, quietS] = typeof a.calm === 'string' ? [Number(a.calm.split(',')[0]), a.calm.includes(',') ? Number(a.calm.split(',')[1]) : 1] : [0, 0];
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/game-still';
+/** --source: the page from the source (source-site.mjs); --pack: its packs from a folder of out/. */
+const FROM_SOURCE = Boolean(a.source);
+const PACK_DIR = typeof a.pack === 'string' ? a.pack : null;
+if (PACK_DIR !== null && !FROM_SOURCE) { console.error('game still: --pack goes with --source (a built site holds its own packs)'); process.exit(1); }
 const NEEDS = ['startRun', 'gameState', 'queueInputs', 'advance', 'gamePng', 'run', 'layout'];
 
 /** The ride, in the page: steer at the goal, a step at a time; the same answers to an open reward as the walls' dev page gives. */
-const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall, markAt, pastL, ringS, ringL, patrolL]) => {
+const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall, markAt, pastL, ringS, ringL, patrolL, calmMostS, calmQuietS]) => {
   const show = window.showcase;
   const answer = (state, overlay) => {
     if (state.run.gateTick < overlay.inputFrom) return [];
@@ -140,13 +157,36 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall, markAt,
     show.queueInputs(inputs.map((i) => ({ ...i, tick: 0 })));
     show.advance(1);
   }
+  // --calm: stand on until the quiet seconds have run with no fall of health (the knight's, an enemy's) and no enemy gone.
+  let calm = null;
+  if (calmMostS > 0) {
+    const from = show.gameState().clock.tick;
+    let lastFall = from;
+    let hpBefore = show.gameState().rider.hp;
+    let before = new Map(show.gameState().enemies.map((q) => [q.id, q.hp]));
+    calm = { askedS: calmMostS, quietS: calmQuietS, from, lastFallTick: null, calmAtTick: null };
+    for (let steps = 0; steps < 2 * calmMostS * hz; steps++) {
+      const state = show.gameState();
+      if (state.run.end !== null) break;
+      const now = new Map(state.enemies.map((q) => [q.id, q.hp]));
+      let fell = state.rider.hp < hpBefore;
+      for (const [id, hp] of before) if (!now.has(id) || now.get(id) < hp) fell = true;
+      if (fell) { lastFall = state.clock.tick; calm.lastFallTick = lastFall; }
+      hpBefore = state.rider.hp; before = now;
+      if (state.clock.tick - lastFall >= calmQuietS * hz) { calm.calmAtTick = state.clock.tick; break; }
+      if (state.clock.tick - from >= calmMostS * hz) break;
+      const overlay = state.run.overlay;
+      show.queueInputs((overlay === null ? [{ type: 'steer', x: 0, y: 0 }] : answer(state, overlay)).map((i) => ({ ...i, tick: 0 })));
+      show.advance(1);
+    }
+  }
   const s = show.gameState();
   return {
-    end, goal, mark, nearest, hp: s.rider.hp, runEnd: s.run.end === null ? null : s.run.end.route, tick: s.clock.tick, step: s.run.gateTick, clockS: s.clock.tick / hz, enemies: s.enemies.length, overlay: s.run.overlay === null ? null : s.run.overlay.kind,
+    end, goal, mark, nearest, calm, hp: s.rider.hp, runEnd: s.run.end === null ? null : s.run.end.route, tick: s.clock.tick, step: s.run.gateTick, clockS: s.clock.tick / hz, enemies: s.enemies.length, overlay: s.run.overlay === null ? null : s.run.overlay.kind,
     // The two timers of a hit (src/sim/rider/index.ts, ruling O13), so that a still can say whether its tick lies inside the safety of a hit.
     safetyUntil: s.rider.safetyUntil ?? null, contactUntil: s.rider.contactUntil ?? null,
     rider: { x: s.rider.pos.x, y: s.rider.pos.y }, view: { x: s.view.x, y: s.view.y, w: s.view.w, h: s.view.h, zoom: s.view.zoom, hudTop: s.view.base.hudTop }, bounds: { ...s.field.bounds },
-    gates: (s.field.solids ?? []).filter((q) => q.class === 'gate').map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y })),
+    gates: (s.field.solids ?? []).filter((q) => q.class === 'gate').map((q) => ({ id: q.id, x: q.shape.x, y: q.shape.y, shape: { ...q.shape } })),
     gems: s.field.gems.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, tier: q.tier })),
     coins: s.field.coins.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, line: q.line })),
     pickups: s.field.pickups.map((q) => ({ id: q.id, x: q.pos.x, y: q.pos.y, kind: q.kind })),
@@ -161,8 +201,8 @@ try {
   grid = rules.sim.STEER_GRID;
   hz = rules.data.stepHz;
 } finally { await rules.close(); }
-ensureBuilt();
-const site = await serveDist();
+if (!FROM_SOURCE) ensureBuilt();
+const site = FROM_SOURCE ? await serveSource({ root: at('.'), configFile: at('vite.config.ts'), cacheDir: at(`${OUT}/.vite`), packs: PACK_DIR === null ? null : at(PACK_DIR) }) : await serveDist();
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 const facts = { made: `node tests/world/floors/dev/game-still.mjs ${process.argv.slice(2).join(' ')}`, level, seed, row, browser: version, drawing, ride: 'this script\'s own rider; no committed replay', stills: [] };
 try {
@@ -176,7 +216,8 @@ try {
       // (setWindow: the run rests, then the app sends its `view` input with the strip's depth). Without it the
       // camera holds a square at the wall and a wide window never shows the wall at all (MEASURED, Dec 4).
       await p.page.evaluate((name) => window.game.setWindow(name), win.name);
-      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz, wait, side, markShare, past, roundS, roundL, patrol]);
+      const ride = await p.page.evaluate(RIDE, [along, inside, near, seconds, lower, grid, hz, wait, side, markShare, past, roundS, roundL, patrol, calmS, quietS]);
+      if (calmS > 0) console.log(`game still: ${win.name}: ${ride.calm.calmAtTick === null ? `NEVER CALM within ${calmS} s (the last fall of health at tick ${ride.calm.lastFallTick})` : `calm at tick ${ride.calm.calmAtTick}`}`);
       if (markShare >= 0) console.log(`game still: ${win.name}: ${ride.mark === null ? `NO mark reached past the wall's line within the stand (the nearest: ${JSON.stringify(ride.nearest)})` : `the mark "${ride.mark.attack}" (${ride.mark.shape.kind}) reaches ${ride.mark.pastTheLineL.toFixed(2)} L past the wall's line at ${(ride.mark.tellShare * 100).toFixed(0)} percent of its tell`}; the knight's health ${ride.hp}, the run ${ride.runEnd ?? 'goes on'}`);
       for (const on of a.interface === 'off' ? [true, false] : [true]) {
         const bytes = pngBytes(await p.page.evaluate((o) => window.showcase.gamePng({ interface: o }), on));
@@ -188,6 +229,10 @@ try {
       if (p.faults.length) console.log(`game still: the page said: ${p.faults.join('; ')}`);
     } finally { await p.close(); }
   }
+  if (FROM_SOURCE) {
+    facts.site = { from: 'the source (tests/world/floors/dev/source-site.mjs): no built site', packsFolder: PACK_DIR, packsFromTheFolder: site.said.fromFolder, packsOfThePagesOwnFolder: site.said.own, missing: site.said.missing };
+    console.log(`game still: the page from the source; packs from ${PACK_DIR ?? 'public/assets/ alone'}: ${JSON.stringify(site.said.fromFolder)}; of the page's own folder: ${JSON.stringify(site.said.own)}; missing: ${site.said.missing.length}`);
+  } else facts.site = { from: 'the built site (dist/)' };
   writeFileSync(at(`${OUT}/FACTS.json`), `${JSON.stringify(facts, null, 1)}\n`);
 } finally {
   await browser.close();
