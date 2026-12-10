@@ -5,6 +5,11 @@
 // hands, for each item of the kind `health` of a living body the last picture listed, the body's id and the
 // item's x, y and size, in L: the bar's middle and the body's radius. None before a first tick, after
 // reset() and while the Revive prompt hides the bars.
+// WITH IT, THE CAMERA OF THAT PICTURE (his question (b): "whether your camera stands off state.view in a
+// picture ... and if so how the app reads by how much"): between two ticks the picture's camera lies between
+// the view of the tick before and state.view (model.ts, cameraAt), so a second door hands it: the middle and
+// the size of the last picture, in L, as State.view says its own. Null where the first hands none for want of
+// a picture: before a first picture and after reset().
 // The state is the scene's demo state. No number of the game is typed.
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -34,6 +39,19 @@ function barsOf(model: SceneModel): Bar[] | undefined {
   if (typeof door !== 'function') return undefined;
   return (door.call(model) as readonly Bar[]).map((b) => ({ ...b }));
 }
+
+/** The camera of a picture: its middle and its size, in L (model.ts, Camera). */
+interface Cam { x: number; y: number; w: number; h: number }
+/** The second door's name on the model and on the view. */
+const CAMERA_DOOR = 'pictureCamera';
+/** What the second door hands now, copied. Undefined where the scene has no such door. */
+function cameraOf(model: SceneModel): Cam | null | undefined {
+  const door: unknown = Reflect.get(model, CAMERA_DOOR);
+  if (typeof door !== 'function') return undefined;
+  const cam = door.call(model) as Cam | null;
+  return cam === null ? null : { x: cam.x, y: cam.y, w: cam.w, h: cam.h };
+}
+const viewOf = (state: State): Cam => ({ x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h });
 
 /** The bars of living bodies in a picture's list, as the door is to hand them. */
 const barsIn = (state: State, list: readonly DrawItem[]): Bar[] =>
@@ -111,6 +129,42 @@ describe('the door of the small health bars the last picture listed (floor reade
     expect(barsOf(model)!.length).toBeGreaterThan(0);
     model.reset();
     expect(barsOf(model)).toEqual([]);
+  }, TEST_MS);
+});
+
+describe('the door of the camera of the last picture (floor reader 6\'s question (b) of Dec 10, 2026, 3:37 AM MT)', () => {
+  it('hands null before a first picture and after reset()', () => {
+    const { state, model } = begin(PHASE_1_WINDOWS[0]);
+    expect(cameraOf(model)).toBeNull();
+    step(state, model);
+    expect(cameraOf(model)).toBeNull();
+    model.list(state, 0);
+    expect(cameraOf(model)).not.toBeNull();
+    model.reset();
+    expect(cameraOf(model)).toBeNull();
+  }, TEST_MS);
+
+  it('hands the view of the tick before at the start of a step, state.view at its end, and the place between them between, in every window of Phase 1; the picture before a cut listed after it changes nothing', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const { state, model } = begin(name);
+      step(state, model);
+      const before = viewOf(state);
+      // The rules move the view by a share of its own width: no number of the game.
+      state.view.x += state.view.w / 8;
+      step(state, model);
+      const now = viewOf(state);
+      expect(now.x).not.toBe(before.x);
+      model.list(state, 0);
+      expect(cameraOf(model), `${name}, the start`).toEqual(before);
+      model.list(state, 1);
+      expect(cameraOf(model), `${name}, the end`).toEqual(now);
+      model.list(state, 0.5);
+      const mid = cameraOf(model)!;
+      expect(mid.x, name).toBeCloseTo((before.x + now.x) / 2);
+      expect(mid.y, name).toBeCloseTo((before.y + now.y) / 2);
+      model.list(state, 0.5, true);
+      expect(cameraOf(model), `${name}, after the picture before a cut`).toEqual(mid);
+    }
   }, TEST_MS);
 });
 
