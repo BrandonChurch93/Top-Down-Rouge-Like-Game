@@ -3,6 +3,118 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 6: THE COUNTESS'S CLOSING RIM ECHO RIDDEN ON THE REAL LOOP; NO DIFFERENCE FOUND (Dec 9, 2026; written 5:41 PM MT, the clock read)
+
+The lead's words of 4:42 PM and 5:23 PM MT (ld7d, ld7f): Land 7 is mine to build on without his word; "Head by
+6:30 PM taken". This piece closes the line carried since LAND-7 2: "UNKNOWN: the Countess's Closing Rim echo
+gate".
+
+### What the sha holds
+
+- `tests/lands/la7/countess-echo.test.ts`, new, 16 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The real loop with every real module of the registry, both seeds of the bed
+  (20261202, 20261203), the bed's window. Eight rides: the veteran Countess on LA7.6 three ways a seed (the
+  knight stands away; rides to the middle of the ring's band; rides into the disk), and THE CONTROL, the plain
+  Countess on LA7.2 with the knight on the rim. Each ride is ridden to two Snares.
+- Read on each seed (ENEMIES-elites.md l.479, l.468, l.475, l.24; ENEMIES-behaviours.md l.37): she arrives in
+  veteran trim; each Snare is followed by its ring, told the trim's time after S1, for the trim's tell, live
+  for the trim's strike; the ring lies round the disk's own middle from the disk's rim to the trim's outer
+  rim, of the trim's class, clipped at walls; a ring is told where it lies whole in the window on the tick it
+  is due; the knight past the outer rim is not hurt by the card; the knight on the rim is clear of the disk's
+  pulse and is hurt once by each ring, a Graze; the knight in the disk takes the disk's one pulse and is not
+  hurt by the ring; the plain Countess tells no ring and the rim does not hurt him.
+- No number of the game is typed: the times and lengths are asked of the data by name (`eliteNumber`,
+  `eliteTrimOf`, `elite_veteran_from_level`, `mark_paint_outset_L`), and the two levels are found from the
+  data (the level from, and the level under, the veteran's level on which her slot comes earliest).
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the one new test file and this report.
+
+### MEASURED (Dec 9, 2026, between 5:35 PM and 5:38 PM MT, niced, one at a time, nothing beside)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/lands/la7/countess-echo.test.ts`: exit 0, 16 passed, 21.54 s.
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: exit 0, 8 files, 105 passed and 2
+  expected fails (D1, D2, as handed in pieces 3 and 5), 63.59 s.
+- `node tools/skips.mjs --check`: exit 0, 140 rows.
+- `nice -n 15 npm run build`: exit 0.
+- NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### The readings (MEASURED, the same on both seeds; ticks of the ride)
+
+| What | Ticks | The data's seconds |
+| --- | --- | --- |
+| The ring told after the Snare's strike | 12 | 0.20 |
+| The ring's tell | 51 | 0.85 |
+| The ring live | 9 | 0.14 |
+| The disk live | 11 | (the card's own strike) |
+
+- The knight who stands away is 3.90 to 3.92 L from the disk's middle: 0 hits of the card in 4 Snares.
+- The knight on the rim stands 1.78 to 1.82 L out: hurt by 4 rings of 4, each once, each a Graze; by the disk
+  0 of 4.
+- The knight inside stands 0.74 to 0.75 L out: hurt by the disk 4 of 4, each once; by the ring 0 of 4.
+- The plain Countess of LA7.2, the knight 1.77 to 1.82 L out: no ring after 4 Snares of 4, 0 hits.
+- Every ring of the eight rides lay whole in the bed's window, and every one was told.
+
+### A READING OF THE RULES, not a difference: the safety after a hit turns the ring away
+
+MEASURED with the safety left as the rules run it (the same file with its one line of the safety taken out,
+exit 1): the rim knight was hurt by 1 ring of 4 (seed 20261202: 0 of 2; seed 20261203: 1 of 2) and the inside
+knight by the disk 2 of 2 on seed 20261202 and 0 of 2 on seed 20261203. The cause is STATED from the code
+(`src/sim/rider/index.ts`, ruling O13: "safetyUntil turns away every hit"): a wave's body hurts him and the
+`safety_after_hit_s` that hit starts turns the card's pulse away. So in play a knight just hurt by a body is
+not punished by the ring as well. That is the plan's safety at work; I name no row for it.
+
+### A SECOND READING, A QUESTION AND NOT A DIFFERENCE: a hold of her slides the ring's pulse
+
+MEASURED by a probe (not in the sha; the safety left standing, seed 20261202, the rim knight): the ring was
+laid with its pulse from tick 241 to tick 250; from tick 242 to tick 262 its start and end each moved one tick
+a tick; it hurt him on tick 263, the tick his safety ended: 22 ticks after it went live, 13 after the end it
+was laid with. STATED from the code: only a hold moves a mark so (`src/sim/enemies/elites/play.ts`, `hold`,
+under ENEMIES-elites.md l.20: Freeze "pauses the elite, all its clocks, and its marks in place until thaw"),
+and the hold is called while a stun of his weapons stands on her (`src/sim/enemies/index.ts`, `thinkHand`).
+UNKNOWN: whether a ring held one tick into its pulse hurts a knight who rides into it through the hold, or
+only from the thaw; l.20 does not say. The ride could not tell (he was safe till the tick it hurt him). Sent
+to the keeper as a question in the elites builder's file; no test of it here.
+A LIMIT OF THIS FILE that follows: it reads a pulse's ticks where the mark is first seen. With the safety out
+the hit lands on the first live tick, so a hold cannot move a hit out of its span here (0 stray, MEASURED).
+
+### THE GATE, STATED from the elites' code (not mine; read, not edited)
+
+- `src/sim/enemies/elites/play.ts`, `hiddenLate` and `shown`: a mark laid late in its card is laid only where
+  its painted shape, with `mark_paint_outset_L` round it, lies inside `state.view`, under the top strip and
+  under no rectangle of `hudOverGround`. It is the elites' PICK under ENEMIES-behaviours.md l.37 ("a tell the
+  window hides is as one its own check refused: none of its marks is laid").
+- The same file empties `bag.later` when she is felled or withdraws: no ring follows a Snare she did not
+  outlive by the trim's time. In this file her health is filled, so this branch is not ridden.
+
+### What stays UNKNOWN
+
+- THE ABSENT BRANCH OF THE GATE IS NOT RIDDEN HERE: on the bed's window every ring was whole. Counted from
+  the stored tables of piece 2 (MEASURED by a count of their rows; the rider `kept-alive`, window `wide`, seed
+  0): a veteran Snare with no ring after it is 9 of 24 on LA7.6, 9 of 20 on LA7.7, 4 of 17 on LA7.8, 2 of 13
+  on LA7.9 and 2 of 6 on LA7.10; 26 of 80 in all. Which of the 26 the window hid and which she did not
+  outlive is NOT MEASURED. A ride on the wide window that reads the gate on each is my next piece.
+- Whether about a third of the echoes missing on a wide window is what Brandon wants is not mine to say: the
+  plan's l.37 and the elites' PICK allow it. No row sent before the cause is measured.
+
+### PICKS (mine inside my piece, rule 24; each with its reason and its undo)
+
+- The hand of the ride is the lords' `ride-suite.ts` hand (the wave's clock put one tick before her slot, the
+  fights before it marked done, 30 levels given through the real `cards.gainXp`, his health filled each
+  tick). Reason: from the level's first tick the same file is 127.12 s (MEASURED, 16 passed); so it is 21.54 s
+  and rides in every `npm test`. The cost: his build is given, not earned. To undo: the two lines of the clock.
+- Her health is filled each tick. Reason: his weapons fell her before the second Snare otherwise. To undo:
+  the line of `held.hp`.
+- The safety after a hit is put out before each tick. Reason and measure above. To undo: its one line.
+- Where he stands: the middle of the band, and half the disk's radius, on his own side; near enough is a
+  quarter of the band. Two Snares a ride. All are parts of the card's own lengths, none a number of the game.
+- The levels: LA7.6 and LA7.2, found from the data, not typed.
+
+### NOT DONE
+
+- The wide-window ride of the gate (next). The lifting of D2 (waits for the lords builder's sha and the lead's
+  TAKEN, R53). The land's cosmetics' prices. Parked as before: the lure and the runner's todos (after round
+  B); O1380 step 3; the Level Up cue (Brandon); the store ride (after round B); E3, E4; the note O2435.
+
 ## LAND-7 5: THE QUEEN'S HOUNDS RIDDEN ON THE REAL LOOP; ONE DIFFERENCE, D2: THE OTHER HOUND DOES NOT PACE (Dec 9, 2026; written 5:16 PM MT, the clock read)
 
 The lead's word of 5:05 PM MT (ld7e): piece 4 (0aa1ab0c) TAKEN for B2; "Your next (the helpers of the Queen
