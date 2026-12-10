@@ -5,6 +5,15 @@ written. MEASURED means I ran it and read the output; STATED means a line of the
 of my own probe that no test holds; UNKNOWN means neither. No look is judged here: no painted look of Land 5
 is called finished (the lead's guard of Dec 9).
 
+## The two elites' four cards, clause by clause on rides (written 7:47 PM MT, Dec 9, 2026)
+
+- THE TEST: tests/lands/la5/elite-cards.test.ts, 48 tests over two rides of the real loop, each ridden once and whole (the land's second level for the plain trim, the level of `elite_veteran_from_level` for the veteran), every number read from the data by name. MEASURED on the head under this line, 7:43:52 to 7:46:47 PM MT: tests/lands/la5 and tests/tools/skips.test.ts, 8 files passed, 76 passed, 2 expected fail (D5, twice); node tools/skips.mjs --check exit 0.
+- NO DIFFERENCE FOUND in the four cards, the two bodies (l.19, l.20: Elite health, Hit contact, the arrival's grace), the Jarl's Slow stride, the Caller's band (l.331, by the lead's ruled reading of Dec 3), the kill's reward (l.21), the boss withdrawal and the return (l.19).
+- THREE FAULTS OF MY OWN TEST, set right before its first green: a step of the loop under a chest or a hand is no tick of the world (it read as a stand beyond the band); a minus zero of a rounded bearing; and a child that falls within the step of its birth.
+- FOUND, no difference: on the veteran ride a Drift Summon of three circles left one Draugr standing at the step's end. Three were born (three enemySpawned in the three circles); two fell on that step under the Dead Fuse of a Shatter Wisp the rider killed beside them, and a fall under another body's blast is told by no enemyKilled (src/sim/enemies/index.ts, Host.hurt: "no kill is told"). MEASURED by a probe of the step's events (STATED: no test holds the two falls; the test counts the births by the events).
+- NOT HELD, said in the file's head: a hit of any of the four cards on the rider (the kept-alive rider took none), the push and root shares of l.20, the WarningBudget place, the cooldown's remainder over a withdrawal, and every look. Two returns from one withdrawal (their order, `elite_return_gap_s` apart) are held only where a ride shows them: the veteran ride of this head withdrew one at each of its two warnings, so that clause is held by nothing here (on 9ff8423d the ride showed a pair and it passed: STATED, the ride moved with the head).
+- THREE NOTES OF THE LOOK for the keeper, not differences now (STATED: read in my probe of the two rides before 9ff8423d, held by no test): the Jarl's splinters print the mark `boltLine` where the card asks double-notched lanes; the Drag's and the Cleave's hazards carry `mark: null`; the hazards carry the kit's attack names.
+
 ## What each part of unit land-5 needs to be built (written 3:36 PM MT, Dec 9, 2026)
 
 The parts are the 36 lines of unit `land-5` in parts/PARTS.json on main 988badfc (22 bodies, 11 attacks, the
@@ -29,10 +38,10 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 
 11. `enemy_la5_frost_giant_jarl` [stand-in]: rode from LA5.1 (first met as the roster says). Stands. Needs: picture later (EN25-1), the veteran trim's added part from level 6 (ENEMIES-elites.md, PROPOSAL).
 12. `enemy_la5_blizzard_caller` [stand-in]: rode from LA5.2. Stands. Needs: picture later (EN25-2), the veteran's staff head.
-13. `attack_la5_frost_giant_jarl_glacial_cleave` [stand-in]: rode, Heavy core and wave, then the Jarl Frost-Splinters as Graze. Not read clause by clause against its card (NOT DONE). Needs: the ring band and the double-notched splinter keys, later.
-14. `attack_la5_frost_giant_jarl_frost_wake_drag` [stand-in]: rode, Heavy cone. Not read clause by clause. Needs: the frost fan overlay, later.
-15. `attack_la5_blizzard_caller_crystal_hail_fan` [stand-in]: rode, Hit. Not read clause by clause (the veteran's Staggered Twin-Wave not looked at). Needs: the shard sprite, later.
-16. `attack_la5_blizzard_caller_drift_summon` [stand-in]: rode, no harm, calls Frost Draugr. Not read clause by clause. Needs: the neutral snow-swirl circle, later.
+13. `attack_la5_frost_giant_jarl_glacial_cleave` [stand-in]: READ CLAUSE BY CLAUSE on two rides, no difference (MEASURED green, tests/lands/la5/elite-cards.test.ts, see the section below): When, the core and the ring as one Heavy group, the lengths, the Jarl Frost-Splinters after the ring as a Graze group of their own (three plain, five veteran, or none where the elites' route check fails), Recovery and Cooldown. Needs: the ring band and the double-notched splinter keys, later.
+14. `attack_la5_frost_giant_jarl_frost_wake_drag` [stand-in]: READ CLAUSE BY CLAUSE, no difference (MEASURED green, same file): When (in range in front, the Cleave on its cooldown), one Heavy cone of the card's reach and angle, the lengths, Recovery and Cooldown. Needs: the frost fan overlay, later.
+15. `attack_la5_blizzard_caller_crystal_hail_fan` [stand-in]: READ CLAUSE BY CLAUSE, no difference (MEASURED green, same file): When, five lines at once at equal steps, Hit, one group, flight and Cooldown; the veteran's Staggered Twin-Wave (Wave 1's three rays, Wave 2's two gap rays on a fresh tell, a group of their own, the trim's times). Needs: the shard sprite, later.
+16. `attack_la5_blizzard_caller_drift_summon` [stand-in]: READ CLAUSE BY CLAUSE, no difference (MEASURED green, same file): When, one to batch neutral circles never live, the lengths, a Frost Draugr of Fodder born for each circle on the Strike's first step, the child's grace, LiveAdds. Needs: the neutral snow-swirl circle, later.
 
 ### The three giants (behaviour: src/sim/boss/index.ts, the boss builder's; cards: boss-cards/LA5-frostpeak-pass.md l.170 to l.211)
 
@@ -108,7 +117,7 @@ my probe of one kept-alive ride a level on the real loop saw the body born and i
 
 ## Not done
 
-- The six boss cards and the two elites' cards are read by their signatures and attack tables, not clause by clause against the rides.
+- The six boss cards are read by their signatures and attack tables, not clause by clause against the rides (the two elites' four cards are: see the section on top).
 - The rider expected is not ridden (the riders' word: past a land's first level he and none are the same runs).
 - kit/shared/HOUSE-RULES.md and quality-bar.md are not read through.
 - NOT RUN: the whole npm test, the build, tests/capture/players-ride.test.ts (NOT PLAYED).

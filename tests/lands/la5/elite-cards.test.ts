@@ -1,0 +1,655 @@
+// LAND 5, the clause by clause read of the two named elites' cards against rides of the real loop: THE FROST
+// GIANT JARL AND THE BLIZZARD CALLER PLAY THEIR CARDS AS THE PLAN WRITES THEM.
+//
+// The plan: game-plan/ENEMIES-elites.md, "9. Frost Giant Jarl (LA5 Named Elite 1)" (l.296; Glacial Cleave
+// l.304, Frost-Wake Drag l.315) and "10. Blizzard Caller (LA5 Named Elite 2)" (l.326; Crystal Hail Fan l.336,
+// Drift Summon l.347), with the shared lines of the file's head: l.19 (arrival; boss withdrawal), l.20 (body),
+// l.21 (chest; summons), l.24 (the veteran trim from Level 6).
+//
+// The rides: two levels of the land, each ridden ONCE, whole, from its first step on every real module by
+// the rider the land's tables were made by (./ride.ts): the level Named Elite 2 enters on (l.17, "Named Elite
+// 2 enters on Level 2 slot 1"), where both stand in plain trim, and the level the data names for the veteran
+// trim (`elite_veteran_from_level`). A watch reads the state and the events at the end of every step and
+// writes nothing in the run. Every test below reads what the watch wrote down: one clause, one test.
+//
+// A length of a card is held on the casts no hold stretched ("Freeze ... pauses the elite, all its clocks",
+// l.20: a cast whose act's end moved while it ran, or whose body stood stunned, is left out of the lengths
+// and in for the shapes), and each such test asks that the ride shows one such cast at least.
+//
+// NOT HELD HERE, for the rides show none of it: a hit of a card on the rider (the kept-alive rider of the
+// tables was hit by none of the four cards: "Heavy once", "Hit once", "Graze once for the group" are read
+// here as ONE GROUP of the marks, not as a hit taken); the push and root shares of l.20; the WarningBudget
+// place (l.306, l.338); the cooldown's remainder over a withdrawal (l.19); the look of any mark (the lead's
+// order: free of the look for now). The elites' builder's fixtures hold the cards by placed bodies
+// (tests/sim/enemies/elites/).
+//
+// No number of the game is typed: the cards' numbers are the data's by name (src/sim/enemies/elites/reads.ts),
+// the settings are the data's, the bodies are found by their shown name in the catalogue, the levels by the
+// data. The numbers of this file are its own: places of a list, a slack of a float, counts of a ride's order.
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
+import { ticksOf } from '../../../src/sim/index';
+import { RIDE_LIMIT_MS, landData, rideLevel } from './ride';
+
+const LAND = 5;
+const JARL = 'Frost Giant Jarl';
+const CALLER = 'Blizzard Caller';
+const CHILD = 'Frost Draugr';
+const CLEAVE = `Glacial Cleave, ${JARL}`;
+const DRAG = `Frost-Wake Drag, ${JARL}`;
+const FAN = `Crystal Hail Fan, ${CALLER}`;
+const SUMMON = `Drift Summon, ${CALLER}`;
+
+/** A slack of a float, in L and in radians: no number of the game. */
+const SLACK = 1e-6;
+
+/** The id of the catalogue's row that shows this name. */
+function idOf(shown: string): string {
+  for (const group of Object.values(landData.tables.catalogue)) {
+    for (const [id, row] of Object.entries(group.items)) if (row['Shown name']?.raw === shown) return id;
+  }
+  throw new Error(`The catalogue shows no ${shown}`);
+}
+
+const BODY: Record<string, string> = { [idOf(JARL)]: JARL, [idOf(CALLER)]: CALLER };
+const CHILD_ID = idOf(CHILD);
+const land = landData.tables.levels.find((l) => l.number === LAND)!;
+/** The level Named Elite 2 enters on: the land's second (l.17). */
+const PLAIN = `LA${LAND}.${land.levels[1]!.level}` as LevelId;
+/** The first level of the veteran trim (l.24), by the data's name for it. */
+const VETERAN = `LA${LAND}.${landData.number('elite_veteran_from_level')}` as LevelId;
+
+const n = (card: string, key: string): number => eliteNumber(card, key);
+const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+const radians = (deg: number): number => (deg * Math.PI) / 180;
+/** The angle from one bearing to another, in (-pi, pi]. */
+function turnOf(from: Vec, to: Vec): number {
+  let a = Math.atan2(to.y, to.x) - Math.atan2(from.y, from.x);
+  while (a > Math.PI) a -= 2 * Math.PI;
+  while (a <= -Math.PI) a += 2 * Math.PI;
+  return a;
+}
+const sorted = (list: number[]): number[] => [...list].sort((a, b) => a - b);
+
+// ---------------------------------------------------------------------------------------------------
+// What the watch writes down
+
+interface Phase { state: string; since: number; until: number; held: boolean }
+interface Mark { id: number; at: number; cls: DamageClass; liveAt: number; endAt: number; group: number | null; effect: string | null; shape: HazardShape }
+/** A body born of a cast. `hpClass` null: it fell within the step of its birth, and was read from the step's events alone. */
+interface Child { id: number; at: number; body: string; hpClass: string | null; pos: Vec; touchAt: number | null }
+interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phases: Phase[]; marks: Mark[]; born: Child[]; beat: boolean; open: boolean }
+/** One step of a body between its cards: where the rider stood, and how the body moved. */
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number }
+/** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
+interface Stay {
+  id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
+  hpClass: string; contactClass: string; radius: number; targetable: boolean;
+  touchAt: number | null; casts: Cast[]; steps: Step[]; adds: number;
+  killed: { at: number; chest: boolean; gems: number[]; pouches: number[] } | null;
+  withdrawn: { at: number; hp: number; warned: boolean; marks: number; chest: boolean } | null;
+  hpAtReturn: number | null;
+}
+interface Seen { stays: Stay[]; came: { at: number; id: number; slot: number }[]; left: { at: number; id: number; body: string }[]; back: { at: number; id: number; body: string; fight: boolean }[] }
+
+function ride(level: LevelId): Seen {
+  const stays = new Map<number, Stay>();
+  const seen: Seen = { stays: [], came: [], left: [], back: [] };
+  const marks = new Set<number>();
+  const children = new Map<number, Child>();
+  const was = new Map<number, { pos: Vec; acting: boolean; seen: boolean; tick: number }>();
+  let gems = new Set<number>();
+  let coins = new Set<number>();
+  let rider: Vec | null = null;
+  const grace = ticksOf(landData.number('arrival_grace_s'));
+
+  const stayOf = (state: State, e: Enemy, events: readonly SimEvent[]): Stay => {
+    let stay = stays.get(e.id);
+    if (!stay) {
+      const came = events.find((v) => v.type === 'eliteArrived' && v.id === e.id);
+      const back = events.find((v) => v.type === 'eliteReturned' && v.id === e.id);
+      stay = {
+        id: e.id, name: BODY[e.body]!, from: state.clock.tick, returned: back !== undefined, arrived: came !== undefined,
+        veteran: came !== undefined && came.type === 'eliteArrived' && came.veteran === true,
+        hpClass: e.hpClass, contactClass: e.contactClass, radius: e.radius, targetable: e.targetable,
+        touchAt: null, casts: [], steps: [], adds: 0, killed: null, withdrawn: null,
+        hpAtReturn: back !== undefined && back.type === 'eliteReturned' ? back.hp : null,
+      };
+      stays.set(e.id, stay);
+      seen.stays.push(stay);
+    }
+    return stay;
+  };
+
+  rideLevel(level, (state, events) => {
+    const tick = state.clock.tick;
+    const view = state.view;
+    const inView = (p: Vec): boolean => Math.abs(p.x - view.x) <= view.w / 2 && Math.abs(p.y - view.y) <= view.h / 2;
+    for (const e of state.enemies) {
+      if (e.form !== 'namedElite' || e.gone || BODY[e.body] === undefined) continue;
+      const stay = stayOf(state, e, events);
+      if (e.contact && stay.touchAt === null) stay.touchAt = tick;
+      const act = e.act && e.act.state !== 'move' ? e.act : null;
+      let cast = stay.casts.at(-1);
+      if (act) {
+        if (!cast || !cast.open || cast.card !== act.card) {
+          cast = { card: act.card, at: tick, pos: { ...e.pos }, rider: { ...state.rider.pos }, dir: { ...act.dir }, phases: [], marks: [], born: [], beat: false, open: true };
+          stay.casts.push(cast);
+        }
+        const last = cast.phases.at(-1);
+        if (!last || last.state !== act.state || last.since !== act.since) cast.phases.push({ state: act.state, since: act.since, until: act.until, held: e.stunUntil > tick });
+        else {
+          if (last.until !== act.until || e.stunUntil > tick) last.held = true;
+          last.until = act.until;
+        }
+      } else if (cast) cast.open = false;
+      // A step between his cards: a tick of the world (a step under a chest or a hand is none: Clock.tick), no
+      // card at its start, none at its end, the arrival's grace over, no stun.
+      const before = was.get(e.id);
+      if (before && rider && tick === before.tick + 1 && !before.acting && !act && tick > stay.from + grace && e.stunUntil <= tick) {
+        const away = dist(before.pos, rider);
+        const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
+        const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult });
+      }
+      was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick });
+      stay.adds = Math.max(stay.adds, state.enemies.filter((c) => !c.gone && c.parent === e.id).length);
+    }
+    for (const h of state.hazards) {
+      if (marks.has(h.id)) continue;
+      const stay = stays.get(h.ownerId);
+      if (!stay) continue;
+      marks.add(h.id);
+      const cast = stay.casts.filter((c) => c.card === `${h.attack}, ${stay.name}`).at(-1);
+      cast?.marks.push({ id: h.id, at: tick, cls: h.class, liveAt: h.liveAt, endAt: h.endAt, group: h.group ?? null, effect: h.effect ?? null, shape: structuredClone(h.shape) });
+    }
+    for (const c of state.enemies) {
+      if (c.parent === undefined) continue;
+      const stay = stays.get(c.parent);
+      if (!stay) continue;
+      let child = children.get(c.id);
+      if (!child) {
+        child = { id: c.id, at: tick, body: c.body, hpClass: c.hpClass, pos: { ...c.pos }, touchAt: null };
+        children.set(c.id, child);
+        stay.casts.at(-1)?.born.push(child);
+      }
+      if (!c.gone && c.contact && child.touchAt === null) child.touchAt = tick;
+    }
+    // A child that fell within the step of its birth stands in no list at the step's end, and a fall under
+    // another body's blast is told by no kill (src/sim/enemies/index.ts, Host.hurt: "no kill is told"; seen
+    // on the veteran ride: two of three newborn under the Dead Fuse of a Shatter Wisp the rider killed beside
+    // them). It is read from the step's events: a birth of the child's body in a circle of a Summon whose
+    // Strike begins on this tick.
+    for (const v of events) {
+      if (v.type !== 'enemySpawned' || v.body !== CHILD_ID || children.has(v.id)) continue;
+      for (const stay of stays.values()) {
+        const cast = stay.casts.at(-1);
+        if (!cast || !cast.open || cast.card !== SUMMON || cast.phases.at(-1)?.state !== 'strike' || cast.phases.at(-1)?.since !== tick) continue;
+        if (!cast.marks.some((m) => m.shape.kind === 'circle' && dist(m.shape, v.pos) <= m.shape.r)) continue;
+        const child = { id: v.id, at: tick, body: v.body, hpClass: null, pos: { ...v.pos }, touchAt: null };
+        children.set(v.id, child);
+        cast.born.push(child);
+      }
+    }
+    for (const v of events) {
+      if (v.type === 'eliteArrived') seen.came.push({ at: tick, id: v.id, slot: v.slot });
+      else if (v.type === 'eliteWithdrawn') {
+        seen.left.push({ at: tick, id: v.id, body: v.body });
+        const stay = stays.get(v.id);
+        if (stay) {
+          stay.withdrawn = {
+            at: tick, hp: v.hp, warned: events.some((w) => w.type === 'bossWarning'),
+            marks: state.hazards.filter((h) => h.ownerId === v.id && h.phase !== 'spent').length,
+            chest: events.some((w) => w.type === 'chestDropped' && w.source === 'elite'),
+          };
+        }
+      } else if (v.type === 'eliteReturned') seen.back.push({ at: tick, id: v.id, body: v.body, fight: state.boss !== null });
+      else if (v.type === 'enemyBeat' && v.beat === 'summon') {
+        const cast = stays.get(v.id)?.casts.at(-1);
+        if (cast) cast.beat = true;
+      } else if (v.type === 'enemyKilled') {
+        const stay = stays.get(v.id);
+        if (stay) {
+          stay.killed = {
+            at: tick, chest: events.some((w) => w.type === 'chestDropped' && w.source === 'elite'),
+            gems: state.field.gems.filter((g) => !gems.has(g.id)).map((g) => g.xp),
+            pouches: state.field.coins.filter((c) => !coins.has(c.id)).map((c) => c.gold),
+          };
+        }
+      }
+    }
+    gems = new Set(state.field.gems.map((g) => g.id));
+    coins = new Set(state.field.coins.map((c) => c.id));
+    rider = { ...state.rider.pos };
+  });
+  return seen;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The readings of what was written down
+
+const staysOf = (seen: Seen, name: string): Stay[] => seen.stays.filter((s) => s.name === name);
+const castsOf = (seen: Seen, card: string): Cast[] => seen.stays.flatMap((s) => s.casts.filter((c) => c.card === card));
+const phase = (c: Cast, state: string, nth = 0): Phase | undefined => c.phases.filter((p) => p.state === state)[nth];
+/** True for a cast that ran from its tell to the end of its Recovery with no hold on any of it. */
+const clean = (c: Cast): boolean => !c.open && c.phases.length > 0 && c.phases[0]!.state === 'tell' && c.phases.at(-1)!.state === 'recover' && c.phases.every((p) => !p.held);
+const lengthOf = (p: Phase): number => p.until - p.since;
+/** The lengths of a phase over the clean casts of a card, each once. */
+const lengths = (casts: Cast[], state: string): number[] => [...new Set(casts.filter(clean).map((c) => lengthOf(phase(c, state)!)))];
+/** The ticks from the end of a card's Recovery to its next tell by the same body, the least over a ride. */
+function leastRest(seen: Seen, card: string): number | null {
+  let least: number | null = null;
+  for (const stay of seen.stays) {
+    const casts = stay.casts.filter((c) => c.card === card);
+    for (let i = 1; i < casts.length; i++) {
+      const done = casts[i - 1]!.phases.at(-1)!;
+      if (done.state !== 'recover') continue;
+      const rest = casts[i]!.at - done.until;
+      least = least === null ? rest : Math.min(least, rest);
+    }
+  }
+  return least;
+}
+/** The spot a card names ahead of the body it locked on. */
+const ahead = (c: Cast, by: number): Vec => ({ x: c.pos.x + c.dir.x * by, y: c.pos.y + c.dir.y * by });
+type Capsule = Extract<HazardShape, { kind: 'capsule' }>;
+const lines = (list: Mark[]): (Mark & { shape: Capsule })[] => list.filter((m): m is Mark & { shape: Capsule } => m.shape.kind === 'capsule');
+const lengthOfLine = (s: Capsule): number => Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
+/** The bearings of a cast's lines from the cast's own, in degrees, rounded to a thousandth, in order (the + 0: a minus zero is a zero). */
+const bearings = (c: Cast, list: (Mark & { shape: Capsule })[]): number[] => sorted(list.map((m) => Math.round((turnOf(c.dir, { x: m.shape.x1 - m.shape.x0, y: m.shape.y1 - m.shape.y0 }) * 180000) / Math.PI) / 1000 + 0));
+const groupsOf = (list: Mark[]): (number | null)[] => [...new Set(list.map((m) => m.group))];
+
+/** What every stay of a named elite of the land holds, plain or veteran (l.19, l.20). */
+function body(seen: () => Seen, name: string, veteran: boolean): void {
+  it(`${name}: he arrives by the elites' clock as an elite body: Elite health, Hit contact, the elite's radius, to be hit at once (l.19, l.20)`, () => {
+    const first = staysOf(seen(), name).filter((s) => !s.returned);
+    expect(first.length).toBeGreaterThan(0);
+    for (const s of first) {
+      expect(s.arrived, 'eliteArrived on the step he is first seen').toBe(true);
+      expect(s.veteran, 'the veteran word of his arrival').toBe(veteran);
+      expect([s.hpClass, s.contactClass, s.radius, s.targetable]).toEqual(['Elite', 'Hit', landData.number('enemy_elite_body_radius_L'), true]);
+    }
+  });
+
+  it(`${name}: over arrival_grace_s from his arrival and from his return he deals no contact and starts no card (l.19)`, () => {
+    const grace = ticksOf(landData.number('arrival_grace_s'));
+    for (const s of staysOf(seen(), name)) {
+      if (s.touchAt !== null) expect(s.touchAt - s.from).toBeGreaterThanOrEqual(grace);
+      if (s.casts.length > 0) expect(s.casts[0]!.at - s.from).toBeGreaterThanOrEqual(grace);
+    }
+  });
+}
+
+/** The Jarl's two cards but the splinters' count and tell, which the trim changes (l.304 to l.324). */
+function jarl(seen: () => Seen): void {
+  it('Glacial Cleave, When: the rider is within the card\'s range (l.306)', () => {
+    const casts = castsOf(seen(), CLEAVE);
+    expect(casts.length).toBeGreaterThan(0);
+    for (const c of casts) expect(dist(c.pos, c.rider)).toBeLessThanOrEqual(n(CLEAVE, 'range_L') + SLACK);
+  });
+
+  it('Glacial Cleave, Tell: a core disk at the strike spot ahead of his boots and the ring out to the reach about it, Heavy, one group: one Heavy hit across core and wave (l.307, l.309)', () => {
+    for (const c of castsOf(seen(), CLEAVE)) {
+      const wave = c.marks.filter((m) => m.at === c.at);
+      const spot = ahead(c, n(CLEAVE, 'ahead_L'));
+      expect(wave.map((m) => m.shape.kind).sort()).toEqual(['circle', 'ring']);
+      for (const m of wave) {
+        expect(m.cls).toBe(eliteClass(CLEAVE));
+        expect(dist(m.shape as unknown as Vec, spot)).toBeLessThanOrEqual(SLACK);
+      }
+      const core = wave.find((m) => m.shape.kind === 'circle')!.shape as Extract<HazardShape, { kind: 'circle' }>;
+      const ring = wave.find((m) => m.shape.kind === 'ring')!.shape as Extract<HazardShape, { kind: 'ring' }>;
+      expect([core.r, ring.rInner, ring.rOuter]).toEqual([n(CLEAVE, 'core_L'), n(CLEAVE, 'core_L'), n(CLEAVE, 'reach_L')]);
+      expect(groupsOf(wave)).toHaveLength(1);
+      expect(groupsOf(wave)[0]).not.toBeNull();
+    }
+  });
+
+  it('Glacial Cleave, Tell and Strike: the core lands at the tell\'s end, the ring is live from wave_s after it for grow_s, and the Strike is strike_s long (l.307, l.309)', () => {
+    const casts = castsOf(seen(), CLEAVE).filter(clean);
+    expect(casts.length).toBeGreaterThan(0);
+    for (const c of casts) {
+      const core = c.marks.find((m) => m.at === c.at && m.shape.kind === 'circle')!;
+      const ring = c.marks.find((m) => m.at === c.at && m.shape.kind === 'ring')!;
+      expect(lengthOf(phase(c, 'tell')!)).toBe(ticksOf(n(CLEAVE, 'tell_s')));
+      expect(core.liveAt - c.at).toBe(ticksOf(n(CLEAVE, 'tell_s')));
+      expect(ring.liveAt - core.liveAt).toBe(ticksOf(n(CLEAVE, 'wave_s')));
+      expect(ring.endAt - ring.liveAt).toBe(ticksOf(n(CLEAVE, 'grow_s')));
+      expect(lengthOf(phase(c, 'strike')!)).toBe(ticksOf(n(CLEAVE, 'strike_s')));
+    }
+  });
+
+  it('Glacial Cleave, the Jarl Frost-Splinters: laid at the Strike\'s end, strictly after the ring, from the strike spot, each splinter_L long, a group of their own (l.309)', () => {
+    const casts = castsOf(seen(), CLEAVE).filter((c) => clean(c) && lines(c.marks).length > 0);
+    expect(casts.length).toBeGreaterThan(0);
+    for (const c of casts) {
+      const rays = lines(c.marks);
+      const ring = c.marks.find((m) => m.shape.kind === 'ring')!;
+      const spot = ahead(c, n(CLEAVE, 'ahead_L'));
+      for (const m of rays) {
+        expect(m.at).toBe(phase(c, 'strike')!.until);
+        expect(m.at).toBeGreaterThanOrEqual(ring.endAt);
+        expect(dist({ x: m.shape.x0, y: m.shape.y0 }, spot)).toBeLessThanOrEqual(SLACK);
+        expect(lengthOfLine(m.shape)).toBeCloseTo(n(CLEAVE, 'splinter_L'), 6);
+        expect(m.shape.r).toBe(n(CLEAVE, 'splinterShot_L') / 2);
+        expect(m.endAt - m.liveAt).toBe(ticksOf(n(CLEAVE, 'splinter_s')));
+      }
+      expect(groupsOf(rays)).toHaveLength(1);
+      expect(groupsOf(rays)[0]).not.toBeNull();
+      expect(groupsOf(rays)[0]).not.toBe(ring.group);
+    }
+  });
+
+  it('Glacial Cleave, Recovery and Cooldown: recovery_s of Recovery, with the splinters or without them, and no Cleave again before cooldown_s after it (l.306, l.309, l.310)', () => {
+    const casts = castsOf(seen(), CLEAVE);
+    expect(lengths(casts, 'recover')).toEqual([ticksOf(n(CLEAVE, 'recovery_s'))]);
+    const rest = leastRest(seen(), CLEAVE);
+    if (rest !== null) expect(rest).toBeGreaterThanOrEqual(ticksOf(n(CLEAVE, 'cooldown_s')));
+  });
+
+  it('Frost-Wake Drag, When: the rider is in the card\'s range in front, and a Glacial Cleave told before it in the same stay is on its cooldown (l.317)', () => {
+    let after = 0;
+    for (const stay of staysOf(seen(), JARL)) {
+      for (const c of stay.casts.filter((d) => d.card === DRAG)) {
+        const away = dist(c.pos, c.rider);
+        expect(away).toBeGreaterThanOrEqual(n(DRAG, 'rangeFrom_L') - SLACK);
+        expect(away).toBeLessThanOrEqual(n(DRAG, 'range_L') + SLACK);
+        expect(Math.abs(turnOf(c.dir, { x: c.rider.x - c.pos.x, y: c.rider.y - c.pos.y }))).toBeLessThanOrEqual(radians(n(DRAG, 'cone_deg')) / 2);
+        const cleave = stay.casts.filter((d) => d.card === CLEAVE && d.at < c.at).at(-1);
+        const done = cleave?.phases.at(-1);
+        if (!done || done.state !== 'recover') continue;
+        after += 1;
+        expect(c.at).toBeGreaterThanOrEqual(done.until);
+        expect(c.at).toBeLessThan(done.until + ticksOf(n(CLEAVE, 'cooldown_s')));
+      }
+    }
+    expect(after).toBeGreaterThan(0);
+  });
+
+  it('Frost-Wake Drag, Tell and Strike: one cone from his middle along his bearing, the card\'s reach and angle, Heavy, tell_s told and strike_s live (l.318, l.320)', () => {
+    const casts = castsOf(seen(), DRAG);
+    expect(casts.length).toBeGreaterThan(0);
+    for (const c of casts) {
+      expect(c.marks).toHaveLength(1);
+      const m = c.marks[0]!;
+      const cone = m.shape as Extract<HazardShape, { kind: 'sector' }>;
+      expect([cone.kind, cone.rInner, cone.rOuter, m.cls]).toEqual(['sector', 0, n(DRAG, 'reach_L'), eliteClass(DRAG)]);
+      expect(cone.halfAngle).toBeCloseTo(radians(n(DRAG, 'cone_deg')) / 2, 9);
+      expect(dist(cone, c.pos)).toBeLessThanOrEqual(SLACK);
+      expect(Math.abs(turnOf(c.dir, { x: Math.cos(cone.dir), y: Math.sin(cone.dir) }))).toBeLessThanOrEqual(SLACK);
+      if (!clean(c)) continue;
+      expect([m.liveAt - c.at, m.endAt - m.liveAt]).toEqual([ticksOf(n(DRAG, 'tell_s')), ticksOf(n(DRAG, 'strike_s'))]);
+    }
+    expect(lengths(casts, 'tell')).toEqual([ticksOf(n(DRAG, 'tell_s'))]);
+    expect(lengths(casts, 'strike')).toEqual([ticksOf(n(DRAG, 'strike_s'))]);
+  });
+
+  it('Frost-Wake Drag, Recovery and Cooldown: recovery_s of Recovery and no Drag again before cooldown_s after it (l.317, l.321)', () => {
+    expect(lengths(castsOf(seen(), DRAG), 'recover')).toEqual([ticksOf(n(DRAG, 'recovery_s'))]);
+    const rest = leastRest(seen(), DRAG);
+    if (rest !== null) expect(rest).toBeGreaterThanOrEqual(ticksOf(n(DRAG, 'cooldown_s')));
+  });
+
+  it('the Jarl, Slow speed: in the view and between his cards no step of his is longer than a Slow stride (l.299)', () => {
+    const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
+    const steps = staysOf(seen(), JARL).flatMap((s) => s.steps).filter((s) => s.seen);
+    expect(steps.length).toBeGreaterThan(0);
+    expect(Math.max(...steps.map((s) => s.moved))).toBeLessThanOrEqual(stride + SLACK);
+    expect(steps.some((s) => s.moved > stride - SLACK)).toBe(true);
+  });
+}
+
+/** The Caller's two cards but the Fan's waves, which the trim changes (l.336 to l.356), and her band (l.331). */
+function caller(seen: () => Seen): void {
+  it('Crystal Hail Fan, When: the rider is in the card\'s range (l.338)', () => {
+    const casts = castsOf(seen(), FAN);
+    expect(casts.length).toBeGreaterThan(0);
+    for (const c of casts) {
+      expect(dist(c.pos, c.rider)).toBeGreaterThanOrEqual(n(FAN, 'rangeFrom_L') - SLACK);
+      expect(dist(c.pos, c.rider)).toBeLessThanOrEqual(n(FAN, 'range_L') + SLACK);
+    }
+  });
+
+  it('Crystal Hail Fan: every line leaves her middle, is travel_L long or cut short at a wall, a shard wide, Hit, in flight for travel_s, and the centre one is aimed at the rider (l.339, l.341)', () => {
+    let whole = 0;
+    for (const c of castsOf(seen(), FAN)) {
+      expect(Math.abs(turnOf(c.dir, { x: c.rider.x - c.pos.x, y: c.rider.y - c.pos.y }))).toBeLessThanOrEqual(SLACK);
+      for (const m of lines(c.marks)) {
+        expect(dist({ x: m.shape.x0, y: m.shape.y0 }, c.pos)).toBeLessThanOrEqual(SLACK);
+        expect(lengthOfLine(m.shape)).toBeLessThanOrEqual(n(FAN, 'travel_L') + SLACK);
+        if (lengthOfLine(m.shape) > n(FAN, 'travel_L') - SLACK) whole += 1;
+        expect([m.shape.r, m.cls, m.endAt - m.liveAt]).toEqual([n(FAN, 'shot_L') / 2, eliteClass(FAN), ticksOf(n(FAN, 'travel_s'))]);
+      }
+      expect(lines(c.marks)).toHaveLength(c.marks.length);
+    }
+    expect(whole).toBeGreaterThan(0);
+  });
+
+  it('Crystal Hail Fan, Cooldown: no Fan again before cooldown_s after its Recovery, nor before every shard of the last has left play (l.338, l.342)', () => {
+    const rest = leastRest(seen(), FAN);
+    expect(rest).not.toBeNull();
+    expect(rest!).toBeGreaterThanOrEqual(ticksOf(n(FAN, 'cooldown_s')));
+    for (const stay of staysOf(seen(), CALLER)) {
+      const casts = stay.casts.filter((c) => c.card === FAN);
+      for (let i = 1; i < casts.length; i++) expect(casts[i]!.at).toBeGreaterThanOrEqual(Math.max(...casts[i - 1]!.marks.map((m) => m.endAt)));
+    }
+  });
+
+  it('Drift Summon, When and Tell: the rider is inside the card\'s range; one to batch neutral circles of mark_L, never live, at spot_L to her left, her right and her forward-left, each clear_L or more from the rider (l.349, l.350)', () => {
+    const casts = castsOf(seen(), SUMMON);
+    expect(casts.length).toBeGreaterThan(0);
+    const places = [-90, 90, -45];
+    for (const c of casts) {
+      expect(dist(c.pos, c.rider)).toBeLessThanOrEqual(n(SUMMON, 'range_L') + SLACK);
+      expect(c.marks.length).toBeGreaterThanOrEqual(1);
+      expect(c.marks.length).toBeLessThanOrEqual(n(SUMMON, 'batch'));
+      const at: number[] = [];
+      for (const m of c.marks) {
+        const circle = m.shape as Extract<HazardShape, { kind: 'circle' }>;
+        expect([circle.kind, circle.r, m.effect, m.endAt - m.liveAt, m.at]).toEqual(['circle', n(SUMMON, 'mark_L'), 'none', 0, c.at]);
+        expect(dist(circle, c.pos)).toBeCloseTo(n(SUMMON, 'spot_L'), 6);
+        expect(dist(circle, c.rider)).toBeGreaterThanOrEqual(n(SUMMON, 'clear_L') - SLACK);
+        at.push(Math.round((turnOf(c.dir, { x: circle.x - c.pos.x, y: circle.y - c.pos.y }) * 180) / Math.PI));
+      }
+      expect(new Set(at).size).toBe(at.length);
+      for (const a of at) expect(places).toContain(a);
+    }
+  });
+
+  it('Drift Summon, the lengths: tell_s, strike_s, recovery_s, and no Summon again before cooldown_s after its Recovery (l.349 to l.352, l.355 "tell stays")', () => {
+    const casts = castsOf(seen(), SUMMON);
+    expect(lengths(casts, 'tell')).toEqual([ticksOf(n(SUMMON, 'tell_s'))]);
+    expect(lengths(casts, 'strike')).toEqual([ticksOf(n(SUMMON, 'strike_s'))]);
+    expect(lengths(casts, 'recover')).toEqual([ticksOf(n(SUMMON, 'recovery_s'))]);
+    const rest = leastRest(seen(), SUMMON);
+    if (rest !== null) expect(rest).toBeGreaterThanOrEqual(ticksOf(n(SUMMON, 'cooldown_s')));
+  });
+
+  it('Drift Summon, Strike: on its first step the batch rises, a Frost Draugr of Fodder for each marked circle and in it, with the summon\'s beat; none touches before childGrace_s; never more of hers alive than LiveAdds (l.21, l.349, l.351)', () => {
+    const casts = castsOf(seen(), SUMMON).filter((c) => phase(c, 'strike') !== undefined);
+    expect(casts.length).toBeGreaterThan(0);
+    for (const c of casts) {
+      const strike = phase(c, 'strike')!;
+      expect(c.born).toHaveLength(c.marks.length);
+      expect(c.beat).toBe(true);
+      for (const child of c.born) {
+        expect([child.at, child.body, child.hpClass ?? 'Fodder']).toEqual([strike.since, CHILD_ID, 'Fodder']);
+        expect(Math.min(...c.marks.map((m) => dist(m.shape as unknown as Vec, child.pos)))).toBeLessThanOrEqual(n(SUMMON, 'mark_L'));
+        if (child.touchAt !== null) expect(child.touchAt - child.at).toBeGreaterThanOrEqual(ticksOf(n(SUMMON, 'childGrace_s')));
+      }
+    }
+    for (const s of staysOf(seen(), CALLER)) expect(s.adds).toBeLessThanOrEqual(n(SUMMON, 'liveAdds'));
+  });
+
+  it('the Caller, her band: beyond its far edge she walks on at Slow and nears him; with the rider inside the distance she backs off at she steps away from him; in the band and not on her way back she takes no step toward him; never faster than Slow (l.331)', () => {
+    const band = eliteBand(CALLER)!;
+    const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
+    const steps = staysOf(seen(), CALLER).flatMap((s) => s.steps).filter((s) => s.seen);
+    const far = steps.filter((s) => Math.min(s.before, s.after) > band.to + stride);
+    const near = steps.filter((s) => Math.max(s.before, s.after) < band.retreat - stride);
+    const held = steps.filter((s) => Math.min(s.before, s.after) > band.from + stride && Math.max(s.before, s.after) < band.to - stride);
+    expect([far.length > 0, near.length > 0, held.length > 0]).toEqual([true, true, true]);
+    expect(Math.max(...steps.map((s) => s.moved))).toBeLessThanOrEqual(stride + SLACK);
+    // Beyond the band she is the shared pursuit's (ENEMIES-behaviours.md): it may take her round a solid, a
+    // step across the rider's bearing, so the clause is held over the steps together and no step is a retreat
+    // (a retreat is a stride straight away; half a stride is this file's own line between the two).
+    expect(far.filter((s) => s.moved === 0).length, 'steps beyond the band on which she stood').toBe(0);
+    expect(far.reduce((sum, s) => sum + s.toward, 0), 'the way she made toward the rider beyond the band').toBeGreaterThan(0);
+    expect(far.filter((s) => s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider').toBe(0);
+    expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
+    expect(held.filter((s) => s.toward > SLACK).length, 'steps in the band toward the rider').toBe(0);
+  });
+}
+
+/** A kill of the rider's pays the elite's reward (l.21, l.301, l.332). */
+function reward(seen: () => Seen): void {
+  it('a kill drops the reward on its step: one upgrade chest, the elite\'s experience gem and the gold pouch (l.21, l.301, l.332)', () => {
+    const killed = seen().stays.filter((s) => s.killed !== null);
+    expect(killed.length).toBeGreaterThan(0);
+    for (const s of killed) {
+      expect(s.killed!.chest, `${s.name}: a chest of the elites' on the step of the kill`).toBe(true);
+      expect(s.killed!.gems, `${s.name}: the gems laid on that step`).toContain(landData.number('xp_elite'));
+      expect(s.killed!.pouches, `${s.name}: the coins laid on that step`).toContain(landData.number('pouch'));
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The two rides
+
+describe(`Land 5, ${PLAIN}: the two named elites in plain trim, on the real loop (ENEMIES-elites.md l.296 to l.356)`, () => {
+  let seen!: Seen;
+  beforeAll(() => { seen = ride(PLAIN); }, RIDE_LIMIT_MS);
+  const got = (): Seen => seen;
+
+  body(got, JARL, false);
+  body(got, CALLER, false);
+  jarl(got);
+  caller(got);
+  reward(got);
+
+  it('Glacial Cleave, plain: three splinters or none (a route check that fails leaves them out), ahead and splinter_deg to each side, Graze, splinterTell_s told (l.309)', () => {
+    const casts = castsOf(seen, CLEAVE).filter((c) => !c.open);
+    const side = n(CLEAVE, 'splinter_deg');
+    expect(casts.some((c) => lines(c.marks).length > 0)).toBe(true);
+    for (const c of casts) {
+      const rays = lines(c.marks);
+      if (rays.length === 0) continue;
+      expect(bearings(c, rays)).toEqual([-side, 0, side]);
+      for (const m of rays) expect([m.cls, m.liveAt - m.at]).toEqual([eliteClass(CLEAVE, 1), ticksOf(n(CLEAVE, 'splinterTell_s'))]);
+    }
+  });
+
+  it('Crystal Hail Fan, plain: five lines at once at equal steps over the card\'s span, tell_s told, one group: Hit once across the fan; strike_s of release and recovery_s of Recovery (l.339, l.341, l.342)', () => {
+    const casts = castsOf(seen, FAN);
+    const step = n(FAN, 'step_deg');
+    const half = n(FAN, 'span_deg') / 2;
+    const fan: number[] = [];
+    for (let a = -half; a <= half; a += step) fan.push(a);
+    for (const c of casts) {
+      expect(bearings(c, lines(c.marks))).toEqual(fan);
+      expect(c.marks.every((m) => m.at === c.at)).toBe(true);
+      expect(groupsOf(c.marks)).toHaveLength(1);
+      expect(groupsOf(c.marks)[0]).not.toBeNull();
+      if (clean(c)) for (const m of c.marks) expect(m.liveAt - c.at).toBe(ticksOf(n(FAN, 'tell_s')));
+    }
+    expect(lengths(casts, 'tell')).toEqual([ticksOf(n(FAN, 'tell_s'))]);
+    expect(lengths(casts, 'strike')).toEqual([ticksOf(n(FAN, 'strike_s'))]);
+    expect(lengths(casts, 'recover')).toEqual([ticksOf(n(FAN, 'recovery_s'))]);
+  });
+});
+
+describe(`Land 5, ${VETERAN}: the two named elites in veteran trim, on the real loop (ENEMIES-elites.md l.24, l.302, l.313, l.333, l.345)`, () => {
+  let seen!: Seen;
+  beforeAll(() => { seen = ride(VETERAN); }, RIDE_LIMIT_MS);
+  const got = (): Seen => seen;
+
+  body(got, JARL, true);
+  body(got, CALLER, true);
+  jarl(got);
+  caller(got);
+
+  it('Glacial Cleave, veteran: five splinters or none, ahead and the trim\'s two spreads to each side, the trim\'s class, the trim\'s tell (l.302, l.313)', () => {
+    const trim = eliteTrimOf(CLEAVE)!;
+    const casts = castsOf(seen, CLEAVE).filter((c) => !c.open);
+    const [side, far] = [trim.n('trimSpread_deg'), trim.n('trimSpreadFar_deg')];
+    expect(casts.some((c) => lines(c.marks).length > 0)).toBe(true);
+    for (const c of casts) {
+      const rays = lines(c.marks);
+      if (rays.length === 0) continue;
+      expect(rays).toHaveLength(trim.n('trimRays'));
+      expect(bearings(c, rays)).toEqual([-far, -side, 0, side, far]);
+      for (const m of rays) expect([m.cls, m.liveAt - m.at]).toEqual([trim.cls, ticksOf(trim.n('trimTell_s'))]);
+    }
+  });
+
+  it('Crystal Hail Fan, veteran, Wave 1: its rays at its step about the aim, told for its tell, one group (l.333, l.345)', () => {
+    const trim = eliteTrimOf(FAN)!;
+    const casts = castsOf(seen, FAN);
+    expect(casts.length).toBeGreaterThan(0);
+    const step = trim.n('trimWave1Step_deg');
+    for (const c of casts) {
+      const wave = lines(c.marks).filter((m) => m.at === c.at);
+      expect(wave).toHaveLength(trim.n('trimWave1Rays'));
+      expect(bearings(c, wave)).toEqual([-step, 0, step]);
+      expect(groupsOf(wave)).toHaveLength(1);
+      if (!c.phases[0]!.held) expect(lengthOf(c.phases[0]!)).toBe(ticksOf(trim.n('trimWave1Tell_s')));
+    }
+  });
+
+  it('Crystal Hail Fan, veteran, Wave 2: its fresh tell begins its wait after Wave 1\'s release, on the gap rays locked to Wave 1\'s aim, a group of its own, and releases its time after Wave 1\'s release (l.345)', () => {
+    const trim = eliteTrimOf(FAN)!;
+    const step = trim.n('trimWave2Step_deg');
+    const casts = castsOf(seen, FAN).filter((c) => lines(c.marks).some((m) => m.at !== c.at));
+    expect(casts.length).toBeGreaterThan(0);
+    let timed = 0;
+    for (const c of casts) {
+      const first = lines(c.marks).filter((m) => m.at === c.at);
+      const second = lines(c.marks).filter((m) => m.at !== c.at);
+      expect(second).toHaveLength(trim.n('trimWave2Rays'));
+      expect(bearings(c, second)).toEqual([-step, step]);
+      expect(groupsOf(second)).toHaveLength(1);
+      expect(groupsOf(second)[0]).not.toBe(groupsOf(first)[0]);
+      const released = phase(c, 'strike');
+      const again = phase(c, 'tell', 1);
+      if (!released || !again || c.phases.slice(0, c.phases.indexOf(again) + 1).some((p) => p.held)) continue;
+      timed += 1;
+      expect(again.since - released.since).toBe(ticksOf(trim.n('trimWave2After_s')));
+      expect(second.map((m) => m.at)).toEqual(second.map(() => again.since));
+      expect(lengthOf(again)).toBe(ticksOf(trim.n('trimWave2Tell_s')));
+      expect(again.until - released.since).toBe(ticksOf(trim.n('trimWave2Release_s')));
+    }
+    expect(timed).toBeGreaterThan(0);
+  });
+
+  it('the boss withdrawal: on the step a boss\'s warning begins every living one of the two withdraws, none of its marks stands, and no chest is paid for it (l.19, l.301, l.332)', () => {
+    const left = seen.stays.filter((s) => s.withdrawn !== null);
+    expect(left.length).toBeGreaterThan(0);
+    for (const s of left) expect([s.name, s.withdrawn!.warned, s.withdrawn!.marks, s.withdrawn!.chest]).toEqual([s.name, true, 0, false]);
+  });
+
+  it('the return: after the boss, not in a fight, with the health it left with; where two come back from one withdrawal, in their order of arrival and elite_return_gap_s apart (l.19)', () => {
+    const back = seen.stays.filter((s) => s.returned);
+    expect(back.length).toBeGreaterThan(0);
+    for (const s of back) {
+      const left = seen.stays.filter((w) => w.name === s.name && w.withdrawn !== null && w.withdrawn.at < s.from).at(-1)!;
+      expect(s.hpAtReturn).toBe(left.withdrawn!.hp);
+    }
+    expect(seen.back.every((b) => !b.fight)).toBe(true);
+    // The returns of one withdrawal, in time: each body's place in the arrivals rises, and each comes a gap after
+    // the last. A ride on which one alone was withdrawn at each warning holds no such pair (the ride of this
+    // head: one at each of its two warnings), and the clause is then held by nothing here.
+    const gap = ticksOf(landData.number('elite_return_gap_s'));
+    const slotOf = (b: Seen['back'][number]): number => {
+      const left = seen.left.filter((l) => l.body === b.body && l.at < b.at).at(-1)!;
+      return seen.came.find((c) => c.id === left.id)!.slot;
+    };
+    for (let i = 1; i < seen.back.length; i++) {
+      const [a, b] = [seen.back[i - 1]!, seen.back[i]!];
+      if (seen.left.some((l) => l.at > a.at && l.at < b.at)) continue;
+      expect(b.at - a.at).toBe(gap);
+      expect(slotOf(b)).toBeGreaterThan(slotOf(a));
+    }
+  });
+});
