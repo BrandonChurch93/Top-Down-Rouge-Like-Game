@@ -1126,18 +1126,25 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(a.saves.temporaryExport()).toBeNull();
   }, LONG);
 
-  it('OWED O1131, the bound: a page that could save has no temporary progress to export when its claim goes', async () => {
+  it('OWED O1131, the bound: a page that could save has no temporary progress to export, though the write that found its claim gone held a change the store never took (H6: "fall back to the last successful save")', async () => {
     const store = lastingStore();
     const web = browser();
-    const a = await openPage(store.door(), web.tab());
+    const old = web.tab();
+    const a = await openPage(old.sees(store.kept), old);
     await a.saves.changeAccount((draft) => { draft.gold = 1; });
     const b = await openPage(store.door(), web.tab());
-    a.tab.sleep();
+    old.sleep();
+    old.holdNews();
     expect(await unanswered(web, b.saves.takeOver())).toMatchObject({ status: 'saved' });
+    const after = whole(store.kept);
     await turn();
+    expect(a.saves.status()).toBe('saved');
+    expect((await a.saves.changeAccount((draft) => { draft.gold = 5; })).saved).toBe(false);
+    expect(a.events).toEqual(['lost']);
     expect(a.saves.status()).toBe('elsewhere');
     expect(a.saves.account().gold).toBe(1);
     expect(a.saves.temporaryExport()).toBeNull();
+    expect(whole(store.kept)).toEqual(after);
   }, LONG);
 
   it('with no claim handed in (one page a profile) nothing is asked and the save works as it did', async () => {

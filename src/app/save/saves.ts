@@ -741,25 +741,36 @@ export function createSaves(options: SavesOptions): Saves {
    * is still the one that could not save, and what it holds beyond the store is temporary progress (`lose`).
    */
   let retrying = false;
-  /** The claim was lost by a page that could not save: memory stays as it is, for the export (`lose`). */
-  let temporary = false;
+  /**
+   * The temporary progress of a page that could not save when its profile went to another page, as a code
+   * (`temporaryExport`); null on every other page.
+   */
+  let temporaryCode: string | null = null;
+  /** Memory as it stands is kept as a code, before the store is read over it (`lose`, `handOver`). */
+  function keepTemporary(): void {
+    temporaryCode = exportCode(account, rules);
+  }
+  /** The store was read: a code that says no more than the store holds is no temporary progress. */
+  function onlyBeyondStore(): void {
+    if (temporaryCode !== null && temporaryCode === exportCode(account, rules)) temporaryCode = null;
+  }
 
   /**
    * The profile is another page's from here on: nothing more is written, and the store is read again.
-   * PICK (OWED O1131; exact-rules l.131, H7: "If shared progress changed while blocked, do not overwrite it
-   * automatically; offer export of temporary progress or return to the existing saved profile"; l.129, H6,
-   * gives a page that reads only "the last saved menu and settings", and names no page that could not
-   * save): a page that stood under the banner when its claim went is not read again from the store. It
-   * writes nothing from here on, as every page that reads only; what it holds beyond the store stays in its
-   * memory for the export, and `open()` or a Take over is the return to the saved profile. It is the pick
-   * of `handOver` for the page that could not save when asked, held for the page that was not asked, or
-   * did not hear. A page that could save is read again, as before.
+   * OWED O1131 (exact-rules l.131, H7: "If shared progress changed while blocked, do not overwrite it
+   * automatically; offer export of temporary progress or return to the existing saved profile"; l.129, H6:
+   * a page that reads only can "view the last saved menu and settings"; the lead's ruling of 11:44 PM MT,
+   * Dec 9, 2026: "the stored wallet shows"): a page that stood under the banner when its claim went shows
+   * the stored profile as every page that reads only, and what it held beyond the store is kept as a code
+   * for the export. `open()` or a Take over is the return to the saved profile, and the code is then gone.
+   * `handOver` does the same for the page that could not save when asked.
+   * PICK (H7 names the offer and no place for what is offered): a code, made when the claim goes.
    */
   function lose(): void {
     if (status === 'elsewhere') return;
     // The count of this page's last write of the account, for the page that took the claim (addendum 021, rule 3).
     sayWrote();
-    temporary = status === 'cannotSave' || retrying;
+    if (status === 'cannotSave' || retrying) keepTemporary();
     status = 'elsewhere';
     token = null;
     tabs?.claim.release();
@@ -864,10 +875,10 @@ export function createSaves(options: SavesOptions): Saves {
     if (saved && wrote && status === 'cannotSave') status = 'saved';
     if (rereadDue) {
       // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
-      // settings"), and its ride is paused by whoever hears. A page that could not save keeps its memory
-      // (`lose`).
+      // settings"), and its ride is paused by whoever hears.
       rereadDue = false;
-      if (!temporary) await readStore();
+      await readStore();
+      onlyBeyondStore();
       for (const listener of listeners) void Promise.resolve().then(() => listener('lost')).catch(() => undefined);
     }
     return { saved: saved && status === 'saved' };
@@ -924,6 +935,8 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   async function load(got = false): Promise<Opened> {
+    // The return to the saved profile (H7): what a page held beyond the store goes with it.
+    temporaryCode = null;
     await stand(got);
     await readStore();
     if (!held) await commitAll();
@@ -1028,12 +1041,20 @@ export function createSaves(options: SavesOptions): Saves {
       if (token === null) return;
       // Addendum 021, rule 3: "The old tab, as it lets go, says the number of its last write of the account."
       sayWrote();
+      const shut = status === 'cannotSave';
       status = 'elsewhere';
       token = null;
       // PICK (H6 names no case of an old tab that cannot save when asked; H7, l.131: "offer export of
-      // temporary progress"): the claim goes all the same, and what this page holds beyond the store stays
-      // in its memory for the export; when everything was kept, the page shows the store.
-      if (done.saved) await readStore();
+      // temporary progress"): the claim goes all the same. A page that could not save shows the store as
+      // every page that reads only (the lead's ruling of 11:44 PM MT, Dec 9, 2026: "the stored wallet
+      // shows"), and what it held beyond the store is kept as a code for the export (`lose`); when
+      // everything was kept, the page shows the store. A page that holds a record this build may not
+      // replace, or whose loop has thrown, stays as it stood.
+      if (shut) keepTemporary();
+      if (done.saved || shut) {
+        await readStore();
+        onlyBeyondStore();
+      }
       tabs?.claim.release();
     });
   }
@@ -1240,7 +1261,7 @@ export function createSaves(options: SavesOptions): Saves {
       return encodeCode(unread, rules);
     },
 
-    temporaryExport: () => null,
+    temporaryExport: () => temporaryCode,
 
     previewCode(code) {
       const read = readCode(code, rules);
