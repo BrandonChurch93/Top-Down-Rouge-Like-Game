@@ -12,7 +12,9 @@
 //
 // Held here: the composer tells the painter the row's own file at each such place with the fit the layout
 // asks; the Land view's ground covers the whole window; nothing of it is told over a ride; the screen of the
-// mount won, which names its figure and its ground by the same names, is told none.
+// mount won, which names its figure as the Stable's well does, is told none for the figure, and its ground
+// alone, the land's picture, where the site holds the land's row (O2591, the land's half; the lead's ruling of
+// Dec 10, 2026, 10:44 AM MT; turned by floor reader 4 on the builder's lend, with the seam's line).
 // Every id is read (the layouts' own pictures, the packs' own rows, the data's mounts); none is typed.
 // NOT HELD HERE: a look. Working looks until the look sample is approved.
 import { existsSync, readFileSync } from 'node:fs';
@@ -53,6 +55,8 @@ const WHOLE = 'contain';
 const GROUND = 'backdrop (painted art)';
 const CARD = /^(?:tile )?(?:saved run|Resume card) picture, /;
 const WELL = 'mount art ';
+/** The ground of the screen of the mount won, by the head of the name its files give it (READ on the files). */
+const WON_GROUND = 'scene: land painting ';
 /** The places the first head tells already (tests/ui/menu-pictures.test.ts): whole, by these names. They are counted off first, so a row told for a tile is not taken for the same row's well. */
 const FIRST = (el: LayoutElement): boolean => el.fit === WHOLE && el.crop === undefined && (el.name === 'preview rider, mount and weapon' || el.name.startsWith('knight marker') || el.name.startsWith('tile '));
 
@@ -174,7 +178,7 @@ describe('the pictures of the menus that fill their box', () => {
     console.log(`menu-pictures-laid: the Loadout's cut tiles: ${files} files, ${rows.size} rows, ${told} told the painter`);
   });
 
-  it('the Stable\'s large well is told its mount\'s picture whole, and the screen of the mount won, which names its figure and its ground the same, is told none (O1502)', () => {
+  it('the Stable\'s large well is told its mount\'s picture whole, and the screen of the mount won, which names its figure the same, is told none for it: its ground alone, the land\'s picture where the site holds it (O1502; O2591, the land\'s half)', () => {
     const { files, told, rows } = heldTo('stable', (el) => el.name.startsWith(WELL) && el.crop === undefined && el.fit === WHOLE, WHOLE);
     expect(files).toBeGreaterThan(0);
     expect(told).toBeGreaterThan(0);
@@ -183,11 +187,21 @@ describe('the pictures of the menus that fill their box', () => {
     // The other screen that lays `mount art <id>` and `backdrop (painted art)`: a screen over a ride, by the register's own list.
     const others = screenFolders().filter((screen) => screen !== 'stable' && screen !== 'land_view' && of(screen).some(({ held }) => laidIn(held.file.elements, (el) => el.name.startsWith(WELL) || el.name === GROUND).length > 0));
     expect(others.length).toBeGreaterThan(0);
+    let landsTold = 0;
     for (const screen of others) {
       expect(register.over_screens, screen).toContain(screen);
-      for (const one of of(screen)) for (const told of [one.told, one.over]) expect(told.map((art) => art.address), `${screen}/${one.held.name}`).toEqual([]);
+      for (const one of of(screen)) {
+        // The figure is told none (the mount's half of O2591 waits on its reveal painting, O2616). The one picture
+        // told is the land's, at the ground `scene: land painting <land>`, where a pack holds the land's row; over
+        // a ride nothing but that is told (that one ground is laid there as well, though it bleeds: src/ui/compose.ts
+        // `overScene`, src/ui/menu-pictures.ts `wonGround`).
+        const lands = laidIn(one.held.file.elements, (el) => el.name.startsWith(WON_GROUND)).flatMap((laid) => (laid.address === undefined ? [] : [laid.address]));
+        expect(one.told.map((art) => art.address), `${screen}/${one.held.name}`).toEqual(lands);
+        for (const art of one.over) expect(lands, `${screen}/${one.held.name}: over a ride`).toContain(art.address);
+        landsTold += lands.length;
+      }
     }
-    console.log(`menu-pictures-laid: the Stable's well: ${files} files, ${told} told the painter; told none: ${others.join(', ')}`);
+    console.log(`menu-pictures-laid: the Stable's well: ${files} files, ${told} told the painter; the figure told none, the land's ground alone (${landsTold} files): ${others.join(', ')}`);
   });
 
   it('every address told is a file of the site, and none is told on a screen of a ride', () => {

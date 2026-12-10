@@ -32,6 +32,15 @@ export interface LayoutElement {
    */
   light?: number;
   bleed?: boolean;
+  /**
+   * On a plain box whose fill is one radial gradient: an oval about a point inside which nothing of that fill
+   * is drawn. Six lengths in the element's own units, the point from the box's corner: [x, y, the radii across
+   * and down of the oval inside which the fill is not drawn, the radii across and down of the oval at and past
+   * which it is whole]; between the two it comes in evenly along each line from the point. No file carries it:
+   * the app writes it under the FALLEN prompt, where the dim behind the panel is held off the rider (row O2728,
+   * src/ui/revive-patch.ts; game-plan/SCREENS-run.md l.1129). Absent, the fill is drawn whole.
+   */
+  hold?: number[];
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
   clip?: boolean | string;
   /**

@@ -9,6 +9,7 @@ import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
+import { wonGround } from './menu-pictures';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
@@ -117,9 +118,12 @@ export interface Art { address: string; fit: 'contain' | 'cover'; darken: number
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
  * colours from the middle (`at` 0) to its rim (`at` 1), in their order; past the rim the last colour stands,
- * before the first stop the first.
+ * before the first stop the first. `hold` (a layout element's `hold`, src/ui/layouts.ts): an oval about a point,
+ * in device px, inside which nothing of the ground is drawn (`clear`, its radii), the ground whole at and past
+ * the oval of the radii `whole`, and coming in evenly between the two along each line from the point.
  */
-export interface Radial { centre: { x: number; y: number }; radii: { x: number; y: number }; stops: { at: number; paint: Paint }[] }
+export interface Radial { centre: { x: number; y: number }; radii: { x: number; y: number }; stops: { at: number; paint: Paint }[]; hold?: HeldOff }
+export interface HeldOff { centre: { x: number; y: number }; clear: { x: number; y: number }; whole: { x: number; y: number } }
 
 /**
  * A ground that fades along a line (a layout's `linear-gradient(Ndeg, ...)`), in device px: the line's two ends
@@ -1147,7 +1151,7 @@ function carry(item: Item, dx: number, dy: number): void {
   if (item.kind === 'text') return;
   if (item.line !== undefined) item.line = { ...item.line, from: moved(item.line.from), to: moved(item.line.to) };
   if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
-  if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre) };
+  if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre), ...(item.glow.hold === undefined ? {} : { hold: { ...item.glow.hold, centre: moved(item.glow.hold.centre) } }) };
   if (item.wash !== undefined) item.wash = { ...item.wash, layers: item.wash.layers.map((layer) => 'centre' in layer ? { ...layer, centre: moved(layer.centre) } : { ...layer, from: moved(layer.from), to: moved(layer.to) }) };
 }
 
@@ -1522,7 +1526,11 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // A ground fills the whole window: scaled to cover, centred (LR515 (e)); no black bar shows.
         scale = cover;
         rect = { x: (lay.widthPx - ref.width * cover) / 2 + bx * cover, y: (lay.heightPx - ref.height * cover) / 2 + by * cover, width: bw * cover, height: bh * cover };
-        if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined)) return;
+        // Over a ride the layout's own picture of the field is left out: the scene is under it. BUT ONE: the ground
+        // of Mount won where the site holds its land's picture (src/ui/menu-pictures.ts `wonGround`; O2591, the
+        // land's half: the ruling names the screen, not the road it is opened by, and on the road of the first
+        // reveal the ride is still on hand). Every other ground that bleeds stays left out, as before.
+        if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined) && !wonGround(el, carried.screen_id)) return;
       } else if (el.pin !== undefined) rect = pinnedRect(lay, box, el.pin as Pin);
       else rect = blockRect(lay, box);
     } else if (el.well === true && within !== null && (el.box === undefined || wellIn(above.piece, within) !== null)) {
@@ -1651,6 +1659,13 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       // aura and the fog only after a still of each is looked at"): this reads one gradient on a plain rectangle
       // and nothing else; the fog's forms are `washOf`'s below, by the later word.
       const glow = shape === 'rect' && el.fill !== undefined && el.part === undefined && el.picture === undefined ? radialOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }) : null;
+      // The oval a ground is held off (the element's `hold`, written by the app alone: the dim of the FALLEN prompt
+      // about the rider, row O2728), from the element's units to device px as its gradient is.
+      if (glow !== null && el.hold !== undefined && el.box !== undefined) {
+        const [hx, hy, clearX, clearY, wholeX, wholeY] = el.hold as [number, number, number, number, number, number];
+        const [sx, sy] = [rect.width / el.box[2]!, rect.height / el.box[3]!];
+        glow.hold = { centre: { x: rect.x + hx * sx, y: rect.y + hy * sy }, clear: { x: clearX * sx, y: clearY * sy }, whole: { x: wholeX * sx, y: wholeY * sy } };
+      }
       // The fog of the maps (the manager's BUILD-40, point 4): a fill of several fading layers over a colour, one
       // that fades along a line, and an ellipse that is clear at its rim, each as the picture the file says. A
       // hairline rule is one line too and fades at its ends so.

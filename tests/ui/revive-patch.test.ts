@@ -92,11 +92,19 @@ describe("the FALLEN prompt's clear patch, moved onto the rider's ground pivot (
         expect(file.elements).toEqual(given);
         // The elements: as many, every other the same one, the moved ground another in its fill alone.
         expect(out.length).toBe(file.elements.length);
+        // A dim behind the panel is another too, in the word `hold` alone (row O2728: it is held off him;
+        // tests/ui/revive-dim-held.test.ts holds what that word does).
         const changed = out.filter((el, i) => el !== file.elements[i]);
-        expect(changed.length, 'one ground is written again').toBe(1);
-        const from = file.elements[out.indexOf(changed[0]!)]!;
-        expect({ ...changed[0]!, fill: from.fill }).toEqual(from);
-        expect(changed[0]!.fill).not.toBe(from.fill);
+        const written = changed.filter((el) => el.fill !== file.elements[out.indexOf(el)]!.fill);
+        expect(written.length, 'one ground is written again in its fill').toBe(1);
+        const from = file.elements[out.indexOf(written[0]!)]!;
+        expect({ ...written[0]!, fill: from.fill }).toEqual(from);
+        expect(written[0]!.fill).not.toBe(from.fill);
+        for (const el of changed.filter((one) => one !== written[0])) {
+          const { hold, ...rest } = el;
+          expect(hold, `${el.name}: an element written again that is not the patch is held off him`).toBeDefined();
+          expect(rest).toEqual(file.elements[out.indexOf(el)]!);
+        }
 
         const moved = composedOf({ ...file, elements: out }, r);
         const now = moved.items.filter(isPatch);

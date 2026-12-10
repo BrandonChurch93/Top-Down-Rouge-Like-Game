@@ -510,6 +510,51 @@ export function handStrip(elements: LayoutElement[], ctx: Pick<BindContext, 'sta
   return room;
 }
 
+/** The name a hand's file gives the element that lays its open choice beside its rows (the sideways phone at Text 125 and 150: research/round7/compose/look/level_up/RULES.md l.72, l.74). */
+export const PANE = 'card pane';
+
+/**
+ * THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (the keeper's row O2755, Dec 10, 2026; lent by the second
+ * screens helper for it: on the sideways phone at Text 125 and 150 no binder bound the pane, so it showed the
+ * file's sample, a Greatsword, beside three other cards dealt). The rule (RULES.md l.72, the sideways phone at
+ * 125%): "a list of closed rows at the left ... and one pane ... with the stat lines and foot lines of the
+ * choice in focus; the row in focus and the pane wear the same gold rim"; l.23, rule 10: "the pane's first line
+ * is the open choice's name, in the name's role, over the stat lines".
+ *
+ * A file lays the pane as it lays a card's own lower part, by the same names (`pane name`, `pane stat 1`,
+ * `pane foot rule`, `pane foot 1`): so the pane is handed to `lay`, the hand's own way of laying a card (src/
+ * ui/binders/level_up.ts, `bindCard`: one reader of a card's words, the rows' and the pane's), with the card
+ * of the row that wears the pane's rim. This function finds the two and keeps the pane the file's own element:
+ * - a file that names no pane: nothing is changed; null;
+ * - `cards` are the cards the rows were bound to, in the rows' order (the hand's `laid`); the row of the rim is
+ *   the first shown row whose `state` is the pane's own. Which row wears it is not moved here and no focus is
+ *   read: where the app moves the rim, the pane follows it by this same read;
+ * - the pane keeps its name (`lay` names a card by its item), so the next read finds it;
+ * - PICK P1 (RULES.md l.72 names the pane of "the choice in focus", and no line says what a pane shows where no
+ *   row wears its rim, or the row that does holds no card of the hand): the pane is hidden then, so it never
+ *   says a card that is not dealt. Easiest to undo: the one line that hides it;
+ * - PICK P2 (RULES.md l.70: "Type is never set smaller"; l.72 gives the pane's size, 228 by 306.5 pt, and no
+ *   line gives the room its lines may take): `lay` is told the air the pane keeps under its lowest line, and
+ *   that air is the air the file lays over the pane's first line (its name's top). The file's sample ends far
+ *   over the pane's foot, so by the sample's own end a card of more words would be set smaller with the pane
+ *   half empty. Easiest to undo: `pad` is not handed on.
+ * Returns the pane where it says a card, else null.
+ * One line calls it from the hand's binder, after the rows are bound.
+ */
+export function handPane(elements: LayoutElement[], cards: readonly (HandCard | undefined)[], lay: (pane: LayoutElement, card: HandCard, pad: number) => void): LayoutElement | null {
+  const pane = elements.find((el) => el.name === PANE);
+  if (pane === undefined) return null;
+  // Every row of the hand in the file's order, a hidden one too: a card's place among them is its place in the hand.
+  const rows = elements.filter((el) => el.role === 'row' && el.name.startsWith('card '));
+  const at = pane.state === undefined ? -1 : rows.findIndex((row) => row.hidden !== true && row.state === pane.state);
+  const card = at < 0 ? undefined : cards[at];
+  if (card === undefined) { pane.hidden = true; return null; }
+  const tops = kids(pane).filter((k) => k.box !== undefined).map((k) => k.box![Y]!);
+  lay(pane, card, tops.length === 0 ? 0 : Math.max(0, Math.min(...tops)));
+  pane.name = PANE;
+  return pane;
+}
+
 /**
  * This file binds no screen. Every file of src/ui/binders/ is taken as a binder by being there (src/ui/bound.ts),
  * so it says so in a binder's own words: no screen, and nothing bound.
