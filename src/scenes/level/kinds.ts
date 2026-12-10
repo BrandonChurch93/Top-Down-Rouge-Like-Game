@@ -148,6 +148,10 @@ export interface DrawItem {
    * A raised solid (src/contracts/world.ts, WorldItem.what; T49): the rules' word of what it is (src/sim/
    * contract/types.ts, Barrier.what, a word of BARRIER_WHATS), on the standing item, its foot and its kept
    * item once it is gone, where its maker said one. Undefined where none was said and on every other thing.
+   * kind shape (the lead's sc47 of Dec 9, 2026, 2:33 PM MT; src/contracts/world.ts, the same sentence: "on
+   * kind shape the weapon's word of which of its shapes it is (WeaponShape.what) where the weapon said one"):
+   * the rules' word as they said it, on the listed shape and on its kept item; the scene makes none and
+   * changes none.
    */
   what: string | undefined;
   /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
@@ -1812,7 +1816,8 @@ export function edgeMarkerInsetsL(): { sides: number; underStrip: number } {
  * Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere"). The rules say each
  * by one circle and nothing else, in the plain form and the evolved (src/sim/weapons/iron_snares.ts,
  * `snare<n>`; src/sim/weapons/plague_mire.ts, `pool<n>`; tests/scenes/level/ground-snares-pools.test.ts
- * reads them off the weapons). NOT of this list: the fusion `stormward_snares` (his words: "NOT IN THIS ASK").
+ * reads them off the weapons). NOT of this list: the fusion `stormward_snares` (his words: "NOT IN THIS ASK");
+ * it lies on the ground by its look and its shape's word (GROUND_LOOKS_WHERE_NO_WORD, below).
  * The two stand at the END of the list: the tests take its first looks by their place.
  */
 export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight', 'iron_snares', 'plague_mire'];
@@ -1928,13 +1933,32 @@ export const SHAPES_ON_THE_GROUND: readonly (readonly [look: string, shape: AnyS
 ];
 
 /**
- * True for a weapon's shape that lies on the ground: by its look alone (GROUND_SHAPE_LOOKS), or by its look
- * and the kind of its shape (SHAPES_ON_THE_GROUND). The kind is the rules' own (WeaponShape.shape.kind), as
- * the item keeps it (DrawItem.shape); asked without one, a look of the pairs is no ground look.
+ * The knight's weapons' looks whose shape lies on the ground where it says NO word of its own, and over the
+ * bodies where it says one (WeaponShape.what; DrawItem.what).
+ * THE STORMWARD SNARES (the effects' painter's need of Dec 9, 2026, 3:19 PM MT; the lead's sc47 of 2:33 PM):
+ * the fusion says its snares and its bolts by the one look and as the one kind of shape, a circle
+ * (src/sim/weapons/iron_snares.ts, `snare<n>`; src/sim/weapons/stormward_snares.ts, `bolt<n>`), so neither
+ * the look nor the kind tells them apart. The bolt says a word, the snare none. The snare lies as the Iron
+ * Snares' snare does: under the bodies, in the ground looks' one layer under their one cap
+ * (game-plan/BALANCE-weapons.md l.1211, "snares"), by their stand-in; the bolt stays over the bodies as the
+ * Thunder Bell's. tests/scenes/level/shape-what.test.ts reads both from the rules' own shapes.
+ * PICK (Rule 24; his words name the one word of the bolt): ANY word keeps a shape of the look over the
+ * bodies, so that a new shape of the fusion that says what it is is not laid under the cap unasked. To undo:
+ * the look off this list; the snares then lie over the bodies again.
  */
-export function isGroundShape(look: string, kind?: string): boolean {
+export const GROUND_LOOKS_WHERE_NO_WORD: readonly string[] = ['stormward_snares'];
+
+/**
+ * True for a weapon's shape that lies on the ground: by its look alone (GROUND_SHAPE_LOOKS), by its look
+ * and the kind of its shape (SHAPES_ON_THE_GROUND), or by its look where the shape says no word
+ * (GROUND_LOOKS_WHERE_NO_WORD). The kind and the word are the rules' own (WeaponShape.shape.kind,
+ * WeaponShape.what), as the item keeps them (DrawItem.shape, DrawItem.what); asked without a kind, by the
+ * look alone, a look of the pairs and a look of the words is no ground look.
+ */
+export function isGroundShape(look: string, kind?: string, what?: string): boolean {
   if (GROUND_SHAPE_LOOKS.includes(look)) return true;
   if (kind === undefined) return false;
+  if (what === undefined && GROUND_LOOKS_WHERE_NO_WORD.includes(look)) return true;
   for (const [l, k] of SHAPES_ON_THE_GROUND) if (l === look && k === kind) return true;
   return false;
 }

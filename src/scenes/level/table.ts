@@ -974,7 +974,8 @@ function weaponShape(it: DrawItem, s: PartSink): void {
   const r = it.size;
   // The Cathedral's smoke with them, by its look and its circle (kinds.ts, SHAPES_ON_THE_GROUND; row O2110,
   // term (d): "its stand-in is the other ground looks stand-in, nothing new drawn for it").
-  if (isGroundShape(it.look, it.shape)) {
+  // The Stormward Snares' snare too, by its look and no word (kinds.ts, GROUND_LOOKS_WHERE_NO_WORD).
+  if (isGroundShape(it.look, it.shape, it.what)) {
     const alpha = ALPHA.tellFill * strength;
     switch (it.shape) {
       case 'circle':

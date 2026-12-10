@@ -2186,7 +2186,7 @@ function replayOn(n: number): number {
  */
 function groundNow(): { shown: boolean; rect: { x: number; y: number; w: number; h: number } | null; parts: number; tick: number; shapes: number } {
   const st = need();
-  const shapes = st.shapes.filter((w) => isGroundShape(w.weapon)).length;
+  const shapes = st.shapes.filter((w) => isGroundShape(w.weapon, w.shape.kind, w.what)).length;
   const box = scene.root.children[0] as Container;
   const layer = box.children.find((c) => c.label === GROUND_LAYER);
   if (!layer || !layer.visible) return { shown: false, rect: null, parts: 0, tick: st.clock.tick, shapes };

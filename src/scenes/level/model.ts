@@ -4878,7 +4878,7 @@ export class SceneModel {
    * tell (kinds.ts, SHAPE_TELL): a tell is listed once.
    */
   private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer, reach = false): void {
-    const ofThis = (look: string, kind: string | undefined): boolean => (reach ? isShapeReachUnderTheMarks(look, kind) : shapeLayer(look, kind) === layer);
+    const ofThis = (look: string, kind: string | undefined, what: string | undefined): boolean => (reach ? isShapeReachUnderTheMarks(look, kind) : shapeLayer(look, kind, what) === layer);
     // The flash of the Charge's block (kinds.ts, CHARGE_BLOCK), by the marks' own count as a spark is: it
     // plays out where the world stands. While it is listed the waiting shield (`armed`) is not.
     const block = this.chargeBlock;
@@ -4888,7 +4888,7 @@ export class SceneModel {
     // tick and this (Effect, `born`).
     const stood = this.stoodBefore + this.stoodFor(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
-      if (!ofThis(sh.weapon, sh.shape.kind)) continue;
+      if (!ofThis(sh.weapon, sh.shape.kind, sh.what)) continue;
       // A box of the wing sweep is listed by the row alone (below; kinds.ts, WING_LOOK).
       if (this.isSweptBox(sh.id)) continue;
       // THE TELL OF A KNIGHT'S WEAPON HAS NO REACH TWIN (ROW B of the lead's mails of Dec 6, 2026, 6:34 PM and
@@ -4955,7 +4955,7 @@ export class SceneModel {
       if (reach) it.state = SHAPE_REACH;
     }
     for (const [id, seen] of this.shapesSeen) {
-      if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape)) continue;
+      if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape, seen.item.what)) continue;
       if (this.isSweptBox(id)) continue;
       const from = seen.item;
       // A tell that left the rules' list before it struck: kept as it was last listed, with no reach twin.
@@ -4971,6 +4971,8 @@ export class SceneModel {
       const it = this.item('shape', id, from.x, from.y, from.size);
       it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
       it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
+      // The weapon's word of which of its shapes it is, kept as it was last said (WorldItem.what).
+      it.what = from.what;
       it.state = from.state;
       it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
       it.until = from.until === undefined ? undefined : from.until - off;
@@ -4985,7 +4987,7 @@ export class SceneModel {
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       if (reach) it.state = SHAPE_REACH;
     }
-    if (!reach && blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE) === layer) {
+    if (!reach && blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE, undefined) === layer) {
       // An id no shape of the rules bears (theirs count up from 1): under 0, one for each slot.
       const it = this.item('shape', -1 - block.slot, rx, ry, 0);
       it.x2 = rx; it.y2 = ry;
@@ -6010,6 +6012,10 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
   it.state = sh.phase;
   it.stateSince = sh.from;
   it.until = sh.until;
+  // The weapon's word of which of its shapes it is, as the rules say it (src/contracts/world.ts,
+  // WorldItem.what: "on kind shape the weapon's word ... where the weapon said one; absent where none was
+  // said"): no word made, none changed.
+  it.what = sh.what;
   it.size2 = 0;
   it.angle = 0;
   it.arc = 0;
@@ -6353,11 +6359,13 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
  * (kinds.ts, GROUND_SHAPE_LOOKS), under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT, R124), or
  * over the bodies, the knight and the shots as every other shape is. A ground look is on the ground whatever
  * its geometry, as before R124; the Cathedral of Dawn's smoke by its look and its circle (kinds.ts,
- * SHAPES_ON_THE_GROUND; row O2110), its beams' boxes over the bodies as before. The kind is the rules' own
- * (WeaponShape.shape.kind), as the item keeps it for a kept shape.
+ * SHAPES_ON_THE_GROUND; row O2110), its beams' boxes over the bodies as before; the Stormward Snares' snare
+ * by its look where the shape says no word, its bolt over the bodies (GROUND_LOOKS_WHERE_NO_WORD). The kind
+ * and the word are the rules' own (WeaponShape.shape.kind, WeaponShape.what), as the item keeps them for a
+ * kept shape.
  */
-function shapeLayer(look: string, kind: string | undefined): ShapeLayer {
-  if (isGroundShape(look, kind)) return SHAPE_LAYER.ground;
+function shapeLayer(look: string, kind: string | undefined, what: string | undefined): ShapeLayer {
+  if (isGroundShape(look, kind, what)) return SHAPE_LAYER.ground;
   // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring.
   if (isShapeUnderTheMarks(look, kind)) return SHAPE_LAYER.underMarks;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
