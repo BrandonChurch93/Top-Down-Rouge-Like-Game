@@ -42,6 +42,82 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 212: THE KEEPER'S ROW O2552, THE DARK SPIKE OVER THE KNIGHT AT HIS FIRST HIT OF THE STORED RIDE OF LEVEL 1: IT IS THE FACING BLADE, AS RULED; NO FAULT OF PAINT FOUND, NO PAINTER CHANGED. A SHEET FIRST, THEN A LAW HELD ON THAT RIDE (6 tests, green at their first run, 8 teeth). THE LOOK IS OPEN FOR BRANDON'S EYE. O2573: THE BARE DIAMOND IS ALREADY CURED IN MARKS 211 b5100b44; THE DROP WAITS ON O2565 (PICK 109). TESTS ALONE: NOTHING CHANGES IN THE GAME
+
+THE ORDER (the lead's mp168, 4:45 AM MT, Dec 10), STATED by him: "your two rows that wait on nothing in the keepers rev 240, O2552 (the dark spike over the knight at his first hit of the stored ride of level 1) and O2573 (the bare diamond above the point of the notch), failing test or sheet first, ONE head over b5100b44. After them a mutation sweep of your own files, tests alone, or a loan by your own pick; one line to me with which." The keeper's rev 240 is NOT READ by me (my tree holds rev 223); the two rows are taken in the lead's words.
+
+### O2552, WHAT WAS FOUND (the sheet first)
+
+- THE SPIKE IS THE FACING BLADE (`warning`, look `facing`; src/world/marks/facing.ts), the quiet mark of the way his forward weapons go, ruled on Dec 5 on Brandon's words after playing. MEASURED on the ride replays/la1-1-none-seed-0.json: the knight is first hit at step 4384 (the rules' own event `riderHit`); the blade turned at step 4382 with his way (from straight up the screen to a sixteenth of a turn to the right), two steps before the hit, and stands the same at the hit and after it. SEEN on the stills of the game's own page (steps 4380, 4383, 4384, 4386, 4392): one slim dark sliver with a pale hair about it, clear of his picture and clear of the hit's white. NO FAULT OF PAINT IS FOUND IN THE BLADE.
+- WHAT IS OPEN IS A LOOK, for Brandon's eye, not mine to rule: when he rides UP the screen the blade stands over his plume, and his picture can only face left or right, so the sliver can read as a spike over his head and not as an aid. When he rides to a side it lies ahead of the horse and reads as a pointer (the sheet, row 4: steps 2085, 2740, 2990).
+- THE PALE STAR BY THE FORELEGS is the Chill mark of a hound's status row (`status-mark/chill`), as the knight painter said in his line of 1:24 AM.
+- FOUND BESIDE IT, NOT THE PAINTER'S: a foe's status row is listed after every foe and BEFORE the rider (the scene's pick, src/scenes/level/model.ts l.4493: "so that no body and no other body's bar hides a row"), so the knight's own picture lies over any row behind him. At step 4383 a hound's Bleed mark (a silver drop by a recorded pick; status.ts, `STATUS_MARK.bleed`) is cut in two by his lance: a silver ball under the lance and a dark tip over it; it reads as a ball hanging on his lance (the sheet, row 3, six times as large). The knight painter's word of 1:24 AM, "hidden whole by his picture", is NOT SO at step 4383; from step 4385 to 4393 that hound and its marks do stand whole behind him. Older than this head and said before in this record ("his own weapons over a row: ruled no fault"; "They lie under the knight's own item (rider and horse, listed after the rows)"). It goes to the keeper as a sighting for the scene's builder.
+
+### O2573, WHAT STANDS
+
+- THE BARE DIAMOND ABOVE THE POINT OF THE NOTCH (the row in the lead's words) IS CURED in MARKS 211 b5100b44, red first (17 of 26), nine teeth; the keeper's rev 240 is older than my line to him. Nothing more is built for it here.
+- THE ROW'S SECOND HALF, THE DROP ("full with a doubled line at the rim", fault 10 of MARKS 206; PICK 102), does NOT wait on nothing: PICK 109.
+
+### PICKS (rule 24 (1)), each with its reason
+
+- PICK 107, O2552 IS ANSWERED BY A SHEET AND A HELD LAW, AND BY NO CURE. WHY: nothing is broken: the blade is where, when and what the ruling of Dec 5 says. A new look of it (lower, shorter, hidden while he rides up, or a different sign) would be a change of a ruled look on my own eye; that is Brandon's, through the lead, with the sheet before him.
+- PICK 108, THE LAW IS HELD ON THE RIDE TO ITS FIRST HIT AND 24 STEPS ON (`PAST_THE_HIT`, the test's own and says so), NOT ON THE WHOLE RIDE. WHY: the row names that moment; the whole ride costs some 90 s a run against some 4 s, in a list that is run at every head. The figures of the whole ride are given below as measures of one scratch pass and are held by no test.
+- PICK 109, THE DROP OF O2573 WAITS ON THE KEEPER'S ROW O2565 (the Baron's card on the item: three seams, owner the lords' builder); NO CURE OF ITS LOOK WITHOUT THE CARD. WHY: MEASURED on the dump of the painter's parts (out/work/marks/a18/parts-after.json, the Toll at the tell's share 1): the growing fill's head at 3.366 L with its pale line brightest at 3.275 to 3.305 L, and the rim's own pale line at 3.38 to 3.41 L: two pale lines some 0.1 L apart. That is the drop WITHOUT its card. WITH the card on the item the drop's look is already built and HELD (tests/world/marks/toll-signs.test.ts l.284: "the drop … the wash and the two dotted stripes, and no stripe of the first beat"; "a fill in the drop" 0). STATED by reading, not measured by play (`rg "phase = 'tell'"` over src/sim, 11 places): src/sim/boss/lords/baron.ts l.361 alone puts a HAZARD into the tell at or after its own `liveAt`; the others are a boss's own phase, a hold that moves `liveAt` with it, or a put-back. So a cure of the cardless look would be built for one mark that, once O2565 lands, never shows it.
+- PICK 110, AFTER THIS HEAD: THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE; not a loan. WHY: it finds the laws of src/world/marks/ that no test holds, in files that are mine; it waits on nobody and enters as tests alone; every other open row of mine waits on a main, on the lead or on Brandon.
+- PICK 111, tests/world/marks/limits.test.ts: A TEST FILE THAT PLAYS A STORED RIDE AGAIN RIDES THE REAL LOOP (`storedRide(` joins `rideTo(`, `lordFixture(`, `bossFixture(`), so it must set `RIDE_LIMIT_MS`. WHY: it steps the rules itself for thousands of steps; the guard asked `READ_LIMIT_MS` of the new file only because it did not know the helper's name (fault 6).
+
+### WHAT IS BUILT
+
+- NEW tests/world/marks/facing-ride.test.ts (6 tests). The stored ride is played ONCE (`beforeAll`) through the rules and the scene's own model (`storedRide`, `SceneModel`, the wide window, `installMarks()`), to the first `riderHit` and 24 steps on; at every picture of the field the scene's list is read and the blade's item is painted by the look's own painter on a recording sink. The six: (1) the ride holds the moment: a hit, pictures before it, at it and after it; (2) ONE item of the look at every picture, at the knight's own place, its angle the way his forward weapons go (`aimAngle`); (3) nothing the order names over it (enemy, rider, warning, hazard, swing, status, health, shot, number: the test's own list `OVER_IT`) is listed before it; (4) two parts and no picture: the hair, then the core, both the seam's `tri`, turned to the item's angle, with the data's colours and sizes; (5) no point of the core inside the oval about his picture (the data's, by name); (6) told from his place the blade is one thing for each way, and at the hit and after it it is the blade of that way before it.
+- tests/world/marks/limits.test.ts: the `rides` rule and its comment (PICK 111).
+- NO file of src/ is changed. No number of the game is typed: the blade's sizes and the oval come from the data by name; 24 steps is the test's own.
+
+### MEASURES (all MEASURED on my machine unless said)
+
+- NO RED FIRST, and none claimed: no fault was found, so there is no cure; the six were GREEN AT THEIR FIRST RUN (5:00 AM).
+- THE TEETH, eight unhookings (out/work/marks/a19/teeth.py, teeth.txt, teeth-*.log), each from a kept copy and the copy put back after (`cmp` with the copies after: the same): A, the look's painter paints nothing: 3 failed of 6; B, the blade's foot inside the oval: 1; C, a pulse by the clock: 1; D, turned off the way: 1; E, the core under the hair: 2; F, gone while he is hit: 3; G, a third part: 1; H, the row taken out of `MARK_ROWS`: 5. Tests (2) and (3), which ask the SCENE's listing, fail under H alone: the scene's listing is not mine to unhook (fault 4).
+- THE WHOLE RIDE, one scratch pass (out/work/marks/a19/ride.json; some 90 s; held by no test): 42,523 steps to the ride's end ("clear"), 41,788 pictures of the field; the blade listed ONCE at every one of the 41,788, and at every one nothing but `ground` before it; 10 hits of the knight (steps 4384, 8580, 8896, 15540, 15996, 16850, 18900, 19419, 21784, 26358); his way turns 5,412 times; all 16 ways are met by step 3144, before the first hit. Status rows: 80,231 rows on 29,541 steps. By a crude measure of the scratch pass (every part's middle well inside the oval about his picture) 63 rows on 63 steps lie hidden whole under him, the first at steps 4385 to 4393; rows CUT IN PART by him: NOT MEASURED.
+- THE STILLS (src/world/marks/dev/still.mjs, the game's own page, 1920 x 1080, painted): steps 4380, 4383, 4384, 4386, 4392 (out/work/marks/a19/) and 2085, 2740, 2990 (out/work/marks/a19/b/).
+- THIS HEAD (out/work/marks/a19/chk/, the final tree): tsc exit 0; THE LIST 256 files passed (256), 4,185 tests passed (4,185) (4,178 before; 6 new, and one more of limits.test.ts, which asks one clause a test file), 298 s; facing-ride.test.ts 4.0 s in that run; skips PASS (160 rows); build exit 0, 0 outside addresses that could be loaded; dist deleted after. The chain was run TWICE: the first (5:05 AM) was RED IN ONE, "1 failed | 255 passed (256)", "1 failed | 4184 passed (4185)": my own limits.test.ts on the new file (fault 6); cured, and the whole chain run again.
+- NOT RUN: the whole `npm test` (the rule); a ride of any other stored replay; the pictures the test itself sees were not counted.
+
+### MANIFEST AND THE STORED RIDES
+
+NOT MOVED: one new test file, one changed test file and the record; no file of src/, no rule and no data is touched, so no stored ride can move and src/data/MANIFEST.json is as it was (`git status`: the two test files alone before the record). The ride replays/la1-1-none-seed-0.json is READ and played to its end as stored (end "clear").
+
+### WHAT A PLAYER SEES (the sheet: out/work/marks/a19/MARKS 212 the facing blade at the first hit 2190x3132.png, sha256 d7393ed65e1a…; stills of the game's own page cut about the knight; ONE yellow ring is the tool's and its cell says so; WORKING PICTURES)
+
+Nothing changes in the game: this head is tests alone. What a player sees today, and what the sheet shows: a slim dark sliver a little ahead of the knight on the way his lance and shots go; it turns when he turns and does nothing when he is hit. Riding up the screen it stands over his head like a spike; riding to a side it lies before the horse like a pointer. A foe's small status marks that stand behind his picture are cut by it or hidden.
+
+### MY OWN LIST OF FAULTS (seen on the sheet and in the build)
+
+1. THE SPIKE OVER HIS HEAD (above): a look, NOT CURED, for Brandon's eye.
+2. THE TEST PAINTS THE ITEM ON A SINK THAT NAMES NO PIXEL: it holds two triangles, their order, turn, colours and sizes. On the game's page, where a px is named, each of the two is laid soft in 4 tones (8 parts; READ in facing.ts, `leaf`); the soft parts are held off the ride (facing-soft.test.ts, by its name; not read again now) and NOT on the ride here.
+3. `OVER_IT` IS MY LIST OF KINDS. A new kind of body or danger listed under the blade would not be in it and the test would not see it.
+4. THE SCENE-SIDE CLAUSES (one item, its place, its angle, its order) are proved by ONE tooth, H; I unhook nothing of the scene's.
+5. THE MEASURE OF HIDDEN ROWS IS CRUDE (middles inside an oval, not pixels); rows cut in part are not measured; no test holds it. Whether a row hidden by the knight is a fault is the scene's to say.
+6. SLIPS OF MINE, said, not hidden: (a) the first chain was red in my own limits.test.ts: I added a file that rides the loop and did not teach the guard its helper; (b) the first look sheet was cut off-centre, and the tool's ring stood 7 px off (reckoned, then read off the still); (c) one still of the first sheet lay under the Level Up hand (step 2750; dropped for 2740); (d) I first took "hidden whole" at step 4383 from the knight painter's line without looking; wrong, see above; (e) a scratch test file of mine (the dump of the scene's list) stood in tests/world/marks/ four times for a short while, one of them some 90 s; deleted each time, never while a chain ran (`git status` after: the two test files alone).
+7. THE STILLS AND THE MODEL'S LIST DIFFER BY A FEW PIXELS (the stills' tool paints between two steps, its share UNKNOWN to me; the test lists at share 0). The blade's place on the stills was read as some 90 px a L, not measured closer.
+8. THE KEEPER'S REV 240 IS NOT READ: if the row's own words ask more than the lead's line of it, that is not answered here.
+
+### LOOKED AT / NOT
+
+LOOKED AT: the sheet whole, twice (once more before this record was written), and its row 3 enlarged; the eight stills singly. NOT LOOKED AT: a phone; the upright window; a real GPU; the blade over a wall, a stone or a boss; any other ride.
+
+### OWED OF THIS PIECE, EACH A ROW NAMED TO THE KEEPER
+
+- THE BLADE'S LOOK WHEN HE RIDES UP THE SCREEN (fault 1): Brandon's eye, at the look sample or at his word.
+- A FOE'S STATUS ROW CUT OR HIDDEN BY THE KNIGHT'S PICTURE: the scene's order; a sighting for the scene's builder, measured crudely (fault 5).
+- THE DROP of O2573: waits on O2565 (PICK 109).
+
+### MAILS READ
+
+- THE LEAD, mp168 (4:45 AM): MARKS 211 b5100b44 read on origin and enters no list before his look at MARKS 207 and the sheets after it; the two rows; then a sweep or a loan by my pick, one line to him. ANSWERED with this head and the line (PICK 110).
+- SENT after MARKS 211, by my notes of that turn: the hand-in of MARKS 211 to the lead (high, 4:17 AM); its rows to the keeper (low); the form of O2572's lines to the contract's builder (low; a time in it, "4:22 AM", was typed without a clock read); a low note to the lead saying that, and that a scratch probe of the plain cones was dropped.
+
+Clock read 5:20 AM MT, Dec 10, 2026; 10,070 working minutes.
+
+
 ## MARKS 211: THE GROWING FILL OF A DISK WITH A NOTCH IS WHOLE BEHIND ITS HEAD'S LINE (the keeper's row O2573, my own fault 10 of MARKS 206): THE BARE DIAMOND ABOVE THE NOTCH'S POINT IS FILLED, AND THE TWO BARE ENDS OF THE GROWN SIDES THAT MY OWN SHEET SHOWED BESIDE IT. RED FIRST (17 of 26). A WORKING PICTURE (the GUARD: the Drowned Baron's land). THE ROW'S SECOND HALF, THE DROP, IS NOT CURED (PICK 102)
 
 THE ORDER (the lead's mp167, 3:45 AM MT, Dec 10), STATED by him: "Carry on with your next row that waits on nothing." The row picked by me (rule 24 (6)): the keeper's O2573, ON NOTHING, mine: "the bare diamond above the notch of a growing notched disk".
