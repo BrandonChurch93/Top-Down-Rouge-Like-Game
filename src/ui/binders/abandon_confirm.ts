@@ -54,12 +54,12 @@ export function show(elements: LayoutElement[], view: AbandonView): void {
  */
 export const bind: Binder = walleted((elements, ctx) => {
   show(elements, viewIn<AbandonView>(ctx) ?? shownView(roadOf(elements)));
-  // The words of the gold kept stand at their full size on the lines they need (./g2/prompt-lines.ts; row O2284).
-  layPromptLines(elements, ctx.file, [BODY]);
   // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
   // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
   // as that screen's own binder leaves it (src/ui/own-rules.ts).
   layOwnPointedRules(elements);
+  // The words of the gold kept stand at their full size on the lines they need (./g2/prompt-lines.ts; row O2284).
+  layPromptLines(elements, ctx.file, [BODY]);
 });
 
 export const CANCEL = 'menu.common.cancel';
