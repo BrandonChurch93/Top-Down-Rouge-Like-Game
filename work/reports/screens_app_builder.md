@@ -1,3 +1,45 @@
+## THE LINE AFTER THE HANDS' HEAD: THE BORDER HALF, THE LISTS, THE CONTROLLER'S LIST, THE SMALL BAR'S READER (Dec 10, 2026, 4:09 AM MT, clock read)
+
+Line agent/screens-t63-box, over the hands' head b3eaf5ef (the block under this one). Code measured: ed70032d56971565c1f0dae6443cc135ff967939 and, after it, tests alone (floor reader 7's 3393101c, merged at 85677210). NOT HANDED IN: the hands' head b3eaf5ef goes first.
+src/data/MANIFEST.json and the stored rides: NOT MOVED against b3eaf5ef (no path of either in the diff).
+
+### 1. MINE
+- 27c47901 GREEN (RED floor reader 7's 5193ecc4): A BORDERED PLAIN PLATE CUT BY A PANE KEEPS ITS WHOLE BORDER ON THE SIDES THE PANE DOES NOT CUT (O876's border half; the keeper's O2622). src/ui/compose.ts `cut`: the part in sight grows by half the stroke's width on the uncut sides. tests/ui/plate-cut-border.test.ts 4 of 4; compose-plate-cut and compose-clip ask the box as drawn.
+- ed70032d: the controller's BIND branch of src/app/core.ts and the pad read told when the page listens (src/app/game.ts pollPad), floor reader 9's lines as mailed at 3:59 AM.
+- f42ff3a7 (a merge): two knots tied, src/app/game.ts (the import of the lists' readers beside `listens`; `listsFor` is read through src/app/inputs/lists.ts alone now) and src/ui/compose.ts (a control carries `role`, `picked` and `across`).
+- b33edd72: four red files of floor reader 7's measures out of the head (no red lands); 128cc0fe, b922367e, 5edf722e, bd3a5309 stay as proofs.
+
+### 2. THE HANDS' HEADS LAID
+| hand | head | rows | what moved |
+|---|---|---|---|
+| floor reader 7 | bd3a5309 | O1751 no fault of code (the residue a look), O1749 held, O1720 the plan's own (my pick: the exception stands); O1750 STANDS in two, both in the second screens helper's binders, told to him; a sight: the lost controller's prompt over the plan's SAMPLE Pause | tests alone |
+| tools builder | 1f680f2c | the guard's kept list: hand-ahead and hand-ahead-file on a named limit (the keeper's O2630, O2631) | tests alone |
+| floor reader 6 | ee1796f7 | O1829 the READER alone: src/ui/small-bar-part.ts; THE PAGE IS NOT CURED (no line of game.ts or world.ts reads it). His own later measure on a stored ride: the pick as built (every elite's bar) breaks the top (170 marker-steps of one ride over the HUD's top); a cure of his follows, red first; the scene's door is 99df4fe7 (`listedBars`, `pictureCamera`), not on main | new src/ui/small-bar-part.ts; tests |
+| floor reader 8 | b1d403e0 | O68, O766, O1523, O1566 (1) and (2), O1740, each red then green | game.ts (the lists' roads, one line of the general press), new src/app/inputs/lists.ts, tap.ts, compose.ts, paint.ts (the list's mask), kit-register.ts (two places, the third helper's YES), layouts.ts (two words); eight tests |
+| floor reader 9 | 4da65418 | the controller's list of Remap keys and Open Settings (G, Menu) | gamepad.ts, intents.ts, keyboard.ts; test |
+| floor reader 7 | 3393101c | O2194, O2199, O2201 with O2310: NONE STANDS TODAY; three files hold them on the page as drawn | tests alone |
+
+### 3. MEASURED, my machine, each run alone and niced
+- 8c498ebe: 7 files 48 passed (stall-art-in-stage, prompt-shade-whole, prompt-over-dialog, hand-ahead, hand-ahead-file, the guard, plate-cut-border). The 34 files that read the clip: green on 27c47901.
+- 384dcbff: tsc 0; 4 files 61 passed (small-bar-part, marker-off-small-bar, the guard, edge-marker).
+- f42ff3a7: tsc 0; 51 files 371 passed (the 34 of the clip, floor reader 8's nine, kit-register, no-clock, remap-key-played, map-focus, the guard, plate-cut-border, small-bar-part).
+- ed70032d: tsc 0; 16 files 234 passed, 1 todo (remap-pad-played 13 and 1 todo, remap-key-played, turn-keys, inputs, face, hand-back, remap-road, settings-rows, map-focus, road, run-screens, store-seams, wait-back, review-door, the guard, no-clock).
+- ed70032d's code built by the page check itself: node tests/app/page-check.mjs only=menus all passed, page faults 0 (dist identity 6945388b3c2d7b116d8651900caf9f5050069ce4c4c14e128b3c42934d8add7e).
+NOT RUN on this line: the quick list, the whole page check, hostcheck, the whole npm test, floor reader 7's three new files on the joined tree (his run: 59 passed on 3393101c), a browser on the lists or the controller's list.
+
+### 4. PICKS laid with the hands' heads, each marked where it stands
+- Floor reader 8: O68 `ACROSS` (two places of one window); O766 `barOf` (the bar a file draws is pressed on its track); O1566 (2) `openedAt` (his own later reading: the plan DOES name the place, LR501 and world_map.py l.440, l.463; the game stands at the file's place in 3 of 16 carried files; a red of his follows, tests/ui/map-brought-place.test.ts); O1740 (an edge is soft where a thing of the list is drawn on both sides; a map that pans is told none, by LR489 l.456, LR501 l.660, RULES.md l.107); O1523 (a second finger is ignored; the browser's primary finger is never a second; ties go to the list).
+- Floor reader 9: only a button the plan labels is handed to a slot; Menu says Pause and Open Settings by the screen; a button set on a quick pick says it off the ride; Open Settings moves no focus.
+- Floor reader 6: SMALL_BAR_PIN 'bottom_left'; markerBodies (to be narrowed by his cure to the bodies whose arrow the page lays now).
+- Mine: O1720 the plan shows both on purpose; the lead's order of Dec 9 (a prompt's seal off the head words) governs every prompt, Pause and Remap too (said to the second screens helper).
+
+### 5. NOT DONE, FOUND
+- No press a player has leads to the controller's list: Remap keys opens on the keyboard's list, which bears no tab (floor reader 9, measured three windows). For a controller alone: his next head (roads.ts by the scaffold builder's yes). With both: the second screens helper's binder, told.
+- `Bindings.prompts` is set by nobody (the list is always the Xbox's); the tabs of Store, Outfitter, Loadout, Stable by Q/E and LB/RB: floor reader 9's next head.
+- The keys and the buttons set are in no save (O355, the scaffold builder's rows).
+- Main after End the run holds a Back to the Title on the computer alone (floor reader 7's sight; no row).
+- Met by floor reader 8, not touched: LR304 against the Bestiary's sideways `land chips` on the computer; SCHEMA l.156 and LR244 against the Armoury's `sections`.
+
 ## THE HANDS' HEAD, SECOND FORM: THE JOIN UNDER IT, THE HANDS' LATER HEADS, AND MY LINES (Dec 10, 2026, 3:42 AM MT, clock read)
 
 Line agent/screens-t62-hands. Code measured: cff324f8615e521a35f4d44b2d3f758c78815e42. Over the first form aadd5988 (the block under this one).

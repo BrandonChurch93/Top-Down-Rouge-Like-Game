@@ -1319,7 +1319,7 @@ export function createCore(options: CoreOptions): Core {
       // l.307: the key is the slot's, and a slot of the same screens that held it takes the key this one held
       // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
       // The controller's list the same, in the family of caps that stands (src/app/inputs/gamepad.ts,
-      // `boundButton`). The keys set are in no save (O355).
+      // `boundButton`). NOT DONE: the keys and the buttons set are in no save (O355).
       if (deed.device === KEY_DEVICES[1]) { bindings = { ...bindings, controller: boundButton(bindings.controller, capsFamily(), String(deed.action), Number(deed.slot), String(deed.key)) }; return true; }
       if (deed.device !== KEY_DEVICES[0]) return false;
       bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
