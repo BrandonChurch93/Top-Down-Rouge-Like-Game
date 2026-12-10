@@ -4,6 +4,44 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A MARK'S ROW SAYS ITS CARD (O2565, the lead's sc65 of Dec 10, 1:08 AM MT; written Dec 10, 2026, 1:30 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over the taken d234c35569571a4846a1cb111684e581849a8084.
+
+### The commits
+- RED a6f7b22ee3140e839bf7805475ba8ee7dd093eac: tests/scenes/level/mark-card.test.ts, new, 4 of 5 failed; tsc 0. MEASURED.
+- CURE ccddfe2f5700beeaaa183dbaca9f29c855433ec9: src/scenes/level/model.ts l.5724, in hazard(): `if (h.card !== undefined && h.card !== '') it.card = h.card;`.
+
+### What it is
+- `card` on every row the scene lists of a hazard is `Hazard.card` (src/sim/contract/types.ts l.1518): a mark in its tell and its strike (kind hazard, the first listing and each later one), a warning (a mark that does not hurt), a shot.
+- Absent where the maker wrote none or ''. Never read from `Hazard.own` (the contract builder's line of Dec 10, 1:15 AM MT: "NOT `own.card`: the own bag is its maker's").
+- THE CLAUSE: src/contracts/world.ts l.386 to l.393 at the contract builder's 8047cd65d52f5364d600fbd01a83ebe5f3613d04 (READ by `git show`; not under my head: his file, a comment alone). My code holds every word of it.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at a6f7b22e and with the cure.
+- tests/scenes/level/mark-card.test.ts: 5 of 5 with the cure.
+- `npx vitest run tests/scenes/level tests/world/effects tests/world/marks` with the cure in the tree, before its commit: 420 files passed; 5,082 passed, 5 expected fail, 3 skipped.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames d234c355 ccddfe2f`: 2 paths, src/scenes/level/model.ts and tests/scenes/level/mark-card.test.ts. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+
+### READ, not run
+- Who writes `Hazard.card` today: src/sim/boss/lords/frame.ts l.366 (a lord's entry mark); l.316 (his strike) writes `own.card` alone: the lords' builder's part of O2565.
+- No painter of a mark, a warning or a shot reads `item.card` today (`rg "item\.card|it\.card|\bat\.card" src/world`: the bodies' painters and src/world/effects/swing.ts l.141 alone). So no picture moves.
+- A patch in its fade is listed by hazard() from the kept hazard itself (model.ts l.3818 to l.3820), so its row keeps the card: STATED, no case of the test holds it.
+
+### PICKS (rule 24), each with its undo
+1. The card on EVERY row of the hazard, the later listings (its line, its edges) too. Reason: the clause says "an item of a hazard", and a painter of the edges may want the card as the fill's painter does. Undo: the first listing alone.
+2. THE KNIFE'S POINT (the boss roles builder's row of Dec 10, 12:52 AM MT, sheet fr7a, Knife Flick, LA1.6, step 14433; the lead's sc65: mine with the effects' painter): the scene's order stands, a shot over a standing wall. Reason: standing solids are laid among the bodies (model.ts l.861) and a shot flies over the bodies (model.ts l.6311, "It flies over the bodies"); the item is the head's ground point (src/contracts/world.ts l.898, "behind its head"), and src/world/effects/shots.ts l.228 `drawnAt` lays the missile's middle on it, so the point beyond the mark's end is the picture's fore half less the radius: the painter's to lay. Sent to him Dec 10, 12:54 AM MT. Undo: a shot under a solid whose anchor lies lower on the screen. Nothing built.
+
+### Also read
+- The contract builder's row O2500 at 9ebb8d3f src/contracts/world.ts l.497 to l.514 against model.ts and kinds.ts: 0 words wrong.
+
+### NOT RUN
+- The whole list, a build, a ride, a still, a device. The contract builder's tests/sim/contract/world-mark-card.test.ts (not on my tree). Nothing on main 817cc4b7.
+
+### What a player sees
+- Nothing today: no painter reads the card of a mark's row. The marks' painter's signs of B5 read it when they stand.
+
 ## THE DOOR OF A BODY'S BOX AS IT IS LAID: laidBodyBoxOf (the app builder's ask of Dec 9, 11:49 PM, under the lead's sa38 (1) on R48 (c); written Dec 10, 2026, 12:11 AM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge), over the taken bc65ef1c0d5188781703dbb9b3d1cc9a13442619.
