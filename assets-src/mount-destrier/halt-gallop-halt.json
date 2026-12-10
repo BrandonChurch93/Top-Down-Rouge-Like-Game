@@ -1,0 +1,21 @@
+{
+ "note": "PICKS of the sheet `Holy stage 3 from the halt to the gallop to the halt` (halt-gallop-halt.mjs, halt-gallop-halt.py; the lead's order of Dec 9, 2026, 3:42 PM MT: `one fresh sheet (computer and upright phone, true size, from halt to gallop to halt)`): a sheet's picks, no number of the game, NOTHING READ BY THE GAME. The pictures of the driver are scratch and are never committed. `windows`: the sheet's windows, by their names in config/showcase.json. `boxL`: the cut round him the driver keeps, in L from his place on the ground. `cellBoxL`: the cut of a cell of the sheet (inside `boxL`): he, his wings, his lance and his bar on every picture of both facings, and a strip of floor round them. `restTicks`: the ticks the wing is at rest between two sweeps the page tells. `haltSweeps`, `gallopSweeps`: how many such rounds (a rest and a beat) he stands before the steering is given, and rides before the stick is let go; he then stands to the end of the round in which he came to a stand. `clearL`: how far outside the cut, in L, every foe of the field must stand on every picture (more than a foe's picture is wide), or the driver stops. `cells`: the cells of a row. `quality`: the JPEG's (the lead's rule). `paper`, `ink`, `title`, `type`, `small`, `line`, `pad`, `gap`: the sheet's look, px of the sheet. `most`: the most bytes of the sheet.",
+ "windows": ["wide", "phoneUpright"],
+ "boxL": [-1.6, -1.75, 1.1, 0.75],
+ "cellBoxL": [-1.05, -1.5, 1.0, 0.3],
+ "restTicks": 24,
+ "haltSweeps": 1,
+ "gallopSweeps": 1,
+ "clearL": 1,
+ "cells": 6,
+ "quality": 92,
+ "paper": "18161C",
+ "ink": "E8E2D4",
+ "title": 30,
+ "type": 20,
+ "small": 15,
+ "line": 28,
+ "pad": 12,
+ "gap": 6,
+ "most": 3000000
+}

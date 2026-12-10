@@ -64,6 +64,11 @@ interface Stack {
    * the face's deepest tail and 2 rows); and how far the two words' boxes lap (the files lay them apart: boxes that lap are a block that closed). null on every other plate.
    */
   mark: { clear: number; gap: number; least: number; lap: number } | null;
+  /**
+   * On a button: the rows between the upper word's line and the lower word's capitals, the least such rows the upper word's line asks (the room of the face's deepest
+   * tail and 2 rows), and how far the two words' boxes lap (boxes that lap are a block that closed for its tail). null on a plate whose figure may carry a mark.
+   */
+  shut: { gap: number; least: number; lap: number } | null;
   /** The pixels of a point in the file's window. */
   unit: number;
   /** The row of like plates the block stands in (its file, its piece, its plate's top), and the baselines of its two words. */
@@ -152,7 +157,14 @@ beforeAll(async () => {
         // One over the other: the lower word's box under the upper's; on a plate whose block closes for its figure's mark (`figures`) the two boxes may lap, and the lower's middle is under the upper's foot.
         const lap = upper.rect.y + upper.rect.height - lower.rect.y;
         const closes = STACKS.figures[plate.piece.part] !== undefined;
-        if (upper.valign !== 'middle' || lower.valign !== 'middle' || (closes ? lower.rect.y + lower.rect.height / HALF < upper.rect.y + upper.rect.height - HAIR : lap > HAIR)) continue;
+        // A block of a button may close too, for its tail (ruling (B): where the lift would stand more than 2 px over the middle the lower word alone comes up): there
+        // the boxes lap, and the lower word's box still begins under the upper word's line. A box that begins in the other word's ink is no block of this rule (the
+        // land view's button, whose two boxes are laid over one another by the files: the composer leaves it).
+        const apart = (): boolean => {
+          const line = lineBase(upper, 1);
+          return line !== null && lower.rect.y >= line;
+        };
+        if (upper.valign !== 'middle' || lower.valign !== 'middle' || (closes ? lower.rect.y + lower.rect.height / HALF < upper.rect.y + upper.rect.height - HAIR : lap > HAIR && !apart())) continue;
         seen.set(plate.piece.part, seen.get(plate.piece.part) ?? `${screen}/${name}`);
         if (STACKS.parts.includes(plate.piece.part) && DEAD_PLATE[plate.piece.part] !== undefined) for (const word of [upper, lower]) dying.add(word.text);
         if (!STACKS.parts.includes(plate.piece.part) && plate.piece.part !== STAT_PLATE) continue;
@@ -179,6 +191,7 @@ beforeAll(async () => {
           off: (first - caps + last) / HALF - (face.top + face.foot) / HALF,
           clear: tail === null ? null : rows.last - tailRow(last, tail),
           mark: marks === undefined || last === null || first === null ? null : { clear: ground!.last - tailRow(last, hang!), gap: last - figure! - first, least: deep! + TAIL_CLEAR_PX, lap },
+          shut: marks !== undefined || figure === null || deep === null ? null : { gap: last - figure - first, least: deep + TAIL_CLEAR_PX, lap },
           row: `${screen}/${name} ${plate.piece.part} y${plate.rect.y}`, lines: [first, last], ink: [first - caps, last], middle: (face.top + face.foot) / HALF,
           byCaps: upper.caps === true && lower.caps === true, anyCaps: upper.caps === true || lower.caps === true, pictured: lower.icon !== undefined, outside: cells === null ? null : outsideOf(file, plate.rect, edge, lower), markRow: hang === null || last === null ? null : tailRow(last, hang),
         });
@@ -237,6 +250,32 @@ describe('two words, one over the other, alone on one button', () => {
     expect(tailed.length).toBeGreaterThan(0);
     expect(low, few(low)).toEqual([]);
     expect(high, few(high)).toEqual([]);
+    expect(far, few(far)).toEqual([]);
+  }, STACKS_MS);
+
+  // RULING (B) OF THE WORDS RULE (the lead, Dec 7, 2026): the lift for a tail is capped at 2 px. The block rose a point at a time for its tail as long as it then stood
+  // less than 3.0 rows high (the older bound, THE WORD HOLDS): on the sideways phone a point is 3 px, and the menu's gold button of two lines rose 3 px, 2.1 px over the
+  // middle of its face by this reckoning (row O2130, the third piece; MEASURED on the built page with every line on its own row: 2.5 px over, off).
+  it('NO BLOCK STANDS MORE THAN 2 PX OVER THE MIDDLE FOR ITS TAIL (ruling (B): the lift for a tail is capped at 2 px)', () => {
+    const tailed = stacks.filter((s) => s.clear !== null);
+    const over = tailed.filter((s) => s.off < -MIDDLE_PX - HAIR);
+    console.log(`stacked-words: blocks whose lower word holds a tail, more than ${MIDDLE_PX} px over the middle: ${over.length}${over.length === 0 ? '' : `; the farthest ${Math.max(...over.map((s) => -s.off)).toFixed(2)} px; ${[...new Set(over.map((s) => `${s.file.split('/')[0]} ${s.part} (a point ${s.unit} px)`))].join(', ')}`}`);
+    expect(tailed.length).toBeGreaterThan(0);
+    expect(over, few(over)).toEqual([]);
+  }, STACKS_MS);
+
+  it('A BLOCK THAT CLOSED FOR ITS TAIL (its boxes lap) closed because a point higher, whole, it would stand more than 2 px over the middle; it closed no farther than its tail needs, and its upper word keeps its line\'s room over the lower word\'s capitals', () => {
+    const shut = stacks.filter((s) => s.shut !== null && s.shut.lap > HAIR);
+    // Closed with no need: the block whole, as far up as the lower word came, would stand within the bound of the middle (the lift is the first way).
+    const needless = shut.filter((s) => -(s.off - s.shut!.lap / HALF) <= MIDDLE_PX + HAIR);
+    // Closed a point too far: a point wider the tail would still keep its rows.
+    const wide = shut.filter((s) => s.clear === null || s.clear - s.unit >= TAIL_CLEAR_PX);
+    const tight = shut.filter((s) => s.shut!.gap < s.shut!.least - HAIR);
+    const far = shut.filter((s) => Math.abs(s.off) > MIDDLE_PX + HAIR);
+    console.log(`stacked-words: blocks of a button that closed for the tail: ${shut.length}${shut.length === 0 ? '' : `; by ${[...new Set(shut.map((s) => `${s.shut!.lap.toFixed(1)} px`))].join(', ')}; the least rows between the two words ${Math.min(...shut.map((s) => s.shut!.gap)).toFixed(1)} (least asked ${Math.max(...shut.map((s) => s.shut!.least)).toFixed(1)}); the farthest off the middle ${Math.max(...shut.map((s) => Math.abs(s.off))).toFixed(2)} px; ${[...new Set(shut.map((s) => `${s.file.split('/')[0]} ${s.part} (a point ${s.unit} px)`))].join(', ')}`}`);
+    expect(needless, few(needless)).toEqual([]);
+    expect(wide, few(wide)).toEqual([]);
+    expect(tight, few(tight)).toEqual([]);
     expect(far, few(far)).toEqual([]);
   }, STACKS_MS);
 

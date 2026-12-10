@@ -2,6 +2,90 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 120c: THE SCROLL BAR'S THUMB AND THE ELITE'S ARROW ARE HELD IN A RIDE, BEFORE THE PAINTER'S PIECES JOIN (written 3:51 PM MT by the clock, Dec 9, 2026); no picture made, no px moved, nothing generated
+
+THE ASK (the screens app builder, Dec 9, 2026, 2:55 and 3:25 PM MT): (1) his src/ui/compose.ts `scrollBar` lays the kit's `scroll.thumb`, standing, on the thumb of every list longer than its window (his 399acd91eed7ad035058018d06e956a6536272c2 on agent/screens-t58-one; the look sample's line settings.173); (2) his src/ui/edge-marker.ts `guideMarkers` and `withdrawCues` will lay `icon.guide_arrow.elite` whole, by the lead's order of 3:17 PM MT on hud.160 ("the elites marker is that gold arrow alone, no box"). Both rows were held for the menus, so a ride had let the pictures go and his code would show its stand-in. THE LEAD'S YES for the thumb, 3:00 PM MT, kt5 (2): "scroll.thumb goes to hold run in KIT 121 and lands with the screens app builders rev"; the track is NOT redrawn (STAND-INS entry 3.17, "Track by code"). For the arrow: the row's own word on the list, `until: the HUD's painter lays the elite's marker from this picture`.
+
+THE CHILD FIRST (my pick, by the lead's precedent of KIT 111, Dec 7, 2026, 8:07 PM MT: "YES, the child first, the lock held for a ride"): this rev is cut over my own head, not over a sha of his; he merges it before his chain. Until his code lands a ride holds two small pictures that no code draws.
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120c the scroll bar's thumb and the elite's arrow are not held in a ride, 4 failed of 17 on 5d72cdb3, before the cure.txt` (tests/world/kit/ui_kit.thumb.test.ts, new; ui_kit.let_go.test.ts; ui_kit.elite_arrow.test.ts).
+
+WHAT IS MADE, by code alone:
+1. `pipeline/art/ui_kit.mjs`: a row of `LAID_BY_CODE` for `scroll.thumb`, a part, on the 31 screens whose carried layouts hold a list the composer's rule gives a bar (an element with `clip: "y"`, or with `clip: true` and a `content_h`; not `clip: "x"`, not `scrollbar: false`: his mail of 3:28 PM MT, READ by him in src/ui/compose.ts); the test holds the list to the layouts. world_map names the part and asks it; the other 30 wait for it. `icon.guide_arrow.elite` is taken off `NOT_DRAWN_YET`: its word goes back to `run` by itself.
+2. `node pipeline/art/ui_kit.lossless.mjs`: a picture held for a ride ships as the PNG it is made of, one let go as that PNG's lossless WebP: so the two WebP leave (assets-src/ui-kit/lossless/kit/ and its index: 104 files, 106 before) and the two PNG ship. THE FILE NAMES IN THE REGISTER MOVE: `kit/scroll.thumb.webp` to `kit/scroll.thumb.png`, `kit/icon.guide_arrow.elite.webp` to `kit/icon.guide_arrow.elite.png`; px for px the same pictures.
+3. `node pipeline/art/ui_kit.mjs --take`, THE PACK, a commit of its own: 254 parts on 252 pictures, 257 files, 28,789,217 B.
+4. `node pipeline/art/ui_kit.base_table.mjs`: A RIDE'S BASE GROWS: 130 files, 57,519,036 B loaded (128 files, 57,450,572 B before): 68,464 B more, 18,288 B the thumb (36 x 127) and 50,176 B the arrow (112 x 112). The list of what is let go: 6 files (7 before). `python3 assets-src/ui-kit/owed/make.py` and `python3 tests/ui/fit/part-edges.py`: no change.
+
+| File that ships | sha256 | B |
+|---|---|---|
+| `public/assets/ui/kit/scroll.thumb.png` | `d1221c03f7cb45004d0cfb9a8b5b8b98503edac468f6e739ef96a8967d356408` | 6,805 |
+| `public/assets/ui/kit/icon.guide_arrow.elite.png` | `4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db` | 10,207 |
+
+NOT WRITTEN BY ME: pipeline/PICTURE-MEMORY.* (its keeper's, made anew at the join; two rows of it name the WebP that leave); a row of ASSETS.md.
+
+## KIT 120b: THE FIVE ROWS BY CODE THE LEAD KEEPS BY CODE SAY SO IN THE REGISTER (written 3:17 PM MT by the clock, Dec 9, 2026); no picture made or moved, nothing generated
+
+The lead's mail kt5, Dec 9, 2026, 3:00 PM MT, (3): "RULED at 2:53 PM on my look of the look sample keepers sheet: the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent. Write it in the kits register in your form, so that the register no longer names the 14 screens stand-ins by these rows: in KIT 120 if it costs minutes, else ONE small sha right after; settle with the keeper of what is owed in one mail what his parts tool reads, and say which sha holds it." The sheet he looked at is the look sample keeper's (work/reports/look-sample-sheet.mjs and .py on agent/look-sample; not a file of the kit).
+
+THE KEEPER'S WORD (his mail of 3:13 PM MT, MEASURED by him in pipeline/parts.mjs l.409 and tests/tools/parts-rule.test.ts l.162): his parts tool reads the `status` of the row under `by_code` and nothing else; a stand-in ends at one of the script's FINAL_STATUSES, "passed" or "kept by the lead"; "kept by code" would change nothing. So the word is his.
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120b the register does not say the five rows kept by code, 2 failed of 4 on dc998b19, before the cure.txt` (tests/world/kit/ui_kit.kept_by_code.test.ts as it stands; it reads FINAL_STATUSES from the keeper's script and types no word of it).
+
+WHAT IS MADE, by code alone:
+1. `pipeline/art/ui_kit.mjs`: `KEPT_BY_CODE` (`status` "kept by the lead", `ruled` the lead's words with their hour, `names` the five). Each of the five rows of the register's `by_code` says `status`, `ruled` and `record_status`, the record's own word before it ("not judged" for the five; the record, research/round7/compose/parts/parts.json, is not edited). `proposal`, the record's account of where the colours come from, stays; no key a painter reads moves (the test holds the row key for key). A kept name with no row by code is a fault of the build.
+2. `node pipeline/art/ui_kit.mjs --take`, THE PACK, a commit of its own: 254 parts on 252 pictures, 257 files, 28,783,275 B (1,500 B more, all of the register; no picture moves). kit.json does not move.
+3. THE KEEPER'S FILES, WITH HIS YES AND BY HIS TOOL ALONE (no hand in them): `npm run parts` (no change); `npx vitest run tests/tools/parts`: 2 failed of 54, kept as it came in `assets-src/ui-kit/red/KIT 120b the keeper's parts tests after the five rows are kept, 2 failed of 54, before his table is made anew.txt`; then the line the red test printed, `npm run parts -- --state screen:<each of 24>=built`, and `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`. parts/PARTS.json: 32 lines move (built 272, stand-in 2037, fallback 1). parts/SCREENS.md: built 20 to 44 of 47 screens; "not built by by-code rows not judged final alone" 26 to 2 (resume_panel, codex_armoury, by icon.arrow and icon.plus, which the ruling does not name).
+
+TWENTY-FOUR, NOT FOURTEEN (MEASURED by the keeper's test, said to him and to the lead): the screens that move to built are hud, teach_captions, found_banner, land_rules, boss_bar, level_up, banish_confirm, chest, evolve_fuse_choice, evolution, fusion, pause, leave_prompt, end_run_confirm, restart_confirm, post_revive, controller_lost, defeat, title, settings, save_notices, codex_achievements, credits, kit_swatch. "Built" is the parts tool's word for "every listed piece is a painted piece or a row by code judged final"; it does not say the look sample's open lines of those screens are closed.
+
+NOT SAID BY THE WORD: that Brandon has seen the five.
+
+## KIT 120: THE MENU LANDSCAPE BEHIND SETTINGS AND THE SAVE'S SCREENS, AND THE CHEST'S RIBBON WITH NO RIVETS (written 2:43 PM MT by the clock, Dec 9, 2026); nothing generated, no take made, no model called, no call of a picture tool, no pixel painted by hand; (B) IS A WORKING PICTURE, NOT APPROVED
+
+The lead, Dec 9, 2026, 2:15 PM MT, on the look sample's lines settings.170 and chest.282 (the second screens helper's ask of 2:09 PM MT): "(A) settings.170: YES as you pick it, the painting held for the moments opened from a menu alone, so that the holds of a ride do not grow ... over a ride no painting is laid and none is loaded. For the save notices you apply the same by the plans rows ... A failing test first, and in the same sha the proof that the base table of a ride has not moved (128 files, 57,450,572 B by your count). (B) chest.282: YES, a working picture by script, marked not approved, no generated take ... the sheet rides in your piece, you and the screens helper who lays the ribbon decide between you ... It stays a working look under the guard until Brandon approves the look sample."
+
+### (A) The ground of the menu landscape stands for the Title's painting of its file's family
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120 the kit knows no ground of the menu landscape behind Settings and the save's screens, 5 failed of 7 on 988badfc, before the cure.txt` (tests/world/kit/ui_kit.landscape.test.ts as it stands).
+
+WHAT THE FILES HOLD (read on main 988badfc): the placeholder `PLACEHOLDER ART OWED: the kept menu landscape, W x H px` on settings, delete_save, import_save and save_notices, the size the px of the family's reference window, and the same words with no size on remap_keys. The plan makes it the Title's painting (game-plan/SCREENS-menus.md l.496: "Title, Settings and save states | Use the kept menu landscape").
+
+WHAT IS MADE, by code alone: `pipeline/art/ui_kit.mjs` gains `LANDSCAPE_AT`, `landscapeAt(family)`, `LANDSCAPE_STOOD_FOR` (the four sized names, each to `art.title.<family>`; no size typed: `pt` times `px_per_pt` of src/data/ui/rules.json `shapes`), `isLandscape(e)` and `stoodFor(e, shape)`, which the register's two walks and `holdsOf` read with the file's own `shape` (the name with no size stands for the painting of that family). IT IS A LIST OF ITS OWN: tests/app/title-art.test.ts holds the app's list equal to `TITLE_STOOD_FOR`, so the ground is in neither that list nor `EVERY_STOOD_FOR`.
+
+THE RULE OF THE HOLD (`holdsOf`): the ground is ASKED (the rows `art.title.<family>` gain delete_save, import_save, remap_keys and settings in `asked_by`; save_notices asked them already by the Title's placeholder) and NEVER HELD BY A RIDE. The plan's rows: game-plan/rulings/LR508.md (2)(a), "Opened from a menu it stands on the menu landscape under black 60%; opened from Pause on the stopped run under black 75%, Pause not drawn" (Settings, and Remap keys and Credits opened from it); for the save's notices game-plan/GAME-PLAN-exact-rules.md l.131, H7, "it is not drawn over live play (LR408)", and over a prompt of a ride the ride stands under it. So the four paintings stay `menus`. `pipeline/art/ui_kit.base_table.mjs` reads no ground, by the same rule, and says so.
+
+THE PROOF THAT A RIDE'S BASE HAS NOT MOVED (MEASURED): after (A) alone, `node pipeline/art/ui_kit.base_table.mjs` wrote BASE-TABLE.md byte for byte as main 988badfc holds it (sha256 `a3e162c5403484e0fc198e1676fa717943e8bfe26f909c8aca642373c80a6cc8`; 128 files, 57,450,572 B loaded). The pack after (A): 253 parts on 251 pictures, 256 files, 28,315,498 B (352 B more, all of the register). THE TRIAL BEFORE (thrown away): the same names set plainly into `TITLE_STOOD_FOR` moved the four paintings to `run` and the base to 132 files, 93,810,764 B.
+
+WHAT THE APP MUST HOLD ON ITS SIDE, said to the screens app builder at 2:40 PM MT: over a ride no painter asks the row; one that did would show the plate of a missing piece.
+
+### (B) `section.strip.iron.tall.bare`, the chest's ribbon with no rivets
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120 the kit holds no ribbon with no rivets for the chest, 5 failed of 5 on 604fd172, before the cure.txt` (tests/world/kit/ui_kit.bare.test.ts; one line of it was turned in the cure and is said in the commit: the table of a ride's base names the file on its list of what is let go, and nowhere else).
+
+WHAT IS MADE, by code alone, in this order:
+
+1. `python3 assets-src/ui-kit/bare/make.py` (numbers: `bare/bare.json`, each the tall ribbon's own word of tall/ribbon.json): the tall chest ribbon (`tall/section.strip.iron.tall.webp`, sha256 `0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63`, the kind the composer draws on the chest: src/ui/tail-plates.json `tall`) with the field 400 columns nearer the middle, in its own rows, laid over each stud and its shade, joined along the cut on which the two differ least (tall/ribbon.py `cut`, `laid`: the tall ribbon's own first step). MEASURED by the make: 14,473 px moved, 13,116 px of another colour than they were, none outside the two ends, no alpha; the cuts part 752 pairs of neighbours, mean step 4.88 levels (the field's own neighbours: 4.51); free studs left: 0.
+2. `assets-src/ui-kit/binds.json`: the row, piece `bare/section.strip.iron.tall.bare.webp`, the tall ribbon's take and caps, kind plate, `not approved`. `pipeline/art/ui_kit.mjs`: a row of `LAID_BY_CODE` (screen chest) and a row of `NOT_DRAWN_YET` (no code lays it; it is of the menus until the rev that lays it, and is taken off the list IN THAT REV).
+3. `faces/faces.json` and `faces/insets.json`: the name under `asked`, then `python3 assets-src/ui-kit/faces/make.py` and `faces/inset.py`: face [49, 22, 49, 24] (the tall ribbon's: [97, 22, 97, 24]; with no stud the face begins at the rim's shade), flat face inset [38, 37] (the tall ribbon's own).
+4. `node pipeline/art/ui_kit.mjs --take`, then THE PACK, a commit of its own: 254 parts on 252 pictures, 257 files, 28,781,775 B.
+5. `node pipeline/art/ui_kit.base_table.mjs`: 128 files, 57,450,572 B loaded, AS BEFORE; two lines of BASE-TABLE.md move and one is new (the list of what is let go: 6 files, 4,837,852 B to 7 files, 6,582,172 B; 123 to 124 pictures not of a run). `python3 assets-src/ui-kit/owed/make.py`; `python3 tests/ui/fit/part-edges.py` (233 parts; no hand in src/ui/part-edges.json).
+6. `python3 assets-src/ui-kit/proof_bare_ribbon.py <main>`: the sheet under proof/. It proves, before it writes, that the two pictures differ (13,116 px; 6,416 at the left end, 6,700 at the right), that none differs outside the ends it shows at 300 percent, and that no alpha differs.
+
+| File | sha256 | B |
+|---|---|---|
+| `assets-src/ui-kit/bare/section.strip.iron.tall.bare.webp` (shipped byte for byte as `public/assets/ui/kit/section.strip.iron.tall.bare.webp`) | `6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9` | 463,688 |
+| `assets-src/ui-kit/bare/make.py` | `2b99cf33b879478ab7062150d34c001dbd621fe3b09adb5aa36bf4dacc720503` | 8,209 |
+| `assets-src/ui-kit/bare/bare.json` | `f190c9b0c5ab778c47d433b384d36d92489f49e3022af9685a2020af89c13731` | 1,220 |
+| `assets-src/ui-kit/proof/Dusk Knight - the chest ribbon with no rivets beside the tall ribbon, each whole and both ends at 300 percent, not approved, no still of the game, main 988badfc - 1976x2280.png` | `715719d5498c89716f3fed55e045879783767b1dc303052a1bb9d0cecf113075` | 1,923,904 |
+
+THE COST: as a file 463,688 B; loaded 1896 x 230 x 4 = 1,744,320 B, in no ride today (hold `menus`). WHEN IT IS LAID a ride's base grows by that file, and the tall ribbon with its rivets stays held as long as teach_captions draws it (STATED: worked out from the table, no ride measured with it).
+
+NOT A STILL OF THE GAME: no code lays the ribbon, so no window of the game shows it and the sheet shows the two pictures alone. The four windows come with the rev that lays it.
+
+NO TEST OF npm test holds that the picture is what the tall ribbon gives now where python3 has no Pillow: `python3 assets-src/ui-kit/bare/make.py --check` does, and it is in my list before every hand-in.
+
+NOT WRITTEN BY ME: a row of ASSETS.md (the lead's pen); the files and their sha256 are the table above.
+
 ## KIT 118: THE SIX LAND BADGES OF THE FOUND WEAPONS OF LA2 TO LA7 (written 5:49 AM MT by the clock, Dec 8, 2026); nothing generated, no take made, no model called, no call of a picture tool, no pixel painted by hand; WORKING PICTURES, NOT APPROVED
 
 The lead, Dec 8, 2026, 4:39 AM MT: "SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... he mends the lane by the schedule and builds against THESE NAMES, ruled now: icon.land_badge.snare (LA2), icon.land_badge.mire (LA3), icon.land_badge.hatchet (LA4), icon.land_badge.glaive (LA5), icon.land_badge.ray (LA6), icon.land_badge.falcon (LA7). YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved; a sheet of the eight side by side at true size on a seal, with your own faults under it; rows in kit/ASSETS.md asked of me by one line."

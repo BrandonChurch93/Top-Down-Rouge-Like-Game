@@ -37,13 +37,24 @@ export function call(page, name, ...given) {
 }
 
 /**
+ * The word of the address by which the page KEEPS THE SAVE of the game in its own storage, as a player's page
+ * does (src/app/mode.ts, GAME_QUERY: `save=page` beside `scene=game`; held to the app's own reading of an
+ * address by tests/capture/view-ridden.test.ts). Without it the driven page keeps nothing and reads nothing.
+ */
+export const SAVE_WORD = '&save=page';
+
+/**
  * A fresh page of the built site with the game in the driven drive, at a window. The viewport is the
  * window's size in device pixels at a device scale factor of 1 (Phase 0's convention). Every request that
  * leaves this machine is refused and counted. Throws when the page lacks a call of `needs`.
+ * `save`: the page keeps its save (SAVE_WORD), and the entries given, a name of the page's storage to its
+ * words, are laid into the storage before the page's own code runs, each where the storage holds no such name
+ * yet: an empty list is the page of a first launch that keeps what it then earns; the entries read from a page
+ * that has ridden (pageStorage) are that save met at a launch.
  * @param {import('playwright-core').Browser} browser
  * @param {string} baseUrl
  * @param {{ name: string, width: number, height: number, touch?: boolean }} window
- * @param {{ needs?: string[] }} [options]
+ * @param {{ needs?: string[], save?: Record<string, string> }} [options]
  */
 export async function openGamePage(browser, baseUrl, window, options = {}) {
   const needs = options.needs ?? [];
@@ -62,7 +73,13 @@ export async function openGamePage(browser, baseUrl, window, options = {}) {
   const faults = [];
   page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
   page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
-  const address = SEAM.url(window.name);
+  const keeps = options.save !== undefined && options.save !== null;
+  if (keeps) {
+    await context.addInitScript((entries) => {
+      for (const [name, words] of Object.entries(entries)) if (localStorage.getItem(name) === null) localStorage.setItem(name, words);
+    }, options.save);
+  }
+  const address = `${SEAM.url(window.name)}${keeps ? SAVE_WORD : ''}`;
   try {
     await page.goto(`${baseUrl}${address}`, { waitUntil: 'load' });
     await page.evaluate(() => window.showcase.ready);
@@ -73,6 +90,21 @@ export async function openGamePage(browser, baseUrl, window, options = {}) {
     throw new Error(`The page at ${address} did not open as the game's: ${String(e.message ?? e).split('\n')[0]}${faults.length ? ` (${faults.join('; ')})` : ''}`);
   }
   return { page, context, outside, faults, address, close: () => context.close() };
+}
+
+/**
+ * What the page's storage holds: each name with its words, as openGamePage's `save` lays them.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ */
+export function pageStorage(page) {
+  return page.evaluate(() => {
+    const held = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const name = localStorage.key(i);
+      if (name !== null) held[name] = localStorage.getItem(name);
+    }
+    return held;
+  });
 }
 
 const PNG_HEAD = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -108,13 +140,37 @@ export async function stillBytes(page, options = {}) {
   return { png, bytes: png.length, sha256: sha256(png), ...pngSize(png) };
 }
 
+/**
+ * A ride loaded for a picture, DRAWN ONCE BEFORE ITS STEPS ARE TAKEN. The page asks for files at a ride's load
+ * (the layouts of the window's family, 76 of them in the upright phone, MEASURED Dec 9, 2026, MT), and the
+ * scene lays a damage number at its birth by what the page holds then (src/scenes/level/model.ts,
+ * stackNumbers): steps taken before the files came gave another picture of the same step than steps taken
+ * after them, and by turns where the two raced (tests/capture/ride-load.test.ts has the figures). A picture
+ * waits for what the page asked for (src/app/game.ts, draw), so after one the ride is stepped as a player's
+ * page plays it. The picture is kept nowhere: `before` says its bytes, sha256, width and height, `info` what
+ * the page said of the ride. `picture` are gamePng's options, as the view's own pictures are asked.
+ * Every tool that draws a ride loads it here and by no call of its own.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ * @param {unknown} replay the replay's file as it was read
+ */
+export async function loadRide(page, replay, picture = {}) {
+  const info = await call(page, 'loadReplay', replay);
+  const { png: _png, ...before } = await stillBytes(page, picture);
+  return { info, before };
+}
+
 // A still with its list turned to its end (the lead's row for T53, Dec 6, 2026, 8:51 AM MT). The list is moved
 // as a player's mouse wheel moves it (src/app/game.ts, onWheel: the list under the pointer), and nothing of the
 // game is set from outside.
 // PICK (the contract's Game says nowhere which lists a screen holds or where they lie: src/contracts/game.ts;
-// the plan names no place for the wheel): the wheel is turned at the window's MIDDLE, one window's height a
-// turn, so no place and no length is typed here. A screen whose list lies elsewhere is refused by name. To
-// undo: a door of the page that names its lists and their boxes, and the wheel is turned over each.
+// the plan names no place for the wheel): the wheel is tried at the window's MIDDLE first, then at the middles
+// of the window's halves, then at the middles of its quarters (WHEEL_PLACES), one window's height a turn, and
+// the list is the first of these places where a turn moves the picture. So no place of a screen and no length
+// is typed here. A place where the pointer alone moves the picture (a control that lights under it) is passed
+// over with no turn: what moves there is no list. A screen with no list at any of the places is refused by
+// name. The middle alone was the pick until Dec 9, 2026: the Defeat inside a ring lays its list in a right
+// column on the sideways phone, and the wheel at the middle met the box beside it. To undo: a door of the page
+// that names its lists and their boxes, and the wheel is turned over each.
 
 /** The words a still may ask of its list: the views' own list (tools/lib/views-read.mjs), given on from here. */
 export { SCROLLS };
@@ -124,53 +180,99 @@ export const TURNS_MOST = 32;
 const WHEEL_HEARD_MS = 5000;
 
 /**
+ * The places of a window where the hand tries its wheel, in the order tried, each a share of the window's
+ * width and of its height: the middle, the middles of the two halves side by side and of the two halves one
+ * over the other, the middles of the four quarters. Halves and quarters of a window: a pick of this tool
+ * (above), no number of the game.
+ */
+export const WHEEL_PLACES = Object.freeze([
+  { name: 'the window\'s middle', x: 1 / 2, y: 1 / 2 },
+  { name: 'the middle of the window\'s right half', x: 3 / 4, y: 1 / 2 },
+  { name: 'the middle of the window\'s left half', x: 1 / 4, y: 1 / 2 },
+  { name: 'the middle of the window\'s lower half', x: 1 / 2, y: 3 / 4 },
+  { name: 'the middle of the window\'s upper half', x: 1 / 2, y: 1 / 4 },
+  { name: 'the middle of the window\'s lower right quarter', x: 3 / 4, y: 3 / 4 },
+  { name: 'the middle of the window\'s lower left quarter', x: 1 / 4, y: 3 / 4 },
+  { name: 'the middle of the window\'s upper right quarter', x: 3 / 4, y: 1 / 4 },
+  { name: 'the middle of the window\'s upper left quarter', x: 1 / 4, y: 1 / 4 },
+].map((p) => Object.freeze(p)));
+
+/**
  * The hand that turns a real page's wheel: `picture()` names the picture as it stands (the sha256 of the
- * game's own PNG), `turn(way)` turns one window's height down (1) or up (-1) at the window's middle and comes
- * back when the page has heard the wheel.
+ * game's own PNG), `rest(k)` lays the pointer on the k-th of `places` (WHEEL_PLACES by name) with no turn, and
+ * `turn(way)` turns one window's height down (1) or up (-1) where the pointer rests (the window's middle until
+ * it is laid elsewhere) and comes back when the page has heard the wheel.
  * @param {{ mouse: { move(x: number, y: number): Promise<unknown>, wheel(dx: number, dy: number): Promise<unknown> }, evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
  * @param {{ name: string, width: number, height: number }} window
  * @param {(() => Promise<string>) | Record<string, unknown>} [picture] another way to name the picture, or gamePng's options
  */
 export function wheelHand(page, window, picture = {}) {
-  const [x, y] = [window.width / 2, window.height / 2];
+  const pointOf = (place) => [window.width * place.x, window.height * place.y];
+  let [x, y] = pointOf(WHEEL_PLACES[0]);
   const named = typeof picture === 'function' ? picture : async () => sha256(pngBytes(await call(page, 'gamePng', picture)));
   return {
     picture: named,
+    places: WHEEL_PLACES.map((p) => p.name),
+    rest: async (k) => {
+      const place = WHEEL_PLACES[k];
+      if (place === undefined) throw new Error(`the hand has no place ${k} to rest at: it has ${WHEEL_PLACES.length}`);
+      [x, y] = pointOf(place);
+      await page.mouse.move(x, y);
+    },
     turn: async (way) => {
       // The page's own listener is on its canvas; this one, on the window, hears the same turn after it.
       await page.evaluate(() => { window.__wheelHeard = new Promise((heard) => window.addEventListener('wheel', () => heard(true), { once: true })); });
       await page.mouse.move(x, y);
       await page.mouse.wheel(0, way * window.height);
       const heard = await page.evaluate((ms) => Promise.race([window.__wheelHeard, new Promise((late) => setTimeout(() => late(false), ms))]), WHEEL_HEARD_MS);
-      if (heard !== true) throw new Error(`the wheel never reached the page of the window ${window.name} (turned at its middle, ${x} by ${y})`);
+      if (heard !== true) throw new Error(`the wheel never reached the page of the window ${window.name} (turned at ${x} by ${y})`);
     },
   };
 }
 
 /**
  * Turn the list under the hand to its end: down, a turn at a time, until a turn leaves the picture as it was.
- * Gives { first, end, turns }: the picture before, the picture at the end, and the turns that moved it.
- * Throws where the first turn moves nothing (no list there, or one that is whole in its box) and where the
- * picture still moves after `most` turns.
- * @param {{ picture(): Promise<string>, turn(way: number): Promise<void> }} hand
+ * A hand that can rest at places (`places`, `rest`) is laid on each in its order until a first turn moves the
+ * picture: there the list lies. A place where the pointer alone moves the picture is passed over with no turn.
+ * Gives { first, end, turns } and, of a hand with places, `place`: the picture before, the picture at the end,
+ * the turns that moved it, and the name of the place it was turned at.
+ * Throws where no first turn moves anything (no list there, or one that is whole in its box), the pointer
+ * laid back on the hand's first place; and where the picture still moves after `most` turns.
+ * @param {{ picture(): Promise<string>, turn(way: number): Promise<void>, places?: readonly string[], rest?(k: number): Promise<void> }} hand
  */
 export async function turnToEnd(hand, most = TURNS_MOST) {
   const first = await hand.picture();
+  const places = typeof hand.rest === 'function' && Array.isArray(hand.places) ? hand.places : null;
   let end = first;
-  for (let turns = 0; turns < most; turns++) {
+  let place;
+  const tried = [];
+  for (let k = 0; k < (places === null ? 1 : places.length) && end === first; k++) {
+    if (places !== null) {
+      await hand.rest(k);
+      // The pointer alone moved the picture: a control lit under it. A turn here would prove no list.
+      if ((await hand.picture()) !== first) { tried.push(`${places[k]} (the pointer alone moves the picture there: no turn)`); continue; }
+      tried.push(places[k]);
+    }
     await hand.turn(1);
     const now = await hand.picture();
-    if (now === end) {
-      if (turns === 0) throw new Error('no list under the window\'s middle moved when the wheel was turned: the view asks a list at its end, and the screen that stands holds none there, or one that is whole in its box');
-      return { first, end, turns };
-    }
+    if (now !== first) { end = now; place = places === null ? undefined : places[k]; }
+  }
+  if (end === first) {
+    if (places === null) throw new Error('no list under the window\'s middle moved when the wheel was turned: the view asks a list at its end, and the screen that stands holds none there, or one that is whole in its box');
+    await hand.rest(0);
+    throw new Error(`no list moved when the wheel was turned at any of the ${places.length} places of the window (${tried.join('; ')}): the view asks a list at its end, and the screen that stands holds none at these places, or one that is whole in its box`);
+  }
+  for (let turns = 1; turns < most; turns++) {
+    await hand.turn(1);
+    const now = await hand.picture();
+    if (now === end) return { first, end, turns, ...(place === undefined ? {} : { place }) };
     end = now;
   }
   throw new Error(`the picture still moves after ${most} turns of the wheel: this is no list that comes to an end`);
 }
 
 /**
- * Turn the list back to where it stood before turnToEnd: as many turns up, and the picture must be the first
+ * Turn the list back to where it stood before turnToEnd: as many turns up where the hand rests, and the picture must be the first
  * one again, so that the still after this one is not a turned one unsaid.
  * @param {{ picture(): Promise<string>, turn(way: number): Promise<void> }} hand
  * @param {{ first: string, turns: number }} turned
@@ -182,7 +284,7 @@ export async function turnBack(hand, turned) {
 }
 
 /** A still's record in words, where its list was turned: how far, in how many turns, and the picture it was before. */
-export const turnedWords = (r) => (typeof r.scroll === 'string' ? `; its list turned to its ${r.scroll} by ${r.turns} ${r.turns === 1 ? 'turn' : 'turns'} of the wheel at the window's middle (the picture before the wheel: sha256 ${String(r.plainSha256).slice(0, 12)})` : '');
+export const turnedWords = (r) => (typeof r.scroll === 'string' ? `; its list turned to its ${r.scroll} by ${r.turns} ${r.turns === 1 ? 'turn' : 'turns'} of the wheel at ${typeof r.wheelAt === 'string' ? r.wheelAt : 'the window\'s middle'} (the picture before the wheel: sha256 ${String(r.plainSha256).slice(0, 12)})` : '');
 
 /** A still's record in words, where it stands some calls of the loop after its ride's last step: how many, and the picture of the step itself it was held against. */
 export const afterEndSaid = (r) => (Number.isInteger(r.afterEnd) ? `; ${r.afterEnd} ${r.afterEnd === 1 ? 'call' : 'calls'} of the loop after the ride's last step, in the death moment${typeof r.endSha256 === 'string' ? ` (the picture of the step itself is another: sha256 ${r.endSha256.slice(0, 12)})` : ''}` : '');

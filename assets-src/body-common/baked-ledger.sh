@@ -13,16 +13,29 @@
 # and whatever `npm run art`, the levels and the picture ledger write on any tree (public/assets/, src/world/sheets/
 # packs.json, pipeline/art/LEVELS.tsv, pipeline/PICTURE-MEMORY.tsv: the sheets builder's to commit, never this
 # script's). It STOPS before it starts where a source of a part is not as git holds it: it would be lost in the
-# putting back. It runs three packs: alone, never beside a whole run; some ten minutes.
+# putting back. It runs three packs: alone, never beside a whole run; some 25 minutes with the finer widths.
+#
+# THE TWO-LAYERED SIDE ALONE MAY STAND AT OR OVER THE PICTURE LEDGER'S DANGER LINE (the lead's yes of Dec 9, 2026,
+# 11:14 AM MT): it is no tree of the game, it is the record's other side, and the picture ledger writes its table
+# before it says FAIL, so the side can still be read. Let through: that one fault, on that one side, and said aloud in
+# the picture ledger's own words (its figure and the plan's line). On the baked side, and for any other fault on
+# either side, the picture ledger's exit stops this script as before.
 set -u
 cd "$(dirname "$0")/../.." || exit 9
 if [ -n "$(git status --porcelain -- assets-src | grep -v 'proof/baked-ledger.json')" ]; then
   echo "STOPPED: assets-src/ is not as git holds it (git status --porcelain -- assets-src)"; exit 2
 fi
+PICTURES=out/work/baked-ledger-pictures.log
+over() {  # true where the side is the two-layered one and the picture ledger's every fault is the peak at or over the danger line
+  [ "$1" = two ] || return 1
+  local faults; faults=$(grep 'picture-ledger: FAIL  ' "$PICTURES")
+  [ -n "$faults" ] && [ -z "$(printf '%s\n' "$faults" | grep -v 'stands at or over the danger line')" ] || return 1
+  echo "LET THROUGH on the two-layered side, which is no tree of the game: $faults"
+}
 made() {  # the pack, the levels and the picture ledger of the tree as it stands; then the record's side
   nice npm run art >/dev/null 2>out/work/baked-ledger-art.log || { echo "STOPPED: npm run art ($1): out/work/baked-ledger-art.log"; return 1; }
   nice node pipeline/art/dev/levels.mjs --write >/dev/null || { echo "STOPPED: the levels ($1)"; return 1; }
-  nice node src/app/doorways/picture-memory.mjs >/dev/null || { echo "STOPPED: the picture ledger ($1)"; return 1; }
+  nice node src/app/doorways/picture-memory.mjs >"$PICTURES" || over "$1" || { echo "STOPPED: the picture ledger ($1): $PICTURES"; return 1; }
   [ "$1" = again ] || python3 assets-src/body-common/baked-proof.py ledger "$1" || { echo "STOPPED: the record's side $1"; return 1; }
 }
 mkdir -p out/work

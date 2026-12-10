@@ -118,7 +118,7 @@ function linesOnThePage(core: Core, at: string): { lines: number; taken: number 
   return { lines, taken };
 }
 
-/** A ride ended by End the run: a state with its end, for the binder. */
+/** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
@@ -216,7 +216,7 @@ describe('the results: the row of a thing with no picture of its own (K5)', () =
 
   it('the page, a ride that dealt damage by a mutation line: on Defeat (the ride ended at the first step a line has dealt damage) and on Victory (the ride played to its Clear) no plate is laid in the picture\'s place of a line\'s row, in each window', () => {
     const seen: string[] = [];
-    // Defeat: the stored ride to the first step at which a line has dealt damage, then End the run.
+    // Defeat: the stored ride to the first step at which a line has dealt damage, then a death (`toDefeat`).
     const left = playing();
     let steps = 0;
     while (steps < left.ride.steps && !Object.keys(left.core.state()!.stats.damageByWeapon).some(isLine)) { left.core.step(); steps += 1; }

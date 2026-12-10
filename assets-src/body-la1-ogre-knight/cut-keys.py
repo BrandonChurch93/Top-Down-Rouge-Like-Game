@@ -16,6 +16,11 @@ What it does, and nothing else:
      the approved sheet (keys.json, reference.heightPx): one scale a sheet, never one key alone;
   3. sets each key on one canvas with its feet on one line, so the code can swap key for key without a jump;
   4. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256).
+ONE KEY ALONE IS SCALED where keys.json says so under `toHeightOf` (the lead's ruling of Dec 6, 2026, 7:09 PM MT: key 1 of
+the wind-up is cut to the height of the idle): after its sheet's one factor the key is brought to the height of the
+key named, which a sheet before it gave; the index says it (`toHeightOf`, `factor` the two factors' product).
+A figure named `unused` is cut off and not written (a sheet of which one key alone is taken: the wind-up's keys 1 and
+3 stand on take 5, its key 2 on take 6).
 No colour is changed and nothing is painted in or out.
 """
 import hashlib, json, os, sys
@@ -36,7 +41,7 @@ def feet(alpha, share):
     return int(xs[0]), int(xs[-1]) + 1
 
 
-def cut(spec, sheet, names):
+def cut(spec, sheet, names, done):
     """The keys of one sheet on the keys' canvas: a list of (name, canvas, facts) and how many did not fit."""
     cv = spec['canvas']
     ref_h = spec['reference']['heightPx']
@@ -79,6 +84,15 @@ def cut(spec, sheet, names):
     for name, (box, _), part in zip(names, parts, scaled):
         if name in ('cal', 'unused'):
             continue
+        like, own = spec.get('toHeightOf', {}).get('keys', {}).get(name), factor
+        if like is not None:
+            if like not in done:
+                print(f'{name}: is cut to the height of {like}, which no sheet before {sheet} gave', file=sys.stderr)
+                bad += 1
+                continue
+            by = done[like]['box'][3] / part.height
+            part = part.resize((max(1, round(part.width * by)), done[like]['box'][3]), Image.LANCZOS)
+            own = factor * by
         pa = np.array(part)[:, :, 3]
         if heel:
             stance = feet(pa, SOLE)[0] + back
@@ -91,8 +105,9 @@ def cut(spec, sheet, names):
         if ox < 0 or oy < 0 or ox + part.width > cv['width']:
             print(f'{name}: does not fit the canvas ({ox},{oy},{part.width},{part.height})', file=sys.stderr)
             bad += 1
-        out.append((name, canvas, {'sheet': 'original/' + sheet, 'sheetSha256': sha, 'sheetBox': list(box), 'factor': round(factor, 5),
-                                   'box': [ox, oy, part.width, part.height], 'setBy': 'rear heel' if heel else 'stance'}))
+        out.append((name, canvas, {'sheet': 'original/' + sheet, 'sheetSha256': sha, 'sheetBox': list(box), 'factor': round(own, 5),
+                                   'box': [ox, oy, part.width, part.height], 'setBy': 'rear heel' if heel else 'stance',
+                                   **({} if like is None else {'toHeightOf': like, 'sheetFactor': round(factor, 5)})}))
     return out, bad
 
 
@@ -101,7 +116,7 @@ def main():
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     index, bad = {}, 0
     for sheet, names in spec['sheets'].items():
-        keys, wrong = cut(spec, sheet, names)
+        keys, wrong = cut(spec, sheet, names, index)
         bad += wrong
         for name, canvas, facts in keys:
             canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)

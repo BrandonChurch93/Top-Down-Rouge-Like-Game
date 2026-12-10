@@ -1,0 +1,118 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Rallying Roar's first step AT PLAY, the standard from the ground into his fist in one step, the game's own frames, wide window, 100 and 300 percent, main 988badfc - 3000x3021.jpg",
+ "bytes": 2486890,
+ "sha256": "aeabbf967554cddb98c27c84535fc4ba1af2cdafbf736844f7599a75d351a0aa",
+ "main": "main 988badfc",
+ "tree": "b1b858cbdf4c8f1def56dd9512700c2bd527faf3",
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 43510,
+ "end": {
+  "route": "clear",
+  "tick": 42660,
+  "bankedGold": 1237,
+  "runLevel": 29,
+  "kills": 3137
+ },
+ "kills": [
+  {
+   "step": 43438,
+   "tick": 42588,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 43158,
+  "to": 43172,
+  "pictures": 15,
+  "every": 1
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 43158,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 1,
+   "step": 43159,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 2,
+   "step": 43160,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 3,
+   "step": 43161,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 4,
+   "step": 43162,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 5,
+   "step": 43163,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 6,
+   "step": 43164,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 7,
+   "step": 43165,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 8,
+   "step": 43166,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 9,
+   "step": 43167,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 10,
+   "step": 43168,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 11,
+   "step": 43169,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 12,
+   "step": 43170,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 13,
+   "step": 43171,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 14,
+   "step": 43172,
+   "words": "tell W2; standard HELD UP"
+  }
+ ],
+ "framesAt300": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "framesMadeOn": "b1b858cbdf4c8f1def56dd9512700c2bd527faf3",
+ "dirty": false,
+ "factsSha256": "ad5608127c538ab6dc68ee66e310b0621b1a7a17bca81388e424c43ea4fa60ce",
+ "viewSha256": "b51af46c8c7faf98a3faca163539f18725184fa44db380dbb03868f41d285e88"
+}

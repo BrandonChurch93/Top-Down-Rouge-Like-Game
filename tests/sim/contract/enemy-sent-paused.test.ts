@@ -200,6 +200,28 @@ describe('Enemy.goTo, harmlessUntil, pausedUntil: a helper its boss sends to a p
     }
   });
 
+  it('the sentences of harmlessUntil and pausedUntil hold both forms their boss writes them in, a lord\'s for its own helpers among them, with the lords\' line', () => {
+    // The lords' builder's ask of Dec 9, 2026, 6:28 PM MT (the lead's ld5g, row O2434): a lord's frame, in
+    // boss.move, writes the first once to the end of a helper's life and the second anew on each paced tick.
+    const file = 'game-plan/ENEMIES-lords.md';
+    const plan = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n');
+    /** Counts of lines of a file, no numbers of the game. */
+    const NO_LINE = 0;
+    const ONE_LINE = 1;
+    for (const [line, forms, said] of [
+      ['  harmlessUntil?: Tick;', ['a tick ahead for as long as the body is to be harmless', 'or once, with the tick the time ends', 'the present tick on a body let go sooner'], 'Outside that window helpers never attack, deal contact damage or block the rider\'s escape'],
+      ['  pausedUntil?: Tick;', ['once, with the tick the pause ends', 'or anew on each tick its boss keeps the body standing, two ticks ahead', 'it ends by itself'], 'keep pacing and recheck while time remains'],
+    ] as const) {
+      const sentence = sentenceOf(line);
+      expect(sentence, line).toContain('WRITTEN by its boss alone (a lord for its own helpers), in boss.move');
+      for (const form of forms) expect(sentence, form).toContain(form);
+      const rows = plan.map((row, i) => (row.includes(said) ? i + ONE_LINE : NO_LINE)).filter((row) => row > NO_LINE);
+      expect(rows.length, said).toBeGreaterThan(NO_LINE);
+      expect(sentence, said).toContain(said);
+      expect(sentence, said).toContain(`${path.basename(file)} l.${rows[NO_LINE]}`);
+    }
+  });
+
   it('the bed asks sentStrays of the bodies of every ride', () => {
     const bed = fs.readFileSync(path.join(ROOT, 'tests/sim/integration/bed.ts'), 'utf8');
     expect(bed).toMatch(/sentStrays\(state\.enemies\)/);
