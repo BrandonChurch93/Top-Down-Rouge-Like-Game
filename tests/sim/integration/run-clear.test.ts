@@ -14,28 +14,36 @@
 // the wide window of config/showcase.json under the boss's block as composed (the window of
 // run-wide-block.test.ts), at the data's own start of the field's zoom, by the seed below, found among
 // twenty. The rules and the data are as they stand; the seed is a count of the bed and no number of the game.
-// THE SEED WAS READ AGAIN on Dec 9, 2026, 3:05 to 3:22 PM MT, over the three cures of the enemies' builder
-// under this head (rows O2307, O2270, O2306 of work/OWED.md: a body sent off the field pays nothing, a
-// summoned body carries no coin, the director's half second after an elite's return): the ride of the seed
-// named till then, 20261204, ends in the second fight with one boss of two down, and of the same twenty
-// seeds ONE ends by a Clear, the seed below (work/INTEGRATION.md holds the table). The rules and the data
-// were not touched to get it. It ends 290 calls short of the bed's cap: the next rule that moves the
-// gatherer's ride may unseat it, and this test then says so.
+// THE SEED WAS READ AGAIN on Dec 9, 2026, over the three cures of the enemies' builder under this head
+// (rows O2307, O2270, O2306 of work/OWED.md: a body sent off the field pays nothing, a summoned body
+// carries no coin, the director's half second after an elite's return): the ride of the seed named till
+// then, 20261204, ends in the second fight with one boss of two down. Of the same twenty seeds ONE ends
+// by a Clear, 20261216, and it ends 290 calls short of the bed's cap: too narrow a seat (the lead's ruling
+// R50 of 4:16 PM MT, his ct35: "Seat the Clear with room, by more seeds or by the riders build ..., rules
+// and data untouched, the room named in the test and in the table"). So forty seeds more were read, sixty
+// in all, and the seed below is the one of the sixty whose Clear leaves the most room under the cap
+// (work/INTEGRATION.md holds the table). The rules and the data were not touched to get it.
+// THE ROOM is asked here by name: the ride ends with a tenth of the cap or more unspent (ROOM_PARTS), so
+// a rule that moves the gatherer's ride towards the cap is noticed while the seat still holds. What no
+// seed can give is room against a death: the gatherer is the bed's rider and no measure of balance (R50).
 // This test is about the view: the start is the data's own and the look is read from the state.
 import { expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { buildModules, createSim, viewOf } from '../../../src/sim/index';
 import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
-import { EveryTickRider, data, level, lookOf, start } from './bed';
+import { CAP_STEPS, EveryTickRider, data, level, lookOf, start } from './bed';
 import { bedSuite } from './suite';
 import { rideLimit } from './limits';
 
 rideLimit();
 
 const PER_CENT = 100;
-/** The seed of the ride that ends by a Clear: the first of the twenty tried from the bed's first seed on that does. */
+/** The seed of the ride that ends by a Clear: of the sixty read from the bed's first seed on, the one whose Clear leaves the most room under the cap. */
 const CLEAR_SEED = 20261216;
+/** The room asked of the Clear: the ride ends with one part in this many of the bed's cap, or more, unspent. A count of the bed, no number of the game. */
+const ROOM_PARTS = 10;
+const ROOM = CAP_STEPS / ROOM_PARTS;
 /** The name of the wide window in config/showcase.json. */
 const NAME = 'wide';
 /** The rider of this ride gathers: the bed's other rides keep the kiter who seeks no gem. */
@@ -67,6 +75,13 @@ bedSuite({
     it('THE RIDE ENDS BY A CLEAR', () => {
       expect(run().capped).toBe(false);
       expect(run().file.end?.route).toBe('clear');
+    });
+
+    it('THE CLEAR HAS ROOM: it ends with a tenth of the bed\'s cap or more unspent', () => {
+      const unspent = CAP_STEPS - run().steps;
+      console.log(`  the room of the Clear: ${run().steps} calls of the cap's ${CAP_STEPS}, ${unspent} unspent; asked ${ROOM} or more`);
+      expect(run().capped).toBe(false);
+      expect(unspent).toBeGreaterThanOrEqual(ROOM);
     });
 
     it('every boss of the level is killed, each in a fight of its own, the last kill after the last fight began', () => {
