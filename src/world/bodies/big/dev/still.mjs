@@ -420,7 +420,7 @@ try {
       }
       const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
       if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
-      console.log(`big still: ${name}: ${asked} of ${AFTER.length} ticks drawn from tick ${from0} of ${giant.id}; installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the painter was asked ${got.asked} times; requests to another site: ${outside.length}`);
+      console.log(`big still: ${name}: ${asked} of ${AFTER.length} ticks drawn from tick ${from0} of ${giant.id}; installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the painter was asked ${got.asked === undefined ? 'a count of times not read (no fight stands at the end)' : `${got.asked} times`}; requests to another site: ${outside.length}`);
       if (loaded.big < 1 || loaded.entered.length < 2 || outside.length) failed = true;
       await context.close();
       continue;
