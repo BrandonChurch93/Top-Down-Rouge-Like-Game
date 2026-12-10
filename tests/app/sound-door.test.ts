@@ -16,8 +16,11 @@ import type { RangeRow } from '../../src/ui/settings-rows';
 
 /** The limit of a test of this file: it reads the carried data (the lead's ruling: at least 60,000 ms, a named number of its own). */
 const READS_FILES_MS = 60_000;
+vi.setConfig({ testTimeout: READS_FILES_MS });
 /** A hundred per cent: a unit, not a number of the game. */
 const PERCENT = 100;
+/** Where every clock starts: a count, not a number of the game. */
+const FIRST_TICK = 0;
 
 /** A stand-in for the browser's audio context: it keeps the volumes made, in the order the engine makes them. */
 class FakeContext implements ContextLike {
@@ -194,7 +197,7 @@ describe('the count that is heard', () => {
     };
     const line = linesFrom('app').find((of) => of.fires.length > 0 && !of.key.includes('*'))!;
     const move = line.trigger.slice('app.'.length) as AppMove;
-    const moved: SimEvent = { type: 'riderMoved', moving: true };
+    const moved: SimEvent = { type: 'riderMoved', moving: true, tick: FIRST_TICK };
 
     both((of) => of.runBegins(firstRideStart()));
     both((of) => of.app(move, line.key));

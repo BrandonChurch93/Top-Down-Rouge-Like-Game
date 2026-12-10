@@ -6,11 +6,11 @@
 // data's rows, the mounts the data's table, the deeds and the moments their binders' own names. The words of
 // the keys (gold, iron, map ...) are the sound's own, as its lines name them; every signal sent is held to a
 // line of the sound by `fitsALine`.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import screensMenus from '../../src/data/ui/screens_menus.json';
 import {
-  NOT_SENT_YET, PANELS, SCREEN_KEYS, SENT_BY_THE_CORE, createAppSounds, linesSentHere, roleOn,
+  NOT_SENT_YET, PANELS, SCREEN_KEYS, SENT_BY_THE_CORE, createAppSounds, lineName, linesSentHere, roleOn, watchApp,
 } from '../../src/app/sound-signals';
 import type { AppSounds, Pressed, Stands } from '../../src/app/sound-signals';
 import { cuesOf, linesFrom, unsent } from '../../src/sound/index';
@@ -22,6 +22,7 @@ import { MOMENTS as EVOLUTION } from '../../src/ui/binders/evolution';
 import { MOMENTS as FUSION } from '../../src/ui/binders/fusion';
 import { MOUNTS, WON } from '../../src/ui/binders/mount_won';
 import { RESET } from '../../src/ui/binders/remap_keys';
+import { screens as RESULTS } from '../../src/ui/binders/results';
 import { RIDE } from '../../src/ui/binders/title';
 import { layoutMoments, loadLayout } from '../../src/ui/layouts';
 import type { LayoutFile } from '../../src/ui/layouts';
@@ -30,11 +31,15 @@ import { FAMILIES, textScales } from '../../src/ui/window-rule';
 
 /** The limit of a test of this file: it reads carried files (the lead's ruling: at least 60,000 ms, a named number of its own). */
 const READS_FILES_MS = 60_000;
+vi.setConfig({ testTimeout: READS_FILES_MS });
 
 /** The names the core hands the module: its own way back and the deeds that give a save up. */
 const NAMES = { back: 'back', destructive: ['delete_all'] };
 const ROLES = Object.keys((rules.shapes as unknown as Record<string, { sizes: Record<string, unknown> }>)[FAMILIES[0]]!.sizes);
 const SETTINGS = 'settings';
+
+/** A hundred per cent: a unit, not a number of the game. */
+const PERCENT = 100;
 
 /** Two values of a view that differ, and nothing more: no number of the game. */
 const [WAS, NOW] = [0, 1];
@@ -236,7 +241,7 @@ describe('a press (app.press and the named moves)', () => {
     expect(did(made, set(range.setting, range.least, range.least + range.step))).toEqual([sig('app.press', 'slider')]);
     expect(did(made, set(choice.setting, choice.choices[0]!, choice.choices[1]!))).toEqual([sig('app.press', 'iron')]);
     // Another group of the rail: the screen stays, its moment changes, no value does.
-    const group = press(here, 'another group', { role: null, now: at(SETTINGS, 'another group'), view: { values: {}, calm: false }, viewNow: { values: {}, calm: false } });
+    const group = press(here, 'another group', { role: 'tab', now: at(SETTINGS, 'another group'), view: { values: {}, calm: false }, viewNow: { values: {}, calm: false } });
     expect(did(made, group)).toEqual([sig('app.press', 'tab')]);
   });
 
@@ -260,7 +265,7 @@ describe('a press (app.press and the named moves)', () => {
     const cases: [Record<string, string | number | boolean> & { type: string }, Signal][] = [
       [{ type: DEED.buy, thing: 'a thing', price: WAS, into: INTO.weapon }, sig('app.purchase', 'buy')],
       [{ type: DEED.buy, thing: 'a look', price: WAS, into: INTO.look }, sig('app.purchase', 'buy')],
-      [{ type: DEED.buy, thing: 'a single', price: WAS, into: INTO.single }, sig('app.purchase', 'buy')],
+      [{ type: DEED.buy, thing: 'a single', price: WAS, into: INTO.single }, sig('app.purchase', 'upgrade')],
       [{ type: DEED.buy, thing: 'a kind', price: WAS, into: INTO.rank, rank: NOW }, sig('app.purchase', 'upgrade')],
       [{ type: DEED.refund, gold: WAS }, sig('app.purchase', 'refund')],
       [{ type: DEED.equipLook, kind: 'a kind', look: 'a look' }, sig('app.equip', 'look')],
@@ -274,7 +279,7 @@ describe('a press (app.press and the named moves)', () => {
       made.heard.stands(at('store'), undefined);
       made.take();
       // The deed is taken while the press is walked: before the press is told.
-      made.heard.deed(deed, 'store');
+      made.heard.deed(deed);
       made.heard.pressed(press(at('store'), 'the button', { role: 'primary' }));
       expect(keep(made.take()), `${deed.type} ${String(deed['into'] ?? '')}`).toEqual([signal]);
       // The next press is a press again.
@@ -284,7 +289,7 @@ describe('a press (app.press and the named moves)', () => {
     const made = make();
     made.heard.stands(at('title'), undefined);
     made.take();
-    made.heard.deed({ type: DEED.ride, level: 'a level', starter: 'a starter', mount: MOUNTS[0]! }, 'title');
+    made.heard.deed({ type: DEED.ride, level: 'a level', starter: 'a starter', mount: MOUNTS[0]! });
     made.heard.pressed(press(at('title'), RIDE, { role: 'primary', now: at('hud', 'hud_wave') }));
     expect(keep(made.take())[0]).toEqual(sig('app.press', 'gold'));
   });
@@ -296,8 +301,87 @@ describe('a press (app.press and the named moves)', () => {
   });
 });
 
+describe('the results that stand (app.resultsLine)', () => {
+  it('sound once what they name: the stats and the gold, a thing won where one is named, the gold lost where some was', () => {
+    for (const id of RESULTS) {
+      const made = make();
+      made.heard.stands(at(id), undefined);
+      made.take();
+      made.heard.results({ lost: WAS, won: WAS });
+      expect(keep(made.take())).toEqual([sig('app.resultsLine', 'stat')]);
+      made.heard.results({ lost: NOW, won: NOW });
+      expect(keep(made.take())).toEqual([sig('app.resultsLine', 'stat'), sig('app.resultsLine', 'won'), sig('app.resultsLine', 'goldLost')]);
+    }
+    // No results stand: nothing is named.
+    const made = make();
+    made.heard.stands(at('hud', 'hud_wave'), undefined);
+    made.take();
+    made.heard.results({ lost: NOW, won: NOW });
+    expect(made.take()).toEqual([]);
+  });
+});
+
+describe('the watch over a core', () => {
+  /** A stand-in for the core: a screen, a view and a banner that a press may move. */
+  function core(): { now: Stands; view: unknown; banner: string | null; asked: [string, string][]; read: Parameters<typeof watchApp>[1] } {
+    const held = {
+      now: at('main_menu'), view: undefined as unknown, banner: null as string | null, asked: [] as [string, string][],
+      read: {
+        screen: () => held.now, view: () => held.view, banner: () => held.banner,
+        role: (on: Stands, control: string) => { held.asked.push([on.id, control]); return control === 'nowhere' ? null : 'primary'; },
+      },
+    };
+    return held;
+  }
+
+  it('walks the press, hands its answer back, and reads the screen before and after it', () => {
+    const made = make();
+    const held = core();
+    const watch = watchApp(made.heard, held.read);
+    watch.look();
+    expect(keep(made.take())).toEqual([sig('app.screen', 'main')]);
+    const taken = watch.press('go', () => { held.now = at('world_map'); return 'screen' as const; });
+    expect(taken).toBe('screen');
+    // The role is read on the screen the press was made on, before the press moved it.
+    expect(held.asked).toEqual([['main_menu', 'go']]);
+    expect(keep(made.take())).toEqual([sig('app.press', 'gold'), sig('app.screen', 'map')]);
+    expect(watch.press('go', () => 'none' as const)).toBe('none');
+    expect(keep(made.take())).toEqual([sig('app.press', 'locked')]);
+    expect(watch.press('nowhere', () => 'none' as const)).toBe('none');
+    expect(watch.press('go', () => 'input' as const)).toBe('input');
+    expect(made.take()).toEqual([]);
+  });
+
+  it('a step tells the screen that stands and the banner over it, each once', () => {
+    const made = make();
+    const held = core();
+    const watch = watchApp(made.heard, held.read);
+    watch.look();
+    made.take();
+    watch.look();
+    expect(made.take()).toEqual([]);
+    held.banner = BANNERS[0];
+    held.now = at('title');
+    watch.look();
+    expect(keep(made.take())).toEqual([sig('app.screen', 'title'), sig('app.saveFailed')]);
+    watch.look();
+    expect(made.take()).toEqual([]);
+  });
+
+  it('a press that threw leaves the next press its own sound', () => {
+    const made = make();
+    const held = core();
+    const watch = watchApp(made.heard, held.read);
+    watch.look();
+    made.take();
+    expect(() => watch.press('go', () => { made.heard.deed({ type: DEED.refund, gold: WAS }); throw new Error('thrown'); })).toThrow('thrown');
+    expect(watch.press('go', () => 'screen' as const)).toBe('screen');
+    expect(keep(made.take())).toEqual([sig('app.press', 'gold')]);
+  });
+});
+
 describe('the role of a control, read off the carried file', () => {
-  const file = (elements: LayoutFile['elements']): LayoutFile => ({ screen: 'a screen', screen_id: 'a_screen', shape: FAMILIES[0], proposals: [], text_scale: 1, elements } as unknown as LayoutFile);
+  const file = (elements: LayoutFile['elements']): LayoutFile => ({ screen: 'a screen', screen_id: 'a_screen', shape: FAMILIES[0], text_scale: textScales()[0]!, elements } as unknown as LayoutFile);
 
   it('finds the control by the id it is pressed by, at any depth, a stepper by either arrow; a thing that takes no press has none', () => {
     const made = file([
@@ -315,14 +399,14 @@ describe('the role of a control, read off the carried file', () => {
   it('reads RIDE of the carried Title as the gold button it is, on every family', { timeout: READS_FILES_MS }, async () => {
     for (const family of FAMILIES) {
       const moment = layoutMoments(family).find((m) => m.startsWith('title/'))!.slice('title/'.length);
-      const title = await loadLayout('title', moment, family, textScales()[0]!);
+      const title = await loadLayout('title', moment, family, textScales()[0]! * PERCENT);
       expect(roleOn(title, RIDE), family).toBe('primary');
     }
   });
 });
 
 describe('the lines the sound asks of the app', () => {
-  const name = (line: { trigger: string; key: string }): string => `${line.trigger} ${line.key}`;
+  const name = lineName;
 
   it('are each sent here, sent by the core itself, or named as not sent yet with the reason; none is both sent here and not yet', () => {
     const lines = linesFrom('app').map(name);
