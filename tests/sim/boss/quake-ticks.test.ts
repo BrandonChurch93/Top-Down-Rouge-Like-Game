@@ -13,8 +13,9 @@
 //    tick (`mark.from` and `tellAt`, the whole tell before `liveAt`), whose word is `ticks` and whose shape is
 //    the band's own form: the card's whole band, a sector about the Breaker from the card's inner to its
 //    outer radius with the kit's one gap, the shape the tell shows;
-//  - the mark is written once and stands unmoved through the tell and the strike, while the hazard's own
-//    shape becomes the band that travels inside it;
+//  - the mark stands unmoved through the tell; through the strike it is the band where it is at that moment
+//    (l.282 "Only the band hurts, and only where it is at that moment"; index.ts, quakePrint, the PICK there),
+//    the same sector as the whole of the hazard's own shape on every tick;
 //  - a strip left unfilled (Land 7) stays the hole of the hazard's shape: the mark's shape is the band whole
 //    (HazardMark.shape holds no hole), as the scene lists a shape with a hole (its whole, the hole beside);
 //  - no other attack of a Breaker's loop carries the word;
