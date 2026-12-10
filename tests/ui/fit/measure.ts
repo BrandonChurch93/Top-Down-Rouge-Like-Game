@@ -13,6 +13,7 @@
 //                 more (dk/measure.py _breaks, _wrap_ends), which gives the fewest lines. So a text that fits
 //                 only by a break the plan's rules forbid passes here: the check of record stays the plan's.
 // The constants below are the lint's own, each with its line; none is a number of the game.
+import { composeDefault } from '../../../src/data/index';
 import rules from '../../../src/data/ui/rules.json';
 import styles from '../../../src/data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -40,8 +41,8 @@ const HEIGHT_SLACK = 0.5;
 const ICON_GAP = 8;
 /** dk/measure.py l.1492: the share of the box's height an icon takes where the element names none. */
 const ICON_SHARE = 0.5;
-/** dk/measure.py l.1497: the line height where the element names none. */
-const LINE_HEIGHT = 1.2;
+/** dk/measure.py l.1497: the line height where the element names none; the data's own, by name (work/OWED.md O654). */
+const LINE_HEIGHT = composeDefault('line_height');
 /** dk/measure.py l.54, l.60 (_over): the browser lays out in 64ths of a px, and a line one 64th over still stays. */
 const SUB = 64;
 const WJ = '\u2060';
