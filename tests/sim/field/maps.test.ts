@@ -8,7 +8,7 @@ import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, planPoint } from '../../../src/sim/contract/index';
 import type { Fixture } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
-import { BRIDGE, WALLED_COURTYARD, gatesOf, heldIn, nearestGate, wallGap, wallsOf } from '../../../src/sim/field/maps';
+import { BRIDGE, WALLED_COURTYARD, gatesOf, heldIn, wallGap, wallsOf } from '../../../src/sim/field/maps';
 import type { Walls } from '../../../src/sim/field/maps';
 import { OPEN_FIELD, mapShape } from '../../../src/sim/field/solids';
 import { fieldFixture } from './helpers';
@@ -128,7 +128,6 @@ describe('the escape gates', () => {
     const f = fixture(levelOf(OPEN_FIELD));
     expect(gatesOf(f.state, f.ctx)).toEqual([]);
     expect(field.gates(f.state, f.ctx)).toEqual([]);
-    expect(nearestGate(f.state, f.ctx, { x: 0, y: 0 })).toBeNull();
   });
 
   it('the Courtyard: the plan\'s count of gates, by the plan\'s IDs and places, each centred on its wall', () => {
@@ -204,25 +203,15 @@ describe('the escape gates', () => {
     expect(() => gatesOf(f.state, f.ctx)).toThrow();
   });
 
-  it('"a reachable gate away from the knight always lies nearby": on the Bridge the nearest gate is never farther along it than half the stagger', () => {
+  it('"a reachable gate away from the knight always lies nearby": on the Bridge a gate\'s middle is never farther along it than half the stagger', () => {
+    // The plan's clause (BALANCE-feel.md l.307), asked of the maps' own list, which the door of the loop
+    // hands on (field.gatesNear; ./gates.test.ts holds the two together). Until OWED O2268 it was asked
+    // through `nearestGate`, which no file under src called and which is taken out.
     const f = bridge();
+    const reach = SPACING / TWO / TWO;
     for (let i = -GATE_COUNT * GATE_COUNT; i <= GATE_COUNT * GATE_COUNT; i++) {
       const x = (i * SPACING) / (GATE_COUNT + GATE_COUNT + 1);
-      const g = nearestGate(f.state, f.ctx, { x, y: 0 })!;
-      expect(Math.abs(g.x - x)).toBeLessThanOrEqual(SPACING / TWO / TWO);
-      // And none is nearer.
-      const d = (q: { x: number; y: number }): number => (q.x - x) * (q.x - x) + q.y * q.y;
-      for (const other of gatesOf(f.state, f.ctx, x - SPACING, x + SPACING)) expect(d(other)).toBeGreaterThanOrEqual(d(g));
+      expect(gatesOf(f.state, f.ctx, x - reach, x + reach).length, `at ${x}`).toBeGreaterThan(0);
     }
-  });
-
-  it('the Courtyard\'s nearest gate is the one of the wall he is nearest', () => {
-    const f = court();
-    const gates = gatesOf(f.state, f.ctx);
-    for (const g of gates) {
-      expect(nearestGate(f.state, f.ctx, { x: g.x / TWO, y: g.y / TWO })).toEqual(g);
-    }
-    // At the start all are as near: the first by its ID.
-    expect(nearestGate(f.state, f.ctx, { x: 0, y: 0 })).toEqual(gates[0]);
   });
 });

@@ -473,7 +473,9 @@ describe('V6 To the Gate', () => {
     for (const h of helpers) {
       expect(h.contact).toBe(false);
       expect(h.targetable).toBe(true);
-      expect(h.stunUntil).toBeGreaterThan(f.state.clock.tick);
+      // Held back from a tell, and not stopped: it paces (l.41; helpers-pace.test.ts).
+      expect(h.holdAttackUntil).toBeGreaterThan(f.state.clock.tick);
+      expect(h.stunUntil).toBeLessThanOrEqual(f.state.clock.tick);
     }
     expect(lasts(f)).toBe(f.ctx.ticks(strikeS!));
     expect(view(f).marks).toHaveLength(0);
@@ -483,11 +485,11 @@ describe('V6 To the Gate', () => {
     // may one helper start an attack.
     expect(own(f).step).toBe('rest');
     tick(f);
-    expect(helpers.filter((h) => h.stunUntil <= f.state.clock.tick)).toHaveLength(1);
+    expect(helpers.filter((h) => h.holdAttackUntil! <= f.state.clock.tick)).toHaveLength(1);
     expect(lasts(f) + 0).toBe(f.ctx.ticks(postCall!));
     // No reservation crosses the next lord tell.
     expect(own(f).step).toBe('tell');
-    expect(helpers.filter((h) => h.stunUntil <= f.state.clock.tick)).toHaveLength(0);
+    expect(helpers.filter((h) => h.holdAttackUntil! <= f.state.clock.tick)).toHaveLength(0);
   });
 
   it('moves a mark that would stand too near the rider, clockwise from its place', () => {

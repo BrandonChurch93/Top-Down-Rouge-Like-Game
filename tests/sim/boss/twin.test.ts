@@ -350,8 +350,11 @@ describe('Twin Charge (card B4)', () => {
     // One lane of the Twin Charge was ever shown.
     expect(twinMarks(f).length).toBe(1);
     expect(own(f).run).toBe(0);
-    // The stun's end and the opening's start fall on one tick.
-    expect(opensSince(f, since)).toEqual([true, false, true, false]);
+    // The stun's end and the opening's start fall on one tick: ONE stretch of open, one true at the stun's
+    // start and one false at the opening's end (the lead's en20 of Dec 9, 2026: "one bossOpen true at the
+    // start of a stretch of open and one false at its end, none between while state.boss.open stays true").
+    // This line held [true, false, true, false] before that ruling: it was the fault, written down.
+    expect(opensSince(f, since)).toEqual([true, false]);
     expect(f.state.boss!.open).toBe(false);
   });
 

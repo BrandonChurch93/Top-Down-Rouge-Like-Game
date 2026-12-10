@@ -211,3 +211,11 @@ R7. Hinge Line, The Dawn Archon	pace_s	Strike#s2
 R8. A Terrace Apart, The Dawn Archon	full_deg	When#degree0
 R8. A Terrace Apart, The Dawn Archon	inner_L	When#L1
 R8. A Terrace Apart, The Dawn Archon	hold_s	Strike#s3
+R2. Divide the Terrace, The Dawn Archon	rays	Tell/^(\w+) radial/
+R2. Divide the Terrace, The Dawn Archon	turnedInPhase	When/In Phase (\w+) rotate/
+R3. Procession of Blades, The Dawn Archon	diagonalInPhase	What changes/In (\w+) use the diagonal/
+R4. Marble Sentence, The Dawn Archon	slabs	Tell/^(\w+) square/
+R5. The Three Edicts, The Dawn Archon	sides	Tell/^(\w+) /
+G7. Silver Footfall, The Gloaming Queen	windupKeys	Keys/^(\w+) wind-up keys/
+G7. Silver Footfall, The Gloaming Queen	stepFromKey	Wind-up/between the (\w+) and \w+ keys/
+G7. Silver Footfall, The Gloaming Queen	stepToKey	Wind-up/between the \w+ and (\w+) keys/

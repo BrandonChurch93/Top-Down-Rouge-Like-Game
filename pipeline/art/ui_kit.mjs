@@ -44,7 +44,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -131,6 +131,34 @@ const DEFEAT_STOOD_FOR = {
  * says `window`, a family of the window rule, and the row of the record and of the register say it after it.
  */
 export const WINDOW_KEY = 'window';
+/**
+ * KIT 122, THE RECORD OF A HAND (`HAND_KEY`; the lead's kt16 and kt17 of Dec 9, 2026, 7:58 and 8:04 PM MT: "bind his
+ * file as it stands, as a working picture not approved"). The Title's rider is the knight painter's picture, bound
+ * from his folder as it lies there (assets-src/rider/title/rider.png, of his take assets-src/rider/original/
+ * t11_title.png), no copy in the kit's folder. A bind that names the hand's record (`hand`, his rider.json) takes
+ * from it, and types none of it:
+ *   - `bleed`, four sides in px of the picture: what of it lies outside the box it is laid in (src/ui/kit-register.ts
+ *     `lay`; the ground under his feet);
+ *   - `on_painting`, by each family of the window rule, where he stands in that family's painting, in shares of the
+ *     painting (`ON_PAINTING`). THE PAINTER'S OWN WORDS (the record's `on_painting_what`): "`foot_line` (of its
+ *     height, from its top): the lower edge of his inner box, under which the kit lays the bleed; `foot_middle` (of
+ *     its width, from its left): the middle of his picture; `height`, `width`: his inner box; `bleed`: the picture's
+ *     rows under the foot's line (of the painting's height); `hooves`: the lowest row of his paint (of the painting's
+ *     height), inside the bleed." So foot_line, height, bleed and hooves are shares of the painting's HEIGHT, counted
+ *     from its TOP; foot_middle and width are shares of its WIDTH, counted from its LEFT. The screens app builder
+ *     lays him by it (his mail of Dec 9, 2026, 7:56 PM MT: "the rider's box is made from `on_painting` on the
+ *     painting AS LAID (covering the window), and `lay` puts the picture in that box with your `bleed`").
+ * The record is held to the files: its sha256 is the piece's, its take's the take's, its size the picture's; the
+ * painting it read each family's shares on is the piece the kit binds as that family's painting, byte for byte.
+ */
+export const HAND_KEY = 'hand';
+export const ON_PAINTING = ['foot_line', 'foot_middle', 'height', 'width', 'bleed', 'hooves'];
+const SIDES = ['left', 'top', 'right', 'bottom'];
+/**
+ * The path of a take from the repo's root. A take of the kit lies under the kit's folder; a hand's take lies in the
+ * hand's folder (`../rider/original/...`) and is named by its own path, as its row of ASSETS.md names it.
+ */
+export const takeAt = (take) => posix.normalize(`${SRC}/${take}`);
 const RULES = 'src/data/ui/rules.json';
 /** The families of the window rule, as the data names them. */
 export function familiesOf(root = ROOT) {
@@ -365,8 +393,11 @@ export const OFFERED = {
  * mount_<stem> ... (the Stable's well and tiles, Mount won, whole)": READ on the layouts, the well is the element
  * `mount art ...`, a tile `tile ...`; the ride's own figure, `rider on the Destrier`, is none of them);
  * `portrait.<id>` where an element lays it with a `crop`. The ids are the planning's (research/round7/compose/
- * art/art_index.json; the layouts' `mount_ninth` is the White Hart). THE RIDER'S BODY has no row here: it is
- * the kit's `art.title.rider`, the approved KN1-1 alone on clear, which the Loadout's plinth can lay as it is.
+ * art/art_index.json; the layouts' `mount_ninth` is the White Hart). THE RIDER'S BODY has no row here. (Until
+ * KIT 122 it was offered as the kit's `art.title.rider`, the approved KN1-1 alone on clear, "which the Loadout's
+ * plinth can lay as it is"; no code laid it there. From KIT 122 that row is the Title's painted rider, the knight
+ * painter's picture, and the cut of KN1-1 ships in no row: it stays in the kit's folder as the body the rider's
+ * head portrait is cut from. A row `picture.knight` is not built: nobody asked it.)
  * THE BODY IS OFFERED FOR THE STABLE ALONE (`on`), not for Mount won, MY PICK: the ruling is of the places a
  * player meets before his first ride; Mount won is a screen over the ride, so a body offered there would be
  * held through the ride (the hold `over`) where the screens' builder asked the hold of the menus; and its well
@@ -430,6 +461,13 @@ export const LAID_BY_CODE = {
   // stud and its shade (assets-src/ui-kit/bare/make.py): to be laid in the place of `section.strip.iron.tall` on the chest, where
   // the approved picture shows a ribbon with no rivets (the look sample's line chest.282). NOT WIRED and not approved: see NOT_DRAWN_YET.
   'section.strip.iron.tall.bare': { screens: ['chest'], what: 'part', by: 'the chest\'s binder or the composer\'s table of tall kinds, where a chest\'s names stand on the ribbon (the layouts of chest); the look sample\'s line chest.282, and the lead\'s yes of Dec 9, 2026, 2:15 PM MT, (B)' },
+  // KIT 121: three pieces of the hands, each a row NEW to the kit (the lead's orders of Dec 9, 2026, 2:26 and 2:55 PM MT; his word of
+  // 4:26 PM MT: "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev").
+  // No code lays one yet. (The fourth piece, the panel's frame drawn anew, is no row of this table: by his ruling R56 of 4:53 PM MT it
+  // stands under the ONE row panel.frame, which the carried layouts ask.)
+  'well.lined': { screens: ['delete_save', 'import_save', 'remap_keys', 'save_notices', 'settings'], what: 'part', by: 'the composer, where a lined well is drawn by code today (the elements named "... well" of those screens, one fill and one line); the look sample\'s line settings.172, and the lead\'s order of Dec 9, 2026, 2:26 PM MT' },
+  'ribbon.card': { screens: ['level_up'], what: 'part', by: 'the composer, where a card of the Level up hand says its state on a tag (pill.dark.plain today); the look sample\'s line level_up.131, and the lead\'s order of Dec 9, 2026, 2:55 PM MT' },
+  'divider.plain': { screens: ['defeat', 'evolve_fuse_choice', 'victory'], what: 'part', by: 'the composer, where a hair line is drawn by code today (the elements named "rule above the gold block" and "rule"); the look sample\'s lines defeat.98, victory.103 and evolve_fuse_choice.146, and the lead\'s order of Dec 9, 2026, 2:26 PM MT' },
   // KIT 120c: the scroll bar's thumb, the kit's kept `scroll.thumb` laid standing on the thumb of every list longer than its window
   // (the look sample's line settings.173; the lead's yes of Dec 9, 2026, 3:00 PM MT, kt5 (2): "scroll.thumb goes to hold run ...
   // and lands with the screens app builders rev"; the track stays by code, STAND-INS entry 3.17). A RULE OF THE COMPOSER LAYS IT, no
@@ -748,6 +786,7 @@ export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.som
  */
 export const TALL_TABLE = 'src/ui/tail-plates.json';
 const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the hold menus, your pick: rows and files stay"), and the kit builder\'s mending of 1:39 PM MT (five pictures)';
+const KIT_121_RULED = 'the rule of this list (' + A_RULED + '), kept for rows that came after it: the lead\'s word of Dec 9, 2026, 4:26 PM MT, "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET"';
 export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
@@ -759,7 +798,19 @@ export const NOT_DRAWN_YET = {
   // KIT 120: the chest's ribbon with no rivets, a working look no code lays yet (the lead's yes of Dec 9, 2026, 2:15 PM MT, (B): "you and
   // the screens helper who lays the ribbon decide between you"). By the rule of this list it is of the menus until the rev that lays it,
   // and it is taken off IN THAT REV: the base of a ride does not grow by a picture no ride draws.
-  'section.strip.iron.tall.bare': { by: 'the rule of this list (' + A_RULED + '), kept for a row that came after it: the lead\'s yes of Dec 9, 2026, 2:15 PM MT, (B), a working look under the guard', proof: 'the composer draws the chest\'s ribbon as section.strip.iron.tall (src/ui/tail-plates.json `tall`, read by src/ui/strip-words.ts `tallKinds`); no row of the register names it and no file of code under src does', until: 'the chest\'s binder, or the composer\'s table of tall kinds, lays the chest\'s ribbon as this picture' },
+  // (KIT 121: `section.strip.iron.tall.bare`, set here by KIT 120, is taken off BEFORE the chest's binder joins, the second screens
+  // helper's chest.282: the lead's word of Dec 9, 2026, 4:26 PM MT, "YES, the child first". It is held for a run as the chest is.)
+  // KIT 121: the pieces of the hands, working pictures no code lays yet (the lead's word of Dec 9, 2026, 4:26 PM MT: "each a NEW ROW
+  // beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev"). Each is of the menus until the
+  // rev that lays it, and is taken off IN THAT REV (or in a child before it): the base of a ride does not grow by a picture no ride draws.
+  // ONE of the three new rows: `well.lined` waits on screens of the menus alone (Settings and the save's screens), so it is let go at a
+  // land's load by its own waiters and this list, which is of the pictures a RIDE's screen waits for, has no word on it. (The panel's
+  // frame drawn anew is no new row: R56, under the one row panel.frame.) tests/world/kit/ui_kit.hands.test.ts.
+  'ribbon.card': { by: KIT_121_RULED, proof: 'a card of the Level up hand says its state on pill.dark.plain (the carried layouts of level_up); no row of the register names this one and no file of code under src does', until: 'the composer lays a card\'s state tag as this picture' },
+  // (`divider.plain`, the plain rule: no row of this list from the rev that brings it. It is taken off BEFORE the composer's piece
+  // joins, by the third screens helper's ask of Dec 9, 2026, 5:14 PM MT for evolve_fuse_choice.146, a screen of a ride: "Have
+  // `divider.plain` off NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT: "YES, the child first". It is held for
+  // a run as its waiter holds it; the base of a ride grows by it, and assets-src/ui-kit/BASE-TABLE.md counts it.)
   // KIT 110 held the cut of a chosen tile for the chest's locks (well.art.chosen.lock) here, "not drawn yet". KIT 111 took it off
   // BEFORE the binder's piece joins (the lead, Dec 7, 2026, 8:07 PM MT: "YES, the child first, the lock held for a ride"): that
   // binder gives a tile the name where the register holds the row and builds the name from pieces (src/ui/binders/chest.ts
@@ -1095,6 +1146,24 @@ const RECORD_ROW_KEEPS = ['kind', 'status', 'caps', 'size', 'source', 'original'
  */
 export const CUT_ANEW = 'cut_anew_of_the_record';
 const CUT_ANEW_KEEPS = ['run', 'clear_from'];
+/**
+ * KIT 121. TWO WORDS MORE OF A BIND, for the pieces the hands made (the lead's order of Dec 9, 2026, 2:26 PM MT).
+ * (1) A piece MADE ANEW of the record's picture WITH ENDS OF ITS OWN (the card's ribbon: the record's `ribbon.card`, a
+ * fault of its long run, made again by assets-src/ui-ribbon-card/make.py with wider ends) says CUT_ANEW and says its
+ * own `run` and `clear_from` (CUT_ANEW_KEEPS), which then stand in the place of the record's: held to its picture's
+ * width with its caps.
+ * (2) A PICTURE DRAWN ANEW IN THE PLACE OF THE RECORD'S, under the record's own name (DRAWN_ANEW; `panel.frame`, the
+ * lead's ruling R56 of Dec 9, 2026, 4:53 PM MT: "the redraw of panel.frame takes the place of the faulty picture under
+ * the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha; no second row panel.frame.anew stands
+ * in the kit"). The screens ask the name; the record's picture of it is a fault; the piece is drawn from another take
+ * than that picture (the approved sheet), so it is no CUT_ANEW. The bound row says what the record's row held
+ * (`record_row`: RECORD_ROW_KEEPS and DRAWN_ANEW_KEEPS), the record's picture stays untouched under original/ and
+ * ships no more; and what the record says of how the part is LAID that is not of its picture (DRAWN_ANEW_KEEPS: the
+ * scale of its slices, its floor, how far in the floor begins, its soft dark edge, its effect) is the record's still,
+ * read from it and typed nowhere twice. The slices in px are the bind's own: they are of the new picture.
+ */
+export const DRAWN_ANEW = 'drawn_anew_in_the_place_of_the_record';
+const DRAWN_ANEW_KEEPS = ['slice_pt', 'floor', 'floor_inset_pt', 'inner_shadow_pt', 'effect'];
 /** What a redrawn row says of itself, after its numbers. */
 const REDRAWN_SAYS = 'painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record\'s lay; the record\'s file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED';
 /** The status of a redrawn row: a working picture Brandon has not seen (a picture bound from a take says the same word). */
@@ -1135,7 +1204,7 @@ export function overSide(files, side = SIDE_MOST) {
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
 /** The word of a bound row whose picture is painted in a style's colour (KIT 42): the name of a treatment of STYLES, whose `color` the face is. */
 export const FILL_OF = 'fill_of';
-const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
+const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -1572,17 +1641,23 @@ export function take(root = ROOT, rev = 'origin/main') {
     }
     const cutAnew = b[CUT_ANEW] === true;
     if (cutAnew && (b[IN_PLACE] !== undefined || !asks.has(bound) || typeof rows[bound]?.original !== 'string' || typeof b.piece !== 'string' || b.take !== rows[bound].original || b.take_from !== undefined)) throw new Error(`${BINDS}: ${bound} says ${CUT_ANEW}, and is no picture of the record that the screens ask by name, cut anew as a piece whose take is that picture (${rows[bound]?.original})`);
-    const inPlace = b[IN_PLACE] === true || cutAnew;
-    if (cutAnew) { /* held above */ } else if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
+    // KIT 121. A picture drawn anew in the place of the record's (DRAWN_ANEW): a name the screens ask, a picture of the record of the same kind.
+    const drawnAnew = b[DRAWN_ANEW] === true;
+    if (drawnAnew && (cutAnew || b[IN_PLACE] !== undefined || !asks.has(bound) || typeof rows[bound]?.original !== 'string' || typeof b.piece !== 'string' || typeof b.take !== 'string' || rows[bound].kind !== (b.kind ?? 'piece') || DRAWN_ANEW_KEEPS.some((k) => b[k] !== undefined && b[k] !== rows[bound][k]))) throw new Error(`${BINDS}: ${bound} says ${DRAWN_ANEW}, and is no picture of the record that the screens ask by name, drawn anew as a piece of the same kind with a take, laid as the record lays it (${DRAWN_ANEW_KEEPS.join(', ')})`);
+    const inPlace = b[IN_PLACE] === true || cutAnew || drawnAnew;
+    if (cutAnew || drawnAnew) { /* held above */ } else if (inPlace ? !want.has(bound) || asks.has(bound) || !rows[bound]?.original : !asks.has(bound)) throw new Error(inPlace ? `${BINDS}: ${bound} says ${IN_PLACE}, and is no picture of the record that the screens ask as a state of a part` : `${BINDS}: ${bound} is a name no screen of the order asks`);
     if (!inPlace && rows[bound]?.original !== undefined) throw new Error(`${BINDS}: ${bound} is a picture of the record (${rows[bound].original}); a bind that stands in its place says ${IN_PLACE}`);
     // A bind is a piece where it says no kind; a plate or a frame carries what the painter lays it by (BOUND_KINDS).
     const boundKind = b.kind ?? 'piece';
     if (!Object.hasOwn(BOUND_KINDS, boundKind)) throw new Error(`${BINDS}: ${bound} is of the kind ${JSON.stringify(b.kind)}, none a bind gives`);
     const row = { kind: boundKind, status: b.status, bound: b.why };
-    if (inPlace) row.record_row = Object.fromEntries(RECORD_ROW_KEEPS.filter((k) => rows[bound][k] !== undefined).map((k) => [k, rows[bound][k]]));
-    if (cutAnew) for (const k of CUT_ANEW_KEEPS) if (rows[bound][k] !== undefined) row[k] = rows[bound][k];
-    for (const key of BOUND_KINDS[boundKind]) { if (b[key] === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = b[key]; }
+    if (inPlace) row.record_row = Object.fromEntries([...RECORD_ROW_KEEPS, ...(drawnAnew ? [...DRAWN_ANEW_KEEPS, 'slice', 'run', 'fault'] : [])].filter((k) => rows[bound][k] !== undefined).map((k) => [k, rows[bound][k]]));
+    if (cutAnew) for (const k of CUT_ANEW_KEEPS) { if (b[k] !== undefined) row[k] = b[k]; else if (rows[bound][k] !== undefined) row[k] = rows[bound][k]; }
+    else for (const k of CUT_ANEW_KEEPS) if (b[k] !== undefined) throw new Error(`${BINDS}: ${bound} says a ${k} of its own, and is no piece made anew of the record's picture (${CUT_ANEW})`);
+    for (const key of BOUND_KINDS[boundKind]) { const said = b[key] ?? (drawnAnew && DRAWN_ANEW_KEEPS.includes(key) ? rows[bound][key] : undefined); if (said === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = said; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
+    // KIT 121. How a picture drawn anew in the record's place is laid, where that is not of its picture: the record's row's own.
+    if (drawnAnew) for (const k of DRAWN_ANEW_KEEPS) if (rows[bound][k] !== undefined) row[k] = rows[bound][k];
     // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
     if (b.seat !== undefined) row.seat = seatOf(bound, b.seat);
     // The style whose colour the picture's face is painted in (FILL_OF): a treatment of STYLES that gives a colour.
@@ -1624,7 +1699,34 @@ export function take(root = ROOT, rev = 'origin/main') {
       row.take_sha256 = sha256(files.get(b.take) ?? readFileSync(join(dir0, b.take)));
     } else throw new Error(`${BINDS}: ${bound} names neither a file of the kit (source) nor a piece and its take`);
     row.size = sizeOf(bytes, row.original);
+    // KIT 121. The ends a piece made anew says itself are held to its picture: a plate's caps and run are its width, its face begins inside each cap.
+    if (cutAnew && (b.run !== undefined || b.clear_from !== undefined)) {
+      const whole = (n) => Number.isInteger(n) && n >= 0;
+      if (boundKind !== 'plate' || !whole(b.run) || row.caps[0] + b.run + row.caps[1] !== row.size[0] || !Array.isArray(b.clear_from) || b.clear_from.length !== row.caps.length || !b.clear_from.every((n, i) => whole(n) && n <= row.caps[i])) throw new Error(`${BINDS}: ${bound} says ends of its own that are not its picture's: a plate whose caps and run are its ${row.size[0]} px, and where its face begins inside each cap`);
+    }
     row.sha256 = sha256(bytes);
+    // KIT 122. What the hand's record says of the picture (HAND_KEY): its bleed and where it stands in each family's painting.
+    if (b[HAND_KEY] !== undefined) {
+      const at = typeof b[HAND_KEY] === 'string' ? join(dir0, b[HAND_KEY]) : null;
+      if (boundKind !== 'piece' || at === null || !existsSync(at) || typeof b.piece !== 'string' || b[WINDOW_KEY] !== undefined) throw new Error(`${BINDS}: ${bound} names a hand's record that is not there, or is no piece of every window`);
+      const hand = readJson(at);
+      const whole = (n) => Number.isInteger(n) && n >= 0;
+      if (hand.sha256 !== row.sha256 || hand.take_sha256 !== row.take_sha256 || !Array.isArray(hand.size) || hand.size[0] !== row.size[0] || hand.size[1] !== row.size[1]) throw new Error(`${BINDS}: ${bound}: the hand's record ${b[HAND_KEY]} is not of this piece and this take (sha256, size): the hand makes his picture and his record together`);
+      const bleed = hand.bleed;
+      if (bleed === null || typeof bleed !== 'object' || Object.keys(bleed).sort().join() !== [...SIDES].sort().join() || !SIDES.every((k) => whole(bleed[k])) || bleed.left + bleed.right >= row.size[0] || bleed.top + bleed.bottom >= row.size[1]) throw new Error(`${BINDS}: ${bound}: the hand's record says a bleed that is not four sides of whole px inside its picture`);
+      row.bleed = Object.fromEntries(SIDES.map((k) => [k, bleed[k]]));
+      const families = familiesOf(root), stands = hand.on_painting;
+      if (stands === null || typeof stands !== 'object' || Object.keys(stands).sort().join() !== [...families].sort().join()) throw new Error(`${BINDS}: ${bound}: the hand's record says where it stands (on_painting) for other families than those of the window rule (${families.join(', ')})`);
+      row.on_painting = {};
+      for (const family of families) {
+        const says = stands[family], painting = binds[TITLE_ROW(family)];
+        if (!ON_PAINTING.every((k) => typeof says[k] === 'number' && says[k] > 0 && says[k] < 1)) throw new Error(`${BINDS}: ${bound}: the hand's record gives the family ${family} a share that is none (${ON_PAINTING.join(', ')}: each over 0 and under 1)`);
+        // The painting the shares were read on is the one the kit binds for that family, byte for byte.
+        if (typeof painting?.piece !== 'string' || `${SRC}/${painting.piece}` !== says.painting || sha256(readFileSync(join(dir0, painting.piece))) !== says.painting_sha256) throw new Error(`${BINDS}: ${bound}: the hand read where it stands in the family ${family} on ${says.painting}, which is not the painting the kit binds as ${TITLE_ROW(family)} (the painting was made again under the rider: the hand reads his shares anew)`);
+        row.on_painting[family] = Object.fromEntries(ON_PAINTING.map((k) => [k, says[k]]));
+      }
+      row[HAND_KEY] = b[HAND_KEY];
+    }
     rows[bound] = row;
   }
   // The icons the record has no row for and no bind holds: the compose tool's own glyph of that name, by code.
@@ -2020,15 +2122,15 @@ export function build(root = ROOT, given = {}) {
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
         const takePath = join(root, SRC, row.take);
-        if (!existsSync(takePath)) faults.push(`${name}: its take ${SRC}/${row.take} is not there`);
-        else if (sha256(readFileSync(takePath)) !== row.take_sha256) faults.push(`${name}: ${SRC}/${row.take} is not the file kit.json holds (sha256)`);
-        originals[`${SRC}/${row.take}`] = row.take_sha256;
+        if (!existsSync(takePath)) faults.push(`${name}: its take ${takeAt(row.take)} is not there`);
+        else if (sha256(readFileSync(takePath)) !== row.take_sha256) faults.push(`${name}: ${takeAt(row.take)} is not the file kit.json holds (sha256)`);
+        originals[takeAt(row.take)] = row.take_sha256;
       } else originals[from] = row.sha256;
     }
     // (A redrawn picture is traced to its take, the tool's file as it came; the record's file stays held beside it.)
     const again = redrawn[out];
     if (again && !row.take) originals[`${SRC}/${again.take}`] = again.take_sha256;
-    return { file: out, from: row.take ? `${SRC}/${row.take}` : again ? `${SRC}/${again.take}` : from, ...(owner !== name ? { owner } : {}) };
+    return { file: out, from: row.take ? takeAt(row.take) : again ? `${SRC}/${again.take}` : from, ...(owner !== name ? { owner } : {}) };
   };
 
   /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
@@ -2429,7 +2531,7 @@ export function build(root = ROOT, given = {}) {
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = sizeOut(name);
-    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? takeAt(kit.rows[name].take) : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,

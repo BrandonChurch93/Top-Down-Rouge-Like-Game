@@ -30,12 +30,19 @@
 // What the door ANSWERS (how many steps a rule begins, how many aims it turns, how many marks lie for the
 // body) is the rules' own and is read here, not held: the Fae Glamour shows a copy "Once per life" and a
 // struck copy pops (ENEMIES-behaviours.md l.594, l.597), so a ride may hold no step and be right.
+// HOW EACH SUCH MARK ENDED is read too (`Seen.copies`; the lead's word of Dec 9, 2026, bb12: "why the Hounds
+// copy ended with no step is yours to read"): by the words the rule itself says of it and no other. A pop is
+// the rule's own beat (src/sim/enemies/glamour.ts, `pop`: an attackBeat 'strike' under the mark's own name,
+// the class 'none', for the carrier); a step is the enemies' beat 'copyStep'; a mark that left with neither
+// ended by the rule's own retest or look (`drop`, 'end'). With a pop is read whether the body lost health
+// while the mark stood (l.597, "A landed rider-weapon hit on the real carrier also pops its copy": the rule
+// looks at the carrier's health first, glamour.ts, `look`) and how far the rider was from the mark.
 // No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import { riderStart } from '../../../bots/riders';
 import { hypot } from '../../../src/core/math';
 import { levels } from '../../../src/data/index';
-import type { Ctx, Enemy, LaidShape, LandRuleEnd, LandRuleStart, ReplayFile, Vec } from '../../../src/sim/contract/index';
+import type { Ctx, Enemy, LaidShape, LandRuleEnd, LandRuleStart, ReplayFile, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { FORMATION_GIANTS } from '../../../src/sim/enemies/formation';
 import { GLAMOUR_GIANTS } from '../../../src/sim/enemies/glamour';
 import { buildModules, createSim } from '../../../src/sim/index';
@@ -94,16 +101,44 @@ interface Seen {
   turned: number;
   /** The marks of the enemies' own that lay for the fight's body (a rule's: the Fae Glamour's copy is one), each counted once. Read, not held. */
   marks: number;
+  /** How each of those marks ended, in the order they were laid, a line a mark. Read, not held. */
+  copies: string[];
   /** What was not as the watch says, each with its tick: the first few. */
   faults: string[];
 }
-const newSeen = (): Seen => ({ fought: 0, aims: 0, starts: 0, carries: 0, ends: 0, begun: 0, waited: 0, carried: 0, turned: 0, marks: 0, faults: [] });
+const newSeen = (): Seen => ({ fought: 0, aims: 0, starts: 0, carries: 0, ends: 0, begun: 0, waited: 0, carried: 0, turned: 0, marks: 0, copies: [], faults: [] });
+
+/** The ways a mark of the enemies' for the fight's body is read to have ended (the head of the file). */
+const ENDINGS = ['stands', 'popped', 'stepped', 'ended with no pop and no step'] as const;
+
+/** A mark of the enemies' for the fight's body, as the watch follows it. */
+interface Followed {
+  id: number;
+  /** The name the mark is laid under (the rule's own). */
+  attack: string;
+  /** The tick it was first seen, and the last. */
+  first: number;
+  last: number;
+  /** The body's health after the step before the mark was first seen. */
+  hpBefore: number;
+  how: (typeof ENDINGS)[number];
+  /** With a pop: the health the body lost from before the mark was laid to the step of the pop, and the rider's distance from the place the pop was said at. */
+  lost: number;
+  away: number;
+}
+
+/** A followed mark's line. */
+function lineOf(m: Followed): string {
+  const stood = `laid at tick ${m.first}, seen ${m.last - m.first + 1} ticks`;
+  if (m.how === 'popped') return `${m.attack}: ${stood}, popped; the body ${m.lost > 0 ? `lost ${m.lost} health while it stood` : 'lost no health while it stood'}; the rider ${m.away} L from it`;
+  return `${m.attack}: ${stood}, ${m.how}`;
+}
 
 /**
  * A ride under the watch: `ride` is handed the registry with the door wrapped and a `tick` to call after
  * each step it plays. The door is the module's own again when it returns.
  */
-function underWatch(id: LevelId, ride: (modules: Modules, tick: (state: State) => void) => void): Seen {
+function underWatch(id: LevelId, ride: (modules: Modules, tick: (state: State, events: readonly SimEvent[]) => void) => void): Seen {
   const fights = carrierFights(id);
   const modules = buildModules();
   const mod = modules.enemies as unknown as Partial<Door>;
@@ -115,7 +150,9 @@ function underWatch(id: LevelId, ride: (modules: Modules, tick: (state: State) =
   // The asks of the tick under way, in order.
   let now: string[] = [];
   let carriedNow = false;
-  const marks = new Set<number>();
+  const marks = new Map<number, Followed>();
+  /** The health of the fight's body after the step before; none where no fight stood. */
+  let hpWas: number | null = null;
   const fault = (s: State, words: string) => { if (seen.faults.length < KEPT) seen.faults.push(`tick ${s.clock.tick}: ${words}`); };
   const asked = (s: State, b: Enemy, word: string) => {
     const fight = s.boss;
@@ -161,12 +198,45 @@ function underWatch(id: LevelId, ride: (modules: Modules, tick: (state: State) =
         door.landRuleEnded(s, c, b, end);
       },
     } satisfies Door);
-    ride(modules, (state) => {
+    ride(modules, (state, events) => {
       const fight = state.boss;
-      if (fight !== null && fight.stage === 'fight' && fights.includes(fight.fight) && state.enemies.some((e) => e.id === fight.enemyId && !e.gone)) {
+      const body = fight === null ? undefined : state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
+      if (fight !== null && fight.stage === 'fight' && fights.includes(fight.fight) && body !== undefined) {
         seen.fought += 1;
-        for (const h of state.hazards) if (h.owner === 'enemies' && h.ownerId === fight.enemyId) marks.add(h.id);
+        const tick = state.clock.tick;
+        const standing = new Set<number>();
+        for (const h of state.hazards) {
+          if (h.owner !== 'enemies' || h.ownerId !== fight.enemyId) continue;
+          let m = marks.get(h.id);
+          if (m === undefined) {
+            m = { id: h.id, attack: h.attack, first: tick, last: tick, hpBefore: hpWas ?? body.hp, how: 'stands', lost: 0, away: 0 };
+            marks.set(h.id, m);
+          }
+          if (h.phase === 'spent') continue;
+          m.last = tick;
+          standing.add(h.id);
+        }
+        // The rule's own words of a mark on this step: its pop, its step. The newest mark of the name that stood is the one.
+        const newest = (attack: string | null): Followed | undefined => [...marks.values()].reverse().find((m) => m.how === 'stands' && (attack === null || m.attack === attack));
+        for (const e of events) {
+          if (e.type === 'attackBeat' && e.id === fight.enemyId && e.beat === 'strike' && e.class === 'none') {
+            const m = newest(e.attack);
+            if (m === undefined) continue;
+            m.how = 'popped';
+            m.lost = m.hpBefore - body.hp;
+            m.away = hypot(state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y);
+          }
+          if (e.type === 'enemyBeat' && e.id === fight.enemyId && e.beat === 'copyStep') {
+            const m = newest(null);
+            if (m !== undefined) m.how = 'stepped';
+          }
+        }
+        for (const m of marks.values()) if (m.how === 'stands' && !standing.has(m.id)) m.how = 'ended with no pop and no step';
         seen.marks = marks.size;
+        seen.copies = [...marks.values()].map(lineOf);
+        hpWas = body.hp;
+      } else {
+        hpWas = null;
       }
       now = [];
       carriedNow = false;
@@ -182,10 +252,7 @@ function playedUnderWatch(file: ReplayFile): Seen {
   const inputs = inputsByTick(file);
   return underWatch(file.start.level, (modules, tick) => {
     const sim = createSim(file.start, file.seed, file.capRow, modules, { data, buildCommit: file.buildCommit });
-    for (let played = 0; played < file.steps; played++) {
-      sim.step(inputs.get(played) ?? []);
-      tick(sim.state);
-    }
+    for (let played = 0; played < file.steps; played++) tick(sim.state, sim.step(inputs.get(played) ?? []).events);
   });
 }
 
@@ -206,8 +273,7 @@ function madeRide(id: LevelId): { seen: Seen; file: ReplayFile } {
     let stood = false;
     for (let steps = 0; steps < cap && state.run.end === null; steps++) {
       const inputs: InputBody[] = rider.inputs(state);
-      sim.step(inputs);
-      tick(state);
+      tick(state, sim.step(inputs).events);
       const fight = state.boss;
       if (fight !== null && fight.stage === 'fight' && carrierFights(id).includes(fight.fight)) stood = true;
       if (stood && fight === null) break;
@@ -236,10 +302,7 @@ describe('R89 in a whole ride: a giant that carries its land\'s rule asks it thr
       const rider = new EveryTickRider(BED_SEEDS[0]);
       const cap = sim.ctx.ticks(data.level(carrierLevels[0]!).lengthS);
       // To the first body of the land in the field: no fight stands yet.
-      for (let steps = 0; steps < cap && sim.state.enemies.length === 0; steps++) {
-        sim.step(rider.inputs(sim.state));
-        tick(sim.state);
-      }
+      for (let steps = 0; steps < cap && sim.state.enemies.length === 0; steps++) tick(sim.state, sim.step(rider.inputs(sim.state)).events);
       const body = sim.state.enemies[0]!;
       expect(sim.state.boss).toBeNull();
       const door = modules.enemies as unknown as Door;
@@ -250,7 +313,7 @@ describe('R89 in a whole ride: a giant that carries its land\'s rule asks it thr
       const to = { x: sim.state.rider.pos.x - body.pos.x, y: sim.state.rider.pos.y - body.pos.y };
       const far = hypot(to.x, to.y);
       door.landRuleEnded(sim.state, sim.ctx, body, { at: { ...body.pos }, dir: { x: to.x / far, y: to.y / far }, card: '', blocked: false });
-      tick(sim.state);
+      tick(sim.state, []);
     });
     expect(seen.faults.filter((f) => f.includes('no fight stands'))).toHaveLength(WORDS.length);
     expect(seen.faults.some((f) => f.includes('the start is asked and the carry was not asked before it'))).toBe(true);
@@ -271,6 +334,9 @@ describe('R89 in a whole ride: a giant that carries its land\'s rule asks it thr
     // A start is asked on a tick its carry was asked, so no more starts than carries.
     expect(made.seen.starts).toBeLessThanOrEqual(made.seen.carries);
     expect(made.seen.ends).toBeLessThanOrEqual(made.seen.aims);
+    // How each mark of the enemies' for the giant ended is read, a line a mark, and printed: not held.
+    expect(made.seen.copies).toHaveLength(made.seen.marks);
+    console.log(`READING ${carrierLevels[0]}, the marks of the enemies' for the giant: ${made.seen.copies.length === 0 ? 'none' : made.seen.copies.join(' | ')}; steps begun ${made.seen.begun}`);
     expect(made.file.start.level).toBe(carrierLevels[0]);
     expect(ofThisDataSet(made.file)).toBe(true);
     expect(playedUnderWatch(made.file)).toEqual(made.seen);
@@ -302,7 +368,7 @@ describe.skipIf(!MEASURE)('MEASURE: a made ride of every level whose giant carri
     it(`${id}`, () => {
       const made = madeRide(id);
       const end = made.file.end;
-      console.log(`LAND RULE RIDE ${id} | steps ${made.file.steps} | end ${end === null ? 'none' : end.route} | fought ${made.seen.fought} | asked: carry ${made.seen.carries}, start ${made.seen.starts}, aim ${made.seen.aims}, ended ${made.seen.ends} | answered: steps begun ${made.seen.begun}, waits ${made.seen.waited}, ticks carried ${made.seen.carried}, aims turned ${made.seen.turned}, marks of the enemies' for the body ${made.seen.marks} | faults ${made.seen.faults.length}${made.seen.faults.length ? `: ${made.seen.faults.join('; ')}` : ''}`);
+      console.log(`LAND RULE RIDE ${id} | steps ${made.file.steps} | end ${end === null ? 'none' : end.route} | fought ${made.seen.fought} | asked: carry ${made.seen.carries}, start ${made.seen.starts}, aim ${made.seen.aims}, ended ${made.seen.ends} | answered: steps begun ${made.seen.begun}, waits ${made.seen.waited}, ticks carried ${made.seen.carried}, aims turned ${made.seen.turned}, marks of the enemies' for the body ${made.seen.marks}${made.seen.copies.length ? ` (${made.seen.copies.join('; ')})` : ''} | faults ${made.seen.faults.length}${made.seen.faults.length ? `: ${made.seen.faults.join('; ')}` : ''}`);
       expect(made.seen.faults).toEqual([]);
     }, TWO_RIDES_MS);
   }

@@ -9,6 +9,7 @@ import { planTable, settingNumber } from '../../../src/data/index';
 import { GATE_PASSER, clipsMark, gatesNear, levelId, solidsOf, stopsGround } from '../../../src/sim/contract/index';
 import type { Bounds, FieldGate, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
+import * as maps from '../../../src/sim/field/maps';
 import { BRIDGE, WALLED_COURTYARD, boundsOf, gatesOf, heldIn, wallsOf } from '../../../src/sim/field/maps';
 import { OPEN_FIELD, freePlace, solidsNear } from '../../../src/sim/field/solids';
 import { gateFaults } from '../integration/gates';
@@ -298,5 +299,21 @@ describe('the field\'s own readers leave a gate to the bounds, as a wall', () =>
         expect(freePlace(f.state, f.ctx, past, r)).toEqual({ x: held.x, y: held.y });
       }
     }
+  });
+});
+
+describe('no nearest gate of the maps (OWED O2268; the contract, src/sim/contract/modules.ts, gatesNear: "a reader asks through gatesNear of ground.ts and never by the module\'s own files")', () => {
+  it('the maps keep no nearest gate that no step of the loop asks; the field hands its gates on by field.gatesNear, and its own call `gates` reads the same list', () => {
+    // The maps carried a `nearestGate` that no file under src called (the sweep of Dec 9, 2026; the lead's
+    // mail of 6:02 AM MT: "keep or take out"): taken out. The Plunderer picks its gate itself from what
+    // gatesNear hands it (src/sim/enemies/plunderer.ts). The field's own call `gates` is KEPT: another
+    // owner's test names it beside `walls` as the field's own door that its tests read
+    // (tests/sim/integration/stub-beside-real.test.ts, the field's list of doors the stub does not hold).
+    expect('nearestGate' in maps).toBe(false);
+    expect(typeof field.gatesNear).toBe('function');
+    // What both read stands: the plan's gates, by the maps' own list.
+    const f = court();
+    expect(field.gates(f.state, f.ctx)).toEqual(maps.gatesOf(f.state, f.ctx));
+    expect(field.gates(f.state, f.ctx).length).toBeGreaterThan(0);
   });
 });

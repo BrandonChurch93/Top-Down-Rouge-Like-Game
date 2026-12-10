@@ -379,15 +379,30 @@ describe('the second look of the fuse marks (the lead\'s four mends of Dec 5, 20
         expect(seen(whole, a, side * (all / 2) * 0.8, way * (all / 2) * 0.8)).toBe('none');
         expect(seen(whole, a, side * (cord / 2) * 0.8, way * (cord / 2) * 0.8)).toBe('dark');
       }
-      expect(seen(none, a, 0, way * (ash / 2) * 0.9)).toBe('ash');
-      expect(seen(none, a, 0, way * (ash / 2) * 1.1)).toBe('none');
-      for (const side of [-1, 1]) expect(seen(none, a, side * (ash / 2) * 0.8, way * (ash / 2) * 0.8)).toBe('none');
+      // The ash lies where the cord stood, tip to tip (the fuse's finding C5, MARKS 203): its round end is at
+      // the cord's cap's tip, half the ash's breadth across, and bare past it.
+      const tip = all / 2 - ash / 2;
+      expect(seen(none, a, 0, way * (tip + (ash / 2) * 0.9))).toBe('ash');
+      expect(seen(none, a, 0, way * (tip + (ash / 2) * 1.1))).toBe('none');
+      for (const side of [-1, 1]) expect(seen(none, a, side * (ash / 2) * 0.8, way * (tip + (ash / 2) * 0.8))).toBe('none');
     }
-    // The bare rim between two marks: the gap's own angle, from cap's tip to cap's tip.
-    let bare = 0;
+    // The bare rim between two marks: the gap's own angle, from cap's tip to cap's tip; between two burnt
+    // marks the same, and between a burnt one and a standing one.
     const steps = 2000;
-    for (let i = 0; i < steps; i++) if (seen(whole, TOP + (TURN / COUNT) * (i / steps - 0.5)) === 'none') bare++;
-    expect((bare / steps) * (TURN / COUNT)).toBeCloseTo(gap, 2);
+    const bareAt = (parts: readonly Part[], k: number): number => {
+      let bare = 0;
+      for (let i = 0; i < steps; i++) if (seen(parts, TOP + (TURN / COUNT) * (k + i / steps - 0.5)) === 'none') bare++;
+      return (bare / steps) * (TURN / COUNT);
+    };
+    expect(bareAt(whole, 0)).toBeCloseTo(gap, 2);
+    for (let k = 0; k < COUNT; k++) expect(bareAt(none, k), `two burnt marks, the gap before mark ${k}`).toBeCloseTo(gap, 2);
+    const one = added(barrel(), 1);
+    for (let k = 0; k < COUNT; k++) expect(bareAt(one, k), `one mark left, the gap before mark ${k}`).toBeCloseTo(gap, 2);
+    // A mark that burns: its ash reaches the tip its far cap had.
+    const half = added(barrel(), COUNT - 0.5);
+    const far = angleOf(COUNT - 1, 1);
+    expect(seen(half, far, 0, all / 2 - (ash / 2) * 0.1)).toBe('ash');
+    expect(seen(half, far, 0, all / 2 + (ash / 2) * 0.1)).toBe('none');
   });
 });
 
@@ -400,8 +415,9 @@ describe('a mark that burns makes no shape of its own (the scene keeps a shape f
       }
       return keys;
     };
-    // The cord's dark, its pale and the ash, each in the lengths of the mark's run halved again and again, and a half disc.
-    const most = 3 * (FUSE.halvings + 1) + 1;
+    // The cord's dark, its pale and the ash, each in the lengths of the mark's run halved again and again, a half
+    // disc, and the ash's one short piece on to the tip the cord's cap had (MARKS 203: the same at every moment).
+    const most = 3 * (FUSE.halvings + 1) + 2;
     const coarse = asked(157);
     const fine = asked(1571);
     expect(fine.size).toBeLessThanOrEqual(most);

@@ -30,6 +30,24 @@
       "name": "after-80",
       "file": "pieces/after-80.png",
       "from": "original/t1_horn.png"
+    },
+    {
+      "name": "front-a",
+      "anchor": [
+        108,
+        190
+      ],
+      "file": "pieces/front-a.png",
+      "from": "original/t1_horn.png"
+    },
+    {
+      "name": "front-b",
+      "anchor": [
+        108,
+        190
+      ],
+      "file": "pieces/front-b.png",
+      "from": "original/t1_horn.png"
     }
   ]
 }

@@ -23,8 +23,7 @@
 //
 // NOT HELD HERE, and why: BALANCE-build.md l.30 has the hit taken at the launch; the row's part of the hit is
 // (held here), the build's gain of Damage is read by the frame on the tick of the pass (frame.ts, hit), for
-// every weapon: named to the lead, no test of it as built. A throw whose wind-up ends with nothing in reach
-// is not thrown (held here, l.68); what becomes of its cooldown (l.75) is not held here.
+// every weapon: named to the lead, no test of it as built.
 //
 // NOT SAID AGAIN HERE: a map's wall and a barrier that stops shots (tests/sim/weapons/rime_glaive_wall.test.ts),
 // the word `sinceTurn` (rime_glaive_since_turn.test.ts), a foe on the knight himself
@@ -804,6 +803,26 @@ for (const r of rows) {
       });
       expect(ticksOf(log, 'fire')).toEqual([0]);
       expect(idsOf(log)).toEqual([]);
+    });
+
+    it('l.75 `aim_hold_when_empty` on the tick of the throw: a body in reach when the attack starts is moved by hand a hair past the reach before the wind-up ends and back into reach, on the next tick or half a period later: no cooldown was spent on the throw that did not leave: the beat fire is said anew on the tick the body is back in reach, the glaive is first shown a wind-up later, and the next throw starts one period after that start', () => {
+      const laidBed = bed(r);
+      for (const back of [laidBed.wind + 1, laidBed.wind + Math.floor(laidBed.gap * NEAR)]) {
+        const b = bed(r);
+        const rider = b.fx.state.rider;
+        const target = foe(b, 0, b.throwL * NEAR);
+        const stood = { ...target.pos };
+        // The premise: it is back in reach before the period of the first start is over.
+        expect(back).toBeLessThan(b.gap);
+        const log = ride(b, back + b.gap + b.wind + 1, (n) => {
+          if (n !== b.wind && n !== back) return;
+          // The test moves it before the tick is run: out of reach, then back to where it stood.
+          target.prev = { ...target.pos };
+          target.pos = n === back ? { ...stood } : place(b, rider.pos, 0, reach * (1 + HAIR));
+        });
+        expect(ticksOf(log, 'fire'), `back on tick ${back}`).toEqual([0, back, back + b.gap]);
+        expect([...new Set(idsOf(log).map((id) => pathOf(log, id)[0]!.n))], `back on tick ${back}`).toEqual([back + b.wind, back + b.gap + b.wind]);
+      }
     });
 
     it('l.71 `aim_view_margin_L` on the tick of the throw, the view laid by hand narrower than the reach: of two bodies in reach, the nearer outside the view and its margin and the farther inside them, the glaive leaves at the farther', () => {

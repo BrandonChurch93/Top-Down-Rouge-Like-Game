@@ -10,7 +10,7 @@
 //   1. in the gate's first minutes the tracked files that are not checked out are sorted by the two rules
 //      the checked-out files are searched under (not binary by name, no larger than the limit; the size is
 //      the host's, from the listing M15 reads anyway), and the blobs of the text files are fetched by name,
-//      in one call (holdUnheld);
+//      in one call that is asked again where the remote cut it (holdUnheld);
 //   2. M15 then reads those blobs from the clone's objects (`git cat-file --batch`), with no call to the
 //      remote, and searches each as it searches a file (searchUnheld);
 //   3. what could not be searched is counted and said with its reason (unheldWords), and is red where the
@@ -19,7 +19,7 @@
 // the clone happens to hold its blob, and is counted as not searched if it does not.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { FETCH_BY_NAME, missingOf } from './git-hold.mjs';
+import { askOrigin, fetchByName, missingOf } from './git-hold.mjs';
 import { KEY_PATTERNS, KEY_SET_TO_VALUE, keysIn } from './gate2.mjs';
 
 /** A file that is binary by its name: a picture, a sound, a film, a font, an archive. It is sized and not searched. */
@@ -75,28 +75,29 @@ export function unheldOf({ entries, checkedOut, sizes, limitBytes = TEXT_LIMIT_B
 
 /**
  * The gate's first minutes: the clone is made to hold the blobs of the text files it did not check out.
- * Those it lacks are fetched by name, in one call; no blob of a binary file, of a large one or of one of no
- * known size is asked for.
- * @param {{ root: string, entries: { mode: string, sha: string, path: string }[], checkedOut: (path: string) => boolean, sizes: Map<string, number> | null, fetch?: boolean, limitBytes?: number }} m
- *   fetch false: nothing is asked of the remote (the gate's --no-remote)
- * @returns {ReturnType<typeof unheldOf> & { want: { mode: string, sha: string, path: string }[], asked: number, missing: number, fetched: number, fault: string | null }}
+ * Those it lacks are fetched by name, in one call that is asked again where it leaves a blob missing
+ * (tools/lib/git-hold.mjs, fetchByName); no blob of a binary file, of a large one or of one of no known size
+ * is asked for.
+ * @param {{ root: string, entries: { mode: string, sha: string, path: string }[], checkedOut: (path: string) => boolean, sizes: Map<string, number> | null, fetch?: boolean, limitBytes?: number, ask?: typeof askOrigin }} m
+ *   fetch false: nothing is asked of the remote (the gate's --no-remote); ask: one call of the remote (the tests')
+ * @returns {ReturnType<typeof unheldOf> & { want: { mode: string, sha: string, path: string }[], asked: number, missing: number, fetched: number, again: string, fault: string | null }}
  *   want: the files M15 searches if the clone holds them (the text files and the unsized); asked: the blobs
  *   of the text files; missing: how many of them the clone lacked; fetched: how many it got
  */
-export function holdUnheld({ root, entries, checkedOut, sizes, fetch = true, limitBytes = TEXT_LIMIT_BYTES }) {
+export function holdUnheld({ root, entries, checkedOut, sizes, fetch = true, limitBytes = TEXT_LIMIT_BYTES, ask = askOrigin }) {
   const sorted = unheldOf({ entries, checkedOut, sizes, limitBytes });
   const shas = [...new Set(sorted.text.map((e) => e.sha))];
-  const out = { ...sorted, want: [...sorted.text, ...sorted.unsized], asked: shas.length, missing: 0, fetched: 0, fault: /** @type {string | null} */ (null) };
+  const out = { ...sorted, want: [...sorted.text, ...sorted.unsized], asked: shas.length, missing: 0, fetched: 0, again: '', fault: /** @type {string | null} */ (null) };
   const before = missingOf(root, shas);
   if (before.fault !== null) return { ...out, missing: before.missing.length, fault: before.fault };
   out.missing = before.missing.length;
   if (before.missing.length === 0 || !fetch) return out;
-  const got = spawnSync('git', FETCH_BY_NAME, { cwd: root, input: `${before.missing.join('\n')}\n`, maxBuffer: BUFFER, env: quiet() });
-  const after = missingOf(root, before.missing);
-  out.fetched = before.missing.length - after.missing.length;
-  if (after.fault !== null || after.missing.length) {
+  const got = fetchByName({ root, shas: before.missing, ask });
+  out.fetched = got.fetched;
+  out.again = got.again;
+  if (got.fault !== null || got.missing.length) {
     out.fault = `${before.missing.length} of ${shas.length} blobs of the text files not checked out are not in this clone and could not be fetched by name ` +
-      `(git fetch exit code ${got.status ?? 'none'}: ${lastLine(got.stderr) || got.error?.message || 'no word'}); ${after.missing.length} still missing, the first is ${after.missing[0] ?? 'not said'}`;
+      `(${got.said}); ${got.missing.length} still missing, the first is ${got.missing[0] ?? 'not said'}`;
   }
   return out;
 }

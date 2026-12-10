@@ -431,6 +431,7 @@ describe('the judge of the outline as baked', () => {
 const NOT_JUDGED_PARTS: Readonly<Record<string, string>> = {
   'body-la1-warchief-standard': 'a thing a boss stands up, no body of the rules\' roster: the record names it (notJudged, "a boss\'s part, no body")',
   'body-la1-castellan-vane-pikes': 'the lord\'s pikes, a thing he sets down, no body of the rules\' roster; NOT JUDGED (the lord himself is judged since Dec 6, 2026, the lead\'s order for T53)',
+  'body-la1-great-barrel': 'the Powder-Badger\'s barrel, a thing he sets down, no body of the rules\' roster; NOT JUDGED (its edge is its own part\'s, the giants\' painter\'s; in pack la1 since the round of Dec 9, 2026)',
 };
 
 /** Every part named `body-<land>-...` of every pack of the game (public/assets/<pack>/pack.json), with its land. */

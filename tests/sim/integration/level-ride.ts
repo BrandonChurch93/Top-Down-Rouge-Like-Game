@@ -1,10 +1,12 @@
-// THE FIGHTER'S RIDE OF A LEVEL OF THE FIRST LAND: one whole ride of the bed's fighter (bed.ts, FightRider;
+// THE FIGHTER'S RIDE OF A LEVEL: one whole ride of the bed's fighter (bed.ts, FightRider;
 // tests/sim/integration/fight-rider.test.ts holds that he is what his name says) on one level, on the real
 // modules, under the bed's guards at every tick. Each level has a test file of its own, so that the rides
 // are ridden side by side and a red names its level.
 // WHY: the bed's whole rides stand on the first level alone; the levels after it were ridden by no test
 // of the bed. A player who clears the first level meets the next within his first sitting.
-// THE LEVELS THAT HAVE A FILE: the second to the tenth (the first has the bed's whole rides).
+// THE LEVELS THAT HAVE A FILE: of the first land the second to the tenth (the first has the bed's whole
+// rides), level-2-ride.test.ts to level-10-ride.test.ts; of each land after it the first, the level a
+// player who took the land before meets next, land-2-ride.test.ts to land-8-ride.test.ts.
 // HOW A FIGHT MAY END (the lead's ruling of Dec 7, 2026, 9:17 AM MT: "every fight begun, and each ended
 // by a kill or by bossEscaped of a boss whose card is a Runners. A ride where any other boss gets away,
 // or a fight never ends, is red"): the sixth and the seventh level send the Fox Plunder-Rider, a Runner's
@@ -23,8 +25,9 @@
 // recipe chosen at a chest was made, one for one (`chestEnds` below; level-chests.test.ts its control);
 // the bed's guards find no fault at any tick.
 // NOT HELD: the replay's check and the resume (the bed's whole rides of the first level hold them); a
-// ride that is not kept alive; the second seed; the data's own start of the view; any land but the first.
-// No number of the game is typed: the level is a row of the data's first land, its length and its fights
+// ride that is not kept alive; the second seed; the data's own start of the view; a level after the first
+// of any land but the first (throwaway rides of them, said in work/INTEGRATION.md, hold nothing).
+// No number of the game is typed: the level is a row of a land of the data, its length and its fights
 // are that row's, the seed is the bed's, and every count is of what the ride met.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { NO_TICK, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
@@ -104,11 +107,12 @@ export function chestEnds(chests: Pick<BedRun['facts']['chests'], 'dropped' | 'o
 }
 
 /**
- * The tests of the fighter's ride of one level of the data's first land. `place`: the level's place in
- * that land's list, counted from nought (the list's own order, no number of the game).
+ * The tests of the fighter's ride of one level of a land of the data. `place`: the level's place in that
+ * land's list, counted from nought (the list's own order, no number of the game). `landPlace`: the land's
+ * place in the data's list of lands, counted from nought; the first land where none is given.
  */
-export function levelRide(place: number): void {
-  const land = data.tables.levels[NONE]!;
+export function levelRide(place: number, landPlace: number = NONE): void {
+  const land = data.tables.levels[landPlace]!;
   const row = land.levels[place]!;
   const id = levelId({ land: land.number, level: row.level });
   const level = data.level(id);

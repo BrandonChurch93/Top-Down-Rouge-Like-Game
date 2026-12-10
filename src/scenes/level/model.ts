@@ -31,6 +31,7 @@ import { GateLeavers } from './gate-leaving';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
 import { landCodeOf } from './lands';
+import { RALLY_LOOK, RALLY_ROUND, isRallyOutline, rallyShapeOf } from './rally-outline';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
@@ -56,7 +57,7 @@ import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
-import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, rowFiguresOf } from './row-figures';
+import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
@@ -551,7 +552,7 @@ export class SceneModel {
   private readonly wallSolids: WallSolid[] = [];
   private readonly wallSolidsMade: WallSolid[] = [];
   /** The figures of the rows in this picture (row-figures.ts), the highest first; used again from picture to picture. */
-  private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1 }[] = [];
+  private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }[] = [];
   /** The land rules' patches that fade after their live time (patch-fades.ts; the mapper's row O1898): the scene's own copies, moved once a tick. */
   private readonly patchFades = new PatchFades();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
@@ -975,6 +976,8 @@ export class SceneModel {
   private landCode = '';
   /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
   private veterans = false;
+  /** The shape word of a War Banner's outline on the run's level's land (rally-outline.ts, rallyShapeOf): read once a level, with the land's code. */
+  private rallyShape: string = RALLY_ROUND;
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -2648,7 +2651,7 @@ export class SceneModel {
       const box = bar ? laidBoxOf(bar, pointL, this.figuresPt, this.auraBox) : null;
       if (!bar || !box) continue;
       for (const o of this.out) {
-        if (o.id !== id || o.mark !== AURA_MARK || (o.kind !== 'warning' && o.kind !== 'hazard')) continue;
+        if (o.id !== id || o.mark === undefined || markFamilyOf(o.mark) !== AURA_MARK || (o.kind !== 'warning' && o.kind !== 'hazard')) continue;
         const dx = Math.max(Math.abs(bar.x + box.x0 - o.x), Math.abs(bar.x + box.x1 - o.x));
         const dy = Math.max(Math.abs(bar.y + box.y0 - o.y), Math.abs(bar.y + box.y1 - o.y));
         const clear = Math.hypot(dx, dy) + AURA_BAR_GAP_L;
@@ -2732,6 +2735,7 @@ export class SceneModel {
       const ref = parseLevelId(id);
       this.landCode = landCodeOf(ref.land);
       this.veterans = ref.level >= veteranFromLevel();
+      this.rallyShape = rallyShapeOf(this.landCode);
       this.landId = id;
     }
     return this.landCode;
@@ -4212,6 +4216,21 @@ export class SceneModel {
     // is; after the kegs of the same place in the order. Only where a painter answers the regular look.
     const figures = this.rowFigures;
     let figuresCount = 0;
+    const putFigure = (x: number, y: number, r: number, look: string, facing: 1 | -1, form: EnemyForm): void => {
+      let at = figures[figuresCount];
+      if (!at) {
+        at = { x: 0, y: 0, r: 0, look: '', facing: 1, form: FIGURE_FORM };
+        figures.push(at);
+      }
+      at.x = x; at.y = y; at.r = r; at.look = look; at.facing = facing; at.form = form;
+      figuresCount++;
+      // The highest first, a figure after those of its own height listed before it: put in its place as it comes.
+      for (let k = figuresCount - 1; k > 0 && figures[k - 1]!.y > figures[k]!.y; k--) {
+        const up = figures[k - 1]!;
+        figures[k - 1] = figures[k]!;
+        figures[k] = up;
+      }
+    };
     for (const h of state.hazards) {
       const row = rowFiguresOf(h);
       if (row.length === 0) continue;
@@ -4221,27 +4240,28 @@ export class SceneModel {
         if (look === null) continue;
         const r = figureRadius(f.body);
         if (!seen(f.x, f.y, r)) continue;
-        let at = figures[figuresCount];
-        if (!at) {
-          at = { x: 0, y: 0, r: 0, look: '', facing: 1 };
-          figures.push(at);
-        }
-        at.x = f.x; at.y = f.y; at.r = r; at.look = look; at.facing = facing;
-        figuresCount++;
-        // The highest first, a figure after those of its own height listed before it: put in its place as it comes.
-        for (let k = figuresCount - 1; k > 0 && figures[k - 1]!.y > figures[k]!.y; k--) {
-          const up = figures[k - 1]!;
-          figures[k - 1] = figures[k]!;
-          figures[k] = up;
+        putFigure(f.x, f.y, r, look, facing, FIGURE_FORM);
+      }
+    }
+    // THE FALSE FIGURES OF A LORD (row-figures.ts, lordFiguresOf; BossFight.figures, B14; row O760): each a
+    // body's item as a row's figure is, in the form and the size of the fight's own body, facing as it says.
+    const falseFigures = lordFiguresOf(state.boss);
+    if (falseFigures.length > 0) {
+      const lord = enemyById(state, state.boss!.enemyId);
+      if (lord) {
+        for (const f of falseFigures) {
+          const look = figureLook(f.body, lord.form);
+          if (look === null || !seen(f.x, f.y, lord.radius)) continue;
+          putFigure(f.x, f.y, lord.radius, look, f.facing, lord.form);
         }
       }
     }
     let figuresLaid = 0;
     const strength = figuresCount > 0 ? figureStrength() : 0;
-    const layFigure = (f: { x: number; y: number; r: number; look: string; facing: 1 | -1 }): void => {
+    const layFigure = (f: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }): void => {
       const it = this.item('enemy', FIGURE_ID, f.x, f.y, f.r);
       it.look = f.look;
-      it.form = FIGURE_FORM;
+      it.form = f.form;
       it.facing = f.facing;
       it.pale = strength;
     };
@@ -5674,7 +5694,7 @@ export class SceneModel {
     if (printed) it.mark = printed.kind;
     // An aura about the body that made it (kinds.ts, AURA_MARK): where its line begins is said once his small
     // bar is listed (auraBegins), so the hazard and its maker are kept for this picture alone.
-    if (printed && printed.kind === AURA_MARK && s.kind === 'circle' && h.owner === 'enemies' && h.ownerId >= 0) this.auras.push(h.id, h.ownerId);
+    if (printed && markFamilyOf(printed.kind) === AURA_MARK && s.kind === 'circle' && h.owner === 'enemies' && h.ownerId >= 0) this.auras.push(h.id, h.ownerId);
     // A swept fan's part that hurts (kinds.ts, DrawItem.part; src/contracts/world.ts, WorldItem.part, T52): on
     // a live fan whose printed word is of the sweep, the middle and the half angle of the rules' own live
     // shape, copied; the item's places and sizes stay the printed fan's (`s` above).
@@ -5696,6 +5716,12 @@ export class SceneModel {
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
     it.liveAt = h.liveAt;
     it.endAt = h.endAt;
+    // THE CARD OF THE MARK (the keeper's row O2565; the lead's sc65 of Dec 10, 2026, 1:08 AM MT; the
+    // contract's clause at src/contracts/world.ts, WorldItem.card, "ON AN ITEM OF A HAZARD"): the code its
+    // maker wrote on the hazard (src/sim/contract/types.ts, Hazard.card: the rules' one word for it), on every
+    // row of it: a mark in its tell and its strike, a warning, a shot. Absent where he wrote none or '';
+    // never read from his own bag (`own`). No `state`, `stateSince` or `until` comes with it.
+    if (h.card !== undefined && h.card !== '') it.card = h.card;
     let spawn = false;
     if (!shot && isNeutralHazard(h) && isSolidHazard(h)) {
       // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID): neutral, a look of its own, its
@@ -5718,6 +5744,17 @@ export class SceneModel {
       // neutral mark the marks' painter draws in toward its centre. To undo: this one line.
       spawn = printed !== null && printed.kind === SPAWN_MARK && h.owner === 'boss' && s.kind === 'circle';
       if (spawn) it.look = ENTRY_MARK_LOOK;
+      // The War Banner's outline (rally-outline.ts; kit/REQUESTS.md R129, the mapper's row O1315): the look
+      // of its own and the shape word of the level's land, where a painter answers the look. Its place among
+      // the marks is the hazard's (underMarks: under every other); every other field is as on any mark.
+      // PICK (R131's rule of the pennant, kinds.ts, STATUS_RALLIED: "lists it only where a painter answers
+      // it"; the look is no look of WARNING_LOOKS, which tests/world/marks/looks.test.ts holds equal to the
+      // marks' painter's cases): with no painter for it the outline stays the look `neutral`, as before, and
+      // the scene builds no stand-in of the outline's own. To undo: drop the ask of lookFor.
+      else if (isRallyOutline(h) && lookFor('warning', RALLY_LOOK, h.phase)) {
+        it.look = RALLY_LOOK;
+        it.shape = this.rallyShape;
+      }
     } else if (!shot && isNeutralHazard(h)) {
       // A mark that hurts nobody and has no effect (kinds.ts, isNeutralHazard: it deals nothing): the
       // warning of an event (the director's ground mark), drawn as a notice. The ring's gap is read from the
@@ -5994,8 +6031,8 @@ export class SceneModel {
    *    with no case of his is red in his test): the look `neutral` with the shape `capsule`, which he draws
    *    as a neutral lane's broken sides. To undo both: a look of the seam's own when he has its case.
    *  - A solid prop (pikes) is a raised solid of the field when the field laid it (LordProp.barrier): it
-   *    stands in state.field.barriers and is drawn from there (list: the raised solids); a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
-   *    drawn by the scene: NOT DONE). Neither is laid here.
+   *    stands in state.field.barriers and is drawn from there (list: the raised solids); a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14:
+   *    laid among the bodies, row-figures.ts, lordFiguresOf). Neither is laid here.
    *  - Every other prop.
    *    PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
    *    Sovereign's 'rim' is one, game-plan/ENEMIES-lords.md l.409, and src/sim/contract/types.ts l.1053 to
@@ -6545,8 +6582,9 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
 function shapeLayer(look: string, kind: string | undefined, what: string | undefined, state?: string): ShapeLayer {
   // A snare that has sprung is no ground look: over the bodies, as every other shape (kinds.ts, isSprungSnare).
   if (isGroundShape(look, kind, what, state)) return SHAPE_LAYER.ground;
-  // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring.
-  if (isShapeUnderTheMarks(look, kind)) return SHAPE_LAYER.underMarks;
+  // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring; and by its
+  // word (SHAPES_UNDER_THE_MARKS_BY_WORD): the Wild Hunt's mark.
+  if (isShapeUnderTheMarks(look, kind, what)) return SHAPE_LAYER.underMarks;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
 }
 

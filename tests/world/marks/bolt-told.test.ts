@@ -25,6 +25,17 @@
 //     - a piece's own `t` is read no more.
 //   With `boltOver` (a whole number from 1 on): the piece the number names lays its end toward the mouth
 //   whole, round, with its outline and its pale line above the bodies; the thing is told (the fill whole).
+//   With `boltGround` (MARKS 202, Dec 9, 2026; the contract's word of that day, WorldItem.boltGround, the
+//   contract builder's 92e5f46b: "the place of boltPath at which the first piece still listed on the ground
+//   begins: the count of the thing's pieces, from its first and with no piece skipped, that are listed on
+//   the ground no more: over, or flying as the shot; a whole number from boltOver to the list's places less
+//   one ... With it a painter of the mark on the ground lays nothing under a piece that flies: the line on
+//   the ground begins at the place of boltPath that the number names ... Absent: ... a painter begins the
+//   ground line at boltOver as before the number"): the piece THAT number names lays the round closed end,
+//   as the piece a count of pieces over names does, part for part, and the thing is told; a number that
+//   is no whole number from the count over to the pieces of the list is no word: the line begins at the
+//   count over. The word is read by its name off the item: it stands in the contract of this tree once the
+//   contract's sha is in a main under it; the test lays it by hand as it lays the other two.
 //   PICKS, each said in the report:
 //     - a share that is a number outside 0 to 1 is held to 0 or 1, as `t` is; one that is no number is no
 //       word: the piece as before the number;
@@ -117,7 +128,7 @@ const SLICES_OF_AN_END = 16;
 const RIM_IN = 0.006;
 const EVEN = EVEN_OF.map((of) => lineOf(Array.from({ length: of.pieces }, (_, k) => ({ len: of.chord - (k === 0 || k === of.pieces - 1 ? EVEN_R : 0), bend: k === 0 ? 0 : of.bend })), EVEN_R));
 
-type Words = { boltTold?: unknown; boltOver?: unknown };
+type Words = { boltTold?: unknown; boltOver?: unknown; boltGround?: unknown };
 /** The item of the `k`th piece: a capsule along its middle line, in its tell at its own share, the list and the two numbers laid on it by hand. */
 function piece(line: Line, k: number, words: Words = {}, more: Partial<WorldItem> = {}, own: readonly number[] = OWN): WorldItem {
   const a = line.joints[k]!;
@@ -511,6 +522,42 @@ describe('a bent bolt that says how far its tell has run wears ONE fill and ONE 
     // The count alone, with no share: the end is closed all the same, and the fill stays the piece's own.
     const closed = reader(darks(paint(piece(LINE, 1, { boltOver: 1 }, { t: 0 }))));
     for (const [x, y] of nearEnd(LINE, 1, n.outsetL - w.dark / 2)) expect(closed(x, y)).toBeGreaterThan(0);
+  });
+
+  it('THE GROUND LINE BEGINS WHERE boltGround SAYS (a piece that flies as the shot is on the ground no more and is not over): the piece it names lays its end toward the mouth whole and round, as the piece a count of pieces over names, part for part; the thing is told', () => {
+    // The first piece flies: none is over, and the line on the ground begins at the second.
+    const flying = { boltTold: 1, boltOver: 0, boltGround: 1 };
+    for (const k of [1, 2]) expect(same(paint(piece(LINE, k, flying)), paint(piece(LINE, k, { boltTold: 1, boltOver: 1 })))).toBe(true);
+    // It is not the piece as before the number, parted straight at its joint toward the mouth.
+    expect(same(paint(piece(LINE, 1, flying)), paint(piece(LINE, 1, { boltTold: 1, boltOver: 0 })))).toBe(false);
+    const dark = reader(darks(paint(piece(LINE, 1, flying))));
+    const pale = reader(paint(piece(LINE, 1, flying, { line: true })));
+    let edge = 0;
+    for (const [x, y] of nearEnd(LINE, 1, n.outsetL - w.dark / 2)) { expect(dark(x, y)).toBeGreaterThan(0); edge++; }
+    for (const [x, y] of nearEnd(LINE, 1, n.outsetL - w.dark - w.pale / 2)) expect(pale(x, y)).toBeGreaterThan(0);
+    expect(edge).toBe(180);
+    // One over and the next flying: the last piece alone stands, as with two over.
+    expect(same(paint(piece(LINE, LAST, { boltTold: 1, boltOver: 1, boltGround: 2 })), paint(piece(LINE, LAST, { boltTold: 1, boltOver: 2 })))).toBe(true);
+    // With a piece flying the thing is told: a lesser share is read as whole.
+    for (const k of [1, 2]) expect(same(paint(piece(LINE, k, { ...flying, boltTold: 0.3 })), paint(piece(LINE, k, flying)))).toBe(true);
+    // The number alone, with no share and no count: the end is closed all the same, and the fill stays the piece's own.
+    const closed = reader(darks(paint(piece(LINE, 1, { boltGround: 1 }, { t: 0 }))));
+    for (const [x, y] of nearEnd(LINE, 1, n.outsetL - w.dark / 2)) expect(closed(x, y)).toBeGreaterThan(0);
+  });
+
+  it('boltGround equal to the count over, or absent, is the piece as before the number; one that is no whole number from the count over to the list\'s pieces is no word: the line begins at the count over; a piece before the number, listed all the same, is painted whole', () => {
+    for (let k = 0; k < PIECES.length; k++) {
+      expect(same(paint(piece(LINE, k, { boltTold: 0.5, boltOver: 0, boltGround: 0 })), paint(piece(LINE, k, { boltTold: 0.5, boltOver: 0 })))).toBe(true);
+      expect(same(paint(piece(LINE, k, { boltTold: 0.5, boltGround: 0 })), paint(piece(LINE, k, { boltTold: 0.5 })))).toBe(true);
+      const over = paint(piece(LINE, k, { boltTold: 1, boltOver: 1 }));
+      expect(same(paint(piece(LINE, k, { boltTold: 1, boltOver: 1, boltGround: 1 })), over)).toBe(true);
+      // No word: no number, no whole number, one past the list's pieces, one below the count over.
+      for (const no of [Number.NaN, Infinity, -1, 1.5, PIECES.length + 1, 'one', null, {}, 0]) expect(same(paint(piece(LINE, k, { boltTold: 1, boltOver: 1, boltGround: no })), over)).toBe(true);
+    }
+    // The red control of this clause: a word that IS one is read (the last piece alone, not the second's neighbour).
+    expect(same(paint(piece(LINE, LAST, { boltTold: 1, boltOver: 1, boltGround: 2 })), paint(piece(LINE, LAST, { boltTold: 1, boltOver: 1 })))).toBe(false);
+    const { boltPath: _none, ...bare } = piece(LINE, 0, {}, { mark: PLAIN }) as WorldItem & { boltPath?: unknown };
+    expect(same(paint(piece(LINE, 0, { boltTold: 1, boltOver: 0, boltGround: 1 })), paint(bare as WorldItem))).toBe(true);
   });
 
   it('THE LEVER IS ON: with no word (as the rules lay it) and under the plain word of a Bolt line a piece wears the two numbers alike, part for part, and not as with no list', () => {

@@ -24,9 +24,8 @@
 // of his slot, the knight's health filled, and the rider who keeps by him (KeepByRider: the card's When, l.516,
 // "Rider within 2.60 L"; its Changes, l.525, "if rider stays inside 2.60 L"). The knight is given no level, so
 // that he does not fell the elite before its cards. Each ride ends when the elite is gone or the next fight's
-// warning comes. What every ride is held to is said of each; that a Star-Turn is told at all is asked of the
-// rides together and of no one of them (MEASURED Dec 9, 2026, 5:49 PM MT, by a probe on the join over the
-// enemies builder's 2e38a8a5: 3 of the 10 rides told one, every ride struck one Cross).
+// warning comes. What every ride is held to is said of each; that the Cross comes again and that a Star-Turn
+// is told are asked of the greater part of the rides and of no one of them (said at the two tests, below).
 //
 // No number of the game is typed here: the levels are read from the data's `elite_veteran_from_level`, the
 // slots from the director's own reading of the plan's table (eliteSlots).
@@ -127,9 +126,30 @@ describe('Land 8: the veteran Judicator\'s Cross and Star-Turn, ridden by the te
     expect(starTells.filter((s) => s.recovered && !struck.has(s.hazard)).map(where)).toEqual([]);
   });
 
-  // Without a Star-Turn the two tests of it above would say nothing. It is asked of the rides together: no one
-  // ride is leaned on, and the case itself is driven by the elites' own test on their bed.
-  it('the rides together tell a Star-Turn', () => {
-    expect(cases.map((c) => ridden(c).starTells.length).reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+  // THE CROSS COMES AGAIN (the lead's ruling ld8g of Dec 9, 2026, 7:35 PM MT, on game-plan/ENEMIES-elites.md
+  // l.518, "Rider within 2.60 L after Cardinal Bastion March or while March is on cooldown": "after the first
+  // card means once that card has been made in this fight; from then the Cross comes whenever its own When
+  // holds and its own Cooldown ... is over, so a knight who keeps at the Judicator's feet meets the Cross and
+  // its Star-Turn again and again"; cured by the elites builder's 5aeb729c on agent/land-2, who drives the
+  // case on the elites' bed, tests/sim/enemies/elites/second-card-after-first.test.ts). Before that cure every
+  // ride of this file held ONE Cross and 3 of the 10 a Star-Turn (MEASURED Dec 9, 2026, 6:34 to 6:49 PM MT).
+  // IT IS ASKED OF THE GREATER PART OF THE RIDES AND OF NO ONE OF THEM: a start of his is refused where the
+  // knight has no way out (ENEMIES-behaviours.md l.39, "Keep a way out"; l.525, "if ... safe route holds"),
+  // and the hand's knight, who is given no level and cannot fall, stands in a crowd that only grows.
+  // MEASURED on the join over 5aeb729c (Dec 9, 2026, between 9:03 and 9:11 PM MT, both read from the clock): 9 of the 10 rides told the Cross again (6
+  // Crosses in each of 8) and 9 told a Star-Turn; on LA8.10, seed 20261202, the Cross's When held to the end and
+  // the way out did not (read by a line of print, taken out again). "The greater part" is a count of the test's
+  // rides and no number of the game. Without a Star-Turn the two tests of it above would say nothing.
+  const tellsOf = (said: Said[]): number => new Set(said.map((s) => s.tick)).size;
+  const most = (held: boolean[]): boolean => held.filter((h) => h).length > held.length - held.filter((h) => h).length;
+
+  it('in the greater part of the rides the Cross is struck again after its first (l.518, as ruled)', () => {
+    const again = cases.map((c) => tellsOf(ridden(c).crossStrikes) > tellsOf(ridden(c).crossStrikes.slice(0, 1)));
+    expect(most(again), `the Cross came again in ${again.filter((h) => h).length} of ${again.length} rides`).toBe(true);
+  }, cases.length * HAND_MS);
+
+  it('in the greater part of the rides a Star-Turn is told (l.525)', () => {
+    const told = cases.map((c) => ridden(c).starTells.length > 0);
+    expect(most(told), `a Star-Turn was told in ${told.filter((h) => h).length} of ${told.length} rides`).toBe(true);
   }, cases.length * HAND_MS);
 });

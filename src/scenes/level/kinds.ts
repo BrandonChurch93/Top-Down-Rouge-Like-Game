@@ -1830,13 +1830,12 @@ export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
  */
 export const RINGS_UNDER_THE_MARKS: readonly RingLook[] = ['level'];
 /**
- * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
- * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
- * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
- * comparison of a list whose type cannot hold the word (TS2367). The narrow type comes back when that test
- * no longer names it.
+ * The list as other parts read it, typed by its own words (RingLook). It stood widened to plain words while
+ * the effects' painter's test compared each word of it with `riderHit` (strict tsc refuses the comparison
+ * of a list whose type cannot hold the word, TS2367); that test names the word no more
+ * (tests/world/effects/rings.test.ts), so the narrow type is back.
  */
-export const RING_LOOKS: readonly string[] = RING_LOOK_WORDS;
+export const RING_LOOKS: readonly RingLook[] = RING_LOOK_WORDS;
 
 /**
  * The look, on the kind `ring`, of the gold cue of an elite going off at a boss's warning (kit/REQUESTS.md
@@ -2164,6 +2163,31 @@ export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: An
   [PYRE_LOOK, 'ring'],
 ];
 
+/** The Wild Hunt: the look of its shapes, the weapon's id (src/sim/weapons/the_wild_hunt.ts). */
+export const HUNT_LOOK = 'the_wild_hunt';
+/**
+ * The Wild Hunt's word of the shape that marks a body (WeaponShape.what; the weapons' builder's 14e03ea5,
+ * src/sim/weapons/shape_hits.ts, MARK, as the effects' painter quotes it: "one a marked body, r his
+ * hurtRadius, phase live, no flight, hits nothing").
+ * PICK (his file with the word is not under this tree): the word by its name here. To undo: his MARK
+ * imported in its place on the day it is.
+ */
+export const HUNT_MARK = 'mark';
+/**
+ * THE WEAPONS' SHAPES ON THE GROUND UNDER THE MARKS THAT ARE TOLD BY THEIR WORD TOO (the effects' painter's
+ * ask of Dec 9, 2026, 10:19 PM MT: "the circle of the_wild_hunt whose `what` is 'mark' ... listed ON THE
+ * GROUND UNDER THE DANGER MARKS AND THE BODIES, where the Pyre Nova's ring is ... the falcon's dive is a
+ * circle of the same look that says no word and must stay where it is, so the row needs the word"; why:
+ * "a ring of four arcs at the foe's feet ... listed as every other shape it lies over the foe's body"):
+ * the Wild Hunt's mark, live and kept alike, where the rows of SHAPES_UNDER_THE_MARKS lie.
+ * PICKS: (1) a list of its own beside SHAPES_UNDER_THE_MARKS, whose rows read no word, so the Pyre Nova's
+ * ring stays of the place whatever it says. (2) among the shapes of that place in the rules' own order
+ * (state.shapes), no order of the two looks named. To undo: drop the row.
+ */
+export const SHAPES_UNDER_THE_MARKS_BY_WORD: readonly (readonly [look: string, shape: AnyShape['kind'], what: string])[] = [
+  [HUNT_LOOK, 'circle', HUNT_MARK],
+];
+
 /** The Greatsword: the look of its shapes, the weapon's id (src/sim/weapons/greatsword.ts), plain and evolved alike. */
 export const SWORD_LOOK = 'greatsword';
 
@@ -2214,8 +2238,9 @@ export function isShapeReachUnderTheMarks(look: string, shape: string | undefine
 }
 
 /** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
-export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {
+export function isShapeUnderTheMarks(look: string, shape: string | undefined, what?: string): boolean {
   for (const [l, s] of SHAPES_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  for (const [l, s, w] of SHAPES_UNDER_THE_MARKS_BY_WORD) if (l === look && s === shape && w === what) return true;
   return false;
 }
 
@@ -2677,7 +2702,9 @@ export function hitFlashMostPerS(word: string = FLASHING.on): number {
  * The colour of the pulse a foe's body shows when a hit lands on it (kit/addenda/047, rule 1: "The pulse a
  * foe's body shows at a hit is drawn in `HitFlash_rgb`"; rule 2: "Every painter that lays the pulse reads the
  * colour from the data, and none types it: ... and the scene's stand-ins"), as the number a stand-in lays.
- * The knight's own flash is not this one (rule 4: "The knight is not ruled here"; standin-style.ts, riderFlash).
+ * The stand-in knight's own flash at a hit is laid in it too (the mapper's row O2515; table.ts, rider; rule 4:
+ * "The knight is not ruled here. His own flash at a hit stays as it is built until a sheet of his shows it in
+ * this colour").
  */
 export function hitFlashColour(): number {
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('HitFlash_rgb'));
