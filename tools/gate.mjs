@@ -1734,10 +1734,11 @@ function remoteSizes() {
     if (r.error || r.status !== 0) throw new Error(r.error ? 'the gh command is not on this machine' : (r.stderr || 'gh api failed').trim());
     return JSON.parse(r.stdout);
   };
-  // A call whose answer comes cut is asked again, a named count of times (tools/lib/host-listing.mjs).
-  const { sizes, calls, again } = listingOf({ api, tree: git('rev-parse', 'HEAD^{tree}').stdout.trim() });
+  // A call whose answer comes cut is asked again, a named count of times, and a tree whose whole answer comes
+  // at no try is listed by its folders (tools/lib/host-listing.mjs).
+  const { sizes, calls, again, byFolder, tries } = listingOf({ api, tree: git('rev-parse', 'HEAD^{tree}').stdout.trim() });
   const tracked = git('ls-files', '-z').stdout.split('\0').filter(Boolean);
-  return { commit, sizes, calls, again, missing: tracked.filter((p) => !sizes.has(p)).length };
+  return { commit, sizes, calls, again, byFolder, tries, missing: tracked.filter((p) => !sizes.has(p)).length };
 }
 
 // ---- PLAY: the level plays from Main to its results in the three windows with each of the three inputs.
