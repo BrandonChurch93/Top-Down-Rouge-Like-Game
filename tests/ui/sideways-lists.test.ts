@@ -21,9 +21,10 @@
 // What the walk found is printed, not typed. No number of the game is typed here.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
+import { ACROSS } from '../../src/ui/compose';
 import type { Composed, Control, Scroll } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { composedOf } from './binders/g2-kit';
+import { composedOf, FAMILIES } from './binders/g2-kit';
 import { READS_FILES_MS } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
@@ -48,6 +49,8 @@ function reachOf(el: LayoutElement): number {
   walk(el.children ?? [], 0);
   return far;
 }
+/** True where some of a box lies in a window. */
+const sightOf = (r: { x: number; y: number; width: number; height: number }, w: { x: number; y: number; width: number; height: number }): boolean => r.width > 0 && r.height > 0 && r.x < w.x + w.width - NEAR && w.x < r.x + r.width - NEAR && r.y < w.y + w.height - NEAR && w.y < r.y + r.height - NEAR;
 /** True of a window that holds a thing to press, however deep. */
 const holdsControl = (el: LayoutElement): boolean => (el.children ?? []).some((kid) => kid.role !== undefined || holdsControl(kid));
 /** The windows of a file cut sideways over more than they show, each with how far its things reach past it, in the layout's units, and whether it is a row (the header). */
@@ -148,6 +151,47 @@ describe('a list that scrolls sideways scrolls (O68)', () => {
     console.log(`sideways-lists: ${windows} windows moved to their end stand there; ${waited} controls that a window cut at a side or hid are whole in it, side to side, once the row stands where they say`);
     expect(windows).toBeGreaterThan(0);
     expect(waited).toBeGreaterThan(0);
+  }, SIDEWAYS_MS);
+
+  it('a made-up window that names both lengths moves both ways, each place by itself; the bar of its way up and down stays at its right edge', () => {
+    for (const family of FAMILIES) {
+      // One made-up unit; a window two by two of them over a thing four by three, one mark in its far corner.
+      const UNIT = 100;
+      const SHOWN = 2;
+      const [WIDE, HIGH] = [SHOWN + SHOWN, SHOWN + 1];
+      const NAME = 'made-up map';
+      const mark: LayoutElement = { name: 'far mark', box: [(WIDE - 1) * UNIT, (HIGH - 1) * UNIT, UNIT, UNIT], fill: '#000' };
+      const map: LayoutElement = { name: NAME, box: [0, 0, SHOWN * UNIT, SHOWN * UNIT], clip: true, content_w: WIDE * UNIT, content_h: HIGH * UNIT, children: [mark] };
+      const file = { screen: 'made up', screen_id: 'made_up', shape: family, text_scale: 1, elements: [map] } as unknown as LayoutFile;
+      const rest = composedOf(file);
+      const down = rest.scrolls.find((sc) => sc.name === NAME)!;
+      const across = rest.scrolls.find((sc) => sc.name === `${NAME}${ACROSS}`)!;
+      expect(rest.scrolls.length, family).toBe(SHOWN);
+      expect(down.axis, family).toBeUndefined();
+      expect(across.axis, family).toBe('x');
+      expect(across.rect, family).toEqual(down.rect);
+      // As long each way as the thing is longer than the window: the px of one unit is the window's own.
+      const px = down.rect.width / (SHOWN * UNIT);
+      expect(down.over, family).toBeCloseTo((HIGH - SHOWN) * UNIT * px);
+      expect(across.over, family).toBeCloseTo((WIDE - SHOWN) * UNIT * px);
+      // The bar is the way up and down's: the sideways way carries none (SCHEMA.md l.156).
+      expect(down.bar, family).toBeDefined();
+      expect(across.bar, family).toBeUndefined();
+      // At rest the far mark is out of the window: nothing of it is drawn. Moved one way alone it is still out.
+      const drawn = (out: Composed): number => out.items.filter((item) => item.kind === 'rect' && item.piece === undefined && item.rect.width > down.bar!.width && sightOf(item.clip ?? item.rect, down.rect)).length;
+      expect(drawn(rest), `${family} at rest`).toBe(0);
+      expect(drawn(composedOf(file, file.elements, { scroll: { [down.name]: down.over } })), `${family} moved down alone`).toBe(0);
+      expect(drawn(composedOf(file, file.elements, { scroll: { [across.name]: across.over } })), `${family} moved sideways alone`).toBe(0);
+      const far = composedOf(file, file.elements, { scroll: { [down.name]: down.over, [across.name]: across.over } });
+      expect(drawn(far), `${family} moved both ways`).toBe(1);
+      // Each place by itself, and the bar where it stood: its track unmoved, its thumb at its foot.
+      const [downFar, acrossFar] = [far.scrolls.find((sc) => sc.name === down.name)!, far.scrolls.find((sc) => sc.name === across.name)!];
+      expect(downFar.at, family).toBeCloseTo(down.over);
+      expect(acrossFar.at, family).toBeCloseTo(across.over);
+      expect(downFar.bar, family).toEqual(down.bar);
+      expect(downFar.thumb!.x, family).toBe(down.thumb!.x);
+      expect(downFar.thumb!.y + downFar.thumb!.height, family).toBeCloseTo(down.bar!.y + down.bar!.height);
+    }
   }, SIDEWAYS_MS);
 
   it('no carried file holds a row longer than its window, cut sideways, with no word of how wide it is', () => {

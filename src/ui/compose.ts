@@ -156,6 +156,11 @@ export interface Control {
   stop?: { top?: number; bottom?: number; left?: number; right?: number };
   /** How far that list must have moved for the control to stand whole in its window; not there where it stands whole now. */
   reach?: number;
+  /**
+   * In a window that moves both ways (`ACROSS`): the Scroll that moves it sideways and how far that one must
+   * have moved for the control to stand whole in the window, side to side; not there where it stands whole so.
+   */
+  across?: { list: string; reach: number };
 }
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
@@ -175,6 +180,18 @@ export interface Scroll {
    */
   lead?: string;
 }
+/**
+ * A WINDOW THAT MOVES BOTH WAYS (a file that names `content_h` and `content_w` on one window: the iPad's World
+ * Map at Text size 150%, row O68) lays two Scrolls on its one rect: up and down under the window's own name,
+ * and sideways under that name with this ending, so that each place is kept by itself.
+ * PICK (game-plan/LEAD-RULINGS.md l.486, LR363: a list longer than its box scrolls, and names one way;
+ * research/round7/compose/SCHEMA.md l.154 to l.156 give a window `content_h` and, "the same sideways",
+ * `content_w`, and say nothing of one that carries both; game-plan/SCREENS-menus.md l.517 moves "the map"; the
+ * screens app builder's YES of Dec 10, 2026, 2:11 AM MT): two places of one window, each kept by itself, not
+ * one place of two numbers. A drag moves both (src/app/inputs/lists.ts), and a control says where the window
+ * must stand each way (`Control.reach`, `Control.across`).
+ */
+export const ACROSS = ' across';
 
 /**
  * A DEPTH OF THE PICTURE (`LayoutElement.depth`, set by a binder): where in `items` the element of that name
@@ -1174,7 +1191,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     }
   };
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
-  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
+  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; across?: { list: string; reach: number }; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
   /** The windows that move by their file's own word (`content_h`, `content_w`), the first of each length: its name, its way, its length in the file's units and in pixels, its scale. */
   const moved: { name: string; axis: 'x' | 'y'; units: number; scale: number; over: number }[] = [];
@@ -1559,8 +1576,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     // which scrolls top to bottom on the upright phone and pans left to right on the sideways one
     // (game-plan/SCREENS-menus.md l.517). A list cut at its top and foot alone (`clip: "y"`) is measured by its
     // rows, above.
-    const told: 'x' | 'y' | null = el.clip === true && el.content_h !== undefined ? 'y' : (el.clip === true || el.clip === 'x') && el.content_w !== undefined ? 'x' : null;
-    if (told !== null) {
+    // A WINDOW THAT NAMES BOTH (the iPad's World Map at Text size 150%) moves both ways: up and down first, under
+    // its own name, then sideways under its name with `ACROSS` (row O68: before it the sideways way was dropped,
+    // and the lands at the map's right edge were cut by the window and never brought whole).
+    const ways: ('x' | 'y')[] = [...(el.clip === true && el.content_h !== undefined ? ['y' as const] : []), ...((el.clip === true || el.clip === 'x') && el.content_w !== undefined ? ['x' as const] : [])];
+    /** The Scroll this window laid up and down, where it moves both ways: a control's first list. */
+    let down: string | null = null;
+    /** What the window holds ends here: the bar of its first way, laid after it, is not moved by its second. */
+    const held = items.length;
+    for (const told of ways) {
       const units = told === 'y' ? el.content_h! - box.height : el.content_w! - box.width;
       const over = Math.max(0, units * scale);
       if (over >= 1) {
@@ -1569,30 +1593,35 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // way by the same length, in the file's units, are one thing that moves: they stand at one place, kept
         // under the first one's name and in its pixels (`Scroll.lead` on the others).
         const lead = moved.find((m) => m.axis === told && m.units === units);
-        const name = lead?.name ?? el.name;
+        const own = told === 'x' && ways.length > 1 ? `${el.name}${ACROSS}` : el.name;
+        const name = lead?.name ?? own;
         const leadScale = lead?.scale ?? scale;
         const leadOver = lead?.over ?? over;
         const at = Math.min(over, Math.max(0, Math.min(leadOver, Math.max(0, options.scroll?.[name] ?? 0)) / leadScale * scale));
         if (lead === undefined) moved.push({ name, axis: told, units, scale, over });
         const by = told === 'y' ? { x: 0, y: -at } : { x: -at, y: 0 };
         const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
-        for (let i = from; i < items.length; i++) carry(items[i]!, by.x, by.y);
+        for (let i = from; i < held; i++) carry(items[i]!, by.x, by.y);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
         const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
-        scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
+        scrolls.push({ name: own, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
         // A control of the window: where the thing must stand for it to be whole in the window (as a list's, above), in the first window's pixels.
         for (let i = foundFrom; i < found.length; i++) {
           const f = found[i]!;
-          if (f.list !== undefined) continue;
-          f.list = name;
+          // The second way of a window that moves both: the control's own list is the first way's, and this way is told beside it (`across`).
+          const second = down !== null && f.list === down;
+          if (f.list !== undefined && !second) continue;
           const [start, size, edge, room] = told === 'y' ? [f.drawn.y, f.drawn.height, rect.y, rect.height] : [f.drawn.x, f.drawn.width, rect.x, rect.width];
           const before = edge - start;
           const after = start + size - (edge + room);
           const to = before > 0 || size > room ? at - before : after > 0 ? at + after : at;
           const reach = Math.min(over, Math.max(0, to));
+          if (second) { if (reach !== at) f.across = { list: name, reach: Math.min(leadOver, reach / scale * leadScale) }; continue; }
+          f.list = name;
           if (reach !== at) f.reach = Math.min(leadOver, reach / scale * leadScale);
         }
+        if (told === 'y' && ways.length > 1) down = name;
       }
     }
     if (el.clip !== undefined && el.clip !== false) {
@@ -1656,7 +1685,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   };
   const controls = found.map((f, i): Control => ({
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
-    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
+    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(f.across === undefined ? {} : { across: f.across }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
   // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word

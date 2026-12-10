@@ -61,7 +61,8 @@ import { DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
-import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
+import { Focus, oneEach, takeIntent } from './inputs/intents';
+import { dragged, placesFor, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1293,7 +1294,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const at = id === null ? null : `${core.screen().id}/${core.screen().moment}/${id}`;
     if (at !== followed) {
       followed = at;
-      const moved = listsFor(on, scrollAt);
+      // Each way the window moves (a map that moves both ways says its second in `across`: src/app/inputs/lists.ts).
+      const moved = placesFor(on, scrollAt);
       if (moved !== null) {
         scrollAt = moved;
         refresh();
@@ -1734,8 +1736,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // A finger still inside the stick's dead zone of its landing on a control has not begun to drag: nothing moves.
       if (taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy))) return;
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
-      // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156).
-      if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : list.axis === 'x' ? drag.x - p.x : drag.y - p.y);
+      // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156),
+      // and one that moves both ways follows it both ways (src/app/inputs/lists.ts `dragged`).
+      if (list !== undefined && drag.bar) scrollBy(list, barDrag(list, p.y - drag.y));
+      else if (list !== undefined) for (const m of dragged(composed!.scrolls, list, p.x - drag.x, p.y - drag.y)) scrollBy(m.list, m.by);
       drag.x = p.x;
       drag.y = p.y;
       return;
@@ -1750,8 +1754,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
-    // A wheel that turns one way alone moves a window that pans sideways too.
-    scrollBy(list, (list.axis === 'x' && e.deltaX !== 0 ? e.deltaX : e.deltaY) * core.window().deviceScale);
+    // A wheel that turns one way alone moves a window that pans sideways too; a window that moves both ways takes each turn its own way.
+    for (const m of wheeled(composed!.scrolls, list, e.deltaX * core.window().deviceScale, e.deltaY * core.window().deviceScale)) scrollBy(m.list, m.by);
     e.preventDefault();
   };
   const onPointerUp = (e: PointerEvent): void => {

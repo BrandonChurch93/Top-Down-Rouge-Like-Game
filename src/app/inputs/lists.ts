@@ -1,0 +1,54 @@
+// THE ROADS OF THE LISTS THAT SCROLL, worked out with no page under them (src/app/game.ts calls each): which
+// windows a drag and a wheel move and by how much, and where the lists stand once the one that holds a control
+// has been moved to show it whole. A window moves one way (a list up and down, a row sideways) or both (a map
+// that names `content_h` and `content_w`: src/ui/compose.ts `ACROSS`, row O68). No number of the game is here.
+import { ACROSS } from '../../ui/compose';
+import type { Scroll } from '../../ui/compose';
+import { listsFor } from './intents';
+
+/** One window moved: the Scroll and how many of its own pixels, positive down the list or along the row. */
+export interface Moved { list: Scroll; by: number }
+
+/**
+ * The other way of a window that moves both ways: the Scroll that moves the same window sideways for one that
+ * moves it up and down, and back; none for a window that moves one way.
+ */
+export function otherWay(scrolls: readonly Scroll[], sc: Scroll): Scroll | undefined {
+  if (sc.place !== true) return undefined;
+  return sc.axis === 'x'
+    ? scrolls.find((other) => other.place === true && other.axis !== 'x' && `${other.name}${ACROSS}` === sc.name)
+    : scrolls.find((other) => other.place === true && other.axis === 'x' && other.name === `${sc.name}${ACROSS}`);
+}
+
+/**
+ * What a pointer that drags a window moves: the window follows the pointer, so each way moves against the
+ * pointer's own (`dx`, `dy`: how far the pointer went right and down since it was last read). A list follows
+ * up and down alone, a row sideways alone, a window that moves both ways follows both.
+ */
+export function dragged(scrolls: readonly Scroll[], sc: Scroll, dx: number, dy: number): Moved[] {
+  const along = (list: Scroll): Moved => ({ list, by: list.axis === 'x' ? -dx : -dy });
+  const other = otherWay(scrolls, sc);
+  return other === undefined ? [along(sc)] : [along(sc), along(other)];
+}
+
+/**
+ * What a wheel over a window moves, `dx` and `dy` in the canvas's pixels. A wheel that turns one way alone moves
+ * a row that goes sideways alone too (a mouse has one wheel); a window that moves both ways takes each turn its own way.
+ */
+export function wheeled(scrolls: readonly Scroll[], sc: Scroll, dx: number, dy: number): Moved[] {
+  const other = otherWay(scrolls, sc);
+  if (other === undefined) return [{ list: sc, by: sc.axis === 'x' && dx !== 0 ? dx : dy }];
+  const [down, across] = sc.axis === 'x' ? [other, sc] : [sc, other];
+  return [{ list: down, by: dy }, { list: across, by: dx }].filter((m) => m.by !== 0);
+}
+
+/**
+ * The lists' places once the window of the control in focus has been moved to show it whole, each way it moves
+ * (a control's `list` and `reach`, and its `across` in a window that moves both ways), or null where nothing
+ * moves. As src/app/inputs/intents.ts `listsFor`, which knows the one way: game-plan/LEAD-RULINGS.md l.486,
+ * LR363: the keys and the pad have no wheel, so the focus moves the list.
+ */
+export function placesFor(on: { list?: string; reach?: number; across?: { list: string; reach: number } } | undefined, at: Readonly<Record<string, number>>): Record<string, number> | null {
+  const first = listsFor(on, at);
+  return on?.across === undefined ? first : { ...(first ?? at), [on.across.list]: on.across.reach };
+}
