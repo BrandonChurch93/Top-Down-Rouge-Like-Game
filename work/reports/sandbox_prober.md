@@ -2,6 +2,90 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 12:03 AM (clock read) MT: row O2087, the played checks open a judged window as its device opens it; row O1927 answered by today's runs
+
+WHAT IT IS. One head over 80dc3fb82 (taken by the lead's pr19 of 11:04 PM, Dec 9), branch agent/packs-t62.
+tests/doorways/ and this record alone: no path of src/, public/, the plan, a stored ride or the ledger.
+
+ROW O2087 ("the hand-paint check opens its windows by pixels: its rows for the iPad and the phones prove the
+computer's family"): CLOSED BY ME, and the row's words are HALF RIGHT.
+- MEASURED first, by a probe of mine (in no commit), Dec 9, 11:00:55 to 11:01:23 PM, the built page, the four
+  judged windows each opened four ways, `window.game.layout().family` read:
+  - the driven drive (`?mode=capture&window=<name>&scene=game`) opened by pixels: the window's OWN family in
+    all four. The driven drive lays the window by its name (src/capture/frame-interface.ts `namedWindow`: the
+    family, the px a point and the touch are the reference window's). So the row's words do NOT hold of the
+    hand-paint check, nor of the picture-memory check: their rows were of the true families.
+  - the address alone opened by pixels: the COMPUTER family in all four (ipad at scale 1.0667, the upright
+    phone at 0.6141, the sideways phone at 1.0917). So the row's words DO hold of three other files of mine:
+    the stand-in check, the ride-first measure and the self-pause probe. EVERY RUN OF THE STAND-IN CHECK
+    BEFORE THIS HEAD, in the iPad's and the phones' windows, proved the computer's family in a window of that
+    size, and so did the ride-first measure's lines for those windows in this record. Their wide rows stand.
+- MY PICKS, WITH THEIR REASONS.
+  1. The three checks at the address alone open each judged window by `openedAs(name).context`
+     (tests/doorways/window-opened.mjs, over the apps' builder's tests/app/true-window.mjs: points, px a
+     point, touch). One reckoning for both folders, so the two cannot part.
+  2. The two driven checks keep the browser's window they had: the page reads nothing of it there, and the
+     ledger's played rows were ridden so. They SAY the family laid, a judged line a window, so a change of the
+     drive would be red at once.
+  3. Every one of the five says the family the page lays beside the window's own.
+  4. The draw-cost check and the lost-context check are left: the first rides one window by the tools' own
+     seam (`SEAM.url`, the tools' builder's), the second no judged window by its px.
+- THE COMMITS. 7c101f00e (red first: tests/doorways/window-opened.test.ts 8 failed of 11, 11:04:32 to 11:04:36
+  PM) and 46d454e3e (the cure: 11 passed of 11).
+- MEASURED on 46d454e3e, each run alone, the built page of 10:19 PM (no path of src/ moved since):
+  - `node tests/doorways/stand-in-check.mjs trace`, 11:06:17 to 11:14:12 PM: EXIT 0, 86 PASS, 0 FAIL, last line
+    `stand-in: PASS`. The family laid: computer, ipad, upright_phone, sideways_phone. The check now reads other
+    screens than it did: the upright phone's Main menu stands with 5 pictures of the menus' own sizes, where
+    the same window opened by its px stood with 8 (the run of 10:49 PM). Line 7 (Defeat, row O2440) in the
+    true families: 10, 10, 11, 10 frames laid as Defeat before the way back, all with the ride in hand.
+  - `node tests/doorways/hand-paint-check.mjs` (no `--write`), 11:14:30 to 11:15:24 PM: EXIT 0, 13 PASS, 0 FAIL.
+  - `node tests/doorways/ride-first-measure.mjs dist=dist`, 11:30:59 to 11:34:31 PM: EXIT 0 (a measure, it
+    judges nothing). The four families laid. The Main menu laid with its controls 7,580 (wide), 7,225 (ipad),
+    7,384 (phoneUpright), 7,196 ms (phoneSideways) after the ride's end; 0 frames of the way back short of the
+    menu's pictures after its first row. The pointer's presses are taken in a window of touch.
+  - `node tests/doorways/self-pause-probe.mjs --rides=1 --seconds=10`, 11:34:38 to 11:35:38 PM: EXIT 0 (a
+    probe). 2 of 4 rides laid Pause with no press (the two phones, `focusLost` by the rules' own input; frames
+    of this software card over half a second apart). One ride a window: no figure to lean on.
+  - `node tests/doorways/picture-memory-check.mjs` (no `--write`), 11:36:32 PM to 12:00:36 AM: EXIT 0, 123
+    PASS, 0 FAIL, last line `picture-memory: PASS`. The heavy ride beside its land against the ledger's row:
+    wide 111,502,516 B (49,148 under), ipad 119,739,564 B (733,180 under), phoneUpright 119,555,248 B
+    (6,316,028 under), phoneSideways 120,124,584 B (2,306,044 under). NOTHING WRITTEN to the ledger.
+  - `npx tsc --noEmit`: exit 0. `npx vitest run tests/doorways`: 26 files passed, 183 tests passed, 3 expected
+    fails (hand-paint.test.ts's OWED rows).
+
+TWO THINGS FOUND ON THE WAY, both in the ride-first measure, both mended in 46d454e3e.
+- Its line "frames of the way back laid on the menu with fewer of its pictures than it stands with" said 1 in
+  three windows. LOOKED AT, since a menu shown short of its pictures is a fault by the ruling of row O732. It is
+  NO FAULT OF THE PAGE: the measure's watching begins before the page's own loop, so a row is read before its
+  frame is painted. MEASURED by the browser's own cast of what it shows, the wide window, 11:28:59 to 11:29:56
+  PM, one run: the row that first says the menu is laid held 1 of its 8 pictures; the picture shown for it was
+  still the frame before (the End the run panel); the next picture shown was the menu whole. The line now says
+  that first row apart. UNKNOWN, not looked for: whether a press in that one frame would fall on the menu's
+  controls under the old picture.
+- "What the menu stands with" was the last row after a fixed wait, and read 1 (ipad) and 0 (phoneUpright) in
+  two runs. It is now taken when two rows a rest apart count the same.
+- SEEN, NOT ACTED ON: the hand-paint check's counts on today's page are within every line (textures made 18 to
+  20 of 20, texts written 63 to 66 of 100, 0 pictures worked out in script), while its stored row
+  tests/doorways/hand-paint.row.json is of Dec 6 (tree 2ced2aef: 39 to 45 textures, 186 to 218 texts) and three
+  tests stand as expected fails on it. The row was not made again here (`--write` not run): it belongs to the
+  row of the new hand, not to O2087.
+
+ROW O1927 (five checks not run on the head of T55's trial): ANSWERED, for the keeper to close. T55's head is long
+under main; what a check says of it is said by the checks on the heads since. RUN BY ME on this head (main
+c0a13e39 under it): the stand-in check (above, PASS), the played ride without its writing (above, PASS), and
+`node tests/doorways/lost-context-check.mjs`, 12:01:12 to 12:02:27 AM: EXIT 0, 29 PASS, 0 FAIL, last line
+`lost-context: PASS` (it is red by design no more). The draw cost was run on main 82bb6099 (my mail of Dec 7,
+4:05 AM); NOT RUN again. The page check (tests/app/page-check.mjs, the apps' builder's) is NOT RUN by me: T57's
+landing commit d84a114e says 768 PASS, 0 FAIL of it, STATED there.
+
+A FACT GIVEN ME, 11:13 PM, Dec 9, by the kit builder (STATED by him, not measured by me): his KIT 127
+(78d6e9ed) moves ribbon.card to the hold `run` and to kit/ribbon.card.png; by my tool the peak goes 292.7 to
+292.9 MB of 300 and pipeline/PICTURE-MEMORY.tsv is "not current: make it again"; he did not touch the table.
+It is made anew over the joined head (the screens app builder has my yes to make it by the script alone; the
+played ride with `--write` stays mine). NOT DONE: no joined head is with me yet.
+
+MY ROWS STILL OPEN ON NOTHING: O612, O790, O1335, O1357, O1666, O1926. NOT BEGUN.
+
 ## Dec 9, 2026, 10:59 PM (clock read) MT: row O2440 closed by a fall on the page, and the four rows of pr17 that wait on nothing (O164, O1364, O1391, O1587) read against today's main
 
 WHAT IT IS. One head over ce6b520b5 (what origin held of agent/packs-t62), on the lead's pr17 and pr18 (RULE 24:
