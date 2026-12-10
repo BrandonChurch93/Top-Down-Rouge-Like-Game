@@ -4,6 +4,42 @@ The team of Land 4 is `/root/sandbox_prober`, on the line `agent/land-4`. Newest
 read from the machine's clock (`TZ=America/Boise date`) before each stamp. A figure is MEASURED (a command of
 mine, with its exit), STATED (another's word, or a figure of my own probe that no test holds yet) or UNKNOWN.
 
+## Dec 9, 2026, 7:20 PM (clock read) MT: O2454, why some ends of a giant tell no ridge: a measure (NOT HANDED IN, it stands over D5's head)
+
+THE ROW (the keeper's O2454, by the lead's pr13): at f3954fb3 the Giant Jackal Raider told 14 ridges of 20 ends
+on LA4.1 and the Giant Sandstone Golem 11 of 20 on LA4.4; why the others told none was UNKNOWN.
+
+WHAT STANDS: tests/lands/la4/ridge-refusals.test.ts, new, a measure of two clauses, a test each for each giant
+(four tests, one ride a giant). Before each end is handed on to the rules it asks the rule's and the frame's
+tests by the names ridges.ts and landrule.ts give away, in the rule's order (boundary, bearing, solids, view,
+floor, cap, site), and names the first that refuses; what it cannot ask without laying the ridge (a tip with no
+open route, the land's place, the way out) is "unnamed". Clause 1: no end that TOLD a ridge is one the file names
+a refusal for (the reading agrees with the rule). Clause 2: told and refused are the ends said. No count is
+asserted and no file of another owner is touched.
+
+MEASURED on this head's tree (D5's 444d64217 and the record over it; the boss builder's fac5da5b is under it),
+`npx vitest run tests/lands/la4 tests/tools/skips.test.ts`, alone, niced: EXIT 0, 7 files passed, 29 tests
+passed, 2 expected fail (D1, D4). The measure's own lines:
+- "Giant Jackal Raider on LA4.1 (the rule's cap on this level 1): 20 ends said, 14 told a ridge, 6 told none:
+  cap 6".
+- "Giant Sandstone Golem on LA4.4 (the rule's cap on this level 2): 20 ends said, 11 told a ridge, 9 told none:
+  site 3, solids 6".
+- No end told a ridge against the reading (clause 1), and no end was refused "unnamed": on these two rides the
+  land's place, the way out and the tips' routes refused nothing.
+`npx tsc --noEmit -p .`: EXIT 0. `node tools/skips.mjs --check`: EXIT 0. Free disk 6061 MB.
+
+READ AGAINST THE PLAN (my reading, STATED): none of the 15 refusals is against it. The cap of one on levels 1 to
+3 is game-plan/ENEMIES-behaviours.md l.523 ("Levels 1 to 3 use a cap of one across the land, including pending
+reservations and visible instances"); the site's rest is the same line; "solids" is l.561 ("Do not raise in a
+doorway, dead-end mouth or against another barrier"; "clear of current marks and solids"). The knight of this
+ride stands still, so the giant ends its attack on the same ground again and again: the ridge before, or the
+rest of its site, is what the next one meets. UNKNOWN: which solid refused the Golem's six (the crest of its own
+ridge before, or the ring's wall): not asked. UNKNOWN: the same counts under a knight who moves (no bot ride made).
+
+NOT RUN: the whole `npm test`; the wide run of this morning's list on this tree (the file adds a test and moves
+no code); any bot ride. NOT HANDED IN: the head still holds the Courtier's red that comes with fac5da5b (the
+section below); it goes with D5 over the main that holds round B.
+
 ## Dec 9, 2026, 7:15 PM (clock read) MT: D5 cured over the boss builder's fac5da5b, NOT HANDED IN: one red of that head's own (the Courtier's ride)
 
 THE LEAD'S pr13 (6:26 PM): mail 3 f3954fb3 TAKEN for B2; "D4 and D5 after round B, as you say; I name D4 when B2
