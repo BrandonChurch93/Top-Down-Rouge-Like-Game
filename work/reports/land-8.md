@@ -2,6 +2,58 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## A LENT ROW, O2748 (LAND 1): THE LORD CUT BY THE WIDE WINDOW'S TOP EDGE IS MET ON THE GAME'S OWN CORE. A FAILING TEST ALONE
+
+Written Dec 10, 2026, 12:17 PM MT (clock read). No line of the source is changed. The row is the keeper's, laid
+under the rider and field's builder; lent to this seat by the lead's pm192 (8) and pm184 (the keeper's mail of
+11:59 AM MT); the owner's yes of 12:04 PM MT ("the failing test alone is yours ... or in your own folder").
+
+- THE FILE: `tests/lands/la8/lent-o2748-la1-lord-head-wide.test.ts` (new, in my own folder as the owner
+  allowed; three tests, each under its own limit `RIDES_LOOP_MS`), and its row in `tests/tools/skips.list.ts`
+  (owner `rider_field_builder`, lifted by O2748).
+- WHAT IT RIDES: the game's own core (`tests/app/helpers` `makeCore`, the seed of `config/showcase.json`,
+  20261202) in the window `wide` (1920x1080), level LA1.10, the fight of the lord's bar brought to its lock as
+  `tests/sim/boss/lords/ipad-lord-camera.test.ts` brings it (the earlier fights written as done, the page's own
+  view of the lord's block waited for, the warning set due: those three are set by hand, as in that file; from
+  the lock on NOTHING is, the knight is steered and no more). Nine rides: north for 4 to 12 eighths of the ride
+  across the ring (120 to 360 ticks), then south for two such rides (480 ticks).
+- MEASURED (alone, 12:13:45 to 12:16:45 PM MT, with the whole of tests/lands/la8 and the scans; the same lines
+  in the file's own run of 12:12 PM MT): lock at tick 273; ring (0, 0) r 8; zoom 1.25; view 30.000 x 16.875 L;
+  the lord's block 3.338 L before the zoom, so the HUD-clear rectangle is 12.703 L high at the zoom
+  (game-plan/BALANCE-feel.md l.142 reckons 14.85: STATED, the plan's; the difference is the block's height, not
+  measured further here; the keeper's O853 is its neighbour). His picture is 2.200 L high.
+    - north 120 ticks: 0 ticks cut.
+    - north 150: 151 ticks, first at tick 753, most 0.960 L over the edge at tick 903, lord (0, -3.400), knight (0, 7.640).
+    - north 180: 181 ticks, first 753, most 0.960 L at tick 914, lord (0, -3.400), knight (0, 7.640).
+    - north 210: 197 ticks, first 759, most 1.320 L at tick 923, lord (0, -3.760), knight (0, 7.640).
+    - north 240: 222 ticks, first 772, most 2.080 L at tick 942, lord (0, -4.520), knight (0, 7.640).
+    - north 270, 300, 330, 360: 106 ticks each, first 780, 780, 784, 808, the whole 2.200 L at tick 965, lord
+      (0, -4.640), knight (0, 7.640); then wholly over the edge for 134, 134, 130, 106 ticks.
+    - On EVERY such tick (cut or wholly over) his marker is laid: 0 without one. The knight stands at the
+      ring's south wall at each `most`; the lord is 3.4 to 4.6 L north of the ring's middle, NOT at its north
+      wall (his feet were never nearer than 2.96 L to it in my probes; the finder's still, of the bodies'
+      page, has him at the wall: that page hands the rules a view with no top strip, `src/world/bodies/dev/dev.ts`
+      l.597, STATED).
+- THE THREE TESTS: a READING (the lines above); HELD (BALANCE-feel.md l.176 and l.405, kit/REQUESTS.md R118):
+  on every tick on which he is cut by the top edge or wholly over it his marker is laid (green); EXPECTED FAIL
+  O2748: on no tick is a part of his picture in the window while its top lies over the window's top edge (red
+  today: 1,175 such ticks in the nine rides by the sums above).
+- A PICK, marked in the file's head (game-plan/BALANCE-feel.md l.176): the plan lets the far wall of a ring
+  over the cap leave the view and names the markers for what is off the screen; it does not say whether a lord
+  may stand half in the window. The test holds the row's own words; the cure, or the word that it is no fault,
+  is the camera's owner's (rule 24). To undo: the expected fail and its row.
+- ALSO READ, not tested here (the ground of R48, ruled: the bar's plates thinned over a big body): under the
+  lord's block his picture lies above the HUD-clear top with no marker laid on many ticks of a plain ride
+  (a probe of 12:04 PM MT, removed: standing at the lock, 240 of 240 ticks, most 1.791 L).
+- RUN (alone, nothing beside it): `npx tsc --noEmit` at 12:13 PM MT: exit 1, 105 lines, none outside
+  tests/world/effects (as before). 12:13:45 to 12:16:45 PM MT: tests/lands/la8 whole, tests/no-clock,
+  tests/engine-math, tests/tools/picks, tests/tools/picks-unnamed, tests/data/picks, tests/tools/skips: 16
+  files, 186 passed, 3 expected fail (the two of D8 and this one), 0 failed, exit 0. `node tools/skips.mjs
+  --check`: PASS.
+- NOT RUN: the whole `npm test`; a build; the pre-push tool; any other folder; any other window (the row
+  names the wide one); a ride with a view of no top strip (the bodies' page's case).
+- `src/data/MANIFEST.json` does not move; no stored ride moves. Free disk 4,947 MB.
+
 ## FOUND AT THE JOIN WITH THE BOSS BUILDER'S ONE HEAD: THREE OF MY OWN TESTS READ THE LANE'S STAND-IN SHAPE. MENDED IN THE TEST
 
 Written Dec 10, 2026, 11:36 AM MT (clock read). No line of the source is changed; one test file of mine is.

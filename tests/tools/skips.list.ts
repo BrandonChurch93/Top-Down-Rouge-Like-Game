@@ -307,6 +307,12 @@
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the cards and chests builder, a row lent by the keeper by the lead's pm192 (8) and
+// pm184, the rider and field's builder's yes of 12:04 PM MT): 1 place new, the keeper's row O2748 in
+// tests/lands/la8/lent-o2748-la1-lord-head-wide.test.ts (the lord of Land 1 cut by the wide window's top edge
+// on the game's core: a part of his picture in the window, its top over the edge, his marker laid). Nothing of
+// src/ moves; the owner of the camera takes the mark and the row out in the sha of his cure or of his word.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -322,6 +328,7 @@ export const KEPT = [
   { file: 'tests/lands/la3/queen-call-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA3-blighted-mire.md l.96, l.116; the cure is boss_roles_builder\'s, the Skylord\'s role): no attack of a called helper is told or stands on a tick of a Feeding Reach', owner: 'boss_roles_builder', lifts: 'the keeper\'s row O2447: the cure of the Skylord\'s role, which holds its helpers back from no attack in a beat of its signature (src/sim/boss/skylord.ts with src/sim/boss/skylord-la3.ts; game-plan/boss-cards/LA3-blighted-mire.md l.96, l.116): Land 3\'s difference D4, work/reports/land-3.md' },
   { file: 'tests/lands/la5/sign-hit-place.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.107, l.133; the cure is boss_roles_builder\\\'s): the seam hit of the signature of the %s is told the hit with its place', owner: 'boss_roles_builder', lifts: 'O2432' },
   { file: 'tests/lands/la8/called-marks-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (the lead\\\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, game-plan/ENEMIES-bosses.md l.108; the cure is the boss builder\\\'s, the frame\\\'s key of a giant\\\'s call): $card, seed $seed: on the step of the birth no mark is told that no body of the call stands on', owner: 'boss_builder', lifts: 'the keeper\'s row O2695 (Land 8\'s difference D8): the cure of the frame\'s key of a giant\'s call (src/sim/boss/index.ts, callHelpers and keepMarks), by the lead\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; work/reports/land-8.md' },
+  { file: 'tests/lands/la8/lent-o2748-la1-lord-head-wide.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2748 (lent by the keeper, the rider and field builder owns the cure in src/sim/rider/index.ts): on no tick of the nine rides is a part of the lord picture in the wide window while its top lies over the top edge of the window', owner: 'rider_field_builder', lifts: 'the keeper\'s row O2748: the cure of the camera at a ring over the cap in the wide window (src/sim/rider/index.ts), or the owner\'s word that a lord half in the window under his marker is no fault' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
