@@ -80,19 +80,24 @@ export const STONE_LIGHT_FRAMES = { bolt: `${BELL_PART}/bolt`, strike: `${BELL_P
 export const STONE_TRACE = {
   /** l.32: the lengths the trace is broken into. PICK, not the draft's: each is the bell's WHOLE bolt drawn small, not a third of it (a sink cuts a picture from its foot alone, src/contracts/world.ts, the word `cutFoot` of WorldSink.picture). */
   bits: 3,
-  /** l.33 (0.2 L at the data's radius): one length, as a share of the hit radius. */
-  bitOfHit: 0.8,
-  /** l.34 (0.12 L): the gap between two, as a share of the hit radius. */
-  gapOfHit: 0.48,
+  /**
+   * One length, as a share of the hit radius. PICK CHANGED Dec 10, 2026, 3:33 PM MT (the keeper's row O2742, "the Rune Stone
+   * reads as a gem at the horse's feet"; tests/world/effects/stone-reads.test.ts, red first): the hit radius
+   * itself (was 0.8, the draft's 0.2 L of l.33), so that the bolt at its own shape is a quarter of the drawn
+   * stone wide or more: a trace that is seen beside the stone at the game's size.
+   */
+  bitOfHit: 1,
+  /** The gap between two, as a share of the hit radius (was 0.48, the draft's 0.12 L of l.34): shorter, so that the whole trace stays as short as the plan's words ask with the longer lengths. */
+  gapOfHit: 0.4,
   /** l.157: the first length begins this share of the DRAWN stone's radius behind its middle, under the stone's own edge. */
   fromStone: 0.85,
-  /** l.35: the strength of each length, the stone's first. */
-  fall: [0.85, 0.6, 0.35],
-  /** l.162: the bolt's width, as a share of its own shape at that length. */
-  thin: 0.6,
-  /** l.163: each length is laid as paint and then as light, at these strengths. */
-  body: 0.8,
-  glow: 0.4,
+  /** The strength of each length, the stone's first: whole at the stone, falling behind it (were 0.85, 0.6, 0.35, the draft's of l.35). */
+  fall: [1, 0.75, 0.5],
+  /** The bolt's width, as a share of its own shape at that length: its own shape (was 0.6, the draft's of l.162: a squeezed bolt is a line at this size). */
+  thin: 1,
+  /** Each length is laid as paint and then as light, at these strengths (were 0.8 and 0.4, the draft's of l.163). */
+  body: 1,
+  glow: 0.6,
   /** l.36 (176, 150, 255): the trace's tint, toward violet; the bell's own bolt is white-blue. */
   tint: 0xb096ff,
 } as const;
