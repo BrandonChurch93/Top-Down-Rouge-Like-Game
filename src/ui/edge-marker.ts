@@ -14,6 +14,7 @@ import { bossStands } from './bind';
 import { DIMMED_STATE } from './compose';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { TOP_PINS } from './hud-top';
+import { bossLaneEntry } from './lane-entry';
 import { designBox, pinnedRect } from './window-rule';
 import type { Pin, WindowLayout } from './window-rule';
 
@@ -295,10 +296,10 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
       // PICK (BALANCE-feel.md l.127, "where any off-screen telegraphed lane enters the screen"; the lead's order
       // of Dec 3, 2026, 8:49 PM MT, "whose origin lies off the screen"): off the screen is outside the view's
       // own rectangle, so a lane begun on the screen under the HUD's inset has none. To undo: drop the one line.
-      const [from, to] = laneEnds(h.shape, num(h, 'dir'));
-      const HALF = 2;
-      if (Math.abs(from.x - view.x) <= view.w / HALF && Math.abs(from.y - view.y) <= view.h / HALF) continue;
-      const pin = entryOf(safe, from, to);
+      // The lane is its card's rectangle where its mark carries it (src/ui/lane-entry.ts, bossLaneEntry; row
+      // O877: what is told is a stand-in drawn in by the lane's half width, so read from the shape a lane
+      // begun off the screen by less had no chevron).
+      const pin = bossLaneEntry(h, view, safe);
       if (pin !== null) add(pin);
     } else {
       // A lane marked as a stampede's that is neither the director's nor a boss's (one chevron a hazard, never
