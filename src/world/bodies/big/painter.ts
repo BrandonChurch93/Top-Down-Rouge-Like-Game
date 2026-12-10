@@ -5,7 +5,9 @@
 // same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
-import { bigDeathSpray } from '../../effects/index';
+// the spray is read from the effects' file of its own, never from their index: the index reads the bodies' list,
+// which the door reads after this folder, and the built page then stops at its start (tests/world/bodies/big/ring.test.ts)
+import { bigDeathSpray } from '../../effects/big';
 import { FLAG } from '../../index';
 import { noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
@@ -39,7 +41,7 @@ export interface BigBody {
    */
   readonly behind?: ((frames: FrameBook, shadow: string) => Behind) | undefined;
   /**
-   * Its death ends in the spray the effects painter painted (src/world/effects/index.ts, bigDeathSpray: dark red,
+   * Its death ends in the spray the effects painter painted (src/world/effects/big.ts, bigDeathSpray: dark red,
    * or grit for a body of stone and with blood off). Said by the body's own file with the line of its card.
    * Absent: none; the cards of the other lands name other elements (sap, venom mist, sand, sparks), which are
    * not painted.
@@ -187,7 +189,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
  * THE SPRAY A BIG BODY'S DEATH ENDS IN (BigBody.spray; the house rule of deaths, game-plan/boss-cards/
  * LA1-borderland-keep.md l.15: "by element, a short fading spray, no pools, no dismemberment"; the last death key
  * of the body's own card). It is the effects painter's, "called by the body's painter", who alone knows when its
- * keys end (src/world/effects/index.ts, bigDeathSpray: no row of the seam): what a painter of this folder calls
+ * keys end (src/world/effects/big.ts, bigDeathSpray: no row of the seam): what a painter of this folder calls
  * after the body's own pictures, so the spray lies OVER the body: for the body's own item at the middle of what
  * its last key paints (`key`, the frame as the book answers it; `scale` and `tall` as the key is drawn), of the
  * body's radius, on the side the body is drawn to, through the ticks the last key fades (./big.ts,

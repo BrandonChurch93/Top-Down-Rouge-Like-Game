@@ -634,7 +634,7 @@ export function blowMoment(at: BigMoment): BigMoment {
 }
 
 /**
- * The share of the life of the spray a death ends in (src/world/effects/index.ts, bigDeathSpray; the card's last
+ * The share of the life of the spray a death ends in (src/world/effects/big.ts, bigDeathSpray; the card's last
  * death key: "a short spray, fading"), `t` ticks after the blow: nothing before the last painted key begins to
  * fade, 0 on that tick, 1 from the fall's end. PICK (the effects painter's word of Dec 10, 2026, 5:49 AM MT: "t =
  * the share of the spray's life (0 at the start of your key 4, 1 at its end)"; agreed with him on Dec 3 as "after
