@@ -88,19 +88,32 @@ describe('revision 1: state.departed, a death read across a tick', () => {
 });
 
 describe('revision 1: rider.hurt asks weapons.block', () => {
-  it('a blocked hit takes nothing: no health, no timer, no count, no event', () => {
-    const spy = blocking(true);
-    const f = makeFixture({ modules: { rider, weapons: spy.weapons } });
-    f.state.clock.tick += 1;
-    f.ctx.takeEvents();
-    const hit = hitOf(f, SHARE);
-    const before = { hp: f.state.rider.hp, safetyUntil: f.state.rider.safetyUntil, hits: f.state.stats.hitsTaken };
-    // The block's word (the lead's ruling of Dec 10, 2026, 9:50 AM MT): the answer says that the block
-    // turned it, and nothing else of the answer or of the state moves by it.
-    expect(rider.hurt(f.state, f.ctx, hit)).toStrictEqual({ landed: false, taken: 0, waived: false, blocked: true });
-    expect(spy.asked).toEqual([hit]);
-    expect({ hp: f.state.rider.hp, safetyUntil: f.state.rider.safetyUntil, hits: f.state.stats.hitsTaken }).toEqual(before);
-    expect(f.ctx.takeEvents().filter((e) => e.type === 'riderHit')).toEqual([]);
+  it('a blocked hit takes no health, no count and no event, and starts the clocks the hit it stopped would have started', () => {
+    // The lead's ruling of Dec 10, 2026, 11:02 AM MT (row O2720): "A hit that the shield turns into 0 is a
+    // landed hit of 0. It starts safety_after_hit_s and contact_damage_interval_s, both rider-wide, exactly
+    // as the hit it stopped would have." A hit that is no touch starts the safety alone; a touch starts both.
+    for (const contact of [false, true]) {
+      const spy = blocking(true);
+      const f = makeFixture({ modules: { rider, weapons: spy.weapons } });
+      f.state.clock.tick += 1;
+      f.ctx.takeEvents();
+      const hit: RiderHit = { ...hitOf(f, SHARE), contact };
+      const tick = f.state.clock.tick;
+      const before = { hp: f.state.rider.hp, hits: f.state.stats.hitsTaken, contactUntil: f.state.rider.contactUntil };
+      // The block's word (the lead's ruling of Dec 10, 2026, 9:50 AM MT): the answer says that the block
+      // turned it; no health, no count of a landed hit and no event go with it.
+      expect(rider.hurt(f.state, f.ctx, hit)).toStrictEqual({ landed: false, taken: 0, waived: false, blocked: true });
+      expect(spy.asked).toEqual([hit]);
+      expect({ hp: f.state.rider.hp, hits: f.state.stats.hitsTaken }).toEqual({ hp: before.hp, hits: before.hits });
+      expect(f.ctx.takeEvents().filter((e) => e.type === 'riderHit')).toEqual([]);
+      expect(f.state.rider.safetyUntil, `a touch: ${contact}`).toBe(tick + f.ctx.ticks(settingNumber('safety_after_hit_s')));
+      expect(f.state.rider.contactUntil, `a touch: ${contact}`).toBe(contact ? tick + f.ctx.ticks(settingNumber('contact_damage_interval_s')) : before.contactUntil);
+      // "A hit inside that safety removes no health and so asks no charge": the next hit of the tick is
+      // turned away before the block is asked.
+      expect(rider.hurt(f.state, f.ctx, hit)).toStrictEqual({ landed: false, taken: 0, waived: false });
+      expect(spy.asked.length).toBe(1);
+      expect(f.state.rider.hp).toBe(before.hp);
+    }
   });
 
   it('the block\'s word is absent, never false, on a hit that lands, on a hit a safety turns away and on a hit of the stub rider', () => {
