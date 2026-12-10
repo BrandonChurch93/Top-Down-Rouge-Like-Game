@@ -14,7 +14,7 @@
 # brings a test or a file.
 n	opens	due	how	proof	owner	note
 1	Every file ships with the game and is loaded by a relative path		command	hostcheck	tools (T1)	the search of the built site for an outside address and the check that every path it loads is relative and in the site; the play itself is M6 and PLAY of this gate, in a browser that refuses every outside request (tools/browser.mjs, tools/playproof.mjs)
-2	The total size is tracked and stays under 200 MB		command	hostcheck	tools (T1)	the size lines of the plan, each beside the measured size of dist/; where the data holds no number the command says so and does not fail
+2	The total size is tracked and stays under 200 MB		command	hostcheck	tools (T1)	the size lines of the plan, each beside the measured size of dist/; where the data holds no number the command says so and does not fail; with them addendum 028's line: every picture of dist/, by its header, against the data's shipped_picture_side_max_px (row O1255 of work/OWED.md)
 3	One doorway for saving, and it waits for an answer		none	none	the saves and the export code (V1)	the owner's tests titled `M12.3: ...` in tests/app/save/saves.test.ts, which the gate finds in npm test
 4	One doorway for the phone		none	none	the store seams and the packs (K1)	the owner's test titled `M12.4: ...` in tests/doorways/phone.test.ts, which the gate finds in npm test
 5	The build setting `packs` is off in the showcase build		none	none	the store seams and the packs (K1)	the test packs_off_build_holds_no_purchase_code, which M13 also asks for by name: titled `M12.5: ...` in tests/packs/off-build.test.ts, which the gate finds in npm test
