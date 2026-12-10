@@ -26,18 +26,20 @@
 // SECOND PICK (rule 24 (1), the same day): WHERE THE TABS WITH THEIR AIR DO NOT MAKE THE ROOM, THE HEAD'S SEAL
 // IS NOT DRAWN. The plate of the short header ends earlier by the seal and the room after it, the title and the
 // row of tabs begin as much earlier, the title in the middle of its room again (src/ui/head-room.ts), and the
-// tabs take their composed widths back as far as the new room has them; only where that does not make the room
-// do the labels give their air, down to the edge. Reason: it is the composer's own step
+// tabs take their composed widths back as far as the new room has them. Reason: it is the composer's own step
 // for a tight line of this header: every file of the Codex on the sideways phone at Text 125 and 150 lays the
 // header without its seal, 52 pt shorter, where the file of Text 100 has it; and of the things on the line the
 // seal alone is an ornament: the Back button, the title, the tabs and the purse each say or do a thing.
-// THIRD PICK (the same day): WHERE THAT DOES NOT MAKE THE ROOM EITHER (seven digits on the sideways phone at
-// Text 150, where the file has no seal to give), THE ROOMS OF THE LINE NARROW BY ONE SHARE: the room between the
-// header's plate and the row, between two tabs, and before the pill, each the same part of the file's own and
-// never under half of it, the labels at their floor. Reason: of what is left on the line the rooms alone are
-// not a word and not a plate; half of the file's room still parts two plates to the eye (SEEN on the page).
+// THIRD PICK (the same day): WHERE THAT DOES NOT MAKE THE ROOM EITHER, THE ROOMS OF THE LINE NARROW BY ONE
+// SHARE BEFORE A LABEL LEAVES ITS AIR: the room between the header's plate and the row, between two tabs, and
+// before the pill, each the same part of the file's own and never under half of it. Reason: of what is left on
+// the line the rooms alone are not a word and not a plate; half of the file's room still parts two plates to
+// the eye, and a label near its studs reads crowded sooner than two plates near each other (both SEEN on the
+// page, the sideways phone at Text 150, Dec 10, 2026).
+// FOURTH: the rooms at their half, the labels give their air, down to the edge and no further (seven digits on
+// the sideways phone at Text 150 alone stand at the edge: the test's log names the range).
 // LAST (no carried file reaches it with a gold a wallet keeps: tests/ui/binders/codex-head.test.ts): the tabs
-// stop at their floor and the pill keeps what the line has left, its right edge where it was; the painter then
+// stop at the edge and the pill keeps what the line has left, its right edge where it was; the painter then
 // fits the gold in it, as it did before this file in the file's own pill.
 import rules from '../data/ui/rules.json';
 import type { Binder } from './bind';
@@ -147,21 +149,27 @@ export function tabsGiveWay(elements: LayoutElement[], file: Room, pill: LayoutE
     titleInRoom(elements);
     if (holds(air)) return;
   }
-  if (holds(floor)) return;
-  // The rooms of the line by one share, never under half of the file's.
+  // The rooms of the line give before a label leaves its air: by one share, never under half of the file's.
   const before = head === null ? 0 : row.box![X]! - end(head.plate);
-  const rooms = sum(gaps) + least + before;
-  const share = rooms > 0 ? (pill.box[X]! - (row.box![X]! - before) - tabs[0]!.box![X]! - sum(words) - HALVES * tabs.length * floor) / rooms : 0;
-  if (share >= 1 / HALVES - HAIR) {
-    const part = Math.min(1, share);
-    gaps = gaps.map((gap) => downToHalf(gap * part));
-    row.box = moved(row, row.box![X]! - before + downToHalf(before * part), row.box![W]!);
-    lay(floor);
-    return;
-  }
-  lay(floor);
+  const [from0, gaps0] = [row.box![X]! - before, gaps];
+  const rooms = sum(gaps0) + least + before;
+  const kept = Math.min(air, ...tabs.map((tab, i) => (tab.box![W]! - words[i]!) / HALVES));
+  /** The line with its rooms at `part` of the file's and `side` beside every label. */
+  const narrow = (part: number, side: number): void => {
+    gaps = gaps0.map((gap) => downToHalf(gap * part));
+    row.box = moved(row, from0 + downToHalf(before * part), row.box![W]!);
+    lay(side);
+  };
+  const line = pill.box[X]! - from0 - tabs[0]!.box![X]! - sum(words);
+  const share = rooms > 0 ? (line - HALVES * tabs.length * kept) / rooms : 0;
+  if (share >= 1 / HALVES - HAIR) { narrow(Math.min(1, share), kept); return; }
+  // The rooms at their half, the labels toward the edge of their studs.
+  const side = (line - rooms / HALVES) / (HALVES * tabs.length);
+  if (side >= floor - HAIR) { narrow(1 / HALVES, Math.min(kept, side)); return; }
+  // Last, the pill keeps what is left (the painter fits its gold).
+  narrow(1 / HALVES, floor);
   const right = end(pill);
-  const from = Math.min(right, Math.max(pill.box[X]!, row.box![X]! + end(last) + least));
+  const from = Math.min(right, Math.max(pill.box[X]!, row.box![X]! + end(last) + downToHalf(least / HALVES)));
   pill.box = moved(pill, from, right - from);
 }
 
