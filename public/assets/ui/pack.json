@@ -659,10 +659,10 @@
       "hold": "run"
     },
     {
-      "file": "kit/divider.plain.webp",
-      "bytes": 78776,
-      "sha256": "05ddc57be59014d12860ac125d68a25a6c9a0e7f09a225cb4862ee035af64f87",
-      "hold": "menus"
+      "file": "kit/divider.plain.png",
+      "bytes": 92379,
+      "sha256": "c2afc1c7be9abc248f82697b06089c07c68317ad99ce03330dcaf3c7bdd5e7b9",
+      "hold": "run"
     },
     {
       "file": "kit/divider.star.png",
@@ -1566,8 +1566,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 345325,
-      "sha256": "97a805618b48d681d25b774660a71fb0369ed9e24572eeccf7a1370b030c483f"
+      "bytes": 345322,
+      "sha256": "4a5ea79ec83619de4bf84943a74104b8b2aae62168d1f4e70af125e47521a046"
     },
     {
       "file": "kit/ribbon.card.webp",

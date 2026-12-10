@@ -2817,7 +2817,7 @@
       "hold": "run"
     },
     "divider.plain": {
-      "file": "kit/divider.plain.webp",
+      "file": "kit/divider.plain.png",
       "size": [
         1840,
         44
@@ -2843,7 +2843,7 @@
         "evolve_fuse_choice",
         "victory"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "divider.star": {
       "file": "kit/divider.star.png",
