@@ -4,7 +4,27 @@
 //
 // Nothing is drawn and no browser is opened here. No number of the game is typed: the count of the views is
 // the config's own (every unit that has a view), the windows' plain names are `windows.<name>.name`.
+import { existsSync, readFileSync } from 'node:fs';
+import { at } from '../lib.mjs';
 import { kindOf, replayOfView, viewLacks } from './views-read.mjs';
+
+/**
+ * The ride a road names for its save (`road.ridden`, a path from the repo's root), read where it stands, as a
+ * view's named replay is read (tools/lib/views-read.mjs, replayOfView): the ride of a save is one of judged/,
+ * and the list of replays/ handed to the rows does not hold it. Null where there is no such file or it holds
+ * no ride.
+ * @param {string} path
+ * @returns {{ path: string, replay: object } | null}
+ */
+export function rideOfSave(path) {
+  if (!existsSync(at(path))) return null;
+  try {
+    const replay = JSON.parse(readFileSync(at(path), 'utf8'));
+    return replay && typeof replay === 'object' && replay.start && Array.isArray(replay.inputs) ? { path, replay } : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The column that says the phase that sets a row's view: the phase that first builds its unit (kit/07-QUALITY-BAR.md
@@ -48,11 +68,12 @@ const secondWord = (second) => String(second);
  * view is not counted as set, and its row says that the replay is recorded again.
  *
  * @param {object} cfg config/showcase.json
- * @param {{ windows: Record<string, { width: number, height: number }>, files?: { path: string, replay: object }[], refused?: (found: { path: string, replay: object }) => string | null, find?: typeof replayOfView }} env
+ * @param {{ windows: Record<string, { width: number, height: number }>, files?: { path: string, replay: object }[], refused?: (found: { path: string, replay: object }) => string | null, find?: typeof replayOfView, ride?: typeof rideOfSave }} env
  */
 export function judgedRows(cfg, env) {
   const names = Object.keys(env.windows);
   const find = env.find ?? replayOfView;
+  const ride = env.ride ?? rideOfSave;
   const rows = [];
   const waiting = [];
   for (const [unit, u] of Object.entries(cfg.units ?? {})) {
@@ -69,7 +90,7 @@ export function judgedRows(cfg, env) {
       const row = {
         unit, view: entry.name, viewWord: viewWord(entry.name), kind: entry.kind, shows: typeof view.shows === 'string' ? view.shows : NONE,
         window: windowName, windowWord: windowName === null ? NONE : (cfg.windows?.[windowName]?.name ?? windowName),
-        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, end: null, endMoment: null, scroll: null, afterEnd: null, limit: null,
+        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, ridden: null, end: null, endMoment: null, scroll: null, afterEnd: null, limit: null,
         // The phase that first builds the unit, as the config holds it; a unit that names none says none.
         phase: Number.isInteger(u?.builtInPhase) ? u.builtInPhase : null,
         set: false, state: NONE,
@@ -84,8 +105,35 @@ export function judgedRows(cfg, env) {
       if (entry.kind === 'still' && typeof view.screen === 'string') {
         row.screen = view.screen;
         row.moment = typeof view.moment === 'string' ? view.moment : null;
+        const screen = `the screen ${view.screen}${row.moment === null ? '' : `, moment ${row.moment}`}`;
+        if (view.road !== undefined) {
+          // A screen as a player meets it (tools/lib/views-read.mjs, roadLacks; tools/views.mjs, roadWalk): reached
+          // from the route's first screen by the road's presses, and where the road names a ride (`ridden`), on the
+          // save that ride leaves on the game's own page (tools/views.mjs, rideOnPage). Such a view is set when
+          // that ride is a committed one the rules of this tree still play: one of the files handed in, or the
+          // file the road names, read where it stands (rideOfSave).
+          const pressed = view.road.presses.length === 0 ? 'no press' : `${view.road.presses.join(', ')} pressed`;
+          const by = `as a player meets it by the road ${view.road.route}, ${pressed}`;
+          if (typeof view.road.ridden !== 'string') {
+            row.set = true;
+            row.state = `no replay: ${screen}, ${by}`;
+          } else {
+            row.ridden = view.road.ridden;
+            const found = (env.files ?? []).find((f) => f.path === view.road.ridden) ?? ride(view.road.ridden);
+            const why = found !== null && env.refused ? env.refused(found) : null;
+            if (found === null) row.state = `NO REPLAY: ${view.road.ridden}, the ride of the save, is no committed ride`;
+            else if (why !== null) row.state = `${found.path}: OUTGROWN, to be recorded again (${why})`;
+            else {
+              row.set = true;
+              row.state = `no replay of its own: ${screen}, ${by}, on the save that ${found.path} leaves, ridden on the page itself`;
+            }
+          }
+          rows.push(row);
+          continue;
+        }
         row.set = true;
-        row.state = `no replay: the screen ${view.screen}${row.moment === null ? '' : `, moment ${row.moment}`}, opened as the walk opens it`;
+        // A view kept at its composed look says so itself, and why (`composed`).
+        row.state = `no replay: ${screen}, opened as the walk opens it${typeof view.composed === 'string' ? `: COMPOSED, a look no player meets (${view.composed})` : ''}`;
         rows.push(row);
         continue;
       }

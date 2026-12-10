@@ -17,10 +17,10 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DIM_MODES, DIM_TURN } from '../../../src/scenes/level/dim';
 import { shotClearL } from '../../../src/scenes/level/in-mark';
-import { GROUND_SHAPE_LOOKS, SHAPES_ON_THE_GROUND, isGroundShape, isSmokeLook, riderRadius } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, SHAPES_ON_THE_GROUND, groundAlphaMax, isGroundShape, isSmokeLook, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { lookFor, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, ofTheCap, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, groundPhase, ofTheCap, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 let viewModule: ViewModule;
@@ -36,6 +36,8 @@ beforeAll(async () => {
 const TEST_MS = 60_000;
 const SHARE = settingNumber('effect_in_mark_alpha');
 const R = riderRadius();
+/** How near two strengths must lie to be the same strength (a quotient and a product of shares): the test's own. */
+const PRECISE = 9;
 /** The strengths the test's painters ask: the test's own, no numbers of the game. */
 const ASKED = [1 / 2, 1 / 4] as const;
 /** Looks of the test's own: no weapon of the game bears them, so no painter of the game answers. */
@@ -64,7 +66,7 @@ const listed = (): WorldPainter => Object.assign((item: Parameters<WorldPainter>
 function shape(state: State, id: number, weapon: string, x: number, y: number): WeaponShape {
   const tick = state.clock.tick;
   const circle: AnyShape = { kind: 'circle', x, y, r: R };
-  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape: circle };
+  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: groundPhase(weapon), shape: circle };
   state.shapes.push(sh);
   return sh;
 }
@@ -253,6 +255,44 @@ describe('the view lays a listed look twice about the dim\'s bit where the pictu
     // The marks laid for the bit do not grow the layer's own box (its texture is the size of its parts).
     for (const g of between(layer, 'write')) expect(g.measurable).toBe(false);
     expect(between(layer, 'in').length).toBe(ASKED.length);
+  }, TEST_MS);
+
+  // A FAULT NAMED Dec 9, 2026 (found on the keeper's row O2149; game-plan/BALANCE-weapons.md l.1210: "inside an
+  // enemy danger mark, the listed weapons draw at this share of their opacity ... the mark itself is never
+  // dimmed", l.1208: they "must hold their brightness down inside a mark"): a part of a ground look reaches
+  // the screen at its strength and never over the layer's most (kinds.ts, groundAlphaMax), so a part that asks
+  // over the most shows at the most outside a mark. Inside a mark its second laying was the share of what it
+  // ASKED, laid over the most: a part that asks the whole showed inside a mark as strong as outside it where
+  // the share is not under the most, and thinned too little wherever it asked over the most. Held here: the
+  // second laying is the share of what the part SHOWS outside, as the Censer's smoke is held to its own most
+  // first (view.ts, endRun). The strengths are the layer's own, read by name; none of the game is typed.
+  it('inside a mark a listed ground look\'s part is laid at the share of what it shows outside, also where it asks over the layer\'s most', () => {
+    const ground = GROUND_SHAPE_LOOKS[0]!;
+    expect(isSmokeLook(ground)).toBe(false);
+    const most = groundAlphaMax();
+    /** What the painter asks: under the most, the most, and the whole (over the most). */
+    const asks = [most / 2, most, 1];
+    expect(asks[asks.length - 1]!).toBeGreaterThan(most);
+    paint(ground, Object.assign((item: Parameters<WorldPainter>[0], sink: Parameters<WorldPainter>[1]) => {
+      asks.forEach((ask, k) => sink.add('disc', item.x, item.y, R / (k + 1), R / (k + 1), 0, 0xffffff, ask));
+    }, { dimInMark: true as const }));
+    const { scene } = bed((state, x, y) => {
+      mark(state);
+      shape(state, 1, ground, x, y);
+    });
+    const layer = (boxOf(scene).children as Container[]).find((c) => c.label === viewModule.GROUND_LAYER && c.visible)!;
+    expect(layer).toBeDefined();
+    const out = between(layer, 'out').map((g) => g.alpha);
+    const inside = between(layer, 'in').map((g) => g.alpha);
+    expect(out.length).toBe(asks.length);
+    expect(inside.length).toBe(asks.length);
+    asks.forEach((ask, k) => {
+      // Outside: its strength over the layer's most, the whole of the layer at most (the layer is shown at the most).
+      expect(out[k]!, `asked ${ask}, outside`).toBeCloseTo(Math.min(1, ask / most), PRECISE);
+      // Inside: the share of that, a true dim of what is seen outside.
+      expect(inside[k]!, `asked ${ask}, inside`).toBeCloseTo(out[k]! * SHARE, PRECISE);
+      expect(inside[k]!, `asked ${ask}`).toBeLessThan(out[k]!);
+    });
   }, TEST_MS);
 
   it('hides the turns of a picture in the next one that holds no mark', () => {

@@ -1,3 +1,382 @@
+## Dec 9, 2026, 2:30 PM MT: THE CURE OF THE RIM'S HAIR, AND ONE HEAD FOR ROUND B (the lead's rf21 of 1:51 PM): b9224720 MERGED INTO 351ff264
+
+Branch `agent/rider-field-round-b`: the merge 8b88c83b9b12f75905c0223f5ff3f88858170070 (tree 5c92e008) of
+b92247202854420374c22dd804fea6a945409843 (`agent/rider-field-rim-hair`: the cure, over the sweep's tests
+06e74266) into 351ff264d20524a233ff99c678a175993b72f3e2 (the one head of my held lines), and this record
+over it. It stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (T61). A merge, never a rebase, nothing
+forced. One clash, this record, mended by hand: every line of both sides is in it (counted), newest on top.
+No line of src or of tests changed by the merge itself (index.ts: the cure's 15 changed lines and no other,
+against 351ff264). MANIFEST not moved. Free disk 2432 MB (MEASURED).
+
+WHAT A PLAYER SEES. A boss, a giant or a lord stands over the knight at a wall, a prop shuts one side, the
+body's middle lies toward that side, and the player holds his thumb toward it. BEFORE: the knight crept out
+the free side to the body's rim and was thrown back under the body, a tenth of his own radius, 2.5 times a
+second, for as long as the thumb was held. AFTER: he comes to the rim and stays out. Nothing else changes.
+Not a fault of the first ten minutes.
+
+THE CURE (src/sim/rider/index.ts, sideOf, 15 lines with the comments). On the rim to a hair neither way round
+has a length, the way lies on no side, and the side was the fixed turn's; where that was the side of the
+body's middle, the step along the wall ended on the FAR rim, through the body. Now: the side that leads away
+from the body's middle, where the rim is a hair off (rule 2: "the way that brings him clear soonest").
+I SAID (a) IN MY MAIL rf20 AND BUILT ANOTHER, (c): (a) was "no side where both ways have no length". Both
+went green on the 52 fast files (738 tests, MEASURED 1:23 to 1:24:59 PM with the sweep's tool, src put back).
+Reason for (c), mine under rule 24: (a) leaves a knight a hair INSIDE the rim wherever the two ways have no
+length, also at a bare wall, where the build today steps him onto the rim; (c) changes only the case that
+threw him back. STATED, not measured: (a) was never ridden against the stored rides.
+
+A FAILING TEST FIRST: tests/sim/rider/shove-round-clauses.test.ts, "on the rim to a hair", 3 tests (one a
+wall: once clear of the body the way round never carries him back under it, whatever he steers and wherever
+a prop stands; 3 walls x 7 lays x 11 steers x 15 cases, twice the longest way round). MEASURED 1:23 PM on
+06e74266 with the test alone: 3 failed of 3, 76 scenes named. After the cure: 3 passed.
+
+MEASURED, each by one script, niced, ALONE on my machine (nothing beside it but two `git push` of 1:59 PM
+beside the second, with GIT_NO_LAZY_FETCH=1):
+ - On b9224720 (the cure over the taken src; tree 6f85a8b8), 1:26:04 to 1:58:17 PM: `npx tsc --noEmit` 0;
+   `npx vitest run tests/sim/rider tests/sim/field` 120 files, 2,334 = 2,333 passed + 1 expected fail,
+   771.65 s; `node tools/skips.mjs --check` PASS; `node tools/replay.mjs`: 21 of 21 stored rides equal at
+   every checkpoint and at the end. THE CURE ALONE MOVES NO STORED RIDE.
+ - On 8b88c83b (this head), 1:59:30 to 2:29:22 PM: tsc 0; the same folders 122 files, 2,356 = 2,355 passed
+   + 1 expected fail, 776.56 s; skips PASS (138 places, 138 rows); stored rides against main: 13 of 21
+   equal, 8 move: the eight of e767e7c6, record for record the same as on the head of 1:00 PM (c9372d66;
+   the two records compared ride by ride: 21 of 21 identical). THE CURE MOVES NO OTHER, AND NONE OTHERWISE.
+PICKS: no new mark. The pick of the side is said above; it reads rule 2's own words.
+NOT RUN: the whole `npm test`, the build, the bots. UNKNOWN: nothing I know of.
+THE LOOK SAMPLE (rf21): no id of the 74 is mine by my folders (the rules of the ride and of the field, no
+picture); said to the keeper of the look sample at 1:59 PM.
+THE SWEEP (O2269) goes on at `agent/rider-field-first-ten-sweep` 06e74266: batches Y, L, Q, U are not run.
+
+## Dec 9, 2026, 1:21 PM MT: THE SWEEP, BATCH P (the way round a boss's body; OWED O2269), TESTS ALONE, AND ONE FINDING, over 5842fb1d
+
+Branch `agent/rider-field-first-ten-sweep`, over 5842fb1d97a34a192ad07fdf070e27a7f56ac98c (batch I), 038879fc
+(taken, rf13) and main 988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The method
+is the lead's of 12:32 AM. No file under src moved, no MANIFEST, no stored ride. Free disk 2436 MB (MEASURED).
+
+BATCH P (src/sim/rider/index.ts: offTheMiddles, shutIn, roundBodies, sideOf, backUnder, standingWay, shoveWay;
+67 exact changes; MEASURED 11:39:29 AM to 12:08:10 PM against the 50 rider files and the two clause files;
+src clean after it): 38 red, 29 survive. The 29 were then laid under a probe of mine (459 scenes: 3 walls x 9
+lays of props x 17 steers, 15 cases each, the longest way round in ticks; MEASURED 12:18:56 to 12:28:32 PM;
+a probe's figures are STATED until a test holds them; the probe is not committed).
+
+NEW: tests/sim/rider/shove-round-clauses.test.ts, 12 tests, the scenes of shove-round.test.ts with a prop a
+little farther along the wall. Each was seen red on its change (MEASURED 1:11:51 to 1:19:50 PM, the 29
+survivors and one more change against the file alone, src clean after it):
+ - at each of the three walls, whatever he steers, with a prop touching him or farther on: he is never through
+   the wall or a prop (rule 2, the first bound). Red on PX1 (the step along the wall not held again; a change
+   made for this test).
+ - at each of the three walls: Rider.prev is where the tick began, every tick. Red on P30.
+ - over the body, a steer along the wall back under its middle: his own step is not taken, he has no speed,
+   and the shove moves him no nearer (BUILD-23, point 2). Red on P08.
+ - one side shut and the other free: he is not shut in; a steer at the middle is not taken whole and no tick
+   ends nearer the middle (BUILD-22, point 1). Red on P12.
+ - one side shut, a part of his thumb toward it under facing_flip_deadzone: no part of a steer; he is out the
+   free side (the flat wall and the prop; the middle in line or toward the shut side). Red on P35.
+ - a prop a hand farther on his thumb's side, the middle the other way: the first tick goes his way along the
+   wall and he is clear on his thumb's side (the ring's wall and the flat one, the deeper two depths). Red on
+   P40 and on P41.
+ - shoveWay in a corner with one side free: the free side's way, ending on the rim, and a standing knight
+   rides it (rule 3). Red on P65.
+ - shoveWay with a prop farther along the wall: a standing knight rides the very way told: first step, length,
+   end, never through the prop. Red on P25, P54, P58 (and P65).
+THE OTHER 18 (STATED):
+ - Equal to the bit in all 459 scenes, or a hair of 3e-9 L at the most: P04, P11, P14, P16, P18, P23, P27,
+   P28, P29, P49, P50, P57, P64. No clause read for them.
+ - A witness and NO TEST BUILT, each for want of an expectation that the plan's words give: P09, P10 (one
+   scene, 3e-4 L), P38 (one scene), P48 (two scenes), P32 (neither side free after he rode a step into the
+   body from a corner shut both sides: 12 scenes), P31 (his velocity left as the round step's hold cut it:
+   153 scenes, and in none of them a place of his moves; a twin test of mine was green on P31 and is not
+   committed).
+
+PICKS OF MINE UNDER RULE 24 (the lead, 1:08 PM), each with its reason:
+ - The two "which way" tests are narrowed to the scenes where the build holds the clause as its own picks
+   read it; the scenes left out are the two LOOKS below. Reason: a green test that says what stands, and the
+   rest said in words, beats a red test with no ruling.
+ - P31 gets no test in this rev. Reason: no expectation that is not the code said twice.
+
+THE FINDING (mailed to the lead 1:05 PM, rf20, before any cure; figures STATED, a throwaway trace):
+at a wall with ONE side shut by a prop, the body's middle toward the shut side, the thumb held toward the shut
+side: he creeps out the free side to within a hair of the rim and is carried back UNDER the body in one tick
+(0.0363 L, 0.0246 L inside the reach), every 24 ticks, for as long as he steers so. Within WAY_HAIR of the rim
+both standing ways have no length; sideOf's "the two ways are one" branch gives side 1 on a 0; roundBodies
+takes the far root, through the body. Red against kit/addenda/008 l.25 and l.28, the PICK of sideOf (index.ts
+l.1323 to 1327), the lead's word of Dec 3, 4:29 AM, BUILD-23 point 2. Not a first-ten-minutes fault. A draft
+invariant of mine ("once clear, not over the body again": 76 scenes break it as built) is not committed.
+Two candidate cures were laid over index.ts with the sweep's tool and put back (src clean, 1:05:38 PM):
+(a) sideOf gives no side where both ways have no length: the invariant holds and the 51 rider fast files
+stay green (744 tests); (b) roundBodies skips within the hair: one red in shove-round.test.ts. My pick: (a),
+one small sha on its own branch, a failing test first, the stored rides measured on it. NOT BUILT in this rev.
+
+TWO LOOKS, as built, by the build's own picks, no clause of the plan read red (STATED, seen while the tests
+were narrowed; no cure asked):
+ - At the ring's round wall with a prop touching him on one side, a steer into the wall with a part toward
+   the shut side under the deadzone: not clear in twice the longest way round. The wall turns under him and
+   his steer gains a part toward the shut side where he then stands (sideOf reads it where he stands).
+ - A prop a hand farther on his thumb's side, the middle the other way, at the least depth (and at a prop
+   for a wall): the way round that prop first leads nearer the middle, backUnder reads the thumb as back
+   under the body, the shove goes the other way, and he rocks 0.018 L every other tick, not clear while he
+   steers into the prop.
+
+MEASURED on this tree, 1:20 PM: `npx tsc --noEmit` 0; `vitest run tests/sim/rider/shove-round-clauses.test.ts`
+1 file, 12 passed, 13.42 s. NOT RUN: the folders' whole gate (with the batches' last rev), the whole
+`npm test`, the build, the bots, the stored rides (no file under src moved). UNKNOWN: whether cure (a)
+moves a stored ride.
+
+## Dec 9, 2026, 1:00 PM MT: ONE HEAD OF MY TWO HELD LINES (the lead's order rf18 of 12:24 PM): e767e7c6 MERGED INTO 112fb053, HELD for the rules round
+
+Branch `agent/rider-field-held-lines`: the merge c9372d66c610a2e0d16c31a043c1d5a67161b5a5 (parents
+112fb05339ca291f93f60847967699bb61068607, agent/rider-field-room-ease, and
+e767e7c60f9892cb684d5f1fe3664135ad9da228, agent/rider-field-carrier-natural) and the commit of this report on
+it, the branch's head. Under both: 1453838a4126048d6a9671c1ca78e625eb7ec228 (where they part) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61). A merge: nothing rebased, nothing forced. No MANIFEST, no
+stored ride written, no PICK new, no line of src or of tests written by me in it. Free disk 2439 MB (MEASURED
+`df -m`, 1:00 PM).
+
+THE ORDER: "Make ONE head that holds both of your held lines ... A merge, no rebase, nothing forced; the record
+mended by hand so that it holds the sections of both; no line of src or of tests changed by the merge itself.
+Then tsc, your own tests and node tools/skips.mjs --check on that head, and say which stored rides move
+against main, and whether the two together move another than each alone. The head stays HELD for the rules
+round."
+
+THE MERGE (MEASURED, git):
+- ONE CLASH, in this record alone (as the lead read): both lines laid their sections at its top. Mended by
+  hand: the sections of 112fb053 (11:19 AM, 10:42 AM, 9:57 AM, 8:46 AM), then the section of e767e7c6
+  (8:18 AM), then the record as both had it: newest on top. `diff` of each parent's record against the mended
+  one: no line of either is gone (0 and 0 lines taken; 102 and 437 lines added, the other line's sections).
+- NO LINE OF src OR OF tests IS THE MERGE'S OWN: `git diff 112fb053 c9372d66 -- src tests` is, to the byte,
+  `git diff 1453838a e767e7c6 -- src tests` (src/sim/field/index.ts and tests/sim/field/carrier-natural.test.ts,
+  whole from e767e7c6), and `git diff e767e7c6 c9372d66 -- src tests` is, to the byte,
+  `git diff 1453838a 112fb053 -- src tests`.
+
+MEASURED ON c9372d66 (tree e27690f06e10c75d24368e75417a21d32462a848), one script, niced (nice -n 15), ALONE on my
+machine (beside it: the reading of text files and one push of this branch; no other run), 12:30:03 PM to
+12:59:47 PM:
+- `npx tsc --noEmit`: exit 0 (12:30:03 to 12:30:17 PM).
+- `npx vitest run tests/sim/rider tests/sim/field` (my own tests): 120 files passed of 120; 2,325 tests =
+  2,324 passed + 1 expected fail, 0 failed, 0 skipped; 753.65 s (12:30:17 to 12:42:53 PM). It is the 119 files
+  and 2,318 tests of 112fb053 and the one file, 7 tests, of e767e7c6 (tests/sim/field/carrier-natural.test.ts).
+- `node tools/skips.mjs --check`: exit 0, "PASS: the kept list holds every one, and every row of it stands in
+  the code" (138 places, 138 rows).
+- THE STORED RIDES AGAINST MAIN, `node tools/replay.mjs --json` (the 21 of replays/ and judged/ as main 988badfc
+  stores them; 12:42:54 to 12:59:47 PM; exit 1): 13 of 21 equal at every checkpoint and at the end; 8 MOVE,
+  each at the first checkpoint named:
+   - replays/la1-5-all-seed-0.json, checkpoint 84 of 137 (step 25516)
+   - replays/la7-5-all-seed-0.json, checkpoint 14 of 130 (step 4097)
+   - judged/la1-10-all-seed-20261203-ipad.json, checkpoint 152 of 191 (step 47255)
+   - judged/la1-5-none-seed-20261202-wide.json, checkpoint 75 of 107 (step 30727)
+   - judged/la1-8-none-seed-20261203-wide.json, checkpoint 28 of 42 (step 10492)
+   - judged/la1-8-none-seed-20261204-phone-sideways.json, checkpoint 29 of 40 (step 10536)
+   - judged/la1-8-none-seed-20261206-phone-upright.json, checkpoint 23 of 35 (step 10759)
+   - judged/la1-8-none-seed-20261207-ipad.json, checkpoint 23 of 40 (step 10648)
+- THE TWO TOGETHER MOVE NO OTHER RIDE THAN EACH ALONE. These are the eight of e767e7c6 alone, by path and each
+  at the same first checkpoint and step as on e767e7c6 alone (the section of 8:18 AM under). The two that
+  112fb053 alone moves (replays/la7-5-all-seed-0 from checkpoint 84 of 130, judged/la1-10-all-seed-20261203-ipad
+  from checkpoint 182 of 191; the section of 11:19 AM under) are two of the eight, and on the joined head they
+  part where e767e7c6 parts them, earlier (checkpoints 14 and 152). The 13 others are equal to the stored bits.
+- The ends the tool tells on the joined head (STATED from its lines, not judged by me): la1-5-all, la7-5-all,
+  la1-10-ipad and la1-8 phone-upright play to no end within their stored steps ("played null"); la1-5-none-wide
+  ends in a death at tick 34806, la1-8-none-wide at 14110, la1-8 phone-sideways at 13937, la1-8 ipad at 17353.
+
+NOT RUN: the whole `npm test`, `npm run build`, the bots, the play proof (none asked; the stored rides are
+ridden anew by the capture builder on this head).
+UNKNOWN: whether the hashes the eight play to on the joined head at their first checkpoints are the hashes of
+e767e7c6 alone for the six that 112fb053 does not move (I kept the checkpoints of that run and not its hashes);
+where la7-5 clears on the joined head (the capture builder's finding of 11:56 AM on 112fb053 alone is his).
+STANDS BESIDE IT, not in this head: agent/rider-field-first-ten-sweep at 5842fb1d (batch I of O2269, tests
+alone, over the taken 038879fc); the batch of the way round a boss's body is run and its tests are next.
+
+## Dec 9, 2026, 12:09 PM MT: THE SWEEP GOES ON (OWED O2269, the rest: the batches I, P, Y, L, Q, U), TESTS ALONE, over 038879fc
+
+Branch `agent/rider-field-first-ten-sweep`, over 038879fcb9c5c24689743664b8d082a6b33c5843 (taken, rf13) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The method is the lead's of 12:32 AM:
+one exact change at a time laid over the file and put back, my folders' fast tests run against it, each survivor
+read beside the plan's line, one test for each clause no test holds, each seen red on its throwaway change. No
+file under src moved, no MANIFEST, no stored ride. (The held line, e3536029 and 112fb053, is NOT under this
+branch: the tests here stand on the src that is taken.) Free disk 2465 MB (MEASURED `df -m`).
+
+BATCH I, the rider's start (init, src/sim/rider/index.ts l.2103 to 2161; 22 exact changes; MEASURED 11:21:03 to
+11:25:37 AM, I01 to I12 against the 50 rider files and the two clause files, 723 tests; 11:25:38 to 11:34:10
+AM, I13 to I22 against the 23 camera files, camera-rim, camera-ring-clauses, first-ride, start-safe and
+field-zoom-kept, 1,115 tests; src clean after each): 13 red, 9 survive.
+ - TWO ARE CLAUSES, each now held (tests/sim/rider/field-zoom-first-tick.test.ts, 16 tests = 2 clauses x 4
+   windows x 2 datas; each seen red on its change, MEASURED 11:38:26 to 11:38:50 AM):
+   I14 (the two ends of the ease a run starts with not laid at the start value: an ease would run from the
+   first tick and the zoom shown would lag the value) -> (p) under a crowd that stands from the start the
+   value rises by the rate from the first tick and the zoom shown is the value on every tick, to the bit
+   (addendum 031, rules 2 and 6). Red 10 of 16 on I14, 8 on I13.
+   I15 (the zoom the camera keeps as shown not laid at the start value: a ring on the first tick would ease
+   from 1.00, a step) -> (q) a ring whose warning stands on the first tick eases from the start value by the
+   ring's own curve, by no step (addendum 033, rule 3). Red 8 of 16 on I15.
+ - SEVEN ARE NO CLAUSE (STATED, each read beside the code and the plan's line):
+   I02 (safety and contact clock not cleared), I05 (rises not laid at 0), I06 (the pool not taken from the
+   derived stats), I07 (not at full health), I12 (Rider.dir not written): makeState lays the same values
+   (src/sim/contract/state.ts l.313 to 345) and init runs once, on a made state (src/sim/loop/sim.ts l.465);
+   the lines say again what stands. The three starts a test dirties first are held (a carry, the extra try,
+   the Revive: I03, I04, I08, I09 red).
+   I11 (the rise's tick starts at 0 and not at none): read only where the rewards close on the tick of a rise
+   (rewardsClosed); the world's tick is raised before any step (sim.ts l.344), so no reward closes at tick 0.
+   I18 (tick 0: the view not held at the map's edge across): he starts on the map's middle line (maps.ts l.90
+   to 97: the bounds lie the same way both sides of 0) and his rest place across is the window's middle
+   (camera_rest_x, one half, read from src/data), so the hold across gives the place the view already has;
+   up and down is held (I19 to I22 red, 2 tests each).
+NOT RUN for this batch: the folders' whole gate (it runs with the batches' last rev), the whole `npm test`, the
+build, the bots, the stored rides (no file under src moved).
+## Dec 9, 2026, 11:19 AM MT: THE KNIGHT'S ROOM EASES WITH THE WEIGHTS (the lead's ruling rf13 (2), 10:08 AM, and rf14 (6), 10:31 AM), ONE SMALL SHA WITH src, over e3536029
+
+Branch `agent/rider-field-room-ease`: 6d6e294103ceb554135b02c01fcd56a9ce9645fb (the cure and its tests) and the
+commit of this report on it, the branch's head; under it e3536029824993e5252962171df9c7f6fff576f4 (O2308, handed
+in 10:42 AM), 038879fcb9c5c24689743664b8d082a6b33c5843 (taken, rf13) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The paths of mine that move:
+src/sim/rider/index.ts, tests/sim/rider/camera-rim.test.ts, this report. No MANIFEST, no stored ride written,
+no PICK new. Free disk 2521 MB (MEASURED `df -m`).
+
+THE RULING: "YES, A JUMP ... the whole view steps at once while a wall comes in, and the ruling says no jump.
+THE CURE as you pick it: the knights room above a fitted ring eased with the weights, over boss_camera_ease_s
+... The rim opened in one step (0.320 L) is covered by the same cure or named as left."
+THE CURE, the easing of that room and nothing else (src/sim/rider/index.ts, three places): the camera's part
+may carry `upFrom`, the room that stood when an ease began in a ring. It is written where an ease begins while
+a ring's view already stands (a ring is there and the weights the last ease went to are not none): a rim that
+came in, a rim that opened again, a window that changed in a fight. Through that ease the room is
+`upFrom + (end - upFrom) x share`, the ease's own share (the one the zoom and the weights go by), where `end`
+is the room of the view the ease goes to (a fitted ring's at the zoom it goes to); the ease over, the key is
+gone and the room is the tick's own again, the same number. An ease that begins from the field (a warning's
+first tick) writes no key and reads as before, to the bit; so does the way back (the fight gone: the key is
+dropped). Reduce motion: the ease is over on its first tick, so the room steps with the zoom, as before.
+THE RIM OPENED IN ONE STEP is covered by the same cure (the reset's ease in all four windows, below).
+WHY `end` IS NOT THE TICK'S OWN ROOM: the first form eased to this tick's room; on the iPad the room then fell
+away and came back with the zoom (the reset's tick 68: 0.0166 L against a bound of 0.0162 L, MEASURED by the
+test). The room now goes one way, and a test holds that.
+
+THE TESTS (tests/sim/rider/camera-rim.test.ts; 11 before, 16 now):
+ - the place eases by no jump at the closing and at the reset in ALL FOUR windows (the guard `if (!roomed(w))`
+   is gone from both; no expect weakened, two made wider);
+ - the bed (1): some window frames the new rim whole, and some both rims;
+ - the room goes one way (1): where both rims are framed whole the view goes the same way on every tick of the
+   closing's ease and the other way on every tick of the reset's;
+ - an ease from the field keeps nothing (1): through a warning, a fight and the way back, on rings of the
+   standard radius, the lord's and the drawn rim, in every window, the camera's part never holds the key;
+ - the kept room is there for that ease alone (1): from the tick the rim comes in to the ease's last tick,
+   gone with its end; gone at once where the fight ends in the ease;
+ - with Reduce motion the room steps with the zoom (1): the tick the rim comes in the view is the view of a
+   fight on the new rim, and nothing is kept.
+RED FIRST (MEASURED 10:43 AM, on the src of e3536029, the two guards gone): 2 of 11 red: the computer's
+closing, tick 0, a step of 0.11215 L against a bound of 0.0439 L; the iPad's closing, tick 0, 0.04884 L against
+0.01622 L. On the cure 16 green (MEASURED 10:45 AM).
+KILLS (MEASURED 10:45:40 to 10:46:13 AM, twelve throwaway changes of the cure laid over the file, src put
+back, read back equal): before the cure (4 red); the room that stood never kept (4); kept at every ease start,
+from the field too (2); kept wherever a ring is, the first tick too (1); not let go where the fight ends (1);
+not let go at the ease's end (2); the end the tick's own room (2); the room held at what stood (4); the room
+that stood read as none (4); by the ease's time, not its share (1); TWO SURVIVE, both the same line read with
+one weight alone (the side-to-side one, the up-and-down one): STATED not a clause: l.470 to 486 set the two
+weights together (both 1, both the blend's share, or both none), so asking either is asking both.
+MY 25 CAMERA FILES on the cure (MEASURED 10:46:25 to 10:47:13 AM): 1,066 tests passed, 0 failed (1,061 on
+O2308 and the 5 new).
+
+STORED RIDES (MEASURED, `node tools/replay.mjs`, alone, niced, 10:48:14 to 11:06:08 AM, on 6d6e2941): 19 of 21
+equal at every checkpoint and the end. The two that differ are the two of O2308, at the same checkpoints AND
+WITH THE SAME PLAYED HASHES as on O2308 alone (b4ff5218, the run of 10:05 to 10:23 AM):
+replays/la7-5-all-seed-0.json from checkpoint 84 of 130 (world tick 29519), played hash e6519d901f7464f6, end
+hash 33e91f01232174ee; judged/la1-10-all-seed-20261203-ipad.json from checkpoint 182 of 191 (world tick
+56533), played hash fd1be31ae449a0ac, end hash 401c65d719dc4d1a. The check's two records (its --json of each run: every file's
+steps, end tick, end hash and end) are equal byte for byte but for the line of the stamp (MEASURED, diff). So THE ROOM'S EASE MOVES NO STORED RIDE of
+its own: the 19 are equal to the stored bits, and the two play to the same hash at the first checkpoint that differs and to the same end hash as under O2308 (their cause
+is O2308's, named there). STATED from that: no stored ride holds an ease that begins in a ring in a window
+that keeps a room (no rim that moves on the computer or the iPad, no window changed in a fight).
+
+STILLS THAT MOVE (STATED, by the code, not by a list of files): only a still taken INSIDE an ease that began in
+a ring, in a window that keeps a room for the knight above a ring framed whole (the computer and the iPad):
+the Sovereign's fight in the boss_camera_ease_s after F3's rim comes in and after it opens again, and any
+fight in the ease after the window changed. There the view stands up to the room's difference (0.32 L at the
+most, the rim opened in one step) from where it stood before, up and down only, and comes to the same rest.
+None at rest; none of an ease from the field (a warning, the way back); none on either phone; none with
+Reduce motion.
+
+THE GATE (MEASURED, alone, niced, on the tree of 6d6e2941): 11:06:54 to 11:19:18 AM: `npx tsc --noEmit` exit 0;
+`npx vitest run tests/sim/rider tests/sim/field`: 119 files passed of 119; 2,318 tests = 2,317 passed + 1
+expected fail, 0 failed, 0 skipped; 724.77 s. Beside it: polls, text edits of this entry's draft (a file
+outside the repo) and one diff of the check's two small records; no other run. (A first start of 11:06:28 AM
+was not niced: stopped within the half minute, its log thrown away, never read.)
+NOT RUN: the whole `npm test`, `npm run build`, the bots. The census of rf13 (3) (a group whose once member
+goes live after another has landed, with no groupUntil): not run, left, as the ruling allows.
+UNKNOWN: which stored stills of the repo were taken inside such an ease (no list read).
+
+HELD, NOT TAKEN (the lead's rf15, 11:14 AM): e3536029 (O2308) is held for the rules round beside e767e7c6; this
+piece "stands on your held line and is held with it". The list of every stored ride that moves with the two
+held shas went to the capture builder by mail (rf15 (4)): the eight of rf11, of which the two of O2308 are
+two; this piece adds none.
+
+## Dec 9, 2026, 10:42 AM MT: NO LEAD ON A BLENDED AXIS OF A RING (OWED O2308; the lead's ruling Q1 of rf12 (4), 8:56 AM), ONE SMALL SHA WITH src, over 038879fc
+
+Branch `agent/rider-field-ring-lead`: b4ff52180c759cd5ba21aa22c72c4b9fd81f91ec (the cure and its test) and the
+commit of this report on it, the branch's head; under it 038879fcb9c5c24689743664b8d082a6b33c5843 (taken, rf13)
+and main 988badfcc1f3260a6bc346f61221a67cef699955 (T61); never rebased, never forced. The paths of mine that
+move: src/sim/rider/index.ts, tests/sim/rider/camera-ring-lead.test.ts (new), this report. No MANIFEST, no
+stored ride written, no PICK new. Free disk 2527 MB (MEASURED `df -m`).
+
+THE RULING: "The blend of BALANCE-feel.md l.176 is of the knights PLACE and the rings centre and names no lead;
+l.173 takes the lead out of a fitted ring and addendum 019 rule 1 out of a held one. So on the computer, the
+iPad and a phone held sideways no ring that the camera fit frames carries a lead on either axis; the upright
+phone keeps the whole lead ... As built (0.65 x 0.65 of the fields) falls."
+THE CURE, the one factor: the place the field camera goes to took the lead times `1 - on` (the ring's weight
+of the axis); it takes it times `1 - framed(to, from, now)`, how far a ring frames the axis: none on an axis
+the camera follows him on, all on one a ring frames by the lock or by the blend, and between the two the
+ease's own share (the weight's share of the weight it goes to on the way in, of the weight it left on the way
+back; between a blend and a lock it stays all). An axis that goes from none to the lock and back reads as
+before, to the bit (`now` over 1).
+THE TEST, written first (tests/sim/rider/camera-ring-lead.test.ts, 10 tests). How no lead is seen: beside each
+ride goes a shadow, a knight of the same state set down at each of the rider's places who never rides; his
+speed is none, so the camera has nothing to look ahead by. Where the ruling takes the lead the two views are
+one to the bit on every tick.
+ - the bed (1): some wide window blends a ring of the plan, each a ring that is tried, some side to side and
+   some up and down; the shadow stands where he does with no speed; in the field the rider's view lies ahead;
+ - each wide window (3): in a fight on each ring it blends (the plan's; where it blends none, the iPad, the
+   first a band's width at a time over the lord's that it does; and the first that fits on neither axis),
+   riding at two slants: the view is the shadow's on every tick;
+ - the lead does not come back while an axis goes from the blend to the lock (1): the lord's rim to the
+   Sovereign's drawn rim on the computer, through the whole ease;
+ - a ring framed whole carries no lead, as before (1);
+ - the upright phone keeps the whole lead (1): ahead of his shadow by what a ride in the field is, tick for
+   tick, side to side on each ring of the plan, and up and down on one whose top stop does not hold the camera;
+ - each wide window (3): the lead goes with the ease and comes back with it by no jump: a warning's first tick
+   takes no more than the ease's first share, the first tick after the fight no more, and the ease's time
+   over the lead is whole again.
+MEASURED: on src as taken 7 of the 10 red (10:02 AM; the bed, the framed-whole and the upright phone green, as
+they should be); on the cure 10 green; 8 throwaway changes of the cure, each red (10:03:37 to 10:03:58 AM,
+src put back, MEASURED): the factor as taken (7 red); the lead back between a blend and a lock (1); no lead in
+any ring, the upright phone too (4); gone at once on the way in (3); back at once on the way back (3); the
+weight itself on the way in (6); one axis alone cured, each way (7, 6).
+MY 25 CAMERA FILES on the cure (MEASURED 10:04:06 to 10:04:56 AM): 1,061 tests passed, 0 failed: no test of
+mine held the lead of a blended axis.
+
+TWO STORED RIDES MOVE (MEASURED, `node tools/replay.mjs`, alone, niced, 10:05:09 to 10:23:12 AM, on the cure):
+19 of 21 equal at every checkpoint and the end; replays/la7-5-all-seed-0.json differs from checkpoint 84 of
+130 (world tick 29519) and its play no longer ends (recorded: clear at tick 45614);
+judged/la1-10-all-seed-20261203-ipad.json differs from checkpoint 182 of 191 (world tick 56533). Both pass
+on src as taken (MEASURED 10:23:28 to 10:25:11 and 10:25:22 to 10:27:32 AM, each alone). Beside the long run:
+one commit and one push of this branch. STATED (read): the view is in the hashed state, so a ring's fight in
+a window whose fit blends, ridden, moves the hash. UNKNOWN which fight it is in each (my mail of 10:27 AM said
+"a lord's fight" of both: that was a guess, not read; la7-5 parts at world tick 29519 of a level cleared at
+45614, so not at its last boss). The lead was mailed BEFORE any hand-in (10:27 AM), as ordered.
+THE LEAD'S WORD (rf14, 10:31 AM): "YES. Bring b4ff5218 as it is, with your own folders check and the journal on
+top ... The two stored rides ... are recorded anew by their owner in the round it lands in, beside the eight of
+rf11 ... You write neither a stored ride nor the manifest."
+WHAT THE KNIGHT DOES AT THE END OF la7-5's STORED STEERING ON THE CURE (rf14 (4); MEASURED, a probe of mine over
+tools/lib/replay-run.mjs outside the repo, 10:40:44 to 10:42:10 AM, alone): he neither falls nor rides on. At
+the last of the 46,401 steps the run is live, no end, no pause word, he has 20.93 of 160 health, no boss
+stands, 122 enemies stand, and the world's clock stands at tick 38832: it last moved at step 42977 and stood
+for the last 3,424 steps (recorded: clear at tick 45614). UNKNOWN what holds the clock (not read: a screen that
+waits for a choice the stored inputs give at other steps is my guess). So the new record needs new steering.
+STILLS THAT MOVE (STATED, by the fit, not by a list of files): any still of a lord's ring (8 L) on the computer
+or the sideways phone, and of the Sovereign's drawn rim (6.25 L) on the sideways phone, taken while the knight
+rides: the view lies up to 0.65 x 0.65 of his lead less far ahead, up and down only. None on the upright
+phone, none of a standard boss's ring (held or locked), none where he stands. The plan-table iPad blends no
+ring of the plan; the judged iPad's own window does (its ride moved).
+
+THE GATE (MEASURED, alone, niced, on the tree of b4ff5218, tree cb6a6f05): 10:28:02 to 10:40:36 AM: `npx tsc --noEmit` exit 0;
+`npx vitest run tests/sim/rider tests/sim/field`: 119 files passed of 119; 2,313 tests = 2,312 passed, 0 failed,
+0 skipped, 1 expected fail (the old one); 735.47 s. Beside it: the writing of this entry and of a probe file
+(one `node --check` of it), and reading; no test and no play was run.
+NOT RUN: the whole `npm test`, `npm run build`, the bots.
+UNKNOWN: which stored stills of the repo show a lord's fight with the knight riding (no list read).
+
 ## Dec 9, 2026, 9:57 AM MT: THE FIELD'S ZOOM, THE HAZARD'S WORDS, THE TOUCH TESTS (the lead's order rf10 of 6:02 AM, its second part; OWED O2269, the first three files) AND THE CAMERA AT A RIM THAT MOVES (rf12 (5), (6)), TESTS ALONE, over 707db93c
 
 Branch `agent/rider-field-first-ten-sweep`, one commit of tests over my taken hand-in
@@ -276,6 +655,108 @@ outside tests/sim/rider and tests/sim/field.
 UNKNOWN: what a player sees at a rim that changes, on a whole ride of the Sovereign's fight (the figures of
 Q3 are of a probe on a bare bed, STATED).
 NEXT (O2269): the unswept rider parts, the ones a first ride meets in its first ten minutes first.
+
+## Dec 9, 2026, 8:18 AM MT: rf11, A BODY BORN OF ANOTHER BODY IS NO CARRIER (the lead's order of 6:18 AM; OWED O2271), one clause in mayCarry, a failing test first; HELD for the round that stores the rides anew
+
+Branch `agent/rider-field-carrier-natural`, made from my newest taken piece
+1453838a4126048d6a9671c1ca78e625eb7ec228 (agent/rider-field-first-ten-sweep; main
+988badfcc1f3260a6bc346f61221a67cef699955, T61, lies under it by the merge 1a8a04e5; never rebased, never
+forced). Three commits: 3c0d95be0 the failing test, a15d7a32c4da7fa393d623a1bfc6189c80f2ff24 the cure, and
+this report. The paths of mine that move: src/sim/field/index.ts (mayCarry, one clause and its comment),
+tests/sim/field/carrier-natural.test.ts (new) and this report. No MANIFEST moved, no stored ride written, no
+PICK new (the order names the reading). Free disk 2576 MB (MEASURED `df -m`, 8:18 AM).
+
+THE FAULT (found by the contract builder, his probe's figures STATED in the lead's mail, held by no test of
+his): markCarriers asks mayCarry of each new body, and mayCarry took every body of the enemies of form
+regular but a Plunderer. A Summoner's summon and a Small Child of a Splitter are of form regular and die
+paying nothing (the enemies' paysNothing, src/sim/enemies/index.ts l.2056 to l.2057, by read: field.drop is
+not called for them), so a food mark or a tactical reservation on one of them was an item lost.
+THE PLAN: BALANCE-build.md l.130, "Eligible carrier means a natural, payout-eligible ordinary regular, not a
+scripted helper, summoned no-loot body, elite, boss or Plunderer"; l.127, "no helper or no-loot child drops";
+l.122, the food mark goes to "the next eligible regular in stable order".
+MY READ OF Enemy.parent AGREES WITH THE LEAD'S: src/sim/enemies/index.ts l.1950 (`of` is the parent's id,
+else small.of) and l.1951 (the spawn is called with `parent: of`); the birth itself writes it on the body.
+
+THE RED FIRST (MEASURED, 7:05 AM, the real tree at 3c0d95be0, src as taken):
+`npx vitest run tests/sim/field/carrier-natural.test.ts --reporter=json`: 7 tests, 0 passed, 7 failed (the
+child takes the mark; two draws of prop.drop are made where one natural regular stands).
+tests/sim/field/carrier-natural.test.ts, 7 tests, reading my own bag (state.field.own) alone:
+ for each of a summon and a Small Child (a body of form regular with a parent):
+ (1) it comes while a food mark waits: it takes no mark, and the mark still waits;
+ (2) it comes on one tick with a natural regular after it: the natural one is "the next eligible regular in
+     stable order" and takes the mark;
+ (3) at a tactical draw: nothing is drawn for it and it holds no reservation; the natural regular after it
+     is drawn (the scripted stream prop.drop is read once, not twice);
+ and (4) by the enemies' own birth: a body spawned by enemies.spawn with a parent (as the birth of a child
+     spawns it) is no carrier; the same body spawned with none is.
+THE CURE: mayCarry ends `&& e.parent === undefined`. The word is read, not the parent: a child whose parent
+is dead and gone is a child still.
+
+MEASURED ON a15d7a32c4da7fa393d623a1bfc6189c80f2ff24 (tree 79291bc4ba659983aa8b8234fa74dd97b380f3e9), niced:
+ - the gate, 7:06:07 to 7:36:29 AM: `npx tsc --noEmit` exit 0; `node tools/replay.mjs` over all 21 stored
+   rides (below); `npx vitest run tests/sim/rider tests/sim/field`: 114 files passed, 2,275 tests = 2,274
+   passed + 1 expected fail, 0 failed, 0 skipped, 749.20 s. Beside it: one push of the branch at its start
+   (7:06 AM), reads of files by rg and sed, and nothing that ran a test.
+ - the new file alone and tests/sim/field/tactical.test.ts, 7:05 AM, the cure in the working tree: 2 files,
+   20 passed (7 and 13).
+
+THE STORED RIDES (MEASURED, `node tools/replay.mjs`, 7:06 to 7:24 AM, with the cure): 13 of 21 equal at
+every checkpoint and at the end; 8 MOVE, each at the first checkpoint named:
+ - replays/la1-5-all-seed-0.json, checkpoint 84 of 137 (step 25516)
+ - replays/la7-5-all-seed-0.json, checkpoint 14 of 130 (step 4097)
+ - judged/la1-10-all-seed-20261203-ipad.json, checkpoint 152 of 191 (step 47255)
+ - judged/la1-5-none-seed-20261202-wide.json, checkpoint 75 of 107 (step 30727)
+ - judged/la1-8-none-seed-20261203-wide.json, checkpoint 28 of 42 (step 10492)
+ - judged/la1-8-none-seed-20261204-phone-sideways.json, checkpoint 29 of 40 (step 10536)
+ - judged/la1-8-none-seed-20261206-phone-upright.json, checkpoint 23 of 35 (step 10759)
+ - judged/la1-8-none-seed-20261207-ipad.json, checkpoint 23 of 40 (step 10648)
+ The 13 that hold: the four rides of la1-1 in replays/, the six of la1-1 in judged/, and judged/la1-5 on the
+ iPad, the sideways phone and the upright phone.
+ THE SAME 8 WITHOUT THE CURE (MEASURED, 7:36:41 to 7:44:14 AM, alone: the field's index.ts of 3c0d95be0 laid
+ over the file, the 8 played, the file put back, `git status --short` empty): 8 of 8 equal at every
+ checkpoint and at the end. So the cure alone moves them: it takes draws of prop.drop away for the children
+ born while the wave clock runs, and every draw of that stream after them falls elsewhere.
+
+WHICH TESTS THAT READ A STORED RIDE FAIL WITH IT (MEASURED, 7:44:23 to 8:17:34 AM, alone, niced, on a15d7a32):
+ `npx vitest run` over the 50 test files outside my folders that read replays/ or judged/, by name, by the
+ folder or through a helper that does (the list by rg; the files of my own folders that read one ran in the
+ gate above and all passed): 48 files passed, 2 FAILED; 1,016 tests = 1,003 passed, 9 FAILED, 4 skipped
+ (four measures skipped by their own files).
+ - tests/capture/players-ride.test.ts, 8 of 33 failed: "every stored ride is a player's ride ... passes the
+   guard, played whole", once for each of the 8 rides named above and for no other.
+ - tests/bots/courtier-ride.test.ts, 1 of 4 failed: "the stored ride of the Lantern Courtier's fight is the
+   ride this tree's rider rides: his inputs to the end of her fight are the file's" (replays/la7-5-all-seed-0).
+   The same file with the field's index.ts of 3c0d95be0 laid over and put back (MEASURED, 8:18 AM): 4 of 4
+   passed. players-ride.test.ts was not run again without the cure (18 minutes): the 8 rides are equal
+   without it by the tool, above.
+ The 48 that pass with it, among them tests/bots/replays.test.ts, tests/sim/integration/stored-rides.test.ts,
+ tests/sim/boss/warlord-stored-rides.test.ts, tests/sim/boss/lords/pikes-what.test.ts,
+ tests/scenes/level/fence-cut-ride.test.ts and tests/ui/hand-pictures-played.test.ts: UNKNOWN to me why each
+ holds on a moved ride (I did not read them one by one); a ride stored anew may still move what they find.
+ Outside vitest: `node tools/replay.mjs` fails on the 8 (above), so `npm run replay` and every gate that
+ plays the stored rides fail with this sha until the rides are stored anew.
+
+NOT RUN: the whole `npm test` (2,293 test files by count of an earlier day; I ran my two folders and the
+files that read a stored ride), `npm run build`, the bots, the play proof, any test file outside my folders
+that reads no stored ride. The red was not seen again on a whole ride: the contract builder's two rides
+(seeds 20261205 and 20261206) are his probe, STATED.
+UNKNOWN: whether a ride stored anew passes the judges as the old ones did (the cure moves food and tactical
+marks to natural bodies, so more of them pay out: an item more here and there in the levels that have
+Summoners or Splitters).
+
+THREE NOTES FOR THE LEAD, by read, none a cure of mine:
+ (a) AN ELITE'S CHILD. A hound of Kennel Call and any other child an elite raises carries a parent too; by
+     read it is no summon of the Summoner's kind (isSummon, src/sim/enemies/summoner.ts l.44) and no Small
+     Child, so paysNothing lets it pay as an ordinary body. With the cure it takes no mark either, by the
+     order's word "a body with a parent is not natural" and l.130's "summoned no-loot body". If the plan
+     means such a child to carry, the clause to read is the enemies' paysNothing and not the parent; I have
+     no way to ask it from my folder (it is not exported), so I built the order's word. STATED.
+ (b) THE COIN FLAG OF A SUMMON. enemies.spawn (src/sim/enemies/index.ts l.2407) draws gold.carrier for
+     every body of form regular, a summon among them, and sets carriesGold; paysNothing then pays nothing.
+     A Small Child's flag is set false at its birth (l.1963); a summon's is not, by read. If a picture reads
+     carriesGold, a summon may show a coin it will not pay. The enemies builder's; STATED, not probed.
+ (c) THE RIDES. Every ride in which a child was born while the wave clock ran moves (8 of the 21 stored), so
+     this sha stands HELD for the round that stores the rides anew, as ordered.
 
 ## Dec 9, 2026, 5:59 AM MT: THE THREE FILES OF WALLS, barriers.ts, maps.ts, solids.ts OF src/sim/field (the lead's order of 2:16 AM, its last part, and his yes of 4:37 AM; OWED O2221, its last part), TESTS ALONE, over c2542e52
 

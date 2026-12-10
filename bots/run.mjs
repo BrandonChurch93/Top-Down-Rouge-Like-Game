@@ -29,19 +29,7 @@ function commit() {
   }
 }
 
-/** PICK (no line of the plan): the table's head line is read from git. Which main this tree holds and the last commit of each module of the rules: '' when git does not say. */
-function rulesOf(names) {
-  const git = (...words) => execFileSync('git', words, { cwd: ROOT, encoding: 'utf8' }).trim();
-  try {
-    const main = git('merge-base', 'HEAD', 'origin/main').slice(0, 8);
-    const modules = names.map((name) => `${name} ${git('log', '-1', '--format=%h', '--', `src/sim/${name}`)}`).join(', ');
-    return `The tree holds main ${main}; the last commit of each module: ${modules}.`;
-  } catch {
-    return '';
-  }
-}
-
-/** One word of git, or '' when git does not say. */
+/** One word of git, or '' when git does not say. The head's line on the main this tree holds and the last commit of each module is read by it (bots/main-held.ts, rulesLine). */
 function gitWord(...words) {
   try {
     return execFileSync('git', words, { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -104,8 +92,8 @@ try {
     from: `src/ui/hud-top.ts l.${lineOf('src/ui/hud-top.ts', 'export const hudTopShareOf')}, hudTopShareOf, the block composed with the boss's bar, at Text ${textPct}%, last commit ${lastCommit('src/ui/hud-top.ts')}; a run is told the strip of the bar ahead by barOwedNow of the same file, as the app's step() tells it, and every view is the app's whole one (windowView of the same file: the HUD's parts over the field with it)`,
   };
   const result = record === null
-    ? bots.runCommand(args, sim, io, commit(), rulesOf(sim.MODULE_NAMES), strip)
-    : bots.recordCommand(record.replace(/\/+$/, ''), sim, io, commit(), rulesOf(sim.MODULE_NAMES), strip);
+    ? bots.runCommand(args, sim, io, commit(), bots.rulesLine(gitWord, sim.MODULE_NAMES), strip)
+    : bots.recordCommand(record.replace(/\/+$/, ''), sim, io, commit(), bots.rulesLine(gitWord, sim.MODULE_NAMES), strip);
   const seconds = Number(process.hrtime.bigint() - began) / 1e9;
   process.stdout.write(result.text);
   // M10 under the gate's ride (the lead's mail of Dec 3, 2026, 1:28 AM MT, order 2), from the record of the levels' ride.

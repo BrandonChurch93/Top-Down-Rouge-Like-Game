@@ -1,0 +1,133 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.thumb.test.ts (3 tests | 2 failed) 12ms
+   ❯ the scroll bar's thumb, laid by the composer's rule on every list longer than its window, is held in a ride (KIT 120c) (3)
+     × the kit names the thumb as laid by code on exactly the screens whose carried layouts hold a list the rule gives a bar 5ms
+     × builds with no fault; the row is asked by what names it, awaited by the others, on no list of what is not drawn yet, and held for a ride 5ms
+     ✓ the picture is the one that stood: its file, size, caps and turn 1ms
+ ❯ tests/world/kit/ui_kit.elite_arrow.test.ts (4 tests | 1 failed) 44ms
+   ❯ the elite's edge marker's row, the kit's guide arrow in the rim's gold on the rim's dark (4)
+     × builds with no fault; the row is a piece of its own from the guide arrow's take, not inked, a working picture the screens of live play wait for, held for a ride 9ms
+     ✓ has the shape of icon.guide_arrow, pointing up as that row does, in a square of its own 11ms
+     ✓ has a face whose middle colour is the rim's gold, an edge whose commonest colour is the rim's dark all round it, and nothing round that 19ms
+     ✓ is cut at the height the page draws the chest's marker at its largest, and no judged window lays it in a box larger than its cut 4ms
+ ❯ tests/world/kit/ui_kit.let_go.test.ts (10 tests | 1 failed) 6843ms
+   ❯ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     × the list is three of the lead's four and the chest's bare ribbon, and neither the lock's cut nor the elite's arrow, each with his ruling, what proves it undrawn and what takes it off the list 9ms
+     ✓ each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 892ms
+     ✓ no other row of the register names one of them in a field, as banner.danger names its taller plate; and that plate and the three the show draws stay of a run 9ms
+     ✓ no file of code under src names one of them by its whole name 199ms
+     ✓ the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 4867ms
+   ✓ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     ✓ the script reads the composer's own table of tall kinds, and the table names the tall ribbon on every screen of a ride that lays the kept one 0ms
+     ✓ every such plate of those screens has a box, so the composer's swap takes it (src/ui/strip-words.ts tallKinds leaves a plate with no box as laid) 41ms
+     ✓ the register holds both pictures, the tall one the higher, as the composer asks before it swaps 0ms
+     ✓ the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 815ms
+     ✓ on a made tree: a screen of a ride that lays the kept plate with no tall kind in the table holds it for a run, and with one holds the tall picture 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.elite_arrow.test.ts > the elite's edge marker's row, the kit's guide arrow in the rim's gold on the rim's dark > builds with no fault; the row is a piece of its own from the guide arrow's take, not inked, a working picture the screens of live play wait for, held for a ride
+AssertionError: expected 'menus' to be 'run' // Object.is equality
+
+Expected: "run"
+Received: "menus"
+
+ ❯ tests/world/kit/ui_kit.elite_arrow.test.ts:108:22
+    106|     // piece joins (the screens app builder's ask of Dec 9, 2026, 3:25…
+    107|     // order of 3:17 PM MT on hud.160; the lead's precedent of KIT 111…
+    108|     expect(row.hold).toBe('run');
+       |                      ^
+    109|     expect(typeof row.bound).toBe('string');
+    110|     // Its take is the kept take the row `icon.guide_arrow` is made fr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > the list is three of the lead's four and the chest's bare ribbon, and neither the lock's cut nor the elite's arrow, each with his ruling, what proves it undrawn and what takes it off the list
+AssertionError: expected [ 'icon.chevrons.danger', …(4) ] to deeply equal [ 'icon.chevrons.danger', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "icon.chevrons.danger",
++   "icon.guide_arrow.elite",
+    "light.ray.not_approved",
+    "plate.boss_name.tall",
+    "section.strip.iron.tall.bare",
+  ]
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:90:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.thumb.test.ts > the scroll bar's thumb, laid by the composer's rule on every list longer than its window, is held in a ride (KIT 120c) > the kit names the thumb as laid by code on exactly the screens whose carried layouts hold a list the rule gives a bar
+AssertionError: LAID_BY_CODE: scroll.thumb: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.thumb.test.ts:61:44
+     59|   it('the kit names the thumb as laid by code on exactly the screens w…
+     60|     const laid = (LAID_BY_CODE as Record<string, { screens: string[]; …
+     61|     expect(laid, `LAID_BY_CODE: ${THUMB}`).toBeDefined();
+       |                                            ^
+     62|     expect(scroll.length).toBeGreaterThan(0);
+     63|     expect([...laid!.screens].sort()).toEqual(scroll);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.thumb.test.ts > the scroll bar's thumb, laid by the composer's rule on every list longer than its window, is held in a ride (KIT 120c) > builds with no fault; the row is asked by what names it, awaited by the others, on no list of what is not drawn yet, and held for a ride
+AssertionError: expected [] to deeply equal [ 'abandon_confirm', …(29) ]
+
+- Expected
++ Received
+
+- [
+-   "abandon_confirm",
+-   "buy_confirm",
+-   "chest",
+-   "codex_achievements",
+-   "codex_armoury",
+-   "codex_bestiary",
+-   "controller_lost",
+-   "credits",
+-   "defeat",
+-   "delete_save",
+-   "end_run_confirm",
+-   "evolution",
+-   "fusion",
+-   "import_save",
+-   "land_view",
+-   "leave_prompt",
+-   "loadout",
+-   "outfitter",
+-   "pause",
+-   "refund_confirm",
+-   "remap_keys",
+-   "restart_confirm",
+-   "resume_panel",
+-   "save_notices",
+-   "settings",
+-   "stable",
+-   "store",
+-   "teach_captions",
+-   "upgrades",
+-   "victory",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.thumb.test.ts:71:48
+     69|     expect(made.faults).toEqual([]);
+     70|     expect([...(row.asked_by ?? [])].sort()).toEqual(name);
+     71|     expect([...(row.awaited_by ?? [])].sort()).toEqual(scroll.filter((…
+       |                                                ^
+     72|     expect(Object.keys(NOT_DRAWN_YET as Record<string, unknown>)).not.…
+     73|     expect(row.hold).toBe(RUN);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  4 failed | 13 passed (17)
+   Start at  22:44:58
+   Duration  10.38s (import 54%, tests 37%, transform 9%)
+

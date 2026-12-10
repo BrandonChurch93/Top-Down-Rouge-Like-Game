@@ -12,8 +12,11 @@
 // page's own count (TALLY_SCRIPT of src/app/doorways/picture-memory.mjs; the pictures of the menus are told by
 // the sizes no other picture has). A ride is begun from the Title and the network is slowed (SLOW below,
 // Chrome's own emulation), so that a file asked again would be seen for seconds; the presses a person makes end
-// the ride: Pause, Leave, End the run, End the run again (the Defeat screen stands, the ride still in hand),
-// Main menu. A second ride is begun through the menus (Level select, Enter, Start, Ride out: the kept bytes
+// the ride: Pause, Leave, End the run, End the run again, and the Main menu stands: since the screens app
+// builder's road (c21f4cb6; the plan's exact-rules l.113, l.224 J18) End the run leaves to the Main menu with no
+// Defeat between, so its last press is the press on the way back of the lines below, and from it the menus are
+// told. (A FALL, the one road to the Defeat screen, is not ridden here: this check plays the page by the clock
+// with a person's presses alone.) A second ride is begun through the menus (Level select, Enter, Start, Ride out: the kept bytes
 // must serve a second release as the first) and left the same way. At every frame the page
 // paints a row is kept: the screen's name, the composition on the canvas (laid), whether the hold is waited
 // for, the count of controls, the count of the menus' own textures, the count of the lands' own textures.
@@ -62,6 +65,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+import { END_ROAD, MENU, PAUSE } from './end-road.mjs';
 import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { windowsAsked } from './window-asked.mjs';
@@ -79,12 +83,12 @@ const REST_MS = 250;
 // Pause is pressed on whichever screen of live play is laid (the game's own list, read by name: a first ride
 // stands on the ride's lesson before the HUD, a ride may stand on a banner over it; Pause is theirs all).
 const LIVE = liveScreens();
-const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
-// The way back from the screen the ride ends on.
-const BACK = [['defeat', 'run.result.main_menu']];
+// The presses of the leaving are the folder's own road (tests/doorways/end-road.mjs; end-road.test.ts walks it).
+const END = [[LIVE, PAUSE], ...END_ROAD];
+// The road's last press is the way back itself: End the run leaves to the menu (tests/doorways/end-road.mjs, END_ON).
 const ROADS = [
-  { in: [['title', 'menu.title.ride']], out: [...END, ...BACK], menu: 'main_menu' },
-  { in: [['main_menu', 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: [...END, ...BACK], menu: 'main_menu' },
+  { in: [['title', 'menu.title.ride']], out: END, menu: MENU },
+  { in: [[MENU, 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: END, menu: MENU },
 ];
 // The frames of the menu that are looked at, at least, once it stands.
 const FRAMES_SEEN = 10;

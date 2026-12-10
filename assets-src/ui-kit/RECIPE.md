@@ -2,6 +2,44 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 120c: THE SCROLL BAR'S THUMB AND THE ELITE'S ARROW ARE HELD IN A RIDE, BEFORE THE PAINTER'S PIECES JOIN (written 3:51 PM MT by the clock, Dec 9, 2026); no picture made, no px moved, nothing generated
+
+THE ASK (the screens app builder, Dec 9, 2026, 2:55 and 3:25 PM MT): (1) his src/ui/compose.ts `scrollBar` lays the kit's `scroll.thumb`, standing, on the thumb of every list longer than its window (his 399acd91eed7ad035058018d06e956a6536272c2 on agent/screens-t58-one; the look sample's line settings.173); (2) his src/ui/edge-marker.ts `guideMarkers` and `withdrawCues` will lay `icon.guide_arrow.elite` whole, by the lead's order of 3:17 PM MT on hud.160 ("the elites marker is that gold arrow alone, no box"). Both rows were held for the menus, so a ride had let the pictures go and his code would show its stand-in. THE LEAD'S YES for the thumb, 3:00 PM MT, kt5 (2): "scroll.thumb goes to hold run in KIT 121 and lands with the screens app builders rev"; the track is NOT redrawn (STAND-INS entry 3.17, "Track by code"). For the arrow: the row's own word on the list, `until: the HUD's painter lays the elite's marker from this picture`.
+
+THE CHILD FIRST (my pick, by the lead's precedent of KIT 111, Dec 7, 2026, 8:07 PM MT: "YES, the child first, the lock held for a ride"): this rev is cut over my own head, not over a sha of his; he merges it before his chain. Until his code lands a ride holds two small pictures that no code draws.
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120c the scroll bar's thumb and the elite's arrow are not held in a ride, 4 failed of 17 on 5d72cdb3, before the cure.txt` (tests/world/kit/ui_kit.thumb.test.ts, new; ui_kit.let_go.test.ts; ui_kit.elite_arrow.test.ts).
+
+WHAT IS MADE, by code alone:
+1. `pipeline/art/ui_kit.mjs`: a row of `LAID_BY_CODE` for `scroll.thumb`, a part, on the 31 screens whose carried layouts hold a list the composer's rule gives a bar (an element with `clip: "y"`, or with `clip: true` and a `content_h`; not `clip: "x"`, not `scrollbar: false`: his mail of 3:28 PM MT, READ by him in src/ui/compose.ts); the test holds the list to the layouts. world_map names the part and asks it; the other 30 wait for it. `icon.guide_arrow.elite` is taken off `NOT_DRAWN_YET`: its word goes back to `run` by itself.
+2. `node pipeline/art/ui_kit.lossless.mjs`: a picture held for a ride ships as the PNG it is made of, one let go as that PNG's lossless WebP: so the two WebP leave (assets-src/ui-kit/lossless/kit/ and its index: 104 files, 106 before) and the two PNG ship. THE FILE NAMES IN THE REGISTER MOVE: `kit/scroll.thumb.webp` to `kit/scroll.thumb.png`, `kit/icon.guide_arrow.elite.webp` to `kit/icon.guide_arrow.elite.png`; px for px the same pictures.
+3. `node pipeline/art/ui_kit.mjs --take`, THE PACK, a commit of its own: 254 parts on 252 pictures, 257 files, 28,789,217 B.
+4. `node pipeline/art/ui_kit.base_table.mjs`: A RIDE'S BASE GROWS: 130 files, 57,519,036 B loaded (128 files, 57,450,572 B before): 68,464 B more, 18,288 B the thumb (36 x 127) and 50,176 B the arrow (112 x 112). The list of what is let go: 6 files (7 before). `python3 assets-src/ui-kit/owed/make.py` and `python3 tests/ui/fit/part-edges.py`: no change.
+
+| File that ships | sha256 | B |
+|---|---|---|
+| `public/assets/ui/kit/scroll.thumb.png` | `d1221c03f7cb45004d0cfb9a8b5b8b98503edac468f6e739ef96a8967d356408` | 6,805 |
+| `public/assets/ui/kit/icon.guide_arrow.elite.png` | `4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db` | 10,207 |
+
+NOT WRITTEN BY ME: pipeline/PICTURE-MEMORY.* (its keeper's, made anew at the join; two rows of it name the WebP that leave); a row of ASSETS.md.
+
+## KIT 120b: THE FIVE ROWS BY CODE THE LEAD KEEPS BY CODE SAY SO IN THE REGISTER (written 3:17 PM MT by the clock, Dec 9, 2026); no picture made or moved, nothing generated
+
+The lead's mail kt5, Dec 9, 2026, 3:00 PM MT, (3): "RULED at 2:53 PM on my look of the look sample keepers sheet: the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent. Write it in the kits register in your form, so that the register no longer names the 14 screens stand-ins by these rows: in KIT 120 if it costs minutes, else ONE small sha right after; settle with the keeper of what is owed in one mail what his parts tool reads, and say which sha holds it." The sheet he looked at is the look sample keeper's (work/reports/look-sample-sheet.mjs and .py on agent/look-sample; not a file of the kit).
+
+THE KEEPER'S WORD (his mail of 3:13 PM MT, MEASURED by him in pipeline/parts.mjs l.409 and tests/tools/parts-rule.test.ts l.162): his parts tool reads the `status` of the row under `by_code` and nothing else; a stand-in ends at one of the script's FINAL_STATUSES, "passed" or "kept by the lead"; "kept by code" would change nothing. So the word is his.
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120b the register does not say the five rows kept by code, 2 failed of 4 on dc998b19, before the cure.txt` (tests/world/kit/ui_kit.kept_by_code.test.ts as it stands; it reads FINAL_STATUSES from the keeper's script and types no word of it).
+
+WHAT IS MADE, by code alone:
+1. `pipeline/art/ui_kit.mjs`: `KEPT_BY_CODE` (`status` "kept by the lead", `ruled` the lead's words with their hour, `names` the five). Each of the five rows of the register's `by_code` says `status`, `ruled` and `record_status`, the record's own word before it ("not judged" for the five; the record, research/round7/compose/parts/parts.json, is not edited). `proposal`, the record's account of where the colours come from, stays; no key a painter reads moves (the test holds the row key for key). A kept name with no row by code is a fault of the build.
+2. `node pipeline/art/ui_kit.mjs --take`, THE PACK, a commit of its own: 254 parts on 252 pictures, 257 files, 28,783,275 B (1,500 B more, all of the register; no picture moves). kit.json does not move.
+3. THE KEEPER'S FILES, WITH HIS YES AND BY HIS TOOL ALONE (no hand in them): `npm run parts` (no change); `npx vitest run tests/tools/parts`: 2 failed of 54, kept as it came in `assets-src/ui-kit/red/KIT 120b the keeper's parts tests after the five rows are kept, 2 failed of 54, before his table is made anew.txt`; then the line the red test printed, `npm run parts -- --state screen:<each of 24>=built`, and `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`. parts/PARTS.json: 32 lines move (built 272, stand-in 2037, fallback 1). parts/SCREENS.md: built 20 to 44 of 47 screens; "not built by by-code rows not judged final alone" 26 to 2 (resume_panel, codex_armoury, by icon.arrow and icon.plus, which the ruling does not name).
+
+TWENTY-FOUR, NOT FOURTEEN (MEASURED by the keeper's test, said to him and to the lead): the screens that move to built are hud, teach_captions, found_banner, land_rules, boss_bar, level_up, banish_confirm, chest, evolve_fuse_choice, evolution, fusion, pause, leave_prompt, end_run_confirm, restart_confirm, post_revive, controller_lost, defeat, title, settings, save_notices, codex_achievements, credits, kit_swatch. "Built" is the parts tool's word for "every listed piece is a painted piece or a row by code judged final"; it does not say the look sample's open lines of those screens are closed.
+
+NOT SAID BY THE WORD: that Brandon has seen the five.
+
 ## KIT 120: THE MENU LANDSCAPE BEHIND SETTINGS AND THE SAVE'S SCREENS, AND THE CHEST'S RIBBON WITH NO RIVETS (written 2:43 PM MT by the clock, Dec 9, 2026); nothing generated, no take made, no model called, no call of a picture tool, no pixel painted by hand; (B) IS A WORKING PICTURE, NOT APPROVED
 
 The lead, Dec 9, 2026, 2:15 PM MT, on the look sample's lines settings.170 and chest.282 (the second screens helper's ask of 2:09 PM MT): "(A) settings.170: YES as you pick it, the painting held for the moments opened from a menu alone, so that the holds of a ride do not grow ... over a ride no painting is laid and none is loaded. For the save notices you apply the same by the plans rows ... A failing test first, and in the same sha the proof that the base table of a ride has not moved (128 files, 57,450,572 B by your count). (B) chest.282: YES, a working picture by script, marked not approved, no generated take ... the sheet rides in your piece, you and the screens helper who lays the ribbon decide between you ... It stays a working look under the guard until Brandon approves the look sample."

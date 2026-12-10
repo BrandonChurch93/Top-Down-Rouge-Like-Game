@@ -59,6 +59,42 @@ const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 export const CLIP_ROUTES = ['returning'];
 
 /**
+ * The routes a road to a screen's still may begin on: names of the play proof's routes (tools/playproof.mjs,
+ * SEAM.routes; held to them by tests/capture/view-road.test.ts), the Title of a first launch and the Title of a
+ * save. The app lays the Title live for both (src/app/core.ts, openScreen), so a road begins where a player does.
+ */
+export const ROAD_ROUTES = ['first', 'returning'];
+
+/**
+ * A ROAD OF A SAVE THAT HAS RIDDEN (the lead's word of Dec 9, 2026, 1:51 PM MT: "The five stills are of a save
+ * that has ridden, made by riding on the page itself"). A road may name `ridden`, the path of a stored ride. The
+ * save is then made on the game's own page before the still's page is opened (tools/views.mjs, rideOnPage,
+ * riddenSave): the ride is begun on the route RIDE_ROUTE, the Title of a first launch, by the press a player
+ * makes there, and ridden with the file's inputs to the file's end. The still's road begins on RIDDEN_ROUTE,
+ * the Title a page that holds a save stands on by itself. Both are names of the play proof's routes.
+ */
+export const RIDE_ROUTE = 'first';
+export const RIDDEN_ROUTE = 'returning';
+
+/**
+ * What the `road` of a view lacks: a list of words, empty when it is whole. A road is { route, presses }: a
+ * route of ROAD_ROUTES and the names of the controls pressed after the route's first screen, in their order
+ * (none where that screen is the view's own). It may name `ridden` as well, the path of a stored ride (see
+ * RIDDEN_ROUTE): its route is then the route a save is met on.
+ */
+export function roadLacks(road) {
+  if (road === null || typeof road !== 'object' || Array.isArray(road)) return ['road as { route, presses } (the route it begins on and the controls pressed after its first screen)'];
+  const lacks = [];
+  if (!ROAD_ROUTES.includes(road.route)) lacks.push(`a route of the road's list (it names "${String(road.route)}"; the routes are ${ROAD_ROUTES.join(', ')})`);
+  if (!Array.isArray(road.presses) || road.presses.some((p) => typeof p !== 'string' || p === '')) lacks.push('presses as a list of controls\' names (an empty list where the route\'s first screen is the view\'s)');
+  if (road.ridden !== undefined) {
+    if (typeof road.ridden !== 'string' || road.ridden === '') lacks.push('ridden as the path of a stored ride (the ride the save is made by on the page)');
+    else if (ROAD_ROUTES.includes(road.route) && road.route !== RIDDEN_ROUTE) lacks.push(`the route ${RIDDEN_ROUTE} (a page that holds a save stands on that route's first screen; the road names "${road.route}")`);
+  }
+  return lacks;
+}
+
+/**
  * The second of its level that a clip of a route first shows: the level's first, since the route enters the
  * level at its first step (tools/views.mjs, routeSource).
  * PICK (kit/07-QUALITY-BAR.md l.97: "The Builder sets the seed, the level, the second and the window of every
@@ -75,7 +111,14 @@ export const ROUTE_LEVEL_SECOND = 0;
  * PICK (kit/07-QUALITY-BAR.md l.97 gives a view a seed, a level, a second and a window; its table, l.99 on,
  * holds views that are no moment of a run: "wide screen: Main", "iPad: the Stable with a mount shown"): a
  * view may name a `screen` (a folder of src/ui/layouts/) and a `moment` of it in the place of seed, level
- * and second; it is then opened as the walk opens it. A clip is of a run, or of a `route` (CLIP_ROUTES): the
+ * and second; it is then opened as the walk opens it: from outside at a fixed moment, laid as the planning's
+ * composed file stands, a look no player meets. A view of a screen may name a `road` as well (ROAD_ROUTES,
+ * roadLacks; the mapper's row O2324): it is then the screen as a player meets it, reached from the route's
+ * first screen by the presses the road names (tools/views.mjs, roadWalk), and `screen` and `moment` are where
+ * the road must end. A view of a screen with no road may say `composed`: words of why it is kept at its
+ * composed look and what save would show it (the lead's word of Dec 9, 2026, 1:51 PM MT: "that view keeps its
+ * composed look, marked composed in its record"); its record and its line carry them.
+ * A clip is of a run, or of a `route` (CLIP_ROUTES): the
  * built page pressed on through the menus into a level, which needs its window, its route, its seed (of the
  * run the route begins), its length, the level its route enters and the second of that level it first shows
  * (ROUTE_LEVEL_SECOND), and names no replay of its own.
@@ -103,10 +146,17 @@ export function viewLacks(entry, windows) {
     else if (!Number.isInteger(view.afterEnd) || view.afterEnd < 0) lacks.push('afterEnd as a whole number of calls, none or more');
     else if (view.scroll !== undefined) lacks.push('afterEnd or scroll, not both (in the death moment no list stands to be turned)');
   }
+  if (view.composed !== undefined) {
+    if (kind !== 'still' || typeof view.screen !== 'string') lacks.push('no composed (a composed look is of a screen\'s still)');
+    else if (typeof view.composed !== 'string' || view.composed === '') lacks.push('composed as words: why the screen is kept at its composed look and what save would show it');
+    else if (view.road !== undefined) lacks.push('composed or a road, not both (a screen reached by a road is as a player meets it)');
+  }
   if (kind === 'still' && typeof view.screen === 'string') {
     if (view.moment !== undefined && typeof view.moment !== 'string') lacks.push('moment as a word');
+    if (view.road !== undefined) lacks.push(...roadLacks(view.road));
     return lacks;
   }
+  if (view.road !== undefined) lacks.push(`no road (a road of presses ends on a screen of the menus: ${kind === 'clip' ? 'a clip through the menus names a route' : 'a still of a ride is a moment of its replay'})`);
   if (view.route !== undefined) {
     if (kind !== 'clip') { lacks.push('no route (a route through the menus is of a clip)'); return lacks; }
     if (!CLIP_ROUTES.includes(view.route)) lacks.push(`a route of the list (it names "${String(view.route)}"; the routes are ${CLIP_ROUTES.join(', ')})`);
@@ -251,4 +301,70 @@ export function replayMoments(replay, stepHz, plain = ['livePlay']) {
     moments.push({ why: c.why, step: c.gateTick, second: secondOfStep(c.gateTick, stepHz), worldTick: c.tick });
   }
   return { moments, plainCheckpoints: left, steps: replay.steps, lengthSeconds: secondOfStep(replay.steps, stepHz), end: replay.end ?? null };
+}
+
+/**
+ * A STORED RIDE'S PICTURE DRAWN TWICE (the mapper's row O308; kit/07-QUALITY-BAR.md M4; kit/09-QA-GAUNTLET.md
+ * H8: "so every film frame can be drawn again"): the leg `--stills` of tools/determinism.mjs draws one step of
+ * a stored ride in two browsers launched afresh and compares the two files byte for byte. Its reading, with
+ * no browser, is below.
+ *
+ * The step that is drawn: the step of the ride's middle checkpoint (`checkpoints[i].gateTick`, the step the
+ * ride's inputs count on), with the nearest checkpoint of an earlier step before it, whose picture must be
+ * another (two equal pictures of a page that stands still would prove nothing).
+ * PICK (the row names "step N" and no N; no number of the game is typed): both steps are the file's own, the
+ * middle of its list of checkpoints, where the level is under way with enemies, weapons and the interface.
+ * To undo: `--tick` of the command names another step (`asked`), a whole step of the ride; the picture before
+ * it is then that of the nearest checkpoint of an earlier step.
+ * @param {Record<string, any>} replay a ride: its `checkpoints` (each with `gateTick`) and its `steps`
+ * @param {number | null} [asked] the step to draw, where the command names one
+ * @returns {{ at: number, before: number }}
+ */
+export function twicePlaces(replay, asked = null) {
+  const steps = (Array.isArray(replay?.checkpoints) ? replay.checkpoints : []).map((c) => c?.gateTick).filter(Number.isInteger);
+  if (steps.length === 0) throw new Error('the ride holds no checkpoint: no step of its own to draw');
+  if (asked !== null && (!Number.isInteger(asked) || asked < 0 || asked > replay.steps)) throw new Error(`step ${asked} is no whole step of the ride (it has ${replay.steps})`);
+  const at = asked ?? steps[Math.floor(steps.length / 2)];
+  const earlier = steps.filter((s) => s < at);
+  if (earlier.length === 0) throw new Error(`the ride holds no checkpoint of an earlier step than ${asked === null ? 'its middle one' : 'the one asked'} (step ${at}): no second picture to tell the first from`);
+  return { at, before: Math.max(...earlier) };
+}
+
+/**
+ * The window a stored ride is drawn in: the one window of the config with the shape the ride was recorded in
+ * (replayFitsWindow). None, or more than one, is refused by name and never settled by a guess.
+ * @param {object} replay
+ * @param {Record<string, { width: number, height: number }>} windows the config's windows (configWindows)
+ * @returns {string} the window's name
+ */
+export function rideWindow(replay, windows) {
+  const fits = Object.keys(windows).filter((name) => replayFitsWindow(replay, windows[name]));
+  const view = replay?.start?.view;
+  const shape = view && view.w > 0 && view.h > 0 ? `${view.w} by ${view.h}` : 'not given';
+  if (fits.length === 0) throw new Error(`no window of the config has the shape the ride was recorded in (its view is ${shape})`);
+  if (fits.length > 1) throw new Error(`${fits.length} windows of the config have the shape the ride was recorded in (${fits.join(', ')}; its view is ${shape})`);
+  return fits[0];
+}
+
+/**
+ * What two pictures of one step prove: `equal` where the two files are the same byte for byte, `moves` where
+ * the picture of the earlier step is another, `pass` where both hold; `firstOther` the first byte at which the
+ * two differ (the length of the shorter where one is a beginning of the other), null where they are equal.
+ * @param {{ first: Uint8Array, again: Uint8Array, before: Uint8Array }} pictures
+ */
+export function twiceVerdict({ first, again, before }) {
+  let firstOther = null;
+  const least = Math.min(first.length, again.length);
+  for (let i = 0; i < least && firstOther === null; i++) if (first[i] !== again[i]) firstOther = i;
+  if (firstOther === null && first.length !== again.length) firstOther = least;
+  const equal = firstOther === null;
+  const moves = before.length !== first.length || before.some((b, i) => b !== first[i]);
+  return { equal, moves, pass: equal && moves, firstOther };
+}
+
+/** The line of one ride drawn twice, without the tool's name and its PASS or FAIL. */
+export function twiceWords(r) {
+  const two = r.equal ? `are equal byte for byte (${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)})` : `DIFFER, first at byte ${r.firstOther}`;
+  const other = r.moves ? `the picture of step ${r.before} is another` : `the picture of step ${r.before} is THE SAME: the picture does not move with the step`;
+  return `${r.file} at step ${r.at} in ${r.window}: two pictures, each drawn in a browser launched afresh, ${two}; ${other}`;
 }

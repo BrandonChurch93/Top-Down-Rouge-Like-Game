@@ -13,14 +13,19 @@
 //   - A PART: every part of a boss is made by addPart (src/sim/boss/role.ts). The files of the roles are
 //     read: a role whose file never calls it bears no part; where it calls it, the first seam the making
 //     function asks is the gate, and the part is borne in the lands whose file of that role gives that
-//     seam. A call with no seam before it is borne in every land. In the first land the list is exactly
-//     that; in every land nothing borne is left off.
+//     seam. A call with no seam before it is borne in every land. Where the call stands under an `if` on a
+//     field of the seam's answer (src/sim/boss/skylord.ts l.1275, `landed?.target`), the land's seam must
+//     also write that field: the seam `landed` of src/sim/boss/skylord-la7.ts l.157 answers no target, and
+//     the Skylord of land 7 bears no part.
+//   - A PART OF AN ELITE'S OWN (rows O2272, O2273; Rule 24, my own pick of Dec 9, 2026): the other hand that
+//     makes a part is the elites' plant (src/sim/enemies/elites/play.ts, plant: a card with a `prop`; the
+//     part carries its holder's body). The cards are asked by code (eliteCards, plain and veteran), not read
+//     by text. In EVERY land the list is exactly the two: a boss or a lord a maker bears a part for, a body
+//     a card of its own plants one for, and no other.
 //   - THE LEAD'S CONDITION (his mail of Dec 9, 2026, 5:46 AM MT): the test "fails the day a maker writes
 //     child or a new caller of addPart stands in land 1, so that the list widens before a body can go
 //     unpainted": a form a line writes that no body is listed in is named, and so is a boss of the first
 //     land a maker bears a part for that the list lacks.
-// NOT HELD HERE: a part made by another hand than addPart (the elites' plant, src/sim/enemies/elites/play.ts,
-// a named elite's card with a `prop`; no named elite of the first land has one).
 // The reading of the files is the test's own aid and errs to the wide side: a line it cannot place counts
 // as a maker. The red controls stand at the foot.
 //
@@ -31,6 +36,7 @@ import { describe, expect, it } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
 import { buildData, levelId } from '../../../src/sim/contract/index';
 import { eliteSlots } from '../../../src/sim/director/index';
+import { eliteCards } from '../../../src/sim/enemies/elites/cards';
 import { ENEMY_FORMS, landBodies } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND } from '../../../src/scenes/level/lands';
 import { casesOf } from '../../../src/scenes/level/table';
@@ -94,15 +100,27 @@ function partGates(text: string): (string | null)[] {
     if (!/\baddPart\(/.test(line) || /^\s*(import|export function)\b/.test(line)) return;
     let from = at;
     while (from > 0 && !/^\s*(export )?function \w+\(/.test(lines[from]!)) from -= 1;
-    const asked = /seams(?:For\(state\))?\?\.(\w+)\?\.\(/.exec(lines.slice(from, at + 1).join('\n'));
-    gates.push(asked ? asked[1]! : null);
+    const before = lines.slice(from, at + 1).join('\n');
+    const asked = /seams(?:For\(state\))?\?\.(\w+)\?\.\(/.exec(before);
+    if (!asked) return void gates.push(null);
+    // The name the seam's answer is kept under, and the field of it an `if` before the call asks.
+    const kept = new RegExp(`(?:const|let) (\\w+) = [^\\n]*\\?\\.${asked[1]}\\?\\.\\(`).exec(before);
+    const field = kept ? new RegExp(`if \\(${kept[1]}\\?\\.(\\w+)\\)`).exec(before.slice(kept.index)) : null;
+    gates.push(field ? `${asked[1]}.${field[1]}` : asked[1]!);
   });
   return gates;
 }
 
-/** True where a land's file of a role gives a seam of that name. */
-function givesSeam(text: string, seam: string): boolean {
-  return new RegExp(`^\\s+${seam}\\(`, 'm').test(code(text));
+/** True where a land's file of a role gives a seam of that name and, for a gate `seam.field`, writes that field in it. */
+function givesSeam(text: string, gate: string): boolean {
+  const [seam, field] = gate.split('.');
+  const lines = code(text).split('\n');
+  const head = lines.findIndex((line) => new RegExp(`^\\s+${seam}\\(`).test(line));
+  if (head < 0) return false;
+  if (field === undefined) return true;
+  const indent = /^\s*/.exec(lines[head]!)![0];
+  const end = lines.findIndex((line, at) => at > head && line.startsWith(`${indent}}`));
+  return new RegExp(`\\b${field}:`).test(lines.slice(head, end < 0 ? undefined : end).join('\n'));
 }
 
 /** True where a maker of the rules bears a part for a body of this kind and role in the land of this number. */
@@ -134,6 +152,25 @@ function partBearers(code: string, landNumber: number): string[] {
       const kindAndRole = item['Kind and role']?.raw ?? '';
       if (item['Land']?.raw !== code || !/^(Boss|Lord)\b/.test(kindAndRole)) continue;
       if (bearsPart(kindAndRole, landNumber)) out.push(id);
+    }
+  }
+  return out.sort();
+}
+
+/**
+ * The elites a card of whose own plants a thing, by the name the cards know them by, plain and veteran (the
+ * cards are built with times as they stand: a time is not asked here).
+ */
+const PLANTERS = new Set([false, true].flatMap((veteran) => eliteCards((s) => s, 0, veteran).filter((card) => card.prop !== null).map((card) => card.elite)));
+
+/** The bodies of a land's bestiary that a card of their own plants a part for. */
+function partPlanters(code: string): string[] {
+  const out: string[] = [];
+  for (const [name, group] of Object.entries(catalogue)) {
+    if (!name.startsWith('Bestiary / ')) continue;
+    for (const id of group.order) {
+      const item = group.items[id]!;
+      if (item['Land']?.raw === code && PLANTERS.has(item['Shown name']?.raw ?? '')) out.push(id);
     }
   }
   return out.sort();
@@ -179,19 +216,14 @@ describe('the forms a body is listed in are no wider than the data and the maker
     expect(lacking, `written by a line of ${SIM} and listed for no body`).toEqual([]);
   });
 
-  it('in the first land a boss or a lord is listed with a part where a maker bears one, and nowhere else', () => {
-    const land = LANDS.find((l) => l.code === FIRST_LAND)!;
-    expect(land).toBeDefined();
-    const bearers = partBearers(land.code, land.number);
-    expect(bearers.length).toBeGreaterThan(0);
-    expect(listedAs(land.code, PART), land.code).toEqual(bearers);
-  });
-
-  it('in every land, a boss or a lord a maker bears a part for is listed with it', () => {
-    for (const land of LANDS) {
-      const listed = new Set(listedAs(land.code, PART));
-      for (const id of partBearers(land.code, land.number)) expect(listed.has(id), `${land.code}: ${id}`).toBe(true);
-    }
+  it('in every land a body is listed with a part where a maker bears one or a card of its own plants one, and nowhere else', () => {
+    const borne = Object.fromEntries(LANDS.map((land) => [land.code, [...new Set([...partBearers(land.code, land.number), ...partPlanters(land.code)])].sort()]));
+    const listed = Object.fromEntries(LANDS.map((land) => [land.code, listedAs(land.code, PART)]));
+    expect(listed).toEqual(borne);
+    // The reading is no empty one: the first land has a bearer, a card plants a thing, and its planter is a body of some land.
+    expect(borne[FIRST_LAND]!.length, FIRST_LAND).toBeGreaterThan(0);
+    expect(PLANTERS.size).toBeGreaterThan(0);
+    expect(LANDS.flatMap((land) => partPlanters(land.code)).length).toBeGreaterThan(0);
   });
 });
 
@@ -210,12 +242,16 @@ describe('the red controls of the reading of the files', () => {
     expect(written('no form of the rules')).toBe(false);
   });
 
-  it('a call of addPart is found with the first seam its function asks; a call with none is borne everywhere', () => {
+  it('a call of addPart is found with the first seam its function asks and the field of the answer it stands under; a call with none is borne everywhere', () => {
     const gated = 'function tend() {\n  const asked = seams?.first?.(state);\n  const fall = seams?.second?.(state);\n  part = addPart(state, ctx, body);\n}';
     expect(partGates(gated)).toEqual(['first']);
     expect(partGates('function a() {\n  const s = seamsFor(state)?.one?.(state);\n}\nfunction b() {\n  addPart(state);\n}')).toEqual([null]);
     expect(partGates("import { addPart } from './role';\n// addPart(state)\nexport function addPart(state) {}")).toEqual([]);
     expect(givesSeam('    return {\n      first(_state, ctx) {\n', 'first')).toBe(true);
     expect(givesSeam('    return {\n      // first(_state, ctx) {\n      other() {}\n', 'first')).toBe(false);
+    const under = 'function fall() {\n  const landed = seamsFor(state)?.landed?.(state) ?? null;\n  if (landed?.target) {\n    addPart(state);\n  }\n}';
+    expect(partGates(under)).toEqual(['landed.target']);
+    expect(givesSeam('      landed(state) {\n        return { target: { radiusL: 1 } };\n      },\n', 'landed.target')).toBe(true);
+    expect(givesSeam('      landed(state) {\n        return { lifeS: 0 };\n      },\n      other() {\n        return { target: 1 };\n      },\n', 'landed.target')).toBe(false);
   });
 });
