@@ -1,3 +1,34 @@
+## THE CIRCLE OF A MARK: src/sim/weapons/the_wild_hunt.ts SAYS A CIRCLE WITH THE WORD `mark` ON EACH MARKED BODY (its own head)
+
+Written at 21:02:14 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The row: the effects painter's ask of 6:33 PM (by the lead's fx26 of 3:23 PM and fx29 of 6:26 PM); the lead's wb32 of 7:35 PM ("The mark ... is then handed as a head of its own after F-c").
+
+- THE SHA MEASURED: 5dbffda744ecba17770007445104e622207b52e3, on the head of F-c 775e0ae07489e07f66bde654f6eeea4e58ca167c (taken by the lead at 8:00 PM for the round after B2), 40ec45d0 and main 988badfcc1f3260a6bc346f61221a67cef699955 under it. Five commits over 775e0ae0; this record is the commit after them and moves no code.
+- THE LEAD'S LOAN, a sha of its own: f3963a3fb, ONE line in tests/sound/hunt.ts after the line that skips a weapon other than HUNT: `if ('what' in shape) continue;` (his yes of 7:35 PM, as 3dd82d2a of Dec 6). Without it the circle of a mark is counted there as a dive: tests/sound/hunt.test.ts 2 red (seen at 19:10 on a25b0b3b, STATED).
+- RED FIRST: b2fa24f3b (the_wild_hunt_mark.test.ts new, shape_what.test.ts, shape_hits.test.ts): 10 of 122 fail in the three files, as meant. The build: ad25fe17c.
+- A RED OF MINE, FOUND BY THE WHOLE FOLDER AND CURED BEFORE THIS HEAD: ad25fe17c measured alone 19:58:48 to 20:28:15 was RED: 3 tests of tests/sim/weapons (contract3.test.ts 2, dive_tell.test.ts 1; the 164 files 2 failed at 0.75 and at 1.00, the folder 3 failed of 5,672). (a) contract3.test.ts "a shape keeps its id, its start and its kind for its whole life": the circle kept its id when a later dive laid the mark again, with a new start. A fault of my build: cured red first (5bbf8f619: 3 of 303 fail in three files; 5dbffda74: the circle's name holds the body and the mark's end, so a mark laid again is a circle of its own under a new id). (b) contract3.test.ts l.524 and dive_tell.test.ts l.132 read every circle of the_wild_hunt.ts as a dive's or a tell's. They now read the circles that hold no word so, and ask of a circle with a word that it is the mark's (contract3: new on the tick its mark is laid, `live`). No count of theirs is lowered; both files are mine. I had run three files and the files outside before I committed ad25fe17c, not the folder: that is how it stood red.
+
+WHAT IS SAID (the_wild_hunt.ts, the end of `tick`; shape_hits.ts MARK, PICTURES `mark: 'always'`): for every body the slot's `marks` hold that stands at the end of the weapon's tick, one circle: x, y the body's place of that tick, r its `hurtRadius`, `from` the tick the mark was laid, `until` the last tick it stands (`from` + ticks(`f_wildhunt_mark_s`) - 1), phase `live`, `what: 'mark'`, no `flight`, no `show`. A later dive at a marked body ends the old circle and begins a new one under a new id, `from` the tick of that dive. It hits nothing (the door: shapeHits false) and no rule reads it: `aims` reads the slot's own `marks`. Every other shape of the weapon holds no word.
+
+HELD BY tests/sim/weapons/the_wild_hunt_mark.test.ts (9 tests; FILE_MS 120,000; beds at the view of 1 BY NAME; loops under helper.ts `bound` or a count of ticks): (1) listed on the tick of the strike, place, radius, `from`, `until`, `live`; none before; (2) over 2 lives: on every tick the `marks` hold the body and on no other, one circle, one id for each laying, the body moving; (3) a later dive: a new id, the old on no tick after; (4) no dive renewing it: listed up to `until`; (5) a body taken off the field: none; (6) a body the weapon ends: a circle the tick before, none on that tick; (7) two bodies, two circles; (8) the door says it hits nothing; (9) every other shape holds no key, the contract's guard names no fault. shape_what.test.ts: the word in WORDS. shape_hits.test.ts: the row of PICTURES.
+
+PICKS (inside my files; rule 24):
+- M1 (the ask: "the foe's own body radius"; the contract's Enemy holds one radius): `hurtRadius`. To undo: the `r` of the circle.
+- M2 (the ask names no phase): `live`; shape_hits.ts answers `always` a picture, so Fae Glamour's copy (src/sim/enemies/glamour.ts l.376, which reads live shapes through shapeHits) is not ended by it. To undo: a `phase` in the `show`.
+- M3 (the ask: "gone on the tick the foe is gone"): said at the end of the weapon's own tick; a body the weapon ends on a tick shows none on it; a body another slot ends later on that tick keeps its circle for that tick. To undo: the place of the block.
+- M4 (the ask: "its start the tick the mark was set (or set again by a later dive)"; the contract: a shape keeps its id and its start): a mark laid again is a NEW circle under a new id. For the painter: the old id ends before its `until` on the tick of the later dive, the new one stands at the same body from that tick. To undo: the name `mark<body>` and one start.
+
+WHAT A PLAYER SEES: nothing, until the effects painter's half and the scene's stand: the word alone draws nothing (the lead's fx26).
+
+MEASURED on 5dbffda7, alone on the machine (nothing beside the run but the wait for its end):
+- 164 files (52 of tests/sim/weapons and 112 outside it that read shapes or the word: tests/scenes/level 43, tests/sim/contract 11, tests/world 31 and others; tests/sound/hunt.test.ts among them) at the view of the data (0.75): exit 0, 164 files, 6,566 passed, 4 expected fail (20:31:39 to 20:35:58);
+- the same with the ONE line 1.00 laid over src/data/settings.json l.2758, committed nowhere and put back: exit 0, 164 files, 6,563 passed, 4 expected fail (20:35:58 to 20:40:18);
+- npx tsc --noEmit exit 0 (20:40:19 to 20:40:35); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (20:40:35 to 20:41:00);
+- npx vitest run tests/sim/weapons: exit 0, 134 files, 5,671 passed, 1 skipped (20:41:01 to 21:01:18).
+
+STATED: THE STORED RIDES. All 21 of replays/ and judged/ played on a25b0b3b (the mark's build before the name of M4; 708,441 steps, 19:09:32 to 19:31:05): the_wild_hunt.ts is carried in 0 of 21 and 0 circles of a mark were listed. NO STORED RIDE MOVES by this head: its code runs in the tick of the_wild_hunt.ts alone. Not played again on 5dbffda7.
+
+NOT RUN on this sha: the whole `npm test` (the test files outside the 164 and the folder), npm run bots, the play proof.
+
 ## CURE F-c: src/sim/weapons/rime_glaive.ts l.83 AGAINST game-plan/BALANCE-weapons.md l.75, RED FIRST (its own head)
 
 Written at 19:57:49 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The row: the lead's wb29 answer of 6:26 PM, "F-c: your pick, yes"; rule 24 (1).
