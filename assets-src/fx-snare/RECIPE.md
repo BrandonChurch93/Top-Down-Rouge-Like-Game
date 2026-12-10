@@ -53,3 +53,31 @@ PICKS of the leaf, each with its reason:
 - THE TRAP THAT WAITS ALONE is shown: a sprung trap lies under the foe that sprang it (rev 2's finding; the scene builder's 54d82d84 lists it over the bodies and is not on this tree).
 - IN A MARK the trap is HALF in it: a trap wholly in a mark is the built still pixel for pixel and shows nothing; half in shows what the offer does at a mark's edge, its seam included.
 - CLEAR 4, THING 2, BODY 5, KNIGHT 10, PART 0.3 to 0.7; OPAQUE 0.98, COVERED 12, FEW 150; the two bounds 0.03 and 0.08 of the read-back are picks of the script, not measures.
+
+## The Stormward Snares in the game, Dec 10, 2026, 2:08 AM MT: the leaves of the game's own stills (row O2557)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard (fx20): nothing here is called finished or judged before Brandon has approved the look sample.
+
+No take was made for it: the look is laid from pieces the tree's pack already holds (the Iron Snares' trap, the Thunder Bell's bolt). What is here: `stormward_moments.py` (picks the moments of a ride), `stormward_sheet.py` (measures the stills and writes the leaves), four leaves and `stormward-in-game.measures.json` under proof/.
+
+How to make it again, ONE job at a time, never beside a tsc or a build:
+1. The rides, one a level and a window (LA1.1 and LA1.5; wide and phoneUpright): `node assets-src/fx-falcon/falcon_ride.mjs --weapon stormward_snares --name stormward --level <LA1.1|LA1.5> --window <wide|phoneUpright> --kept --dangers --out out/work/stormward/rides`. Each writes a replay and a scan (the scan names every shape of the rules, tick by tick, with its `what`).
+2. The moments of each scan: `python3 assets-src/fx-snare/stormward_moments.py <scan.json> > out/work/stormward/moments/<la1-1|la1-5>-<wide|phoneUpright>.json`.
+3. The stills WITH the look, of the committed head with a clean tree: `python3 assets-src/fx-falcon/falcon_stills.py <moments.json> --cell 460x480 --cases alone,crowd,mark --out out/work/stormward/cells/with`, one moments file a call.
+4. The two twins, each on a scratch of ONE line of src/world/effects/weapons.ts (the line of STORMWARD_SNARES in the list of fusions), built by `node tools/build.mjs` (stop if it fails; put the file back at the end), then the same four calls into `cells/trap` and `cells/bare`: TRAP is `stormwardOf(of.snare(settings), (): void => {})` (the bolt laid by nothing); BARE is `stormwardOf((): void => {}, (): void => {})` (the look lays nothing).
+5. The sheet: `python3 assets-src/fx-snare/stormward_sheet.py out/work/stormward/cells --main <main, 8 letters> --head <head, 8 letters> --out assets-src/fx-snare/proof`.
+
+What the sheet's script proves before it writes a leaf (it breaks otherwise): the WITH stills are of the head named with a clean tree and the twins of a scratch; a still and its twins are of one ride, step and tick; no cell equals another and each differs from its twin with no look. What it measures on the stills themselves: what the snares lay is TRAP against BARE; what the bolt lays is WITH against TRAP; laid = a pixel changed by more than 12 of 255. The rules' places come from the still's own record of the page (the rules' circle of the snare, the place of the bolt), the measures from the pixels.
+
+PICKS of the sheet, each with its reason:
+- SNAP steps the 1st, 2nd, 3rd and 5th of the snap: a still is the world standing at the END of its tick (`STANDS_AT` of src/scenes/level/model.ts), so they stand at 0.2, 0.4, 0.6 and the whole of the bolt's life: the bolt whole with its strike, the bolt thinning (turned over), the strike alone, nothing. The 4th (0.8, the strike thinning) is left out for the leaf's breadth.
+- CELL 460 by 480 of the window's own pixels about the middle of the box that holds the snap's circle and the bolt; the lower cell is the 100 px band about the bolt's foot, each pixel three times, no smoothing: true size is the claim, the larger band is for a reader who is not at the screen.
+- The bolt of a snare is the bolt born on the snap's tick nearest the snare (STATED: the rules do not tie a bolt to its snare by a name).
+- SEEN 12 of 255 for a pixel laid; an armed picture is named FAINT OR COVERED, and not read, where fewer pixels are laid in the rules' circle than a third of the iron's own solid paint at that size; the script breaks when more than a tenth of a window's armed pictures are.
+- A row is ONE snare at seven steps of its life: landing (a quarter into its tell), armed and waiting, four steps of its snap, and going out; three rows a leaf: alone, in a crowd, in a foe's danger mark (by the rules' list of hazards).
+- The leaf is a JPG at the highest quality that stays under the size limit of a proof; the cells' own pixels are held by sha256 in the measures file.
+
+NOT SHOWN on the leaves: the bolt on the very tick it is born (a still cannot stand before the end of a tick); the strike at 0.8 of the life; the iPad and the sideways phone; the look in motion.
+
