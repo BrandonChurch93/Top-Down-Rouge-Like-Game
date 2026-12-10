@@ -114,29 +114,6 @@
     "p2-v3-strike-1": 1.081
    }
   },
-  "t1_p2heads.png": {
-   "size": 1.045,
-   "agrees": 0.766,
-   "boxTall": 1.0501,
-   "boxBroad": 1.0754,
-   "row": "passed-in/p2-heads.json",
-   "sizeOfEach": {
-    "p2-v6-tell-2": {
-     "size": 1.05,
-     "agrees": 0.699
-    }
-   }
-  },
-  "t3_p2heads.png": {
-   "size": 1.055,
-   "agrees": 0.779,
-   "boxTall": 1.0792,
-   "boxBroad": 1.0116,
-   "row": "passed-in/p2-strike-2nd.json",
-   "sizeOf": "p2-v6-strike-1",
-   "yardstickSize": 1.065,
-   "yardstickAgrees": 0.778
-  },
   "t1_p2banner.png": {
    "size": 1.07,
    "agrees": 0.699,
@@ -313,6 +290,30 @@
    "boxTall": 1.0031,
    "boxBroad": 1.0306,
    "row": "passed-in/p3-four.json"
+  },
+  "t1_p2bannerside.png": {
+   "size": 1.035,
+   "agrees": 0.797,
+   "boxTall": 1.0367,
+   "boxBroad": 1.0347,
+   "row": "passed-in/p2-banner-side.json",
+   "sizeOf": "p2-v6-tell-2",
+   "yardstickSize": 1.03,
+   "yardstickAgrees": 0.819
+  },
+  "t2_p2bannerside.png": {
+   "size": 1.0247,
+   "agrees": 0.764,
+   "boxTall": 1.031,
+   "boxBroad": 1.0024,
+   "row": "passed-in/p2-strike-turned.json",
+   "sizeOf": "p2-v6-strike-1",
+   "yardstickSize": 1.03,
+   "yardstickAgrees": 0.698,
+   "sizeBy": "pole",
+   "bodyFit": 0.995,
+   "polePassedIn": 486,
+   "poleDrawn": 498
   }
  },
  "keys": {
@@ -1039,44 +1040,6 @@
     773
    ],
    "stance": 141.0
-  },
-  "p2-v6-tell-2": {
-   "sheet": "original/t1_p2heads.png",
-   "sheetSha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0",
-   "sheetBox": [
-    1169,
-    177,
-    1480,
-    683
-   ],
-   "factor": 1.40056,
-   "box": [
-    778,
-    391,
-    436,
-    709
-   ],
-   "stance": 221.5,
-   "mirrored": true
-  },
-  "p2-v6-strike-1": {
-   "sheet": "original/t3_p2heads.png",
-   "sheetSha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549",
-   "sheetBox": [
-    600,
-    15,
-    1034,
-    693
-   ],
-   "factor": 1.39392,
-   "box": [
-    637,
-    155,
-    605,
-    945
-   ],
-   "stance": 363.0,
-   "mirrored": true
   },
   "p2-v6-rec-1": {
    "sheet": "original/t1_p2banner.png",
@@ -2012,6 +1975,42 @@
     154
    ],
    "stance": 356.5
+  },
+  "p2-v6-tell-2": {
+   "sheet": "original/t1_p2bannerside.png",
+   "sheetSha256": "04e6e9a7bad81a6cd36208967d091645fa9bd3343320d92ae1fb8e9c5042c6c8",
+   "sheetBox": [
+    597,
+    183,
+    903,
+    677
+   ],
+   "factor": 1.42086,
+   "box": [
+    778,
+    398,
+    435,
+    702
+   ],
+   "stance": 221.5
+  },
+  "p2-v6-strike-1": {
+   "sheet": "original/t2_p2bannerside.png",
+   "sheetSha256": "118fe6ac9932b6ef4da7eeaf6d2bf3ab7d6a9ff7b51c536e9cf48063a321291d",
+   "sheetBox": [
+    679,
+    17,
+    1092,
+    680
+   ],
+   "factor": 1.43514,
+   "box": [
+    641,
+    149,
+    593,
+    951
+   ],
+   "stance": 359.0
   }
  }
 }

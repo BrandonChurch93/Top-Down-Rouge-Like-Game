@@ -212,16 +212,6 @@
       "from": "original/t2_p2pike.png"
     },
     {
-      "name": "p2-v6-tell-2",
-      "file": "keys/p2-v6-tell-2.png",
-      "from": "original/t1_p2heads.png"
-    },
-    {
-      "name": "p2-v6-strike-1",
-      "file": "keys/p2-v6-strike-1.png",
-      "from": "original/t3_p2heads.png"
-    },
-    {
       "name": "p2-v6-rec-1",
       "file": "keys/p2-v6-rec-1.png",
       "from": "original/t1_p2banner.png"
@@ -477,6 +467,16 @@
       "from": "original/t1_p3death-b.png"
     },
     {
+      "name": "p2-v6-tell-2",
+      "file": "keys/p2-v6-tell-2.png",
+      "from": "original/t1_p2bannerside.png"
+    },
+    {
+      "name": "p2-v6-strike-1",
+      "file": "keys/p2-v6-strike-1.png",
+      "from": "original/t2_p2bannerside.png"
+    },
+    {
       "name": "edge-p1-open-1",
       "file": "edge/p1-open-1.png",
       "from": "original/approved-EN6.png"
@@ -675,16 +675,6 @@
       "name": "edge-p2-v3-rec-2",
       "file": "edge/p2-v3-rec-2.png",
       "from": "original/t2_p2pike.png"
-    },
-    {
-      "name": "edge-p2-v6-tell-2",
-      "file": "edge/p2-v6-tell-2.png",
-      "from": "original/t1_p2heads.png"
-    },
-    {
-      "name": "edge-p2-v6-strike-1",
-      "file": "edge/p2-v6-strike-1.png",
-      "from": "original/t3_p2heads.png"
     },
     {
       "name": "edge-p2-v6-rec-1",
@@ -940,6 +930,16 @@
       "name": "edge-death-6",
       "file": "edge/death-6.png",
       "from": "original/t1_p3death-b.png"
+    },
+    {
+      "name": "edge-p2-v6-tell-2",
+      "file": "edge/p2-v6-tell-2.png",
+      "from": "original/t1_p2bannerside.png"
+    },
+    {
+      "name": "edge-p2-v6-strike-1",
+      "file": "edge/p2-v6-strike-1.png",
+      "from": "original/t2_p2bannerside.png"
     }
   ],
   "looks": [
@@ -1039,17 +1039,14 @@
           "p2-v3-rec-1",
           "p2-v3-rec-2"
         ],
+        "p2-v6-rec": [
+          "p2-v6-rec-1"
+        ],
         "p2-v6-tell": [
           "p2-v6-tell-1",
           "p2-v6-tell-2",
           "p2-v6-tell-3",
           "p2-v6-tell-4"
-        ],
-        "p2-v6-strike": [
-          "p2-v6-strike-1"
-        ],
-        "p2-v6-rec": [
-          "p2-v6-rec-1"
         ],
         "p2-v2-strike": [
           "p2-v2-strike-1",
@@ -1134,6 +1131,9 @@
           "death-4",
           "death-5",
           "death-6"
+        ],
+        "p2-v6-strike": [
+          "p2-v6-strike-1"
         ]
       }
     }

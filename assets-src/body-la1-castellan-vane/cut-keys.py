@@ -55,6 +55,11 @@ What it does, and nothing else:
      how far (`bootsSlide`); its box and its stance are the slid ones. No slide is typed;
   9. A PLACE keys.json NAMES IN `takenOut` is cleared once the key is laid (row O1650 of the list: the black horn
      the open recovery's retake left right of his beard). The index says how many pixels went (`takenOutPx`).
+ 10. A SHEET keys.json NAMES `sizeBy: pole` (beside `sizeOf`) is cut by the LENGTH OF THE PLANTED HALBERD of that
+     figure over its length in the figure passed in (rows O1670 and O1702: the Banner's strike asked anew drew his
+     legs taller and his body no broader, so the fit of step 3 finds no one size; cut by the fit his halberd stood a
+     thirtieth longer than it was). The halberd is read at the figure's right: the highest paint in its right POLE
+     share down to its lowest paint. The index writes the fit beside it (`bodyFit`) and both lengths.
 No colour is changed and nothing is painted in.
 """
 import hashlib, io, json, os, re, subprocess, sys
@@ -70,6 +75,7 @@ SMALL = 0.08        # a piece under this share of the largest is no figure of it
 FOOT = 0.12         # the stance is read in this lowest share of the body's height
 THIN = 0.05         # a run of columns in that share thinner than this share of the body's height is a pole's butt, no boot
 YARD_LOW, YARD_HIGH, YARD_STEP, YARD_SEEN = 0.90, 1.25, 0.005, 0.6
+POLE = 0.2          # `sizeBy: pole`: the planted halberd is read in the figure's right share of this breadth (tests/world/rider/vane-mirror.test.ts holds the same line)
 BODY_FROM = 0.25    # `sizeOf`: the passed-in figure is laid without this upper share of its height (the head that was asked anew, and what stands above it)
 YARD_REDRAWN, YARD_TALL = 0.45, 0.03    # a yardstick keys.json names as redrawn: found down to the first, if its size lies within the second of its box's height
 FAMILY = 'assets-src/body-la1-siege-breaker-ogre/keys.json'     # the giants' painter's boss: the family's px a L
@@ -150,6 +156,14 @@ def yard(passed, got):
         if c > best[0]:
             best = (c, float(s))
     return best[1], best[0], best[1] in (float(sizes[0]), float(sizes[-1]))
+
+
+def pole_length(pic):
+    """The length of the halberd planted upright at a figure's right side: from the highest paint in the figure's right POLE share down to its lowest paint."""
+    a = np.asarray(pic.convert('RGBA'))[..., 3] > ALPHA_MIN
+    rows = np.where(a.any(1))[0]
+    right = np.where(a[:, round(a.shape[1] * (1 - POLE)):].any(1))[0]
+    return int(rows[-1] - right[0] + 1) if len(right) else 0
 
 
 def stance_of(pic):
@@ -318,6 +332,14 @@ def main():
                 continue
             yards[sheet].update({'sizeOf': sh['sizeOf'], 'yardstickSize': size, 'yardstickAgrees': round(agrees, 3), 'size': osize, 'agrees': round(oagrees, 3)})
             size = osize
+            if sh.get('sizeBy') == 'pole':      # 10: the tool drew the body taller and no broader, so no one size fits it: the planted halberd is the measure
+                was, now = pole_length(passed_in[row['file']].crop((ox_, oy_, ox_ + ow, oy_ + oh))), pole_length(figs[at][1])
+                if not was or not now:
+                    stop(f'{sheet}: keys.json names it sized by its pole, and no pole is found at the right of the figure of {sh["sizeOf"]}')
+                size = round(now / was, 4)
+                yards[sheet].update({'sizeBy': 'pole', 'bodyFit': osize, 'polePassedIn': was, 'poleDrawn': now, 'size': size})
+            elif sh.get('sizeBy'):
+                stop(f"{sheet}: keys.json names `sizeBy` {sh['sizeBy']}, and the cut knows `pole` alone")
         over = spec.get('headOver', {}).get(sheet, {}).get('over', 1.0)     # a second measure where the yardstick was redrawn: heads.py
         if over != 1.0:
             yards[sheet]['headOver'] = over

@@ -150,30 +150,6 @@
     "p2-v3-rec-2"
    ]
   },
-  "t1_p2heads.png": {
-   "row": "passed-in/p2-heads.json",
-   "figures": [
-    "yardstick",
-    "unused",
-    "p2-v6-tell-2",
-    "unused"
-   ],
-   "sizeOf": [
-    "p2-v6-tell-2"
-   ],
-   "say": "THE HEADS OF PHASE II'S THREE ASKED ANEW (the lead's word of Dec 5, 2026, 1:04 PM MT; head-row.py, `p2-heads`): the row is his own keys. Figure 3 is the banner's second tell key as it was cut with its OWN head made larger by code (the walk's bowed, shut-mouthed head would lose its look ahead); it is cut by the size read on its own body (`sizeOf`). Figure 2 was the lunge's first tell key with the walk's helmed head laid on at 0.85: the tool kept that size, so the head came 0.85 of the walk's, under the bound; it is not used, and that key is cut from t2_p2heads.png. Figure 4 was the banner's strike with its own head made 1.10 times larger: it came at the bound's lower edge; it is not used, and that key is cut from t3_p2heads.png."
-  },
-  "t3_p2heads.png": {
-   "row": "passed-in/p2-strike-2nd.json",
-   "figures": [
-    "yardstick",
-    "p2-v6-strike-1",
-    "unused",
-    "unused"
-   ],
-   "sizeOf": "p2-v6-strike-1",
-   "say": "THE HEAD OF THE BANNER'S STRIKE ASKED A SECOND TIME (head-row.py, `p2-strike-2nd`): the row is his own keys, the walk's two at the ends and the banner's strike twice between them as it was cut, its OWN head made larger by code (1.15 times in figure 2, 1.12 in figure 3). Figure 2 is the key, cut by the size read on its own body (`sizeOf`); figure 3 is not used."
-  },
   "t1_p2banner.png": {
    "row": "passed-in/p2-four.json",
    "figures": [
@@ -380,6 +356,29 @@
     "death-5",
     "death-6"
    ]
+  },
+  "t1_p2bannerside.png": {
+   "row": "passed-in/p2-banner-side.json",
+   "figures": [
+    "yardstick",
+    "p2-v6-tell-2",
+    "unused",
+    "unused"
+   ],
+   "sizeOf": "p2-v6-tell-2",
+   "say": "THE BANNER'S TWO MIRRORED KEYS ASKED ANEW, THEIR FACE AND THEIR LIGHT TURNED BACK (the lead's kp21 of Dec 10, 2026, 4:45 AM MT; rows O1670, O1702 and O1653 (2) of the list; head-row.py, `p2-banner-side`): the row is his own keys of the Banner's clip, tell 1, tell 2 and the strike as they lay mirrored by the cut (the halberd on our right) and tell 4. Figure 2 is tell 2: the tool turned its head to our right, the tuft behind it on our left, and painted the helm as large as the helms beside it; it is cut by the size read on its own body (`sizeOf`). Figure 3, the strike, came with its head as it was (thrown back, looking to our left): it is not used, and that key is cut from t2_p2bannerside.png. Figure 4 (tell 4, asked unchanged) is no key of this sheet."
+  },
+  "t2_p2bannerside.png": {
+   "row": "passed-in/p2-strike-turned.json",
+   "figures": [
+    "yardstick",
+    "p2-v6-strike-1",
+    "unused",
+    "unused"
+   ],
+   "sizeOf": "p2-v6-strike-1",
+   "say": "THE BANNER'S STRIKE ASKED A SECOND TIME, ITS HEAD TURNED BY CODE (head-row.py, `p2-strike-turned`): the row is tell 4, the strike twice as it lay mirrored by the cut, and tell 1. In figure 2 the strike's OWN head was cut out, turned left for right about the collar's middle and made 1.14 times larger; in figure 3 tell 4's head was laid on. The tool mended the join of both. Figure 2 is the key (the head thrown back in the shout, as the strike was approved), cut by the size read on its own body (`sizeOf`); figure 3 came clean too and is not used.",
+   "sizeBy": "pole"
   }
  },
  "redrawn": {
@@ -415,7 +414,8 @@
   },
   "t2_p2piketell.png": {
    "keys": {
-    "p2-v3-tell-1": 1.086, "p2-v3-tell-2": 1.057
+    "p2-v3-tell-1": 1.086,
+    "p2-v3-tell-2": 1.057
    },
    "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `measure the BODY beside the helm ... Where the body is over the guard's by a like share (1.05 or more), the whole key was drawn larger: cut it by code to the guard's helm`. body-table.py (proof/body-table.json, read before this cut): the body of p2-v3-tell-1 stood 1.122 over the guard's (its front boot 1.073, its cloak's clasp 1.173). The key is cut by the helm's factor against the guard of Phase II as proof/helm-table.json held it before this cut (1.086). p2-v3-tell-2, the key after it (my pick of Dec 6, 2026, 4:21 AM MT in the T51 hand-in; the lead, 4:23 AM MT: `yes, cut by code by its body's factor in T52`): its head is turned and the helm's table holds no factor of it; the same body's table read it 1.057 over the guard's (its front boot 1.036, its cloak's clasp 1.078), over the lead's line, and after the two keys about it were cut it read the largest of its clip: it is cut by its BODY's factor (1.057). The sheet's other keys stay."
   },
@@ -443,7 +443,23 @@
  "takenOut": {
   "say": "A PLACE OF A KEY THE CUT CLEARS (row O1650 (2) of the list, its painter's own fault of Dec 5, 2026: `a black spur about 4 by 6 px of the game right of the beard, where the far shoulder's edge shows now the head is smaller`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). The open recovery's head was retaken smaller and the take left a black horn standing where the larger head had been. `columns`, `top`, `line`, px of the canvas: in each of the columns every pixel from the row `top` down to the line through the two points is cleared; what lies under the line stays, the shade between his beard and his shoulder. PICKS of its painter's eye on the key at eight times its pixels: the columns from the beard's edge to the pauldron's, the line from under the beard's tip to the pauldron's top. Nothing is painted in. The index says how many pixels went (`takenOutPx`); the cut stops if the place holds none. Held by tests/world/rider/vane-look-rows.test.ts.",
   "keys": {
-   "p3-v2-recopen-1": {"columns": [1041, 1065], "top": 586, "line": [[1041, 606], [1064, 612]]}
+   "p3-v2-recopen-1": {
+    "columns": [
+     1041,
+     1065
+    ],
+    "top": 586,
+    "line": [
+     [
+      1041,
+      606
+     ],
+     [
+      1064,
+      612
+     ]
+    ]
+   }
   }
  },
  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",
@@ -464,10 +480,12 @@
  "ground": {},
  "mirrored": {
   "say": "Keys turned left for right about the foot's column by cut-keys.py once they are laid on the canvas, no take (the lead, Dec 5, 2026, 2:04 PM MT: in the Banner's clip of Phase II the halberd changed sides from key to key, right, left, right, right, left, `a pop a player meets in every Banner, so it IS cured, cheapest first: ... MIRRORED by script in the clip, no take (the game mirrors every body for its facing already, so a mirrored light is no new fault)`; and of 2:23 PM MT on the trial's sheet (mirror-sheet.py): `the mirror is the lesser fault`). Mirrored, the halberd stands on our right and the banner on our left through the clip's six keys. What it costs, rows of the Phase 3 look list and no cure now: his face turns away in these two keys, and their light falls from the other side than it was painted. The two were told apart from tells 1, 3 and 4 and the recovery by eye on the sheet; no script finds a halberd's side.",
-  "keys": [
+  "keys": [],
+  "paintedAnew": [
    "p2-v6-tell-2",
    "p2-v6-strike-1"
-  ]
+  ],
+  "paintedAnewSay": "Since Dec 10, 2026 the cut mirrors NO key (the lead's kp21 of 4:45 AM MT: the cures of the look rows as working pictures). The two keys it mirrored are painted anew from rows that passed them in as they lay mirrored, the halberd on our right and the banner on our left, their heads turned back to our right (t1_p2bannerside.png, t2_p2bannerside.png): what the mirror cost (the face turned away, the helm's light from the other side, the small helms) is cured in the head; the bodies keep the mirrored paint the tool was asked to leave, so the light on the plates below the collar is still the mirrored light and the strap across the chest still stands. The cut's rule of the mirror stays for a key named in `keys`. A working picture, not approved."
  },
  "thrown": {
   "say": "Takes that are no key since the heads were asked anew (the nine thrown before stand in RECIPE.md's table); the files lie in original/ untouched.",
@@ -475,6 +493,8 @@
   "t4_p3rest.png": "the second take (passed-in/p3-rest-2.png, the walk's head laid on at its own size): the tool painted it broader again, with a heavy outline, over the bound",
   "t1_p3thrustmid.png": "it held p3-v2-tell-2 alone; that key's head stood a sixth broader than the walk's (the head strip) and the key is now cut from t1_p3tellhead.png: no key is cut from this take any more",
   "t1_p3recopenhead.png": "the first take of the open recovery's head (passed-in/p3-thrust-recopen.png): the row left a ring of the old head round the laid one and the tool painted the head out to it, broader than the bound, with a gold streak over the hair",
-  "t2_p3recopenhead.png": "the second take (passed-in/p3-thrust-recopen-2.png, the old head taken off whole): clean, but cut as the key its head read 21.7 px broad in the wide window by my box, a hair over the bound's 21.5"
+  "t2_p3recopenhead.png": "the second take (passed-in/p3-thrust-recopen-2.png, the old head taken off whole): clean, but cut as the key its head read 21.7 px broad in the wide window by my box, a hair over the bound's 21.5",
+  "t1_p2heads.png": "it held p2-v6-tell-2 alone (its own head made larger by code); that key was mirrored by the cut and is now cut from t1_p2bannerside.png, painted facing our right: no key is cut from this take any more",
+  "t3_p2heads.png": "it held p2-v6-strike-1 alone (its own head made larger by code); that key was mirrored by the cut and is now cut from t2_p2bannerside.png, painted facing our right: no key is cut from this take any more"
  }
 }

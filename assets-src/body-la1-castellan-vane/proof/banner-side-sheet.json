@@ -1,0 +1,73 @@
+{
+ "made_by": "banner-side-sheet.py",
+ "was": "9b52cb980ebe93145d48b4aa8840c95d6e3b46b2",
+ "polePx": 110,
+ "tree": "the working tree of agent/knight-gallop-arc-2 over 9b52cb98",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "ground": [
+  104,
+  98,
+  92
+ ],
+ "changed": [
+  "p2-v6-tell-2",
+  "p2-v6-strike-1"
+ ],
+ "poles": {
+  "what": "the planted halberd's length, the highest paint in the figure's rightmost POLE_PX columns down to the foot's line, px of the key, as it was and as cut; STATED, a probe",
+  "keys": {
+   "p2-v6-tell-1": {
+    "was": 681,
+    "cut": 681
+   },
+   "p2-v6-tell-2": {
+    "was": 709,
+    "cut": 702
+   },
+   "p2-v6-tell-3": {
+    "was": 682,
+    "cut": 682
+   },
+   "p2-v6-tell-4": {
+    "was": 681,
+    "cut": 681
+   },
+   "p2-v6-strike-1": {
+    "was": 715,
+    "cut": 714
+   }
+  }
+ },
+ "helms": {
+  "what": "heads.json's boxes, breadth by height, px of the key, as they were and as they are; read by eye, STATED",
+  "keys": {
+   "p2-v6-tell-1": {
+    "was": "82 by 89",
+    "cut": "82 by 89"
+   },
+   "p2-v6-tell-2": {
+    "was": "72 by 76",
+    "cut": "82 by 75"
+   },
+   "p2-v6-tell-3": {
+    "was": "85 by 84",
+    "cut": "85 by 84"
+   },
+   "p2-v6-tell-4": {
+    "was": "83 by 83",
+    "cut": "83 by 83"
+   },
+   "p2-v6-strike-1": {
+    "was": "73 by 80",
+    "cut": "74 by 90"
+   }
+  }
+ },
+ "gameStills": "NOT RUN: they wait for the pack",
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane Phase II, the Banner's tell 2 and strike painted anew facing our right and mirrored no more, as it was and as cut, wide window at 100 and 300 percent - 3800x3653.jpg",
+  "bytes": 1791329
+ }
+}

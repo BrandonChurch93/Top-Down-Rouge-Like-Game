@@ -424,10 +424,10 @@
    596
   ],
   "p2-v6-tell-2": [
-   983,
-   532,
-   1055,
-   608
+   982,
+   517,
+   1064,
+   592
   ],
   "p2-v6-tell-3": [
    978,
@@ -442,10 +442,10 @@
    581
   ],
   "p2-v6-strike-1": [
-   999,
-   496,
-   1072,
-   576
+   992,
+   478,
+   1066,
+   568
   ],
   "p2-v6-rec-1": [
    1041,
@@ -715,15 +715,22 @@
  "slid": {
   "say": "A key keys.json names in `bootsOf` is slid along the foot's line by the cut to the boots it had before its head was retaken (row O1649 of the list; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). Its box here is the box as it stood on the key before the slide (`was`), moved by the slide keys/index.json names (`bootsSlide`); no eye read it anew. A key the cut slid by nothing keeps its box and is not named.",
   "was": {
-   "p3-v2-tell-1": [987, 578, 1058, 668]
+   "p3-v2-tell-1": [
+    987,
+    578,
+    1058,
+    668
+   ]
   }
  },
  "mirrored": {
   "say": "The keys keys.json names in `mirrored` are turned left for right about the foot's column by the cut (the lead's words of Dec 5, 2026, 2:04 PM and 2:23 PM MT). Their boxes here are the boxes as they stood on the keys before the mirror, turned with them about the same column (the canvas's breadth less the box's right and left sides); no eye read them anew and no fit was run anew. The boxes before the mirror (945, 532, 1017, 608; 928, 496, 1001, 576) stand in the hand-in b4f8abcc.",
-  "keys": [
+  "keys": [],
+  "paintedAnew": [
    "p2-v6-tell-2",
    "p2-v6-strike-1"
-  ]
+  ],
+  "paintedAnewSay": "Since Dec 10, 2026 the cut mirrors no key (keys.json, `mirrored.paintedAnew`; the lead's kp21 of 4:45 AM MT). p2-v6-tell-2 is cut from original/t1_p2bannerside.png and p2-v6-strike-1 from original/t2_p2bannerside.png, their heads painted facing our right. Their two boxes are READ ANEW BY MY EYE on a grid of each new key's own pixels five times enlarged on a dark ground, then drawn back over the key and looked at again; no fit carried them. STATED, good to about three of the key's pixels. The strike's head is thrown back, so its box stands narrow and tall (74 by 90) where the helm along its own slant, back to brim, reads about 83 by my eye; tell 2's helm has no raised comb band on its crown, so its box stands lower (82 by 75) than tell 1's and tell 4's. The boxes as they stood on the mirrored keys (983, 532, 1055, 608; 999, 496, 1072, 576) stand in the hand-in 9b52cb98."
  },
  "cure1": {
   "say": "The four keys of Phase I's sweep tell are cut smaller by cut-keys.py (keys.json, `headOver`, the lead's ruling of Dec 5, 2026, 5:05 PM MT). Their boxes here are the boxes as my eye read them on the keys before the cut, CARRIED by code into the smaller key: a point keeps its place counted from the left of the key's box and from the foot's line (keys/index.json before and after), times the key's factor after over its factor before; rounded to whole px. No eye read them anew and no fit was run anew; a carried box is a rounding (half a px a side) coarser than a read one. The boxes before the cut stand in the hand-in 696a8146.",

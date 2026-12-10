@@ -677,16 +677,16 @@
    "sha256": "d1089a1912c35208744085c826e9476709357b3024935d93c2ffcf4df715c07f"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-strike-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t3_p2heads.png",
-   "sha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549"
+   "original": "assets-src/body-la1-castellan-vane/original/t2_p2bannerside.png",
+   "sha256": "118fe6ac9932b6ef4da7eeaf6d2bf3ab7d6a9ff7b51c536e9cf48063a321291d"
   },
   "assets-src/body-la1-castellan-vane/edge/p2-v6-strike-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t3_p2heads.png",
-   "sha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549"
+   "original": "assets-src/body-la1-castellan-vane/original/t2_p2bannerside.png",
+   "sha256": "118fe6ac9932b6ef4da7eeaf6d2bf3ab7d6a9ff7b51c536e9cf48063a321291d"
   },
   "assets-src/body-la1-castellan-vane/flash/p2-v6-strike-1.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t3_p2heads.png",
-   "sha256": "8ae80aaf91ed81a646a6e798940a994fe4f5ca8ce143d7867f49153b19343549"
+   "original": "assets-src/body-la1-castellan-vane/original/t2_p2bannerside.png",
+   "sha256": "118fe6ac9932b6ef4da7eeaf6d2bf3ab7d6a9ff7b51c536e9cf48063a321291d"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-tell-1.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p2bannertell.png",
@@ -701,16 +701,16 @@
    "sha256": "80456c736fd92a1387b3ef8460ac8fe7c919b7d4c64cbcbb5e1e2e9d0ce58f7c"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2heads.png",
-   "sha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p2bannerside.png",
+   "sha256": "04e6e9a7bad81a6cd36208967d091645fa9bd3343320d92ae1fb8e9c5042c6c8"
   },
   "assets-src/body-la1-castellan-vane/edge/p2-v6-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2heads.png",
-   "sha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p2bannerside.png",
+   "sha256": "04e6e9a7bad81a6cd36208967d091645fa9bd3343320d92ae1fb8e9c5042c6c8"
   },
   "assets-src/body-la1-castellan-vane/flash/p2-v6-tell-2.png": {
-   "original": "assets-src/body-la1-castellan-vane/original/t1_p2heads.png",
-   "sha256": "d4263d9ebdad7fc086ab0ca5cd028f752b6780ef0c87cb9d53e037bc13273db0"
+   "original": "assets-src/body-la1-castellan-vane/original/t1_p2bannerside.png",
+   "sha256": "04e6e9a7bad81a6cd36208967d091645fa9bd3343320d92ae1fb8e9c5042c6c8"
   },
   "assets-src/body-la1-castellan-vane/keys/p2-v6-tell-3.png": {
    "original": "assets-src/body-la1-castellan-vane/original/t1_p2bannertell.png",
