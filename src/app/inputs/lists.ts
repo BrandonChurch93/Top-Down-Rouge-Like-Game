@@ -75,17 +75,23 @@ export function placesFor(on: { list?: string; reach?: number; across?: { list: 
 
 /**
  * WHERE THE PLACES STAND AS A SCREEN OPENS, whichever device leads: each window that moves by its file's own
- * word (a map: `Scroll.place`) is stood where the control PICKED in it is whole (`Control.picked`: the plaque of
- * the land the knight stands on, as the World Map opens), each way it moves; null where nothing moves: no
- * control is picked in such a window, or it stands whole at rest. A list of rows is not a place: it begins at
+ * word (a map: `Scroll.place`) is stood where the control PICKED in it asks (`Control.picked`: the plaque of
+ * the land the knight stands on, as the World Map opens; its `reach` and its `across`, which src/ui/compose.ts
+ * counts by the land's site), each way it moves; null where nothing moves: no control is picked in such a
+ * window, or its site stands whole at rest. A list of rows is not a place: it begins at
  * its top (src/app/game.ts). The keys' focus moves the map after it, to itself (`placesFor`); a finger has no
  * focus, and without this the map of a phone opened on its first land whatever land was picked (row O1566).
  * src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals` (l.9): "the map moves only to bring a focused
  * or newly opened land into view": this is the map's opening and no more; a land picked after it moves nothing.
- * PICK (the plan names no place a map opens at under a finger; game-plan/SCREENS-menus.md l.517 gives the map
- * of the phones its pan and the file's `proposals` the rule above): the control PICKED is the one that carries
- * the state `selected` (research/round7/compose/SCHEMA.md l.104), and the opening stands `place` windows
- * alone; a land newly opened that is not the one picked is not brought into view.
+ * THE PLACE is the plan's (game-plan/LEAD-RULINGS.md l.660, LR501: "on the upright phone, where the game brings
+ * the map to a land, neither edge of the window falls in another land's plaque or count";
+ * research/round7/compose/screens/world_map.py l.440, `offset`: not at all while the land's site lies wholly in
+ * the window, else the land in the middle of it; l.463, `_column_place`: the nearest place to that at which the
+ * land is whole and no edge falls in another's plaque), built in src/ui/compose.ts (`siteOf`, `broughtTo`).
+ * PICK (the plan's tool lays its files with a land picked and names no control of the game; the file's
+ * `proposals` give the rule above): the control PICKED is the one that carries the state `selected`
+ * (research/round7/compose/SCHEMA.md l.104), and the opening stands `place` windows alone; a land newly opened
+ * that is not the one picked is not brought into view.
  */
 export function openedAt(
   controls: readonly { picked?: true; list?: string; reach?: number; across?: { list: string; reach: number } }[],

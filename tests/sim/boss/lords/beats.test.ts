@@ -5,7 +5,7 @@
 // that tick, and holds the events sent against it. Nothing of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { cos, sin } from '../../../../src/core/math';
-import { seenSpent, shapeBox } from '../../../../src/sim/contract/index';
+import { HAZARD_SEENS, seenSpent, shapeBox } from '../../../../src/sim/contract/index';
 import type { DamageClass, Hazard, Shape, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import { hasLord, lordOf, lordRest } from '../../../../src/sim/boss/lords/frame';
 import { marksOf, placeOf, sayMarks } from '../../../../src/sim/boss/lords/beats';
@@ -37,6 +37,8 @@ interface Seen {
   preview: boolean;
   /** True where it is seen and hurts no more (the contract's Hazard.seen, read by seenSpent): its hit landed. */
   landed: boolean;
+  /** The number of its cast (the contract's Hazard.group; absent, the hazard is its own group: types.ts, H2). */
+  group: number;
 }
 
 /**
@@ -50,7 +52,7 @@ function standing(f: LordFixture): Map<number, Seen> {
   const id = f.state.boss!.enemyId;
   for (const h of f.state.hazards) {
     if (h.owner !== 'boss' || h.ownerId !== id || h.phase === 'spent' || h.effect !== undefined) continue;
-    out.set(h.id, { id: h.id, attack: h.attack, cls: h.class, phase: h.phase, liveAt: h.liveAt, shape: JSON.parse(JSON.stringify(h.shape)) as Shape, preview: h.mark?.preview === true, landed: seenSpent(h) });
+    out.set(h.id, { id: h.id, attack: h.attack, cls: h.class, phase: h.phase, liveAt: h.liveAt, shape: JSON.parse(JSON.stringify(h.shape)) as Shape, preview: h.mark?.preview === true, landed: seenSpent(h), group: h.group ?? h.id });
   }
   return out;
 }
@@ -108,7 +110,17 @@ function fight(land: number, rider: boolean): Fought {
     // What the rider's step and the clean-up took since the lord's last step: it landed.
     const atStart = standing(f);
     const expectEnded: string[] = [];
-    for (const [id, h] of afterMove) if (!atStart.has(id)) expectEnded.push(`${h.attack}|hit`);
+    // ONE HIT A CAST (ENEMIES-lords.md l.34; the contract's Hazard.group, types.ts H2: "A landed hit spends
+    // every live `once` hazard of its group"): the rider's step takes the live fellows of the mark that
+    // landed with it, and of the marks of one cast taken so one ends as a hit, the rest as not hit. Where a
+    // mark of the cast stands, seen and hurting no more, that one says the cast's hit at its own end.
+    const hitSaid = new Set<number>();
+    for (const h of atStart.values()) if (h.landed) hitSaid.add(h.group);
+    for (const [id, h] of afterMove) {
+      if (atStart.has(id)) continue;
+      expectEnded.push(`${h.attack}|${hitSaid.has(h.group) ? 'miss' : 'hit'}`);
+      hitSaid.add(h.group);
+    }
     if (f.state.boss!.stage !== 'warning' && body.targetable) hit(f, perTick());
     f.state.clock.tick += 1;
     f.modules.boss.move(f.state, f.ctx);
@@ -288,6 +300,12 @@ describe('the ends a gate, a Rise again and a landed hit say', () => {
 });
 
 describe('beats.ts by itself', () => {
+  /** Four ids no hazard of the state carries, counted up from the greatest that stands. */
+  const freeIds = (f: LordFixture): [number, number, number, number] => {
+    const top = f.state.hazards.reduce((most, h) => Math.max(most, h.id), 0);
+    return [top + 1, top + 2, top + 3, top + 4];
+  };
+
   it('placeOf: a circle\'s and a ring\'s middle, the middle of a capsule\'s ends, a sector\'s point halfway out on its heading', () => {
     expect(placeOf({ kind: 'circle', x: 3, y: -2, r: 1 })).toEqual({ x: 3, y: -2 });
     expect(placeOf({ kind: 'ring', x: -1, y: 4, rInner: 1, rOuter: 2 })).toEqual({ x: -1, y: 4 });
@@ -301,12 +319,48 @@ describe('beats.ts by itself', () => {
     expect(placeOf(shapeBox(1, 1, 5, -3, 1))).toEqual({ x: 3, y: -1 });
   });
 
+  it('one hit a cast (ENEMIES-lords.md l.34; Hazard.group): of the marks of one cast found gone at one look one ends as a hit and its fellows as not hit; a mark of another cast, or of none, says its own', () => {
+    const f = lordFixture({ land: 1 });
+    warn(f);
+    const body = lordBody(f);
+    const from = f.ctx.events.length;
+    // Swept out of the state's list, as the clean-up leaves the marks the rider's step spent: two of one cast
+    // (the card under way), one kept of another cast, one kept that carries no number.
+    const [a, b, c, d] = freeIds(f);
+    const gone = marksOf(f.state, [a, b], 'x', a, [{ id: c, card: 'y', cast: c }, { id: d, card: 'z' }], (code) => code);
+    sayMarks(f.state, f.ctx, body, gone, [], false);
+    const end = (attack: string, hit: boolean) => ({ type: 'hazardEnded', attack, hit, id: body.id, body: body.body, tick: f.state.clock.tick });
+    expect(f.ctx.events.slice(from)).toEqual([end('x', true), end('x', false), end('y', true), end('z', true)]);
+  });
+
+  it('one hit a cast: where a mark of the cast is seen to its strike\'s end with the hit landed, its fellows found gone end as not hit, and it says the one hit at its own end', () => {
+    const f = lordFixture({ land: 1 });
+    warn(f);
+    const body = lordBody(f);
+    const [seenId, fellow] = freeIds(f);
+    const [hurting, spent] = HAZARD_SEENS;
+    const h: Hazard = { id: seenId, ownerId: body.id, owner: 'boss', attack: 'a card', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: 2, y: 3, r: 1 }, liveAt: 5, endAt: 9, once: true, own: {}, group: seenId, seen: hurting };
+    f.state.hazards.push(h);
+    // The rider's rule gave it the word (its own hit, or its fellow's: one group) and took the fellow.
+    h.seen = spent;
+    const was = marksOf(f.state, [seenId, fellow], 'x', seenId, [], () => 'a card');
+    const from = f.ctx.events.length;
+    const end = (hit: boolean) => ({ type: 'hazardEnded', attack: 'a card', hit, id: body.id, body: body.body, tick: f.state.clock.tick });
+    // The lord's step drops the fellow from his list; the seen mark stands on.
+    const stands = marksOf(f.state, [seenId], 'x', seenId, [], () => 'a card');
+    sayMarks(f.state, f.ctx, body, was, stands, false);
+    expect(f.ctx.events.slice(from).filter((e) => e.type === 'hazardEnded')).toEqual([end(false)]);
+    // The strike's end ends it: the cast's one hit.
+    sayMarks(f.state, f.ctx, body, stands, [], false);
+    expect(f.ctx.events.slice(from).filter((e) => e.type === 'hazardEnded')).toEqual([end(false), end(true)]);
+  });
+
   it('a mark laid and taken back between two looks says nothing; one that stays says its tell, then its strike, then its end, once each', () => {
     const f = lordFixture({ land: 1 });
     warn(f);
     const body = lordBody(f);
     const from = f.ctx.events.length;
-    const look = (ids: number[]) => marksOf(f.state, ids, 'x', [], () => 'named by its code');
+    const look = (ids: number[]) => marksOf(f.state, ids, 'x', undefined, [], () => 'named by its code');
     // Nothing stood before, nothing stands after: a placement tried and given up.
     sayMarks(f.state, f.ctx, body, look([]), look([]), false);
     expect(f.ctx.events.length).toBe(from);
@@ -336,7 +390,7 @@ describe('beats.ts by itself', () => {
     warn(f);
     const body = lordBody(f);
     const from = f.ctx.events.length;
-    const look = (ids: number[]) => marksOf(f.state, ids, 'x', [], () => 'named by its code');
+    const look = (ids: number[]) => marksOf(f.state, ids, 'x', undefined, [], () => 'named by its code');
     const h: Hazard = { id: 901, ownerId: body.id, owner: 'boss', attack: 'a card', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: 2, y: 3, r: 1 }, liveAt: 5, endAt: 9, once: false, own: {} };
     f.state.hazards.push(h);
     const live = look([901]);

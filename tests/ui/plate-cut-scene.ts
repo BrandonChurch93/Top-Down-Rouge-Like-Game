@@ -42,7 +42,7 @@ export interface Scene { pane: Sides; cutAtFoot: PaintedPlate; whole: PaintedPla
 export async function plateScene(family: Family): Promise<Scene> {
   // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none (tests/ui/warning-walk.ts).
   if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
-  const { Cut, kitOf, ScreenPainter } = await import('../../src/ui/paint');
+  const { Cut, Ended, kitOf, ScreenPainter } = await import('../../src/ui/paint');
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
   const lay = layoutWindow(win);
@@ -62,8 +62,11 @@ export async function plateScene(family: Family): Promise<Scene> {
   const painted = (item: Item & { kind: 'rect' }): PaintedPlate => {
     const painter = new ScreenPainter(kitOf(COMMITTED));
     painter.show({ items: [item], controls: [], scrolls: [] }, null, null);
-    const [held] = painter.root.children;
-    if (held === undefined || painter.root.children.length !== 1) throw new Error(`${family}: the painter lays ${painter.root.children.length} things for one plate.`);
+    const [laid] = painter.root.children;
+    if (laid === undefined || painter.root.children.length !== 1) throw new Error(`${family}: the painter lays ${painter.root.children.length} things for one plate.`);
+    // A list cut at an end is held in the holder of its soft end (src/ui/paint.ts `Ended`, row O1740, laid Dec 10,
+    // 2026): the plate's own holder is the first laid in it, its mask the last. The pane here is such a list.
+    const held = laid instanceof Ended ? laid.children[0]! : laid;
     const cut = held instanceof Cut;
     // In its holder the plate's own picture is the first laid; the holder's window is the last (src/ui/paint.ts `Cut`).
     const picture = cut ? held.children[0]! : held;

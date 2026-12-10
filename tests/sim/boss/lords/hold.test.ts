@@ -138,7 +138,9 @@ describe('a mark kept past its card (l.33)', () => {
     ask.linger = gap(f) + f.ctx.ticks(k.approachS) / 2;
     kept(f);
     const drain = f.state.clock.tick + ask.linger;
-    expect(own(f).held).toEqual([{ id: hazards(f)[0]!.id, card: KEEPER, until: drain }]);
+    // The number of its cast goes with it (beats.ts, one hit a cast): a whole number, the mark's own group.
+    expect(Number.isInteger(hazards(f)[0]!.group)).toBe(true);
+    expect(own(f).held).toEqual([{ id: hazards(f)[0]!.id, card: KEEPER, until: drain, cast: hazards(f)[0]!.group }]);
     const steps = new Set<string>();
     until(f, () => {
       if (f.state.clock.tick >= drain) return true;

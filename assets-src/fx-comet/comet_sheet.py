@@ -4,13 +4,15 @@ THE COMET FLAIL AS THE GAME DRAWS IT, the sheet for the lead's look (his order o
 sheet of stills of the game (the darkest floor and the palest paving, the computer and the upright phone at true
 size, alone, in a crowd, under a foes danger mark)").
 
-  python3 assets-src/fx-comet/comet_sheet.py out/work/comet/cells --main 988badfc --out assets-src/fx-comet/proof
+  python3 assets-src/fx-comet/comet_sheet.py out/work/comet/cells --main 988badfc --out assets-src/fx-comet/proof [--rev 2 --head <sha>]
 
 Reads the cells cut by assets-src/fx-falcon/falcon_stills.py (the moments: comet_moments.py) from TWO builds of the
 game's own page at the same steps of the same rides: <cells>/with (the look's name off the list of looks that
 wait, the ten frames of fx-comet laid in the common pack by the packer's own code) and <cells>/bare (THE TWIN: the
 same build with one line set in the painter so that it lays nothing: the floor, the bodies and every other paint
-as in the first, and no comet, no chain and no fireball).
+as in the first, and no comet, no chain and no fireball). FROM REV 2 <cells>/with is the head as it is committed
+(the name off the list, the frames read from the shared pack of the tree) and the twin a scratch of that head
+with the same one line; the script breaks if the pages' own records say otherwise.
 PROVES before a leaf is written, and breaks if a proof fails:
   1. no two cells shown are equal pixel for pixel, and every cell shown differs from its twin without the look;
   2. each still stood at the step and the world tick the ride's own reading names, on a screen of the level,
@@ -220,12 +222,27 @@ def main():
     src = sys.argv[1]
     main_sha = sys.argv[sys.argv.index('--main') + 1]
     out = sys.argv[sys.argv.index('--out') + 1]
-    stem = 'comet-in-game'
+    # --rev N --head <sha>: the sheet of a later rev (rev 2: the look off the list of looks that wait, the frames from the shared pack). The leaves'
+    # names say the rev and the record is comet-in-game-rev<N>.measures.json; the rev before stands untouched.
+    rev = int(sys.argv[sys.argv.index('--rev') + 1]) if '--rev' in sys.argv else 1
+    head_sha = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else None
+    if rev > 1 and not head_sha:
+        raise SystemExit('comet sheet: --rev over 1 needs --head <sha>')
+    stem = 'comet-in-game' if rev == 1 else f'comet-in-game-rev{rev}'
+    revw = '' if rev == 1 else f', rev {rev}'
     os.makedirs(out, exist_ok=True)
     n = named()
     ball_png = Image.open(os.path.join(HERE, 'pieces/ball.png')).convert('RGBA')
     records, pages = load(src, 'with')
-    twins = {t['file']: t for t in load(src, 'bare')[0]}
+    bare_records, bare_pages = load(src, 'bare')
+    twins = {t['file']: t for t in bare_records}
+    if rev > 1:
+        for tag, page in pages.items():
+            if page['dirty'] or not page['commit'].startswith(head_sha):
+                raise SystemExit(f"comet sheet: the stills of with/{tag} are of {page['commit']} (dirty: {page['dirty']}), not of the head {head_sha} as it is committed")
+        for tag, page in bare_pages.items():
+            if not page['dirty']:
+                raise SystemExit(f'comet sheet: the twin bare/{tag} is not of a scratch')
     seen = {}
     for c in records:
         t = twins.get(c['file'])
@@ -382,7 +399,7 @@ def main():
         balls = [c for c in cells if c['measured'] and c['measured']['read']]
         title = f"DUSK KNIGHT  ·  THE COMET FLAIL AS THE GAME DRAWS IT  ·  {FLOOR_WORDS[level]}  ·  {WINDOW_WORDS[window]}, true size"
         lines = [
-            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and the ten frames of its part (fx-comet: the ball, its wreath, eight pieces of the tail, all cut by script from the fusion's own icon WE-FU4-3, a WORKING PICK, NOT APPROVED; no take) laid in the common pack by the packer's own code. The real rules, seed 20261202, a new save, the rider's own steering, kept alive; THE FUSION IS CARRIED AS THE STARTER (the rules lay its shapes as for a fused one; the ride ends where a chest draws it a rank, which a fused weapon is never drawn).", INK),
+            ((f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and the ten frames of its part (fx-comet: the ball, its wreath, eight pieces of the tail, all cut by script from the fusion's own icon WE-FU4-3, a WORKING PICK, NOT APPROVED; no take) laid in the common pack by the packer's own code." if rev == 1 else f"REV {rev}: THE LOOK OFF THE LIST OF LOOKS THAT WAIT. The game's own built page of my head {head_sha} over main {main_sha}, as it is committed (the page's record says the commit, not dirty): the ten frames of its part (fx-comet: the ball, its wreath, eight pieces of the tail, all cut by script from the fusion's own icon WE-FU4-3; no take), the Flail's chain and the Fireball's own are read from the shared pack of the tree (public/assets/common). THE TWIN each cell was held against, at the same step of the same ride: a scratch of the same head with one line set in the painter so that it lays nothing. A WORKING LOOK: none is called finished before Brandon has approved the look sample.") + f" The real rules, seed 20261202, a new save, the rider's own steering, kept alive; THE FUSION IS CARRIED AS THE STARTER (the rules lay its shapes as for a fused one; the ride ends where a chest draws it a rank, which a fused weapon is never drawn).", INK),
             (f"Every cell is the window's own pixels, at no other scale: the three rows of the ball about the knight (the chain's root), the fireball's row about its landing place. The leaf is a JPG for its size limit; the cells' own pixels are held by sha256 in {stem}.measures.json. The floor's light in these cells (the middle pixel of the twin, of 255): {min(c['floorLight'] for c in cells):.0f} to {max(c['floorLight'] for c in cells):.0f}.", DIM),
             (f"MEASURED on these stills against THE TWIN (the same build, the painter laying nothing, the same steps of the same ride): no two cells equal pixel for pixel, every cell differs from its twin. The ball's place and size are read back from the drawn picture (the cut's own ball laid over the still at every pixel within {REACH} px and every size within {SIZES:.0%} in steps of {SIZE_STEP:.0%}; the best fit is the measure): "
              + (f"offset {max(c['measured']['offsetPx'] for c in balls):.1f} px at the most (0 wanted), size {min(c['measured']['sizeShare'] for c in balls):.2f} to {max(c['measured']['sizeShare'] for c in balls):.2f} of the rules' radius, in {len(balls)} of {len([c for c in cells if c['measured']])} pictures of the ball." if balls else "no picture of the ball could be read."), INK),
@@ -412,7 +429,7 @@ def main():
                 dr.text((x + 6, y + 45), l2b, font=fit_text(dr, l2b, FONT, 15, cw - 12), fill=DIM)
                 dr.text((x + 6, y + 66), l3, font=fit_text(dr, l3, FONT, 15, cw - 12), fill=ink)
                 im.paste(Image.fromarray(c['_rgb']), (x, y + strip))
-        name = f"Dusk Knight - Comet Flail in the game, {FLOOR_NAME[level]}, {'computer' if window == 'wide' else 'upright phone'} - main {main_sha} - {W}x{H}.jpg"
+        name = f"Dusk Knight - Comet Flail in the game{revw}, {FLOOR_NAME[level]}, {'computer' if window == 'wide' else 'upright phone'} - main {main_sha} - {W}x{H}.jpg"
         q = save_under(im, os.path.join(out, name))
         leaves.append({'file': name, 'size': [W, H], 'bytes': os.path.getsize(os.path.join(out, name)), 'quality': q})
         print(f"comet sheet: {name}  {leaves[-1]['bytes']} B, quality {q}")
@@ -454,13 +471,13 @@ def main():
             dr.text((x + 6, y + 25), l2, font=fit_text(dr, l2, FONT, 15, side * BIG - 12), fill=DIM)
             dr.text((x + 6, y + 46), l3, font=fit_text(dr, l3, FONT, 15, side * BIG - 12), fill=INK if m['read'] else WARN)
             im.paste(cut, (x, y + strip))
-        name = f"Dusk Knight - Comet Flail in the game, the ball close, enlarged {BIG} times - main {main_sha} - {W}x{H}.jpg"
+        name = f"Dusk Knight - Comet Flail in the game{revw}, the ball close, enlarged {BIG} times - main {main_sha} - {W}x{H}.jpg"
         q = save_under(im, os.path.join(out, name))
         leaves.append({'file': name, 'size': [W, H], 'bytes': os.path.getsize(os.path.join(out, name)), 'quality': q})
         print(f"comet sheet: {name}  {leaves[-1]['bytes']} B, quality {q}")
 
     keep = lambda c: {k: v for k, v in c.items() if not k.startswith('_')}
-    json.dump({'main': main_sha, 'pages': pages, 'picks': {'seen': SEEN, 'reach': REACH, 'sizes': SIZES, 'sizeStep': SIZE_STEP, 'fit': FIT, 'paint': PAINT, 'grace': GRACE, 'past': PAST, 'shaken': SHAKEN, 'off': OFF, 'inside': INSIDE}, 'named': n,
+    json.dump({'main': main_sha, 'rev': rev, 'head': head_sha, 'pages': pages, 'twinPages': bare_pages, 'picks': {'seen': SEEN, 'reach': REACH, 'sizes': SIZES, 'sizeStep': SIZE_STEP, 'fit': FIT, 'paint': PAINT, 'grace': GRACE, 'past': PAST, 'shaken': SHAKEN, 'off': OFF, 'inside': INSIDE}, 'named': n,
                'leaves': leaves, 'cells': [keep(c) for c in records]}, open(os.path.join(out, f'{stem}.measures.json'), 'w'), indent=1)
     balls = [c for c in records if c['measured']]
     read = [c for c in balls if c['measured']['read']]

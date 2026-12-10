@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { arcsOfTheData, cursePainter, deathFacts, deathPainter, mutationLines, sunderLifeTicks, swingPaintedForL, weaponLines, wingArcDeg } from '../../../src/world/effects/index';
-import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, PUFF_FRAME, ROT_BURST, SPARKS, WINGS, rotBurst, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
+import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, PUFF_FRAME, ROT_PART, SPARKS, WINGS, rotBurst, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { BELL_PART, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART } from '../../../src/world/effects/open';
 import { PART as STEEL_PART } from '../../../src/world/effects/steel';
@@ -29,7 +29,7 @@ function run(painter: WorldPainter, it: WorldItem, now = 0, flashing?: string): 
   return laid;
 }
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: -1, flags: 0, ...over } as WorldItem);
-// This file reads four parts' pictures to make its book: a time limit of its own, named (the lead's rule of Dec 4, 2026, 1:22 AM MT).
+// This file reads six parts' pictures to make its book: a time limit of its own, named (the lead's rule of Dec 4, 2026, 1:22 AM MT).
 const PACK_READ_MS = 60_000;
 vi.setConfig({ testTimeout: PACK_READ_MS });
 
@@ -37,7 +37,7 @@ const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
 const dim = (): EffectSettings => ({ blood: true, brightness: 0.5 });
 
 const PACKED = new Map<string, FrameFacts>();
-for (const part of [BELL_PART, CENSER_PART, CURSE_PART, 'fx-greatsword', STEEL_PART]) {
+for (const part of [BELL_PART, CENSER_PART, CURSE_PART, 'fx-greatsword', ROT_PART, STEEL_PART]) {
   const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
   for (const f of (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) PACKED.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
@@ -209,37 +209,35 @@ describe('the blight line\'s puff and its spread', () => {
     expect(run(by(MUTATION_BLIGHT), { ...spread, endAt: 300 } as WorldItem, 300 + LIFE - 1)).not.toEqual([]);
     expect(run(by(MUTATION_BLIGHT), { ...spread, endAt: 300 } as WorldItem, 300 + LIFE)).toEqual([]);
   });
-  it('at a death, not at the knight, leave a faint dark stain under the curls and NO strike: nothing of the ground look is light, nothing of it is brighter than the curls (BUILD-47 2, the manager, by the lead\'s mail of Dec 4, 2026, 6:12 AM MT: "What lies on the floor beyond, the stain and the spread\'s curls, stays in the capped layer")', () => {
+  it('at a death, not at the knight, leave a faint stain under the curls and NO strike: the part fx-rot\'s own stain in its own colours, never another part\'s picture; nothing of the ground look is light, and the two together hold the plan\'s most (BUILD-47 2, the manager, by the lead\'s mail of Dec 4, 2026, 6:12 AM MT: "What lies on the floor beyond, the stain and the spread\'s curls, stays in the capped layer")', () => {
     const most = settingNumber('weapon_ground_alpha_max') * CENSER.under;
-    const strike = book(`${CURSE_PART}/strike`)!;
+    const own = book(`${ROT_PART}/stain`)!;
     let seen = 0;
     for (let now = 300; now < 300 + LIFE; now++) {
       const laid = run(by(MUTATION_BLIGHT), { ...spread, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now);
       expect(laid[0]!.frame).toBe(PUFF_FRAME);
       expect(laid.every((p) => !p.add)).toBe(true);
+      expect(laid.filter((p) => p.frame.startsWith(`${CURSE_PART}/`))).toEqual([]);
       const stain = laid.slice(1);
       expect(stain.length).toBeLessThanOrEqual(1);
       for (const p of stain) {
         seen++;
-        expect(p.frame).toBe(`${CURSE_PART}/strike`);
-        expect(p.tint).toBe(PUFF.stainTint);
+        expect(p.frame).toBe(`${ROT_PART}/stain`);
+        expect(p.tint).toBe(0xffffff);
         expect([p.x, p.y]).toEqual([4, 2]);
         expect(p.alpha).toBeGreaterThan(0);
-        expect(p.alpha).toBeLessThanOrEqual(most * PUFF.stain + 1e-12);
+        expect(p.alpha).toBeLessThanOrEqual(settingNumber('weapon_ground_alpha_max') * PUFF.stainOwn + 1e-12);
         // the curls and the stain over them hold the plan's most of a ground effect as one
+        expect(laid[0]!.alpha).toBeLessThanOrEqual(most + 1e-12);
         expect(1 - (1 - laid[0]!.alpha) * (1 - p.alpha)).toBeLessThanOrEqual(settingNumber('weapon_ground_alpha_max') + 1e-12);
         // no larger than the pack holds it, never past the rules' circle, and flat on the floor
-        expect(p.sx).toBeLessThanOrEqual(strike.wL * PUFF.most + 1e-12);
+        expect(p.sx).toBeLessThanOrEqual(own.wL * PUFF.most + 1e-12);
         expect(p.sx).toBeLessThanOrEqual(2 * spreadR);
-        expect(p.sy / p.sx).toBeCloseTo((strike.hL / strike.wL) * PUFF.stainFlat, 12);
+        expect(p.sy / p.sx).toBeCloseTo((own.hL / own.wL) * PUFF.stainFlat, 12);
         expect(p.rot).toBe(0);
       }
     }
     expect(seen).toBeGreaterThan(0);
-    // a stain's colour is dark and is no red: never the danger colour (game-plan/BALANCE-weapons.md l.1212)
-    const [r, g, b] = [(PUFF.stainTint >> 16) & 255, (PUFF.stainTint >> 8) & 255, PUFF.stainTint & 255];
-    expect(Math.max(r, g, b)).toBeLessThan(96);
-    expect(g).toBeGreaterThan(r);
     // the knight's own puff leaves none, and rides on with him while it is listed on where it lay
     expect(run(by(MUTATION_BLIGHT), puff, 302)).toHaveLength(1);
     expect(run(by(MUTATION_BLIGHT), { ...puff, x2: 1 + puffR * PUFF.own * 0.9 } as WorldItem, 302)).toHaveLength(1);
@@ -249,7 +247,14 @@ describe('the blight line\'s puff and its spread', () => {
     expect(run(by(MUTATION_BLIGHT), { ...puff, shape: 'box' } as WorldItem, 300)).toEqual([]);
     const cap = settingNumber('weapon_ground_alpha_max');
     const full = run(sporePuff(book, bright, R, cap), { ...spread, t: 0.2 }), half = run(sporePuff(book, dim, R, cap), { ...spread, t: 0.2 });
-    for (let i = 0; i < full.length; i++) expect(half[i]!.alpha).toBeCloseTo(full[i]!.alpha / 2, 12);
+    // the curls at half the slider are half as strong; the stain over them (the part's own, held under the plan's most
+    // WITH the curls, so not a plain share of the slider) is weaker than at the whole slider, and the two as one hold the most
+    expect(full.map((p) => p.frame)).toEqual([PUFF_FRAME, `${ROT_PART}/stain`]);
+    expect(half.map((p) => p.frame)).toEqual(full.map((p) => p.frame));
+    expect(half[0]!.alpha).toBeCloseTo(full[0]!.alpha / 2, 12);
+    expect(half[1]!.alpha).toBeGreaterThan(0);
+    expect(half[1]!.alpha).toBeLessThan(full[1]!.alpha);
+    for (const laid of [full, half]) expect(1 - (1 - laid[0]!.alpha) * (1 - laid[1]!.alpha)).toBeLessThanOrEqual(cap + 1e-12);
     expect(run(sporePuff(book, bright, 0, cap), spread)).toEqual([]);
     // with no most given there is no paint for the floor: nothing is laid, at a death as at the knight
     expect(run(sporePuff(book, bright, R, 0), { ...spread, t: 0.2 })).toEqual([]);
@@ -260,13 +265,16 @@ describe('the blight line\'s puff and its spread', () => {
 });
 
 // BUILD-47 2 (the manager, by the lead's mail of Dec 4, 2026, 6:12 AM MT; O1056): "the strike at a death is the dying body's
-// own look, drawn with the body and outside the capped ground layer; the flash and the splash at its feet keep within
-// the body's own picture and last no longer than the death. ... It obeys the player's slider and Flashing ... and it
-// is never the danger colour". The seam: the scene says on the death's `burst` item that the rules laid the blight's
-// spread about the fallen body (`state`, the mutation line's id); the bodies' painter says the box of the dying body's
-// picture (src/world/bodies/index.ts, deathBoxL).
+// own look, drawn with the body and outside the capped ground layer; ... and last no longer than the death. ... It obeys
+// the player's slider and Flashing ... and it is never the danger colour". The seam: the scene says on the death's
+// `burst` item that the rules laid the blight's spread about the fallen body (`state`, the mutation line's id); the
+// bodies' painter says the box of the dying body's picture (src/world/bodies/index.ts, deathBoxL).
+// The burst is laid FROM ITS KEYS (the part fx-rot, take 3; the lead's word of Dec 4, 2026, 11:16 AM MT): its measure,
+// its order over the death, the slider and Flashing are held in tests/world/effects/keys.test.ts ("the rot's splash at a
+// death, from take 3's keys"). The two pieces of the Blight Curse's strike that stood in for the keys until Dec 10, 2026
+// are gone (O2533), and with them their four clauses here; a book without the keys lays nothing (keys.test.ts).
 describe('the rot\'s burst at a death', () => {
-  const strike = book(`${CURSE_PART}/strike`)!;
+  const KEYS = ['splash-burst', 'splash-whole', 'splash-sink'].map((n) => `${ROT_PART}/${n}`);
   const burst = (over: Partial<WorldItem> = {}): WorldItem => item({ kind: 'burst', look: 'enemy_la1_boar_raider', form: 'regular', id: 9, x: 3, y: -2, size: 0.4, state: MUTATION_BLIGHT, t: 0, value: 0, ...over });
   // boxes of this test, not of the game: lengths about a body's place, in L
   const BOXES: readonly (BodyBox | null)[] = [
@@ -275,94 +283,22 @@ describe('the rot\'s burst at a death', () => {
     { left: 0.05, right: 0.05, up: 0.08, down: 0.02 },  // a very small picture
     null,                                               // a stand-in of the scene's: the disc of the item's radius
   ];
-  /** The box of a laid picture: its sides on the ground, whatever its anchor and its mirror. */
-  const boxOf = (p: Laid): [number, number, number, number] => {
-    const x0 = p.x - p.ax * p.sx, x1 = p.x + (1 - p.ax) * p.sx, y0 = p.y - p.ay * p.sy, y1 = p.y + (1 - p.ay) * p.sy;
-    return [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)];
-  };
-  const SHARES = Array.from({ length: 41 }, (_, i) => i / 40);
-  it('THE MEASURE: every picture of it, at every share of the death and under every word of Flashing, lies within the body\'s own picture: the box the bodies\' painter gives, taken at its narrower side so that the facing does not matter; within the disc of the body\'s radius where there is no painted body; unturned, and never larger than the pack holds it', () => {
-    let laidAny = 0;
-    for (const box of BOXES) {
-      const painter = rotBurst(book, bright, () => box);
-      for (const flashing of [undefined, 'reduced', 'off']) {
-        for (const t of SHARES) {
-          const it0 = burst({ t });
-          const laid = run(painter, it0, 0, flashing);
-          const half = box ? Math.min(box.left, box.right) : it0.size, up = box ? box.up : it0.size, down = box ? box.down : it0.size;
-          for (const p of laid) {
-            laidAny++;
-            expect(p.frame).toBe(`${CURSE_PART}/strike`);
-            expect(p.rot).toBe(0);
-            const [x0, y0, x1, y1] = boxOf(p);
-            expect(x0).toBeGreaterThanOrEqual(it0.x - half - 1e-9);
-            expect(x1).toBeLessThanOrEqual(it0.x + half + 1e-9);
-            expect(y0).toBeGreaterThanOrEqual(it0.y - up - 1e-9);
-            expect(y1).toBeLessThanOrEqual(it0.y + down + 1e-9);
-            expect(Math.abs(p.sx)).toBeLessThanOrEqual(strike.wL + 1e-12);
-            expect(Math.abs(p.sy)).toBeLessThanOrEqual(strike.hL + 1e-12);
-          }
-        }
-      }
+  it('is laid over the death\'s own pieces by the painter the register is given for a burst, a key of the part fx-rot and no other part\'s picture, and a death without the spread is painted as it was', () => {
+    const life = deathBurstTicks();
+    const game = deathPainter(book, () => BOXES[0]!);
+    let splashes = 0;
+    for (let n = 0; n < life; n++) {
+      const plain = run(game, burst({ t: n / life, state: undefined }));
+      const rot = run(game, burst({ t: n / life }));
+      expect(rot.slice(0, plain.length), `tick ${n}`).toEqual(plain);
+      const more = rot.slice(plain.length);
+      expect(more.length, `tick ${n}`).toBeLessThanOrEqual(1);
+      for (const p of more) { splashes++; expect(KEYS, `tick ${n}`).toContain(p.frame); expect(p.add).toBe(false); }
+      expect(rot.filter((p) => p.frame.startsWith(`${CURSE_PART}/`))).toEqual([]);
     }
-    expect(laidAny).toBeGreaterThan(0);
-  });
-  it('is laid only on a burst the scene marks with the blight line\'s id: a death without the spread gets nothing, and nothing without a size or a frame', () => {
-    const painter = rotBurst(book, bright, () => BOXES[0]!);
-    expect(run(painter, burst({ t: 0.1 })).length).toBeGreaterThan(0);
-    expect(run(painter, burst({ t: 0.1, state: undefined }))).toEqual([]);
-    expect(run(painter, burst({ t: 0.1, state: 'mutation_fire' }))).toEqual([]);
-    expect(run(rotBurst(book, bright, () => null), burst({ t: 0.1, size: 0 }))).toEqual([]);
-    expect(run(rotBurst(book, bright, () => ({ left: 0, right: 1, up: 1, down: 1 })), burst({ t: 0.1 }))).toEqual([]);
-    expect(run(rotBurst(() => null, bright, () => BOXES[0]!), burst({ t: 0.1 }))).toEqual([]);
-  });
-  it('the bright moment is on the body first: the flash (paint, then light) is whole on the first picture and gone at its share of the death; the splash at the feet lies flat under it, outlasts it and is gone with the death', () => {
-    const painter = rotBurst(book, bright, () => BOXES[0]!);
-    const first = run(painter, burst({ t: 0 }));
-    expect(first.map((p) => p.add)).toEqual([false, false, true]);
-    expect(first[0]!.alpha).toBeCloseTo(ROT_BURST.splash, 12);
-    expect(first[1]!.alpha).toBeCloseTo(1, 12);
-    expect(first[2]!.alpha).toBeCloseTo(ROT_BURST.glow, 12);
-    // the flash stands on the middle of the body's picture; the splash lies at the foot of it
-    const mid = -2 + (BOXES[0]!.down - BOXES[0]!.up) / 2;
-    expect((boxOf(first[1]!)[1] + boxOf(first[1]!)[3]) / 2).toBeCloseTo(mid, 9);
-    expect((boxOf(first[1]!)[0] + boxOf(first[1]!)[2]) / 2).toBeCloseTo(3, 9);
-    expect(boxOf(first[0]!)[3]).toBeCloseTo(-2 + BOXES[0]!.down, 9);
-    expect(first[0]!.sy / first[0]!.sx).toBeCloseTo((strike.hL / strike.wL) * ROT_BURST.splashFlat, 9);
-    let lit = Infinity, wet = Infinity;
-    for (const t of SHARES) {
-      const laid = run(painter, burst({ t }));
-      const light = laid.filter((p) => p.add), paint = laid.filter((p) => !p.add);
-      if (t >= ROT_BURST.flashGone) { expect(light).toEqual([]); expect(paint.length).toBeLessThanOrEqual(1); }
-      else { expect(light).toHaveLength(1); expect(paint).toHaveLength(2); expect(light[0]!.alpha).toBeLessThanOrEqual(lit); lit = light[0]!.alpha; }
-      if (t >= 1) expect(laid).toEqual([]);
-      else { expect(laid[0]!.alpha).toBeLessThanOrEqual(wet); wet = laid[0]!.alpha; }
-      for (const p of laid) { expect(p.alpha).toBeGreaterThan(0); expect(p.alpha).toBeLessThanOrEqual(1); expect(p.tint).toBe(0xffffff); }
-    }
-    expect(run(painter, burst({ t: 0.99 }))).toHaveLength(1);
-    expect(run(painter, burst({ t: 1 }))).toEqual([]);
-  });
-  it('obeys the player\'s slider and Flashing (game-plan/GAME-PLAN-settings.md l.34, l.36): every opacity times the brightness; under `reduced` no added light and the flash\'s paint capped; under `off` no flash on the body at all, the splash at the feet alone, as it was', () => {
-    const at = burst({ t: 0.1 });
-    const full = run(rotBurst(book, bright, () => BOXES[0]!), at), half = run(rotBurst(book, dim, () => BOXES[0]!), at);
-    expect(half).toHaveLength(full.length);
-    for (let i = 0; i < full.length; i++) expect(half[i]!.alpha).toBeCloseTo(full[i]!.alpha / 2, 12);
-    expect(run(rotBurst(book, () => ({ blood: true, brightness: 0 }), () => BOXES[0]!), at)).toEqual([]);
-    const reduced = run(rotBurst(book, bright, () => BOXES[0]!), at, 0, 'reduced');
-    expect(reduced.map((p) => p.add)).toEqual([false, false]);
-    expect(reduced[0]).toEqual(full[0]);
-    expect(reduced[1]!.alpha).toBeLessThanOrEqual(ROT_BURST.reducedCap + 1e-12);
-    expect(run(rotBurst(book, bright, () => BOXES[0]!), burst({ t: 0 }), 0, 'reduced')[1]!.alpha).toBeCloseTo(ROT_BURST.reducedCap, 12);
-    const off = run(rotBurst(book, bright, () => BOXES[0]!), at, 0, 'off');
-    expect(off).toEqual([full[0]]);
-  });
-  it('is laid over the death\'s own pieces by the painter the register is given for a burst, and a death without the spread is painted as it was', () => {
-    const plain = run(deathPainter(book, () => BOXES[0]!), burst({ t: 0.1, state: undefined }));
-    const rot = run(deathPainter(book, () => BOXES[0]!), burst({ t: 0.1 }));
-    expect(plain.length).toBeGreaterThan(0);
-    expect(rot.slice(0, plain.length)).toEqual(plain);
-    expect(rot.length).toBeGreaterThan(plain.length);
-    expect(rot.slice(plain.length).every((p) => p.frame === `${CURSE_PART}/strike`)).toBe(true);
+    expect(splashes).toBeGreaterThan(0);
+    // a death's own pieces are laid without the spread too
+    expect(run(game, burst({ t: 0.1, state: undefined })).length).toBeGreaterThan(0);
   });
   it('lasts no longer than the death, where the scene shows the burst LONGER than it: a death\'s burst lives the plan\'s Steel fade (game-plan/ENEMIES-behaviours.md l.63, `steel_blood_fade_s`; src/scenes/level/kinds.ts, deathBurstTicks), past the shortest death of the plan\'s Clip table (l.629); the one who names the painter says the share of that life the death takes, and the rot lays nothing from the death\'s last tick on, tick for tick as when the burst lived the death alone', () => {
     const shortest = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));

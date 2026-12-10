@@ -229,6 +229,11 @@ export type LordNumberCard =${union([...views.lordNumbers.order])};
 /** The keys of the lords' measures: _L in L, _s in seconds, _deg in degrees. */
 export type LordNumberName =${union([...views.lordNumbers.names])};
 export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
+/** A cue of the plan's sound list whose row names a number in its words, read by the keys of pipeline/cue-numbers.where.tsv. */
+export type CueNumberCue =${union([...views.cueNumbers.order])};
+/** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
+export type CueNumberName =${union([...views.cueNumbers.names])};
+export interface CueNumbers { cue: CueNumberCue; file: string; name: string; numbers: Partial<Record<CueNumberName, number>> }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =${union([...views.eliteBodies.order])};
@@ -381,6 +386,7 @@ export interface Views {
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
+  cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -740,6 +746,14 @@ export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boole
 export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
   const v = views.lordNumbers.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the cue's row of the plan's sound list names this number. */
+export function cueNumberHas(cue: CueNumberCue, name: CueNumberName): boolean { return views.cueNumbers.cues[cue].numbers[name] !== undefined; }
+/** One number a cue's row of the plan's sound list names in its words, by its key. Throws when the row names none. */
+export function cueNumber(cue: CueNumberCue, name: CueNumberName): number {
+  const v = views.cueNumbers.cues[cue]?.numbers[name];
+  if (v === undefined) throw new Error('the cue ' + cue + ' names no ' + name);
   return v;
 }
 /** A giant's inherited move: its numbers by key and the damage class of its strike (null: no direct damage). */

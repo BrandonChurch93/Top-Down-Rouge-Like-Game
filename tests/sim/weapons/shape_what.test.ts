@@ -21,7 +21,9 @@
 //   (5) no circle of a snare of stormward_snares.ts holds the key;
 //   (6) on rides of every weapon at its first rank and its evolved row, of every fusion and of every line of
 //       the mount: the contract's guard names no fault on any tick, a shape that says a word says the same one
-//       on every tick it is listed, and the words seen are the three of WORDS and no other.
+//       on every tick it is listed, and the words seen are the words of WORDS and no other;
+//   (7) the_wild_hunt.ts (BALANCE-weapons.md l.1122; the effects painter's ask of 6:33 PM MT by the lead's fx26
+//       and fx29): the circle of a mark says `mark`; its clauses are held in the_wild_hunt_mark.test.ts.
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW); no test here reads the view.
 // Every loop is a count of ticks, rows or shapes. No number of the game is typed: every time and length is
@@ -49,11 +51,13 @@ vi.setConfig({ testTimeout: FILE_MS });
 const KEY = 'what';
 const MAELSTROM = 'frostfire_maelstrom';
 const STORMWARD = 'stormward_snares';
+const HUNT = 'the_wild_hunt';
 /** THE WORDS: every word a weapon says of a shape, by the weapon's id. Names, no number of the game. */
 const WORDS: { weapon: string; word: string }[] = [
   { weapon: MAELSTROM, word: 'ice' },
   { weapon: MAELSTROM, word: 'fire' },
   { weapon: STORMWARD, word: 'bolt' },
+  { weapon: HUNT, word: 'mark' },
 ];
 const named = (s: { weapon: string; word: string }) => `${s.weapon} ${s.word}`;
 /** The attacks a test watches. The test's own count. */
@@ -224,7 +228,7 @@ describe('stormward_snares.ts l.150: the bolt\'s circle says `bolt`, a snare\'s 
   });
 });
 
-describe('the words the weapons say: the three of WORDS and no other, the same on every tick, the contract\'s guard silent (WeaponShape.what)', () => {
+describe('the words the weapons say: the words of WORDS and no other, the same on every tick, the contract\'s guard silent (WeaponShape.what)', () => {
   /** The words seen on the rides below, each `weapon word`. */
   const words = new Set<string>();
 

@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, NO_TICK, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shapeWhatStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
+  figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shapeWhatStrays, shotStrays, strikeBeatStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { CapRowName, InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -377,6 +377,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (live && worldTick) for (const hazard of state.hazards) if (hazard.phase === 'spent') faults.push(`hazard ${hazard.id} (${hazard.attack}) is spent and still in the list after the clean-up`);
   // T49, Hazard.flown: a shot's way flown is a number, never under nought.
   for (const hazard of state.hazards) if (shotStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) says a way flown of ${String(hazard.flown)}`);
+  // Hazard.strikeBeat (row O2229): the beat a mark strikes on is a whole number, one or more.
+  for (const hazard of state.hazards) if (strikeBeatStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) says the beat ${String(hazard.strikeBeat)}`);
   // T52, the swept fan: its mark is the whole fan and the part that hurts on a live tick lies in it.
   for (const hazard of state.hazards) for (const fault of sweepStrays(hazard)) faults.push(`hazard ${hazard.id} (${hazard.attack}) at the world tick ${state.clock.tick}: ${fault}`);
   // T53: a mark kept whole while a front hurts inside it (marks.ts, frontStrays; the five words of DANGER_MARK_KINDS, T53).

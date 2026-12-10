@@ -14,6 +14,7 @@ import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, fac
 import { iconWidth } from './beside';
 import { headTitles } from './head-room';
 import { seatOf } from './seat';
+import { lookOf } from './state-look';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -95,7 +96,12 @@ export interface Fade { rect: Rect; left: number; right: number }
  * of its own over its cut edge (`FADE_OF`: Victory's and Defeat's pane, the lead's word of Dec 6, 2026, 10:44 AM
  * MT) is told none, so no edge is softened twice. To undo: `banded`.
  * NOT BUILT: a window that fades at its sides (`fade`) standing inside such a list keeps its own mask and is
- * cut hard by the list (no carried file holds one); a map that pans (`Scroll.place`) is no list and is told none.
+ * cut hard by the list (no carried file holds one).
+ * PICK (game-plan/rulings/LR489.md l.456, (d): "The World map's row of lands, which pans, keeps its own bar";
+ * game-plan/LEAD-RULINGS.md l.660, LR501, rules where the game brings the map to a land by its window's two
+ * edges and gives the map no soft end; research/round7/compose/look/world_map/RULES.md l.107, the foot rule:
+ * "the cut plate and the scroll bar are the cue"): a map that pans (`Scroll.place`) is no list and is told
+ * none. To undo: read `softEnds` for a window that moves by its file's own word too.
  */
 export interface SoftEnds { rect: Rect; unit: number; top: boolean; bottom: boolean }
 /** The fit of a picture drawn whole in its box with its shape kept (SCHEMA.md l.95). */
@@ -178,7 +184,8 @@ export interface Control {
    * The control is the one PICKED of its kind: it, or a part laid straight in it, carries the state `selected`
    * (research/round7/compose/SCHEMA.md l.104; the plate of the land picked on the World Map, the tab and the
    * chip that are open). A window that moves by its file's own word is stood, as its screen opens, where the
-   * control picked in it is whole (src/app/inputs/lists.ts `openedAt`; row O1566 of work/OWED.md).
+   * control picked in it asks (its `reach`, its `across`; src/app/inputs/lists.ts `openedAt`; row O1566 of
+   * work/OWED.md).
    */
   picked?: true;
   /**
@@ -188,11 +195,17 @@ export interface Control {
    * Not there on a control that stands whole in its window.
    */
   stop?: { top?: number; bottom?: number; left?: number; right?: number };
-  /** How far that list must have moved for the control to stand whole in its window; not there where it stands whole now. */
+  /**
+   * How far that list must have moved for the control to stand whole in its window; not there where it stands
+   * whole now. A LAND OF A MAP (a window that moves by its file's own word) is brought by its SITE, not by its
+   * own box (`siteOf`, `broughtTo`; game-plan/LEAD-RULINGS.md l.660, LR501): the place the plan brings the map
+   * to for it; not there where the site stands whole in the window now.
+   */
   reach?: number;
   /**
    * In a window that moves both ways (`ACROSS`): the Scroll that moves it sideways and how far that one must
    * have moved for the control to stand whole in the window, side to side; not there where it stands whole so.
+   * A land of a map is brought by its site this way too (`reach`).
    */
   across?: { list: string; reach: number };
 }
@@ -920,6 +933,92 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
 const PICKED_STATE = 'selected';
 /** True of a control that is the one picked: it, or a part laid straight in it, carries the state (`Control.picked`). */
 const isPicked = (el: LayoutElement): boolean => el.state === PICKED_STATE || (el.children ?? []).some((kid) => kid.hidden !== true && kid.state === PICKED_STATE);
+
+/** A stretch along one way of a window: where a thing begins and where it ends. */
+interface Span { from: number; to: number }
+/** True of a thing that holds words: it, or a thing laid in it that is not hidden, names a text. */
+const holdsWords = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined || (el.children ?? []).some((kid) => kid.hidden !== true && holdsWords(kid));
+const spanOf = (el: LayoutElement, way: 'x' | 'y'): Span => (way === 'x' ? { from: el.box![0]!, to: el.box![0]! + el.box![2]! } : { from: el.box![1]!, to: el.box![1]! + el.box![3]! });
+/** Two things of one window lie on each other: their boxes share more than an edge. */
+const liesOn = (a: LayoutElement, b: LayoutElement): boolean => (['x', 'y'] as const).every((way) => spanOf(a, way).from < spanOf(b, way).to && spanOf(b, way).from < spanOf(a, way).to);
+/**
+ * A LAND'S SITE IN A MAP, along one way the map moves, in the file's units: null for a control that has none
+ * but itself. The plan brings a map to a land's SITE, not to its plaque (research/round7/compose/screens/
+ * world_map.py l.440, `offset`: "not at all on an axis while land i's site lies wholly in the window there; or
+ * so far that land i lies in the middle of the window"; l.463: "the land in hand is whole in view (its plaque,
+ * its count, its flag and the knight's place)"), and the site is the tool's own (`units`): no file carries it.
+ * PICK (the builder's YES of Dec 10, 2026, 4:15 AM MT: "A land's site read from the file with your named PICK
+ * and no binder"): it is read from the window's own things. A control that holds words is a site's HEAD (the
+ * plaque with its count, world_map.py l.470: "A plaque with its count is one tapped box here"). Its site runs
+ * from where the head begins, over every thing of the window that begins there or after it and before the
+ * next head begins, and lies on no other head (the halo laid under the plaque picked is that plaque's ground,
+ * no part of the land before it): the pole, the flag, the knight where he stands. By where a thing lies, not
+ * by where the file lays it: the binder moves the knight's box alone (src/ui/binders/world_map.ts). A control
+ * that holds no words (the flag) has the site of the head it stands in. A row of chips has heads alone, so no
+ * chip has a site, and the row keeps its own rule. To undo: return null.
+ */
+function siteOf(home: LayoutElement, heads: readonly LayoutElement[], el: LayoutElement, way: 'x' | 'y'): Span | null {
+  const things = (home.children ?? []).filter((kid) => kid.hidden !== true && kid.box !== undefined);
+  const mine = (head: LayoutElement, thing: LayoutElement): boolean => {
+    const from = spanOf(head, way).from;
+    const next = Math.min(...heads.map((other) => spanOf(other, way).from).filter((start) => start > from));
+    const at = spanOf(thing, way).from;
+    return at >= from && at < next && !heads.some((other) => other !== head && liesOn(thing, other));
+  };
+  const head = heads.includes(el) ? el : heads.find((h) => mine(h, el));
+  if (head === undefined) return null;
+  const parts = things.filter((thing) => !heads.includes(thing) && mine(head, thing));
+  if (parts.length === 0) return null;
+  return { from: spanOf(head, way).from, to: Math.max(spanOf(head, way).to, ...parts.map((thing) => spanOf(thing, way).to)) };
+}
+/**
+ * WHERE A MAP IS BROUGHT TO A LAND, along one way, in the window's own pixels (`site`: the land's, from the
+ * map's start; `room`: what the window shows; `over`: how far the map can move; `at`: where it stands), or null
+ * where the site cannot stand whole in the window (the control's own rule stands then). The plan's rule
+ * (world_map.py l.440, `offset`): no move while the site lies wholly in the window ("So a tap on a land in view
+ * never shifts the map"); else so far that the land lies in the middle of the window, held by the map's ends.
+ * `heads`, in a COLUMN of lands alone (game-plan/LEAD-RULINGS.md l.660, LR501: "on the upright phone, where the
+ * game brings the map to a land, neither edge of the window falls in another land's plaque or count";
+ * world_map.py l.463, `_column_place`): between the map's ends, the nearest place to the middle at which the
+ * site is whole and neither edge of the window falls in a head; the middle where there is none.
+ * `clear` (`plateClear`, in the window's pixels): each edge of the window stands that far CLEAR of a head, the
+ * land's own too, as the plan's tool lays it (world_map.py l.476 to l.481: no edge between a plaque's top less
+ * the clearance and its foot more the clearance; the land's own top no nearer the window's top than it).
+ * The plan's tool counts from the map's rest; here from where the map stands, so that a land in view, however
+ * the map came there, moves nothing.
+ */
+function broughtTo(site: Span, room: number, over: number, at: number, heads: readonly Span[] | null, clear: number): number | null {
+  if (site.to - site.from > room + HAIR) return null;
+  if (site.from >= at - HAIR && site.to <= at + room + HAIR) return at;
+  const middle = Math.min(over, Math.max(0, (site.from + site.to) / 2 - room / 2));
+  if (heads === null || middle <= 0 || middle >= over) return middle;
+  const first = Math.max(0, site.to - room);
+  const last = Math.min(over, site.from - clear);
+  const inHead = (edge: number): boolean => heads.some((h) => edge > h.from - clear + HAIR && edge < h.to + clear - HAIR);
+  const clean = [middle, first, last, ...heads.flatMap((h) => [h.from - clear, h.to + clear, h.from - clear - room, h.to + clear - room])].filter((p) => p >= first && p <= last && !inHead(p) && !inHead(p + room));
+  const off = (p: number): number => Math.abs(p - middle);
+  return clean.reduce<number | null>((best, p) => (best === null || off(p) < off(best) || (off(p) === off(best) && p < best) ? p : best), null) ?? middle;
+}
+
+/** The row of src/data/ui/styles.json `effects` that is the drop shadow of a plate (a plaque of the World Map). */
+const PLATE_SHADOW = 'plate_shadow';
+/**
+ * HOW FAR CLEAR OF A PLAQUE an edge of a map's window stands where the game brings the map to a land, in the
+ * file's units: the blur of a plate's drop shadow (styles.json `effects.plate_shadow`, read by the painter's own
+ * reader, src/ui/state-look.ts `lookOf`), raised to the whole unit. The plan's own reason and no number of its
+ * module (research/round7/compose/screens/world_map.py l.82 to l.84, PAST_EDGE: "a plaque that starts at the
+ * edge itself shows a hairline there (its drop shadow: styles.json `plate_shadow`, a blur of 1.5); 2 is that
+ * blur to the whole point"; l.470: "PAST_EDGE clear of the edge"; l.89: "The upright phone's column keeps
+ * PAST_EDGE at its top: no hairline shows there").
+ * PICK (the builder's ruling of Dec 10, 2026, 4:42 AM MT: "reading the blur out of src/data/ui/styles.json and
+ * raising it to the whole unit types no number and follows the plan's own reason"): the widest blur of the
+ * row's shadows. To undo: return 0 (an edge may then stand at a plaque's own edge).
+ */
+function plateClear(): number {
+  const look = lookOf((styles.effects as Record<string, string>)[PLATE_SHADOW] ?? '');
+  if (look === null || look.glows.length === 0) throw new Error(`styles.json effects.${PLATE_SHADOW} holds no drop shadow this painter reads: the clearance of a map's window from a plaque is its blur.`);
+  return Math.ceil(Math.max(...look.glows.map((glow) => glow.blur)));
+}
 
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
 const BAR_TRACK = 'scroll.track';
@@ -1728,6 +1827,13 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     let down: string | null = null;
     /** What the window holds ends here: the bar of its first way, laid after it, is not moved by its second. */
     const held = items.length;
+    /** The controls the file lays straight in the window, and the heads of sites among them (`siteOf`). */
+    const laidIn = ways.length === 0 ? [] : found.slice(foundFrom).map((f) => f.el).filter((kid) => kid.box !== undefined && (el.children ?? []).includes(kid));
+    const heads = laidIn.filter(holdsWords);
+    /** A COLUMN of lands: a window that moves up and down alone whose heads stand one under another, none beside another (the upright phone's World Map). */
+    const column = ways.length === 1 && ways[0] === 'y' && heads.length > 1 && heads.every((a) => heads.every((b) => a === b || spanOf(a, 'y').to <= spanOf(b, 'y').from || spanOf(b, 'y').to <= spanOf(a, 'y').from));
+    /** How far clear of a head each edge of the window stands at a brought place of a column (`plateClear`), in the window's pixels. */
+    const clear = column ? plateClear() * scale : 0;
     for (const told of ways) {
       const units = told === 'y' ? el.content_h! - box.height : el.content_w! - box.width;
       const over = Math.max(0, units * scale);
@@ -1759,7 +1865,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           const [start, size, edge, room] = told === 'y' ? [f.drawn.y, f.drawn.height, rect.y, rect.height] : [f.drawn.x, f.drawn.width, rect.x, rect.width];
           const before = edge - start;
           const after = start + size - (edge + room);
-          const to = before > 0 || size > room ? at - before : after > 0 ? at + after : at;
+          const least = before > 0 || size > room ? at - before : after > 0 ? at + after : at;
+          // A LAND OF A MAP is brought by its site (`siteOf`, `broughtTo`): sideways wherever the map pans, up and
+          // down in a column of lands alone. NOT BUILT: the way down of lands that stand in rows (the iPad: the
+          // plan's rule there, world_map.py l.451 to l.459, asks the glow's reach, the plaque's upper padding and
+          // PAST_FOOT, numbers no file of the game carries): the least move that shows the plaque whole, as before.
+          const site = laidIn.includes(f.el) && (told === 'x' || column) ? siteOf(el, heads, f.el, told) : null;
+          /** A stretch of the window's units, from the map's start, in the window's pixels: by the control's own drawn place. */
+          const px = (span: Span): Span => ({ from: start - edge + at + (span.from - spanOf(f.el, told).from) * scale, to: start - edge + at + (span.to - spanOf(f.el, told).from) * scale });
+          const to = (site === null ? null : broughtTo(px(site), room, over, at, told === 'y' ? heads.map((h) => px(spanOf(h, 'y'))) : null, clear)) ?? least;
           const reach = Math.min(over, Math.max(0, to));
           if (second) { if (reach !== at) f.across = { list: name, reach: Math.min(leadOver, reach / scale * leadScale) }; continue; }
           f.list = name;

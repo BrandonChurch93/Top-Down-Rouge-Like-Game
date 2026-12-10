@@ -264,9 +264,9 @@ export interface Core {
    */
   bindings(): Bindings;
   /**
-   * A key pressed while a slot of Remap keys listens (l.306), by the word of its cap: the view's own answer to
+   * A key pressed while Remap keys listens for a slot's key (l.306), by the word of its cap: the view's own answer to
    * it (src/ui/binders/remap_keys.ts, `heard`: the prompt closes and the deed `bind` asks the key for the slot),
-   * walked as a press is. Nothing where no slot listens.
+   * walked as a press is. Nothing where none listens.
    */
   heard(key: string): Taken;
   /**
@@ -1316,7 +1316,7 @@ export function createCore(options: CoreOptions): Core {
       return true;
     }
     if (deed.type === BIND_KEY) {
-      // l.307: the key is the slot's, and a slot of the same screens that held it takes the key this one held
+      // l.307: the key is the slot's, and the one of the same screens that held it takes the key this one held
       // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
       // The controller's list the same, in the family of caps that stands (src/app/inputs/gamepad.ts,
       // `boundButton`). NOT DONE: the keys and the buttons set are in no save (O355).

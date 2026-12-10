@@ -145,6 +145,49 @@ export function capOf(level: number): number {
   return level < eliteAttackNumber(SHARED, 'snagCapLaterFromLevel') ? eliteAttackNumber(SHARED, 'snagCap') : data.number(CAP_SETTING);
 }
 
+/**
+ * THE HELPERS OF THE FIGHTS OF A RIDE, held (ENEMIES-bosses.md l.105 to l.108; the head of this file says the
+ * clause whole): what is wrong, a line a fault, and what was seen, a line a fight. Asked by every level's
+ * ride of the fighter and by a ride of another rider of this folder (queen-call-ride.test.ts).
+ */
+export function helpersHeld(ride: LandRide): { wrong: string[]; said: string[] } {
+  const level = ride.level;
+  const clearance = data.number(CLEARANCE);
+  const far = (ax: number, ay: number, bx: number, by: number): number => Math.sqrt((ax - bx) ** 2 + (ay - by) ** 2);
+  const wrong: string[] = [];
+  const said: string[] = [];
+  level.fights.forEach((fight, i) => {
+    const cap = helperCapOf(fight.row);
+    const most = ride.seen.mostHelpers[i] ?? NONE;
+    const born = ride.seen.bodies.filter((b) => b.form === HELPER && b.fight === i);
+    let onMark = NONE;
+    let onWall = NONE;
+    let moved = NONE;
+    if (most > cap) wrong.push(`${fight.card}: ${most} helpers alive at once, the cap ${cap}`);
+    for (const b of born) {
+      const who = `${fight.card}: ${b.body} first seen on tick ${b.tick}`;
+      if (!b.body.includes(`_${LAND_CODE.toLowerCase()}_`)) wrong.push(`${who} is no body of ${LAND_CODE}`);
+      // PICK (ENEMIES-bosses.md l.108 names no room for the step a body is born in): a body's own radius
+      // is the room given to the clearance, to a mark and to the wall, since the watcher sees a body
+      // after the step it was born in. To undo: the three uses of `b.radius` and `o.radius` below.
+      if (b.riderOff + b.radius < clearance) wrong.push(`${who} stands ${b.riderOff} L from the rider, the clearance ${clearance} L`);
+      const marked = b.markToldBefore > NONE && b.markOff <= b.radius;
+      const walled = b.wallOff !== null && Math.abs(b.wallOff) <= b.radius;
+      // The newest call of the fight told before it was seen, and the helpers seen with it on that tick.
+      const call = ride.seen.calls.filter((c) => c.fight === i && c.tick < b.tick).sort((x, y) => y.tick - x.tick)[NONE];
+      const beside = born.filter((o) => o.tick === b.tick);
+      // A told mark of that call no helper stands on, that the rider stood nearer than the clearance.
+      const tooNear = call !== undefined && call.marks.some((m) => far(m.x, m.y, b.rx, b.ry) < clearance + b.radius && !beside.some((o) => far(m.x, m.y, o.x, o.y) <= o.radius));
+      if (marked) onMark += ONE;
+      else if (walled && tooNear) moved += ONE;
+      else if (walled && call === undefined && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role)) onWall += ONE;
+      else wrong.push(`${who} stands on no told mark (the nearest ${b.markOff} L off, told ${b.markToldBefore} ticks before)${walled ? ', on the wall, with no told mark of its call that the rider stood too near and no word of the wall in its kit' : ` and ${String(b.wallOff)} L off the wall`}`);
+    }
+    said.push(`${fight.card} ${born.length} helpers (${onMark} on a told mark, ${moved} moved to the wall from a mark the rider stood too near, ${onWall} through the wall by the kit's word), the most at once ${most} of a cap of ${cap}`);
+  });
+  return { wrong, said };
+}
+
 /** The rides of this process by the level's place, so that a file with more describes rides once. */
 const rides = new Map<number, LandRide>();
 
@@ -324,39 +367,7 @@ export function landLevel(place: number): void {
     }, BED_MS);
 
     it('the helpers of a fight: never more alive at once than the fight\'s cap, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the ring\'s wall', () => {
-      const clearance = data.number(CLEARANCE);
-      const far = (ax: number, ay: number, bx: number, by: number): number => Math.sqrt((ax - bx) ** 2 + (ay - by) ** 2);
-      const wrong: string[] = [];
-      const said: string[] = [];
-      level.fights.forEach((fight, i) => {
-        const cap = helperCapOf(fight.row);
-        const most = ride.seen.mostHelpers[i] ?? NONE;
-        const born = ride.seen.bodies.filter((b) => b.form === HELPER && b.fight === i);
-        let onMark = NONE;
-        let onWall = NONE;
-        let moved = NONE;
-        if (most > cap) wrong.push(`${fight.card}: ${most} helpers alive at once, the cap ${cap}`);
-        for (const b of born) {
-          const who = `${fight.card}: ${b.body} first seen on tick ${b.tick}`;
-          if (!b.body.includes(`_${LAND_CODE.toLowerCase()}_`)) wrong.push(`${who} is no body of ${LAND_CODE}`);
-          // PICK (ENEMIES-bosses.md l.108 names no room for the step a body is born in): a body's own radius
-          // is the room given to the clearance, to a mark and to the wall, since the watcher sees a body
-          // after the step it was born in. To undo: the three uses of `b.radius` and `o.radius` below.
-          if (b.riderOff + b.radius < clearance) wrong.push(`${who} stands ${b.riderOff} L from the rider, the clearance ${clearance} L`);
-          const marked = b.markToldBefore > NONE && b.markOff <= b.radius;
-          const walled = b.wallOff !== null && Math.abs(b.wallOff) <= b.radius;
-          // The newest call of the fight told before it was seen, and the helpers seen with it on that tick.
-          const call = ride.seen.calls.filter((c) => c.fight === i && c.tick < b.tick).sort((x, y) => y.tick - x.tick)[NONE];
-          const beside = born.filter((o) => o.tick === b.tick);
-          // A told mark of that call no helper stands on, that the rider stood nearer than the clearance.
-          const tooNear = call !== undefined && call.marks.some((m) => far(m.x, m.y, b.rx, b.ry) < clearance + b.radius && !beside.some((o) => far(m.x, m.y, o.x, o.y) <= o.radius));
-          if (marked) onMark += ONE;
-          else if (walled && tooNear) moved += ONE;
-          else if (walled && call === undefined && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role)) onWall += ONE;
-          else wrong.push(`${who} stands on no told mark (the nearest ${b.markOff} L off, told ${b.markToldBefore} ticks before)${walled ? ', on the wall, with no told mark of its call that the rider stood too near and no word of the wall in its kit' : ` and ${String(b.wallOff)} L off the wall`}`);
-        }
-        said.push(`${fight.card} ${born.length} helpers (${onMark} on a told mark, ${moved} moved to the wall from a mark the rider stood too near, ${onWall} through the wall by the kit's word), the most at once ${most} of a cap of ${cap}`);
-      });
+      const { wrong, said } = helpersHeld(ride);
       console.log(`  ${level.id}: ${said.join('; ')}`);
       expect(wrong).toEqual([]);
     }, BED_MS);
