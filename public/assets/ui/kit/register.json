@@ -5845,7 +5845,8 @@
         "abandon_confirm",
         "main_menu",
         "resume_panel",
-        "save_notices"
+        "save_notices",
+        "title"
       ],
       "hold": "menus"
     },
