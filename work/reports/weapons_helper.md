@@ -2,6 +2,69 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2718, THE TEST ALONE (THE KEEPER'S ORDER OF 1:33 PM), AND WHICH BODIES STAND INSIDE A KNIGHT WHO STANDS (Dec 10, 2026, 1:39 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN. One head is new:
+agent/weapons_helper-shoveride c82831ea9ac9cf72899d484d0dc3824d44d73956, ONE commit over main 57b00891, one
+file (tests/sim/enemies/shove-ride.test.ts, 121 lines), no file of src. It is RED on main BY INTENT and green
+over the enemies' builder's 1b7666af: it rides with his head or after it, never alone on main.
+
+### The test (ENEMIES-behaviours.md l.167: "one active, with a second allowed from LA6 onward only on a different rider approach angle")
+
+What it holds: on the real loop (createSim, buildModules), on the first level of the first land whose taught
+bodies hold a Heavy Shieldbearer (the data gives LA1.2), round a knight who stands and is kept whole
+(StandRider, `keptAlive`), on the integration bed's two seeds, for the first sixth of the level (6,000 ticks;
+WATCH_PARTS, a limit of the test's own), never more regular Shieldbearers at once in a Shield Shove than the
+card's count. "In a Shove" is the module's own `attacking` (tell, strike or recovery), as the enemies'
+builder's own file counts it. The ground of the "never" is asked too: more Shieldbearers at once than the
+count and more Shoves begun than it. No body is set down by hand: the level's own waves bring them.
+
+| where | command | result |
+| --- | --- | --- |
+| main 57b00891 (the head itself) | `timeout 900 nice -n 5 npx vitest run tests/sim/enemies/shove-ride.test.ts` | MEASURED: 2 failed, 1 passed of 3, 11.92 s. Seed 20261202: two at once, first at tick 4,027, 24 Shieldbearers at once, 40 Shoves begun. Seed 20261203: two at once, first at tick 3,989, 24 at once, 37 begun |
+| main 57b00891 | `npx tsc --noEmit -p tsconfig.json` | MEASURED: exit 0 |
+| laid untracked over 1b7666af (removed after) | the same vitest command | MEASURED: 3 passed of 3, 11.39 s (5.3 s and 5.1 s a seed) |
+| the same tree | the same tsc command | MEASURED: exit 0 |
+
+A TEST OF THE ENEMIES' BUILDER HOLDS THE CARD'S COUNT ALREADY, ON HIS HEAD AND NOT ON MAIN:
+tests/sim/enemies/shove-cap.test.ts of 1b7666af (new there, 127 lines). MEASURED: run alone on 1b7666af 18
+passed of 18 (1.25 s); the same file laid untracked over main (removed after) 14 failed, 4 passed of 18
+(1.24 s). His roots two or three bodies by hand in the enemies' bed on every land; mine sets none down and
+rides the level as the game plays it, on one level of land 1. Whether both stay is the keeper's and his.
+
+PICK: none of the game. The test's own limits: WATCH_PARTS 6 (with 4 the file took 20.77 s on main and failed
+the same way) and STEPS_A_TICK 2 (the loop's bound).
+
+### O1433, one line turned from STATED to MEASURED
+
+`tests/sim/enemies/sapper.test.ts` run alone on the tree of agent/weapons_helper-lent (it differs from main
+in no file of src/sim/enemies): 14 passed of 14 (720 ms).
+
+### Which bodies stand inside a knight who stands (the lead's wh21 (2b); a measure, no head)
+
+MEASURED on 1b7666af, a scratch test never committed and removed (the enemies' bed, `makeBed` at the view of
+one on the first level of each land): the first regular body of each role of each land's roster, regular and
+elite, set beside a knight who stands at twice and at half `flank_near_L` (3.40 L and 0.85 L), watched 1,584
+ticks; 320 rides, 1 file passed (10.3 s). Counted: the ticks in state `move` with the body's centre inside
+`rider_body_radius_L` (0.36 L).
+
+| role | ticks inside, regular / elite | nearest | note |
+| --- | --- | --- | --- |
+| Pack Flanker, every land | 79 to 95 / 78 | 0.003 to 0.010 L | passes his centre 6 or 7 times; held by the red test of agent/weapons_helper-flanker 2d1aade5 |
+| Flier, every land | 30 / 30, in 5 stays | 0.053 L | an air body over him; whether l.26 reaches it is not mine to say |
+| Burrower (LA2 to LA5), from 3.40 L | 1,397 / 1,282 | 0.000 L | one stay of 1,391 ticks (elite 1,261); from 0.85 L none |
+| Heavy Shieldbearer, Plunderer, Sapper, Skirmisher, Splitter, Summoner, Swarmer, Telegraphed Charger, War Banner | 0 / 0 | 0.49 L or more | |
+
+The Burrower, tick by tick (MEASURED, LA2 Root Creeper, regular, a second scratch of 700 ticks, removed): it
+digs, its Erupt's tell begins at tick 85 at 0.000 L of the knight's centre, strike 142, recovery 153 to 194;
+from tick 194 to the watch's end it is in `move` with `contact` on at 0.000 L and never moves again nor digs
+again (in the 1,584 ticks: tell 57, strike 11, recover 41, one Erupt). STATED: the card (l.460) has it sample
+the rider's position at the dig and walk "toward the rider" above ground, and digs only with the rider 1.80
+to 4.00 L away; a knight who stands is the sampled point, so the body comes up on his centre and has no
+farther to walk. By the lead's wh21 (2b) a body in a walk does not stand inside him (l.26, soft body
+circles). NOT RUN: whether it hurts him by touch there, a knight who rides, a played level. A row for the
+enemies' builder if the keeper names one; no test is written.
+
 ## TWO MEASURES FOR THE ENEMIES' BUILDER ON MAIN (O2718, O1433), THE LEAD'S wh21, AND THE PACK FLANKER'S FAILING TEST (Dec 10, 2026, 1:32 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN. The two measures are on main
