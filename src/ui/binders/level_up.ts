@@ -22,6 +22,7 @@ import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
+import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -778,8 +779,9 @@ const BOX_SIZE_AT = 2;
  * which the painter draws on any part) and the dimming of an empty one. A WORKING PICTURE: the kit's two rows
  * are not judged.
  */
+/** The build strip of a list as a hand's file names it, wherever it lies in it; undefined where the file lays none. */
+const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
 function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContext['state']>, sibling?: BindContext['sibling']): void {
-  const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
   const placesOf = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => STRIP_PLACE.test(k.name));
   const strip = stripOf(elements);
   if (strip === undefined) return;
@@ -894,6 +896,10 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // says it (in a chain the rules hold the next hand already); from the swap's half on, and on every other
   // frame, the open hand's (src/ui/binders/hand-parts.ts `laysNew`, the second screens helper's PICK H4).
   const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay.cards;
+  // THE HAND UNDER A LESSON STARTS LOWER (row O2673; KNOWN-ITEMS l.89; the floor reader's
+  // src/ui/binders/first-hand-lesson.ts `handLessonPlan`): the cards are moved as one, their size kept, before
+  // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
+  lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
@@ -923,6 +929,19 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
   layPaint(elements);
   elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
+  // THE FIRST HAND'S LESSONS (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054; the floor
+  // reader's src/ui/binders/first-hand-lesson.ts): the plates of the lesson due on this hand, each a copy of
+  // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
+  // as carried and nowhere else (PICK H1); under the detail, which is laid last. Only on a frame that lays
+  // the open hand's own cards: through a choice the hand BEFORE it is drawn, and its lesson went with it.
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, file, state, ui) : [];
+  // THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750; PICK H10 of first-hand-lesson.ts, the screens
+  // and app builder's of Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE ...; on a hand where a lesson's
+  // plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN on that hand, as the lessons' own files
+  // hold none; it stands again on the next hand that lays no plate over it"): the strip, with the frame the
+  // file lays it in, where a plate laid on this frame meets it. To undo: these two lines.
+  const under = underLesson(elements, plates, stripOf(elements));
+  if (under !== null) under.hidden = true;
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.
