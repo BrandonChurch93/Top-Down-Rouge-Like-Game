@@ -22,8 +22,17 @@
 // WHAT IT DOES NOT HOLD (named so no one reads more into a PASS): how any of it LOOKS (the stills of `--stills=`
 // are working pictures and judged by no one); the amount of a line of gold; a war chest of the stronger Runner; a
 // chest of five that is no boss's; Redraw dim with a charge left (`run.chest.redraw_dim_none`: told when a ride
-// meets it, asked of none); the other windows and Text sizes; Reduce Motion and Quick Chests (the first check and
+// meets it, asked of none); the other Text sizes; Reduce Motion and Quick Chests (the first check and
 // tests/app/chest-show/ hold those).
+//
+// THE WINDOW. One run rides one of the four windows of config/showcase.json: the wide one, or the one named by
+// `--window=`. In every window the ride is begun from the same stored start but for two things, which are the
+// window's own as the page lays them for a ride a screen begins: the play view and the cap row (read off a ride
+// the tool's door `rideAt` begins at the same level; src/app/core.ts, `startOf` and `capRowOfWindow`). So a
+// window's ride is the ride a player in that window would get, not the computer's ride in another frame.
+// MEASURED Dec 10, 2026: begun with the computer's view, a ride in the upright phone kept it only to the first
+// change of the boss's bar, where the page tells the rules its own window (the input `view`), and went another
+// way from there; a ride so begun is neither window's and proves less.
 //
 // HOW IT FINDS ITS RIDES. A count is drawn at the drop and a change is ready or not by the build the ride came
 // to, so no seed is sure of a state. The rides go by seeds in order from a first one, and what one ride did not
@@ -39,7 +48,7 @@
 // of a second Evolution, seen in this check's stills (tests/app/chest-show/choice-badge.test.ts, not here).
 // Nothing is owed here now: every line of this check is asked plainly.
 //
-//   node tests/app/chest-show/states-check.mjs [--stills=DIR] [--ride=boss|war] [--seed-boss=N] [--seed-war=N]
+//   node tests/app/chest-show/states-check.mjs [--window=NAME] [--stills=DIR] [--ride=boss|war] [--seed-boss=N] [--seed-war=N]
 // Last line: `chest-states: PASS` or `chest-states: FAIL`; exit code 0 only on PASS.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -78,7 +87,10 @@ const stills = arg('stills');
 const kinds = Object.keys(LEVELS).filter((kind) => arg('ride') === null || arg('ride') === kind);
 if (kinds.length === 0) { console.error(`chest-states: no ride ${arg('ride')}`); process.exit(1); }
 if (stills !== null) mkdirSync(stills, { recursive: true });
-const size = config().windows[WINDOW];
+/** The window ridden: the wide one, or the one named. */
+const shown = arg('window') ?? WINDOW;
+const size = config().windows[shown];
+if (size === undefined || typeof size !== 'object') { console.error(`chest-states: no window ${shown} in config/showcase.json`); process.exit(1); }
 const ride = JSON.parse(readFileSync(at('replays', `${REPLAY}.json`), 'utf8'));
 const data = (file) => JSON.parse(readFileSync(at('src', 'data', file), 'utf8'));
 const settings = data('settings.json');
@@ -202,8 +214,8 @@ async function rideOf(kind, seed) {
   const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'no-preference' });
   const page = await context.newPage();
   page.on('pageerror', (e) => faults.push(`${level} seed ${seed}: ${String(e.message ?? e).slice(0, 300)}`));
-  const name = `${level} seed ${seed}`;
-  const still = async (label) => { if (stills !== null) writeFileSync(join(stills, `${level.toLowerCase().replace('.', '-')}-seed-${seed}-${label}.png`), pngBytes(await page.evaluate(() => window.showcase.gamePng()))); };
+  const name = `${shown === WINDOW ? '' : `${shown}, `}${level} seed ${seed}`;
+  const still = async (label) => { if (stills !== null) writeFileSync(join(stills, `${shown === WINDOW ? '' : `${shown.toLowerCase()}-`}${level.toLowerCase().replace('.', '-')}-seed-${seed}-${label}.png`), pngBytes(await page.evaluate(() => window.showcase.gamePng()))); };
   const facts = () => page.evaluate(() => window.chest.facts());
   const press = (id) => page.evaluate((control) => window.chest.press(control), id);
   const wait = (steps) => page.evaluate((n) => window.chest.wait(n), steps);
@@ -248,15 +260,22 @@ async function rideOf(kind, seed) {
   let usedHere = false;
   let chests = 0;
   try {
-    await page.goto(`${site.url}?${new URLSearchParams({ mode: 'capture', window: WINDOW, scene: 'game' })}`, { waitUntil: 'load' });
+    await page.goto(`${site.url}?${new URLSearchParams({ mode: 'capture', window: shown, scene: 'game' })}`, { waitUntil: 'load' });
     await page.waitForFunction(() => Boolean(window.showcase && window.game));
     await page.evaluate(() => window.showcase.ready);
     await page.evaluate(doors);
-    await page.evaluate(([start, runSeed, capRow, runLevel]) => {
+    const own = await page.evaluate(([start, runSeed, runLevel]) => {
+      // The window's own view and cap row, as the page lays them for a ride a screen begins: the tool's door
+      // `rideAt` begins such a ride at once, and its start and its row are read off the state it made.
+      window.game.core.rideAt(runLevel, true);
+      const laid = window.game.state().meta;
+      const view = structuredClone(laid.start.view);
+      const capRow = laid.capRow.name;
       // The stored ride's own start, on the level ridden, a later run with Redraw bought: what a player may hold.
-      window.showcase.startRun({ ...start, level: runLevel, keptAlive: true, firstRun: false, purchases: { ...start.purchases, chestRedraw: true } }, runSeed, capRow);
-    }, [ride.start, seed, ride.capRow, level]);
-    tell(`${name}: begun from ${REPLAY}'s start on ${level}, kept alive, a later run, Redraw bought`);
+      window.showcase.startRun({ ...start, level: runLevel, view, keptAlive: true, firstRun: false, purchases: { ...start.purchases, chestRedraw: true } }, runSeed, capRow);
+      return { view, capRow, stored: JSON.stringify(view) === JSON.stringify(start.view) };
+    }, [ride.start, seed, level]);
+    tell(`${name}: the window ${shown} (${size.width} by ${size.height}), begun from ${REPLAY}'s start on ${level} with the window's own play view (${own.view.w} by ${own.view.h}, top strip ${own.view.hudTop ?? 0}; ${own.stored ? 'the stored start holds the same' : `the stored start holds ${ride.start.view.w} by ${ride.start.view.h}, top strip ${ride.start.view.hudTop ?? 0}`}) and cap row (${own.capRow}; the stored ride's is ${ride.capRow}), kept alive, a later run, Redraw bought`);
     while (RIDDEN_FOR[kind].some((state) => !held.has(state))) {
       const met = await page.evaluate(([far, card, grace]) => window.chest.toChest(far, card, grace), [FAR, kind === 'war' && runner !== null ? runner.cardName : null, GRACE]);
       if (met.thrown !== undefined) { say(false, `${name}: ${met.thrown}`); break; }
