@@ -106,14 +106,16 @@ describe('the check itself, on made packs', () => {
 describe('the game\'s own packs: no body of a painted land strikes unwarned for want of a packed key', () => {
   const shown = shownOf({ sim: { levelBodies }, contract: { buildData, parseLevelId }, kinds: { bodyLook, FURTHER_PICTURE, tougherFromLevel } }) as (level: string) => Shown[];
   /** A land is painted where the bodies' register names a part of its pack. */
-  const painted = levels.filter((land) => PAINTED.some((p) => p.pack === land.code.toLowerCase()) && existsSync(join(ROOT, 'public/assets', land.code.toLowerCase(), 'pack.json')));
+  /** The folder of a land's pack: its code in small letters (a land of no code has no pack). */
+  const packOf = (land: { code?: string }): string => (land.code ?? '').toLowerCase();
+  const painted = levels.filter((land) => packOf(land) !== '' && PAINTED.some((p) => p.pack === packOf(land)) && existsSync(join(ROOT, 'public/assets', packOf(land), 'pack.json')));
 
   it('finds a painted land', () => {
     expect(painted.length).toBeGreaterThan(0);
   });
 
   it.each(painted.map((land) => [land.code, land] as const))('%s: on every level, every regular, event body, elite and named elite the director bears has its wind-up keys on a sheet the level loads', (_code, land) => {
-    const pack = JSON.parse(readFileSync(join(ROOT, 'public/assets', land.code.toLowerCase(), 'pack.json'), 'utf8')) as PackJson;
+    const pack = JSON.parse(readFileSync(join(ROOT, 'public/assets', packOf(land), 'pack.json'), 'utf8')) as PackJson;
     let held = 0;
     for (const row of land.levels) {
       const level = `${land.code}.${row.level}`;
