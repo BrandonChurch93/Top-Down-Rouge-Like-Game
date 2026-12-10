@@ -2,6 +2,171 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 3:13 AM (clock read) MT: pr28: the cure of a clone of many packs under the disk line, proven on this clone: 8,355 MB of objects to 33 MB, free room 5,490 to 13,754 MB, under 100 MB of room needed and nothing of the clone's own lost
+
+A PROOF ON MY OWN CLONE AND IN A SCRATCH CLONE. NOTHING OF THE GAME IS TOUCHED AND NOTHING IS BUILT FOR IT; this
+record alone. The lead's pr28 of 2:40 AM: "prove on your own machine, with your guards, the safe cure for a clone of
+many packs under the disk line (a fresh partial clone beside it ... or what you find better) and say its steps, the
+free room it needs while it runs and what it must never do". PICK (RULE 24): NOT the fresh clone; the cure IN PLACE,
+for the reasons under "why not the fresh clone".
+
+WHERE THE ROOM IS (MEASURED here, 3:00 AM, by `git show-index` of every index and `git cat-file --batch-check` under
+GIT_NO_LAZY_FETCH=1; 30 s). 330 packs, 8,742,483,676 bytes:
+- 159 packs hold blobs alone and have a .promisor beside them: 6,705,491,869 bytes, 24,020 objects. These are
+  the packs of git's own fetches of a file's content (a checkout, a merge, a diff), one pack a call.
+- 169 packs with a .promisor hold commits and trees (and, 2,000,496,154 bytes of them, blobs: the one pack of
+  1,845,606,633 bytes that a `git gc` of Dec 4 made of everything, and the stray packs of my own pushed work,
+  O2583). Their commits and trees together: 35,205,684 bytes (22,105 commits 7,931,782; 118,696 trees 27,273,902,
+  counted once a pack).
+- 2 packs without a .promisor (246,535 bytes) and 452 loose objects (6,855 KB): the clone's own.
+So ALL the history of the game (every commit, every tree, every line) is 35 MB; 8.7 GB are copies of file contents
+that the remote holds and that git fetches again by itself when a command reads one. A blobless clone never NEEDS a
+blob in its store for a file that lies checked out and unchanged: `git status`, `git add`, `git commit`, `git push`
+read the working file, not the store.
+
+THE CURE (the lines below; run here in two halves by hand between 3:03 and 3:10 AM, then whole as the script in a
+scratch clone):
+1. BEFORE: four lists: the objects the clone alone holds (`git rev-list --all --objects
+   --exclude-promisor-objects`), every commit and tree it can walk, every object a line of the remote reaches, the
+   state of each worktree and every name.
+2. Every pack with a .promisor (and no .keep, .mtimes, .bitmap) is read by kind. Its commits, trees and tags are
+   KEPT; its blobs go.
+3. GUARD: a blob goes only if a line of the remote reaches it. A pack with a blob that no line reaches stays whole.
+4. ONE new pack of every kept commit and tree is written by `git pack-objects` (here 109,361 objects, 21,200,557
+   bytes, 1.07 s), proven by `git verify-pack` and name for name against the list, laid in with a .promisor.
+5. The old packs are MOVED aside inside .git (same disk: no room, nothing deleted).
+6. AFTER: the four lists again, `git fsck --connectivity-only`. Anything unlike: the packs are moved back.
+7. Only then `rm -rf` of the held packs.
+
+WHAT IT NEEDS: the new pack and the lists, here 21 MB + 3 MB of index (MEASURED) + about 40 MB of lists (ESTIMATE, from
+their counts of lines) = UNDER 100 MB FREE (the history is the same for every seat; the lists grow with the
+count of blobs held). About 2 to 3 minutes (ESTIMATE: the reading of the packs 30 s, three walks of 35 s at most).
+The network is NOT needed while it runs; it is needed after, whenever git reads a file's content it no longer holds.
+
+MEASURED ON THIS CLONE (three worktrees: dk-pr7, dk-ra, dusk-knight; 8 commits never pushed on scratch lines):
+- the objects folder 8,555,987 KB at 3:02 AM, 33,401 KB after both halves; `df -m /` free 5,490 MB at 3:00 AM,
+  13,754 MB at 3:10 AM (`df -k`: 5,618,692 to 14,083,444 KB, with my proofs' own fetches of about 40 MB between).
+  The first half alone (the 159 packs of blobs only, no new pack written, NO room needed): 6,552,213 KB.
+- `git status --porcelain` empty and `git diff HEAD`, `git diff --cached` exit 0 in all three worktrees, under
+  GIT_NO_LAZY_FETCH=1 (nothing fetched to say so); the 1,166 names the same (sha256 of `git for-each-ref`); the
+  count of commits the same; the 8 unpushed commits there; the walk of 109,664 commits and trees name for name
+  the same.
+- the clone's own objects: 101 before, 102 after. The one more is a blob of mine (tests/doorways/
+  picture-memory-check.mjs, 2073e5f3) that lies in a pack WITHOUT .promisor and lay in seven stray packs too; with
+  those gone git counts it the clone's own again. None fewer.
+- `git fsck --connectivity-only`: exit 8 with ONE kind of line, "invalid sha1 pointer in resolve-undo of
+  .git/index" (2 after the first half, 3 after the second): the index of dusk-knight remembers an old conflict's
+  three sides, and those blobs went. Harmless (git uses that memory only to bring a conflict back by
+  `git checkout -m`); `git cat-file -t <id>` of each fetched them and fsck was exit 0 with no line.
+- EVERY BLOB THAT WENT IS ON THE REMOTE: 37,337 blobs; reached by no line of the remote: 0. A hundred of them
+  taken by chance: 99 gone from the clone, all 100 back in one call of the gate's own line (tools/lib/git-hold.mjs,
+  FETCH_BY_NAME) in 1.05 s (a pack of 14,914,930 bytes).
+- git fetches again by itself: public/assets/common/common-0.webp (4,665,728 bytes) in 1.64 s, sha256 the working
+  file's; a checkout of 425 files in a scratch worktree in 1.58 s, one pack, byte for byte dk-pr7's; a merge of
+  two heads without a tree (`git merge-tree --write-tree` of 01ed7086 and the screens' line) in 1.64 s, two
+  packs; `git fetch origin` twice, exit 0. The commit and the push of this record are made from the cured clone.
+- IN A SCRATCH CLONE (a fresh blobless clone, two worktrees, one commit never pushed, one hand-made pack with a
+  .promisor holding a blob the remote does not have): the script whole in 22 s; the hand-made pack "KEPT WHOLE";
+  the unpushed commit there; a switch to the trial head and back; BACK (the move back) and fsck exit 0; a second
+  run after BACK.
+
+WHAT IT MUST NEVER DO (each is a guard of the script or a line of the mail):
+- never while another git runs in that clone (a fetch, a gate, a test that calls git, an editor);
+- never a pack WITHOUT a .promisor beside it, never a loose object, never a pack with .keep, .mtimes or .bitmap:
+  those are the clone's own work, pushed or not;
+- never by size, age or name: by the kind of every object in it, read;
+- never a commit or a tree: with one tree gone git cannot tell what a blob was called;
+- never `git gc`, `git repack -a -d`, `git maintenance`: they write the whole store anew beside the old (room for
+  all of it) and would lay every blob back in one pack;
+- never the `rm -rf` before the lists after are the lists before;
+- never where a `multi-pack-index` lies in objects/pack (NOT RUN here: mine has none; the script stops);
+- after it, never count on GIT_NO_LAZY_FETCH=1 reading a file's content from git: it fails ("could not fetch ...
+  from promisor remote") until that blob is fetched. The gate's own reading (git-hold) asks first what the clone
+  lacks and fetches those by name, so it works, but it needs the remote in its first minutes.
+
+WHAT IT COSTS AFTER: a command that reads content the clone no longer holds fetches it (one call for a checkout
+or a merge; one call a file for `git show`, `git log -p`, `git blame`): a switch to another line fetches what
+differs (the floors builder MEASURED 253 MB for a new line over main in his tree). A blob of a line that was
+deleted on the remote or pushed over by force may not come back; the guard of step 3 keeps every pack that holds
+one this clone can tell (it trusts the clone's last `git fetch`: after `git fetch --prune origin` it is exact).
+
+WHY NOT THE FRESH CLONE (the lead's first way; MEASURED here in part). A fresh `git clone --filter=blob:none
+--no-checkout` is 3.87 s and 19,686 KB (109,714 objects, 1,151 names). But its checkout under the same sparse
+lines fetches every blob of the tree and writes every file: here 10,952 blobs, 293,326,898 bytes packed and
+516,037,615 bytes of files (my lines leave the pictures of assets-src out); a seat that holds its part of
+assets-src pays its pictures TWICE (the pack and the file), while the old clone still stands. The floors builder
+counts 3,120 MB under assets-src/*/proof alone. That is more than 1,074 or 1,424 MB. And it loses what only the
+old clone has: commits never pushed, stashes, files never added, the hooks and the config, node_modules. The cure
+in place needs under 100 MB and loses none of them. If a seat wants the fresh clone all the same: push every
+line, `git stash list` empty, `git status --porcelain --ignored` read; room = the packed blobs of its checkout +
+its files + 20 MB.
+
+NOT MEASURED, NOT DONE: the script on a clone other than mine and the scratch (the tools builder's of 316 packs
+and the keeper's are theirs to run); a clone with a multi-pack-index; the loose objects of a clone that pushes
+pictures (878 MB at the knight painter, 807 MB at the floors builder by their words of 2:14 AM: after
+`git prune-packed` what is left is the clone's own, pushed or not, and this cure leaves it; a cure for the part
+of it that is pushed is NOT proven); a whole test list after the cure (nothing of the working tree changes).
+The draw cost check ran ALONE until 3:00:05 AM; the cure began after it.
+
+THE LINES (the file mailed to the tools builder and the keeper; sha256
+2a906fece29c863fd2fbfb067623baa7ae67b51af71edd7ac908c7e69c2a9f26):
+
+```bash
+# THE CURE OF A CLONE OF MANY PACKS (K1, Dec 10). Run from the top folder of the clone, line by line or whole.
+# It stops at the first thing that is not as it must be; until the last line (rm -rf) every step is undone by BACK below.
+set -eu
+export GIT_NO_LAZY_FETCH=1 LC_ALL=C
+G=$(cd "$(git rev-parse --git-common-dir)" && pwd); P=$G/objects/pack; H=$G/held-packs; N=$G/new-pack; T=$G/cure-lists
+stop() { echo "STOP: $*"; exit 1; }
+pgrep -x git >/dev/null && stop "another git runs on this machine"
+[ "$(git config remote.origin.promisor)" = true ] || stop "not a partial clone of origin"
+[ -e "$P/multi-pack-index" ] && stop "a multi-pack-index is there (not proven: write to the K1 prober)"
+[ -e "$H" ] && stop "$H is there from an earlier run"
+mkdir -p "$T" "$N"
+# 1. BEFORE: what the clone alone holds, every commit and tree it can walk, what the lines of the remote reach, the state of each tree
+git rev-list --all --objects --exclude-promisor-objects | sort > "$T/local-before"
+git rev-list --all --objects --missing=allow-promisor --filter=blob:none | cut -d' ' -f1 | sort > "$T/walk-before"
+git rev-list --remotes --objects --missing=print | sed 's/^?//' | cut -d' ' -f1 | sort -u > "$T/remote-reach"
+git worktree list --porcelain | sed -n 's/^worktree //p' > "$T/trees"
+while read -r w; do git -C "$w" status --porcelain; done < "$T/trees" > "$T/status-before"
+git for-each-ref > "$T/refs-before"
+# 2. THE PACKS THAT GO: every pack with a .promisor beside it and no .keep, .mtimes or .bitmap. Its objects by kind.
+: > "$T/go"; : > "$T/where"
+for idx in "$P"/*.idx; do b=${idx%.idx}; n=$(basename "$b")
+  [ -e "$b.promisor" ] || continue
+  [ -e "$b.keep" ] || [ -e "$b.mtimes" ] || [ -e "$b.bitmap" ] && continue
+  echo "$n" >> "$T/go"; git show-index < "$idx" | cut -d' ' -f2 | sed "s/^/$n /" >> "$T/where"
+done
+[ -s "$T/go" ] || stop "no pack with a .promisor"
+cut -d' ' -f2 "$T/where" | sort -u | git cat-file --batch-check='%(objecttype) %(objectname)' > "$T/kinds"
+awk '$1!="blob"{print $2}' "$T/kinds" | sort > "$T/keep"       # every commit, tree and tag of those packs: KEPT, in the new pack
+awk '$1=="blob"{print $2}' "$T/kinds" | sort > "$T/blobs"      # their blobs: these go
+# 3. GUARD: a blob goes only if a line of the remote reaches it (the remote holds it). A pack with a blob no line reaches STAYS whole.
+comm -23 "$T/blobs" "$T/remote-reach" > "$T/not-on-remote"
+if [ -s "$T/not-on-remote" ]; then
+  awk 'NR==FNR{bad[$1]=1; next} ($2 in bad){print $1}' "$T/not-on-remote" "$T/where" | sort -u > "$T/stay"
+  grep -vxF -f "$T/stay" "$T/go" > "$T/go2" || true; mv "$T/go2" "$T/go"
+  echo "KEPT WHOLE: $(wc -l < "$T/stay") packs hold $(wc -l < "$T/not-on-remote") blobs that no line of the remote reaches ($T/not-on-remote)"
+fi
+# 4. ONE NEW PACK of every commit and tree, proven before it is laid in
+new=$(git pack-objects -q "$N/pack" < "$T/keep")
+git verify-pack "$N/pack-$new.idx"
+git show-index < "$N/pack-$new.idx" | cut -d' ' -f2 | sort | cmp - "$T/keep" || stop "the new pack does not hold what was asked"
+mv "$N/pack-$new.pack" "$N/pack-$new.idx" "$P/"; [ -e "$N/pack-$new.rev" ] && mv "$N/pack-$new.rev" "$P/"; : > "$P/pack-$new.promisor"
+# 5. THE OLD PACKS ASIDE (a move in the same disk: no room needed, nothing deleted yet)
+mkdir "$H"; while read -r p; do [ "$p" = "pack-$new" ] && continue; for e in pack idx rev promisor; do [ -e "$P/$p.$e" ] && mv "$P/$p.$e" "$H/"; done; done < "$T/go"
+# 6. AFTER: the same clone
+git rev-list --all --objects --exclude-promisor-objects | sort > "$T/local-after"
+[ -z "$(comm -23 "$T/local-before" "$T/local-after")" ] || stop "an object of the clone's own is gone: BACK"
+git rev-list --all --objects --missing=allow-promisor --filter=blob:none | cut -d' ' -f1 | sort | cmp - "$T/walk-before" || stop "a commit or tree is gone: BACK"
+git for-each-ref | cmp - "$T/refs-before" || stop "a name moved: BACK"
+while read -r w; do git -C "$w" status --porcelain; done < "$T/trees" | cmp - "$T/status-before" || stop "a tree's state changed: BACK"
+git fsck --connectivity-only > "$T/fsck" 2>&1 || true
+grep -E '^(error|fatal)|missing|broken' "$T/fsck" | grep -v 'resolve-undo' && stop "fsck names more than the index's memory of an old conflict: BACK"
+echo "PROVEN. The old packs wait in $H ($(du -sm "$H" | cut -f1) MB): rm -rf \"$H\" \"$N\" wins the room."
+# BACK (any time before the rm):  mv "$H"/* "$P"/ && rmdir "$H"     (the new pack may stay: it holds nothing the old ones do not)
+```
+
 ## Dec 10, 2026, 2:22 AM (clock read) MT: pr25: where the picture memory's 298.4 MB stands on the trial head 01ed7086 and what cuts it; the stray pack of a fetch, its cause and one line (`git prune-packed`)
 
 A READING, PROBES AND A SCRATCH PROOF. NOTHING OF THE GAME, OF A PACK OR OF THE LEDGER IS TOUCHED; this record
