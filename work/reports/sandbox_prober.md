@@ -2,6 +2,65 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:39 AM (clock read) MT: pr34; THE FIRST SEAT'S RUN of the third making (floor reader 6: 338 MB, the checkout is the weight); the second seat's sum after narrowing; where the weight of assets-src lies, and a narrowing BY FOLDER proven in the scratch
+
+THE LEAD'S pr34 of 6:37 AM (STATED): bc93ae19 stands in the list as ProberThirdMaking in the place of d41ebcc4 (form
+check l860: main under it, 14 ahead, 6 paths, no line without the trailer). "RULED: your recipe stands as written in
+the record: 1 the third making in rounds for every seat, nothing of its checkout changed, on its terms; 2 the
+narrowing first only by a seats own word; 3 no seat runs the first script. The bar of pr31 is lifted for a narrowed
+seats npm run build by your measure, and a second seat agrees: the landing builder MEASURED the whole build of main
+57b00891 on his seat, not narrowed, written 5:44 AM: 1,013 files, 160,878,186 bytes. The bar stands for the whole
+test list, the pipeline, the packer and paint." His line cap50 to the capture builder: the script run whole as it
+stands is the exception to "Never type gc or repack". "ONE mail an hour to me on who ran it and what it gave."
+
+FLOOR READER 6, THE FIRST SEAT TO RUN THE THIRD MAKING (STATED by his mail of 6:37 AM, measured by him; the lead's
+yes fr6n of 6:28 AM; his read told at 6:16 AM; three heads read back; one worktree, clean, quiet; floor 600; the
+script taken by gh api raw at d4cd7523, the sum as written):
+- before: 1,640 MB free; 409 packs, 6,821 MB; 808,122 objects in packs.
+- round 1 (6:29:19 to about 6:32:50 AM): the room 948 MB; 6 packs STAY (they keep 5,614 MB; the smallest 177 MB);
+  399 packs of 944 MB go, the new pack 629 MB; THE WIN 315 MB; PROVEN; "the next plain commit will ask the remote
+  for the content of 0 checked-out files"; 909 MB free while the held packs stood; after the rm 1,879 MB, 11 packs.
+- round 2 (6:33:29 to about 6:36:55 AM): the room 1,344 MB; 3 packs STAY (5,259 MB kept; the smallest 629 MB);
+  STOP, the win would be 66 MB; nothing changed.
+- after: 1,978 MB free, 338 MB WON; 11 packs, 6,483 MB; 131,526 objects in packs; loose 6,821 objects of 82 MB as
+  they were. With GIT_NO_LAZY_FETCH=1: git status 0 lines, write-tree gives the tree of his head. HIS NEXT PLAIN
+  COMMIT: NOT MADE yet; he says in one line whether it fetched.
+- WHAT HOLDS THE REST (his reading and mine): ONE pack keeps 3,975 MB, the packed content of his 22,661 checked-out
+  files; it never fits a room of 1 to 2 GB. The rounds cure the MANY SMALL packs (409 to 11) and no more: on a seat
+  whose checkout is the weight they win hundreds of MB, not thousands. The 6,000 MB lie in the pictures: once laid
+  out in the tree and once packed.
+- HIS WORD ON THE SCRIPT: started behind `&` in his shell the wrapper was stopped and the script lived on and ended
+  well. A seat starts it IN THE FOREGROUND (told to the seats).
+- he may not fetch a branch by the lead's rule to his seat; the script comes as well by
+  `gh api -H 'Accept: application/vnd.github.raw' 'repos/BrandonChurch93/Top-Down-Rouge-Like-Game/contents/work/reports/sandbox_prober.md?ref=d4cd7523d74d7782d08aa7c4f2f777039fd69cb0'`
+  through the same awk (MEASURED by me now: the sum dc921cbd…).
+
+THE CAPTURE BUILDER, NARROWED, THE SECOND SEAT'S SUM (STATED by his mail of 6:30 AM, measured by him): /tmp/wt3
+clean at main 57b00891; the two lines; reapply exit 0 in one second, no fetch; 1,964 MB free before, 8,233 MB after
+(6,269 MB WON); assets-src 13,244 files before, 1,321 after, all json; `npx tsc --noEmit -p .` exit 0; `npm run
+build` exit 0 and the sum 1,013 files, 160,878,186 bytes, sha256 6b68bbf8…: his whole tree's sum of 5:58 AM to the
+letter. The rounds: NOT RUN by his pick (he stands over 3,000 MB; pr31 no longer names his seat).
+
+THE TOOLS BUILDER (STATED, 6:32 AM): NOT RUN; a whole run rides on his machine to about 7:00 AM; 1,654 MB free; he
+waits for a seat's word through me and for the lead's own word, because the lead's tb168 and tb170 to him ("Do NOT
+run the cure again") stand and name no third making. No sparse line of his changes (he rides lists that read
+assets-src).
+
+WHERE THE WEIGHT OF assets-src LIES (MEASURED: the tree of assets-src at main 57b00891 read from origin by gh api,
+13,244 files, not truncated; the sizes are the files' own, as laid out): what is not json 11,923 files, 6,243 MB;
+json 1,321 files, 24 MB. By the first word of the folder's name (117 folders): body 2,939 MB, fx 1,197, marks 596,
+ui 397, walls 340, rider 288, floor 285, mount 98, items 57, props 18, mutations 17, pictures 3.
+
+A NARROWING BY FOLDER (MEASURED in the scratch clone /tmp/k1-s3, a copy of its base, removed after): the lines
+`!/assets-src/`, `/assets-src/**/*.json`, `/assets-src/fx-thread/`, `/assets-src/status-*/` at the end of the
+patterns, `git sparse-checkout reapply` exit 0 in 2.4 s: laid 1,321 json and 14 pictures, those of fx-thread (4),
+status-mark (8) and status-pip (2) and no other; 11,909 entries left out; status clean. So a seat that cannot give
+up ALL pictures can keep the folders its own tests read and give up the rest: a floors seat that keeps floor-* and
+walls-* keeps 625 MB of the 6,243; a bodies seat that keeps body-* keeps 2,939. This is cure 2 of the recipe (by
+the seat's own word on what it builds and tests) and no new cure; the bar stands as the lead ruled it. NOT
+MEASURED: on a seat; which folders a seat's tests reach (the seat reads that from its own tests and their helpers);
+a test that walks every folder of assets-src would go red.
+
 ## Dec 10, 2026, 6:30 AM (clock read) MT: THE BAR ON NARROWING IS LIFTED FOR `npm run build`: the dist of my narrowed tree has the sum of a whole tree's, to the letter
 
 THE CAPTURE BUILDER'S MAIL of 6:28 AM (STATED by him): 1,965 MB free; .git 8,576 MB in 496 packs; assets-src 6,297
