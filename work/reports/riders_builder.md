@@ -45,7 +45,7 @@ Every ride of `expected` is on seed 20261202 (no seed passed over in any land); 
 The last ended at 3:56:11 AM. Before the cure, by the head of his test (STATED): on LA7.1 7 rides of 7 and on
 LA7.5 32 of 32 ended in death and no seed of 20 held the unit.
 
-**What these fourteen and seven rides are and are not.** They are ONE seed a level and window, ridden to set
+**What these 28 rides (21 by `expected`, 7 by `all`) are and are not.** They are ONE seed a level and window, ridden to set
 views: no clear rate, and no reading against a band of game-plan/BALANCE.md. What they show: with the gold of
 the model's arrival the rider `expected` clears the first level of every land from 2 to 8 on the first seed,
 and the fifth level in lands 5, 7 and 8; he dies on the fifth level in both windows in lands 2, 3 and 4 (near
