@@ -24,7 +24,7 @@
 // A pair of lanes on a step of whose acts a weapon holds him (Enemy.stunUntil) is left out of the lengths:
 // the hold's length is the weapon's rule, not the card's.
 // One clause a test:
-//   the ride is whole: he lashed, a second lane was seen, and an act of a second lane ended;
+//   the ride is whole: it ran its steps;
 //   l.92, "after S4": the second lane is first seen on the step the first one's whole strike ends, with
 //     no recovery between;
 //   l.92, "if the rider is within 3.20 L": on that step the knight is no farther from his boots;
@@ -37,7 +37,14 @@
 //   l.85 with l.92, "`Cooldown` 3.20 s after Recovery": no lane of his begins sooner than the cooldown
 //     after the act of a second lane is over;
 //   and the bed's guards find no fault.
-// And once over the rides: a second lane beside a knight who has a side was seen.
+// And once over the rides: together they are whole (he lashed, a second lane was seen, and an act of a
+// second lane ended), and a second lane beside a knight who has a side was seen.
+// WHY THE WHOLENESS IS ASKED OVER THE RIDES AND NOT OF EACH (turned Dec 10, 2026, a fault of my own design
+// that the rider's builder found: MEASURED by him, 1:47 to 2:42 PM MT, under his cure of a hit the shield
+// turns, the lead's ct60, the fighter's ride on the bed's second seed moved and met no second lane, and
+// this file was red with no fault in the game): what a ride meets is the ride's luck, and a line of
+// another module moves it. A clause of a second lane finds nothing on a ride that met none; the test over
+// the rides is what says the clauses had lanes to ask, and it prints what each ride met.
 // MY READING, one line to undo: the knight has a side where, on the step the second lane is first seen,
 // he stands farther off the first lane's own line than half that lane's width. A knight on the line has
 // none in the plan's words; what the lane does then is the enemies' own choice
@@ -210,11 +217,8 @@ function said(found: readonly string[]): string {
 }
 
 describe.each(RIDES)(`the Cross-Snap on ${AT} beside a knight who $how, seed $seed`, ({ watcher, run }) => {
-  it('the ride is whole: he lashed, a second lane was seen, and an act of a second lane ended', () => {
+  it('the ride is whole: it ran its steps', () => {
     expect(run.steps).toBe(WATCH);
-    expect(watcher.lanes.length).toBeGreaterThan(NONE);
-    expect(watcher.snaps().length).toBeGreaterThan(NONE);
-    expect(watcher.over().length).toBeGreaterThan(NONE);
   });
 
   it('l.92, "after S4": the second lane is first seen on the step the first one\'s whole strike ends, with no recovery between', () => {
@@ -274,6 +278,14 @@ describe.each(RIDES)(`the Cross-Snap on ${AT} beside a knight who $how, seed $se
 });
 
 describe(`the Cross-Snap on ${AT}, over the rides`, () => {
+  it('together the rides are whole: he lashed, a second lane was seen, and an act of a second lane ended', () => {
+    console.log(`the Cross-Snap on ${AT}: ${RIDES.map((ride) => `he ${ride.how}, seed ${ride.seed}: lanes ${ride.watcher.lanes.length}, second lanes ${ride.watcher.snaps().length}, acts of one ended ${ride.watcher.over().length}, beside a knight with a side ${ride.watcher.sided().length}`).join('; ')}`);
+    const sum = (of: (watcher: Watcher) => number): number => RIDES.reduce((total, ride) => total + of(ride.watcher), NONE);
+    expect(sum((w) => w.lanes.length), 'a lane of the card').toBeGreaterThan(NONE);
+    expect(sum((w) => w.snaps().length), 'a second lane').toBeGreaterThan(NONE);
+    expect(sum((w) => w.over().length), 'an act of a second lane that ended').toBeGreaterThan(NONE);
+  });
+
   it('a second lane beside a knight who has a side was seen', () => {
     expect(RIDES.reduce((sum, ride) => sum + ride.watcher.sided().length, NONE)).toBeGreaterThan(NONE);
   });
