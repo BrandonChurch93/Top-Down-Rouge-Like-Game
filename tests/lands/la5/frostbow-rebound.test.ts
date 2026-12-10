@@ -25,10 +25,15 @@
 //
 // Held on that fight: the clauses below, one a test, and then every clause of the card (boss-cards.ts), which
 // a fight ridden another way must hold as well.
+// THE CONVERSE, as far as this ride goes (the keeper's row O2527): every reflected shard whose flown line
+// surely reaches his hurt circle begins a stagger before its flight is over, or finds him in the string-mend
+// stagger already, open; and the ride shows the second (a later pair that reaches him in the stagger of the
+// pair before, which is not begun anew: src/sim/boss/marksman-la5.ts, WAITS: the role asks on no tick of an
+// opening, a beat or a Fall Back's leap).
 // NOT HELD HERE: the look and the sound of anything but the moment's name; `open_bonus_boss` (the damage of
-// a blow on an open boss is the rider's and the frame's, tests/sim/boss/); a shard that reaches him in an
-// opening, a beat or a Fall Back's leap (src/sim/boss/marksman-la5.ts, WAITS: the role does not ask then),
-// and so the converse, that every shard that reaches him staggers him.
+// a blow on him in the stagger: tests/sim/boss/marksman-la5.test.ts, on the fixture, where the blow's own
+// amount is known); a shard that reaches him in an opening of a card or in a Fall Back's leap: this ride
+// shows none, and the clause below says so if a later ride does.
 // No number of the game is typed: the times, the widths and the angle are the settings' by name, the radii
 // the body's and the settings'. The numbers of this file are its own: halves, and the arithmetic's width.
 import { expect, vi } from 'vitest';
@@ -96,7 +101,7 @@ const lineOf = (m: Mark): Line => lineBack(m, num('frostbow.shard_width_L'));
  * The first tick of a shard's flight, up to this tick, on which the part of its line it flies through
  * reaches the Draugr's hurt circle (its own half width counted); null where none does.
  */
-function reaches(f: Fight, m: Mark, upTo: number): number | null {
+function reaches(f: Fight, m: Mark, upTo: number, slack = SLACK): number | null {
   const l = lineOf(m);
   const span = m.endAt - m.liveAt;
   for (let t = m.liveAt; t < m.endAt && t <= upTo; t += 1) {
@@ -104,7 +109,7 @@ function reaches(f: Fight, m: Mark, upTo: number): number | null {
     if (!at) continue;
     const [was, is] = [(l.long * (t - m.liveAt)) / span, (l.long * (t - m.liveAt + 1)) / span];
     const part = [was, is].map((d) => ({ x: l.from.x + l.u.x * d, y: l.from.y + l.u.y * d })) as [Vec, Vec];
-    if (awayFrom(at.boss, part[0], part[1]) <= l.wide / 2 + f.hurt + SLACK) return t;
+    if (awayFrom(at.boss, part[0], part[1]) <= l.wide / 2 + f.hurt + slack) return t;
   }
   return null;
 }
@@ -154,6 +159,28 @@ const more: Clause[] = [
     name: 'O2497, cues.tsv l.537: the string\'s snap (B225) is said on the first tick of each stagger and at no other time',
     hold: (f) => {
       expect(f.beats.filter((b) => b.moment === SNAP).map((b) => b.at), 'the ticks the snap is said').toEqual(staggers(f).map((a) => a.at));
+    },
+  },
+  {
+    name: 'O2527, l.55, the converse on this ride: every shard whose flown line surely reaches him begins a stagger before its flight is over, or finds him in the string-mend stagger already; the ride shows both',
+    hold: (f) => {
+      let began = 0;
+      let within = 0;
+      for (const m of shards(f)) {
+        // Surely: nearer than its reach by the arithmetic's width, so that a touch on the very edge is no claim.
+        const hit = reaches(f, m, m.endAt, -SLACK);
+        if (hit === null) continue;
+        const starts = staggers(f).some((a) => a.at >= hit && a.at <= m.endAt);
+        const inside = staggers(f).find((a) => a.at < hit && hit < a.until);
+        if (starts) began += 1;
+        else if (inside) within += 1;
+        const at = tockAt(f, hit)!;
+        expect(starts || inside !== undefined, `the shard ${m.id} reached him on tick ${hit} (open ${at.open}, his pose ${at.pose}): a stagger begun by its flight's end, or the stagger he stood in`).toBe(true);
+        // In the stagger he is open on the tick the later shard reaches him: nothing is lost of the window.
+        if (!starts && inside) expect(at.open, `the shard ${m.id} on tick ${hit}, in the stagger of tick ${inside.at}`).toBe(true);
+      }
+      expect(began, 'shards that reached him and began a stagger').toBeGreaterThan(0);
+      expect(within, 'shards that reached him in a stagger already begun').toBeGreaterThan(0);
     },
   },
 ];

@@ -15,7 +15,7 @@ import { WALL_SHATTER_RICOCHET, WALL_SHATTER_RICOCHET_KEY, ricochetOwn, wallShat
 import { flownPart, laneTold, tellSeconds } from '../../../src/sim/boss/role';
 import { NEAR, at, phaseLog, rawOfClass, rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { momentOf, moments, radians } from './helpers';
+import { hit, momentOf, moments, radians } from './helpers';
 import type { BossFixture } from './helpers';
 
 /**
@@ -500,43 +500,44 @@ describe('Happens (l.55): after the tell the two shards streak back along their 
 });
 
 describe('Can do (l.56): herd him by the wall, sidestep his shot so it strikes the wall beside him, and his own shard staggers him', () => {
-  it('through the role: he stands by the wall and the knight between him and it when a Rime Bead locks; the knight rides off, the arrow strikes the wall beside him, and on a tick of its shard\'s flight he stands open frostbow.rebound_stun_s, the snap said on that tick; the plain role on the same ground fights on', () => {
-    const run = (f: F) => {
-      const ring = f.fight.ring!;
-      // His bow's mouth is on his hurt circle (marksman.ts, mouth), and a shard from an impact reaches him
-      // when the impact lies nearer than its reach over the sine of its angle: he stands between the two.
-      const most = (wide(f) / 2 + f.body.hurtRadius) / Math.sin(off(f));
-      expect(most).toBeGreaterThan(f.body.hurtRadius);
-      const gap = (f.body.hurtRadius + most) / 2;
-      const by = at(ring, 1, ring.r - gap);
+  /** The scene of l.56, through the role: the bead that struck the wall beside him and the tick he stood open, -1 where he never did. */
+  const herd = (f: F) => {
+    const ring = f.fight.ring!;
+    // His bow's mouth is on his hurt circle (marksman.ts, mouth), and a shard from an impact reaches him
+    // when the impact lies nearer than its reach over the sine of its angle: he stands between the two.
+    const most = (wide(f) / 2 + f.body.hurtRadius) / Math.sin(off(f));
+    expect(most).toBeGreaterThan(f.body.hurtRadius);
+    const gap = (f.body.hurtRadius + most) / 2;
+    const by = at(ring, 1, ring.r - gap);
+    stage(f, by, at(by, 1 + Math.PI, n(f, 'marksman.keep_L')));
+    // To the burst, the knight far off; he is held by the wall (the role's ride is the role's own test's).
+    until(f, () => {
+      if (own(f).phase === 'tell' && own(f).attack === 'burst') return true;
       stage(f, by, at(by, 1 + Math.PI, n(f, 'marksman.keep_L')));
-      // To the burst, the knight far off; he is held by the wall (the role's ride is the role's own test's).
-      until(f, () => {
-        if (own(f).phase === 'tell' && own(f).attack === 'burst') return true;
-        stage(f, by, at(by, 1 + Math.PI, n(f, 'marksman.keep_L')));
-        return false;
-      }, 'the burst');
-      // The knight rides between him and the wall: the next bead locks through him onto the wall beside the Draugr.
-      const before = own(f).shots.length;
-      until(f, () => {
-        if (own(f).shots.filter((s) => s.attack === 'burst' && far({ x: s.x1, y: s.y1 }, by) < ring.r).length > 0) return true;
-        stage(f, by, at(by, 1, (f.body.hurtRadius + gap) / 2));
-        return false;
-      }, 'a bead locked onto the wall beside him');
-      expect(own(f).shots.length).toBeGreaterThanOrEqual(before);
-      const bead = own(f).shots.find((s) => s.attack === 'burst' && far({ x: s.x1, y: s.y1 }, by) < ring.r)!;
-      // He sidesteps: off to the ring's middle, the Draugr held where it is.
-      let opened = -1;
-      until(f, () => {
-        if (f.fight.open && opened < 0) opened = f.state.clock.tick;
-        if (opened >= 0 || f.state.clock.tick > bead.endAt + tellTicks(f) + flight(f)) return true;
-        stage(f, by, middle(f));
-        return false;
-      }, 'the shards\' flight');
-      return { bead: { ...bead }, opened };
-    };
+      return false;
+    }, 'the burst');
+    // The knight rides between him and the wall: the next bead locks through him onto the wall beside the Draugr.
+    const before = own(f).shots.length;
+    until(f, () => {
+      if (own(f).shots.filter((s) => s.attack === 'burst' && far({ x: s.x1, y: s.y1 }, by) < ring.r).length > 0) return true;
+      stage(f, by, at(by, 1, (f.body.hurtRadius + gap) / 2));
+      return false;
+    }, 'a bead locked onto the wall beside him');
+    expect(own(f).shots.length).toBeGreaterThanOrEqual(before);
+    const bead = own(f).shots.find((s) => s.attack === 'burst' && far({ x: s.x1, y: s.y1 }, by) < ring.r)!;
+    // He sidesteps: off to the ring's middle, the Draugr held where it is.
+    let opened = -1;
+    until(f, () => {
+      if (f.fight.open && opened < 0) opened = f.state.clock.tick;
+      if (opened >= 0 || f.state.clock.tick > bead.endAt + tellTicks(f) + flight(f)) return true;
+      stage(f, by, middle(f));
+      return false;
+    }, 'the shards\' flight');
+    return { bead: { ...bead }, opened };
+  };
+  it('through the role: he stands by the wall and the knight between him and it when a Rime Bead locks; the knight rides off, the arrow strikes the wall beside him, and on a tick of its shard\'s flight he stands open frostbow.rebound_stun_s, the snap said on that tick; the plain role on the same ground fights on', () => {
     const d = draugr();
-    const with_ = run(d.f);
+    const with_ = herd(d.f);
     const f = d.f;
     const live = with_.bead.endAt + tellTicks(f);
     expect(with_.opened).toBeGreaterThanOrEqual(live);
@@ -545,8 +546,23 @@ describe('Can do (l.56): herd him by the wall, sidestep his shot so it strikes t
     expect(said(f, SNAP)).toEqual([with_.opened]);
     expect(said(f, CHIME)).toContain(live);
     const p = plain();
-    expect(run(p).opened).toBe(-1);
+    expect(herd(p).opened).toBe(-1);
     expect(shards(p)).toEqual([]);
+  });
+
+  it('the string-mend stagger is open by `open_bonus_boss` (l.55): a blow on him in it deals its amount and that share more; on the tick the stagger is over, its amount alone', () => {
+    const d = draugr();
+    const f = d.f;
+    expect(herd(f).opened).toBeGreaterThanOrEqual(0);
+    expect(f.fight.open).toBe(true);
+    // A blow's amount: a small share of his health, the test's own, so that no blow fells him.
+    const amount = f.body.maxHp / 64;
+    const bonus = n(f, 'open_bonus_boss');
+    expect(bonus).toBeGreaterThan(0);
+    expect(hit(f as unknown as BossFixture, amount).dealt).toBeCloseTo(amount * (1 + bonus), 9);
+    until(f, () => !f.fight.open, 'the stagger\'s end');
+    expect(f.state.clock.tick).toBe(f.fight.openUntil);
+    expect(hit(f as unknown as BossFixture, amount).dealt).toBeCloseTo(amount, 9);
   });
 
   it('with every arrow\'s shards away from him the loop is the kit\'s own, phase for phase, through a whole loop', () => {
