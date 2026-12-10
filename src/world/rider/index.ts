@@ -100,6 +100,8 @@ interface Wing { states: string[]; word: string; fromStage: number; cue: string;
  * THIS STAGE (the lead's ruling of Dec 7, 2026, 7:25 AM MT: `the ONE picture turned further by the rig through the
  * beat, no new picture`; which way and how far: his ruling of 8:50 AM MT on the film): `sweep`, a key of the horse: what is added to each picture's place and turn where the wing
  * is whole in its beat (`wingOpen`), and `sweepStop`, what is added to that on a key of the gallop by the speed lost.
+ * The far wing is moved by no beat, at the halt as at the gallop (his ruling of 9:58 AM MT), and the near wing has the
+ * arc shorter at the gallop (his ruling of 10:43 AM MT): the rig's figures say so, no line of code here.
  */
 interface Raised { fromStage: number; near: string; far: string; ring: string; at: Record<string, Record<string, number[]>>; stop: Record<string, number[]>; sweep: Record<string, Record<string, number[]>>; sweepStop: Record<string, number[]> }
 const RIG_WING = RIG.wing;

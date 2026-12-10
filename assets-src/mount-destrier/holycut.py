@@ -28,7 +28,11 @@ THE SWEEP'S BEAT (the lead, Dec 7, 2026, 7:25 AM MT: `the ONE picture turned fur
 new picture`; 8:50 AM MT on the film: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED`): `sweep`, a key of the
 horse: what is added to each picture's place and turn where the wing is whole in its beat; `sweepStop`: what the
 speed lost adds to that on a key of the gallop. Its picks are holy-three-rig-marks.json `sweep`, `beat` (a wing and
-a gait: how far it is moved and turned about its root); the ring is not moved.
+a gait: how far it is moved and turned about its root); the ring is not moved. THE FAR WING is moved by no beat, at
+the gallop as the offer had it and at the halt by the lead's ruling of Dec 7, 2026, 9:58 AM MT (`the far wing is not
+moved by the beat at the halt, as at the gallop, tone as built`): on the standing keys and on the rearing keys alike.
+THE NEAR WING AT THE GALLOP has the arc shorter, by the lead's ruling of Dec 7, 2026, 10:43 AM MT (`YOUR PICK (2) YES,
+the arc shorter, as the working trade`): turned half as far as the offer turned it, on every key of the gallop.
 """
 import json, math, os
 
