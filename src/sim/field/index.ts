@@ -11,6 +11,7 @@ import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { barriersStepTold, lowerBarrierTold, raiseBarrier } from './barriers';
+import { bossChestWaitTicks } from './chest-wait';
 import { clearSolids, freePlace, freePlaceAlong, gatesNear, solidsNear, solidsWindow } from './solids';
 import { borderInside, boundsOf, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
@@ -808,8 +809,8 @@ type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'sol
  * first shows it and not before: the death's tick, and the hitstop, the fall less one key, and the tick
  * after, each in whole ticks (game-plan/ENEMIES-bosses.md l.223: "A boss's death plays 0.12 s of hitstop (a
  * tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s"; l.231: "the four keys take
- * 0.25 s each of the 1.0 s fall and fade"; the scene's own sum, src/scenes/level/bodies.ts,
- * deadFightLastKeyTicks). Before it, a knight on a dying boss's place opened its chest on the tick of the
+ * 0.25 s each of the 1.0 s fall and fade"). The figure has one place, ./chest-wait.ts, bossChestWaitTicks,
+ * which the scene reads too (the lead's word of 9:53 AM MT that day). Before it, a knight on a dying boss's place opened its chest on the tick of the
  * kill, in no picture (MEASURED by the floors' builder, tests/world/floors/giant-chest-after-fall.test.ts).
  * An elite's chest is touched at once, as before. The reading easiest to undo: this one function; with it
  * gone the loop of collect is what it was. The other reading: no rule moves and the scene shows the chest
@@ -826,8 +827,7 @@ function heldChest(state: State, ctx: Ctx): number | undefined {
   const kills = state.stats.bossKillTicks;
   const died = kills.length > 0 ? kills[kills.length - 1]! : NO_TICK;
   if (died <= NO_TICK || state.clock.held === 'cleared') return undefined;
-  const shown = died + ctx.ticks(ctx.data.number('boss_death_hitstop_s'))
-    + Math.max(0, ctx.ticks(ctx.data.number('boss_death_fall_s')) - ctx.ticks(ctx.data.number('boss_death_key_s'))) + 1;
+  const shown = died + bossChestWaitTicks((name) => ctx.data.number(name), (seconds) => ctx.ticks(seconds));
   if (state.clock.tick >= shown) return undefined;
   let held: number | undefined;
   for (const c of state.field.chests) if (c.source !== 'elite') held = c.id;

@@ -20,6 +20,7 @@
 // is the data's, and the counts are of the ticks the tests rode.
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
+import { bossChestWaitTicks } from '../../../src/sim/field/chest-wait';
 import { field } from '../../../src/sim/field/index';
 import { NO_TICK, ticksOf } from '../../../src/sim/index';
 import type { ChestSource, Fixture } from '../../../src/sim/contract/index';
@@ -36,7 +37,8 @@ const TWO = ONCE + ONCE;
 /**
  * THE WAIT, in ticks of the world from the death's tick: the hitstop, the fall less one key, and the tick
  * after (l.223, l.231; at the tick the fade begins the last picture is still whole), each in whole ticks,
- * as the scene counts them.
+ * as the scene counts them: computed here from the data's three names, and asked below of the one place of
+ * the figure (src/sim/field/chest-wait.ts).
  */
 const WAIT = ticksOf(settingNumber('boss_death_hitstop_s'))
   + Math.max(NONE, ticksOf(settingNumber('boss_death_fall_s')) - ticksOf(settingNumber('boss_death_key_s'))) + ONCE;
@@ -75,6 +77,15 @@ describe('a boss\'s chest is not taken before it is shown (the lead\'s sc173; EN
   it('the wait is of the plan\'s death: more than the hitstop, less than the hitstop and the whole fall', () => {
     expect(WAIT).toBeGreaterThan(ticksOf(settingNumber('boss_death_hitstop_s')));
     expect(WAIT).toBeLessThanOrEqual(ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')));
+  });
+
+  it('the one place of the figure (the lead\'s word of 9:53 AM MT: the rules and the scene read it from one place) gives the sum of the data\'s three names, and counts by the readers it is given', () => {
+    expect(bossChestWaitTicks()).toBe(WAIT);
+    const f = fieldFixture();
+    expect(bossChestWaitTicks((name) => f.ctx.data.number(name), (seconds) => f.ctx.ticks(seconds))).toBe(WAIT);
+    // Readers of its own: every length a whole tick more than the build's.
+    const longer = (seconds: number): number => ticksOf(seconds) + ONCE;
+    expect(bossChestWaitTicks(settingNumber, longer)).toBe(WAIT + ONCE);
   });
 
   it.each(OF_A_FIGHT)('a %s chest under the knight on the tick its boss dies is not touched on that tick, nor on any tick of the wait, and is touched on the first tick it is shown', (source) => {
