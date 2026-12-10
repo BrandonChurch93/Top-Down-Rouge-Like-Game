@@ -48,7 +48,8 @@ FLOOR = {'LA1.1': 'the darkest floor (level 1 of land 1)', 'LA1.5': 'the palest 
 KIND_WORDS = {'capsule': 'line (capsule)', 'sector': 'cone (sector)', 'box': 'beam (box)', 'chain': "chain (the painter's; the rules list the ball's circle)", 'circle': 'circle', 'ring': 'ring'}
 LABEL = 600      # PICK, px: the row's words
 GAP = 6          # PICK, px
-CAP = 22         # PICK, px: the line under a cell
+JUMP_WORDS = {'jump-up': 'a jump up the screen from foe to foe', 'jump-past': 'a jump that passes the knight'}
+CAP = 40         # PICK, px: the two lines under a cell
 LEAF = 2500      # PICK, px: the most a leaf's rows stand high
 YES, NO = (236, 120, 96), (150, 206, 150)
 
@@ -202,15 +203,17 @@ def main():
         size = max(im.size[1] for cs in rows[k].values() for c, im in cs)
         look_kind = 'capsule' if jump else ('circle' if kind == 'chain' else kind)
         stands = (weapon, look_kind) in pairs
-        text = [(f'{shown} ({weapon}), {form}' if group == 'weapons' else f'{shown} ({weapon}), a fusion', INK, bold),
-                ((f'a JUMP of the thread from foe to foe (not rooted at him)' if jump else f'its {KIND_WORDS[kind]}') + f', {FLOOR[level]}', DIM, word),
-                (f"THROUGH HIM (the eye's): {v['through'].upper()}", YES if v['through'].lower().startswith('yes') else NO, bold)]
+        text = [(f'{shown} ({weapon}), {form}' if group == 'weapons' else f'{shown} ({weapon}), a fusion', INK, bold)]
+        for line in wrap((f'a JUMP of the thread from foe to foe (not rooted at him)' if jump else f'its {KIND_WORDS[kind]}') + f', {FLOOR[level]}', word, LABEL - 28):
+            text.append((line, DIM, word))
+        text.append((f"THROUGH HIM (the eye's): {v['through'].upper()}", YES if v['through'].lower().startswith('yes') else NO, bold))
         for line in wrap(v['faults'], word, LABEL - 28):
             text.append((line, INK, word))
         pair_words = f"['{weapon}', '{look_kind}'] " + ('STANDS in SHAPES_UNDER_THE_KNIGHT of this head.' if stands else 'is NOT in SHAPES_UNDER_THE_KNIGHT of this head.')
         for line in wrap(pair_words, word, LABEL - 28):
             text.append((line, WARN if not stands else DIM, word))
-        height = max(size + CAP + GAP, 16 + 26 * len(text))
+        lines_of_cells = len(rows[k]) if jump else 1
+        height = max(lines_of_cells * (size + CAP + GAP), 16 + 26 * len(text))
         blocks.append((k, text, height, size, jump))
 
     table_font = ImageFont.truetype(FONT, 17)
@@ -283,15 +286,20 @@ def main():
             d.line((8, y - GAP, width - 8, y - GAP), fill=(60, 60, 68))
             ty = y + 4
             for line, ink, font in text:
-                d.text((16, ty), line, font=font, fill=ink)
+                d.text((16, ty), line, font=fit_text(d, line, BOLD, 21, LABEL - 28) if font is bold else font, fill=ink)
                 ty += 26
             if jump:
-                x = LABEL
+                jy = y
                 for window in WINDOWS:
-                    for c, im in sorted(rows[k].get(window, []), key=lambda ci: (ci[0]['asked'], ci[0]['show'])):
-                        leaf.paste(im, (x, y))
-                        d.text((x, y + im.size[1] + 2), f"{WINDOW_WORDS[window].split(' (')[0].lower()}, {c['asked'].replace('-', ' ')}, step {c['show']}", font=small, fill=DIM)
+                    if window not in rows[k]:
+                        continue
+                    x = LABEL
+                    for c, im in sorted(rows[k][window], key=lambda ci: (ci[0]['asked'], ci[0]['show'])):
+                        leaf.paste(im, (x, jy))
+                        d.text((x, jy + im.size[1] + 2), f"{WINDOW_WORDS[window].split(' (')[0].lower()}, step {c['show']}", font=small, fill=DIM)
+                        d.text((x, jy + im.size[1] + 20), JUMP_WORDS[c['asked']], font=small, fill=DIM)
                         x += im.size[0] + GAP
+                    jy += size + CAP + GAP
             else:
                 for wi, window in enumerate(WINDOWS):
                     got = {c['asked']: (c, im) for c, im in rows[k].get(window, [])}
@@ -300,7 +308,9 @@ def main():
                         if way in got:
                             c, im = got[way]
                             leaf.paste(im, (x, y))
-                            d.text((x, y + im.size[1] + 2), f"step {c['show']}, {c['off']:.0f} degrees off that way" + (', a still 3 steps after its one step' if c['listed'] == 1 else ''), font=small, fill=DIM)
+                            d.text((x, y + im.size[1] + 2), f"step {c['show']}, {c['off']:.0f} degrees off that way", font=small, fill=DIM)
+                            if c['listed'] == 1:
+                                d.text((x, y + im.size[1] + 20), 'the step it is listed on' if c['show'] == c['laid'] else f"{c['show'] - c['laid']} steps after its one step", font=small, fill=DIM)
                         else:
                             d.rectangle((x, y, x + cell - 1, y + cell - 1), outline=(60, 60, 68))
                             twin = next((c['asked'] for c, im in rows[k].get(window, []) if way in c.get('also', [])), None)
@@ -311,8 +321,8 @@ def main():
                                 d.text((x + 12, y + 12), 'NOT SEEN: no shape of the ride', font=small, fill=DIM)
                                 d.text((x + 12, y + 32), 'ran this way', font=small, fill=DIM)
                             else:
-                                d.text((x + 12, y + 12), 'NOT SEEN: no ride of this window', font=small, fill=DIM)
-                                d.text((x + 12, y + 32), 'reached this form', font=small, fill=DIM)
+                                d.text((x + 12, y + 12), 'NOT SEEN: no ride of this window' if k[2] == 'evolved' else 'NOT RIDDEN: this floor was ridden', font=small, fill=DIM)
+                                d.text((x + 12, y + 32), 'reached this form' if k[2] == 'evolved' else 'on the computer alone', font=small, fill=DIM)
             y += height + 2 * GAP
         leaf = leaf.crop((0, 0, width, y + 8))
         first, last = group[0][0], group[-1][0]

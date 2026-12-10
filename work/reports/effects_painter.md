@@ -1,5 +1,45 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 3:45 AM MT: THE SWEEP OF EVERY SHAPE ROOTED AT THE KNIGHT (the lead's fx50): 24 ids from the data, 15 rows looked at on the built page, FOUR NEW PAIRS NAMED TO THE SCENE BUILDER; one sheet of four leaves; no code of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): working pictures; nothing here is called finished or judged.
+
+THE ORDER (fx50, 2:38 AM): "A SWEEP OF EVERY WEAPON AND EVOLUTION THAT ROOTS A LINE, A BEAM, A CONE OR A THREAD AT THE PLACE OF THE KNIGHT (the list from the data, not from memory) ... One sheet at true size, computer and upright phone, one line a weapon: through him yes or no, and where yes the pair for SHAPES_UNDER_THE_KNIGHT ... Also the three you did not look at for the Blight Curse (the upright phone, the palest paving, a jump from foe to foe). Name each yes to the scene builder direct, with a copy line to me."
+
+HOW THE LIST WAS MADE (MEASURED on rides of the real rules, not from memory): every id of src/data/weapons.json (18 weapons, 6 fusions) ridden as the starter on Borderland Keep level 1, 6,000 steps, seed 20261202, and every shape the state lists scanned: a kind is ROOTED AT HIM where its root stood within `rider_body_radius_L` (src/data/settings.json, by name) of his place. No start of the game can give an evolved form (RunStart holds a starter and a mount; a form needs the rank cap and its relic at a chest, src/sim/weapons/recipes.ts), so for the LIST ALONE the script set the form on a second ride of each of the 18 (`--set evolved`; the scan is kept, no still is made of such a ride).
+- ROOTED LINES: blight_curse capsule (the first link only: 71 of 262 steps base, 80 of 294 evolved), frost_horn sector, greatsword sector, knight_lance capsule, saints_ray box, cathedral_of_dawn box, unbroken_charge capsule. No evolved form adds a rooted kind (the Sunderlance adds circles away from him).
+- A CHAIN BY THE PAINTER: spiked_flail and comet_flail. The rules list the ball's circle alone (spiked_flail.ts l.54); my painters lay the chain from his place to the ball with that item (src/world/effects/weapons.ts l.421 to 422; src/world/effects/comet.ts l.13). The list from the data would have missed them; they are in by what the painter draws.
+- NOT SWEPT, counted in the list: shots that leave his place and fly on (cinder_hatchets, longbow, the_wild_hunt); circles and rings about him (censer, iron_bulwark, pyre_nova, frostfire_maelstrom, the Cathedral's smoke, the Charge's circle); things laid away from him (fireball, iron_snares, plague_mire, rime_glaive, rune_stones, storm_falcons, thunder_bell, stormward_snares).
+
+WHAT WAS RUN (2:39 to 3:16 AM, ONE job at a time): the rides (assets-src/fx-curse/rooted_ride.mjs); the moments (rooted_moments.py: for each window the earliest step a shape runs from him to the right, down, to the left and up); ONE build of c7493e5c (exit 0); 19 still jobs of the built page (rooted_stills.py), 102 cells, each cut about the knight at the window's own pixels. Evolved forms that a real ride reached: the Blight Curse, Saint's Ray, the Spiked Flail (both windows). Not reached: the Lance, the Horn, the Greatsword.
+
+WHAT I SAW (my eye on every cell at true size: STATED, nothing of it measured; kit/FAULTS.md: parts pass through each other):
+- YES, through the horse and the rider with the foe up the screen, both windows: saints_ray box (plain and Eye of Dawn; the beam starts at the hooves and crosses the legs the other ways); cathedral_of_dawn box (the star of six and its glow over him); spiked_flail chain (plain and Morning Star of Ruin; left it crosses the front legs); comet_flail chain.
+- NO: knight_lance, unbroken_charge, frost_horn (each already under him: the pair stands), greatsword (the arc lies beyond him; none wanted).
+- THE BLIGHT CURSE'S THREE: the upright phone YES; the palest paving (level 5) YES; a jump from foe to foe lies over the foe it leaves (as ruled) and a jump that passes him is drawn over the horse and the rider: YES. All one pair, ['blight_curse','capsule'], the scene builder's cure 3a37bc22 (head 5fa9adb3), which is not under this head and was not seen by me on a page.
+
+NAMED (3:40 AM, direct to the scene builder, a copy line to the lead): ['saints_ray','box'], ['cathedral_of_dawn','box'], ['spiked_flail','circle'], ['comet_flail','circle'].
+
+PICKS (mine, rule 24 (1); each beside its line):
+- NEAR 15 and WIDE 35 degrees: how near a way must lie to be called that way (rooted_moments.py l.39).
+- AFTER 3 steps: a shape of one step is shown three steps on, when the vine has grown out (l.40); 0 for the Cathedral, whose star has faded by then (`--after 0`).
+- CELL 320 px, JUMP 480 px, LIFT 0.4 L (rooted_stills.py l.26 to 28): the knight whole and the root of the shape on every side of him.
+- The root rule by `rider_body_radius_L` (rooted_moments.py l.71).
+- The shots are not swept: they leave his place within a step or two and are in flight after.
+- For the two flails the ball goes under him with the chain (one item): right, left and down the ball does not touch his picture.
+- The Ray's and the Cathedral's tells are boxes of the same look: they go under him with the beam.
+- The evolved kinds from a ride with the form SET, for the list alone.
+
+THE SHEET (assets-src/fx-curse/proof/, by rooted_sheet.py; verdicts in rooted_verdicts.json; measures in proof/rooted-sweep.measures.json): leaf 1 the list of all 24 ids and their forms; leaves 2 to 4 the 15 rows, four ways a window. MEASURED by the script before a leaf is written: no two of the 102 cells are equal pixel for pixel; every cell is of the page of the head named, its tree clean (the page's own record); every cell is as large as its cut (nothing scaled). NOT MEASURED: whether a part is drawn through him; that is the eye's.
+
+MEASURED: one build of c7493e5c exit 0; `python3 -m py_compile` of the four scripts exit 0. No code of the game moved, so no test and no tsc is owed. MANIFEST not moved; no stored ride moved.
+
+NOT DONE: the evolved Lance, Horn and Greatsword on the page (no ride reached the chest; by the scan they add no rooted kind); the iPad and the sideways phone (not asked); the shots; a look at any of this on the scene builder's head.
+
+Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 2:27 AM MT: A FAULT OF THE FIRST TEN MINUTES, SEEN ON THE GAME'S OWN STILLS: THE BLIGHT CURSE'S THREAD IS LAID THROUGH THE KNIGHT; THE CURE IS THE SCENE'S ORDER, ASKED; ONE LEAF; NO CODE OF THE GAME MOVED (rule 24 (6) and (2))
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

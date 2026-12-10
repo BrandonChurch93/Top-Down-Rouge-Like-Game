@@ -70,3 +70,16 @@ A working picture under the guard (fx20). No take was made. `thread_look.py` mak
 
 PICKS: AFTER 3 steps (the vine has grown out, the strike is laid); CELL 640 by 480 of the window's own pixels about the thread's middle; three moments of the first two and a half minutes of the ride, each a thread longer than 1.8 L within 25 degrees of straight up.
 
+## The sweep of every shape rooted at the knight, Dec 10, 2026, 3:45 AM MT (the lead's fx50; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+How it is made again, one job at a time:
+1. `node assets-src/fx-curse/rooted_ride.mjs --weapon <id> --level LA1.1 --window wide --out <dir> [--until N] [--set evolved]`: a ride of the real rules with that weapon as the starter, seed 20261202, and a scan of every shape listed. `--set evolved` sets the form for the list alone and writes the scan only.
+2. `python3 assets-src/fx-curse/rooted_moments.py <scan> [--jumps] [--balls] [--after N]`: the kinds rooted at him and, for each, the step it runs to the right, down, to the left and up. `--jumps` for the Blight Curse, `--balls` for the two flails, `--after 0` for the Cathedral.
+3. One build of the head (`node tools/build.mjs`), the tree clean.
+4. `python3 assets-src/fx-curse/rooted_stills.py <moments> --replay <ride.json> --out <cells>`: one still a step of the built page, cut about the knight.
+5. Look at every cell; write `rooted_verdicts.json` (through him yes or no, and what a fresh eye would fault).
+6. `python3 assets-src/fx-curse/rooted_sheet.py --cells <cells> --lists <dir> --verdicts assets-src/fx-curse/rooted_verdicts.json --main <sha> --head <sha> --out assets-src/fx-curse/proof`: proves no two cells equal, every cell of the head clean and as large as its cut, then writes the leaves and `proof/rooted-sweep.measures.json`.
+
+PICKS: NEAR 15 and WIDE 35 degrees, AFTER 3 steps (rooted_moments.py l.39 to 40); CELL 320, JUMP 480 px, LIFT 0.4 L (rooted_stills.py l.26 to 28); LABEL 600, CAP 40, LEAF 2500 px (rooted_sheet.py l.49 to 53). The root rule reads `rider_body_radius_L` of src/data/settings.json by name.
