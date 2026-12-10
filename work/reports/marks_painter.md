@@ -42,6 +42,96 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 213: THE MUTATION SWEEP OF MY OWN FILES, ITS FIRST PIECE: THE MAP OF ALL 29 FILES OF src/world/marks/ AND FIVE FILES SWEPT AND ANSWERED (track.ts, fork-trail.ts, box-fade.ts, status-item.ts, index.ts). FIVE NEW TEST FILES, 134 TESTS; NO PAINTER CHANGED, NO FAULT OF PAINT FOUND. FOUND: 34 OF box-fade.ts's 58 STATEMENTS WERE ASKED BY NO TEST OF THE LIST. THIS HEAD STANDS OVER MAIN 57b00891 BY ONE MERGE OF MAIN (f0813854). TESTS ALONE: NOTHING CHANGES IN THE GAME
+
+THE ORDER, STATED by the lead: mp168 (4:45 AM MT, Dec 10): "After them a mutation sweep of your own files, tests alone, or a loan by your own pick; one line to me with which" (my line: the sweep, PICK 110). mp169 (5:43 AM): "MAIN IS NOW 57b00891ece29f0883179de1aeb3f2093a1a3a6c ... Your next ONE head stands over this main by ONE merge of main, never a rebase, never force". DONE SO: the merge is f0813854aed6185ec93596532c94c29aa07916cb (parents c9935ee1, MARKS 212, and 57b00891; it merged by itself, no line by hand), and this head is the one commit over it.
+
+### WHAT A SWEEP IS HERE (the method, so that the figures can be weighed)
+
+- A CHANGED COPY: one file of src/world/marks/ with ONE small change (the file is read as a tree by the builder's own reader, `rolldown/parseAst`, and the change is made at a place of the tree, never by a search of the text). The changes: `+ - * /` swapped, `< <= > >=` swapped and turned, `===` and `!==` swapped, `&&` and `||` swapped, a leading `-` or `!` dropped, a test turned to "always" and to "never", a number changed (never in numbers.ts: its numbers are the data's names), `true` and `false` turned, a statement that is a call or an assignment taken out, `+=` and `-=` swapped, `Math.min`/`max`, `floor`/`ceil`, `cos`/`sin` swapped, `++` and `--` swapped.
+- A copy that every test passes shows a line whose law no test holds, OR a change that tells nothing (an equivalent). Which of the two is MY READING of the line, said copy by copy in the test files' headers; it is no proof.
+- WHERE: in shadows of the tree (out/work/marks/a20/s0 to s5, 210 MB each); the real tree is never written by the tool. WHICH TESTS: for each copy the tests of THE LIST that reach its statement, by ONE counted pass of the whole list (shadow s0); the fast ones (under 5 s) first, the slow ones only for a copy that lived, and only where said. tests/world/marks/screens.test.ts is left out in the shadows (it needs .git and out/). A kill by a test that ran out of time is no kill (the figures below hold none: checked file by file).
+
+### PICKS (rule 24 (1)), each with its reason
+
+- PICK 112, THE SWEEP COMES IN PIECES, A HEAD A GROUP OF FILES; this head is the map and the five smallest answered whole. WHY: the 29 files give 17,331 changed copies (MEASURED); on these 4 cores the five files and four more took some 65 minutes of running (5:54 to 6:59 AM); the whole is many hours, and a head of hundreds of clauses could not be read.
+- PICK 113, THE TOOL IS MY OWN SCRATCH (out/work/marks/a20: ast.mjs, mut.mjs, run.mjs, kill.mjs, instr.mjs, cov.sh, shadow.sh, show.mjs, final.mjs) AND IS NOT COMMITTED. WHY: the repo holds no such tool and package.json is not mine; a tool for every seat is the lead's to order. ITS COST, said: the measures of this head cannot be run again from the repo. If the lead wants it kept, it tidies into src/world/marks/dev/ as one piece.
+- PICK 114, A LIVING COPY GETS A CLAUSE ONLY WHERE THE FILE'S OWN WORDS STATE A LAW IT BREAKS; the others are named in the test's header with the reason they tell nothing. No clause chases a figure. WHY: a test that pins a line no law stands on turns every later honest change of that line red for nothing.
+- PICK 115, MEASURED AGAINST THE LIST ONLY (the list this seat runs at every head), not the whole `npm test` (the rule). A test outside the list may hold more than is said here.
+- PICK 116, THE 4 STATEMENTS OF numbers.ts THAT NO TEST REACHES ARE NOT ASKED (l.50, 903, 920, 1681: the guards of a plan without its table). WHY: to reach them a test must hand the data's reader a false plan; the data and its reader are not mine.
+- PICK 117, box-fade.ts IS HELD BY ITS OWN FUNCTION, place by place, and not through paint.ts. WHY: the steps run only where the fading listing of edge-fade.ts gives a mark back (paint.ts, the end of `edgesLess`); I know no mark of the game that does, and a law of the file is the same whoever calls it. WHETHER THE GAME EVER LAYS A STEP: UNKNOWN (a row for the keeper).
+- PICK 118, AFTER THIS HEAD THE SWEEP GOES ON (field.ts, notch.ts, clamp.ts, facing.ts are swept and not yet judged; then the larger files), a head a group, unless the lead names other work.
+
+### WHAT IS BUILT (five new test files in tests/world/marks/; each header names the copies it stops, the law in the file's own words, and the copies it leaves with the reason)
+
+- track-guards.test.ts (20 tests), of track.ts `laneTrack`: no track of a card with no breadth or a place that is no number, and nothing laid then; no part lit at the tell's first frame; the lit stretch from the shooter's end to the tell's share; the surround grown by its width; it never throws.
+- fork-trail-places.test.ts (14 tests), of fork-trail.ts `forkTrail`: WHICH places the dust is handed, to the step: the first `clearL` from the wall's point, each a `stepL` on, as far as a place lies `clearL` behind the front; fewer than two lay nothing. The fork's dust is asked to be the Fox's own dust of those places, part for part. FOUND by the sweep: a copy that reckons the trail's length from the SUM of the two ends' x passed fork-trail.test.ts (on its arms the fault nearly cancelled itself).
+- box-fade-steps.test.ts (23 tests), of box-fade.ts `boxFade`: the whole lines less every box grown by the length; one laying a step; each place laid once, at the strength of the nearest box; nothing in a box; no length or no step: the lines less the boxes themselves; a shape whole in one box laid as it came.
+- rows-guards.test.ts (38 tests), of index.ts: `installField` with no pack registers NOTHING and says false (held by no test before); the rows that are no danger (the facing blade, the fork's trail, the 31 status rows) lay NOTHING in the place of a painter that threw, and the throw is said once; a danger (hazard, warning, arena) lays its one plain line there, for every size above nothing and none for no size; a throw that is no Error is said by its own words.
+- status-item-make.test.ts (39 tests), of status-item.ts `pictured`: a status row is of ONE make: with the picture of one word gone, or flat (no breadth or height, or under nothing), every row with that word is by code WHOLE and every other row from the pictures; a picture one wide or one tall is a picture; no pack, or a sink that lays no picture: by code.
+- NO file of src/ is changed. No number of the game is typed (the sizes, places and boxes are the tests' own; `stepL`, `clearL`, the colours and the frames are read by name). tests/world/marks/limits.test.ts is not changed: it asks its one clause of each new file by itself.
+
+### MEASURES (all MEASURED on my machine, Dec 10, unless said)
+
+- THE MAP, one counted pass of THE LIST over the merged tree (shadow s0, 5:49 to 5:54 AM): 4,479 counted statements in the 29 files; 96 reached by no test of the list: box-fade.ts 34 of 58 (l.45 to 59, 74 to 99, 116 to 118); edge-fade.ts 32 of 570 (l.183, 211, 308 to 314, 335, 399 to 400, 962 to 965, 1030 to 1047); hole.ts 8 of 422 (l.175 to 177, 642 to 645, 754); shapes.ts 7 of 259 (l.424 to 431); paint.ts 6 of 969 (l.795 to 796, 1466 to 1468); chevrons.ts 4 of 137 (l.199 to 200, 221 to 222); numbers.ts 4 of 131 (PICK 116); bolt-one.ts 1 of 162 (l.363). NOT MEASURED AGAIN with the new tests in.
+- THE CHANGED COPIES, 17,331 in the 29 files: paint 3,708; edge-fade 2,066; hole 1,691; edge-ends 1,351; shapes 1,107; sweep 918; status 850; wall-cut 757; gust 741; bolt-one 603; chevrons 565; trail 349; fissure 331; numbers 265; teeth 243; toll 239; dive 239; shock 217; facing 177; clamp 170; box-fade 169; field 165; notch 165; fork-trail 79; status-item 74; track 54; index 38; seam.ts and status-words.ts give none.
+- THE FIVE FILES, BEFORE (THE LIST as MARKS 212 left it, the fast tests) AND AFTER (the new file of each):
+
+| file | copies | failed a test before | ran out of time | passed every test | reached by no test | live after | 
+|---|---|---|---|---|---|---|
+| track.ts | 54 | 37 | 0 | 17 | 0 | 2 |
+| fork-trail.ts | 79 | 56 | 0 | 23 | 0 | 15 |
+| box-fade.ts | 169 | 38 | 1 | 32 | 98 | 27 |
+| status-item.ts | 74 | 62 | 0 | 12 | 0 | 4 |
+| index.ts | 38 | 21 | 0 | 17 | 0 | 1 |
+| the five | 414 | 214 | 1 | 101 | 98 | 49 |
+
+  So 151 copies that failed no test before fail one now, and 49 live, EACH NAMED with its reason in the header of its test file (my reading, PICK 114). ALONE, each new file fails: box-fade-steps 142 of 169; rows-guards 30 of 38; status-item-make 40 of 74 (the sizes of a mark are status-item.test.ts's). track-guards and fork-trail-places were asked of the copies that lived only (15 of 17; 8 of 23).
+- THE SLOW TEST marks.test.ts, asked alone of the copies that lived: status-item.ts 10 of the 12 (it failed none; the two not asked, n59 and n72, are failed by the new file); index.ts the one that lives, n28 (it lives there too). The copies of index.ts l.61 were NOT asked of it: the new file fails them. line.test.ts and edges.test.ts were asked of nothing.
+- GREEN OR RED AT THE FIRST RUN: NO RED FIRST is claimed, for there is no cure: track-guards, fork-trail-places, box-fade-steps and status-item-make were green at their first run; rows-guards was RED IN ONE of 36 at its first run by the test's own fault (fault 6 (d)). Each file grew after its kill check showed a gap (box-fade-steps 17, 22, 23 tests; rows-guards 36, 38; status-item-make 29, 39), every added clause green at its first run.
+- SWEPT AND NOT YET JUDGED (the next heads): field.ts 165: 136 failed, 1 out of time, 28 passed; notch.ts 165: 128, 0, 37; clamp.ts 170: 129, 0, 41; facing.ts 141 of its 177 asked: 117, 0, 24.
+- THIS HEAD (out/work/marks/a20/chk/, the final tree): tsc exit 0; THE LIST 261 files passed (261), 4,324 tests passed (4,324) (4,185 at MARKS 212; 134 new, and 5 more of limits.test.ts, one a new file), 320 s; skips PASS (149 rows: the kept list of main 57b00891); build exit 0, 0 outside addresses that could be loaded; dist deleted after. The chain was run TWICE: the first (7:00 AM) was RED IN tsc (fault 6 (g)) and stopped by me in THE LIST; cured, and the whole chain run again (7:01 to 7:11 AM). The sweep was stopped while the chain ran. The kill check of status-item-make.test.ts was run again after the cure of its types: the same 40 of 74.
+- NOT RUN: the whole `npm test` (the rule); the counted pass again; any slow test but marks.test.ts on the copies that lived.
+
+### MANIFEST AND THE STORED RIDES
+
+NOT MOVED: five new test files and the record; no file of src/, no rule and no data is touched, so no stored ride can move and src/data/MANIFEST.json is as main 57b00891 has it (`git status`: the five test files alone before the record). The merge of main brought what main holds and nothing of mine.
+
+### WHAT A PLAYER SEES
+
+Nothing changes in the game: this head is tests alone, so there is NO SHEET. What the tests ask is what the painters lay today.
+
+### MY OWN LIST OF FAULTS
+
+1. THE MEASURES CANNOT BE RUN AGAIN FROM THE REPO (PICK 113): the tool and its results are scratch on my machine.
+2. "TELLS NOTHING" IS MY READING OF 49 COPIES, NOT A PROOF. The weakest of them: the 15 of fork-trail.ts (guards that stand behind one another; a hair at a bound that only a place ON the bound would tell) and the 5 of box-fade.ts where a corner stands ON a side.
+3. THE SET OF CHANGES IS MY CHOICE. A law that none of them breaks (a wrong colour's name, a part left out of a list, an order of two layings) is not found by this sweep.
+4. box-fade.ts IS HELD AS A FUNCTION; whether the game lays its steps at all is UNKNOWN, and if it never does, 23 tests hold code no player sees. I did not take the code out: that would be a change of a painter on a guess.
+5. THE MAP IS ONE PASS: a statement a test reaches only on some runs would be counted as that run had it. The 62 unreached statements beyond box-fade.ts and numbers.ts are NOT answered in this head.
+6. SLIPS OF MINE, said, not hidden: (a) in my mail of the crops to the lead I wrote "read 5:46 AM MT" without reading the clock (read right after: 5:47:52); (b) the first results were measured on the tree BEFORE the merge, and the merge was made while a sweep ran: stopped at once, the shadows built anew, everything measured again on the merged tree; (c) before the merge the tool counted a kill by a test of tests/scenes/level/coming-border.test.ts that had only run out of time under load (index.ts n26); the tool now tells the two apart; (d) rows-guards.test.ts was red in one at its first run: I took a hazard with `edges` to lay something on a bare sink; it lays nothing there, rightly; (e) the first slow pass was started with 25 slow files as its ground, stopped and narrowed to marks.test.ts; (f) I started four kill checks in the shadow where the slow pass was running (the tool's default shadow, not the one I meant): a changed copy of status-item.ts stood in that SHADOW for some seconds, the slow pass lost two copies (n59, n72, not asked again); every shadow was compared with the real tree and put back; the real tree was never touched; (g) the first chain of this head was RED IN tsc: status-item-make.test.ts wrote into a read-only map of the pack's type (vitest does not check types); cured by a type of the test's own, the chain run again whole, and the kill check of that file run again after; (h) the header figures of box-fade-steps.test.ts, rows-guards.test.ts and status-item-make.test.ts were written after their last kill checks (comments alone changed after; and the types of (g), checked again); (i) my answer to the scene builder bore "6:52 AM, reckoned": the clock read 6:46:51 right after.
+7. THE 4 FILES SWEPT AND NOT JUDGED may hold a real fault of paint; I have not looked. STATED from the list of field.ts alone: the count of a number's digits with `Math.floor` turned to `Math.ceil` (l.126) passes every fast test.
+
+### LOOKED AT / NOT
+
+LOOKED AT: every one of the 49 living copies against its line (the reasons in the headers); the lines of paint.ts where the steps of box-fade.ts are laid (`edgesLess`, its end). NOT LOOKED AT: any picture (none is made); the living copies of field.ts, notch.ts, clamp.ts, facing.ts; the 20 files not swept.
+
+### OWED OF THIS PIECE, EACH A ROW NAMED TO THE KEEPER
+
+- THE STEPS OF box-fade.ts: does any mark of the game reach the loop at the end of paint.ts `edgesLess`? UNKNOWN; mine, on nothing.
+- THE 62 STATEMENTS OF MY FILES THAT NO TEST OF THE LIST REACHES (edge-fade 32, hole 8, shapes 7, paint 6, chevrons 4, bolt-one 1; the lines above), and the 4 of numbers.ts not asked (PICK 116): mine, on nothing.
+- THE SWEEP OF THE OTHER 24 FILES, a head a group (PICK 118): mine, on nothing.
+- STANDING: the wired test on the REAL fork waits on c8e9b512 in a main (it is NOT in main 57b00891: no such object here); O2650 (the plain cones' one box a side, a measure owed); O2649 (on the look sample); the drop of O2573 (on O2565).
+
+### MAILS READ
+
+- THE KEEPER (5:25 AM, low): OWED rev 241: O2650 and O2649, new, mine; my 5:21 mail laid in rev 242. No answer owed.
+- THE LEAD, mp169 (5:43 AM): the new main and the ONE merge (done); MARKS 206 to 212 not listed until his look; crops of rows 3 and 4 of my sheet at true size asked: SENT (two pictures, about 5:47 AM); my sighting of the status rows under the rider asked of the keeper as a row.
+- THE SCENE BUILDER (6:45 AM, high): O2654, that sighting, is his; three things asked. ANSWERED (the place, MEASURED on MARKS 212: step 4383 of replays/la1-1-none-seed-0.json; and that I hold NO broken law: addendum 029 rule 5 and his own pick put a row under the knight). HIS WORD (6:50 AM): no change, the list stands as ruled; my two kinds of cure named to the lead as his word first.
+- THE PROBER (6:51 AM, low): `git prune-packed` is open to a seat whose count says some hundreds, on his terms (all pushed, the machine quiet). NOT DONE before this head: my count is read after the push, and nothing is pruned unless it says some hundreds.
+
+Clock read 7:12 AM MT, Dec 10, 2026; 10,182 working minutes.
+
+
 ## MARKS 212: THE KEEPER'S ROW O2552, THE DARK SPIKE OVER THE KNIGHT AT HIS FIRST HIT OF THE STORED RIDE OF LEVEL 1: IT IS THE FACING BLADE, AS RULED; NO FAULT OF PAINT FOUND, NO PAINTER CHANGED. A SHEET FIRST, THEN A LAW HELD ON THAT RIDE (6 tests, green at their first run, 8 teeth). THE LOOK IS OPEN FOR BRANDON'S EYE. O2573: THE BARE DIAMOND IS ALREADY CURED IN MARKS 211 b5100b44; THE DROP WAITS ON O2565 (PICK 109). TESTS ALONE: NOTHING CHANGES IN THE GAME
 
 THE ORDER (the lead's mp168, 4:45 AM MT, Dec 10), STATED by him: "your two rows that wait on nothing in the keepers rev 240, O2552 (the dark spike over the knight at his first hit of the stored ride of level 1) and O2573 (the bare diamond above the point of the notch), failing test or sheet first, ONE head over b5100b44. After them a mutation sweep of your own files, tests alone, or a loan by your own pick; one line to me with which." The keeper's rev 240 is NOT READ by me (my tree holds rev 223); the two rows are taken in the lead's words.
