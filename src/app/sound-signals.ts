@@ -147,10 +147,10 @@ export function linesSentHere(): string[] {
  * The role the carried file gives a control, by the id it is pressed by (compose's `controlId`; a stepper by
  * either of its arrows): the first such element, at any depth. Null where the file is not held or holds no
  * control of that id: a thing that takes no press (a word, a picture) has no sound of a press.
- * NOT DONE, in the report: a control a binder makes is not in the carried file (a row of the Settings, a slot of
- * the keys; MEASURED on the walk of tests/app/sound-lines.test.ts), so it has no role here: a row of the Settings
- * is heard by what it changed, another such control sounds iron where its press is taken, and none sounds
- * locked where it is refused. The exact cure is the composer's: the role on each control it composes.
+ * A control a binder makes is not in the carried file (a row of the Settings, a slot of the keys; MEASURED on
+ * the walk of tests/app/sound-lines.test.ts), so it has no role here: a row of the Settings is heard by what it
+ * changed, another such control sounds iron where its press is taken, and none sounds locked where it is
+ * refused. The reader of a core no page stands over; a page reads `roleAmong`.
  */
 export function roleOn(file: LayoutFile | null, control: string): string | null {
   if (file === null) return null;
@@ -168,6 +168,18 @@ export function roleOn(file: LayoutFile | null, control: string): string | null 
     return null;
   };
   return walk(file.elements);
+}
+
+/** A control as the composer makes it, of what is read here: the id it is pressed by, and the role its element has in the file laid (src/ui/compose.ts, Control). */
+export interface Drawn { id: string; role?: string }
+
+/**
+ * The role of a control among those the page drew, by the id it is pressed by (a stepper's arrow by its own):
+ * what the player pressed on, a binder's control and a dead one too. Null where none of that id is drawn, or
+ * the composer told no role of it: a press on nothing sounds nothing.
+ */
+export function roleAmong(controls: readonly Drawn[], control: string): string | null {
+  return controls.find((drawn) => drawn.id === control)?.role ?? null;
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
