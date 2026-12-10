@@ -3303,7 +3303,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.path = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -4317,7 +4317,16 @@ export class SceneModel {
       }
       const flashed = this.flashAt.get(e.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
-      if (carries(e, FLAG.stunned, now)) it.flags |= FLAG.stunned;
+      // THE TWO TICKS OF A HOLD (kinds.ts, DrawItem.heldSince, heldUntil; kit/REQUESTS.md R212: "a held living
+      // body's item says `heldSince` and `heldUntil` (the scene's heldSinceOf, Enemy.stunUntil) and wears the
+      // bit reduceMotion while the option is on"): with the bit `stunned`, both or neither. The first tick is
+      // the scene's memory of this hold, and this picture's tick where the scene was not ticked with the state.
+      if (carries(e, FLAG.stunned, now)) {
+        it.flags |= FLAG.stunned;
+        it.heldSince = this.moments.heldSinceOf(e.id) ?? now;
+        it.heldUntil = e.stunUntil;
+        if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+      }
       if (carries(e, FLAG.slowed, now)) it.flags |= FLAG.slowed;
       if (!e.targetable) it.flags |= FLAG.untargetable;
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
@@ -4379,7 +4388,9 @@ export class SceneModel {
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       // His status marks (kit/REQUESTS.md R62): one item a fact he carries, right after him, so that each
       // lies over him and under the body in front of him, as the marks of his own picture did.
-      const flags = it.flags;
+      // They are handed his bits less the option's (R212 names "a held living body's item" and no mark of
+      // his): a mark that is to know the option says it of its own, as the thaw's does below.
+      const flags = it.flags & ~FLAG.reduceMotion;
       const facing = it.facing;
       // The ice of the weapons' Freeze (kinds.ts, STATUS_FROZEN; R78): the rules' own word of what he
       // shows; it stands in the place of the stun's mark, last of his marks, so the ice lies over them.

@@ -13,12 +13,13 @@
 // dead body ... and every other item".
 // The two words are not under this branch yet: the test reads them by their names. The ticks are the test's
 // own counts; no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { FLAG, STATUS_FROZEN } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (a named number of its own). */
@@ -27,6 +28,17 @@ const TEST_MS = 60_000;
 const HOLD = PHASE_1_WINDOWS.length + 1;
 const MORE = PHASE_1_WINDOWS.length;
 const HALF = 0.5;
+
+/** The dead are listed for a painter alone (model.ts, the bodies that died): one of the test stands in. */
+let painted = false;
+function paint(): void {
+  register('enemy', ANY, ANY, () => {});
+  painted = true;
+}
+afterEach(() => {
+  if (painted) unregister('enemy', ANY, ANY);
+  painted = false;
+});
 
 interface Held { heldSince?: number; heldUntil?: number }
 const held = (it: DrawItem): Held => it as unknown as Held;
@@ -124,7 +136,7 @@ describe('R212: the two ticks of a hold on a held living body\'s item', () => {
       expect(held(ice[0]!).heldSince).toBeUndefined();
       seen++;
     }
-    expect(seen).toBe(HOLD - 1);
+    expect(seen).toBe(HOLD);
   }, TEST_MS);
 
   it('a state the scene was not ticked with: the first tick is the picture\'s own', () => {
@@ -161,7 +173,8 @@ describe('R212: the two ticks of a hold on a held living body\'s item', () => {
     expect(bodyOf(step(b), e.id).flags & FLAG.reduceMotion).toBe(0);
   }, TEST_MS);
 
-  it('a dead body\'s item says neither, held as he died or not', () => {
+  it('a dead body\'s item says neither, though he died held', () => {
+    paint();
     const b = bed();
     const e = b.body;
     const until = b.state.clock.tick + 1 + HOLD;
