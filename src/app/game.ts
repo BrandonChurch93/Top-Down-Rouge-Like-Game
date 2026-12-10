@@ -2310,6 +2310,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     pressControl(id) {
       refresh();
       if (!core.pressed()) return false;
+      pressedOn(id);
       const ask = core.onLandAsk;
       // While the rest of a kit in two parts comes the ride such a press begins stands when the kit is whole,
       // not when the call returns (`toolWaits`); a driven page's kit is never in two parts.
