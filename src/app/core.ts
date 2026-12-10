@@ -68,6 +68,8 @@ import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
+import { doorsEarned } from './earned-doors';
+import type { Stages } from './earned-doors';
 import { CLEAR, settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
@@ -1977,7 +1979,11 @@ export function createCore(options: CoreOptions): Core {
     const hadOverlay = state.run.overlay;
     const sent = handAsks(state, bodies);
     if (sent === null) return true;
+    // The stages the build holds before the step: one told that it held already is none gained (`earnDoors`).
+    const stages: Stages = { ...state.build.mutation };
     const report = sim.step(sent);
+    // Main's earned doors, heard before the ride's end is settled: a door of the step that ends a ride is the profile's still.
+    earnDoors(report.events, stages);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
     if (leaving !== null) {
@@ -2196,6 +2202,25 @@ export function createCore(options: CoreOptions): Core {
       draft.revealed.push(id);
       if (!draft.fresh.includes(id)) draft.fresh.push(id);
     });
+  }
+
+  /**
+   * MAIN'S EARNED DOORS (OWED O286 with O354's doors; kit/REQUESTS.md R42; game-plan/GAME-PLAN-exact-rules.md
+   * l.145, I3: "Show Codex locked with the first boss kill condition and Stable locked with the first mutation
+   * condition until earned"). What earns each is src/app/earned-doors.ts (its two picks); the door is written
+   * here at the step whose events tell it, at once (l.121, H2: account changes commit at once), so a ride
+   * closed or lost after it keeps the door (the save's pick, src/app/save/account.ts, `doors`). Written once a
+   * door. A run given from outside (a replay, a capture) is none of the profile and writes none; a page that
+   * reads only writes none (l.129, H6). With no save the account kept in memory takes it, as it takes a clear.
+   */
+  function earnDoors(events: readonly SimEvent[], held: Stages): void {
+    if (!ours) return;
+    const have = account().doors ?? [];
+    const won = doorsEarned(events, held).filter((door) => !have.includes(door));
+    if (won.length === 0) return;
+    if (saves === null) { kept = { ...kept, doors: [...(kept.doors ?? []), ...won] }; return; }
+    if (readsOnly()) return;
+    void saves.changeAccount((draft) => { for (const door of won) if (!draft.doors.includes(door)) draft.doors.push(door); });
   }
 
   function away(): { state: State; why: string } | null {
