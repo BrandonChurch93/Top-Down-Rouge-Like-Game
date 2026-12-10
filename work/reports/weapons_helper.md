@@ -2,6 +2,89 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LENT BY THE ENEMIES' BUILDER: THE PACK FLANKER IN PURSUIT CROSSES THE KNIGHT. MEASURED; THE PLAN FORBIDS IT BY NO LINE; NO TEST WRITTEN (Dec 10, 2026, 11:53 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src, no test, no commit but this record. The whole `npm test` was NOT RUN.
+
+THE LEND (the enemies' builder's mail of 11:48 AM MT): on his head 1b7666af00ee8c8516c09d0b4ecc9336e6264958 (O969, the
+chase that ends at touch; the Pack Flanker left out by his PICK 2) "MEASURE ... a regular and an elite Pack Flanker of
+each land, set on the far side of a knight who stands, 1,500 ticks: the nearest centre to centre in pursuit against the
+sum of its radius and rider_hurt_radius_L, and against rider_body_radius_L; how many ticks inside each; whether it
+touches (l.26, l.27) while crossing. ... Then the failing test alone in a NEW file under tests/sim/enemies/, if the plan
+forbids what you measure; if the plan allows it, say so with the line and write none."
+
+HOW IT WAS MEASURED (two scratch files under tests/sim/enemies/, run alone on 1b7666af checked out detached, then
+removed; nothing committed; their printed figures are /tmp/flank/measure2.txt and /tmp/flank/real.txt, not kept in the
+repo). Every figure of the game was read from the data (settingNumber, proseNumber, the body's own radius).
+1. THE ENEMIES' BED (tests/sim/enemies/driver.ts, makeBed at each land's first level; the rider a stub who stands): the
+   land's Pack Flanker (the roster body the module gives that role: Gargoyle Hound, Dire Wolf, Marsh Leech, Jackal
+   Raider, Snow Stalker, Hellhound, Gloam Hound, Brazen Eye-Wheel), regular and elite, set twice flank_near_L (3.40 L)
+   from him on the half that is NOT its assigned one, three starts (square to his line, and a half quarter ahead and
+   behind of that), 1,500 ticks. 48 rides. Command: `npx vitest run tests/sim/enemies/flank.scratch.test.ts`, 1 passed.
+2. THE REAL LOOP (createSim, buildModules, StandRider of tests/sim/integration/bed.ts, keptAlive, the view of 1,
+   BED_SEEDS[0]): LA1.1 and LA7.1, a regular and an elite of the land's Pack Flanker put the same way after the first
+   step, its health set back each tick so the knight's weapons do not end the measure; 1,500 world ticks; the knight's
+   riderHit events from that body counted by the attack's name. 4 rides. 1 passed.
+
+MEASURED, the bed (the data: rider_hurt_radius_L 0.32, rider_body_radius_L 0.36, flank_near_L 1.70, flanker_side_offset_L 0.85):
+
+| Body | radius | touch reach (radius + hurt) | nearest centre to centre in pursuit | ticks in touch reach, in pursuit | of them with contact on | ticks its centre inside his body circle (0.36) | times it entered touch reach; longest stay | longest stay inside his body circle |
+|---|---|---|---|---|---|---|---|---|
+| regular (Light, Graze by touch), every land | 0.24 | 0.56 | 0.007 to 0.010 L | 115 to 147 of 978 | all (LA7 from square: 118 of 129) | 71 to 91 | 6 to 7; 21 to 22 ticks | 13 to 14 ticks |
+| elite (Elite, Hit by touch), every land | 0.43 | 0.75 | 0.010 L | 125 to 172 of 853 to 936 | all (LA7 from square: 161 of 172) | 52 to 78 | 5 to 7; 26 to 28 ticks | 13 ticks |
+
+Lands 1 to 6 and 8 give the same figures to the digit for each start (LA7's three differ: its land's own rule). On the
+first way to its half it is in touch reach with contact on for 52 to 75 ticks BEFORE it is on its half. It never stands
+on him: each stay is a passage (its stride at Run 0.0533 L a tick), and the passages go on for the whole ride, because
+its own cut carries it back over his line and it then walks back across him to its side. So: YES, its circle crosses
+his hurt circle and its centre crosses his body circle, to 0.007 L of his centre; and YES, it touches while crossing.
+
+MEASURED, the real loop (the knight moved 0.0000 L in each ride; 1,500 world ticks):
+
+| Ride | nearest in pursuit | ticks in touch reach | ticks its centre in his body circle | hits he took from it |
+|---|---|---|---|---|
+| LA1.1 Gargoyle Hound regular | 0.001 L | 153 | 95 | Cut-in 4 (Hit), contact 5 (Graze): each contact but the first 39 to 40 ticks after a Cut-in, the body in pursuit 0.528 to 0.543 L off on the far half |
+| LA1.1 Gargoyle Hound elite | 0.010 L | 132 | 65 | Crossing Pair 5 (Hit), contact 7 (Hit): 4 in its recovery 30 ticks after the card's hit (it lands 0.650 L from him, inside its touch reach of 0.75), 3 in pursuit 30 ticks after those, 0.577 L off |
+| LA7.1 Gloam Hound regular | 0.007 L | 140 | 87 | Cut-in 4, contact 3 |
+| LA7.1 Gloam Hound elite | 0.007 L | 183 | 87 | Crossing Pair 4, contact 9 |
+
+WHAT THE PLAN SAYS (read at game-plan/ on 1b7666af; STATED):
+- ENEMIES-behaviours.md l.125 gives the Pack Flanker a goal that is not the knight ("Approach that point from a
+  `flanker_side_offset_L` 0.85 L on the side assigned at spawn"; "within 1.70 L seek the attack or continue at Run
+  toward that side") and names ONE thing its way does not cross: "its small wings help read the pounce, not cross
+  walls". l.129 and l.133 name the others: "If a wall blocks that half", "would cross a blocked surface", "A solid
+  obstacle ends travel". The knight is in none of l.119 to l.141.
+- The card itself carries the body over him: l.129 "From 0.70 to 1.60 L ... Lock toward the predicted intercept",
+  l.133 "0.26 s, 1.50 L long", l.144 "Each cut advances 1.50 L over 0.26 s with a 0.52 L wide and deep leading body".
+  A cut locked on a knight who stands, from the side point 0.85 L off, ends 0.65 L past him (MEASURED above: the
+  elite's landing, 0.650 L off on the far half).
+- l.26 makes the crowd's collision with him soft ("Use soft body circles around the feet"; "Light bodies gently
+  yield to the mount"); BALANCE-feel.md l.191 calls it "soft crowd push-through collision" and l.249 counts the
+  overlap instead of forbidding it ("Each simultaneous small-body overlap multiplies knight speed by
+  `rider_small_crowd_mult`"). For the Heavy and the Elite l.26, BALANCE-feel.md l.250 and GAME-PLAN-systems.md l.105
+  speak of the MOUNT riding into the body ("pushing directly against one slides the knight smoothly around its
+  circular flank"; "heavy ones block a direct pass"), and say nothing of the body walking into a knight who stands.
+- l.27 makes the touch on the way a plain touch: "First eligible overlap lands immediately"; "Graze is normal touch;
+  Heavy Shieldbearer and scheduled elites deal Hit by touch"; its list of bodies that do not touch is "No air,
+  underground, birth or protected arrival contact; a striking enemy uses its card" (MEASURED: no contact hit landed
+  while a body was in its strike). "A lingering overlap can hit again only after both are clear": the elite's hit by
+  touch in its recovery is that line's own.
+
+MY READING: THE PLAN ALLOWS WHAT IS MEASURED; by the lend's own word no test is written. Two things I do NOT settle
+and name instead (neither is the plan's):
+1. The lead's ruling of 8:47 AM MT ("the chase ends at touch", STATED from the enemies' builder's record, his words
+   read there and not in a mail to me) names "the chase". The plan's own word for the Pack Flanker's way to its half
+   is the same: l.129 "keep chasing without a tell until the lane opens". Whether the ruling reaches it is the
+   lead's to say. If it does, the cure is not the undo of PICK 2 as it stands (`to === state.rider.pos` dropped): a
+   Pack Flanker stopped at touch on the far half would stand there for good, since its card starts only "after
+   approaching the assigned half" at 0.70 L or more, and its touch reach is 0.56 L (0.75 L the elite's). STATED by
+   reading, not run.
+2. Whether a body of the Elite row (0.43 L; BALANCE-feel.md l.250, "resist sideways push") may pass through a knight
+   who stands, when he may not ride through it outside his safety: the plan's lines are worded on his ride alone.
+   UNKNOWN to the plan. PICK of mine: no test on it. To undo: a test in tests/sim/enemies/ that the centre of an
+   elite Pack Flanker in pursuit stays `radius + rider_body_radius_L` or more from a knight who stands, once the lead
+   rules it.
+
 ## O2706, LENT BY THE ENEMIES' BUILDER: AN EVENT IS TOLD ONE TICK AFTER A MIDDLE BOSS'S DEATH; THE MEASURE AND THE FAILING TEST ALONE (Dec 10, 2026, 11:43 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src. No cure. The whole `npm test` was NOT RUN.
