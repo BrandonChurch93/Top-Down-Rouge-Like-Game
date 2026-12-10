@@ -937,8 +937,8 @@ export function createSaves(options: SavesOptions): Saves {
    * NOT DONE, the words' owner's: the notice such a page shows is the other tab's ("open in another tab"),
    * true only while that page lives; no line of src/data/text.json says that the progress changed.
    */
-  async function standAside(): Promise<void> {
-    movedAway = true;
+  async function standAside(why: 'moved' | 'held'): Promise<void> {
+    movedAway = why === 'moved';
     lose();
     await showStore();
   }
@@ -1437,7 +1437,7 @@ export function createSaves(options: SavesOptions): Saves {
           // that does not read whole, the banner stays as it was and a launch is the return.
           try {
             const found = await accountShown(tabs === undefined ? null : await door.read(KEY.claim));
-            if (found.kept !== null && tabs !== undefined) await standAside();
+            if (found.kept !== null && tabs !== undefined) await standAside('moved');
             if (found.kept !== null || found.torn) return not('moved');
           } catch {
             return not('shut');
@@ -1451,15 +1451,22 @@ export function createSaves(options: SavesOptions): Saves {
           if (tabs !== undefined && token === null) {
             // The store answers again and the profile may be another page's by now. What this page holds is not
             // written over it and is not thrown away (H7, l.131: "do not overwrite it automatically; offer
-            // export of temporary progress"): without the claim the banner stays.
-            if (!(await tabs.claim.take())) return not('held');
+            // export of temporary progress"). Where another page holds the claim, this page is the page beside
+            // the one that writes (H6, l.129): it reads only on the stored profile, with what it held kept as a
+            // code and Take over the return (`standAside`; fault 3a with the other page still open, MEASURED on
+            // a built page by the tools builder, Dec 10, 2026, 4:02 PM MT: until then the banner stayed, over a
+            // Retry that could not save while that page lived).
+            if (!(await tabs.claim.take())) {
+              await standAside('held');
+              return not('held');
+            }
             try {
               // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
               // under the browser's claim and before anything is written, the store is compared with what
               // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
               // the page reads only on the stored profile, with what it held kept as a code (`standAside`).
               if (await movedSince()) {
-                await standAside();
+                await standAside('moved');
                 return not('moved');
               }
               const taken = await seize();

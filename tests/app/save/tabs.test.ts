@@ -855,7 +855,10 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(await b.saves.retry()).toEqual({ saved: false, why: 'held' });
   });
 
-  it('a page whose store took no write at launch takes the claim before it commits again; with the claim another page\'s it writes nothing and keeps its memory', async () => {
+  // The last expects of this clause asked until Dec 10, 2026 that the page without the claim stayed 'cannotSave'
+  // with its own wallet. RULED A FAULT (the lead, 2:39 PM MT, fault 3a; the tools builder's measure of 4:02 PM
+  // MT with the other tab open): it reads only on the stored profile, and its own is the temporary code.
+  it('a page whose store took no write at launch takes the claim before it commits again; with the claim another page\'s it writes nothing, reads only, and keeps what it held as the temporary code', async () => {
     const store = lastingStore();
     const web = browser();
     const first = await openPage(store.door(), web.tab());
@@ -880,10 +883,10 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(b.saves.status()).toBe('saved');
     expect(web.holder()).toBe(1);
     const after = whole(store.kept);
-    expect((await c.saves.retry()).saved).toBe(false);
-    expect(c.saves.status()).toBe('cannotSave');
-    expect(c.saves.account().gold).toBe(22);
-    expect(c.saves.exportCode()).toBe(exportCode({ ...b.saves.account(), gold: 22 }, rules));
+    expect(await c.saves.retry()).toEqual({ saved: false, why: 'held' });
+    expect(c.saves.status()).toBe('elsewhere');
+    expect(c.saves.account().gold).toBe(11);
+    expect(c.saves.temporaryExport()).toBe(exportCode({ ...b.saves.account(), gold: 22 }, rules));
     expect(whole(store.kept)).toEqual(after);
     expect((await b.saves.changeAccount((draft) => { draft.gold = 12; })).saved).toBe(true);
   });

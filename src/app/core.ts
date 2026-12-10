@@ -485,8 +485,6 @@ const PAUSED = 'pause';
  */
 const KEPT_RIDE = { resume: 'resume', abandon: 'abandon', discard: 'discard_run' } as const;
 const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
-/** Retry save's answer where the stored profile changed while the page could not save (src/app/save/saves.ts, RetryWhy). */
-const MOVED = 'moved';
 /**
  * Pause's controls that take a ride on or begin one anew: Resume, Restart and Restart's confirm. On a page that
  * reads only they are drawn dead and take no press (`rideHeld`).
@@ -1456,9 +1454,10 @@ export function createCore(options: CoreOptions): Core {
   function offered(deed: Deed): boolean {
     if (saves === null) return false;
     if (deed.type === NOTICE_DEED.retry) {
-      // A Retry that finds the stored profile changed makes the page read only on that profile (fault 3a;
-      // src/app/save/saves.ts, `retry`): its settings and keys are then the store's, as after a Take over.
-      void saves.retry().then((got) => { if (!got.saved && got.why === MOVED) profileRead(); });
+      // A Retry that finds the stored profile changed, or another page holding it, makes the page read only on
+      // that profile (fault 3a; src/app/save/saves.ts, `retry`): its settings and keys are then the store's, as
+      // after a Take over.
+      void saves.retry().then((got) => { if (!got.saved && readsOnly()) profileRead(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.takeOver) {
