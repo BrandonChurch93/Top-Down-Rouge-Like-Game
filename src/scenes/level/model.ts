@@ -38,7 +38,7 @@ import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './sk
 import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
-import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -522,6 +522,22 @@ export class SceneModel {
    * alone). It may lie before tick 0 and need not be whole; whether he ever turned is `riderTurnedAt`'s to say.
    */
   private riderTurnFrom = 0;
+  /**
+   * The rider's gait (src/contracts/world.ts, WorldItem.gaitFrom; the lead's R54, sc51 of Dec 9, 2026, 4:37 PM
+   * MT; the knight's painter's count of 4:39 PM MT). `riderRode`: whether he rode at the last step of the
+   * rules the scene saw (he stands where his item's `speed` is 0); he stands before the first.
+   * `riderGaitFrom`: where a whole swing to his gait would have begun, IN THE SCENE'S OWN COUNT (the world's
+   * tick and all it has stood, stoodBefore), so that the swing runs on while the world stands and the next
+   * change takes it up where it stood by then; it may lie before tick 0 and need not be whole.
+   * `riderGaitTold`: false until he first sets off.
+   * PICK (Rule 24; the contract says "earlier by the gate's ticks the world has stood since, as `sweepAt`
+   * is" and names no clock for `now - gaitFrom` at the next change): the one count for both, so the word a
+   * picture carries and the word the next change counts from are the same word. To undo: keep the world's
+   * tick here and take off what the world stood in list() alone.
+   */
+  private riderRode = false;
+  private riderGaitFrom = 0;
+  private riderGaitTold = false;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
   /** The rings of the kegs and of the Great Barrel as the state held them after the last tick (kegs.ts): id to look of its burst, middle and radius. */
@@ -1175,6 +1191,9 @@ export class SceneModel {
     this.riderTurnedAt = -1;
     this.riderTurnedBefore = -1;
     this.riderTurnFrom = 0;
+    this.riderRode = false;
+    this.riderGaitFrom = 0;
+    this.riderGaitTold = false;
     this.viewNow = null;
     this.viewBefore = null;
     this.cutAt = -1;
@@ -1590,6 +1609,20 @@ export class SceneModel {
       this.riderTurnedAt = now;
     }
     this.riderFaced = faces;
+    // The rider's gait, on a step of the rules alone (a held world tells the same tick again): where he
+    // stands and rode the step before, or rides and stood, a swing to the new gait begins; `ran` is how much
+    // of the swing before it had run (all of it where none was told before), and this one takes up where
+    // that one stood, as a turn does (above). Where the rig names no swing it begins at its own tick.
+    if (worldNew) {
+      const rides = Math.hypot(state.rider.vel.x, state.rider.vel.y) !== 0;
+      if (rides !== this.riderRode) {
+        const swing = gaitSwingSteps();
+        const ran = this.riderGaitTold ? Math.min(swing, flashTick - this.riderGaitFrom) : swing;
+        this.riderGaitFrom = flashTick - (swing - ran);
+        this.riderGaitTold = true;
+        this.riderRode = rides;
+      }
+    }
     this.props.tick(state);
     this.brokenProps.tick(state);
     this.goneBarriers.tick(state, events);
@@ -3237,7 +3270,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
@@ -4554,6 +4587,10 @@ export class SceneModel {
       // And where a whole flip to this facing would have begun, whatever turns came before (turnFrom).
       r.turnFrom = this.riderTurnFrom;
     }
+    // Where a whole swing of his wings to his gait would have begun (gaitFrom): the scene's own count less
+    // all the world has stood, so it is the world's tick of it, earlier by what the world stood since. Under
+    // every word of Flashing and of Reduce Motion alike.
+    if (this.riderGaitTold) r.gaitFrom = this.riderGaitFrom - (this.stoodBefore + this.stoodFor(state));
     // By the word of `flashing` (setFlashing): his pulse, or his capped pulse, or neither; one length.
     if (this.riderFlashUntil > flashNow) {
       if (this.flashing === FLASHING.on) r.flags |= FLAG.flash;

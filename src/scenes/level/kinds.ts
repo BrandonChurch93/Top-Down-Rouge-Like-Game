@@ -104,6 +104,12 @@ export interface DrawItem {
    * given wherever `since` is (src/contracts/world.ts, WorldItem.turnFrom).
    */
   turnFrom: number | undefined;
+  /**
+   * kind rider: the tick a whole swing of his wings to the gait he is in would have begun (src/contracts/
+   * world.ts, WorldItem.gaitFrom; the lead's R54, sc51 of Dec 9, 2026, 4:37 PM MT; the knight's painter's count
+   * of 4:39 PM MT). Absent until he first sets off, and on every other kind (model.ts, the rider's gait).
+   */
+  gaitFrom: number | undefined;
   hitAt: number | undefined;
   /**
    * kind enemy, a body of the form `boss` alone (a boss and a lord: a lord's body has that form, src/sim/
@@ -579,7 +585,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
@@ -1907,6 +1913,16 @@ export function wingOpenSteps(): number {
   let to = 0;
   for (let i = 0; i < beat.length - 1; i++) to += beat[i]![1] * cue;
   return Math.ceil(to);
+}
+
+/**
+ * How many ticks a whole swing of the knight's wings from one gait to the other takes, read by name from the
+ * rider's rig (src/world/rider/rig.json, `wing.raised.swingS`, seconds; the knight's painter's words of Dec 9,
+ * 2026, 4:39 PM MT: "read as `swingS ?? 0`"): nought where the rig names none. Read at each change of gait,
+ * never kept. It need not be whole. No number of the game: the painter's rig, read, never typed.
+ */
+export function gaitSwingSteps(): number {
+  return ((riderRig.wing.raised as { swingS?: number }).swingS ?? 0) * stepHz();
 }
 
 /** The Cathedral of Dawn: the look of its shapes, the fusion's id (src/sim/weapons/cathedral_of_dawn.ts). */
