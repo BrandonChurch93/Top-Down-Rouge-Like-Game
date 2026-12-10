@@ -16,7 +16,7 @@ MEASURED, from the stills' own facts (the page's count of what the register pain
 - Of my kinds, painted in these stills: the bursts of the Boar Raider and the Gargoyle Hound; the sparks; the rings gem, pickup, heal and an elite's coming; the shapes of the Censer, the Greatsword and the Spiked Flail (base and evolved), the Blight Curse, the blight line, the Wild Hunt; the status marks chill, frozen, gold, rot, shock, bleed, slowed and pairs of them; a Hound's swing.
 - NOT IN THESE STILLS, so not said: the Lance, the Longbow, the Fireball, the Horn, the Bulwark, the Bell, the kegs, a boss's shots, the Smite, a guard's spark. 11 moments are not every moment.
 
-WHAT A FRESH EYE WOULD FAULT (my eye's, STATED, by the kinds of kit/FAULTS.md, no number; 7 crops looked at, at true size and enlarged):
+WHAT A FRESH EYE WOULD FAULT (my eye's, STATED, by the kinds of kit/FAULTS.md, no number; looked at: 3 whole stills of the wide window, 3 crops of them and 2 crops of the upright phone at true size or twice it, 1 crop four times enlarged; the other 17 stills were read by their facts alone, not by eye):
 - the evolved Censer on the upright phone (tick 33000): the smoke is one milky disc round the knight that bleaches the floor under it and reads as a bubble or a shield (one thing reads as another; flat or plastic material). The setting and the cap are ruled to stay.
 - the Greatsword's pale cut laid over that disc is all but lost in it (one thing reads as another). Alone on the grass (tick 18000) it reads.
 - the Blight Curse's thread (wide, tick 14400) is laid from the knight's place over his own picture and his horse's to the body struck: a bright green bolt through the knight (parts pass through each other).
