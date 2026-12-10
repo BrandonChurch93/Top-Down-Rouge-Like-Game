@@ -142,7 +142,7 @@
     {
       "name": "windup-1",
       "file": "baked/windup-1.png",
-      "from": "original/t1_windup.png",
+      "from": "original/t5_windup.png",
       "of": [
         "keys/windup-1.png",
         "edge/windup-1.png"
@@ -151,7 +151,7 @@
     {
       "name": "windup-2",
       "file": "baked/windup-2.png",
-      "from": "original/t1_windup.png",
+      "from": "original/t6_windup.png",
       "of": [
         "keys/windup-2.png",
         "edge/windup-2.png"
@@ -160,7 +160,7 @@
     {
       "name": "windup-3",
       "file": "baked/windup-3.png",
-      "from": "original/t1_windup.png",
+      "from": "original/t5_windup.png",
       "of": [
         "keys/windup-3.png",
         "edge/windup-3.png"

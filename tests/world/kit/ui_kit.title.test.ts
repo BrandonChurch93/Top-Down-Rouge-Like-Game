@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 
-const { HOLDS, LAYOUTS, ROOT, SIDE_MOST, SRC, STOOD_FOR, TITLE_STOOD_FOR, build, sizeOf } = kitScript;
+const { HOLDS, LAYOUTS, ROOT, SIDE_MOST, SRC, STOOD_FOR, TITLE_STOOD_FOR, build, isLandscape, sizeOf } = kitScript;
 /** Read as it stands, so that the file fails in its tests and not at its head while the name is not there. */
 const WINDOW_KEY = (kitScript as unknown as { WINDOW_KEY?: string }).WINDOW_KEY;
 
@@ -64,6 +64,18 @@ function standing(name: string): { shapes: Set<string>; screens: Set<string> } {
   }
   return out;
 }
+/** KIT 120: the screens whose carried layouts of a family hold the ground of the menu landscape, which stands for that family's painting too (tests/world/kit/ui_kit.landscape.test.ts). */
+function groundOf(family: string): string[] {
+  const out = new Set<string>();
+  for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
+    for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json'))) {
+      const layout = read(`${LAYOUTS}/${d.name}/${f}`) as { shape?: string; elements?: El[] };
+      const hit = (e: El): boolean => isLandscape(e) || (e.children ?? []).some(hit);
+      if (layout.shape === family && (layout.elements ?? []).some(hit)) out.add(d.name);
+    }
+  }
+  return [...out];
+}
 
 describe('the Title\'s painting, working pictures, each a row of its window\'s family', { timeout: READS_MS }, () => {
   it('holds one cut a judged window, of the window\'s shape and no side over the most a side may be', () => {
@@ -109,7 +121,8 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
       expect((TITLE_STOOD_FOR as Record<string, string>)[paintingAt(family)], name).toBe(name);
       const at = standing(paintingAt(family));
       expect([...at.shapes], name).toEqual([family]);
-      expect(row.asked_by, name).toEqual([...at.screens].sort());
+      // (and the screens that hold the ground of the menu landscape in that family ask it too: KIT 120)
+      expect(row.asked_by, name).toEqual([...new Set([...at.screens, ...groundOf(family)])].sort());
     }
   });
 

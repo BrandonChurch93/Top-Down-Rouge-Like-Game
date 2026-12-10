@@ -1,0 +1,105 @@
+{
+ "by": "assets-src/fx-censer/drift_pack.py",
+ "frame": "fx-censer/curls",
+ "frameSha256OfItsPx": "f5bc66971cb43a970ef15ad3a6f5399662d88180dc64e302e7eb7c8345c45d85",
+ "framePx": [
+  334,
+  333
+ ],
+ "radiusL": 1.7,
+ "setting": "w_censer_radius_L_evolved",
+ "seen": 4,
+ "curls": [
+  {
+   "frame": "fx-censer/drift-0",
+   "endX": -1.284505,
+   "endY": -1.083539,
+   "endShare": 0.9883,
+   "atDeg": -139.83,
+   "lowDeg": -14.16,
+   "highDeg": 24.65,
+   "px": 3911
+  },
+  {
+   "frame": "fx-censer/drift-1",
+   "endX": -0.096465,
+   "endY": -1.67203,
+   "endShare": 0.9854,
+   "atDeg": -93.3,
+   "lowDeg": -16.73,
+   "highDeg": 23.14,
+   "px": 4011
+  },
+  {
+   "frame": "fx-censer/drift-2",
+   "endX": 1.274351,
+   "endY": -1.093686,
+   "endShare": 0.9876,
+   "atDeg": -40.66,
+   "lowDeg": -22.34,
+   "highDeg": 16.0,
+   "px": 3520
+  },
+  {
+   "frame": "fx-censer/drift-3",
+   "endX": 1.680519,
+   "endY": -0.079046,
+   "endShare": 0.9891,
+   "atDeg": -2.7,
+   "lowDeg": -16.86,
+   "highDeg": 23.9,
+   "px": 3743
+  },
+  {
+   "frame": "fx-censer/drift-4",
+   "endX": 1.304814,
+   "endY": 1.05735,
+   "endShare": 0.9877,
+   "atDeg": 39.04,
+   "lowDeg": -14.84,
+   "highDeg": 24.65,
+   "px": 3770
+  },
+  {
+   "frame": "fx-censer/drift-5",
+   "endX": -0.126927,
+   "endY": 1.676281,
+   "endShare": 0.9891,
+   "atDeg": 94.33,
+   "lowDeg": -24.15,
+   "highDeg": 13.88,
+   "px": 3434
+  },
+  {
+   "frame": "fx-censer/drift-6",
+   "endX": -1.355585,
+   "endY": 0.996472,
+   "endShare": 0.9894,
+   "atDeg": 143.66,
+   "lowDeg": -24.58,
+   "highDeg": 14.78,
+   "px": 3876
+  },
+  {
+   "frame": "fx-censer/drift-7",
+   "endX": -1.680519,
+   "endY": 0.042711,
+   "endShare": 0.9883,
+   "atDeg": 178.54,
+   "lowDeg": -15.98,
+   "highDeg": 22.39,
+   "px": 3712
+  }
+ ],
+ "clearBetweenNeighboursDeg": [
+  5.15,
+  7.16,
+  5.1,
+  3.0,
+  6.49,
+  10.87,
+  4.12,
+  5.08
+ ],
+ "theEightCellsAreTheFramePxForPx": true
+}

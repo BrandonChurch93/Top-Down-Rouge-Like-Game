@@ -8,7 +8,7 @@ import { createCore } from '../../src/app/core';
 import { wireDoorways } from '../../src/app/doors';
 import { browserPhone, createDoorways, nonePurchaseService } from '../../src/app/doorways/index';
 import type { Doorways, PackPages, PhoneDoorway } from '../../src/app/doorways/index';
-import { SEED, windowOf } from './helpers';
+import { SEED, windowOf, toDefeat } from './helpers';
 
 /** A phone whose Back, pause and resume the test presses; the rest is the browser's. */
 function phoneInHand() {
@@ -76,7 +76,6 @@ describe('the doorways handed to the app', () => {
 });
 
 describe('the pack pages\' word on a run', () => {
-  const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
   it('a ride from a screen is told to the pages once at its start and once when it is left; a Retry ends one and starts the next', () => {
     const said: string[] = [];
     const things = ['a thing of a pack', 'another'];
@@ -86,7 +85,7 @@ describe('the pack pages\' word on a run', () => {
     core.step();
     expect(said).toEqual(['runStarts']);
     expect(core.packThings()).toEqual(things);
-    for (const control of END) { core.act(control); core.step(); }
+    toDefeat(core);
     expect(core.state()!.run.end).not.toBeNull();
     // The results stand over the ended run: the pages are told when it is left.
     expect(said).toEqual(['runStarts']);
@@ -96,7 +95,7 @@ describe('the pack pages\' word on a run', () => {
     core.act('menu.loadout.ride_out');
     core.step();
     expect(said).toEqual(['runStarts', 'runEnds', 'runStarts']);
-    for (const control of END) { core.act(control); core.step(); }
+    toDefeat(core);
     core.act('run.result.main_menu');
     expect(core.state()).toBeNull();
     expect(said).toEqual(['runStarts', 'runEnds', 'runStarts', 'runEnds']);

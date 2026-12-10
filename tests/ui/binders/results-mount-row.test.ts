@@ -12,7 +12,7 @@
 // No number of the game is typed: the damage is the test's own digits.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { dataTableIds } from '../../../src/data/index';
 import { mutationId } from '../../../src/sim/weapons/frame';
 import { each, kids } from '../../../src/ui/bind';
@@ -25,7 +25,6 @@ import { carried, G2_READS_FILES_MS } from './g2-kit';
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const MOUNT = 'run.result.damage_mount';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [W, H] = [2, 3] as const;
 const NEAR = 1e-6;
 /** The test's own damage: every line the same, the weapon one more (it stands first). */
@@ -42,7 +41,7 @@ describe('Victory and Defeat: the mount\'s row says that it is the mount\'s', ()
     const core = makeCore(WINDOW_NAMES[0]!);
     core.act('menu.title.ride');
     core.step();
-    for (const id of END) { core.act(id); core.step(); }
+    toDefeat(core);
     const state = structuredClone(core.state()!);
     const ui = core.ui();
     expect(state.run.end).not.toBeNull();

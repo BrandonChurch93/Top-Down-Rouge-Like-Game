@@ -12,7 +12,7 @@
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
 import { STEER_GRID, solidCircle, solidGap, solidsOf } from '../src/sim/contract/index';
-import { thingOf, wholeOf } from '../src/sim/contract/index';
+import { thingOf } from '../src/sim/contract/index';
 import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, Solid, State, Vec, WeaponShape } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
@@ -141,7 +141,7 @@ export interface Mind {
   /** Each mark or shot met: whether he reacted. By the id of the drawn thing (thingOf): the hazard's own id, or the id of the first piece of a thing laid as several hazards. */
   marks: Map<number, boolean>;
   /** Each mark he was shown: the shape it held when he last saw it in its tell. By the hazard's id. */
-  shown: Map<number, AnyShape>;
+  shown: Map<number, HazardShape>;
   /** Each body that would touch: whether he reacted, and the tick after which an unseen touch is judged again. */
   bodies: Map<number, { reacted: boolean; until: number }>;
   tally: Record<AttackKind, AttackTally>;
@@ -163,6 +163,8 @@ export interface Mind {
   aimArc: boolean;
   /** Whether the body of the fight's boss stops him in his own sums of where a heading takes him (MindOptions.bossBody); false: he reckons through it, the rider of every stored ride. */
   bossBody: boolean;
+  /** Whether a place no mark reaches by the rules is charged for the nearest mark alone (MindOptions.rulesReach); false: for every mark within his own width, the rider of every stored ride. */
+  rulesReach: boolean;
 }
 
 export interface MindOptions {
@@ -229,6 +231,16 @@ export interface MindOptions {
    * it on.
    */
   bossBody?: boolean;
+  /**
+   * A named switch, off when absent (row O1941 of work/OWED.md, the riders' builder's own row RIDERS-BD-ii: "at
+   * the rim of a boss that lays marks about itself the test rider's cheapest place is inside one mark"). Off,
+   * every mark within his own width of a place charges it, so a pocket the rules reach from no mark that lies
+   * within his width of two marks costs more than a place inside one, and he rides into the one. On, a place
+   * is charged in full by every mark that reaches it by the rules (the hurt radius alone) and, of the marks
+   * that do not, by the one that charges it most (placeCost). It is his mind's alone: nothing of the rules
+   * moves. No command of bots/ turns it on.
+   */
+  rulesReach?: boolean;
 }
 
 /**
@@ -268,6 +280,7 @@ export function makeMind(options: MindOptions): Mind {
     keptArc: options.keptArc ?? false,
     aimArc: options.aimArc ?? false,
     bossBody: options.bossBody ?? false,
+    rulesReach: options.rulesReach ?? false,
   };
 }
 
@@ -381,11 +394,20 @@ export function boxDistance(box: Pick<BoxShape, 'x' | 'y' | 'hx' | 'hy' | 'w'>, 
 
 /**
  * How far a point is from a shape, the box among them (CONTRACT 3, AnyShape), in L: under zero inside it.
- * A shape with a hole (CONTRACT 3C, HazardShape) is measured whole, the hole filled (`wholeOf`): the rider
- * keeps clear of the strip the hole leaves safe, which errs toward danger only and never walks him into harm.
+ * A shape with a hole (CONTRACT 3C, HazardShape) is measured by the contract's rule of it
+ * (src/sim/contract/shapes.ts, touchesHoled: a round body touches it when it touches the whole shape and does
+ * not lie wholly inside the hole). A body of radius r is clear of the whole shape where the whole's distance
+ * is r or more, and wholly inside the hole where it is r or more deep in it; so the distance is the larger of
+ * the whole shape's and the depth in the hole, and a place in the strip is as far from harm as the strip's
+ * edge. Row O1847: until the Quake laid the first hole (src/sim/boss/index.ts, quakeMark) the hole was
+ * filled here, which erred toward danger only.
+ * PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.53 says what floor is clear and gives the rider no rule
+ * of reading it): he asks of the hole's edge the same width he asks of every mark's edge. To undo: fill the
+ * hole again (`wholeOf` of the contract) in this function and in threatShape.
  */
 export function shapeDistance(holed: HazardShape, px: number, py: number): number {
-  const shape = wholeOf(holed);
+  if (holed.kind === 'holed') return Math.max(shapeDistance(holed.of, px, py), -boxDistance(holed.hole, px, py));
+  const shape = holed;
   if (shape.kind === 'box') return boxDistance(shape, px, py);
   if (shape.kind === 'circle') return dist(px, py, shape.x, shape.y) - shape.r;
   if (shape.kind === 'capsule') return toSegment(px, py, shape.x0, shape.y0, shape.x1, shape.y1) - shape.r;
@@ -405,17 +427,18 @@ export function shapeDistance(holed: HazardShape, px: number, py: number): numbe
  * A lane laid as a box (the lead's mail of Dec 3, 2026, 5:27 PM MT, the readers that know a lane by
  * `kind === 'capsule'`): a box is no shot by those words of the contract, so it is given back as it lies, told or
  * live, and shapeDistance measures it (tests/bots/policy.test.ts, "takes a lane laid as a box").
- * A shape with a hole threatens whole (`wholeOf`): the rider only keeps clear, he does not stand in the strip.
+ * A shape with a hole threatens as it lies, hole and all (shapeDistance): he may stand in the strip.
  */
-export function threatShape(h: Hazard, senses: Senses): AnyShape {
-  const s = wholeOf(h.shape);
+export function threatShape(h: Hazard, senses: Senses): HazardShape {
+  const s = h.shape;
   if (s.kind !== 'capsule' || !h.once || h.phase !== 'live') return s;
   const reach = senses.hz * senses.lookS;
   return { kind: 'capsule', x0: s.x0, y0: s.y0, x1: s.x1 + (s.x1 - s.x0) * reach, y1: s.y1 + (s.y1 - s.y0) * reach, r: s.r };
 }
 
-/** Whether two shapes are one: the same kind and the same numbers. */
-function sameShape(a: AnyShape, b: AnyShape): boolean {
+/** Whether two shapes are one: the same kind and the same numbers, a shape with a hole by its whole shape and its hole. */
+function sameShape(a: HazardShape, b: HazardShape): boolean {
+  if (a.kind === 'holed' || b.kind === 'holed') return a.kind === 'holed' && b.kind === 'holed' && sameShape(a.of, b.of) && sameShape(a.hole, b.hole);
   const left = a as unknown as Record<string, unknown>;
   const right = b as unknown as Record<string, unknown>;
   const keys = Object.keys(left);
@@ -430,8 +453,8 @@ function sameShape(a: AnyShape, b: AnyShape): boolean {
  * of it is as deadly as it was told, and the state no longer says so. A strike that lies where it was told has
  * no lane apart from itself: undefined. Nothing of the rules is read but the hazard's own shape and phase.
  */
-function laneOf(h: Hazard, mind: Mind): AnyShape | undefined {
-  const lies = wholeOf(h.shape);
+function laneOf(h: Hazard, mind: Mind): HazardShape | undefined {
+  const lies = h.shape;
   if (h.phase === 'tell') {
     mind.shown.set(h.id, lies);
     return undefined;
@@ -471,7 +494,7 @@ function gapTo(e: Enemy, px: number, py: number, senses: Senses): number {
 /** How fast a body moves, in L a second, read from its last two places. */
 interface Seen {
   /** The marks and shots he steers by, as the shapes they threaten. */
-  shapes: AnyShape[];
+  shapes: HazardShape[];
   /** For each of `shapes`, in its order: the ticks its hazard hurts between, as the rules tell them (Hazard.liveAt, Hazard.endAt; a live one from this tick). */
   clocks: { from: number; to: number }[];
   /** The bodies he steers by: where each is, and how far it moves in a second. */
@@ -486,12 +509,12 @@ export function see(state: State, mind: Mind): Seen {
   const rider = state.rider.pos;
   const mine = { x: (rider.x - state.rider.prev.x) * senses.hz, y: (rider.y - state.rider.prev.y) * senses.hz };
   const tick = state.clock.tick;
-  const shapes: AnyShape[] = [];
+  const shapes: HazardShape[] = [];
   const margin = senses.hurtR + senses.bodyR;
   const live = new Set<number>();
   const things = new Set<number>();
   const clocks: Seen['clocks'] = [];
-  const met: { thing: number; shape: AnyShape; lane: AnyShape | undefined; clock: Seen['clocks'][number] }[] = [];
+  const met: { thing: number; shape: HazardShape; lane: HazardShape | undefined; clock: Seen['clocks'][number] }[] = [];
   for (const h of state.hazards) {
     if (h.phase === 'spent') continue;
     // A hazard that carries an effect never hurts (src/sim/contract/types.ts, Hazard.effect: "step 10 skips
@@ -756,8 +779,23 @@ export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: S
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
-function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean): number {
+function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean, rulesReach: boolean): number {
   let cost = 0;
+  // THE RULES' REACH (the switch Mind.rulesReach, off in every stored, judged and table ride; row O1941 of
+  // work/OWED.md). The rules hurt him by his hurt radius alone (game-plan/BALANCE-feel.md l.188: "used for
+  // all enemy damage hits, projectiles, danger marks"); he keeps his body's radius more about a mark (margin).
+  // Off, every mark within that width charges a place, and the charges add up: a pocket no mark reaches by
+  // the rules, within his width of two marks, costs more than a place inside one of them, and he chooses the
+  // place the rules hit him at. On, a moment of the way is charged in full by every mark that reaches it by
+  // the rules and, of the marks that do not, by the one that charges it most (`near`, one sum for each
+  // moment of the way): however many marks he passes between, a moment no mark reaches by the rules costs
+  // less than a moment one does.
+  // PICK (game-plan/BALANCE-feel.md l.188 says what the rules hurt him by, and the plan gives the rider no
+  // rule of steering): the nearest mark alone, and not a share of each, since no share holds for every count
+  // of marks; a place no mark reaches still costs what his width charges it for one mark, so he keeps his
+  // width where he can. With laneClock or laneDread on beside it the charges are theirs, and the order of the
+  // two moments holds only between marks they charge alike. To undo: the switch off.
+  const near: number[] = [];
   const margin = senses.hurtR + senses.bodyR;
   const p = state.rider.pos;
   // The ticks of the whole way, and of the stretch between two places a mark is judged at: he may be inside a
@@ -790,10 +828,12 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
       // not yet hurt as far apart as the other does. To undo: the switch off.
       const at = state.clock.tick + t * way;
       const safe = at < clock.from - between || at > clock.to + between;
-      if (safe) cost += laneClock ? whole * OWN.earlyShare : whole;
-      else cost += laneDread ? whole / OWN.earlyShare : whole;
+      const charge = safe ? (laneClock ? whole * OWN.earlyShare : whole) : laneDread ? whole / OWN.earlyShare : whole;
+      if (rulesReach && d >= senses.hurtR) near[i] = Math.max(near[i] ?? 0, charge);
+      else cost += charge;
     }
   }
+  for (const charge of near) cost += charge ?? 0;
   // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest the
   // two come counts (bodyGap). While his grace runs no body holds him and none can hurt him: he rides through
   // the pack, and a body counts only from the moment the grace is over (the place at the end always counts).
@@ -1009,7 +1049,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
     const { x, y } = landsAt(about, p, senses.bodyR, reach, sx, sy);
-    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread);
+    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, mind.rulesReach);
     for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);

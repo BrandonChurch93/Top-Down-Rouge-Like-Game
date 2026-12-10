@@ -105,6 +105,9 @@ function ofChest(elements: LayoutElement[], but: LayoutElement): LayoutElement[]
   return elements.filter((el, i) => i > from && el !== but && el.hidden !== true && el.pin === undefined && el.box !== undefined && (holdsWords(el) || holdsItem(el) || rewardRows([el]).length > 0));
 }
 
+/** The chest a bound file draws: what stands at its top, not pinned, with a picture that stands in for a piece of the kit. */
+const chestIn = (elements: LayoutElement[]): LayoutElement | undefined => elements.find((el) => el.hidden !== true && el.pin === undefined && standInPart(el.picture, () => true) !== undefined);
+
 describe('the first chest\'s lesson on the show', () => {
   let sim: Sim;
   beforeAll(async () => { await widths(); sim = opened(); }, G2_READS_FILES_MS);
@@ -129,10 +132,13 @@ describe('the first chest\'s lesson on the show', () => {
         const elements = bound(structuredClone(sim.state), c.file, given(part));
         const shown = plates(elements);
         if (shown.length === 0 && part === PEAK) {
-          // No plate on a peak: only where a card stands in the place the plate has on the part before it.
+          // No plate on a peak: only where a card stands in the place the plate has on the part before it, or the
+          // chest in its file's own box (the lead's ruling of Dec 9, 2026, 10:08 AM MT: at the peak the chest
+          // stands by its file's box, whole and clear; tests/ui/binders/chest-peak-own-box.test.ts).
           const before = bound(structuredClone(sim.state), filesOf(showMoment(parts()[parts().indexOf(PEAK) - FIRST]!, chestOf(sim.state)!)).find((b) => b.family === c.family && b.size === c.size)!.file, given(part));
           const place = plates(before)[0]?.plate;
-          if (place === undefined || !ofChest(elements, place).some((el) => cross(place, el))) faults.push(`${at}: no lesson plate, and no card stands in its place`);
+          const chest = chestIn(elements);
+          if (place === undefined || !(ofChest(elements, place).some((el) => cross(place, el)) || (chest !== undefined && cross(place, chest)))) faults.push(`${at}: no lesson plate, and neither a card nor the chest stands in its place`);
           else gaveWay.push(c.name);
           continue;
         }
@@ -157,7 +163,7 @@ describe('the first chest\'s lesson on the show', () => {
         }
       }
     }
-    console.log(`the first chest's lesson: ${parts().join(', ')}; ${files} files, ${faults.length} faults; the plate gave way to the peak's cards on ${gaveWay.length}: ${gaveWay.join(', ')}`);
+    console.log(`the first chest's lesson: ${parts().join(', ')}; ${files} files, ${faults.length} faults; the plate gave way to the peak's cards or its chest on ${gaveWay.length}: ${gaveWay.join(', ')}`);
     expect(gaveWay.length).toBeLessThan(files / parts().length);
     expect(files).toBeGreaterThan(0);
     expect(faults, faults.slice(0, 12).join('\n')).toEqual([]);
@@ -201,7 +207,6 @@ describe('the first chest\'s lesson on the show', () => {
     const feet = new Map<string, Set<number>>();
     let under = 0;
     const all = carried(SCREEN);
-    const chestIn = (elements: LayoutElement[]): LayoutElement | undefined => elements.find((el) => el.hidden !== true && el.pin === undefined && standInPart(el.picture, () => true) !== undefined);
     for (const part of parts()) {
       for (const c of filesOf(showMoment(part, chestOf(sim.state)!))) {
         const own = all.filter((o) => o.family === c.family && o.size === c.size);
@@ -214,9 +219,10 @@ describe('the first chest\'s lesson on the show', () => {
         const elements = lay(given(part));
         const chest = chestIn(elements);
         if (chest === undefined) continue;
-        // ONE FOOT: the chest of a window and Text size ends on one line, the lesson standing or seen.
+        // ONE FOOT: the chest of a window and Text size ends on one line, the lesson standing or seen, on the
+        // parts before the peak; the peak's chest stands by its file's own box (the ruling of Dec 9, 2026, 10:08 AM MT).
         const window = `${c.family}${c.size}`;
-        for (const el of [chest, chestIn(lay(given(part, { lessonsSeen: [FIRST_CHEST] })))]) if (el !== undefined) feet.set(window, (feet.get(window) ?? new Set()).add(bottom(el)));
+        if (part !== PEAK) for (const el of [chest, chestIn(lay(given(part, { lessonsSeen: [FIRST_CHEST] })))]) if (el !== undefined) feet.set(window, (feet.get(window) ?? new Set()).add(bottom(el)));
         const plate = plates(elements)[0]?.plate;
         if (plate === undefined) continue;
         const at = `${part} ${c.name}`;

@@ -14,6 +14,12 @@
 // one the table lists. The red controls: a body put on the field by hand in a form the table does not give
 // it is found and named; and no pair of the bestiary outside the table passes the judge.
 //
+// AND THE LIST OF THE LEVEL (the lead's ruling of Dec 9, 2026, 3:57 AM MT, (1): "a test holds that every
+// body the rules of the level can field stands in that list, so the narrowing hides no body a player
+// meets"): every pair a ride puts on the field must also be one the list asks with that ride's own level
+// in hand (table.ts, casesOf with the level's name). The red control: a body of the land that the level's
+// list does not name, put on the field by hand, is found and named.
+//
 // No number of the game is typed here: the bodies, the forms, the levels and the length are read from the
 // data and the rules; the seed of a play, the count of steps between two turns of the rein and the turn are
 // the test's own.
@@ -64,6 +70,12 @@ function outside(pairs: Iterable<string>): string[] {
   return [...pairs].filter((pair) => !TABLE.has(pair)).sort();
 }
 
+/** The pairs the list of a level does not ask (table.ts, casesOf with the level's name). */
+function outsideLevel(level: string, pairs: Iterable<string>): string[] {
+  const list = new Set(casesOf('enemy', level).map(([look, form]) => key(look, form)));
+  return [...pairs].filter((pair) => !list.has(pair)).sort();
+}
+
 /** The answer to whatever stands open: Rise again at the prompt, the first choice of every other. */
 function answer(state: State): InputBody[] {
   const overlay = state.run.overlay;
@@ -80,8 +92,8 @@ function answer(state: State): InputBody[] {
   return [{ type: 'pick', position: 0 }];
 }
 
-/** A stored ride played again headless by its inputs: the pairs it put on the field. */
-function storedRide(name: string): Set<string> {
+/** A stored ride played again headless by its inputs: the pairs it put on the field, and the level it rode. */
+function storedRide(name: string): { pairs: Set<string>; level: string } {
   const file = JSON.parse(readFileSync(`${REPLAYS}/${name}`, 'utf8')) as ReplayFile;
   const sim = createSim(file.start, file.seed, file.capRow, buildModules());
   // The inputs of a step are those of its gate tick (src/sim/loop/sim.ts: a step stamps its inputs with the gate's tick).
@@ -97,7 +109,7 @@ function storedRide(name: string): Set<string> {
     sim.step(at.get(state.run.gateTick) ?? []);
     look(state, seen);
   }
-  return pairsOf(seen);
+  return { pairs: pairsOf(seen), level: String(file.start.level) };
 }
 
 /** A ride of a level from the start of a first Ride, by the circling rider: the pairs it put on the field. */
@@ -126,17 +138,18 @@ describe('the table of the forms a body can be listed in, held from the other si
   }, PATIENCE_MS);
 
   for (const name of rides) {
-    it(`every pair of body and form the stored ride ${name} puts on the field is in the table`, () => {
-      const pairs = storedRide(name);
+    it(`every pair of body and form the stored ride ${name} puts on the field is in the table and in the list of its level`, () => {
+      const { pairs, level } = storedRide(name);
       // Said in the run's log: what this ride held the table to.
       console.info(`forms-held: ${name}: ${[...pairs].sort().join('; ')}`);
       // The ride put bodies on the field: the test is not passed by an empty field.
       expect(pairs.size).toBeGreaterThan(0);
       expect(outside(pairs), `not in the table (src/scenes/level/kinds.ts, FORMS_OF_KIND): ${outside(pairs).join('; ')}`).toEqual([]);
+      expect(outsideLevel(level, pairs), `not in the list of ${level} (src/scenes/level/table.ts, casesOf): ${outsideLevel(level, pairs).join('; ')}`).toEqual([]);
     }, PATIENCE_MS);
   }
 
-  it('every pair a headless ride of the first level of each land puts on the field is in the table', () => {
+  it('every pair a headless ride of the first level of each land puts on the field is in the table and in the list of that level', () => {
     for (const land of levels) {
       const level = levelId({ land: land.number, level: land.levels[0]!.level });
       const pairs = circlingRide(level);
@@ -146,7 +159,30 @@ describe('the table of the forms a body can be listed in, held from the other si
       const own = new Set(landBodies(String(level).split('.')[0]!).flatMap((b) => b.forms.map((form) => key(b.id, form))));
       for (const pair of pairs) expect(own.has(pair) || !TABLE.has(pair), `${String(level)}: ${pair}`).toBe(true);
       expect(outside(pairs), `${String(level)}, not in the table: ${outside(pairs).join('; ')}`).toEqual([]);
+      expect(outsideLevel(String(level), pairs), `not in the list of ${String(level)}: ${outsideLevel(String(level), pairs).join('; ')}`).toEqual([]);
     }
+  }, PATIENCE_MS);
+
+  it('red control: a body of the land that the list of the level does not name, put on the field by hand, is found and named', () => {
+    const start = firstRideStart();
+    const level = String(start.level);
+    const named = new Set(casesOf('enemy', level).map(([body]) => body));
+    // The first body of the level's own land that its list does not name, in the first form its row gives it.
+    const body = landBodies(level.split('.')[0]!).find((b) => !named.has(b.id))!;
+    const form = body.forms[0]!;
+    expect(TABLE.has(key(body.id, form))).toBe(true);
+    const sim = createSim(start, SEED, 'computer', buildModules());
+    const state: State = sim.state;
+    sim.step([]);
+    const before: Seen = new Map();
+    look(state, before);
+    expect(outsideLevel(level, pairsOf(before))).toEqual([]);
+    placeBody(state, { ...PHASE_1_BODIES[0], body: body.id, form }, 0, 0);
+    const after: Seen = new Map();
+    look(state, after);
+    // In the table of every land, and outside the list of this level.
+    expect(outside(pairsOf(after))).toEqual([]);
+    expect(outsideLevel(level, pairsOf(after))).toEqual([key(body.id, form)]);
   }, PATIENCE_MS);
 
   it('red control: a body put on the field in a form the table does not give it is found and named', () => {

@@ -18,7 +18,8 @@ import { ZOOM_NONE, parseLevelId } from '../../../src/sim/contract/index';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, FLAG as WORLD_FLAG, frame, lookFor, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, copy, layRow, recorder, windowPx } from './run';
+import { DIM_TURN } from '../../../src/scenes/level/dim';
+import { PHASE_1_WINDOWS, asAsked, aspectOf, copy, layRow, recorder, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 type Pixi = typeof import('pixi.js');
@@ -61,8 +62,14 @@ function item(kind: ItemKind, over: Partial<DrawItem>): DrawItem {
 }
 
 const world = (scene: { root: Container }): Container => scene.root.children[0] as Container;
-/** The parts shown: a node that turns the wash's gate (wash.ts) is no part. */
-const shown = (scene: { root: Container }): Container[] => (world(scene).children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
+/**
+ * The parts shown, as asked: a node that turns the wash's gate (wash.ts) is no part, and what the dim lays about
+ * its bit is no part of the list (run.ts, asAsked): since row O2162 was widened the line of a weapon's stand-in
+ * is laid a second time in a picture that holds a mark, and the demo's picture holds both.
+ */
+const shown = (scene: { root: Container }): Container[] => asAsked(world(scene).children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
+/** True for a node that turns the dim (dim.ts): no pixel of its own. */
+const isDimTurn = (c: Container): boolean => typeof c.label === 'string' && c.label.startsWith(DIM_TURN);
 
 describe('the picture seam of a level\'s scene', () => {
   it('lays every thing exactly as its row does while nothing is registered, and no picture', () => {
@@ -292,7 +299,8 @@ describe('the picture seam of a level\'s scene', () => {
       expect(casesOf('solid', land).map(([cls]) => cls)).toEqual(SOLID_CLASSES.filter((cls) => cls !== 'pillar'));
     }
     expect(casesOf('solid').map(([cls]) => cls)).toEqual([...SOLID_CLASSES]);
-    // The scene's own list follows the level it lists: none before the first, the land's after it.
+    // The scene's own list follows the level it lists: none before the first, the level's after it (the
+    // lead's ruling of Dec 9, 2026, 3:57 AM MT, (1): the level in hand, where it was the land).
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const scene = new viewModule.LevelView();
     expect(scene.standIns()).toBe(STAND_INS);
@@ -300,9 +308,22 @@ describe('the picture seam of a level\'s scene', () => {
     scene.resize(px.width, px.height);
     scene.tick(dev.state, dev.events);
     scene.draw(dev.state, 0);
+    const level = String(dev.state.meta.start.level);
     const land = landCodeOf(parseLevelId(dev.state.meta.start.level).land);
-    expect(scene.standIns().map((s) => s.id).sort()).toEqual([...standInIdsLeft(land)].sort());
+    expect(scene.standIns().map((s) => s.id).sort()).toEqual([...standInIdsLeft(level)].sort());
     expect(scene.standIns().length).toBeLessThan(STAND_INS.length);
+    // The level's and not the land's: with every body of the level painted and no other, the body's
+    // stand-in has left the scene's list, and the land's list still holds it for the bodies shown later.
+    const none: WorldPainter = () => {};
+    const shown = new Set(casesOf('enemy', level).map(([look]) => look));
+    expect(shown.size).toBeGreaterThan(0);
+    expect(shown.size).toBeLessThan(landBodies(land).length);
+    const body = DRAW_TABLE.enemy.standIns[0]!;
+    expect(scene.standIns().map((s) => s.id)).toContain(body);
+    for (const look of shown) paint('enemy', look, ANY, none);
+    expect(scene.standIns().map((s) => s.id)).not.toContain(body);
+    expect(scene.standIns().map((s) => s.id).sort()).toEqual([...standInIdsLeft(level)].sort());
+    expect([...standInIdsLeft(land)]).toContain(body);
     scene.destroy();
   });
 
@@ -322,7 +343,7 @@ describe('the picture seam of a level\'s scene', () => {
     scene.tick(dev.state, dev.events);
     const plain = draw(scene, 0.5).map((c) => ({ x: c.position.x, y: c.position.y, sx: c.scale.x, sy: c.scale.y, rot: c.rotation, tint: c.tint, alpha: c.alpha }));
     // Nothing registered: no sprite is ever made.
-    expect(world(scene).children.every((c) => c instanceof pixi.Graphics || c.label === WASH_TURN)).toBe(true);
+    expect(world(scene).children.every((c) => c instanceof pixi.Graphics || c.label === WASH_TURN || isDimTurn(c as Container))).toBe(true);
     expect(scene.counts().pictures).toBe(0);
     // Nothing registered: every stand-in the land in hand can show, and no other land's floor.
     expect(scene.standIns().map((x) => x.id)).toEqual(STAND_INS.map((x) => x.id).filter((id) => !LAND_FLOORS.some((f) => f.standIn === id)));

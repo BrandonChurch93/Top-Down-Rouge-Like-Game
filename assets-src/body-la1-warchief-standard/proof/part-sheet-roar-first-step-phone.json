@@ -1,0 +1,87 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Rallying Roar's first step AT PLAY, the standard from the ground into his fist in one step, the game's own frames, upright phone window, 100 and 200 percent, main 988badfc - 3000x3173.jpg",
+ "bytes": 2340116,
+ "sha256": "5e7445c37fbe7605c13b5f53f8fd0ac5883a66473951281ba67e1040f0d88c6b",
+ "main": "main 988badfc",
+ "tree": "b1b858cbdf4c8f1def56dd9512700c2bd527faf3",
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 43029,
+ "end": {
+  "route": "clear",
+  "tick": 42078,
+  "bankedGold": 1275,
+  "runLevel": 34,
+  "kills": 4210
+ },
+ "kills": [
+  {
+   "step": 42957,
+   "tick": 42006,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 42636,
+  "to": 42650,
+  "pictures": 15,
+  "every": 1
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 42636,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 2,
+   "step": 42638,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 4,
+   "step": 42640,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 6,
+   "step": 42642,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 8,
+   "step": 42644,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 10,
+   "step": 42646,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 12,
+   "step": 42648,
+   "words": "tell W2; standard HELD UP"
+  },
+  {
+   "frame": 14,
+   "step": 42650,
+   "words": "tell W2; standard HELD UP"
+  }
+ ],
+ "framesAt300": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "framesMadeOn": "b1b858cbdf4c8f1def56dd9512700c2bd527faf3",
+ "dirty": false,
+ "factsSha256": "ff201a017585c631e49185652cb4990e41ca52edcf4c3e2f236ce261916f138a",
+ "viewSha256": "29e1798beff220ef010cd72965ac736526243ab256a34d038591985922aa47ea",
+ "window": "phoneUpright",
+ "cellPercent": 150,
+ "timesAPixelBelow": 2,
+ "onePictureIn": 2
+}

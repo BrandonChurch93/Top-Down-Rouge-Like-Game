@@ -146,8 +146,10 @@ function tick(f: Fire): void {
   f.own['snares'] = spring(f, snares, row(f, 'snap_damage'), bleedS, (s) => call(f, s, bolts)) as Json;
   for (const b of bolts) {
     if (f.now < b.until) {
-      // For the scene (contract 3, W1): the bolt's strike circle while it is live.
-      show(f, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.born, until: b.until - 1 });
+      // For the scene (contract 3, W1): the bolt's strike circle while it is live. The snares' shapes are
+      // circles too (iron_snares.ts, spring): the bolt's says which it is (src/sim/contract/types.ts,
+      // WeaponShape.what; the lead's yes wb28 of Dec 9, 2026, 3:52 PM MT), a snare's says nothing.
+      show(f, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.born, until: b.until - 1, what: 'bolt' });
       strike(f, b);
     }
     if (b.nextAt >= 0 && f.now >= b.nextAt) chain(f, b);

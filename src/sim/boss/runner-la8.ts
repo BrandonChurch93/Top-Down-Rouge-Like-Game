@@ -1,4 +1,4 @@
-// Rails: the signature of the Sun-Coffer Chariot, the Runner of Dawnreach Terrace (land 8).
+// Rails: the signature of the Treasury Chariot, the Runner of Dawnreach Terrace (land 8).
 // Its card: game-plan/boss-cards/LA8-dawnreach-terrace.md l.197 to l.202, its record DT6; R3's row l.194.
 //
 //   Sees    (l.198) "the ring's floor shows the rails as gold inlay: an outer circle of radius 6.5 L, an
@@ -18,6 +18,9 @@
 //                    except in Leap the Rail, whose lane is marked, and when it runs for the gate at the
 //                    escape (LR32)."
 //   R3      (l.194) "... then it rolls back to the nearest rail at Walk".
+//   Pillars (l.27)  "On a field with pillars, the Treasury Chariot's rails are laid only where no pillar
+//                    stands: a rail stretch that would cross a pillar is not drawn, and the chariot takes
+//                    the other branch at the junction before it."
 //
 // What it gives the role (runner.ts, RunnerSeams `begin`, `stride`, `pace`, `tips`, `holds`, `halt`): the way
 // of every stride of its flight, along the rails; its Walk on the inner rail and on its way back to a rail;
@@ -28,6 +31,12 @@
 // its visit to the inner rail. The rails and the glint are neutral: no hazard, nothing among the fight's
 // marks; the picture reads them from here (fight.own['runner.la8']) and the rails' two radii from the data.
 //
+// THE PILLARS (l.27; Land 8's difference D3, the keeper's row O2388): the stretches that are laid are
+// reckoned on every tick from the solids that stand (role.ts, footingOf: the ones the role itself keeps the
+// body off). A stretch is one whole leg; at a junction the chariot takes a branch that is laid, and rolls
+// back only to a rail that is laid. Found by a ride of the land's Level 7: a solid lay across the outer
+// rail, the role lifted the body off it each tick and this file put it back, its glint said anew each time.
+//
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
@@ -35,13 +44,15 @@
 //   3.0 L", "One second before each junction"): three numbers the card writes with no name. They wait
 //   no more: the data names them since its DV16 (main 4d7e88cd). On a data set that lacks one of them there
 //   are no rails: every seam leaves the Runner to the role's own flight.
+// - The picture of l.27 ("a rail stretch that would cross a pillar is not drawn"): nothing is drawn here.
+//   `laid` says of a stretch whether it is laid, for the floor's painter to read when the land is painted.
 // - Nothing of l.199's opening: the role begins no attack while `tips` answers true (runner.ts, J2's rev
 //   a0503367, asked for with the card's line), so the opening is whole for the visit. A tell that was
 //   already running when it came onto the inner rail plays out as it was marked, and it tips after it.
-import type { BossFight, Ctx, Json, Vec } from '../contract/index';
-import { CLOCKWISE, leftOf, rightOf } from '../contract/index';
+import type { BossFight, Ctx, Json, Solid, Vec } from '../contract/index';
+import { CLOCKWISE, firstHit, leftOf, rightOf, solidGap } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
-import { angleTo, dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
+import { angleTo, dist, footingOf, laySignOwn, namedOrNull, noRound, roundSolids, signOwn, unitOf } from './role';
 import type { Ring, Signature } from './role';
 import type { RunnerSeams } from './runner';
 
@@ -200,11 +211,91 @@ function away(junction: Vec, rider: Vec, branches: Leg[]): Leg {
  * knight is: at Walk the quarter is ridden within the card's time, and a chariot that rode on round the
  * inner circle would ride a whole quarter more, closed and at Walk, before the "next spoke".
  */
-function branchesAt(leg: Leg, point: number): Leg[] {
+function allBranchesAt(leg: Leg, point: number): Leg[] {
   if (leg.rail === 'outer') return [{ rail: 'outer', at: point, way: leg.way }, { rail: 'spoke', at: point, way: -1 }];
   if (leg.rail === 'inner') return [{ rail: 'spoke', at: point, way: 1 }];
   const rail = leg.way > 0 ? 'outer' : 'inner';
   return [{ rail, at: point, way: 1 }, { rail, at: point, way: -1 }];
+}
+
+/**
+ * The branches at the junction a leg ends at that are laid (l.27: "a rail stretch that would cross a pillar
+ * is not drawn, and the chariot takes the other branch at the junction before it").
+ * PICK (l.27 names "the other branch" and no rule for a junction none of whose branches is laid; l.199 "the
+ * next spoke out" names no rule for a spoke that is not laid): from the inner circle whose spoke out is not
+ * laid it rides on round the inner circle to the next one; and where no branch at all is laid it turns back
+ * on the stretch it came by, the one way that keeps it on the rails (l.201).
+ */
+function branchesAt(leg: Leg, point: number, open: (leg: Leg) => boolean): Leg[] {
+  const branches = allBranchesAt(leg, point).filter(open);
+  if (branches.length > 0) return branches;
+  const on: Leg = { rail: 'inner', at: point, way: leg.way };
+  if (leg.rail === 'inner' && open(on)) return [on];
+  return [leg.rail === 'spoke' ? { rail: 'spoke', at: leg.at, way: -leg.way } : { rail: leg.rail, at: point, way: -leg.way }];
+}
+
+/** The quarter of its circle a leg of a circle rides: the compass point the quarter begins at, with the clock. */
+function quarterOf(leg: Leg): number {
+  return leg.way > 0 ? wrap(leg.at) : wrap(leg.at - 1);
+}
+
+/**
+ * True where a quarter of a circle of the rails is clear of every solid for a body of radius `r`: no place
+ * of the quarter is one the body cannot stand on (the contract's solidGap under nought, as placeFree reads
+ * it). Reckoned, not sampled: the place of a quarter nearest a solid's spine is one of its two ends, the
+ * place on the way from the ring's middle to an end of the spine or to the spine's place nearest the middle,
+ * or a place the spine crosses the circle at.
+ */
+function quarterClear(ring: Ring, radius: number, quarter: number, solids: readonly Solid[], r: number): boolean {
+  const a = outOf(quarter);
+  const b = outOf(quarter + 1);
+  for (const solid of solids) {
+    const shape = solid.shape;
+    const hx = shape.kind === 'capsule' ? shape.hx : 0;
+    const hy = shape.kind === 'capsule' ? shape.hy : 0;
+    // The spine's two ends, from the ring's middle.
+    const ax = shape.x - hx - ring.x;
+    const ay = shape.y - hy - ring.y;
+    const dx = hx + hx;
+    const dy = hy + hy;
+    const in_ = (x: number, y: number): boolean => x * a.x + y * a.y >= 0 && x * b.x + y * b.y >= 0;
+    const held = (x: number, y: number): boolean => solidGap(shape, ring.x + x, ring.y + y, r) < 0;
+    if (held(a.x * radius, a.y * radius) || held(b.x * radius, b.y * radius)) return false;
+    const length2 = dx * dx + dy * dy;
+    const nearest = length2 > 0 ? Math.min(1, Math.max(0, -(ax * dx + ay * dy) / length2)) : 0;
+    for (const t of [0, 1, nearest]) {
+      const x = ax + dx * t;
+      const y = ay + dy * t;
+      const far = dist({ x, y }, { x: 0, y: 0 });
+      if (!(far > 0) || !in_(x, y)) continue;
+      if (held((x / far) * radius, (y / far) * radius)) return false;
+    }
+    if (!(length2 > 0)) continue;
+    // Where the spine crosses the circle: (a + d t) is `radius` from the middle.
+    const half = ax * dx + ay * dy;
+    const disc = half * half - length2 * (ax * ax + ay * ay - radius * radius);
+    if (disc < 0) continue;
+    const root = Math.sqrt(disc);
+    for (const sign of [-1, 1]) {
+      const t = (-half + sign * root) / length2;
+      if (t >= 0 && t <= 1 && in_(ax + dx * t, ay + dy * t)) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * l.27: true where the stretch of rail a leg rides is laid: no solid that stands crosses it.
+ * PICK (l.27 says "a rail stretch that would cross a pillar" of the rail's line; the chariot is wider than
+ * the line and "never leaves the rails", l.201): a stretch is one whole leg, junction to junction, and it
+ * is laid where the chariot's body rides the whole of it clear of every solid that stands, so a pillar
+ * beside the line that the body would not pass takes the stretch as one on the line does.
+ */
+export function laid(ring: Ring, rails: { outer: number; inner: number }, solids: readonly Solid[], r: number, leg: Leg): boolean {
+  if (solids.length === 0) return true;
+  if (leg.rail !== 'spoke') return quarterClear(ring, radiusOf(rails, leg), quarterOf(leg), solids, r);
+  const o = outOf(leg.at);
+  return firstHit(solids, ring.x + o.x * rails.inner, ring.y + o.y * rails.inner, ring.x + o.x * rails.outer, ring.y + o.y * rails.outer, r) === null;
 }
 
 /**
@@ -213,7 +304,7 @@ function branchesAt(leg: Leg, point: number): Leg[] {
  * PICK (l.194 "rolls back to the nearest rail" names no rule between two rails as near): the outer circle
  * before the inner, a circle before a spoke, the spokes from north round with the clock.
  */
-function nearest(ring: Ring, rails: { outer: number; inner: number }, p: Vec, rider: Vec): { x: number; y: number; leg: Leg } {
+function nearest(ring: Ring, rails: { outer: number; inner: number }, p: Vec, rider: Vec, open: (leg: Leg) => boolean): { x: number; y: number; leg: Leg } | null {
   const aim = angleTo(ring, p, NORTH);
   const u = unitOf(aim);
   const out = dist(p, ring);
@@ -224,7 +315,10 @@ function nearest(ring: Ring, rails: { outer: number; inner: number }, p: Vec, ri
   const onPoint = turn - behind * quarter <= SAME;
   let best: { x: number; y: number; leg: Leg } | null = null;
   let least = Infinity;
-  const offer = (x: number, y: number, legs: Leg[]): void => {
+  const offer = (x: number, y: number, all: Leg[]): void => {
+    // l.27: a stretch that is not laid is no rail to roll back to.
+    const legs = all.filter(open);
+    if (legs.length === 0) return;
     const far = dist(p, { x, y });
     // As near as one offered before it, to the rounding of a length: the one before stands.
     if (far >= least - SAME) return;
@@ -244,7 +338,17 @@ function nearest(ring: Ring, rails: { outer: number; inner: number }, p: Vec, ri
     if (!(out > 0) && point > 0) continue;
     offer(ring.x + o.x * r, ring.y + o.y * r, [{ rail: 'spoke', at: point, way: 1 }, { rail: 'spoke', at: point, way: -1 }]);
   }
-  return best!;
+  // l.27: the quarter it lies by may not be laid. The other quarters of the two circles are nearest at their
+  // ends, the junctions: offered last, so that where every stretch is laid none of them is ever taken (the
+  // place offered first on the same circle is as near or nearer).
+  for (const rail of ['outer', 'inner'] as const) {
+    const r = rail === 'outer' ? rails.outer : rails.inner;
+    for (let point = 0; point < POINTS; point++) {
+      const o = outOf(point);
+      offer(ring.x + o.x * r, ring.y + o.y * r, [{ rail, at: point, way: 1 }, { rail, at: point, way: -1 }]);
+    }
+  }
+  return best;
 }
 
 /** True when a place lies on the rail of a leg. */
@@ -331,17 +435,30 @@ export function rails(): Signature<RunnerSeams> {
         let p: Vec = { x: from.x, y: from.y };
         let left = stride;
         let head = from.head;
-        // The role carried it off its leg (a Leap the Rail, the fight's first tick): it is off the rails.
-        if (own.on && own.leg !== null && !onLeg(ring, numbers, own.leg, p)) leave(own);
+        // l.27: the stretches that are laid, among the solids that stand on this tick.
+        const footing = footingOf(state);
+        const open = (l: Leg): boolean => laid(ring, numbers, footing.solids, body.radius, l);
+        // The role carried it off its leg (a Leap the Rail, the fight's first tick): it is off the rails. So
+        // it is on a stretch that is laid no more (a solid raised across it since it came onto it).
+        if (own.on && own.leg !== null && (!onLeg(ring, numbers, own.leg, p) || !open(own.leg))) leave(own);
         let leg: Leg;
         if (!own.on || own.leg === null) {
           // Back to the nearest rail (l.194).
-          const to = nearest(ring, numbers, p, rider);
+          const to = nearest(ring, numbers, p, rider, open);
+          // PICK (l.27 names no ring whose every stretch a pillar crosses): with no rail laid there is none
+          // to drive on, and the Runner is left to the role's own flight, as on a data set with no rails.
+          if (to === null) return null;
           const far = dist(p, to);
           if (far > left + SAME) {
             head = angleTo(p, to, from.head);
             const u = unitOf(head);
-            return { x: p.x + u.x * left + 0, y: p.y + u.y * left + 0, head: head + 0, turn: from.turn, wall: false };
+            const wish = { x: p.x + u.x * left + 0, y: p.y + u.y * left + 0 };
+            // A solid on its way to the rail is rounded as the role rounds one (role.ts, roundSolids: with
+            // none felt the answer is the wish itself, bit for bit), the turn it keeps riding with the flight.
+            const round = from.round ? { of: from.round.of, turn: from.round.turn, turned: from.round.turned } : noRound();
+            const at = roundSolids(footing, ring, body.radius, p, wish, far, round);
+            if (at === wish) return { x: wish.x, y: wish.y, head: head + 0, turn: from.turn, wall: false, round };
+            return { x: at.x + 0, y: at.y + 0, head: angleTo(p, at, head) + 0, turn: from.turn, wall: false, round };
           }
           p = { x: to.x, y: to.y };
           left = Math.max(0, left - far);
@@ -360,10 +477,13 @@ export function rails(): Signature<RunnerSeams> {
             break;
           }
           const end = endOf(ring, numbers, leg);
-          const next: Leg = own.glint ?? away(end, rider, branchesAt(leg, end.point));
-          // A visit to the inner rail begins and ends at a junction (l.199 "a visit").
-          own.visit = 0;
-          own.up = false;
+          const next: Leg = own.glint ?? away(end, rider, branchesAt(leg, end.point, open));
+          // A visit to the inner rail begins and ends at a junction (l.199 "a visit"). It goes on where the
+          // chariot rides on along the inner rail (l.27: its spoke out is not laid), its time not begun anew.
+          if (!(leg.rail === 'inner' && next.rail === 'inner')) {
+            own.visit = 0;
+            own.up = false;
+          }
           p = { x: end.x, y: end.y };
           left = Math.max(0, left - way);
           leg = next;
@@ -374,7 +494,7 @@ export function rails(): Signature<RunnerSeams> {
         // The glint (l.198).
         if (own.glint === null && leftOn(ring, numbers, leg, p) <= stride * ctx.ticks(numbers.glintS)) {
           const end = endOf(ring, numbers, leg);
-          own.glint = away(end, rider, branchesAt(leg, end.point));
+          own.glint = away(end, rider, branchesAt(leg, end.point, open));
           // "junction_glint; warning (tell) of Rails" (the cue B404): the tick the glint is lit. The glint is
           // no hazard, so the tell is said here, with no hazard and no class (it hurts nothing), at the
           // junction it runs from.
