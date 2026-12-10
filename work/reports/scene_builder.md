@@ -4,6 +4,23 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## AN ELITE'S CUE IS LISTED FROM WHERE THE RULES LAY HIM (the enemies' builder's line of 3:34 PM MT; the lead's sc185; written Dec 10, 2026, 3:57 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 0830875c61e560b0bde78a1238a2216d1c24a2c1.
+RED fb8ec5a3713af9ecb7d1c40590ce0161e1897653, CURE fb54585929c2fcbed5b34e397d20701ec52953bc.
+
+- THE FAULT. STATED by the enemies' builder: over his movers (agent/enemies-boxes, 1b7666af00ee8c8516c09d0b4ecc9336e6264958 and on) tests/scenes/level/coming.test.ts l.443 fails, "tick 5400: expected +0 to be 1": the first elite is born behind a prop, the director bears him outward (src/sim/director/index.ts l.346, freeOutward) to (12.064, 4.500), 2.73 L past the right edge, beyond the cue's reach. MEASURED here by a made-up state, not by his tree: tests/scenes/level/coming-laid-far.test.ts on RED, 4 of 5 fail, the RED CONTROL passes.
+- THE PLAN. game-plan/ENEMIES-elites.md l.18; game-plan/ENEMIES-behaviours.md l.29. Neither names a distance.
+- THE CURE. src/scenes/level/model.ts l.242 (Coming.far), l.1909 to l.1928 (set at the tick the rules lay him: Enemy.spawnTick is this tick, or his place is neither the one of the tick before nor Enemy.prev, which only src/sim/enemies/index.ts l.2420 writes so), l.2015 (the reach: the farther of the margin's and `far`, with the slack), l.2018 (`far` 0 once the cue is not listed).
+- PICK 1: listed from where the rules lay him, however far. Reason: the plan owes the arrow to each elite that enters and re-enters and names no distance. To undo: `far` left 0 at l.1926.
+- PICK 2: one the rules did not lay at that tick (he walked out, or a model first meets him there) has none beyond the margin's reach, as before. Reason: he is the app's to point at (cuedBodies). To undo: none needed, it is the rule of before.
+- PICK 3: left behind beyond where he was laid and his radius, the cue is lost and `far` counts no more. Reason: one cue in one piece, then the app's marker. To undo: l.2018 removed.
+- A TEST OF MINE MOVED, NAMED BEFORE THE CURE WAS COMMITTED: tests/scenes/level/coming.test.ts l.161 to l.169. With the cure the whole folder ran 274 of 275 files (1586 passed, 1 failed, 3 skipped): that test set an elite a view's length out with Enemy.prev at the new place, which is how the rules' recovery writes it, and expected no cue. Now he goes there by a step of his own; the claim (left behind far, no cue) stands.
+- MEASURED after: tests/scenes/level/coming*.test.ts, cued*.test.ts, going.test.ts, guide-arrows.test.ts: 13 of 13 files, 73 of 73 tests. tests/sim/integration/level-scene-words.test.ts, tests/ui/cued-bodies.test.ts, tests/ui/going-cued.test.ts, tests/world/marks/looks.test.ts, tests/world/marks/marks.test.ts: 5 of 5 files, 312 of 312 (before the test moved; none of them reads it). tests/app/elite-cue.test.ts and tests/app/guide-arrows-scene.test.ts: passed in the folder's run. Control of PICK 3: l.2018 removed, 1 of 5 fails. npx tsc --noEmit -p . 0 on RED and on CURE.
+- NOT RUN: the whole folder again after the one test moved (only that test file changed); the whole test list, the pipeline, the pictures (a narrowed seat); the enemies' builder's tree.
+- src/data/MANIFEST.json: not moved. Stored rides: none moved (the scene writes nothing the rules read: STATED). Stored pictures: UNKNOWN, not run; one moves only if it is taken while an elite laid farther out than the margin's reach is still outside it.
+- WHAT A PLAYER SEES: an elite that arrives or comes back behind a prop at the edge has his gold arrow at the edge from the first moment, as every other elite has; before, he had none until he had come within the margin's reach.
+
 ## O1831 HELD, NOT CURED; O2810 MEASURED AGAIN: THE APP'S, NOT THE SCENE'S (the lead's sc184; written Dec 10, 2026, 3:33 PM MT)
 
 One test over f0f09717e4cf76df1a84a5121887577da8f49dbb, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored. Stored pictures: none moved.
