@@ -2,6 +2,44 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 54: the two readers that filled a hazard's hole (the keeper's row O2022), and the lanes' pick written with its reason (row O317) (Dec 9, 2026, 5:28 PM MT, clock read)
+
+THE ROW (O2022, the keeper's words, STATED): "to say, for each of the two readers, whether it stays filled
+by its why and which test holds it with a shape that has a hole, or to turn it red first". Both are in
+src/sim/enemies/elites/play.ts; the contract's word is src/sim/contract/shapes.ts `wholeOf`.
+
+1. `placeOf` (where a mark's beat is heard, the middle of the mark): STAYS FILLED. Its why: "the hole
+   moves no middle". No card of this hand lays a holed shape today (STATED by reading cards.ts: every
+   `make` gives an AnyShape), but Hazard.shape is the contract's field and may be holed while a mark
+   stands. HELD NOW by tests/sim/enemies/elites/hole-readers.test.ts (new, 1 test, a time limit of its
+   own): the plain Judgement Halberd-Cross on twin beds, each arm of one twin given a hole round its own
+   middle on the tick it is laid; each strike beat's place is the whole arm's middle and is the plain
+   twin's. MEASURED: green as the file stands; RED with the fill taken out of `placeOf` for one run
+   ("the strike of hazard 1: its place, x: expected undefined to be close to ..."), then put back.
+2. `shown` (whether a tell lies whole in the window): TURNED. It is asked only of shapes this hand makes
+   itself before they are hazards (`paintedOf`, a pool, a felled veteran's ring). It and `paintedOf` now
+   take and give an AnyShape and it fills nothing; tsc holds that no holed shape reaches it. There is no
+   run of it with a hole, so no test of a hole: the type is what holds it. No behaviour moved (MEASURED
+   only as: the folder's tests below pass unchanged).
+
+MEASURED (5:26 to 5:28 PM MT, niced): tests/sim/enemies/elites/ 58 files, 58 passed; 2748 tests: 2747
+passed, 0 failed, 1 skipped (the one of glamour-pair that stood before); tsc --noEmit exit 0.
+NOT RUN: the whole npm test, npm run build, the riders' expected file, the stored rides, the app's rides.
+No number of the game typed; no pick of the game; the test's time limit is a pick of the test (the least
+the lead's rule names for a reader, marked in the file).
+
+ROW O317 (the lanes), the keeper's word: "YOUR PICK STANDS: build on it and write it with its reason in
+your record". THE PICK, as built since ELITES 5 (code e015b10f; cards.ts `lane`): every lane, strip and
+lash of the sixteen cards is a capsule as wide as its card's width, SET IN by half that width at both
+ends. ITS REASON: a card's plan line gives a length and a width from the elite's body, and a mark may
+hurt nowhere the plan's length does not reach: set in, the capsule reaches nothing behind its origin and
+nothing past the card's far end (measured in the section "MEASURED by me, by a test file made for the
+measure" below: 0.0000 L past either end, tell and life), while a capsule not set in would reach half a
+width past both. What it costs, said there too: the four corners fall short of the card's rectangle by
+(the root of two less one) times half the width. The shots are disks and not lanes (BUILD-28, 2). What
+undoes it: a hazard that may hold the contract's box for a lane, square at its ends; one function
+(`lane`) is the place. Nothing of work/PICKS.md written by me.
+
 ## ELITES 53: the veteran Judicator's Star-Turn after a Cross that landed, found by Land 8 (Dec 9, 2026, 4:37 PM MT, clock read)
 
 FOUND BY the team of Land 8 (/root/cards_chests_builder, 4:10 PM; their tests/lands/la8/judicator-ride.test.ts

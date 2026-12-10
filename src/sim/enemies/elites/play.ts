@@ -10,7 +10,7 @@
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
 import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
-import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, HazardShape, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
 import { ruleCap, ruleInPlay } from '../landrule';
@@ -287,6 +287,7 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
 function placeOf(of: Hazard['shape']): Vec {
   // A holed shape's place is its whole shape's: the hole moves no middle (the contract's wholeOf; the flip of
   // Hazard.shape to HazardShape, its mail of Dec 4, 2026, 1:55 AM MT: this reader fills).
+  // Held with a shape that has a hole by tests/sim/enemies/elites/hole-readers.test.ts (the keeper's row O2022).
   const s = wholeOf(of);
   // A box's middle is its own (x, y), as a circle's: the last line (BUILD-36).
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
@@ -1202,7 +1203,7 @@ function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boole
  * are handed on side by side all the same, so that a print that one day differs from its tell is read too.
  * A shot prints the ground its disk sweeps, which is the shape it is told with: one shape.
  */
-function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
+function paintedOf(state: State, m: Mark, lock: Lock): AnyShape[] {
   const laid = shaped(state, m, lock);
   return printedOf(m, laid.motion) !== null && laid.line ? [laid.shape, rect(laid.line)] : [laid.shape];
 }
@@ -1216,12 +1217,15 @@ function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
  * with a tell of its own while its card is under way, `layPools` for a Troll's pool, the chain for the finish a
  * rush links into, `died` for the ring of a felled veteran.
  */
-function shown(state: State, ctx: Ctx, shape: HazardShape): boolean {
+function shown(state: State, ctx: Ctx, shape: AnyShape): boolean {
   const v = state.view;
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
-  // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
-  const b = boxRound(wholeOf(shape));
+  // The box round the shape. It is an AnyShape and no HazardShape: this reader is asked only of shapes this
+  // hand makes itself before they are hazards (`paintedOf`, a pool, a felled veteran's ring), none of which
+  // has a hole, so it fills none and tsc holds that no holed shape reaches it (the keeper's row O2022; it
+  // filled one with wholeOf from the contract's flip of Hazard.shape until Dec 9, 2026).
+  const b = boxRound(shape);
   if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
   for (const p of hudOverGround(state)) {
     if (b.x1 + paint > p.x && b.x0 - paint < p.x + p.w && b.y1 + paint > p.y && b.y0 - paint < p.y + p.h) return false;
