@@ -4,6 +4,55 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A SOLID GIVES WAY BY ITS PAINTED TOP (O1261), A DEAD ITEM'S TWO TICKS (ct46), THE CURSE'S THREAD UNDER THE KNIGHT (sc165b), THE CLOCK OVER THE GATE'S SPIKES (O2577) (the lead's sc67 of Dec 10, 1:53 AM MT; written Dec 10, 2026, 2:46 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over the taken c79d47f403daaa46bef1fe3f3d886de5f80ad2cb.
+
+### The commits
+- RED 60c89850c26884ebd31707802409f878e94cf7ba: tests/scenes/level/frame-stand.test.ts, new, 7 of 9 failed; tsc 0. MEASURED.
+- RED mended 6edff395b97b3239285cb0eb2f39dd6e2d28fd32: the test's bed stood the knight behind the long solid; the same 7 of 9 failed; tsc 0. MEASURED.
+- CURE 16da287529e30577f26f6f292b0ed3c1863200e4: src/scenes/level/measure.ts (class Turned l.393), give-way.ts (topsOf l.234, topAcross l.253, standTop l.273), model.ts (bodyHidden l.310, decideGives l.2857), table.ts (cutBy l.1485).
+- RED b12d6d6b9b6920711880e3f37e0f31876d4972c1: tests/scenes/level/dead-open.test.ts, 9 cases more, 6 of 25 failed; tsc 0. MEASURED.
+- RED 7a14cd57f6d34dabf4a5ae0c13eae5823854419c: tests/scenes/level/curse-thread-under.test.ts, new, and under-knight-shapes.test.ts l.90; 4 of 6 failed; tsc 0. MEASURED.
+- CURE 572efd08154f925122b1f8f6ed84262a2eca0aac: src/scenes/level/bodies.ts l.675 (openSince, openUntil), model.ts l.4020 (layDead).
+- CURE 3a37bc22c1c6238a0f974011ec64a5bae23b843e: src/scenes/level/kinds.ts l.1303 (CURSE_LOOK), l.2146 (the row).
+
+### What each is
+- O1261: the scene reads `lies` and `top` of a frame (src/contracts/world.ts l.1331, FrameStand; frameInfo, src/world/sheets/pack.ts l.201). A picture that says 'flat' is never the solid; one that says 'stands' is; a solid whose one picture says tops gives way by the painted top of each strip, not by its box. READ on public/assets/la1/pack.json: 70 frames say the word (47 'stands', 23 'flat'), 43 say tops (13 to 111 strips), 13 of them named floor-la1/solid_*. No other pack says the word.
+- ct46: a dead item that says the bit `open` says `stateSince` and `until` as its living item said them at the last tick seen alive (the act's `since` and `until`). Absent where the living item said none and on a dead body with no bit. The clause: src/contracts/world.ts l.415 to l.423 at the contract builder's 3047436555e092eda5aadf94f369f9bb2702323e (READ by gh api; not under my head).
+- sc165b: the pair of the Blight Curse's look and its capsule is of SHAPES_UNDER_THE_KNIGHT: under the knight, over every enemy and its marks, live and kept.
+- O2577, the one line: THE STRIP GIVES, not the camera. READ on the floors' builder's 41397d83, fifty-first sheet page 4 (sideways phone 2556x1179, LA1.3, tick 262): the strip's foot at row 283.5, the iron on rows 134 to 260; the camera stands 1.322 L short of its stop and at the stop the iron lies on rows 304 to 430; game-plan/SCREENS-run.md l.111 "no box". A change of the camera would be the rider's rule and would move stored rides. Asked of the kit's builder Dec 10, 2:05 AM MT; no answer yet.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with every cure.
+- With 16da2875 in the tree, before its commit: 437 files passed, 2 skipped; 5,308 passed, 5 expected fail, 17 skipped; exit 0.
+- With all three cures in the tree, before the commits of 572efd08 and 3a37bc22: `npx vitest run tests/scenes/level tests/world/effects tests/world/marks`, 18 files more that read the scene, tests/sim/contract/world-dead-open.test.ts and 3 files of tests/world/bodies/big: 441 files passed, 2 skipped; 5,345 passed, 5 expected fail, 17 skipped; exit 0.
+- At the head: frame-stand 9 of 9, dead-open 25 of 25, curse-thread-under 3 of 3, under-knight-shapes 3 of 3.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames c79d47f4 3a37bc22`: 10 paths, 6 of src/scenes/level and 4 of tests/scenes/level. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+
+### PICKS (rule 24), each with its undo
+1. A frame with no word keeps the pick of before: the last picture laid is the solid. Reason: 0 packs but la1 say the word. Undo: `lastPlain` in Turned.picture.
+2. Tops are read only where ONE picture stands, says tops and is laid upright; else the box. Reason: src/world/floors/solids.ts l.155 lays one picture a solid; two tops have no rule. Undo: `one` in Turned.result.
+3. A mark or the knight is held against the HIGHEST painted top of its column's strips; a body is hidden only under the LOWEST top across its box. Reason: nothing thins while a part of the body shows. Undo: `lowest` of topAcross.
+4. footLeft and footRight stay the ground shape's reach. Undo: none needed.
+5. stood-cut.ts (a mark's line cut at a standing solid) does not read the word. Reason: not this row. Undo: none.
+6. A jump of the curse and a return go under the knight with the cast's first thread. Reason: the rules' shape does not say which a thread is; the effects' painter's own pick. Undo: drop the row of kinds.ts l.2146.
+7. The dead ticks ride on `open` alone in this head. The contract builder's `diedIn` (his mail of Dec 10, 2:43 AM MT: the word, the two ticks and the card on a dead body of a fight) is NOT in it: it waits on his sha, and the "no card" lines of dead-open.test.ts turn with it, red first. Undo: model.ts l.4020 and l.4021.
+8. O960 read by script and eye: 0 riding tests without a named limit; no fault, no commit.
+
+### READ, not run
+- No painter of src/world reads `stateSince` or `until` on an item with `deadAt` (the contract builder's line of 2:43 AM MT: STATED by him).
+- O1264 (a head over a small stone): the box in the place of the painted top is a likely cause; its sheet 45c not looked at again. UNKNOWN on the sheet.
+
+### NOT RUN
+- The whole list, a build, a ride, a still, a device. Nothing on main 817cc4b7. No picture looked at by me for the curse or for O1261.
+
+### What a player sees
+- Land 1 alone (the one pack that says the words): a stone, a pillar or a crate thins for a foe only when no part of the foe shows over its painted outline; a mark or the knight above the painted top of a low part thins nothing.
+- The Blight Curse's vine runs under horse and rider, over every foe.
+- Of the dead ticks: nothing until a painter reads them.
+
 ## A MARK'S ROW SAYS ITS CARD (O2565, the lead's sc65 of Dec 10, 1:08 AM MT; written Dec 10, 2026, 1:30 AM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over the taken d234c35569571a4846a1cb111684e581849a8084.
