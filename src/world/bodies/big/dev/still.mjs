@@ -397,7 +397,8 @@ try {
     console.log(`big still: ${name}: strips of ${moments.length} moments at 1x and 4x of ${giant.id}`);
     // --fall: the body's fall tick by tick, as built and by the page's own trials of an ease (dev.ts, fall), a strip each at 1x
     if (FALL) {
-      for (const way of ['built', 'cross', 'over', 'tint']) {
+      // 'plain' (the body less the ease its clips name) only where the body names one: elsewhere it is 'built'
+      for (const way of [...(giant.eases ? ['plain'] : []), 'built', 'cross', 'over', 'tint']) {
         const f = await page.evaluate(([w, o, sh, t]) => window.bigDev.fall(w, o, sh, t), [way, FALL.open, FALL.share, FALL.tints]);
         // each strip on the strips' ground and, where --through names one, on a second ground too: what of the ground shows through a body is measured from the two (fall-sheet.py)
         for (const [ground, tag] of [[GROUND, ''], ...(FALL.through === null ? [] : [[FALL.through, '-through']])]) {

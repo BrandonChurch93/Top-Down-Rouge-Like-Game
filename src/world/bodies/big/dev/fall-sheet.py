@@ -14,6 +14,13 @@ Run: python3 src/world/bodies/big/dev/fall-sheet.py tints <part> <key before>:<k
         tint) fall-<way>-wide-1x.png (the fall, a cell a tick, at the wide window's own pixels a L, laid through the
         scene's sink on the strips' ground) and fall-<way>-through-wide-1x.png (the same on the second ground), and
         FACTS-fight0.json (the labels and sizes of the cells).
+     python3 src/world/bodies/big/dev/fall-sheet.py ease <dir> <part> <the body's name> <main's sha> <further lines, split by |> [times=3,2]
+        THE EASE AS THE GAME DRAWS IT (the lead's ruling of Dec 9, 2026, 10:00 PM MT: way C, at the switch out of the
+        opening's key alone; src/world/bodies/big/big.ts, BigClips.openEase), of a body whose clips name it: two
+        rows, the fall as it was (still.mjs's `plain` strips: the body less its ease) and the game's painter now (its
+        `built` strips), with the same measures; and MEASURED beside them, pixel by pixel: the game's cells against
+        the page's trial `over` through the first switch, and against the fall as it was in every other cell.
+        Another file and another record (EASE-SHEET.json): the sheet the lead ruled from stands beside it.
 
 The sheet, top to bottom:
   EVERY SWITCH OF A KEY in the fall, a row a way: the tick before the switch, the ticks of the ease and the one after
@@ -50,6 +57,8 @@ WAYS = [('built', 'A  AS BUILT', "the game's painter: the key is switched whole 
         ('tint', 'D  TINT', "the page alone: no second picture; the new key is laid times a colour that eases to white")]
 FIRST, LATER = 3, 2               # each pixel of the window so many times (nearest) at the first switch and at a later one: this sheet's
 AFTER = 1                         # the ticks shown after an ease: this sheet's (with two the sheet is over the proof rule's most bytes)
+EASED = [('plain', 'A  AS IT WAS', 'the body less the ease its clips name: every key is switched whole in one tick'),
+         ('built', 'B  THE GAME NOW', "the game's painter: the opening's key stays whole beneath while the first key of the fall grows over it; every later key is switched whole")]
 TIMES = {1: '100', 2: '200', 3: '300'}
 LABEL, SIDE, BACK, LINE, WORDS, DIM = 56, 380, (14, 14, 14), (60, 60, 60), (236, 236, 236), (170, 170, 170)
 WARM = 40                         # of 255, red over blue: attacks-sheet.py's measure of a warm pixel
@@ -103,7 +112,8 @@ def main():
         part = sys.argv[2]
         print(','.join(f"{p.split(':')[1]}={tint_of(part, *p.split(':'))}" for p in sys.argv[3:]))
         return
-    _, _, d, part, body, main_sha, more = sys.argv[:7]
+    _, mode, d, part, body, main_sha, more = sys.argv[:7]
+    eased = mode == 'ease'
     # `times=2,2`: a larger body's sheet is over the proof rule's most bytes at 300 percent; the first switch and a later one so many times
     first, later = (int(v) for v in sys.argv[7].split('=')[1].split(',')) if len(sys.argv) > 7 else (FIRST, LATER)
     facts = json.load(open(os.path.join(d, 'FACTS-fight0.json')))
@@ -113,14 +123,19 @@ def main():
     for k, f in by.items():
         if sha(os.path.join(d, os.path.basename(f['file']))) != f['sha256']:
             sys.exit(f"STOPPED, no sheet written: {f['file']} is not the strip its facts name")
-    f0 = by[('built', False)]
-    labels = {w: by[(w, False)]['labels'] for w, _, _ in WAYS}
-    keys = [KEY.match(l).group(2) for l in labels['built']]
+    # the fall with every key switched whole: the body less the ease its clips name, where still.mjs drew it apart (`plain`); else the game's own
+    ref = 'plain' if ('plain', False) in by else 'built'
+    if eased and ref != 'plain':
+        sys.exit('STOPPED, no sheet written: these strips hold no `plain` fall: the body names no ease')
+    ways = EASED if eased else [(ref if w == 'built' else w, n, t) for w, n, t in WAYS]
+    f0 = by[(ref, False)]
+    labels = {w: by[(w, False)]['labels'] for w, _, _ in ways}
+    keys = [KEY.match(l).group(2) for l in labels[ref]]
     ticks, ease, hitstop, stand = len(keys), f0['ease'], f0['hitstop'], f0['stand']
     switches = [t for t in range(1, ticks) if keys[t] != keys[t - 1]]
-    ground, second = rgb(f0['ground']), rgb(by[('built', True)]['ground'])
+    ground, second = rgb(f0['ground']), rgb(by[(ref, True)]['ground'])
     # the tint trial's colours are the keys' own: reckoned here again, and the strips' must be these
-    for t in switches:
+    for t in ([] if eased else switches):
         want, got = tint_of(part, keys[t - 1], keys[t]), f0['tints'].get(keys[t])
         if got is None or '%06x' % got != want:
             sys.exit(f'STOPPED, no sheet written: the tint of {keys[t]} over {keys[t - 1]} is {want} by the keys, the strips were laid with {got}')
@@ -128,7 +143,7 @@ def main():
     font, small = ImageFont.load_default(size=24), ImageFont.load_default(size=19)
     # an enlarged cell is cut to the box of all that is drawn in any cell of any way (what parts from the ground), and a margin: the same box for every cell
     x0, y0, x1, y1 = round(f0['cellW']), round(f0['cellH']), 0, 0
-    for way, _, _ in WAYS:
+    for way, _, _ in ways:
         for t in range(ticks):
             a = np.asarray(cell(strips[(way, False)], by[(way, False)], t)).astype(int)
             ys, xs = np.where(np.abs(a - np.array(ground)).max(axis=2) > SEEN)
@@ -152,10 +167,10 @@ def main():
         width = SIDE + len(cols) * cw * zoom
         # the tint's row is not laid at a switch where its colour is within NEAR of white: it is row A there, and the head says so
         tint = tint_of(part, keys[t - 1], keys[t])
-        pale = min(int(tint[i:i + 2], 16) for i in (0, 2, 4)) >= 255 - NEAR
+        pale = not eased and min(int(tint[i:i + 2], 16) for i in (0, 2, 4)) >= 255 - NEAR
         blocks.append(head(f'THE SWITCH FROM {keys[t - 1]} TO {keys[t]} AT TICK {t} OF THE FALL, ticks {cols[0]} to {cols[-1]} at {TIMES[zoom]} percent of the {WINDOW}'
                            + (f" (no row D: its colour here is {tint}, within {NEAR} of 255 of white, so it is row A; the whole fall below has it)" if pale else ''), width))
-        for way, name, what in WAYS:
+        for way, name, what in ways:
             if way == 'tint' and pale:
                 continue
             row = Image.new('RGB', (width, ch * zoom + LABEL), BACK)
@@ -179,7 +194,7 @@ def main():
     # the cells cut to the same box, as many a row as the first switch's row is wide
     per = len(shown[0][1]) * first
     blocks.append(head(f'THE WHOLE FALL, every tick (ticks 0 to {ticks - 1}, left to right and row after row, {per} a row), at 100 percent of the {WINDOW}', SIDE + per * cw))
-    for way, name, what in WAYS:
+    for way, name, what in ways:
         row = Image.new('RGB', (SIDE + per * cw, -(-ticks // per) * ch + 6), BACK)
         draw = ImageDraw.Draw(row)
         draw.text((12, 14), name, font=font, fill=WORDS)
@@ -200,10 +215,10 @@ def main():
     t0, cols0, _ = shown[0]
     arr = lambda way, sec, t: np.asarray(cell(strips[(way, sec)], by[(way, sec)], t)).astype(int)
     thr = lambda way, t: through(arr(way, False, t), arr(way, True, t), ground, second)
-    both = (thr('built', t0 - 1) < SOLID) & (thr('built', t0) < SOLID)
-    either = (thr('built', t0 - 1) < SOLID) | (thr('built', t0) < SOLID)
+    both = (thr(ref, t0 - 1) < SOLID) & (thr(ref, t0) < SOLID)
+    either = (thr(ref, t0 - 1) < SOLID) | (thr(ref, t0) < SOLID)
     measured = {}
-    for way, name, _ in WAYS:
+    for way, name, _ in ways:
         rows = []
         for t in cols0:
             a = arr(way, False, t)
@@ -213,7 +228,7 @@ def main():
             rows.append({'tick': t, 'warmOf100': warm, 'groundOf100': shows, 'step': step})
         measured[way] = rows
     said = []
-    for way, name, _ in WAYS:
+    for way, name, _ in ways:
         r = measured[way]
         said.append(f"{name}: WARM {', '.join(str(x['warmOf100']) for x in r)}; GROUND THROUGH {', '.join(str(x['groundOf100']) for x in r)}; STEP {', '.join(f'{x['step']:g}' for x in r[1:])} (the greatest {max(x['step'] for x in r[1:]):g}).")
 
@@ -227,9 +242,45 @@ def main():
         *[l for l in more.split('|') if l],
         f"The keys are those of the branch agent/world-giants on main {main_sha[:8]}; the strips are still.mjs's of this tree.",
     ]
-    done = S.legend(out, f'Dusk Knight - WORK IN PROGRESS - {body}: his fall out of an opening tick by tick, as built and three ways of easing the switch of a key', lines)
     proof = os.path.join(SRC, part, 'proof')
     os.makedirs(proof, exist_ok=True)
+    if eased:
+        # THE GAME AGAINST THE PAGE'S TRIAL AND AGAINST THE FALL AS IT WAS, pixel by pixel, on both grounds: whole cells
+        differs = lambda a, b, t: int((np.abs(arr(a, s2, t) - arr(b, s2, t)).max(axis=2) > 0).sum())
+        eases = list(range(t0, t0 + ease))
+        same = {'easeTicks': eases, 'againstTheTrialOverInTheEase': 0, 'againstAsItWasInTheEase': 0, 'againstAsItWasElsewhere': 0}
+        for s2 in (False, True):
+            same['againstTheTrialOverInTheEase'] += sum(differs('built', 'over', t) for t in eases)
+            same['againstAsItWasInTheEase'] += sum(differs('built', 'plain', t) for t in eases)
+            same['againstAsItWasElsewhere'] += sum(differs('built', 'plain', t) for t in range(ticks) if t not in eases)
+        lines = [
+            lines[0].replace('as built in every row', 'in both rows'),
+            f"ROW A IS THE FALL AS IT WAS. ROW B IS THE GAME'S PAINTER NOW (src/world/bodies/big/big.ts, BigClips.openEase and bigPoseAt; painter.ts): way C of the sheet the lead ruled from on Dec 9, 2026, 10:00 PM MT, at the switch out of the opening's key ALONE, named by the body. A WORKING LOOK: {body} is drawn by no door of the game (src/world/bodies/big/working.ts), no player sees him, no picture was made or changed.",
+            f"THE EASE lasts {ease} ticks from tick {t0}: a third of the {stand:g} ticks a key of the fall stands. The opening's key and its edge stay whole beneath as the hitstop held them, under one shadow; {keys[t0]} and its edge are laid over them at 1 of {ease + 1}, then 2 of {ease + 1}, to {ease} of {ease + 1}; on the next tick the opening's key is gone.",
+            lines[3],
+            *said,
+            f"MEASURED pixel by pixel on both grounds, whole cells: through the {ease} ticks of the ease the game's cells part from the page's trial C (`over`) in {same['againstTheTrialOverInTheEase']} px and from the fall as it was in {same['againstAsItWasInTheEase']} px; in every other tick of the fall ({ticks - ease} ticks, the later switch among them) the game's cells part from the fall as it was in {same['againstAsItWasElsewhere']} px.",
+            *lines[4 + len(said):],
+        ]
+        done = S.legend(out, f"Dusk Knight - WORK IN PROGRESS - {body}: the ease out of the key of his opening as the game's painter now draws it, tick by tick, beside his fall as it was", lines)
+        title = f"Dusk Knight - Work In Progress - {body} the ease out of the key of his opening as the game now draws it, tick by tick, beside his fall as it was, keys of the branch on main {main_sha[:8]} - {done.width}x{done.height}.jpg"
+        for old in os.listdir(proof):
+            if old.startswith(f'Dusk Knight - Work In Progress - {body} the ease out of the key of his opening') and old != title:
+                os.remove(os.path.join(proof, old))
+        size = S.write(done, os.path.join(proof, title))
+        record = {'sheet': title, 'bytes': size, 'sha256': sha(os.path.join(proof, title)), 'main': main_sha, 'body': body, 'part': part, 'tree': S.tree(),
+                  'ticks': ticks, 'hitstop': hitstop, 'keyStands': stand, 'ease': ease, 'keys': keys, 'switches': switches,
+                  'ground': '%02x%02x%02x' % ground, 'secondGround': '%02x%02x%02x' % second, 'pxPerL': f0['pxPerL'],
+                  'warmIsRedOverBlueBy': WARM, 'solidUnder': SOLID, 'pixelsMeasured': int(both.sum()), 'pixelsOfStep': int(either.sum()),
+                  'measured': measured, 'pixelsThatPart': same, 'labelsOfTheEase': [labels['built'][t] for t in eases],
+                  'strips': {f"{w}{'-through' if s else ''}": {'file': os.path.basename(f['file']), 'sha256': f['sha256']} for (w, s), f in by.items()}}
+        json.dump(record, open(os.path.join(proof, 'EASE-SHEET.json'), 'w'), indent=1)
+        print(f'{title}\n{size} bytes, {done.width}x{done.height}')
+        for l in said:
+            print(l)
+        print(lines[4 + len(said)])
+        return
+    done = S.legend(out, f'Dusk Knight - WORK IN PROGRESS - {body}: his fall out of an opening tick by tick, as built and three ways of easing the switch of a key', lines)
     title = f'Dusk Knight - Work In Progress - {body} his fall out of an opening tick by tick, as built and eased three ways by the dev page alone, keys of the branch on main {main_sha[:8]} - {done.width}x{done.height}.jpg'
     for old in os.listdir(proof):
         if old.startswith(f'Dusk Knight - Work In Progress - {body} his fall out of an opening') and old != title:

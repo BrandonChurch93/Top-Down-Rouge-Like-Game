@@ -123,6 +123,8 @@ function info(): Record<string, unknown> {
     own: Object.entries(GIANT.clips.own ?? {}).map(([state, o]) => ({ state, prefix: o.prefix, ticks: o.clip.ticks, keys: [...o.clip.starts] })),
     first: attackOf(GIANT.clips, undefined)?.names[0],
     times: GIANT.clips.times,
+    /** Whether its clips name the ease out of the opening's key (./big.ts, BigClips.openEase). */
+    eases: GIANT.clips.openEase === true,
   };
 }
 
@@ -521,6 +523,12 @@ export interface StripMoment {
   ease?: { at: Partial<BigMoment>; now: number; under: number; over: number };
   /** The page's own trial too: the cell's own pictures are laid times this colour (a tint that eases out); none: as built. */
   tintBy?: number;
+  /**
+   * The body is drawn LESS THE EASE ITS CLIPS NAME (./big.ts, BigClips.openEase): as it was before the ease was
+   * built, so that a sheet can lay the fall of before beside the game's, and the page's trials stand on the body
+   * they were drawn on. None: the body as the game draws it.
+   */
+  plain?: boolean;
 }
 
 /**
@@ -576,7 +584,11 @@ function eliteMoments(body: EliteBody): StripMoment[] {
  * 8:59 PM MT; no code of the game draws the trials): a cell a tick from the tick it died to the fall's last, the
  * item saying what the scene's dead item says (src/scenes/level/model.ts, layDead: `deadAt`, `hitAt`, and the bit
  * `open` where it died in its opening; no flash).
- *   'built'  the painter as it is: a key is switched whole in one tick.
+ *   'built'  the painter as it is: a key is switched whole in one tick, but for the switch a body's clips ease
+ *            (./big.ts, BigClips.openEase: the game's own ease out of the opening's key, RULED Dec 9, 2026,
+ *            10:00 PM MT), which its cells then say.
+ *   'plain'  the body less the ease its clips name: every key switched whole in one tick, as before the ease
+ *            was built. The three trials below are laid on this body.
  *   'cross'  through the first `share` of a new key's time the key before it (as its last tick showed it) is laid
  *            beneath, paling, and the new key over it, growing: the two strengths add to one.
  *   'over'   the key before stays whole beneath through that time and the new key grows over it; then it is gone.
@@ -585,7 +597,7 @@ function eliteMoments(body: EliteBody): StripMoment[] {
  * Gives the moments and, beside them, what the rules of the page read: the ticks of the hitstop, of a key, of the
  * fall, and how many ticks an ease lasts.
  */
-function fall(way: 'built' | 'cross' | 'over' | 'tint', open: boolean, share: number, tints: Record<string, number> = {}): { moments: StripMoment[]; hitstop: number; stand: number; fall: number; ease: number } {
+function fall(way: 'built' | 'plain' | 'cross' | 'over' | 'tint', open: boolean, share: number, tints: Record<string, number> = {}): { moments: StripMoment[]; hitstop: number; stand: number; fall: number; ease: number } {
   const c = GIANT.clips, base = 100000, total = deathTicks(c);
   const at: Partial<BigMoment> = { deadAt: base, hitAt: base, open };
   const stand = Math.min(c.times.deathKey, c.times.deathFall / Math.max(c.deathKeys, 1));
@@ -602,7 +614,11 @@ function fall(way: 'built' | 'cross' | 'over' | 'tint', open: boolean, share: nu
     while (t - since - 1 >= 0 && key(t - since - 1) === k) since += 1;
     const before = t - since - 1;
     const m: StripMoment = { at, now: base + t, label: `tick ${t}: ${k}` };
-    if (way !== 'built' && before >= 0 && since < ease) {
+    if (way !== 'built') m.plain = true;
+    // the game's own ease, where the body names one: said from the pose
+    const own = way !== 'built' || GIANT.poseAt ? undefined : bigPoseAt(c, { id: 0, open: false, ...at }, base + t).ease;
+    if (own) m.label += `, ${Math.round(own.grown * 100)} of 100 over ${own.frame}`;
+    if (way !== 'built' && way !== 'plain' && before >= 0 && since < ease) {
       const u = (since + 1) / (ease + 1);
       if (way === 'cross') m.ease = { at, now: base + before, under: 1 - u, over: u };
       else if (way === 'over') m.ease = { at, now: base + before, under: 1, over: u };
@@ -756,12 +772,13 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       const aimed = m.angle === undefined ? whole : { ...whole, angle: m.angle };
       const said = m.at.spin === undefined ? aimed : ({ ...aimed, ...m.at, id: 0 } as WorldItem);
       const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
-      paintedAs(LINE.form, m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);
+      const shown: BigBody = m.plain && GIANT.clips.openEase !== undefined ? { ...GIANT, clips: { ...GIANT.clips, openEase: undefined } } : GIANT;
+      paintedAs(LINE.form, m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(shown, moment))(said, sink);
     }
   };
   list.forEach((m, i) => {
     // the page's trial of an ease: the key before beneath, then the cell's own (StripMoment.ease, tintBy)
-    if (m.ease) lay({ at: m.ease.at, now: m.ease.now, label: m.label }, i, m.ease.under, 0xffffff, true, false);
+    if (m.ease) lay({ at: m.ease.at, now: m.ease.now, label: m.label, plain: true }, i, m.ease.under, 0xffffff, true, false);
     lay(m, i, m.ease?.over ?? 1, m.tintBy ?? 0xffffff, !(m.ease && m.ease.under >= 1), true);
   });
   app.renderer.render(app.stage);

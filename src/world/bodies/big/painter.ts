@@ -63,11 +63,25 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
     if (behind) behind(item, sink, pose, scale, alpha);
+    // THE EASE OUT OF THE OPENING'S KEY (BigPose.ease; ./big.ts, BigClips.openEase): the key before and its edge
+    // WHOLE beneath, as it was last drawn, so that the body stays solid and no ground shows through it; this
+    // pose's own key and edge over it at the grown share. A book that holds no picture of the key before shows
+    // the pose's key whole, as built. It reads no word of the player's Flashing and no bit of Reduce Motion: an
+    // ease of colour is neither a flash nor a motion (game-plan/GAME-PLAN-settings.md l.36 and its section 2,
+    // whose calm forms are themselves fades; game-plan/ENEMIES-animation.md l.102: "Body keys ... still play").
+    const ease = pose.ease, under = ease ? frames(`${body.part}/${ease.frame}`) : undefined;
+    if (ease && under) {
+      const was = 1 + ease.squash, turned = ease.tilt * item.facing;
+      sink.picture(`${body.part}/${ease.frame}`, item.x, item.y, under.wL * scale * item.facing, under.hL * scale * was, turned, WHITE, alpha, under.ax, under.ay);
+      const rim = frames(`${body.part}/edge-${ease.frame}`);
+      if (rim) sink.picture(`${body.part}/edge-${ease.frame}`, item.x, item.y, rim.wL * scale * item.facing, rim.hL * scale * was, turned, WHITE, alpha, rim.ax, rim.ay);
+    }
+    const own = ease && under ? alpha * ease.grown : alpha;
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
-    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
+    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, own, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
-    if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, alpha, edge.ax, edge.ay);
+    if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, own, edge.ax, edge.ay);
     // A second layer over the first (BigPose.over): its key and its dark edge, hung on the same feet and moved
     // down the picture's own space, so squashed and leaned about the feet with the key under it.
     const over = pose.over, top = over ? frames(`${body.part}/${over.frame}`) : undefined;
@@ -88,7 +102,11 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks));
       if (shown) {
-        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
+        // through an ease (BigPose.ease) every key shown wears the shape at the strength the key is shown at: the
+        // key before whole, this pose's key at its grown share (the scene's dead item keeps the hit's bit for the
+        // flash's own life: src/scenes/level/model.ts, layDead)
+        if (ease && under) layShape(sink, frames, body.part, ease.frame, under, (p) => [p.wL * scale * item.facing, p.hL * scale * (1 + ease.squash)], item.x, item.y, ease.tilt * item.facing, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
+        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? own * tint.alpha : own);
         if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
       }
     }
@@ -102,6 +120,13 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
         const [ux, uy, uw, uh] = boxOf(top, item, scale, tall);
         const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
         const y0 = Math.min(cy - h / 2, uy + down - uh / 2), y1 = Math.max(cy + h / 2, uy + down + uh / 2);
+        [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
+      }
+      if (ease && under) {
+        // through an ease: the one box that holds the key before and this pose's key
+        const [ux, uy, uw, uh] = boxOf(under, item, scale, 1 + ease.squash);
+        const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
+        const y0 = Math.min(cy - h / 2, uy - uh / 2), y1 = Math.max(cy + h / 2, uy + uh / 2);
         [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
       }
       noteBody(sink, item.id, cx, cy, w, h, alpha);

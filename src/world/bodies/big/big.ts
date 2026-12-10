@@ -90,6 +90,19 @@ export interface BigClips {
    * sheet was looked at. Absent: the first key, as every death (`bigPoseAt`, below).
    */
   readonly openFall?: number | undefined;
+  /**
+   * THE EASE OUT OF THE OPENING'S KEY: true where the body, killed in its opening, does not switch from the
+   * opening's key to the first key of its fall in one tick: through `openEaseTicks` the opening's key stays whole
+   * beneath as the hitstop held it and the fall's key grows over it (`bigPoseAt`, BigPose.ease; ./painter.ts).
+   * RULED by the lead on Dec 9, 2026, 10:00 PM MT on the Giant Hellhound's sheet (assets-src/
+   * body-la6-giant-hellhound/proof/, FALL-SHEET.json; his keys turn from warm brown to grey in that one tick):
+   * "C keeps him solid and takes the warmth down evenly. QUESTION 1: YOUR PICK STANDS, C, at the switch out of the
+   * openings key ALONE, the ease a third of the time a key of the fall stands". No line of the plan names an ease
+   * of a fall (game-plan/ENEMIES-bosses.md l.223, l.231). NAMED BY THE BODY, as the key of its fall is: a body
+   * whose keys step in shape and not in colour shows two bodies one over the other through it (the Giant Iron
+   * Juggernaut's sheet of the same kind). Absent: the switch in one tick, as every death.
+   */
+  readonly openEase?: boolean | undefined;
   readonly attacks: readonly BigAttack[];
   /**
    * The clips of the states of its own, by the word the rules say for the state (the boss module's phase:
@@ -254,6 +267,13 @@ export interface BigPose {
    * painted shows the body whole, frame by frame. Absent: `frame` alone.
    */
   readonly plain?: string | undefined;
+  /**
+   * THE KEY IT EASES OUT OF (BigClips.openEase), through the ease alone: `frame`, the key before, with the
+   * `squash` and the `tilt` it was last drawn with, laid WHOLE beneath this pose's key at the body's strength;
+   * `grown`, the share of that strength this pose's own key is laid at over it, above 0 and under 1 and growing.
+   * The body stays solid: nothing of the ground shows through it (./painter.ts). Absent: one key, as every pose.
+   */
+  readonly ease?: { readonly frame: string; readonly squash: number; readonly tilt: number; readonly grown: number } | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----
@@ -484,6 +504,23 @@ export function deathStrength(clips: Pick<BigClips, 'times' | 'deathKeys'>, u: n
   return u < fadeFrom ? 1 : u >= fall ? 0 : 1 - easeInOut((u - fadeFrom) / (fall - fadeFrom));
 }
 
+/**
+ * The share of a death key's stand the ease out of the opening's key lasts. PICK (the lead's ruling of Dec 9, 2026,
+ * 10:00 PM MT: "the ease a third of the time a key of the fall stands (your pick of the page, yours to change)";
+ * no line of the plan times an ease of a fall): a third; the sheet he ruled from was drawn with 0.33 of a key
+ * (FALL-SHEET.json, `easeShare`), the same whole ticks. A share of the fall's own key time and no time of the
+ * game typed here.
+ */
+const OPEN_EASE_SHARE = 1 / 3;
+
+/**
+ * The ticks the ease out of the opening's key lasts (BigClips.openEase): the share of a death key's stand, in whole
+ * ticks and never none; 0 for a body that names no ease.
+ */
+export function openEaseTicks(clips: Pick<BigClips, 'times' | 'deathKeys' | 'openEase'>): number {
+  return clips.openEase === true ? Math.max(1, Math.round(deathShares(clips)[0] * OPEN_EASE_SHARE)) : 0;
+}
+
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose {
   if (at.deadAt === undefined) return alive(clips, at, now);
@@ -504,5 +541,12 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   const last = clips.deathKeys - 1;
   const from = at.open && clips.openFall !== undefined ? Math.min(Math.max(Math.floor(clips.openFall) - 1, 0), last) : 0;
   const key = Math.max(Math.min(Math.floor(u / stand), last), from);
-  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
+  const pose: BigPose = { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
+  // THE EASE OUT OF THE OPENING'S KEY (BigClips.openEase), at this one switch and at no other: through its ticks
+  // the picture the hitstop held stays whole beneath and the fall's key grows over it, a step a tick: 1 of
+  // (ticks + 1) on the fall's first tick, then the opening's key is gone (way C of the sheet the lead ruled from).
+  const ease = at.open ? openEaseTicks(clips) : 0;
+  if (u >= ease) return pose;
+  const before = alive(clips, { ...at, deadAt: undefined }, at.deadAt);
+  return { ...pose, ease: { frame: before.frame, squash: before.squash, tilt: before.tilt, grown: (u + 1) / (ease + 1) } };
 }

@@ -49,6 +49,16 @@ const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
   [GIANT_HELLHOUND_PART, 2],
 ]);
 
+/**
+ * THE EASE OUT OF THE OPENING'S KEY (./big.ts, BigClips.openEase): the bodies of this file whose fall out of an
+ * opening does not switch from the opening's key in one tick. RULED by the lead on Dec 9, 2026, 10:00 PM MT on the
+ * Giant Hellhound's sheet (assets-src/body-la6-giant-hellhound/proof/, FALL-SHEET.json): "row A turns from warm to
+ * grey in one step ... C keeps him solid and takes the warmth down evenly ... YOUR PICK STANDS, C, at the switch
+ * out of the openings key ALONE". His opening is painted lit by his own fire and his fall is painted grey. No other
+ * body of this file is named: none was looked at for a step of colour. To undo a body: its line here.
+ */
+const OPEN_EASE: ReadonlySet<PartName> = new Set([GIANT_HELLHOUND_PART]);
+
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';
 const POUNCE = 'pounce';
@@ -142,6 +152,7 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
     openKeys: n('open'),
     deathKeys: n('death'),
     openFall: OPEN_FALL.get(part),
+    openEase: OPEN_EASE.has(part) ? true : undefined,
     attacks: [
       cardAttack(CUT_IN, 'cutin', g.cutin, n, times),
       keys.clips[`${POUNCE}-strike`] === undefined
