@@ -256,6 +256,37 @@ describe('Sees (l.54): an arrow of the fan or the burst that strikes the wall li
   });
 });
 
+describe('Sees (l.54), an arrow whose far end stands a rounding inside the wall: the shard that leads out of the ring is no line', () => {
+  // SEEN on the real loop (tests/lands/la5/frostbow-rebound.test.ts, the steered ride of LA5.7, Dec 9, 2026):
+  // an arrow that met the wall far aslant ended a rounding of the float inside it, the length of the shard
+  // that leads out came back as that rounding and not as none, and a line of no length was laid: told its
+  // whole tell and flown, a mark across the wall impact as wide as nothing.
+  it.each([1, 2, 3, 5, 8])('the far end %i roundings of the float inside the wall, the arrow far aslant: one shard alone is told, whole, and nothing is laid for the other', (hairs) => {
+    const d = draugr();
+    const f = d.f;
+    const ring = f.fight.ring!;
+    stage(f, at(ring, Math.PI, ring.r / 2), middle(f));
+    // The wall impact: on the wall at a bearing, drawn in by the roundings.
+    const impact = at(ring, 1, ring.r * (1 - hairs * Number.EPSILON));
+    expect(far(impact, ring)).toBeLessThanOrEqual(ring.r);
+    // The arrow came from inside the ring, aslant: the way back lies off the wall's inward way by more than
+    // a quarter turn less the card's angle, so one shard leads into the ring and the other out of it.
+    const aslant = Math.PI / 2 - off(f) / 2;
+    const from = at(impact, 1 + Math.PI + aslant, 1);
+    expect(far(from, ring)).toBeLessThan(ring.r);
+    const line: Bolt = { x0: from.x, y0: from.y, x1: impact.x, y1: impact.y };
+    const ground = d.flown('fan', 0, line)!;
+    expect(ground.marks).toHaveLength(1);
+    expect(ground.travels).toHaveLength(1);
+    expect(mine(f).shards).toHaveLength(1);
+    // The one that is told leads into the ring, the card's whole length or to the wall.
+    const s = mine(f).shards[0]!;
+    expect(s.length).toBeGreaterThan(wide(f));
+    expect(far({ x: s.x1, y: s.y1 }, ring)).toBeLessThanOrEqual(ring.r + NEAR);
+    expectCapsule(ground.marks[0]!, laneTold(s, wide(f)));
+  });
+});
+
 describe('Sees, two arrows on one place of the wall: each pair is its own', () => {
   it('two beads of a burst that strike one place a while apart: four lines, each shard its own hazard and clock, each pair its own cast', () => {
     const d = draugr();
