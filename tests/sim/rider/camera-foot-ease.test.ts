@@ -57,8 +57,9 @@ const SMALL = Number.EPSILON * HALF * HALF * HALF;
 const STRETCH = EASE + EASE;
 /** The first Text size, in per cent, as the app hands it. */
 const TEXT_PCT = textScales()[0]! * PER_CENT;
-/** The painted knight's reach above his pivot as he rides, in L, from the painter and the pack. */
-const REACH = knightReach().plain;
+/** The painted knight's reach above his pivot, in L, from the painter and the pack: as he rides, after a hit, in the fall of the death moment. */
+const KNIGHT = knightReach();
+const REACH = KNIGHT.plain;
 
 /** The plan's level of a map shape (GAME-PLAN-systems.md, How the ten levels differ). */
 const levelOf = (shape: string): number => {
@@ -246,6 +247,101 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
         tick(f);
         expect(wallUnder(f, footOf(w.told[p.to])), `${w.name} ${p.from} to ${p.to}`).toBe(wallUnder(held(w.told[p.to], { reduceMotion: true }), footOf(w.told[p.to])));
       }
+    });
+  }
+
+  // THE LIMIT OF THE EASE (OWED O1393; this builder's record of Dec 5, 2026, 3:09 AM MT, "THE RIDER UNDER THE
+  // STRIP WHILE IT EASES"): the order's two limits cannot both hold where a strip is told deeper by more than
+  // the room the hold leaves over his paint, for a camera that moves no more than his fastest step cannot
+  // clear such a change in the step it is told. The pick stands: left as built; the cure, if one is wanted,
+  // is the app's (to show the deeper bar the ease's time after it is told). What a sum said is held here,
+  // at the data's own start of the field's view and at every row of its list (fieldZoomChoices).
+  it('(5) every pair of kinds, at every start of the field\'s view: his paint is clear of the new foot wherever the strip is told deeper by no more than the room over his paint; where it is deeper he is over the line by no more than what is past that room, for less than the ease\'s time; at the data\'s own start no pair is such a one, and at no start a change the level tells', () => {
+    // At the top wall his pivot stands his body and the overscan under the foot: the room over his paint.
+    const room = OVER + BODY - REACH;
+    expect(room).toBeGreaterThan(0);
+    const past: { at: string; own: boolean; start: number | undefined }[] = [];
+    for (const start of [undefined, ...VALUES]) {
+      for (const p of PAIRS) {
+        const at = `${p.w.name} ${p.from} to ${p.to}, a start of ${start ?? 'the data\'s own'}`;
+        const f = held(p.w.views[p.from], undefined, start);
+        const foot = footOf(p.w.told[p.to]);
+        const deeper = (foot - footOf(p.w.views[p.from])) * f.state.view.zoom;
+        tell(f, p.w.told[p.to]);
+        let least = Infinity;
+        let over = 0;
+        for (let i = 0; i < EASE + EASE; i++) {
+          tick(f);
+          const clear = under(f, REACH, foot);
+          least = Math.min(least, clear);
+          if (clear < -SMALL) over += 1;
+        }
+        if (deeper <= room) {
+          expect(least, at).toBeGreaterThanOrEqual(-SMALL);
+          continue;
+        }
+        past.push({ at, own: OWN.includes(p), start });
+        expect(least, at).toBeLessThan(-SMALL);
+        expect(least, at).toBeGreaterThanOrEqual(-(deeper - room) - SMALL);
+        expect(over, at).toBeGreaterThan(0);
+        expect(over, at).toBeLessThan(EASE);
+      }
+    }
+    // The bed: there is such a change, at some start of the list.
+    expect(past.length).toBeGreaterThan(0);
+    expect(past.filter((x) => x.start === undefined).map((x) => x.at)).toEqual([]);
+    expect(past.filter((x) => x.own).map((x) => x.at)).toEqual([]);
+  });
+
+  // THE SAME LIMIT FOR HIS PAINT AFTER A HIT AND IN THE FALL (this builder's record of Dec 10, 2026, 3:35 AM
+  // MT, NOT DONE: "his paint in a hit or a fall ... at the top wall in the ease's first ticks (a sum of Dec 5,
+  // STATED, not ridden)"). Both reach higher than he does as he rides (tests/sim/rider/knight-reach.ts), so the
+  // room over them is less and a strip told deeper passes it sooner. Each is taken at its greatest on every
+  // step of the ease, as if the hit or the death came on that very step: the most a ride could show.
+  // After a hit the ease goes on, so he is over the line for less than the ease's time. A death ends the run
+  // in its own tick and no tick runs after it (src/sim/rider/index.ts, the camera's way back: "the view of a
+  // run that ended by death stands where that step 5 left it"), so what a step of this ride measures for the
+  // fall is what stands through the whole death moment of a death on that step; a death after the last such
+  // step shows none.
+  for (const [moment, reach, ownClear] of [['after a hit', KNIGHT.hit, true], ['in the fall of the death moment', KNIGHT.fall, false]] as const) {
+    it(`(5) his paint ${moment}, every pair of kinds, at every start of the field's view: clear of the new foot wherever the strip is told deeper by no more than the room over that paint; where it is deeper, over the line by no more than what is past that room, on fewer steps than the ease has`, () => {
+      expect(reach).toBeGreaterThan(REACH);
+      // Held at the top wall with no change he is clear in that moment too: there is room over it.
+      const room = OVER + BODY - reach;
+      expect(room).toBeGreaterThan(0);
+      const past: { at: string; own: boolean; start: number | undefined; upright: boolean }[] = [];
+      for (const start of [undefined, ...VALUES]) {
+        for (const p of PAIRS) {
+          const at = `${p.w.name} ${p.from} to ${p.to}, a start of ${start ?? 'the data\'s own'}`;
+          const f = held(p.w.views[p.from], undefined, start);
+          const foot = footOf(p.w.told[p.to]);
+          const deeper = (foot - footOf(p.w.views[p.from])) * f.state.view.zoom;
+          tell(f, p.w.told[p.to]);
+          let least = Infinity;
+          let over = 0;
+          for (let i = 0; i < EASE + EASE; i++) {
+            tick(f);
+            const clear = under(f, reach, foot);
+            least = Math.min(least, clear);
+            if (clear < -SMALL) over += 1;
+          }
+          if (deeper <= room) {
+            expect(least, at).toBeGreaterThanOrEqual(-SMALL);
+            continue;
+          }
+          past.push({ at, own: OWN.includes(p), start, upright: p.w.views[p.from].w < p.w.views[p.from].h });
+          expect(least, at).toBeLessThan(-SMALL);
+          expect(least, at).toBeGreaterThanOrEqual(-(deeper - room) - SMALL);
+          expect(over, at).toBeGreaterThan(0);
+          expect(over, at).toBeLessThan(EASE);
+        }
+      }
+      // The bed: there is such a change. At the data's own start every one is of a window taller than wide.
+      expect(past.length).toBeGreaterThan(0);
+      expect(past.filter((x) => x.start === undefined && !x.upright).map((x) => x.at)).toEqual([]);
+      // After a hit no change that the level itself tells is such a one, at any start. In the fall one is
+      // (this builder's record of Dec 10, 2026: left as built, with the reason), so nothing is held of it here.
+      if (ownClear) expect(past.filter((x) => x.own).map((x) => x.at)).toEqual([]);
     });
   }
 

@@ -57,6 +57,16 @@ export function onWideStilts(state: State, e: Enemy): boolean {
  * whatever its class word, as it already does for a boss's parts; no slowing and no slide by a part";
  * ENEMIES-elites.md l.540, the Chime Caller's planted staff: "non-solid ... `Light` health class ... never
  * blocks riding"). The word is its health's. A boss's part carries none (src/sim/boss/role.ts, addPart).
+ * A lord's helper held outside its window stands as the regular it is (row O2452 of the keeper's list;
+ * ENEMIES-lords.md l.41: "All are the land's base regulars ... Outside that window helpers never attack, deal
+ * contact damage or block the rider's escape"). The first two are the lords' frame's (Enemy.holdAttackUntil,
+ * Enemy.harmlessUntil). PICK (game-plan/ENEMIES-lords.md l.41 names no measure of "block"): left as built, no
+ * helper's window is read here. Every helper a lord of the data calls is of a small class (MEASURED on the
+ * real loop, lands 1, 2 and 7), so it is the crowd rule's friction alone, which by BALANCE-feel.md l.249 can
+ * "never pin the rider": none is slid round, none turns him, and the way-out probe counts the same share
+ * (way-out.ts). Held by tests/sim/rider/lord-helper-stand.test.ts, which is red the day a lord calls a Heavy.
+ * To undo (no friction either): 'none' here for a body of form 'helper' while harmlessAt holds it and the
+ * fight's body is a Lord's.
  */
 export type Stand = 'small' | 'heavy' | 'solid' | 'none';
 export function standOf(state: State, e: Enemy): Stand {
