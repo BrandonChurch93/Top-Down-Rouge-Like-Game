@@ -239,6 +239,14 @@ export interface Saves {
   exportCode(): string;
   /** When the local data is invalid or newer: what of it can be read, as a code; null when nothing can (H9). */
   readableExport(): string | null;
+  /**
+   * The temporary progress of a page that could not save and whose profile went to another page, as a code
+   * (exact-rules l.131, H7: "offer export of temporary progress or return to the existing saved profile");
+   * null on every other page, and where that page held nothing beyond the store. The page itself shows the
+   * stored profile (l.129, H6: "the last saved menu and settings"; the lead's ruling of 11:44 PM MT, Dec 9,
+   * 2026: "the stored wallet shows"). It is gone when the page opens the store again or takes over.
+   */
+  temporaryExport(): string | null;
   /** Check a code whole and say what Confirm would bring. Changes nothing. */
   previewCode(code: string): ImportPreview;
   /** Replace the profile by the code's account: no ride is kept, no receipt is paid again (H8). */
@@ -1231,6 +1239,8 @@ export function createSaves(options: SavesOptions): Saves {
       if (!held || !isObject(unread)) return null;
       return encodeCode(unread, rules);
     },
+
+    temporaryExport: () => null,
 
     previewCode(code) {
       const read = readCode(code, rules);
