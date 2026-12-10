@@ -4,6 +4,116 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE BANNER'S OUTLINE UNDER ITS OWN LOOK (O1315, R129), THE STAND-IN KNIGHT'S FLASH IN THE DATA'S COLOUR (O2515), THE STILLS OF O1082 (the lead's sc61 (6), sc63; written Dec 9, 2026, 11:38 PM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge of main). Over 9dc54b2b: five commits, 8 paths
+(src/scenes/level/kinds.ts, model.ts, rally-outline.ts, standin-style.ts, table.ts;
+tests/scenes/level/hit-flash-colour-read.test.ts, rally-outline.test.ts, rider-flash-colour.test.ts) and this
+record. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored. public/assets: not written.
+
+    cc5a7961  RED: the War Banner's outline has no look of its own (rally-outline.test.ts: 2 of 6 fail)
+    72f5b52c  cure: listed as warning / rally where a painter answers it (6 of 6)
+    a343f6ea  RED: the stand-in rider's flash is a white typed in code (rider-flash-colour.test.ts: 2 of 2 fail)
+    d1cab86b  cure: the flash reads hitFlashColour() (2 of 2)
+    9d858db7  a fault of d1cab86b cured: hit-flash-colour-read.test.ts, its third case (3 of 3)
+
+MEASURED. tsc 0 on each of the five. At 72f5b52c, 11:10 to 11:21 PM MT: `npx vitest run tests/scenes/level
+tests/world/effects tests/world/marks`: 417 files, 417 passed; 5,075 tests, 5,067 passed, 5 expected fail, 3
+skipped. At d1cab86b, 11:24 to 11:36 PM MT, the same three folders: 418 files, 417 passed, 1 FAILED; 5,077
+tests, 5,068 passed, 1 failed, 5 expected fail, 3 skipped. At 9d858db7: the failed file and
+rider-flash-colour.test.ts, 2 files, 5 tests, 5 passed; the 418 files not run again after that cure of one test
+file (no file of src moves in it). `npm run parts -- --check`: PASS. `npm run build` at 72f5b52c's tree: exit 0
+(for the stills of O1315; dist removed after). NOT RUN: the whole `npm test`, the stored rides' checks, the
+tests of tests/app. Free 1,941 MB at the last read.
+
+A FAULT OF MINE IN THIS PIECE, named before its cure: d1cab86b left one case failing,
+tests/scenes/level/hit-flash-colour-read.test.ts l.46 as it now stands (it held addendum 047's rule 4 as the
+knight's flash stood before: no part of his in the setting's colour). I ran 6 files before that commit and not
+this one; the three folders showed it. Cured in 9d858db7: the case holds every turned part of the stand-in
+knight in the colour that stands in the data's place.
+
+### O1315, R129: the War Banner's outline (BUILT; SEEN in one ride, working pictures)
+
+Before: the outline (src/sim/enemies/banner.ts l.261, `own: { hand: OUTLINE, effect: 'none' }`) was listed as
+warning / neutral and the effects' painter's line for warning / rally (src/world/effects/index.ts l.608)
+answered nothing in the game (his file's own words, src/world/effects/banner.ts l.27: "until it is built no
+item of the look is listed and the line answers nothing"). R129's wait was the ruling on the lifted ends: it
+stands in banner.ts l.61, RULED FLAT Dec 5, 2026, 2:05 AM MT (STATED by his file).
+
+Now: src/scenes/level/rally-outline.ts (RALLY_HAND l.32, isRallyOutline l.38, rallyShapeOf l.46) and model.ts
+l.5748 (the listing), l.2738 and l.980 (the shape word, read once a level). The item: kind warning, look
+RALLY_LOOK, shape `circle` or RALLY_OCTAGON (both words read from the painter's file, typed nowhere in the
+scene), x, y, size the hazard's circle, form its phase, t the tell's share, liveAt and endAt as on any mark. It
+lies under every other mark by the hazard (model.ts, underMarks), as before. The painter asks `markOver` of
+the sink (view.ts l.458); nothing of the item.
+
+THE OCTAGON: on the land whose row of the data's table `landLessons` names the rules' FORMATION_RULE
+(src/sim/enemies/formation.ts l.32). The data's row READ: src/data/tables.json l.487, "LA8: Geometric
+Formation". tests/scenes/level/rally-outline.test.ts l.78 holds it against the rules' own way (the land whose
+roster holds one of FORMATION_CARRIERS): one land of the eight, the same one.
+
+PICKS (rule 24):
+- The look rally is listed only where a painter answers it (lookFor); with none the outline stays neutral, as
+  before. Reason: R131's rule of the pennant (kinds.ts, STATUS_RALLIED); WARNING_LOOKS is held equal to the
+  marks' painter's cases by tests/world/marks/looks.test.ts l.66, his file, and is not moved; the scene builds
+  no stand-in of the outline's own. Undo: drop the ask of lookFor at model.ts l.5748.
+- The hazard is known by Hazard.own.hand, the word typed once (rally-outline.ts l.32), since the rules' file
+  does not export it; the test reads the word in src/sim/enemies/banner.ts. Reason: the lead's ruling quoted in
+  banner.ts l.24 ("a hazard whose own.hand is banner.outline"). Undo: the rules' builder exports OUTLINE and
+  the scene imports it.
+- A round hazard alone (the rules lay a circle); a ring or a mark that hurts under that word keeps its row.
+  Undo: isRallyOutline.
+
+SEEN (working pictures, not judged: the guard of sc44 stands): the built page of 72f5b52c's tree, iPad, the
+ride judged/la1-10-all-seed-20261203-ipad.json as played, state untouched. The scan
+out/work/scene/rows/rally.mjs: that ride holds the outline on 2,337 steps in 57 runs; la1-5 wide and la1-8
+wide hold it on 0. out/work/scene/rows/o1315/o1315-unfolds-cut.png (step 32150, sha256 edb3225ed83d7ad0...):
+six bone pieces with a dark edge about the bearer, short of the reach. o1315-whole-cut.png (step 32176,
+e824d9423c34b5f1...): the six pieces at the reach. o1315-next-cut.png (step 32520, 10be3574fa7e0bad...): not
+looked at. In the 57 runs no danger's tell of a circle, sector or ring crossed the outline: the cut under a
+mark is SEEN in no still of mine (held by the painter's tests/world/effects/banner.test.ts, in the 417).
+
+### O2515: the stand-in knight's flash at a hit (BUILT; a working pick)
+
+The keeper's row of rev 231 (his mail of 11:19 PM MT, STATED: the lead's word of 10:23 PM MT as the knight's
+painter gives it; I hold neither mail of the lead). Before: table.ts laid the flash in COLOUR.riderFlash,
+0xffffff, typed in standin-style.ts. Now: table.ts l.478 reads hitFlashColour() (kinds.ts, the data's
+`HitFlash_rgb`); standin-style.ts holds no riderFlash (l.14). The stand-in is seen where no pack loads; the
+painted knight is the knight's painter's (c38f9402, not under this tree; no field of the rider's item moves).
+PICK: built on the keeper's row as STATED. Reason: kit/addenda/047-a-hits-pulse-is-warm-white.md rule 4, "until
+a sheet of his shows it in this colour", and rule 2, "Read, not typed". It falls if Brandon refuses the colour
+on the knight. Undo: a colour of standin-style.ts in the place of `pulse` at table.ts l.478, and the third
+case of hit-flash-colour-read.test.ts as it stood at 9dc54b2b. No still made.
+
+### O1082: the Plunderer through a gate, the stills (MADE; a state laid by hand, NO ride)
+
+The order named one still before and after. No ride holds it (the earlier count: 0 steps in the four LA1.8
+rides). Made from the scene's dev page (src/scenes/level/dev/dev.ts l.1060, loadGateLeaving), the game's packs
+entered (shared true, 0 faults), window wide, at 72f5b52c's tree, by the scratch
+out/work/scene/rows/gate-still.mjs: steps 0, 1, 2, 4, 6, 9, 13, each cut at 300 percent, 0 errors of the page.
+out/work/scene/rows/o1082/o1082-sheet.png (sha256 21381cd0345d9b49...) LOOKED AT: step 0 he stands in the
+opening with the gold's glint at his feet; step 1 (the beat) he is drawn on, whole; step 2 paler; step 4 faint,
+farther out; steps 6, 9 and 13 he is gone. The gate in these stills is the scene's STAND-IN (pale posts on a
+dark band: a state laid by hand holds no painted wall), never shown as art.
+
+### Rows read again, nothing built
+
+- O1282: R115 is built (model.ts l.3716 and l.3723 hand `gates` on the item; my table of 11:56 AM said "0
+  lines", which was wrong: it searched for the request's name). Left: rule 10's batches and the frame time, not
+  measured.
+- O1485: not begun. "hard edge": 0 lines in this record; the finding's two cures are in no file I hold by
+  those words. It is a look of Phase 3's list; the guard of sc44 stands over it.
+- O825, O760's stills, O1737, O1741, O1742: wait on rides or pictures of other lands; no stand-in look.
+- O893: the screens' app builder's figures (his mail of 11:02 PM MT, STATED): the warning's block ends lower
+  than the plain bar's in every family (computer +33.0, iPad +15.5, sideways phone +12.0, upright phone +37.5,
+  the layouts' units); not built; he brings the cure to the lead. Nothing of mine.
+
+WHAT A PLAYER SEES. Where a War Banner rallies, the outline about him is the effects' painter's: six warm bone
+pieces that run out from his feet and stand at the reach, in the place of the pale neutral cue. On the last
+land it is said as the octagon (SEEN in no ride: none held). Where no pack loads, the stand-in knight's flash
+at a hit is the warm white of every hit's pulse and no longer plain white.
+
+
 ## THE FOUR FIRST ROWS (O407, O617, O697, O760), THE WILD HUNT'S MARK ON THE GROUND, AN AURA BY ITS FAMILY (the lead's sc61; written Dec 9, 2026, 10:38 PM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge of main). Over 61656132: seven commits, 6 paths
