@@ -513,23 +513,50 @@ describe('OWED O1360, H9 l.135, SCREENS-menus.md l.578: a saved ride this build 
     return again;
   }
 
-  it('the card stands on Main and opens the panel on its reason: no value of the ride is shown, RESUME and ABANDON take no press, DISCARD RUN stands', async () => {
+  /** The Loadout's RIDE OUT over the ride that cannot be read: the panel on its reason. */
+  function askedToRide(core: Core): ResumeView {
+    for (const id of TO_LOADOUT) expect(core.act(id), id).toBe('screen');
+    expect(core.act(RIDE_OUT)).toBe('screen');
+    expect(core.screen()).toEqual({ id: 'resume_panel', moment: 'incompatible' });
+    return core.view() as ResumeView;
+  }
+
+  // SCREENS-menus.md l.578 (LR390) asks the card kept on Main, drawn dark, with its reason and no value of the
+  // ride. NOT BUILT: no file of Main composes that card, and Main's file of a saved ride would show the ride of
+  // its own composing, which is no ride of the player's (SEEN on the built page, Dec 10, 2026). PICK: until the
+  // dark card is composed Main tells no ride where the ride cannot be read, and the panel with its reason and
+  // its DISCARD RUN opens at the press that would replace the ride (the test after this one).
+  it('H9, "no invented run value": Main tells no ride and no value of one, and holds no card to press', async () => {
     const at = await unread();
-    expect((at.core.view() as MainView).run).toBe(true);
-    expect((at.core.view() as MainView).ride).toBeUndefined();
-    const view = openPanel(at.core);
-    expect(at.core.screen().moment).toBe('incompatible');
+    const main = at.core.view() as MainView;
+    expect(main.run).toBe(false);
+    expect(main.ride).toBeUndefined();
+    expect(shown(at.core)).not.toContain(RESUME_CARD);
+    expect(at.core.act(RESUME_CARD)).toBe('none');
+    expect(at.core.screen().id).toBe('main_menu');
+    expect(at.saves.run().kind).toBe('newer');
+  });
+
+  it('G6, "Any saved-run discard needs that confirmation instead of silently overwriting": RIDE OUT over a ride that cannot be read begins nothing; the panel opens on its reason, RESUME and ABANDON take no press, DISCARD RUN stands, the store holds what it held, and the X returns to the Loadout', async () => {
+    const at = await unread();
+    const before = await bytes(at);
+    const view = askedToRide(at.core);
     expect(view.run).toBe(UNREADABLE);
     expect(at.core.act(RESUME)).toBe('none');
     expect(at.core.act(ABANDON)).toBe('none');
     expect(live(at.core)).toContain(DISCARD);
     expect(at.core.state()).toBeNull();
+    expect(at.saves.run().kind).toBe('newer');
+    expect(await bytes(at)).toBe(before);
+    expect(at.core.act(CLOSE)).toBe('screen');
+    expect(at.core.screen().id).toBe('loadout');
+    expect(await bytes(at)).toBe(before);
   });
 
   it('DISCARD RUN asks first, and CANCEL keeps the ride: the store holds what it held', async () => {
     const at = await unread();
     const before = await bytes(at);
-    openPanel(at.core);
+    askedToRide(at.core);
     expect(at.core.act(DISCARD)).toBe('screen');
     expect(at.core.screen().moment).toBe('discard_prompt');
     expect(at.core.act(CANCEL)).toBe('screen');
@@ -538,31 +565,21 @@ describe('OWED O1360, H9 l.135, SCREENS-menus.md l.578: a saved ride this build 
     expect(await bytes(at)).toBe(before);
   });
 
-  it('"After DISCARD the card is gone and no receipt stands in its place": the ride is gone from the store, the wallet and the receipts as they were', async () => {
+  it('"After DISCARD the card is gone and no receipt stands in its place": the ride is gone from the store, the wallet and the receipts as they were; the Loadout stands again, and its RIDE OUT begins the ride asked', async () => {
     const at = await unread();
     const gold = at.saves.account().gold;
-    openPanel(at.core);
+    askedToRide(at.core);
     at.core.act(DISCARD);
     expect(at.core.act(DISCARD_GO)).toBe('screen');
-    expect(at.core.screen().id).toBe('main_menu');
-    const main = at.core.view() as MainView;
-    expect(main.run).toBe(false);
-    expect(main.receipt).toBeUndefined();
+    expect(at.core.screen().id).toBe('loadout');
     expect(at.saves.hasRun()).toBe(false);
     expect(at.saves.account().gold).toBe(gold);
     expect(at.saves.account().receipts).toEqual({});
     await settled(at.saves);
     expect((await page(new Map(at.map))).saves.run()).toEqual({ kind: 'none' });
-  });
-
-  it('G6, "Any saved-run discard needs that confirmation instead of silently overwriting": RIDE OUT over a ride that cannot be read begins nothing and the ride stays', async () => {
-    const at = await unread();
-    for (const id of TO_LOADOUT) expect(at.core.act(id), id).toBe('screen');
-    const before = await bytes(at);
-    at.core.act(RIDE_OUT);
-    expect(at.core.state()).toBeNull();
-    expect(at.saves.run().kind).toBe('newer');
-    expect(await bytes(at)).toBe(before);
+    expect(at.core.act(RIDE_OUT)).toBe('screen');
+    expect(at.core.state()).not.toBeNull();
+    expect(at.saves.hasRun()).toBe(true);
   });
 });
 
