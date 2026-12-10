@@ -1,16 +1,25 @@
-// A BODY KILLED IN ITS OPENING SAYS THE OPENING'S TWO TICKS on its dead item (the lead's ct46 of Dec 10, 2026,
-// 2:02 AM MT: "a giant killed while the keys left out of his recovery show (the closing steps of his opening)
-// is frozen in the openings key, one switch of a key at the blow, because the scenes dead item says no state
-// and no end ... RULE IT INSIDE YOUR PIECE with the scene builder and the bodies builder: whether the dead item
-// carries the state or the key shown at the blow, and by what name; a failing test first").
-// RULED (my pick, the scene builder's YES of 2:05 AM MT, the giants' painter's "nothing is missing" of
-// 2:06 AM MT): no word of `state` beyond 'aloft' and no name of a key (the scene knows no painter's keys). A
-// dead body's item that says the bit `open` says too `stateSince` and `until`, as its living item said them at
-// the last tick the scene saw it alive; with `deadAt` a painter reckons what it showed at the blow, as it does
-// of a living body with `until` less the picture's tick. No key of WorldItem is new and no type moves.
-// Held here: the clause, piece by piece in its order, behind the sentence of the bit `open`; that the sentence
-// of every body names the two ticks beside the word 'aloft'; that the three words are keys of an item, each a
-// tick where it is said (by tsc); the plan's line of the freeze the ticks are read for. What the scene lays
+// WHAT A FIGHT'S BODY DID AS IT DIED stands on its dead item (the lead's ct46 of Dec 10, 2026, 2:02 AM MT: "a
+// giant killed while the keys left out of his recovery show (the closing steps of his opening) is frozen in the
+// openings key, one switch of a key at the blow, because the scenes dead item says no state and no end ... RULE
+// IT INSIDE YOUR PIECE with the scene builder and the bodies builder ... a failing test first"; his ct47 of
+// 2:38 AM MT: "a boss killed inside a tell or strike whose pose is laid AWAY from its aim ... turns to the side
+// of the scene at the blow, since the dead item says no card and the painter cannot know the pose ... YOU RULE
+// IN YOUR PIECE ... the least word that lets a painter keep the side he drew at the blow; one head over
+// 30474365").
+// RULED (my pick; the scene builder's YES of 2:05 AM MT to the two ticks, the giants' painter's own pick of
+// the card and the word, his line of 2:44 AM MT for the aim): `state` on a dead item stays the one word 'aloft'
+// or none, since a painter reads it so (src/world/bodies/battlement.ts). ONE NEW KEY, `diedIn`: on the dead
+// item of a fight's own body, the word of `state` its living item said at the last tick the scene saw it
+// alive; with it `stateSince`, `until` and `card` as that item said them, and `angle` the aim it had. With
+// `deadAt` a painter reckons the picture it showed at the blow, as it does of a living body. `spin` is not
+// kept: another painter reads it wherever it is said, and a dead body would glint. The first head of this file
+// (30474365) said the two ticks by the bit `open` alone; this one takes it in: an item that says the bit says
+// `diedIn` 'opening'.
+// Held here: the clause, piece by piece in its order, behind the sentence of the bit `open`, ending the
+// comment; that the sentence of every body and the sentence of 'aloft' name what the key brings; that the
+// sentence of `angle` says the one case and the sentence of `spin` still says none; that the key stands once,
+// behind `card` and under the same comment; that the words beside it are keys of an item (by tsc); the plan's
+// line of the freeze they are read for. What the scene lays
 // (src/scenes/level/bodies.ts, DeadBody; model.ts, layDead) is its builder's, under his own test over this
 // sha: nothing of it is asked here. No rule reads the sentence and no stored ride moves by it.
 // No number of the game is typed.
@@ -31,11 +40,23 @@ const FIELD = '  readonly state?: string | undefined;';
 const NONE = 0;
 const ONCE = 1;
 
-/** The bit the two ticks come with: a bit of the contract's own list (held by tsc). */
+/** The bit of a death in an opening: a bit of the contract's own list (held by tsc). */
 const BIT: keyof WorldFlags = 'open';
-/** The three words a painter reads of a death in an opening: keys of an item, each a tick where it is said (held by tsc). */
+/** The new key, as the file writes it: its line stands once, behind the line of `card`. */
+const KEY = 'diedIn';
+const KEY_LINE = `  readonly ${KEY}?: string | undefined;`;
+const CARD_LINE = '  readonly card?: string | undefined;';
+/** The three ticks a painter reads of a death: keys of an item, each a tick where it is said (held by tsc). */
 const TICKS = ['stateSince', 'until', 'deadAt'] as const satisfies readonly (keyof WorldItem)[];
 const AS_TICKS = (item: WorldItem): readonly (number | undefined)[] => TICKS.map((key) => item[key]);
+/** The word of the card beside them: a key of an item, a text where it is said (held by tsc). */
+const CARD: keyof WorldItem = 'card';
+/** The body's aim, kept: a key of every item (held by tsc), and the line its sentence stands over. */
+const AIM: keyof WorldItem = 'angle';
+const AIM_LINE = `  readonly ${AIM}: number;`;
+/** The crank's count, not kept: a key of an item (held by tsc), and the line its sentence stands over. */
+const COUNT: keyof WorldItem = 'spin';
+const COUNT_LINE = `  readonly ${COUNT}?: number | undefined;`;
 /** The plan's words of the freeze at a boss's death: the picture held is the one of the blow. */
 const FREEZE = 'a tiny freeze';
 
@@ -46,6 +67,16 @@ const lines = read(FILE).split('\n');
 function paragraph(): string {
   const at = lines.indexOf(FIELD);
   expect(at, `the line of the field in ${FILE}`).toBeGreaterThan(NONE);
+  let from = at;
+  while (from > NONE && lines[from] !== '  /**') from -= ONCE;
+  return lines.slice(from, at).join('\n').replace(/^\s*\/?\*+\/?/gm, ' ').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/** The comment over another field's line, as one run of words. */
+function over(field: string): string {
+  const at = lines.indexOf(field);
+  expect(at, `${field} in ${FILE}`).toBeGreaterThan(NONE);
+  expect(lines.filter((l) => l === field).length, field).toBe(ONCE);
   let from = at;
   while (from > NONE && lines[from] !== '  /**') from -= ONCE;
   return lines.slice(from, at).join('\n').replace(/^\s*\/?\*+\/?/gm, ' ').replace(/`/g, '').replace(/\s+/g, ' ').trim();
@@ -66,22 +97,25 @@ function lineOf(file: string, words: string): number {
   return found[NONE]!;
 }
 
-describe('WorldItem.state, a dead body: one killed in its opening says the opening\'s two ticks', () => {
-  it('the clause stands behind the sentence of the bit and says the two ticks, whose they are, what a painter reckons by them and where they are absent, in that order', () => {
+describe('WorldItem.state, a dead body: the dead item of a fight\'s body says what it did as it died', () => {
+  it('the clause stands behind the sentence of the bit and says the key, what comes with it, what a painter reckons by them, where they are absent and that `state` stays, in that order', () => {
     const said = ofDeadBody();
     const freeze = lineOf(PLAN, FREEZE);
     const [since, until, dead] = TICKS;
     const bounds = [
       `A dead body's item says the bit ${BIT} of flags where, at the last tick the scene saw it alive, its fight was open on it`,
       'it says no word of state for it',
-      `AN ITEM THAT SAYS THAT BIT SAYS TOO ${since} and ${until} (the lead's ct46 of Dec 10, 2026, 2:02 AM MT)`,
-      'as its living item said them at that tick: the first tick of the state it stood in and the tick that state was to end',
-      `With ${dead} a painter reckons what the body showed at the blow, ${until} less ${dead} as ${until} less the picture's tick of a living body`,
+      'WHAT A FIGHT\'S BODY DID AS IT DIED (the lead\'s ct46 and ct47 of Dec 10, 2026, 2:02 and 2:38 AM MT)',
+      `the dead item of a fight's own body (its enemyId: a giant, a boss, a lord) says ${KEY}, the word of state its living item said at the last tick the scene saw it alive`,
+      `and with it ${since}, ${until} and ${CARD} as that item said them: the first tick of the state it stood in, the tick that state was to end, the code of the card it played`,
+      `and its ${AIM} is that item's, the aim it had at the blow, where every other dead body's is 0`,
+      `With ${dead} a painter reckons the picture the body showed at the blow, ${until} less ${dead} as ${until} less the picture's tick of a living body`,
       `(${PLAN} l.${freeze}, "${FREEZE}", which holds the picture of the blow)`,
-      `Each is absent where the living item said none, and on every dead body that does not say the bit`,
-      `where such an item says the word 'aloft' the two ticks are these`,
-      'No name of a key and no card comes with them',
-      'Written by the scene from the sha of that order on; before it no dead item says either. To undo: the clause.',
+      `${KEY} is absent where the living item said no state, and on every other dead body; the three are absent without it, and each where the living item said none`,
+      'state itself stays the one word \'aloft\' or none: no living word stands in it on a dead body',
+      `${COUNT} stays absent: a count that runs is not kept`,
+      `An item that says the bit ${BIT} says ${KEY} 'opening'`,
+      'Written by the scene from the sha of that order on; before it no dead item says any of them. To undo: the key and the clause.',
     ];
     let from = NONE;
     for (const bound of bounds) {
@@ -92,17 +126,33 @@ describe('WorldItem.state, a dead body: one killed in its opening says the openi
     expect(said.slice(from).trim(), 'the clause ends the comment').toBe('');
   });
 
-  it('the sentence of every body names the two ticks beside the one word, so that no line of the comment says a dead body has none', () => {
+  it('the sentence of every body and the sentence of the word aloft name what the key brings, so that no line of the comment says a dead body has none', () => {
     const said = paragraph();
-    const whole = 'Each is absent where the rules do not write it, on a dead body but for the one word \'aloft\' and the two ticks of a death in its opening (below) and on one going off';
+    const whole = `Each is absent where the rules do not write it, on a dead body but for the one word 'aloft' and what ${KEY} brings (below) and on one going off`;
     expect(said, whole).toContain(whole);
     expect(said.split('on a dead body but for').length - ONCE).toBe(ONCE);
+    const aloft = `with no stateSince, until or ${CARD} of its own (those ${KEY} brings aside); a body that died on the ground says no state, as before`;
+    expect(ofDeadBody(), aloft).toContain(aloft);
   });
 
-  it('the three words are keys of an item, each a tick where it is said, and the bit is one of the contract\'s own list (held by tsc)', () => {
+  it('the sentence of a body\'s aim says the one case of a dead body, and the sentence of the crank\'s count still says none', () => {
+    const aim = `an aim straight to the right and no aim read the same. On a dead body that says ${KEY} (see state): the aim its living item last said.`;
+    expect(over(AIM_LINE), aim).toContain(aim);
+    const count = 'Absent where the crank does not spin, on a body of every other fight, on a dead body and on every other kind.';
+    expect(over(COUNT_LINE), count).toContain(count);
+  });
+
+  it('the key stands once, a text, behind the line of `card` and under the comment of `state`', () => {
+    expect(lines.filter((l) => l === KEY_LINE).length).toBe(ONCE);
+    expect(lines.filter((l) => l === CARD_LINE).length).toBe(ONCE);
+    expect(lines.indexOf(KEY_LINE) - lines.indexOf(CARD_LINE)).toBe(ONCE);
+    for (const between of lines.slice(lines.indexOf(FIELD), lines.indexOf(KEY_LINE))) expect(between.startsWith('  readonly '), between).toBe(true);
+  });
+
+  it('the words beside the key are keys of an item, three ticks and a text, and the bit is one of the contract\'s own list (held by tsc)', () => {
     const flagsOf = (value: WorldFlags[typeof BIT]): WorldItem['flags'] => value;
     expect(typeof flagsOf).toBe('function');
     expect(typeof AS_TICKS).toBe('function');
-    expect(new Set(TICKS).size).toBe(TICKS.length);
+    expect(new Set([...TICKS, CARD, AIM, COUNT]).size).toBe(TICKS.length + [CARD, AIM, COUNT].length);
   });
 });
