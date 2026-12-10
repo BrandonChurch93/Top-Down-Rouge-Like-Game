@@ -8,6 +8,7 @@ import { saveBCode } from './fixtures/account';
 import type { CodeFacts } from './fixtures/account';
 import { levels } from '../../data/index';
 import type { Step } from '../road';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['import_save'] as const;
 
@@ -92,7 +93,12 @@ export function show(elements: LayoutElement[], view: ImportView): void {
  * and the preview shows the code of Save B. PICK (research/round7/compose/list/SCREENS-menus.md l.101, "The
  * pasted code is Save B"; game-plan/SCREENS-menus.md l.547).
  */
-export const bind: Binder = (elements) => show(elements, viewOf(elements, saveBCode()));
+export const bind: Binder = (elements) => {
+  show(elements, viewOf(elements, saveBCode()));
+  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
+  // mirrored in the rule's own box), after the view.
+  layPointedRules(elements);
+};
 
 export const CANCEL = 'menu.common.cancel';
 export const CONTINUE = 'menu.common.continue';

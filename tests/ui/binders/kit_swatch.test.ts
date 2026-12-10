@@ -6,6 +6,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import * as binder from '../../../src/ui/binders/kit_swatch';
 import { freshRunUi } from '../../../src/ui/flow';
 import { FAMILIES, TEXT_SIZES, WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, wordFaults } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 const SCREEN = 'kit_swatch';
 const files = everyFile(SCREEN);
@@ -22,7 +23,7 @@ describe('the binder of the kit swatch', () => {
   it('lays nothing over the sheet, and every word of it is a text key the data holds', () => {
     for (const { file } of files) {
       const elements = boundBy(bind, SCREEN, file);
-      expect(elements).toEqual(file.elements);
+      expect(elements).toEqual(ruled(file.elements));
       expect(wordFaults(elements)).toEqual([]);
     }
   });

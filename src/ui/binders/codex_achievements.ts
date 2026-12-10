@@ -11,6 +11,7 @@ import type { SettingName } from '../../data/index';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
 import { controlOf, tabStep } from './codex_armoury';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['codex_achievements'] as const;
 
@@ -232,6 +233,10 @@ export const bind: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
   titleInRoom(elements);
   show(elements, shownView(), ctx.sibling === undefined ? undefined : (moment) => ctx.sibling!(moment)?.elements ?? null);
+  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
+  // mirrored in the rule's own box), last, so that what is taken from
+  // another moment's file wears it too.
+  layPointedRules(elements);
 };
 
 /**
