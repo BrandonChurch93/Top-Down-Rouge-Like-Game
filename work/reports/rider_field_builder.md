@@ -1,3 +1,160 @@
+## Dec 10, 2026, 4:40 AM MT: THE RING TABLE AS BUILT (O869, a loan of the scene's builder) AND THE LIMIT OF THE EASE FOR A HIT AND THE FALL (O1393's NOT DONE), TESTS ALONE
+
+Branch `agent/rider-field-rows`, ONE head over d4b3e6035f13b86d7efee003f5817a3239b41bd0 (taken by the lead 3:51 AM
+for the round after the third); main 817cc4b7e9933ebde92fd85ac76a8306f95982e7 under it as before (no new merge).
+Paths since d4b3e603 (MEASURED, `git diff --name-status d4b3e603..HEAD`): A tests/sim/rider/ring-table-as-built.test.ts;
+M tests/sim/rider/camera-foot-ease.test.ts; M tests/sim/rider/lord-ring-no-room.test.ts (a comment); this report.
+NO file of src/ moved: no rule, no picture, src/data/MANIFEST.json not moved, no stored ride can move.
+
+HOW THE LOAN CAME (the lead's order of 3:51 AM: no open row of mine on nothing, so a loan of the owner with the
+most rows on nothing in the keeper's list 2.1, rev 238). The enemies' builder (25): nothing whole to lend (his
+O2385 and O2384 cured and on main; the rest waits on the lead or is in his next head). The scene's builder (22),
+3:59 AM: "O869: YES to your part (zoom, fit by your ringFit). The MARKERS column is not the scene's ... The markers
+of that column are src/ui/edge-marker.ts"; "O781: NO, already cured and on main"; "No file lent"; O825, O1737,
+O1741, O1742 "are reads of rides and pictures". PICK (RULE 24 (1)): O869 whole, the markers too, read by the
+app's own exported rule with no file of the app touched; the four reads of rides and pictures NOT taken: a ride
+is run only where an order asks for one (the lead's standing rule) and a painted look is judged by none before
+the sample (GUARD).
+
+### O869: the plan's ring table as built, a line a row
+
+THE ASK (the manager's BUILD-36B, point 1 (f), by the keeper's row): "the ring table of l.141 to l.149 as built
+(zoom, fits or not, markers), a line a row". THE PLAN: game-plan/BALANCE-feel.md l.139 to l.149, nine rows; a row
+of two rings is two lines, so twelve.
+
+tests/sim/rider/ring-table-as-built.test.ts (39 tests, TEST_LIMIT_MS, no typed number). A line as built is the
+game's own: the judged window of config/showcase.json, the view the app hands the rules under that fight's bar
+(src/ui/hud-top.ts windowView: a boss's plain bar, a lord's captioned bar, a Runner's bar), the rule's zoom
+(ringFit) and a ride of the camera itself (the rider's module on a fixture at the data's own start: the warning,
+the lock, the ease, then across the ring each of eight ways and back). Held, a line three tests:
+- ZOOM: on every step after the ease the zoom shown is ringFit's to the bit; at the cap where the plan is at the
+  cap and on the two ruled lines; no less than the plan's where the plan fits under the cap; the plan's own cell to
+  two places on every line the plan does not fit.
+- FITS: the outer ring whole in the HUD-clear rectangle on every step, or not: equal to the plan's column on ten
+  lines; on the two RULED to part (work/CAMERA.md ruling 3, the boss's ring on the sideways phone, since held at
+  the cap by kit/addenda/019; ruling 6 with the lead's of Dec 5, 12:59 AM, a lord's ring on the iPad) the plan
+  says Yes, as built the need is past the cap, and under the plan's own share the same ring fits (held too).
+  The upright phone's "Floor fits (12.0 L)": the floor side to side, the outer ring not.
+- MARKERS: whether the boss's marker can come, by the app's own rule (src/ui/edge-marker.ts bossSafe and
+  pictureBox, R118: no part of his picture box inside the HUD-safe rectangle), asked of a body of the fight's
+  class (BALANCE-feel.md l.233 to l.242) on the floor against the ring's wall at eight places while the knight
+  rides: equal to the plan's column on ten lines, and on the two ruled lines the marker can come.
+The gates and the lanes of the plan's last column are NOT in the table: not the camera's, and the scene draws
+none (his line above); the lanes' chevrons are the app's (entryChevrons).
+
+THE TABLE (MEASURED: the print of the file's last test, `npx vitest run tests/sim/rider/ring-table-as-built.test.ts`,
+4:05 AM MT, 39 of 39 passed; the test holds the three columns as said above, the other figures are the print's):
+
+| Device, ring | Strip as composed (plan) | Needs | Cap | ZOOM as built (plan) | Clear view as built (L) | FITS as built (plan) | MARKERS as built (plan) | |
+|---|---|---|---|---|---|---|---|---|
+| Computer 16:9, Boss 6 L | 19.2% (plan 12%) | 1.174 | 1.25 | 1.232 (plan 1.08) | 29.58 x 13.44 | Yes (plan Yes) | No, 0 of 4320 steps (plan No) |  |
+| Computer 16:9, Lord 8 L | 24.7% (plan 12%) | 1.653 | 1.25 | 1.250 (plan 1.25, cap) | 30.00 x 12.70 | No (plan No) | Yes, 5280 of 5280 steps (plan Yes) |  |
+| Computer 16:9, Runner 9 L | 24.1% (plan 12%) | 1.834 | 1.25 | 1.250 (plan 1.25, cap) | 30.00 x 12.81 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+| iPad 4:3, Boss 6 L | 20.6% (plan 11%) | 1.034 | 1.25 | 1.085 (plan 1.00) | 22.56 x 13.44 | Yes (plan Yes) | No, 0 of 4320 steps (plan No) |  |
+| iPad 4:3, Lord 8 L | 26.9% (plan 11%) | 1.474 | 1.25 | 1.250 (plan 1.21) | 25.98 x 14.25 | No (plan Yes) | Yes, 5041 of 5280 steps (plan No) | RULED to part |
+| iPad 4:3, Runner 9 L | 26.3% (plan 11%) | 1.636 | 1.25 | 1.250 (plan 1.25, cap) | 25.98 x 14.36 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+| Upright phone, Boss 6 L | 22.5% (plan 16%) | 1.047 | 1.00 | 1.000 (plan 1.00) | 12.23 x 20.55 | No (plan floor only) | Yes, 3395 of 4320 steps (plan Yes) |  |
+| Upright phone, Lord 8 L | 23.8% (plan 16%) | 1.374 | 1.00 | 1.000 (plan 1.00) | 12.23 x 20.19 | No (plan No) | Yes, 5280 of 5280 steps (plan Yes) |  |
+| Upright phone, Runner 9 L | 23.5% (plan 16%) | 1.538 | 1.00 | 1.000 (plan 1.00) | 12.23 x 20.28 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+| Sideways phone, Boss 6 L | 24.0% (plan 14%) | 1.379 | 1.25 | 1.250 (plan 1.22) | 33.13 x 11.61 | No (plan Yes) | Yes, 1569 of 4320 steps (plan No) | RULED to part |
+| Sideways phone, Lord 8 L | 31.4% (plan 14%) | 2.004 | 1.25 | 1.250 (plan 1.25, cap) | 33.13 x 10.48 | No (plan No) | Yes, 5280 of 5280 steps (plan Yes) |  |
+| Sideways phone, Runner 9 L | 30.7% (plan 14%) | 2.218 | 1.25 | 1.250 (plan 1.25, cap) | 33.13 x 10.60 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+
+So, in words: of the twelve lines ten stand as the plan's fit and markers say; two part, both ruled long ago;
+no line parts that is not ruled. Every zoom of a ring that fits is greater than the plan's cell, for the strip as
+composed is deeper than the plan's share and the knight's room is asked above a ring that fits (addendum 018).
+
+BEYOND THE PLAN'S ROWS (the same file, one test, printed): the boss's ring under the deeper bars a boss's fight
+may show. Held: in a window wider than tall it fits or is held at the cap (kit/addenda/019); none is held in a
+window taller than wide. The print:
+- Computer 16:9, the boss's ring under the dread bar; strip 23.6%; needs 1.240; cap 1.25; ZOOM 1.250; FITS Yes; held at the cap (addendum 019)
+- Computer 16:9, the boss's ring under the twin bar; strip 24.6%; needs 1.257; cap 1.25; ZOOM 1.250; FITS No; held at the cap (addendum 019)
+- iPad 4:3, the boss's ring under the dread bar; strip 24.4%; needs 1.086; cap 1.25; ZOOM 1.141; FITS Yes; not held
+- iPad 4:3, the boss's ring under the twin bar; strip 26.8%; needs 1.122; cap 1.25; ZOOM 1.178; FITS Yes; not held
+- Upright phone, the boss's ring under the dread bar; strip 24.8%; needs 1.047; cap 1.00; ZOOM 1.000; FITS No; not held
+- Upright phone, the boss's ring under the twin bar; strip 23.9%; needs 1.047; cap 1.00; ZOOM 1.000; FITS No; not held
+- Sideways phone, the boss's ring under the dread bar; strip 29.1%; needs 1.478; cap 1.25; ZOOM 1.250; FITS No; held at the cap (addendum 019)
+- Sideways phone, the boss's ring under the twin bar; strip 31.7%; needs 1.533; cap 1.25; ZOOM 1.250; FITS No; held at the cap (addendum 019)
+Nothing there is new: the wide window's miss under a bar with a row under it is the measure addendum 019 was
+written on (its l.12, my own of Dec 4).
+
+MUTATIONS of ringFit against the file (by hand, each put back by git checkout; MEASURED 4:05:33 to 4:05:54 AM):
+the zoom past the cap 31 red of 39; one cap for every window 5; no fit 15; no band 4; the strip not read 11.
+
+WHAT A PLAYER SEES: nothing new; no rule and no picture moved. The sheet is the table: on a computer and an iPad a
+boss's ring is whole on the screen and no marker comes; a lord's and a Runner's ring are never whole and the
+marker can come, on every window; on a phone no ring is whole (upright: the floor fits side to side).
+
+### O1393's NOT DONE: his paint after a hit and in the fall, at the top wall while the held edge eases
+
+tests/sim/rider/camera-foot-ease.test.ts, two tests more (43 in the file; 83e5baf10): the measure of clause (5)
+with the painted knight's reach after a hit and in the fall of the death moment (tests/sim/rider/knight-reach.ts),
+each taken at its greatest on EVERY step of the ease, as if the hit or the death came on that step. Held: both
+reach higher than he does as he rides; held at the top wall with no change there is room over each; every pair of
+kinds whose feet differ (56) at every start of the field's view (the data's own and each row of its list): clear
+of the new foot wherever the strip is told deeper by no more than that room; where it is deeper, over the line
+by no more than what is past the room, on fewer steps than the ease has; at the data's own start every such
+change is of a window taller than wide; after a hit none is a change the level itself tells.
+FIGURES (a print of the tests taken out before the commit; STATED, the tests hold the bounds, not these):
+- the reaches today: after a hit 1.5570 L (room 0.3030 L), in the fall 1.7163 L (room 0.1437 L). My record of
+  Dec 5 said 1.6198 and 1.6884: the painter and the pack have moved since; no figure is typed in the test.
+- AFTER A HIT, at the data's own start (0.75): one pair of 56, phoneUpright bar to dread, 0.1633 L over at the
+  most, on 35 steps. At 0.83 two pairs, at 1.00 four, all the upright phone's. None on LA1.3's own telling.
+- IN THE FALL, at the data's own start: seven pairs, all the upright phone's, the deepest bar to dread 0.3226 L.
+  ONE IS LA1.3's OWN TELLING: bar to runner, 0.0542 L over at the most, on 31 steps of the ease. At 1.00 the
+  iPad (0.0283 L) and the sideways phone (0.0275 L) show it too, under bars LA1.3 does not tell.
+WHAT THE FALL'S FIGURE MEANS (STATED, read in src/sim/rider/index.ts, the camera's way back: "a death ends the
+run in its own tick ... the view of a run that ended by death stands where that step 5 left it"): a death on one
+of those steps leaves the view where it stood, so the top of his fall's picture lies under the strip's new foot
+by that much through the death moment. For a player to meet it on LA1.3: an upright phone, held against the top
+wall, the next fight's bar told, and his death within the next half second; then at most 0.054 L of the top of
+his fall (some 7 px of 2,556 at the data's own start) is under the bar.
+PICK (RULE 24 (1), inside my piece): LEFT AS BUILT, as O1393 itself. Reason: the order's two limits (no step of
+the held camera greater than his fastest; he never under the strip) cannot both hold for a strip told deeper than
+the room; the room over the fall's paint is the smallest there is; the case needs a death in one half second at
+one wall on one window and shows a sliver of a picture that is already ending the run. To undo or cure: the
+app's (to show the deeper bar the ease's time after it is told), or the hold made deeper by the fall's reach
+(camera_wall_overscan_L is the plan's, l.175; not mine to move). NOT a fault of the first ten minutes by my
+reading (LA1.3 is the third level, and the case above); said to the lead in the hand-in, not at once.
+
+### SET RIGHT
+
+The entry below (3:35 AM) called the iPad's lord under the plan's share a finding. It is the parting RULED Dec 5
+(work/CAMERA.md ruling 6), on the keeper's row O869 and held by the lords' builder's test; the entry and the
+comment of tests/sim/rider/lord-ring-no-room.test.ts say so since 857cbdb8a, and the lead and the keeper were
+told at 3:57 AM (the offer of a row withdrawn).
+
+### MEASURED
+
+The gate on 3ff0d01b87168d5d003ff5603e5dc8d70f3aceb6 (tree 08abda2e4775201bdfcf85524aa6faad3ee22d6a; since it only
+this report moved), niced (nice -n 15), 4:06:10 to 4:40:08 AM MT, alone on my machine: beside it only reads of
+its own logs and the writing of this entry's draft outside the tree; no other run, no build, no test.
+- `node tools/plan-values.mjs --check`: exit 0.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts`: 131 files, 131
+  passed, 0 failed, 0 skipped; 2,539 tests: 2,538 passed, 1 expected fail, 0 failed; 741.37 s; exit 0.
+- `npm run build`: exit 0 (dist 1,010 files, 152.40 MiB).
+- `node tools/skips.mjs --check`: PASS, 160 places, 160 rows; exit 0.
+- `node tools/replay.mjs`: PASS, 23 of 23 replays equal at every checkpoint and at the end; exit 0. NO STORED RIDE
+  MOVED (and none could: no file of src/ moved).
+Before it, each alone: ring-table-as-built 39 of 39 (4:05 AM); camera-foot-ease 43 of 43; lord-ring-no-room 23 of
+23 (3:56 AM, after the comment).
+Free disk 2434 MB at 4:40 AM (2,445 at 3:57 AM).
+
+### NOT RUN, UNKNOWN, NOT DONE
+
+NOT RUN: the whole `npm test`: every folder of tests/ but tests/sim/rider, tests/sim/field and the one file of
+the lords named above (tests alone moved, all three in tests/sim/rider; the whole of tests/sim, bots and data
+was run on c44d30d0 under this line, 1:31 to 3:34 AM). No ride of the bots, no play proof (none ordered).
+UNKNOWN: whether a real ride ever puts a boss against the ring's wall at the eight places the MARKERS column
+asks of (the column says the marker CAN come, by the app's rule, not how often a fight shows it); the scene's
+builder's own counts of rides stand in his record (work/reports/scene_builder.md l.2185 to l.2196, STATED by
+him, not read by me).
+NOT DONE: the gates' and the lanes' markers of the plan's last column (not the camera's; the app's); the real
+loop's ride of LA1.3 with a death in the ease (the fall's figure is a bound taken step by step, not a death
+ridden); the four reads of rides and pictures the scene's builder named (O825, O1737, O1741, O1742: not taken,
+see the pick above).
+
 ## Dec 10, 2026, 3:35 AM MT: FOUR ROWS, ONE HEAD (the lead's RF34 of 1:08 AM, Dec 10): O2267 CURED (freePlace goes round), O2374 AND O1393 HELD BY TESTS, O2511 STAYS
 
 Branch `agent/rider-field-rows`, cut at 5e94b57c49a3a467de952512efdf1466a9ad5e3c (taken for round C), with main
