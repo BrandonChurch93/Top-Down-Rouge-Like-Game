@@ -149,8 +149,9 @@ def sheet(root, part, main, more, zoom, columns, word=''):
              f"THE PACK is a private one made under out/ from this tree's parts ({f['pack']}) by the game's own packer.",
              *[m.strip() for m in more.split('|') if m.strip()],
              f'A WORKING LOOK: nothing here is called finished. This tree was made from main {main}.']
-    how = f'as built with {len(named)} bodies naming their keys before it' if named else 'as built'
-    done = S.legend(out, f"Dusk Knight - WORK IN PROGRESS - The giants: the added attack's recovery into the opening, {how}, {len(gs)} giants", lines)
+    # the file's name stays under the 255 bytes a name may hold: the long words go to the legend's heading alone
+    how = f'as now laid, {len(named)} named' if named else 'as built'
+    done = S.legend(out, f"Dusk Knight - WORK IN PROGRESS - The giants: the added attack's recovery into the opening, {'as built with ' + str(len(named)) + ' bodies naming the keys laid before it' if named else how}, {len(gs)} giants", lines)
     title = f"Dusk Knight - Work In Progress - The giants the added attack's recovery into the opening {how}, {len(gs)} giants by the dev page alone, {zoom}00 percent of the wide window, keys of the branch on main {main[:8]} - {done.width}x{done.height}.jpg"
     proof = os.path.join(SRC, part, 'proof')
     size_b = S.write(done, os.path.join(proof, title))
