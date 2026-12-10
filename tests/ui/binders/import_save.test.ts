@@ -17,6 +17,7 @@ import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFau
 import * as reducer from '../../../src/ui/binders/import_save';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 const SCREEN = 'import_save';
 const files = everyFile(SCREEN);
@@ -49,7 +50,7 @@ describe('the binder of Import Save', () => {
       const land = named(elements, LAND);
       const asFile = structuredClone(file.elements);
       if (land !== null) Object.assign(named(asFile, LAND)!, { text: land.text, name_id: undefined });
-      expect(JSON.parse(JSON.stringify(elements))).toEqual(JSON.parse(JSON.stringify(asFile)));
+      expect(JSON.parse(JSON.stringify(elements))).toEqual(JSON.parse(JSON.stringify(ruled(asFile))));
       if (view.facts === null) {
         expect(land).toBeNull();
         expect(importMoment(view)).toBe(moment);

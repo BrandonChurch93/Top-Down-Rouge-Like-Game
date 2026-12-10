@@ -3,9 +3,10 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "462444011f179574a8f99883e4ad2e30e3a25d506a4eea49d57a69725a867cbe"
+    "assets-src/ui-kit/kit.json": "a4b41cd686daa00ce50f1cfe0713c3cdae5bcb8fa8fe1984041674ccb4718cba"
   },
   "originals": {
+    "assets-src/rider/original/t11_title.png": "ec2162b62a26f8ee2a5ef0573abb0a9af2f8362180a3b42819146f1375a89e06",
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
     "assets-src/ui-kit/fonts/Vollkorn-wght.ttf": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d",
     "assets-src/ui-kit/original/bar.boss.notch.notch.webp": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
@@ -298,8 +299,8 @@
     },
     {
       "file": "kit/art.title.rider.webp",
-      "bytes": 356462,
-      "sha256": "00c8f6ac162784ea53cd01093b57bce803306d481b7e8ba27256c6daed197702",
+      "bytes": 1153964,
+      "sha256": "e37e0c6138118da8bffc1075beb6f6217886edb84bfaade85abafcaba9f871d0",
       "hold": "menus"
     },
     {
@@ -1566,8 +1567,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 345319,
-      "sha256": "26bf79dff37171f15bd91c21257f49b1100d4b1175e9873045745afbb9ab5330"
+      "bytes": 348098,
+      "sha256": "d56c722dc8e45451dc5b2d7da82b2c3f74d4007ccfd80ed6c6ee0b4b332354cb"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1909,10 +1910,10 @@
       "sheet": 14,
       "x": 0,
       "y": 0,
-      "w": 792,
-      "h": 543,
+      "w": 1382,
+      "h": 1050,
       "from": [
-        "assets-src/ui-kit/original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png"
+        "assets-src/rider/original/t11_title.png"
       ]
     },
     "art.title.sideways_phone/whole": {
