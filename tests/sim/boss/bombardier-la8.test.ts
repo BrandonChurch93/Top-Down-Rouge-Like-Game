@@ -16,7 +16,7 @@
 // THE TEST'S RIDER: the stub of the rider moves nobody and is hurt by nothing, so a knight who rides is put
 // at his place before every tick.
 import { describe, expect, it, vi } from 'vitest';
-import { bossAttackCards, kitCard, kitCardNumber, soundCues } from '../../../src/data/index';
+import { bossAttackCards, bossSignature, kitCard, kitCardNumber, soundCues } from '../../../src/data/index';
 import { isHoled, touchesHoled } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, HazardShape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
@@ -796,6 +796,39 @@ describe('the haul-back\'s shape, one for the rider and for the picture (the lea
     }
     // The cut bit: on some tick of the haul a part of the lane lay behind the censer and was not laid.
     expect(cut).toBeGreaterThan([].length);
+    expect(h.phase).toBe('spent');
+  });
+
+  // What the scene's reader of the travelling censer stands on (src/scenes/level/kegs.ts, rollOf; the scene's
+  // builder's ask of Dec 10, 2026, 4:28 PM MT): the hazard is named as the data names the signature, and the
+  // band's half length points the way the censer travels, so its leading edge is its middle and that half.
+  it('the haul-back is named as the data names the signature, and live its band points the way the censer travels: the leading edge, the band\'s middle and its half length, runs from the lane\'s far end to his end and is farther on every tick', () => {
+    const f = bearer();
+    bowl(f);
+    const h = haul(f);
+    expect(h.attack).toBe(bossSignature(f.body.body).name);
+    const l = { ...lane(f) };
+    const toHim = { x: (l.x0 - l.x1) / l.length, y: (l.y0 - l.y1) / l.length };
+    const life = h.endAt - h.liveAt;
+    // Told, the whole lane, said the same way.
+    const whole = boxOf(h);
+    expect(whole.hx * toHim.x + whole.hy * toHim.y).toBeCloseTo(l.length / [f, f].length);
+    stand(f, h.liveAt);
+    let last = -NEAR;
+    for (let k = [f].length; k <= life; k++) {
+      expect(h.phase).toBe('live');
+      const band = boxOf(h);
+      // Along the lane, toward him, and not across it.
+      expect(band.hx * toHim.x + band.hy * toHim.y, `live tick ${k}: toward him`).toBeGreaterThan([].length);
+      expect(Math.abs(band.hx * toHim.y - band.hy * toHim.x), `live tick ${k}: along the lane`).toBeLessThan(NEAR);
+      const front = (band.x + band.hx - l.x1) * toHim.x + (band.y + band.hy - l.y1) * toHim.y;
+      expect(front, `live tick ${k}: its place`).toBeCloseTo((l.length * k) / life);
+      expect(front, `live tick ${k}: farther than the tick before`).toBeGreaterThan(last);
+      last = front;
+      rideTo(f, f.state.rider.pos);
+      tick(f);
+    }
+    expect(last).toBeCloseTo(l.length);
     expect(h.phase).toBe('spent');
   });
 
