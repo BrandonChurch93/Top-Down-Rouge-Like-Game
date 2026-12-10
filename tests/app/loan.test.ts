@@ -22,7 +22,7 @@ import { LANDS_KEPT, emptyKept, levelName } from '../../src/ui/binders/g2/accoun
 import type { Kept } from '../../src/ui/binders/g2/account';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import type { LoadoutView } from '../../src/ui/binders/loadout';
-import { composed, makeCore, quietField } from './helpers';
+import { composed, makeCore, quietField, toDefeat } from './helpers';
 /** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
 const RIDING = ['hud', 'teach_captions'];
 
@@ -104,7 +104,7 @@ describe('the loan of a found weapon at Ride (exact-rules E1, E5; O341)', () => 
   it('Retry of the lending level lends it again (E5: "every later Ride on this reveal level lends it again")', () => {
     const core = rideNext(before());
     core.step();
-    for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+    toDefeat(core);
     expect(core.act('run.result.retry')).toBe('screen');
     expect(core.screen().id).toBe('loadout');
     press(core, RIDE_OUT);

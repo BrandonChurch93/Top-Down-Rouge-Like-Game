@@ -9,7 +9,7 @@ builder's and stands until the lead says no.
 ## What was counted (MEASURED by the script on this tree)
 
 - The mapper's list `parts/ICONS.json`: 78 icons, 32 of them with no row of the register.
-- The register as shipped, `public/assets/ui/kit/register.json`: 253 parts, 7 drawn by code, 0 lacking.
+- The register as shipped, `public/assets/ui/kit/register.json`: 254 parts, 7 drawn by code, 0 lacking.
 - The carried layouts, `src/ui/layouts`: 3471 files, 384270 elements, 177 names asked as a part or an icon, 0 of them with no row of the register (held at none: so whatever its name, no carried layout asks a picture the kit does not draw).
 - The layouts of the packs, `src/packs/layouts`: 384 files, 17164 elements, 63 names asked.
 - The code under `src`: 12 words in quotes that begin `icon.`.

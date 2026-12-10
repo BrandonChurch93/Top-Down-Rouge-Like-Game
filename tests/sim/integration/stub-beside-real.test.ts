@@ -50,8 +50,10 @@
 //    two that end in one step the stub tells the older first and the real field the newer. No file of
 //    src/sim/boss reads the order (each keeps the id); six tests of the boss read the order laid. The stub
 //    stands as those tests read it until their owners find by id (my working pick, the journal, F1).
-//  - NAMED (F3): WHAT LIES UNDER IT. The real field moves a gem under a new barrier to a free place; the
-//    stub moves nothing. A test that reads a thing's place after a raise lays the real field.
+//  - NAMED (F3): WHAT LIES UNDER IT. The real field moves a gem under a new barrier to a free place, and a
+//    chest not yet opened (the lead's ruling of Dec 8, 2026, 9:43 PM MT; the contract's sentence: modules.ts,
+//    FieldModule.raise); the stub moves nothing. A test that reads a thing's place after a raise lays the
+//    real field.
 //
 // THE FIELD'S QUARTER, ITS CLEAR AND THE RUN'S END (the real ones: src/sim/field/index.ts, quarter, beginClear,
 // settle, endRun; addGold and place beside them).
@@ -624,6 +626,23 @@ describe('field.raise, field.lower and step 15, the barrier and the word of its 
       f.modules.field.raise!(f.state, f.ctx, { shape, until: f.state.clock.tick + f.ctx.ticks(A_WHILE_S), owner: 'boss' });
       const gem = f.state.field.gems[NONE]!;
       return { moved: gem.pos.x !== place.x || gem.pos.y !== place.y, gap: solidGap(shape, gem.pos.x, gem.pos.y) };
+    });
+    expect(real!.moved).toBe(true);
+    expect(real!.gap).toBeGreaterThanOrEqual(NONE);
+    expect(stub!.moved).toBe(false);
+    expect(stub!.gap).toBeLessThan(NONE);
+  });
+
+  it('named (F3), what lies under it: the real field moves a chest not yet opened under a new barrier to a free place; the stub leaves it', () => {
+    const [stub, real] = BEDS.map((b) => {
+      const f = bed(b.modules());
+      const at = f.state.rider.pos;
+      const chest = f.modules.chests.drop(f.state, f.ctx, { x: at.x - OFF * BODY, y: at.y }, SOURCES[NONE]!);
+      const lay = { ...chest.pos };
+      const shape = solidCircle(lay.x, lay.y, BODY);
+      f.modules.field.raise!(f.state, f.ctx, { shape, until: f.state.clock.tick + f.ctx.ticks(A_WHILE_S), owner: 'boss' });
+      const after = f.state.field.chests.find((c) => c.id === chest.id)!;
+      return { moved: after.pos.x !== lay.x || after.pos.y !== lay.y, gap: solidGap(shape, after.pos.x, after.pos.y) };
     });
     expect(real!.moved).toBe(true);
     expect(real!.gap).toBeGreaterThanOrEqual(NONE);

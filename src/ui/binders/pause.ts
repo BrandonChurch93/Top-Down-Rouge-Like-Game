@@ -6,9 +6,13 @@ import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
-import { lineCount } from '../own-words';
+import { closeRoom, growOwnWords, lineCount, needOf } from '../own-words';
+import type { Composed } from '../own-words';
+import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
+import { layCells, layLines, topIn } from './g2/row-lines';
+import { STAT_PLATE } from '../strip-words';
 
 export const screens = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm'] as const;
 
@@ -71,8 +75,35 @@ function bindStats(elements: LayoutElement[], state: State): void {
   walk(elements);
 }
 
-/** The rows of the build list: the sample's rows are the pattern, the run's build is the content. */
-function bindBuildList(elements: LayoutElement[], state: State): void {
+/** The places of a box's top and height in its four lengths (src/ui/layouts/SCHEMA.md), and the two halves of a length. */
+const [ROW_TOP, ROW_TALL] = [1, 3] as const;
+const TWO = 2;
+/** A row's picture and the line beside it, by their names in the files: they stand in the row's height, not with its words. */
+const [TILE, HAIRLINE] = [/^tile /, / hairline$/] as const;
+
+/**
+ * The rows of the build list: the sample's rows are the pattern, the run's build is the content.
+ * EACH ROW IS AS HIGH AS ITS OWN WORDS (a fault of the first ten minutes, named to the lead Dec 9, 2026, 7:35 AM
+ * MT; tests/ui/binders/pause-row-lines.test.ts). The composed files lay each row as high as its words: a name of
+ * two lines, a partner's line of two or three, make a taller row, with its picture in the middle of its height
+ * and the line beside the picture as long as the row but its pads. The binder gave every row the height of the
+ * file's FIRST row and laid them at the first two rows' pitch: a relic whose partner's line takes more lines than
+ * the sample's had its last line on the row's foot rim, and where a weapon's row is taller than a relic's (it
+ * tells its damage on a line of its own at Text 125 and 150) every relic stood in a weapon's height, its words
+ * high in it. NOW: a row begins as its pattern, at its pattern's height, under the row before by the file's own
+ * gap; its name and its partner's line take the lines of their own words (src/ui/own-words.ts `growOwnWords`,
+ * against the pattern's own room: the row grows or closes by the difference, what stands under moves; PICK: a
+ * room the file left over its sample's words, a line more than they take in 13 of its 48 rows, closes too, for
+ * the row is as high as its words); a partner's line not shown (an evolved or fused weapon has taken its partner)
+ * gives its room back (`closeRoom`); no row is lower than its picture between the row's pads; the picture is set
+ * in the middle of the row's height and the line beside it runs between the pads, as the files lay both. Before the table of widths has come the rows stand as their patterns; the
+ * app lays the screen again when it has.
+ * THE LINES TOGETHER (the lead's order of Dec 9, 2026, 6:47 AM MT, (2): the name, the partner's line and the rank
+ * of a row 3 px too HIGH on the upright phone at Text 100, by the words' judge): the words of a row and the pips
+ * beside them then move by one step so that the middle of their body stands on the middle of the row's painted
+ * face (./g2/row-lines.ts `layLines`; `rowLines` below, after the last thing that moves the list).
+ */
+function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile): void {
   const list = named(elements, 'build list');
   if (list === null) return;
   const rows = kids(list).filter((r) => r.name.startsWith('row '));
@@ -80,15 +111,25 @@ function bindBuildList(elements: LayoutElement[], state: State): void {
   const relicRow = rows.find((r) => !kids(r).some((k) => / damage dealt$/.test(k.name))) ?? weaponRow;
   const [first, second] = rows;
   if (weaponRow === undefined || relicRow === undefined || first?.box === undefined) return;
-  const pitch = second?.box !== undefined ? second.box[1]! - first.box[1]! : first.box[3]!;
+  // The room between two rows, as the file lays its first two.
+  const gap = second?.box !== undefined ? second.box[ROW_TOP]! - first.box[ROW_TOP]! - first.box[ROW_TALL]! : 0;
   const slots: [Slot, boolean][] = [...state.build.weapons.map((s): [Slot, boolean] => [s, true]), ...state.build.relics.map((s): [Slot, boolean] => [s, false])];
-  const made = slots.map(([slot, isWeapon], i) => {
-    const row = structuredClone(isWeapon ? weaponRow : relicRow);
-    row.box = [first.box![0]!, first.box![1]! + pitch * i, first.box![2]!, first.box![3]!];
+  // What the pattern's own words need, taken before the held thing's words are laid; and the lines not shown.
+  const composed: Composed = new Map();
+  const gone: LayoutElement[] = [];
+  let top = first.box[ROW_TOP]!;
+  const made = slots.map(([slot, isWeapon]) => {
+    const pattern = isWeapon ? weaponRow : relicRow;
+    const row = structuredClone(pattern);
+    const tall = pattern.box?.[ROW_TALL] ?? first.box![ROW_TALL]!;
+    row.box = [first.box![0]!, top, first.box![2]!, tall];
+    top += tall + gap;
     row.name = `row ${slot.item}`;
     // The row's picture is the held thing's own (the pattern row's is its sample's).
     for (const k of each([row])) showItem(k, shownItem(slot));
     for (const k of kids(row)) {
+      // The pattern's room is taken as what its own words need: a room the file left over its sample's words closes too.
+      if ((/ name$/.test(k.name) || / partner$/.test(k.name)) && k.box !== undefined && needOf(k, file) !== null) composed.set(k, { lines: k.lines ?? [k].length, height: k.box[ROW_TALL]! });
       if (/ name$/.test(k.name)) setText(k, nameOf(slot.item));
       else if (k.text_key === 'run.pause.item_rank') {
         if (slot.form === 'evolved') { k.text_key = 'run.pause.item_evolved'; delete k.vars; }
@@ -100,12 +141,36 @@ function bindBuildList(elements: LayoutElement[], state: State): void {
         // The partner line of the build (SCREENS-run.md l.764): the same words as a card's. An evolved or fused
         // weapon has taken its partner: the line is not shown again.
         const partner = slot.form === undefined || slot.form === 'base' ? partnerLine(isWeapon ? 'weapon' : 'relic', slot.item) : null;
-        if (partner === null) k.hidden = true; else { k.text_key = partner.key; k.vars = partner.vars; }
+        if (partner === null) { k.hidden = true; gone.push(k); } else { k.text_key = partner.key; k.vars = partner.vars; }
       }
     }
     return row;
   });
   list.children = [...kids(list).filter((r) => !r.name.startsWith('row ')), ...made];
+  for (const k of gone) { composed.delete(k); closeRoom(elements, k); }
+  growOwnWords(elements, file, (el) => composed.has(el), composed);
+  // The rows one under the other again by their own heights: none lower than its picture between the row's pads.
+  top = first.box[ROW_TOP]!;
+  for (const row of made) {
+    const [tile, hairline] = [TILE, HAIRLINE].map((name) => kids(row).find((k) => name.test(k.name) && k.box !== undefined));
+    const least = tile === undefined ? 0 : tile.box![ROW_TALL]! + (hairline?.box![ROW_TOP] ?? 0) * TWO;
+    const tall = Math.max(row.box![ROW_TALL]!, least);
+    row.box = row.box!.map((n, i) => (i === ROW_TOP ? top : i === ROW_TALL ? tall : n));
+    top += tall + gap;
+    if (tile !== undefined) tile.box = tile.box!.map((n, i) => (i === ROW_TOP ? Math.round(tall - tile.box![ROW_TALL]!) / TWO : n));
+    if (hairline !== undefined) hairline.box = hairline.box!.map((n, i) => (i === ROW_TALL ? tall - hairline.box![ROW_TOP]! * TWO : n));
+  }
+}
+
+/**
+ * THE LINES OF EACH ROW OF THE BUILD TOGETHER, in the middle of the row's painted face (see `bindBuildList`):
+ * laid last, when every row stands where the window shows it, for a line stands on a whole unit of the window.
+ */
+function rowLines(elements: LayoutElement[], file: LayoutFile): void {
+  const list = named(elements, 'build list');
+  for (const row of list === null ? [] : kids(list).filter((r) => r.name.startsWith('row '))) {
+    layLines(row, kids(row).filter((k) => !TILE.test(k.name) && !HAIRLINE.test(k.name)), file, 0, topIn(elements, row) ?? 0);
+  }
 }
 
 // PAUSE SAYS WHY WHEN THE GAME PAUSED ITSELF (the lead's row of Dec 6, 2026, 7:54 AM MT: "one line under the
@@ -186,22 +251,42 @@ function bindStalled(elements: LayoutElement[], file: LayoutFile, ui: RunUi): vo
   elements.splice(elements.indexOf(panel) + [panel].length, 0, line);
 }
 
-function bindPause(elements: LayoutElement[], state: State): void {
-  bindStats(elements, state);
-  bindBuildList(elements, state);
+/** The words of the plate of the ride so far stand together in the middle of its face (./g2/row-lines.ts `layCells`), after the figures are written. */
+function statLines(elements: LayoutElement[], file: LayoutFile): void {
+  for (const plate of each(elements)) {
+    if (plate.part === STAT_PLATE) layCells(plate, kids(plate).filter((k) => k.text !== undefined || k.text_key !== undefined), file, topIn(elements, plate) ?? 0);
+  }
 }
 
-function bindPrompt(elements: LayoutElement[], state: State): void {
-  const amount = count(state.gold.collected);
+function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): void {
+  bindStats(elements, state);
+  statLines(elements, file);
+  bindBuildList(elements, state, file);
+}
+
+function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
+  const amount = count((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
   // The manager's ruling O10: Save and leave shows, dim, and leads nowhere in Phase 1.
   for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
 }
-export const bind: Binder = (elements, { state, screen, file, ui }) => {
+const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
   if (state === null) return;
   bindHud(elements, state);
   // Under a prompt the Pause it was opened from still shows, dimmed: it holds the run's content too.
-  bindPause(elements, state);
+  bindPause(elements, state, file);
   bindStalled(elements, file, ui);
-  if (screen !== 'pause') bindPrompt(elements, state);
+  rowLines(elements, file);
+  if (screen !== 'pause') bindPrompt(elements, state, ui);
+};
+/**
+ * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
+ * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
+ * PICK (rule 24; the list names the line on the chest and on Defeat, and names none for the heads of Pause, its
+ * prompts and Settings, which hold the same rule by code): every screen G2 binds lays it alike, so that a head's
+ * rule is one look from the Pause to the Defeat of one ride.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindPaused(elements, ctx);
+  layPointedRules(elements);
 };

@@ -365,15 +365,25 @@ export function layBy(items, pad, width, max, by = LAYS[0]) {
 }
 
 /**
- * THE TIGHTER LAY (the lead's word of Dec 6, 2026, 5:09 AM MT): the frames of ONE sheet laid by every way of
- * LAYS at every width of a power of two from `max` down, and the fewest pixels kept; of two lays of the same
- * pixels the first tried stays (the widest sheet, the old way), so a sheet no other way betters lies as it lay.
- * Every frame keeps its size: only the empty rows go. Null where no way holds the frames on one sheet.
+ * The step, in pixels, by which a sheet's width is tried by `tightest`. PICK (the sheets' builder's offer in
+ * work/reports/sheets_builder.md, "THE ONE OFFER", taken by the lead on Dec 8, 2026, 11:41 AM MT: "THE OFFER:
+ * GO, the sheets laid tighter, both rules"): 4, the step a sheet's height already stands on (`layBy` gives a
+ * height of whole fours). A number of the packer, not of the game.
  */
-export function tightest(items, pad, max) {
+export const WIDTH_STEP = 4;
+/** The least width `tightest` tries, as it was before the step: no sheet is laid narrower. A number of the packer. */
+export const LEAST_WIDTH = 64;
+/**
+ * THE TIGHTER LAY (the lead's word of Dec 6, 2026, 5:09 AM MT; its widths the lead's GO of Dec 8, 2026,
+ * 11:41 AM MT): the frames of ONE sheet laid by every way of LAYS at every width from `max` down in steps of
+ * `step` (WIDTH_STEP; until Dec 8, 2026 the powers of two alone), and the fewest pixels kept; of two lays of the
+ * same pixels the first tried stays (the widest sheet, the old way), so a sheet no other way betters lies as it
+ * lay. Every frame keeps its size: only the empty pixels go. Null where no way holds the frames on one sheet.
+ */
+export function tightest(items, pad, max, step = WIDTH_STEP) {
   let best = null;
-  for (let width = max; width >= 64; width /= 2) {
-    if (items.some((it) => it.w + 2 * pad > width)) break;
+  const least = Math.max(LEAST_WIDTH, ...items.map((it) => it.w + 2 * pad));
+  for (let width = max; width >= least; width -= step) {
     for (const by of LAYS) {
       const s = layBy(items, pad, width, max, by);
       if (s && (!best || s.width * s.height < best.width * best.height)) best = s;
@@ -389,7 +399,7 @@ export function tightest(items, pad, max) {
  * set after set by name, so that a kind lies on one sheet or on sheets in a row. A sheet takes the sets in that
  * order for as long as they fit by the old way of the lay (`layBy`, the first of LAYS: which sets a sheet holds
  * is what it was), then the next begins; its frames are then laid the tightest way (`tightest`: every way of
- * LAYS at every width of a power of two, the fewest pixels). Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
+ * LAYS at every width in steps of WIDTH_STEP, the fewest pixels). Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
  * the same frames always land in the same places, whatever the order they were handed in.
  */
 export function together(items, pad, max) {

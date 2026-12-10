@@ -1,0 +1,199 @@
+/**
+ * THE IRON SNARES AND THE MAW OF THE PIT (game-plan/GAME-PLAN-catalogue.md l.23: "Toothed iron traps left in the
+ * rider's wake.", the picture WE4-3; l.188, the Maw of the Pit; game-plan/BALANCE-weapons.md l.603 to l.640,
+ * Weapon 10: "Traps dropped behind the knight root and Bleed what steps in. Maw of the Pit places four snares in a
+ * ring round the knight that pull foes in and bite three times."; l.134: "armed 0.30 s after landing", "a snap is
+ * live for 0.10 s"; game-plan/SOUND.md l.303 to l.307, W029 to W033: "a flat heavy clank, a short slither of
+ * chain, then two quick dry clicks as its spring locks", the snap, an unsprung snare going, the Maw's pull, its
+ * bite). THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "THE LOOKS OF THE WEAPONS THAT HAVE NO LINE ... one weapon
+ * at a time, base and evolved together ... Each new look goes on the list of looks that wait on my look".
+ *
+ * THE ITEM the scene hands (src/contracts/world.ts, kind shape, a circle: x, y its middle, size its radius,
+ * state the rules' phase, stateSince and until the rules' ticks, endAt and keptUntil on a shape the rules let
+ * go), of the rules' ONE shape a snare (src/sim/weapons/iron_snares.ts, `snare<n>`):
+ *   - WAITING: its radius the circle that springs it; in the phase `tell` from the tick it lands until it arms,
+ *     `armed` after, to the end of its armed life;
+ *   - SPRUNG: its radius the circle that bites (Area scales it), live from the tick it sprang until its last
+ *     bite and its pull are through. `stateSince` is the tick the snare LANDED in both, so the tick it sprang is
+ *     read back from `until` by the ticks a sprung snare of its form is live (the rules' own sum, from the data).
+ *
+ * WHAT IS LAID. THE TRAP ITSELF, the weapon's own icon cut by script (assets-src/fx-snare; evolved, the Maw's
+ * jaws, assets-src/fx-maw), on the rules' place, as large as the pack holds it: its iron stands inside the circle
+ * that springs it, the Maw's jaws inside the circle they bite in. IT LANDS over the rules' tell (it comes down
+ * onto its place and stands fainter until it arms) and stands whole once armed. PICK: this tell IS drawn, where
+ * every other weapon's is not (weapons.ts, notTell): what is laid is no shape on the floor before a blow, it is
+ * the trap, a thing the knight dropped, and the sound of its landing is the plan's (W029).
+ * THE SNAP: the jaws shut (the picture drawn lower than it is high, on its place) and an OPEN BURST is thrown
+ * from the circle that springs it out to the circle that hits: strokes of the trap's pale iron, wedges of its
+ * dark iron between them, bare floor between those. Never a closed ring and never a glow on the floor: both are
+ * danger's alone (game-plan/LEAD-RULINGS.md l.377). THE MAW shuts for the live ticks of each of its bites and
+ * opens between two; for the ticks of its pull, strokes run in toward the jaws from the pull's radius.
+ * LET GO by the rules, all of it thins to nothing over the time the scene lists it on.
+ *
+ * THE CAP (BALANCE-weapons.md l.1211: "ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch)
+ * never draw above this opacity anywhere, so a ground danger mark under them reads"): nothing is laid over
+ * `most`, and no two parts lie over each other: the strokes begin where the iron's circle ends and stand apart.
+ * THE COLOURS of the strokes are the trap's own, MEASURED by the cut: greys, never the danger colour (l.1212).
+ * No added light is laid. This file reads no clock and keeps no memory.
+ */
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { eased } from './hatchets';
+import { ringLeft } from './pyre';
+import type { FrameBook, SettingsOf } from './steel';
+
+export const SNARE_LOOK = 'iron_snares';
+/** The rules' id of the evolved form (src/sim/contract/types.ts, Slot.form): the Maw of the Pit. */
+export const MAW_FORM = 'evolved';
+export const SNARE_PART = 'fx-snare';
+/** The radius the trap's part is cut for (assets-src/fx-snare/part.json, size.setting): the circle that springs a snare. */
+export const SNARE_PART_SETTING = 'w_snares_trigger_radius_L';
+export const SNARE_FRAME = `${SNARE_PART}/open`;
+export const MAW_PART = 'fx-maw';
+/** The radius the jaws' part is cut for (assets-src/fx-maw/part.json, size.setting): the circle the Maw's jaws bite in. */
+export const MAW_PART_SETTING = 'w_snares_snap_radius_L_evolved';
+export const MAW_FRAME = `${MAW_PART}/open`;
+
+/**
+ * The trap's own two greys, MEASURED by the cut (assets-src/fx-snare/pieces/index.json; held to it by
+ * tests/world/effects/snares.test.ts): the middle colours of its pale and of its dark iron. The pale shows on a
+ * dark floor, the dark on a pale paving.
+ */
+export const SNARE_CUT = { pale: 0xd5cfc8, dark: 0x3d3734 } as const;
+/** The ember in the Maw's jaws, MEASURED by its cut (assets-src/fx-maw/pieces/index.json): the icon's own paint, laid by no code; an amber and no red. */
+export const MAW_CUT = { ember: 0xfbab17 } as const;
+
+/** THE PICKS of the look, each one line (none is a number of the game: shares and counts). */
+export const SNARES = {
+  /** PICK: until it arms the trap stands at this share of an armed trap's strength: the arming is seen. */
+  unarmed: 0.6,
+  /** PICK: the trap comes down onto its place over this share of its tell, from `dropR` of its own radius above it, out of nothing. */
+  land: 0.5,
+  dropR: 0.6,
+  /** PICK: shut, the jaws are drawn at this share of the picture's height (no picture of a shut trap is cut: a take, asked of the lead). */
+  shut: 0.55,
+  /** PICK: the strokes of the burst, evenly round; each as wide as this share of the iron's radius. */
+  spokes: 8,
+  spokeWide: 0.16,
+  /** PICK: on the snap's first tick the burst reaches this share of the way from the iron to the circle that hits; on its last, the whole. */
+  burstFrom: 0.4,
+  /** PICK: a wedge of dark iron between two strokes: this share of the half angle between them, at this share of the strokes' strength. */
+  wedge: 0.5,
+  wedgeAlpha: 0.6,
+  /** PICK: the strokes of the Maw's pull, evenly round; each as wide as this share of the jaws' radius and as long as this share of the way from the pull's radius to the jaws. */
+  streaks: 8,
+  streakWide: 0.12,
+  streakLong: 0.4,
+} as const;
+
+const WHITE = 0xffffff;
+const TURN = Math.PI * 2;
+const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+/** What the painter is handed by whoever names it (index.ts), each read by name from the data. */
+export interface SnareFacts {
+  /** The plan's most opacity of a ground effect (`weapon_ground_alpha_max`). */
+  readonly most: number;
+  /** The radius the trap's part is cut for (SNARE_PART_SETTING) and the jaws' (MAW_PART_SETTING). */
+  readonly trapRadiusL: number;
+  readonly mawRadiusL: number;
+  /** The ticks from a snare's landing to its arming (`w_snares_armed_after_s`). */
+  readonly armTicks: number;
+  /** The ticks a snap or a bite is live (`w_snares_hit_s`). */
+  readonly hitTicks: number;
+  /** The Maw's bites, the ticks between two, the ticks of its pull and the pull's radius (`w_snares_bites_evolved`, `w_snares_bite_gap_s_evolved`, `w_snares_pull_s_evolved`, `w_snares_pull_radius_L_evolved`). */
+  readonly bites: number;
+  readonly biteGapTicks: number;
+  readonly pullTicks: number;
+  readonly pullRadiusL: number;
+}
+
+/** A turn that is a snare's own: two side by side do not throw one burst the same way round. The numbers are a hash's, not the game's. */
+function turnOf(id: number): number {
+  const v = Math.sin((Number(id) || 0) * 12.9898 + 78.233) * 43758.5453;
+  return (v - Math.floor(v)) * TURN;
+}
+
+/**
+ * The painter of the look's one circle. It reads the item and the sink and nothing else. `settings`: the
+ * player's Effect brightness, which the burst and the pull answer to (an effect, BALANCE-weapons.md l.1209);
+ * the iron is a thing on the ground and is laid as it is (as the hatchet, the stone and the falcon are).
+ */
+export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFacts): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (item.shape !== 'circle' || !(item.size > 0)) return;
+    const most = clamp01(facts.most);
+    const maw = item.form === MAW_FORM;
+    // WHICH IRON: the Maw's own jaws where the pack holds them, the trap where it does not; no frame, nothing.
+    const jaws = maw ? book(MAW_FRAME) : null;
+    const frame = jaws ?? book(SNARE_FRAME);
+    if (!frame) return;
+    const name = jaws ? MAW_FRAME : SNARE_FRAME;
+    const ironR = jaws ? facts.mawRadiusL : facts.trapRadiusL;
+    const left = ringLeft(item, sink);
+    if (!(left > 0) || !(most > 0)) return;
+    const now = sink.now ?? item.endAt ?? item.until ?? 0;
+    const born = item.stateSince ?? now;
+    // one trap lies the other way round than its neighbour (the picture mirrored about its own middle)
+    const side = (Number(item.id) || 0) % 2 === 0 ? 1 : -1;
+    const iron = (y: number, high: number, alpha: number): void => {
+      if (alpha > 0) sink.picture(name, item.x, y, frame.wL * side, frame.hL * high, 0, WHITE, alpha, frame.ax, frame.ay, false);
+    };
+
+    if (item.state === 'tell') {
+      // LANDING: down onto its place out of nothing, then still and faint until it arms.
+      const u = facts.armTicks > 1 ? clamp01((now - born) / (facts.armTicks - 1)) : 1;
+      const down = SNARES.land > 0 ? eased(clamp01(u / SNARES.land)) : 1;
+      iron(item.y - ironR * SNARES.dropR * (1 - down), 1, most * SNARES.unarmed * Math.max(down, 1 / Math.max(1, facts.armTicks)) * left);
+      return;
+    }
+    if (item.state === 'armed') {
+      iron(item.y, 1, most * left);
+      return;
+    }
+
+    // SPRUNG. The ticks a sprung snare of this form is live (the rules' sum), and so the tick it sprang.
+    const bites = maw ? Math.max(1, facts.bites) : 1;
+    const gap = maw ? facts.biteGapTicks : 0;
+    const span = Math.max((bites - 1) * gap + facts.hitTicks, maw ? facts.pullTicks : 0);
+    const sprungAt = (item.until ?? now) + 1 - span;
+    const gone = item.endAt !== undefined;
+    const into = gone ? span - 1 : Math.max(0, now - sprungAt);
+    const bite = gap > 0 ? Math.min(bites - 1, Math.floor(into / gap)) : 0;
+    const biting = gone || into - bite * gap < facts.hitTicks;
+    iron(item.y, biting ? SNARES.shut : 1, most * left);
+
+    const bright = clamp01(settings(sink).brightness);
+    const strength = most * bright * left;
+    if (!(strength > 0)) return;
+    const turn = turnOf(item.id);
+    // THE BURST: from the iron's circle out to the circle that hits, growing over the live ticks of the bite.
+    const room = item.size - ironR;
+    if (room > 0 && biting) {
+      const spent = gone || !(facts.hitTicks > 1) ? 1 : clamp01((into - bite * gap) / (facts.hitTicks - 1));
+      const long = room * (SNARES.burstFrom + (1 - SNARES.burstFrom) * spent);
+      const far = ironR + long;
+      const between = TURN / SNARES.spokes;
+      for (let k = 0; k < SNARES.spokes; k++) {
+        const a = turn + k * between;
+        // the shape `fade` is strongest at its near end: on the iron's circle, and nothing at the far end
+        sink.add('fade', item.x + Math.cos(a) * (ironR + long / 2), item.y + Math.sin(a) * (ironR + long / 2), long, ironR * SNARES.spokeWide, a, SNARE_CUT.pale, strength);
+        sink.add('sector', item.x, item.y, far, far, a + between / 2, SNARE_CUT.dark, strength * SNARES.wedgeAlpha, (between / 2) * SNARES.wedge, ironR / far);
+      }
+    }
+    // THE MAW'S PULL: strokes running in from the pull's radius toward the jaws, for the ticks of the pull.
+    const way = facts.pullRadiusL - ironR;
+    if (maw && !gone && way > 0 && facts.pullTicks > 1 && into < facts.pullTicks - 1) {
+      const v = (into + 1) / facts.pullTicks;
+      const head = facts.pullRadiusL - way * eased(v);
+      const long = Math.min(way * SNARES.streakLong, facts.pullRadiusL - head);
+      const thin = strength * (1 - v * v);
+      if (long > 0 && thin > 0) {
+        const between = TURN / SNARES.streaks;
+        for (let k = 0; k < SNARES.streaks; k++) {
+          const a = turn + (k + 0.5) * between;
+          sink.add('fade', item.x + Math.cos(a) * (head + long / 2), item.y + Math.sin(a) * (head + long / 2), long, ironR * SNARES.streakWide, a, k % 2 === 0 ? SNARE_CUT.pale : SNARE_CUT.dark, thin);
+        }
+      }
+    }
+  };
+}

@@ -2,6 +2,53 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 12:54 PM MT: the played row made anew over the sheets builder's head (179327d9), by the lead's order pr6
+
+WHAT IT IS. One commit over 179327d9a7dac1ce9a6aa2e32ebc666600573517 (tree d8152dae06b9907045d30bd99b6b7884617950bd,
+agent/world-sheets-row, which holds main 8c47a60e and my 279b5d56). Fetched by its full sha (free disk 2,081 MB said
+to the lead before it). Branch agent/packs-t61. Two paths: pipeline/PICTURE-MEMORY.page.json, written by the check's
+own command on the built page, and this report. src/data/MANIFEST.json not moved by me. No stored ride moved.
+THE TABLE IS NOT IN IT: pipeline/PICTURE-MEMORY.tsv is the sheets builder's to make again over this sha (the lead's
+order of Dec 9, 12:24 PM). SO THIS SHA ALONE IS RED IN TWO TESTS until he has: see below. It does not land alone.
+
+MEASURED on 179327d9, each alone and niced, nothing beside, command and exit:
+- `node src/app/doorways/picture-memory.mjs --check` 0 as the head came (peak 288.4 MB of the ledger's 300).
+- `npm run build` 0: 1,008 files, 157,101,954 B.
+- `node tests/doorways/picture-memory-check.mjs --write`, 12:26:19 to 12:51:08 PM: exit 0, 110 clauses PASS, 0 FAIL
+  (wide 23, ipad 37, phoneUpright 23, phoneSideways 23, 4 of no window). Next and Retry ridden on the iPad from
+  judged/la1-1-none-seed-20261202-ipad.json (48,197 steps); the lord's Victory on LA1.10 left by Retry and by Continue.
+- `npx tsc --noEmit` 0.
+
+ONE ROW MOVED, UP, by the same bytes in every window; `shown` and `ride` are 0 apart in all four.
+`played`, what a ride holds beside its land, at the same moments as before:
+- wide 109,860,272 to 110,025,520 B (at end_run_confirm)
+- ipad 118,781,352 to 118,946,600 B (at end_run_confirm)
+- phoneUpright 123,655,596 to 123,820,844 B (at leave_prompt)
+- phoneSideways 120,739,236 to 120,904,484 B (at end_run_confirm)
+each 165,248 B more. WHY, MEASURED by the ledger's own rows: the base's sheet assets/common/common-0.webp is
+2040 by 2004 px, 16,352,640 B loaded, on this head and was 2048 by 1976 px, 16,187,392 B, on 279b5d56: 165,248 B
+more, the same bytes. (The lead's word names the growth as from 2004 by 1956: that pair I did not find; STATED.)
+
+THE TWO REDS OF THIS SHA ALONE, MEASURED with the file written and the table as the head holds it:
+- `node src/app/doorways/picture-memory.mjs --check` prints "FAIL pipeline/PICTURE-MEMORY.tsv is not current".
+- the quick list with tests/no-clock.test.ts, 12:51:47 to 12:52:27 PM: exit 1, 36 files, 245 passed, 2 failed,
+  3 expected fail: tests/doorways/picture-memory.test.ts (M12.8, the ledger file is current) and
+  tests/doorways/picture-forecast.test.ts (the ledger holds the forecast of every land). Both read the table.
+THE CURE, MEASURED in my working tree and then put back, in no commit: the table made again
+(`node src/app/doorways/picture-memory.mjs`, exit 0; 7 lines out, 7 in: the two `played` rows and the five
+forecast lines that name the played ride); `--check` PASS; the same quick list exit 0: 36 files, 247 passed,
+0 failed, 3 expected fail. What the table then reads: the peak 288.4 MB of 300, not moved; the iPad's judged sum
+246.8 to 247.0 MB of the lead's line for a played ride on the iPad, 290 MB.
+
+THE HIGHEST PLAYED MEMORY, by window, against its line:
+- the heavy ride of LA1.1, held in all: wide 175.0 MB, ipad 184.0 MB, phoneUpright 188.8 MB, phoneSideways
+  185.9 MB. The ride of LA1.10: wide 232.7 MB, phoneUpright 235.7 MB, phoneSideways 235.2 MB: under the danger line
+  of the plan, about 300 MB (game-plan/STORES.md l.175).
+- ipad: 183.7 MB through Next, 176.6 MB through Retry, 236.4 MB in the ride of LA1.10; the PLAYED PEAK 240.0 MB
+  (240,001,892 B) at the lord's Victory on LA1.10 (128,014,416 B on this head): under the lead's 290 MB.
+NOT RUN: npm test whole, the stand-in check, the lost-context check, the draw-cost check, the check without
+--write on this sha, the build after the write (the file is no part of the page). Free disk 1,688 MB.
+
 ## Dec 8, 2026, 4:49 PM MT: the played rows written on the capture builder's making for T60 (53802fe8)
 
 WHAT IT IS. One commit over 53802fe89f5d759f2c5e74332164cbdba3650ebe (tree 65f8196be0583d3c282aa9f76d8ed5923b2083e7), the

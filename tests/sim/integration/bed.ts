@@ -132,10 +132,18 @@ const WORLD: string[] = STEPS.filter((s) => s.n >= 2).flatMap((s) => s.calls as 
 const ALWAYS: string[] = WORLD.filter((c) => !['field.quarter', 'field.beginClear', 'chests.open', 'cards.openHand', 'boss.warning'].includes(c));
 /** The steps skipped once the level is cleared in step 8. */
 const AFTER_CLEAR: string[] = STEPS.filter((s) => s.skippedAfterClear).flatMap((s) => s.calls as readonly string[]);
-/** What the gate may call (steps 0 and 1, and what opens after a closed overlay). */
+/**
+ * What the loop calls when it takes an input `view`, at the gate and under a closed gate too
+ * (src/sim/contract/modules.ts, solidsWindow: "the loop calls it when it takes an input `view` at the gate,
+ * where no step of the field runs"). It is no step of the table, so STEPS does not name it. Until Dec 8, 2026
+ * the list below did not hold it and no rider of the bed sent a view: a turned window was called a fault
+ * (tests/sim/integration/restless-ride.test.ts).
+ */
+const AT_A_VIEW = 'field.solidsWindow';
+/** What the gate may call (steps 0 and 1, what opens after a closed overlay, and the solids' window at a view). */
 const GATE: string[] = [
   ...STEPS.filter((s) => s.n < 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.')),
-  'chests.open', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun',
+  'chests.open', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun', AT_A_VIEW,
 ];
 
 function inOrder(calls: string[], order: string[]): boolean {
@@ -148,8 +156,11 @@ function inOrder(calls: string[], order: string[]): boolean {
   return true;
 }
 
-/** What is wrong with the order of one call of step(), or null. */
-function orderFault(calls: string[], worldTick: boolean, phaseBefore: State['run']['phase']): string | null {
+/** What is wrong with the order of one call of step(), or null. `views`: how many inputs `view` the step was given. */
+export function orderFault(calls: string[], worldTick: boolean, phaseBefore: State['run']['phase'], views: number): string | null {
+  // The loop asks the solids' window once for every view it takes, and for nothing else.
+  const asked = calls.filter((c) => c === AT_A_VIEW).length;
+  if (asked !== views) return `the solids' window was asked ${asked} times at the gate for ${views} views sent`;
   if (!worldTick) return calls.every((c) => GATE.includes(c)) ? null : 'a world step under a closed gate';
   if (phaseBefore === 'settling') {
     const world = calls.filter((c) => !GATE.includes(c));
@@ -1490,7 +1501,9 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
       break;
     }
     steps += 1;
-    const order = orderFault(spy.take(), report.worldTick, phaseBefore);
+    // A field that has no window of solids (the stub) is asked for none.
+    const views = spy.modules.field.solidsWindow === undefined ? 0 : inputs.filter((input) => input.type === 'view').length;
+    const order = orderFault(spy.take(), report.worldTick, phaseBefore, views);
     if (order !== null) note([`the order of the tick: ${order}`]);
     note(eventFaults(report.events, state));
     note(creditFaults(report.events, state, watch));

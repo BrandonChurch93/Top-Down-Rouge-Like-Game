@@ -1,0 +1,40 @@
+{
+  "part": "fx-eagle",
+  "pack": "common",
+  "size": {
+    "px": 595.27,
+    "setting": "w_falcons_strike_radius_L",
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "dive",
+      "anchor": [
+        656.6,
+        578.5
+      ],
+      "file": "pieces/dive.png",
+      "from": "original/t1_eagle_dive.png"
+    },
+    {
+      "name": "rim",
+      "anchor": [
+        772.6,
+        694.5
+      ],
+      "file": "pieces/rim.png",
+      "from": "original/t1_eagle_dive.png"
+    },
+    {
+      "name": "falcon-rim",
+      "anchor": [
+        590.4,
+        540.6
+      ],
+      "file": "pieces/falcon-rim.png",
+      "from": "original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+    }
+  ]
+}
