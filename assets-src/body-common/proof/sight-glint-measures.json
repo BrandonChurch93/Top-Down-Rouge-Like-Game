@@ -1,0 +1,308 @@
+{
+ "tree": "TREE: 6625aa0dc27d9262376eacf0a5def41af9344043, no uncommitted file of src/ or assets-src/",
+ "runTree": "6625aa0dc27d9262376eacf0a5def41af9344043, no uncommitted file of src/ or assets-src/",
+ "main": "main 817cc4b7",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "seed": 20261202,
+ "cases": {
+  "wide": {
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "capRow": "computer",
+   "seed": 20261202,
+   "rider": "round",
+   "level": "LA1.2",
+   "body": "body-la1-brigand-crossbowman",
+   "id": 248,
+   "form": "regular",
+   "card": "Single Bolt, Skirmisher",
+   "tell": {
+    "since": 10998,
+    "until": 11043,
+    "steps": 45
+   },
+   "keyStarts": [
+    0,
+    18,
+    36
+   ],
+   "pxPerL": 80,
+   "steps": [
+    {
+     "what": "w1",
+     "key": 1,
+     "step": 0,
+     "tick": 10998,
+     "laid": "windup-1",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w2",
+     "key": 2,
+     "step": 18,
+     "tick": 11016,
+     "laid": "windup-2",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w3-first",
+     "key": 3,
+     "step": 36,
+     "tick": 11034,
+     "laid": "windup-3",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w3-2",
+     "key": 3,
+     "step": 37,
+     "tick": 11035,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 26,
+     "glintMiddlePx": [
+      89.5,
+      84.0
+     ],
+     "glintBoxPx": 10,
+     "headRedMiddlePx": [
+      89.67,
+      83.67
+     ],
+     "headRedPx": 3,
+     "glintFromHeadPx": [
+      -0.17,
+      0.33
+     ]
+    },
+    {
+     "what": "w3-4",
+     "key": 3,
+     "step": 39,
+     "tick": 11037,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 123,
+     "glintMiddlePx": [
+      89.52,
+      83.69
+     ],
+     "glintBoxPx": 24,
+     "headRedMiddlePx": [
+      90.0,
+      83.5
+     ],
+     "headRedPx": 4,
+     "glintFromHeadPx": [
+      -0.48,
+      0.19
+     ]
+    },
+    {
+     "what": "w3-7",
+     "key": 3,
+     "step": 42,
+     "tick": 11040,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 128,
+     "glintMiddlePx": [
+      89.77,
+      84.01
+     ],
+     "glintBoxPx": 29,
+     "headRedMiddlePx": [
+      90.0,
+      84.0
+     ],
+     "headRedPx": 3,
+     "glintFromHeadPx": [
+      -0.23,
+      0.01
+     ]
+    },
+    {
+     "what": "w3-9",
+     "key": 3,
+     "step": 44,
+     "tick": 11042,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 128,
+     "glintMiddlePx": [
+      89.04,
+      83.04
+     ],
+     "glintBoxPx": 29,
+     "headRedMiddlePx": [
+      89.0,
+      83.0
+     ],
+     "headRedPx": 3,
+     "glintFromHeadPx": [
+      0.04,
+      0.04
+     ]
+    }
+   ],
+   "facing": [
+    -1
+   ]
+  },
+  "phoneUpright": {
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "capRow": "phone",
+   "seed": 20261202,
+   "rider": "round",
+   "level": "LA1.2",
+   "body": "body-la1-brigand-crossbowman",
+   "id": 209,
+   "form": "regular",
+   "card": "Single Bolt, Skirmisher",
+   "tell": {
+    "since": 11385,
+    "until": 11430,
+    "steps": 45
+   },
+   "keyStarts": [
+    0,
+    18,
+    36
+   ],
+   "pxPerL": 96.44169222903548,
+   "steps": [
+    {
+     "what": "w1",
+     "key": 1,
+     "step": 0,
+     "tick": 11385,
+     "laid": "windup-1",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w2",
+     "key": 2,
+     "step": 18,
+     "tick": 11403,
+     "laid": "windup-2",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w3-first",
+     "key": 3,
+     "step": 36,
+     "tick": 11421,
+     "laid": "windup-3",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w3-2",
+     "key": 3,
+     "step": 37,
+     "tick": 11422,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 38,
+     "glintMiddlePx": [
+      117.53,
+      105.0
+     ],
+     "glintBoxPx": 12,
+     "headRedMiddlePx": [
+      118.17,
+      104.83
+     ],
+     "headRedPx": 6,
+     "glintFromHeadPx": [
+      -0.64,
+      0.17
+     ]
+    },
+    {
+     "what": "w3-4",
+     "key": 3,
+     "step": 39,
+     "tick": 11424,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 186,
+     "glintMiddlePx": [
+      117.8,
+      104.5
+     ],
+     "glintBoxPx": 32,
+     "headRedMiddlePx": [
+      117.8,
+      104.4
+     ],
+     "headRedPx": 5,
+     "glintFromHeadPx": [
+      -0.0,
+      0.1
+     ]
+    },
+    {
+     "what": "w3-7",
+     "key": 3,
+     "step": 42,
+     "tick": 11427,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 184,
+     "glintMiddlePx": [
+      117.57,
+      105.67
+     ],
+     "glintBoxPx": 30,
+     "headRedMiddlePx": [
+      117.8,
+      105.4
+     ],
+     "headRedPx": 5,
+     "glintFromHeadPx": [
+      -0.23,
+      0.27
+     ]
+    },
+    {
+     "what": "w3-9",
+     "key": 3,
+     "step": 44,
+     "tick": 11429,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 184,
+     "glintMiddlePx": [
+      117.36,
+      104.46
+     ],
+     "glintBoxPx": 30,
+     "headRedMiddlePx": [
+      117.5,
+      104.33
+     ],
+     "headRedPx": 6,
+     "glintFromHeadPx": [
+      -0.14,
+      0.13
+     ]
+    }
+   ],
+   "facing": [
+    -1
+   ]
+  }
+ },
+ "pairsThatDiffer": 8,
+ "pairsThatAreOnePicture": 6
+}
