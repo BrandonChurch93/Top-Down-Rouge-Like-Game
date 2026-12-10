@@ -62,7 +62,7 @@ one. Not judged (the lead's sc44).
 ### O697: its NOT DONE lines, read again at this head
 
     line of the row                                   state at this head
-    stills of a Hook's wind-up and a Cut-in           made: this record l.4407 to l.4420 (eight stills)
+    stills of a Hook's wind-up and a Cut-in           made: this record, at "Cut-in 342 regular, 1 event" (eight stills)
     the chest's two closed rings                      dashes: tests/scenes/level/harmless-rings.test.ts l.37
     the Captain's aura under all danger marks         tests/scenes/level/neutral-aura.test.ts l.50
     R71's words read by name                          model.ts reads Hazard.mark; neutral-aura.test.ts l.49
