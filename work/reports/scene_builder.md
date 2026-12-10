@@ -4,6 +4,54 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A SNARE THAT HAS SPRUNG LIES OVER THE BODIES (the effects' painter's ask of Dec 9, 6:32 PM MT, by the lead's fx29) (written Dec 9, 6:53 PM MT by my clock)
+
+The head of the code is d2d8b8b22c7bf7fc9ac1ceea947d9ac39dea5c7a, over my 6731210e96b4f8fa4208006e2b50f94960c16c97.
+The main under it is 988badfcc1f3260a6bc346f61221a67cef699955 (main of now: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0;
+not merged under, by the lead's sc54 of 6:26 PM MT: "you do NOT merge main under; the landing builder joins").
+src/data/MANIFEST.json does not move. No ride is stored; no file of replays/ moves; no rule moves.
+Files moved over 6731210e (MEASURED, git diff-tree): src/scenes/level/kinds.ts, model.ts, table.ts, view.ts;
+tests/scenes/level/sprung-snare-over.test.ts (new), run.ts, dim-view.test.ts, ground-cap.test.ts,
+ground-layer.test.ts, weapon-shapes.test.ts.
+
+THE FAULT (his, MEASURED by him on his sheet of c5a188aa, STATED here): the sprung snare lay in the ground
+looks' layer under the foe it bit.
+- RED 48fb19d6b99e24332c8319a805ad590f2889a893: tests/scenes/level/sprung-snare-over.test.ts, 3 of 4 fail. tsc 0.
+- CURE d2d8b8b22c7bf7fc9ac1ceea947d9ac39dea5c7a: 4 of 4.
+  kinds.ts l.1981 SNARES_SPRUNG_OVER_THE_BODIES (iron_snares, stormward_snares), l.1983 SNARE_WAITS,
+  l.1986 isSprungSnare; isGroundShape takes the item's state. Asked with the state by model.ts shapeLayer
+  (l.6404), view.ts isGroundLook (l.115) and the stand-in of table.ts.
+- PICK 1 (his pick taken): by the state the item carries (neither `tell` nor `armed`), so a snare kept after
+  it left the rules' list lies where it last lay. Undo: empty the list of kinds.ts l.1981.
+- PICK 2: a shape of those looks that says a word (the fusion's bolt) is not asked: it lay over the bodies
+  already. Undo: none needed.
+- PICK 3: table.ts l.953, the stand-in's share of a shape that does not hit is named STAND_IN_NOT_LIVE; the
+  number is not moved. Reason: a test reads it by name. Undo: the number inline again.
+- FOUR OLDER TESTS laid every ground look in the phase it hits in. They now lay each in the phase it lies on
+  the ground in (tests/scenes/level/run.ts l.193, groundPhase): ground-layer, ground-cap, dim-view,
+  weapon-shapes. What they hold is not narrowed for any other look.
+- The plan's most of a ground effect (game-plan/BALANCE-weapons.md l.1211, "snares") over the bodies is the
+  painter's own to hold (his word; tests/world/effects/snares.test.ts l.402, READ by him, not by me).
+
+MEASURED on d2d8b8b2 (the whole of my folders, tests/tools, tests/sim/cards and world-gait-from.test.ts):
+482 files, 6,527 passed, 0 failed, 5 expected fail, 4 skipped; tsc 0; build 0; parts --check PASS.
+NOT RUN: a still of a sprung snare on a built page; no ride.
+
+WHAT A PLAYER SEES: the Iron Snares' trap that has shut on a foe, and the Stormward Snares' snare once it
+springs, are drawn over the foe. The waiting snare lies on the ground under the bodies, as before.
+
+BESIDE IT, ANSWERS OF THIS HOUR (nothing built):
+- Which painters ask over the ground looks' most (the row asked by the lead's sc55): the Censer's smoke
+  alone, by its own most; mutation_holy's wing says noCap, outside the layer (the effects' painter's mail of
+  6:32 PM MT, STATED). So the cure of 7f9e7675 moves no picture of a painter of the game today.
+- The marks' painter's ask 1 (the bolt of several): my pick (a), a number beside boltOver. The contract
+  builder names it boltGround (his mail of 6:51 PM MT); I build my side on his sha.
+- His ask 2: the Sand-Khan's trails want no new word by the contract builder's reading (BossFight.grounds,
+  which the scene lists by groundsOf); the entry mark's form is EntryMarks.form, asked of the lead by him.
+- Rows O2228 and O2229: asked of the contract builder at 6:30 PM MT; he has put them to the lead.
+- Row O2332: looked at with a scratch trace (elite 660, wide, steps 37640 to 37770); nothing concluded.
+
+
 ## ROW O2149 ANSWERED, AND A GROUND LOOK OVER THE LAYER'S MOST THINS INSIDE A MARK (written Dec 9, 6:26 PM MT by my clock)
 
 The head of the code is 7f9e7675f05df4675e8787a99eb859bf71c6ef5a, over my 31777ebda0b5a54c740d54b1d5c68d7ca14281ac.
