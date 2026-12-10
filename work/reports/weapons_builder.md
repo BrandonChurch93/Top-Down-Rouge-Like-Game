@@ -1,3 +1,34 @@
+## O2588: game-plan/BALANCE-weapons.md l.79 UNDER A LAID RATE ON src/sim/weapons/frostfire_maelstrom.ts l.57, AND THE DIVES OF the_wild_hunt.ts UNDER BALANCE-build.md l.30 (its own head; tests only)
+
+Written at 05:27:14 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES BY THIS HEAD beyond those f9aea9cf moves (no file of src/ is touched). By the lead's wb46 ("Until then O2588, with the flock dives of the Wild Hunt as its first failing test") and the keeper's rev 237.
+
+- THE SHA MEASURED: bb893928e968f0915d6c689819bf7c8c6e30de15, two commits over f9aea9cf605a2c4aebf8beb3a4a17696f60e8db0 (O2532, taken as a mover in wb46); main 988badfcc1f3260a6bc346f61221a67cef699955 under it, not merged anew (the lead's main 817cc4b7e9933ebde92fd85ac76a8306f95982e7: no order to lay it under; the landed main of the third round is not named yet).
+- FILES (MEASURED, `GIT_NO_LAZY_FETCH=1 git diff --name-only --no-renames f9aea9cf HEAD`): tests/sim/weapons/launch_values_landed.test.ts, tests/sim/weapons/frostfire_maelstrom_anim_scale.test.ts (new), this record. No file of src/.
+- 83f236d21, launch_values_landed.test.ts: a row of THINGS for the_wild_hunt.ts (`under: 'flock'`, `key: 'dives'`; `kept` reads a list of an object of the slot; a bed of its own, `hunt`; `aimed`: of this file the hits on the bed's body alone are read, its arrows are held by launch_values.test.ts). Clauses (1) and (4) on its 1 row: 28 tests in the file (26 before).
+  "FIRST FAILING", SAID AS IT IS: the cure of this row is in f9aea9cf already (storm_falcons.ts l.224, l.157, l.168; the_wild_hunt.ts l.156 calls `flock`), so the row is GREEN on this head and no commit of this line holds it red. Its red is MEASURED by hand on a scratch tree, put back (`git checkout`): storm_falcons.ts l.157 and l.168 without `gain: d.gain`: 3 failed of 28 (clause (1): storm_falcons.ts 2 rows, the_wild_hunt.ts 1 row); l.253 and l.270 with the radius read on the tick: 3 failed of 28 (clause (4): the same 3 rows).
+- bb893928e, frostfire_maelstrom_anim_scale.test.ts new, 9 tests (FILE_MS 120,000; beds at the view of 1 BY NAME; every loop a count), in the shape of pyre_nova_anim_scale.test.ts: (1) the premise: the laid period is under the end time; (2) the beat `fire` a period apart; (3) an ice ring and a fire ring listed for the scaled growth and the scaled delay; (4) the tell from the scaled wind-up; (5) a body of no size on the radius the rings grow from is hit once by each ring; (6) 12 radii, at the row's Area and at `w_pyre_radius_cap_L`: each hit once by each ring; (7) the band `w_pyre_ring_band_L` thick at the row's own rate (2 tests).
+  NO CURE NEEDED: frostfire_maelstrom.ts l.57 reads `bandAt` of pyre_nova.ts (l.22 to l.26), cured in O2410. 9 of 9 on this head. Red MEASURED by hand on a scratch tree, put back: pyre_nova.ts l.25 as before O2410 (`Math.max(0, outer - num('w_pyre_ring_band_L'))`): 3 failed of 9 ((5), (6) twice).
+
+MEASURED on bb893928, alone on my machine (nothing beside it but one mail written to the helper at about 05:20; no command run), 04:55:10 to 05:26:28, the tree clean before and after:
+- 169 files (the 168 of f9aea9cf's list and the new file) at field_zoom_start 0.75: 169 passed, 6,721 passed, 4 expected fail, exit 0 (04:55:10 to 05:00:26). With l.2758 of src/data/settings.json laid to 1 and put back: 169 passed, 6,718 passed, 4 expected fail, exit 0 (05:00:27 to 05:05:33). 11 more than on 86793c97 in each (9 and 2).
+- `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0.
+- tests/sim/weapons whole: 139 files passed, 5,826 passed, 1 skipped, exit 0, 1,193.65 s (05:06:31 to 05:26:28).
+- The two files alone after the last edit, before the commits: 37 of 37, tsc 0 (04:54).
+
+NOT RUN ON THIS HEAD, named: `npm test` as one command (its three parts were run, vitest on the 169 files and the folder, not on every file of tests/); the replay tool and the 28 ride-reading files (no file of src/ moves between f9aea9cf and this head by the name-diff above: their measure of 86793c97 stands, 1 of 21 equal and 29 tests red, to be cured by the round's renewal, wb46); no ride of the bots.
+
+PICKS (rule 24 (1); each easy to undo):
+- Q1 (frostfire_maelstrom_anim_scale.test.ts): the rate is laid by hand, `attackRateMult` to the row's cooldown over `cooldown_min_s`, as N1 of pyre_nova_anim_scale.test.ts. To undo: the one line.
+- Q2 (launch_values_landed.test.ts, the bed `hunt`): the dive's body is of the form `elite` behind the knight at half of `aim_reach_strongest_L` (BALANCE-weapons.md l.73), and `f_wildhunt_arrows` plain bodies stand ahead and nearer for the arrows (the_wild_hunt.ts l.59). An arrow sent after the hand that reached the dive's body inside the window would turn clause (1) red, never green; it does not on the data as it stands at 0.75 and at 1.00. To undo: the bed.
+- Q3: the first hit after the window on the_wild_hunt.ts's row may be a dive's or an arrow's; both are sent after the hand. To undo: read `from` of the hit.
+- Q4: the ride files and the replay tool not run on a head that moves no file of src/ (above). To undo: `bash /tmp/reads/fb/chain.sh`, about 30 minutes more.
+
+WHAT A PLAYER SEES: nothing new. Two rules that already hold are now held by tests.
+
+FAULTS OF THE PLAN OR THE DATA: none found in this piece.
+
+NOT DONE: the sturdier form of steel_pulse_loop.test.ts (wb44) and the laying of the landed main under this line with the one line on the stored rides (wb46): both wait on the lead's naming of that main. O2175: held by the lead's ruling.
+
 ## O2532: A RECORD A WEAPON KEEPS HOLDS WHAT IT TOOK WHEN IT WAS SENT (game-plan/BALANCE-build.md l.30) ON fireball.ts, thunder_bell.ts, storm_falcons.ts, stormward_snares.ts, RED FIRST (its own head); AND THE JOIN'S RED OF steel_pulse_loop.test.ts (its own sha, 01f49d05)
 
 Written at 04:45:00 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: 5 OF THE 21 LINES OF THE REPLAY TOOL MOVE under this head (3 of them from equal to unequal), and 8 tests of 6 ride-reading files go red by it; each is named below. The row: the keeper's O2532; the lead's wb40 ("Next: O2410, then O2532") and wb42 ("Next O2532").
