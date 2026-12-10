@@ -67,7 +67,15 @@ export interface MainView {
    * room the Resume card left until the player leaves Main (LEAD-RULINGS.md LR385). Not named: none.
    */
   receipt?: Receipt;
+  /**
+   * A notice of the packs owed to a screen of the menus, laid on the view by the app when Main is the first
+   * menu screen after a run (game-plan/PACKS.md l.170: "The notices of states 8 and 10 stand on the first menu
+   * screen after the run"). It stands until the next press on Main. Not named: none.
+   */
+  notice?: Said;
 }
+/** A notice of the packs: the key of its line and its blanks (src/app/doorways/pack-pages.ts, `PackNotice`). */
+export interface Said { key: string; vars: Record<string, string> }
 /** A receipt: the key of its line (game-plan/GAME-PLAN-text.md, `menu.abandon.receipt`) and the gold kept. */
 export interface Receipt { key: string; amount: number }
 /** The line of an abandoned ride's receipt. */
@@ -78,9 +86,9 @@ export const ABANDONED = 'menu.abandon.receipt';
  * receipt").
  */
 export const receiptOf = (view: MainView): Receipt | null => (!view.run && view.receipt !== undefined && view.receipt.amount > 0 ? view.receipt : null);
-/** A view as Main is left: the lock tip shut and the receipt gone (LR385: it "stays until the player leaves Main"). */
+/** A view as Main is left: the lock tip shut, the receipt gone (LR385: it "stays until the player leaves Main") and the packs' notice told. */
 export function leftMain(view: MainView): MainView {
-  const { receipt: _gone, ...rest } = view;
+  const { receipt: _gone, notice: _told, ...rest } = view;
   return { ...rest, tip: null };
 }
 /** One entry of the account's `pending`, as the save keeps it. */
@@ -178,6 +186,7 @@ function listed(view: MainView): MainMoment {
 export function show(elements: LayoutElement[], view: MainView, from?: Pick<BindContext, 'file' | 'sibling'>): void {
   const receipt = receiptOf(view);
   if (receipt !== null) layReceipt(elements, receipt, view, from);
+  if (view.notice !== undefined) layNotice(elements, view.notice, from);
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === view.open.land);
   if (land !== undefined) setVars(elements, 'menu.main.land_line', { land: land.name, level: view.open.level });
@@ -280,7 +289,7 @@ function layReceipt(elements: LayoutElement[], receipt: Receipt, view: MainView,
   const room = at < 0 ? undefined : elements[at]!.box;
   if (room === undefined) return;
   const model = noticeOf(from?.sibling?.(NOTICE_FILE)?.elements ?? []);
-  const plate = model === null || from === undefined ? null : receiptPlate(model, receipt, room, from.file);
+  const plate = model === null || from === undefined ? null : linePlate(model, { key: receipt.key, vars: { amount: count(receipt.amount) } }, room, from.file, RECEIPT);
   if (plate === null) elements.splice(at, 1); else elements[at] = plate;
   // LEVEL SELECT as the Main of no ride wears it, where its box is the same.
   const { victory: _owed, ...plain } = leftMain(view);
@@ -291,11 +300,11 @@ function layReceipt(elements: LayoutElement[], receipt: Receipt, view: MainView,
   elements[select] = { ...structuredClone(bare), box: [...mine] };
 }
 
-/** The receipt's plate in the card's room: a copy of the model, fitted to the line it shows. */
-function receiptPlate(model: Notice, receipt: Receipt, room: number[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): LayoutElement | null {
+/** A line's plate at the foot of a room (the receipt's in the card's room): a copy of the model, fitted to the line it shows, under the name given. */
+function linePlate(model: Notice, told: Said, room: number[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, name: string): LayoutElement | null {
   const { plate: of, word: wordOf, left, right } = model;
   if (of.box === undefined || wordOf.box === undefined) return null;
-  const word: LayoutElement = { ...structuredClone(wordOf), text_key: receipt.key, vars: { amount: count(receipt.amount) } };
+  const word: LayoutElement = { ...structuredClone(wordOf), text_key: told.key, vars: { ...told.vars } };
   delete word.text;
   const size = sizeAt(wordOf, file);
   const line = size * (wordOf.line_height ?? LINE_HEIGHT);
@@ -313,22 +322,88 @@ function receiptPlate(model: Notice, receipt: Receipt, room: number[], file: Pic
   const grown = high - of.box[H]!;
   word.lines = lines;
   if (lines > 1 && word.break === undefined) word.break = 'sentence';
-  if (of === wordOf) return { ...word, name: RECEIPT, box };
-  word.name = word.name.replace(of.name, RECEIPT);
+  if (of === wordOf) return { ...word, name, box };
+  word.name = word.name.replace(of.name, name);
   word.box = [left, wordOf.box[Y]!, wide - left - right, wordOf.box[H]! + grown];
   const kids = (of.children ?? []).map((kid): LayoutElement => {
     if (kid === wordOf) return word;
     const copy = structuredClone(kid);
-    copy.name = copy.name.replace(of.name, RECEIPT);
+    copy.name = copy.name.replace(of.name, name);
     if (copy.box === undefined) return copy;
     // What stands past the plate's middle keeps its distance from the far end; every such part stands at the middle of the plate's height.
     const far = copy.box[X]! + copy.box[W]! / HALF > of.box![W]! / HALF;
     copy.box = [far ? wide - (of.box![W]! - copy.box[X]!) : copy.box[X]!, grown === 0 ? copy.box[Y]! : halfNear((high - copy.box[H]!) / HALF), copy.box[W]!, copy.box[H]!];
     return copy;
   });
-  const out: LayoutElement = { ...structuredClone(of), name: RECEIPT, box, children: kids };
+  const out: LayoutElement = { ...structuredClone(of), name, box, children: kids };
   delete (out as { note?: string }).note;
   return out;
+}
+
+/** The name of the packs' notice's plate on the page (no word a player reads). */
+const PACK_NOTICE = 'pack notice';
+/** An element's box on the page, wherever it is held (a held element's box is told from its holder's corner); null where none is such. */
+function boxOnPage(elements: LayoutElement[], is: (el: LayoutElement) => boolean, left = 0, top = 0): number[] | null {
+  for (const el of elements) {
+    if (el.box === undefined) continue;
+    const [x, y] = [left + el.box[X]!, top + el.box[Y]!];
+    if (is(el)) return [x, y, el.box[W]!, el.box[H]!];
+    const held = boxOnPage(el.children ?? [], is, x, y);
+    if (held !== null) return held;
+  }
+  return null;
+}
+/** The controls of Main's own column, from its top: the Resume card, VIEW VICTORY, LEVEL SELECT. */
+const COLUMN: readonly string[] = [RESUME_CARD, VIEW_VICTORY, LEVEL_SELECT];
+/** The top of Main's column of controls in a file: the highest of the three that stand in it. */
+function columnTop(elements: LayoutElement[]): number[] | null {
+  const boxes = COLUMN.map((control) => boxOnPage(elements, (el) => controlled(el, control))).filter((box): box is number[] => box !== null);
+  return boxes.length === 0 ? null : boxes.reduce((top, box) => (box[Y]! < top[Y]! ? box : top));
+}
+
+/**
+ * THE PACKS' NOTICE ON MAIN (game-plan/PACKS.md l.170: "The notices of states 8 and 10 stand on the first menu
+ * screen after the run. They never stand over a run or over a pause"; l.154 and l.159: "One notice"; row O206
+ * of work/OWED.md). The app lays it on the view when a run is left for Main (src/app/core.ts `leaveRun`); it
+ * stands until the next press on Main (`press`, `leftMain`). No file of Main is composed with it, so, as the
+ * receipt, it is laid from what the files do compose:
+ *  - PICK (no plan line names what the notice wears on Main; the receipt's pick above): MAIN'S OWN NOTICE of
+ *    the same window and Text size, the plate of the lock tip (the sibling `locked_row_tooltip`), fitted to
+ *    its words by the receipt's own hand (`linePlate`): as wide as its words, never wider than the tip's
+ *    plate, on as many lines as it needs at its full size, and without the tip's pointer (it points at nothing);
+ *  - PICK (the composed proposal of the lock tip on the upright phone: "over the stack of controls, its foot
+ *    S.gap above the stack's top, centred on the column"): where Main's notice is a plate of the kit over the
+ *    column, the notice stands so over the top of THIS file's column (the Resume card, VIEW VICTORY or LEVEL
+ *    SELECT, whichever is highest), by the tip's own gap, and grows up;
+ *  - PICK (no plan line; under its door, where the lock tip stands in the other windows, a notice of more than
+ *    one line leaves the page on a Main that holds the Resume card): in the other windows it stands on the
+ *    painting BESIDE the top of the column, past the column's end by the step the column keeps between LEVEL
+ *    SELECT and UPGRADES, its foot on the foot of the column's highest control, and grows up;
+ *  - PICK (LR243 lets one tip stand at a time): a press on Main puts the notice away, so a lock tip and the
+ *    notice never stand together.
+ * Where the model has not come, or the file holds no such column, nothing is laid.
+ */
+function layNotice(elements: LayoutElement[], said: Said, from?: Pick<BindContext, 'file' | 'sibling'>): void {
+  const tipped = from?.sibling?.(NOTICE_FILE)?.elements ?? [];
+  const model = noticeOf(tipped);
+  const tip = boxOnPage(tipped, (el) => el === model?.plate);
+  if (model === null || tip === null || from === undefined) return;
+  const overColumn = model.plate !== model.word;
+  let room: number[];
+  if (overColumn) {
+    const [by, mine] = [columnTop(tipped), columnTop(elements)];
+    if (by === null || mine === null) return;
+    room = [tip[X]! + mine[X]! - by[X]!, tip[Y]! + mine[Y]! - by[Y]!, tip[W]!, tip[H]!];
+  } else {
+    const [top, select, next] = [columnTop(elements), ...[LEVEL_SELECT, UPGRADES].map((control) => boxOnPage(elements, (el) => controlled(el, control)))];
+    if (top === null || top === undefined || select === null || select === undefined || next === null || next === undefined) return;
+    const step = next[Y]! - select[Y]! - select[H]!;
+    room = [top[X]! + top[W]! + step, top[Y]! + top[H]! - tip[H]!, tip[W]!, tip[H]!];
+  }
+  const plate = linePlate(model, said, room, from.file, PACK_NOTICE);
+  if (plate === null || plate.box === undefined) return;
+  if (!overColumn) plate.box[X] = room[X]!;
+  elements.push(plate);
 }
 
 const laid: Binder = (elements, ctx) => {
@@ -356,6 +431,8 @@ export function viewOf(account: Kept, was?: MainView): MainView {
     ...(rideOf(account) === undefined ? {} : { ride: rideOf(account)! }),
     // The receipt of a ride just abandoned stays while Main stands (LR385); none beside a ride kept, none of nothing kept.
     ...(was === undefined || hasRun(account) === true || receiptOf({ ...was, run: false }) === null ? {} : { receipt: was.receipt! }),
+    // The packs' notice stays while Main stands and no press was taken (PACKS.md l.170).
+    ...(was?.notice === undefined ? {} : { notice: was.notice }),
   };
 }
 
@@ -375,14 +452,15 @@ const BEHIND: Record<Door, string> = { stable: OPENS.stable, codex: Object.value
  * dim (SHUT_READ_ONLY) takes no press. A banner's offers are not taken here: the notices' reducer takes them.
  */
 export function press(view: MainView, control: string): Step<MainView> | null {
-  // A step that stays on Main shuts the tip alone; one that opens another screen leaves Main, and the receipt goes (LR385).
-  const stays: MainView = { ...view, tip: null };
+  // A step that stays on Main shuts the tip and puts the packs' notice away; one that opens another screen leaves Main, and the receipt goes (LR385).
+  const { notice: _told, ...rest } = view;
+  const stays: MainView = { ...rest, tip: null };
   const shut = leftMain(view);
   if (control === 'back') return view.tip !== null ? { kind: 'stay', view: stays } : null;
   const door = EARNED.find((d) => control === doorKey(d));
   if (door !== undefined) {
     if (view.doors.includes(door)) return { kind: 'open', view: shut, screen: BEHIND[door] };
-    return { kind: 'stay', view: { ...view, tip: view.tip === door ? null : door } };
+    return { kind: 'stay', view: { ...stays, tip: view.tip === door ? null : door } };
   }
   if (readOnly(view) && SHUT_READ_ONLY.includes(control)) return null;
   if (control === VIEW_VICTORY) return view.victory !== undefined ? { kind: 'open', view: shut, screen: OPENS.victory, with: { presentation: view.victory } } : null;
