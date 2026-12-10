@@ -13,6 +13,7 @@ import * as achievements from '../../../src/ui/binders/codex_achievements';
 import * as armoury from '../../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../../src/ui/binders/codex_bestiary';
 import { freshRunUi } from '../../../src/ui/flow';
+import { READS_FILES_MS } from '../fit/patience';
 import { everyFile, said } from './screens3_helpers';
 
 /** A purse that is not the fixture's: one coin more. */
@@ -107,7 +108,7 @@ describe('the Achievements read the account (O2687)', () => {
       if (wallet !== null && said(wallet) !== count(GOLD)) wrong.push(`${moment} ${family}${size}: ${said(wallet)}`);
     }
     expect(wrong).toEqual([]);
-  }, 60_000);
+  }, READS_FILES_MS);
 });
 
 // Floor reader 9 found the fixture's gold laid in 24 of the Armoury's 66 files and 72 of the Bestiary's 140 where a
@@ -138,7 +139,7 @@ describe('a file the account can reach lays the account (O2687)', () => {
     });
     expect(wrong).toEqual([]);
     expect(laid).toBeGreaterThan(0);
-  }, 60_000);
+  }, READS_FILES_MS);
   it('the Bestiary: with every body met, every file says the account\'s gold', () => {
     const view = bestiary.viewOf(withBodies(poor(), Object.fromEntries(bestiary.bodyIds().map((id) => [id, GOLD]))));
     const files = everyFile('codex_bestiary').length;
@@ -149,5 +150,5 @@ describe('a file the account can reach lays the account (O2687)', () => {
     });
     expect(wrong).toEqual([]);
     expect(laid).toBe(files);
-  }, 60_000);
+  }, READS_FILES_MS);
 });
