@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 10:55 AM MT: the red ring round the fallen rider on the Revive prompt is data: `revive_prompt_ring_across_L` and `revive_prompt_ring_points`. THE DATA SET MOVES: `928ee3f1f1ffbf2cd9087a6ad16c0651aa70def34bfb9da7ae7761a3db0e5b2d` to `d11ce8ade5c42409b90134dcbf02b3c56b29990bea08dfce95a3080274614d94`.
+
+**Why.** STATED (the lead, pb30, Dec 10, 10:44 AM MT; found by floor reader 6): "SCREENS-run.md l.1129 (LR499), round the fallen rider on the Revive prompt stands a red ring with four points, 3 L across on every form, an outline, drawn by code until its painting lands; nothing draws it and its 3 L is in no data ... the figure into the data under its plan line by your own rule of names, failing test first".
+
+**What.** Two rows at the end of `pipeline/settings.prose.tsv`, each the plan's own words of game-plan/SCREENS-run.md l.1129 with one place of a value: `revive_prompt_ring_across_L` ("stands a red ring with four points, <n> L across on every shape") and `revive_prompt_ring_points` ("Round the fallen rider stands a red ring with <w> points", a count the plan writes in a word). Read with `settingNumber('revive_prompt_ring_across_L')` and `settingNumber('revive_prompt_ring_points')`. The gold aura after the rise (`revive_aura_across_L`, LEAD-RULINGS.md l.658) is another thing and stays as it is. New test: `tests/data/revive-prompt-ring.test.ts`.
+
+**MEASURED.** Red first (the commit before this one): 2 of 2 cases fail (no such setting). After: 3 (in L) and 4, each with SCREENS-run.md l.1129 in the provenance. `node pipeline/data.mjs` 0; `--check` OK; `node --test pipeline/tests/` 325 of 325; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts in one run alone: 145 files, 917 passed; the three unread lists exit 0. The stored rides: not run here; no file of the game reads the two names on this head.
+
+**PICKS.** PICK (SCREENS-run.md l.1129): the two names are mine, in the manner of `revive_aura_across_L`; the plan names neither in code marks. To undo: the two rows out. PICK: the count of points is data too, though the order named the width alone: it is a number of the game on the same line, and whoever draws the ring would else type it.
+
+**NOT DONE.** The ring itself (drawn by code until its painting lands) and its test are the screens app's builder's and floor reader 6's, by the lead's order. "an outline, the ground inside it left as it is, not a filled disc" and the red are words of the look, no number: not read.
+
 ## Dec 10, 2026, 10:45 AM MT: the word of WHEN a named elite keeps its band is data (`words.bandWhen` of views.eliteBodies; `eliteBodyWord`). THE DATA SET MOVES: `c1c2629c440f7f83be40c4a16e3d5f66c321e89189785bd45321a443f040c278` to `928ee3f1f1ffbf2cd9087a6ad16c0651aa70def34bfb9da7ae7761a3db0e5b2d`.
 
 **Why.** STATED (the elites' builder, Dec 10, 10:24 AM MT): src/sim/enemies/elites/play.ts l.1792 types one elite's name (`ON_COOLDOWN = ['Houndmaster']`) for "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (game-plan/ENEMIES-elites.md l.67), "because views.eliteBodies gives the band's two numbers and no word of WHEN it is kept"; his pick of a name: `bandWhen`.

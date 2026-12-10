@@ -818,6 +818,8 @@ export type SettingName =
   | "revive_boss_rest_s"
   | "revive_charges"
   | "revive_health"
+  | "revive_prompt_ring_across_L"
+  | "revive_prompt_ring_points"
   | "revive_push_distance_l"
   | "revive_push_radius_l"
   | "revive_safety_s"
