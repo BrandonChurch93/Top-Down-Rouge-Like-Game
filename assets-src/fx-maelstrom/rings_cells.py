@@ -42,6 +42,7 @@ def main():
     views = json.load(open(os.path.join(ROOT, tmp, 'views.json')))
     meta = {k: views[k] for k in ('commit', 'dirty', 'made', 'browser', 'drawing')}
     cells = []
+    still_of = {st['step']: st for st in views['stills']}
     for m in moments['moments']:
         im = Image.open(os.path.join(ROOT, tmp, f"s{m['show']}.png")).convert('RGB')
         W, H = im.size
@@ -58,6 +59,8 @@ def main():
         name = f"{window}-{m['asked']}.png"
         cut.save(os.path.join(ROOT, out, name))
         cells.append({**{k: v for k, v in m.items() if k != 'view'}, 'file': name, 'window': [W, H], 'per': per, 'cut': [x0, y0, side, side], 'middle': [mx - x0, my - y0],
+                      # the page's own word on the state it stood in at this still: two pages are set side by side only on one hash
+                      'hash': still_of[m['show']]['run'].get('hash'), 'replaySha256': still_of[m['show']].get('replaySha256'),
                       'sha256': hashlib.sha256(cut.tobytes()).hexdigest()})
     shutil.rmtree(os.path.join(ROOT, tmp))
     json.dump({'weapon': moments['weapon'], 'level': moments['level'], 'window': window, 'page': meta, 'steps': moments['steps'], 'cooldowns': moments['cooldowns'], 'shatters': moments['shatters'],
