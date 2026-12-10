@@ -39,6 +39,9 @@ const out = typeof a.out === 'string' ? a.out : 'out/work/falcon/rides';
 const stand = typeof a.stand === 'string' ? a.stand.split(',').map(Number) : null;
 const until = typeof a.until === 'string' ? Number(a.until) : Infinity;
 const kept = a.kept !== undefined;
+// --dangers: each line of the scan names every foe's DANGER mark not spent with the rules' own shape of it (a sheet that
+// must know where a mark lies on a still: assets-src/fx-snare/snare_offer.py). Without the word the scan is as it ever was.
+const withDangers = a.dangers !== undefined;
 
 /** Whether a point lies in a shape of the contract (Shape and the box). */
 function inShape(s, px, py) {
@@ -129,6 +132,7 @@ try {
     lines.push({
       step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, form: slot ? slot.form : null, rank: slot ? slot.rank : null,
       shapes, x: rider.pos.x, y: rider.pos.y, speed: Math.hypot(rider.vel.x, rider.vel.y), hp: rider.hp, inView, view: { x: v.x, y: v.y, w: v.w, h: v.h },
+      ...(withDangers ? { dangers: state.hazards.filter((h) => h.phase !== 'spent' && h.effect === undefined && !(h.mark && NOT_A_DANGER.has(h.mark.kind))).map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, mark: h.mark ? h.mark.kind : null, shape: h.shape })) } : {}),
     });
   }
   const replay = run.replay();
