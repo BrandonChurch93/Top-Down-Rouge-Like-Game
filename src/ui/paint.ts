@@ -168,6 +168,8 @@ export interface Kit {
    */
   short?(): Promise<void>;
   bring?(): Promise<void>;
+  /** The rows left whose bytes `bring` would ask for now, in its order: none where no row was skipped, each has come, or the loader keeps no bytes. Absent on a kit that tells none. */
+  toBring?(): readonly string[];
   /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
   lacks?(addresses: readonly string[]): string[];
   /** The pictures of the window's family as the register names them, and how many of them have come or failed. */

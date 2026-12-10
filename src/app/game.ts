@@ -85,6 +85,7 @@ import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
+import { rideFetch } from './ride-fetch';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
@@ -622,7 +623,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     calmTold = on;
   };
   // Every step of a ride is told to the door to the painted world: at a level's first the next level is fetched ahead (src/app/world.ts `stepped`).
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); world.stepped(); };
+  // WHEN the menus' bytes and the level after are asked of the net is said by src/app/ride-fetch.ts (`fetches`).
+  const fetches = rideFetch(kit);
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
@@ -630,8 +633,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let landAsk = 0;
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
   let cutShort = false;
-  /** The ride that stands has taken its first step and the bytes of the menus' rows left were asked for (`Kit.bring`). */
-  let brought = false;
   const asksLand = (level: string, control: string | null = null): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
@@ -900,8 +901,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // of the ride" and names no ride that takes none): they are asked for from the first picture on which the
     // ride may step, its land entered (`world.entering`, the loop's own condition for a step), or at its end
     // where it ends before that. Easiest to undo: the step's count in the place of the two.
-    if (riding === null) brought = false;
-    else if (!brought && (!world.entering() || riding.run.end !== null)) { brought = true; void kit.bring?.(); }
+    if (riding === null) fetches.none();
+    else if (!world.entering() || riding.run.end !== null) fetches.due();
     if (riding === null) rideList = null;
     // A ride is on hand: the form of the plate that stands if its loop throws is asked for now, so that the
     // plate waits on no file after a fault (O1168). Nothing waits for it here.
