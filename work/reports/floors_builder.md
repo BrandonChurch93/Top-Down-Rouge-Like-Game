@@ -2,6 +2,14 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 9:06 AM MT: ROW A IS THE KEEPER'S O2702; THE ROW OF THE KEPT LIST SAYS SO
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE KEEPER, 9:04 AM MT (STATED): "ROW A is O2702 ... The number is given now and stands; the row itself is in rev 248". In this commit the row of mine in tests/tools/skips.list.ts for tests/world/floors/giant-chest-after-fall.test.ts says lifts `O2702` (it said the keeper names its row), and its ADDED note names the row. Nothing else of the file is touched; the test is as in e645f3c4.
+- MEASURED on the tree of this commit, each alone, 9:04 to 9:05 AM: `node tools/skips.mjs --check` PASS; `nice -n 15 node tools/pre-push.mjs tests/tools tests/sim/contract`: tests/tools 40 files, 751 passed; tests/sim/contract 123 files, 907 passed; the data set EQUAL; PASS. tsc not run again (no file the compiler reads changed but the list, which pre-push's tests/tools read).
+- src/data/MANIFEST.json does not move; no stored ride moves.
+
 ## Dec 10, 2026, 9:03 AM MT: THE LEAD'S fb27 (8:47 AM): ROW A, THE FIRST GIANT'S CHEST, AN EXPECTED FAIL AND ITS ROW IN ONE SHA; ROW B (O2657), NO SECOND TEST ON ITS OWNER'S WORD
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
