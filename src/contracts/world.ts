@@ -384,7 +384,7 @@ export interface WorldItem {
    * hold) `stateSince` is the first tick the scene saw 'frozen' in the body's Enemy.shown in this hold
    * (where the scene saw the hold begin; else the first tick it saw) and `until` is the body's
    * Enemy.stunUntil, the tick the hold ends: the ticks left are `until` - `sink.now`, the hold's whole
-   * length `until` - `stateSince`. On the look `thaw` (listed from the first tick 'frozen' is gone from
+   * length `until` - `stateSince`. On the look `thawed` (listed from the first tick 'frozen' is gone from
    * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
    * any status item; `stateSince` and `until` are absent on every other look of status.
    * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or

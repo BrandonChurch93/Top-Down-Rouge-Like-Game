@@ -2732,3 +2732,12 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THE TEST: 4 tests. RED FIRST on `11e31171`: 2 failed of 4.
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 121 files, 915 passed (9:15:47 to 9:16:04 PM MT); the filtered tsc: no error.
 - NOT HELD here: that the scene does so (his tests, his head).
+
+### The look of the thaw's item is `thawed` (`src/contracts/world.ts`, the comment over `state`; `tests/sim/contract/world-thawed.test.ts`; Dec 9, 2026, 9:18 PM MT; kit/REQUESTS.md R211; row O1222 of work/OWED.md; the lead's lend of the one word in his ct39 of 8:59 PM MT)
+
+- THE PLAN: `kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md` l.23, "The ice never leaves a living body in one frame: it breaks and falls away."
+- WHY: the sentence named the look `thaw`; the bodies' painter of the thaw is named for `thawed` (`src/world/bodies/ice.ts`, THAWED_ITEM), so a scene that wrote the contract's word would be answered by no painter.
+- WHAT IS WRITTEN: the one word, in the sentence that begins "On the look" and goes on "(listed from the first tick 'frozen' is gone". The ask's own name three lines above ("for the thaw") is not moved. No line more or fewer.
+- THE TEST: 4 tests; it reads THAWED_ITEM of the bodies' file, so the word and the painter cannot part without a red. RED FIRST on `7775d63d`: 2 failed of 4.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 122 files, 919 passed (9:17:04 to 9:17:21 PM MT); the filtered tsc: no error.
+- NOT HELD here: that the scene lists the item (the scene builder's, the same row R211); the other words of the item the row names (`x2`, `y2`, `t`, the bit `reduceMotion`): not lent, not written.
