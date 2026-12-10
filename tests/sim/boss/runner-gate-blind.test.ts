@@ -28,6 +28,16 @@
 // - a shut gate stays the worst (the ruling of Dec 4): the farthest shut by a solid on its place and the
 //   other blind: the other unbars, as before this cure; the farthest blind and the other shut: the farthest.
 //
+// - THE LOCK'S OWN TOUCH (the floors' builder's finding of Dec 10, 2026, 6:21 AM MT, MEASURED by him with
+//   this head's rule laid over his count: on LA2.5, seed 20261202, the lock had slid the ring until the
+//   Runner's stand at a gate just touched a small prop that lay beside it and a little ahead; the body's
+//   circle ridden out FROM THE STAND grazed it by a hundredth of an L and the gate read blind with 3.60 L of
+//   clear ground behind it; both gates then ranked alike and the gate at the wall unbarred as before; 161
+//   gates of his Bridge lattice, 18,464 unbarrings): a solid that touches the stand from beside, and no
+//   more than a part of the way ahead, is no solid in its way out. The ground behind a gate is asked from
+//   the gate's POINT on, where its middle crosses the wall's line; the ground inside the wall is the stand's,
+//   which the word of a shut gate asks.
+//
 // And the word itself, `runnerGateBlind`, asked of a ring alone (the last block): bare ground, the bound to
 // the rounding, a solid in the way and beside it, and that it says nothing of a gate's own place inside the
 // wall (that is `runnerGateShut`'s).
@@ -45,7 +55,7 @@ import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, Vec } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
 import { footingOf, noRound } from '../../../src/sim/boss/role';
-import { runner, runnerGateBlind, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
+import { runner, runnerGateBlind, runnerGateShut, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -62,6 +72,12 @@ const TOUCH = 1e-9;
 const HAIR = 1 / 100;
 /** No measure of the game: how far beyond touching a solid stands off his way out, as a share of his body's radius. */
 const BESIDE = 1 / 4;
+
+/**
+ * No measure of the game: how far ahead of its stand, as a share of the reach at which the two touch, a solid
+ * that touches the stand from beside lies (the floors' builder's case: 0.15 L ahead at a reach of 1.15 L).
+ */
+const AHEAD = 1 / 8;
 
 const own = (f: F) => runnerOwn(f.fight);
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -164,6 +180,14 @@ function propBehind(f: F, gate: Gate, aside: number, id: number): Solid {
   return { id, class: 'medium', shape: solidCircle(point.x + aside, point.y + gate * (band() + f.body.radius), f.data.number('prop_medium_radius_L')) };
 }
 
+/** A small prop that just touches the Runner's stand at the gate named, from beside and AHEAD of the way toward the gate's point (the lock's own touch). */
+function propAtStand(f: F, gate: Gate, id: number): Solid {
+  const stand = gatePlace(f, gate);
+  const radius = f.data.number('prop_small_radius_L');
+  const reach = f.body.radius + radius;
+  return { id, class: 'small', shape: solidCircle(stand.x + reach * Math.sqrt(1 - AHEAD * AHEAD), stand.y + gate * reach * AHEAD, radius) };
+}
+
 /** What a ride that ends through the gate named is held to. */
 function holdsGate(f: F, gate: Gate, what: string): void {
   expect(own(f).gate, `${what}: the gate it rides for`).toEqual(gatePoint(f, gate));
@@ -231,6 +255,15 @@ describe('A GATE THAT OPENS ONTO A WALL COUNTS AS SHUT FOR THE UNBARRING (the le
         holdsGate(f, farthest, said);
       });
 
+      it(`${said}: THE LOCK'S OWN TOUCH: a wall lies the band's width behind the ${nameOf(farthest)} gate, and a small prop just touches its stand at the ${nameOf(near)} gate from beside, open ground behind that gate: the ${nameOf(near)} gate unbars`, () => {
+        const f = leaving(at, near, (g) => {
+          walls(g, { [nameOf(farthest)]: band() });
+          g.state.field.solids = [propAtStand(g, near, 1)];
+        });
+        expect(runnerGateShut(footingOf(f.state), f.fight.ring!, f.body.radius, gatePoint(f, near)), `${said}: is the ${nameOf(near)} gate shut by the prop at its stand`).toBe(false);
+        holdsGate(f, near, said);
+      });
+
       it(`${said}: A SHUT GATE STAYS THE WORST: a solid stands on the place of the ${nameOf(farthest)} gate and a wall lies the band's width behind the ${nameOf(near)} gate: the ${nameOf(near)} gate unbars, as the ruling of Dec 4 has it`, () => {
         const f = leaving(at, near, (g) => {
           const place = gatePlace(g, farthest);
@@ -294,6 +327,15 @@ describe('THE WORD runnerGateBlind: the ground behind a gate, asked of the ring 
           f.state.field.solids = [propBehind(f, gate, f.data.number('prop_medium_radius_L') + f.body.radius * (1 + BESIDE), 1)];
         }), 'beside the way').toBe(false);
         expect(blind(at, gate, (f) => { f.state.field.solids = [propBehind(f, -gate as Gate, 0, 1)]; }), 'behind the other gate').toBe(false);
+      });
+
+      it(`${said}: THE LOCK'S OWN TOUCH: a small prop that just touches its stand from beside: not blind; the same prop straight ahead of its stand, in the gap: blind`, () => {
+        expect(blind(at, gate, (f) => { f.state.field.solids = [propAtStand(f, gate, 1)]; }), 'beside its stand').toBe(false);
+        expect(blind(at, gate, (f) => {
+          const stand = gatePlace(f, gate);
+          const radius = f.data.number('prop_small_radius_L');
+          f.state.field.solids = [{ id: 1, class: 'small', shape: solidCircle(stand.x, stand.y + gate * (f.body.radius + radius), radius) }];
+        }), 'straight ahead of its stand').toBe(true);
       });
 
       it(`${said}: a solid just beyond the room, its near edge where its whole body ends beyond the band: not blind`, () => {
