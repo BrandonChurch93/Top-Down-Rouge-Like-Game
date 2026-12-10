@@ -95,8 +95,6 @@ const ask = (): Promise<Held> =>
  * grows is cured in the test's file, never by a greater number here.
  */
 const KEPT: Record<string, number> = {
-  'tests/app/hand-ahead-file.test.ts': 1,
-  'tests/app/hand-ahead.test.ts': 6,
   'tests/app/tap.test.ts': 5,
   'tests/ui/binders/boss-warning-pulse.test.ts': 4,
   'tests/ui/binders/boss_bar.test.ts': 7,
