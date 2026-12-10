@@ -1107,23 +1107,24 @@ type GlintWay = 'game' | 'off' | 'count';
 const GLINT_SHAPES: readonly string[] = ['diamond', 'disc'];
 let glintWrapped: { look: string; form: string; was: WorldPainter }[] = [];
 let glintShapes = 0;
+/** The glint's shapes laid in the draw, body by body of the run (its id); the body the painter is asked for now. */
+let glintOf = new Map<number, number>();
+let glintNow = -1;
 function glint(way: GlintWay): { wrapped: number } {
   for (const w of glintWrapped) register('enemy', w.look, w.form, w.was);
   glintWrapped = [];
   glintShapes = 0;
+  glintOf = new Map();
   if (way === 'game') return { wrapped: 0 };
-  const sinks = new WeakMap<WorldSink, WorldSink>();
+  // a sink of the page's own at each asking, whole (./whole-sink.ts): the scene's sink of the draw holds its fields as
+  // its own, its measuring sink holds its functions by its kind and keeps its top in itself
   const of = (sink: WorldSink): WorldSink => {
-    let made = sinks.get(sink);
-    if (made) return made;
-    // the scene's sink holds its fields as its own (the page's `counted` spreads it), its measuring sink holds its
-    // functions by its kind (src/scenes/level/measure.ts): the wrap inherits the one and carries the other's fields
-    made = Object.assign(Object.create(sink) as WorldSink, sink, { add: ((shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
-      if (GLINT_SHAPES.includes(shape)) { glintShapes++; if (way === 'off') return; }
+    const measuring = measuresTop(sink);
+    return { ...wholeSink(sink), add: (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
+      // counted in the draw alone: the scene asks the painter outside it too, for the rise of a health mark (measuresTop)
+      if (GLINT_SHAPES.includes(shape)) { if (!measuring) { glintShapes++; glintOf.set(glintNow, (glintOf.get(glintNow) ?? 0) + 1); } if (way === 'off') return; }
       sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
-    }) as WorldSink['add'] });
-    sinks.set(sink, made);
-    return made;
+    } };
   };
   const sighted = new Set(BODIES.filter((b) => sightOf(b.part) !== null).map((b) => b.id));
   for (const key of new Set(need().state.enemies.map((e) => `${e.body} ${e.form}`))) {
@@ -1132,12 +1133,13 @@ function glint(way: GlintWay): { wrapped: number } {
     const was = lookFor('enemy', look, form);
     if (was === null) continue;
     glintWrapped.push({ look, form, was });
-    register('enemy', look, form, (item, sink) => was(item, of(sink)));
+    register('enemy', look, form, (item, sink) => { glintNow = item.id; was(item, of(sink)); });
   }
   return { wrapped: glintWrapped.length };
 }
 /** The glint's shapes handed by a wrapped painter since `glint` was last called (six a glint: ../../effects/shots.ts). */
-function glintSeen(): number { return glintShapes; }
+/** The glint's shapes counted since `glint` was set: of the body `id` of the run, or of all where none is named. */
+function glintSeen(id?: number): number { return id === undefined ? glintShapes : glintOf.get(id) ?? 0; }
 
 /**
  * THE GRAPHICS CALLS OF THE PAGE'S CANVAS, counted (as the scene's own flash page counts them: src/scenes/level/dev/

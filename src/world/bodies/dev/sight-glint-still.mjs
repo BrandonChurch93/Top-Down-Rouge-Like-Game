@@ -92,15 +92,17 @@ try {
     if (hook.hook.card !== found.card || starts.length < 3 || tell.until - tell.since !== hook.hook.tell) { fail(`${name}: the card played ("${found.card}", a tell of ${tell.until - tell.since} steps) is not the page's card of him ("${hook.hook.card}", ${hook.hook.tell} steps, ${starts.length} keys)`); await context.close(); continue; }
     // the steps of the tell shown: the first of W1 and of W2, then of W3 (the tell's steps from starts[2] to its last) its first, its second and the rest evenly to the last
     // a part with a fourth key (his elite: l.245, "Elite W4 reveals a forked charge at the muzzle") holds the sight's key to that key's first step
-    const w3 = starts[2], ends = tell.until - tell.since, last = (starts[3] ?? ends) - 1;
+    // a key's first step is the first whole step at or after its start (an elite's keys begin between two steps)
+    const firsts = starts.map((k) => Math.ceil(k));
+    const w3 = firsts[2], ends = tell.until - tell.since, last = (firsts[3] ?? ends) - 1;
     const inner = [];
     for (let i = 0; i < W3_SHOWN; i++) inner.push(Math.round(w3 + 1 + (i * (last - w3 - 1)) / (W3_SHOWN - 1)));
     const steps = [
-      { what: 'w1', key: 1, step: starts[0] }, { what: 'w2', key: 2, step: starts[1] }, { what: 'w3-first', key: 3, step: w3 },
+      { what: 'w1', key: 1, step: firsts[0] }, { what: 'w2', key: 2, step: firsts[1] }, { what: 'w3-first', key: 3, step: w3 },
       ...[...new Set(inner)].map((s) => ({ what: `w3-${s - w3 + 1}`, key: 3, step: s })),
-      ...(starts[3] !== undefined ? [{ what: 'w4-first', key: 4, step: starts[3] }, { what: 'w4-last', key: 4, step: ends - 1 }] : []),
+      ...(firsts[3] !== undefined ? [{ what: 'w4-first', key: 4, step: firsts[3] }, { what: 'w4-last', key: 4, step: ends - 1 }] : []),
     ];
-    console.log(`bodies sight glint: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}" in ${BODY.level}: tell ${tell.since} to ${tell.until}; his keys begin at steps ${starts.join(', ')} of it`);
+    console.log(`bodies sight glint: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}" in ${BODY.level}: tell ${tell.since} to ${tell.until}; his keys begin at steps ${starts.map((k) => Number(k.toFixed(2))).join(', ')} of it, their first whole steps are ${firsts.join(', ')}`);
     // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
     await start();
     const shots = [];
@@ -120,10 +122,10 @@ try {
         const b = { x, y, w, h: hh };
         dev.glint('count');
         const after = dev.cut(0, b.x, b.y, b.w, b.h);
-        const shapes = dev.glintSeen();
+        const shapes = dev.glintSeen(id);
         dev.glint('off');
         const before = dev.cut(0, b.x, b.y, b.w, b.h);
-        const dropped = dev.glintSeen();
+        const dropped = dev.glintSeen(id);
         dev.glint('game'); dev.show(0);
         return { tick: there.tick, at: where, box: b, after, before, shapes, dropped, standIns: dev.standInsLeft ? dev.standInsLeft() : null };
       }, [tick, hz, found.id, CUT_WIDE, CUT_TALL, CUT_UP, width, height, box, BODY.part]);
@@ -141,7 +143,7 @@ try {
       console.log(`bodies sight glint: ${name}: ${s.what}: step ${s.step} of the tell (tick ${tick}): laid "${shot.at.key}", the glint's shapes ${shot.shapes} (dropped for the still before: ${shot.dropped}); ${shot.at.pxPerL.toFixed(2)} px a L; cut ${shot.box.w}x${shot.box.h}`);
     }
     const pxPerL = await page.evaluate((id) => { const w = window.bodiesDev.where(id); return w ? w.pxPerL : null; }, found.id);
-    cases[name] = { window: name, width, height, capRow: row, seed, rider, keptAlive: true, level: BODY.level, body: BODY.part, name: BODY.name, id: found.id, form: found.form, card: found.card, tell: { since: tell.since, until: tell.until, steps: tell.until - tell.since }, keyStarts: starts, pxPerL, game, shots };
+    cases[name] = { window: name, width, height, capRow: row, seed, rider, keptAlive: true, level: BODY.level, body: BODY.part, name: BODY.name, id: found.id, form: found.form, card: found.card, tell: { since: tell.since, until: tell.until, steps: tell.until - tell.since }, keyStarts: starts, keyFirstSteps: firsts, pxPerL, game, shots };
     if (errors.length) fail(`${name}: the page said: ${errors.join(' | ')}`);
     await context.close();
   }

@@ -128,7 +128,9 @@ def main():
             two = ims[s['what']]
             n, seen = D.measure(two['before'], two['after'])
             # no glint: on the keys before the sight's, on the sight's key's first step, and on a key after it (an elite's W4)
-            first = s['key'] != 3 or s['what'] == 'w3-first'
+            # the sight's key's first step is dark where the key begins ON a step (the share gone is nothing); where it
+            # begins between two steps (an elite's tell: its keys' starts are no whole steps) that step is lit already
+            first = s['key'] != 3 or (s['what'] == 'w3-first' and float(c['keyStarts'][2]).is_integer())
             row = {'what': s['what'], 'key': s['key'], 'step': s['step'], 'tick': s['tick'], 'laid': s['laid'], 'glintShapes': s['shapes'], 'beforeAndAfterDifferPx': n}
             if first:
                 if s['shapes'] != 0 or n != 0:
@@ -161,7 +163,7 @@ def main():
             if s['what'] in ('w1', 'w2'):
                 return f"{k}, its first step: step {s['step'] + 1} of the tell's {c['tell']['steps']}"
             if s['what'] == 'w3-first':
-                return f"W3, its first step (step {s['step'] + 1}): the glint opens from nothing"
+                return f"W3, its first step (step {s['step'] + 1}): " + ('the glint opens from nothing' if float(c['keyStarts'][2]).is_integer() else 'the glint opens (the key began between two steps)')
             if s['what'] == 'w4-first':
                 return f"W4, its first step (step {s['step'] + 1}): the sight's key is past, no glint"
             if s['what'] == 'w4-last':
@@ -172,7 +174,7 @@ def main():
         offs = [r['glintFromHeadPx'] for r in m['steps'] if 'glintFromHeadPx' in r]
         parts.append((
             f"{what.upper()} ({c['width']}x{c['height']}, {c['pxPerL']:.2f} px a L, cap row {c['capRow']}): {c['level']}, seed {c['seed']}; the body {c['id']} of the run ({c['form']}) plays \"{c['card']}\": his tell is steps {c['tell']['since']} to {c['tell']['until']} of the rules "
-            f"({c['tell']['steps']} steps); his {len(c['keyStarts'])} keys begin at steps {', '.join(str(k + 1) for k in c['keyStarts'])} of it. The glint's shapes the page counted, step by step as shown: {' '.join(str(s['shapes']) for s in shots)}. "
+            f"({c['tell']['steps']} steps); his {len(c['keyStarts'])} keys begin at steps {', '.join(str(k + 1) for k in c.get('keyFirstSteps', c['keyStarts']))} of it. The glint's shapes the page counted, step by step as shown: {' '.join(str(s['shapes']) for s in shots)}. "
             f"MEASURED on the stills: the middle of the pixels the glint changes lies {min(abs(o[0]) for o in offs):.1f} to {max(abs(o[0]) for o in offs):.1f} px beside and {min(abs(o[1]) for o in offs):.1f} to {max(abs(o[1]) for o in offs):.1f} px over or under the middle of the red of his quarrel's head.",
             20, S.TITLE, None))
         parts.append((f"BEFORE: the tell as main {measures['main'][5:]} draws it, each cut at 100 percent (the same steps, the glint's shapes not laid).", P.SMALL, S.TITLE, P.beside([P.captioned(ims[s['what']]['before'], word(s)) for s in shots])))
@@ -205,7 +207,7 @@ def main():
         "THE FAULT (NOT DONE of the lead's order bod166): the elite's part held no measure of its own sight, so his W3 laid no glint. "
         "BUILT: assets-src/body-la1-brigand-crossbowman-elite/release.json, made by release.py from his own kept keys by the regular's measure (the middle of the quarrel's head on windup-3), never typed; the body's painter (src/world/bodies/sight.ts) reads it and no code is changed. "
         "The glint's look is the effects' painter's and is not changed; its size is the shot's disk as on the regular and does not grow with the body (a PICK: sight.ts l.27 to l.30).",
-        f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2, W3's first step and W4 are one picture and the page counted no shape of the glint there; {pairs} pairs on the later steps of W3 differ pixel for pixel, the page counted the glint's shapes on each, "
+        f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2 and W4 are one picture and the page counted no shape of the glint of his there; {pairs} pairs on the steps of W3 differ pixel for pixel, the page counted the glint's shapes of his on each, "
         "and the middle of the changed pixels lies at the red of his quarrel's head. tests/world/bodies/sight-glint.test.ts holds the place, the share and the empty W4 on the painter itself, a step at a time.",
         "NOT DONE: his tougher part (its release.json is the knight's painter's, on a head not yet under this tree). NOT RUN, NOT SEEN: the iPad and the sideways phone; the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); a crowd about him; " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
     ]
