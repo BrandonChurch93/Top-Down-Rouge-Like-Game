@@ -2,6 +2,42 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THREE CLOSING READS FOR THE KEEPER ON MAIN 57b00891: O1908, O1906, O1450. EACH FILE ALONE, AND MAIN'S BUILT PAGE (Dec 10, 2026, 12:38 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing built: no src, no test, no commit but this record. The whole `npm test` was NOT RUN.
+
+THE ORDER (the keeper's mail of 12:02 PM MT): "YOUR NEXT, three at most, my own closing reads, each marked for the
+first ten minutes, read MET on main by one hand and not closed for want of a run named to me"; "the tests the row's
+last lines name, each a file of main 57b00891, run alone on main, and for a marked row main's built page where a page
+check of main holds it; one line a row". Answered to the keeper at 12:38 PM MT; named to the lead in my mail of 12:38 PM.
+
+HOW: the tree detached at main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, clean; each file by `npx vitest run <file>`
+alone; then one build of main on my seat (`node tools/build.mjs`, 29 s, dist/ 1,013 files, 160,878,186 bytes; 3,514 MB
+free before it) and the page checks on it. Scratch files stood under tests/zz/c2/ and are removed; stills and logs are
+under /tmp/flank/, not in the repo.
+
+| Row | Verdict | The tests, MEASURED alone on main | The page, MEASURED on a build of main |
+|---|---|---|---|
+| O1908 | MET | tests/app/chest-ground.test.ts (l.50, l.79, l.96, l.129): 13 of 13, 30.6 s. tests/data/chest-show-ground.test.ts (l.32, l.36, l.49, l.73): 4 of 4 with research/round7/compose/styles.json laid from the tree's own blob 8da6dd74 (by the GitHub API, hash checked, removed after); 3 of 4 without it, ENOENT at l.74: my thin clone's, not main's | `node tests/app/chest-ground-sheet.mjs --stills <folder>`: exit 0, 12 stills (stills.json: commit 57b00891, dirty false, ride la1-1-all-seed-0, seed 1). Mean light of 255: landing 24.1, 24.3, 26.8, 26.0; peak 40.5, 40.7, 46.1, 42.1; summary 38.5, 41.7, 48.3, 50.1 (wide, iPad, upright, sideways). SEEN by my eyes alone, wide window, landing and summary: the field lies dark under the show. NONE: no page check of main judges the ground's strength on the page; the sheet proves a difference of two sites and one was built |
+| O1906 | MET on three windows; the sideways phone as its file | tests/ui/crest-with-block.test.ts (l.115, l.121, l.130): 4 of 4, 40.6 s. tests/ui/level-title-middle.test.ts (l.107): 4 of 4 | `node tests/app/hand-show-check.mjs --window=<wide, ipad, phoneUpright, phoneSideways> --stills=<folder>`: `hand-show: PASS` in each, 15 PASS lines and 0 FAIL a window. SEEN by my eyes alone on the four stills: the crest (sprigs, seal, star) over LEVEL UP and the words in the plate's middle on the wide window, the iPad and the upright phone; the sideways phone shows the words LEVEL UP with no plate and no crest. MEASURED: 0 of crest, seal, sprig in src/ui/layouts/level_up/hand_fallback_only_sideways_phone*.json (three files); 7 or 8 of crest, 6 of seal, 2 of sprig in each of the other nine |
+| O1450 | half (1) MET, with one red on my seat that is a limit; half (2) MET by a test that is no file of main | tests/ui/paint-title.test.ts: 28 of 28, 60.5 s. tests/app/title-art.test.ts: 12 of 12. tests/doorways/one-window.test.ts: 9 of 9. tests/world/kit/ui_kit.title.test.ts: 7 of 8, three runs, the red each time l.96 `TestTimeoutError: Test timed out in 60000ms` (the describe's READS_MS, l.79), the clause 154 and 161 s in the two runs whose lines I kept | none run for it |
+
+THE RED ON MY SEAT (ui_kit.title.test.ts l.96), MEASURED: a scratch copy with 600,000 ms on that one clause passes 8
+of 8, the clause 131 s: no assertion fails on main. One read of src/ui/layouts (3,471 files, 92,696,293 characters) by
+node costs 16.5 s on my seat, twice measured, the parsing 0.4 s of it; the clause reads the folder eight times
+(`standing` and `groundOf`, once a family, four families). Floor reader 9 and the kit's builder had 8 of 8 (STATED, the
+row); whether their seats read faster is UNKNOWN to me. `--testTimeout` on the command line does not move the describe's
+own limit (MEASURED). Named to the keeper as a thing for a row, the kit's builder's: the folder read once would end it.
+
+HALF (2) OF O1450, the rider no larger than his picture: the sheets' builder's
+tests/world/sheets/title-rider-stands.test.ts of ab47e34b (read by the GitHub API), laid as a scratch over main and
+removed: 12 passed, 2 expected fail (14 tests), 16.4 s; its l.183, "he is drawn at no more than his own px in every one
+of them", is green on main. It is no file of main: the row closes when it lands, by its owner's pick.
+
+SEEN BESIDE THEM, a look and no verdict of mine: on the sideways phone's hand the words of the middle card (Blight
+Curse) stand smaller than those of the cards above and below it. NOT MEASURED. No fault of the first ten minutes new
+to the list was met in the twelve chest stills and the eight hand stills.
+
 ## O1344, BY THE ENEMIES' BUILDER'S YES: THE FIGURE THE ROW HELD BACK. SECONDS 40 TO 60 OF LA1.1 AFTER THE PACK'S RULE: NO PURSUING PAIR UNDER THE DISTANCE (Dec 10, 2026, 12:01 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. A scratch measure: no src, no test, no commit but this record. The whole `npm test` was NOT RUN.
