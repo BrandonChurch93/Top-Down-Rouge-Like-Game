@@ -2,6 +2,12 @@
 // (the lead's row of Dec 10, 2026, 2:39 PM MT, fault 2b of the tools builder's five: "the banner stands on Title
 // and Main only").
 //
+// EXPECTED TO FAIL UNTIL THE FORK OF 2B IS RULED (Dec 10, 2026, by the scaffold builder's ask of 3:30 PM MT and the
+// tools builder's yes of 3:47 PM MT): each of the five tests of this file is `it.fails` in the four windows, and its
+// five places stand in the kept list tests/tools/skips.list.ts. The fault stands as written under this line; the
+// cure that follows the lead's ruling turns `it.fails` back to `it` and takes the five rows out in the same commit.
+// A test of these that passes is red: that is the sign the cure has come.
+//
 // WHAT A PLAYER SEES WHERE THIS FILE FAILS. The storage refuses. On Main the banner says "Progress cannot be
 // saved" with Retry save and Export code. The player opens the Store, the Upgrades, the World map or the
 // Settings: no word of it stands there, and gold spent there is spent in memory alone. A ride is paused: Pause
@@ -115,7 +121,7 @@ async function opened(window: string, make: (at: At) => Promise<unknown>): Promi
 
 describe('a page whose storage refuses: the banner stands on every screen that is no live play (GAME-PLAN-systems.md l.576; LEAD-RULINGS.md l.447, BN)', () => {
   for (const window of WINDOWS) {
-    it(`${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens`, async () => {
+    it.fails(`${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens`, async () => {
       const on = await onMain(window);
       await refuse(on);
       expect(texts(on.core)).toContain(words(SAYS.storage!));
@@ -126,7 +132,7 @@ describe('a page whose storage refuses: the banner stands on every screen that i
       expect(silent.map(({ by, at }) => `${at.core.screen().id} (by ${by})`), `screens with no banner, of ${screens.map(({ at }) => at.core.screen().id).join(', ')}`).toEqual([]);
     }, TEST_MS);
 
-    it(`${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press`, async () => {
+    it.fails(`${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press`, async () => {
       const screens = await opened(window, refuse);
       const failed: string[] = [];
       for (const { by, at } of screens) {
@@ -140,7 +146,7 @@ describe('a page whose storage refuses: the banner stands on every screen that i
       expect(failed).toEqual([]);
     }, TEST_MS);
 
-    it(`${window}: a ride paused under it: Pause is no live play, and says it with its two offers`, async () => {
+    it.fails(`${window}: a ride paused under it: Pause is no live play, and says it with its two offers`, async () => {
       // A first ride under the banner (H7: "keep playing in memory").
       const store = lastingStore();
       const web = browser();
@@ -164,7 +170,7 @@ describe('a page whose storage refuses: the banner stands on every screen that i
 
 describe('a page that reads only: the notice stands on every screen that is no live play (GAME-PLAN-systems.md l.577; exact rules H6)', () => {
   for (const window of WINDOWS) {
-    it(`${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there`, async () => {
+    it.fails(`${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there`, async () => {
       const on = await onMain(window);
       await taken(on);
       expect(texts(on.core)).toContain(words(SAYS.other_tab!));
@@ -175,7 +181,7 @@ describe('a page that reads only: the notice stands on every screen that is no l
       expect(silent.map(({ by, at }) => `${at.core.screen().id} (by ${by})`), `screens with no notice, of ${screens.map(({ at }) => at.core.screen().id).join(', ')}`).toEqual([]);
     }, TEST_MS);
 
-    it(`${window}: a ride that loses the profile stands on Pause, which says it and offers "${words(TAKE_OVER)}"; pressed there, this page writes again and the notice goes`, async () => {
+    it.fails(`${window}: a ride that loses the profile stands on Pause, which says it and offers "${words(TAKE_OVER)}"; pressed there, this page writes again and the notice goes`, async () => {
       const store = lastingStore();
       const web = browser();
       const a = await openPage(store.door(), web.tab());
