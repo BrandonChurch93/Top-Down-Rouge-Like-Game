@@ -142,7 +142,14 @@ describe('the lords of lands 5 to 8 ask the data for the numbers of their cards 
 
   it('THE HANDS: every name the view holds for the cards of the four lords, but the frame\'s own, is asked of the data by that name', () => {
     const cards = builtCards();
-    const asked = [...new Set(seen.byName)].sort();
+    // Of what was asked, the four lords' own cards and not the frame's own name. THE FRAME IS NOT THESE HANDS'
+    // and is left free (the pipeline hand's measure of Dec 10, 2026, 7:46 AM MT: the lords' builder's O397,
+    // 5acc37a8, turns the frame to the name too, and this test was red over it): the frame may read `open_s`
+    // by its place or ask it by its name, and may ask what it likes of cards that are not these lords'.
+    const asked = [...new Set(seen.byName)].filter((s) => {
+      const [card, name] = s.split(SEP) as [LordNumberCard, LordNumberName];
+      return cards.includes(card) && !THE_FRAMES.includes(name);
+    }).sort();
     const held = cards.flatMap((card) => namesOf(card).filter((name) => !THE_FRAMES.includes(name)).map((name) => [card, name].join(SEP))).sort();
     expect(held.length).toBeGreaterThan(cards.length);
     expect(asked).toEqual(held);
