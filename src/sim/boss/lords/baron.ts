@@ -12,7 +12,7 @@ import type { BoxShape, Ctx, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, stampCard, timesOf } from './cards';
 import { answerable, endHazards, frontFoot, laid, lay, layLane, moment, printLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
+import { TURN, along, bearing, dist, gateAngle, laneBox, rad, toWall, wrap } from './geometry';
 import { keyed, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -153,8 +153,12 @@ function onArc(at: Vec, aim: number, side: number, turn: number, over: number, s
   return { p: along(along(at, aim, forth), aim + TURN / 4, aside), dir: aim + side * a };
 }
 
-/** A straight piece of a wake: its capsule, and the line it lies along, a point and a heading. */
-type Piece = { shape: Shape & { kind: 'capsule' }; at: Vec; dir: number };
+/**
+ * A straight piece of a wake: its rectangle (the contract's box); the line it lies along, a point of the
+ * wake's middle line and a heading; the stretch of the wake it stands for, `from` to `to` along the wake;
+ * how long it runs between its two points; and how far its rectangle reaches past each (`back`, `fore`).
+ */
+type Piece = { shape: BoxShape; at: Vec; dir: number; from: number; to: number; run: number; back: number; fore: number };
 
 /**
  * B4 Undertow Mooring (l.250 to l.259): two curved wakes from his flukes that turn away from each other, a dry
@@ -201,31 +205,45 @@ function undertowMooring(code: string, heading: string): LordCard {
     return lo;
   };
   /**
-   * The `i`th straight piece of a wake `length` long, and the line it lies along (a point and a heading). Its
-   * round ends lie inside the wake's stated length, as a lane's do (geometry.ts, lane), at every length: a
-   * wake the wall cuts shorter than it is wide is one stretch across its heading, as round as it is long and
-   * as wide as the wake, and each piece is that stretch (BUILD-36 and the STAND-IN, as the short lane's is).
+   * The `i`th straight piece of a wake `length` long: the rectangle of the wake's width (geometry.ts, laneBox:
+   * the contract's box, the keeper's row O823) along the straight line between two points of the wake's
+   * middle line, the wake's stated length shared out evenly among the pieces, the first piece's first end at
+   * the flukes and the last piece's far end at the wake's end, at every length (a wake the wall cuts shorter
+   * than it is wide too).
+   * PICK (l.253 "Two curved Undertow Stampede lanes": one lane a wake, with no gap in it; rectangles laid end
+   * to end along a curve part at their outer corners): where a piece meets the next, each of the two reaches
+   * past the meeting point by as much as brings their outer corners together, the half width times the
+   * tangent of half the turn between them, so the wake is whole on its outer side. To undo: `more` nought.
    */
   const pieceOf = (c: CardCtx, at: Vec, side: number, turn: number, length: number, i: number): Piece => {
-    if (length < wide) {
-      const dir = onArc(at, c.own.aim, side, turn, over, length / 2).dir;
-      return { shape: lane(at, dir, length, wide), at, dir };
-    }
-    const inset = wide / 2;
-    const point = (k: number): Vec => onArc(at, c.own.aim, side, turn, over, inset + ((length - inset - inset) * k) / pieces).p;
-    const a = point(i);
-    const b = point(i + 1);
-    return { shape: { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: inset }, at: a, dir: bearing(a, b) };
+    const from = (length * i) / pieces;
+    const to = (length * (i + 1)) / pieces;
+    const a = onArc(at, c.own.aim, side, turn, over, from).p;
+    // A straight line between two points of a curve of constant curvature lies along the curve's heading
+    // at its middle: read there, so a piece of no length has a heading too.
+    const dir = onArc(at, c.own.aim, side, turn, over, (from + to) / 2).dir;
+    const run = dist(a, onArc(at, c.own.aim, side, turn, over, to).p);
+    const more = (wide / 2) * Math.tan(((turn * (to - from)) / over) / 2);
+    const back = i > 0 ? more : 0;
+    const fore = i < pieces - 1 ? more : 0;
+    return { shape: laneBox(along(a, dir, -back), dir, back + run + fore, wide), at: a, dir, from, to, run, back, fore };
   };
   /**
-   * PICK (l.253 "Two curved Undertow Stampede lanes"; the contract's box is straight, types.ts BoxShape): the
-   * paint of a piece (the lead's rule of Dec 3, 2026, 5:27 PM MT: the card's rectangle rides in the mark
-   * as a box): the rectangle along the piece, the wake's width across, that holds the piece end to end, and
-   * with it the front while the piece carries it (the front is as deep as a piece is long or deeper, and lies
-   * along the wake where it is, so it reaches back out of its piece): the paint at no time shows less than
-   * what hurts, and the picture cuts a live Stampede behind what hurts by itself.
+   * The stretch of a piece the front lies on, the front `front` along the wake: "0.65 L deep" (l.255), from
+   * the front's edge back, no farther back than the flukes; null where none of it lies on the piece. The
+   * front is as deep as a piece is long or deeper, so it lies on two or three pieces at once: each carries
+   * its own stretch of it, a rectangle inside the piece's own (geometry.ts, laneBox), so every place that
+   * hurts was told. Where the front reaches on past a piece's end, or its back lies before the piece's start,
+   * the stretch goes to that end of the piece's rectangle, the corner it shares with its neighbour with it.
    */
-  const printOf = (piece: Piece, crest?: Shape & { kind: 'capsule' }): BoxShape => boxRound(piece.at, piece.dir, wide, crest ? [piece.shape, crest] : [piece.shape]);
+  const stretchOf = (piece: Piece, front: number): BoxShape | null => {
+    const lo = Math.max(0, front - depth);
+    if (front <= piece.from || lo >= piece.to) return null;
+    const on = (s: number): number => (piece.run * (s - piece.from)) / (piece.to - piece.from);
+    const start = lo <= piece.from ? -piece.back : on(lo);
+    const end = front >= piece.to ? piece.run + piece.fore : on(front);
+    return laneBox(along(piece.at, piece.dir, start), piece.dir, end - start, wide);
+  };
   const place = (c: CardCtx, card: LordCard, strikeAt: number, mirror: boolean): number => {
     // PICK (l.252 "starting at the flukes on the locked rider bearing" names no point for the flukes, and
     // l.254 has him set them down before him: "Sets flukes down; sinks to hips"): both wakes leave one
@@ -246,7 +264,7 @@ function undertowMooring(code: string, heading: string): LordCard {
         const piece = pieceOf(c, at, side, turn, length, i);
         const h = lay(c, card, piece.shape, strikeAt, of);
         // "Tell: Two curved Undertow Stampede lanes" (l.253): the piece's rectangle is its mark, a stampede's.
-        printLane(c, h, 'stampede', printOf(piece));
+        printLane(c, h, 'stampede', { ...piece.shape });
         h.own['side'] = side;
         h.own['piece'] = i;
         h.own['travel'] = length;
@@ -281,28 +299,17 @@ function undertowMooring(code: string, heading: string): LordCard {
       const front = stride * (t + 1);
       for (const h of laid(c)) {
         const side = h.own['side'] as number;
-        const piece = h.own['piece'] as number;
         const travel = h.own['travel'] as number;
-        // A clipped wake "ends on arrival"; a piece the front has left is spent, a piece ahead of it stays
-        // a warning, and the piece it is in carries the front.
-        if (front - stride >= travel || front > (travel * (piece + 1)) / pieces) {
-          const last = piece === pieces - 1 && front - stride < travel;
-          if (!last) {
-            spend(c, h);
-            continue;
-          }
-        } else if (front <= (travel * piece) / pieces) continue;
-        const f = Math.min(front, travel);
-        const deep = Math.min(depth, f);
-        const turn = turnOf(side, mirror);
-        const back = onArc(at, c.own.aim, side, turn, over, f - deep);
-        const mid = onArc(at, c.own.aim, side, turn, over, f - deep / 2);
-        h.phase = 'live';
-        // The front is a straight piece of the wake where it is: its bend over 0.65 L is less than the
-        // rounding of a capsule's corners.
-        const crest = head(back.p, mid.dir, deep, wide, deep, deep);
-        h.shape = crest;
-        if (h.mark) h.mark.shape = printOf(pieceOf(c, at, side, turn, travel, piece), crest);
+        // A clipped wake "ends on arrival" (l.255): the tick after its front came to its end, nothing of it
+        // is left. A piece the front has left is spent, a piece ahead of it stays a warning, and each piece
+        // the front lies on carries its own stretch of it (stretchOf). The mark keeps the piece's rectangle.
+        const piece = pieceOf(c, at, side, turnOf(side, mirror), travel, h.own['piece'] as number);
+        const arrived = front - stride >= travel;
+        const stretch = arrived ? null : stretchOf(piece, Math.min(front, travel));
+        if (stretch) {
+          h.phase = 'live';
+          h.shape = stretch;
+        } else if (arrived || front > piece.from) spend(c, h);
       }
     },
   };
@@ -402,18 +409,11 @@ function emptyBasin(code: string, heading: string): LordCard {
         // arm's the rectangle that holds it, a bolt line's; the two arms' together are the crossbar's own.
         layLane(c, this, 'boltLine', ring, dir, long, stemWide, strikeAt, of).own['part'] = 'stem';
         // "Three joined Bolt segments forming a T" (l.275), "then branch both ways": the crossbar is laid as
-        // its two arms, parted where the stem meets it. Their two capsules share that point and the bar's
-        // width, so together they cover the one crossbar of l.274 and no more.
-        const bar = lane(along(end, across, -back), across, back + forth, barWide);
-        const run = dist({ x: bar.x0, y: bar.y0 }, { x: bar.x1, y: bar.y1 });
-        const join = along({ x: bar.x0, y: bar.y0 }, across, Math.min(run, Math.max(0, back - barWide / 2)));
-        const arms = [['back', bar.x0, bar.y0, join.x, join.y], ['forth', join.x, join.y, bar.x1, bar.y1]] as const;
-        for (const [name, x0, y0, x1, y1] of arms) {
-          const arm: Shape & { kind: 'capsule' } = { kind: 'capsule', x0, y0, x1, y1, r: bar.r };
-          const h = lay(c, this, arm, strikeAt, of);
-          printLane(c, h, 'boltLine', boxRound(end, across, barWide, [arm]));
-          h.own['part'] = name;
-        }
+        // its two arms, parted where the stem meets it. Their two rectangles (geometry.ts, laneBox: the
+        // contract's box, the keeper's row O823) meet on that line and share the bar's width, so together
+        // they are the one crossbar of l.274 and no more.
+        layLane(c, this, 'boltLine', along(end, across, -back), across, back, barWide, strikeAt, of).own['part'] = 'back';
+        layLane(c, this, 'boltLine', end, across, forth, barWide, strikeAt, of).own['part'] = 'forth';
         if (answerable(c, this)) break;
       }
       return of;

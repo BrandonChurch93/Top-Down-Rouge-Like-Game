@@ -5,7 +5,7 @@
 // are his alone and are written here.
 // His order (I: W1, W3, W2. II: W4, W2, W5. III: W1, W5, W6), his fallback (W1), his signature (W6), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
-import type { Ctx, DangerMarkKind, Hazard, Shape, Tick, Vec } from '../../contract/index';
+import type { BoxShape, Ctx, DangerMarkKind, Hazard, Tick, Vec } from '../../contract/index';
 import { boltCard, callCard, classOf, fanCard, nameOf, stampCard, timesOf } from './cards';
 import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, printLane, runs, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
@@ -15,15 +15,15 @@ import type { LordKit, LordSection } from './numbers';
 
 export const WARDEN_LAND = 2;
 
-/** A stretch of a lane from a point along an aim, its ends square as far as the contract's shapes go (geometry.ts, head). */
-function stretch(from: Vec, aim: number, length: number, wide: number): Shape {
-  return head(from, aim, length, wide, length, length);
+/** A stretch of a lane from a point along an aim, its ends square: the contract's box (geometry.ts, laneBox). */
+function stretch(from: Vec, aim: number, length: number, wide: number): BoxShape {
+  return laneBox(from, aim, length, wide);
 }
 
 /**
  * Lay a stretch as a mark of a card, its rectangle carried in the hazard's mark as a box of the family the
- * card's Tell names (frame.ts, printLane; the STAND-IN of the lead's rule of Dec 3, 2026, 5:27 PM MT: what
- * is told and what hurts is the capsule inside the rectangle, the rectangle is the paint's).
+ * card's Tell names (frame.ts, printLane): what is told and what hurts is that same rectangle (geometry.ts,
+ * laneBox; the keeper's row O823).
  */
 function layStretch(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Vec, aim: number, length: number, wide: number, strikeAt: Tick, of: number): Hazard {
   const h = lay(c, card, stretch(from, aim, length, wide), strikeAt, of);

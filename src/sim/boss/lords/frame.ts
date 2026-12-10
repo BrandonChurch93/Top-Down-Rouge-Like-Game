@@ -15,7 +15,7 @@ import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Dang
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
-import { TURN, along, dist, gateAngle, inShape, lane, laneBox, unitOf } from './geometry';
+import { TURN, along, dist, gateAngle, inShape, laneBox, unitOf } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 import { LORD_ROLE, clearSolids, owe, shows } from './seam';
@@ -466,14 +466,14 @@ export function runs(c: CardCtx, length: number, pace: number): boolean {
 
 /**
  * Lay a lane of a card: from a point along an aim, a length and a full width, as the card states them.
- * STAND-IN (the lead's rule of Dec 3, 2026, 5:27 PM MT, BUILD-36): until every reader of a box reads it
- * rightly, what hurts, what is told and what the way out asks is the capsule as wide as the lane, drawn in at
- * both ends so that it reaches past neither end of the card, its four corners short (geometry.ts `lane`); the
- * card's rectangle itself rides in the hazard's mark as a box for the paint (`printLane`), so that the paint
- * at no time shows less than what hurts.
+ * What is told, what hurts and what the way out asks is the card's rectangle, the contract's box
+ * (geometry.ts `laneBox`; the lead's ruling on the keeper's row O823, "it ends with the box"), and the same
+ * rectangle rides in the hazard's mark for the paint (`printLane`): the paint, the tell and the hurt are one
+ * rectangle. Until Dec 10, 2026 a capsule stood in for the first three, its four corners short (the lead's
+ * rule of Dec 3, 2026, 5:27 PM MT, BUILD-36: "until every reader of a box reads it rightly").
  */
 export function layLane(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Vec, aim: number, length: number, wide: number, strikeAt: Tick, strikeTicks: number): Hazard {
-  const h = lay(c, card, lane(from, aim, length, wide), strikeAt, strikeTicks);
+  const h = lay(c, card, laneBox(from, aim, length, wide), strikeAt, strikeTicks);
   printLane(c, h, family, laneBox(from, aim, length, wide));
   return h;
 }

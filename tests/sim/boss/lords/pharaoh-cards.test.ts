@@ -116,7 +116,8 @@ describe('D1 Twin Pillar Sight', () => {
     for (const h of hazards(f)) {
       expect(h).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'Twin Pillar Sight', owner: 'boss', ownerId: body.id, once: true });
       expect(h.raw).toBeCloseTo(rawOf(f, 'Heavy'));
-      expect(h.shape).toMatchObject({ kind: 'capsule', r: wide! / 2 });
+      // A beam's line is its rectangle, the contract's box (the keeper's row O823): `w` is its half width.
+      expect(h.shape).toMatchObject({ kind: 'box', w: wide! / 2 });
     }
     // Across the lines at a step along the aim: seam, line, floor, to each side.
     const on = at(body.pos, aim, STEP);
@@ -674,7 +675,8 @@ describe('D7 Pillars of the Last Door', () => {
     for (const h of hazards(f)) {
       expect(h).toMatchObject({ phase: 'tell', class: 'Crushing', attack: 'Pillars of the Last Door', owner: 'boss', ownerId: body.id, once: true });
       expect(h.raw).toBeCloseTo(rawOf(f, 'Crushing'));
-      expect(h.shape).toMatchObject({ kind: 'capsule', r: wide! / 2 });
+      // A beam's line is its rectangle, the contract's box (the keeper's row O823): `w` is its half width.
+      expect(h.shape).toMatchObject({ kind: 'box', w: wide! / 2 });
     }
     expectSet(f, locked, own(f).aim);
     expect(radians(turn!)).toBeCloseTo(QUARTER);

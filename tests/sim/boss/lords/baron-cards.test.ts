@@ -384,13 +384,24 @@ describe('B4 Undertow Mooring', () => {
       const front = (paceL! / paceS! / f.data.stepHz) * (t + 1);
       for (const [side, deg] of SIDES) {
         const fronts = ofSide(f, side).filter((h) => h.phase === 'live');
-        // One front a wake, where the pace has brought it, as deep as the card says and no deeper.
-        expect(fronts).toHaveLength(1);
+        // One front a wake, where the pace has brought it, as deep as the card says and no deeper. The
+        // front is as deep as a piece is long or deeper: each piece it lies on carries its own stretch of
+        // it, a rectangle inside the piece's own (the keeper's row O823), and the stretches together are
+        // the front.
+        expect(fronts.length).toBeGreaterThanOrEqual(1);
+        expect(fronts.length).toBeLessThanOrEqual(Math.ceil(depth! / (over! / Math.ceil(over! / depth!))) + 1);
+        for (const h of fronts) expect(h.shape.kind).toBe('box');
+        const inFront = (p: Vec): boolean => fronts.some((h) => inside(h.shape, p));
         const deep = Math.min(depth!, front);
-        expect(inside(fronts[0]!.shape, onWake(foot, aim, side, deg, front - deep / 2))).toBe(true);
-        expect(inside(fronts[0]!.shape, onWake(foot, aim, side, deg, front - deep / 2, wide! / 2 - SLACK))).toBe(true);
-        expect(inside(fronts[0]!.shape, onWake(foot, aim, side, deg, front + SLACK))).toBe(false);
-        expect(inside(fronts[0]!.shape, onWake(foot, aim, side, deg, front - deep - SLACK))).toBe(false);
+        for (const back of [SLACK, deep / 2, deep - SLACK].filter((b) => b > 0 && b < deep)) {
+          expect(inFront(onWake(foot, aim, side, deg, front - back))).toBe(true);
+          expect(inFront(onWake(foot, aim, side, deg, front - back, wide! / 2 - SLACK))).toBe(true);
+          expect(inFront(onWake(foot, aim, side, deg, front - back, -(wide! / 2 - SLACK)))).toBe(true);
+          expect(inFront(onWake(foot, aim, side, deg, front - back, wide! / 2 + SLACK))).toBe(false);
+          expect(inFront(onWake(foot, aim, side, deg, front - back, -(wide! / 2 + SLACK)))).toBe(false);
+        }
+        expect(inFront(onWake(foot, aim, side, deg, front + SLACK))).toBe(false);
+        expect(inFront(onWake(foot, aim, side, deg, front - deep - SLACK))).toBe(false);
         // What lies ahead of the front is still a warning; nothing stands behind it.
         expect(ofSide(f, side).some((h) => h.phase === 'tell' && inside(h.shape, onWake(foot, aim, side, deg, front - deep - 2 * wide!)))).toBe(false);
       }
@@ -442,23 +453,36 @@ describe('B4 Undertow Mooring', () => {
     expect(own(f)).toMatchObject({ step: 'tell', card: 'B4' });
     const aim = own(f).aim;
     const foot = at(body.pos, aim, body.hurtRadius);
-    const span = (h: Hazard): number => (h.shape.kind === 'capsule' ? Math.hypot(h.shape.x1 - h.shape.x0, h.shape.y1 - h.shape.y0) : Infinity);
     for (const [side, deg] of SIDES) {
       const wake = ofSide(f, side).sort((x, y) => (x.own['piece'] as number) - (y.own['piece'] as number));
       // The count is the plan's two measures, the wake's length over its front's depth, rounded up.
       expect(wake.length).toBe(Math.ceil(over! / depth!));
       expect(wake.map((h) => h.own['piece'])).toEqual(wake.map((_, i) => i));
       const travel = wake[0]!.own['travel'] as number;
-      const inset = Math.min(wide! / 2, travel / 2);
+      // Where two pieces meet each reaches past the meeting point by as much as brings their outer corners
+      // together: the half width times the tangent of half the turn between them (baron.ts, pieceOf).
+      const more = (wide! / 2) * Math.tan(radians(deg) / wake.length / 2);
       wake.forEach((h, i) => {
-        expect(span(h)).toBeLessThanOrEqual(depth!);
-        // Each piece's two ends stand on the curve of constant curvature, the round ends inside the length.
-        const from = onWake(foot, aim, side, deg, inset + ((travel - 2 * inset) * i) / wake.length);
-        const to = onWake(foot, aim, side, deg, inset + ((travel - 2 * inset) * (i + 1)) / wake.length);
-        expect(h.shape).toMatchObject({ kind: 'capsule', r: wide! / 2 });
-        if (h.shape.kind !== 'capsule') return;
-        expect(Math.hypot(h.shape.x0 - from.x, h.shape.y0 - from.y)).toBeLessThan(NEAR);
-        expect(Math.hypot(h.shape.x1 - to.x, h.shape.y1 - to.y)).toBeLessThan(NEAR);
+        // Each piece is a rectangle of the wake's width (the contract's box: the keeper's row O823), and
+        // its mark is that rectangle.
+        const b = h.shape;
+        if (b.kind !== 'box') throw new Error(`a piece of a wake is a ${b.kind}`);
+        expect(b.w).toBeCloseTo(wide! / 2);
+        expect(h.mark?.shape).toEqual(b);
+        // Its two ends stand on the curve of constant curvature: the wake's length shared out evenly, the
+        // first piece from the flukes and the last to the wake's end, each a meeting's reach longer where it
+        // meets another.
+        const from = onWake(foot, aim, side, deg, (travel * i) / wake.length);
+        const to = onWake(foot, aim, side, deg, (travel * (i + 1)) / wake.length);
+        expect(Math.hypot(to.x - from.x, to.y - from.y)).toBeLessThanOrEqual(depth!);
+        const half = Math.hypot(b.hx, b.hy);
+        const back = i > 0 ? more : 0;
+        const fore = i < wake.length - 1 ? more : 0;
+        const ends = [{ x: b.x - b.hx, y: b.y - b.hy }, { x: b.x + b.hx, y: b.y + b.hy }];
+        const ux = b.hx / half;
+        const uy = b.hy / half;
+        expect(Math.hypot(ends[0]!.x + ux * back - from.x, ends[0]!.y + uy * back - from.y)).toBeLessThan(NEAR);
+        expect(Math.hypot(ends[1]!.x - ux * fore - to.x, ends[1]!.y - uy * fore - to.y)).toBeLessThan(NEAR);
       });
     }
   });
@@ -466,7 +490,7 @@ describe('B4 Undertow Mooring', () => {
   it('hurts a rider a front crosses, Heavy once; a rider in the pocket where it has opened goes unhurt', () => {
     const onPiece = (f: LordFixture, side: number, piece: number): Vec => {
       const s = hazards(f).find((h) => h.own['side'] === side && h.own['piece'] === piece)?.shape;
-      return s?.kind === 'capsule' ? { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 } : f.state.rider.pos;
+      return s?.kind === 'box' ? { x: s.x, y: s.y } : f.state.rider.pos;
     };
     let stood: Vec | null = null;
     expect(hitsOf('B4', 2, (f) => (stood ??= onPiece(f, -1, 4)))).toEqual(['Undertow Mooring, Heavy']);
@@ -609,9 +633,12 @@ describe('B6 Empty Basin', () => {
     const bar = { has: (p: Vec): boolean => arms.some((a) => inside(a, p)) };
     // The arms are joined where the stem meets the bar, an arm to each side of it, and are one bar's width.
     for (const [k, a] of arms.entries()) {
-      if (a.kind !== 'capsule') throw new Error('an arm of the crossbar is a capsule');
-      expect(a.r).toBeCloseTo(barWide! / 2);
-      const joint = k === 0 ? { x: a.x1, y: a.y1 } : { x: a.x0, y: a.y0 };
+      // An arm is a rectangle of the bar's width (the contract's box: the keeper's row O823), from the
+      // stem's far end out to its side, and its mark is that rectangle.
+      if (a.kind !== 'box') throw new Error(`an arm of the crossbar is a ${a.kind}`);
+      expect(a.w).toBeCloseTo(barWide! / 2);
+      expect(part(f, k === 0 ? 'back' : 'forth')!.mark?.shape).toEqual(a);
+      const joint = k === 0 ? { x: a.x + a.hx, y: a.y + a.hy } : { x: a.x - a.hx, y: a.y - a.hy };
       expect(Math.hypot(joint.x - end.x, joint.y - end.y)).toBeLessThan(NEAR);
     }
     expect(inside(stem, at(ring, axis, NEAR))).toBe(true);
@@ -623,6 +650,10 @@ describe('B6 Empty Basin', () => {
     for (const side of [-1, 1]) {
       expect(bar.has(at(end, axis + side * QUARTER, span! - NEAR))).toBe(true);
       expect(bar.has(at(end, axis + side * QUARTER, span! + NEAR))).toBe(false);
+      // The bar's end is square: its two corners are the bar's (l.274 "a 1.0 L crossbar ... spans up to 3 L
+      // on either side"; the gap round its end is measured from "the crossbar's end corner",
+      // research/round7/reports/gap_recheck_lords/REPORT.md l.48).
+      for (const edge of [-1, 1]) expect(bar.has(at(at(end, axis + side * QUARTER, span! - NEAR), axis, edge * (barWide! / 2 - NEAR)))).toBe(true);
       expect(bar.has(at(at(end, axis + side * QUARTER, span! / 2), axis, barWide! / 2 - NEAR))).toBe(true);
       expect(bar.has(at(at(end, axis + side * QUARTER, span! / 2), axis, barWide! / 2 + NEAR))).toBe(false);
       expect(bar.has(at(at(end, axis + side * QUARTER, span! / 2), axis, -(barWide! / 2 + NEAR)))).toBe(false);

@@ -22,9 +22,9 @@ export function pharaohAnswer(f: LordFixture, o: LordOwn, body: Enemy): Vec | nu
     case 'D2': {
       // Out of the bank's lane to the side he is on (the right when he is on its middle line).
       const lane = marks[0]?.shape;
-      if (lane?.kind !== 'capsule') return null;
+      if (lane?.kind !== 'box') return null;
       const side = rider.x < ring.x ? -1 : 1;
-      return held(f, { x: ring.x + side * (lane.r + STEP), y: rider.y });
+      return held(f, { x: ring.x + side * (lane.w + STEP), y: rider.y });
     }
     case 'D3': {
       // Off the mouth, toward the ring's middle (down the screen when the mouth is on it).
