@@ -94,3 +94,15 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 4. `python3 assets-src/fx-curse/under_pairs.py --before <cells> --after <cells after> --main <sha> --verdicts assets-src/fx-curse/under_verdicts.json --out assets-src/fx-curse/proof`: proves each pair of one step and cut and not equal, names the equal steps, writes the leaves and `proof/under-pairs.measures.json`. Without `--verdicts` it writes working leaves for the look and no record.
 
 PICKS: BLAST_OFF 0.3 L (rooted_moments.py l.40); LABEL 520, CAP 40, LEAF 2500 px (under_pairs.py l.41 to 44).
+
+## The evolved forms on a page, Dec 10, 2026, 5:34 AM MT (the lead's fx52; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. A ride that REACHES the form: `rooted_ride.mjs --weapon <id> --level LA1.3 --window <window> --out <dir>`. The scan now holds the chests' and the recipes' events (`chests`) and the build at the end (`build`), so a ride that did not reach the form says why (src/sim/weapons/recipes.ts: the weapon at its cap, its relic held, a chest opened after).
+2. `rooted_moments.py <scan> --form evolved --turns`: the moments of that form alone; `--turns` adds the earliest cut that is a whole turn about him (a sector whose half angle is the half turn), asked as `turn`.
+3. The stills as before (`rooted_stills.py`); a `turn` is cut in the larger cell.
+4. Look at every cell; write `rooted_after_verdicts.json`.
+5. `rooted_sheet.py --cells <cells> --verdicts assets-src/fx-curse/rooted_after_verdicts.json --main <sha> --head <the page's sha> --windows wide,phoneUpright --no-list --tag "the evolved forms" --page "<what page>" --record rooted-evolved.measures.json --out assets-src/fx-curse/proof`: the same proofs as the sweep's, the list left out; a turn stands in a row of its own, one cell a window. `--kinds-of <sha>` reads the pairs from that commit's kinds.ts where another tree is checked out.
+
+PICKS: none new (CELL 320, JUMP 480 for a turn, rooted_stills.py l.26 to 27; LABEL 600, CAP 40, LEAF 2500, rooted_sheet.py l.56 to 60).

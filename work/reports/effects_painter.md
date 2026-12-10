@@ -1,5 +1,41 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 5:34 AM MT: THE EVOLVED LANCE, HORN AND GREATSWORD ON A PAGE (the lead's fx52): Sunderlance, Horn of the Long Winter and Crimson Oath, the computer and the upright phone, 35 cells; THE KNIGHT READS WHOLE IN EVERY ROW; the pack cure taken; no code of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): working pictures; nothing here is called finished or judged.
+
+THE ORDER (fx52, 4:45 AM): "NEXT: your NOT DONE: the evolved Lance, the Horn and the Greatsword on a page, then the iPad and the sideways phone; after that your thirteen rows that wait on nothing in the keepers rev 240." And: "the prober offers you the pack cure ...; take it when your machine is quiet."
+
+THE PACK CURE (as I read it at the time, 4:49 to 4:58 AM, not read again now): the prober's script, its sha256 read equal to his word before it ran; before 1,629 MB free and 418 packs; after 2,480 MB free and 143 packs; status clean, the head unmoved. My local trial branch was pushed under its own name first, as his term asks. No gc and no repack typed. The commit after it (a6996e10, 4:58 AM) took under a second and df did not drop.
+
+HOW THE FORMS WERE REACHED (MEASURED, the rides' own last lines; seed 20261202, the one weapon as the starter, rooted_ride.mjs, whose scan now writes what each chest gave and the build at the end: a6996e10). A form is made where the weapon stands at its cap, its relic is held and a chest is opened after (src/sim/weapons/recipes.ts), so a ride reaches it or not by what its chests give:
+- Level 1 of land 1 (the first sweep's floor): Sunderlance on the upright phone (step 49,038 of 56,930, the second chest) and the iPad (44,752 of 54,055); NOT on the sideways phone (61,795 steps, one chest). Crimson Oath on the upright phone (37,887 of 44,575) and the iPad (36,617 of 46,875); NOT on the sideways phone (50,378 steps, one chest). The Horn of the Long Winter in NONE of the four windows (54,168, 53,778, 55,091 and 55,861 steps, one chest each, the boss's); nor on level 2 (the computer 55,742 steps, the upright phone 53,004, one chest each). The computer's rides of level 1 reached no evolved form (the first sweep's record, STATED from it).
+- Level 3 of land 1: every one reached. The Horn: the computer at step 17,449 of 46,237 (5 chests), the upright phone at 30,293 of 49,310 (3 chests). Sunderlance: the computer at 32,079 of 47,888 (5), the upright phone at 18,203 of 47,577 (6). Crimson Oath: the computer at 29,253 of 45,844 (5), the upright phone at 27,744 of 46,171 (6).
+
+THE PAGE: the built page of a LOCAL trial, 8423aa89: my line's 6346da08 with the scene builder's 892919b99b00823d08d7eb3b15bf86f69badb878 merged under it (his eleven pairs, the Fireball's among them; the merge clean), pushed nowhere and handed in nowhere. ONE build of it (exit 0); the stills ONE job at a time, 2,418 MB free or more throughout.
+
+WHAT I SAW (my eye on every cell at true size: STATED):
+- Sunderlance (the line of the couch's fire, both levels, both windows): the knight and the horse read whole in all four ways; up the screen the fire rises from behind his plume, left and right it runs out from under the horse. What a fresh eye may fault, slight: the fire leaves from the hooves and not from the lance's point (one thing reads as another).
+- Horn of the Long Winter (the cone of ice, level 3, both windows): whole in all four ways; up the screen the cone rises from behind him. Slight, the same kind: the cone's point lies at the hooves.
+- Crimson Oath (the cut, both levels, both windows, and THE WHOLE TURN in the larger cell): whole. The pale round of the cut lies on the ground about him and does not wash him; the bright edge stands at the reach's end, beyond him. `['greatsword','sector']` is not in the scene's list and none is wanted, as the plain form's line of the first sweep says.
+- SEEN WITH THEM, NOT SWEPT AND NOT JUDGED: on some steps a green and yellow glow lies over the horse and the rider (the iPad, Crimson Oath up the screen; the computer, Sunderlance to the left on level 3). Which look lays it is UNKNOWN to me at this hour; it is not a line rooted at him. Named here so that it is looked at with the iPad's leaves.
+
+THE SHEET (assets-src/fx-curse/proof/, by rooted_sheet.py with its new options; the eye's lines in rooted_after_verdicts.json; the measures in proof/rooted-evolved.measures.json): two leaves, 7 rows, 35 cells, every cell cut about the knight at the window's own pixels and pasted pixel for pixel. MEASURED by the script before a leaf was written: no two cells shown are equal pixel for pixel; every cell is of the page of 8423aa89, its tree clean, at the step its line says; every cell is as large as its cut. NOT MEASURED: whether a part is drawn through him (the eye's).
+- `Dusk Knight - The shapes rooted at the knight in the game, the evolved forms, Sunderlance, Horn of the Long Winter, Crimson Oath - main 817cc4b7 - 3242x2738.jpg` (2,900,382 B)
+- `Dusk Knight - The shapes rooted at the knight in the game, the evolved forms, Crimson Oath - main 817cc4b7 - 3242x848.jpg` (824,511 B)
+
+WHAT MOVED IN THE SCRIPTS (this folder alone): rooted_moments.py `--turns` and `--form F` (6346da08); rooted_stills.py cuts a `turn` in the larger cell (6346da08); rooted_sheet.py `--windows`, `--no-list`, `--tag`, `--page`, `--record`, `--kinds-of`, several folders of cells, a turn in a row of its own (this commit). The first sweep's leaves are not made again.
+
+PICKS (mine, Rule 24 (1)): level 3 of land 1 for the forms no ride of level 1 reached (the nearest level on which every ride reached them; reason: a still is made of a form the game's own chests gave, never of a form the script set, my rule of the first sweep); both levels shown for the Lance and the Greatsword on the phone, so that the darkest floor is on the sheet where a ride reached it. No number of the game is typed: the cells' sizes are the windows' own, read from the cells.
+
+MEASURED: one build exit 0 (the trial 8423aa89); `python3 -m py_compile` of rooted_sheet.py exit 0. No code of the game moved on my line, so no test and no tsc is owed. MANIFEST not moved; no stored ride moved.
+
+NOT DONE: the iPad and the sideways phone (the rides are running as this is written); the Fireball's own blast on a page; the thirteen rows' entry.
+
+Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 4:27 AM MT: THE SAME STEPS AFTER THE SCENE'S CURE (the lead's fx51, point 4): the five pairs under the knight on a built page, before and after, 78 steps; THE KNIGHT READS WHOLE IN EVERY ROW; the Comet's blast under him looked at; no code of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

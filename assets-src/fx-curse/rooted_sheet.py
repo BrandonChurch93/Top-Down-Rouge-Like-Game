@@ -8,6 +8,11 @@ drawn THROUGH the knight or his horse. One sheet at true size, computer and upri
   python3 assets-src/fx-curse/rooted_sheet.py --cells out/work/rooted/cells --lists out/work/rooted \\
       --verdicts assets-src/fx-curse/rooted_verdicts.json --main 817cc4b7 --head <sha> --out assets-src/fx-curse/proof
 
+  More leaves of the same sweep (the forms and the windows the first sheet did not reach), the list left out:
+      --cells <dir>[,<dir>] --windows ipad,phoneSideways --no-list --tag "<words of the title and the file's name>"
+      --page "<what page the cells are of, where it is not the head's own>" --kinds-of <sha> --record <name>.json
+  A cell whose moment is a whole turn (rooted_moments.py --turns) stands in a row of its own, in the larger cell.
+
 THE LIST is every id of src/data/weapons.json (18 weapons, each plain and evolved, and 6 fusions), and for each
 what the rules' own shapes say on a ride (rooted_ride.mjs, rooted_moments.py): <lists>/short-moments (a ride of
 each as the starter), <lists>/set-moments (the evolved form SET by the script, for the list alone: no still is
@@ -43,12 +48,14 @@ ORDER = ['blight_curse', 'knight_lance', 'frost_horn', 'greatsword', 'saints_ray
 WAYS = ['right', 'down', 'left', 'up']
 WAY_WORDS = {'right': 'TO THE RIGHT', 'down': 'DOWN THE SCREEN', 'left': 'TO THE LEFT', 'up': 'UP THE SCREEN'}
 WINDOWS = ['wide', 'phoneUpright']
-WINDOW_WORDS = {'wide': 'THE COMPUTER (wide screen)', 'phoneUpright': 'THE UPRIGHT PHONE'}
-FLOOR = {'LA1.1': 'the darkest floor (level 1 of land 1)', 'LA1.5': 'the palest paving (level 5 of land 1)'}
+if '--windows' in sys.argv:    # --windows ipad,phoneSideways: the two windows of the leaves, left and right
+    WINDOWS = sys.argv[sys.argv.index('--windows') + 1].split(',')
+WINDOW_WORDS = {'wide': 'THE COMPUTER (wide screen)', 'phoneUpright': 'THE UPRIGHT PHONE', 'ipad': 'THE IPAD', 'phoneSideways': 'THE SIDEWAYS PHONE'}
+FLOOR = {'LA1.1': 'the darkest floor (level 1 of land 1)', 'LA1.3': 'level 3 of land 1 (the first level on which a ride reached this form)', 'LA1.5': 'the palest paving (level 5 of land 1)'}
 KIND_WORDS = {'capsule': 'line (capsule)', 'sector': 'cone (sector)', 'box': 'beam (box)', 'chain': "chain (the painter's; the rules list the ball's circle)", 'circle': 'circle', 'ring': 'ring'}
 LABEL = 600      # PICK, px: the row's words
 GAP = 6          # PICK, px
-JUMP_WORDS = {'jump-up': 'a jump up the screen from foe to foe', 'jump-past': 'a jump that passes the knight'}
+JUMP_WORDS = {'jump-up': 'a jump up the screen from foe to foe', 'jump-past': 'a jump that passes the knight', 'turn': 'the cut a whole turn about him'}
 CAP = 40         # PICK, px: the two lines under a cell
 LEAF = 2500      # PICK, px: the most a leaf's rows stand high
 YES, NO = (236, 120, 96), (150, 206, 150)
@@ -59,7 +66,10 @@ def arg(name, default=None):
 
 
 def under_the_knight(src=None):
-    """The pairs of SHAPES_UNDER_THE_KNIGHT as the head's file writes them (read as text; its names resolved in the same file)."""
+    """The pairs of SHAPES_UNDER_THE_KNIGHT as the head's file writes them (read as text; its names resolved in the same file).
+    --kinds-of SHA: that commit's file (held in this clone), where the tree checked out is not the page's."""
+    if src is None and '--kinds-of' in sys.argv:
+        src = subprocess.run(['git', 'show', arg('--kinds-of') + ':src/scenes/level/kinds.ts'], cwd=ROOT, capture_output=True, text=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
     if src is None:
         src = open(os.path.join(ROOT, 'src/scenes/level/kinds.ts')).read()
     body = re.search(r'export const SHAPES_UNDER_THE_KNIGHT[^=]*=\s*\[(.*?)\n\];', src, re.S).group(1)
@@ -95,20 +105,24 @@ def kinds_line(moments):
 
 
 def main():
-    cells_dir, lists, out = arg('--cells'), arg('--lists'), arg('--out')
+    cells_dirs, lists, out = arg('--cells').split(','), arg('--lists'), arg('--out')
     main_sha, head = arg('--main'), arg('--head')
+    tag, page_words, record_name = arg('--tag'), arg('--page'), arg('--record', 'rooted-sweep.measures.json')
+    with_list = '--no-list' not in sys.argv
     verdicts = json.load(open(arg('--verdicts')))
     data = json.load(open(os.path.join(ROOT, 'src/data/weapons.json')))
     pairs = under_the_knight()
 
     # THE CELLS, by row
     books = {}
-    for name in sorted(os.listdir(os.path.join(ROOT, cells_dir))):
-        if name.endswith('.cells.json'):
-            b = json.load(open(os.path.join(ROOT, cells_dir, name)))
-            books[(b['weapon'], b['level'], b['window'])] = b
-    seen_sha, rows = {}, {}
-    for (weapon, level, window), b in books.items():
+    for cells_dir in cells_dirs:
+        for name in sorted(os.listdir(os.path.join(ROOT, cells_dir))):
+            if name.endswith('.cells.json'):
+                b = json.load(open(os.path.join(ROOT, cells_dir, name)))
+                if b['window'] in WINDOWS:
+                    books[(b['weapon'], b['level'], b['window'], cells_dir)] = b
+    seen_sha, rows, sizes = {}, {}, {}
+    for (weapon, level, window, cells_dir), b in books.items():
         if b['cells']:
             if b['page']['dirty'] or not same_game(head, b['page']['commit']):
                 raise SystemExit(f"rooted sheet: the cells of {weapon} {level} {window} are of the page of {b['page']['commit'][:8]} (dirty: {b['page']['dirty']}), not of the game of {head} clean")
@@ -120,8 +134,12 @@ def main():
                 raise SystemExit(f"rooted sheet: {c['file']} equals {seen_sha[c['sha256']]} pixel for pixel")
             seen_sha[c['sha256']] = c['file']
             jump = c['asked'].startswith('jump')
-            key = (weapon, level, c['form'], 'jump' if jump else c['kind'])
+            key = (weapon, level, c['form'], 'jump' if jump else 'turn' if c['asked'] == 'turn' else c['kind'])
             rows.setdefault(key, {}).setdefault(window, []).append((c, im))
+            sizes[window] = 'x'.join(str(n) for n in c['window'])
+    for window in WINDOWS:
+        if window not in sizes:
+            raise SystemExit(f'rooted sheet: no cell of the window {window}')
 
     # THE LIST, a line a weapon
     def moments_of(folder, weapon, tail=''):
@@ -129,7 +147,7 @@ def main():
         return json.load(open(p)) if os.path.exists(p) else None
 
     listing = []
-    for group, ids in (('weapons', list(data['weapons'])), ('fusions', list(data['fusions']))):
+    for group, ids in ((('weapons', list(data['weapons'])), ('fusions', list(data['fusions']))) if with_list else ()):
         for wid in ids:
             arm = data[group][wid]['armoury']
             forms = [('base', arm['Shown name'], moments_of('short-moments', wid))]
@@ -200,12 +218,13 @@ def main():
         group = 'weapons' if weapon in data['weapons'] else 'fusions'
         arm = data[group][weapon]['armoury']
         shown = arm['Evolved name'] if form == 'evolved' else arm['Shown name']
-        jump = kind == 'jump'
+        jump = kind in ('jump', 'turn')
         size = max(im.size[1] for cs in rows[k].values() for c, im in cs)
-        look_kind = 'capsule' if jump else ('circle' if kind == 'chain' else kind)
+        look_kind = 'capsule' if kind == 'jump' else 'sector' if kind == 'turn' else ('circle' if kind == 'chain' else kind)
         stands = (weapon, look_kind) in pairs
         text = [(f'{shown} ({weapon}), {form}' if group == 'weapons' else f'{shown} ({weapon}), a fusion', INK, bold)]
-        for line in wrap((f'a JUMP of the thread from foe to foe (not rooted at him)' if jump else f'its {KIND_WORDS[kind]}') + f', {FLOOR[level]}', word, LABEL - 28):
+        what = 'a JUMP of the thread from foe to foe (not rooted at him)' if kind == 'jump' else 'its cone grown to a WHOLE TURN about him (a sector whose half angle is the half turn), in the larger cell' if kind == 'turn' else f'its {KIND_WORDS[kind]}'
+        for line in wrap(what + f', {FLOOR[level]}', word, LABEL - 28):
             text.append((line, DIM, word))
         text.append((f"THROUGH HIM (the eye's): {v['through'].upper()}", YES if v['through'].lower().startswith('yes') else NO, bold))
         for line in wrap(v['faults'], word, LABEL - 28):
@@ -213,7 +232,7 @@ def main():
         pair_words = f"['{weapon}', '{look_kind}'] " + ('STANDS in SHAPES_UNDER_THE_KNIGHT of this head.' if stands else 'is NOT in SHAPES_UNDER_THE_KNIGHT of this head.')
         for line in wrap(pair_words, word, LABEL - 28):
             text.append((line, WARN if not stands else DIM, word))
-        lines_of_cells = len(rows[k]) if jump else 1
+        lines_of_cells = len(rows[k]) if kind == 'jump' else 1
         height = max(lines_of_cells * (size + CAP + GAP), 16 + 26 * len(text))
         blocks.append((k, text, height, size, jump))
 
@@ -236,46 +255,49 @@ def main():
 
     made = []
     os.makedirs(os.path.join(ROOT, out), exist_ok=True)
-    total = len(leaves) + 1
+    total = len(leaves) + (1 if with_list else 0)
+    title_tag = f': {tag.upper()}' if tag else ''
     common = [
         (PARTNER, WARN),
         (GUARD, WARN),
-        (f"Stills of the built game's own page, head {head} (its tree clean, the page's own record) over main {main_sha}; rides of the real rules with the one weapon as the starter, seed 20261202, the rider kept alive. "
+        (f"Stills of the built game's own page, {page_words or f'head {head}'} (its tree clean, the page's own record) over main {main_sha}; rides of the real rules with the one weapon as the starter, seed 20261202, the rider kept alive. "
          'Every cell is cut about the knight at the size of the window itself and pasted pixel for pixel: nothing on this sheet is scaled.', INK),
         ('MEASURED by the script before this leaf was written: no two cells shown are equal pixel for pixel; every cell is of the page of the head named, at the step its line says; every cell is as large as its cut. '
          "NOT MEASURED: whether a part is drawn through him. That is the eye's (STATED), written after every cell was looked at.", INK),
     ]
-    # leaf 1: the list
-    lines = [('THE LIST FROM THE DATA: every id of src/data/weapons.json, plain and evolved, and what its shapes say on a ride. '
-              'After each kind: the steps its root stood within the knight\'s body of his place, of all the steps it was listed (tells left out). '
-              'The evolved forms are read from a ride on which the script SET the form (no start of the game can): for the list alone, no still is made of them.', INK)] + common
-    hl, hf, hh = head_of(lines, width, 19, 25, 64)
-    tl = []
-    y = hh + 8
-    for text, ink in table:
-        for part in wrap(text, table_font, width - 40):
-            tl.append((part, ink, y))
-            y += 23
-        y += 5
-    leaf = Image.new('RGB', (width, y + 16), GROUND)
-    d = ImageDraw.Draw(leaf)
-    d.text((16, 14), f'DUSK KNIGHT. THE SHAPES ROOTED AT THE KNIGHT: THE LIST (leaf 1 of {total})', font=ImageFont.truetype(BOLD, 28), fill=INK)
-    for text, ink, yy in hl:
-        d.text((16, yy), text, font=hf, fill=ink)
-    for text, ink, yy in tl:
-        d.text((20, yy), text, font=table_font, fill=ink)
-    name = f'Dusk Knight - The shapes rooted at the knight, the list of every weapon - main {main_sha} - {leaf.size[0]}x{leaf.size[1]}.jpg'
-    q = save_under(leaf, os.path.join(ROOT, out, name))
-    made.append({'file': name, 'bytes': os.path.getsize(os.path.join(ROOT, out, name)), 'quality': q})
+    if with_list:
+        # leaf 1: the list
+        lines = [('THE LIST FROM THE DATA: every id of src/data/weapons.json, plain and evolved, and what its shapes say on a ride. '
+                  'After each kind: the steps its root stood within the knight\'s body of his place, of all the steps it was listed (tells left out). '
+                  'The evolved forms are read from a ride on which the script SET the form (no start of the game can): for the list alone, no still is made of them.', INK)] + common
+        hl, hf, hh = head_of(lines, width, 19, 25, 64)
+        tl = []
+        y = hh + 8
+        for text, ink in table:
+            for part in wrap(text, table_font, width - 40):
+                tl.append((part, ink, y))
+                y += 23
+            y += 5
+        leaf = Image.new('RGB', (width, y + 16), GROUND)
+        d = ImageDraw.Draw(leaf)
+        d.text((16, 14), f'DUSK KNIGHT. THE SHAPES ROOTED AT THE KNIGHT: THE LIST (leaf 1 of {total})', font=ImageFont.truetype(BOLD, 28), fill=INK)
+        for text, ink, yy in hl:
+            d.text((16, yy), text, font=hf, fill=ink)
+        for text, ink, yy in tl:
+            d.text((20, yy), text, font=table_font, fill=ink)
+        name = f'Dusk Knight - The shapes rooted at the knight, the list of every weapon - main {main_sha} - {leaf.size[0]}x{leaf.size[1]}.jpg'
+        q = save_under(leaf, os.path.join(ROOT, out, name))
+        made.append({'file': name, 'bytes': os.path.getsize(os.path.join(ROOT, out, name)), 'quality': q})
 
-    for n, group in enumerate(leaves, start=2):
+    for n, group in enumerate(leaves, start=2 if with_list else 1):
         lines = [('ONE ROW A WEAPON, A FORM AND A KIND OF SHAPE; in each window four cells: the shape running from him TO THE RIGHT, DOWN THE SCREEN, TO THE LEFT and UP THE SCREEN '
-                  '(the earliest of the ride within 15 degrees of that way, else within 35, else the nearest, its turn said under the cell). Left four: the computer, 1920x1080. Right four: the upright phone, 1179x2556.', INK)] + common
+                  f"(the earliest of the ride within 15 degrees of that way, else within 35, else the nearest, its turn said under the cell). Left four: {WINDOW_WORDS[WINDOWS[0]].split(' (')[0].lower()}, {sizes[WINDOWS[0]]}. "
+                  f"Right four: {WINDOW_WORDS[WINDOWS[1]].split(' (')[0].lower()}, {sizes[WINDOWS[1]]}.", INK)] + common
         hl, hf, hh = head_of(lines, width, 19, 25, 64)
         tall = hh + sum(b[2] + 2 * GAP for b in group) + 40
         leaf = Image.new('RGB', (width, tall), GROUND)
         d = ImageDraw.Draw(leaf)
-        d.text((16, 14), f'DUSK KNIGHT. THE SHAPES ROOTED AT THE KNIGHT, IN THE GAME (leaf {n} of {total})', font=ImageFont.truetype(BOLD, 28), fill=INK)
+        d.text((16, 14), f'DUSK KNIGHT. THE SHAPES ROOTED AT THE KNIGHT, IN THE GAME{title_tag} (leaf {n} of {total})', font=ImageFont.truetype(BOLD, 28), fill=INK)
         for text, ink, yy in hl:
             d.text((16, yy), text, font=hf, fill=ink)
         y = hh
@@ -291,16 +313,17 @@ def main():
                 ty += 26
             if jump:
                 jy = y
-                for window in WINDOWS:
+                for wi, window in enumerate(WINDOWS):
                     if window not in rows[k]:
                         continue
-                    x = LABEL
+                    x = LABEL + (wi * (4 * (cell + GAP) + 3 * GAP) if k[3] == 'turn' else 0)    # a turn: one cell a window, under its window's words
                     for c, im in sorted(rows[k][window], key=lambda ci: (ci[0]['asked'], ci[0]['show'])):
                         leaf.paste(im, (x, jy))
                         d.text((x, jy + im.size[1] + 2), f"{WINDOW_WORDS[window].split(' (')[0].lower()}, step {c['show']}", font=small, fill=DIM)
                         d.text((x, jy + im.size[1] + 20), JUMP_WORDS[c['asked']], font=small, fill=DIM)
                         x += im.size[0] + GAP
-                    jy += size + CAP + GAP
+                    if k[3] != 'turn':
+                        jy += size + CAP + GAP
             else:
                 for wi, window in enumerate(WINDOWS):
                     got = {c['asked']: (c, im) for c, im in rows[k].get(window, [])}
@@ -323,12 +346,12 @@ def main():
                                 d.text((x + 12, y + 32), 'ran this way', font=small, fill=DIM)
                             else:
                                 d.text((x + 12, y + 12), 'NOT SEEN: no ride of this window' if k[2] == 'evolved' else 'NOT RIDDEN: this floor was ridden', font=small, fill=DIM)
-                                d.text((x + 12, y + 32), 'reached this form' if k[2] == 'evolved' else 'on the computer alone', font=small, fill=DIM)
+                                d.text((x + 12, y + 32), ('reached this form on this level' if k[2] == 'evolved' else 'on the computer alone' if tag is None else 'in the other window alone'), font=small, fill=DIM)
             y += height + 2 * GAP
         leaf = leaf.crop((0, 0, width, y + 8))
         first, last = group[0][0], group[-1][0]
-        span = ', '.join(dict.fromkeys(data['weapons' if k[0] in data['weapons'] else 'fusions'][k[0]]['armoury']['Shown name'] for k, *_ in group))
-        name = f'Dusk Knight - The shapes rooted at the knight in the game, {span} - main {main_sha} - {leaf.size[0]}x{leaf.size[1]}.jpg'.replace("'", '')
+        span = ', '.join(dict.fromkeys(data['weapons' if k[0] in data['weapons'] else 'fusions'][k[0]]['armoury']['Evolved name' if tag and k[2] == 'evolved' else 'Shown name'] for k, *_ in group))
+        name = f"Dusk Knight - The shapes rooted at the knight in the game, {tag + ', ' if tag else ''}{span} - main {main_sha} - {leaf.size[0]}x{leaf.size[1]}.jpg".replace("'", '')
         q = save_under(leaf, os.path.join(ROOT, out, name))
         made.append({'file': name, 'bytes': os.path.getsize(os.path.join(ROOT, out, name)), 'quality': q})
 
@@ -336,16 +359,18 @@ def main():
         'partner': PARTNER, 'guard': GUARD, 'main': main_sha, 'head': head, 'seed': 20261202,
         'underTheKnightAtThisHead': [list(p) for p in pairs],
         'list': listing,
-        'rows': [{'row': '|'.join(k), 'verdict': verdicts['rows']['|'.join(k)], 'pairStands': ((k[0], 'capsule' if k[3] == 'jump' else 'circle' if k[3] == 'chain' else k[3]) in pairs),
+        'rows': [{'row': '|'.join(k), 'verdict': verdicts['rows']['|'.join(k)], 'pairStands': ((k[0], 'capsule' if k[3] == 'jump' else 'sector' if k[3] == 'turn' else 'circle' if k[3] == 'chain' else k[3]) in pairs),
                   'cells': {w: [{n: c[n] for n in ('file', 'asked', 'also', 'off', 'show', 'tick', 'rank', 'listed', 'cut', 'knightAt', 'sha256')} for c, im in cs] for w, cs in rows[k].items()}} for k in ordered],
-        'pages': {f'{w}|{l}|{win}': b['page'] for (w, l, win), b in books.items()},
+        'pages': {f'{w}|{l}|{win}' + ('' if len(cells_dirs) == 1 else f'|{os.path.basename(folder)}'): b['page'] for (w, l, win, folder), b in books.items()},
         'proved': {'cellsShown': len(seen_sha), 'noTwoEqual': True, 'everyCellOfTheHeadClean': True, 'everyCellAsLargeAsItsCut': True, 'throughHim': "the eye's, not measured"},
         'leaves': made,
     }
-    json.dump(record, open(os.path.join(ROOT, out, 'rooted-sweep.measures.json'), 'w'), indent=1)
+    if tag:
+        record['tag'], record['windows'], record['page'] = tag, {w: sizes[w] for w in WINDOWS}, page_words
+    json.dump(record, open(os.path.join(ROOT, out, record_name), 'w'), indent=1)
     for m in made:
         print(f"{m['bytes']:>9} B  q{m['quality']}  {m['file']}")
-    print(f"rooted sheet: {len(seen_sha)} cells in {len(ordered)} rows on {len(leaves)} leaves, and the list; no two cells equal; every cell of {head} clean")
+    print(f"rooted sheet: {len(seen_sha)} cells in {len(ordered)} rows on {len(leaves)} leaves{', and the list' if with_list else ''}; no two cells equal; every cell of {head} clean")
 
 
 if __name__ == '__main__':
