@@ -58,6 +58,7 @@ import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FLASH, flashFrom, flashOf } from '../flash';
 import { FROZEN_ITEM, GLASS, HOLD_END, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, holdEndAt, holdEndSee, holdEndShiftL, holdEndTimes, iceLeanOf, iceTint, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
+import { sightOf } from '../sight';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as GIANT_LINES } from '../big/index';
@@ -1091,6 +1092,50 @@ function veilWay(way: VeilWay): { wrapped: number; frost: number } {
 }
 /** The added pictures of the veil laid since veilWay was last called: the painter's own ('built') or the wrap's ('all', 'shape'). */
 let veilFrost = 0;
+
+/**
+ * THE SIGHT'S GLINT OFF, OR COUNTED, for a still of a tell BEFORE the glint was laid beside the same tick as the game
+ * lays it now (../sight.ts; the lead's order bod166 of Dec 10, 2026, 1:40 AM MT). The painter of every body of the
+ * run whose part names a sight is wrapped by the page; the wrap hands the painter a sink that is the scene's own but
+ * for `add`: the glint's shapes (the effects' painter's sightGlint lays diamonds and a disc; a painted body lays no
+ * other shape of those kinds) are counted, and under 'off' not laid. 'game': no wrap at all.
+ * Nothing of the run or of the painters is changed.
+ */
+type GlintWay = 'game' | 'off' | 'count';
+const GLINT_SHAPES: readonly string[] = ['diamond', 'disc'];
+let glintWrapped: { look: string; form: string; was: WorldPainter }[] = [];
+let glintShapes = 0;
+function glint(way: GlintWay): { wrapped: number } {
+  for (const w of glintWrapped) register('enemy', w.look, w.form, w.was);
+  glintWrapped = [];
+  glintShapes = 0;
+  if (way === 'game') return { wrapped: 0 };
+  const sinks = new WeakMap<WorldSink, WorldSink>();
+  const of = (sink: WorldSink): WorldSink => {
+    let made = sinks.get(sink);
+    if (made) return made;
+    // the scene's sink holds its fields as its own (the page's `counted` spreads it), its measuring sink holds its
+    // functions by its kind (src/scenes/level/measure.ts): the wrap inherits the one and carries the other's fields
+    made = Object.assign(Object.create(sink) as WorldSink, sink, { add: ((shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
+      if (GLINT_SHAPES.includes(shape)) { glintShapes++; if (way === 'off') return; }
+      sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+    }) as WorldSink['add'] });
+    sinks.set(sink, made);
+    return made;
+  };
+  const sighted = new Set(BODIES.filter((b) => sightOf(b.part) !== null).map((b) => b.id));
+  for (const key of new Set(need().state.enemies.map((e) => `${e.body} ${e.form}`))) {
+    const [look, form] = key.split(' ') as [string, string];
+    if (!sighted.has(look)) continue;
+    const was = lookFor('enemy', look, form);
+    if (was === null) continue;
+    glintWrapped.push({ look, form, was });
+    register('enemy', look, form, (item, sink) => was(item, of(sink)));
+  }
+  return { wrapped: glintWrapped.length };
+}
+/** The glint's shapes handed by a wrapped painter since `glint` was last called (six a glint: ../../effects/shots.ts). */
+function glintSeen(): number { return glintShapes; }
 
 /**
  * THE GRAPHICS CALLS OF THE PAGE'S CANVAS, counted (as the scene's own flash page counts them: src/scenes/level/dev/
@@ -2555,7 +2600,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
