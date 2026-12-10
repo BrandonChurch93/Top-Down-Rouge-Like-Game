@@ -67,11 +67,13 @@ describe('a heal reads as a heal on the knight (O2735)', () => {
     }
     expect(seen).toBeGreaterThan(0);
   });
-  it('it twinkles: beside its motes it lays the four-pointed glint of its part, more than one in its life, as light, upright, never larger than painted', () => {
+  it('it twinkles: beside its motes it lays the four-pointed glint of its part, more than one in its life, as paint, upright, never larger than painted', () => {
     const born = new Set<number>();
     for (const t of SHARES) for (const p of heal(t).filter((q) => q.frame === GLINT)) {
       born.add(p.x);
-      expect(p.add).toBe(true);
+      // AS PAINT, NOT AS LIGHT ADDED (seen on the iPad's leaf of a11058f5, tick 3512): green light added over his
+      // red caparison comes out yellow, the row's own fault again; paint holds its green over any ground
+      expect(p.add).toBe(false);
       expect(p.rot).toBe(0);
       expect(p.sx / book(GLINT)!.wL).toBeLessThanOrEqual(1);
       expect(p.sx).toBeGreaterThan(heal(0.3).find((q) => q.frame === MOTE)!.sx);   // a glint is the larger: it is the sign, the motes its dust
@@ -106,12 +108,15 @@ describe('a heal reads as a heal on the knight (O2735)', () => {
     // standing or rising, the same pieces at the same strength
     for (const t of SHARES) expect(heal(t, REDUCE_MOTION).map((p) => [p.frame, p.x, p.alpha])).toEqual(heal(t).map((p) => [p.frame, p.x, p.alpha]));
   });
-  it('under flashing off nothing of it is laid; under reduced no piece is stronger than the Steel death\'s cap', () => {
+  it('under flashing off its light is not laid and its paint stays (the lead\'s rule: "the paint stays in both"): the glints, as without the word; under reduced no light is stronger than the Steel death\'s cap', () => {
     for (const t of SHARES) {
-      expect(heal(t, 0, 'off')).toEqual([]);
-      for (const p of heal(t, 0, 'reduced')) expect(p.alpha).toBeLessThanOrEqual(LOOK.reducedCap);
+      const glints = heal(t).filter((p) => p.frame === GLINT);
+      expect(heal(t, 0, 'off')).toEqual(glints);
+      expect(heal(t, 0, 'reduced').filter((p) => !p.add)).toEqual(glints);
+      for (const p of heal(t, 0, 'reduced').filter((q) => q.add)) expect(p.alpha).toBeLessThanOrEqual(LOOK.reducedCap);
     }
-    expect(heal(0.3, 0, 'reduced').some((p) => p.frame === GLINT)).toBe(true);
+    expect(heal(0.3, 0, 'off').length).toBeGreaterThan(0);          // a rider with flashing off still sees that he is healed
+    expect(heal(0.3).filter((p) => p.frame === MOTE).every((p) => p.add)).toBe(true);   // the motes stay light: small dust on a body
   });
   it('is spent at its end and is a function of its item alone', () => {
     expect(heal(1)).toEqual([]);
