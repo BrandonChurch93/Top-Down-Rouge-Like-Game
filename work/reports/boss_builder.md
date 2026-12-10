@@ -1,5 +1,91 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 107: THE LOOSE DRUM'S SECOND "CAN DO" HELD ON THE REAL LOOP (O476, THE REST OF MY HALF): IT CAN BE DONE; ONE READING FOR BRANDON'S EYE; A TEST, NO CODE OF THE GAME
+
+WRITTEN 10:45 PM, Dec 9, 2026 MT (the clock read: 22:45:04). THE HEAD: agent/boss-39, this report's commit over the commit
+of the test, over 7605e4d16 (J 106, TAKEN for the round after B2 by the lead's bb20 of 10:23 PM). Picked by
+rule 24, point 6: it was the first line of my NOT DONE.
+
+### WHAT THE HEAD HOLDS OVER 7605e4d16 (one commit with a test, and this report)
+
+- `tests/sim/boss/loose-drum-can-do.test.ts`, made longer (421 lines, read by `grep -c ""`; 323 at J 105). No
+  file of src/ moves; no row of tests/tools/skips.list.ts. `src/data/MANIFEST.json` does NOT move. Stored
+  rides moved over J 106: 0 (no code of the game moves).
+
+### THE CARD (game-plan/boss-cards/LA8-dawnreach-terrace.md l.58)
+
+- "Can do: after a Smash, ride round so the drum lies between you and the Titan on the drum's roll line. The
+  Titan walks at you along that line; push the drum into it and punish the stagger, or push it in the middle
+  of a Charge tell to stop the Charge before its lane goes live." The first play was held at J 105. The
+  second ("or push it in the middle of a Charge tell") was held on the boss's fixture alone
+  (breaker-la8.test.ts, where the test sets the Titan before the drum by hand).
+
+### THE RESULT: THE SECOND PLAY CAN BE DONE ON THE REAL LOOP
+
+- THE KNIGHT: J 105's knight on a compass point of the Titan, who now HOLDS the drum he has come behind and
+  rides into its side only while a Charge lane of the Titan's (kit cards B1 and B4) is in its tell. He sets
+  off as the tell begins.
+- HELD on every Titan's fight of the data (LA8.3 f2, LA8.6 f1; the stronger LA8.8 f0, LA8.9 f1, LA8.10 f1)
+  and both seeds of the bed, 10 rides: he pushes in a tell and at no other time; EVERY drum he pushed broke
+  on the Titan before the lane's live tick, that lane never went live, and the Titan stood open in the
+  stagger's pose for `titan.drum_stagger_open_s` a Charge stopped.
+- MEASURED (the rides' own prints, `READING ...`, in the run of the file below):
+  - Charges stopped: 4 of the 4 drums pushed in eight rides, 3 of 3 in two (LA8.9, both seeds). No drum
+    pushed in a tell came late.
+  - Of the 6 drums a ride lays, 2 went unpushed in eight rides and 3 in two: the drum lies
+    `titan.drum_life_s` and the Charge's tell it waits for does not always come in that time with the Titan
+    on its roll line. Not held: a reading of this file's simple knight.
+  - The plain Titan: the push landed 6 to 14 ticks into the tell (52 to 60 left) and the drum rolled 43 to 46
+    ticks to the Titan, which stood 9 of the knight's bodies from the drum's middle. The stronger: the push
+    landed 12 ticks in (54 or 66 left) and the drum rolled 23 ticks (the Titan 6 bodies off) or 1 tick (2
+    or 3 bodies off).
+  - His hits (kept alive, counted, not held): 3 to 12 a ride, by the Charge's, the Smash's, the Quake's and
+    the Twin Charge's cards. This knight stands in the lane he stops and rides out of no mark while he holds
+    a drum; J 105's knight, who pushes at once, was hit by nothing.
+
+### A READING FOR BRANDON'S EYE: "IN THE MIDDLE OF A CHARGE TELL", READ AS THE MIDDLE TICK, IS TOO LATE AGAINST THE PLAIN TITAN
+
+- The same file rides a second knight whose push LANDS on the tell's middle tick (34 ticks of the tell run,
+  32 left; 40 and 38 in the stronger form's first, longer tell; printed, not held). MEASURED in the same run:
+  - the plain Titan (LA8.3 f2, LA8.6 f1): the drum rolled 35 or 36 ticks, more than the 32 left: the lane
+    went live, the Charge ran, and the stagger came after it. Charges stopped: 0 of 4 pushed (seed 20261202)
+    and 1 of 6 (seed 20261203; the one where the Titan stood 2 bodies from the drum).
+  - the stronger Titan (LA8.8, LA8.9, LA8.10): the middle push was in time in every case (the drum rolled 23
+    ticks or 1; stopped 4 of 4 or 3 of 3).
+- WHY (STATED from the rides' prints, no number typed by me): against the plain Titan the drum pushed as the
+  tell begins needs 43 to 46 ticks from where it lies to the Titan; a push must land early in the tell to be
+  in time.
+- NO FAULT OF THE RULES, AND NO PICK: the code treats every push alike; the card's "in the middle of" reads
+  as "while a Charge's tell is under way", and so read the play can be done on every Titan. What a player
+  meets: against the plain Titan he must push EARLY in the Charge's tell; a push in its later half does not
+  stop the Charge, and he stands in its lane. Whether that is the feel wanted is Brandon's at a play review
+  (a row asked of the keeper). To change it would be the plan's numbers (`breaker.charge.tell_s`,
+  `titan.drum_roll_speed_L_s`, where the drum comes to lie), not mine.
+
+### MEASURED ON THIS TREE (niced, one at a time; each run ended whole: its `ENDED` line read)
+
+- `nice npx vitest run tests/sim/boss/loose-drum-can-do.test.ts`: 1 file; 23 passed, 0 failed (12 at J 105);
+  21.53 s. Run twice on the final file: the `READING` lines of the two runs are equal by `diff`.
+- THE TEST BITES: the knight of the middle tick, on the plain Titan, would fail the held clause (his drums
+  rolled 35 or 36 ticks with 32 left; stopped 0 of 4): the reading above, MEASURED in the same run.
+- `nice npx vitest run tests/sim/boss tests/tools/skips.test.ts`, on the final tree: 319 files; 314 passed,
+  0 failed, 5 skipped; 5309 passed, 0 failed, 131 skipped, 10 todo; 771.03 s.
+- NOT RUN ON THIS HEAD (a test file of my folder alone moved; no code of the game): the wider list and
+  tests/bots, tests/capture, tests/sound, tests/sim/integration. Their figures at J 106 stand in its report.
+- `npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0 (dist: 1008 files, 156953939 bytes, as at
+  J 106). `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0, PASS, 145
+  rows (boss_builder 16). `node tools/picks.mjs --check`: exit 1 as before; the lines of src/sim/boss equal
+  J 106's by `diff`.
+- Free space after the runs: 4,694 MB (`df -m /tmp`).
+
+### PICKS: none new (named in the test as its own: the two cards whose mark is a Charge lane, and when the knight sets off).
+
+### NOT DONE (carried)
+
+- `quakeGaps` to b40708ff's names (O2480, waits on its landing in a main); the guarded `landRuleCalled`
+  (waits on the contract's 3b201c97 in a main). O476's other half (the drum's picture and sound) is not mine:
+  no contract word carries it.
+
 ## J 106: ONE STRETCH OF OPEN SENDS ONE `bossOpen` TRUE AND ONE FALSE (THE LEAD'S en20; THE KEEPER'S O2473)
 
 WRITTEN 10:20 PM, Dec 9, 2026 MT (the clock read: 22:20:32). THE HEAD: agent/boss-39, this report's commit over the cure,
