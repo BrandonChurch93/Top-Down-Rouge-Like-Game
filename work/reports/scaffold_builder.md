@@ -1,5 +1,71 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 4:35 AM MT: sb14, MAIN'S TWO EARNED DOORS ARE WRITTEN (O286 WITH O354's DOORS, red first); THE HANDS' HEAD b3eaf5ef MERGED UNDER, ONCE; ABANDON AND DISCARD TELL THE SOUND (U020, red first); STILLS OF THE BUILT PAGE; ONE RED THAT IS THE HANDS' HEAD'S OWN
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/); none recorded. Every count is MEASURED on this machine unless it says STATED, READ, SEEN or UNKNOWN. SEEN is a still of the built page that I looked at.
+
+**The code head:** d8fef75bc96d67156400deae61319d44ef805409 on `agent/signs-b-b319`, over my last (28aa4e585ee1e15faa140b0dfecd035f4ba934f3, read by the lead in sb14). This report is one commit over it and moves no code. First parents over 28aa4e58: RED a1fb3894, GREEN 7be78346, 06c52779 (one guard), the merge 6a36cbdd (parents 06c52779 and b3eaf5efb28dbbcdb42b6e06a3520aa3677aa9aa, `agent/screens-t62-hands`, the sha the screens app builder named me at 3:42 AM MT: "THE SHA TO MERGE UNDER, once"), RED 28cb05d3, GREEN d8fef75b. Main 817cc4b7e9933ebde92fd85ac76a8306f95982e7 is under it since sb12 (`git ls-remote` now: main is still 817cc4b7). No rebase, no force.
+
+**What I changed (numstat):** before the merge (28aa4e58 to 06c52779): `src/app/core.ts` 25 added; `src/app/earned-doors.ts` 47 new; `tests/app/doors-earned.test.ts` 268 new. After it (6a36cbdd to d8fef75b): `src/app/core.ts` 9 added, 2 removed; `tests/app/resume-road.test.ts` 68 added, 7 removed. No file of another owner moved by me. Every path is mine by the screens app builder's brief of 3:31 AM MT (core.ts as I hold it; every new file under src/app/ and tests/app/); `earned-doors.ts` and `doors-earned.test.ts` by his YES of 3:42 AM MT.
+
+**ONE RED ON THIS HEAD, NOT MINE, NOT MENDED BY ME: `tests/app/hand-title-seal.test.ts` l.137 (the hands' 2f9fe75a, O1634), four tests, only when the whole of tests/app runs.**
+- On d8fef75b, tests/app whole, twice: 148 files, 1 failed, 147 passed; 2,210 tests, 4 failed, 2,205 passed, 1 todo (355 s and 361 s). The four: "ipad at 1.5", "phoneUpright at 1.5", "phoneSideways at 1.25", "phoneSideways at 1.5", each "every weapon and relic at every rank, Heal and Gold, in every place"; the first line of what it says: "blight_curse rank 2 place 3: \"Rank 1 to 2\" ends 4.4 px under the card".
+- On the tree of the hands' head itself (`git diff --name-status b3eaf5ef HEAD` is 16 paths, every one laid by my line (sb12 to sb14): I put the 10 changed back as they stand at b3eaf5ef and took my 5 added test and source files out; the report file is the 16th), tests/app whole: 144 files, 1 failed; 2,135 tests, 4 failed, 2,130 passed, 1 todo. The same four, the same words. So the red is in the hands' head with none of my lines.
+- The file alone is green on both trees (38 passed); with 35 files beside it (hand-*, card-*, level-*, s*) green. Cause UNKNOWN. Not my file; not read further.
+- Told word for word to the screens app builder at 4:25 AM MT. I hand this head with the red named because he named me the sha to merge under and the sound lines stand on it; the lead rules whether it is listed.
+
+### O286 with O354's doors: what a player now has
+
+The plan: exact-rules l.145 (I3: "Codex locked with the first boss kill condition and Stable locked with the first mutation condition until earned"); systems l.580; SCREENS-menus.md l.497, l.576; BALANCE-build.md l.140. Before: `account.doors` was written by no line (the capture's builder's reading in row O286: "the Stable opens for no ride"); Main showed both doors locked for ever.
+
+- `src/app/earned-doors.ts` (new): `EARNED_BY: Record<Door, SimEvent['type']> = { codex: 'bossKilled', stable: 'mutationStage' }`. The keys are held by G2's `Door` type of `src/ui/binders/main_menu.ts` (imported; no line of his changed): a door he adds or renames stops the compile here. `doorsEarned(events, held)` reads one step's events.
+- `src/app/core.ts`: the stages the build holds are copied before `sim.step`, and `earnDoors(report.events, stages)` runs right after it, before the loop of the ride's end. It writes only in a ride of the profile (`ours`), only a door the account lacks, by `saves.changeAccount`; with no save it writes the account kept in memory; a page that reads only writes none.
+- **PICK 1 (mine, the lead's to overrule):** a boss is any fight of a level's list (`bossKilled`), not the lord alone. SCREENS-menus.md l.497 says "which killed its 5:00 boss".
+- **PICK 2 (mine, the lead's to overrule):** the stage a build held before the step that tells it is none gained. MEASURED: the first ride's first step tells `mutationStage` (Steel, stage 1) at tick 0 for the Greatsword, and SCREENS-menus.md l.497 calls a first ride ended from Pause "no mutation" and shows the Stable locked. So the stage a ride begins with opens no door; the first stage a ride GAINS does. To undo it: drop `held` from `doorsEarned`.
+- The door is written at the step, not at the settlement: a ride lost or closed after it keeps it (the save's pick, in the save's own comment).
+
+**The test, `tests/app/doors-earned.test.ts`, 13 tests, one clause each:** the doors are the binder's and the data's; the Codex at the kill and in the store; Main shows it open and it opens at a press, the Stable keeps its lock tip; a ride lost after keeps it; a page loaded again on the store shows it; written once through a Clear; l.497 (a first ride ended from Pause earns none); the Stable at a stage gained; Main shows it; both of one ride; with no save the account in memory takes them; a run given from outside writes none; a page that reads only writes none.
+- RED a1fb3894, tsc 0. GREEN 7be78346: 13 passed.
+- TEETH, each line of the cure taken out alone and put back (`git status` clean after each): `if (!ours) return` out, 1 red; `earnDoors(report.events, {})` (PICK 2 off), 7 red; the filter of doors held out, 1 red; the `readsOnly()` refusal out, 0 red. That last line has no tooth: the save beneath refuses the write (STATED by reading `changeAccount`); the line stands so that the page's memory does not hold a door its store lacks. I name it rather than hide it.
+
+### The merge and the sound lines
+
+- The merge 6a36cbdd: one knot, in `done()` of core.ts; both sides kept (my discard branch, then his BIND_KEY branch). Free disk read before the fetch by full sha and said to the lead at 3:50 AM MT (under 4 GB).
+- U020 (game-plan/SOUND.md l.2213), the app builder's two lines, laid by me at his word of 3:46 AM MT and the weapons helper's offer (my pick (1), answered 3:58 AM MT): the destructive list of `createAppSounds` is `[DELETE_ALL, KEPT_RIDE.abandon, KEPT_RIDE.discard]`; `heard.deed(step.deed)` where an Abandon was TAKEN, not where refused.
+- RED 28cb05d3: 2 failed in `tests/app/resume-road.test.ts`. GREEN d8fef75b: 33 passed. Three new tests: ABANDON confirmed tells the destructive confirm once and the asking and a CANCEL none; DISCARD the same; U007.
+- TEETH: the `heard.deed` line out, 1 red (the ABANDON test); the two names out of the list, 2 red.
+- **U007, the app builder's question (SOUND.md l.2200):** MEASURED by the third test: a ride taken up by Resume passes through `begin()` and `sounds.runBegins(start)` is told once. Abandon-and-ride goes `ride()` then `begin()`: STATED by reading, held by no test of mine.
+
+### MEASURED on d8fef75b, niced 15, one at a time, nothing else running beside each, tree clean
+
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app/doors-earned.test.ts` 13 passed; `tests/app/resume-road.test.ts` 33 passed; `tests/app/save` 9 files, 236 passed.
+- tests/app whole: as above (red by the hands' four alone; every file of mine green in it).
+- The quick list (as in sb12): 73 files passed, 1,065 passed, 3 expected fail, exit 0, 182 s.
+- `node tools/skips.mjs --check` PASS (164 rows; I added and lifted none).
+- `node tools/build.mjs` exit 0 (paths not relative 0; outside addresses that could be loaded 0).
+- NOT RUN on this head: the save's three browser checks, the app's page-check, the whole `npm test`, replay, the stored rides' check.
+
+### Stills of the built page (`out/work/sb12/`, in no commit; a scratch script drives the page by `window.game.pressControl`; drawn by SwiftShader; faults 0, requests to another site 0)
+
+Two windows, wide 1920x1080 and phoneUpright 1179x2556, five stills each (first 12 of each sha256: wide, then phoneUpright):
+- 01 Main after a first ride ended from Pause by End the run (`main_menu/early_locked`; store `"doors":[]`): fe1357b6cff4, 7581f5d0a1f9. SEEN (wide): STABLE and CODEX both dim.
+- 02 the Stable pressed: its lock tip (`locked_row_tooltip`): d76ae0808d3c, 6d39462564b0. SEEN (wide): "Trigger your first mutation".
+- 03 a second ride from the Loadout at the step a stage is gained (a Frost weapon taken from a hand at tick 897 wide, 904 phoneUpright: `{"Steel":1}` to `{"Steel":1,"Frost":1}`); the store holds `"doors":["stable"]` at once: a9196a9cb317, dc7c3b7d3f60.
+- 04 Main after that ride was ended: 79d39247a8f1, e42491f50e69. SEEN (both): STABLE lit, CODEX dim.
+- 05 the Stable pressed: the Stable stands (`stable/stall_save_a`): 60690ba0f66a, b4b990fc9cc7. SEEN (wide).
+- NOT MADE: a still of the Codex open. No driven ride of mine lives to the 5:00 fight; the Codex is held by the test alone (the quiet field's first fight killed at tick 18000).
+
+### The rows, as I read them against this head (one line each goes to the keeper)
+
+- O286: done by this head. O354: its doors done; its tallies (the Bestiary's counts, the records, the deeds) NOT DONE, in `src/app/settle.ts`, mine next.
+- O350 and O1857: done by 3ec856f4 (sb12).
+- O351, O352, O353, O355, O671, O2531: not read against this head yet; each is read before I pick the next.
+
+**NEXT (rule 24, my pick):** floor reader 9's `padAlone` (three lines of roads.ts and core.ts, YES given at 4:35 AM MT, laid by me red first with his test when he names its sha), then O354's tallies.
+
+Free disk 2669 MB.
+
 ## Dec 10, 2026, 3:29 AM MT: sb13, O2223 AND O495 LAID IN core.ts FOR THE SCREENS APP BUILDER (3735d0a4, red first, floor reader 9's tests)
 
 MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED or READ.
