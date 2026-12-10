@@ -270,12 +270,13 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     // the Saint's Ray has left it, base and evolved together (my pick by the lead's Rule 24 of Dec 9, 2026, 1:08 PM MT; tests/world/effects/ray.test.ts)
     // the Pyre Nova has left it, base and evolved together (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "my hold is lifted; your pick stands"; tests/world/effects/pyre.test.ts)
     // the Iron Snares have left it, base and the Maw of the Pit together (my pick by the lead's Rule 24; the two parts in the shared pack since f7e6cb2c; tests/world/effects/snares.test.ts)
-    // the Stormward Snares have joined it: they wait on the word `bolt` of the rules reaching the scene and on the scene's ground row (tests/world/effects/stormward.test.ts)
+    // the Stormward Snares joined it and have left it: the word `bolt` of the rules and the scene's ground row stand on main since round B2 (817cc4b7; tests/world/effects/stormward.test.ts)
     // the Plague Mire has left it, base and the Drowned Fen together (my pick by the lead's Rule 24; the part's two frames in the shared pack since f7e6cb2c; tests/world/effects/mire.test.ts)
     // the Comet Flail has left it (my pick by the lead's Rule 24; its ten frames in the shared pack since f7e6cb2c; tests/world/effects/comet.test.ts)
     // the Cathedral of Dawn has left it (my pick by the lead's Rule 24; its one frame in the shared pack since f7e6cb2c; tests/world/effects/cathedral.test.ts)
     // the Frostfire Maelstrom has joined it: it waits on the words `ice` and `fire` of the rules reaching the scene and on its ice reaching the shared pack (tests/world/effects/maelstrom.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual(['stormward_snares', 'frostfire_maelstrom']);
+    expect([...WAITS_ON_A_LOOK]).toEqual(['frostfire_maelstrom']);
+    expect(got0.has('shape|stormward_snares')).toBe(true);
     expect(got0.has('shape|cathedral_of_dawn')).toBe(true);
     expect(got0.has('shape|comet_flail')).toBe(true);
     expect(got0.has('shape|pyre_nova')).toBe(true);
