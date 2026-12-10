@@ -104,10 +104,11 @@ describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; 
     expect(['flight' in s, 'show' in s]).toEqual([false, false]);
   });
 
-  it(`(2) over ${WATCH} lives of a mark: listed on every tick the slot's \`marks\` hold the body and on no other, one circle, one id, at the body's place on that tick, the body moving`, () => {
+  it(`(2) over ${WATCH} lives of a mark: listed on every tick the slot's \`marks\` hold the body and on no other, one circle, one id for each time the mark was laid and no id twice, at the body's place on that tick, the body moving`, () => {
     const { fx, elite } = field();
     toStrike(fx, elite);
-    const id = circles(fx)[0]!.id;
+    /** The id of the circle of each laying, by the tick it was laid (`from`). */
+    const ids = new Map<number, number>([[circles(fx)[0]!.from, circles(fx)[0]!.id]]);
     const way = forward(fx);
     /** The body's way a tick: across the knight's way forward, its own radius a life of a mark. */
     const drift = body / life(fx);
@@ -123,13 +124,21 @@ describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; 
       expect(seen.length, `tick ${fx.state.clock.tick - 1}`).toBe(m === undefined ? 0 : 1);
       if (m === undefined) continue;
       held += 1;
-      expect([seen[0]!.id, seen[0]!.from, seen[0]!.until]).toEqual([id, m[1] - life(fx), m[1] - 1]);
-      expect(seen[0]!.shape).toEqual(on(elite));
+      const s = seen[0]!;
+      if (!ids.has(s.from)) {
+        // A mark laid again: a circle of its own, under an id no circle held before.
+        expect([...ids.values()].includes(s.id), `tick ${fx.state.clock.tick - 1}: the id ${s.id} is new`).toBe(false);
+        ids.set(s.from, s.id);
+      }
+      expect([s.id, s.from, s.until]).toEqual([ids.get(s.from), m[1] - life(fx), m[1] - 1]);
+      expect(s.shape).toEqual(on(elite));
     }
     expect(held).toBeGreaterThan(life(fx));
+    // The premise: the mark was laid again within the watch.
+    expect(ids.size).toBeGreaterThan(1);
   });
 
-  it('(3) a later dive at the marked body sets `from` and `until` again, the id the same', () => {
+  it('(3) a later dive at the marked body: one circle in the place of the old, under a new id, `from` the tick of that dive, `until` that tick + ticks(`f_wildhunt_mark_s`) - 1; the old id is listed on no tick after (a shape keeps its id and its start for its whole life: contract3.test.ts)', () => {
     const { fx, elite } = field();
     const first = toStrike(fx, elite);
     const before = circles(fx)[0]!;
@@ -139,8 +148,14 @@ describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; 
     expect(second).toBe(fx.state.clock.tick - 1);
     const after = circles(fx);
     expect(after.length).toBe(1);
-    expect([after[0]!.id, after[0]!.from, after[0]!.until]).toEqual([before.id, second, second + life(fx) - 1]);
+    expect([after[0]!.id === before.id, after[0]!.from, after[0]!.until]).toEqual([false, second, second + life(fx) - 1]);
+    expect(after[0]!.shape).toEqual(on(elite));
     expect(before.from).toBe(first);
+    // The old id on no tick of the new circle's life.
+    for (let i = 0; i < life(fx); i++) {
+      run(fx, 1, liftMarks);
+      expect(fx.state.shapes.some((s) => s.id === before.id), `tick ${fx.state.clock.tick - 1}`).toBe(false);
+    }
   });
 
   it('(4) no dive renewing it (the body out of reach), it is listed up to its `until` and on no tick after', () => {

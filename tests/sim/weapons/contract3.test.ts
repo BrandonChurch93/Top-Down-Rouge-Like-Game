@@ -19,6 +19,7 @@ import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
 import { factsOf } from '../../../src/sim/weapons/recipes';
+import { MARK } from '../../../src/sim/weapons/shape_hits';
 import { checkRows, forward, fusionRow, rideStraight, rowSetting, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
@@ -521,7 +522,10 @@ describe('contract 3: the weapons the helper built', () => {
       const tick = seen.ticks.at(-1)!;
       const fresh = seen.shapes.at(-1)!.filter((s) => !known.has(s.id));
       for (const s of fresh) known.add(s.id);
-      const circles = fresh.filter((s) => s.shape.kind === 'circle');
+      // A circle that holds the contract's word (WeaponShape.what) is no dive and no tell: the circle of a mark
+      // (the_wild_hunt.ts, held in the_wild_hunt_mark.test.ts). It is new on the tick its mark is laid, `live`.
+      for (const s of fresh.filter((x) => 'what' in x)) expect({ from: s.from, phase: s.phase, kind: s.shape.kind, what: s.what }).toEqual({ from: tick, phase: 'live', kind: 'circle', what: MARK });
+      const circles = fresh.filter((s) => s.shape.kind === 'circle' && !('what' in s));
       // A dive that begins says two circles on its first tick: its own, at the falcon, and its tell at the foe.
       const began = circles.filter((s) => !atFoe(fx, s));
       const left = fresh.filter((s) => s.shape.kind === 'capsule');
