@@ -159,8 +159,27 @@ export interface KitPart {
    * bar.boss.dread.floor). Any other word is not read.
    */
   kit_kind?: string;
+  /**
+   * A FRAME'S LONG RUN IN REPEATED LENGTHS (kit/REQUESTS.md R210, line 2; the lead's g3p12 of Dec 9, 2026). The
+   * run between two corners is one stretched piece where the row says nothing; on a long box that draws the
+   * painted stone out into streaks beside the crisp corners. With this word the run is laid as the painted run
+   * over and over (`repeatRun`): "mirror" for a picture as it is, "tile" where the kit painted a run whose two
+   * ends meet. Read on a row of kind frame alone; any other word is said and left unread.
+   */
+  repeat?: Repeat;
 }
 
+/** How a frame's run is laid in repeated lengths (`KitPart.repeat`). */
+export const REPEATS = ['mirror', 'tile'] as const;
+export type Repeat = (typeof REPEATS)[number];
+/**
+ * One length of a frame's run laid in repeated lengths, in px of the picture at the corners' scale: the whole
+ * painted run drawn `length` px long, `at` px after the corner the run starts from, `mirrored` end for end
+ * where it is every other one.
+ */
+export interface RunPiece { at: number; length: number; mirrored: boolean }
+/** A frame's runs in repeated lengths: `across` for the top and the bottom run, `down` for the left and the right one; null where the box leaves that run no length. */
+export interface FrameRuns { across: RunPiece[] | null; down: RunPiece[] | null }
 /** The record's kind of a picture laid whole on its box, whatever the box's shape. */
 export const STRETCH = 'stretch';
 /** One piece of a run laid in units, in the picture's own px: `width` px read from column `from`, laid `at` px right of the left cap. */
@@ -407,7 +426,7 @@ export interface Piece { part: string; state?: string; pt: number; unit?: number
  */
 export type Laid =
   | { kind: 'stand_in' }
-  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string; /** A plate with `unit`: its run between the caps, piece by piece, in place of the one stretched run. */ units?: UnitPiece[] }
+  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string; /** A plate with `unit`: its run between the caps, piece by piece, in place of the one stretched run. */ units?: UnitPiece[]; /** A frame with `repeat`: its four runs in repeated lengths, in place of the one stretched run a side. */ runs?: FrameRuns }
   | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true; ink?: string }
   | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
@@ -488,6 +507,15 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     ...how,
     ...(units !== null ? { units } : {}),
   };
+}
+
+/**
+ * A frame's run in repeated lengths (the row's `repeat`): the picture's run of `painted` px between two corners
+ * laid over `need` px of the picture at the corners' scale. NOT BUILT YET: no length is laid.
+ */
+export function repeatRun(painted: number, need: number, how: Repeat): RunPiece[] | null {
+  void painted; void need; void how;
+  return null;
 }
 
 /**
@@ -887,6 +915,15 @@ export function asksOver(register: KitRegister, screen: string): boolean {
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */
 export interface FloorTile { source: Rect; rect: Rect; flipX: boolean; flipY: boolean }
+
+/**
+ * A frame laid with its runs in repeated lengths (`Laid.runs`), as the crops of its picture that draw it, each
+ * with its place on the canvas, in the form the painter draws a floor's tiles in. NOT BUILT YET: no crop.
+ */
+export function framePieces(laid: Extract<Laid, { kind: 'slices' }>, size: readonly [number, number]): FloorTile[] {
+  void laid; void size;
+  return [];
+}
 
 /**
  * What lies behind a frame (research/round7/compose: `floor`, `floor_inset_pt`, `inner_shadow_pt`, `floor_fill`,
