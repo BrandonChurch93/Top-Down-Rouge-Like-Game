@@ -14,6 +14,7 @@ import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, fac
 import { iconWidth } from './beside';
 import { headTitles } from './head-room';
 import { seatOf } from './seat';
+import { lookOf } from './state-look';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -980,24 +981,43 @@ function siteOf(home: LayoutElement, heads: readonly LayoutElement[], el: Layout
  * game brings the map to a land, neither edge of the window falls in another land's plaque or count";
  * world_map.py l.463, `_column_place`): between the map's ends, the nearest place to the middle at which the
  * site is whole and neither edge of the window falls in a head; the middle where there is none.
- * NOT BUILT, a number no file of the game carries (world_map.py l.82, PAST_EDGE; the builder's word of Dec 10,
- * 2026, 4:15 AM MT: "no number ... a row for the keeper, not a constant in compose.ts"): the plan's tool stands
- * the window's edge that far CLEAR of a head ("no hairline shows there"); here it may stand AT the head's own
- * edge, so a brought place of the upright phone is that much short of the plan's files' own.
+ * `clear` (`plateClear`, in the window's pixels): each edge of the window stands that far CLEAR of a head, the
+ * land's own too, as the plan's tool lays it (world_map.py l.476 to l.481: no edge between a plaque's top less
+ * the clearance and its foot more the clearance; the land's own top no nearer the window's top than it).
  * The plan's tool counts from the map's rest; here from where the map stands, so that a land in view, however
  * the map came there, moves nothing.
  */
-function broughtTo(site: Span, room: number, over: number, at: number, heads: readonly Span[] | null): number | null {
+function broughtTo(site: Span, room: number, over: number, at: number, heads: readonly Span[] | null, clear: number): number | null {
   if (site.to - site.from > room + HAIR) return null;
   if (site.from >= at - HAIR && site.to <= at + room + HAIR) return at;
   const middle = Math.min(over, Math.max(0, (site.from + site.to) / 2 - room / 2));
   if (heads === null || middle <= 0 || middle >= over) return middle;
   const first = Math.max(0, site.to - room);
-  const last = Math.min(over, site.from);
-  const inHead = (edge: number): boolean => heads.some((h) => edge > h.from + HAIR && edge < h.to - HAIR);
-  const clean = [middle, first, last, ...heads.flatMap((h) => [h.from, h.to, h.from - room, h.to - room])].filter((p) => p >= first && p <= last && !inHead(p) && !inHead(p + room));
+  const last = Math.min(over, site.from - clear);
+  const inHead = (edge: number): boolean => heads.some((h) => edge > h.from - clear + HAIR && edge < h.to + clear - HAIR);
+  const clean = [middle, first, last, ...heads.flatMap((h) => [h.from - clear, h.to + clear, h.from - clear - room, h.to + clear - room])].filter((p) => p >= first && p <= last && !inHead(p) && !inHead(p + room));
   const off = (p: number): number => Math.abs(p - middle);
   return clean.reduce<number | null>((best, p) => (best === null || off(p) < off(best) || (off(p) === off(best) && p < best) ? p : best), null) ?? middle;
+}
+
+/** The row of src/data/ui/styles.json `effects` that is the drop shadow of a plate (a plaque of the World Map). */
+const PLATE_SHADOW = 'plate_shadow';
+/**
+ * HOW FAR CLEAR OF A PLAQUE an edge of a map's window stands where the game brings the map to a land, in the
+ * file's units: the blur of a plate's drop shadow (styles.json `effects.plate_shadow`, read by the painter's own
+ * reader, src/ui/state-look.ts `lookOf`), raised to the whole unit. The plan's own reason and no number of its
+ * module (research/round7/compose/screens/world_map.py l.82 to l.84, PAST_EDGE: "a plaque that starts at the
+ * edge itself shows a hairline there (its drop shadow: styles.json `plate_shadow`, a blur of 1.5); 2 is that
+ * blur to the whole point"; l.470: "PAST_EDGE clear of the edge"; l.89: "The upright phone's column keeps
+ * PAST_EDGE at its top: no hairline shows there").
+ * PICK (the builder's ruling of Dec 10, 2026, 4:42 AM MT: "reading the blur out of src/data/ui/styles.json and
+ * raising it to the whole unit types no number and follows the plan's own reason"): the widest blur of the
+ * row's shadows. To undo: return 0 (an edge may then stand at a plaque's own edge).
+ */
+function plateClear(): number {
+  const look = lookOf((styles.effects as Record<string, string>)[PLATE_SHADOW] ?? '');
+  if (look === null || look.glows.length === 0) throw new Error(`styles.json effects.${PLATE_SHADOW} holds no drop shadow this painter reads: the clearance of a map's window from a plaque is its blur.`);
+  return Math.ceil(Math.max(...look.glows.map((glow) => glow.blur)));
 }
 
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
@@ -1812,6 +1832,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const heads = laidIn.filter(holdsWords);
     /** A COLUMN of lands: a window that moves up and down alone whose heads stand one under another, none beside another (the upright phone's World Map). */
     const column = ways.length === 1 && ways[0] === 'y' && heads.length > 1 && heads.every((a) => heads.every((b) => a === b || spanOf(a, 'y').to <= spanOf(b, 'y').from || spanOf(b, 'y').to <= spanOf(a, 'y').from));
+    /** How far clear of a head each edge of the window stands at a brought place of a column (`plateClear`), in the window's pixels. */
+    const clear = column ? plateClear() * scale : 0;
     for (const told of ways) {
       const units = told === 'y' ? el.content_h! - box.height : el.content_w! - box.width;
       const over = Math.max(0, units * scale);
@@ -1851,7 +1873,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           const site = laidIn.includes(f.el) && (told === 'x' || column) ? siteOf(el, heads, f.el, told) : null;
           /** A stretch of the window's units, from the map's start, in the window's pixels: by the control's own drawn place. */
           const px = (span: Span): Span => ({ from: start - edge + at + (span.from - spanOf(f.el, told).from) * scale, to: start - edge + at + (span.to - spanOf(f.el, told).from) * scale });
-          const to = (site === null ? null : broughtTo(px(site), room, over, at, told === 'y' ? heads.map((h) => px(spanOf(h, 'y'))) : null)) ?? least;
+          const to = (site === null ? null : broughtTo(px(site), room, over, at, told === 'y' ? heads.map((h) => px(spanOf(h, 'y'))) : null, clear)) ?? least;
           const reach = Math.min(over, Math.max(0, to));
           if (second) { if (reach !== at) f.across = { list: name, reach: Math.min(leadOver, reach / scale * leadScale) }; continue; }
           f.list = name;
