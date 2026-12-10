@@ -14,6 +14,15 @@ lead's ld5zd); what that turn did is not in my hands but by the tree, so all bel
 - NOT COMMITTED, in my working tree and copied to /tmp/scratch/shards: an edit of src/sim/enemies/shards.ts,
   an edit of tests/sim/enemies/shatter-shards.test.ts, and a new tests/sim/enemies/shards-death.test.ts.
   UNKNOWN: whether any of the three was run, red or green. I take each as unmeasured.
+- PIECE 1, 1:30 PM MT (clock read by the shell): THE RED. tests/sim/enemies/shards-death.test.ts is
+  committed, a test alone, over the old rule (src/sim/enemies/shards.ts as main has it). MEASURED, the three
+  files in one run: shards-death 22 tests, 12 failed, 10 passed; the bosses' builder's
+  giant-death-land-rule 2 tests, 1 failed, 1 passed; shatter-shards.test.ts as it stood, all passed. The
+  twelve: the two living carriers, regular and elite, killed and taken off, inside the tell (8); the last
+  tick of the tell (2); each killed after its own attack laid the three, in the module (2). The ten that
+  pass are what the ruling keeps: released shards fly on (8), the Wisp's stand (1), the giant killed with
+  his cast in flight (1). THE HEAD IS RED AND NOT HANDED IN. The edits of shards.ts and of
+  shatter-shards.test.ts stay uncommitted, in /tmp/scratch/shards.
 - NEXT (step 2, in pieces, each its own turn): read the three; run the new test red on the old shards.ts;
   the cure; the folder and the rule tests; name the stored rides of Land 5 it moves; one head to four.
 
