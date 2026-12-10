@@ -18,6 +18,8 @@ import { describe, expect, it, vi } from 'vitest';
 // rule 1 of Dec 4, 2026, 1:22 AM MT). Its ground: a test rides the role's fixture, not the real loop.
 const FILE_MS = 120_000;
 vi.setConfig({ testTimeout: FILE_MS });
+// The one test that rides the real loop (hold 10) has a limit of its own, by the same rule.
+const REAL_LOOP_MS = 240_000;
 import { groundStrays, groundsOf, shapeBox, shapeHoled } from '../../../src/sim/contract/index';
 import type { FightGround, HazardShape, Shape } from '../../../src/sim/contract/index';
 import type { Frame, Role } from '../../../src/sim/boss/role';
@@ -25,6 +27,9 @@ import { showGround } from '../../../src/sim/boss/grounds';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit, WarlordSeams } from '../../../src/sim/boss/warlord';
 import { FORK_TRAIL_KIND, outriderFork } from '../../../src/sim/boss/warlord-la4';
+import { levels } from '../../../src/data/index';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import type { LevelId } from '../../../src/sim/index';
 import { fightOf, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -36,6 +41,10 @@ const ONE = 1;
 const R = 3 / 8;
 const TRAIL_S = 1 / 4;
 const OPEN_S = 1 / 2;
+/** Hold 10's ride: a seed of the test's own (any whole number), its length from the fight's first tick in seconds, and the warnings it may wait. */
+const SEED = 20261210;
+const SPAN_S = 60;
+const WARNINGS = 4;
 /** A word of the test's own for the trails' look, and a ground of another kind that stands before them. */
 const WORD = 'a trail of the test';
 const OTHER = 'another ground of the test';
@@ -193,4 +202,57 @@ describe('the Warlord\'s neutral trails among the fight\'s grounds (row O2238; L
     until(f, () => warlordOwn(f.fight).trails === null, 'the trails end');
     expect(f.fight.grounds).toBeUndefined();
   });
+
+  it('hold 10, on the real loop (the real modules, the Sand-Khan\'s own fight of the data): through his fight the contract\'s guard finds no fault of the grounds on any tick; his calls show the fork\'s trails, each from its `since` to the tick before its `until` and on no tick after', () => {
+    const sign = outriderFork();
+    const land = levels.find((l) => l.number === sign.land)!;
+    const lv = land.levels.find((row) => row.fights.some((x) => x.role === 'Warlord'))!;
+    const id = `LA${land.number}.${lv.level}` as LevelId;
+    const place = lv.fights.findIndex((x) => x.role === 'Warlord');
+    const data = buildData();
+    const row = data.level(id);
+    const modules = buildModules();
+    const sim = createSim({ ...firstRideStart(data), level: id, firstRun: false }, SEED, 'computer', modules);
+    const { state, ctx } = sim;
+    // The knight strikes nothing and is kept alive, so that the fight lasts the test's span.
+    state.build.weapons = [];
+    modules.weapons.rebuild(state, ctx);
+    state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < place);
+    state.clock.wave = ctx.ticks(row.fights[place]!.atS) - ONE;
+    const span = ctx.ticks(SPAN_S);
+    const cap = WARNINGS * ctx.ticks(data.number('boss_warning_s')) + span;
+    const faults: string[] = [];
+    /** Each ground of the fork seen: its id and `since`, its `until`, the first and the last tick it was seen on. */
+    const seen = new Map<string, { until: number; first: number; last: number; since: number }>();
+    let fought = NONE;
+    for (let i = NONE; i < cap && fought < span; i += ONE) {
+      state.rider.hp = state.rider.maxHp;
+      sim.step([]);
+      const fight = state.boss;
+      const now = state.clock.tick;
+      for (const fault of groundStrays(fight, now)) faults.push(`tick ${now}: ${fault}`);
+      if (fight === null || fight.stage !== 'fight') {
+        if (fought > NONE) break;
+        continue;
+      }
+      fought += ONE;
+      for (const g of groundsOf(fight)) {
+        if (g.kind !== FORK_TRAIL_KIND) continue;
+        const key = `${g.id} since ${g.since}`;
+        const was = seen.get(key);
+        if (was === undefined) seen.set(key, { until: g.until, first: now, last: now, since: g.since });
+        else was.last = now;
+      }
+    }
+    const trailTicks = ctx.ticks(data.number('sandkhan.fork_trail_s'));
+    console.log(`  the Sand-Khan on ${id}, the real loop: ${fought} ticks of his fight, ${seen.size} grounds of the look ${FORK_TRAIL_KIND} seen, ${faults.length} faults of the contract's guard`);
+    expect(faults).toEqual([]);
+    expect(fought).toBeGreaterThan(NONE);
+    expect(seen.size).toBeGreaterThan(NONE);
+    for (const [key, g] of seen) {
+      expect(g.first, key).toBe(g.since);
+      expect(g.until - g.since, key).toBe(trailTicks);
+      expect(g.last, key).toBeLessThan(g.until);
+    }
+  }, REAL_LOOP_MS);
 });
