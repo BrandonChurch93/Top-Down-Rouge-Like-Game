@@ -3,6 +3,41 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## The red at the join of round C cured: Bramble Cutoff asks no wall of a ride (2:29 AM MT Dec 10, clock read)
+
+THE RED (the landing builder's mail of 2:13 AM, the lead's el6 of 2:18 AM): on trial/t63-join 01ed7086 (main
+817cc4b7 + 36 heads), tests/lands/la2/level-7-ride.test.ts 1 failed and 9 passed of 10: "the Hart linked a wall
+on this ride: expected 0 to be greater than 0" (signs.ts l.132). MEASURED here on 01ed7086 as it is, alone,
+niced, 2:18:22 to 2:20:45 AM: the same, 1 failed, 9 passed, exit 1.
+WHAT IT IS: no difference of the plan and the game, so no expected fail of R47 and no other owner's cure. The
+plan (game-plan/boss-cards/LA2-blackwood-weald.md l.168): "A link is legal only when that gap is within the
+rider's reach in the 0.9 s tell (2.4 L) or he is already on the Hart's side of the wall, and no disc lies
+under the knight ... An R1 without a legal link uses the normal damage marks and patch behaviour." The case
+of mine asked that the ride link a wall: a happening of one ride, not a line of the plan. The ride moved at
+the join (which of the 36 heads moved it: UNKNOWN, not searched) and the Hart's four R1 were all plain.
+THE CURE, tests/lands/la2/signs.ts alone, one commit over f500a852:
+- the asking "the Hart linked a wall on this ride" is out of the first case; every line held on a wall
+  stands as it was, word for word (PICK, marked in the file with l.168 and its undo);
+- a second case holds the other half of l.168 on the marks the Hart's body made: every mark of R1 is a ring
+  of R1's radius and class; a spill's rings are laid on one tick, no more than R1's count, in one line, rim
+  to rim; no disc of a wall stands on a ring's place; and the log says how many R1 were a wall and how many
+  a plain spill, and NO WALL LINKED ON THIS RIDE by name where none was.
+MEASURED on 01ed7086 with the cure (the working tree; each alone, niced):
+- level-7-ride.test.ts, 2:22:33 to 2:25:04 AM: 11 passed, 0 failed. LA2.7: R1 played 4 times in a fight of
+  2,257 ticks: 0 linked into a wall, 4 plain spills (20 rings). NO WALL LINKED ON THIS RIDE.
+- level-5-ride.test.ts, 2:26:43 to 2:28:58 AM: 11 passed, 0 failed. LA2.5: R1 played 4 times in a fight of
+  2,227 ticks: 1 wall (3 discs of 5, short at the ring's wall, on tick 27368), 3 plain spills (15 rings).
+- tests/sim/boss/runner-la2.test.ts (the signature's own bed, the boss roles'; not mine, read only), 2:28:58
+  to 2:29:03 AM: 38 passed: the link and its gap hold on the join.
+- tsc --noEmit exit 0 (2:26 AM); node tools/skips.mjs --check exit 0, 147 rows.
+SO, for the keeper's row O2396: on the join Bramble Cutoff's wall is drawn by ONE ride of the land (LA2.5);
+LA2.3 (its call taken out by the enemies builder with my yes, 4cf8f568) and LA2.7 draw the plain spill alone.
+NOT DONE: the call on level 3 is not put back (the file is in another hand's head of this round); the head
+of this file's own top comment still says three rides draw the wall alike. NOT RUN: the other fifteen level
+files, the whole npm test, npm run build. src/data/MANIFEST.json and the stored rides not moved.
+MY CLONE: assets-src is out of the sparse checkout but for its .json (the pictures drew 6 GB of the disk);
+free 7,755 MB.
+
 ## Land 2 whole at a view of 1.00 (the overlay), green; two elites of Land 2 have no card for a knight at their feet (11:00 PM MT Dec 9, clock read)
 
 THE ORDER (the lead's ld2k, 10:00 PM MT): "Owed by your own list before that round: a bot ride or a real loop
