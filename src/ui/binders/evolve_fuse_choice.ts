@@ -93,9 +93,34 @@ const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
 /** How the files name the cue of the mount's stage on a card. */
 const CUE = 'mount cue';
 const put = (el: LayoutElement, line: Line): void => { el.text_key = line.key; el.vars = { ...line.vars }; };
+/** The start of the key of a card's tag, the word of its kind of change (game-plan/GAME-PLAN-text.md, run.chest.choice_badge_evolve, run.chest.choice_badge_fuse). */
+const KEY_BADGE = 'run.chest.choice_badge_';
 
-/** One card, or the part of a card a narrow file sets apart: every element it has is bound by what it is. */
-export function bindChange(card: LayoutElement, change: Change, state: State, choices: readonly DataId[]): void {
+/**
+ * By the key of a tag's word: how wide and how high the file lays the tag of that word, read from the file's own
+ * tags before any is bound. A file of the choice of two lays one card's tag as wide as the one word asks and the
+ * other's as wide as the other asks (its sample is one change of each kind); a chest offers what it offers, in
+ * its own order.
+ */
+export function tagRooms(elements: LayoutElement[]): Map<string, readonly [number, number]> {
+  const rooms = new Map<string, readonly [number, number]>();
+  for (const el of each(elements)) {
+    if (el.text_key?.startsWith(KEY_BADGE) === true && el.box !== undefined && !rooms.has(el.text_key)) rooms.set(el.text_key, [el.box[2]!, el.box[3]!]);
+  }
+  return rooms;
+}
+
+/**
+ * One card, or the part of a card a narrow file sets apart: every element it has is bound by what it is.
+ * `rooms` (`tagRooms` of the file, read before a card was bound): the tag takes the room the file lays the tag
+ * of its word in, from where the file begins it, so that a word never stands on the plate cut for the other
+ * (FOUND Dec 10, 2026 by the keeper of the look sample on a judged ride: `Evolution` on the second card's plate,
+ * cut for `Fusion`, its first and last letters over the plate's studs; tests/ui/binders/change-badge.test.ts).
+ * PICK (game-plan/SCREENS-run.md l.1073 and l.1074, the two sample cards, each with the badge of its kind; no line says how wide): the
+ * file's own width for that word, which the composer drew it to; a word the file lays no tag of keeps the room
+ * it has. To undo: tell no `rooms`.
+ */
+export function bindChange(card: LayoutElement, change: Change, state: State, choices: readonly DataId[], rooms?: ReadonlyMap<string, readonly [number, number]>): void {
   const closes = closesLine(state, change, choices);
   const does = doesKey(change);
   const parts = kids(card);
@@ -112,7 +137,11 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
       if (inner.picture !== undefined) { inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into); delete inner.crop; }
       if (inner.name_id !== undefined) setText(inner, changeName(change));
       else if (inner.text_key === undefined) continue;
-      else if (inner.text_key.startsWith('run.chest.choice_badge_')) inner.text_key = `run.chest.choice_badge_${change.kind}`;
+      else if (inner.text_key.startsWith(KEY_BADGE)) {
+        inner.text_key = `${KEY_BADGE}${change.kind}`;
+        const room = rooms?.get(inner.text_key);
+        if (room !== undefined && inner.box !== undefined) inner.box = [inner.box[0]!, inner.box[1]!, room[0], room[1]];
+      }
       else if (inner.text_key.startsWith('run.chest.choice_uses_')) put(inner, usesLine(change));
       else if (/^card\.(evolved|fusion)\..+\.desc$/.test(inner.text_key)) { if (does === null) inner.hidden = true; else inner.text_key = does; }
       else if (KEY_CLOSES.includes(inner.text_key)) {
@@ -161,6 +190,7 @@ export const bind: Binder = (elements, { state }) => {
   // STAND-IN (ui.choice-focus): which card's words are set apart is the focus of the screen, which the run's
   // state does not hold; the file sets apart its first card's, and so does this.
   const place = new Map<string, number>();
+  const rooms = tagRooms(elements);
   let next = 0;
   for (const card of [...each(elements)].filter(isCard)) {
     const again = place.get(card.name);
@@ -168,7 +198,7 @@ export const bind: Binder = (elements, { state }) => {
     if (again === undefined) { place.set(card.name, at); next += 1; }
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
-    bindChange(card, change, state, overlay.choices);
+    bindChange(card, change, state, overlay.choices, rooms);
     // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
     // picture the card still shows, so not under a cue's that was taken off above.
     layLights(card);
