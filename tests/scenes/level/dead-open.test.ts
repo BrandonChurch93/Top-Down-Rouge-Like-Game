@@ -329,12 +329,13 @@ describe('what a fight\'s body did as it died: `diedIn`, and with it the two tic
     expect(dead.state).toBeUndefined();
   }, TEST_MS);
 
-  it('CONTROL: a body that is not of the fight says none of them dead, though its living item said a state, two ticks, a card and an aim', () => {
+  it('CONTROL: a body that is not of the fight says no `diedIn`, no tick and no card dead, though its living item said a state, two ticks, a card and an aim; its aim it keeps, as every dead body does (the lead\'s ct48 of Dec 10, 2026, 2:57 AM MT; dead-angle.test.ts)', () => {
     const { living, dead } = regularDies(STATE_OPENING, false);
     expect(living.state).toBe(ACT_STATE);
     expect(didOf(living)).not.toEqual(DID_NONE);
+    expect(living.angle).not.toBe(DID_NONE.angle);
     expect(diedIn(dead)).toBeUndefined();
-    expect(didOf(dead)).toEqual(DID_NONE);
+    expect(didOf(dead)).toEqual({ ...DID_NONE, angle: living.angle });
     expect(dead.state).toBeUndefined();
   }, TEST_MS);
 
