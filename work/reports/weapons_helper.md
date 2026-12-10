@@ -2,6 +2,93 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE RING'S RIDE OF LA6.10 READ TO ITS CAUSE (THE LEAD'S wh27): ONE BODY, NOT TWO; A RULE LETS IT STAND; AND THE WEAPONS' BUILDER'S FORM OF THE WITNESS RUN OVER THE ENEMIES' HEAD (Dec 10, 2026, 4:33 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing pushed but this record: no src moved, no test laid. The
+whole `npm test` was NOT RUN, no build was made. Two measures.
+
+### 1. The weapons' builder's form of steel_pulse_loop.test.ts over 1b7666af (his asking of 3:49 PM and 4:04 PM)
+
+The lead's wh27: my 25e755ce "is NOT laid as it is: the round under test holds the weapons builders sturdier
+form of that file, so he lays your change into his form by hand ... yours stays the witness of the red". His
+file was read by the GitHub API and laid UNTRACKED as a scratch beside the enemies' tests (its one import
+`./helper` turned to `../weapons/helper`, nothing else), over my 25e755ce (the src of 1b7666af whole), alone,
+`npx vitest run tests/sim/enemies/splwb.scratch.test.ts`; removed after. MEASURED:
+
+| his file at | view | result | time |
+|---|---|---|---|
+| 3b9b0b71 (BEFORE, 596 lines) | 0.75 | RED: 1 failed, 11 passed of 12; l.463 `expect(r.stray).toBe(0)` received 1 (LA2.5 seed 20261202) | 922.85 s, alone |
+| 3938e4f0 (AFTER, 646 lines: my change in his form) | 0.75 | GREEN: 12 passed of 12 | 952.22 s |
+| 3938e4f0 | 1.00 | GREEN: 12 passed of 12 | 939.37 s |
+
+The two AFTER runs rode side by side on the two cores from 4:12 PM (the first had loaded its data at 0.75 long
+before the view was flipped in the tree: its worker stood at 6 minutes of CPU then), so their times are loaded
+ones. Their seven printed rides are the same line for line at both views; each: pulses; capsules; took the
+push; dead on the pulse's tick; capsules whose end is not the body's place:
+
+| ride | figures | the ring and the air |
+|---|---|---|
+| LA2.5 seed 20261202 | 30; 63; 62; 1; 0 | |
+| LA2.5 seed 20261203 | 82; 16; 16; 0; 0 | |
+| LA7.10 seed 20261202 (the ring's) | 72; 84; 84; 0; 0 | in a locked ring 59, at its wall 0; in the air 0 |
+| LA6.10 seed 20261202 (the air's) | 47; 115; 115; 0; 0 | in a ring 1; in the air 1 |
+| LA6.10 seed 20261203 (the air's second, the first being thin) | 35; 37; 37; 0; 0 | in a ring 17, at its wall 4; in the air 16 |
+| LA2.10 seed 20261202 (the hand's) | 65; 56; 56; 0; 0 | in a ring 32, at its wall 0 |
+| LA2.10 seed 20261203 (the hand's) | 172; 161; 161; 0; 0 | in a ring 161, at its wall 3 |
+
+So the thin witness I named at 3:45 PM (one body in a ring, one in the air, on LA6.10 seed 20261202) is the
+OLD form's: in his form the ring is asked of LA7.10 (59 bodies) and the air of LA6.10 under two seeds (1 and 16).
+
+### 2. The two bodies of LA6.10 seed 20261202 (the lead: "read each to its cause on 1b7666af and on main")
+
+A scratch print (my form of the file copied untracked beside the enemies' tests, one ride with prints,
+`npx vitest run tests/sim/enemies/ring.scratch.test.ts -t "SCRATCH RING"`; removed after). MEASURED on
+1b7666af's src (244.8 s) and on main 57b00891 (238.1 s):
+
+THEY ARE ONE BODY. Body 654, a helper Light Flier (enemy_la6_ash_drake, a helper of the first fight, the Ember
+Wyrm), in the air, in its tell, 0.97 L from the knight inside the Ember Wyrm's locked ring (r 6.00) when the
+pulse of tick 21,708 went off: asked 0.750 L, moved 0.750 L, whole. THE SAME BODY, TICK AND PLACES ON MAIN AND
+ON 1b7666af (knight 94.35, 435.22; body 95.25, 434.87 on both): the two rides are one through the first
+fight (it ends on tick 31,852 on both) and have parted by tick 49,852 (135 bodies on main, 132 over his head).
+
+| the ride | main 57b00891 | 1b7666af |
+|---|---|---|
+| world ticks; ticks with a ring locked | 107,839; 53,300 | 107,840; 53,301 |
+| bodies inside the locked ring, a tick: mean; most | 1.15; 4 | 1.15; 4 |
+| pulses with a ring locked; capsules on them | 33; 1 | 32; 1 |
+| pulses with none locked; capsules on them | 19; 92 | 15; 114 |
+| bodies ever in the air; in the air a tick, mean; most | 311; 5.03; 103 | 319; 5.56; 109 |
+| in the air on the field at a pulse, summed; of them within the reach as the tick ends | 137; 6 | 21; 4 |
+| of those within the reach: the boss (the Ember Wyrm, a Skylord); others, all pushed | 3; 3 | 3; 1 |
+| took the push in a locked ring; in the air | 1; 3 | 1; 1 |
+
+WHY ONE BODY IN A RING, on both heads (STATED from the plan, MEASURED in the print):
+- game-plan/ENEMIES-bosses.md l.67: "At 1.0 s into the warning every ordinary enemy on the screen dies at
+  once"; l.69: those off the screen are removed. The print: 77 bodies on the first warning's first tick, 0 on
+  the tick before the ring locks, on both heads; before the second warning 135 on main and 132 over his head,
+  before the third 109 and 170, and 0 or the lord alone as each ring locks.
+- So a locked ring holds the boss and what it calls: 1.15 bodies a tick in the mean, 4 at the most.
+- game-plan/BALANCE-build.md, the recipients' table (l.98 to l.106): Giant, Boss, Lord: Push "None". The print:
+  the boss stood 0.25 L or more inside the reach on 6 of the pulses in a ring over his head (3 the Skylord in
+  the air, 2 the Breaker, 1 the Lord), no capsule each time.
+- BALANCE-build.md l.112: "A pose written as planted has zero movement". The second helper within the reach on
+  tick 21,708 (body 656, a helper Light Flier on the ground, in its strike, 1.15 L off) took none.
+- EVERY body 0.25 L or more inside the reach as a pulse's tick ended that has no capsule, the whole ride: on
+  1b7666af 24 (6 a boss or a lord; 18 in a tell or a strike: 7 Swarmers, 3 Heavy Shieldbearers, 3 Pack
+  Flankers, 2 Telegraphed Chargers, 1 Splitter, 1 elite Swarmer, 1 helper Flier); on main 18 (3 the boss; 15
+  in a tell or a strike). NONE in `move`, none in a rest: no body the table gives a push went without one.
+
+WHY ONE IN THE AIR OVER HIS HEAD AND THREE ON MAIN: main's two more are regular Light Fliers pushed on the open
+field, in the air, 1.89 L and 1.86 L off (ticks 47,278 and 71,663, each whole, 0.750 L). Both come after the
+rides part. Over his head no pulse on the open field found a flier in the air within the reach (the bodies in
+the air on the field at a pulse sum to 21 there, 137 on main; 15 pulses there, 19 on main). On BOTH heads
+every body in the air within the reach at a pulse that is no boss was pushed (1 of 1; 3 of 3).
+
+THE VERDICT: NO FAULT, of his head or of main. The plan lets each stand (the clearing at the warning, the
+boss's "None", the planted pose); the thinness is the ride's, and the witness that hung on it is already
+moved off it in the weapons' builder's form (measure 1). UNKNOWN: on which tick between 31,852 and 49,852 the
+two rides part, and by which of his rules; not asked, not read.
+
 ## THE STRAY CAPSULE OVER THE ENEMIES' BUILDER'S HEAD TRACED (THE LEAD'S wh25): A BODY DEAD ON THE PULSE'S OWN TICK; THE WITNESS WIDENED (O2606), ONE HEAD OVER 1df1a7d8 (Dec 10, 2026, 3:45 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN, no build was made. ONE HEAD:
