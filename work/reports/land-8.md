@@ -2,6 +2,38 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## FOUND AT THE JOIN WITH THE BOSS BUILDER'S ONE HEAD: THREE OF MY OWN TESTS READ THE LANE'S STAND-IN SHAPE. MENDED IN THE TEST
+
+Written Dec 10, 2026, 11:36 AM MT (clock read). No line of the source is changed; one test file of mine is.
+
+- WHAT: `tests/sim/enemies/formation.giant.loop.test.ts` knew the giant's Ram by the shape its hazard is
+  told by, a capsule (its l.104, l.170, l.330 as they stood). The boss builder's ONE head, agent/boss-39 =
+  728676b205ee4c2dc0064d178acc1ee21a8d8b38, ends the stand-in of BUILD-36 in `src/sim/boss/lane.ts`
+  (`laneTold` gives the contract's box; STATED, read in his file), so the three rides found no Ram at all.
+- MEASURED, alone:
+  - a scratch join, never pushed, of this line at 040e1db4d with `agent/land-8-d8-plain` 3d15cc4db and that
+    head, 11:19:55 to 11:22:53 AM MT, the list of the closing measure of piece 9 less `outside-rides`:
+    48 files passed, 1 failed: 3 of the 4 tests of `formation.giant.loop.test.ts` (no lane told; no Ram
+    counted; no Ram cut). Every file of tests/lands/la8/ passed there, the two rows of D8 plain;
+  - at that head alone, the file as it stood, 11:26:03 AM MT: 3 failed, 1 passed. It is not among the files
+    his mail of 11:24 AM MT names as run on trial/boss-three.
+- THE MEND, in the test alone: a lane is read from its hazard's mark (`laneOfMark` of
+  `src/sim/boss/lane.ts`: the card's rectangle, carried for the paint on both sides of his change), never
+  from the shape the hazard is told by. The file's head says so.
+- MEASURED after the mend, alone: the file's 4 pass on this line, at his head alone (11:26 AM MT) and at
+  the join; its four READING lines are word for word the same on this line before the mend, on this line
+  after it and at the join (17 lanes told, 17 along an axis, 11 turned away; 17 Rams ruled, 16 ended; 119
+  ticks to the next card; 16 and 9), so the mend moves nothing the file reads. On this line
+  (11:25:11 to 11:25:47 AM MT): `npx tsc --noEmit` exit 1 with 105 lines, 0 outside tests/world/effects;
+  the nine formation test files with the six guards, 14 files, 238 passed; `node tools/skips.mjs --check`
+  PASS. At a scratch join, never pushed, of this line WITH the mend (ceb28835b), 3d15cc4db and his head
+  (11:26:37 to 11:35:46 AM MT): tests/lands/la8/, the WHOLE of tests/sim/enemies/, the six LA8 boss files'
+  tests, the three archon files, tests/app/chest-show/ and the six guards: 256 files passed, 6,915 tests
+  passed, 3 expected to fail, 1 skipped, 1 todo, exit 0; the skips check PASS.
+- NOT RUN: the whole npm test, a build, any stored ride, the join with the lords' head (not in my clone),
+  `tests/sim/cards/outside-rides.test.ts` (it cannot run in my clone). src/data/MANIFEST.json does not
+  move; no stored ride moves. Free disk 4,958 MB.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 9: `src/app/chest-show/`
 
 Written Dec 10, 2026, 11:14 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 8.
