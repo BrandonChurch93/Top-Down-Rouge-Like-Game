@@ -306,6 +306,14 @@
 // drawn larger than they are cut on the iPad and both phones). The cure is the kit's builder's, not ordered;
 // its owner takes mark and row out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the keeper of the look sample, sample_mapper, on the lead's order of 10:21 AM MT, sm30:
+// "measure the next part of the look sample that has no measure yet, a failing test first where a rule is
+// owed"; the form is that of sm29, "a plain red cannot ride in a round"): 1 place new, the expected fail of
+// tests/lands/look/pause-icons-are-the-kits.test.ts (the look sample's line settings.174: the Save group of the
+// Settings opened from Pause lays the HUD under the dim with the readings its file was composed with, not the
+// run's own). The cure is the screens' second helper's (src/ui/binders/settings.ts), not ordered; its owner
+// takes mark and row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -322,6 +330,7 @@ export const KEPT = [
   { file: 'tests/lands/la5/sign-hit-place.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.107, l.133; the cure is boss_roles_builder\\\'s): the seam hit of the signature of the %s is told the hit with its place', owner: 'boss_roles_builder', lifts: 'O2432' },
   { file: 'tests/lands/la8/helper-files-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\\\'s team\\\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\\\'s that is not built yet): the file\\\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', owner: 'cards_chests_builder', lifts: 'O2391 (the keeper\'s row of Land 8\'s D6, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'kit_builder', lifts: 'O2051' },
+  { file: 'tests/lands/look/pause-icons-are-the-kits.test.ts', how: 'it.fails', name: 'EXPECTED FAIL settings.174 (game-plan/LEAD-RULINGS.md LR398, the Settings opened from Pause lie over the frozen run; the cure is screens_helper_2\\\'s, src/ui/binders/settings.ts, not ordered): where the Settings opened from Pause lay the HUD under the dim, its readings are the run\\\'s own', owner: 'screens_helper_2', lifts: 'no row of OWED yet: handed to the keeper as a row in FORM on Dec 10, 2026 by the keeper of the look sample (the Save group of the Settings over a paused run shows the HUD readings its file was composed with)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
