@@ -2,6 +2,7 @@
 // ride.ts what is ridden and what the watcher writes down). One ride, on the real loop.
 import { rideLimit } from '../../sim/integration/limits';
 import { landLevel } from './level';
+import { brambleCutoff } from './signs';
 
 rideLimit();
 
@@ -9,3 +10,6 @@ rideLimit();
 const FIFTH = 4;
 
 landLevel(FIFTH);
+
+/** The Reliquary Hart's signature, drawn on this ride (signs.ts says what is held and what is not). */
+brambleCutoff(FIFTH);
