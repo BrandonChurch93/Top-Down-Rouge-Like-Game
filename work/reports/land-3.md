@@ -4,6 +4,71 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
+## LAND-3 r6: main of the round B2 under the line, the record of the clearing cure, the mends (1:22 AM MT, Dec 10, 2026)
+
+The lead's ld3p (1:08 AM MT, Dec 10): "MAIN IS NOW 817cc4b7e9933ebde92fd85ac76a8306f95982e7 (the round B2 of
+T62 landed 12:51 AM MT Dec 10; it moves the data set and the stored rides; one known red on it,
+tests/world/bodies/ice-phial.test.ts l.90, the bodies builders); merge it under your line only where your
+order says so or your next piece needs it". My order of ld3n says it: "the Land 3 record: after the main of
+B2". One head over r5 (ef06cb8a34ac72d8907a940b4e6ef9693570cb7a). No file of src/, bots/, data, config or
+plan is written by me in it; no stored ride and no MANIFEST moved by me (main moved both in B2).
+
+| Commit | What |
+| --- | --- |
+| 6ae20b59b8 | the merge of main 817cc4b7 under r5 (no rebase; `-X no-renames`); one conflict, `tests/tools/skips.list.ts` |
+| a3ecfb3ab1 | `tests/lands/la3/find.test.ts`: the stale words of its head mended; this record |
+
+### The merge
+
+- ONE conflict, `tests/tools/skips.list.ts`: main's rows taken whole; the two D1 rows of
+  `tests/lands/la3/giant-leech-bile.test.ts` are gone with main (the enemies' builder lifted mark and row
+  in the sha of his cure, 2e38a8a5, which B2 landed); my D4 row of `tests/lands/la3/queen-call-ride.test.ts`
+  stays (the keeper's row O2447; the cure is mine as J2, not in this head).
+- Free disk before the merge 6,066 MB, after 5,696 MB (the draw the lead warned of: 370 MB here).
+
+### What of Land 3 stands on main now, and what does not
+
+| | State on main 817cc4b7 | In this head |
+| --- | --- | --- |
+| r4 (c8a608da, the watched ride a level) | landed in B2 | under |
+| the clearing cure (f7795ac8, below) | landed in B2 | under |
+| D1, the giant Leech's Lingering Bile | CURED by the enemies' builder (2e38a8a5): the two clauses are plain tests, their rows out, the head's words mended by him | as main |
+| D2, the bots lay no loan | CURED by the riders' builder (6b83ebfc): `bots/riders.ts`, `riderStart` lays `loanAt` | the head of `find.test.ts` mended to say so |
+| D3, the order of level 4's two lessons | NOT on main: the enemies' builder's lift (807f9be3) is not in 817cc4b7 | `first-meetings.test.ts` unchanged: the two expected fails and their rows stand; the words of its head are mended in the round that brings his sha |
+| D4, the Queen's called Mosquitoes attack in her Feeding Reach | r5 is not on main | the expected fail and its row stand; the cure is J2's next piece |
+
+### THE CLEARING CURE, its record (owed since ld3j; the sha was handed and TAKEN for B2 without one)
+
+`agent/land-3-clearing` f7795ac8ba01b122b59952b0d08a1cd5a3d1d3cf, ONE commit over the join 290c4dcc of the
+landing (the lead's ld3j of 8:59 PM MT, Dec 9, on the landing builder's red of 8:55 PM): a clause of the
+watched rides read every body laid after the clearing as a fault, and on the join a regular first SEEN one
+tick past the clearing read as laid after it.
+- RED first, on the join: 9:00:25 to 9:02:26 PM MT, exit 1 (1 failed, 13 passed).
+- GREEN, one script, alone, 9:02:38 to 9:11:56 PM MT: tsc 0; `tests/lands/la3` and the skips' test, 14
+  files, 173 tests (171 passed, 2 expected fails), 506.57 s; `node tools/skips.mjs --check` exit 0 (160
+  rows); build 0 (1010 files); free 6,096 MB.
+- PICK (game-plan/ENEMIES-bosses.md l.612, LR74; game-plan/boss-cards/LA3-blighted-mire.md l.200; l.517 of
+  ENEMIES-behaviours.md: the plan clears the field at a giant's fight and names nothing of a body first
+  seen a tick after): "laid after the clearing" is read as "first seen past it", and only a giant's
+  clearing is the plan's. To undo: read the tick a body was laid from the state where the watcher keeps it.
+
+### MEASURED (alone; 1:11:32 to 1:21:33 AM MT, Dec 10, on the tree of a3ecfb3ab1, the mend of find.test.ts then uncommitted; nothing ran beside it but reads of files)
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/lands/la3 tests/tools/skips.test.ts`: 15 files passed, 177 tests (174 passed, 3
+  expected fails: D3 twice, D4 once), 545.31 s.
+- `node tools/skips.mjs --check`: exit 0 (161 rows).
+- `npm run build`: exit 0 (dist/ holds 1010 files).
+- Free disk after: 5,536 MB.
+
+NOT RUN: the whole `npm test` (T51); every folder but `tests/lands/la3` and `tests/tools/skips.test.ts`.
+main's known red (`tests/world/bodies/ice-phial.test.ts`, the bodies' builder's) is not in what I ran.
+
+### What a player sees
+
+Nothing new: this head moves no rule of the game. D4 stands as r5 wrote it (a player who keeps off the
+Mosquito Queen sees her mosquitoes dive while her Feeding Reach is told), to its cure.
+
 ## LAND-3 r5: the Mosquito Queen's call ridden, and a difference found on it, D4 (6:08 PM MT, Dec 9, 2026)
 
 The lead's ld3h (5:14 PM): "until then the call of the Mosquito Queen on LA3.2, 5 and 9 if a kept-alive ride
