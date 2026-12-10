@@ -1299,6 +1299,8 @@ export const CHARGE_LOOK = 'unbroken_charge';
 export const LANCE_LOOK = 'knight_lance';
 /** The Frost Horn: the look of its shapes, the weapon's id (src/sim/weapons/frost_horn.ts), plain and evolved alike. */
 export const HORN_LOOK = 'frost_horn';
+/** The Blight Curse: the look of its shapes, the weapon's id (src/sim/weapons/blight_curse.ts), plain and evolved alike. */
+export const CURSE_LOOK = 'blight_curse';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
@@ -2124,6 +2126,16 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
  * rules root the cone at his place on the ground (src/sim/weapons/frost_horn.ts) about the way he rides:
  * ridden up the screen it lay over his whole picture. It rests on that word and on no plan line. To undo:
  * drop the row.
+ *
+ * AND THE BLIGHT CURSE'S THREAD (the effects' painter's ask of Dec 10, 2026, 2:28 AM MT, seen by him in the
+ * built game, LA1.1, the computer: "the Blight Curse's thread is drawn through the knight whenever the foe it
+ * strikes stands up the screen from him ... the vine runs from the hooves across horse and rider"): the
+ * curse's capsule, plain and evolved (one look). A cast's first thread is rooted at his place on the ground
+ * (src/sim/weapons/blight_curse.ts, thread: a capsule of no radius, live on the tick of its strike).
+ * PICK (Rule 24: the order of the scene's own list; no plan line; the painter's own pick): the pair, and so
+ * a jump from foe to foe and a return (both ends on one body) with it: the rules' shape does not say which a
+ * thread is, and where one of those crosses him it goes under him too. It stays over every enemy and its
+ * marks. To undo: drop the row.
  */
 export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   ['mutation_steel', 'circle'],
@@ -2131,6 +2143,7 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [LANCE_LOOK, 'capsule'],
   [CHARGE_LOOK, 'capsule'],
   [HORN_LOOK, 'sector'],
+  [CURSE_LOOK, 'capsule'],
 ];
 
 /**
