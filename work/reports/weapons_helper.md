@@ -2,6 +2,85 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE KEEPER'S LOT OF 4:40 PM: THREE CLOSING READS ON MAIN caf5e0f3 (O2705 MET, O969 IN PART, O645 MET); AND WHERE THE RING'S RIDES PART (TICK 32,233) (Dec 10, 2026, 4:47 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing pushed but this record: no src moved, no test laid or
+changed. The whole `npm test` was NOT RUN, no build was made. Disk 2,813 MB free at the end.
+
+### 1. The closing reads (the keeper's mail of 4:40 PM; rows read whole in rev 264, agent/phase2-map 02698b23)
+
+Main caf5e0f39584da7758476ae93e2bed3e05424660, fetched by its full sha, checked out detached; each file ALONE:
+`timeout 1500 nice -n 5 npx vitest run <file>`. All MEASURED.
+
+| Row | File | Passed | Failed | Skipped | Expected-fail | Time | Read |
+|---|---|---|---|---|---|---|---|
+| O2705 | tests/sim/weapons/frostfire_maelstrom_shatter_beat.test.ts | 7 | 0 | 0 | 0 | 1.67 s | MET |
+| O969 | tests/sim/enemies/elite-boar-reach.test.ts | 5 | 0 | 0 | 0 | 72.24 s | IN PART |
+| O645 | tests/sim/enemies/elite-boar-la1.test.ts | 3 | 0 | 0 | 0 | 43.66 s | MET |
+
+- O2705, MET. The row: by the plan's own numbers no elite is still Frozen when the fire ring meets it, so none
+  takes the shatter (BALANCE-weapons.md l.1115, l.1116). Clause (3) of the file, one test a form (elite, giant,
+  boss), holds that a beat `shatter` is said on the fire hit exactly where the body's Freeze still stands by
+  the data, and that the hits at the row's multiple are those ticks and no others. What the data makes of it
+  today, MEASURED by a scratch print in an untracked copy of the file (in tests/sim/enemies, removed): for each
+  of the three forms the ice hit lands on tick 14 and the fire hit on tick 50; the Freeze lasts 23 ticks (an
+  ordinary body's 45; the delay is 36 ticks); it does not stand; beats 0; hits at the multiple 0; both hits
+  48. ONE THING TO KNOW OF THE CLAUSE: it follows the data. It does not hold the count 0; were the data moved
+  so that the Freeze stood, the clause would then ask a beat. So it holds the row's rule and, with today's
+  data, the row's 0.
+- O969, IN PART. The file is a measure and says so ("A MEASURE, NO CURE"). HELD, counts alone: on each of
+  four rides of LA1.1 (the knight who steers and the knight who stands, the bed's two seeds) an elite Boar
+  Raider comes by the level's own slot and is in pursuit; and with the chase taken away he comes into his
+  card's range and begins a tell, on each seed. PRINTED and not held, on main caf5e0f3: the knight who stands,
+  seed 20261202: pursuit 481 ticks, the crowd held him on 0, pushed back on 0; nearest 0.000 L; in range 481
+  ticks from tick 11,049; in touch 392; HIS CENTRE INSIDE THE KNIGHT'S OWN BODY CIRCLE ON 381 TICKS; 3 tells,
+  the first on 11,050; the knight took Raking Pair 3 and contact 11. Seed 20261203: pursuit 621, held 0, back
+  1 (0.31 L); nearest 0.000 L; in range 805 from 11,048; touch 804; INSIDE 793; 6 tells, first 11,082; contact
+  25, Raking Pair 1. The knight who steers: pursuit 7,200 on both seeds, held 3 and 0, nearest 4.800 and
+  2.175 L, never in range, no tell. So the row's first question is answered by a test of main: beside the
+  chase nothing keeps him off the knight (the elites' builder's figures of 7:47 AM come again, to the digit).
+  NOT HELD BY THIS FILE, AND NOT ON MAIN: the lead's ruling on the row (pm185, 8:47 AM: "the chase ends at
+  touch"). MEASURED by `git merge-base --is-ancestor` against caf5e0f3: the enemies' builder's rule 8d451c07,
+  his red-first test 7a08a3b0 and his head 1b7666af are NOT ancestors of main (each exit 1); the two lent
+  tests efc4c42f and fa819034 are (exit 0). So main still lets the elite stand inside a standing knight (the
+  381 and 793 ticks above), and the row's cure rides in his one head of movers, as rev 248 has it. STATED, not
+  run: that no expect of this file fails when that head lands (it holds counts alone; `inside` and `touch` are
+  printed and would move).
+- O645, MET. The row: the elite Boar Raider lays no tell in LA1.1; its owner's pick: the card as written, it
+  does not close on a steered rider. HELD, each ride: an elite of the name came; every tell he began was
+  begun within his card's range (and no nearer than its least); every tell laid a mark of his own on its
+  first tick, none saying `none`; the knight who stands: he came into the range and began a tell; never in
+  range, no tell. THE KEEPER'S QUESTION, WHETHER HE LAYS A TELL IN LEVEL 1 OF LAND 1 BY IT: YES FOR A KNIGHT
+  WHO STANDS, NO FOR THE BED'S STEERING RIDER. Printed: stands, seed 20261202: 3 tells, at ticks 11,050 (0.815
+  L), 11,293 and 11,365 (0.000 L), the range 0.85 L, in range 481 ticks from 11,049, the elite gone on
+  11,541; seed 20261203: 6 tells, the first on 11,082, in range 805 ticks from 11,048, gone on 11,853; steers,
+  seed 20261202: nearest 4.800 L, in range 0 ticks, 0 tells, came 10,800, gone 18,000. NOT HELD by it: any
+  rider between the two (a player who rides and sometimes stops); the steering ride is one seed, by the file's
+  own PICK.
+
+### 2. Where the ring's rides part (the UNKNOWN of the section below, measure 2): tick 32,233
+
+MEASURED by a scratch (tests/sim/enemies/part.scratch.test.ts, untracked, removed; its source kept at
+/tmp/flank/part.scratch.test.ts): LA6.10, seed 20261202, the Steel line's ride as the file rides it, each world
+tick's events, the knight's place and every body (id, kind, state, pose, place, health, at full precision)
+written to a file up to tick 49,852, once on main 57b00891 (112.29 s) and once on 25e755ce, whose src is
+1b7666af's (114.41 s); the two files compared line by line.
+
+- THROUGH TICK 32,232 THE KNIGHT AND EVERY BODY ARE THE SAME TO THE LAST BIT on the two heads. So the body of
+  tick 21,708 (654) is the same body in the same place on both, as the section below says.
+- NOT WHOLLY ONE BEFORE THAT, AND I SAID "ONE": 17 ticks before 32,233 differ, the first tick 5,041, each by
+  one field of one event alone: the place of the `attackBeat` of a Cut-in's strike (enemy_la6_hellhound), by
+  5.7e-14 L at the most. No body, no health and no place of the knight moves by it. UNKNOWN which line of his
+  makes it (his rows O778 and O708 move the Cut-in's lane; not read by me).
+- THE PARTING, TICK 32,233: body 685 (enemy_la6_obsidian_knight, in `move`, 0.68 L from the knight) takes a
+  stride of 0.03 L on main and STANDS on his head, where it stood on tick 32,232. From tick 32,234 the
+  knight's place differs (0.038 L) and every body's by some 1e-4 L; on tick 32,236 main shows a pulse of the
+  Steel line and a hit on body 724 that his head does not; from tick 32,317 the lists differ by a body. BY
+  WHICH RULE: STATED, by the subject of his commit 8d451c07 ("O969: the chase ends at touch; a body that
+  heads for the knight stands once its circle is on his hurt circle (the lead's en32)"), which is what the
+  measure shows: a body in pursuit that takes no stride nearer. Not measured: the line of his code that held
+  it. A rule of the lead's ruling, no fault.
+
 ## THE RING'S RIDE OF LA6.10 READ TO ITS CAUSE (THE LEAD'S wh27): ONE BODY, NOT TWO; A RULE LETS IT STAND; AND THE WEAPONS' BUILDER'S FORM OF THE WITNESS RUN OVER THE ENEMIES' HEAD (Dec 10, 2026, 4:33 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing pushed but this record: no src moved, no test laid. The
@@ -86,7 +165,7 @@ every body in the air within the reach at a pulse that is no boss was pushed (1 
 
 THE VERDICT: NO FAULT, of his head or of main. The plan lets each stand (the clearing at the warning, the
 boss's "None", the planted pose); the thinness is the ride's, and the witness that hung on it is already
-moved off it in the weapons' builder's form (measure 1). UNKNOWN: on which tick between 31,852 and 49,852 the
+moved off it in the weapons' builder's form (measure 1). SINCE MEASURED (the section above, measure 2: tick 32,233). It stood here as UNKNOWN: on which tick between 31,852 and 49,852 the
 two rides part, and by which of his rules; not asked, not read.
 
 ## THE STRAY CAPSULE OVER THE ENEMIES' BUILDER'S HEAD TRACED (THE LEAD'S wh25): A BODY DEAD ON THE PULSE'S OWN TICK; THE WITNESS WIDENED (O2606), ONE HEAD OVER 1df1a7d8 (Dec 10, 2026, 3:45 PM MT)
