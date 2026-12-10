@@ -1,5 +1,64 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 12:15 AM MT: sb10, O1360 THE KEPT RIDE, THE SAVE'S HALF BUILT (8707d525, red first); THE RULING ON O1131 LAID IN CODE (THE STORED WALLET SHOWS)
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** 8707d525c53f14360857548a5a89584c0eb31179 on `agent/signs-b-b319`, six commits over my last (89d0086a). `git diff --numstat 89d0086a 8707d525`: `src/app/save/saves.ts` 95 added, 20 removed; `tests/app/save/saves.test.ts` 205 added, 0 removed; `tests/app/save/tabs.test.ts` 90 added, 12 removed. All three paths are mine. No skip, no todo, no expect of another agent's test moved. Main c0a13e39 is still not merged under (the lead's disk word of 6:26 PM, Dec 9).
+
+### 1. The ruling on O1131: it asked a change of my head, and I made it
+
+- THE LEAD'S WORD (11:44 PM MT, Dec 9, STATED): "YOUR UNKNOWN, ruled from the plan (...H6 l.129, H7 l.131): the stored wallet shows, no change."
+- WHAT THE HEAD DID (MEASURED on 67a96c66, my own tests): a page that could not save and lost its claim kept its memory, so `account()` gave the wallet the store never took (2 where the store held 1). The stored wallet did not show. I read "no change" as "the plan is not changed", not as "the code is right": the code was not what the ruling says. If the lead meant the other, 64c90f55 and 5c57626f are the two commits to turn back.
+- RED (64c90f55, tsc 0): three tests of mine now ask the stored wallet of `account()`; 3 failed, each "expected 2 to be 1".
+- THE CURE (5c57626f): `lose()` and `handOver()` keep memory as an export code before the store is read over it, only on a page that stood under the banner (or whose Retry save was writing); the store is then read as on every page that reads only. A new door, `temporaryExport()`, hands that code; it is null on every other page, null where the code says no more than the store, and gone when the page opens the store again or takes over (H7: "or return to the existing saved profile").
+- EXPECTS OF MY OWN TESTS MOVED, by the ruling: in three tests `account().gold` of that page is asked to be the store's, and the progress the store lacks is asked of `temporaryExport()` where it was asked of `exportCode()`. Each test still asks that progress whole; none asks less.
+- TEETH, each put back byte for byte: every page that loses made to keep a code: the bound "a page that could save has none" red. The code not compared with the store: the bound "nothing beyond the store, no code" red. The code not dropped at `open()`: the first test red.
+- NOT DONE, not my path: no control of the app reaches `temporaryExport()` yet (the row I named to the keeper at 11:13 PM).
+
+### 2. O1360, THE KEPT RIDE, the first half: the body of the run in the save
+
+- WHAT STOOD ALREADY (READ and by the tests that were there): the save keeps the ride from `beginRun` on, takes every checkpoint the rules make (`checkpoint`, `leave`), and a page opened again is offered it (M11, M12.12). The rules' contract names each moment of H2 as a reason (src/sim/contract/types.ts, `CheckpointWhy`: rideStart, beforeHand, beforeChest, afterPick, afterCollect, afterTool, afterRecipe, discovery, bossWarning, bossDeath, runnerExit, revivePrompt, reviveChoice, pause, background, livePlay, end; READ, not run by me one by one). The app hands them over today (src/app/core.ts l.897, l.1765; READ).
+- THE HOLE, MEASURED on 5c57626f by a scratch test and then by the red tests:
+  - in the page that rides, `run()` answered none from `beginRun` on, also after the checkpoint of Pause was in the store. So after Save and leave nothing could show Resume on Title or Main without a reload (G6 l.103).
+  - in a page opened again, `run()` handed the one object `open()` gave. The rules' `resumeSim` steps the state it is given, so that object was the live ride with the reason of an old checkpoint: not what the store held.
+- RED (913ee347, tsc 0): twelve tests, 11 failed, 1 passed (a bound). 6ddbc8b4: one more, 1 failed.
+- THE CURE (7cca4c70, 8707d525), what the save offers now:
+  - `run()`: the ride as a page opened again would read it. What `open()` read, and from then on the last checkpoint the store took from this page; read anew from the record at each call, so the state handed is the caller's own. A checkpoint the store did not take is not offered (G6: "do not claim the run is saved"). A record of another ride than the one under way is not offered as it.
+  - `canResume()`: I1's answer (l.141) for every frame, from one reading for each record. PICK, written at the door: false on a page that reads only and on a page whose loop has thrown (H6 l.129: "starting, resuming ... is disabled there"); `run()` there still says what the store holds.
+  - Save and leave itself needs no new door: `checkpoint(state, why)` with the rules' state of Pause answers `saved`; true, and `run()` is that checkpoint; false, and the last one the store took still stands, the ride still saved (`hasRun()`).
+- THE TESTS, one clause each (tests/app/save/saves.test.ts, the last describe; two in tabs.test.ts):
+  - H2 "Checkpoint at Ride start": the ride just begun is offered at once, as a page opened again reads it.
+  - G6 "Save and leave writes the current paused checkpoint ... without banking or ending anything": offered in the same page, paused, to the hash; wallet and receipts stand.
+  - H4 "Resume restores ...; no offline simulation": taken up from the offer in the same page and resumed, it rides on to the hash of a ride that paused, resumed and never left.
+  - G6 and H4: a ride taken up, ridden on and saved at a later Pause is offered at that later checkpoint.
+  - G6 "If that write fails ... do not claim the run is saved or discard it".
+  - I1 "Do not show Resume if no usable run exists": new profile, settled, discarded, a ride the store never took; and a ride this build may not read (H9).
+  - I1 at every frame: 50 asks cost at most one reading of a record.
+  - H4, the state offered is its taker's own, in the page that saved and in a page opened again.
+  - A new ride begun over a saved one never offers the old ride's checkpoint under the new ride.
+  - H6: a page that reads only is shown the ride and may not resume it; after its Take over it may. A Take over that asks nobody answers with the ride as the store holds it.
+- ONE EXPECT OF MY OWN TEST MOVED, by the order, to a stricter one: tabs.test.ts, J20, asked `run()` of the page that rides to be none; it now asks the rules' last checkpoint, to the hash.
+- TEETH, each put back byte for byte: a record of another ride offered: 1 red. A page that reads only may resume: 1 red. No memo: 1 red. The kind not asked: 2 red.
+
+**MEASURED on 8707d525, niced 15, one at a time, nothing else running beside each, tree clean:**
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app/save`: 9 files passed, 235 tests passed, 0 failed (220 before: 2 for the ruling's bounds, 13 for O1360).
+- `tests/app` without the save folder: 112 files passed, 1,679 passed, 1 todo, exit 0.
+- The quick list (tests/page, tests/core, tests/engine-math, tests/no-clock, tests/scenes/level/standins, tests/tools, tests/doorways, tests/packs/save-ids, tests/packs/rules, tests/data/worked-settings-equal): 69 files passed, 1,028 passed, 3 expected fail, exit 0.
+- In a real browser: `page-check.mjs`, `frozen-tab-check.mjs`, `hidden-page-check.mjs`: each ALL PASS, exit 0.
+- `node tools/skips.mjs --check` PASS.
+- One reading of a ride's record: 0.21 ms for a record of 33,213 letters (three stretches into the first ride, 28 enemies), on this machine. UNKNOWN on a phone, and late in a ride.
+- NOT RUN: the whole `npm test`, the build, `npm run replay`, the gate, old-build-check.mjs.
+
+**NOT DONE in this half, and whose it is:**
+- A NEW RIDE OVER A SAVED ONE IS NOT REFUSED BY THE SAVE. MEASURED (scratch, 5c57626f): `beginRun` over a ride that was saved and not settled writes the new ride over it: rides 2, receipts 0, the old ride gone with no word. G6 asks Abandon-and-ride with its confirmation there. I laid no guard: the app as it stands has no Resume, so every Ride after a reload takes this path, and a save that refused it would leave the new ride unsaved or under the old ride's id. The second half (the app builder's road) closes it: `settle` from the saved checkpoint's gold, or `discardRun`, before `beginRun`.
+- "saved Abandon uses gold in the saved checkpoint" (G6): the gold is in `run().state`; the reckoning of the retained gold is the rules' and the app's. `settle` with no ride stepping in the page is held by a test that was there (saves.test.ts, "a ride is saved from its start until it is settled or discarded").
+- H4's world on Resume (enemies at the edge, the boss's warning again, the Runner's budget) is the rules' `resumeSim`: I measured one ride of half a stretch, with no boss in it, to the hash, and nothing more.
+- The second half: Title, Main, the Resume panel, Pause's Save and leave (src/app/core.ts and the binders). I asked nothing of core.ts.
+
+Free disk 3,620 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; the lined well (d80a2107) waits on the painter's line; no gate until the lead names a head.
+
 ## Dec 9, 2026, 11:13 PM MT: sb9, O1131 TAKEN AS MY OWN PICK AND CURED (67a96c66, red first): A PAGE THAT COULD NOT SAVE KEEPS ITS TEMPORARY PROGRESS WHEN ITS CLAIM GOES
 
 MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
