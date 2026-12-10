@@ -1,5 +1,215 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 9:19 AM MT (clock read 9:17:51). en4: a body born of another body pays nothing, a ride for each way it is born; R4 and R5 named; Hazard.mark and Hazard.effect
+
+By the lead's order en4 of Dec 9, 8:42 AM MT. Code commit ffb7ecd6af9dd99dc75bdbc90f017b17894882a2, ONE
+commit over main 988badfcc1f3260a6bc346f61221a67cef699955 on the branch agent/enemies-pays, TESTS ALONE (one
+new file, no file of src moved); the commit over it holds this file alone. It stands apart from the held
+0785a1c1 (agent/enemies-coin, the coin's cure): neither holds the other. This file is added to at its top
+on both branches: at the join the two entries are laid one over the other by hand.
+
+WHAT IT HOLDS: tests/sim/enemies/child-pays-nothing.test.ts, 10 tests (5 ways, each on the two seeds of the
+bed, BED_SEEDS), on the REAL LOOP with every module the game's own (src/sim/index buildModules: the pay is
+the field's and the chests' own, no stub's), at a view of 1 by name, each with its own limit of
+RIDE_LIMIT_MS, every loop bounded by the level's own length. The ride's stream `gold.carrier` gives its
+least number at each draw, so every body of the waves carries a coin and a child would pay one if it paid.
+For each way: on the tick the child is first seen, the rider's kill of it (EnemiesModule.kill) is counted in
+stats.kills, the ground holds the gems, coins, pickups and chests it held before, and state.xp and
+state.gold stand as they stood; and the count moves: the kill of a body of the waves of the child's own
+kind, put beside it, lays one gem and one coin.
+ 1. a Summoner's summon (the Coven Hexer's Raise);
+ 2. an elite's summon, the Houndmaster's hound of Kennel Call (and there the elite's own kill lays his one
+    chest: the chests' count moves on that ride);
+ 3. a Splitter's Small Child (the Sand Wraith's brood; the Splitter itself lays its gem);
+ 4. a helper's child, a helper Summoner's summon (born of the form 'helper', and a summon);
+ 5. a helper's child, a helper Splitter's Small Child (the helper Splitter itself lays nothing).
+THE GAME DOES NOT FAIL: all 10 pass on main as it stands. No cure, no finding of a fault.
+
+RED ON A MUTANT (MEASURED 8:49 AM on ffb7ecd6, the file alone, each mutant put back): paysNothing of
+src/sim/enemies/index.ts (l.2063) without `isSummon(e)`: 4 failed, 6 passed (1 and 2, both seeds);
+without `aiOf(e).small === 1`: 4 failed, 6 passed (3 and 5, both seeds); without `e.form === 'helper'`: 10
+passed, for a helper's body is refused a second time by the field's own drop (src/sim/field/index.ts l.1017);
+without that clause AND without the field's (a probe in another owner's file, put back, not committed): 2
+failed (5, "the helper Splitter itself lays nothing"), 8 passed. So a helper's CHILD is held by its being a
+summon or a Small Child; a helper Summoner's summon is held three times over.
+
+THE TESTS THAT HOLD IT TODAY, by way (before this file):
+- a Summoner's summon: tests/sim/enemies/wiring.test.ts l.216 ("a Summoner's summon comes with no touch in
+  its grace, and pays nothing when it is killed"): no call of field.drop at its kill, on the bed's stub
+  field; no chest is asked there.
+- a Splitter's Small Child: tests/sim/enemies/wiring.test.ts l.173 ("its Small Children walk, touch as
+  Graze and pay nothing"): the same, on the stub.
+- an elite's summon: tests/sim/enemies/elites/children-loop.test.ts l.74 and l.126 (the elites' builder's:
+  the six summoning elites, the Houndmaster among them, on the levels that bring them, on the real loop with
+  the real field: "the kill of his child lays no gem, coin, pickup or chest").
+- a helper's child: NONE before this file. Written: 4 and 5.
+- on the real field and the real chests, a Summoner's summon and a Small Child: NONE before this file.
+
+A FACT read on the way, not a fault of the pay and not built on: a helper Splitter's Small Child is born of
+the form 'regular', not 'helper' (src/sim/enemies/splitter.ts l.181 hands spawnChild a parent of null, the
+Splitter being dead at the rise; childForm, index.ts l.1808, reads the parent). It pays nothing (test 5). It
+is therefore counted in no helper cap of a boss (src/sim/boss/index.ts l.2699 counts form 'helper'). l.699
+speaks of the pay alone. MY PICK: leave it; a word of the lead's if the cap should count it.
+
+O450, THE OTHER TWO (tests of main, named; nothing written):
+- Hazard.mark: tests/sim/enemies/chevrons.test.ts l.129; tests/sim/enemies/charger.test.ts l.51.
+- Hazard.effect: tests/sim/enemies/patch-word.test.ts l.42; tests/sim/enemies/wayout.test.ts l.662;
+  tests/sim/enemies/m9.test.ts l.153.
+
+R4 AND R5 OF THE TOLD-BLOWS ORDER (their words, from this file's entries of Dec 7, 9:09 PM and 10:59 PM):
+- R4: ride the boss bed's 16 rides with the boss's way-out READING EnemiesModule.toldBlows (his reader
+  merged under my head), my list and tests/sim/boss whole, and his count of the locks a guard's told blow
+  turns, card by card (his J 89: of 157 locks on those rides 75 stood beside a guard in its tell that had
+  laid no hazard).
+  NOT HOLDABLE ON MAIN, A FINDING (STATED, by rg and by read of main 988badfc): no file of src outside
+  src/sim/contract and src/sim/enemies calls toldBlows. The boss's way-out, src/sim/boss/index.ts, wayOut
+  l.1022 and wayOutOf l.1040 to l.1100, counts the boss's own mark, the solids and its own body; it reads
+  no state.hazards of a guard and no told blow (its PICK of l.1004: "no mark of the boss is live while a tell
+  is laid"; ENEMIES-bosses.md l.144 asks a path clear of "every mark live then"). So the answer the contract carries has no reader, and R4
+  needs a change in the boss builder's file: the reader, in wayOutOf.
+  WHAT IS HELD ON MAIN OF MY SIDE: tests/sim/enemies/told-blows.test.ts (47 tests): the entries are the
+  hazards the strikes then lay; the call changes no state (the same ride of the real loop with and without a
+  reader asking every step, the same checkpoints); nothing of the enemies' hurts unsaid on that ride.
+- R5: the shot's WORKING PICK in toldBlows (a shot's entry is the whole ground one ray's shot crosses from
+  its release to the end of its travel, one entry a ray; marked PICK in src/sim/enemies/skirmisher.ts l.424
+  with ENEMIES-behaviours.md l.39), to be read again after the boss builder's count. With no reader there is
+  no count to read it against: MOOT until a reader stands; it stays the lead's working pick, held by
+  told-blows.test.ts l.277 (a mutant that gave the first step's piece alone was red, 10 failed, Dec 7).
+  CLOSED as moot.
+
+MEASURED alone on ffb7ecd6, nothing beside it, niced, 8:49:29 to 9:17:44 AM MT:
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies, tests/sim/director) at 0.75: 234 files, 6360 passed, 0 failed, 1 skipped, 1 todo.
+- my list at 1.00: 234 files, 6357 passed, 0 failed, 2 skipped, 1 todo.
+- npm run build: exit 0.
+The skips and the todo are main's own; none is new.
+NOT RUN: the whole npm test (the other owners' lists); the stored rides (no file of src is moved: no ride
+can move by this sha, STATED, not measured); the mutants above were run on the one file, not the whole list.
+src/data/MANIFEST.json: not moved. No ride stored. tests/sound/owed.json: not moved (no sender added).
+PICKS: none new (216 marks in 25 files of mine, as main).
+OUTSIDE MY FOLDERS: this file alone.
+## Dec 9, 2026, 6:46 PM MT (clock read 6:46:08). en13 to en18: four giants carry their land's rule (O2358, 4 of 7); Land 2's D3 and D4; the marks of Lands 2, 3 and 6 lifted
+
+THE ONE SHA: 2e38a8a59eec77807fd60c078df157a1c2320568 on agent/enemies-lands (pushed 5:27 PM MT), twelve
+commits over the carve e4963e9b by first parent. Main 988badfc is under it; nothing rebased, nothing forced.
+This record is one commit over it, this file alone.
+
+IT STANDS OVER (each merged by its full sha, --no-ff): Land 3 41562e71648a557fcd239d077f833e77d15a2ff2,
+Land 2 34eeaf9c then 1fafb65b29e06facf237e8969bc478997b41b39f, Land 6 7f1f3edb then
+cb8871f08c01cbbe2ca6b6dc4e524e8a741a261f, Land 7 451e615673cf9f7f76e6dbccf7ce0b46ca1fec4b. NOT over Land 8
+(the lead's R60 of 5:23 PM), NOT over the data head (level 4's order is the next sha).
+
+WHAT IT HOLDS, a commit a row
+1. faa6130e4a: tests/sim/enemies/giants-lands.test.ts, 22 tests, written first. MEASURED without the cure:
+   14 failed, 8 passed. With it: 22 passed.
+2. a30120416b: the cure.
+   - lands/la2.ts `snags`: the Giant Briar Thrall lays a Briar Snag at the feet its Giant Hook ends on.
+   - lands/la3.ts `bile`: the Giant Marsh Leech leaves a Lingering Bile pool where its card ends, none where
+     the card was blocked.
+   - lands/la6.ts: the Giant Hellhound and the Giant Iron Juggernaut carry Cinder Fall, through
+     enemies.kill as the boss builder asks it (his mail of 3:28 PM): no new word of the contract.
+   - rules.ts: RULES = snags, bile, ridges, shards, glamour, formation.
+   - index.ts followUp: a boss's body holds no place and its bag is neither read nor written.
+   - index.ts kill: a middle giant's death is its fight's end, the land's effects are cleared before its own
+     Cinder Fall is laid. index.ts move: the effects are cleared where the arena is over.
+   - landrule.ts: effectsCleared spends the snags of the hand too; `arenaOver`.
+   - lands/shared.ts siteFree: a slowing patch of no rule, in its tell or live, bars a site (D3).
+   - tests/sim/enemies/land-frame.test.ts (six rule names) and site-solid.test.ts (the control's one
+     exception) mended to the new clauses.
+3. af4eb0a3af, 74818400d7: Land 3 merged; its D1 lifted (2 marks, 2 rows).
+4. fa9c7f939e, 6a9ebe3ebf: Land 2 34eeaf9c merged; D1 (1), D3 (2), D4 (8) lifted, 11 rows; one line of
+   tests/lands/la2/level-2-ride.test.ts by the Land 2 team's yes of 4:14 PM (`rallies` is the boss's own
+   marks, `h.owner === 'boss'`).
+5. 64dbf0d3d2, 2267758086, 6f57939440: Land 6 merged twice; its D1 lifted (1 mark, 1 row).
+6. d1ecd2584d: Land 7 merged; its D1 (level 4's order) stays.
+7. 688df52e9c, 2e38a8a59e: Land 2 1fafb65b merged; D4 of level-5-, 7- and 9-kiter, D3 and D6 of
+   level-6-kiter lifted (5 marks, 5 rows). D6 is the elites builder's row; lifted by the lead's yes (en17)
+   because the ride no longer shows it under the cure of D3: 77 slowing patches, 45 pairs on one site, the
+   least wait 100 ticks, the site's rest 90 (MEASURED, level-6-kiter alone).
+
+MARKS LIFTED, 19: Land 2 D1 x1, D3 x3, D4 x11, D6 x1; Land 3 D1 x2; Land 6 D1 x1.
+MARKS LEFT, mine, 5, all level 4's order (O2359): Land 2 D2, Land 3 D3 x2, Land 6 D2, Land 7 D1. Not under
+this sha: Land 8 D1, Land 4 D1 (da4864a2), the same row. Left and not mine: Land 2 D5.
+
+MEASURED, the whole run ALONE on 2e38a8a5, 5:16:25 to 6:44:50 PM MT, niced
+- tsc --noEmit: exit 0.
+- own tests (tests/sim/enemies, tests/sim/director) at the view 0.75: 240 files passed; 6403 passed,
+  1 skipped, 1 todo, 0 failed (5:28:00 to 5:40:58).
+- the same at the view 1.00: 240 files passed; 6400 passed, 2 skipped, 1 todo, 0 failed (to 5:54:47).
+- npm run build: exit 0, built in 38.10 s.
+- seven named files of other owners that read my modules: 7 files, 204 passed.
+- tests/sim/boss/warning, lords/vane-entrance, weapons/blight_curse.real, tests/sim/field: 33 files,
+  425 passed, 1 skipped.
+- tests/sim/contract, tests/world/marks and the named mark files: 238 files, 3913 passed.
+- the readers of the land rules' names and tests/tools/after-push: 7 files, 91 passed.
+- tests/sim/boss/giant and the boss files that name landRule, Cinder or rulesDied: 16 files passed,
+  1 skipped; 386 passed, 3 skipped, 2 todo.
+- tests/lands (Lands 2, 3, 6, 7) and tests/tools/skips.test.ts: 28 files passed; 194 passed, 6 expected
+  fail (the 5 left of mine and Land 2's D5), 0 failed (6:29:03 to 6:44:48).
+- node tools/skips.mjs --check: exit 0, PASS, 144 places, 144 rows.
+- the stored rides, node tools/replay.mjs over replays/ and judged/: 5 PASS, 16 FAIL of 21; every one of
+  the 21 records is identical to the carve's (replay-l.json against replay-h.json). NO STORED RIDE MOVES by
+  this sha; the 16 moved before it, by pieces already taken.
+- THE KNOWN RED, word for word, over those 16 rides: tests/capture/players-ride.test.ts 16 tests
+  ("<ride> passes the guard, played whole"), tests/ui/ride-list.test.ts 1, tests/ui/words-made.test.ts 1,
+  tests/scenes/level/numbers-cut.test.ts 1: 4 files failed, 43 passed, 1 skipped; 19 tests failed, 999
+  passed, 4 skipped. The same 4 files and 19 tests as on the carve.
+- src/data/MANIFEST.json: not moved (the same as main 988badfc's and the carve's).
+- PICK marks in my files of src/sim/enemies and src/sim/director: 220 in 29 files.
+- trailer check over 988badfc..HEAD: no line with an empty middle field.
+
+SAID OF THAT RUN: by the lead's en18 (3) I pushed while it went, and for the push fetched three tips by
+full sha (commits and trees alone) and read two merge-trees (5:24 to 5:28 PM, during the rides step and the
+first minute of the own tests); at 6:17 PM I wrote the list of the readers step, which had been overwritten
+by an older output. The rides step took 11 min 18 s (11 min 20 s on the run before). No time-limit red showed.
+
+NOT RUN: npm test whole. By name not run: tests/app (but elite-cue), tests/bots beyond the ride-reading
+list, tests/data (but two files), tests/sound (but glamour), tests/ui and tests/scenes beyond the named
+files, tests/sim/weapons, rider, integration beyond the named files, tests/pipeline, tests/tools beyond
+skips and after-push, tests/lands/la8 on this sha.
+
+FILES OUTSIDE MY FOLDERS
+- tests/lands/la2, la3, la6 and tests/tools/skips.list.ts: marks and rows lifted, by R47 and R53.
+- tests/lands/la2/level-2-ride.test.ts, one line: the Land 2 team's yes, 4:14 PM.
+- level-6-kiter's D6: the lead's yes, 5:05 PM.
+- by the merges of the land heads alone, not by my hand: bots/ (4 files), tests/bots (4),
+  src/sim/enemies/elites/cards.ts and its test (the Judicator's Star-Turn), work/reports of the lands.
+
+PICKS, each with its reason
+1. A giant's Lingering Bile is asked at its card's end and the giant holds no claim through its Cut-in
+   (lands/la3.ts; l.550 speaks of a regular's claim).
+2. An arena's boundaries are the clearing of a fight's warning and the fight's end; a middle giant's end is
+   inside the killing hit, and its own Cinder Fall is laid after the clearing and stands (landrule.ts
+   arenaOver; l.517).
+3. A slowing patch of no rule bars a site while it waits or stands (lands/shared.ts; l.519 names no phase).
+4. Cinder Fall for the two giants of Land 6 comes through enemies.kill; no new word of the contract.
+5. O645: the elite Boar Raider's Raking Pair stays as its card writes it; a change would move every stored
+   ride of Land 1 and is the lead's.
+6. Land 8 off this sha (R60): its head c250d6f2 reds at the join in 6 tests by pieces taken before this one
+   (MEASURED: red with my cure's src taken back, red with the Judicator's cards.ts taken back, green with
+   src/sim of its own head).
+
+WHAT A PLAYER SEES
+- Land 2: the Giant Briar Thrall's Hook leaves a Briar Snag where it ends; no snag is laid over the Briar
+  Witch's glyph; no snag waits or stands once a boss's warning has cleared the field or a fight has ended.
+- Land 3: the Giant Marsh Leech leaves its pool of bile where its lunge ends.
+- Land 6: the Giant Hellhound and the Giant Iron Juggernaut drop Cinder Fall where they die.
+
+NOT DONE
+- O2358's other three giants (Lands 4 and 5; shards.ts is Land 5's team's by the lead's word).
+- O2359, level 4's order in all 8 lands: the next sha, over the data head by a merge of its full sha (the
+  MANIFEST moves by that merge), with the marks of Lands 2, 3, 4, 6, 7, 8.
+- O2428 (Land 8's D7, a guard walks through the Hierarch): the round after B2.
+- O2421 (tier.ts onto tougherTierFromS): waits on the landing of the data.
+- Land 8's question on src/sim/director/file.ts: answered by mail after this record.
+
+SLIPS
+- The first whole run of this piece (begun 4:29:46 PM on d1ecd258) was stopped at 4:46:46 PM for en16's two
+  heads and thrown away.
+- Three mails to owners between 3:47 and 4:00 PM carried a stamp with no clock read; two more at 6:02 and
+  6:33 PM named the hour by the other's stamp and said so.
+- An earlier count of "40 files" of the carve's readers was 57.
+
 ## Dec 9, 2026, 3:17 PM MT (clock read 3:17:49). en10 / en11: the land rules carved into a file a land (lands/shared.ts, la2.ts, la3.ts, la6.ts); the contract's one line of `patch`
 
 By the lead's en10 (1:51 PM MT) and en11 (2:01 PM MT) of Dec 9. Branch agent/enemies-lands, made from the

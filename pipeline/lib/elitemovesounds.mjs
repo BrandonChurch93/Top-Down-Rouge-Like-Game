@@ -22,14 +22,25 @@
 // no line of the kind above. The view holds for it (onDeath) the cues of the regular's move that a death
 // starts (the cues whose name opens with the name of the regular's attack, with their lines of the trigger of
 // the row `deathTrigger`: the key names the body and the beat of its split, the form is the signal's) and the plan's words of the
-// card's sound, which must stand once in the card's own block (the row `deathSound`). No line is made for a
-// second cue: no signal of the rules names it. It stops by name when the words no longer stand so, when no cue
-// of the regular's move is started at a death, and when the card before such a card is not played at a death.
+// card's sound, which must stand once in the card's own block (the row `deathSound`). It stops by name when
+// the words no longer stand so, when no cue of the regular's move is started at a death, and when the card
+// before such a card is not played at a death.
+//
+// The second cue of such a card (`second`, the mapper's row O1380): where the card's own block gives a second
+// cue (the words of the row `secondCue`, which must stand once in it), the rules say its moment as one beat of
+// the card's own attack (the trigger of the row `trigger`, the beat of the row `secondBeat`; the enemies'
+// tests/sim/enemies/brood-second-cue.test.ts holds the signal). The view holds for it one line a body under
+// each cue of the first cue: the body of the first cue's line, the card's attack, the beat, joined as the
+// sound's list joins a key; and the plan's words of the second's sound (the row `secondSound`), which must
+// stand once on the line of the card's sound. The plan's sound list gives the second cue no row and so no
+// level: none is held, the words are. It stops by name when the second's words do not stand on the line of the
+// card's sound, when the beat is no beat of the trigger's lines, when a line of the sound's list starts a cue
+// by the same key already, and when no card played at a death gives a second cue at all.
 import { parseTsv } from './util.mjs';
 
 export class EliteMoveSoundError extends Error {}
 export const ELITE_MOVE_SOUNDS_HEADER = ['what', 'words', 'why'];
-const WHATS = ['rule', 'rate', 'count', 'elite', 'giant', 'trigger', 'death', 'deathTrigger', 'deathSound'];
+const WHATS = ['rule', 'rate', 'count', 'elite', 'giant', 'trigger', 'death', 'deathTrigger', 'deathSound', 'secondCue', 'secondSound', 'secondBeat'];
 const NUM = '\\d+(?:\\.\\d+)?';
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -160,7 +171,35 @@ export function readEliteMoveSounds(where, soundPlan, cardsPlan, behaviours, tri
     onDeath.order.push(card);
     onDeath.cards[card] = { regular: c.regular, trigger: W.deathTrigger, cues: found, words: W.deathSound };
     deathProv[card] = { line: at[0] };
+
+    // The second cue, where the card's block gives one.
+    const secondAt = [];
+    let secondTimes = 0;
+    for (let i = from; i < to; i++) {
+      const n = cardLines[i].split(W.secondCue).length - 1;
+      if (n) { secondTimes += n; secondAt.push(i + 1); }
+    }
+    if (secondTimes === 0) continue;
+    if (secondTimes !== 1) throw new EliteMoveSoundError(`${view}: the words "${W.secondCue}" stand ${secondTimes} times in the card "${card}" (${cardsPlan.path}:${from}); once is needed`);
+    const soundLine = cardLines[at[0] - 1];
+    const times = soundLine.split(W.secondSound).length - 1;
+    if (times !== 1) throw new EliteMoveSoundError(`${view}: the words "${W.secondSound}" stand ${times} times on ${cardsPlan.path}:${at[0]}, the line of the sound of the card "${card}"; once is needed`);
+    if (!W.deathSound.includes(W.secondSound) || W.deathSound === W.secondSound) throw new EliteMoveSoundError(`${where.path}: the words of the row "secondSound" are no part of the words of the row "deathSound"`);
+    const beats = new Set(Object.values(triggers.cues).flat().filter((l) => l.trigger === W.trigger).map((l) => l.key.split(triggers.join).at(-1)));
+    if (!beats.has(W.secondBeat)) throw new EliteMoveSoundError(`${where.path}: "${W.secondBeat}" (the row "secondBeat") is no beat of a line of ${W.trigger} in the sound's list (${[...beats].join(', ')})`);
+    const second = {};
+    for (const [cue, list] of Object.entries(found)) {
+      second[cue] = list.map((l) => {
+        const key = [l.key.split(triggers.join)[0], c.attack, W.secondBeat].join(triggers.join);
+        for (const [had, lines] of Object.entries(triggers.cues)) if (lines.some((x) => x.trigger === W.trigger && x.key === key)) throw new EliteMoveSoundError(`${view}: the cue ${had} is started by "${key}" already; the second cue of the card "${card}" would start a cue twice`);
+        if (Object.values(cues).some((lines) => lines.some((x) => x.key === key))) throw new EliteMoveSoundError(`${view}: "${key}" is a line of an elite form's move already; the second cue of the card "${card}" would start a cue twice`);
+        return { trigger: W.trigger, key };
+      });
+    }
+    onDeath.cards[card].second = { trigger: W.trigger, beat: W.secondBeat, cues: second, words: W.secondSound };
+    deathProv[card].second = { line: secondAt[0], words: W.secondCue };
   }
+  if (!onDeath.order.some((card) => onDeath.cards[card].second)) throw new EliteMoveSoundError(`${view}: no card played at a death gives a second cue (the words "${W.secondCue}" stand in the block of none)`);
   const counts = { cards: order.length, cardsWithLines: order.filter((c) => cards[c].lines > 0).length, ownSounds: own.length, giantCards: giants, cues: Object.keys(cues).length, lines: count, onDeathCards: onDeath.order.length };
   return {
     value: { rate, trigger: W.trigger, order, cards, cues, onDeath, counts },

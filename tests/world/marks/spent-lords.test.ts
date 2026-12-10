@@ -16,13 +16,14 @@
 //     no core, no line of the beam's own. WHERE THE BEAM'S LINE IS NOT HANDED OR LIES OUTSIDE THE FAN the
 //     strike that hurts falls back to the cone without the word (sweep.ts, beamHolds); a spent mark must
 //     not: its outline stays the print's (a line that jumps between two shapes is no fixed outline).
-//   - A PIECE OF A BENT BOLT (in this main each piece is a lane with round ends of its own: the one line of
-//     MARKS 72 and 82, bolt-one.ts, is in no main): spent, in its tell or in its strike, it lays its own
-//     outline whole and nothing inside it, whatever the contract's words of the bolt beside it say
-//     (boltPath, boltTold, boltOver). The seam where two spent pieces meet waits for the one line (the
-//     lead's look of MARKS 84, Dec 6, 2026, 9:50 PM MT: "(b) the seam of a listless spent bolt waits for
-//     BOLT_ONE: YES"): the three clauses of the one outline this file held on its first head are left out
-//     here and come back with that line.
+//   - A PIECE OF A BENT BOLT: spent, in its tell or in its strike, it lays its own outline as its tell lays
+//     it and nothing inside it, whatever the contract's words of the bolt beside it say (boltPath,
+//     boltTold, boltOver). Until MARKS 200 each piece was a lane with round ends of its own and that
+//     outline the whole capsule's; since MARKS 200 (bolt-one.ts, the lever BOLT_ONE.inGame on, PICK 85 (d))
+//     a piece's tell lays its share of the one line, and so does its print: the pieces of a spent bolt
+//     wear ONE outline (the lead's look of MARKS 84, Dec 6, 2026, 9:50 PM MT: "(b) the seam of a listless
+//     spent bolt waits for BOLT_ONE: YES"). The clause below is as it was written: it asks the tell the
+//     game lays. That the tells' outlines together are one outline is bolt-one.test.ts's.
 //   - Each of them: the line above the bodies as the mark's with no word of being seen.
 // THE LOOK IS RULED (the lead, Dec 6, 2026, 5:56 PM MT: "THE LOOK IS shell ... cold and dark are DROPPED ...
 // shell ALONE on the beam of a lord and on the bent bolt"): the first writing of this file asked the three

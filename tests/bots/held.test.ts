@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import { LAID_STATUSES } from '../../src/sim/contract/index';
 import type { CapRowName, Enemy, LevelId, RunStart, SimData, State } from '../../src/sim/contract/index';
+import { REVEAL_SCHEDULE, loanAt } from '../../src/sim/cards/pool';
 import { WINDOW_NAME } from '../../bots/command';
 import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, readModelSeeds } from '../../bots/plan';
@@ -182,10 +183,15 @@ describe('one ride of a rider who holds a weapon', () => {
     expect(heldWell(ride)).toBe(true);
   }, LOOP_MS);
 
-  it('leaves a ride of the first table as it was: no loan, and no word of a held weapon in it', () => {
+  // Until Dec 9, 2026 the riders' start laid no loan and this read "no loan" (toBeNull). The rider now starts a
+  // level as a player of the app does (bots/riders.ts, riderStart: game-plan/GAME-PLAN-exact-rules.md l.67,
+  // l.75), and the first of the held levels is one the reveal schedule lends on: the ride carries the level's
+  // own find, by the rules' own function, and the weapon of --holds no more than before.
+  it('leaves a ride of the first table with the find its level lends alone, and no word of a held weapon in it', () => {
     starts.length = 0;
     const ride = levelRide(setup, level, window, seedFrom);
-    expect(starts[0]!.loan).toBeNull();
+    expect(starts[0]!.loan).toBe(loanAt(level, starts[0]!.poolUnlocks));
+    expect(REVEAL_SCHEDULE.find((row) => row.level === level)?.weapon ?? null).toBe(starts[0]!.loan);
     expect('held' in ride).toBe(false);
     expect(heldWell(ride)).toBe(false);
   }, LOOP_MS);

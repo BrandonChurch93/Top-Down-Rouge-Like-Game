@@ -329,6 +329,12 @@ export function shapeFacts(): ShapeFacts {
  * THE WILD HUNT NEVER STOOD ON IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): every
  * picture it lays stood in the common pack before its painter was named (the falcon and its edge, the Thunder
  * Bell's crackle, the Longbow's arrow; tests/world/effects/hunt.test.ts holds it). A working look as the others.
+ * THE IRON SNARES HAVE LEFT IT, base and the Maw of the Pit together (RULE 24 (1) and (4), MY PICK, written in
+ * work/reports/effects_painter.md; my record of Dec 9, 1:41 PM (5): "Each look leaves the list in one sha with its
+ * test and a sheet from the pack, as the Falcons did"): its two pictures, the trap and the Maw's jaws, stand in
+ * the shared pack since the sheets builder's f7e6cb2c (tests/world/effects/snares.test.ts holds both), and the
+ * scene lists its circles on the ground (src/scenes/level/kinds.ts, GROUND_SHAPE_LOOKS). The iron stays at the
+ * plan's cap (game-plan/BALANCE-weapons.md l.1211 names the snares). A working look, as the others.
  * THE STORMWARD SNARES HAVE JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
  * bolt is told from a sprung snare by the rules' word `bolt` alone (WeaponShape.what, the contract builder's
  * 25420c13), which no shape says before the weapons builder's sha, and its snares lie on the ground by the
@@ -336,7 +342,7 @@ export function shapeFacts(): ShapeFacts {
  * the shared pack since the sheets builder's f7e6cb2c. It leaves in one sha with its test and a sheet
  * (tests/world/effects/stormward.test.ts holds the wait).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):

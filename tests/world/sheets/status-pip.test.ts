@@ -50,6 +50,17 @@ describe('the stack pip of Chill: the part\'s folder', () => {
     expect(out.trim().split('\n').pop()).toBe('draw.py --check: whole');
   });
 
+  it('carries no line number of a file of another owner: a line added to his file moves nothing here (the landing builder, Dec 9, 2026, 6:54 PM MT)', () => {
+    // MEASURED by him on the dry join of B2: the marks painter's 3a7372d1 lengthened src/world/marks/status.ts by
+    // a line, the pick of part.json said that file's line of STATUS_PIP.r, and `draw.py --check` turned red with
+    // nothing of the pip changed. The pick names his words (STATUS_PIP.r, STATUS_MARK, sizeL); the folder's own
+    // file keeps its lines.
+    const m = JSON.parse(read(`${FOLDER}/part.json`).toString()) as { size: { pick: string } };
+    const numbered = [...m.size.pick.matchAll(/([\w./-]+\.(?:ts|json|py|md)) l\.\d+/g)].map((hit) => hit[1]!);
+    expect(numbered.filter((file) => !file.startsWith('assets-src/status-mark/'))).toEqual([]);
+    for (const word of ['src/world/marks/status.ts', 'STATUS_PIP.r', 'STATUS_MARK', 'assets-src/marks/status/pack.json', 'sizeL']) expect(m.size.pick, word).toContain(word);
+  });
+
   it('is a part made by code of the pack every land loads, at the five marks\' px a L and closer cut, the least square that holds the code\'s pip', () => {
     const m = JSON.parse(read(`${FOLDER}/part.json`).toString()) as { part: string; pack: string; made: string; size: { px: number; L: number; closer: string }; frames: { name: string; file: string }[] };
     const five = JSON.parse(read(`assets-src/${STATUS_PICTURE.part}/part.json`).toString()) as { size: { px: number; L: number; closer: string } };

@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { RIDER_AT } from '../../../src/app/title-art';
+import { RIDER_AT, paintingOf } from '../../../src/app/title-art';
 import rules from '../../../src/data/ui/rules.json';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own. This file decodes
@@ -30,13 +30,17 @@ const TITLE = 'src/ui/layouts/title';
 const PAINT_ALPHA = 8;
 
 interface Sides { left: number; right: number; top: number; bottom: number }
-interface Rec { file: string; size: [number, number]; bleed: Sides; inner: [number, number]; take: string; take_sha256: string; sha256: string; picks: { LOWER: number } }
+/** Where he stands in one family's painting: shares of that painting's width (`foot_middle`, `width`) and height (the rest). */
+interface Place { painting: string; painting_sha256: string; painting_size: [number, number]; layout: string; foot_line: number; foot_middle: number; height: number; width: number; bleed: number; hooves: number }
+interface Rec { on_painting?: Record<string, Place>; file: string; size: [number, number]; bleed: Sides; inner: [number, number]; take: string; take_sha256: string; sha256: string; picks: { LOWER: number } }
 interface El { name?: string; box?: number[]; children?: El[] }
 
 const text = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
 const sha = (path: string): string => createHash('sha256').update(readFileSync(join(ROOT, path))).digest('hex');
 const rec = JSON.parse(text(RECORD)) as Rec;
-const shapes = rules.shapes as unknown as Record<string, { px_per_pt: number }>;
+const shapes = rules.shapes as unknown as Record<string, { px_per_pt: number; pt: [number, number] }>;
+/** Where the kit's originals lie, and its rows (the kit builder's; read here, never written). */
+const KIT = 'assets-src/ui-kit';
 
 const find = (els: El[] | undefined, name: string): El | null => {
   for (const el of els ?? []) {
@@ -109,5 +113,52 @@ describe("the Title's painted rider, as its record says it", () => {
     expect(painted(picture.height - 1)).toBe(0);
     // He stands in the bleed: paint lies below the inner box.
     expect(painted(rec.inner[1] + 1)).toBeGreaterThan(0);
+  });
+
+  // THE SCREENS APP BUILDER'S NEED (his word of Dec 9, 2026, 3:44 PM MT, on the pick that the rider's layer is pinned
+  // to the PAINTING, one place a window: "for each of the four families of the painting, by name, the place of the
+  // foot's line and of the foot's middle as shares of that painting's height and width, and the rider's height as a
+  // share of the painting's height (and the bleed under the foot)"; his code reads them by name and types no number).
+  // The place is the one of the sheets the lead took: the family's painting laid to cover its reference window, the
+  // picture laid by the kit's rule in the layer's box of the Title's first moment there. `foot_line` is the lower
+  // edge of that box (the kit lays the bleed under it); `hooves` is the lowest row of his paint, inside the bleed.
+  it('for each family of the painting, by its name, the record says where he stands in that painting, in shares of it', () => {
+    const kit = (JSON.parse(text(`${KIT}/kit.json`)) as { rows: Record<string, { original: string; size: [number, number] }> }).rows;
+    const families = Object.keys(shapes).filter((family) => kit[paintingOf(family)] !== undefined).sort();
+    expect(families.length).toBeGreaterThan(0);
+    expect(Object.keys(rec.on_painting ?? {}).sort()).toEqual(families);
+    const picture = decodePng(readFileSync(join(ROOT, rec.file)), rec.file);
+    let lowest = -1;
+    for (let y = picture.height - 1; y >= 0 && lowest < 0; y--) for (let x = 0; x < picture.width; x++) if (picture.data[(y * picture.width + x) * 4 + 3]! > PAINT_ALPHA) { lowest = y; break; }
+    for (const family of families) {
+      const place = rec.on_painting![family]!;
+      const row = kit[paintingOf(family)]!;
+      expect(place.painting, family).toBe(`${KIT}/${row.original}`);
+      expect(sha(place.painting), family).toBe(place.painting_sha256);
+      expect(place.painting_size, family).toEqual(row.size);
+      expect(place.layout, family).toBe(`${TITLE}/first_ride_${family}.json`);
+      const px = shapes[family]!.px_per_pt;
+      const [w, h] = shapes[family]!.pt.map((v) => v * px) as [number, number];
+      const [pw, ph] = row.size;
+      // the painting laid to cover the window, its middle on the window's middle
+      const f = Math.max(w / pw, h / ph);
+      const offX = (pw * f - w) / 2, offY = (ph * f - h) / 2;
+      const box = find((JSON.parse(text(place.layout)) as { elements: El[] }).elements, RIDER_AT)!.box!.map((v) => v * px);
+      const s = drawnAt({ width: box[2]!, height: box[3]! });
+      const left = box[0]! + (box[2]! - rec.inner[0] * s) / 2, top = box[1]! + (box[3]! - rec.inner[1] * s) / 2;
+      expect(place.foot_line, `${family} foot_line`).toBeCloseTo((top + rec.inner[1] * s + offY) / (ph * f), 5);
+      expect(place.foot_middle, `${family} foot_middle`).toBeCloseTo((left + rec.inner[0] * s / 2 + offX) / (pw * f), 5);
+      expect(place.height, `${family} height`).toBeCloseTo(rec.inner[1] * s / (ph * f), 5);
+      expect(place.width, `${family} width`).toBeCloseTo(rec.inner[0] * s / (pw * f), 5);
+      expect(place.bleed, `${family} bleed`).toBeCloseTo(rec.bleed.bottom * s / (ph * f), 5);
+      expect(place.hooves, `${family} hooves`).toBeCloseTo((top + (lowest + 1) * s + offY) / (ph * f), 5);
+      // his hooves stand under the box, in the bleed; and the whole picture lies inside the painting
+      expect(place.hooves, family).toBeGreaterThan(place.foot_line);
+      expect(place.hooves, family).toBeLessThanOrEqual(place.foot_line + place.bleed);
+      expect(place.foot_line - place.height, family).toBeGreaterThanOrEqual(0);
+      expect(place.foot_line + place.bleed, family).toBeLessThanOrEqual(1);
+      expect(place.foot_middle - place.width / 2, family).toBeGreaterThanOrEqual(0);
+      expect(place.foot_middle + place.width / 2, family).toBeLessThanOrEqual(1);
+    }
   });
 });

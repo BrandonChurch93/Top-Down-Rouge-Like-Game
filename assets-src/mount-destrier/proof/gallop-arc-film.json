@@ -1,0 +1,438 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/gallop-arc-film.py of the pictures of gallop-arc-film.mjs, a window a record. THE FILMS ARE NOT COMMITTED (scratch under out/work/rider/gallop-arc-film/; they go with the mail). AS BUILT NOW is the rig; AS IT WAS is a proof page's hand (src/world/rider/dev/level.ts, `beat`) laying the near wing's beat of b528fba9 at the gallop.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "windows": {
+  "phoneUpright": {
+   "window": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.5889229720473,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "step": 2,
+   "foesOnTheField": 0,
+   "stage": 3,
+   "treeData": "136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7",
+   "sameData": true,
+   "boxL": [
+    -1.6,
+    -1.75,
+    1.1,
+    0.75
+   ],
+   "places": [
+    [
+     -0.35,
+     -5.85
+    ],
+    [
+     1.02,
+     4.1
+    ]
+   ],
+   "nearWingAtTheGallopAsItWas": [
+    -0.06,
+    0.05,
+    -30
+   ],
+   "nearWingAtTheGallopNow": [
+    -0.03,
+    0.03,
+    -15.0
+   ],
+   "wasFrom": "holy-sweep-film.json `offer`",
+   "theBeat": {
+    "cueTicks": 42,
+    "wholeFromTick": 11,
+    "closingFromTick": 32,
+    "overAtTick": 42
+   },
+   "film": {
+    "file": "Dusk Knight - Holy stage 3, the gallop, AS IT WAS beside THE ARC SHORTER, drawn by the game at true size, upright phone - 732x896.mp4",
+    "bytes": 2893767,
+    "size": [
+     732,
+     896
+    ],
+    "ticks": 180,
+    "ticksASecond": 60,
+    "secondsAtTrueSpeed": 3.0,
+    "thenTimesSlower": 4,
+    "seconds": 15.0,
+    "keysSeen": {
+     "gallop": [
+      "gallop-1",
+      "gallop-2",
+      "gallop-3",
+      "gallop-4",
+      "gallop-5",
+      "gallop-6"
+     ]
+    },
+    "keysSeenWhileTheBeatIsWhole": [
+     "gallop-1",
+     "gallop-2",
+     "gallop-3",
+     "gallop-4",
+     "gallop-5",
+     "gallop-6"
+    ],
+    "pairsOfPicturesThatDiffer": 164,
+    "proven": [
+     "the rig turns the near wing alike on every key of the gallop, the same way as it was turned and less far",
+     "on every tick with the wing at rest the two pictures are one, byte for byte",
+     "on every tick the beat is whole the two differ",
+     "every key of the rig's gallop was laid while the film ran",
+     "the page said no error"
+    ],
+    "notFilmed": "the stop between the gaits (the speed lost while the beat plays); the halt, which this change does not touch"
+   },
+   "sheet": {
+    "file": "Dusk Knight - Holy stage 3, the gallop, AS IT WAS beside THE ARC SHORTER, at rest and whole key by key, upright phone - 2160x2202.jpg",
+    "bytes": 1816841,
+    "size": [
+     2160,
+     2202
+    ],
+    "leastPx": 200,
+    "columns": [
+     {
+      "floor": "the palest floor",
+      "key": "gallop-1",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 11364,
+       "restAndNow": 10295,
+       "wasAndNow": 5820
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-2",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 11827,
+       "restAndNow": 10732,
+       "wasAndNow": 5809
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-3",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 12103,
+       "restAndNow": 11103,
+       "wasAndNow": 5813
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-4",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 11940,
+       "restAndNow": 10882,
+       "wasAndNow": 5779
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-5",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 11804,
+       "restAndNow": 10746,
+       "wasAndNow": 5826
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-6",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 11611,
+       "restAndNow": 10558,
+       "wasAndNow": 5797
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-1",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 11360,
+       "restAndNow": 10299,
+       "wasAndNow": 5830
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-2",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 11823,
+       "restAndNow": 10734,
+       "wasAndNow": 5829
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-3",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 12113,
+       "restAndNow": 11086,
+       "wasAndNow": 5820
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-4",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 11930,
+       "restAndNow": 10867,
+       "wasAndNow": 5744
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-5",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 11816,
+       "restAndNow": 10748,
+       "wasAndNow": 5848
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-6",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 11611,
+       "restAndNow": 10551,
+       "wasAndNow": 5820
+      }
+     }
+    ]
+   }
+  },
+  "wide": {
+   "window": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.66666666666667,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "step": 2,
+   "foesOnTheField": 0,
+   "stage": 3,
+   "treeData": "136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7",
+   "sameData": true,
+   "boxL": [
+    -1.6,
+    -1.75,
+    1.1,
+    0.75
+   ],
+   "places": [
+    [
+     -4.26,
+     0.63
+    ],
+    [
+     -5.91,
+     -1.7
+    ]
+   ],
+   "nearWingAtTheGallopAsItWas": [
+    -0.06,
+    0.05,
+    -30
+   ],
+   "nearWingAtTheGallopNow": [
+    -0.03,
+    0.03,
+    -15.0
+   ],
+   "wasFrom": "holy-sweep-film.json `offer`",
+   "theBeat": {
+    "cueTicks": 42,
+    "wholeFromTick": 11,
+    "closingFromTick": 32,
+    "overAtTick": 42
+   },
+   "film": {
+    "file": "Dusk Knight - Holy stage 3, the gallop, AS IT WAS beside THE ARC SHORTER, drawn by the game at true size, wide screen - 614x788.mp4",
+    "bytes": 2359015,
+    "size": [
+     614,
+     788
+    ],
+    "ticks": 180,
+    "ticksASecond": 60,
+    "secondsAtTrueSpeed": 3.0,
+    "thenTimesSlower": 4,
+    "seconds": 15.0,
+    "keysSeen": {
+     "gallop": [
+      "gallop-1",
+      "gallop-2",
+      "gallop-3",
+      "gallop-4",
+      "gallop-5",
+      "gallop-6"
+     ]
+    },
+    "keysSeenWhileTheBeatIsWhole": [
+     "gallop-1",
+     "gallop-2",
+     "gallop-3",
+     "gallop-4",
+     "gallop-5",
+     "gallop-6"
+    ],
+    "pairsOfPicturesThatDiffer": 164,
+    "proven": [
+     "the rig turns the near wing alike on every key of the gallop, the same way as it was turned and less far",
+     "on every tick with the wing at rest the two pictures are one, byte for byte",
+     "on every tick the beat is whole the two differ",
+     "every key of the rig's gallop was laid while the film ran",
+     "the page said no error"
+    ],
+    "notFilmed": "the stop between the gaits (the speed lost while the beat plays); the halt, which this change does not touch"
+   },
+   "sheet": {
+    "file": "Dusk Knight - Holy stage 3, the gallop, AS IT WAS beside THE ARC SHORTER, at rest and whole key by key, wide screen - 1806x1878.jpg",
+    "bytes": 1356108,
+    "size": [
+     1806,
+     1878
+    ],
+    "leastPx": 200,
+    "columns": [
+     {
+      "floor": "the palest floor",
+      "key": "gallop-1",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 7807,
+       "restAndNow": 7062,
+       "wasAndNow": 4030
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-2",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 8131,
+       "restAndNow": 7366,
+       "wasAndNow": 4019
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-3",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 8337,
+       "restAndNow": 7632,
+       "wasAndNow": 4011
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-4",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 8225,
+       "restAndNow": 7501,
+       "wasAndNow": 3960
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-5",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 8104,
+       "restAndNow": 7372,
+       "wasAndNow": 4012
+      }
+     },
+     {
+      "floor": "the palest floor",
+      "key": "gallop-6",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 7976,
+       "restAndNow": 7239,
+       "wasAndNow": 4014
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-1",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 7821,
+       "restAndNow": 7081,
+       "wasAndNow": 4021
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-2",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 8157,
+       "restAndNow": 7406,
+       "wasAndNow": 4012
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-3",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 8326,
+       "restAndNow": 7631,
+       "wasAndNow": 3993
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-4",
+      "tickAfterTheSweep": 26,
+      "pixelsThatDiffer": {
+       "restAndWas": 8239,
+       "restAndNow": 7499,
+       "wasAndNow": 3976
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-5",
+      "tickAfterTheSweep": 21,
+      "pixelsThatDiffer": {
+       "restAndWas": 8111,
+       "restAndNow": 7368,
+       "wasAndNow": 4020
+      }
+     },
+     {
+      "floor": "the darkest floor",
+      "key": "gallop-6",
+      "tickAfterTheSweep": 22,
+      "pixelsThatDiffer": {
+       "restAndWas": 8003,
+       "restAndNow": 7272,
+       "wasAndNow": 4000
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -36,3 +36,14 @@ python3 assets-src/fx-hunt/hunt_sheet.py out/work/hunt/cells --main 988badfc --h
 ```
 
 Node, Python 3 with numpy and Pillow, the headless browser of tools/browser.mjs. No more than two still jobs at once and none beside a tsc or a packer.
+
+## THE MARK'S SHEET (a stand-in laid by hand, nothing built; the lead's word of Dec 9, 2026, 3:23 PM and 3:57 PM MT)
+
+The ring is a stand-in of the dev page alone (src/world/effects/dev/dev.ts, `withHuntMarks`, `paintHuntMark`, `HUNT_MARK`); the game draws nothing of it. The rides are the Hunt's sheet's own (above). The moments are in `hunt_mark_moments.json`, chosen from a scan of each ride.
+
+```
+node src/world/effects/dev/still.mjs --packed public/assets --out <work> --windows wide --replay <ride> --huntmark scan:300,45000,10
+node src/world/effects/dev/still.mjs --packed public/assets --out <work> --windows wide --replay <ride> --huntmark <tick>,<tick>,<tick> --near 3
+   (a floor and a window a job; what it writes, huntmark-<window>-t*.png and huntmark-<window>.json, moved to <stills>/<LA11-wide and so on>)
+python3 assets-src/fx-hunt/hunt_mark_sheet.py <stills> --main 988badfc --head <sha> --out assets-src/fx-hunt/proof
+```

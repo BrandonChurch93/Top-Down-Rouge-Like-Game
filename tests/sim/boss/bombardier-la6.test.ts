@@ -922,7 +922,7 @@ describe('the Slag-Vent Slam\'s plus lies inside a locked ring (row O1851; ENEMI
     for (const p of r.slams) expect(far(p.stood, middle(f))).toBeLessThanOrEqual(reach(f) + NEAR);
   });
 
-  it('a walk in that does not arrive ends (ENEMIES-bosses.md l.145 "the boss takes its rest instead"): a Hammer Warden held at the wall for the ticks of a walk across the whole ring tells no Slam, no ring lies outside the wall and the loop goes on', () => {
+  it('a walk in that does not arrive ends (ENEMIES-bosses.md l.144, l.145: the plain attack in the Slam\'s place, the test below): a Hammer Warden held at the wall for the ticks of a walk across the whole ring tells no Slam, no ring lies outside the wall and the loop goes on', () => {
     const f = open(wardens());
     const put = putOf(f, AT_THE_WALL[[].length]!);
     // The test's own hold: he is set back at the wall, by the knight, before every tick of the first loop.
@@ -935,6 +935,19 @@ describe('the Slag-Vent Slam\'s plus lies inside a locked ring (row O1851; ENEMI
     // The loop went on: its second loop tells the Slam, he being free to walk.
     expect(r.slams.filter((p) => p.loop === ONE)).toHaveLength(ONE);
     expect(own(f).loop).toBe(TWO);
+  });
+
+  it('a walk in that does not arrive ends in the Keg Lob (row O1968; ENEMIES-bosses.md l.144, l.145 "the plain attack ... in the place of"): a Hammer Warden held at the wall for the ticks of a walk across the whole ring, the Cannon Warden throws his Keg Lob where the Slam stood in the loop, and the next loop is whole', () => {
+    const f = open(wardens());
+    const put = putOf(f, AT_THE_WALL[[].length]!);
+    // The test's own hold, as in the test above: he is set back at the wall, by the knight, before every tick of the first loop.
+    const r = ridden(f, put, TWO, (i) => {
+      const h = hammerOf(f.state, f.fight);
+      if (h && own(f).loop < ONE) h.pos = at(middle(f), way(middle(f), put(i)), f.fight.ring!.r - h.radius);
+    });
+    // The role's own words of its attacks (bombardier.ts, BombardierAttack), in the order their first mark locked.
+    expect(r.order[[].length]).toEqual(['lob', 'roll', 'lob']);
+    expect(r.order[ONE]).toEqual(['lob', 'roll', 'ring']);
   });
 
   /** True while the Cannon Warden stands waiting at the Slam's joint: a stand, the Slam next. */
@@ -967,7 +980,7 @@ describe('the Slag-Vent Slam\'s plus lies inside a locked ring (row O1851; ENEMI
     return out;
   }
 
-  it('the wait is the walk across the ring and no longer: held at the wall, the Cannon Warden stands waiting for him for the ticks of a walk across the whole ring at Walk, not open, and the loop\'s opening follows', () => {
+  it('the wait is the walk across the ring and no longer: held at the wall, the Cannon Warden stands waiting for him for the ticks of a walk across the whole ring at Walk, not open, and the loop\'s opening follows what takes the Slam\'s place', () => {
     const f = open(wardens());
     const r = heldWait(f);
     expect(rings(f, 'ring')).toEqual([]);

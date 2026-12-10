@@ -1,0 +1,126 @@
+KIT 120 (A), THE RED BEFORE THE CURE. Run at 2:21 PM MT Dec 9, 2026 (the machine's clock), on main 988badfcc1f3260a6bc346f61221a67cef699955 with the new test file alone over it.
+Command: npx vitest run tests/world/kit/ui_kit.landscape.test.ts . The output word for word, the colour codes taken out:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.landscape.test.ts (7 tests | 5 failed) 10380ms
+   ❯ the menu landscape behind Settings and the save's screens stands for the Title's painting (KIT 120) (7)
+     ✓ the carried layouts hold the ground on screens of the menus, in every family, and under no name the kit does not know 12ms
+     × the kit holds a list of its own for the ground: a sized name a family, each for that family's painting 23ms
+     × the list is not the Title's: the app holds its own list equal to TITLE_STOOD_FOR, which stays the four paintings and the rider 1ms
+     × every ground of the carried layouts stands for the painting of its file's own family, the one with no size by the file's shape 2ms
+     × the register says which screens ask a painting: those of the Title's placeholder and those of the ground, in its family 4990ms
+     × THE HOLD DOES NOT MOVE: a painting stays of the menus, though screens that can stand over a ride hold its ground 5339ms
+     ✓ the table of a ride's base names no painting of the Title 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.landscape.test.ts > the menu landscape behind Settings and the save's screens stands for the Title's painting (KIT 120) > the kit holds a list of its own for the ground: a sized name a family, each for that family's painting
+AssertionError: expected undefined to be 'PLACEHOLDER ART OWED: the kept menu l…' // Object.is equality
+
+- Expected:
+"PLACEHOLDER ART OWED: the kept menu landscape"
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.landscape.test.ts:96:33
+     94|
+     95|   it('the kit holds a list of its own for the ground: a sized name a f…
+     96|     expect(script.LANDSCAPE_AT).toBe(GROUND);
+       |                                 ^
+     97|     expect(script.LANDSCAPE_STOOD_FOR).toEqual(Object.fromEntries(FAMI…
+     98|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.landscape.test.ts > the menu landscape behind Settings and the save's screens stands for the Title's painting (KIT 120) > the list is not the Title's: the app holds its own list equal to TITLE_STOOD_FOR, which stays the four paintings and the rider
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.landscape.test.ts:101:40
+     99|
+    100|   it('the list is not the Title\'s: the app holds its own list equal t…
+    101|     expect(script.LANDSCAPE_STOOD_FOR).toBeDefined();
+       |                                        ^
+    102|     const title = TITLE_STOOD_FOR as Record<string, string>;
+    103|     for (const name of Object.keys(script.LANDSCAPE_STOOD_FOR ?? {})) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.landscape.test.ts > the menu landscape behind Settings and the save's screens stands for the Title's painting (KIT 120) > every ground of the carried layouts stands for the painting of its file's own family, the one with no size by the file's shape
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.landscape.test.ts:112:36
+    110|
+    111|   it('every ground of the carried layouts stands for the painting of i…
+    112|     expect(typeof script.stoodFor).toBe('function');
+       |                                    ^
+    113|     for (const g of found) expect(script.stoodFor!({ name: g.name }, g…
+    114|     // An element that names a part stands for nothing, and the ground…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.landscape.test.ts > the menu landscape behind Settings and the save's screens stands for the Title's painting (KIT 120) > the register says which screens ask a painting: those of the Title's placeholder and those of the ground, in its family
+AssertionError: computer: expected [ Array(5) ] to deeply equal [ 'abandon_confirm', …(8) ]
+
+- Expected
++ Received
+
+  [
+    "abandon_confirm",
+-   "delete_save",
+-   "import_save",
+    "main_menu",
+-   "remap_keys",
+    "resume_panel",
+    "save_notices",
+-   "settings",
+    "title",
+  ]
+
+ ❯ tests/world/kit/ui_kit.landscape.test.ts:127:36
+    125|       const ground = new Set(found.filter((g) => g.shape === family).m…
+    126|       expect(ground.size, family).toBeGreaterThan(0);
+    127|       expect(row.asked_by, family).toEqual([...new Set([...screensOf(t…
+       |                                    ^
+    128|     }
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.landscape.test.ts > the menu landscape behind Settings and the save's screens stands for the Title's painting (KIT 120) > THE HOLD DOES NOT MOVE: a painting stays of the menus, though screens that can stand over a ride hold its ground
+AssertionError: computer: expected [ Array(5) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+@@ -2,8 +2,6 @@
+    "abandon_confirm",
+    "main_menu",
+    "resume_panel",
+    "save_notices",
+    "title",
+-   "remap_keys",
+-   "settings",
+  ]
+
+ ❯ tests/world/kit/ui_kit.landscape.test.ts:141:56
+    139|     for (const family of FAMILIES) {
+    140|       const row = parts[rowName(family)]!;
+    141|       expect(held.askedBy.get(row.file) ?? [], family).toEqual(expect.…
+       |                                                        ^
+    142|       expect(held.holds.get(row.file), family).toBe(HOLDS.at(-1));
+    143|       expect(row.hold, family).toBe(HOLDS.at(-1));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  21:20:17
+   Duration  36.43s (import 70%, tests 29%, transform 1%)
+
+exit 1

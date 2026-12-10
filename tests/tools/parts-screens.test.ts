@@ -4,7 +4,8 @@
 // part is laid by `lay(COMMITTED, ...)` (src/ui/kit-register.ts) as slices, whole or tiles AND the row's
 // address is a file of the kit the game loads. The count printed a screen is pieces laid painted over pieces
 // listed; an item that names no part (a word, a plain shape) is counted on neither side. The lines of
-// screen_stand_in stay stand-ins and are said not ruled in the count's head.
+// screen_stand_in are parts of their own, moved by no screen's state: each stands a stand-in until its owner's
+// line of parts/struck/ strikes it (tests/tools/parts-struck.test.ts, the lead's order of Dec 9, 2026, 2:33 PM MT).
 // THE WORD OF THE HEAD (the same mail): BUILT here means "every listed piece is a painted piece of the pack"
 // and says nothing of the lay, the words' fit or Brandon's eye.
 // HOW IT IS READ: every carried file of a screen's folder (src/ui/layouts/<screen>/: one moment, one window
@@ -151,7 +152,9 @@ describe('the parts register and the painted screens', () => {
   it('the screens enter by their one line, and the head says what built means here and what it does not', () => {
     expect((RULED as { kind: string }[]).map((r) => r.kind)).toContain('screen');
     expect(notRuled(register).map((s: { kind: string }) => s.kind)).not.toContain('screen');
-    expect(notRuled(register).map((s: { kind: string }) => s.kind)).toContain('screen_stand_in');
+    // the screens' stand-in lines have a line of their own since Dec 9, 2026 (tests/tools/parts-struck.test.ts): a built screen strikes none of them
+    expect((RULED as { kind: string }[]).map((r) => r.kind)).toContain('screen_stand_in');
+    expect(notRuled(register).map((s: { kind: string }) => s.kind)).not.toContain('screen_stand_in');
     expect(SCREENS_HEAD).toContain('every listed piece is a painted piece of the pack');
     expect(SCREENS_HEAD).toContain('says nothing of the lay, the words\' fit or Brandon\'s eye');
   });

@@ -54,8 +54,8 @@ def field(body, name, what):
 
 def measures():
     src = open(STATUS, encoding='utf8').read()
-    pip_line, pip = line_of(src, r'^export const STATUS_PIP = \{([^}]*)\}')
-    mark_line, mark = line_of(src, r'^export const STATUS_MARK = \{([\s\S]*?)\n\}')
+    _, pip = line_of(src, r'^export const STATUS_PIP = \{([^}]*)\}')
+    _, mark = line_of(src, r'^export const STATUS_MARK = \{([\s\S]*?)\n\}')
     r = float(field(pip.group(1), 'r', 'STATUS_PIP'))
     blue = int(field(pip.group(1), 'blue', 'STATUS_PIP'), 16)
     rim = float(field(mark.group(1), 'rim', 'STATUS_MARK'))
@@ -64,11 +64,9 @@ def measures():
     cut = json.loads(cut_text)
     size_l = cut['parts']['status-mark']['sizeL']
     px_per_l = cut['parts']['status-mark']['pxPerL']
-    size_line, _ = line_of(cut_text, r'"sizeL"')
     across = 2 * (r + rim) * size_l * px_per_l  # the pip with its outline, across, in px of the five marks' cut
     return {'r': r, 'rim': rim, 'blue': blue, 'outline': outline, 'sizeL': size_l, 'pxPerL': px_per_l,
-            'across': across, 'side': math.ceil(across - 1e-9),
-            'pipLine': pip_line, 'markLine': mark_line, 'sizeLine': size_line}
+            'across': across, 'side': math.ceil(across - 1e-9)}
 
 
 def rgb(c):
@@ -111,11 +109,14 @@ def manifest(m):
             'px': m['pxPerL'],
             'L': 1,
             'closer': 'field_zoom_start_choices',
+            # NO LINE NUMBER OF A FILE OF THE MARKS PAINTER (the landing builder, Dec 9, 2026, 6:54 PM MT: his 3a7372d1
+            # lengthened src/world/marks/status.ts by a line and this file's check turned red on the join with
+            # nothing of the pip changed): his words are named, which stand wherever his lines move.
             'pick': ("assets-src/status-mark/part.json l.5 to l.7: the px to 1 L and the word of the closer cut of the five marks "
-                     f"(the marks painter's cut, assets-src/marks/status/pack.json l.{m['sizeLine'] + 1}), so the pip goes in pixel for pixel "
-                     f"beside them. The round in the picture is 2 x (r + rim) of the mark's size across: src/world/marks/status.ts "
-                     f"l.{m['pipLine']} (STATUS_PIP.r), l.{m['markLine']} (STATUS_MARK, its rim), and the mark's size in L of "
-                     f"assets-src/marks/status/pack.json l.{m['sizeLine']}. Written by assets-src/status-pip/draw.py, which reads them "
+                     "(the marks painter's cut, assets-src/marks/status/pack.json, `pxPerL`), so the pip goes in pixel for pixel "
+                     "beside them. The round in the picture is 2 x (r + rim) of the mark's size across: src/world/marks/status.ts "
+                     "(STATUS_PIP.r; STATUS_MARK, its rim), and the mark's size in L of "
+                     "assets-src/marks/status/pack.json (`sizeL`). Written by assets-src/status-pip/draw.py, which reads them "
                      "and types none."),
         },
         'anchor': 'centre',

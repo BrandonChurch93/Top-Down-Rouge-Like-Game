@@ -852,6 +852,26 @@ Both are optional, laid with their lines of the plan. `openIds` is written by th
 
 The stub holds none of the four, and a caller that finds none goes on as ever. The enemies' side fills them (the enemies' builder for the module's door and the rules it owns, the land rules' agents for theirs); the boss calls them; each side red first. One pick, marked in `modules.ts`: the plan names no moment and the ruling names "start and strike"; the four moments are those a regular's own card has with a land rule, so that a rule is written once for both. The test of the contract's part: `tests/sim/contract/land-rule-seam.test.ts` (the three words, the guarded reading, a filled module reached through `ctx.modules`, and that no file under `src/sim/boss` names the enemies' folder in an import).
 
+### The form of a call's entry marks: `EntryMarks.form` (Dec 9, 2026; the marks' painter's ask of 6:30 PM MT, his A5 of the keeper's row O2238, sent on by the lead's mp36)
+
+- WHY: `game-plan/boss-cards/LA7-gloaming-glade.md` l.159, "Entry marks drawn as dashed grey rings of tiny toadstools", and l.214, "six dashed grey entry marks, drawn as tiny toadstool rings": one land's cards name a form for their entry marks, and no word of the marks said which form a call's marks are of.
+- THE KEY (`types.ts`, on `EntryMarks`): `form?: string`, an open word the boss module gives and lists, written with the marks and the same for the whole call. Absent: the plain mark. The picture alone reads it; no rule reads it.
+- THE GUARD (`state.ts`, `entryMarksStray`): true also when the marks name a form that is no word of one letter or more. The bed asks it of every fight of every ride, as before.
+- PICK (`types.ts`, at `EntryMarks`; the plan names one land's form and no list of forms): an open word, as `FightGround.kind` is. To undo: a closed list and one clause of `entryMarksStray`.
+- WHAT MOVES: nothing by this cut. No boss module says the word yet, and marks without it hash as before the key. It is hashed with the marks, so a ride with a call of land 7 moves from the commit of the boss module that first says it. `src/data/MANIFEST.json` does not move.
+- Who: the boss module of the land whose card names a form writes it; the scene carries it to the item of the look `entry`, by a word of `src/contracts/world.ts` that is the lead's to lend and is not in this cut; the marks' painter reads it.
+- Held by `tests/sim/contract/entry-marks.test.ts` (5 tests more, 11). Red first: 3 failed of 11 and tsc red on 2 lines on `de50333c`.
+
+### The helpers a giant calls, told to the land's rule: `landRuleCalled` (Dec 9, 2026; the boss' builder's ask of 5:55 PM MT by the lead's bb15; the keeper's row O2391)
+
+`game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219 (the Giant Marble Acolyte's Warcry Rally): "Called Acolytes: they carry the land rule as their regular does"; l.220: "as do the files of the Acolytes it calls". Nothing told the land's rule who was born of a giant's call. One optional call more of `EnemiesModule` (`modules.ts`), of the family of the four above:
+
+| Call | Said by the boss | The answer |
+|---|---|---|
+| `landRuleCalled?(state, ctx, body, born)` | once a call, on the tick the helpers are born and after the last of them is born; `body` is the giant, `born` the helpers of that call in the order born (`readonly Enemy[]`), each in `state.enemies` already. A call that bears none tells nothing | nothing: what a rule makes of the helpers (a file's word in a helper's `ai`) is the rule's |
+
+The stub holds none, and a caller that finds none goes on as ever. The boss' builder calls it (`src/sim/boss/index.ts`, `callHelpers`; his `742e171d` reads it guarded until this stands under his head); the enemies' side fills it (the Land 8 team for Geometric Formation). One pick, marked in `modules.ts`: the plan names no moment at which the rule learns of the called; one telling for a call, after its last birth. WHAT MOVES: nothing by this cut; no key of the state, no hash; `src/data/MANIFEST.json` does not move. Held by `tests/sim/contract/land-rule-called.test.ts` (5 tests). Red first: 3 failed of 5 and tsc red on 11 lines on `f5077ed7`.
+
 ### `eventNotHeld`'s third why: `noRoom` (Dec 4, 2026, 6:19 AM MT; the enemies' ask of 6:16 AM MT on the manager's BUILD-47 (b), O1041)
 
 "An event with room for none waits unsaid in its window, as one with no place does (BUILD-40 1 (b)), and is counted not held, under a name of its own, if the window closes." `NOT_HELD_WHYS` (`events.ts`) holds a third word, `noRoom`: the event's window closed with no room under the event's cap for one body of it. The director sends it once for an event, on the tick the window closes, on an open level as on a walled one. So the row's old line "On an open level none is sent" now reads: neither `noPlace` nor `walled` is sent on an open level; `noRoom` can be. No key of State, no step, no hash rule moves.
@@ -1491,13 +1511,13 @@ How it is held: `tests/sim/integration/barrier-id-sign.test.ts` (2 tests; red fi
 ### Which of its shapes a weapon's shape is: `WeaponShape.what` (Dec 9, 2026; the lead's order ct31 on the effects' painter's finding Q7; `kit/REQUESTS.md` R208)
 
 - WHY: the Frostfire Maelstrom lays its ice ring and its fire ring as two rings of one weapon and one form (`src/sim/weapons/frostfire_maelstrom.ts`; `BALANCE-weapons.md` l.1115, "Each cooldown sends an ice ring, then a fire ring"), and no word of the shape told a painter which of the two a ring is.
-- THE KEY (`types.ts`, on `WeaponShape`): `what?: string`, the weapon's own word, the same on every tick the shape is listed. The Maelstrom says `ice` and `fire`. Absent on every other shape: as before the word. The weapons fill it; no rule reads it.
+- THE KEY (`types.ts`, on `WeaponShape`): `what?: string`, the weapon's own word, the same on every tick the shape is listed. The Maelstrom says `ice` and `fire`; the Stormward Snares say `bolt` on a bolt's circle and nothing on a snare's (`BALANCE-weapons.md` l.1107, "Each snap calls a bolt on the snared spot"; the lead's yes wb28 of Dec 9, 2026, 3:52 PM MT to the weapons' builder, as he told it at 5:17 PM MT). Absent on every other shape: as before the word. The weapons fill it; no rule reads it.
 - THE GUARD (`shapes.ts`, `shapeWhatStrays(shapes)`): a shape that holds the key holds a word of one letter or more; a shape that says no word holds no key. A row of the bed.
 - THE SEAM (`src/contracts/world.ts`, the item's `what`; the lead's yes and loan ct32 of 2:39 PM MT, one clause of the sentence, no key): on kind shape the scene carries the weapon's word as it is; on a barrier the key says what it said before.
 - PICK (`types.ts`, at the bullet of `what`; the order names "an optional string said by the weapon" and no list of words): no list of words in the contract. To undo: a list beside `BARRIER_WHATS`, and the guard asks it.
 - WHAT MOVES: nothing by this cut. No weapon says the word yet, and a shape with no word hashes as before the key. The word is hashed where given (`hash.ts`, rule 9), so a ride that lays the Maelstrom's rings moves from the commit of the weapon that first says it. `src/data/MANIFEST.json` does not move.
-- Who: the weapons' builder says the two words (`src/sim/weapons/frostfire_maelstrom.ts`), the scene's builder carries them to the item, the effects' painter reads them. No line of theirs is moved here.
-- Held by `tests/sim/contract/shape-what.test.ts` (11 tests). Red first: 9 failed of 11 on `a099957e`.
+- Who: the weapons' builder says the words (`src/sim/weapons/frostfire_maelstrom.ts`, `src/sim/weapons/stormward_snares.ts`; his `1a524e02`, not under this head), the scene's builder carries them to the item, the effects' painter reads them. No line of theirs is moved here.
+- Held by `tests/sim/contract/shape-what.test.ts` (13 tests). Red first: 9 failed of 11 on `a099957e`; the two of the Snares' word, 2 failed of 13 on `813caa87`.
 
 ### One word more of a hazard's footprint: `ticks` (Dec 9, 2026; the lead's order ct33 of 2:55 PM MT, "as dive was ruled"; the marks' painter's piece `0b9bcb70`)
 

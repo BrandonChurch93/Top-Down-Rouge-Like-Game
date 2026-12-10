@@ -268,8 +268,12 @@ function lowDiamonds(code: string, heading: string): LordCard {
       let of = 1;
       for (const k of picked) of = Math.max(of, c.ctx.ticks(k.travel / pace));
       for (const k of picked) {
-        // "Tell: Two diverging Charge lanes" (l.420): each cut's rectangle is its mark, a charge lane's (frame.ts, layLane).
-        const h = layLane(c, this, 'lane', k.from, k.dir, k.travel, wide, strikeAt, of);
+        // "Tell: Two diverging Charge lanes, 0.98 s. FX6-2 chevrons chase along the snow cuts." (l.420): each
+        // cut's rectangle is its mark (frame.ts, layLane), and the mark carries the contract's word for a lane
+        // whose tell is travelling chevrons, in place of 'lane' (types.ts, DANGER_MARK_KINDS, T50; the lead's
+        // ruling of Dec 9, 2026, 5:46 AM MT, the keeper's row O2260: "the list of lanes that carry the word
+        // chevrons grows by a lane whose own card words chevrons: ... l.420 (F4 Low Diamonds) YES").
+        const h = layLane(c, this, 'chevrons', k.from, k.dir, k.travel, wide, strikeAt, of);
         h.own['x'] = k.from.x;
         h.own['y'] = k.from.y;
         h.own['dir'] = k.dir;

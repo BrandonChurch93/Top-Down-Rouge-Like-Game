@@ -544,11 +544,14 @@ export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
  * the loop moves the clock first), true also when the marks' end is that tick or behind it: the key is
  * taken off in the step of the tick `endAt` (the sentence at BossFight.entryMarks), so the state of the
  * tick `endAt` is the first without it. With no tick the form alone is judged.
+ * EntryMarks.form (Dec 9, 2026): true also when the marks name a form that is no word of one letter or
+ * more; marks that name none are judged as before the key.
  */
 export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   const told = entryMarksOf(fight);
   if (told === null) return false;
   if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
+  if (told.form !== undefined && !(typeof told.form === 'string' && told.form.length > 0)) return true;
   return tick !== undefined && told.endAt <= tick;
 }
 
