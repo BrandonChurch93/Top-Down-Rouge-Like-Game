@@ -142,7 +142,7 @@ Before the merge, on the line's own commits: free-place-raised 11 failed of 30 a
 ### NOT RUN, UNKNOWN
 
 NOT RUN: the whole `npm test` (tests/app, capture, doorways, lands, packs, page, scenes, sound, tools, ui, world:
-1,290 files by my count of the tree); main's known red, tests/world/bodies/ice-phial.test.ts l.90 (the bodies
+1,297 files by my count of the tree, MEASURED 3:35 AM by find); main's known red, tests/world/bodies/ice-phial.test.ts l.90 (the bodies
 builder's), is among them and not run by me. No ride of the bots, no play proof, no still.
 UNKNOWN: whether any foe of today's code raises a solid that near a wall or another raised solid in a real run
 (the 23 stored rides do not move, so none of them meets the cure's new path in a way that changes a place).
