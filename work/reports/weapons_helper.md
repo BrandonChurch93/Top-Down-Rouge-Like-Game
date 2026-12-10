@@ -2,6 +2,54 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2601: THE DESTRIER WON HAS NO LINE (Dec 10, 2026, 5:17 AM MT)
+
+MANIFEST MOVED (the pipeline builder's hand, merged under this head): data set 13368c2d…d4a5 to
+e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67 (MEASURED: `rg -n dataSetHash src/data/MANIFEST.json`, l.373).
+
+THE RULING (pm179 of the lead, 4:10 AM; his wh12, 4:45 AM): the pairing's line `M014 app.mountWon mount_destrier`
+can never be sent truthfully (the mount of the start is won from no lord: src/ui/binders/mount_won.ts l.25, WON);
+it goes from the pairing, with a test that no mount outside WON is paired; no generated sound.
+PICK, named: the ruling stands against game-plan/SOUND.md l.261 (M014 "the Mount won reveal", written of every
+mount); the plan is not edited by me; the rule is read from the data (`unlockOf(mount).land`), no mount's id typed.
+
+HEAD: ebfac0be495b8cbc0ee94a91c8e38e81ac02c9f1 before this report (agent/weapons_helper-lent, over main 817cc4b7).
+- RED FIRST: ec2ac39b0957d629205f36ed4356f761d94785ca, tests/app/sound-signals.test.ts "name, for a mount won, the
+  mounts a lord gives and no other" (MEASURED then: 1 failed, 25 passed). The pipeline builder's red: e4fbfc729.
+- e239994f47: merge of the pipeline builder's 5bc862d9c903a2bd11971231ff70615c5dc7023b (agent/data-views-o2601,
+  over his agent/data-views 6dfddae16e, so THIS HEAD CARRIES HIS DATA LINE whole): pipeline/lib/soundtriggers.mjs
+  reads the lock's land; src/data/sound-triggers.json loses the one pair of M014; provenance and MANIFEST made again.
+  His measures (STATED, his mail of 5:09 AM, not run by me): data.mjs 0, --check 0, pipeline tests 311 of 311,
+  tests/data with engine-math and no-clock 139 files, 901 passed. The pipeline cannot run in my clone
+  (research/ is not checked out).
+- ebfac0be: three files, 4 lines in, 4 out (MEASURED: `git diff --no-renames --stat ec2ac39b HEAD -- tests/sound src/app src/sound`).
+  - src/app/sound-signals.ts (mine): the entry of the start's mount leaves NOT_SENT_YET; the pairing no longer
+    holds the line, so the map owes no excuse for it.
+  - tests/sound/gen/pairing-gen.ts, LENT by the core math builder (his mail of 4:51 AM): the pair
+    `app.mountWon` only where `unlockOf(mount).land !== null`, with a comment naming pm179 and O2601. SAID PLAINLY:
+    his leave was "l.471 alone"; I also added `unlockOf` to the file's import of src/data/index (l.17), without
+    which the line does not compile. Two places, not one; his to accept or turn back.
+  - tests/sound/owed-calls.json, LENT by him: the one line "M014 app.mountWon mount_destrier" gone, lowered by its
+    own switch (`SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts`), not by hand; MEASURED:
+    `git diff --no-renames --stat` 1 deletion, no other line moved.
+  - No other file of src/sound or tests/sound: not deaf.json, not owed.json, not a limit; his PICK at l.378 (S027) untouched.
+
+MEASURED on ebfac0be (Dec 10, 5:11 to 5:17 AM MT, alone, niced, 1,693 MB free):
+- `nice -n 10 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 25 files passed,
+  446 passed, exit 0, 325.95 s (the core math builder's quick list; 446 on main by his measure of 1:20 AM).
+- `npx vitest run tests/sound/callers.test.ts tests/app/sound-signals.test.ts tests/app/sound-door.test.ts`:
+  3 files, 43 passed (callers 5, signals 26, door 12).
+- `npx tsc --noEmit -p tsconfig.json`: exit 0.
+- Trailer check over 817cc4b7..HEAD (24 commits, the pipeline's among them): 0 without trailer.
+NOT RUN: the whole `npm test`; the whole build; tests/data and pipeline/ (the pipeline builder's measures above);
+tests/app/sound-lines.test.ts (it lives on the screens app builder's head b3eaf5ef, not on this line). STATED of
+it: its NOT_HERE spreads NOT_SENT_YET, so it needs no edit; a count of unsent lines typed there, if any, falls by one.
+
+S027 READ (asked of me by pm179; mailed 4:50 AM): as a sound it does not stand (no audio file in main's tree, the
+engine holds no buffer); as a cue it does (the pairing's `app.screen title` and `main`; src/sound/ends.json l.72).
+My pick: O2602 is a rule and a test, no generated sound. NOT BEGUN: it waits on the lead's word, then the core
+math builder first (his PICK at tests/sound/gen/pairing-gen.ts l.378).
+
 ## THE TWO HEADS LAID BY THE SCREENS APP BUILDER; `resume` AND `abandon` WEIGHED (Dec 10, 2026, 3:45 AM MT)
 
 STATED by the screens app builder's mail of 3:43 AM, not run by me: my heads 6121c6af and 3a339687 are laid in
