@@ -7,7 +7,8 @@
 //
 // No number of the game is typed here: the packs are this file's own, of made-up sheets of its own sizes.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cameAhead, countBytes, deviceSide, fetchAhead, holdSide, loadPack, warmPack } from '../../../src/world/sheets/load';
+import { cameAhead, countBytes, deviceSide, fetchAhead, holdSide, loadPack as loadOne, warmPack } from '../../../src/world/sheets/load';
+import type { LoadedPack } from '../../../src/world/sheets/load';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { STAGED, levelOf, needsOf, slotBodies, stagesOf } from '../../../src/world/sheets/levels';
@@ -59,7 +60,13 @@ vi.mock('pixi.js', () => ({
   },
 }));
 
-afterEach(() => { holdSide(null); vi.unstubAllGlobals(); refuse.clear(); slow.clear(); waiting.length = 0; loaded.length = 0; unloaded.length = 0; });
+/**
+ * Every pack a clause loads is let go at its end: the loader counts who holds a sheet by its address
+ * (src/world/sheets/load.ts, `holders`), and a pack never let go would hold its sheets into the next clause.
+ */
+const stood: LoadedPack[] = [];
+const loadPack: typeof loadOne = (...asked) => loadOne(...asked).then((pack) => { stood.push(pack); return pack; });
+afterEach(() => { for (const pack of stood.splice(0)) pack.release(); holdSide(null); vi.unstubAllGlobals(); refuse.clear(); slow.clear(); waiting.length = 0; loaded.length = 0; unloaded.length = 0; });
 
 /** This file's own sizes: a sheet's side, and a side no device is held to here. */
 const SIDE = 8;

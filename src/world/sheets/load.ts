@@ -55,6 +55,30 @@ export const cameAhead = (url: string): number => flows.get(url)?.got ?? 0;
  * No number of the game is here: one pixel is the smallest bitmap there is.
  */
 interface Unpacked { close(): void }
+
+/**
+ * THE LOADS THAT HOLD A SHEET OF THE ENGINE'S LOADER, COUNTED BY THE SHEET'S ADDRESS. The engine keeps ONE
+ * answer an address (READ in pixi.js 8.23.0, assets/loader/Loader.mjs: `load` answers a second asking of an
+ * address with the promise of the first; `unload` waits for that promise, forgets it and hands the texture to
+ * its parser, which destroys it with its source). Two loads of one pack at once therefore hold the SAME
+ * textures: a level left while its land came and a level of the same land entered before the first answered
+ * (src/world/index.ts, `enter`: the load that was left is released when it comes). Uncounted, the load let go
+ * unloaded every sheet by its address and the land that stood after it drew from destroyed pictures
+ * (tests/world/sheets/two-loads.test.ts, red before this count). So a sheet is the engine's to let go only
+ * when the last load that holds it lets it go; a load before that parts with its own frames and no more. A
+ * load counts from its asking (a sheet on its way is held) and counts no more when the sheet did not come.
+ * A sheet decoded from kept bytes is one loader's own and is not counted.
+ */
+const holders = new Map<string, number>();
+const holdSheet = (url: string): void => { holders.set(url, (holders.get(url) ?? 0) + 1); };
+/** One load lets a sheet go: true where no other holds it (the sheet is the engine's to unload). */
+const letSheet = (url: string): boolean => {
+  const left = (holders.get(url) ?? 1) - 1;
+  if (left > 0) { holders.set(url, left); return false; }
+  holders.delete(url);
+  return true;
+};
+
 let blankAsked: Promise<Unpacked | null> | null = null;
 let blank: Unpacked | null = null;
 /** The blank is made once, at the first pack's load; none where the browser makes no bitmap (Node, a browser of before), and nothing is let go early there. */
@@ -254,6 +278,8 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     returning.delete(i);
     // a sheet decoded from kept bytes is no one's but this loader's: it is destroyed with its source, and its bitmap closed
     if (sheet !== null && own.has(sheet)) { own.delete(sheet); sheet.destroy(true); shut(picture); return; }
+    // another load holds the same sheet of the engine's loader (`holders`): it stays, picture and all
+    if (!letSheet(urls[i]!)) return;
     const over = (): void => shut(picture);
     void Promise.resolve(Assets.unload(names[i]!)).then(over, over);
   };
@@ -321,6 +347,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       // kept bytes: no file is asked of the net and none is counted (its fetch was, at `keep`)
       if (fromBytes(i)) return decode(i);
       const run = Assets.load<Texture>({ alias: names[i]!, src: urls[i]!, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
+      // held from the asking; a sheet that does not come is held by this load no more (`holders`)
+      holdSheet(urls[i]!);
+      void run.then(undefined, () => { letSheet(urls[i]!); });
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
       join(i, count);

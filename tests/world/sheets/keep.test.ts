@@ -67,10 +67,12 @@ describe('a sheet of a pack that stands', () => {
 
   it('is let go when its pack is: release unloads every sheet by its name (control)', async () => {
     page();
-    const pack = await loadPack('land', '/keep/');
+    // an address of this clause's own: the loader counts who holds a sheet by its address (`holders` of
+    // src/world/sheets/load.ts), and the packs the clauses above loaded at /keep/ were never let go
+    const pack = await loadPack('land', '/keep-control/');
     expect(unloaded).toEqual([]);
     pack.release();
-    expect(unloaded).toEqual(['/keep/land/land-0.webp', '/keep/land/land-1.webp', '/keep/land/land-2.webp']);
+    expect(unloaded).toEqual(['/keep-control/land/land-0.webp', '/keep-control/land/land-1.webp', '/keep-control/land/land-2.webp']);
   });
 });
 
