@@ -3,6 +3,20 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## JOURNAL: where the piece of ld5zc stands (the shards of a carrier that dies inside their warning)
+
+Written 1:28 PM MT, Dec 10, 2026 (clock read by the shell). The platform ended my turn about 1:24 PM MT (the
+lead's ld5zd); what that turn did is not in my hands but by the tree, so all below is READ OFF THE TREE now.
+- PUSHED and listed: agent/lords-named c1248b72 (the section below). Nothing of the shards is in it.
+- THIS BRANCH, agent/shards-death: c1248b72 and one merge over it, the bosses' builder's red 84f83203
+  (tests/sim/boss/giant-death-land-rule.test.ts). With this commit it is pushed as a journal, NOT handed in:
+  his test is red on it by his own word (STATED), and I have measured nothing on it.
+- NOT COMMITTED, in my working tree and copied to /tmp/scratch/shards: an edit of src/sim/enemies/shards.ts,
+  an edit of tests/sim/enemies/shatter-shards.test.ts, and a new tests/sim/enemies/shards-death.test.ts.
+  UNKNOWN: whether any of the three was run, red or green. I take each as unmeasured.
+- NEXT (step 2, in pieces, each its own turn): read the three; run the new test red on the old shards.ts;
+  the cure; the folder and the rule tests; name the stored rides of Land 5 it moves; one head to four.
+
 ## The Archon and the Queen read their numbers by name (O2543, O2544); the beyond band is asked for a step (O1415); branch agent/lords-named over 6a5f1fe8
 
 Written 1:02 PM MT, Dec 10, 2026 (clock read). The keeper's rows of 12:20 PM MT (his list's rev 255): O2543,
