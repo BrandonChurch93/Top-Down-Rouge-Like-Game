@@ -2828,3 +2828,11 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - NO STORED RIDE MOVES (STATED): words of a comment alone; `src/data/MANIFEST.json` does not move.
 - A FINDING FOR THE PAINTER'S SIDE, NOT MENDED BY ME (STATED, read under this head): a lord's strike says its card's code in the hazard's own bag (`src/sim/boss/lords/frame.ts` l.316, `own: { card: card.code }`), not in `Hazard.card`; only the entry mark says `card` (l.366). And the seam says `card` on a living body alone (`src/contracts/world.ts` l.375 on), not on a mark (kind warning). So a painter cannot yet read which card a lord's mark is of. Told to the lead, the lords' builder and the painter; whose file turns is the lead's to say.
 - NOT HELD here: any look of the two signs (the marks' painter's, mp41, under the GUARD); that a lord's mark says its card.
+
+### `seedNextRun` is taken on either page: two words out of the game's contract (`src/contracts/game.ts` l.101; `tests/sim/contract/game-seed-next-run.test.ts`; Dec 10, 2026, 1:13 AM MT; row O2529; the lead's ct44 of 1:08 AM MT)
+
+- WHY: the line said the call is for the driven page only. The sheets' builder measured that the played page takes the seed too (the keeper's row, STATED), and the app's code asks no drive (`src/app/core.ts` l.2184 keeps the seed, l.838 spends it once). My reading, mailed to the lead at 12:24 AM MT: the page is right and the two words were too narrow; no player reaches the call but by the console. He took it: "the two words out of src/contracts/game.ts l.101, in a sha of its own".
+- WHAT IS WRITTEN: the two words out, and the sentence's first letter raised. No other letter of the file, which is the lead's, lent for this line.
+- THE TEST: 3 tests. RED FIRST on `1dcf5253`: 1 failed of 3 (the sentence). The other two hold that `advance` and `draw` still say they are for the driven page alone, and that the app's one line of the call names no drive.
+- GREEN (MEASURED, dk-pair, niced, beside the sweep in the other clone, 1:12 AM MT): 1 file, 3 tests passed. The filtered tsc of dk-pair: no line.
+- NOT HELD here: that a played page's next run has the seed (the app's builder's tests; the sheets' builder's measure).
