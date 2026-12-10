@@ -15,7 +15,7 @@ WHEN O2175 IS CURED (the first beat on tick N): (2) and (3) go red by design and
 IT BITES (MEASURED on a scratch tree, the file alone, comet_flail.ts put back by `git checkout` after each; 10:59:43 to 10:59:54; the tree clean after): l.31 with a rounding's leave (`turned >= TURN - Number.EPSILON * TURN * TURN`, the first beat on tick N): 2 of 4 red ((2), (3)). l.32 as `turned = 0`: 3 red ((2), (3), (4)). l.38 with no beat: 3 red ((2), (3), (4)). l.31 never true: 3 red ((2), (3), (4)).
 STATED (a probe's figures of 10:57, a scratch file deleted; attack rates typed in the probe only): the first beat on tick m + 1 at m = 60, 48, 24, 15; on tick m at m = 50, 40, 30, 20, 12.
 
-MEASURED on 77f4aa92, alone on my machine (beside it: three mails read, none written; no command run), 11:00:32 to 11:31:24, the tree clean before and after:
+MEASURED on 77f4aa92, alone on my machine (beside it: two mails read, of 11:04 and 11:07 AM, none written; no command run), 11:00:32 to 11:31:24, the tree clean before and after:
 - 172 files (the 171 of 827d5f91's list and the new file) at field_zoom_start 0.75: 172 passed, 6,758 passed, 4 expected fail, exit 0, 252.22 s (11:00:32 to 11:04:46). With l.2812 of src/data/settings.json laid to 1 and put back: 172 passed, 6,755 passed, 4 expected fail, exit 0, 254.59 s (11:04:46 to 11:09:03). 4 more than on 827d5f91 in each. The new file 4 of 4 at both.
 - `npx tsc --noEmit` exit 0 (11:09:03 to 11:09:19); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (11:09:19 to 11:09:41).
 - tests/sim/weapons whole: 142 files passed, 5,851 passed, 1 skipped, exit 0, 1,300.70 s (11:09:41 to 11:31:24).
