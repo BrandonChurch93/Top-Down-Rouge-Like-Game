@@ -145,7 +145,7 @@ describe('Crossed Graft: the seam (LA2-blackwood-weald.md l.32)', () => {
     expect(g.until - g.from).toBe(f.ctx.ticks(fillS(f, false)));
   });
 
-  it('lies between the two where the floor beyond the rider is not clear', () => {
+  it('lies between the two where the floor beyond the rider is not clear, and is not offered where the Sentinel stands a body of his from him by the wall, no way round him clear of both: the plain loop plays', () => {
     const f = sentinel();
     const ring = ringOf(f);
     const n = f.data.number;
@@ -157,20 +157,27 @@ describe('Crossed Graft: the seam (LA2-blackwood-weald.md l.32)', () => {
     const g = graftOwn(f.state.boss!);
     expect((g.seam.x0 + g.seam.x1) / 2).toBeCloseTo(rider.x - n('sentinel.graft.reach_L'));
     expect((g.seam.y0 + g.seam.y1) / 2).toBeCloseTo(rider.y);
+    // The next loop: the Sentinel stands a rider's body from him as well, so no floor between them is clear of
+    // it; and no seam to a side of him lies inside the wall and clear of the Sentinel's body both.
+    until(f, () => own(f).loop === 1, 'the second loop');
+    endQuake(f, { x: rider.x - bossBody(f).radius - 2 * body, y: ring.y }, rider);
+    expect(own(f).phase).toBe('opening');
+    expect(graftOwn(f.state.boss!).shown).toBe(false);
   });
 
   // The keeper's row O2623 (the lead's bb25 of Dec 10, 2026, 3:22 AM MT: "the seam is tried at two places only
-  // ... a rider at the wall seldom sees it ... CURE: more places tried round the rider"). Until it, this place
-  // was held as one where no seam is offered and the plain loop plays.
-  it('lies to a side of him where neither the floor beyond the rider nor the floor between the two is clear: the rider by the wall, the Sentinel a body of his from him', () => {
+  // ... a rider at the wall seldom sees it ... CURE: more places tried round the rider"). Until it no seam was
+  // offered here and the plain loop played.
+  it('lies to a side of him where neither the floor beyond the rider nor the ride between the two is clear: the rider by the wall, the Sentinel\'s rim on the place the ride between them would turn at', () => {
     const f = sentinel();
     const ring = ringOf(f);
     const n = f.data.number;
     const body = n('rider_body_radius_L');
     const reach = n('sentinel.graft.reach_L');
-    // The rider by the east wall, the Sentinel a rider's body from him: beyond him lies the wall, between them the Sentinel.
+    // The rider by the east wall: beyond him lies the wall. The Sentinel west of him, its rim on the turn of
+    // the ride between the two (sentinel.graft.reach_L and one body of his from him): that ride is not clear of it.
     const rider = { x: ring.x + ring.r - body, y: ring.y };
-    const at = { x: rider.x - bossBody(f).radius - 2 * body, y: ring.y };
+    const at = { x: rider.x - (reach + body) - bossBody(f).radius, y: ring.y };
     endQuake(f, at, rider);
     expect(own(f).phase).toBe('sign');
     const g = graftOwn(f.state.boss!);
