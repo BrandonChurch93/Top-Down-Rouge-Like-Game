@@ -5,8 +5,10 @@
 // where the rules show it; null where his pictures are not held").
 // The painters are the test's own, named in the register for the demo fight's body and for the ice; every
 // length is the test's own, in the knight's radii, and no number of the game is typed.
-import { afterEach, describe, expect, it } from 'vitest';
-import { ZOOM_NONE } from '../../../src/sim/contract/index';
+import { existsSync, readFileSync } from 'node:fs';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { lordSection } from '../../../src/sim/boss/lords/numbers';
+import { ZOOM_NONE, buildData, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, State } from '../../../src/sim/contract/index';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { laidBodyBoxOf } from '../../../src/scenes/level/body-box';
@@ -14,10 +16,15 @@ import type { BodyBox } from '../../../src/scenes/level/body-box';
 import { POSE_UNDER } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { STATUS_FROZEN, bodyLook, riderRadius } from '../../../src/scenes/level/kinds';
-import { SceneModel } from '../../../src/scenes/level/model';
+import { SceneModel, shareOf } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
+import { bodyLines } from '../../../src/world/bodies/index';
+import { FROZEN_ITEM, frozenMarkOf } from '../../../src/world/bodies/ice';
+import { LORDS, LORD_FORM } from '../../../src/world/bodies/lord';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
-import { ANY, register, unregister } from '../../../src/world/index';
+import { ANY, SHARED, frameInfo, register, unregister } from '../../../src/world/index';
+import { drop, hold } from '../../../src/world/sheets/pack';
+import type { PackJson } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 import type { Pic } from './run';
 
@@ -112,16 +119,24 @@ function boxOf(pics: readonly Pic[]): BodyBox | null {
   return box;
 }
 
-/** What a model that has seen the state once lists of the body and lays of it, the shadow left out. */
-function laidByTheScene(b: Bed): BodyBox | null {
+/**
+ * What a model that has seen the state once lists of the body and lays of it at the picture's first share,
+ * the shadow left out; `count` takes how many pictures of his were laid.
+ */
+function laidByTheScene(b: Bed, count?: { pictures: number }): BodyBox | null {
   const model = new SceneModel();
   model.tick(b.state, []);
-  const rec = recorder();
+  const now = b.state.clock.tick + shareOf(b.state, 0);
+  const pictures: Pic[] = [];
   for (const item of copy(model.list(b.state, 0))) {
     if (item.id !== b.boss.id) continue;
-    if (item.kind === 'enemy' || (item.kind === 'status' && item.look === STATUS_FROZEN)) layItem(item, rec.sink);
+    if (item.kind !== 'enemy' && !(item.kind === 'status' && item.look === STATUS_FROZEN)) continue;
+    const rec = recorder();
+    layItem(item, Object.assign(rec.sink, { now, pixelL: 0 }));
+    pictures.push(...rec.pictures.filter((p) => p.frame !== SHADOW_FRAME));
   }
-  return boxOf(rec.pictures.filter((p) => p.frame !== SHADOW_FRAME));
+  if (count) count.pictures = pictures.length;
+  return boxOf(pictures);
 }
 
 function near(got: BodyBox | null, want: BodyBox | null): void {
@@ -198,13 +213,75 @@ describe('the box of a body as it is laid, from the state alone', () => {
     expect(laidBodyBoxOf(b.state, b.boss, blank())).toBeNull();
   }, TEST_MS);
 
-  it('asks his painter once, at the state\'s tick, and changes nothing of the state', () => {
+  it('asks his painter once, at the moment of the picture\'s first share, and changes nothing of the state', () => {
     const b = bed();
     paintBody(b);
     const before = JSON.stringify(b.state);
     laidBodyBoxOf(b.state, b.boss, blank());
     expect(asked.times).toBe(1);
-    expect(asked.now).toEqual([b.state.clock.tick]);
+    expect(asked.now).toEqual([b.state.clock.tick + shareOf(b.state, 0)]);
     expect(JSON.stringify(b.state)).toBe(before);
+    // While the gate is closed the world stands and is drawn a whole share on.
+    b.state.run.frozen = true;
+    laidBodyBoxOf(b.state, b.boss, blank());
+    expect(asked.now[1]).toBe(b.state.clock.tick + shareOf(b.state, 0));
+    expect(asked.now[1]).not.toBe(asked.now[0]);
   }, TEST_MS);
+});
+
+// THE LORDS' OWN PAINTER, THE ICE'S AND THE PACKS AS THEY ARE COMMITTED (read, never written): the door
+// against what the scene lays, as the weapons' helper's test reads it (tests/ui/bar-under-body.test.ts on
+// fe1c77d7, `drawnOf`), for every lord whose pack stands in public/assets.
+const data = buildData();
+const packOf = (name: string): URL => new URL(`../../../public/assets/${name}/pack.json`, import.meta.url);
+const HELD_LORDS = LORDS.filter((l) => existsSync(packOf(l.pack)));
+const PACKS = [...new Set([SHARED, ...HELD_LORDS.map((l) => l.pack)])].filter((name) => existsSync(packOf(name))).map((name) => JSON.parse(readFileSync(packOf(name), 'utf8')) as PackJson);
+const CARD_STATES = ['tell', 'strike', 'recover'] as const;
+
+describe('the box of a lord as his own painter lays him', () => {
+  beforeAll(() => {
+    for (const pack of PACKS) hold(pack);
+    for (const line of bodyLines()) register('enemy', line.look, line.form, line.painter(frameInfo));
+    register(FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMarkOf(frameInfo));
+  }, TEST_MS);
+  afterAll(() => {
+    for (const line of bodyLines()) unregister('enemy', line.look, line.form);
+    unregister(FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form);
+    for (const pack of PACKS) drop(pack);
+  });
+
+  it('holds a lord whose pack stands', () => {
+    expect(HELD_LORDS.length).toBeGreaterThan(0);
+  });
+
+  for (const lord of HELD_LORDS) {
+    it(`${lord.id}: in his guard, in every state of every card and in the ice, the door's box is the box of what the scene lays`, () => {
+      const b = bed();
+      b.boss.body = lord.id;
+      b.boss.form = LORD_FORM;
+      expect(bodyLook(b.boss.body).id).toBe(lord.id);
+      const tick = b.state.clock.tick;
+      const cards = Object.keys(lordSection(data, lord.land).cardHeading);
+      expect(cards.length).toBeGreaterThan(0);
+      const moments: { word: string; set: () => void }[] = [
+        { word: 'in his guard', set: () => { delete b.boss.act; } },
+        ...cards.flatMap((card) => CARD_STATES.map((state) => ({
+          word: `the ${state} of ${card}`,
+          set: () => { b.boss.act = { state, since: tick, until: tick + ticksOf(1), card, dir: { x: 1, y: 0 } }; },
+        }))),
+        { word: 'in the ice', set: () => { delete b.boss.act; b.boss.shown = [STATUS_FROZEN]; b.boss.stunUntil = tick + ticksOf(1); } },
+      ];
+      const boxes = new Set<string>();
+      for (const m of moments) {
+        m.set();
+        const count = { pictures: 0 };
+        const want = laidByTheScene(b, count);
+        expect(count.pictures, m.word).toBeGreaterThan(0);
+        near(laidBodyBoxOf(b.state, b.boss, blank()), want);
+        boxes.add(JSON.stringify(want));
+      }
+      // His keys are not one box: a card and the ice each move it.
+      expect(boxes.size).toBeGreaterThan(1);
+    }, TEST_MS);
+  }
 });
