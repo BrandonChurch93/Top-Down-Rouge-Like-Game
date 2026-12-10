@@ -38,6 +38,15 @@
 //     And the menu is taken as standing when two rows laid on it, a rest apart, count the same (it was the
 //     last row after a fixed wait: MEASURED the same night, a row read 1 and 0 of the menu's pictures as
 //     "what it stands with" where the frames of a software card come over half a second apart).
+// EVERY FILE THE PAGE ASKS OF THE NET, BY WHEN IT ASKS (row O1666 of the keeper's list: "to name the files
+//     asked of the net at a ride's first step and say which of them must come then"): a line of each window
+//     counts them by the press of RIDE, in the wait from the press to the ride's first step, and from that
+//     step to the ride's end, by their kinds, each file once (tests/doorways/asked-when.mjs); `named=1` names
+//     each file asked from the first step with its bytes and when it was asked, sent for and come. The time
+//     of an asking is the browser's word of it to this check (the page's own asking), not the server's row:
+//     a browser sends for six files of one site at a time, and on this line a file asked at the first step is
+//     sent for seconds after. `ridden=<ms>` rides that long before the end is pressed: a ride of the 2 s this
+//     measure rides by itself ends before the line has brought what the first step asked.
 // `frames=<ms>` (the lead's order of Dec 6, 2026, 12:29 PM MT: "the frames of the first 15 seconds of a ride on
 // the slow and on the fast line, with and without the asking (the count of frames over 33 thousandths of a
 // second and the longest frame), so that the asking is shown to cost the ride nothing"): the page's painted
@@ -61,6 +70,7 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 import { launch } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+import { askedWhen, byKind as kindsOf, kindOf as kindOfFile } from './asked-when.mjs';
 import { END_ROAD, FALL_BACK, MENU, PAUSE } from './end-road.mjs';
 import { ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
@@ -151,6 +161,13 @@ const menusOwn = [...new Set(menus.map((r) => r.size))].filter((size) => !others
 const landOwn = ownSizes(rows, ofLands(landCodes()));
 const ofMenus = (path) => menus.some((r) => path.endsWith(`/${r.file}`));
 const sum = (list) => list.reduce((n, r) => n + r.bytes, 0);
+// The kind of a file of the site, by its path alone (row O1666: "to name the files asked of the net at a ride's
+// first step"; tests/doorways/asked-when.mjs): a land's own, the menus' (a row of the ledger's group), a
+// script, else the folder it lies in.
+const KINDS = { lands: landCodes().map((code) => `/assets/${code.toLowerCase()}/`), menus: ofMenus, menusName: MENUS };
+const kindOf = (path) => kindOfFile(path, KINDS);
+const byKind = (list) => kindsOf(list, KINDS);
+const kindsText = (kinds) => Object.entries(kinds).map(([k, v]) => `${k} ${v.files} (${v.bytes} B)`).join(', ') || 'none';
 
 const LIVE = liveScreens();
 // The presses of the leaving are the folder's own road (tests/doorways/end-road.mjs; end-road.test.ts walks it).
@@ -176,6 +193,12 @@ try {
     const page = await context.newPage();
     const faults = []; page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 160)));
     log = [];
+    // What the PAGE asks of the net, at the time it asks (row O1666). The server's own row of a file is written
+    // when the browser sends for it, and a browser sends for six files of one site at a time: on a slow line a
+    // file the page asked at the ride's first step is sent for seconds later. The time is this check's clock at
+    // the browser's word of the asking (a few thousandths of a second after it).
+    const asks = [];
+    page.on('request', (q) => { try { const u = new URL(q.url()); if (u.protocol === 'http:' || u.protocol === 'https:') asks.push({ path: decodeURIComponent(u.pathname), t: Date.now() }); } catch { /* an address that is none */ } });
     const from = Date.now();
     await page.goto(url, { waitUntil: 'commit' });
     // Every painted frame is kept from the first: the screen, what is laid, the card's bytes, the kit's bitmaps, the menus' and the lands' own pictures.
@@ -337,6 +360,20 @@ try {
     const fromEnd = menusFiles.filter((r) => r.asked >= ended);
     const lastByte = fromEnd.reduce((t, r) => Math.max(t, r.done ?? Infinity), ended);
     const inRide = menusFiles.filter((r) => r.asked > step && r.asked < ended);
+    // EVERY file the page asked of the net, by when it asked (row O1666): by the press of RIDE, in the wait from
+    // the press to the ride's first step, and from that step to the ride's end. The first step lies between the
+    // last painted frame that held no step and the first that held one: what was asked after the first of the
+    // two is "from the first step" (the page asks at the step, before the frame that shows it is painted).
+    const firstStepped = frames.findIndex((r) => r.tick !== null && r.tick > 0);
+    const stepFrom = firstStepped > 0 ? frames[firstStepped - 1].t : step;
+    const sized = (r) => { const row = all.find((x) => x.path === r.path); const file = join(dir, r.path); return { path: r.path, bytes: row ? row.bytes : existsSync(file) && statSync(file).isFile() ? statSync(file).size : 0, t: r.t, sent: row ? row.asked : null, done: row ? row.done : null }; };
+    // A file asked twice is told once, at its first asking (the second is answered by what the browser kept:
+    // the server's log holds one sending of it); how many askings were such is said beside.
+    const askedBy = askedWhen(asks.map(sized), { pressed, stepFrom, ended });
+    const again = askedBy.again;
+    const fromStepFiles = askedBy.fromStep.map((r) => ({ path: r.path, kind: kindOf(r.path), bytes: r.bytes, askedMsAfterStep: r.t - stepFrom, sentMsAfterStep: r.sent === null ? null : r.sent - stepFrom, cameMsAfterStep: r.done === null ? null : r.done - stepFrom }));
+    const notComeByEnd = askedBy.fromStep.filter((r) => r.done === null || r.done > ended);
+    const lateInWait = askedBy.inWait.filter((r) => r.done === null || r.done > stepFrom);
     // The menu when it stands: the menus' own pictures of the last frames; a frame of the way back laid on the menu with fewer is an empty menu.
     const stands = frames.at(-1).menus;
     const laidOn = frames.filter((r) => r.t > back && r.laid.startsWith(`${MENU}/`));
@@ -350,11 +387,14 @@ try {
       menusByPress: came(0, pressed).length, menusInWait: came(pressed, step).length, menusInWaitBytes: sum(came(pressed, step)), menusAskedInRide: inRide.length,
       menusFromEnd: fromEnd.length, menusFromEndBytes: sum(fromEnd), endToLastByteMs: Number.isFinite(lastByte) ? lastByte - ended : null,
       endToResultMs: result === null ? null : result - ended, resultToPressMs: result === null ? null : back - result, pressToMenuMs: menu - back, endToMenuMs: menu - ended,
+      askedAgain: again, askedByPress: askedBy.byPress.length, askedByPressBytes: sum(askedBy.byPress), askedInWait: byKind(askedBy.inWait), askedInWaitNotComeByStep: lateInWait.map((r) => r.path), stepToEndMs: ended - stepFrom, askedFromStep: byKind(askedBy.fromStep), askedFromStepNotComeByEnd: notComeByEnd.length, askedFromStepFiles: fromStepFiles,
       emptyMenuFrames: empty.length, menuFirstRow: firstRow, menusStand: stands, framesWithMenusAndLand: together.length, frames: frames.length, faults: faults.length,
     };
     if (framesLine !== null) Object.assign(line, framesLine);
     table.push(line);
     console.log(`ride-first: ${TAG}: ${name}: the Title stood after ${line.titleMs} ms; RIDE to the first step ${line.rideMs} ms (files of the ${MENUS} come by the press ${line.menusByPress}, in the wait ${line.menusInWait}, ${line.menusInWaitBytes} B; asked in the ride ${line.menusAskedInRide})`);
+    console.log(`ride-first: ${TAG}: ${name}: every file the page asked of the net (${again} askings more were of a file asked before): by the press of RIDE ${line.askedByPress} (${line.askedByPressBytes} B); in the wait from the press to the first step ${askedBy.inWait.length} (${sum(askedBy.inWait)} B: ${kindsText(line.askedInWait)}), ${lateInWait.length} of them not come by that step; from the first step to the ride's end, ${line.stepToEndMs} ms, ${askedBy.fromStep.length} (${sum(askedBy.fromStep)} B: ${kindsText(line.askedFromStep)}), ${notComeByEnd.length} of them not come by the end`);
+    if (arg('named') !== null) for (const r of fromStepFiles) console.log(`ride-first: ${TAG}: ${name}: from the first step: ${r.path} (${r.kind}), ${r.bytes} B, asked ${r.askedMsAfterStep} ms after it, sent for ${r.sentMsAfterStep ?? 'not'} ms, come ${r.cameMsAfterStep ?? 'not'} ms`);
     console.log(`ride-first: ${TAG}: ${name}: the card held at most ${mb(line.cardPeak)} MB (${line.cardPeakAt}); the kit's pictures unpacked at most ${mb(line.bitmapsPeak)} MB (${line.bitmapsPeakAt}); the two in one frame at most ${mb(line.bothPeak)} MB (${line.bothPeakAt}); frames holding pictures of the ${MENUS} and a land's together after the press: ${line.framesWithMenusAndLand}`);
     console.log(`ride-first: ${TAG}: ${name}: from the ride's end: ${line.menusFromEnd} files of the ${MENUS} asked, ${line.menusFromEndBytes} B, the last byte ${line.endToLastByteMs} ms after the end; ${result === null ? `no result screen stood (End the run leaves to the ${MENU}: its last press is the way back); the ${MENU} laid with its controls ${line.endToMenuMs} ms after the end` : `the result screen took a press ${line.endToResultMs} ms after the end; its way back pressed ${line.resultToPressMs} ms later; the ${MENU} laid with its controls ${line.pressToMenuMs} ms after that press (${line.endToMenuMs} ms after the end)`}; frames of the way back laid on the ${MENU} with fewer of its pictures than it stands with (${line.menusStand}): ${line.emptyMenuFrames} after its first row (that row, read before its frame is painted, held ${line.menuFirstRow}); page faults ${line.faults}`);
     await context.close();
