@@ -58,8 +58,12 @@ import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } fr
 import { installBodies } from '../../index';
 import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
+import { LINES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
+import { GIANT_JUGGERNAUT_PART } from '../charger';
+import { GIANT_HELLHOUND_PART } from '../flanker';
+import { GIANT_ASH_PART } from '../giant';
+import { WORKING_LINES } from '../working';
 import { partKeys } from '../plan';
 import { proseNumber } from '../../../../data/views';
 import { RING_WALL } from '../../../floors/look';
@@ -73,6 +77,8 @@ const game = createGame({ canvas, drive: 'driven' }) as AppGame;
 const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: game.ready, info: () => ({ page: 'big bodies dev' }) } });
 
 /** The big bodies the page can show; the one shown is picked by its id (`pick`), the giant until then. */
+/** Every line the page can draw: the game's (../index.ts, LINES) and the working looks, which no door of the game names (../working.ts). */
+const BODIES = [...LINES, ...WORKING_LINES];
 const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART),
   giantBody(GIANT_THRALL_PART), flankerGiantBody(GIANT_WOLF_PART), heavyGiantBody(GIANT_TREANT_PART),
   giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
@@ -80,7 +86,8 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART),
   quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART), foxBody(FOX_PART),
   giantBody(GIANT_REDCAP_PART), flankerGiantBody(GIANT_GLOAM_PART), heavyGiantBody(GIANT_KNIGHT_PART),
-  giantBody(GIANT_ACOLYTE_PART), flankerGiantBody(GIANT_WHEEL_PART), chargerGiantBody(GIANT_LANCER_PART)];
+  giantBody(GIANT_ACOLYTE_PART), flankerGiantBody(GIANT_WHEEL_PART), chargerGiantBody(GIANT_LANCER_PART),
+  giantBody(GIANT_ASH_PART), flankerGiantBody(GIANT_HELLHOUND_PART), chargerGiantBody(GIANT_JUGGERNAUT_PART)];
 /** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
 const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
 /** A body in layers less what it lays over its own item (LayeredBody.over). */

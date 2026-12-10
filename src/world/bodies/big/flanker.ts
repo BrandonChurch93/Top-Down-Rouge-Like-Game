@@ -3,7 +3,8 @@
 // hound, bottom left), the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
 // l.201), the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201), the Giant
 // Jackal Raider of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.222 to l.238), the Giant Snow Stalker of
-// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196), the Giant Gloam Hound of land 7
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.184 to l.196), the Giant Hellhound of land 6
+// (game-plan/boss-cards/LA6-ashen-citadel.md l.183 to l.195), the Giant Gloam Hound of land 7
 // (game-plan/boss-cards/LA7-gloaming-glade.md l.217 to l.229) and the Giant Brazen Eye-Wheel of land 8
 // (game-plan/boss-cards/LA8-dawnreach-terrace.md l.223 to l.234). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
@@ -23,6 +24,7 @@ export const GIANT_WOLF_PART: PartName = 'body-la2-giant-dire-wolf';
 export const GIANT_LEECH_PART: PartName = 'body-la3-giant-marsh-leech';
 export const GIANT_JACKAL_PART: PartName = 'body-la4-giant-jackal-raider';
 export const GIANT_STALKER_PART: PartName = 'body-la5-giant-snow-stalker';
+export const GIANT_HELLHOUND_PART: PartName = 'body-la6-giant-hellhound';
 export const GIANT_GLOAM_PART: PartName = 'body-la7-giant-gloam-hound';
 export const GIANT_WHEEL_PART: PartName = 'body-la8-giant-brazen-eye-wheel';
 

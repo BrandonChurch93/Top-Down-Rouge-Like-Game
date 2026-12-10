@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Hellhound killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, keys of the branch on main 988badfc - 3192x708.jpg",
+ "bytes": 391719,
+ "sha256": "0f42538387faff01c50ca884c34e2de651e62d9d0f281d612ace83ada4dc8281",
+ "madeFrom": "keys of the branch on main 988badfc",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-2": 210,
+  "death-1": 284,
+  "death-2": 200,
+  "death-3": 158
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.35,
+  "death-2": 0.95,
+  "death-3": 0.75
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "a5c3f769bc269e2a1e9d2cdf920a5e71f4a05b098143c1bf2454d180935fe82b",
+  "death-1": "dc9563b4eeb3b2b46f3490aff4f4fa4ecbc4c98a3352842fd4225dc68fef8fef",
+  "death-2": "351a73b5de3569f19d110a6d692955e1bf216f589a64fcc1b3c087a3b8debe18",
+  "death-3": "f8a25f427610e79ca0251c5184025094128805debbf4d5e2dcb382cde2bac3c7"
+ }
+}

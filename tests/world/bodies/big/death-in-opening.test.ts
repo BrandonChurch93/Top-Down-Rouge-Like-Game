@@ -39,10 +39,10 @@ import type { BigClips, BigMoment, BigPose } from '../../../../src/world/bodies/
 import type { BigBody } from '../../../../src/world/bodies/big/painter';
 import type { LayeredBody } from '../../../../src/world/bodies/big/layered';
 import { layeredPoseAt } from '../../../../src/world/bodies/big/layered';
-import { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART } from '../../../../src/world/bodies/big/giant';
-import { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART } from '../../../../src/world/bodies/big/flanker';
+import { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART, GIANT_ASH_PART } from '../../../../src/world/bodies/big/giant';
+import { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART, GIANT_HELLHOUND_PART } from '../../../../src/world/bodies/big/flanker';
 import { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART, GIANT_KNIGHT_PART } from '../../../../src/world/bodies/big/heavy';
-import { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART } from '../../../../src/world/bodies/big/charger';
+import { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART, GIANT_JUGGERNAUT_PART } from '../../../../src/world/bodies/big/charger';
 import { ogreBody } from '../../../../src/world/bodies/big/ogre';
 import { badgerBody, BADGER_PART } from '../../../../src/world/bodies/big/badger';
 import { warchiefBody } from '../../../../src/world/bodies/big/warchief';
@@ -65,10 +65,10 @@ const layered = (body: LayeredBody): Asked => {
 };
 
 const BODIES: readonly Asked[] = [
-  ...[GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART].map((p) => whole(giantBody(p))),
-  ...[GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART].map((p) => whole(flankerGiantBody(p))),
+  ...[GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART, GIANT_ASH_PART].map((p) => whole(giantBody(p))),
+  ...[GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART, GIANT_HELLHOUND_PART].map((p) => whole(flankerGiantBody(p))),
   ...[GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART, GIANT_KNIGHT_PART].map((p) => whole(heavyGiantBody(p))),
-  ...[GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART].map((p) => whole(chargerGiantBody(p))),
+  ...[GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART, GIANT_JUGGERNAUT_PART].map((p) => whole(chargerGiantBody(p))),
   whole(ogreBody()), whole(badgerBody()), whole(warchiefBody()), whole(foxBody()), layered(quarrelmasterBody()),
 ];
 const QUARRELMASTER = BODIES.find((b) => b.part === QUARRELMASTER_PART)!;
