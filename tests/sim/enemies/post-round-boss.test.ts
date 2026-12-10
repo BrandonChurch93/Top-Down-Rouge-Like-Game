@@ -20,6 +20,7 @@
 // (BossFight.enemyId) as the boss names its own. The test is not about the view: its bed lies at a view of
 // one by name. No number of the game is typed: the square, the gait, the radii and the factor are the data's.
 import { describe, expect, it, vi } from 'vitest';
+import { sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, gaitSpeed } from '../../../src/sim/enemies/bodies';
 import { onPost } from '../../../src/sim/enemies/post';
@@ -223,3 +224,40 @@ describe('the crowd and a guard on the way round the body it guards (BALANCE-fee
     expect(w.arrived).toBe(true);
   });
 });
+
+describe('a push and a guard with a post beside the body it guards (BALANCE-build.md l.112; BALANCE-feel.md l.248; row O2428)', () => {
+  /** A guard on its post at the west side's middle, pushed by `push` (given in halves of the square) as a weapon leaves a push to wait; one tick on. */
+  function pushed(push: Vec, fight: boolean): { s: Square; from: Vec } {
+    const s = square({ x: -1, y: 0 }, fight);
+    const from = { ...s.guard.pos };
+    give(s.guard, { x: from.x, y: from.y, face: { x: -1, y: 0 }, clear: true });
+    sharedStatus(s.guard).push = { x: push.x * s.half, y: push.y * s.half, tick: s.bed.state.clock.tick };
+    s.bed.step();
+    return { s, from };
+  }
+
+  it('with no fight a push across the square is taken whole (the control)', () => {
+    const { s, from } = pushed({ x: 1, y: 0 }, false);
+    // The push, less the one stride it has walked back to its post on the same tick.
+    expect(s.guard.pos.x - from.x).toBeGreaterThanOrEqual(s.half - s.stride - HAIR);
+  });
+
+  it('a push straight at the fight\'s body is taken as far as two centres stand apart and no farther: the guard is not pushed into it', () => {
+    const { s, from } = pushed({ x: 1, y: 0 }, true);
+    const far = dist(s.guard.pos, s.boss!.pos);
+    expect(far).toBeGreaterThanOrEqual(s.boss!.radius);
+    expect(far).toBeGreaterThanOrEqual(s.keep - HAIR);
+    // Along the push's own line, and taken up to the edge: nearer than it stood, by more than a stride.
+    expect(s.guard.pos.y).toBe(from.y);
+    expect(dist(from, s.boss!.pos) - far).toBeGreaterThan(s.stride);
+  });
+
+  it('a push away from the fight\'s body, and one that passes it by, are taken as with no fight', () => {
+    for (const push of [{ x: -1, y: 0 }, { x: 0, y: 1 }]) {
+      const a = pushed(push, true);
+      const b = pushed(push, false);
+      expect({ x: a.s.guard.pos.x - a.s.c.x, y: a.s.guard.pos.y - a.s.c.y }).toEqual({ x: b.s.guard.pos.x - b.s.c.x, y: b.s.guard.pos.y - b.s.c.y });
+    }
+  });
+});
+
