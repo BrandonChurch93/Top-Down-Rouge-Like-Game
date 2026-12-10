@@ -1,0 +1,365 @@
+{
+ "made_by": "rec-stills-sheet.py",
+ "stillsBy": "clip-stills.mjs --round",
+ "clipsOf": "rec-stills.json",
+ "tree": "e231c8a8",
+ "key": "p1-v2-rec-1",
+ "helmAgainstTheGuards": 0.92,
+ "cutOff": [],
+ "notStilled": {
+  "wide": [],
+  "phoneUpright": [],
+  "ipad": [],
+  "phoneSideways": []
+ },
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "seed": 1,
+   "level": "LA1.10",
+   "rider": "meet to the first step the page lays him at, then round",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase I, the thrust as the fallback, its plain recovery",
+     "stills": [
+      {
+       "key": "p1-guard-1",
+       "flash": false,
+       "tick": 60727,
+       "keyFirstTick": 60727,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        286.4
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "approach",
+       "cell": [
+        895,
+        122,
+        1029,
+        315
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/wide/clip-wide-1-1-p1-guard-1.png"
+      },
+      {
+       "key": "p1-v2-strike-2",
+       "flash": false,
+       "tick": 60886,
+       "keyFirstTick": 60883,
+       "ticksPassedForAFlash": 3,
+       "feetPx": [
+        862.43,
+        426.57
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "strike",
+       "cell": [
+        685,
+        293,
+        935,
+        455
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/wide/clip-wide-1-3-p1-v2-strike-2.png"
+      },
+      {
+       "key": "p1-v2-rec-1",
+       "flash": false,
+       "tick": 60892,
+       "keyFirstTick": 60892,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        862.43,
+        426.57
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        778,
+        261,
+        911,
+        455
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/wide/clip-wide-1-2-p1-v2-rec-1.png"
+      }
+     ]
+    }
+   ]
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "seed": 1,
+   "level": "LA1.10",
+   "rider": "meet to the first step the page lays him at, then round",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase I, the thrust as the fallback, its plain recovery",
+     "stills": [
+      {
+       "key": "p1-guard-1",
+       "flash": false,
+       "tick": 62638,
+       "keyFirstTick": 62638,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        560.62,
+        820.08
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "approach",
+       "cell": [
+        456,
+        572,
+        659,
+        863
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/phoneUpright/clip-phoneUpright-1-1-p1-guard-1.png"
+      },
+      {
+       "key": "p1-v2-strike-2",
+       "flash": false,
+       "tick": 62794,
+       "keyFirstTick": 62794,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        268.85,
+        660.31
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "strike",
+       "cell": [
+        160,
+        460,
+        537,
+        704
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/phoneUpright/clip-phoneUpright-1-3-p1-v2-strike-2.png"
+      },
+      {
+       "key": "p1-v2-rec-1",
+       "flash": false,
+       "tick": 62803,
+       "keyFirstTick": 62803,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        307.41,
+        660.15
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "recovery",
+       "cell": [
+        234,
+        411,
+        435,
+        704
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/phoneUpright/clip-phoneUpright-1-2-p1-v2-rec-1.png"
+      }
+     ]
+    }
+   ]
+  },
+  "ipad": {
+   "width": 2048,
+   "height": 1536,
+   "seed": 1,
+   "level": "LA1.10",
+   "rider": "meet to the first step the page lays him at, then round",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase I, the thrust as the fallback, its plain recovery",
+     "stills": [
+      {
+       "key": "p1-guard-1",
+       "flash": false,
+       "tick": 60738,
+       "keyFirstTick": 60738,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        1024,
+        443.89
+       ],
+       "pxPerL": 88.073,
+       "zoom": 1.1187765216296748,
+       "facing": -1,
+       "state": "approach",
+       "cell": [
+        934,
+        217,
+        1119,
+        484
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/ipad/clip-ipad-1-1-p1-guard-1.png"
+      },
+      {
+       "key": "p1-v2-strike-2",
+       "flash": false,
+       "tick": 60897,
+       "keyFirstTick": 60894,
+       "ticksPassedForAFlash": 3,
+       "feetPx": [
+        881.99,
+        626.86
+       ],
+       "pxPerL": 88.073,
+       "zoom": 1.1187765216296748,
+       "facing": -1,
+       "state": "strike",
+       "cell": [
+        638,
+        443,
+        982,
+        666
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/ipad/clip-ipad-1-3-p1-v2-strike-2.png"
+      },
+      {
+       "key": "p1-v2-rec-1",
+       "flash": false,
+       "tick": 60903,
+       "keyFirstTick": 60903,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        881.99,
+        626.86
+       ],
+       "pxPerL": 88.073,
+       "zoom": 1.1187765216296748,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        766,
+        399,
+        949,
+        666
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/ipad/clip-ipad-1-2-p1-v2-rec-1.png"
+      }
+     ]
+    }
+   ]
+  },
+  "phoneSideways": {
+   "width": 2556,
+   "height": 1179,
+   "seed": 1,
+   "level": "LA1.10",
+   "rider": "meet to the first step the page lays him at, then round",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase I, the thrust as the fallback, its plain recovery",
+     "stills": [
+      {
+       "key": "p1-guard-1",
+       "flash": false,
+       "tick": 61992,
+       "keyFirstTick": 61992,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        1278,
+        277.56
+       ],
+       "pxPerL": 77.153,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "approach",
+       "cell": [
+        1195,
+        79,
+        1356,
+        312
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/phoneSideways/clip-phoneSideways-1-1-p1-guard-1.png"
+      },
+      {
+       "key": "p1-v2-strike-2",
+       "flash": false,
+       "tick": 63028,
+       "keyFirstTick": 63026,
+       "ticksPassedForAFlash": 2,
+       "feetPx": [
+        1384.26,
+        542.41
+       ],
+       "pxPerL": 77.153,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "strike",
+       "cell": [
+        1170,
+        382,
+        1472,
+        577
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/phoneSideways/clip-phoneSideways-1-3-p1-v2-strike-2.png"
+      },
+      {
+       "key": "p1-v2-rec-1",
+       "flash": false,
+       "tick": 63034,
+       "keyFirstTick": 63034,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        1384.26,
+        561.48
+       ],
+       "pxPerL": 77.153,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        1282,
+        362,
+        1443,
+        596
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "file": "out/work/bodies-q4/rec/phoneSideways/clip-phoneSideways-1-2-p1-v2-rec-1.png"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - Castellan Vane, the thrust's plain recovery of Phase I beside the guard, the game's own stills, the four judged windows at 100 percent - 1500x1766.jpg",
+   "bytes": 639820,
+   "percent": 100
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, the thrust's plain recovery of Phase I beside the guard, the game's own stills, the four judged windows at 300 percent - 2411x3588.jpg",
+   "bytes": 2301022,
+   "percent": 300
+  }
+ ]
+}
