@@ -2,6 +2,40 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 58, third: the real loop's test red first, measured; two faults of my own stamps; a red file not mine; a mail kept (Dec 9, 2026, 10:38 PM MT, clock read)
+
+Over 62fce554 (the entry below). No src and no test in this sha.
+
+1. RED FIRST, the real loop (the entry below said "NOT RED FIRST"; it is measured now). MEASURED 10:30 to
+   10:33 PM MT, tests/sim/enemies/elites/second-card-real-loop.test.ts alone, niced, with
+   src/sim/enemies/elites/play.ts changed for the one run to the hand as it stood before the cure (the
+   clause `&& !(cards[at]!.instead && lockFor(after) === null)` taken out of the start loop): 1 failed, 1
+   passed. The knight at his feet: "Bile-Belly Trolls that began a card on LA3.1: expected 0 to be greater
+   than 0" (39,891 steps, the end clear, faults 0; 1,256 askings steered at him and no card of his in the
+   whole ride). The fighter: passed, the same cards on the same ticks as with the cure (Stampede 5594, Belch
+   5732, 6200, 6637). play.ts put back (cmp with the copy kept: the same; git status clean).
+2. TWO FAULTS OF MY OWN STAMPS ("a stamp is read, never written ahead"): the heading of the entry below says
+   10:31 PM MT, clock read; the clock read 10:29:54 PM before the commit and 10:29:57 PM after the push. And
+   my mail to the keeper says 10:36 PM MT (clock read); the clock read 10:35:12 PM after it. Neither was
+   read before it was written. Nothing else of either moves.
+3. tests/bots/courtier-ride.test.ts IS RED on 62fce554 (not my folder; named to me by the enemies builder at
+   10:09 PM and by the keeper at 10:26 PM). MEASURED 10:33 to 10:34 PM MT, the file alone, niced: 1 failed,
+   3 passed ("his inputs to the end of her fight are the file's": expected [ (2264) ] to deeply equal
+   [ (2264) ]). NOT THE ELITES' CURES, by this measure: replays/la7-5-all-seed-0.json, played by
+   tools/replay.mjs, gave FAIL with the same end hash 38300b6d4c32bd41 on bcedab0e before either cure (7:39
+   to 7:52 PM) and on 30a669db (9:16 to 9:28 PM). Whose head moved it I did not measure (STATED by the
+   enemies builder: the boss builder's, under mine). The lead, 10:00 PM: "The stored rides are stored anew
+   with all others after B2 is main."
+4. A MAIL KEPT, nothing built on it: the contract's builder, 10:35 PM MT (his stamp): four words more in
+   NEUTRAL_MARK_KINDS on agent/door-cover f3aa72e1 ('aura.howl' Pack Snarl, 'aura.toll' Drowned Toll,
+   'aura.sun' Solar Standard, 'aura.chime' Harmonic Cadence), mine to write "when you choose, the painter
+   will ask you"; STATED by him: play.ts l.976 and cards.ts l.705 compare 'aura' by name and are to ask
+   markFamilyOf before a card writes a word; a word is state, so a stored ride that meets one of the four
+   cards moves: a round's matter with the lead. NOT BUILT, not read on his sha.
+5. Two cures of others, told to me, not joined (the lead joins): D9 on agent/enemies-runner b1c4043b (the
+   enemies builder, 10:09 PM); D8 on agent/rider-field-purse ce43ea32 (the rider and field builder, 10:16
+   PM: my it.fails D8 goes red by passing where the two are joined; I lift it then, or by the lead's order).
+
 ## ELITES 58, second half: one of the four on the real loop; a knight at the feet of each of the sixteen, measured; row O317 set right (Dec 9, 2026, 10:31 PM MT, clock read)
 
 THE ORDER (the lead, 10:00 PM MT, ld2k): "Owed by your own list before that round: a bot ride or a real loop
