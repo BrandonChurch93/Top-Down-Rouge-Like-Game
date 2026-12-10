@@ -17,6 +17,13 @@
 // found it. That the page then SAYS the card is held by floor reader 10's two files, which turn green where the
 // hand's binder calls this hand (src/ui/binders/level_up.ts, its owner's line, the same as for the pane).
 //
+// THE WHOLE CHOICE IS NAMED AS A PANE (added Dec 10, 2026, after the first hand-in, cad0f3af): RULES.md l.23
+// calls it one, "Where one choice is open in a pane (the sideways phone at 125% and 150%, the iPad at 150%)".
+// Shown under the name of its card it stood as one more card of the hand to every reader that counts a hand's
+// cards by their rows (MEASURED with the call laid: 11 tests of 7 files turned red, a hand of three with four
+// cards). Under the pane's name, `PANE`, one word tells it from the cards, whatever cards the hand holds: a
+// hand may hold the same card in two places, so its card's name cannot.
+//
 // Nothing of the game is typed here: the files are the carried ones, the cards the rules' own two of supplies.
 import { describe, expect, it } from 'vitest';
 import { fallbackCard } from '../../../src/sim/cards/hand';
@@ -90,7 +97,7 @@ describe('the choice a file lays a second time, whole beside its list, is handed
     }
   }, READS_WHOLES_MS);
 
-  it('with the rim on each row of the list in turn, the whole choice is shown and laid with that row\'s card, once, with the least air a row of the file keeps under its lowest thing; nothing else is touched', () => {
+  it('with the rim on each row of the list in turn, the whole choice is shown, laid with that row\'s card, once, with the least air a row of the file keeps under its lowest thing, and named as a pane; nothing else is touched', () => {
     const found: string[] = [];
     const halves = twoHalves();
     expect(halves.length).toBeGreaterThan(0);
@@ -111,7 +118,9 @@ describe('the choice a file lays a second time, whole beside its list, is handed
         if (calls[0]!.hidden) found.push(`${where}: the whole choice was laid while hidden`);
         if (out !== whole) found.push(`${where}: the whole choice is not what comes back`);
         if (whole.hidden === true) found.push(`${where}: the whole choice is hidden`);
-        // What the hand may change: the whole choice is shown, and the way of laying names it.
+        if (whole.name !== PANE) found.push(`${where}: the whole choice is named ${whole.name}, not as a pane`);
+        if (rowsOf(elements).some((row) => row !== whole && row.name === PANE)) found.push(`${where}: a row of the list is named as a pane`);
+        // What the hand may change: the whole choice is shown, and it is named anew.
         const now = structuredClone(elements);
         for (const [all, own] of [[now, rowsOf(now)], [before, rowsOf(before)]] as const) { const row = own[own.length - 1]!; delete row.hidden; row.name = ''; void all; }
         if (JSON.stringify(now) !== JSON.stringify(before)) found.push(`${where}: something else of the file was changed`);
