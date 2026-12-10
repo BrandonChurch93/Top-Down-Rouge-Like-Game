@@ -1,5 +1,73 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 8:33 PM MT: FX35, THE FROSTFIRE MAELSTROM rev 1: THE ICE RING IS THE FROST HORN'S OWN FROST, THE FIRE RING THE PYRE'S OWN RING, TOLD APART BY THE RULES' WORD ALONE; RED FIRST; NO TAKE; THE LOOK WAITS ON THE WORD AND THE PACK (the lead's order of 3:57 AM, the fourth fusion's turn)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ SINCE THE LAST ENTRY, no answer owed to either. The lead's fx30 (7:58 PM): FX34 form checked; the snares' leaf goes to Brandon once with the look sample; YES to my pick as the form put to him (the whole trap to the cap while any of its iron stands in a mark); no whole test list and no build under 1,600 MB free; the three looks that wait on the weapons builder's words open when B2 is main. The scene builder (7:52 PM): the pool over the palisade is cured in his 9e61b345f61cf84c2000db225aaf9a96fe564e15 (the standing wall of a locked ring listed after the ground looks and the marks; nothing cut from my shape; rides the round after B2).
+
+THE PLAN READ FIRST. game-plan/BALANCE-weapons.md l.1112 to l.1116: "Keeps from the Pyre: the ring round the knight, push and Burn. From the Horn: Freeze outright. Each cooldown sends an ice ring, then a fire ring 0.6 s later, both growing to 2.9 L in 0.6 s ... a foe still Frozen when it is hit shatters". game-plan/SOUND.md l.348 (W074): "A ring of freezing air leaving the rider on all sides ... a wave of fine ice crackling as it spreads"; l.349 (W075): "A block of ice bursting in sudden heat". The plan lists no drawn form of either ring nor of the shatter.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 5f020615d9531c2f4924421661e18c9c517289df (FX34). Under it: b0bfc7b7f (RED: the test and the ice's pieces), 8a9cb3d5746cc1bf6feaeddc78100d6d3734bc4d (GREEN: the painter and the line). main under my tree is 988badfcc1f3260a6bc346f61221a67cef699955; origin's main (c0a13e39 at 8:05 PM) is not merged (the lead's disk warning; it holds neither the word nor the frames).
+
+WHAT IT HOLDS.
+- `assets-src/fx-horn/cut_front.py`, `pieces/front-a.png`, `front-b.png`, `pieces/front.json`, two frames more in `part.json`: A SECOND CUT OF THE HORN'S KEPT GUST, no take: the far part of the fan laid out straight (every pixel keeps its distance from the fan's point; nothing repainted, nothing painted in) and cut into two halves of 216x190.
+- `src/world/effects/maelstrom.ts`: `iceRing`, the painter of the ice, and `ICE`, its picks (shares and counts of the picture; no size or time of the game).
+- `src/world/effects/weapons.ts`: the look's line (`maelstromOf`: a ring that says `ice` is drawn by the ice's painter, one that says `fire` by the Pyre's own ring, a ring with no word or an unknown one by nothing); the fusion on the list of looks dimmed in a foe's danger mark (all six fusions now). `index.ts`: the painter named; `frostfire_maelstrom` ON the list of looks that wait.
+- `tests/world/effects/maelstrom.test.ts` (20 clauses, red in b0bfc7b7f, green in 8a9cb3d5); `open.test.ts`, `weapons.test.ts`, `reach.test.ts` moved with the lists.
+- `assets-src/fx-maelstrom/`: the sheet's three scripts, the four leaves and their record, the recipe. `assets-src/fx-pyre/pyre_ride.mjs`: the scan carries a ring's word, `--name`, and says the step a fusion-starter ride dies at. `assets-src/fx-falcon/sheet_pack.mjs`: `--add` (new frames of a part the pack holds).
+
+MY PICKS, each with its reason (Rule 24 (1); all inside my files):
+1. THE FIRE RING IS THE PYRE'S OWN RING, pyre.ts untouched. Reason: l.1114 "Keeps from the Pyre: the ring round the knight"; a player who carried the Pyre into the fusion knows it at a look.
+2. THE ICE RING IS THE FROST HORN'S OWN FROST, a second cut of its kept picture, NO TAKE. Reason: l.1114 "From the Horn"; W074's "breath through a great horn"; code alone carries it, so no take was asked.
+3. THE FROST'S BODY LIES OVER ALL OF THE BAND THAT HITS on every step; shard tips stand past the outer edge, the soft foot fades toward the knight. Reason: the Pyre's cure 2 (a look narrower than what hits reads as another thing). MEASURED on the stills below.
+4. MANY SHORT CHORDS (8 to 64, stepping by a half or a third), none laid under 0.62 nor over 1.1 of the picture's own length; two unlike halves in turn, every second pair end for end, three heights in turn. Reason: a ring of few long chords is a polygon and a squeezed shard is a smear; the same shard must not come round as a pattern.
+5. IT GROWS OUT OF THE KNIGHT, fainter at its birth, whole before a quarter of its growth. Reason: no pop on the first step.
+6. IT DOES NOT THIN AS IT SPREADS, and after its last step it stays where it ended and goes out evenly over the scene's kept time, under the fire ring born on that step. Reason: W074 names a wave "crackling as it spreads", not a dying one (the Pyre's row does); the hand-over is the look's one seam in time.
+7. THE GLINT is the same chords as added light; under Flashing reduced or off it is not laid and the paint stays (the standing rule).
+8. THE TWO RINGS ARE TOLD APART BY THE RULES' WORD ALONE (`what`: the lead's fx23; the weapons builder's 40ec45d0 says `fire` or `ice`). Reason: they are one kind of shape, the same band on the same steps; a guess from a size or a time would paint the wrong ring one day.
+9. THE LOOK WAITS. Reason: main holds neither the word nor the two frames; off the list it would lay nothing where the trace now stands. It leaves the list when B2 is main and the sheets builder has packed the frames, red first.
+10. THE TELL IS NOT DRAWN BY THESE (reach.ts holds its rim already). THE SHATTER IS DRAWN BY NOTHING: the rules send the beat `shatter` with the foe's place (frostfire_maelstrom.ts l.76) and no shape, and no beat reaches a painter. It is the scene's item to list: asked of the scene builder direct, the question below.
+11. THE SHEET'S AGES: 3, 10, 20, 35, 39, 54 of 71 (the computer), 3, 16, 35, 39 (the phone): the birth, the band over the horse, half grown, the last step, the hand-over, the fire alone. Reason: the steps I judge worst; the fire ring's own growth is the Pyre's sheet.
+
+THE SHEET (assets-src/fx-maelstrom/proof/, four leaves, each a JPG under 3,000,000 B; a floor and a window a leaf, a case a row, an age a column, every cell the window's own pixels):
+- `Dusk Knight - Frostfire Maelstrom in the game, the darkest floor, computer - main 988badfc - 4830x2938.jpg` (2,915,213 B)
+- `Dusk Knight - Frostfire Maelstrom in the game, the darkest floor, upright phone - main 988badfc - 4734x3418.jpg` (2,932,087 B)
+- `Dusk Knight - Frostfire Maelstrom in the game, the palest paving, computer - main 988badfc - 4830x2938.jpg` (2,922,719 B)
+- `Dusk Knight - Frostfire Maelstrom in the game, the palest paving, upright phone - main 988badfc - 4734x3418.jpg` (2,936,360 B)
+SAID PLAINLY, HOW IT WAS MADE: the game's own built page of 8a9cb3d5 over main 988badfc WITH A SCRATCH NEVER COMMITTED AND NEVER PUSHED (undone; the tree is clean of it): the rules' word as the weapons builder's 40ec45d0 and the scene builder's 7f9e7675 hold it (six lines in four of their files), the name off the list, the two frames laid in the common pack by the packer's own code. The page's record says dirty for that reason. Four rides of the rules with the fusion as the starter, seed 20261202, the contract's switch of a test (he is hurt and does not die), each ended one step before a chest draws the fusion a rank (the ride dies there: a fusion as a starter is no state of the game). THE TWIN: the same scratch, the look's painter laying nothing. The recipe names every command.
+
+MEASURED BY THE SHEET'S SCRIPT BEFORE A LEAF WAS WRITTEN (it breaks otherwise; `maelstrom-in-game.measures.json`):
+- 60 cells, NO TWO EQUAL pixel for pixel, each UNLIKE ITS BARE TWIN (14,700 pixels at the fewest, 189,161 at the most); a cell and its twin are the same box of the same step and tick of the same ride; every still on the level's screen, its state held against the ride by the page.
+- THE ICE RING READ BACK FROM THE DRAWN PICTURE (the pixels unlike the twin and no redder than blue; 72 rays from the knight's place, a circle through them): read in 44 of 44. ITS MIDDLE AGAINST THE KNIGHT'S PLACE: 1.57 px in the mean, 6.16 px at the worst, 0 wanted. By case: alone 1.0 px at the worst, in a crowd 1.67 px, under a mark 6.16 px (the ring at its birth under a boss's mark that dims a part of its round, read from 50 of 72 rays: a part-read ring's middle leans).
+- THE BAND THAT HITS IS COVERED: of the rules' band's own pixels the look painted 96% in the mean; alone 95% at the least, in a crowd 85% (bodies over it), under a mark 87%.
+- THE FIRE RING: read in 15 of 16, its middle 1.40 px off in the mean, 2.48 px at the worst. The one covered (the phone, the palest paving, under a mark, 4 steps old under the horse): raw offset 1.3 px from 11 rays, not read for the place.
+- THE ICE AFTER THE RULES LET IT GO: 4 steps after its last it is found where it ended (the knight's place on its last step, not where he has ridden to) in 9 of 9 stills, 1.98 px off in the mean, 4.59 px at the worst; in 7 of 7 stills later than the scene's kept time (6 steps, read by name) NO RAY FINDS IT.
+- Covered pictures: 0 of 36 on the computer, 1 of 24 on the phone (a tenth breaks the script).
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number before the comparison sets exist). Looked at by me on two leaves whole and on cells at true size.
+1. Picture and sound out of step: THE SHATTER IS NOT DRAWN. A frozen foe the fire ring hits takes the larger hit and the sound's crack with nothing to see but the number.
+2. One thing reads as another: at its last steps the ice is an even band with a clean bright inner edge all round: a wreath or a rope of frost rather than "a wave of freezing air". It does read as ice, and as the Horn's.
+3. Visible seam or edge: on its first three or four steps the ring is eight chords, and their feathered ends show as a blocky star over the horse's legs.
+4. Parts pass through each other: both rings lie over every body they cross, the knight's horse at the birth and each foe in a crowd (as the Pyre's ring does).
+5. Flat or plastic material: the ice has no shadow and no depth of its own: it lies on the floor like a decal; on the palest paving its cyan is the most saturated thing in the window.
+6. Flicker or pop: the hand-over is short. The ice goes out in the scene's kept time (a tenth of a second) while the fire is a small ring at the hooves: for that moment the eye has a faint ghost of the ice and little else. NOT SHOWN in motion: no film.
+7. Empty or unfinished area: none found in the band (covered above). Inside a foe's danger mark the ring is dimmed with every weapon look and the mark reads through it; a ring half in a mark is two strengths along its round.
+8. Does not match the approved picture: none is approved for this fusion.
+9. NOT SHOWN: the iPad and the sideways phone; the colour sets; Flashing reduced and off (held by the test alone); the ring at the cap of Area; the tell.
+
+MEASURED on the tree of this commit (Dec 9, 8:28 to 8:32 PM MT, the scratch undone; after it only this entry's and the recipes' words were written, and the six readers and `node tools/marks.mjs` were run again over them, below): the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, skips) 63 files, 1,035 passed / 0 failed / 0 skipped, 5 expected fails; `node tools/skips.mjs --check` PASS; the 18 other files that read world/effects 204 passed / 0 / 0; `npx tsc --noEmit` exit 0; `node tools/build.mjs` exit 0; `node tools/marks.mjs` exit 0 (1,173 pictures read); the six readers 6 files, 196 passed / 0 / 0; `node pipeline/parts.mjs --check` PASS. The whole npm test was not run (the lead's rule). src/data/MANIFEST.json NOT MOVED. NO STORED RIDE MOVES: no rule is touched, and the look waits, so the game draws what it drew. STATED, not run: the pack's own check goes red on the two new frames of `fx-horn` until the sheets builder packs them (as for every part before its pack).
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new. THE DISK: 1,616 MB free at the commit; 1,457 at the lowest (a build standing); the cells were held in memory, not on the disk, the scans cut as soon as the moments were read.
+
+ASKED DIRECT: the sheets builder for `fx-horn/front-a` and `front-b` in the common pack; the scene builder for an item at the place of the beat `shatter`.
+
+QUESTION, with my pick: THE SHATTER (l.1115, W075). My pick: a small burst of the Horn's own shards at the foe on the rules' beat, once the scene lists an item for it; nothing built until then, and I build on that pick unless the lead says no.
+
+NOT DONE: the look off the list (waits on B2 as main and on the pack); the sheet on the head as committed, no scratch (rev 2, then); the shatter; a film.
+
 ## Dec 9, 2026, 7:46 PM MT: THE ONE LEAF FOR BRANDON: THE IRON SNARES' IRON AT THE PLAN'S CAP, AS BUILT, BESIDE THE OFFER (WHOLE OUTSIDE A FOE'S DANGER MARK, BACK AT THE CAP INSIDE ONE); MADE BY SCRIPT FROM THE GAME'S OWN STILLS, NO TAKE, NOTHING BUILT (the lead's fx29 of 6:26 PM)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
