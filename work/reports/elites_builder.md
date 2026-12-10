@@ -2,6 +2,24 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 80: why four giants show one attack alone in the bed of O2796: the stub's knight lies under the giant after his first rush and has no way out the check may count (2:01 PM MT, Dec 10, 2026)
+
+The lead's el29 (1:57 PM), (1): "first the UNKNOWN of your mail, a measure in one line: why the four giants show one attack alone in this bed". Listed by the same mail for the round after: fa329ad241c0ba27b16658d4db297b90bc90ab3a. No src and no test in this sha; a scratch test, not kept (a copy at /tmp only), `git status --short` empty after. Said to the lead as el45 at 1:59 PM.
+
+MEASURED 1:58 to 1:59 PM on the tree of fa329ad2 (main 57b00891 and my one test), the bed of the O2796 file (the enemies' module and the lords, the rest stubs), 1,500 ticks from the fight's first tick, the data's own view, three forms a giant:
+- AS THE BED IS: Giant Hellhound, Giant Iron Juggernaut, Giant Gloam Hound, Giant Dawn Lancer tell ONE attack (Giant Cut-in at window tick 101 or 122, Giant Ram at 67). From the end of that rush the giant's middle stands 0.11 to 0.32 L from the knight's, under the giant's radius plus rider_body_radius_L, on EVERY idle tick after (1,294 to 1,319 ticks). On every tick of every later approach the bag's `way` is null (574 to 780 ticks).
+- THE KNIGHT SET CLEAR OF THE BODY BY THE TEST'S HAND whenever he lies under it between cards: 9, 7, 9 and 7 tells.
+- THE REAL RIDER'S shoveWay LENT TO THE STUB, the knight not moved: 9, 7, 9 and 8 tells (the Lancer tells a Wall Breaker among them).
+- The Giant Marble Acolyte: 9 tells in all three; his Giant Hook does not carry his body and he is never over the knight.
+
+THE REASON, read in the code and shown by the two controls: a giant's rush carries his body down its lane onto the stub's knight, who never moves and whom nothing shoves (the shove is the rider's module's, a stub here). Where the knight's circle lies over the body as a tell would lock, the boss's way-out check asks the rider's module for the shove's way (src/sim/boss/index.ts, wayOutOf: "with a rider's module that has none, a knight over the body has no way out of it that the check may count, and the check fails", kit/addenda/008-a-boss-over-the-knight.md rule 4). The stub's rider has no shoveWay. So every later try of the inherited card fails its way out, the slot passes (addendum 005), and the added attack's place falls to the plain card, which fails the same way, and then to the rest.
+
+A THING OF THE BED, NOT OF THE GAME: the real loop has the rider's shove and his shoveWay. NOT RUN: the real loop for this. The header of the test at fa329ad2 still says "UNKNOWN why"; I do not move a listed head for a comment. If that file is touched again for another cause, the comment is set right with it.
+
+WHAT IT OPENS, NOT TAKEN: with the real rider's shoveWay lent to the stub the later loops and the added attacks of the four can be ridden in this bed. I do not take it: every hazard of owner boss is spent at his death by one line (clearMade, the mutant of ELITES 79), and of the land's rules only the copy, the pulse and the file's bracket are laid under his number by the enemies' module; the copy is one a source, the pulse begins at death, the bracket is not built (D6). A later loop asks nothing the first does not.
+
+Free disk 7,153 MB at 1:59 PM.
+
 ## ELITES 79: the keeper's row O2796, my half: the five giants of lands 6 to 8 that carry their land's rule, killed inside their tells: all five MET (1:48 PM MT, Dec 10, 2026)
 
 HEAD OF THE PROBE: agent/elites-o2796-probe fa329ad241c0ba27b16658d4db297b90bc90ab3a, ONE new file over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c: tests/sim/boss/giant-death-land-rule-la6-la8.test.ts. No file of src, no other test. Handed to the lead as el44 (1:47 PM), one line to the keeper. This record is on my own line agent/elites-o2449.
