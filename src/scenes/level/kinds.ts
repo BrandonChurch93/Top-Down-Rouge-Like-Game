@@ -1275,6 +1275,29 @@ export const HORN_LOOK = 'frost_horn';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
+
+/**
+ * THE SHATTER OF THE FROSTFIRE MAELSTROM (game-plan/BALANCE-weapons.md l.1115, "a foe still Frozen when it is
+ * hit shatters"; game-plan/SOUND.md l.349; the effects' painter's ask of Dec 9, 2026, 8:37 PM MT, mine to
+ * answer by the lead's mail sc58 of 8:59 PM MT: "an item listed at that place from the beat's tick, for a
+ * short show on the scene's own clock ... look `frostfire_maelstrom`, with a word I can tell it by"). The
+ * rules send the weapon's beat `shatter` with the foe's place and lay no shape
+ * (src/sim/weapons/frostfire_maelstrom.ts), so the scene lists one item of the kind `shape` for each such
+ * beat, as the Charge's block is one (CHARGE_BLOCK): the weapon's look, the shape `circle` with no size (a
+ * place; the painter's own size), `state` the beat's own word, `x`, `y` the beat's place (where the foe
+ * stood: the event names no body, so the item does not follow one), `x2`, `y2` the knight's shown place as
+ * on every circle (R48), `stateSince` the beat's tick, `t` the share of its life gone (0 on the beat's
+ * tick), `value` the slot, `form` the slot's form. Its id is one no shape of the rules and no block bears:
+ * MAELSTROM_SHATTER_ID_FROM and down, one for each show that stands.
+ * PICKS: (1) its life is the scene's own burst's (standin-style.ts, LIFE_S.burst; the painter's words: "the
+ * burst's life is the nearest thing you hold"). To undo: the life at model.ts, shapes. (2) It lies where
+ * every other shape lies, over the bodies and the knight (the painter: "over the foe"). (3) It is listed
+ * only where a painter answers the weapon's look: the scene has no stand-in for it.
+ */
+export const MAELSTROM_LOOK = 'frostfire_maelstrom';
+export const MAELSTROM_SHATTER = 'shatter' satisfies WeaponBeat;
+export const MAELSTROM_SHATTER_SHAPE = 'circle' satisfies AnyShape['kind'];
+export const MAELSTROM_SHATTER_ID_FROM = -1024;
 /** True for the item of the Charge's shield, in either state. */
 export function isChargeShield(it: { look: string; shape?: string | undefined }): boolean {
   return it.look === CHARGE_LOOK && it.shape === CHARGE_SHIELD_SHAPE;
