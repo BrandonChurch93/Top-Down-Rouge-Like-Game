@@ -36,6 +36,8 @@ function toExport(core: Core): void {
   for (const tab of composed(core).controls.map((c) => c.id).filter((id) => SETTINGS_TAB.test(id))) { if (composed(core).controls.some((c) => c.id === EXPORT)) break; core.act(tab); }
   expect(composed(core).controls.some((c) => c.id === EXPORT), 'the group that holds Export').toBe(true);
 }
+/** Whether the Settings as the page composes them lay Export live. */
+const drawnLive = (core: Core): boolean | undefined => composed(core).controls.find((c) => c.id === EXPORT)?.enabled;
 const coreOf = (page: Page): { core: Core; given: string[] } => {
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves: page.saves, modules: quietField });
   const given: string[] = [];
@@ -67,6 +69,9 @@ describe('OWED O2531, H7: "offer export of temporary progress"', () => {
     const { core, given } = coreOf(a);
     toExport(core);
     expect(core.shut(EXPORT), 'Export is drawn live').toBe(false);
+    // AS THE PLAYER MEETS IT (floor reader 6's finding of 2:10 PM MT, Dec 10, 2026): a form that composes Export
+    // dead is dead to a pointer whatever `shut` answers, so the form that stands here is asked what it lays.
+    expect(drawnLive(core), 'the form that stands composes Export live').toBe(true);
     expect(core.act(EXPORT)).toBe('screen');
     expect(given).toEqual([temporary]);
     expect(core.screen().id).toBe('settings');
@@ -88,6 +93,7 @@ describe('OWED O2531, H7: "offer export of temporary progress"', () => {
     const { core, given } = coreOf(reader);
     toExport(core);
     expect(core.shut(EXPORT)).toBe(true);
+    expect(drawnLive(core), 'Export is composed dead').toBe(false);
     expect(core.act(EXPORT)).toBe('none');
     expect(given).toEqual([]);
   });
