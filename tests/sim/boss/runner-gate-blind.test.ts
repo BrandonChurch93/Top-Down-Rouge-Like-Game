@@ -24,7 +24,13 @@
 //   nothing (the farthest unbars, l.542); a hair less room shuts it;
 // - a solid in his way out behind the farthest gate: the other unbars; a solid beside that way, which his
 //   body passes clear of, shuts nothing;
-// - no room behind either gate: the farthest unbars, as l.542 has it.
+// - no room behind either gate: the farthest unbars, as l.542 has it;
+// - a shut gate stays the worst (the ruling of Dec 4): the farthest shut by a solid on its place and the
+//   other blind: the other unbars, as before this cure; the farthest blind and the other shut: the farthest.
+//
+// And the word itself, `runnerGateBlind`, asked of a ring alone (the last block): bare ground, the bound to
+// the rounding, a solid in the way and beside it, and that it says nothing of a gate's own place inside the
+// wall (that is `runnerGateShut`'s).
 //
 // Every length of the game is read by its name from the data; the hair, the share of a body a solid stands
 // off the way and the knight's place are the test's own choices.
@@ -38,8 +44,8 @@ import { TAU } from '../../../src/core/math';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, Vec } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
-import { noRound } from '../../../src/sim/boss/role';
-import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
+import { footingOf, noRound } from '../../../src/sim/boss/role';
+import { runner, runnerGateBlind, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -223,6 +229,79 @@ describe('A GATE THAT OPENS ONTO A WALL COUNTS AS SHUT FOR THE UNBARRING (the le
       it(`${said}: no room behind either gate (a wall the band's width behind each): the ${nameOf(farthest)} gate unbars, the farthest (l.542)`, () => {
         const f = leaving(at, near, (g) => walls(g, { top: band(), bottom: band() }));
         holdsGate(f, farthest, said);
+      });
+
+      it(`${said}: A SHUT GATE STAYS THE WORST: a solid stands on the place of the ${nameOf(farthest)} gate and a wall lies the band's width behind the ${nameOf(near)} gate: the ${nameOf(near)} gate unbars, as the ruling of Dec 4 has it`, () => {
+        const f = leaving(at, near, (g) => {
+          const place = gatePlace(g, farthest);
+          g.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(place.x, place.y, g.data.number('prop_medium_radius_L')) }];
+          walls(g, { [nameOf(near)]: band() });
+        });
+        expect(own(f).gate, `${said}: the gate it rides for`).toEqual(gatePoint(f, near));
+        expect(f.fight.ring!.gates, `${said}: the gate that is unbarred`).toEqual(runnerGates(nameOf(near)));
+        const stood = through(f, said);
+        expect(far(stood, gatePlace(f, near)), `${said}: how far from the gate's own place it was through`).toBeLessThanOrEqual(TOUCH);
+      });
+
+      it(`${said}: A SHUT GATE STAYS THE WORST: a wall lies the band's width behind the ${nameOf(farthest)} gate and a solid stands on the place of the ${nameOf(near)} gate: the ${nameOf(farthest)} gate unbars, the farthest`, () => {
+        const f = leaving(at, near, (g) => {
+          const place = gatePlace(g, near);
+          g.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(place.x, place.y, g.data.number('prop_medium_radius_L')) }];
+          walls(g, { [nameOf(farthest)]: band() });
+        });
+        holdsGate(f, farthest, said);
+      });
+    }
+  }
+});
+
+describe('THE WORD runnerGateBlind: the ground behind a gate, asked of the ring alone', () => {
+  /** A Runner's fixture with its ring, the ground laid by `lay`; gives the word of the gate named. */
+  const blind = (at: { land: number; strong: boolean }, gate: Gate, lay: (f: F) => void): boolean => {
+    const f = roleFixture(runner, 'Runner', at.strong, at.land);
+    lay(f);
+    return runnerGateBlind(footingOf(f.state), f.fight.ring!, f.body.radius, band(), gatePoint(f, gate));
+  };
+
+  it('the kit holds the band by its name of the data', () => {
+    for (const at of LANDS) expect(roleFixture(runner, 'Runner', at.strong, at.land).kit.bandL).toBe(band());
+  });
+
+  for (const at of LANDS) {
+    for (const gate of GATES) {
+      const said = `land ${at.land}, the ${nameOf(gate)} gate`;
+
+      it(`${said}: bare ground, and a map with no wall on its side: not blind`, () => {
+        expect(blind(at, gate, () => {}), 'bare ground').toBe(false);
+        expect(blind(at, gate, (f) => walls(f, { [nameOf(-gate as Gate)]: band() })), 'a wall behind the other gate alone').toBe(false);
+      });
+
+      it(`${said}: a wall the band's width behind it (rule 5's limit): blind; the other gate is not`, () => {
+        const lay = (f: F) => walls(f, { [nameOf(gate)]: band() });
+        expect(blind(at, gate, lay)).toBe(true);
+        expect(blind(at, -gate as Gate, lay)).toBe(false);
+      });
+
+      it(`${said}: THE BOUND: the room for its whole body beyond the band: not blind; a hair less: blind; a hair more: not blind`, () => {
+        expect(blind(at, gate, (f) => walls(f, { [nameOf(gate)]: room(f) })), 'just the room').toBe(false);
+        expect(blind(at, gate, (f) => walls(f, { [nameOf(gate)]: room(f) - HAIR * f.body.radius })), 'a hair less').toBe(true);
+        expect(blind(at, gate, (f) => walls(f, { [nameOf(gate)]: room(f) + HAIR * f.body.radius })), 'a hair more').toBe(false);
+      });
+
+      it(`${said}: a solid in its way out: blind; the same solid beside the way, clear of its body: not blind; a solid behind the other gate: not blind`, () => {
+        expect(blind(at, gate, (f) => { f.state.field.solids = [propBehind(f, gate, 0, 1)]; }), 'in the way').toBe(true);
+        expect(blind(at, gate, (f) => {
+          f.state.field.solids = [propBehind(f, gate, f.data.number('prop_medium_radius_L') + f.body.radius * (1 + BESIDE), 1)];
+        }), 'beside the way').toBe(false);
+        expect(blind(at, gate, (f) => { f.state.field.solids = [propBehind(f, -gate as Gate, 0, 1)]; }), 'behind the other gate').toBe(false);
+      });
+
+      it(`${said}: a solid just beyond the room, its near edge where its whole body ends beyond the band: not blind`, () => {
+        expect(blind(at, gate, (f) => {
+          const point = gatePoint(f, gate);
+          const r = f.data.number('prop_medium_radius_L');
+          f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(point.x, point.y + gate * (room(f) + r + HAIR * f.body.radius), r) }];
+        })).toBe(false);
       });
     }
   }
