@@ -399,17 +399,22 @@ try {
       const limit = g.handLimitSteps();
       for (let n = 0; g.screen().id !== 'hud' && n < limit; n++) g.advance(1);
       g.advance(1);
+      // End the run goes to the Main menu (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3); exact-rules
+      // l.113): no ride stands after it, so its end is heard at the ending step, beside the page's own listener.
+      const heard = g.core.onStep;
+      let end = null;
+      g.core.onStep = (state, events) => { heard?.(state, events); for (const e of events) if (e.type === 'runEnded') end = { route: e.route, gold: e.bankedGold }; };
       for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { g.pressControl(id); g.advance(1); }
+      g.core.onStep = heard;
       await g.draw();
-      const end = g.state().run.end;
-      return { screen: g.screen().id, end: end === null ? null : { route: end.route, gold: end.bankedGold } };
+      return { screen: g.screen().id, ride: g.state() !== null, end };
     });
     // The save writes when the page's task ends (its asks are answered in turn): by the next call of the page it has.
     const after = await stored();
     const prefix = `${config().slug}.`;
-    say(fresh.id === 'title' && fresh.moment === 'first_ride' && ridden.end?.route === 'endRun' && after.keys.length > 0 && after.keys.every((k) => k.startsWith(prefix))
+    say(fresh.id === 'title' && fresh.moment === 'first_ride' && ridden.end?.route === 'endRun' && ridden.screen === 'main_menu' && ridden.ride === false && after.keys.length > 0 && after.keys.every((k) => k.startsWith(prefix))
       && after.account?.rides === 1 && after.account.receipts.length === 1 && after.account.receipts[0].route === ridden.end.route && after.account.receipts[0].gold === ridden.end.gold && after.account.gold === ridden.end.gold,
-      `save: a ride from the Title, ended, is settled in the page's storage under ${prefix}: ${JSON.stringify({ fresh, ridden, after }).slice(0, 500)}`);
+      `save: a ride from the Title, ended by End the run, leaves for Main and is settled in the page's storage under ${prefix}: ${JSON.stringify({ fresh, ridden, after }).slice(0, 500)}`);
 
     await page.goto(kept);
     const again = await opens();
@@ -1022,39 +1027,46 @@ try {
     }
   }
   // The scroll bar (LEAD-RULINGS.md l.391, LR304: "on touch it shows the place only and the list is dragged, and
-  // with a mouse the bar itself is dragged"): on a live screen with a list that scrolls, the thumb is found on the
-  // canvas by its own colour (styles.json `scrollbar.thumb`, its first), then dragged by a mouse, the track pressed,
-  // and the bar dragged by a finger. tests/ui/compose-scroll-bar.test.ts holds the composer's half.
+  // with a mouse the bar itself is dragged"): on a live screen with a list that scrolls, the thumb is found by
+  // the page's door `lists()` (src/app/list-boxes.ts, the lead's row O2251), then dragged by a mouse, the track
+  // pressed, and the bar dragged by a finger. tests/ui/compose-scroll-bar.test.ts holds the composer's half.
+  // UNTIL settings.173 the thumb was found on the canvas by its own flat colour (styles.json `scrollbar.thumb`);
+  // since then the thumb is the kit's picture `scroll.thumb` laid over that pill (src/ui/compose.ts `scrollBar`),
+  // so no run of that colour is left to find. What the canvas shows is still held: the thumb's middle is not the
+  // track's colour, and the page says the kit's picture is drawn in the thumb's place (`drawn`).
   if (only === null || only === 'bar') {
     const name = windows[0][0];
-    const gold = /#([0-9a-fA-F]{6})\b/.exec(JSON.parse(readFileSync(at('src', 'data', 'ui', 'styles.json'), 'utf8')).scrollbar.thumb)[1].toLowerCase();
-    const [goldR, goldG, goldB] = [0, 2, 4].map((i) => parseInt(gold.slice(i, i + 2), 16));
+    const KIT_THUMB = 'scroll.thumb';
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: true });
     const page = await context.newPage();
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message)));
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
     await page.evaluate(async () => { await window.showcase.ready; });
-    /** The thumb on the canvas: the longest upright run of the thumb's own colour, in the canvas's px; and the canvas on the page. */
+    /**
+     * The thumb of the first list of the screen laid that carries a bar, by the page's door, in the canvas's px
+     * (`x` its middle, `y0` its top, `y1` its foot); the canvas on the page; whether the page draws the kit's
+     * picture there (`kit`); and the colour of the canvas at the thumb's middle and at the middle of the track
+     * free of it (`seen`, `bare`).
+     */
     const thumb = async () => {
-      const got = await page.evaluate(async () => {
+      const got = await page.evaluate(async (part) => {
         await window.game.draw();
         const c = document.getElementById('stage');
         const r = c.getBoundingClientRect();
-        return { url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
-      });
+        const list = window.game.lists().find((l) => l.thumb !== undefined && l.bar !== undefined) ?? null;
+        return { list, drawn: window.game.drawn(part), url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
+      }, KIT_THUMB);
+      if (got.list === null) return null;
+      const { thumb: t, bar } = got.list;
       const picture = decodePng(new Uint8Array(Buffer.from(got.url.split(',')[1], 'base64')));
-      let best = null;
-      for (let x = 0; x < picture.width; x++) {
-        let from = -1;
-        for (let y = 0; y <= picture.height; y++) {
-          const i = (y * picture.width + x) * 4;
-          const is = y < picture.height && picture.data[i] === goldR && picture.data[i + 1] === goldG && picture.data[i + 2] === goldB;
-          if (is && from < 0) from = y;
-          if (!is && from >= 0) { if (best === null || y - from > best.y1 - best.y0) best = { x, y0: from, y1: y }; from = -1; }
-        }
-      }
-      return best === null ? null : { ...best, page: (y) => ({ x: got.left + (best.x + 0.5) * got.kx, y: got.top + y * got.ky }), ky: got.ky };
+      const x = Math.floor(t.x + t.width / 2);
+      const hex = (y) => { const i = (Math.floor(y) * picture.width + x) * 4; return [0, 1, 2].map((k) => picture.data[i + k].toString(16).padStart(2, '0')).join(''); };
+      const above = t.y - bar.y;
+      const below = bar.y + bar.height - (t.y + t.height);
+      const bare = above < 1 && below < 1 ? null : hex(below >= above ? t.y + t.height + below / 2 : bar.y + above / 2);
+      const kit = got.drawn.some((d) => Math.abs(d.y - t.y) < 1e-6 && d.alpha > 0);
+      return { x, y0: t.y, y1: t.y + t.height, kit, seen: hex(t.y + t.height / 2), bare, list: got.list.name, page: (y) => ({ x: got.left + (x + 0.5) * got.kx, y: got.top + y * got.ky }), ky: got.ky };
     };
     // The first live screen moment with a thumb shorter than the screen is high.
     const moments = (await page.evaluate(() => window.game.moments())).filter((m) => ['codex_bestiary/', 'store/', 'settings/'].some((s) => m.startsWith(s)));
@@ -1066,7 +1078,8 @@ try {
       const t = await thumb();
       if (t !== null && t.y1 - t.y0 > 8) { found = { m, t }; break; }
     }
-    say(found !== null, `bar: a live screen with a list that scrolls shows its thumb in its own colour #${gold}: ${found === null ? `none among ${moments.length} moments` : `${found.m}, ${found.t.y1 - found.t.y0} px long at x ${found.t.x}, from y ${found.t.y0}`}`);
+    say(found !== null, `bar: a live screen with a list that scrolls names its thumb by the page's door: ${found === null ? `none among ${moments.length} moments` : `${found.m}, list ${found.t.list}, ${found.t.y1 - found.t.y0} px long at x ${found.t.x}, from y ${found.t.y0}`}`);
+    if (found !== null) say(found.t.kit && found.t.bare !== null && found.t.seen !== found.t.bare, `bar: the thumb is the kit's picture ${KIT_THUMB}, drawn in its place, and the canvas shows it apart from the track: the page draws the picture there ${found.t.kit}, the canvas at the thumb's middle #${found.t.seen}, at the bare track #${found.t.bare}`);
     if (found !== null) {
       const t0 = found.t;
       const by = Math.max(4, Math.round((t0.y1 - t0.y0) / 2));

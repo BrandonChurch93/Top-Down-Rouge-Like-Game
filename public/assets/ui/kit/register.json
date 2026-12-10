@@ -7511,7 +7511,7 @@
       "hold": "menus"
     },
     "ribbon.card": {
-      "file": "kit/ribbon.card.webp",
+      "file": "kit/ribbon.card.png",
       "size": [
         555,
         108
@@ -7565,7 +7565,7 @@
       "awaited_by": [
         "level_up"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "ring.medallion": {
       "file": "kit/ring.medallion.webp",

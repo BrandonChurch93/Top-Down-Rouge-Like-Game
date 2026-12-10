@@ -16,9 +16,12 @@
 //   - `ribbon.card`: the state tag of a Level Up card (the floors builder), made anew of the record's own picture of
 //     that name, whose row (a fault) the bound row keeps the words of;
 //   - `divider.plain`: the plain rule with no star (the scaffold builder), of the take of `divider.arm`.
-// NO CODE LAYS THE THREE NEW ROWS YET. `ribbon.card`, which a screen of a ride waits for, stands on NOT_DRAWN_YET and
-// is of the menus until the rev that lays it (KIT 107's rule), and the table of a ride's base names it on the list of
-// what is let go alone. `well.lined` waits on screens of the menus alone: it stands on no list, and no ride holds it.
+// NO CODE LAYS THE THREE NEW ROWS YET. `ribbon.card`, which a screen of a ride waits for, stood on NOT_DRAWN_YET in
+// KIT 121 and was of the menus (KIT 107's rule). KIT 127 TAKES IT OFF THE LIST AHEAD, BEFORE the binder's piece joins
+// (the screens app builder's ask of Dec 9, 2026, 10:18 PM MT, for level_up.131: his src/ui/binders/level_up.ts will
+// name the row, and the Level up hand opens in a ride; the lead's precedent of KIT 111, 120c and 121: "YES, the child
+// first"): it is held for a run as its waiter holds it, and the table of a ride's base counts it.
+// `well.lined` waits on screens of the menus alone: it stands on no list, and no ride holds it.
 // `divider.plain` is TAKEN OFF THE LIST AHEAD, in this same rev, BEFORE the composer's piece joins (the third screens
 // helper's ask of Dec 9, 2026, 5:14 PM MT, for the rule of evolve_fuse_choice.146: "Have `divider.plain` off
 // NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT: "YES, the child first"): it is held for a run as
@@ -32,7 +35,7 @@ import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 
 const { HALVES, HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, RIDE_OVER, ROOT, SRC, build } = kitScript;
 /** The new rows taken off NOT_DRAWN_YET in the rev that brings them, before the code that lays them joins (the header says by whose word). */
-const AHEAD = ['divider.plain'];
+const AHEAD = ['divider.plain', 'ribbon.card'];
 /** The screens of a ride that is going on: the run half's, less those of a ride that is over (as tests/world/kit/ui_kit.let_go.test.ts reads them). */
 const going = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id).filter((s) => !(RIDE_OVER as string[]).includes(s));
 
@@ -136,7 +139,7 @@ describe('the four pieces of the hands, each a working picture not approved: the
     expect(ribbon.take).toBe(ribbon.record_row?.original);
     const row = parts['ribbon.card']!;
     expect(row.face?.length).toBe(['left', 'top', 'right', 'bottom'].length);
-    expect(row.face_inset?.length).toBe(['along', 'across'].length);
+    expect(row.face_inset?.length).toBe(['top', 'bottom'].length); // pipeline/art/ui_kit.mjs: px IN from the picture's top and bottom to the flat face
   });
 
   it('NO CODE LAYS ONE OF THE THREE NEW ROWS YET, its screens wait for it: the one a ride\'s screen waits for and that stays let go stands on the list and in the table of a ride\'s base as let go alone; the one taken off ahead is of a run and the table counts it; the one of the menus alone stands on no list', () => {
@@ -177,8 +180,8 @@ describe('the four pieces of the hands, each a working picture not approved: the
         expect(row.hold, name).not.toBe(HOLDS[0]);
       }
     }
-    // the list holds, of the hands' rows, the card's ribbon alone
-    expect(NAMES.filter((n) => list[n] !== undefined)).toEqual(['ribbon.card']);
+    // the list holds none of the hands' rows (KIT 127: the card's ribbon is taken off ahead too)
+    expect(NAMES.filter((n) => list[n] !== undefined)).toEqual([]);
   });
 
   // THE HANDS' OWN SCRIPTS. Two of the four read an APPROVED PICTURE to make their piece again, and a sparse tree
