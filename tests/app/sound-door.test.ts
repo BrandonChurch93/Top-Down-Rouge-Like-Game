@@ -88,6 +88,22 @@ describe('the door of the sound engine', () => {
     expect(context.length).toBe(1);
   });
 
+  it('reads no setting before the first press: the page makes the door before the core whose store it reads', { timeout: READS_FILES_MS }, () => {
+    const kept = store();
+    let ready = false;
+    const read: string[] = [];
+    const door = createSoundDoor({
+      makeContext: () => new FakeContext(),
+      setting: (name) => { if (!ready) throw new Error(`${name} read before the store stood`); read.push(name); return kept.setting(name); },
+    });
+    ready = true;
+    const master = range(LEVEL_SETTINGS.masterPct);
+    kept.values[LEVEL_SETTINGS.masterPct] = master.least;
+    door.tap();
+    expect(read).toEqual(expect.arrayContaining(Object.values(LEVEL_SETTINGS)));
+    expect(door.engine!.level).toBe(master.least / PERCENT);
+  });
+
   it('sets the three volumes as the store holds them, and again when a setting moved', { timeout: READS_FILES_MS }, () => {
     const { context, kept, door } = make();
     door.tap();
