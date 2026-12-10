@@ -20,6 +20,13 @@ is the middle of the steps the rules list that shape alive (not its tell); a sha
 steps later, as its look lingers. No step under an overlay is taken.
 --jumps (the Blight Curse): also threads NOT rooted at the knight that run up the screen (a jump from foe to
 foe), the first two, and the first that passes within the knight's body of his place.
+--balls (the Spiked Flail and the Comet Flail): the rules list the ball as a circle and NO shape for its chain
+(src/world/effects/weapons.ts l.421: "a circle a ball, where the ball is, for as long as the weapon is carried;
+no shape for the chain"; comet.ts l.13: "x2, y2 the knight's shown place: the chain's root"): the painter lays
+the chain from the knight to the ball, so the chain is a line rooted at him that no shape says. With --balls a
+circle that is listed on more than half of the form's steps and never comes within the knight's body is taken as
+a ball, and its four ways are the steps its middle lies nearest each way from him (the first within NEAR/5
+degrees, else the nearest of the form).
 """
 import json
 import math
@@ -94,6 +101,25 @@ def main():
                 or next((e for e in entries if turn(e['way'], angle) <= WIDE and e['reach'] > 0), None) \
                 or min(entries, key=lambda e: turn(e['way'], angle))
             moments.append({**pick, 'asked': name, 'off': round(turn(pick['way'], angle), 1)})
+    if '--balls' in sys.argv:
+        seen, formsteps = {}, {}
+        for l in scan['lines']:
+            formsteps[l['form']] = formsteps.get(l['form'], 0) + 1
+            kx, ky = track[l['step'] - 1][0], track[l['step'] - 1][1]
+            for s in l['shapes']:
+                if s['shape']['kind'] == 'circle' and s['phase'] != 'tell':
+                    dx, dy = s['shape']['x'] - kx, s['shape']['y'] - ky
+                    seen.setdefault((l['form'], s['id']), []).append((l['step'], l['tick'], l['rank'], math.hypot(dx, dy), math.degrees(math.atan2(dy, dx)), s['shape']))
+        for (form, sid), steps in sorted(seen.items()):
+            if len(steps) * 2 <= formsteps[form] or min(st[3] for st in steps) <= body:
+                continue
+            free = [st for st in steps if st[0] not in covered]
+            if not free:
+                continue
+            for name, angle in WAYS.items():
+                at = next((st for st in free if turn(st[4], angle) <= NEAR / 5), None) or min(free, key=lambda st: turn(st[4], angle))
+                moments.append({'form': form, 'kind': 'chain', 'id': sid, 'laid': steps[0][0], 'show': at[0], 'tick': at[1], 'rank': at[2], 'gap': 0.0, 'way': at[4], 'reach': at[3], 'listed': len(steps),
+                                'shape': at[5], 'asked': name, 'off': round(turn(at[4], angle), 1)})
     if '--jumps' in sys.argv:
         jumps.sort(key=lambda e: e['laid'])
         ups = [e for e in jumps if turn(e['way'], -90) <= 25 and e['reach'] > 1.2][:2]

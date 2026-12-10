@@ -11,6 +11,12 @@
 // as the rules hold it (its kind and every number of it, its phase, its word), the knight's place and the view
 // on EVERY step (track), and the steps the field is covered by an overlay. Nothing is judged here: which shapes
 // are rooted at the knight is read from this by rooted_moments.py. No number of the game is typed.
+//
+// --set evolved: FOR THE LIST ALONE, and no ride of the game: the script itself turns the weapon's slot to its
+// evolved form at the cap of ranks (`rank_cap` of src/data/settings.json, read by name) before the first step,
+// which no player's start can (RunStart holds no such word). It writes the scan alone, marked `set`, and NO
+// replay: no still is ever made of it. It says which kinds of shape the evolved form lists where no ride
+// reaches a chest that evolves it.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { args, at, config } from '../../tools/lib.mjs';
 import { openRules } from '../../tools/lib/replay-run.mjs';
@@ -24,6 +30,8 @@ const weapon = a.weapon;
 if (typeof weapon !== 'string') { console.error('rooted ride: --weapon <id>'); process.exit(1); }
 const out = typeof a.out === 'string' ? a.out : 'out/work/rooted/rides';
 const until = typeof a.until === 'string' ? Number(a.until) : Infinity;
+const set = typeof a.set === 'string' ? a.set : null;
+if (set !== null && set !== 'evolved') { console.error('rooted ride: --set evolved, or nothing'); process.exit(1); }
 const r5 = (n) => Math.round(n * 1e5) / 1e5;
 
 const rules = await openRules();
@@ -44,6 +52,12 @@ try {
   const mind = bots.makeMind({ ...bots.RIDES_WITH, data, seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord, holds: weapon });
   const tell = barView.teller();
   const state = run.state;
+  if (set !== null) {
+    const slot = state.build.weapons.find((w) => w.item === weapon);
+    if (!slot || slot.form !== 'base') { console.error(`rooted ride: ${weapon} has no base form to set`); process.exit(1); }
+    slot.form = set;
+    slot.rank = JSON.parse(io.read('src/data/settings.json')).rank_cap.value;
+  }
   const lines = [];
   const forms = [];
   const track = [];
@@ -72,10 +86,10 @@ try {
   }
   if (died !== null) { console.log(`rooted ride: ${weapon} DIED AT STEP ${died}`); process.exitCode = 2; }
   else {
-    const name = `${weapon}-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}`;
+    const name = `${weapon}-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}${set !== null ? `-set-${set}` : ''}`;
     mkdirSync(at(out), { recursive: true });
-    writeFileSync(at(out, `${name}.json`), JSON.stringify(run.replay()));
-    writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, weapon, until: Number.isFinite(until) ? until : null, steps, end: state.run.end, forms, track, covered, lines }));
+    if (set === null) writeFileSync(at(out, `${name}.json`), JSON.stringify(run.replay()));
+    writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, weapon, set, until: Number.isFinite(until) ? until : null, steps, end: state.run.end, forms, track, covered, lines }));
     console.log(`rooted ride: ${weapon} ${level} ${windowName}: ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape`);
   }
 } finally {
