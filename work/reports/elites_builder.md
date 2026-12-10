@@ -2,6 +2,22 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 74: O502, one cap of Briar Snags across the regulars and the Alpha Dire Wolf held in the real module; two reds of trial t64 measured green on my names' head (10:43 AM MT, Dec 10, 2026)
+
+THE KEEPER'S WORD (10:28 AM MT): "is the Alpha Dire Wolf's half met on main, and by which test of main; or what is left".
+- BUILT on main 57b00891 (READ): the Wolf's snag is the slow patch of src/sim/enemies/elites/play.ts (the cap asked there by the card's `snagCap`, `snagCapLater`, `snagCapLaterFromLevel`; the hazard names the land's rule under `own.rule`, so the regulars' count reads it).
+- HELD on main in the hand's own bed (MEASURED, niced, alone, 10:31:04 to 10:31:09 AM): tests/sim/enemies/elites/patches.test.ts (18), tests/sim/enemies/briar-snags.test.ts (22), tests/sim/enemies/host-rest.test.ts (4), tests/sim/enemies/elites/alpha-dire-wolf.test.ts (3): 4 files, 47 passed, 0 failed.
+- LEFT, and written on this head: no test of main rode the two hands together in the real module. tests/sim/enemies/elites/snag-one-cap-real-module.test.ts does (a hold, no file of src): the Wolf's card played by the real hand on a level of Land 2, the regulars' snag left by the land's own `leaveSnag`; on the last level before the later cap and on the level it begins at, both by the card's number. Alone, 10:35:04 to 10:35:06 AM: 1 file, 7 passed.
+- CONTROL (my checkout, one run, put back; git status clean after): the cap's line of play.ts made never to refuse: 1 failed, 6 passed, for its own reason ("the Wolf lays none: the lunge brakes with no snag: expected [...] to have a length of +0 but got 1"). The control of the regulars' side (src/sim/enemies/lands/la2.ts, the enemies' builder's) NOT RUN.
+- FIRST RUN RED FOR A WRONG REASON, mended before the commit: the Wolf laid at the middle of his card's range lays no card in the real module (the pursuit has him inside the card's least range before his arrival is over; BUILD-31, 7b, play.ts `switches.backOffToLeastRange` off, ruled). The bed lays him at the far edge of the range.
+
+TRIAL t64 (the landing builder's two lines of 10:35 and 10:38 AM; trial/t64-join 932aadc7, 39 heads over main):
+- tests/sim/enemies/elites/second-card-real-loop.test.ts l.165 red on the join. MEASURED on my names' head f118f65e alone, niced, 10:35:15 to 10:38:18 AM: 1 file, 2 passed. READ: the guard of l.146 passed before l.165 on the join, so the Troll's Acid Stampede began by its own When with the knight not yet at his feet, on tick 5480; on my head the first card is the Belly Belch on tick 5512 with the rider 0.05 L of him. A head that moves the seeded ride of LA3.1; which is UNKNOWN.
+- tests/lands/la2/level-3-kiter.test.ts l.65 red on the join. MEASURED on f118f65e alone, niced, 10:39:18 to 10:41:44 AM: 1 file, 10 passed ("6 lobs, 6 whole with the last ring burst in the fight, a cloud each"). Three readings, none measured: the role lays a cloud for a ring that never burst; the ring was live on a tick the watcher did not read; a cloud of the lob before falls in this lob's window (then l.62 of my test is at fault).
+
+GUARDS on this tree: tsc --noEmit exit 0; node tools/skips.mjs --check exit 0.
+NOT RUN on this tree at the time of this entry: the folder tests/sim/enemies/elites whole, tests/engine-math.test.ts, tests/lands/la2, the whole npm test, npm run build.
+
 ## ELITES 73: the one elite's name typed in play.ts held to the plan's sentence in the data; the Rally ruled NOT BOUND (10:29 AM MT, Dec 10, 2026)
 
 STATE: the one elite's name typed in my own play.ts (`ON_COOLDOWN`, l.1792; a side line of the keeper's row O2704, found by the data's builder) is now held to the plan's sentence in the data by a test of my folder. A hold, not a red: as built the hand agrees with the plan. The typed name stays until the data's view names when a band is kept; asked of the pipeline's builder in one line at 10:24 AM, not waited on. No file of src is changed.
