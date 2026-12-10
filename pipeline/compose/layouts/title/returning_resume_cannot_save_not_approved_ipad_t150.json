@@ -1,0 +1,329 @@
+{
+ "screen": "Title, returning_resume_cannot_save_not_approved",
+ "screen_id": "title",
+ "shape": "ipad",
+ "proposals": [
+  "The Title's painting is a marked placeholder at the whole picture and the rider is a layer of his own over it, whole in the room the lettering and the actions leave him: made smaller where the room is lower than he is, never cut by a card, and not under 0.5 of his size on the shape. Why: no clean Title painting exists (each has its buttons painted in), and Main must show the look that is equipped (M5, M7), which a painted-in rider cannot.",
+  "P2C-153 (b), as ruled: the column does not hold at this Text size on this shape with the Resume card whole, so the card stands without its two rows of build slots; the land's picture and the lines stay. The build is shown whole in the Resume panel, one press on."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2048 x 1536 px",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 2048 x 1536 px",
+     "box": [
+      494.0,
+      696.5,
+      506.0,
+      32.5
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 16,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    531.0,
+    362.0,
+    456.0,
+    312.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    360.0,
+    118.0,
+    304.0,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      178.5,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      112.0,
+      0.0,
+      80.0,
+      80.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        21.0,
+        20.0,
+        38.5,
+        40.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    24.0,
+    198.0,
+    976.0,
+    108.0
+   ],
+   "style": "title",
+   "size": 90.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    198.0,
+    314.0,
+    628.0,
+    20.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "Settings",
+   "box": [
+    936.0,
+    118.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 32.0
+  },
+  {
+   "name": "Resume card",
+   "box": [
+    24.0,
+    348.0,
+    456.0,
+    292.5
+   ],
+   "role": "row",
+   "part": "panel.gold",
+   "children": [
+    {
+     "name": "tile Resume card picture, LA1",
+     "box": [
+      48.0,
+      93.0,
+      110.5,
+      106.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Resume card picture, LA1 picture",
+       "box": [
+        6.5,
+        6.5,
+        97.5,
+        93.0
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "Resume card line 1",
+     "box": [
+      192.5,
+      14.0,
+      235.0,
+      48.0
+     ],
+     "style": "ink_name",
+     "size": 40,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card line 2",
+     "box": [
+      192.5,
+      62.0,
+      235.0,
+      86.5
+     ],
+     "style": "ink_name",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "own_words": true,
+     "note": "P2C-194, own words (Project Planner, 2:57 AM MT, Dec 2, 2026; P2C-71's mark): the Resume card shows one saved run and is filled anew when the run changes, so its land's name takes the lines of its own words and no empty line stands under RESUME. The land with the longest name is counted on each shape and Text size by the writer.",
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     }
+    },
+    {
+     "name": "Resume card line 3",
+     "box": [
+      192.5,
+      148.5,
+      235.0,
+      43.5
+     ],
+     "style": "ink_name",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     }
+    },
+    {
+     "name": "Resume card line 4",
+     "box": [
+      192.5,
+      192.0,
+      235.0,
+      86.5
+     ],
+     "style": "ink_name",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     }
+    }
+   ],
+   "note": "P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel."
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    24.0,
+    648.5,
+    456.0,
+    68.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 30.0,
+   "scales": false,
+   "text_key": "menu.title.main_menu"
+  },
+  {
+   "name": "banner cannot_save",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    64.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner cannot_save words 1",
+     "box": [
+      14.0,
+      10.0,
+      609.0,
+      43.5
+     ],
+     "style": "label",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 34.0,
+     "gap": 4.0,
+     "text_key": "menu.save.cannot_save"
+    },
+    {
+     "name": "Retry save",
+     "box": [
+      637.0,
+      8.0,
+      149.0,
+      48.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 24.0,
+     "scales": false,
+     "text_key": "menu.save.retry"
+    },
+    {
+     "name": "Export code",
+     "box": [
+      794.0,
+      8.0,
+      168.0,
+      48.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 24.0,
+     "scales": false,
+     "text_key": "menu.save.export_btn"
+    }
+   ]
+  }
+ ]
+}

@@ -18,6 +18,12 @@ def more(mod):
          'state': {'action': 'main', 'banner': 'cannot_save'},
          'note': f'NOT APPROVED. PROPOSAL moment (not in the list): the banner `Progress cannot be saved` with Retry save and Export code, '
                  f'over the Title as `returning_main` lays it; as `first_ride_cannot_save`, for a profile that is not fresh. {lab}'},
+        {'id': 'returning_resume_cannot_save_not_approved', 'entry': 'Launch, returning profile, Save A with a saved run, the browser refuses storage (exact rules H7, I1; OWED O2617)',
+         'state': {'action': 'resume', 'banner': 'cannot_save'},
+         'note': f'NOT APPROVED. PROPOSAL moment (not in the list; the pick of screens_helper_2, Dec 10, 2026, 9:03 AM MT, laid by '
+                 f'floor reader 7): the banner `Progress cannot be saved` with Retry save and Export code, over the Title as '
+                 f'`returning_resume` lays it: the Resume card first and MAIN MENU under it. H7 takes the saving alone; the ride '
+                 f'kept is still what the Title points to first (I1). {lab}'},
         {'id': 'first_ride_other_tab_not_approved', 'entry': 'First launch, the game open in another tab (exact rules H6, I7; OWED O88)',
          'state': {'action': 'ride', 'banner': 'other_tab'}, 'off': True,
          'note': f'NOT APPROVED. PROPOSAL moment (not in the list; asked by G, 7:18 AM MT: a first launch opened in two tabs reaches '
