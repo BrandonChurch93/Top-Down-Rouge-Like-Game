@@ -12,6 +12,50 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE WEAPONS' PICTURES IN GROUPS OF THE SHARED PACK, ALL HELD AT LOAD, Dec 9 NIGHT TO Dec 10 (the lead's ruling of Dec 9, 3:42 PM MT; his sh15a of 11:04 PM: "SECOND, over the first") (written 1:54 AM MT Dec 10, clock read)
+
+THE HEAD: 192bedfa (TAKEN) -> dec95700 (the merge of the effects painter's 681ac293bd2aeb8d4d568235112d48d08c6568c0, by the lead's YES of 11:04 PM "for the one packing") -> 76673ba8 (the pack) -> this record and its proof. It is taken only when the effects painter has handed 681ac293 in (the lead's sh16a). Main 817cc4b7 is NOT under it (988badfc is).
+
+WHAT IT IS
+- The packer (`pipeline/art/pack.mjs`: `SHARED_GROUPS`, `SHARED_ALWAYS`, `sharedGroupsOf`, `groupOf(part, shared)`) reads the effects painter's table `src/world/effects/held-by.json` and writes no word of it. A part the table gives ids lies on sheets of its own, a group by the part's name with its `weapons` in the pack's JSON. An `"always"` part and a part the table does not name stay in the base. A name that is no part of the shared pack is a fault of the pack.
+- `public/assets/common`: 19 sheets (the base and 18 groups) where 2 were; 331 frames, no name, size, anchor or pixel moved.
+- The load is as before: the shared pack is entered with no level, so every sheet is loaded with it. Nothing is loaded in mid-run. `groupsOfWeapon` (`src/world/sheets/pack.ts`) is what a weapon's taking will ask; the game does not call it yet.
+- `pipeline/art/PACK.md`, the section "The groups of the shared pack: a weapon's pictures".
+
+RED FIRST: `tests/world/sheets/shared-groups.test.ts`, "is what the pack on disk was made by": 1 failed over the pack of before, then green after `npm run art`. `tests/world/sheets/groups.test.ts` holds the door: the shared pack with weapon groups loads whole at the first level's start, every frame known, none let go at another level.
+
+PICKS (mine, inside my piece; no plan line names a sheet of the shared pack; the memory they serve is kit/PROGRESS.md l.1232, decision 265)
+1. A group is named by its part (`fx-comet`), one part a group. Why: the painter's table is by part, and a group that held two parts would load both for a run that holds one. To undo: `groupOf`.
+2. A part the table does not name stays in the base, with no fault. Why: the rider, a status and a number are in no table of the effects painter; only a name that is no part at all is a fault.
+3. The proof's stills are taken after the world's door has entered (below), not by `npm run view` of my tree.
+
+MEASURED on 76673ba8's tree (Chromium 156.0.8078.48, software drawing, for every check that rode on a browser)
+- `npm run art` exit 0; only `public/assets/common` and `pipeline/PICTURE-MEMORY.tsv` moved. `pack --check`: 85 parts, 6 packs, 65 sheets, 3247 frames, 62723848 bytes: whole.
+- The shared pack loaded: 23,626,624 B where 23,796,928 B were (170,304 B less). Its sheets' files 6,483,538 B where 6,528,268 B were.
+- The ledger: PASS, peak 295.2 MB of 300 MB; the iPad's played row 246.5 MB of the tripwire of 290 MB.
+- tsc 0; build 0. Ten folders and tests/app/world-back.test.ts: 443 files passed, 0 failed; 5,845 tests: 5,784 passed, 0 failed, 8 expected fail, 53 skipped (650.24 s). After it, alone: tests/app/world-boot.test.ts and tests/app/frame-clock.test.ts, 2 files, 23 passed.
+- The boot check on the clean build: PASS, 58 lines. THE FIRST LOAD: 60 files: wide 10,532,938 B, iPad 10,477,117 B, upright 10,362,820 B, sideways 10,436,410 B; the same on the build before the groups. The shared pack's sheets are not among them (the boot's list: 43 files, 9,125,445 B).
+- The bare bitmaps check, four windows: exit 0, 24 PASS. `road=defeat windows=wide`: exit 0, 3 PASS.
+
+A CORRECTION of my line to the lead of 12:13 AM: "a clean build holds wide 60 files, 10,530,660 B" was the figure of bda4512e. On 76673ba8 it is 10,532,938 B (2,278 B more, of the effects code merged with 681ac293), before and after the groups alike.
+
+WHAT A PLAYER SEES: nothing new. `pipeline/art/proof/Dusk Knight - shared pack in weapon groups at play, four windows - 2072x4054.png`: the stored ride replays/la1-5-all-seed-0.json at its step 30000, the build of dec95700 (2 sheets) beside the build of 76673ba8 (19 sheets), the page's own pictures. Pixels that differ, each by 1 of 255 levels at the most: wide 133, iPad 263, upright 577, sideways 263 (a frame sampled from another place of another sheet). STATED (my probe, no test holds it). On wide, eleven stills from step 20000 to 22000, a still every 200 steps: none differs by more than 1 level (the fifth weapon, the Blight Curse of the group fx-curse, is taken in that stretch).
+
+WHAT STOPPED THE HAND-IN FOR TWO HOURS, AND WHAT IT WAS (STATED, my probes; scratch under /tmp, nothing of it committed)
+- `npm run view` of MY tree at step 30000 gave stills that differ between the two builds: iPad 65,218 px, wide 35,754 px; more sparks, other blood, numbers in other places. The state hash was equal.
+- The cause is not in the pack. My tree's tools call `loadReplay` and then `toTick` with no wait, and `toTick` takes every step in one go. Whether the shared pack stands by then is a race: with 2 sheets it did, with 19 it does not. A scene ticked with no painter of `number` (asked 9,522 times in the jump to step 22000, none given) lifts and stacks its numbers by the stand-in's measure: 811 numbers are made where 801 were, the marks' ids shift, and the marks that draw by their id (a spark's turn, the embers kept, a spray of blood) change.
+- Held three ways on wide at step 22000: with a wait for `window.game.world().entering` before `toTick` the two builds agree (0 px over 8 levels, 81 px by 1 level); the jump then equals the stepped stills (0 px); with ONE STILL drawn between the two calls, as main 817cc4b7's `loadRide` does (tools/lib/game-page.mjs l.156-160, STATED by the tools builder; my tree has it not), the door has entered and the stills agree (0 px).
+- A played ride is not touched: the page waits for the door's answer before a ride's first step (`src/world/index.ts` l.667; tests/app/world-boot.test.ts and frame-clock.test.ts, green above). From loadReplay to the door entered: 643 to 778 ms with the groups, 681 to 756 ms before (four openings each, wide, this machine).
+- Outside my piece: told to the capture builder (my pick: `loadReplay` answers when the door has entered), the tools builder and the keeper at 1:45 AM, corrected at 1:53 AM when the tools builder named `loadRide`. What is left for the capture builder: the wait is by the time a picture takes, not by the door's word; tools/playproof.mjs l.1337-1338 calls the two in a row (STATED by the tools builder).
+
+A FAULT OF THE TOOLS FOUND ON THE WAY (mailed 12:13 AM; row O2562, the tools builder's; his cure de2c973c waits on the lead): tools/load-ts.mjs leaves NODE_ENV=development, so a tool that finds dist/ stale builds a page with the 24 top-bar layout scripts in the first load (82 files, 11,803,555 B on wide). Every figure above is of a build made by hand first (`"builtNow": false`).
+
+R49, for the landing builder: the played check's gap on this head is the bytes the shared pack moved, 170,304 B less. MANIFEST and the stored rides: not moved.
+
+NOT RUN: `road=defeat` in the other three windows; `npm run marks` (it cannot run in my clone); `npm test` whole; the played check; `npm run view` on a join with main 817cc4b7 (the stills of this head by main's tools are UNKNOWN to me); a load in mid-run (the next piece).
+
+WHAT WAITS: the measure of a load in mid-run; the scene's call at a weapon's taking (`groupsOfWeapon`), the scene builder's and the lead's; the pipeline builder's three held.json rows (949a2880) with the giants' cd6e3128, for the round after B2.
+
 ## THE PLAYED ROAD TO A DEFEAT RIDES BY ITS OWN COMMAND ALONE, Dec 9, NIGHT (the lead's ruling of 10:52 PM MT; his sh15a of 11:04 PM: "FIRST, alone over af44534b")
 
 Written 11:26 PM MT Dec 9 (clock read). Measured sha bda4512e60da240ae704b95967c0ba9a6d1078e3 over af44534b; the head over it adds this record alone. It moves three files, all under tests/world/sheets/: bitmaps-check.mjs, bitmaps-road.mjs, bitmaps-road.test.ts. No file the build reads, no picture, no pack: public/assets/, packs.json and pipeline/PICTURE-MEMORY.tsv are not moved. The weapon groups are NOT in it (the lead's split: they come in a second sha over this one).
