@@ -40,11 +40,12 @@ async function machine(a) {
   if (typeof a.sha === 'string' && a.sha !== sha) throw new Error(`This tree stands at ${sha}, not at the sha asked, ${a.sha}.`);
   const files = rideTests(at('.'));
   let plan = planOf(who, files);
+  const own = plan.find((s) => s.id === 'tests')?.files?.length ?? 0;
   if (a.only !== undefined) {
     if (!STEPS.includes(a.only)) throw new Error(`--only is one of ${STEPS.join(', ')}, got "${String(a.only)}".`);
     plan = plan.filter((step) => step.id === a.only);
   }
-  say(`quarters: machine ${who.part} of ${who.of} | ${sha} | node ${process.version} | ${files.length} tests read a stored ride, ${plan.find((s) => s.id === 'tests')?.files?.length ?? 0} of them are this machine's`);
+  say(`quarters: machine ${who.part} of ${who.of} | ${sha} | node ${process.version} | ${files.length} test files read a stored ride, ${own} of them are this machine's`);
   if (a.list) {
     for (const step of plan) say(`quarters: ${step.id} (${STEP_SAYS[step.id]}): ${step.command.join(' ')}`);
     return 0;
