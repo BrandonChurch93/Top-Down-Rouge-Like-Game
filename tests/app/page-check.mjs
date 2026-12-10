@@ -205,8 +205,9 @@ try {
       return { first, calm: g.reduceMotion(), seen };
     });
     say(flash.seen.length > 1 && flash.seen.every(([asked, got]) => asked === got) && flash.seen.at(-1)[1] === flash.first, `${name}: the scene is told each change of the flashing: ${JSON.stringify(flash)}`);
-    // The setting Guide arrows changed in the live page: a scene that has the part (setGuideArrows) takes each word at
-    // the next drawing and the first again; one that has none is told nothing, and the door's report says so (null).
+    // The setting Guide arrows changed in the live page: the level's own scene has the part (setGuideArrows) and
+    // takes each word at the next drawing and the first again. STRICT (row O920, gap (a), the elites builder's
+    // reading of Dec 10, 2026, 2:05 AM MT): a scene with no such part passes no more.
     const arrows = await page.evaluate(async () => {
       const g = window.game;
       const first = g.guideArrows();
@@ -217,8 +218,7 @@ try {
       return { first, atBoot, seen };
     });
     const arrowsTold = arrows.atBoot === arrows.first && arrows.seen.every(([asked, got]) => asked === got);
-    const arrowsBare = arrows.atBoot === null && arrows.seen.every(([, got]) => got === null);
-    say(arrowsTold || arrowsBare, `${name}: the scene is told each change of the Guide arrows${arrowsBare ? ' (OWED: this scene has no setGuideArrows yet, nothing told)' : ''}: ${JSON.stringify(arrows)}`);
+    say(arrowsTold, `${name}: the scene is told each change of the Guide arrows: ${JSON.stringify(arrows)}`);
     // THE FIVE DISPLAY DOORS (src/app/display-doors.ts; the lead's order of Dec 5, 2026, 11:56 PM MT): Damage
     // numbers, Screen shake, Effect brightness, Blood and the Health bar under the mount, each set as the Settings
     // set it (the store's own way) to every value its row can take and to its first again: a scene that has the
@@ -251,6 +251,29 @@ try {
       const bare = door.atBoot === null && door.seen.every(([, , got]) => got === null);
       say(told || bare, `${name}: the scene is told each change of ${door.setting} (${door.member})${bare ? ' (OWED: this scene has no such door yet, nothing told)' : ''}: ${JSON.stringify(door)}`);
     }
+    // THE SCREEN SHAKE BY THE GAME'S OWN CALL (the capture's builder's ask of Dec 10, 2026, 2:00 AM MT, a want of
+    // the floors' builder: a stills maker draws a ride with the shake off): `setScreenShake(pct)` on the app's Game
+    // writes the setting as a player's row does, so the store holds each value its row can take and the scene has
+    // taken it at the next drawing (a scene with no such door is told nothing, as the display doors' line above says).
+    const shake = await page.evaluate(async () => {
+      const g = window.game;
+      if (typeof g.setScreenShake !== 'function') return null;
+      const door = g.displayDoors().find((d) => d.member === 'setScreenShake');
+      const first = g.core.store.setting(door.setting);
+      const seen = [];
+      for (const value of [...door.values.filter((v) => v !== first), first]) {
+        g.setScreenShake(value);
+        await g.draw();
+        seen.push([value, g.core.store.setting(door.setting), g.displayDoors().find((d) => d.setting === door.setting).told]);
+      }
+      return { first, seen };
+    });
+    say(shake !== null && shake.seen.length > 1 && shake.seen.at(-1)[1] === shake.first && shake.seen.every(([value, stored, told]) => stored === value && (told === value || told === null)), `${name}: the Game's own call sets the screen shake as a player's row does, each value of its row and the first again: ${JSON.stringify(shake)}`);
+    // THE EDGE CUES OF THE FRAME LAST LAID (row O920; the door the elites builder's tests/app/cued-page-check.mjs
+    // reads): the bodies the scene cues as the app read them for that frame, and the names of the gold markers
+    // the app laid at the border for it. The door stands and answers two lists; what they hold is his check's.
+    const cues = await page.evaluate(async () => { const g = window.game; if (typeof g.edgeCues !== 'function') return null; await g.draw(); return g.edgeCues(); });
+    say(cues !== null && Array.isArray(cues.cued) && Array.isArray(cues.markers), `${name}: the door of the edge cues answers the scene's cued bodies and the gold markers laid: ${JSON.stringify(cues)}`);
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
