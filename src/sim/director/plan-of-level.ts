@@ -1,6 +1,6 @@
 // What the director reads of a level from the data: the taught roles and their bodies, the minute plan with
 // its profiles and shares, the budget of a moment, the growth of health, the elite slots.
-import { goldRunnerTimesS, landMult, minuteRows, roleCaps, views } from '../../data/index';
+import { firstMeetingRoles, goldRunnerTimesS, landMult, minuteRows, roleCaps, views } from '../../data/index';
 import type { MinuteRow, SettingName } from '../../data/index';
 import type { DataId, EnemyForm, LevelData, SimData } from '../contract/index';
 import { eliteSlotBodies } from './plan';
@@ -98,7 +98,7 @@ export function goldLessonLevel(data: SimData, landCode: string): number | null 
   return land?.bodies.find((b) => b.fields['Behaviour']?.raw === 'Plunderer')?.fields['First met']?.level ?? null;
 }
 
-/** The roles first met on this very level, in roster order (the level's first-meeting entry). */
+/** The roles the roster first meets on this very level, in roster order. The order of the level's lessons is not this one: lessonRoles. */
 export function newRoles(data: SimData, level: LevelData): string[] {
   const land = data.tables.rosters.find((l) => l.code === level.landCode)!;
   const taught = taughtBodies(data, level);
@@ -227,13 +227,18 @@ export function rowsOfLevel(level: LevelData): MinuteRow[] {
 /**
  * The roles a level's lessons show, in order (l.646: "`Lesson A` means the first new regular role in that
  * level's first-meeting entry (Pack Flanker on level 1, because minute zero teaches Swarmer); `Lesson B` means
- * the second"): the roles new on the level, in roster order, less the ones the row of the level's first second
- * names (that row teaches them) and the ones no row names at all (slotRoles).
+ * the second"; l.703, under the table of first meetings: "In each two-item cell the comma is order, not
+ * simultaneity"): the roles of the level's first-meeting entry in the order the entry writes them (the data's
+ * firstMeetingRoles), of them the ones the roster first meets on this very level (newRoles: what is new is
+ * the roster's word still, and the data's own test holds that the two name the same roles), less the ones the
+ * row of the level's first second names (that row teaches them) and the ones no row names at all (slotRoles).
+ * A level the table has no column for has no entry and no lesson.
  */
 export function lessonRoles(data: SimData, level: LevelData): string[] {
   const first = rowsOfLevel(level).filter((r) => r.startS === 0).flatMap((r) => r.slots.flatMap((s) => s.alternatives.map((a) => a.role as string)));
   const regular = slotRoles();
-  return newRoles(data, level).filter((role) => regular.has(role) && !first.includes(role));
+  const fresh = newRoles(data, level);
+  return (firstMeetingRoles(level.landCode, level.level) as string[]).filter((role) => fresh.includes(role) && regular.has(role) && !first.includes(role));
 }
 
 /**

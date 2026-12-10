@@ -12,7 +12,7 @@
 // No colour of the game is typed here: the words below are a table of the test's own, and no colour of anybody.
 import { describe, expect, it, vi } from 'vitest';
 import { settingWord, views } from '../../../src/data/index';
-import { AURA_INNER_NAME, NEUTRAL, auraInnerOf } from '../../../src/world/marks/numbers';
+import { AURA_HOWL_INNER_NAME, AURA_INNER_NAME, AURA_TOLL_INNER_NAME, NEUTRAL, auraInnerOf } from '../../../src/world/marks/numbers';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -43,5 +43,32 @@ describe('the aura\'s own colour: a word of the data\'s picks by its name, the c
     expect(NEUTRAL.inner, 'the other families\' off-white is unchanged').toBe(cue);
     // RED CONTROL: the reader does not answer the cue's off-white whatever it is handed.
     expect(auraInnerOf(row('#102030'))).not.toBe(cue);
+  });
+
+  // MARKS 204 (numbers.ts, PICK 86 (a)): the howl's and the toll's pale insides are words of their own in the
+  // data's picks. Until the data lays one, that aura wears the plain aura's own; where the plain aura has no
+  // word either, the cue's off-white. A word that is no colour is read as no word.
+  it('the howl\'s and the toll\'s: their own word, else the plain aura\'s, else the cue\'s off-white', () => {
+    for (const name of [AURA_HOWL_INNER_NAME, AURA_TOLL_INNER_NAME]) {
+      const own = { [name]: { value: '#0a1B2c', source: 'the test\'s own' } };
+      expect(auraInnerOf(own, name), name).toBe(0x0a1b2c);
+      expect(auraInnerOf({ ...own, ...row('#102030') }, name), name).toBe(0x0a1b2c);
+      expect(auraInnerOf(row('#102030'), name), `${name}: the plain aura's`).toBe(0x102030);
+      expect(auraInnerOf({}, name), `${name}: the cue's`).toBe(cue);
+      for (const bad of ['', '102030', '#12345', 7, null, undefined]) {
+        const table = { [name]: { value: bad }, ...row('#102030') };
+        expect(() => auraInnerOf(table, name), JSON.stringify(table)).not.toThrow();
+        expect(auraInnerOf(table, name), JSON.stringify(table)).toBe(0x102030);
+      }
+      // the plain aura's own word is not moved by the other two
+      expect(auraInnerOf({ ...own, ...row('#102030') })).toBe(0x102030);
+      expect(auraInnerOf(own)).toBe(cue);
+    }
+    // the game's own picks: each is its word where the picks hold the name, else the plain aura's
+    const values = views.picks.values as Record<string, { value?: unknown } | undefined>;
+    for (const [name, got] of [[AURA_HOWL_INNER_NAME, NEUTRAL.auraHowl], [AURA_TOLL_INNER_NAME, NEUTRAL.auraToll]] as const) {
+      const held = values[name];
+      expect(got, name).toBe(held && typeof held.value === 'string' ? parseInt(held.value.slice(1), 16) : NEUTRAL.aura);
+    }
   });
 });

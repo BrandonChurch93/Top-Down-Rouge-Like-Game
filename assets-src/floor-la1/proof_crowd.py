@@ -136,7 +136,7 @@ def main():
         ('2. The pillar\'s stone is paler, pinker and cleaner than the ground it stands on and than the bodies beside it; it does not sit in LA1\'s browns (does not match the approved picture). 3. Its outline is a thin brown line where every body wears a heavy', 13),
         ('dark line and a pale rim: two ways of drawing an edge side by side. 4. Its shadow is so faint that it stands on the grass with no weight. 5. Where two pillars are in view, the same yellow flower stands left and the same violet spray right of both.', 13),
         ('6. Not the floors\': the crowd is one body in one pose many times, laid over itself into a mass; the bodies cast no shadow either.', 13),
-        ('Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.', 13),
+        ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.', 13),
     ]
     pad, gap = 14, 8
     head_h = sum(size + 7 for _, size in head) + gap

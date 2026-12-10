@@ -35,7 +35,7 @@ function land(f: Fire, bolts: Bolt[], liveS: number): void {
   const targets = nearestFirst(aimable(f.state), f.state.rider.pos, num('aim_reach_nearest_L'));
   // PICK (BALANCE-weapons.md l.135, l.658): the bolts choose their foes on the tick they land, not on the
   // tick the bell starts to toll; a peal whose foes all left reach during the toll lands nothing.
-  if (targets.length === 0) return;
+  if (targets.length === 0) { f.own['nextAt'] = f.now; return; } // PICK, l.75: the note at the end of this file.
   const own = row(f, 'count');
   const count = own + f.d.extraCount;
   // PICK (BALANCE-build.md l.24, "they do not duplicate a ... child effect"): a bolt that Quiver added does
@@ -134,3 +134,13 @@ export const thunderBell: WeaponDef = {
   id: 'thunder_bell', key: 'bell', prefix: 'w', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'extraCount', 'more.quiverHitShare'],
 };
+
+// PICK (game-plan/BALANCE-weapons.md l.75, `aim_hold_when_empty`: a weapon "with nothing in reach keeps its
+// cooldown full ... so no attack is wasted"; the line names the attack's start and not the tick its wind-up
+// ends): where nothing is in reach on the tick the toll ends, no bolt lands and no cooldown is spent: the
+// cooldown of that peal is over as of that tick (frame.ts, cycle: `nextAt`), so the next peal starts on the
+// first tick a foe is in reach and spends its cooldown from its own start. As rime_glaive.ts l.83, and as the
+// lead ruled for longbow.ts on Dec 9, 2026, 8:56 AM MT (BALANCE-weapons.md l.312); the lead's wb34 of Dec 9,
+// 2026, 8:00 PM MT. The note stands here and not at the line of `land` it speaks of, so that no line of this
+// file moves under the tests and records that name one. To undo: `if (targets.length === 0) return;` alone on
+// that line.

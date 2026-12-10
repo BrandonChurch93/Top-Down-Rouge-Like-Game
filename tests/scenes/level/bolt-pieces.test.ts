@@ -23,6 +23,7 @@ import type { WorldItem } from '../../../src/contracts/world';
 import type { Hazard, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { riderRadius } from '../../../src/scenes/level/kinds';
+import { GROUND_AND_SHOT } from '../../../src/scenes/level/footprint';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -396,5 +397,104 @@ describe('the two numbers of a bolt drawn as one line (WorldItem.boltTold, World
     const items = itemsOfBolt(unseen.model.list(unseen.state, ALPHAS[1]));
     expect(items.length).toBeGreaterThan(1);
     for (const o of items) expect([o.boltPath, toldOf(o), overOf(o)]).toEqual([undefined, undefined, undefined]);
+  }, TEST_MS);
+});
+
+// WHERE THE LINE STILL ON THE GROUND BEGINS (src/contracts/world.ts, WorldItem.boltGround, the contract
+// builder's 92e5f46b137f5758b937ce54fe237152f83aa8de on agent/door-cover; the marks' painter's ask of Dec 9,
+// 2026, 6:30 PM MT; the scene's pick of 6:29 PM MT; the lead's yes of 7:35 PM MT). RED before this row: no
+// item said the number, and a painter of the mark on the ground began its line at `boltOver`, under the
+// piece that flies.
+//  - "the count of the thing's pieces, from its first and with no piece skipped, that are listed on the
+//    ground no more: over, or flying as the shot; a whole number from `boltOver` to the list's places less one";
+//  - "Equal to `boltOver` while no piece of the thing is the shot. The same number on every item of the
+//    thing in one picture";
+//  - "Absent: an item with no `boltPath`".
+/** The number as a painter reads it (the word stands on another branch until the two are joined). */
+const groundOf = (o: DrawItem): number | undefined => (o as unknown as { boltGround?: number }).boltGround;
+/** The pieces of the thing still listed on the ground in a picture. */
+const onGround = (list: readonly DrawItem[]): DrawItem[] => marks(list).filter((o) => o.boltPath !== undefined);
+
+describe('where a bolt\'s line still on the ground begins (WorldItem.boltGround)', () => {
+  it('RED FIRST: in the tell no piece is the shot: every piece says the count of the pieces over, none', () => {
+    const { state, model } = bed();
+    lay(state, WAYS[0], true);
+    for (let i = 0; i < AT.tell; i++) {
+      model.tick(state, []);
+      for (const alpha of ALPHAS) {
+        const got = onGround(model.list(state, alpha));
+        expect(got.length).toBe(AT.pieces);
+        for (const o of got) expect(groundOf(o)).toBe(overOf(o));
+      }
+      state.clock.tick++;
+    }
+  }, TEST_MS);
+
+  it('RED FIRST: in flight every item of the thing says the count of its pieces, from the first, listed on the ground no more: the pieces of the picture\'s own ground are the rest', () => {
+    for (const way of WAYS) {
+      const { state, model } = bed();
+      const bolt = lay(state, way, true);
+      for (let i = 0; i < AT.tell; i++) { state.clock.tick = bolt.from - AT.tell + i; model.tick(state, []); }
+      const ahead = new Set<number>();
+      for (let t = 0; t < AT.strike; t++) {
+        const live = fly(state, bolt, t, true);
+        model.tick(state, []);
+        for (const alpha of ALPHAS) {
+          const list = model.list(state, alpha);
+          const items = itemsOfBolt(list);
+          const lying = onGround(list);
+          // The made pieces carry no printed footprint: a live one is the shot and lies on the ground no more.
+          expect(lying.length).toBe(AT.pieces - overAt(t) - live.length);
+          const want = AT.pieces - lying.length;
+          for (const o of items) {
+            expect(groundOf(o)).toBe(want);
+            expect(groundOf(o)!).toBeGreaterThanOrEqual(overOf(o)!);
+            expect(groundOf(o)!).toBeLessThanOrEqual(o.boltPath!.length / [o.x, o.y].length - 1);
+            ahead.add(groundOf(o)! - overOf(o)!);
+          }
+          // The line on the ground begins where its first piece listed there begins: the piece of that place.
+          if (lying.length > 0) expect(lying[0]!.id).toBe(bolt.pieces[want]!.id);
+        }
+      }
+      // The made flight holds pictures in which a piece flies: there the number stands past the count of the pieces over.
+      expect(Math.max(...ahead)).toBeGreaterThan(0);
+    }
+  }, TEST_MS);
+
+  it('RED FIRST: a piece that flies and is still listed on the ground (a printed footprint of a kind that is ground and shot) is not counted', () => {
+    const { state, model } = bed();
+    const bolt = lay(state, WAYS[0], true);
+    for (const h of bolt.pieces) {
+      const s = h.shape;
+      if (s.kind !== 'capsule') throw new Error('a made piece is a capsule');
+      h.mark = { kind: GROUND_AND_SHOT[0]!, shape: { ...s }, from: state.clock.tick };
+    }
+    for (let i = 0; i < AT.tell; i++) { state.clock.tick = bolt.from - AT.tell + i; model.tick(state, []); }
+    let flew = 0;
+    for (let t = 0; t < AT.strike; t++) {
+      const live = fly(state, bolt, t, true);
+      model.tick(state, []);
+      const list = model.list(state, ALPHAS[1]);
+      const items = itemsOfBolt(list);
+      expect(items.filter((o) => o.kind === 'shot').length).toBe(1);
+      expect(onGround(list).length).toBe(AT.pieces - overAt(t));
+      flew += live.length;
+      for (const o of items) {
+        expect(o.boltPath).toBeDefined();
+        expect(groundOf(o)).toBe(overAt(t));
+        expect(groundOf(o)).toBe(overOf(o));
+      }
+    }
+    expect(flew).toBeGreaterThan(0);
+  }, TEST_MS);
+
+  it('an item with no list says no such number', () => {
+    const plain = bed();
+    const loose = lay(plain.state, WAYS[0], false);
+    plain.model.tick(plain.state, []);
+    for (const o of marks(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, groundOf(o)]).toEqual([undefined, undefined]);
+    fly(plain.state, loose, 0, true);
+    plain.model.tick(plain.state, []);
+    for (const o of itemsOfBolt(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, groundOf(o)]).toEqual([undefined, undefined]);
   }, TEST_MS);
 });

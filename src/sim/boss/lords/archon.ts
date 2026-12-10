@@ -11,7 +11,7 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, by its name or by its place in the plan's words (THE SEAM OF THE DATA: the data names few of them).
 import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, spend, wayOut } from './frame';
+import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, laneBox, rad, toWall, unitOf, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
@@ -284,7 +284,12 @@ function marbleSentence(code: string, heading: string): LordCard {
       // first laid of the gate-aligned layout, the last laid of the diagonal one.
       const lead = at === 0 ? 0 : slabs - 1;
       board(c, turns[at]!).forEach((shape, i) => {
-        lay(c, this, shape, strikeAt, of).own['part'] = (i - lead + slabs) % (slabs / 2) === 0 ? 'first' : 'second';
+        const h = lay(c, this, shape, strikeAt, of);
+        const first = (i - lead + slabs) % (slabs / 2) === 0;
+        h.own['part'] = first ? 'first' : 'second';
+        // "one bar for the first opposite pair, two slotted bars for the second" (l.698): the beat the slab
+        // strikes on, for the picture (the contract's Hazard.strikeBeat, row O2229), written once, here.
+        h.strikeBeat = first ? FIRST_BEAT : SECOND_BEAT;
       });
       return of;
     },
@@ -414,6 +419,9 @@ function firstLight(code: string, heading: string): LordCard {
         const h = lay(c, this, sectorOf(c, a, full, refugeR, ring.r), strikeAt, one);
         h.own['part'] = 'first';
         h.own['axis'] = a;
+        // "Pair one has one set of moving ticks. Pair two has two sets of hollow ticks" (l.720): the beat the
+        // sector strikes on, for the picture (the contract's Hazard.strikeBeat), written once, here.
+        h.strikeBeat = FIRST_BEAT;
       }
       // The later pair, shown and no mark yet: the contract's preview (contract 3, H7, `HazardMark.preview`:
       // "shown as an outline only and cannot hurt yet ...; its owner clears the key when the fill starts"),
@@ -429,6 +437,7 @@ function firstLight(code: string, heading: string): LordCard {
           const h = lay(c, this, shape, strikeAt + of - two, two);
           h.own['part'] = 'second';
           h.own['axis'] = a;
+          h.strikeBeat = SECOND_BEAT;
           h.tellAt = strikeAt + one;
           h.mark = { kind: 'cone', shape: { ...shape }, from: tick, preview: true };
         }

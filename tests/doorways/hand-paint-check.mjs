@@ -12,6 +12,10 @@
 // machine pauses a ride by itself); the knight stands, so no steer of the check's own stands between two
 // rides. NOT COUNTED HERE: the second hand's first picture (a card is not pressed in the driven drive by the
 // control's own door before its hand's guard has passed); a real card; the time.
+// THE WINDOW: the driven drive lays the window by its NAME (its family, its px a point and its touch are the
+// reference window's, whatever the browser's window is: src/capture/frame-interface.ts `namedWindow`), so the
+// browser's window is opened at the window's px and the page's canvas is the window's px. That the page lays
+// the window's own family is SAID, a line a window (row O2087; tests/doorways/window-opened.mjs has the measure).
 // Exit 1 where a window is over a line, where a hand is not reached, or where two rides of one window do not
 // open their hand at one step. With --write the row is written before the judging is told, whatever it says.
 import { execFileSync } from 'node:child_process';
@@ -19,6 +23,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { COUNTS, DOOR, HAND, LINES, ROW_FILE, WORK_SCRIPT, judgeWindow, rowFaults, rowText, workBetween } from './hand-paint.mjs';
+import { familyLine } from './window-opened.mjs';
 
 const WRITE = process.argv.includes('--write');
 const ONE = process.argv.indexOf('--window') < 0 ? null : process.argv[process.argv.indexOf('--window') + 1];
@@ -52,7 +57,8 @@ async function ridden(name, win) {
     return g.state() === null ? 'Ride started no run.' : null;
   });
   if (fault !== null) faults.push(fault);
-  return { context, page, faults };
+  const family = fault !== null ? null : await page.evaluate(() => { try { return window.game.layout().family; } catch { return null; } });
+  return { context, page, faults, family };
 }
 
 const row = { what: 'the counted work of the first hand\'s first picture, a window a row: of the picture the hand opened in, of the ride\'s picture before it, and of the picture after it (tests/doorways/hand-paint-check.mjs --write)', tree: '', windows: {} };
@@ -60,6 +66,7 @@ try { row.tree = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: at(), encodin
 
 for (const [name, win] of windows) {
   const first = await ridden(name, win);
+  { const line = familyLine(name, first.family); say(line.ok, line.text); }
   const found = first.faults.length ? null : await first.page.evaluate(([hand, most]) => {
     const g = window.game;
     for (let i = 0; i < most; i++) {

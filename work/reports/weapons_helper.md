@@ -303,6 +303,60 @@ NOT DONE, each a gap a player could hear:
   the Stable and the others keep S028 until Title or Main stands again, though SOUND.md l.2319 names them for
   S027: the pairing's, not the map's.
 
+## THE HAND'S BUILD STRIP LAID AS THE HUD LAYS A SLOT (level_up.132), AS THE SCREENS AND APP BUILDER'S HAND (Dec 9, 2026, 3:54 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moves. Handed in to the screens and app builder
+at 3:53 PM MT as ONE sha, 8c6aba003c872cabf4c9f4fa029d987e7d095b17 (branch agent/helper-head-rule); this section
+is a later commit that touches this file alone. A WORKING PICTURE, called no more: the kit's rows `slot.hud`
+and `slot.hud.final` are not judged. Piece 1 (level_up.134, the pointed rule under the head) went in at 3:30 PM
+as 1b3f632283154e6f25213028573bffdb5092910a and was taken at 3:35 PM.
+
+THE SIX COMMITS over 1b3f6322 (each RED and each GREEN: `npx tsc --noEmit -p .` exit 0, MEASURED):
+- HUD cure. RED c871aa2a: `npx vitest run tests/ui/hud-final-slot.test.ts` 2 failed, 3 passed of 5 (96 final
+  slots in the plain slot with five rank places). GREEN aa9a4eac: 5 of 5. src/ui/bind.ts gains `laySlot`,
+  `isFinalForm`, `rankPlaces`, `SLOT_FINAL_PART`; bindHud lays every slot by `laySlot`; no ready piece on a
+  final form (LR492 (10)).
+- Ready cure. RED 980191c1: `npx vitest run tests/ui/level-strip-slot.test.ts` 3 failed, 1 passed of 4 (384
+  faults of place, 192 of the ready pieces, 298 of the slot's state, all on the 24 files that draw ready pieces
+  on the strip). GREEN cda936e8: 4 of 4.
+- The strip's part. RED 57f157f1: 2 failed, 6 passed of 8 (2,124 of 2,124 places of the first kit's `slot`; 118
+  final forms with rank places). GREEN 8c6aba00: `npx vitest run tests/ui/level-strip-slot.test.ts
+  tests/ui/hud-final-slot.test.ts` 13 of 13.
+
+MEASURED, the builder's list alone on 8c6aba00, 3:46:20 to 3:52:55 PM (`nice npx vitest run tests/ui/binders
+tests/app/hand-moment` + his 26 files + 22 more: every test file `rg -l` finds naming "build strip", slot.hud,
+bindHud, SLOT_PART, a rank pip or a ready piece, and those whose name holds hud, slot or strip; then `npm run
+build`): 173 test files, 1,737 tests, 1,735 passed, 0 failed, 1 skipped, 1 todo, exit 0; build exit 0.
+No test of another owner was changed.
+
+THE FAULT CURED ON THE WAY, AND ITS WEIGHT: the strip's binder took the pieces "build strip slot N ready frame"
+and "... ready star" for places. On the 24 carried files that draw them (hand_fallback_only,
+hand_short_one_item_heal_gold, hand_short_two_items_heal, 8 each) every empty place was drawn as the gold READY
+frame, the stars as frames, and the first weapon wore the ready glow whatever the rules said. MEASURED `rg -n
+"hand_short" src --glob '*.ts'`: 0 lines; src/ui/flow.ts `screenOf` names hand_fallback_only alone of the
+three, so 8 of the 24 are files the game shows (a hand with no item card, late in a ride).
+
+PICKS (to undo each: the named lines of src/ui/binders/level_up.ts `bindBuildStrip`):
+- a place keeps the file's state of a held slot and the file's dimming of an empty one beside the new part;
+- a ready place the file drew no ready pieces on takes the file's own pieces of another place, moved by as
+  much as the two places stand apart;
+- where a file draws no empty place, an empty place is the standard hand's of the same family and Text size
+  (BindContext.sibling; `HAND_STANDARD` read from src/ui/flow.ts, which is not edited).
+
+OPEN:
+- hand_fallback_only and hand_short_one_item_heal_gold on upright_phone_t150: no file at hand draws an empty
+  place (the standard hand draws no strip there), so an empty place stands undimmed. The test counts and
+  prints them (2 of 59 files).
+- UNKNOWN: whether the strip's slot on the iPad and the sideways phone (50 and 36 units against the widest
+  HUD slot's 44 and 28; MEASURED over src/ui/layouts by a scratch read of the boxes) draws the 144 px picture
+  of slot.hud above its made size. On the computer both are 72 units.
+- THE THIRD CALLER OWED: the Pause's Build rows (the second screens helper's) lay their slots themselves.
+- UNKNOWN: whether a stored ride reaches a final form in the HUD; none was replayed. MEASURED `rg -n "from
+  '(\.\./)+ui/" src/sim --glob '*.ts' | wc -l`: 0, so no ride's record moves by a binder. MEASURED `git ls-files
+  tests | rg -c "\.(png|webp|jpe?g|gif)$"`: 13 pictures, all under tests/world, none a HUD still by its name.
+
+NOT RUN: the whole npm test, any picture of the page, the browser.
+
 ## THE CINDER HATCHETS' CAP TEST: ITS NAMED TIME LIMIT, AND THE FOLDER AND THE QUICK LIST ON 79b3c791 (Dec 7, 2026, 5:05 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. NO src, no ride moves, none stored by me. ONE commit over

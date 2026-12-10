@@ -15,14 +15,16 @@
 // GAME-PLAN-exact-rules.md, E1), by the cards' one function, for a save that bought none.
 // THE WATCHER writes nothing into the state: it is the rider the bed asks on every gate tick, it hands the
 // fighter's answer on unchanged, and it reads the state it is shown.
+// A SECOND RIDER (KeepsOff, below), for what the fighter cannot meet: he is the fighter but in the fights
+// he is told to keep off, where he keeps a named way off the boss. The watcher watches whichever rides.
 // No number of the game is typed: the land is found by its code, its levels, lengths and fights are the
 // data's rows, the seed is the bed's. Nothing of src/sim/enemies/landrule.ts is read (the enemies builder's
 // carve moves it): a pool of the land's rule is known by the name its hazard carries.
-import { NO_TICK, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
+import { NO_TICK, STEER_GRID, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
 import type { DataId, InputBody, LevelData, RunStart, State } from '../../../src/sim/index';
 import { proseNumber } from '../../../src/data/index';
 import { loanAt } from '../../../src/sim/cards/index';
-import { BED_SEEDS, FightRider, bedRun, data, start } from '../../sim/integration/bed';
+import { BED_SEEDS, BODY_L, FightRider, bedRun, data, start } from '../../sim/integration/bed';
 import type { BedRider, BedRun } from '../../sim/integration/bed';
 
 /** Counts of the tests, no number of the game. */
@@ -122,6 +124,8 @@ export interface SeenHazard {
   /** The last tick the watcher saw it standing, and the phase it stood in then. */
   lastTick: number;
   lastPhase: string;
+  /** The last tick the watcher saw it told or live (not spent); the tick it was first seen for one seen spent alone. */
+  lastStood: number;
   /** The first tick the watcher saw it live; NO_TICK when it never did. */
   liveSeen: number;
   /**
@@ -170,9 +174,64 @@ export interface Seen {
   asked: number;
 }
 
-/** The bed's fighter, watched: a reader of the state at every asking. */
-export class Watcher implements BedRider {
+/**
+ * THE KNIGHT WHO KEEPS OFF A BOSS: the bed's fighter everywhere but in the fights he is told (by their place
+ * in the level's row), from the tick the boss stands to the tick it is gone. There he keeps `off` L from
+ * the boss's middle, as a player who reads a mark about the boss keeps out of it: he rides at full tilt to
+ * the middle of the ring, or, while the boss stands nearer the middle than `off`, to the place `off` from
+ * the boss on the line from the boss through the middle (with the boss on the middle itself: on the line
+ * from the boss through himself); within one step of that place he lets go and stands. A hand, a chest and
+ * the prompt he answers as the fighter does. He draws nothing: the same state, the same steer.
+ * WHY THE MIDDLE (found Dec 9, 2026, by a probe of a rider who only backed off the boss): such a rider ends
+ * on the ring's wall, a Skylord's Swoop runs through him to the wall behind him, and its perch, a named way
+ * inside the wall at the lane's far end, is then on him again. From the middle every perch is far.
+ * A rider of these tests and no rule of the game: it writes nothing into the state.
+ */
+export class KeepsOff implements BedRider {
   private readonly fighter: BedRider = new FightRider();
+  /** The askings he kept off on, and the nearest he stood to the boss on one of them, middle to middle, in L. */
+  kept = NONE;
+  nearest = Infinity;
+
+  constructor(private readonly fights: readonly number[], private readonly off: number) {}
+
+  inputs(state: State): InputBody[] {
+    const fight = state.boss;
+    const ring = fight === null ? null : fight.ring;
+    const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+    if (state.run.overlay !== null || fight === null || ring === null || body === undefined || !this.fights.includes(fight.fight)) return this.fighter.inputs(state);
+    const at = state.rider.pos;
+    const away = Math.sqrt((at.x - body.pos.x) ** 2 + (at.y - body.pos.y) ** 2);
+    this.kept += ONE;
+    if (away < this.nearest) this.nearest = away;
+    // The place he rides to: the ring's middle, or the place `off` from the boss beyond the middle.
+    let toX = ring.x;
+    let toY = ring.y;
+    const midX = ring.x - body.pos.x;
+    const midY = ring.y - body.pos.y;
+    const mid = Math.sqrt(midX * midX + midY * midY);
+    if (mid < this.off) {
+      // The line from the boss through the middle; through himself where the boss stands on the middle.
+      const onMiddle = mid < BODY_L;
+      const lineX = onMiddle ? at.x - body.pos.x : midX;
+      const lineY = onMiddle ? at.y - body.pos.y : midY;
+      const line = onMiddle ? away : mid;
+      if (!(line > NONE)) return this.fighter.inputs(state);
+      toX = body.pos.x + (lineX / line) * this.off;
+      toY = body.pos.y + (lineY / line) * this.off;
+    }
+    const wayX = toX - at.x;
+    const wayY = toY - at.y;
+    const way = Math.sqrt(wayX * wayX + wayY * wayY);
+    // One step of his ride, by the data's names: nearer than that he stands.
+    if (way <= data.number('knight_ride_speed_L_s') / data.stepHz) return [{ type: 'steer', x: NONE, y: NONE }];
+    // `+ 0` so that no minus zero goes into an input, as the bed's riders.
+    return [{ type: 'steer', x: Math.round((wayX / way) * STEER_GRID) + 0, y: Math.round((wayY / way) * STEER_GRID) + 0 }];
+  }
+}
+
+/** A rider of the bed, watched: a reader of the state at every asking. The bed's fighter where none is named. */
+export class Watcher implements BedRider {
   private readonly bodyIds = new Set<number>();
   private readonly hazardById = new Map<number, SeenHazard>();
   private readonly handNos = new Set<number>();
@@ -183,6 +242,8 @@ export class Watcher implements BedRider {
    */
   last: State | null = null;
   readonly seen: Seen = { bodies: [], hazards: [], hands: [], calls: [], mostOfRule: {}, mostHelpers: {}, asked: NONE };
+
+  constructor(private readonly fighter: BedRider = new FightRider()) {}
 
   inputs(state: State): InputBody[] {
     this.read(state);
@@ -255,7 +316,7 @@ export class Watcher implements BedRider {
           id: h.id, attack: h.attack, owner: h.owner, class: h.class, effect: h.effect ?? null, once: h.once, phase: h.phase,
           makerBody: maker?.body ?? null, makerForm: maker?.form ?? null, makerRole: maker?.role ?? null, makerTougher: maker?.tougher === true,
           tick, wave, liveAt: h.liveAt, endAt: h.endAt, tellAt: h.tellAt ?? tick, shape: JSON.parse(JSON.stringify(h.shape)) as unknown, words,
-          fight: fightNo, lastTick: tick, lastPhase: h.phase, liveSeen: NO_TICK,
+          fight: fightNo, lastTick: tick, lastPhase: h.phase, lastStood: tick, liveSeen: NO_TICK,
           clearedSeen: NO_TICK, clearedStage: null, clearedBy: NONE,
         };
         this.hazardById.set(h.id, was);
@@ -263,6 +324,7 @@ export class Watcher implements BedRider {
       }
       was.lastTick = tick;
       was.lastPhase = h.phase;
+      if (h.phase !== 'spent') was.lastStood = tick;
       if (h.phase === 'live' && was.liveSeen === NO_TICK) was.liveSeen = tick;
       // The clearing is done on the first tick the clock stands on the fight's clearAt or past it (the
       // contract's BossFight.clearAt); the watcher reads before the step, so "past it" is the tick after.
@@ -301,12 +363,15 @@ export function startOf(level: LevelData): RunStart {
   return { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
 }
 
-/** One whole ride of the level at a place of the land's list, by the bed's fighter, watched. */
-export function landRide(place: number): LandRide {
+/**
+ * One whole ride of the level at a place of the land's list, watched: by the bed's fighter, or by the rider
+ * named (`who` is his name in the run's own name).
+ */
+export function landRide(place: number, rider?: BedRider, who = 'the fighter'): LandRide {
   const level = levelAt(place);
   const cap = CAP_LENGTHS * ticksOf(level.lengthS);
-  const watcher = new Watcher();
-  const run = bedRun(`the fighter on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
+  const watcher = new Watcher(rider);
+  const run = bedRun(`${who} on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
   return { level, run, seen: watcher.seen, cap, ended: watcher.last };
 }
 

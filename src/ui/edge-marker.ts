@@ -323,10 +323,26 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
 // hierarchy)"; l.405: a chest or an elite "whose centre lies outside this HUD-safe rectangle pins its marker
 // cleanly along that border"). They show only while `offscreen_arrows` is on (game-plan/GAME-PLAN-settings.md
 // l.39); the caller asks for them or not. The chest's form is the composed `chest edge marker, right` of
-// hud/hud_chest_arrow; the elite's is "a dark rounded square by code with the tool's icon.guide_arrow"
-// (research/round7/compose/look/hud/RULES.md l.160): the composed boss's marker without the boss's mark.
-// PICK (BALANCE-feel.md l.128 says "dimmer" and no measure): they are drawn at the composer's own dim, the half
-// strength it gives a piece that is `off` (src/ui/compose.ts).
+// hud/hud_chest_arrow.
+// THE ELITE'S IS THE KIT'S GOLD ARROW ALONE (the lead's order sa22 (1) of Dec 9, 2026, 3:17 PM MT, the look
+// sample's line hud.160: "the elites marker is that gold arrow alone, no box, dimmer than a threat chevron"). The
+// plan stands over the compose rule it was built after ("a dark rounded square by code with the tool's
+// icon.guide_arrow", research/round7/compose/look/hud/RULES.md l.160): game-plan/LEAD-RULINGS.md l.96, LR70 ("The
+// elite's edge arrow is the same gold"); game-plan/ENEMIES-elites.md l.18 ("a gold edge arrow ... never danger
+// crimson"); game-plan/GAME-PLAN-settings.md l.188 (a backing for the two danger families only). The picture is
+// the kit's row `icon.guide_arrow.elite` (KIT 46, a working picture, not approved; ELITE_PIECE below), laid as
+// that row says: whole, in its own colours, turned to the side it points to, in a square as high as the chest's
+// marker, with no backing and never in the disabled look (eliteArrowForm).
+// THE STAND-IN: where the kit holds no picture of the arrow (`cut` says no, or none is given), or the chest's
+// marker is not given to take the height from, the marker is what it was, the composed boss's marker without the
+// boss's mark at the composer's own dim (`off`, the half strength; src/ui/compose.ts).
+// PICK (BALANCE-feel.md l.128 says "dimmer than threat chevrons" and no measure; the lead's order leaves the
+// strength to this team): the gold arrow is laid WHOLE, at the strength every composed piece is laid at. The
+// lead ruled it so on Dec 5, 2026, 4:08 PM MT, on the kit's sheet of KIT 45 ("the gold arrow alone reads on the
+// darkest and the palest floor ...; laid off it is a ghost ... the arrow laid WHOLE, never off"). It is the
+// quieter mark by what it lacks and where it lies: no dark backing (a threat's chevron stands on one), no pulse,
+// in no window more room than a threat's chevron, and under every danger mark where the two meet (inDrawOrder).
+// Easiest to undo: one line of eliteLook's `dim`.
 // PICK, ruled by the lead on Dec 3, 2026, 12:14 PM MT (BALANCE-feel.md l.128 says "off-screen Elites only" and
 // l.405 pins a marker for any centre outside the HUD-safe rectangle, so an elite or a chest seen in the band
 // between the rectangle and the screen's edge would carry an arrow pointing off the screen at itself;
@@ -351,6 +367,31 @@ export const CHEST_PIECE = 'chest.front.closed';
 /** The composed file that holds the chest's marker. */
 export const CHEST_SOURCE = { id: 'hud', moment: 'hud_chest_arrow' } as const;
 export const chestMarkerForm = (file: LayoutFile): LayoutElement | null => file.elements.find((el) => el.name.startsWith(CHEST_MARKER)) ?? null;
+/** The kit's picture of the elite's edge arrow: the guide arrow in the rim's gold with the dark line outside (the register's row, KIT 46). */
+export const ELITE_PIECE = 'icon.guide_arrow.elite';
+/** The one child of the elite's marker, by its name. */
+export const ELITE_ARROW = 'elite guide arrow';
+/**
+ * The form of the elite's marker where the kit holds its picture, as the marker of the right side: a square as
+ * high as the composed chest's marker (`chest`: its form; the lead's order of Dec 5, 2026, 2:51 PM MT, "at the
+ * chest markers height", which the kit's row is cut for), filled by the gold arrow alone. The piece is cut
+ * pointing up, as `icon.guide_arrow` is, so on the right side it stands a quarter turn on, as the composed
+ * arrows do; `place` turns it on for each other side. No backing, no state: no new form, the kit's row laid as
+ * the row says.
+ */
+export function eliteArrowForm(chest: LayoutElement): LayoutElement {
+  const [, , , high] = (chest.box ?? [0, 0, 0, 0]) as [number, number, number, number];
+  return { name: `${ELITE_MARKER}, right`, box: [0, 0, high, high], role: 'read', pin: 'right', children: [{ name: ELITE_ARROW, box: [0, 0, high, high], part: ELITE_PIECE, rotate: TURNS.right * QUARTER }] };
+}
+/**
+ * How an elite's marker and his going cue are laid: the gold arrow alone, whole, where the kit holds its picture
+ * and the chest's marker gives the height; else the stand-in, the composed boss's marker's backing and arrow at
+ * the composer's dim (the PICKs above).
+ */
+function eliteLook(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, cut?: (part: string) => boolean): { form: LayoutElement | null; keep: (child: LayoutElement) => boolean; dim: (marker: LayoutElement) => void } {
+  if (forms.chest !== null && cut?.(ELITE_PIECE) === true) return { form: eliteArrowForm(forms.chest), keep: () => true, dim: () => undefined };
+  return { form: forms.elite, keep: isChevronPart, dim: (marker) => { marker.off = true; } };
+}
 const ELITE_FORMS: readonly string[] = ['elite', 'namedElite'];
 /** The chests on the ground that are not opened, and the elites that stand. */
 export const chestsToFind = (state: State): { pos: { x: number; y: number } }[] => state.field.chests.filter((c) => !c.opened);
@@ -381,8 +422,10 @@ export function inSight(view: State['view'], stripL: number = view.base.hudTop):
  * which names no measure of dimmer): the kit's own state of that name on the plate, no number typed; the chest
  * in it keeps its own colours, as the composed picture shows it, since a chest darkened with its plate was seen
  * not to read as a chest at the game's size (the still of Dec 5, 2026, 12:14 PM MT). The composer's `off`,
- * which halved the plate's strength and left it a pane of glass, stays on the elite's marker alone (a row of
- * art of the kit's builder). Easiest to undo: one line of `add`.
+ * which halved the plate's strength and left it a pane of glass, stays on the elite's STAND-IN alone, where the
+ * kit holds no picture of his gold arrow (eliteLook). Easiest to undo: one line of `add`.
+ * THE ELITE'S MARKER takes its height from the chest's form, so `forms.chest` is given where an elite stands
+ * out of view too, with no chest on the ground (the caller's; src/app/game.ts).
  */
 export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number, cued: readonly number[] = [], cut?: (part: string) => boolean): LayoutElement[] {
   const view = state.view;
@@ -402,7 +445,8 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
       out.push(marker);
     }
   };
-  add(forms.elite, ELITE_MARKER, elitesToFind(state).filter((e) => !cued.includes(e.id)), isChevronPart, (marker) => { marker.off = true; });
+  const elite = eliteLook(forms, cut);
+  add(elite.form, ELITE_MARKER, elitesToFind(state).filter((e) => !cued.includes(e.id)), elite.keep, elite.dim);
   add(forms.chest, CHEST_MARKER, chestsToFind(state), () => true, (marker) => {
     for (const child of marker.children ?? []) {
       if (child.name !== CHEST_MARK) { child.state = DIMMED_STATE; continue; }
@@ -422,7 +466,8 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
 // setting gives it a time. The lead's word of Dec 2, 10:31 PM MT: build it on the picks below; the three open
 // points (how long, the form, the place along the edge) are with the manager.
 // PICK (ENEMIES-elites.md l.19 names a cue and no form): the cue is the elite's own edge marker as guideMarkers
-// draws it, the backing and the guide arrow at the arrows' dim; no new form.
+// draws it: the kit's gold arrow alone where the kit holds it ("a gold departure cue (LR70)"), else the stand-in,
+// the backing and the guide arrow at the arrows' dim (eliteLook); no new form.
 // PICK (ENEMIES-elites.md l.19 says "off the nearest edge" and no place along it): the side is the screen's edge
 // with the least ground left to it from where the elite stood, as the director takes it for the return
 // (src/sim/director/index.ts, nearestEdge: "the nearer edge is the one with less ground left to it"); on that
@@ -473,15 +518,18 @@ export function leavingPin(view: State['view'], safe: SafeRect, left: Leaving): 
  * again when the scene names him no more: one edge cue on a body at a time (row O1662; the lead's YES of Dec 4,
  * 2026, 12:30 AM MT, on the scene's ask (e): "the coming's rule mirrored for a going (the scene names goings in
  * cuedBodies, the app lays no square while it does)"; src/contracts/level-scene.ts, LevelScene.cuedBodies).
+ * `chest` is the composed chest's marker's form and `cut` the page's question of the kit's register, as
+ * guideMarkers takes them: with both, and the kit holding the picture, the cue is the gold arrow alone.
  */
-export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayout, leaving: readonly Leaving[], stripShare?: number, cued: readonly number[] = []): LayoutElement[] {
+export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayout, leaving: readonly Leaving[], stripShare?: number, cued: readonly number[] = [], chest: LayoutElement | null = null, cut?: (part: string) => boolean): LayoutElement[] {
   if (!warningStands(state)) return [];
   const view = state.view;
   const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
+  const look = eliteLook({ chest, elite: form }, cut);
   return leaving.filter((left) => !cued.includes(left.id)).map((left) => {
     const pin = leavingPin(view, safe, left);
-    const cue = place(form, `${WITHDRAW_CUE}, ${pin.side}`, pin, pin.side, view, lay, isChevronPart, safe);
-    cue.off = true;
+    const cue = place(look.form ?? form, `${WITHDRAW_CUE}, ${pin.side}`, pin, pin.side, view, lay, look.keep, safe);
+    look.dim(cue);
     return cue;
   });
 }

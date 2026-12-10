@@ -151,15 +151,12 @@ function boundRows(state: State, file: LayoutFile, at?: Counted): { elements: La
 const bound = (state: State, file: LayoutFile, at?: Counted): LayoutElement[] => boundRows(state, file, at).elements;
 const filesOf = (moment: string): Carried[] => carried(SCREEN).filter((c) => c.moment === moment);
 /**
- * THE LOCK'S MOMENT IS OUT OF THE CARRY (the lead's question of Dec 6, 2026, 4:16 AM MT): its tiles name a
- * picture the kit holds for the menus (`well.art.chosen`), and a carried file of a ride's screen that names it
- * moves it to the base. No road of the app shows the moment yet. While none of its files is carried the lock is
- * no part of the lists here and its two cases are skipped, said so by the run; they hold again, with no line
- * changed, the day src/ui/layouts/CARRY.json names the moment.
+ * THE LOCK'S MOMENT IS IN THE CARRY (src/ui/layouts/CARRY.json names it; until it did, the lock was no part of
+ * the lists here and its cases were skipped, the lead's question of Dec 6, 2026, 4:16 AM MT). It is a part as
+ * every other is, and a tree that carries none of its files is red here, not silent ("every part of the show
+ * has its composed moment carried").
  */
-const LOCK_MOMENT = 'chest_lock_in';
-const LOCK_WAITS = filesOf(LOCK_MOMENT).length === 0;
-const PARTS: readonly ShowPart[] = EVERY_PART.filter((part) => part !== 'lock' || !LOCK_WAITS);
+const PARTS: readonly ShowPart[] = EVERY_PART;
 /** The chest's whole gold as Collect credits it: its base, and what its places pay where no rank is legal. */
 function wholeGold(state: State, overlay: ChestOverlay): number {
   const chest = state.field.chests.find((c) => c.id === overlay.chestId)!;
@@ -216,7 +213,7 @@ describe('the chest\'s show', () => {
     expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
 
-  it.skipIf(LOCK_WAITS)('the locks: one tile for each place, in order; those that have begun to lock framed, the others not; no tile on another or on the chest\'s words', () => {
+  it('the locks: one tile for each place, in order; those that have begun to lock framed, the others not; no tile on another or on the chest\'s words', () => {
     const told: string[] = [];
     for (const n of counts()) {
       const { state, overlay } = chestOfCount(sim, n);
@@ -245,7 +242,7 @@ describe('the chest\'s show', () => {
     expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
 
-  it.skipIf(LOCK_WAITS)('a place that pays gold locks as any does and shows no item: the tiles are the ranks\', framed by their own places', () => {
+  it('a place that pays gold locks as any does and shows no item: the tiles are the ranks\', framed by their own places', () => {
     const told: string[] = [];
     const most = Math.max(...counts());
     const { state, overlay } = chestOfCount(sim, most);
@@ -411,7 +408,7 @@ describe('the chest\'s show', () => {
     }
   }, G2_READS_FILES_MS);
 
-  it.skipIf(LOCK_WAITS)('the locked tile wears the lock\'s own cut of its well, by the cut\'s own name, only where the kit has cut it', () => {
+  it('the locked tile wears the lock\'s own cut of its well, by the cut\'s own name, only where the kit has cut it', () => {
     const cutAll = (): boolean => true;
     const cutNone = (): boolean => false;
     /** The name the tiles of this tree wear: the small cut where the register holds its row, else the file's own. */
@@ -459,7 +456,7 @@ describe('the chest\'s show', () => {
     expect(tiles).toBeGreaterThan(0);
   }, G2_READS_FILES_MS * (FIRST + FIRST));
 
-  it.skipIf(LOCK_WAITS)('the page of the lock never lays the menus\' large picture of the well where the kit holds the lock\'s cut: in every file, for every count of the chest and every count of locks, the composed tiles name the cut alone', () => {
+  it('the page of the lock never lays the menus\' large picture of the well where the kit holds the lock\'s cut: in every file, for every count of the chest and every count of locks, the composed tiles name the cut alone', () => {
     // THE HELD PROOF for the kit (the lead's word of Dec 8, 2026, 1:56 AM MT: "your probe of (3) as a test, YES,
     // the kit builders held proof"): the carried files of the lock name the large picture on their tiles, and no
     // piece the composer lays from them, as the binder leaves them, is that picture where the register holds the
