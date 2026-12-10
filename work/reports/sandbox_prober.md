@@ -2,6 +2,87 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 2:22 AM (clock read) MT: pr25: where the picture memory's 298.4 MB stands on the trial head 01ed7086 and what cuts it; the stray pack of a fetch, its cause and one line (`git prune-packed`)
+
+A READING, PROBES AND A SCRATCH PROOF. NOTHING OF THE GAME, OF A PACK OR OF THE LEDGER IS TOUCHED; this record
+alone. The lead's pr25 of 2:02 AM; both pieces mailed to the lead (2:13 and 2:20 AM); pr26 of 2:18 AM read the
+first "whole", ordered cures 1 and 2 of the kit builder (kt31) and had me send him the probes (sent between my
+clock reads of 2:21:11 and 2:22:01 AM; its head says 2:22, typed before the second read).
+
+WHAT IS MEASURED AND WHAT NOT. The ledger's rows and sums are its own (pipeline/PICTURE-MEMORY.tsv of the trial
+head, read by `git show`). Every split and win is a probe of mine under /tmp, in no commit, held by no test:
+MEASURED where it reads pixels or a pack's rows, ESTIMATE where it says so. The landing builder's "PASS, 298.4 of
+300, played 252.5 of 290" is STATED by the lead; I ran no check on the trial head.
+
+(1) THE PICTURE MEMORY ON 01ed7086e1347ff52c001c4fe75c6e49fc3c19a4 (trial/t63-join)
+- THE MOMENT: the peak is a SUM OF WORST CASES and no played moment: a ride on LA1.10 (the lord's level) on the
+  iPad. MB: LA1.10 127.5, base 81.9, asked 37.6, over 22.3, kept bytes 19.6 (the menus' files 13.6, asked 3.7,
+  over 2.3), the page's own textures in a ride 9.4: 298.4 of 300.
+- AGAINST MAIN 817cc4b7 (297.1): base +2.28 (section.strip.iron.tall.bare 1.74 from hold menus to run;
+  divider.plain.png new 0.32; the common sheets relaid +0.21), kept +0.36 (art.title.rider's file 356,462 to
+  1,153,964 B; the bare ribbon's 463,688 B left the kept), over +0.04 (well.lined), LA1.10 -1.40 (la1-3 784 by
+  1168 to 340 by 1404).
+- THE PLAYED ROW THERE IS MAIN'S MEASURE CARRIED: pipeline/PICTURE-MEMORY.page.json is the same blob on both
+  heads (a47647f9), the iPad's 124,991,644 B beside its land; 252.5 against my 253.9 is the lighter LA1.10
+  alone. With the base's +2.28 I expect about 254.8 of 290 when it is written anew: ESTIMATE.
+- LARGEST LINES. LA1.10 (the land's base 29.5 and 21 bodies): Castellan Vane 31.8 in three sheets, la1-0 16.3,
+  Skull-Banner Warchief 10.9, Houndmaster 9.7, Siege-Breaker Ogre 9.6, la1-1 8.4, Ironclad Captain 7.9. Base:
+  common-0 16.5, common-1 7.3, floor.iron 6.3, floor.parchment 5.9, the three chest fronts 6.25, panel.frame
+  2.1, the two tall chest ribbons 1.74 each. Asked: 51 items up to 432 px a side, 23 mutations. Over: the two
+  page frames 4.8 each, cap.trigger.wide 2.6, panel.parchment.frame 2.1. Kept: art.title.rider 1.15.
+- THE CURES THAT COST THE EYE NOTHING, CHEAPEST FIRST (my order, RULE 24: by how many files and owners each
+  touches, not by its MB).
+  1. Pieces cut far larger than a layout draws them: cap.trigger.wide (1405 by 462, drawn 143 by 89 px at most)
+     2.50, and five small pieces 1.15: 3.65 MB, ESTIMATE (a layout's box times px_per_pt, src/ui/layouts and
+     src/packs/layouts; a binder's own size and the page's deviceScale are not seen). The kit builder's.
+  2. The two tall chest ribbons as one: 1.68 MB. MEASURED on the decoded pixels: they differ in 13,116 of
+     436,080 pixels, all inside two patches of 77 by 100 and 75 by 105 px (the rivets). The kit builder's file
+     and the chest's binder.
+  3. The page frames' clear middles: 7.97 MB of fully clear pixels MEASURED (rails.t1 1388 by 735, corners.t2
+     1443 by 674); then panel.parchment.frame 1.75, tooltip 0.60, five rims of bars 1.64. The kit's tool and
+     the drawer of a piece.
+  4. A sheet laid closer: LA1.10's sheets are 90.0% frames, 12.7 MB empty (MEASURED from la1/pack.json); at
+     la1-0's fill of 95.4% about 7.2 MB lighter, ESTIMATE. The sheets' builder's packer.
+  5. The other windows' title paintings as kept bytes, 0.81 MB MEASURED: counted by MY pick of Dec 5; the cure
+     is the loader's first (the old family's kept bytes let go when a window turns), then mine.
+  6. The items in two cuts, about 13 MB, ESTIMATE (R58, W2).
+  NOT CUTS BUT RULINGS, the lead's: the kept bytes whole (19.6); the screens that cannot stand together.
+- NOTHING BUILT, AND WHY: no cure lies in my files alone.
+- MY SLIP: `git diff --stat` between main and the trial head fetched every changed blob, one pack of
+  17,131,448 B, where the order said sparingly. Read by the lead: "no harm".
+
+(2) THE STRAY PACK
+- THE CAUSE. MEASURED in a scratch pair of repos (git 2.53.0, a clone with blob:none, gc.auto 0; removed after)
+  and READ in git's source of v2.53.0 through a page fetch (builtin/index-pack.c `repack_local_links`,
+  builtin/pack-objects.c; not line by line by my eye). After every fetch from a promisor remote, index-pack
+  notes what the fetched commits and trees point at; each such object that stands in the clone outside a
+  promisor pack (the seat's own made work: loose, or in a pack with no .promisor) goes to `git pack-objects
+  --exclude-promisor-objects-best-effort` (seen under GIT_TRACE), which walks down through everything not in a
+  promisor pack and writes it into a new pack with an empty .promisor. So the stray pack is a second copy of
+  the seat's own pushed work under the fetched head; the loose first copies stay, since gc.auto is 0. No switch
+  for it stands in that source.
+- THE TWO SEATS' ANSWERS (STATED by them, 2:14 AM): both git 2.53.0, blob:none, gc.auto 0, both push pictures
+  from the clone; the floors builder 4,894 loose objects of 807 MB (2,839 also in a pack), the knight painter
+  6,203 of 878 MB (4,536 also in a pack). Both had removed the stray pack by hand before my mail.
+- THE ONE LINE: `git prune-packed` (it deletes only loose object files whose object also stands in a pack).
+- PROVEN. Scratch E: a picture of 4,000,000 B made and pushed; a commit laid over it on the server; the fetch
+  of that head by its id wrote a second pack of 4,001,660 B, 4 objects, empty .promisor (objects folder 20,553
+  to 24,474 KB). After the line 20,558 KB, loose 0; two more fetches, no stray; `git fsck` exit 0; the picture
+  from the pack is the file byte for byte. Scratch F: the stray removed by hand; THE NEXT FETCH WROTE IT AGAIN
+  (24,470 to 28,391 KB); after the line 24,483 KB and none at the next fetch. My real clone: 1,409 loose
+  objects also in a pack (11,370,224 B); after the line the objects folder 8,571,203 to 8,555,739 KB, all 1,409
+  ids read with lazy fetch off (370 blobs, 200 commits, 839 trees), status clean, `git diff HEAD` exit 0.
+  NOT RUN on it: `git fsck`.
+- THE HARM TO GUARD: after the line the pack is the only copy; no pack may be removed by hand after it.
+- NOT CURED BY IT: an object held in two packs (my clone: 177,779,702 B of 8,742,483,676, by `git show-index`
+  of all 330 packs); work that stands in a pack with no .promisor.
+- TWO FIRST TRIES OF MINE WERE WRONG and are not counted: the server had fast-forwarded to the clone's own
+  commit (nothing to fetch), and my script removed the largest new pack, which was the checkout's own.
+
+BESIDE THE PAGE CHECK. All of this ran while `node tests/app/page-check.mjs` played (below): text and git reads,
+the scratch repos, three short probes of pixels, and one walk of all pack indexes of about half a minute on one
+of four cores. So that page check was NOT strictly alone on the machine; said with its result.
+
 ## Dec 10, 2026, 1:42 AM (clock read) MT: pr21: the hidden-page check on main 817cc4b7 (row O387), ALL PASS; my three rows out of the skips list (MY MISS); the ledger and the played ride HELD on a crossing of orders
 
 WHAT IT IS. One head over 802bebfad (taken for the third round by the lead's pr21 of 1:40 AM), branch
