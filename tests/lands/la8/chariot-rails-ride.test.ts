@@ -13,23 +13,22 @@
 // after the signature's stride, and a body put off its leg is given the nearest rail and a fresh glint on the
 // next step: src/sim/boss/runner-la8.ts, stride).
 //
-// The file to cure is the land's own (src/sim/boss/runner-la8.ts). No number of the game is typed here: the
-// level is the land's last that holds the chariot's fight, by the data.
+// CURED Dec 9, 2026, in the land's own file (src/sim/boss/runner-la8.ts; its own tests drive the pillars:
+// tests/sim/boss/runner-la8-pillars.test.ts).
+//
+// THE FORM (the lead's ruling R60 of Dec 9, 2026, 5:23 PM MT: "the test is written anew so that it drives its
+// own case and leans on no one ride"): the chariot's fight itself is ridden on the real loop, on both bed
+// seeds, by the test's hand of ./hand.ts (the fights before written down as done, the wave clock set one tick
+// before the fight's mark, the knight's levels and health; all said there). The test rode a whole level
+// before, and stood on what one ride of the minutes before the fight happened to bring. No number of the game
+// is typed here: the levels are the land's with the chariot's fight, by the data.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { LevelData } from '../../../src/sim/contract/index';
-import { rideWatched } from './ride';
+import { BED_SEEDS, HAND_MS, rideFight } from './hand';
 
-/**
- * The time limit of one test of this file, in the machine's milliseconds: a limit of the test's own and no
- * number of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the
- * real loop"). PICK (no line of the plan): twice the least the rule names, as the riders' TWO_RIDES_MS
- * (tests/bots/limits.ts): the test rides a whole level of a late land. MEASURED Dec 9, 2026, with three rides
- * of the riders beside it: a whole ride of LA8.7 with a watch took about 220 s.
- */
-const RIDE_MS = 480_000;
-vi.setConfig({ testTimeout: RIDE_MS });
+vi.setConfig({ testTimeout: HAND_MS });
 
 /** The land of this folder, by its code in the plan's tables. */
 const LAND = 'LA8';
@@ -43,43 +42,53 @@ const { data } = makeFixture();
 const mine: LevelData[] = levels
   .flatMap((land) => land.levels.map((l) => data.level(levelId({ land: land.number, level: l.level }))))
   .filter((l) => l.landCode === LAND);
-/** The land's last level with a fight of the chariot's. */
-const level = mine.filter((l) => l.fights.some((f) => f.card === CARD)).reduce((a, b) => (b.level > a.level ? b : a));
+/** Every fight of the chariot's in the land: its level and its place in the level's list. */
+const fights = mine.flatMap((l) => l.fights.map((f, i) => ({ level: l.id, fight: i, card: f.card })).filter((f) => f.card === CARD));
+/** Each of them on each seed of the bed. */
+const cases = fights.flatMap((f) => BED_SEEDS.map((seed) => ({ ...f, seed })));
 
-describe('Land 8: the Treasury Chariot\'s Rails in a ride of the land\'s last level with its fight', () => {
-  /** The steps on which a tell of Rails was said, and the place of the chariot at the end of each step of its fight. */
+/** One fight ridden: the steps on which a tell of Rails was said, and the place of the chariot at the end of each step. */
+function ridden(c: (typeof cases)[number]): { tells: number[]; places: Map<number, { x: number; y: number }>; began: number; over: boolean } {
   const tells: number[] = [];
-  const places: { tick: number; x: number; y: number }[] = [];
-  let thrown: unknown = undefined;
+  const places = new Map<number, { x: number; y: number }>();
+  let id = -1;
+  const ride = rideFight(c.level, c.fight, c.seed, (events, state) => {
+    for (const e of events) {
+      if (e.type === 'enemySpawned' && e.body.includes(CHARIOT)) id = e.id;
+      if (e.type === 'attackBeat' && e.attack === RAILS && e.beat === 'tell') tells.push(state.clock.tick);
+    }
+    const body = id < 0 ? undefined : state.enemies.find((b) => b.id === id);
+    // The numbers are copied at the step: the body's place is a live thing of the state.
+    if (body && !body.gone) places.set(state.clock.tick, { x: body.pos.x, y: body.pos.y });
+  });
+  return { tells, places, began: ride.began, over: ride.over };
+}
 
-  it('the level is ridden to its end and the chariot says its Rails in it', () => {
-    let id = -1;
-    const ride = rideWatched(level.id, (events, state) => {
-      for (const e of events) {
-        if (e.type === 'enemySpawned' && e.body.includes(CHARIOT)) id = e.id;
-        if (e.type === 'attackBeat' && e.attack === RAILS && e.beat === 'tell') tells.push(state.clock.tick);
-      }
-      const body = id < 0 ? undefined : state.enemies.find((b) => b.id === id);
-      if (body && !body.gone) places.push({ tick: state.clock.tick, x: body.pos.x, y: body.pos.y });
-    });
-    thrown = ride.thrown;
-    expect(thrown).toBeNull();
+describe('Land 8: the Treasury Chariot\'s Rails in each of its fights, ridden by the test\'s hand on both bed seeds', () => {
+  it('the land holds a fight of the chariot\'s', () => {
+    expect(fights.length).toBeGreaterThan(0);
+  });
+
+  it.each(cases)('$level, fight $fight, seed $seed: the fight is fought to its end and the chariot says its Rails in it', (c) => {
+    const ride = ridden(c);
+    expect(ride.began).toBeGreaterThanOrEqual(0);
+    expect(ride.over).toBe(true);
+    expect(ride.tells.length).toBeGreaterThan(0);
+  });
+
+  it.each(cases)('$level, fight $fight, seed $seed: a junction\'s glint is said once: no tell of Rails on the step after a tell of Rails (l.198, "a single small glint")', (c) => {
+    const { tells } = ridden(c);
     expect(tells.length).toBeGreaterThan(0);
-  });
-
-  it('a junction\'s glint is said once: no tell of Rails on the step after a tell of Rails (l.198, "a single small glint")', () => {
-    expect(thrown).toBeNull();
     // A step is one tick of the world: a unit, no number of the game.
-    const again = tells.filter((tick, i) => i > 0 && tick === tells[i - 1]! + 1);
-    expect(again).toEqual([]);
+    expect(tells.filter((tick, i) => i > 0 && tick === tells[i - 1]! + 1)).toEqual([]);
   });
 
-  it('on no step that a tell of Rails is said does the chariot stand where it stood the step before (l.198, "drives only on the rails")', () => {
-    expect(thrown).toBeNull();
-    const at = new Map(places.map((p) => [p.tick, p]));
+  it.each(cases)('$level, fight $fight, seed $seed: on no step that a tell of Rails is said does the chariot stand where it stood the step before (l.198, "drives only on the rails")', (c) => {
+    const { tells, places } = ridden(c);
+    expect(tells.length).toBeGreaterThan(0);
     const held = tells.filter((tick) => {
-      const now = at.get(tick);
-      const before = at.get(tick - 1);
+      const now = places.get(tick);
+      const before = places.get(tick - 1);
       return now !== undefined && before !== undefined && now.x === before.x && now.y === before.y;
     });
     expect(held).toEqual([]);

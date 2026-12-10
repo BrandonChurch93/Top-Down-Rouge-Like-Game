@@ -17,22 +17,20 @@
 // Who cures: the Lattice is the land's own (src/sim/boss/bombardier-la8.ts, by the frame's seam `rings`,
 // src/sim/boss/bombardier.ts); the Quake needs a seam the Breaker's frame does not hold (src/sim/boss/breaker.ts,
 // BreakerSeams: `shelter` leaves one strip unfilled and no more), which is its owner's.
+// THE FORM (the lead's ruling R60 of Dec 9, 2026, 5:23 PM MT: "the test is written anew so that it drives its
+// own case and leans on no one ride"): each of the two fights itself is ridden on the real loop, on both bed
+// seeds, by the test's hand of ./hand.ts (the fights before written down as done, the wave clock set one tick
+// before the fight's mark, the knight's levels and health; all said there). The test rode a whole level
+// before, and stood on what one ride of the minutes before the fights happened to bring.
 // No number of the game is typed here: the level is the land's first that holds a fight of both cards, by the
 // data; a compass point is a quarter of a turn from the next, and the points between lie half a quarter on.
 import { describe, expect, it, vi } from 'vitest';
 import { cardOverride, levels } from '../../../src/data/index';
 import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { HazardShape, LevelData } from '../../../src/sim/contract/index';
-import { rideWatched } from './ride';
+import { BED_SEEDS, HAND_MS, rideFight } from './hand';
 
-/**
- * The time limit of one test of this file, in the machine's milliseconds: a limit of the test's own and no
- * number of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the
- * real loop"). PICK (no line of the plan): twice the least the rule names, as the riders' TWO_RIDES_MS
- * (tests/bots/limits.ts): the test rides a whole level of a late land.
- */
-const RIDE_MS = 480_000;
-vi.setConfig({ testTimeout: RIDE_MS });
+vi.setConfig({ testTimeout: HAND_MS });
 
 /** The land of this folder, by its code in the plan's tables. */
 const LAND = 'LA8';
@@ -67,54 +65,73 @@ function fills(shape: HazardShape, bearing: number): boolean {
   throw new Error('the Quake is told by a mark of the kind ' + shape.kind + ', which this test does not read');
 }
 
-describe('Land 8: the Overrides of the Titan\'s Quake and the Bearer\'s Lattice in a ride of the land\'s first level with both', () => {
-  const quakes: Told[] = [];
-  const lattices: Told[] = [];
-  let thrown: unknown = undefined;
+/** Each fight of a boss's card in the level, on each seed of the bed. */
+const casesOf = (who: typeof TITAN | typeof BEARER) => level.fights.map((f, i) => ({ card: f.card, fight: i })).filter((f) => f.card === who.card)
+  .flatMap((f) => BED_SEEDS.map((seed) => ({ ...f, level: level.id, seed, attack: who.attack })));
+const cases = [...casesOf(TITAN), ...casesOf(BEARER)];
 
-  it('the data holds both cells, and the level is ridden to its end with a Quake and a Lattice told in it', () => {
+interface Ridden { began: number; over: boolean; told: Told[] }
+const kept = new Map<string, Ridden>();
+/** One fight ridden, once: every tell of the card's attack, with the shapes of the marks its beats named, copied at the step. */
+function ridden(c: (typeof cases)[number]): Ridden {
+  const key = `${c.fight} ${c.seed}`;
+  const was = kept.get(key);
+  if (was) return was;
+  const told: Told[] = [];
+  const ride = rideFight(c.level, c.fight, c.seed, (events, state) => {
+    const fight = state.boss;
+    if (!fight) return;
+    const boss = state.enemies.find((b) => b.id === fight.enemyId);
+    if (!boss) return;
+    const shapes: HazardShape[] = [];
+    for (const e of events) {
+      if (e.type !== 'attackBeat' || e.id !== fight.enemyId || e.attack !== c.attack || e.beat !== 'tell') continue;
+      const mark = state.hazards.find((h) => h.id === e.hazard);
+      if (mark) shapes.push(JSON.parse(JSON.stringify(mark.shape)) as HazardShape);
+    }
+    if (shapes.length > 0) told.push({ tick: state.clock.tick, x: boss.pos.x, y: boss.pos.y, shapes });
+  });
+  const out: Ridden = { began: ride.began, over: ride.over, told };
+  kept.set(key, out);
+  return out;
+}
+/** Every tell of a boss's attack in its fights, on both seeds, each named by its seed. */
+const toldOf = (who: typeof TITAN | typeof BEARER): (Told & { seed: number })[] => casesOf(who).flatMap((c) => ridden(c).told.map((t) => ({ ...t, seed: c.seed })));
+
+describe('Land 8: the Overrides of the Titan\'s Quake and the Bearer\'s Lattice in their fights of the land\'s first level with both, ridden by the test\'s hand on both bed seeds', () => {
+  it('the data holds both cells', () => {
     expect(cardOverride(TITAN.id, TITAN.kit, TITAN.name)).not.toBeNull();
     expect(cardOverride(BEARER.id, BEARER.kit, BEARER.name)).not.toBeNull();
-    const ride = rideWatched(level.id, (events, state) => {
-      const fight = state.boss;
-      if (!fight) return;
-      const boss = state.enemies.find((b) => b.id === fight.enemyId);
-      if (!boss) return;
-      for (const [who, into] of [[TITAN, quakes], [BEARER, lattices]] as const) {
-        if (fight.card !== who.card) continue;
-        const shapes: HazardShape[] = [];
-        for (const e of events) {
-          if (e.type !== 'attackBeat' || e.id !== fight.enemyId || e.attack !== who.attack || e.beat !== 'tell') continue;
-          const mark = state.hazards.find((h) => h.id === e.hazard);
-          if (mark) shapes.push(JSON.parse(JSON.stringify(mark.shape)) as HazardShape);
-        }
-        if (shapes.length > 0) into.push({ tick: state.clock.tick, x: boss.pos.x, y: boss.pos.y, shapes });
-      }
-    });
-    thrown = ride.thrown;
-    expect(thrown).toBeNull();
-    expect(quakes.length).toBeGreaterThan(0);
-    expect(lattices.length).toBeGreaterThan(0);
+  });
+
+  it.each(cases)('$card, seed $seed: the fight is fought to its end and tells its $attack in it', (c) => {
+    const ride = ridden(c);
+    expect(ride.began).toBeGreaterThanOrEqual(0);
+    expect(ride.over).toBe(true);
+    expect(ride.told.length).toBeGreaterThan(0);
   });
 
   it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\'s team\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\'s that is not built yet): every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', () => {
-    expect(thrown).toBeNull();
-    const filled = quakes.flatMap((q) => POINTS.filter((p) => q.shapes.some((s) => fills(s, p))).map((p) => `tick ${q.tick}: the point at ${p / QUARTER} quarters is filled`));
+    const quakes = toldOf(TITAN);
+    expect(quakes.length).toBeGreaterThan(0);
+    const filled = quakes.flatMap((q) => POINTS.filter((p) => q.shapes.some((s) => fills(s, p))).map((p) => `seed ${q.seed}, tick ${q.tick}: the point at ${p / QUARTER} quarters is filled`));
     expect(filled).toEqual([]);
   });
 
   it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\'s team\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\'s that is not built yet): every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', () => {
-    expect(thrown).toBeNull();
-    const open = quakes.flatMap((q) => BETWEEN.filter((p) => !q.shapes.some((s) => fills(s, p))).map((p) => `tick ${q.tick}: the bearing at ${p / QUARTER} quarters is open`));
+    const quakes = toldOf(TITAN);
+    expect(quakes.length).toBeGreaterThan(0);
+    const open = quakes.flatMap((q) => BETWEEN.filter((p) => !q.shapes.some((s) => fills(s, p))).map((p) => `seed ${q.seed}, tick ${q.tick}: the bearing at ${p / QUARTER} quarters is open`));
     expect(open).toEqual([]);
   });
 
   it('every ring of the Bearer\'s Lattice lies on a compass point from him (l.108, "turned to the compass points", "not his facing")', () => {
-    expect(thrown).toBeNull();
+    const lattices = toldOf(BEARER);
+    expect(lattices.length).toBeGreaterThan(0);
     const off: string[] = [];
     for (const l of lattices) {
       const rings = l.shapes.flatMap((s) => (s.kind === 'circle' ? [s] : []));
-      if (rings.length !== l.shapes.length) off.push(`tick ${l.tick}: a mark that is no ring`);
+      if (rings.length !== l.shapes.length) off.push(`seed ${l.seed}, tick ${l.tick}: a mark that is no ring`);
       // The middle of the plus is the middle of its rings (the frame may draw the plus in from the wall).
       const mx = rings.reduce((sum, s) => sum + s.x, 0) / rings.length;
       const my = rings.reduce((sum, s) => sum + s.y, 0) / rings.length;
@@ -129,7 +146,7 @@ describe('Land 8: the Overrides of the Titan\'s Quake and the Bearer\'s Lattice 
           expect(dx).toBeCloseTo(0);
           expect(dy).toBeCloseTo(0);
         } catch {
-          off.push(`tick ${l.tick}: a ring ${far.toFixed(2)} L from the middle, ${((bearing - point) * 180 / Math.PI).toFixed(1)} degrees off the nearest compass point`);
+          off.push(`seed ${l.seed}, tick ${l.tick}: a ring ${far.toFixed(2)} L from the middle, ${((bearing - point) * 180 / Math.PI).toFixed(1)} degrees off the nearest compass point`);
         }
       }
     }

@@ -2,6 +2,81 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## LAND 8, PIECE 4: three cures, and the tests written anew to drive their own cases (the lead's orders of 4:55 PM and 5:23 PM MT, Dec 9, 2026; R53, R60)
+
+Merged under this line: the boss head for B2 (057571cc), the boss roles builder's helper seam (e48cc4a8) and
+the enemies builder's line 2e38a8a59eec77807fd60c078df157a1c2320568 (main 988badfc, the pieces taken for B2,
+Lands 2, 3, 6 and 7). `tests/tools/skips.list.ts` met by hand: every row of each side kept.
+
+### The six reds of c250d6f2 at the join, each read to its cause
+
+The enemies builder measured them at 5:17 PM MT on c250d6f2 merged over his line. All six are of two files
+that rode a WHOLE level by the kept-alive test rider on one seed and read what that one ride brought.
+
+| The red | Cause | What was done |
+|---|---|---|
+| `judicator-ride`: "the veteran lays a Star-Turn in it" (expected 0 to be greater than 0) | (a) THE RIDE MOVED: the whole ride of LA8.6 laid no Star-Turn on his join. On this join (his later line, with the elites' cure) the same ride lays one again (MEASURED 5:40 PM MT): the test stood on one ride | written anew |
+| D2, first mark: the Cross's strike beats name marks that stand | (a) the ride moved (the mark "failed to fail"). And the clause was NO DIFFERENCE: a hit that lands spends its group on that tick (the contract's H2), as the elites builder said at 4:38 PM MT. I hold no plan line against it | test mended to read H2; mark and row out |
+| D2, second and third marks: the Star-Turn's tells stand; each arm is struck | (a) at his join (no Star-Turn, so both said nothing and passed); (b) on this join: CURED by the elites builder's 1fafb65b (`src/sim/enemies/elites/cards.ts`). MEASURED: with that file as c250d6f2 held it, 4 of the new tests are red (LA8.7 and LA8.10, seed 20261203); with it, green | written anew; marks and rows out (R53) |
+| D3, two marks: a junction's glint is said once; the chariot is not held | (a) the ride moved: the whole ride of LA8.7 no longer brought the hold. The difference is CURED in this line (e5134f309, `src/sim/boss/runner-la8.ts`), where marks and rows left. MEASURED: with the file as before the cure, 2 of the new tests are red (LA8.5, seed 20261203); with it, green | written anew |
+
+(c) A RULE BROKE: none found in the six. Which of the 13 files of `src/sim` moved the two rides: UNKNOWN, not
+read; the new form does not stand on it.
+
+### The new form (`tests/lands/la8/hand.ts`)
+
+As the lords' ride suite: the real loop with every real module, and the test's hand says what it set. A
+FIGHT: the fights before are written down as done and the wave clock stands one tick before the fight's
+mark. AN ELITE OF THE CLOCK: the same, before the mark of its slot. The knight is given levels through the
+real `cards.gainXp`, and his health is filled before every tick. Both bed seeds. No body is placed and no
+rule is changed. Four files ride by it: `chariot-rails-ride` (every fight of the chariot's, Levels 3, 5, 7),
+`judicator-ride` (every level that brings the veteran, 6 to 10, with a rider who keeps by him),
+`helper-files-ride` and `card-overrides-ride` (the two fights each of Level 4 and of the land's first level
+with the Titan and the Bearer; these two were not among the six and leaned the same way).
+`tests/lands/la8/ride.ts` (the whole-level ride) is used by no test now; it stays for row O2428.
+
+What still leans: "the rides together tell a Star-Turn" asks one Star-Turn of the ten rides of the Judicator
+together (MEASURED: 3 of 10 tell one; every ride strikes one Cross). The case itself is driven without a ride
+by the elites' own test (`tests/sim/enemies/elites/judicator-star-after-hit.test.ts`).
+
+### The three cures (each with its failing tests first: 09d6271c3 for D3 and D5, ca536deb0 for D6)
+
+- D3, the Chariot's Rails among pillars (`src/sim/boss/runner-la8.ts`; `tests/sim/boss/runner-la8-pillars.test.ts`).
+- D5, the Bearer's Lattice on the compass (`src/sim/boss/bombardier-la8.ts`, `latticeRings`;
+  `tests/sim/boss/bombardier-la8-lattice.test.ts`).
+- D6, the Bearer's half: his called Acolytes come as a file (`src/sim/boss/bombardier-la8.ts`, `fileMarks`
+  and `fileWord` on the seams `calls` and `called` of e48cc4a8; `src/sim/enemies/formation.ts`, A FILE A FIGHT
+  CALLS; `tests/sim/boss/bombardier-la8-files.test.ts`, `tests/sim/enemies/formation.called.test.ts`).
+
+Four expected fails stand: D1 one (the enemies builder's), D4 two (the Quake's gaps: the boss builder's seam
+`BreakerSeams.gaps` is in his 742e171d, not landed; he says `breaker-la8.ts` is his and waits on a datum for
+the width), D6 one (the giant's called Acolytes: his seam `landRuleCalled`, not in the contract yet).
+
+### The picks of this piece (each a PICK comment in its file)
+
+- D3: a stretch is one whole leg, laid where the chariot's body rides it clear of every standing solid; from
+  the inner rail with its spoke not laid it rides on round the inner circle; with no branch laid it turns
+  back; with no rail at all `stride` gives null; a roll-back rounds a solid by `roundSolids`. The picture of
+  the stretches not drawn is NOT BUILT (`laid` is exported for it).
+- D5: the rings lie north, east, south and west, each as far and as wide as the kit's ring; null for more
+  than four.
+- D6: the file's bearing is the floor axis leading in through the wall at the mark (ties in compass order);
+  a file is laid only where its march leads toward the knight, the kit's marks tried in their order; room
+  left over is filled on spare kit marks with no word; the file's number; the cue is the first grace over,
+  and a file not yet seen marches in; the bodies behind the head stand outside the ring's wall.
+- The hand: 30 levels given, as the lords' suite; none for the Judicator, so that he is not felled before
+  his cards; the limit of a test by the hand is 240,000 ms; the rider who keeps by a body.
+
+### The Chariot's circling after its tilt (row O2429)
+
+Read again in rides of the cure. MEASURED before the join, in whole rides of Levels 3, 5 and 7 by the test
+rider on the riders' first seed, with a probe: 11, 8 and 9 tells of Rails in the fight; none on two steps
+running; none with the chariot standing; each visit of the inner rail was one quarter and then the spoke out
+or a leave (3, 2 and 3 inner legs; the longest stay on the inner rail 118, 107 and 176 ticks). Before the
+cure Level 7 said 207 tells, 200 of them running. MEASURED on the join, the six rides of the test's hand: 12
+to 15 tells a fight, none on two steps running, none with the chariot standing. So the circling is not seen
+in the cured rides; of what was seen before the cure I hold no figure beyond the 200 tells.
+
 ## LAND 8, PIECE 3: what each part of unit land-8 needs to be built (the lead's order of 1:51 PM MT, Dec 9, 2026, point 4)
 
 Written 4:13 PM to 4:17 PM MT, Dec 9, 2026 (the end is its first commit's push, read from the clock). The parts are the 38 rows of `parts/PARTS.json` whose unit is
@@ -85,6 +160,9 @@ in `tests/tools/skips.list.ts` (owner: the owner of the cure; lifts: the keeper'
 changed; the two tests of D6 that one `it.each` held are two places under two titles, one a caller. The owner
 of a cure takes the mark and the row out in the sha of the cure. Where a cell of the table below says "red",
 read "expected fail".
+
+SINCE (PIECE 4 above): D2, D3, D5 and the Bearer's half of D6 are cured and their marks and rows are out; the
+four ride tests no longer ride a whole level. The table below is as it was handed in.
 
 | | What the plan says | What the ride showed (MEASURED) | The test | Who cures |
 |---|---|---|---|---|

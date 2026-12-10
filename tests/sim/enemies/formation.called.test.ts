@@ -23,7 +23,7 @@
 // Every number is read from the data: the card's measures, the settings, the view. The word is the test's
 // to write, as the side that sends a file writes it; the number of a file is the test's own.
 import { describe, expect, it, vi } from 'vitest';
-import type { Enemy, EnemyForm, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, EnemyForm, Hazard, SimEvent } from '../../../src/sim/contract/index';
 import { enemyCards } from '../../../src/data/index';
 import { bodyId, hostOf } from '../../../src/sim/enemies/index';
 import { BRACKET, FILE_KEY, FORMATION_CARRIERS, FORMATION_RULE, GRID_AXES, bracketOf, fileGait, fileMost, fileRelease, formationInPlay, gridPart, marchingIn } from '../../../src/sim/enemies/formation';

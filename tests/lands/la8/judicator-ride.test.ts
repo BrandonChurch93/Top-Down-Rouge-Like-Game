@@ -7,34 +7,37 @@
 // 4 Strike keys) before his 0.85 s unguarded Recovery"; src/sim/contract/events.ts, attackBeat: "one beat of
 // an attack, one event a hazard. ... `hazard` is the hazard's id, -1 on a beat that lays none").
 //
-// MEASURED Dec 9, 2026, in a ride of LA8.6 by the test rider (tests/lands/la8/ride.ts, the riders' first seed;
-// the level is the land's first where the named elites are veterans): twice of twice the veteran's Cross was
-// followed by a Star-Turn (ticks 34567 and 36147 of the world), and both times
-//   - the four strike beats of the Cross (ticks 34556, 36136) named four hazards that stood no more at the end
-//     of that very step, where on the levels before the veterans every strike beat of the Cross named a
-//     hazard that stood (108 of 108 on LA8.1 to LA8.4);
-//   - the four tell beats of the Star-Turn named four hazards that stood on no step at all;
-//   - no strike beat of the Star-Turn was ever said: 68 ticks after its tell the recovery was said.
-// In the same probe LA8.9's one Star-Turn stood and struck (4 tells, 4 strikes, all on the diagonals), so the
-// cards can do it: what differs between the two rides is UNKNOWN here.
+// WHAT THE LAND'S RIDES FOUND (Dec 9, 2026, a whole ride of LA8.6 by the test rider, the riders' first seed):
+// twice of twice the veteran's Cross was followed by a Star-Turn whose four tell beats named marks that stood
+// on no step at all, and no strike beat of the Star-Turn was ever said. CURED by the elites builder
+// (1fafb65b on agent/land-2; src/sim/enemies/elites/cards.ts: the Cross's four arms and the Star-Turn's four
+// are two hits, each a group of its own), who drives the case on the elites' bed with the real rider
+// (tests/sim/enemies/elites/judicator-star-after-hit.test.ts). The same ride showed the Cross's four strike
+// beats naming marks that stood no more at the end of that step: no fault. The rider spends every live mark
+// of a group on the tick its hit lands (the contract's H2, src/sim/contract/types.ts, of a hazard's `group`), so a
+// Cross that landed leaves no mark at the step's end; the first test below reads the marks as H2 has them.
 //
-// The cure is the elites' (src/sim/enemies/elites/, its owner: the elites builder). No number of the game is
-// typed here: the level is read from the data's `elite_veteran_from_level`.
+// THE FORM (the lead's ruling R60 of Dec 9, 2026, 5:23 PM MT: "the test is written anew so that it drives its
+// own case and leans on no one ride (a rider set to the case by the hand of a suite ...; both bed seeds)"):
+// the veteran Judicator himself is ridden on the real loop, on every level of the land that brings him as a
+// veteran and on both bed seeds, by the test's hand of ./hand.ts: the wave clock set one tick before the mark
+// of his slot, the knight's health filled, and the rider who keeps by him (KeepByRider: the card's When, l.516,
+// "Rider within 2.60 L"; its Changes, l.525, "if rider stays inside 2.60 L"). The knight is given no level, so
+// that he does not fell the elite before its cards. Each ride ends when the elite is gone or the next fight's
+// warning comes. What every ride is held to is said of each; that a Star-Turn is told at all is asked of the
+// rides together and of no one of them (MEASURED Dec 9, 2026, 5:49 PM MT, by a probe on the join over the
+// enemies builder's 2e38a8a5: 3 of the 10 rides told one, every ride struck one Cross).
+//
+// No number of the game is typed here: the levels are read from the data's `elite_veteran_from_level`, the
+// slots from the director's own reading of the plan's table (eliteSlots).
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { LevelData } from '../../../src/sim/contract/index';
-import { rideWatched } from './ride';
+import { eliteSlots } from '../../../src/sim/director/plan-of-level';
+import { BED_SEEDS, HAND_MS, KeepByRider, rideElite } from './hand';
 
-/**
- * The time limit of one test of this file, in the machine's milliseconds: a limit of the test's own and no
- * number of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the
- * real loop"). PICK (no line of the plan): twice the least the rule names, as the riders' TWO_RIDES_MS
- * (tests/bots/limits.ts): the test rides a whole level of a late land. MEASURED Dec 9, 2026, with three rides
- * of the riders and a probe beside it: a whole ride of LA8.6 with a watch took about 120 s.
- */
-const RIDE_MS = 480_000;
-vi.setConfig({ testTimeout: RIDE_MS });
+vi.setConfig({ testTimeout: HAND_MS });
 
 /** The land of this folder, by its code in the plan's tables. */
 const LAND = 'LA8';
@@ -50,51 +53,83 @@ const { data } = makeFixture();
 const mine: LevelData[] = levels
   .flatMap((land) => land.levels.map((l) => data.level(levelId({ land: land.number, level: l.level }))))
   .filter((l) => l.landCode === LAND);
-/** The land's first level of veterans. */
-const first = mine.filter((l) => l.level >= data.number('elite_veteran_from_level')).reduce((a, b) => (b.level < a.level ? b : a));
+/** Every slot of a veteran Judicator in the land: its level and its place among the level's slots. */
+const slots = mine
+  .filter((l) => l.level >= data.number('elite_veteran_from_level'))
+  .flatMap((l) => eliteSlots(data, l).map((s, slot) => ({ level: l.id, slot, body: s.body })).filter((s) => s.body.includes(JUDICATOR)));
+/** Each of them on each seed of the bed. */
+const cases = slots.flatMap((s) => BED_SEEDS.map((seed) => ({ level: s.level, slot: s.slot, seed })));
+/** THE TEST'S HAND: the knight is given no level (a count of the test, no number of the game). */
+const NO_LEVELS = 0;
 
-/** A beat as it was said: its step, the mark it named, whether that mark stood at the step's end, and (of a tell) whether the card ran on to its recovery. */
-interface Said { tick: number; id: number; hazard: number; stood: boolean; recovered: boolean }
+/** A beat as it was said: its step, the body, the mark it named, whether that mark stood when the step began and at its end, whether a hit of the Cross landed on the step, and (of a tell) whether the card ran on to its recovery. */
+interface Said { tick: number; id: number; hazard: number; before: boolean; stood: boolean; hit: boolean; recovered: boolean }
+interface Ridden { began: number; veteran: boolean; crossStrikes: Said[]; starTells: Said[]; starStrikes: Said[] }
 
-describe('Land 8: the veteran Judicator\'s Cross and Star-Turn in a ride of the land\'s first level of veterans', () => {
-  const crossStrikes: Said[] = [];
-  const starTells: Said[] = [];
-  const starStrikes: Said[] = [];
-  let thrown: unknown = undefined;
+const kept = new Map<string, Ridden>();
+/** One case ridden, once: whichever test asks first rides it. */
+function ridden(c: (typeof cases)[number]): Ridden {
+  const key = `${c.level} ${c.slot} ${c.seed}`;
+  const was = kept.get(key);
+  if (was) return was;
+  const out: Ridden = { began: -1, veteran: false, crossStrikes: [], starTells: [], starStrikes: [] };
+  let before = new Set<number>();
+  const ride = rideElite(c.level, c.slot, c.seed, (events, state) => {
+    const now = new Set(state.hazards.map((h) => h.id));
+    const hit = events.some((e) => e.type === 'riderHit' && e.attack === CROSS);
+    for (const e of events) {
+      if (e.type === 'eliteArrived' && e.slot === c.slot && e.veteran === true) out.veteran = true;
+      if (e.type !== 'attackBeat' || !e.body.includes(JUDICATOR) || e.attack !== CROSS) continue;
+      // The card ran to its recovery: every Star-Turn this body told before it was neither killed nor withdrawn in its tell.
+      if (e.beat === 'recovery') for (const t of out.starTells) if (t.id === e.id) t.recovered = true;
+      if (e.hazard < 0) continue;
+      const said: Said = { tick: state.clock.tick, id: e.id, hazard: e.hazard, before: before.has(e.hazard), stood: now.has(e.hazard), hit, recovered: false };
+      if (e.class === CROSS_CLASS && e.beat === 'strike') out.crossStrikes.push(said);
+      if (e.class === STAR_CLASS && e.beat === 'tell') out.starTells.push(said);
+      if (e.class === STAR_CLASS && e.beat === 'strike') out.starStrikes.push(said);
+    }
+    before = now;
+  }, { levels: NO_LEVELS, rider: (elite) => new KeepByRider(c.seed, elite, data.number('rider_body_radius_L')) });
+  out.began = ride.began;
+  kept.set(key, out);
+  return out;
+}
 
-  it('the level is ridden to its end and the veteran lays a Star-Turn in it', () => {
-    const ride = rideWatched(first.id, (events, state) => {
-      for (const e of events) {
-        if (e.type !== 'attackBeat' || !e.body.includes(JUDICATOR) || e.attack !== CROSS) continue;
-        // The card ran to its recovery: every Star-Turn this body told before it was neither killed nor withdrawn in its tell.
-        if (e.beat === 'recovery') for (const t of starTells) if (t.id === e.id) t.recovered = true;
-        if (e.hazard < 0) continue;
-        const said: Said = { tick: state.clock.tick, id: e.id, hazard: e.hazard, stood: state.hazards.some((h) => h.id === e.hazard), recovered: false };
-        if (e.class === CROSS_CLASS && e.beat === 'strike') crossStrikes.push(said);
-        if (e.class === STAR_CLASS && e.beat === 'tell') starTells.push(said);
-        if (e.class === STAR_CLASS && e.beat === 'strike') starStrikes.push(said);
-      }
-    });
-    thrown = ride.thrown;
-    expect(thrown).toBeNull();
-    // Without a Star-Turn the tests below would say nothing: a ride that lays none is no proof.
-    expect(starTells.length).toBeGreaterThan(0);
+const where = (s: Said): string => `tick ${s.tick}: hazard ${s.hazard}`;
+
+describe('Land 8: the veteran Judicator\'s Cross and Star-Turn, ridden by the test\'s hand on every level that brings him a veteran and on both bed seeds', () => {
+  it('the land brings the Judicator as a veteran', () => {
+    expect(slots.length).toBeGreaterThan(0);
   });
 
-  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-elites.md l.516, l.521, l.525; the cure is elites_builder\'s): every strike beat of the Cross names a mark that stands on the step it is said (l.521)', () => {
-    expect(thrown).toBeNull();
+  it.each(cases)('$level, slot $slot, seed $seed: he arrives a veteran and strikes a Cross at the knight who keeps by him (l.516, "Rider within 2.60 L")', (c) => {
+    const ride = ridden(c);
+    expect(ride.began).toBeGreaterThanOrEqual(0);
+    expect(ride.veteran).toBe(true);
+    expect(ride.crossStrikes.length).toBeGreaterThan(0);
+  });
+
+  it.each(cases)('$level, slot $slot, seed $seed: every strike beat of the Cross names a mark its tell laid, which stands at the step\'s end unless a hit of the Cross landed on that step (l.521, "Heavy once"; the contract\'s H2)', (c) => {
+    const { crossStrikes } = ridden(c);
     expect(crossStrikes.length).toBeGreaterThan(0);
-    expect(crossStrikes.filter((s) => !s.stood).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);
+    expect(crossStrikes.filter((s) => !s.before).map(where)).toEqual([]);
+    expect(crossStrikes.filter((s) => !s.stood && !s.hit).map(where)).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-elites.md l.516, l.521, l.525; the cure is elites_builder\'s): every tell beat of the Star-Turn names a mark that stands on the step it is said (l.525, "a fresh ... tell")', () => {
-    expect(thrown).toBeNull();
-    expect(starTells.filter((s) => !s.stood).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);
+  it.each(cases)('$level, slot $slot, seed $seed: every tell beat of the Star-Turn names a mark that stands on the step it is said (l.525, "a fresh ... tell")', (c) => {
+    const { starTells } = ridden(c);
+    expect(starTells.filter((s) => !s.stood).map(where)).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-elites.md l.516, l.521, l.525; the cure is elites_builder\'s): every arm of a Star-Turn that ran to its recovery was struck: a strike beat for each tell beat, by the same mark (l.525, "Hit once, 4 Strike keys")', () => {
-    expect(thrown).toBeNull();
+  it.each(cases)('$level, slot $slot, seed $seed: every arm of a Star-Turn that ran to its recovery was struck: a strike beat for each tell beat, by the same mark (l.525, "Hit once, 4 Strike keys")', (c) => {
+    const { starTells, starStrikes } = ridden(c);
     const struck = new Set(starStrikes.map((s) => s.hazard));
-    expect(starTells.filter((s) => s.recovered && !struck.has(s.hazard)).map((s) => `tick ${s.tick}: hazard ${s.hazard}`)).toEqual([]);
+    expect(starTells.filter((s) => s.recovered && !struck.has(s.hazard)).map(where)).toEqual([]);
   });
+
+  // Without a Star-Turn the two tests of it above would say nothing. It is asked of the rides together: no one
+  // ride is leaned on, and the case itself is driven by the elites' own test on their bed.
+  it('the rides together tell a Star-Turn', () => {
+    expect(cases.map((c) => ridden(c).starTells.length).reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+  }, cases.length * HAND_MS);
 });

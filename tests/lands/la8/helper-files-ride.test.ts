@@ -16,6 +16,12 @@
 // of a regular: none of a helper. A file's word is written in a body's bag at its birth by the director for the waves alone
 // (src/sim/director/file.ts, FILE_KEY); the rule reads it (src/sim/enemies/formation.ts, the land's own).
 //
+// THE FORM (the lead's ruling R60 of Dec 9, 2026, 5:23 PM MT: "the test is written anew so that it drives its
+// own case and leans on no one ride"): each of the two fights itself is ridden on the real loop, on both bed
+// seeds, by the test's hand of ./hand.ts (the fights before written down as done, the wave clock set one tick
+// before the fight's mark, the knight's levels and health; all said there). The test rode a whole level
+// before, and stood on what one ride of the minutes before the fights happened to bring.
+//
 // No number of the game is typed here: the level is the land's first that holds a fight of both cards, by the
 // data.
 import { describe, expect, it, vi } from 'vitest';
@@ -23,16 +29,9 @@ import { levels } from '../../../src/data/index';
 import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { LevelData } from '../../../src/sim/contract/index';
 import { FORMATION_CARRIERS, FORMATION_RULE } from '../../../src/sim/enemies/formation';
-import { rideWatched } from './ride';
+import { BED_SEEDS, HAND_MS, rideFight } from './hand';
 
-/**
- * The time limit of one test of this file, in the machine's milliseconds: a limit of the test's own and no
- * number of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the
- * real loop"). PICK (no line of the plan): twice the least the rule names, as the riders' TWO_RIDES_MS
- * (tests/bots/limits.ts): the test rides a whole level of a late land.
- */
-const RIDE_MS = 480_000;
-vi.setConfig({ testTimeout: RIDE_MS });
+vi.setConfig({ testTimeout: HAND_MS });
 
 /** The land of this folder, by its code in the plan's tables. */
 const LAND = 'LA8';
@@ -50,34 +49,47 @@ const level = mine
 /** The carrier of the file, as the data's id words it (src/sim/enemies/formation.ts, FORMATION_CARRIERS.file). */
 const ACOLYTE = FORMATION_CARRIERS.file.toLowerCase().split(' ').join('_');
 
-describe('Land 8: the Acolytes a fight calls come in files, in a ride of the land\'s first level with both such fights', () => {
-  /** By the fight's card: the helpers of the carrier's body born in it, and those of them the file's cue was said of. */
-  const born = new Map<string, Set<number>>(CALLERS.map((card) => [card, new Set<number>()]));
-  const cued = new Map<string, Set<number>>(CALLERS.map((card) => [card, new Set<number>()]));
-  let thrown: unknown = undefined;
+/** Each fight of the two cards in the level, on each seed of the bed. */
+const cases = CALLERS.flatMap((card) => level.fights.map((f, i) => ({ card: f.card, fight: i })).filter((f) => f.card === card))
+  .flatMap((f) => BED_SEEDS.map((seed) => ({ ...f, level: level.id, seed })));
 
-  it('the level is ridden to its end, and each of the two fights calls Acolytes in it', () => {
-    const ride = rideWatched(level.id, (events, state) => {
-      const fight = state.boss;
-      if (!fight) return;
-      const mineBorn = born.get(fight.card);
-      const mineCued = cued.get(fight.card);
-      if (!mineBorn || !mineCued) return;
-      for (const e of events) {
-        if (e.type === 'enemySpawned' && e.form === 'helper' && e.body.endsWith(ACOLYTE)) mineBorn.add(e.id);
-        if (e.type === 'attackBeat' && e.attack === FORMATION_RULE && e.beat === 'tell' && mineBorn.has(e.id)) mineCued.add(e.id);
-      }
-    });
-    thrown = ride.thrown;
-    expect(thrown).toBeNull();
-    for (const card of CALLERS) expect(born.get(card)!.size, card).toBeGreaterThan(0);
+interface Ridden { began: number; over: boolean; born: number; cued: number }
+const kept = new Map<string, Ridden>();
+/** One fight ridden, once: the helpers of the carrier's body born in it, and those of them the file's cue was said of. */
+function ridden(c: (typeof cases)[number]): Ridden {
+  const key = `${c.fight} ${c.seed}`;
+  const was = kept.get(key);
+  if (was) return was;
+  const born = new Set<number>();
+  const cued = new Set<number>();
+  const ride = rideFight(c.level, c.fight, c.seed, (events) => {
+    for (const e of events) {
+      if (e.type === 'enemySpawned' && e.form === 'helper' && e.body.endsWith(ACOLYTE)) born.add(e.id);
+      if (e.type === 'attackBeat' && e.attack === FORMATION_RULE && e.beat === 'tell' && born.has(e.id)) cued.add(e.id);
+    }
+  });
+  const out: Ridden = { began: ride.began, over: ride.over, born: born.size, cued: cued.size };
+  kept.set(key, out);
+  return out;
+}
+
+describe('Land 8: the Acolytes a fight calls come in files, in the two such fights of the land\'s first level with both, ridden by the test\'s hand on both bed seeds', () => {
+  it.each(cases)('$card, seed $seed: the fight is fought to its end and calls Acolytes in it', (c) => {
+    const ride = ridden(c);
+    expect(ride.began).toBeGreaterThanOrEqual(0);
+    expect(ride.over).toBe(true);
+    expect(ride.born).toBeGreaterThan(0);
   });
 
-  /** The file's cue is said of an Acolyte a fight of this card called. */
+  /** The file's cue is said of an Acolyte a fight of this card called: in each of its fights, on each seed. */
   const cuedOf = (card: (typeof CALLERS)[number]): void => {
-    expect(thrown).toBeNull();
-    expect(born.get(card)!.size).toBeGreaterThan(0);
-    expect(cued.get(card)!.size, `${born.get(card)!.size} Acolytes were called and the file's cue was said of none`).toBeGreaterThan(0);
+    const mine = cases.filter((c) => c.card === card);
+    expect(mine.length).toBeGreaterThan(0);
+    for (const c of mine) {
+      const ride = ridden(c);
+      expect(ride.born, `seed ${c.seed}`).toBeGreaterThan(0);
+      expect(ride.cued, `seed ${c.seed}: ${ride.born} Acolytes were called and the file's cue was said of none`).toBeGreaterThan(0);
+    }
   };
 
   // One place a caller, each under its own title: the two cures stand on two seams of two owners.
