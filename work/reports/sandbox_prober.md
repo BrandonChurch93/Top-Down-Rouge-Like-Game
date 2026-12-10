@@ -2,6 +2,261 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 8:40 AM (clock read) MT: THE KEEPER'S THREE ROWS, PROBED: O1759 28 of 32 rides paused themselves on this software card; O2517 the reach exists in Safari by two switches; O2437 NOT REPRODUCED, 0 of 45 rides with no wait on two pages (no file of src moves; this sha adds this entry only)
+
+THE ASKING (the keeper's mail of 8:00 AM, high, by the lead's pm184 (4), STATED): "THREE ROWS a probe can serve, in no
+reader's hand, on nothing in rev 245 (121eac1e on agent/phase2-map, work/OWED.md); ask each owner in one line and do
+not wait on his yes; write no file of src". Taken 8:03 AM; the screens' app builder (O2437, O1759) and the scaffold's
+builder (O2517) asked in one line each. No answer of an owner has come. Every run below ran ALONE on my machine
+(4 cores, no graphics card; Chromium 159.0.8154.6, software (SwiftShader), headless).
+
+### O1759: on a software graphics card a ride may pause itself in its first seconds; how often, by a count
+
+- THE TOOL, the app's builder's own, unchanged: `node tests/app/title-line-measure.mjs dist=dist runs=8 ride=1 rate=100000000 tag=k1`
+  on the dist of main 57b00891 in my folder (1,013 files, 160,878,186 bytes, sha256 6b68bbf8...; the sum five seats
+  agree on). It presses RIDE by the pointer in the four windows and watches the ride's first 10,000 ms for a Pause no
+  press laid (`watch.paused`, with the page's own cause).
+- MEASURED 8:05:18 to 8:14:52 AM, exit 0: 28 OF 32 RIDES PAUSED THEMSELVES; 7 of 8 in each window (wide, ipad,
+  phoneUpright, phoneSideways).
+- WHEN: 479 to 10,142 ms into the ride, median 3,419 ms; 11 within 2 s, 19 within 5 s; 7 on the ride's step 1.
+- THE CAUSE THE PAGE GAVE (`cause.seconds`): a picture of 0.52 to 0.83 s, against the line of 0.50 s
+  (src/data/views.json `frameStallPause`, value_s 0.5; src/app/core.ts `frame`).
+- WHAT THE COUNT SAYS AND DOES NOT: this card drew 17 to 38 pictures in the 10 s (median 24: a mean picture of about
+  0.42 s). The 4 rides that did not pause had a longest picture of 450 to 483 ms. Every picture here stands near the
+  line, so on THIS card the pause is no hitch of the first seconds alone: the ride pauses when one picture is a
+  little slower than its neighbours. A trial of 4 rides before it (8:03:57 AM, runs=1): 2 of 4.
+- LEFT: a count on a software card whose steady picture is well under 0.50 s (none here), which alone tells a hitch
+  of the first seconds from a card slow throughout; a real phone, UNKNOWN as before. NOT RUN: any other rate of the
+  line than the fastest; the upright phone alone at a smaller window.
+
+### O2517: whether any browser a player has gives navigator.locks and BroadcastChannel at one launch and none at a later one on the same store; the reach alone
+
+- THE GAME'S SIDE, READ on main 57b00891: src/app/save/claim.ts l.303 `pageTabs` gives null when
+  `navigator.locks === undefined` or BroadcastChannel is missing; src/app/save/doorway.ts l.75 the store is
+  localStorage; src/app/main.ts l.42 the saves are then made with no claim between pages.
+- THE REACH EXISTS in Safari and every WebKit browser of an iPhone, an iPad or a Mac. READ at 8:06 AM in WebKit's own
+  source, Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml at WebKit main
+  f5f72c7ee6d512b00f8cc29154e0078067065dee (https://github.com/WebKit/WebKit/blob/f5f72c7ee6d512b00f8cc29154e0078067065dee/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml):
+  NOT measured on a device (none here).
+  - (a) LOCKDOWN MODE. `WebLocksAPIEnabled` carries `disableInLockdownMode: true`; `BroadcastChannelEnabled` and
+    `LocalStorageEnabled` carry no such line. A player who turns Lockdown Mode on between two launches keeps his
+    store and his line and loses his locks. Apple says the same of Safari 16.4: "Disable the WebLocks API"
+    (https://webkit.org/blog/13966/webkit-features-in-safari-16-4/); Lockdown Mode is the user's own switch and a
+    site can be excluded from it (https://support.apple.com/en-gb/105120); a third party's device report of iOS 18.7
+    shows `navigator.locks` absent (https://github.com/soapbox-pub/ditto/blob/main/.agents/skills/lockdown-mode/ios-report.txt).
+    BUT `WebGLEnabled` carries `disableInLockdownMode: true` too: that launch is given no WebGL 2, and
+    src/core/renderer.ts l.37 throws ("This browser gave no WebGL 2 context"). No ride on such a launch unless the
+    player excludes the site, which gives the locks back.
+  - (b) FEATURE FLAGS. `WebLocksAPIEnabled` and `BroadcastChannelEnabled` are both `status: stable`, which the
+    file's head defines: "Ready for general use, but should be able to be toggled to support debugging, A/B
+    testing"; `mature` is "Already in general use, with no UI to toggle", and WebGL and Local Storage are mature.
+    So Settings > Safari > Advanced > Feature Flags can switch "Web Locks API" or "BroadcastChannel API" off with the
+    store and WebGL untouched (the place of the list: https://developer.apple.com/documentation/safari-developer-tools/feature-flag-settings).
+    THIS is the launch that plays with no claim.
+- OTHER BROWSERS: Chrome: no such switch found. Firefox: a pref `dom.weblocks.enabled` is named in a list of prefs
+  (https://github.com/arkenfox/user.js/issues/1755); its effect NOT READ by me. A secure context is needed for
+  `navigator.locks` (https://www.w3.org/TR/web-locks/), but http and https are two origins, so two stores: no reach.
+- LEFT: a measure on a device of either switch; what the game's page shows at such a later launch, NOT RUN by me
+  (the scaffold's builder's words on O1110 stand); Firefox's pref.
+
+### O2437: on the capture page, with no wait between its boot and a ride, the row of status marks under a boss's bar stayed as composed a moment before (seen once in three rides by the third screens' helper)
+
+- HIS RIDE, MADE AGAIN FROM HIS RECORD (work/reports/screens_helper_3.md at 1a70c5d7, the entry of 5:11 PM, Dec 9):
+  the upright phone; `startRun` on LA1.3 with the Frost Horn as the starter (the rest of the start is that of
+  replays/la1-1-none-seed-0.json, firstRun false; its seed and cap row); the fight called early by hand (the rules'
+  own mark `state.due.bossWarning` set to the level's first fight once, on step 0); the knight steered at the boss
+  by real `steer` inputs, every sixth step. MEASURED: the boss holds one stack of Chill on step 241 and two on step
+  253 in every ride of mine, on both pages: HIS OWN TWO STEPS ("steps 241 and 253 in every window").
+- THE MEASURE: on the step of the second stack and 1, 2 and 5 steps after it, three draws 150 ms apart (`gamePng`),
+  the sha256 of each still; with each, what the page says (`window.game.world()`, `kitParts()`, `lateAsks()`,
+  `showcase.controls()`, the screen) and the requests on their way. A ride with NO wait after `showcase.ready` is
+  set against a ride that waited 1,000 ms and until the kit's count stood still: another still on the same step is a
+  fault. The state's hash is the same in every ride of a page.
+- MEASURED, 8:18 to 8:39 AM:
+  - main 57b00891's dist, waited: 5 rides, the 12 stills the same in all five.
+  - main 57b00891's dist, NO wait: 0 OF 12 rides drew another still (12 stills a ride).
+  - the same, the save's first run (firstRun true, the teaching captions): 0 of 6.
+  - the same, with a still drawn on the step of the first stack before (so that a row of one pip stands composed
+    a moment before, as in his tool): waited 3 rides the same as without it; NO wait 0 OF 12.
+  - HIS PAGE: the dist built here from 7b5d6766aaef7596f34a2d5ad1f565df6b649ab8 (an ancestor of main; a scratch
+    worktree with my narrowing, `npm run build` exit 0; 1,008 files, 156,945,909 bytes, sha256 fa86a811...):
+    waited 5 rides the same; NO wait 0 OF 15.
+  - IN EVERY STILL of the 58 rides (696 stills): controls 1, screen boss_bar/bar_giant, world held `run`, holding false, entering
+    false; no late ask; no request on its way. The kit's count is whole at the ride's start (246 of 246 on main,
+    242 of 242 on his page) and 126 of 246 (his page: his own 122 of 242) inside the ride: the menus' pictures are
+    let go in a ride, so "come 122 throughout" is the count of every ride, the faulty one and the sound ones.
+  - LOOKED AT by me, one still (main, no wait, step 253, the row's place enlarged 3 times): the Chill's mark with TWO
+    pips under the bar's left tip.
+- SO: NOT REPRODUCED: 0 OF 45 rides with no wait drew another still than the waited ride (12, 6 and 12 on main's
+  dist, 15 on his page's); 13 waited rides beside them (5 and 3 on main's, 5 on his). His 1 of 3 stands as SEEN by
+  him; the cause stays UNKNOWN.
+- WHAT I READ FOR A CAUSE (main 57b00891, src/app/game.ts `refresh`; a reading, nothing measured): on a driven page
+  the picture before is kept (`stale`) inside a ride at l.914 (the kit's telling of `menus` or `over` not
+  answered: `world().holding`), l.921 (a land asked), l.947 (the screen's layout file not come), l.985 (a sibling
+  file owed) and l.998 (the widths' table a binder asked for); l.1060 and l.1062 are the kit in two parts, which a
+  driven page is not (l.345). In my stills none of them stood. `draw` (l.2000) waits for what was asked, but its
+  loop `for (let i = 0; i <= pending.size + 1; i++)` ends after two waits where each wait uncovers one more
+  asking (a file, then its sibling, then the table): such a draw paints with `stale` true. That would be ONE
+  draw, not his three, so it does not explain his line.
+- SEEN BESIDE IT, once (a tool's misuse, no player's road): a ride begun BEFORE `showcase.ready` (the door
+  `startRun` is on the page earlier) threw in `startRun`: "The layout "boss_bar/bar_twin" names no boss in its
+  piece "boss name"." (main's dist, the first ride of 8, exit 1; not run again).
+- LEFT: what his tool did between the boot and the faulty ride that mine does not (his pips.mjs is scratch, in no
+  sha; asked of him in one line); the three other windows; a text size other than 100.
+
+THE PROBE (scratch, out/work/k1-rows/o2437-probe.mjs, in no sha; 148 lines, sha256 c27f655e3a61e3fe0fb76eafde937d47453e1a7feeb92df75bc7953bf1fc6e19; whole here):
+
+```js
+// K1's probe for the keeper's row O2437 (scratch, in no sha; no file of src is written).
+// A ride of a boss level with the Frost Horn on the capture page of the built dist, begun with NO wait after
+// the page's `ready` or after a wait, steered at the boss by real inputs; at the step on which the boss first
+// shows the second word of a Chill and 1, 2 and 5 steps after it, three draws 150 ms apart: the sha256 of the
+// still, what the page says of itself (world(), kitParts(), lateAsks(), controls, screen) and the requests on
+// their way. A still of a ride with no wait that is another than the waited ride's at the same step is counted.
+// usage: node out/work/k1-rows/o2437-probe.mjs mode=explore|count rides=N wait=0|ms window=phoneUpright first=0|1 draws=0|K level=LA1.3 out=<folder>
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { launch, serveDist, pngBytes } from '../../../tools/browser.mjs';
+import { openGamePage, windowsAsked, sha256 } from '../../../tools/lib/game-page.mjs';
+import { SEAM } from '../../../tools/playproof.mjs';
+
+const arg = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
+const mode = arg.mode ?? 'count';
+const rides = Number(arg.rides ?? 3);
+const wait = Number(arg.wait ?? 0);
+const first = arg.first === '1';
+const drawsEvery = Number(arg.draws ?? 0);
+const level = arg.level ?? 'LA1.3';
+const starter = arg.starter ?? 'frost_horn';
+const out = arg.out ?? 'out/work/k1-rows/o2437';
+const most = Number(arg.most ?? 1500);
+const hop = Number(arg.fight ?? 0);
+const AFTER = [0, 1, 2, 5];
+const keepAll = arg.keep === 'all';
+const DRAWS = 3;
+const BETWEEN_MS = 150;
+
+const stored = JSON.parse(readFileSync('replays/la1-1-none-seed-0.json', 'utf8'));
+const start = { ...stored.start, level, loadout: { ...stored.start.loadout, starter }, firstRun: first };
+const [window_] = windowsAsked([arg.window ?? 'phoneUpright']);
+mkdirSync(out, { recursive: true });
+
+const site = arg.dist ? await serveDist(arg.dist) : await serveDist();
+const { browser } = await launch({});
+const lines = [];
+try {
+  for (let ride = 1; ride <= rides; ride++) {
+    // ready=0: the page's `ready` is NOT waited for: the ride is begun as soon as the page has the door startRun.
+    let opened;
+    if (arg.ready === '0') {
+      const context = await browser.newContext({ viewport: { width: window_.width, height: window_.height }, deviceScaleFactor: 1, hasTouch: window_.touch === true, colorScheme: 'dark', reducedMotion: 'no-preference' });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
+      page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
+      await page.goto(`${site.url}${SEAM.url(window_.name)}`, { waitUntil: 'commit' });
+      await page.waitForFunction(() => typeof window.showcase?.startRun === 'function' && typeof window.game?.kitParts === 'function', null, { polling: 5 });
+      opened = { page, context, outside: [], faults, close: () => context.close() };
+    } else opened = await openGamePage(browser, site.url, window_, { needs: ['startRun', 'gameState', 'queueInputs', 'advance', 'gamePng'] });
+    const { page } = opened;
+    const onWay = new Map();
+    let asked = 0;
+    page.on('request', (r) => { asked += 1; onWay.set(r, r.url().replace(site.url, '')); });
+    const gone = (r) => onWay.delete(r);
+    page.on('requestfinished', gone);
+    page.on('requestfailed', gone);
+    const t0 = Date.now();
+    if (wait > 0) {
+      await page.waitForTimeout(wait);
+      // The helper's wait: until the kit's count of pictures stands still.
+      let before = -1;
+      for (let i = 0; i < 40; i++) {
+        const now = await page.evaluate(() => window.game.kitParts().come);
+        if (now === before && onWay.size === 0) break;
+        before = now;
+        await page.waitForTimeout(250);
+      }
+    }
+    const waited = Date.now() - t0;
+    const onWayAtStart = onWay.size;
+    const ridden = await page.evaluate(async ([start, seed, capRow, most, drawsEvery, explore, hop, drawOne]) => {
+      const sc = window.showcase;
+      const kitAtStart = window.game.kitParts();
+      sc.startRun(start, seed, capRow);
+      const seen = { hops: 0, bossAt: null, stage: null, wave: null, one: null, two: null, keys: null, boss: null, shownAt: [], steps: 0, screenAtEnd: null };
+      let last = '';
+      for (let step = 0; step < most; step++) {
+        const s = sc.gameState();
+        if (s === null) break;
+        if (explore && seen.keys === null) seen.keys = { state: Object.keys(s), rider: s.rider ? Object.keys(s.rider) : null, enemy: s.enemies && s.enemies[0] ? Object.keys(s.enemies[0]) : null, view: s.view, fight: s.boss ?? s.fight ?? null };
+        // THE FIGHT IS CALLED EARLY BY HAND (as the finder's tool did, by his record): the rules' own mark of a
+        // warning that is due (state.due.bossWarning, read by src/sim/boss) is set to the level's first fight once.
+        if (step === 0 && hop >= 0) { s.due.bossWarning = hop; seen.hops = 1; }
+        if (s.boss !== null && seen.bossAt === null) { seen.bossAt = s.clock.tick; seen.stage = s.boss.stage ?? null; seen.wave = s.clock.wave; }
+        const boss = (s.enemies ?? []).filter((e) => e.owner === 'boss')[0] ?? null;
+        const me = s.rider?.pos ?? s.knight?.pos ?? null;
+        if (boss !== null && me !== null) {
+          const [dx, dy] = [boss.pos.x - me.x, boss.pos.y - me.y];
+          const len = Math.hypot(dx, dy) || 1;
+          const steer = { type: 'steer', x: Math.round((1000 * dx) / len), y: Math.round((1000 * dy) / len), tick: s.clock.tick };
+          const word = `${steer.x},${steer.y}`;
+          if (word !== last && step % 6 === 0) { sc.queueInputs([steer]); last = word; }
+          const shown = [...(boss.shown ?? [])].join(',');
+          if (seen.shownAt.length === 0 || seen.shownAt[seen.shownAt.length - 1][1] !== shown) seen.shownAt.push([s.clock.tick, shown]);
+          // The stacks of Chill on the body now: the ends of its stacks that lie after this tick, read from the
+          // body's own bag as src/sim/weapons/frame.ts `statusRow` reads them (an array under the word `chill`).
+          const find = (o, deep) => { if (o === null || typeof o !== 'object' || deep > 3) return null; if (Array.isArray(o.chill)) return o.chill; for (const k of Object.keys(o)) { const f = find(o[k], deep + 1); if (f !== null) return f; } return null; };
+          const stacks = (find(boss, 0) ?? []).filter((until) => until > s.clock.tick).length;
+          // one=1: A STILL IS DRAWN ON THE STEP OF THE FIRST STACK, as the finder's tool drew one (his steps 241 and
+          // 253): the row is then composed with one pip a moment before the second stack comes.
+          if (seen.one === null && stacks >= 1) { seen.one = s.clock.tick; if (drawOne) { await sc.gamePng({}); seen.drawnAtOne = { controls: sc.controls().length, laid: window.game.laid() }; } }
+          if (seen.two === null && stacks >= 2) { seen.two = s.clock.tick; seen.boss = { id: boss.id, body: boss.body, hp: boss.hp, shown }; break; }
+        }
+        sc.advance(1);
+        seen.steps = step + 1;
+        if (drawsEvery > 0 && (step + 1) % drawsEvery === 0) await sc.gamePng({});
+      }
+      seen.screenAtEnd = sc.screen();
+      seen.hash = sc.stateHash();
+      seen.kitAtStart = kitAtStart;
+      return seen;
+    }, [start, stored.seed, stored.capRow, most, drawsEvery, mode === 'explore', hop, arg.one === '1']);
+    const toRide = Date.now() - t0 - waited;
+    const samples = [];
+    if (ridden.two !== null) {
+      let at = 0;
+      for (const after of AFTER) {
+        if (after > at) { await page.evaluate((n) => { window.showcase.advance(n); }, after - at); at = after; }
+        for (let d = 0; d < DRAWS; d++) {
+          const png = pngBytes(await page.evaluate(() => window.showcase.gamePng({})));
+          const says = await page.evaluate(() => ({
+            world: (({ held, holding, entering, painted }) => ({ held, holding, entering, painted }))(window.game.world()),
+            kit: window.game.kitParts(), late: window.game.lateAsks().length, controls: window.showcase.controls().length,
+            screen: window.showcase.screen(), hash: window.showcase.stateHash(),
+          }));
+          const sum = sha256(png);
+          const name = `r${ride}-w${wait}-s${after}-d${d}.png`;
+          if (keepAll || (after === 0 && d === 0) || (after === 5 && d === DRAWS - 1)) writeFileSync(join(out, name), png);
+          samples.push({ after, draw: d, sha: sum.slice(0, 16), bytes: png.length, onWay: onWay.size, onWayNames: [...onWay.values()].slice(0, 4), ...says, file: name });
+          if (d < DRAWS - 1) await page.waitForTimeout(BETWEEN_MS);
+        }
+      }
+    }
+    const line = { ride, wait, waitedMs: waited, toRideMs: toRide, asked, onWayAtStart, faults: opened.faults.length, outside: opened.outside.length, ridden, samples };
+    lines.push(line);
+    console.log(`o2437: ride ${ride} wait ${wait}: waited ${waited} ms, ridden in ${toRide} ms; the fight called by hand: it stood at step ${ridden.bossAt} (${ridden.stage}); one at ${ridden.one}, two at ${ridden.two}; steps ${ridden.steps}; ${ridden.shownAt.length} changes of shown; hash ${ridden.hash}; on the way at start ${onWayAtStart}, the kit then ${ridden.kitAtStart.come}/${ridden.kitAtStart.asked} whole ${ridden.kitAtStart.whole}; faults ${opened.faults.length}`);
+    if (mode === 'explore') console.log(`o2437: explore ${JSON.stringify({ keys: ridden.keys, shownAt: ridden.shownAt.slice(0, 12), boss: ridden.boss, screenAtEnd: ridden.screenAtEnd })}`);
+    for (const s of samples) console.log(`o2437:   +${s.after} draw ${s.draw}: ${s.sha} ${s.bytes} B; controls ${s.controls}; screen ${s.screen.id}${s.screen.moment ? `/${s.screen.moment}` : ''}; world ${JSON.stringify(s.world)}; kit ${s.kit.come}/${s.kit.asked} whole ${s.kit.whole}; late ${s.late}; on the way ${s.onWay}${s.onWay ? ` (${s.onWayNames.join(', ')})` : ''}`);
+    await opened.close();
+  }
+} finally {
+  await browser.close();
+  await site.close?.();
+}
+writeFileSync(join(out, `lines-w${wait}-${mode}-${Date.now()}.json`), JSON.stringify(lines));
+console.log(`o2437-json: ${JSON.stringify(lines.map((l) => ({ ride: l.ride, wait: l.wait, two: l.ridden.two, hash: l.ridden.hash, shas: l.samples.map((s) => `${s.after}.${s.draw}:${s.sha}`) })))}`);
+```
+
 ## Dec 10, 2026, 8:02 AM (clock read) MT: THE HOUR'S MAIL TO THE LEAD WAS DUE BY 7:54 AM AND WAS NOT SENT IN TIME (my fault: the seats' mails came low and woke no turn of mine); the seats' runs of 6:45 to 7:56 AM: the bodies builder 1,386 to 10,650 MB, the weapons helper 1,537 to 3,880 MB; two more traps after a cure
 
 A SLIP OF MINE: I promised the lead the next mail by 7:54 AM. Between 6:55 and 7:56 AM eight mails of seats came
