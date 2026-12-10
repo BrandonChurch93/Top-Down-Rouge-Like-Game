@@ -19,7 +19,7 @@ import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
 import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
-import { handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
+import { firstHandLesson, handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
 import type { HandLessons } from '../ui/binders/first-hand-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
@@ -734,6 +734,14 @@ export function createCore(options: CoreOptions): Core {
   /** The lessons whose plates were laid on the hand that stood on the step before (`handLessonStep`). */
   let handLessons: HandLessons | null = null;
   /**
+   * The first hand's lesson due on the hand that stood after the rules' last step, by the hand's number and its
+   * deal (`handLessonStep`); and the one due on the hand as it stood before that hand or that deal came (a
+   * chain's next hand, a Reroll, a Banish's refill): the hand whose cards a swap still draws going out
+   * (`RunFacts.handLessonBefore`, said by `handShows`; row O2751).
+   */
+  let handDue: { handNo: number; op: number; due: LessonNow | null } | null = null;
+  let handDueBefore: LessonNow | null = null;
+  /**
    * After a step: the first hand's lessons (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054;
    * the floor reader's src/ui/binders/first-hand-lesson.ts). The hand's binder lays the plates of the lesson
    * due where they meet no card and no button of the hand's file (`layFirstHandLesson`); the app reads the same
@@ -743,13 +751,19 @@ export function createCore(options: CoreOptions): Core {
    * PICK (as chestLessonStep's): a hand cut short by the ride's end is not marked.
    */
   function handLessonStep(state: State): void {
-    if (ui.lesson === undefined) { handLessons = null; return; }
+    if (ui.lesson === undefined) { handLessons = null; handDue = null; handDueBefore = null; return; }
     const { over, now } = handLessonsAfter(handLessons, state, handLessonLaid(state, ui, runScreen(state, ui), lay.family, store.textSizePct()));
     if (over.length > 0) {
       keepLessons(over);
       ui.lessonsSeen = lessonsSeen();
     }
     handLessons = now;
+    // WHAT WAS DUE ON THE HAND AS IT STOOD (row O2751): kept a step, so that a frame which still draws the cards
+    // of a hand the rules hold no longer is moved by that hand's lesson and not by the next one's.
+    const open = state.run.overlay;
+    if (open === null || open.kind !== 'hand') { handDue = null; handDueBefore = null; return; }
+    if (handDue !== null && (handDue.handNo !== open.handNo || handDue.op !== open.op)) handDueBefore = handDue.due;
+    handDue = { handNo: open.handNo, op: open.op, due: firstHandLesson(state, ui) };
   }
 
   /** Whether the notice of the land's rule has stood on this run: the flow answered its screen after a step. */
@@ -860,6 +874,8 @@ export function createCore(options: CoreOptions): Core {
     riseSteps = null;
     chestLessonStood = false;
     handLessons = null;
+    handDue = null;
+    handDueBefore = null;
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -2267,8 +2283,13 @@ export function createCore(options: CoreOptions): Core {
     const lengths = handData();
     const seen = seenOf(state, sameCard, ui.controllerLost);
     const moment = handShownOf(handPlayer, seen, calm, lengths.moment);
-    if (moment === null) { ui.handMoment = null; return; }
+    if (moment === null) { ui.handMoment = null; delete ui.handLessonBefore; return; }
     const moved = moment.name === 'swap' || moment.name === 'choice' ? moment : null;
+    // THE LESSON OF THE HAND THE CARDS BEFORE COME FROM (RunFacts.handLessonBefore; row O2751): through a choice
+    // the rules are held with the hand picked from, so it is that hand's; through a swap the rules hold what
+    // came after it (the next hand of a chain, the same hand dealt anew), so it is the one kept from before.
+    if (moved === null || ui.lesson === undefined) delete ui.handLessonBefore;
+    else ui.handLessonBefore = moved.name === 'choice' ? handDue?.due ?? null : handDueBefore;
     ui.handMoment = {
       name: moment.name,
       step: moment.name === 'rest' ? null : moment.step,

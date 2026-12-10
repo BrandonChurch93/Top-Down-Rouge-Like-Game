@@ -35,6 +35,12 @@
 //      list that is the part or holds it, where a laid plate meets something shown of it; none where the part
 //      only touches the plate, is hidden, is not of the list, or no plate is laid; and nothing is changed by
 //      the asking. (That the hand's binder does not draw it: tests/app/first-hand-lesson-strip.test.ts.)
+//   3d. THE LESSON BY WHICH THE CARDS OF A FRAME ARE MOVED (row O2751; the owner's PICK H12 of Dec 10, 2026,
+//      12:59 PM MT: "the frame's facts carry it"), on every carried hand: on a frame that draws the cards
+//      before (a choice, a swap's first half) the hand is moved by the lesson the app says was due on the hand
+//      those cards come from, and not at all where it says none was; on a frame that lays the new cards, with
+//      no moment, with no such word of the app and with no lesson facts, by the lesson of the hand the state
+//      holds. (That the app says it in a chain: tests/app/first-hand-lesson-chain.test.ts.)
 //   4. THE BANISH PROMPT: nothing is laid on its files, and the app's door names nothing on its screen.
 //   5. WHAT THE ACCOUNT HAS SEEN WHEN A HAND IS GONE: the lessons laid on any step of that hand, on the step it
 //      stands no longer (the hand closed, or the next hand of a chain in its place), never while it stands,
@@ -56,6 +62,7 @@ import { pctOf } from '../../../src/ui/chest-extras';
 import { HAND_STANDARD, freshRunUi } from '../../../src/ui/flow';
 import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import type { RunUiFacts } from '../../../src/ui/run-moments';
 import { textScales } from '../../../src/ui/window-rule';
 import type { State } from '../../../src/sim/index';
 import { runState } from './boss_helpers';
@@ -74,7 +81,7 @@ const PROMPTS = carried(BANISH);
 const lessonFor = (of: Carried, moment: string): Carried | undefined => TAUGHT.find((c) => c.moment === moment && c.family === of.family && c.size === of.size);
 
 /** What the app gives on a ride beside the rules' state: the lessons' facts and what the save has seen. */
-type Given = RunUi & { lesson?: unknown; lessonsSeen?: readonly string[] };
+type Given = RunUi & { lesson?: unknown; lessonsSeen?: readonly string[] } & Pick<RunUiFacts, 'handMoment' | 'handLessonBefore'>;
 const FACTS = { device: 'touch', paletteDefault: true } as const;
 const given = (seen: readonly string[] = [], more: Partial<Given> = {}): Given => ({ ...freshRunUi(), lesson: FACTS, lessonsSeen: seen, ...more });
 /** A ride played back, a file bound by hand: no lesson facts. */
@@ -523,6 +530,59 @@ describe('the first hand\'s lessons: the part of a hand that a laid plate lies o
     expect(underLesson(list, [other], met)).toBeNull();
     expect(list).toEqual(before);
   });
+});
+
+describe('the first hand\'s lessons: the lesson by which the cards of a frame are moved (O2751; PICK H12)', () => {
+  const NONE = FIRST - FIRST;
+  /** A frame of a swap: `share` of it done (none: the cards before are drawn; whole: the new ones are laid). */
+  const swapAt = (share: number): Given['handMoment'] => ({ name: 'swap', before: [], parts: { swap: share } }) as unknown as Given['handMoment'];
+  /** A frame of a choice: no swap, the cards before drawn. */
+  const choice = { name: 'choice', before: [], parts: { swap: null } } as unknown as Given['handMoment'];
+  /** How far a carried hand is moved on a state and what the app gives; the elements after it. */
+  const moved = (of: Carried, state: State, ui: RunUi): { by: number; elements: LayoutElement[] } => { const elements = structuredClone(of.file.elements); return { by: lowerHandForLesson(elements, of.file, state, ui), elements }; };
+  const seenAll = [FIRST_CARD, CARD_TOOLS];
+  /** A hand after the lessons': the state holds no lesson. */
+  const later = (): State => hand(FIRST + FIRST + FIRST);
+
+  it('the state of a later hand with every lesson seen moves no carried hand, and the first hand\'s lessons move some', () => {
+    for (const of of HANDS) expect(moved(of, later(), given(seenAll)).by, of.name).toBe(NONE);
+    for (const { state, seen } of DUE) expect(HANDS.some((of) => moved(of, state(), given(seen)).by !== NONE)).toBe(true);
+  });
+
+  for (const { due, state, seen } of DUE) {
+    it(`${due.keys.join(' and ')} was due on the hand the cards come from: on a frame that draws the cards before, every carried hand stands as that hand stood, whatever the state holds`, () => {
+      for (const of of HANDS) for (const moment of [swapAt(NONE), choice]) {
+        const stood = moved(of, state(), given(seen));
+        // The rules hold a later hand and the account has seen the lessons: the app's word moves the going cards.
+        expect(moved(of, later(), given(seenAll, { handMoment: moment, handLessonBefore: due })), of.name).toEqual(stood);
+        // The same on the hand's own state.
+        expect(moved(of, state(), given(seen, { handMoment: moment, handLessonBefore: due })), of.name).toEqual(stood);
+      }
+    });
+
+    it(`${due.keys.join(' and ')} due on the hand the state holds, none on the hand the cards come from: on a frame that draws the cards before no carried hand is moved`, () => {
+      for (const of of HANDS) for (const moment of [swapAt(NONE), choice]) {
+        expect(moved(of, state(), given(seen, { handMoment: moment, handLessonBefore: null })), of.name).toEqual({ by: NONE, elements: of.file.elements });
+      }
+    });
+
+    it(`${due.keys.join(' and ')} due on the hand the state holds: on a frame that lays the new cards, at rest, with no moment, with no word of the app and with no lesson facts the state is read`, () => {
+      const rest = { name: 'rest', before: null, parts: { swap: null } } as unknown as Given['handMoment'];
+      for (const of of HANDS) {
+        const stood = moved(of, state(), given(seen));
+        // The new cards are laid: the word of the hand before is not read.
+        expect(moved(of, state(), given(seen, { handMoment: swapAt(FIRST), handLessonBefore: null })), of.name).toEqual(stood);
+        expect(moved(of, later(), given(seenAll, { handMoment: swapAt(FIRST), handLessonBefore: due })).by, of.name).toBe(NONE);
+        // At rest and with no moment.
+        expect(moved(of, state(), given(seen, { handMoment: rest, handLessonBefore: null })), of.name).toEqual(stood);
+        expect(moved(of, state(), given(seen, { handLessonBefore: null })), of.name).toEqual(stood);
+        // The cards before are drawn and the app says nothing of their hand (a core that counts no lesson of it).
+        expect(moved(of, state(), given(seen, { handMoment: swapAt(NONE) })), of.name).toEqual(stood);
+        // No lesson facts (a ride played back): nothing is moved, whatever is said.
+        expect(moved(of, state(), { ...bare(), handMoment: swapAt(NONE), handLessonBefore: due } as RunUi).by, of.name).toBe(NONE);
+      }
+    });
+  }
 });
 
 describe('the first hand\'s lessons: what the account has seen when a hand is gone (l.907)', () => {
