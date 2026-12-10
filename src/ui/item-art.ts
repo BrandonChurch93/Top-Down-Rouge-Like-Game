@@ -5,6 +5,7 @@
 import { dataTable, dataTableIds, fusions, relics, weapons } from '../data/index';
 import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
+import { menuPicture } from './menu-pictures';
 
 /** The folder a layout names an item's picture in (research/round7/compose/SCHEMA.md l.227: "give them as `picture`"). */
 const COMPOSED_AT = 'art/cache/';
@@ -94,13 +95,17 @@ export function mutationOf(picture: string): string | null {
  * counted in the pixels of the planning's own file, which the site does not hold, so such a place tells none. A
  * stage of the mount's mutations is its stall's file where the layout shows it whole and its cue's where the
  * layout cuts the cue out of it: the cue's file IS that cut, made as a file of its own, so it is shown whole.
+ * A picture of the menus (the knight on the plinth and as the marker, a mount on its tile of the Stable, a head
+ * on a tile that cuts it: src/ui/menu-pictures.ts) is its row's file where a pack of the site holds the row, at
+ * the places that file names alone; `name` is the element's own, by which such a place is known.
  */
-export function artAddress(el: { picture?: string; crop?: unknown }): string | null {
+export function artAddress(el: { name?: string; picture?: string; crop?: unknown }): string | null {
   if (el.picture === undefined) return null;
   const id = el.crop === undefined ? itemOf(el.picture) : null;
   if (id !== null) return itemAddress(id);
   const stage = mutationOf(el.picture);
-  return stage === null ? null : el.crop === undefined ? stallAddress(stage) : cueAddress(stage);
+  if (stage !== null) return el.crop === undefined ? stallAddress(stage) : cueAddress(stage);
+  return menuPicture(el)?.address ?? null;
 }
 
 /** The picture a layout names for an item. */

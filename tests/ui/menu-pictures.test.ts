@@ -92,21 +92,25 @@ function laidIn(elements: readonly LayoutElement[], paned = false, out: Laid[] =
   return out;
 }
 
-function composedOf(file: LayoutFile): Item[] {
+/**
+ * A file as the page composes it: outside a ride (`over` false: the menus, where every place of these stands)
+ * or over one (src/app/game.ts: `overScene: core.state() !== null`), where the stand-in of the field is left out.
+ */
+function composedOf(file: LayoutFile, over: boolean): Item[] {
   const family = file.shape as Family;
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-  return compose(file, layoutWindow(win), { overScene: true, words, nameOf, deviceScale: win.deviceScale }).items;
+  return compose(file, layoutWindow(win), { overScene: over, words, nameOf, deviceScale: win.deviceScale }).items;
 }
 /** The pictures of the menus the painter is told of a file, in their order. */
 const toldOf = (items: readonly Item[]): { address: string; item: Item }[] =>
   items.flatMap((item) => (item.kind !== 'text' && item.art !== undefined && MENU_ADDRESSES.has(item.art.address) ? [{ address: item.art.address, item }] : []));
 
-/** Every carried file, read and composed once: what it lays of the places, and what the painter is told. */
-interface Walked { held: Held; laid: Laid[]; told: { address: string; item: Item }[] }
+/** Every carried file, read and composed once each way: what it lays of the places, and what the painter is told outside a ride (`told`) and over one (`over`). */
+interface Walked { held: Held; laid: Laid[]; told: { address: string; item: Item }[]; over: { address: string; item: Item }[] }
 let walked: Walked[] | null = null;
 function walk(): Walked[] {
-  walked ??= screenFolders().flatMap(layoutsOf).map((held) => ({ held, laid: laidIn(held.file.elements), told: toldOf(composedOf(held.file)) }));
+  walked ??= screenFolders().flatMap(layoutsOf).map((held) => ({ held, laid: laidIn(held.file.elements), told: toldOf(composedOf(held.file, false)), over: toldOf(composedOf(held.file, true)) }));
   return walked;
 }
 /** The files of a screen, with the count of them. */
@@ -187,7 +191,7 @@ describe('the pictures of the menus at the places the carried files name them', 
 
   it('every address told is a file of the site, and a row of the kit is told on no screen but those its row says await it', () => {
     const told = new Map<string, Set<string>>();
-    for (const one of walk()) for (const art of one.told) told.set(art.address, (told.get(art.address) ?? new Set()).add(one.held.screen));
+    for (const one of walk()) for (const art of [...one.told, ...one.over]) told.set(art.address, (told.get(art.address) ?? new Set()).add(one.held.screen));
     expect(told.size).toBeGreaterThan(0);
     for (const [address, screens] of told) {
       expect(existsSync(resolve(ROOT, SITE, address)), address).toBe(true);
@@ -201,9 +205,11 @@ describe('the pictures of the menus at the places the carried files name them', 
 
   it('no place that is none of these is told a picture of the menus, in any carried file', () => {
     for (const one of walk()) {
-      const left = one.told.map((art) => art.address);
-      for (const laid of one.laid) { const at = laid.address === undefined ? -1 : left.indexOf(laid.address); if (at >= 0) left.splice(at, 1); }
-      expect(left, `${one.held.screen}/${one.held.name}`).toEqual([]);
+      for (const told of [one.told, one.over]) {
+        const left = told.map((art) => art.address);
+        for (const laid of one.laid) { const at = laid.address === undefined ? -1 : left.indexOf(laid.address); if (at >= 0) left.splice(at, 1); }
+        expect(left, `${one.held.screen}/${one.held.name}`).toEqual([]);
+      }
     }
   });
 
