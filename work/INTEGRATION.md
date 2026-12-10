@@ -2702,3 +2702,14 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 118 files, 896 passed (7:45:01 to 7:45:18 PM MT); the filtered tsc: no error.
 - RED BY THROWAWAY: "phase" turned to "place" in the sentence: 1 failed of 5; put back.
 - NOT HELD here: that the scene writes it and that a boss module says the form (neither does yet); the painted ring, which is no finished look before the look sample is approved.
+
+### The boxes of one cast as one board (`WorldItem.board`; `tests/sim/contract/world-board.test.ts`; Dec 9, 2026, 7:50 PM MT; row O2228 of work/OWED.md; the lead's yes and lend of `src/contracts/world.ts` in his ct38 of 7:35 PM MT)
+
+- THE PLAN: `game-plan/ENEMIES-lords.md` l.697, "Lock four adjacent 2.25 L square slabs in a checkerboard". The row, by the lead: "the scene hands the boxes of one cast as one board, as the discs of a cast are handed".
+- WHAT IS WRITTEN: `board?: readonly { x, y, hx, hy, w }[]`, right behind `entryForm`, with its sentence: on a mark whose hazard's shape is a box and shares its `Hazard.group` with another such hazard the picture lists; the boxes of every one of them, in the tell and live alike, in ascending hazard id, as the state holds each, not grown; the same array on each item and each line. One bullet of the README beside `cast`. Lines added alone in `world.ts`.
+- A PICK: one cast is `Hazard.group`, as `cast` reads it. Reason: it is the contract's one word for "the hazards of one cast" and the scene's `castsOf` reads it already; the plan names no other sign. To undo: say another sign in the sentence; the list's form stays.
+- My reading, where it differs from `cast`: in the tell too. A patch's disc is listed live alone because its place may move in the tell; a board is told as one before any of it strikes, and its first pair strikes while its second is still told.
+- THE TEST: 5 tests; a box of the list is held by tsc to be the rules' `BoxShape` less its kind, and the list and its boxes to be read alone. RED FIRST on `97ae4d06`: 2 failed of 5, tsc red on 6 lines.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 119 files, 901 passed (7:49:28 to 7:49:45 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: "in its tell and live alike" turned to "live alone": 1 failed of 5; put back.
+- NOT HELD here: that the scene writes the list; that the Dawn Archon's card writes a group on its slabs (`src/sim/boss/lords/frame.ts`, lay, writes none: the lords' builder's, asked of him); the painted board, no finished look.

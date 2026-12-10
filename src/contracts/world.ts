@@ -983,6 +983,27 @@ export interface WorldItem {
    */
   readonly entryForm?: string | undefined;
   /**
+   * kinds hazard and warning (row O2228 of work/OWED.md, the lead's word of Dec 9, 2026, 3:31 AM MT: "the
+   * scene hands the boxes of one cast as one board, as the discs of a cast are handed"; his yes and the
+   * file lent by name at 7:35 PM MT for this word; the plan's case: game-plan/ENEMIES-lords.md l.697,
+   * "Lock four adjacent 2.25 L square slabs in a checkerboard"): on an item whose hazard's shape is a box
+   * (BoxShape of src/sim/contract/types.ts) and shares its Hazard.group with at least one other such
+   * hazard that the picture lists: the boxes of every one of them, in its tell and live alike, in
+   * ascending hazard id; each as the state holds it on the picture's tick: `x`, `y` its middle,
+   * (`hx`, `hy`) half its length along its way and `w` half its width, in L of the world, not grown; the
+   * SAME array on each of them and on the line of each, so a painter that keeps the array it last laid
+   * lays one outline for the board. The item's own box is among them; its own places, sizes, phase and
+   * `t` stay its own. The array is the scene's own and may be used again by its next picture. A painter
+   * reads the array and never keeps what is in it past its draw. Unlike `cast`, in the tell too: a
+   * board is told as one before any of it strikes. Written by the scene. No rule reads it.
+   * Absent: on a box alone in its group or with no group, on a hazard whose shape is no box, and on
+   * every other item.
+   * PICK (ENEMIES-lords.md l.697 names the four slabs and no word that makes them one cast): one cast is
+   * the rules' own word, Hazard.group, as `cast` reads it; a maker whose boxes are to be one board
+   * writes the group. To undo: say another sign of a cast in this sentence; the form of the list stays.
+   */
+  readonly board?: readonly { readonly x: number; readonly y: number; readonly hx: number; readonly hy: number; readonly w: number }[] | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,
