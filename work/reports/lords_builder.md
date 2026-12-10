@@ -23,6 +23,21 @@ lead's ld5zd); what that turn did is not in my hands but by the tree, so all bel
   pass are what the ruling keeps: released shards fly on (8), the Wisp's stand (1), the giant killed with
   his cast in flight (1). THE HEAD IS RED AND NOT HANDED IN. The edits of shards.ts and of
   shatter-shards.test.ts stay uncommitted, in /tmp/scratch/shards.
+- PIECE 2, 1:46 PM MT (clock read by the shell): THE CURE, committed; THE HEAD IS STILL RED, in three
+  clauses of my own tests of Land 5, AND NOT HANDED IN. src/sim/enemies/shards.ts: a ray says it outlives
+  its body (`own.stays`) from its lay only where the body's attack was its own end (the Shatter Wisp), and
+  from the tick of its release otherwise; until then it goes with a body that leaves, by the enemies'
+  builder's own door (index.ts l.745 reads `own.stays`; no file of his is touched). tests/sim/enemies/
+  shatter-shards.test.ts: the one test that held the old pick now holds the two halves.
+  MEASURED on the cure, each run alone: (a) shards-death, giant-death-land-rule, shatter-shards: 3 files,
+  67 passed, 0 failed. (b) tests/sim/enemies whole with tests/engine-math.test.ts and tests/no-clock.test.ts:
+  215 files passed; 5972 passed, 3 expected fail, 1 skipped, 1 todo, 0 failed; 472.17 s. (c) tests/lands/la5,
+  tests/tools/skips.test.ts and eight files of tests/sim/boss that ride a giant or a land's rule: 24 files,
+  2 FAILED; 556 passed, 3 FAILED, 2 expected fail, 36 skipped. THE THREE: elite-cards.test.ts, the Caller's
+  band ("steps in the band toward the rider: expected 6 to be 0"); boss-cards-ride-1.test.ts, the Draugr
+  Sled-Robber twice ("Ice-Caltrop Toss: the way ridden after it: expected 0"; "the sled's stride at tick
+  30329"). UNKNOWN yet for each: a pin of a ride that moved, or a fault. The rides of Land 5 move by the
+  cure, as the lead said. Logs: /tmp/scratch/shards.
 - NEXT (step 2, in pieces, each its own turn): read the three; run the new test red on the old shards.ts;
   the cure; the folder and the rule tests; name the stored rides of Land 5 it moves; one head to four.
 
