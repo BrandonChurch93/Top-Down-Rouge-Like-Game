@@ -2,6 +2,94 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O827, ITS FOURTH CLAUSE: THE SAFE OF A MINUTE'S OPTIONAL SLOT (Dec 10, 2026, 9:41 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. STORED RIDES MOVE: three (named below). The whole `npm test` was NOT RUN.
+
+THE HEAD: branch agent/weapons_helper-o827, **337e410b2c4907e37cb84864ccc7b2904654de62**, two commits over main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c: the failing test alone (037dda52083fafa64d455a5534f33360c017e5f1), then the
+cure. It is NOT handed in as a green rev: the replay tool is red on three stored rides under it, and those files are
+their owner's to record anew (the capture's builder; replays/README.md, "After a merge that moves the rules or the
+data, record them again").
+
+THE YES: the enemies' builder's, Dec 10, 2026, 9:00 AM MT: "YES, ONE ROW LENT: O827, its fourth clause (the SAFE of a
+minute's optional slot), ruled by the lead to me at 8:47 AM MT, his words: \"SAFE there is the plans own Keep a way out
+(l.39, with D5 and D9 by l.33 for what a safe route has to prove) as built, asked when an optional slot is resolved; no
+new rule and no new number; an optional slot with no safe eligible body stays empty (l.645)\"". His bounds, each kept
+(STATED, by `git diff --stat 57b00891..337e410b`: src/sim/director/index.ts, src/sim/director/plan-of-level.ts,
+tests/sim/director/optional-safe.test.ts and no other file): safe is asked of the rider's way-out through ctx.modules,
+no second measure, no import of src/sim/rider; the director imports nothing of the enemies' folder; the PICK line is out
+for the optional slot; no file of src/sim/enemies; minute-rows.test.ts is not touched (its case at l.133 is of
+`resolveRows`, the eligible body, and the cure does not turn it).
+
+WHAT IS BUILT (STATED):
+- src/sim/director/plan-of-level.ts: `LiveNow.noWayOut?: boolean` (optional, so every LiveNow another hand writes still
+  compiles and `LIVE_NONE` is as it was); `liveShares` puts each slot the row writes as `optional` at nought while it
+  stands, before the flock's clause, and the rest are scaled anew by l.647; `optionalSends(plan, shares)`.
+- src/sim/director/index.ts, `spawn`: after the tick's shares are made, and only where an optional slot would send,
+  `ctx.modules.rider.wayOut?.(state, ctx, [])`; a null answer makes the shares anew with `noWayOut`. The mix's word and
+  the counts follow by the lines that stood (l.647, "Reset counts ... when the eligible mix changes").
+- The PICK of plan-of-level.ts l.386 to l.389 is cut to what this row does not rule: the EVENT's "safe exit" (l.661)
+  and "safe gap" (l.667) still have no test, and still say so.
+
+PICKS (each written in the code with its undo; none is in work/PICKS.md, which is not mine to write):
+1. "asked when an optional slot is resolved" names no time: the slot is resolved on each tick's shares, as every other
+   clause of liveShares is, so it is empty while no way out stands and returns on the tick one does. To undo: ask once
+   at the minute's change and keep the answer in the director's bag.
+2. Nothing is laid for the arrival (`laid = []`): an arrival lays no damage shape and its place is not drawn yet; the
+   enemies' own askers of a body ask the same way. So the answer is null only where what already stands on the field
+   leaves the knight no way out (or he is carried). To undo: lay the arriving body.
+3. The director tells nothing (`tellWayOut`): the teller is "of an attack's start", and an arrival starts none; a
+   telling each tick would move the rider's bag in every ride. To undo: tell it.
+4. A carried knight is answered null by the contract's own PICK, so the slot is empty for a carry; no second rule.
+5. A rider with no `wayOut` door is not asked and the slot sends (the contract's "goes on as it did before").
+
+MEASURED (each run alone, on 337e410b's tree unless said):
+- `npx vitest run tests/sim/director/optional-safe.test.ts`: on 037dda52 (main and the test) 5 failed, 3 passed of 8;
+  on 337e410b 8 passed of 8, 22 s.
+- `npx tsc --noEmit -p tsconfig.json`: exit 0 on both commits.
+- `npx vitest run tests/sim/director`: 46 files passed of 46, 602 tests passed, 474 s.
+- `npx vitest run tests/sim/integration/level-2-ride.test.ts`: 4 passed of 4, 107 s.
+- `npx vitest run tests/bots/replays.test.ts tests/sim/integration/stored-rides.test.ts
+  tests/sim/boss/wayout-others.test.ts tests/sim/boss/warlord-stored-rides.test.ts tests/capture/judged-set.test.ts
+  tests/capture/judged-list.test.ts`: 6 files passed of 6, 170 tests passed, 213 s.
+- THE COST AND THE REACH, a probe in no head (counters set by hand in the director's step, taken out again; the bed's
+  fighter on LA1.2, the bed's first seed, kept alive): 39,972 steps; 35,998 ticks of the director's step; on 7,200 of
+  them an optional slot would send and the way out was asked; 3,759 of those with a hazard standing; 28 answered null,
+  the first on tick 15,158; all the asks together 366 ms of a ride of 103,543 ms.
+- THE STORED RIDES, `node tools/replay.mjs <files> --jobs 2`: of the 13 that are not of LA1.1, 10 PASS and 3 FAIL:
+  - "replay: FAIL  replays/la7-5-all-seed-0.json: 46315 steps, 129 checkpoints, no end recorded, end hash
+    f458011159c9cc65" / "checkpoint 66 of 129: recorded livePlay at step 21530 (world tick 21107) hash
+    192f65d30ce8102a, played livePlay at step 21530 (world tick 21107) hash e4940334fb8e36bf; the end differs: played
+    null"
+  - "replay: FAIL  judged/la1-5-none-seed-20261202-wide.json: 44514 steps, 139 checkpoints, no end recorded, end hash
+    526890dea5b9349b" / "checkpoint 118 of 139: recorded livePlay at step 37969 (world tick 37053) hash
+    8648824c478a8ff9, played livePlay at step 37969 (world tick 37053) hash f50a5134232a8930; the end differs: played
+    null"
+  - "replay: FAIL  judged/la1-5-none-seed-20261206-phone-upright.json: 37210 steps, 111 checkpoints, death at tick
+    27916, end hash 187e95ee4fd5b954" / "checkpoint 85 of 111: recorded livePlay at step 27500 (world tick 26574) hash
+    89c111655f8a384b, played livePlay at step 27500 (world tick 26574) hash 7ffa91ec6231cf94; the end differs: played
+    {\"route\":\"death\",\"tick\":27916,\"bankedGold\":477,\"runLevel\":20,\"kills\":2281}"
+  The same three with the two files of src as main has them: "replay: PASS  3 of 3 replays equal at every checkpoint
+  and at the end" (so the cure is what moves them, and nothing else of this head).
+  PASS under the cure: replays/la1-5-all-seed-0.json; judged/la1-10-all-seed-20261203-ipad.json;
+  judged/la1-5-none-seed-20261202-phone-upright.json, -20261203-ipad, -20261203-phone-sideways, -20261205-wide; the
+  four of judged/la1-8.
+
+NOT RUN / UNKNOWN:
+- The whole `npm test`; the folders tests/sim/integration (but the two files above), tests/sim/boss (but the two
+  above), tests/scenes/level, tests/capture (but the two above), tests/ui, tests/app, tests/tools. A test there that
+  plays one of the three moved rides to a step past its first other checkpoint, or that holds a figure of a ride of
+  the real modules past the fourth minute of a level after the first, may be red: UNKNOWN.
+- The ten stored rides of LA1.1 were not played: STATED not to move, since no minute of LA1.1 holds an optional slot
+  that sends (a probe of `minutePlan` over every row, in no head), so the director never asks there.
+- `--all-rates`, `tools/determinism.mjs`: NOT RUN.
+
+WHAT IS LEFT, AND WHOSE: the three rides recorded anew (`node bots/run.mjs --record replays`; the judged ones by
+their own way), the capture's builder's files, asked of him in one line; the lead's word on whether this head lands
+before or with that record. The row's other clauses (O559's rest, O2333's cure) are not in this head, by the lender's
+word.
+
 ## THE KEEPER'S LOTS 3 TO 6 UNDER wh16 (Dec 10, 2026, 8:35 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src is touched by any head below. The whole `npm test` was
