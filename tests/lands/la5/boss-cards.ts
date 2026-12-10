@@ -90,6 +90,15 @@ export function capsule(m: Mark): Capsule {
   if (m.shape.kind !== 'capsule') throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
   return m.shape;
 }
+type Box = Extract<HazardShape, { kind: 'box' }>;
+/** A lane that hurts as its card's rectangle (the boss roles' row O783): what hurts is the contract's box. */
+export function boxOf(m: Mark): Box {
+  if (m.shape.kind !== 'box') throw new Error(`${m.attack}: a ${m.shape.kind}, no rectangle`);
+  return m.shape;
+}
+/** The two ends of a box's middle line, and the way it runs in degrees. */
+const endsOf = (b: Box): [Vec, Vec] => [{ x: b.x - b.hx, y: b.y - b.hy }, { x: b.x + b.hx, y: b.y + b.hy }];
+const wayOfBox = (b: Box): number => deg(Math.atan2(b.hy, b.hx));
 function circle(m: Mark): Circle {
   if (m.shape.kind !== 'circle') throw new Error(`${m.attack}: a ${m.shape.kind}, no ring`);
   return m.shape;
@@ -276,10 +285,11 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
         expect(lanes.length, `${row.attack}: the lanes of one cast`).toBeLessThanOrEqual(twice ? 2 : 1);
         if (whole(c)) expect(lanes.length, `${row.attack}: a cast played out shows its lane`).toBeGreaterThanOrEqual(1);
         for (const m of lanes) {
-          // The lane is the drawn box; what hurts is a capsule inside it, no wider (a lane a wall cuts
-          // shorter than it is wide is hurt by a smaller round).
+          // The lane is the drawn box; what hurts lies inside it, no wider: a rectangle where the role lays
+          // the lane (the boss roles' row O783: a lane hurts as its card's rectangle, to its corners), a
+          // capsule where the frame lays it (src/sim/boss/lane.ts, the Breaker's charge: the stand-in still).
           expect(m.box!.w, `${row.attack}: half the drawn lane's width`).toBeCloseTo(wide / 2, 6);
-          expect(capsule(m).r, `${row.attack}: half the width of what hurts in the lane`).toBeLessThanOrEqual(wide / 2 + SLACK);
+          expect(m.shape.kind === 'box' ? m.shape.w : capsule(m).r, `${row.attack}: half the width of what hurts in the lane`).toBeLessThanOrEqual(wide / 2 + SLACK);
           // l.153: "a mark that would pass the ring wall, a map wall or a solid block is drawn only up to it".
           expect(2 * Math.hypot(m.box!.hx, m.box!.hy), `${row.attack}: the drawn lane's length`).toBeLessThanOrEqual(long + SLACK);
         }
@@ -305,11 +315,11 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
         expect(c.marks.length, `${row.attack}: the lanes of one cast`).toBeLessThanOrEqual(twice ? 2 : 1);
         if (whole(c)) expect(c.marks.length, `${row.attack}: a cast played out shows ${twice ? 'both lanes' : 'its lane'}`).toBe(twice ? 2 : 1);
         for (const m of c.marks) {
-          const s = capsule(m);
+          const s = boxOf(m);
           expect(m.kind, `${row.attack}: a Stampede lane`).toBe('stampede');
-          expect(s.r, `${row.attack}: half the lane's width`).toBeCloseTo(wide / 2, 6);
+          expect(s.w, `${row.attack}: half the lane's width`).toBeCloseTo(wide / 2, 6);
           // "wall to wall": each end of the lane's middle line stands within the lane's half width of the wall.
-          for (const end of [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }]) {
+          for (const end of endsOf(s)) {
             const short = f.ring!.r - dist(end, f.ring!);
             expect(short, `${row.attack}: an end's distance short of the ring's wall`).toBeGreaterThanOrEqual(-SLACK);
             expect(short, `${row.attack}: an end's distance short of the ring's wall`).toBeLessThanOrEqual(wide / 2 + SLACK);
@@ -318,7 +328,7 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
         if (twice && c.marks.length === 2) {
           const [a, b] = c.marks as [Mark, Mark];
           // "in an X": the two cross. "non-overlapping tells": the second's tell begins when the first's has ended.
-          expect(Math.abs(Math.sin(rad(turn(bearingOf(capsule(a)), bearingOf(capsule(b)))))), `${row.attack}: the lanes cross`).toBeGreaterThan(SLACK);
+          expect(Math.abs(Math.sin(rad(turn(wayOfBox(boxOf(a)), wayOfBox(boxOf(b)))))), `${row.attack}: the lanes cross`).toBeGreaterThan(SLACK);
           expect(told(b), `${row.attack}: the second lane's tell begins after the first's`).toBeGreaterThanOrEqual(a.liveAt);
           expect(b.preview || b.at >= a.liveAt, `${row.attack}: the second lane, seen before its tell, is a preview`).toBe(true);
         }
