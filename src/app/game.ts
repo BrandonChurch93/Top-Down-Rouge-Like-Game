@@ -67,7 +67,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
-import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
+import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -468,6 +468,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollAt: Record<string, number> = {};
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
+  /**
+   * The control a press acted on and the screen it stood on, until the screen composed after the press has been
+   * asked for its place, once (rows O65 and O2663; src/app/inputs/lists.ts `pressedAt`): a press that opens
+   * another screen brings nothing there, though a control of that screen bear the same id.
+   */
+  let pressed: { id: string; on: string } | null = null;
+  const pressedOn = (id: string | null): void => { pressed = id === null ? null : { id, on: core.screen().id }; };
   /** The screen whose places were last stood for its opening (src/app/inputs/lists.ts `openedAt`): once a screen, as it comes. */
   let openedOn = '';
   let scrollOf = '';
@@ -1352,6 +1359,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const opened = openedAt(composed.controls, composed.scrolls, scrollAt);
       if (opened !== null) { scrollAt = opened; refresh(); }
     }
+    // AFTER A PRESS, whichever device pressed: the control pressed is brought whole into its list's view, once, on
+    // the screen as it stands after the press (rows O65 and O2663: a press that grew a list left the row pressed
+    // under the list's foot; a chip pressed while its row's edge cut it stayed cut). A wheel or a drag after it
+    // moves the list freely. Not asked while the screen that stands waits on its file (`stale`: a step of the Text
+    // size asks the file of the next size, and what is composed until it comes is the screen before the press).
+    if (pressed !== null && composed !== null && !stale) {
+      const moved = pressed.on === core.screen().id ? pressedAt(pressed.id, composed.controls, scrollAt) : null;
+      pressed = null;
+      if (moved !== null) { scrollAt = moved; refresh(); }
+    }
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as
@@ -1432,6 +1449,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function intent(i: Intent): void {
     refresh();
+    if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
     takeIntent(core, focus, controlsNow(), i);
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
@@ -1469,6 +1487,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (on === undefined || !onHandCard(on)) return;
     lifts.clear();
     focus.press(core.screen(), on.id);
+    pressedOn(on.id);
     core.act(on.id);
   }
 
@@ -1772,6 +1791,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (hit !== null) {
       focus.press(core.screen(), hit.id);
+      pressedOn(hit.id);
       core.act(hit.id, along);
       // A finger that pressed a slider carries it from here on (row O1523; src/app/inputs/lists.ts `carriedFrom`); a second finger takes none.
       if (carriedFrom(composed?.items ?? [], hit, !byMouse) !== null && !secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) slide = { pointer: e.pointerId, id: hit.id, screen: screenKey() };
@@ -1898,7 +1918,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       pick = null;
       if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.screen === screenKey()) {
         const hit = controlAt(toCanvas(e));
-        if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); core.act(hit.id, was.along); }
+        if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along); }
       }
       return;
     }
@@ -1912,7 +1932,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.drop();
       if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap);
-        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
     }
@@ -1922,7 +1942,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.drop();
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap);
-        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
     }
@@ -1936,7 +1956,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.drop();
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap);
-        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
     }
