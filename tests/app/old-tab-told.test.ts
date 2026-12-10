@@ -17,6 +17,9 @@
 // WHAT THE HEAD DOES (MEASURED by this file's clauses on 0d591608, the head it was written on): the ride is
 // paused (the save's listener, kept), Pause composes no notice and no Take over, a press of RESUME answers
 // 'input' and the clock runs on, and Defeat reached that way says the line of `run.result.banked`.
+// RESTART (MEASURED on 795d601e by this file's clause, and on the built page of 636e1f11, wide window, by a
+// reader's script): it is drawn live there, its press opens its prompt, and the prompt's RESTART ends the ride
+// and lays Main with the notice: no ride begins, so the word on the button is not its deed.
 //
 // EVERY CLAUSE ASKS WHAT A PLAYER MEETS: what a press does to the ride and to the store, and which controls
 // are drawn live. No moment is named.
@@ -53,6 +56,7 @@ const TEST_MS = RIDES_LOOP_MS;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const RIDE = 'menu.title.ride';
 const RESUME = 'run.pause.resume';
+const RESTART = 'run.pause.restart';
 /** The line a result says of gold the store holds (src/data/text.json). */
 const BANKED = 'run.result.banked';
 /** Pause's own way out of a ride: Leave, End the run, its confirm (tests/app/save-wiring.test.ts, `endByPause`). */
@@ -99,6 +103,16 @@ describe('a page that rides and loses the profile to another page (exact rules H
       expect(live(core), 'H6: "resuming ... is disabled there"').not.toContain(RESUME);
       expect(core.act(RESUME)).toBe('none');
       for (let n = 0; n < second(core); n++) core.step();
+      expect(core.state()?.clock.tick ?? null).toBe(tick);
+    }, TEST_MS);
+
+    it(`${window}: RESTART takes no press there and is not drawn live: Pause stands and the ride with it`, async () => {
+      const { core } = await taken(window);
+      const tick = core.state()?.clock.tick ?? null;
+      expect(live(core), 'H6: "starting ... is disabled there"').not.toContain(RESTART);
+      expect(core.act(RESTART)).toBe('none');
+      core.step();
+      expect(core.screen().id).toBe('pause');
       expect(core.state()?.clock.tick ?? null).toBe(tick);
     }, TEST_MS);
 
