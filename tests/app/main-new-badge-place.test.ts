@@ -33,7 +33,7 @@ describe('where Main draws NEW it stands on the upper right of STORE, once, on i
   for (const window of WINDOWS) {
     for (const scale of textScales()) {
       it(`${window} at Text size ${pctOf(scale)}: the badge is on STORE, across its upper edge, right of its middle`, () => {
-        const core = mainOf(window, ACCOUNTS.owed, pctOf(scale));
+        const core = mainOf(window, ACCOUNTS.both, pctOf(scale));
         const screen = composed(core);
         const store = screen.controls.find((control) => control.id === STORE)!.drawn;
         const said = badges(core);
