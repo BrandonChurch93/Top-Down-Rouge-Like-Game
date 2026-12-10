@@ -34,7 +34,7 @@ import { CONTINUE, IMPORT, importMoment } from '../../src/ui/binders/import_save
 import { CONTROL, DEVICES, slotControl } from '../../src/ui/binders/remap_keys';
 import type { Keys } from '../../src/ui/binders/remap_keys';
 import { choiceValue, settingRows } from '../../src/ui/settings-rows';
-import { quietField, SEED, windowOf } from './helpers';
+import { makeCore, quietField, SEED, windowOf } from './helpers';
 import { browser } from './stand-ins';
 
 const REMAP = 'remap_keys';
@@ -188,6 +188,14 @@ describe('OWED O355: the keys go and come with the profile', () => {
     for (const step of STEPS) expect(at.core.act(GO_ON[step]), GO_ON[step]).toBe('screen');
     expect(at.core.bindings().keyboard).toBeUndefined();
     expect(at.saves.setting(NAME)).toBe(DEFAULT);
+  });
+
+  it('Delete Save on a page with no save: the keys it held go with its profile', () => {
+    const core = makeCore('wide');
+    setLetter(core);
+    core.openLive('delete_save', deleteMoment(STEPS[0]));
+    for (const step of STEPS) expect(core.act(GO_ON[step]), GO_ON[step]).toBe('screen');
+    expect(core.bindings().keyboard).toBeUndefined();
   });
 
   it('l.22: the keys travel in the code: a profile imported brings its keys, at once', async () => {

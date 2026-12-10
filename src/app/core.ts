@@ -4,6 +4,7 @@
 import { frameStallPauseS } from '../data/index';
 import { boughtOf } from './bought';
 import { CODE_DEED, CODE_SCREEN, codeRead, laidIn } from './code-in';
+import { keepKeys, keptKeys } from './keys-kept';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
@@ -548,8 +549,17 @@ export function createCore(options: CoreOptions): Core {
   let kept: Kept = options.account ?? emptyKept();
   /** The ride under way is the profile's: begun from a screen and kept by the save. A run given from outside (a replay, a capture) is none. */
   let ours = false;
-  /** The bindings the player set (Remap keys); none set: each list shows the plan's defaults. */
-  let bindings: Bindings = {};
+  /**
+   * The bindings the player set (Remap keys); none set: each list shows the plan's defaults. They are the
+   * account's (GAME-PLAN-settings.md l.55, `key_bindings`, "Account save"; OWED O355): read from the save where
+   * there is one, and written to it when a key is set or a list reset (src/app/keys-kept.ts).
+   */
+  let bindings: Bindings = saves !== null ? keptKeys(saves) : {};
+  /** The profile was replaced, or read again: its settings are the store's, and its keys the app's. */
+  function profileRead(): void {
+    savedSettings?.reread();
+    bindings = saves !== null ? keptKeys(saves) : {};
+  }
   /** The Settings stand over the paused run: they were opened from Pause, and Back from them returns to it. */
   let aside = false;
   /**
@@ -1328,7 +1338,7 @@ export function createCore(options: CoreOptions): Core {
     if (deed.type === NOTICE_DEED.retry) { void saves.retry(); return true; }
     if (deed.type === NOTICE_DEED.takeOver) {
       // The profile is read again when the claim is this page's: its settings are then the store's.
-      void saves.takeOver().then(() => { savedSettings?.reread(); });
+      void saves.takeOver().then(() => { profileRead(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.exportCode) {
@@ -1347,9 +1357,9 @@ export function createCore(options: CoreOptions): Core {
         // A page that reads only deletes nothing (exact-rules l.129, H6).
         if (readsOnly()) return false;
         void saves.deleteAll();
-        // The account's settings are a new account's; the device's stay (src/app/save/saves.ts, deleteAll).
-        savedSettings?.reread();
-      } else kept = emptyKept();
+        // The account's settings are a new account's, its keys with them; the device's stay (src/app/save/saves.ts, deleteAll).
+        profileRead();
+      } else { kept = emptyKept(); bindings = {}; }
       // The lessons shown out go with the profile: a fresh profile is taught again.
       seenLessons.clear();
       store.setHasSave(false);
@@ -1363,7 +1373,7 @@ export function createCore(options: CoreOptions): Core {
       void saves.confirmImport(String(deed.code));
       // The account's settings are the code's; the device's stay. The lessons this page showed out were the
       // old profile's, and the Title is the new profile's by its own rides.
-      savedSettings?.reread();
+      profileRead();
       seenLessons.clear();
       store.setHasSave(false);
       return true;
@@ -1379,16 +1389,19 @@ export function createCore(options: CoreOptions): Core {
       // l.307: the key is the slot's, and the one of the same screens that held it takes the key this one held
       // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
       // The controller's list the same, in the family of caps that stands (src/app/inputs/gamepad.ts,
-      // `boundButton`). NOT DONE: the keys and the buttons set are in no save (O355).
-      if (deed.device === KEY_DEVICES[1]) { bindings = { ...bindings, controller: boundButton(bindings.controller, capsFamily(), String(deed.action), Number(deed.slot), String(deed.key)) }; return true; }
-      if (deed.device !== KEY_DEVICES[0]) return false;
-      bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
+      // `boundButton`). The keys are the account's, written at once (OWED O355); a page that reads only
+      // writes none (exact-rules l.129, H6), and a page with no save holds them while it stands.
+      if (deed.device === KEY_DEVICES[1]) bindings = { ...bindings, controller: boundButton(bindings.controller, capsFamily(), String(deed.action), Number(deed.slot), String(deed.key)) };
+      else if (deed.device === KEY_DEVICES[0]) bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
+      else return false;
+      if (saves !== null && !readsOnly()) keepKeys(saves, bindings);
       return true;
     }
     if (deed.type === RESET_KEYS) {
       const { [String(deed.device) as keyof Bindings]: _gone, ...rest } = bindings;
       void _gone;
       bindings = rest;
+      if (saves !== null && !readsOnly()) keepKeys(saves, bindings);
       return true;
     }
     const after = change(account(), deed);
