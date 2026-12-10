@@ -3,7 +3,7 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
-## LAND-7 33: THE HORSE-THIEF'S HOUNDS' COPIES CANNOT BE PINNED, HELD ON THE REAL LOOP; ITS TODO LIFTED (Dec 10, 2026; written 11:32 AM MT, the clock read; one line mended 11:34 AM)
+## LAND-7 33: THE HORSE-THIEF'S HOUNDS' COPIES CANNOT BE PINNED, HELD ON THE REAL LOOP; ITS TODO LIFTED (Dec 10, 2026; written 11:32 AM MT, the clock read; one line mended 11:33 AM, by the clock read before and after that commit)
 
 A piece of the land's own order (tests of tests/lands/la7), picked by me while no order waits (addendum 052, rule 24).
 The plan's clause: game-plan/boss-cards/LA7-gloaming-glade.md l.196, "The Horse-Thief's own shadow is never a Fae
