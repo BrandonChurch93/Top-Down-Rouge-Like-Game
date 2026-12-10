@@ -290,6 +290,9 @@ interface Memo {
   air: boolean;
   /** Whether it stood open at the tick it was last seen alive: its fight open on it (State.boss: `open`, and the fight's own body, `enemyId`) and its living item's word of state the opening's (STATE_OPENING). Kept for its death alone. */
   open: boolean;
+  /** Where it stood open at that tick: the first tick of the state it stood in and the tick that state was to end, as its living item said them (model.ts: its act's `since` and `until`); undefined where that item said none, and where it stood not open. Kept for its death alone. */
+  openSince: number | undefined;
+  openUntil: number | undefined;
   /**
    * Where its owner said it is at the tick it was last seen alive (Enemy.pose; undefined on the ground, the
    * word 'ground' and no word being one), and the first tick the scene saw it with that word.
@@ -410,6 +413,16 @@ export interface DeadBody {
    * is the painter's.
    */
   open: boolean;
+  /**
+   * On a body that died in its opening (`open`): the two ticks of the state it stood in, as its living item
+   * said them at the last tick the scene saw it alive: the state's first tick and the tick it was to end
+   * (the lead's ct46 of Dec 10, 2026, 2:02 AM MT; src/contracts/world.ts at the contract builder's 30474365,
+   * l.415 to l.423: "AN ITEM THAT SAYS THAT BIT SAYS TOO `stateSince` and `until`"), so that its painter
+   * knows how far the opening's show had run at the blow. Undefined where the living item said none, and on
+   * every body that says no `open`.
+   */
+  openSince: number | undefined;
+  openUntil: number | undefined;
   /** On a part that died with its boss alone (partFell): how it stood at the last tick the scene saw it alive (Enemy.stand); undefined with no word. */
   stand: PartStand | undefined;
 }
@@ -541,7 +554,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, openSince: undefined, openUntil: undefined, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -572,6 +585,8 @@ export class BodyMoments {
       frozen: m !== undefined && m.frozen,
       air: m !== undefined && m.air,
       open: m !== undefined && m.open,
+      openSince: m ? m.openSince : undefined,
+      openUntil: m ? m.openUntil : undefined,
       stand: undefined,
     };
     this.dead.push(dead);
@@ -619,7 +634,7 @@ export class BodyMoments {
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
         radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
-        frozen: m.frozen, air: m.air, open: false, stand: m.stand,
+        frozen: m.frozen, air: m.air, open: false, openSince: undefined, openUntil: undefined, stand: m.stand,
       };
       let at = this.dead.length;
       for (let k = 0; k < this.dead.length; k++) {
@@ -641,7 +656,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, openSince: undefined, openUntil: undefined, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -656,6 +671,9 @@ export class BodyMoments {
       // the opening as that item's `state` (saidState), kept for its death.
       const fight = state.boss;
       m.open = fight ? fight.open && fight.enemyId === e.id && saidState(e, fight) === STATE_OPENING : false;
+      // The two ticks its living item says with that word (model.ts: its act's own), kept with the bit alone.
+      m.openSince = m.open && e.act ? e.act.since : undefined;
+      m.openUntil = m.open && e.act ? e.act.until : undefined;
       // Where it is: a word that changed began on this tick (the ground's too).
       const pose = poseWord(e.pose);
       if (pose !== m.pose) {

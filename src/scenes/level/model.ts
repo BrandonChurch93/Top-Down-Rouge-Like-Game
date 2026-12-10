@@ -4012,6 +4012,13 @@ export class SceneModel {
       // 'aloft' alone (above).
       // To undo: this one line.
       if (d.open) it.flags |= FLAG.open;
+      // With the bit, the two ticks of the state it stood in, as its living item said them at that tick
+      // (bodies.ts, DeadBody.openSince: the lead's ct46 of Dec 10, 2026, 2:02 AM MT), so that its painter
+      // goes on from the key the opening's show stood on at the blow. Absent where the living item said none
+      // and on every dead body with no bit; no word of `state` beyond 'aloft' and no `card` comes with them.
+      // To undo: these two lines.
+      it.stateSince = d.openSince;
+      it.until = d.openUntil;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
       it.stand = d.stand;
       it.picture = this.pictureOf(d.tougher, d.id, fight);
