@@ -72,6 +72,7 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, pro
 import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, DataId, Enemy, HazardFigure, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
+import { groundAt, hideGround, showGround } from './grounds';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
@@ -448,9 +449,11 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   guardTurn: number | null;
   /**
    * Call to Arms: the neutral trails the land's signature runs to the entry marks (WarlordSeams.marksOf),
-   * from the lock to the tick they end. Null: none.
+   * from the lock to the tick they end. Null: none. `grounds`: the ids of the fight's grounds that show
+   * them (BossFight.grounds; `showTrails`), where the land gave the word of their look and a trail is a
+   * shape a ground may lie in; the key absent where none is shown.
    */
-  trails: { shapes: HazardShape[]; from: Tick; until: Tick } | null;
+  trails: { shapes: HazardShape[]; from: Tick; until: Tick; grounds?: number[] } | null;
   /** The guards whose banner glow a stagger took (Stagger.noGlow), while the stagger's stand lasts. */
   noGlow: number[];
   /** The guards a stagger paused, and the tick each pause ends (Stagger.hold). */
@@ -515,6 +518,53 @@ interface GuardLook {
   radius: number;
 }
 
+/** The first id a ground is given, and the step to the next (ids of a list, no number of the game). */
+const FIRST_ID = 0;
+const NEXT_ID = 1;
+
+/** True for the contract's four first shapes (Shape), in which alone a ground may lie (FightGround.shape). */
+function groundShape(shape: HazardShape): shape is Shape {
+  return shape.kind === 'circle' || shape.kind === 'capsule' || shape.kind === 'sector' || shape.kind === 'ring';
+}
+
+/**
+ * The trails of a call, shown (the mapper's row O2238; the contract's BossFight.grounds, FightGround): where
+ * the land's signature gave the word of their look (WarlordSeams.marksOf's `ground`), each trail joins the
+ * fight's grounds under that word from the lock's tick (`since`) to the tick the trails end (`until`), a
+ * copy of its shape, so that the picture may read it; the ids stand in the bag (`trails.grounds`). The
+ * grounds hurt nobody and no rule reads them (LA4-scorched-wastes.md l.160 "never deals damage from the sand
+ * trails"). Nothing where the land gave no word, and nothing for trails that would end on the tick they
+ * begin (a ground stands "only while `until` is ahead of the world's tick").
+ * PICK (FightGround: "no two grounds of one list say the same" id, "a whole number its owner gives", names
+ * no way two owners of one list keep apart): each trail takes the lowest id that no ground of the list says
+ * on the lock's tick, and keeps it while it stands; a ground a signature shows beside them keeps its own.
+ * PICK (FightGround.shape is one of the four first shapes; a trail may be any shape of the contract, row
+ * O895): a trail that is a box or a holed shape is shown by no ground and stays in the bag alone.
+ */
+function showTrails(fight: BossFight, own: WarlordOwn, kind: string | undefined, tick: Tick): void {
+  const trails = own.trails;
+  if (!trails || kind === undefined || kind === '' || trails.until <= tick) return;
+  const ids: number[] = [];
+  let id = FIRST_ID;
+  for (const shape of trails.shapes) {
+    if (!groundShape(shape)) continue;
+    while (groundAt(fight, id) !== undefined) id += NEXT_ID;
+    showGround(fight, { id, kind, shape: { ...shape }, since: trails.from, until: trails.until });
+    ids.push(id);
+  }
+  if (ids.length > 0) trails.grounds = ids;
+}
+
+/**
+ * The trails are over or given up: out of the bag, and their grounds out of the fight's list in the same
+ * step (FightGround: "its owner takes it out in its own step of the tick `until`, ... and at once where the
+ * fight gives it up (a Rise again, the death, the fight's end)"). Nothing where none stand.
+ */
+function dropTrails(fight: BossFight, own: WarlordOwn): void {
+  for (const id of own.trails?.grounds ?? []) hideGround(fight, id);
+  own.trails = null;
+}
+
 const lookCache = new WeakMap<SimData, Map<number, GuardLook[]>>();
 
 /**
@@ -565,14 +615,14 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /** The bag forgets the guards that fell and the hastes that ran out. */
-  function tidy(state: State, own: WarlordOwn): void {
+  function tidy(state: State, fight: BossFight, own: WarlordOwn): void {
     const tick = state.clock.tick;
     const alive = (id: number): boolean => state.enemies.some((e) => e.id === id && !e.gone);
     if (own.guards.some((g) => !alive(g.id))) own.guards = own.guards.filter((g) => alive(g.id));
     if (own.hasted.some((h) => tick >= h.until || !alive(h.id))) own.hasted = own.hasted.filter((h) => tick < h.until && alive(h.id));
     if (own.paused.some((h) => tick >= h.until || !alive(h.id))) own.paused = own.paused.filter((h) => tick < h.until && alive(h.id));
     if (own.noGlow.some((id) => !alive(id))) own.noGlow = own.noGlow.filter(alive);
-    if (own.trails && tick >= own.trails.until) own.trails = null;
+    if (own.trails && tick >= own.trails.until) dropTrails(fight, own);
   }
 
   function spendAll(state: State, own: WarlordOwn): void {
@@ -639,7 +689,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     own.banner = plantAt(own, body);
     own.marks = entryMarks(state, fight, kit, own.aim);
     let tellS = tellSeconds(ctx.data, own, c.tellS);
-    own.trails = null;
+    dropTrails(fight, own);
     const land = seamsFor(state)?.marksOf?.(state, ctx, fight, body) ?? null;
     if (land) {
       const ring = fight.ring!;
@@ -658,6 +708,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (land.trailS > tellS) tellS = land.trailS;
       const from = state.clock.tick;
       own.trails = { shapes: land.neutral, from, until: from + ctx.ticks(land.trailS) };
+      showTrails(fight, own, land.ground, from);
     }
     tell(state, ctx, own, 'call', tellS);
     // T49: the call's entry marks in the contract's word, the kit's or the land's, from this tick, the tick
@@ -741,7 +792,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       spendAll(state, own);
       if (own.phase === 'tell') {
         own.marks = [];
-        own.trails = null;
+        dropTrails(fight, own);
       }
       own.gust = 0;
       own.passed = [];
@@ -2029,7 +2080,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const heaving = own.phase === 'raise';
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
-        tidy(state, own);
+        tidy(state, fight, own);
         // The hits on the standard since the last tick, before anything else of this one.
         tend(state, ctx, fight, body, false);
         ringClapper(state, ctx, fight, body);
@@ -2088,7 +2139,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.gust = 0;
       own.passed = [];
       own.guardsHeldUntil = tick;
-      own.trails = null;
+      dropTrails(fight, own);
       own.noGlow = [];
       own.paused = [];
       own.noHaste = false;
@@ -2159,6 +2210,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const own = warlordOwn(fight);
       // T49: a call the death breaks off is told no more, at once (BossFight.entryMarks).
       keepEntryMarks(fight, false, state.clock.tick, state.clock.tick);
+      // Its trails leave the fight's grounds with it (FightGround: "at once where the fight gives it up").
+      dropTrails(fight, own);
       const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
       standLeft(part);
       if (part) fadePart(state, ctx, part);

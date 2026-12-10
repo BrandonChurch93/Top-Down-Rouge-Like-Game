@@ -52,12 +52,12 @@ function lines(f: { fight: F['fight'] }): Shape[] {
 }
 
 /** A Warlord whose land answers the test's trails, with the word or without it; at the lock of its first call. */
-function atLock(extra: Partial<WarlordSeams> = {}, word: string | undefined = WORD, shapes?: (f: { fight: F['fight'] }) => HazardShape[]): F {
+function atLock(extra: Partial<WarlordSeams> = {}, word: string | null = WORD, shapes?: (f: { fight: F['fight'] }) => HazardShape[]): F {
   const f: F = roleFixture(war({
     marksOf: (_s, _c, fight) => {
       const ring = fight.ring!;
       const neutral = (shapes ?? lines)({ fight });
-      return { marks: [{ x: ring.x - ring.r / 2, y: ring.y + ring.r / 2 }, { x: ring.x - ring.r / 2, y: ring.y - ring.r / 2 }], neutral, trailS: TRAIL_S, ...(word === undefined ? {} : { ground: word }) };
+      return { marks: [{ x: ring.x - ring.r / 2, y: ring.y + ring.r / 2 }, { x: ring.x - ring.r / 2, y: ring.y - ring.r / 2 }], neutral, trailS: TRAIL_S, ...(word === null ? {} : { ground: word }) };
     },
     ...extra,
   }), 'Warlord');
@@ -137,7 +137,7 @@ describe('the Warlord\'s neutral trails among the fight\'s grounds (row O2238; L
   });
 
   it('hold 6, no word, no ground: a land that gives no word of the look keeps its trails in the bag alone, and the fight says no key', () => {
-    const f = atLock({}, undefined);
+    const f = atLock({}, null);
     expect(warlordOwn(f.fight).trails!.shapes).toEqual(lines(f));
     expect(Object.keys(warlordOwn(f.fight).trails!).sort()).toEqual(['from', 'shapes', 'until']);
     expect(f.fight.grounds).toBeUndefined();

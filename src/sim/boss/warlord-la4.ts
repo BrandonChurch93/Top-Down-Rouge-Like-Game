@@ -171,7 +171,7 @@ export function outriderFork(): Signature<WarlordSeams> {
         });
         if (own.fork.length === 0) return null;
         const once = own.fork.map((m) => ({ x: m.x, y: m.y }));
-        return { marks: [...once, ...once], neutral, trailS: ctx.data.number('sandkhan.fork_trail_s') };
+        return { marks: [...once, ...once], neutral, trailS: ctx.data.number('sandkhan.fork_trail_s'), ground: FORK_TRAIL_KIND };
       },
 
       /**
