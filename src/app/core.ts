@@ -1515,6 +1515,8 @@ export function createCore(options: CoreOptions): Core {
    * (game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`, or `Dusk Knight is open
    * in another tab` read-only notice"), else a profile's with no ride kept (game-plan/SCREENS-menus.md l.544:
    * "`No saved run.` in Settings only"). Null for the plain group, and on a page with no save.
+   * PICK (game-plan/GAME-PLAN-settings.md l.67; game-plan/SCREENS-menus.md l.544: no composed form holds both a
+   * banner and the no-ride line): the trouble's form stands before the no-ride form.
    */
   function saveForm(): string | null {
     const trouble = troubleNow();
@@ -2694,8 +2696,9 @@ export function createCore(options: CoreOptions): Core {
       if (!made || menu.id !== SETTINGS || aside) return;
       const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
       const group = SETTINGS_SAVE.slice(GROUP.length);
-      // Under a trouble the group stays as composed for the trouble: the form with the line holds no banner, and
-      // Retry save does not leave a page that cannot save (the lead's row sa62 (b)).
+      // PICK (game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`"; no composed
+      // form holds both a banner and the "copied" line): under a trouble the group stays as composed for the
+      // trouble, and the line is not shown; Retry save does not leave a page that cannot save (the lead's row sa62 (b)).
       if (troubleNow() !== undefined) return;
       // The line stands on the Save group as it is shown outside a run (the one form composed with it).
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
