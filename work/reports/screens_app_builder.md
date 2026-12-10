@@ -1,3 +1,51 @@
+## THE HANDS' HEAD, SECOND FORM: THE JOIN UNDER IT, THE HANDS' LATER HEADS, AND MY LINES (Dec 10, 2026, 3:42 AM MT, clock read)
+
+Line agent/screens-t62-hands. Code measured: cff324f8615e521a35f4d44b2d3f758c78815e42. Over the first form aadd5988 (the block under this one).
+src/data/MANIFEST.json and the stored rides: moved by the merge of main 817cc4b7 alone (c7c5430f, in the first form); by no commit of mine, of a hand, of the kit or of the third helper (the lead's own form check l822 on the join says 0 paths).
+Under it now: THE JOIN d20f023504581e71a9ab2c1cd47a25ff48c2b260 (my third head 4d2c51aa, the third screens helper's c2ce29c3, the kit's one head b8a3a66a), merged at 940701ed; one path knotted, pipeline/PICTURE-MEMORY.tsv, made again by its own tool; parts/PARTS.json made again by `npm run parts`.
+
+### 1. MINE, red first
+- 3e9e194a RED (tests/ui/border-danger.test.ts 4 failed, 8 passed), 8374e65b GREEN: A GATE'S MARK STANDS BESIDE THE BOSS'S MARKER, never under it (O1372's meeting; floor reader 6's red 1092eded: the gate's mark lay over the boss's marker on 86 ticks of 2,009 wide, 99 iPad, 215 sideways phone). src/ui/border-danger.ts `besideMarker`, src/ui/edge-marker.ts `borderSpan`. After: 0 ticks in the four windows.
+- 719edaf4: the screens' signals reach the sound (O73, O202): the weapons helper's core-lines.patch as mailed (the scaffold builder said no NO), my lines of src/app/game.ts (the door, a tap, the page hidden, the settings moved, the focus moved).
+- c4b4bfb5: the pipeline builder's two call lines (compose.ts `artLaid`, paint.ts `artSprite`) and the weapons helper's role lines (Control.role, CoreOptions.roleOf, the page's answer).
+- cff324f8: A KEY SET ON A ROW OF REMAP KEYS IS THE KEY THAT PLAYS (O2598, a fault of the first ten minutes): Core.bindings(), Core.heard(key), the deed `bind` in done(), and the page's four lines, over floor reader 9's readers and red (6f2b6b61; 4 of 7 red until these lines).
+- 959bd8d7: two reds of floor reader 7's measures taken out of the head (no red lands); their shas stay the proof: 46f9448c (O1634), 5193ecc4 (O876's border half).
+
+### 2. THE HANDS' HEADS LAID SINCE THE FIRST FORM
+| hand | head | rows | what moved |
+|---|---|---|---|
+| floor reader 6 | 1092eded | O877 (the Swoop's case, green), O1372 (the meeting, RED, cured by me above) | tests alone |
+| pipeline builder | 6e1dfd5c, 28ce04ca | O1501, O2114, O1502, O1503, O1598 | new src/ui/menu-pictures.ts, art-fill.ts; item-art.ts; tests |
+| weapons helper | 6121c6af, 3a339687 | O73, O202 | new src/app/sound-signals.ts, sound-door.ts; tests |
+| elites builder | 9a5224ea | O920 | tests/app/cued-page-check.mjs (a node file, in no list) |
+| tools builder | 974b0ca8, 791638a5 | O207, O597, O539, O844, O583, O499, O573, O572 HELD by tests; O904 STANDS in two kinds | tests alone |
+| floor reader 7 | 5193ecc4 | O1802, O1373, O799, O853 held by tests; O1634 and O876's border half RED (taken out, cures owed) | tests alone |
+| floor reader 10 | 23936041 | O1745 | src/ui/item-art.ts one line; test |
+| floor reader 9 | 1c474f34 | O2598 | src/app/inputs/keyboard.ts, intents.ts; test |
+No merge met a conflict but the join's one tsv. NOT LAID: floor reader 2's 7ada0189 (O1829, red; the cure lent to floor reader 6); floor reader 8's rows (not handed in); the scaffold builder's 28aa4e58 (his own line to the lead).
+
+### 3. MEASURED on cff324f8, my machine, each run alone and niced
+- npx tsc --noEmit 0.
+- 12 files 114 passed (the sound's, the menus' pictures', the item art's, cross-fade, choice-art-sideways) before the join went under.
+- After the join and the remap lines: 39 files, 377 passed, 3 expected fail (inputs, remap-road, remap-key-played, turn-keys, core, no-dead-control, sound-lines, sound-signals, border-danger, edge-marker, gate-marks-meet, lane-chevron-ride, the guard tests/ui/patience, save-wiring, trouble, tests/doorways whole).
+- node pipeline/art/ui_kit.mjs --check: 257 parts on 255 pictures, 260 files, 29,679,348 bytes, whole. npm run parts -- --check PASS.
+- THE PICTURE LEDGER: peak 299.7 MB of 300 MB, PASS, 0.3 MB under the line (the join alone 293.7; the first form 298.9). The next picture that lands breaks it: said to the lead.
+- npm run build 0; hostcheck PASS; dist identity 149fe02c164855dbcb9310c39aa07f12abbeb225f5bf7bb5727e4e26f27d6cb0.
+- node tests/app/page-check.mjs only=live: all passed, the four windows, page faults 0 (the sound's door is on the page now). node tests/app/cued-page-check.mjs: PASS (8 of 8, wide).
+NOT RUN by me on it: the quick list (asked of the tools builder), tests/app/level-up-show alone and the whole page check (asked of floor reader 10), the whole npm test, the files that read assets-src whole (floor reader 5's machine).
+
+### 4. PICKS, each marked where it stands
+- Mine: the order on the border (chevrons, gates' marks, the boss's marker on top) and the gate BESIDE the boss's marker (src/ui/border-danger.ts). The bars that are parts for O1829: only those of bodies that carry a marker (given to floor reader 6).
+- Pipeline builder: a picture that FILLS its box is drawn larger than its file (the land's: 1.15 computer, 1.53 sideways phone, 1.63 iPad, 2.72 upright phone; src/ui/art-fill.ts l.9, l.33; undo l.35). IT CROSSES THE LEAD'S RULING OF DEC 6 and is his to rule; a row for the sheets builder. The marker's one name (SCREENS-menus.md l.499). The Stable's well by screen_id UI76. NOT BUILT: stretch, anchor, the pictures of Lands 2 to 8.
+- Floor reader 9: the rows' own keys typed in keyboard.ts and held to the composed list's caps by the test; a context of l.307 is a ground of the readers; Space and Tab stay the Confirm and the focus while a slot listens; the other slot is left empty at a swap with an empty one.
+- Floor reader 10: src/ui/item-art.ts l.96. `node tools/picks.mjs --check` exits 1 on this line by rows of the hands (work/PICKS.md is the lead's).
+- Weapons helper: ten, in his report (work/reports, his block). NOT DONE by his word: no press sound on the run's plain buttons, resultsLine won, taskDone, the ending of a screen.
+- Elites builder: two, in his file's head. His finding (the first drawing after a change of Guide arrows is laid before the scene is told) is weighed: one frame, said by the check as SAID, held by no line; no player meets it as a fault.
+- Tools builder: the kept list of the guard (19 files; two of them mine, tests/app/hand-ahead and hand-ahead-file, given to him to bring under a named limit).
+
+### 5. OWED BY ME AFTER THIS HEAD, a failing test standing for each
+O1829 (reader 2's 7ada0189; the cure with reader 6), O876's border half (reader 7's 5193ecc4), O904 (a) the chest's ribbons and (b) the boss bar's hatch, O1634 the upright phone's hand (the carried files' lay: to the look sample), then the lead's order: R48 (c), O893 (b).
+
 ## THE HANDS' HEAD: THE LENT HANDS' FINISHED PIECES LAID OVER MAIN 817cc4b7, AND MY OWED LINES, RED FIRST (Dec 10, 2026, 2:44 AM MT, clock read; a record in the making, the hand-in's mail names the head)
 
 Line agent/screens-t62-hands, over my O1666 head 360d0f6d230b65eaffd83e71f8c6b77be943359b. By the lead's sa41 (1:54 AM): each hand built on its own line over main 817cc4b7, a failing test first, and handed me ONE head; I measure and lay.
