@@ -264,3 +264,34 @@ describe('freePlaceAlong where the way out of one solid ends in the pad of the n
     }
   }
 });
+
+describe('freePlace where the way out of one raised solid ends in the pad of the next (Contract 3B, FieldModule.freePlace: "free of every solid")', () => {
+  for (const farFirst of [false, true]) {
+    for (const radius of RADII) {
+      it(`a thing of radius ${radius} under the near one, the ${farFirst ? 'far' : 'near'} one raised first: the place given is free of both by the knight's way, and freePlace leaves it as it is`, () => {
+        const f = fieldFixture();
+        const clear = wayClear(f.ctx);
+        const rho = radius + clear;
+        // A place of the open field with no solid of the level within the whole of what is asked.
+        const wide = (R + rho) * TWO * TWO;
+        const at = freePlace(f.state, f.ctx, { x: f.state.view.w, y: 0 }, wide);
+        expect(solidsNear(f.state, f.ctx, at, wide)).toEqual([]);
+        // The far one: past the thing's own pad from where it lies, and nearer than the two pads together.
+        const apart = ((R + rho) * (TWO + 1)) / TWO;
+        const far = { x: at.x + apart, y: at.y };
+        for (const p of farFirst ? [far, at] : [at, far]) raise(f, p);
+        // The thing lies half the near one's radius toward the far one: its nearest way out is toward it.
+        const pos = { x: at.x + R / TWO, y: at.y };
+        // The bed: the far one is not within the thing's own pad of where it lies, and the near one's way out ends in the far one's pad.
+        expect(solidGap(circle(far), pos.x, pos.y, 0)).toBeGreaterThan(rho);
+        expect(solidGap(circle(far), at.x + R + rho, at.y, rho)).toBeLessThan(0);
+        const to = freePlace(f.state, f.ctx, pos, radius);
+        for (const p of [at, far]) expect(solidGap(circle(p), to.x, to.y, radius), `given ${to.x}, ${to.y}`).toBeGreaterThanOrEqual(clear - hair(clear));
+        // No farther off than the straight way out of the near one on its other side, past the place it lay.
+        expect(Math.abs(to.x - pos.x) + Math.abs(to.y - pos.y)).toBeLessThanOrEqual(R + rho + R / TWO + hair(at.x));
+        const kept = freePlace(f.state, f.ctx, to, radius);
+        expect(Math.abs(kept.x - to.x) + Math.abs(kept.y - to.y)).toBeLessThanOrEqual(hair(to.x));
+      });
+    }
+  }
+});
