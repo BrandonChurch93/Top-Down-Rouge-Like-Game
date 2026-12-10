@@ -141,7 +141,11 @@ export interface WorldItem {
    * (-pi, pi]; not mirrored by `facing`. It stands in every state of an act: for a boss of a role the
    * fight's frame writes the way on every tick from its bag's aim, so at rest and walking it is the last
    * aim. 0 where the body has no act or its way has no length: an aim straight to the right and no aim
-   * read the same. On a dead body that says `diedIn` (see `state`): the aim its living item last said.
+   * read the same. On a dead body (the lead's ct48 of Dec 10, 2026, 2:57 AM MT): the `angle` its living
+   * item said at the last tick the scene saw it alive, so that a body turned to its heading falls the way
+   * it flew (src/world/bodies/regular.ts, headingOf) and one that says `diedIn` (see `state`) keeps the aim
+   * it had at the blow. Written by the scene from the sha of that order on; before it a dead body's is 0.
+   * To undo: this sentence.
    */
   readonly angle: number;
   readonly arc: number;
@@ -417,9 +421,9 @@ export interface WorldItem {
    * dead item of a body of a fight (its `enemyId` or one of its `enemyIds`) says `diedIn`, the word of
    * `state` its living item said at the last tick the scene saw it alive, and with it `stateSince`,
    * `until` and `card` as that item said them: the first tick of the state it stood in, the tick that
-   * state was to end, the code of the card it played; and its `angle` is that item's, the aim it had at
-   * the blow, where every other dead body's is 0. With `deadAt` a painter reckons the picture the body
-   * showed at the blow, `until` less `deadAt` as `until` less the picture's tick of a living body
+   * state was to end, the code of the card it played; and its `angle`, as every dead body's (see
+   * `angle`), is that item's: the aim it had at the blow. With `deadAt` a painter reckons the picture the
+   * body showed at the blow, `until` less `deadAt` as `until` less the picture's tick of a living body
    * (game-plan/ENEMIES-bosses.md l.223, "a tiny freeze", which holds the picture of the blow). `diedIn` is
    * absent where the living item said no state, and on every other dead body; the three are absent
    * without it, and each where the living item said none. `state` itself stays the one word 'aloft' or
