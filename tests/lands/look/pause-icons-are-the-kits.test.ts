@@ -28,8 +28,10 @@
 //      composed for a paused run (`save_from_pause`, src/app/core.ts `settingsMoment`), and where a window
 //      holds it with the HUD under the dim, the page lays that HUD with the lord's mark. Held: the HUD is laid
 //      by a tab composed for a paused run alone.
-//      THE CLAUSE THAT FAILS TODAY (an expected fail, counted in tests/tools/skips.list.ts): the readings of
-//      that HUD are the run's own. They are not: the page shows the health, level, clock, gold and kills the
+//      THE CLAUSE THAT FAILED UNTIL ITS CURE (an expected fail under the screens' second helper until his cure
+//      in src/ui/binders/settings.ts, `bindHud` where the page holds a ride; the mark and its row of
+//      tests/tools/skips.list.ts are taken out in this sha, which rides only where that cure lies): the readings of
+//      that HUD are the run's own. Before the cure they were not: the page showed the health, level, clock, gold and kills the
 //      file was composed with, over a run that holds none of them (the binder of the Settings binds no HUD,
 //      src/ui/binders/settings.ts; the binder of the Credits does for the same viewing, src/ui/binders/credits.ts:
 //      "Over a paused run ... the HUD under the dim is the run's own"; the Settings opened from Pause lie "over
@@ -276,14 +278,14 @@ describe(`the look sample, ${LINES}: the icons of the Pause are the kit's own pi
     expect(new Set(read.map((t) => t.family)).size, 'every judged window is ridden').toBe(FAMILIES.length);
     for (const t of read) if (t.marks > 0) expect(t.moment.endsWith(FROM_PAUSE), `${t.window}, ${t.tab}: the moment ${t.moment} lays the HUD`).toBe(true);
     expect(read.some((t) => t.marks > 0), 'a tab composed for a paused run lays the mark').toBe(true);
-    // The clause after this one is an expected fail: that it fails by its readings and not by having none is held here.
+    // The clause after this one was an expected fail until its cure: that it reads readings at all is held here.
     expect(read.filter((t) => t.marks > 0).every((t) => t.readings.length > 0), 'each such tab holds readings of the HUD').toBe(true);
   }, WALK_MS);
 
-  // EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29, of the measure before this one: "a plain red
-  // cannot ride in a round ... make it an expected fail with a row in the list of skips"). The owner of the cure
-  // takes the mark and the row of tests/tools/skips.list.ts out in the sha of the cure: the clause is then a plain test.
-  it.fails('EXPECTED FAIL settings.174 (game-plan/LEAD-RULINGS.md LR398, the Settings opened from Pause lie over the frozen run; the cure is screens_helper_2\'s, src/ui/binders/settings.ts, not ordered): where the Settings opened from Pause lay the HUD under the dim, its readings are the run\'s own', () => {
+  // Until its cure this clause was an expected fail (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29); the cure is
+  // the screens' second helper's (src/ui/binders/settings.ts binds the HUD where the page holds a ride), and the
+  // mark and its row of tests/tools/skips.list.ts are out: a plain test.
+  it('settings.174 (game-plan/LEAD-RULINGS.md LR398, the Settings opened from Pause lie over the frozen run): where the Settings opened from Pause lay the HUD under the dim, its readings are the run\'s own', () => {
     const read = roadWalked();
     const faults: string[] = [];
     let told = 0;
