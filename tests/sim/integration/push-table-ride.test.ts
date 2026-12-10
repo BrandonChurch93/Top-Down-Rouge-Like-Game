@@ -38,11 +38,23 @@
 //   of each share the ride's pushes were asked at, one push at least moved its body by the whole of it:
 //     its move lies no farther from the push alone than the longest step a body of its kind took on this
 //     ride with no push on it;
+//   l.112, "clip displacement along the line ... against terrain": a push on whose line the contract's own
+//     reader of the solids (`firstHit` over `solidsOf`, the solids that stop this body by the contract's
+//     words) finds a solid entered at a share of it carries its body along that line no farther than the
+//     share and a step of its own;
+//   l.112, the same: a push on whose line the reader finds no solid, on a body in no tell and no strike,
+//     with no ring locked, carries its body along its line by its whole length, less a step of its own;
 //   the watch moved nothing; and the bed's guards find no fault.
-// PRINTED AND ASKED OF NOTHING: how many pushes left their body short of the whole by more than a plain
-// step. l.112 clips a push "against terrain or arena edges"; the watch does not read the walls, so a short
-// push is counted and not judged.
-// NOT HELD HERE: the clip itself (tests/sim/enemies/clip.test.ts, on a fixture); "counting same-direction
+// A STEP OF ITS OWN is the watch's bound, no figure of the rule: a body walks and is parted from its
+// neighbours in the same move, after its push. The bound is twice the longest step a body of its kind took
+// on the ride in a move with no push on it. MEASURED Dec 10, 2026, 11:25 AM MT by a throwaway probe: after a push
+// on a free line a body lay a little farther off the push alone than the longest step with no push, so
+// the single longest step is too tight a bound, and the first writing of this file counted such pushes
+// "short" that were not (the figures: work/INTEGRATION.md).
+// A SOLID LEFT is asked of nothing: a body that stands against a solid and is pushed off it (the reader
+// says share 0 and a normal along the push) is the enemies' own pick (src/sim/enemies/clip.ts); counted.
+// NOT HELD HERE: the clip at the wall of a locked ring (no ring locks in these halves) and at a guard's
+// post; the clip's own sums (tests/sim/enemies/clip.test.ts, on a fixture); "counting same-direction
 // effects as strongest only" and "take the longest then stable event ID" (the watch does not see the
 // distance a weapon asked, only the share and what waits); which weapon asked; the rider's own push
 // (`enemies.push`, Rise again: not called on these rides); the push of a rallied regular, of a giant, a
@@ -53,8 +65,8 @@
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { catalogue, proseNumber, rosters } from '../../../src/data/index';
-import { ZOOM_NONE, buildModules, levelId, ticksOf } from '../../../src/sim/index';
-import type { Modules, RunStart } from '../../../src/sim/index';
+import { GATE_PASSER, ZOOM_NONE, buildModules, firstHit, fliersSolids, levelId, solidsOf, stopsGround, ticksOf } from '../../../src/sim/index';
+import type { Enemy, Modules, RunStart, State } from '../../../src/sim/index';
 import { BED_SEEDS, FightRider, StandRider, bedRun, data, start } from './bed';
 import type { BedRider, BedRun } from './bed';
 import { rideLimit } from './limits';
@@ -105,11 +117,32 @@ function shownOf(body: string): string | null {
 interface Ask { tick: number; id: number; form: string; heavy: boolean; part: string; share: number }
 /**
  * One push that waited on a body at a move: the step of the move, the body and its kind, the part of its
- * card, the step the push is of, its length, how far its move lies from the push alone (`rest`), and
- * whether a push still waited on it after the move.
+ * card, the step the push is of, its length, how far its move lies from the push alone (`rest`), whether
+ * a push still waited on it after the move, how far it moved along the push's line (`along`, in L), what
+ * the contract's reader of the solids said of the line before the move (`way`), and whether a ring stood
+ * locked.
  */
 interface Waited {
   tick: number; id: number; kind: string; part: string; of: number; length: number; rest: number; after: boolean;
+  along: number; way: Way; ring: boolean;
+}
+/**
+ * The line of a push by the contract's reader: `free`, no solid on it; `entered`, a solid met at the share
+ * `t` of it, the push going into the solid; `left`, the body stands against a solid and the push goes off it.
+ */
+interface Way { is: 'free' | 'entered' | 'left'; t: number }
+/** The solids that stop a body, by the contract's words (src/sim/contract/solids.ts): a flier's, a gate passer's, or all. */
+function solidsFor(state: State, e: Enemy): ReturnType<typeof solidsOf> {
+  const all = solidsOf(state);
+  if (e.pose === 'air') return fliersSolids(all);
+  return e.passesGates === true ? all.filter((solid) => stopsGround(solid, GATE_PASSER)) : all;
+}
+function wayOf(state: State, e: Enemy, push: Waiting): Way {
+  const hit = firstHit(solidsFor(state, e), e.pos.x, e.pos.y, e.pos.x + push.x, e.pos.y + push.y, e.radius);
+  if (hit === null) return { is: 'free', t: ONCE };
+  const out = hit.nx * push.x + hit.ny * push.y;
+  if (hit.t > NONE || out < NONE) return { is: 'entered', t: hit.t };
+  return { is: out > NONE ? 'left' : 'entered', t: hit.t };
 }
 /** A push as it waits in a body's status (the contract's SharedStatus.push), read by its three keys. */
 interface Waiting { x: number; y: number; tick: number }
@@ -146,10 +179,14 @@ function watched(): Watch {
         },
       }),
       move(state, ctx) {
-        const before = state.enemies.filter((e) => !e.gone).map((e) => ({
-          id: e.id, x: e.pos.x, y: e.pos.y, part: e.act?.state ?? 'none', push: waitingOf(e.status),
-          kind: `${e.form} ${shownOf(e.body) ?? e.body}`,
-        }));
+        const ring = state.boss !== null && state.boss.ring !== null && state.boss.ring.locked;
+        const before = state.enemies.filter((e) => !e.gone).map((e) => {
+          const push = waitingOf(e.status);
+          return {
+            id: e.id, x: e.pos.x, y: e.pos.y, part: e.act?.state ?? 'none', push,
+            kind: `${e.form} ${shownOf(e.body) ?? e.body}`, way: push === null ? null : wayOf(state, e, push),
+          };
+        });
         real.enemies.move(state, ctx);
         const tick = state.clock.tick;
         for (const b of before) {
@@ -162,6 +199,7 @@ function watched(): Watch {
           waited.push({
             tick, id: b.id, kind: b.kind, part: b.part, of: b.push.tick, length,
             rest: hypot(dx - b.push.x, dy - b.push.y), after: waitingOf(e.status) !== null,
+            along: length > NONE ? (dx * b.push.x + dy * b.push.y) / length : NONE, way: b.way ?? { is: 'free', t: ONCE }, ring,
           });
         }
       },
@@ -230,10 +268,21 @@ function sharesOf(watch: Watch, id: number, tick: number): number[] {
 function askedAt(watch: Watch, w: Waited): number {
   return Math.max(NONE, ...sharesOf(watch, w.id, w.of));
 }
-/** Whether the push moved its body by the whole of it, within the longest plain step of its kind. */
-function wholeMove(watch: Watch, w: Waited): boolean {
-  return w.rest <= (watch.plain.get(w.kind) ?? NONE) + SLACK;
+/**
+ * A step of a body's own, the watch's bound: twice the longest step a body of its kind took on the ride
+ * with no push on it (of any kind, where none of its kind took one).
+ */
+function ownStep(watch: Watch, kind: string): number {
+  return TWO * (watch.plain.get(kind) ?? Math.max(NONE, ...watch.plain.values()));
 }
+/** Whether the push moved its body by the whole of it, within a step of its own. */
+function wholeMove(watch: Watch, w: Waited): boolean {
+  return w.rest <= ownStep(watch, w.kind) + SLACK;
+}
+/** The rows of the clip: a push whose line enters a solid, one that leaves one, and one on a free line on a body in no tell and no strike with no ring locked. */
+const enters = (w: Waited): boolean => w.way.is === 'entered';
+const leaves = (w: Waited): boolean => w.way.is === 'left';
+const open = (w: Waited): boolean => w.way.is === 'free' && !w.ring && w.part !== 'tell' && w.part !== 'strike';
 
 describe(`the push table on ${ID}: a body is pushed by its class's share, in one step`, () => {
   it('the roster of the first land names the body and the level it is first met on, and the data has shares from nothing to the whole and a cap above nothing', () => {
@@ -255,7 +304,8 @@ describe(`the push table on ${ID}: a body is pushed by its class's share, in one
       console.log(`  he ${how}, seed ${seed}: ${run.steps} steps; ${watch.asks.length} askings: `
         + Object.entries(ROWS).map(([name, is]) => `${name} ${watch.asks.filter(is).length}`).join(', ')
         + `; a regular in a tell or a strike answered nothing ${cardedAsks.filter((a) => a.share === NONE).length}, its class's share ${cardedAsks.filter((a) => a.share !== NONE).length}`
-        + `; ${watch.waited.length} pushes waited at a move, of lengths ${lengths.join(' ')} L; short of the whole by more than a plain step ${watch.waited.filter((w) => !wholeMove(watch, w)).length}`
+        + `; ${watch.waited.length} pushes waited at a move, of lengths ${lengths.join(' ')} L; on a line that enters a solid ${watch.waited.filter(enters).length}, that leaves one ${watch.waited.filter(leaves).length}, on a free line ${watch.waited.filter(open).length}`
+        + `; the farthest a body on a free line lay off its push alone: ${Math.max(NONE, ...watch.waited.filter(open).map((w) => w.rest)).toFixed(TWO + TWO)} L; the nearest any came to its bound, a step of its own: ${Math.min(...watch.waited.filter(open).map((w) => ownStep(watch, w.kind) - w.rest)).toFixed(TWO + TWO)} L`
         + `; the enemies' push called on ${watch.door.size} steps`);
       expect(run.steps, `he ${how}, seed ${seed}`).toBe(WATCH);
       expect(run.capped, `he ${how}, seed ${seed}`).toBe(true);
@@ -263,6 +313,8 @@ describe(`the push table on ${ID}: a body is pushed by its class's share, in one
     const all = RIDES.flatMap((r) => r.watch.asks);
     for (const [name, is] of Object.entries(ROWS)) expect(all.filter(is).length, name).toBeGreaterThan(NONE);
     expect(RIDES.flatMap((r) => r.watch.waited).length).toBeGreaterThan(NONE);
+    expect(RIDES.flatMap((r) => r.watch.waited).filter(enters).length).toBeGreaterThan(NONE);
+    expect(RIDES.flatMap((r) => r.watch.waited).filter(open).length).toBeGreaterThan(NONE);
   });
 
   for (const { how, seed, watch, run } of RIDES) {
@@ -311,6 +363,16 @@ describe(`the push table on ${ID}: a body is pushed by its class's share, in one
         for (const share of shares) {
           expect(watch.waited.filter((w) => askedAt(watch, w) === share && wholeMove(watch, w)).length, `the share ${share}`).toBeGreaterThan(NONE);
         }
+      });
+
+      it('l.112, "clip displacement along the line ... against terrain": a push whose line enters a solid carries its body along it no farther than the share the contract\'s reader gives, and a step of its own', () => {
+        expect(firstSaid(watch.waited.filter(enters).map((w) => (w.along <= w.way.t * w.length + ownStep(watch, w.kind) + SLACK ? ''
+          : `the step ${w.tick}, body ${w.id}, ${w.kind}: a push of ${w.length} L enters a solid at the share ${w.way.t}; the body moved ${w.along} L along it; a step of its own is ${ownStep(watch, w.kind)} L`)))).toBe('');
+      });
+
+      it('l.112, the same: a push on a free line, on a body in no tell and no strike, carries its body along its line by its whole length, less a step of its own', () => {
+        expect(firstSaid(watch.waited.filter(open).map((w) => (w.along >= w.length - ownStep(watch, w.kind) - SLACK ? ''
+          : `the step ${w.tick}, body ${w.id}, ${w.kind}, in ${w.part}: a push of ${w.length} L on a free line; the body moved ${w.along} L along it; a step of its own is ${ownStep(watch, w.kind)} L`)))).toBe('');
       });
 
       it('the bed\'s guards find no fault', () => {
