@@ -343,6 +343,8 @@ function stripsFault(row: Record<string, unknown>, size: [number, number]): stri
   if (row.kind === 'piece' && row.px_per_pt !== undefined) return 'is a floor written as `strips`';
   return null;
 }
+/** What is said of a row whose file another row tells otherwise. */
+const PACK_FAULT = 'names a file that another row tells with other `strips` or with none: a file is a pack for every row that names it or for none';
 const REPEAT_FAULT = `carries a \`repeat\` that is not read (the word is one of ${REPEATS.join(', ')}, on a row of kind frame): the row is drawn with its one stretched run`;
 /** Why a row cannot be drawn, or null. */
 function faultOf(row: unknown): string | null {
@@ -442,8 +444,15 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   if (!isObject(raw)) return { register: NO_KIT, faults: raw === undefined ? [] : ['the register is no object'] };
   const faults: string[] = [];
   const parts: Record<string, KitPart> = {};
+  // A file is a pack for every row that names it or for none (R210, line 1): the files told two ways, one row
+  // with `strips` and another with none or with others. Every row of such a file is left out and said.
+  const told = new Map<string, Set<string>>();
+  for (const row of Object.values(isObject(raw.parts) ? raw.parts : {})) {
+    if (!isObject(row) || typeof row.file !== 'string') continue;
+    told.set(row.file, (told.get(row.file) ?? new Set<string>()).add(JSON.stringify(row.strips ?? null)));
+  }
   for (const [name, row] of Object.entries(isObject(raw.parts) ? raw.parts : {})) {
-    const fault = faultOf(row);
+    const fault = faultOf(row) ?? (isObject(row) && typeof row.file === 'string' && told.get(row.file)!.size > 1 ? PACK_FAULT : null);
     if (fault !== null) { faults.push(`${name} ${fault}`); continue; }
     // A row is never lost for a word the painter cannot read: a `seat` it cannot lay by (ill made, or a word of
     // another kind under that name) and a word of its window that is no family of the window rule are each said
