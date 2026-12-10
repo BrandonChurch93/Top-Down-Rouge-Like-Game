@@ -113,17 +113,25 @@ const offDown = [];
 const offAcross = [];
 const unread = [];
 const screens = new Set();
-for (let step = Math.max(FROM, JUMP); step <= last && looks < MOST; step += JUMP) {
+/** The steps read: JUMP apart, and the ride's last. THE END OF A RIDE: its last step takes it on to the screen of its end (Victory, Defeat, the Revive: src/capture/game-interface.ts `toTick`); no step follows, so that screen is read once and its look is taken as it stands there. */
+const stops = [];
+for (let step = Math.max(FROM, JUMP); step <= last; step += JUMP) stops.push(step);
+if (TO === null && stops[stops.length - 1] !== last) stops.push(last);
+let reached = FROM;
+for (const step of stops) {
+  if (looks >= MOST) break;
+  const end = TO === null && step === last;
   // A PICTURE IS MADE ONLY WHERE A LOOK MAY BE TAKEN (a draw of the whole window costs far more than the steps between two readings): at the STOOD-th
   // reading after the one that first showed a screen or a moment (a look is taken if it stands there still: the judged rides pick a card in under a
   // second, so the readings lie close), and at every EVERY-th reading besides, for what comes and goes on a screen that stays (a boss's bar on the HUD).
   readings += 1;
-  const drawn = since === STOOD - 1 || readings % EVERY === 0;
+  const drawn = end || since === STOOD - 1 || readings % EVERY === 0;
   const [a, b] = await Promise.all([read(withWords.page, step, drawn), read(without.page, step, drawn)]);
   const name = `${a.id}/${a.moment ?? ''}`;
   const changed = before !== name;
   since = changed ? 0 : since + 1;
-  const settled = !changed;
+  const settled = end || !changed;
+  reached = a.step;
   before = name;
   if (TRACE && (changed || drawn)) console.log(`  step ${a.step}: ${name}${changed ? ' (new)' : ''}${drawn ? `, drawn${settled ? '' : ', not stood'}: ${a.parts.split(' ').length} kinds laid` : ''}`);
   if (!drawn) continue;
@@ -168,7 +176,7 @@ for (let step = Math.max(FROM, JUMP); step <= last && looks < MOST; step += JUMP
 }
 const errors = [...withWords.errors, ...without.errors];
 say(errors.length === 0, `${WINDOW}: the two pages of the ride ${RIDE} ran with no error of the page${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
-say(looks > 0, `${WINDOW}: ${looks} looks of ${screens.size} screens measured as the ride shows them (${[...screens].sort().join(', ')}), by ${readings} readings ${JUMP} steps apart and ${draws} pictures to step ${Math.min(last, FROM + readings * JUMP)} of ${ride.steps}${TEXT === null ? '' : `, at Text ${TEXT} percent`}`);
+say(looks > 0, `${WINDOW}: ${looks} looks of ${screens.size} screens measured as the ride shows them (${[...screens].sort().join(', ')}), by ${readings} readings ${JUMP} steps apart and ${draws} pictures to step ${reached} of ${ride.steps}${TEXT === null ? '' : `, at Text ${TEXT} percent`}`);
 say(offDown.length === 0, `${WINDOW}: ${judgedDown} words judged on ${kinds.size} kinds of container; ${offDown.length} stand more than ${OFF} px off the middle of the face, by the body of their capitals`);
 for (const line of offDown) console.log(`  ${line}`);
 say(offAcross.length === 0, `${WINDOW}: ACROSS: ${judgedAcross} words judged; ${offAcross.length} stand more than ${OFF} px off across`);
