@@ -20,8 +20,22 @@
 // the element's own units from its corner (`radialOf`, "ellipse RXpx RYpx at Xpx Ypx"). The pivot's place in
 // the window is the edge marks' rule (./edge-marker.ts `place`: "Ground to window: the view's rectangle fills
 // the window"). So the middle is written in the element's own units at the place that the composer lays on the
-// pivot. The radii and the stops are written as the composer read them from the carried words: the patch's
-// size and its fade are the file's.
+// pivot. The stops are written as the composer read them from the carried words: the fade is the file's.
+//
+// HOW FAR IT REACHES (game-plan/SCREENS-run.md l.1129, "nothing is tinted within 4 L of the rider's ground
+// pivot"; the carried files' own note, "clear to 4 L on the short axis"; the screens and app builder's brief of
+// Dec 10, 2026, 10:04 AM MT: "the patch's radii follow the ground the view shows, the fade's shape as the file
+// writes it ... the reach at the view of 1.00 is the carried file's own ..., so the view's own measure against
+// it gives the rest"). The carried oval is written for the view that shows the window itself (the state's
+// `view.base`). A ride stands closer (the field zoom) and a ring fight wider, so the same pixels are fewer or
+// more L of the ground shown: MEASURED on the built page of agent/screens-t64-slot d761c877, the tint began
+// 3.0 L from his pivot on the short axis in the four windows. So each radius is the carried one by the view's
+// own measure, the base's side over the side shown: the oval covers the same ground at every zoom.
+// PICK (SCREENS-run.md l.1129 names one reach, 4 L, and no axis; the file's note names the short axis): BOTH
+// radii follow the view, each by its own side of it (the base's width over the width shown, the base's height
+// over the height shown). The camera's view keeps the base's shape, so the two are one factor and the oval is
+// the file's; the file's reach then holds on the ground on both axes, the short one's being the plan's. To
+// undo: write `own.radii.x` and `own.radii.y` plain in `revivePatch`.
 // PICK (no line of the plan says where the patch stands when the pivot is off the ground's box, and the rider
 // is in the view while he rides): a middle before the box's corner is held at the corner, since the composer
 // reads no length under nought (./compose.ts `OWN_ELLIPSE`). To undo: `plain` below.
@@ -61,8 +75,9 @@ function patchOf(el: LayoutElement): Radial | null {
 
 /**
  * The elements of the FALLEN prompt with the middle of the clear patch on the rider's ground pivot as the view
- * shows it in the window. `pivot` is the rules' place of him on the ground (state.rider.pos), `view` the
- * rectangle of ground the camera shows (state.view), `lay` the window's layout.
+ * shows it in the window, and its radii those of the carried oval on the ground the view shows. `pivot` is
+ * the rules' place of him on the ground (state.rider.pos), `view` the rectangle of ground the camera shows and
+ * the one that shows the window itself (state.view and its `base`), `lay` the window's layout.
  */
 export function revivePatch(elements: readonly LayoutElement[], pivot: { x: number; y: number }, view: State['view'], lay: WindowLayout): LayoutElement[] {
   const ref = referenceSize(lay.family);
@@ -80,7 +95,10 @@ export function revivePatch(elements: readonly LayoutElement[], pivot: { x: numb
     const top = (lay.heightPx - ref.height * cover) / HALF + by * cover;
     const inside = RADIAL.exec(el.fill!.trim())![1]!;
     const colours = inside.slice(inside.search(COMMA) + 1).trim();
-    const fill = `radial-gradient(ellipse ${plain(own.radii.x)}px ${plain(own.radii.y)}px at ${plain((px - left) / cover)}px ${plain((py - top) / cover)}px, ${colours})`;
+    // The carried radii on the ground the view shows (HOW FAR IT REACHES and its PICK, above).
+    const rx = own.radii.x * (view.base.w / view.w);
+    const ry = own.radii.y * (view.base.h / view.h);
+    const fill = `radial-gradient(ellipse ${plain(rx)}px ${plain(ry)}px at ${plain((px - left) / cover)}px ${plain((py - top) / cover)}px, ${colours})`;
     return { ...el, fill };
   });
 }
