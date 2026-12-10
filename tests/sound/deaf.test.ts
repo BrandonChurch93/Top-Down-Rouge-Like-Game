@@ -96,6 +96,14 @@
 // which only lowers them: a line that would be added is told and nothing is written. (A new word or card that
 // is rightly without a sound is added by removing the file and writing it anew: the diff shows it.)
 //
+// A RUN'S OWN FIND IS ADDED with
+//   SOUND_DEAF_ADD=1 <the run's switches> npx vitest run tests/sound/deaf.test.ts
+// which rides what the run's switches ride and no more, and writes into the lists the words and the cards that
+// run found without a name and the lists do not hold. It drops nothing and holds nothing else of the lists
+// (DEAF_ADD_SWITCH below, a PICK); the diff shows what came. A name of an attack that comes this way is held
+// by tests/sound/owed.test.ts: it has a row of the signatures there, with the cues that sound it, or that file
+// is red.
+//
 // WHAT THE LISTS DO NOT HOLD, and why:
 //  - a deaf signal whose words the sound names elsewhere (a body's attack with a sound at its tell and none at
 //    its recovery; a body with a sound when it is hit and none when it comes; a weapon with no sound of its own
@@ -128,7 +136,7 @@ import type { Undone } from './undone';
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const DEAF_FILE = join(import.meta.dirname, 'deaf.json');
-const NOTE = 'What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (every level of the data: the first of each land, the levels the plan\'s review samples and the others, each both ways by a knight who may fall on every seed of the bed, by a knight kept alive for the level\'s whole length on every seed of the bed, and once more by the rider who keeps away, kept alive, on the bed\'s first seed; and on the seeds named beside the tool, if any), where no line names that word at any trigger; and the words of the contract\'s closed lists (ATTACK_BEATS, ENEMY_BEATS, LAID_STATUSES) that no line names, ridden or not. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand; both lists may only fall.';
+const NOTE = 'What the rules say and the sound has no name for, when this list was made. `words`: a trigger, the part of its key and the word there, of a signal that no line of the pairing or of the ends fitted on the rides of tests/sound/deaf.test.ts (every level of the data: the first of each land, the levels the plan\'s review samples and the others, each both ways by a knight who may fall on every seed of the bed, by a knight kept alive for the level\'s whole length on every seed of the bed, and once more by the rider who keeps away, kept alive, on the bed\'s first seed; and on the seeds named beside the tool, if any), where no line names that word at any trigger; and the words of the contract\'s closed lists (ATTACK_BEATS, ENEMY_BEATS, LAID_STATUSES) that no line names, ridden or not. `cards`: the attack cards of the data whose name no line of attackBeat names. Made by SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts, never by hand: by it both lists may only fall. A run\'s own find is added by SOUND_DEAF_ADD=1 beside that run\'s switches, which drops nothing.';
 
 type Lines = Readonly<Record<string, readonly Pair[]>>;
 
@@ -456,6 +464,21 @@ const unnamedCards: string[] = allCards.filter((heading) => !beatNames.has(nameO
 interface Lists { words: string[]; cards: string[] }
 const readLists = (): Lists => (existsSync(DEAF_FILE) ? (JSON.parse(readFileSync(DEAF_FILE, 'utf8')) as Lists) : { words: [], cards: [] });
 
+// PICK (the plan names no list of what the sound does not name and no way to make one: game-plan/sound/cues.tsv
+// names what sounds, row by row, and nothing of what does not; the lists are the map's row O362, as the head
+// of this file says): beside the tool that rides every switch and only lowers the lists, a run may add its own
+// find to them under a switch of its own, riding what its other switches ride. Why: the tool's whole ride is every ride of this file, hours of one machine (SOUND
+// 50 measured three of its parts at 38, 101 and 68 minutes), and a word one run found needs that run alone.
+// What it does not do: it drops no line (a line no ride sends today stays until the tool runs whole), and it is
+// not set by `npm test`, by the gate or by the tool. To undo: these lines and the test under the switch.
+const DEAF_ADD_SWITCH = 'SOUND_DEAF_ADD';
+const DEAF_ADD: boolean = process.env[DEAF_ADD_SWITCH] !== undefined;
+/** The lists with a run's find added: every line they held, and the lines of today they did not, in the tool's order. */
+function added(old: Lists, now: Lists): Lists {
+  const cards = [...old.cards, ...now.cards.filter((card) => !old.cards.includes(card))];
+  return { words: inOrder([...old.words, ...now.words]), cards: [...allCards.filter((card) => cards.includes(card)), ...cards.filter((card) => !allCards.includes(card))] };
+}
+
 describe('the rides, each a test of its own (the map\'s row O1556)', () => {
   // HIS RULING (the lead's mail of Dec 6, 2026, 6:54 PM MT): "each ride of the deaf list a test of its own under
   // SOUND_TEST_LIMIT_MS, nothing ridden at the read".
@@ -655,6 +678,18 @@ describe('the words of the contract\'s closed lists, held with no ride', () => {
 });
 
 describe('what the rules say and the sound has no name for, as two lists that only fall', () => {
+  if (DEAF_ADD) {
+    it('adds to tests/sound/deaf.json what this run found without a name, and drops nothing', () => {
+      const old = readLists();
+      const out = added(old, { words: strangeNow(), cards: unnamedCards });
+      console.log(`sound deaf, added to the lists by this run: ${[...out.words.filter((line) => !old.words.includes(line)).map((line) => `word: ${line}`), ...out.cards.filter((card) => !old.cards.includes(card)).map((card) => `card: ${card}`)].join('; ') || 'nothing'}`);
+      for (const line of old.words) expect(out.words).toContain(line);
+      for (const card of old.cards) expect(out.cards).toContain(card);
+      writeFileSync(DEAF_FILE, `${JSON.stringify({ note: NOTE, ...out }, null, 2)}\n`);
+      expect(readLists()).toEqual(out);
+    });
+    return;
+  }
   if (process.env.SOUND_DEAF_WRITE) {
     it('writes tests/sound/deaf.json anew, and only lower', () => {
       const out: Lists = { words: strangeNow(), cards: unnamedCards };
@@ -668,6 +703,21 @@ describe('what the rules say and the sound has no name for, as two lists that on
     });
     return;
   }
+
+  it('the adding of a run\'s find lays it in at its place in the tool\'s order, keeps every line held and adds none twice', () => {
+    const { words, cards } = readLists();
+    expect(words.length).toBeGreaterThan(0);
+    expect(cards.length).toBeGreaterThan(0);
+    const held: Lists = { words, cards };
+    // A list that lacks one line of each, and a run that finds the two: the lists as they stand, in their order.
+    for (let at = 0; at < words.length; at += 1) expect(added({ words: words.filter((_, n) => n !== at), cards }, { words: [words[at]!], cards: [] }), words[at]).toEqual(held);
+    for (let at = 0; at < cards.length; at += 1) expect(added({ words, cards: cards.filter((_, n) => n !== at) }, { words: [], cards: [cards[at]!] }), cards[at]).toEqual(held);
+    // A run that finds nothing, and a run that finds what is held: nothing moves.
+    expect(added(held, { words: [], cards: [] })).toEqual(held);
+    expect(added(held, held)).toEqual(held);
+    // A run that finds less than is held drops nothing.
+    expect(added(held, { words: words.slice(0, 1), cards: cards.slice(0, 1) })).toEqual(held);
+  });
 
   it('no word outside the list is strange: no sender says a thing the sound has no name for', () => {
     const listed = readLists().words;
