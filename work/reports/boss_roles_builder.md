@@ -101,6 +101,90 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: A CUE'S NUMBERS BY THE DATA'S NAME; THE STALE TODO OF O1988 OUT (the keeper's rows O2536, O2537, O2538, O2579, O1988; written Dec 10, 2026, 8:03 AM MT)
+
+Two commits over 1852d4a26707c8207472e60441534db38d750d82 (listed by the lead's br170 of 7:54 AM MT), no
+merge of main into it. The head that holds this record takes its place.
+
+| sha | what |
+| --- | --- |
+| 78a4e3db | RED: `tests/sim/boss/cue-numbers-by-name.test.ts`, 1 passed, 4 failed of 5 |
+| cccac6c9 | GREEN: the three places read by `cueNumber`; the todo of O1988 and its row out; head words of `tests/lands/la3/first-meetings.test.ts` |
+
+### What was there (READ on 1852d4a2, the same on main 57b00891)
+
+- `src/sim/boss/role.ts`, `momentCount(moment, pattern)`: the count word of a cue's NAME by a pattern typed at
+  the asker (`runner.ts`: "last (\w+) seconds"), and a nought where the name read no more so.
+- `src/sim/boss/role.ts`, `entryKeyOf(cue)`: the entry key out of the words of when a cue plays, by two
+  patterns, and a nought where neither read. THE DATA BUILDER'S FINDING (1:32 AM MT): it read none of B219 and
+  B262 (the plan writes "Entry pose" and a figure there) and a key of B613, whose row says UNKNOWN. MEASURED
+  by my red test: those three and no other. No place of the code asked those three cues, so no player met it.
+- `src/sim/boss/skylord-la7.ts`, `keyAfter(phrase)`: the two key poses of Lost in the Dust out of the same
+  words, over every row of the sound list, and a nought where none read.
+
+### What stands now
+
+- `entryKeyOf(cue)`: the data's `entryKey` of the cue (views.cueNumbers); none (0) where the row names none.
+- `entryKeyBegins(ctx, cue, tick, from)`: `cue` is typed a cue of the view, and a cue whose row names no
+  entry key stops aloud (`cueNumber` throws). Both askers (`skylord.ts`, the scream and the eye-spots) name
+  cues that hold one.
+- `momentCount(moment, name)`: the number the data names by `name` for the cue keyed to the moment of every
+  body; it stops aloud where no such cue names it. `runner.ts` asks `lastSeconds`.
+- `skylord-la7.ts`: `cueNumber` of the eye-spots' cue and of the fan's cue by `lostInTheDustKey`; `keyAfter`
+  is gone. The two patterns and the two word lists of `role.ts` are gone.
+- PICK (no line of the plan; the lead's pb13: "the two places that fall back to a typed 0 first"): the two
+  readers a role asks of a FIXED cue stop aloud where the data names no number; `entryKeyOf` alone still
+  answers none, since it is asked of every cue of the sound list and "this row names no entry key" is the
+  data's own word. To undo: the `throw` of `momentCount`, and `cueNumber` for `entryKeyOf` in `entryKeyBegins`.
+- The numbers a role asks are the same. MEASURED: the red test names three cues read otherwise before, and
+  neither cue a role asks is among them; the folder's tests of the Sky-Lord and of the Runner pass unchanged
+  and no stored ride moves by this head (below). STATED, not held by a test of the tree before: that
+  `keyAfter` and the old `momentCount` read the numbers the data names (the data's builder's test held the
+  second on his head).
+
+### O1988
+
+`tests/sim/boss/warlord.test.ts`: the todo "no guard may cut off the rider's way out" is out; the clause is
+held in a ridden game by `tests/sim/boss/warlord-guards-way-out.test.ts` (on main). Its row is out of
+`tests/tools/skips.list.ts` in the same sha (R47). The list holds 146 rows (147 before).
+
+### The data's builder's test (his word asked for)
+
+His `tests/data/seam-names-in-play.test.ts` is not on main 57b00891. MEASURED with his form of 6dfddae1 laid
+on cccac6c9 and taken off again: 4 passed, 1 failed (its last clause hands `momentCount` a pattern). He
+cured his side at 3bc86cfee4fc98cb54fe3616a078d7fd4fb28a6f on `agent/data-views-words` (STATED by him, 7:21 AM
+MT: 5 of 5 with my `role.ts`). HIS WARNING, STATED: his OLD form rides under the weapons' helper's 1344fdf2;
+joined with this head and without his 3bc86cfe it is red twice (the clause, and tsc). So 3bc86cfe lands with
+or before this head.
+
+### MEASURED on cccac6c94dcdc16a6765fb1b15a5e6366e0fa2ec's tree (7:18:50 AM to 8:02:28 AM MT, Dec 10, 2026; niced; one after another)
+
+| what | result |
+| --- | --- |
+| `npx tsc --noEmit -p .` | exit 0 |
+| `npm run build` | exit 0; dist/ 1,013 files, 160,878,974 B (removed after) |
+| `node tools/replay.mjs` | 22 of 23 equal; `replays/la7-5-all-seed-0.json` fails at checkpoint 95 of 129, the gate's MOVER of 487a99c2 and no other |
+| the same, beside 487a99c2's run | the 23 results of the two records are equal field for field (compared by a script): THIS HEAD MOVES NO RIDE of its own |
+| vitest `tests/sim/boss tests/lands/la3 tests/tools/skips.test.ts` | 353 files (348 passed, 5 skipped); 5,945 passed, 0 failed, 131 skipped, 9 todo; 1,421.94 s |
+| `node tools/skips.mjs --check` | exit 0, PASS, 146 rows |
+| MANIFEST, stored rides | not touched (no file of `src/data/`, `replays/` or `bots/` in the two commits) |
+
+- ALONE, with one thing said: a `git log -S` of mine ran about twelve seconds beside the build's first half
+  minute (begun in one call with a read, stopped when seen). No test and no ride ran then; the build has no
+  time limit and ended exit 0. Nothing else ran beside the run but reads of files and one mail.
+- NOT RUN: the whole `npm test` (the lead's T51); `tests/data/` beyond `seam-names.test.ts` (green among six
+  files, 154 passed and 2 todo, on the first green tree before the commit); the two files of other folders that need paths outside my sparse
+  checkout (as in the entry below).
+- A SLIP OF MINE: my word to the data's builder was stamped "7:20 AM MT" with no clock read; the clock read
+  7:19:48 AM just after it.
+- Free disk 5,119 MB at 8:02 AM MT.
+
+### NOT DONE, next on this line
+
+- O783, the capsule to box of `bandOn`: the lead's YES of 7:54 AM MT (br170: "after the three places of the
+  cue, failing test first, named A MOVER if a ride moves"). The next head over this one.
+- Form B (both gates blind): the boss' builder's, a row of its own, not for this round (br170).
+
 ## J2: THE GATE THAT OPENS ONTO A WALL (the keeper's row O2653; the lead's br168 of 5:43 AM MT, Dec 10, 2026: "a fault a player meets ... the ring stands against the lower wall of the level, its lower opening unbars, and the Fox Plunder-Rider rides out straight at the stone wall and is gone there"). A MOVER: `replays/la7-5-all-seed-0.json` moves. Written 7:10 AM MT, Dec 10, 2026.
 
 ONE head over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c by ONE merge of main (5c085897; one conflict,
