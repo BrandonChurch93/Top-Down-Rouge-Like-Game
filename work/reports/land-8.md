@@ -1555,4 +1555,4 @@ levels were ridden two and three side by side.
   NOT HELD: the censer's own picture travelling back over the leading band (asked of the scene's builder,
   who names the painter), and which way the refill fills (a look of the scene's fill, not read by a test).
   NOT RUN: tests/scenes/level and tests/world/marks whole, tests/sim/integration whole, the rider, the
-  whole `npm test`, a build, the page check, a bot ride, a ride of Level 80 watched on a page.
+  whole `npm test`, a build, the page check, a bot ride, a ride of Land 8's Level 10 watched on a page.
