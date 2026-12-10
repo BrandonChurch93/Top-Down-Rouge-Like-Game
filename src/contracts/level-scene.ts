@@ -37,7 +37,9 @@ export interface LevelScene {
   tick(state: State, events: readonly SimEvent[]): void;
   /**
    * One picture. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`
-   * (game-plan/BALANCE-feel.md, section 7, frame-rate independence). It changes nothing a later picture depends on.
+   * (game-plan/BALANCE-feel.md, section 7, frame-rate independence). It changes nothing a later picture of
+   * the scene depends on: what `listedBars` and `pictureCamera` hand is the one memory it moves, and the
+   * scene reads it in no picture.
    */
   draw(state: State, alpha: number): void;
   /**
@@ -154,6 +156,27 @@ export interface LevelScene {
    * as before (the scene's ask, the lead's yes of Dec 4, 2026, 12:30 AM MT).
    */
   cuedBodies?(): readonly number[];
+  /**
+   * The small health bars of the living bodies the scene's last picture listed, in the order listed: for
+   * each the body's id (`Enemy.id` of the rules' state), the bar's middle on the ground (`x`, `y`) and the
+   * body's radius (`size`), in L, as that picture laid them. None before a first picture, after a `reset()`
+   * and while the Revive prompt hides the bars. SAID AT THE PICTURE, not at the tick: with `pictureCamera`
+   * it is the one memory of the scene that `draw()` moves, and no picture of the scene reads it. Its reader
+   * is the screens' app (src/app/), whose edge marker gives way to its own body's small bar (the keeper's
+   * row O1829; the lead's order of Dec 10, 2026, 4:10 AM MT): it lays its markers before the scene's picture
+   * of the same frame, so it reads the picture before, and a picture with none (the first, the one after a
+   * `reset()`) is whole. The list and its entries are the scene's own and are used again by its next
+   * picture: the reader writes nothing in them and copies what it keeps. Absent on a scene that hands none:
+   * the app's markers stand as before.
+   */
+  listedBars?(): readonly { id: number; x: number; y: number; size: number }[];
+  /**
+   * The camera of the scene's last picture: its middle (`x`, `y`) and its size (`w`, `h`) in L, as
+   * `State.view` says its own, with no shake in it; null before a first picture and after a `reset()`.
+   * Said at the picture, as `listedBars` is, and for the same reader, which places a bar of `listedBars` in
+   * the window by it. The scene's own: the reader copies what it keeps. Absent on a scene that hands none.
+   */
+  pictureCamera?(): Readonly<{ x: number; y: number; w: number; h: number }> | null;
   /**
    * Whether the scene still holds a picture of a body of this look and form (the words its item of the kind
    * `enemy` says: WorldItem.look, WorldItem.form): true while a living body of the last `tick()`'s state wears
