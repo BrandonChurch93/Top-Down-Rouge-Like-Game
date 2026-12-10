@@ -67,6 +67,12 @@ const CASES = {
   // this window is now of seed 20261203 and bears none.
   phoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json', 'judged/la1-5-none-seed-20261203-phone-sideways.json', 'src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json'], standIn: false },
   cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
+  // THE STAND-IN AT EACH WINDOW'S CAP (the keeper's row O1216; work/manager/BUILD-53.md point 6 (d): "And MEASURED: the
+  // frame's time with a whole pack frozen at each window's cap"; Dec 10, 2026): as `cap`, on the judged ride of the same
+  // level and seed in each other window's own shape (its own cap row: rows.mjs, pageRowOf). Timed, not shown.
+  capIpad: { window: 'ipad', rides: ['judged/la1-1-none-seed-20261202-ipad.json'], standIn: true },
+  capPhoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json'], standIn: true },
+  capPhoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json'], standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
 const INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);
