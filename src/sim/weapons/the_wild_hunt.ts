@@ -206,10 +206,13 @@ function tick(f: Fire): void {
   // circle for this tick, as every shape said before a later slot's hit does. To undo: the place of this block.
   // PICK (the ask names no phase): `live`, as a thing that stands is said; the door tells a rule it is a picture.
   // To undo: a `phase` in the `show`.
+  // A MARK LAID AGAIN IS A CIRCLE OF ITS OWN: its name holds the body and the mark's end, so a later dive at a
+  // marked body ends the old circle and begins a new one under a new id, `from` the tick of that dive (the
+  // contract: a shape keeps its id and its start for its whole life; tests/sim/weapons/contract3.test.ts).
   const stands = f.ctx.ticks(row(f, 'mark_s'));
   for (const m of marks) {
     const e = foes(f.state).find((b) => b.id === m[0]);
-    if (e !== undefined) show(f, `${MARK}${m[0]}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m[1] - stands, until: m[1] - 1, what: MARK });
+    if (e !== undefined) show(f, `${MARK}${m[0]}_${m[1]}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m[1] - stands, until: m[1] - 1, what: MARK });
   }
 }
 
