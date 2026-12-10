@@ -4,6 +4,50 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O2149 ANSWERED, AND A GROUND LOOK OVER THE LAYER'S MOST THINS INSIDE A MARK (written Dec 9, 6:26 PM MT by my clock)
+
+The head of the code is 7f9e7675f05df4675e8787a99eb859bf71c6ef5a, over my 31777ebda0b5a54c740d54b1d5c68d7ca14281ac.
+The main under it is 988badfcc1f3260a6bc346f61221a67cef699955. It is NOT the main of now (see THE JOIN).
+src/data/MANIFEST.json does not move. No ride is stored; no file of replays/ moves; no rule moves.
+Files moved over 31777ebd (MEASURED, git diff-tree): src/scenes/level/view.ts,
+tests/scenes/level/dim-view.test.ts, tests/scenes/level/event-mark-thins.test.ts.
+
+ROW O2149 (the keeper's list, taken by my own pick, Rule 24 (6)): "whether a mutation's look thins inside an
+event's warning is UNKNOWN". ANSWER: YES. MEASURED by 24f5f03614516c8ab0b5fa6ceec564d9f6fbbcfb,
+tests/scenes/level/event-mark-thins.test.ts l.417 (5 tests new, 32 of 32 pass): each mutation line of the
+data, on the Stampede's lane, the Ring (whole and an arc) and a Landing ring, is laid twice about the dim's
+bit, whole outside and at the share inside, as the scene's stand-in and with a painter that says dimInMark.
+The test bites: with the thinning of a line's look taken out of view.ts by hand, 4 fail. No file of src moves.
+
+A FAULT, NAMED BEFORE ITS CURE (found on that row):
+- What: view.ts endRun laid the second laying of a listed part of the ground looks' layer at the share of
+  what the part ASKED, over the layer's most. Outside a mark a part that asks over the most shows at the most.
+  So a part asking the whole was laid inside a mark as strong as outside.
+- The plan: game-plan/BALANCE-weapons.md l.1208 to l.1210.
+- RED a03247105589df25bc975cf443a587554b606ba7: tests/scenes/level/dim-view.test.ts l.269, 1 of 24 fails
+  ("asked 1, inside": the share expected, 1 got). tsc 0 on it.
+- CURE 7f9e7675f05df4675e8787a99eb859bf71c6ef5a: view.ts l.1570, 24 of 24.
+- PICK: the share is taken of the lesser of what was asked and the layer's most, as the Censer's smoke takes
+  it of the smoke's most. Reason: a true dim of what is seen outside. To undo: `most` 1 where no smoke.
+- Which painter of the game asks over the most: the fire trail and the Censer's smoke hold their sum under it
+  by their own tests (READ: tests/world/effects/mutations.test.ts l.154, open.test.ts l.264). The others UNKNOWN.
+
+MEASURED on 7f9e7675 (the whole of my folders, tests/tools, tests/sim/cards and world-gait-from.test.ts):
+481 files, 6,523 passed, 0 failed, 5 expected fail, 4 skipped; tsc 0; build 0; parts --check PASS.
+
+WHAT A PLAYER SEES: inside the warning of the Stampede, the Ring and a Landing the ground looks of his
+mutation lines are thinner, as inside a danger mark (as before; now held by a test). A ground look that was
+laid at the layer's most is now thinner inside a mark too. Where no part asks over the most, no picture moves.
+
+THE JOIN (MEASURED Dec 9, about 6:20 PM MT): main is c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 (round B1 of
+T62; holds 29327d4d; holds none of 1303b6ab, 04f976f1, 31777ebd). A trial merge of it under 7f9e7675:
+ONE clash, work/reports/enemies_builder.md l.3 to l.445 (its owner's word of 6:09 PM: both sides kept, his
+9:19 AM entry between 10:41 AM and 7:41 AM, no line changed). parts/PARTS.json merges with no clash:
+266 built, 2,033 stand-in, 11 fallback, --check PASS. The merge was put back (git merge --abort): it lays
+249 MB of pictures in the tree, the disk fell from 1,249 to 946 MB free, under the floor of 1,200, so no
+measure was started on it. After the abort 1,241 MB free. NOT RUN: any test on the merged tree.
+
+
 ## THE RIDER'S ITEM CARRIES gaitFrom (the lead's sc51 of Dec 9, 4:37 PM MT, R54; the keeper's row O2427) (written Dec 9, 5:59 PM MT by my clock)
 
 The head of the code is 470f5375e8d28bfed8bc707ede1f4f08c10b529b, over my 04f976f10edc9e01399bbbc4d52714f3f0900aab.
