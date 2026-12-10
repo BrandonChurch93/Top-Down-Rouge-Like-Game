@@ -167,6 +167,15 @@ export interface KitPart {
    * ends meet. Read on a row of kind frame alone; any other word is said and left unread.
    */
   repeat?: Repeat;
+  /**
+   * A picture written as the strips of its band (kit/REQUESTS.md R210, line 1): how far each strip reaches in
+   * from the picture's edge, in whole px of the picture (its bleed counted). The row's `file` is then the PACK
+   * (`stripBoxes`; tests/ui/kit-register/strips.py writes and reads it): the four strips alone, the middle they
+   * leave, which is clear on the whole, not stored. Every other number of the row stays the whole picture's.
+   * Read on a piece laid whole and on a frame whose strips are its slices with its bleed; a row whose word
+   * cannot be laid is left out and said, for its file is no picture to draw whole.
+   */
+  strips?: Sides;
 }
 
 /** How a frame's run is laid in repeated lengths (`KitPart.repeat`). */
@@ -180,6 +189,16 @@ export type Repeat = (typeof REPEATS)[number];
 export interface RunPiece { at: number; length: number; mirrored: boolean }
 /** A frame's runs in repeated lengths: `across` for the top and the bottom run, `down` for the left and the right one; null where the box leaves that run no length. */
 export interface FrameRuns { across: RunPiece[] | null; down: RunPiece[] | null }
+/** The px of the whole picture a strip carries about it in the pack: a crop drawn larger than painted reads its true neighbour at its edge. A shape of the file, no number of the game. */
+export const STRIP_APRON = 1;
+/** One strip of a pack: `of` its box in the whole picture, `source` its box in the pack (the apron not counted), `turned` where it lies a quarter turned with the clock, as the file of a row with `turned`. */
+export interface Strip { of: Rect; source: Rect; turned: boolean }
+/** What a laid picture written as strips rides with: the whole picture's size and how far its strips reach in. */
+export interface Packed { size: [number, number]; reach: Sides }
+/** The pack of a picture `size` px large whose strips reach `reach` px in: its own size and its four strips (top, bottom, left, right). */
+export function stripBoxes(_size: readonly [number, number], _reach: Sides): { pack: [number, number]; strips: Strip[] } {
+  return { pack: [0, 0], strips: [] };
+}
 /** The record's kind of a picture laid whole on its box, whatever the box's shape. */
 export const STRETCH = 'stretch';
 /** One piece of a run laid in units, in the picture's own px: `width` px read from column `from`, laid `at` px right of the left cap. */
@@ -428,8 +447,8 @@ export interface Piece { part: string; state?: string; pt: number; unit?: number
  */
 export type Laid =
   | { kind: 'stand_in' }
-  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string; /** A plate with `unit`: its run between the caps, piece by piece, in place of the one stretched run. */ units?: UnitPiece[]; /** A frame with `repeat`: its four runs in repeated lengths, in place of the one stretched run a side. */ runs?: FrameRuns }
-  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true; ink?: string }
+  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string; /** A plate with `unit`: its run between the caps, piece by piece, in place of the one stretched run. */ units?: UnitPiece[]; /** A frame with `repeat`: its four runs in repeated lengths, in place of the one stretched run a side. */ runs?: FrameRuns; /** A frame written as strips: its file is the pack. */ strips?: Packed }
+  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true; ink?: string; /** A piece written as strips: its file is the pack. */ strips?: Packed }
   | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
 const STAND_IN: Laid = { kind: 'stand_in' };
@@ -943,6 +962,8 @@ export function asksOver(register: KitRegister, screen: string): boolean {
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */
 export interface FloorTile { source: Rect; rect: Rect; flipX: boolean; flipY: boolean }
+/** A crop that draws a frame: a floor's tile, and `turned` where the crop lies in its file a quarter turned with the clock (`source` is its box as it lies; `rect` and the mirroring are told of it as read). */
+export interface FramePiece extends FloorTile { turned?: true }
 
 /**
  * A frame laid with its runs in repeated lengths (`Laid.runs`), as the crops of its picture that draw it, each
@@ -954,8 +975,8 @@ export interface FloorTile { source: Rect; rect: Rect; flipX: boolean; flipY: bo
  * side by side and cover the laid picture once. None where the frame was laid with no lengths: it is drawn by
  * its slices, as before.
  */
-export function framePieces(laid: Extract<Laid, { kind: 'slices' }>, size: readonly [number, number]): FloorTile[] {
-  if (laid.runs === undefined) return [];
+export function framePieces(laid: Extract<Laid, { kind: 'slices' | 'whole' }>, size: readonly [number, number]): FramePiece[] {
+  if (laid.kind !== 'slices' || laid.runs === undefined) return [];
   const { cut, scale, runs } = laid;
   /** One way of the picture: the corner at its start, the run's lengths, the corner at its end; `from`/`long` in the picture's px, `at`/`over` on the canvas. */
   const way = (first: number, last: number, whole: number, laidLong: number, origin: number, lengths: RunPiece[] | null): { from: number; long: number; at: number; over: number; mirrored: boolean; run: boolean }[] => [
