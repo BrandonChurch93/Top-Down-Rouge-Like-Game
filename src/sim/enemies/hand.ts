@@ -3,7 +3,7 @@
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
 import { isHoled, lessonOf, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
-import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
+import type { BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
@@ -38,33 +38,6 @@ export function strikeClass(state: State, ctx: Ctx, e: Enemy, cls: DamageClass):
 export function bagOf<T extends JsonObject>(e: Enemy, key: string, make: () => T): T {
   if (e.ai[key] === undefined) e.ai[key] = make();
   return e.ai[key] as T;
-}
-
-/** The capsule a lane hurts by while the stand-in stands (laneStandIn). */
-export type LaneCapsule = Extract<AnyShape, { kind: 'capsule' }>;
-
-/**
- * STAND-IN (the lead's order of Dec 3, 2026, 5:27 PM MT, on the manager's BUILD-36: "no hazard that hurts
- * is laid as a box on main" until every reader of a hazard's shape reads a box rightly): what a lane hurts
- * by, what its tell is and what Keep a way out asks with is the largest capsule that lies in the card's
- * rectangle from (x0, y0) to (x1, y1), `halfWidth` to each side: as wide as the lane and drawn in at both
- * ends, so that it reaches past neither end of the card and past neither side; its four corners are short
- * of the card's. A stretch shorter than it is wide takes the capsule across it, by the same rule. To undo:
- * lay the card's rectangle (cardBox) as the hazard's shape.
- */
-export function laneStandIn(x0: number, y0: number, x1: number, y1: number, halfWidth: number): LaneCapsule {
-  const len = hypot(x1 - x0, y1 - y0);
-  if (len === 0) return { kind: 'capsule', x0, y0, x1, y1, r: 0 };
-  const ux = (x1 - x0) / len;
-  const uy = (y1 - y0) / len;
-  if (len >= halfWidth + halfWidth) {
-    return { kind: 'capsule', x0: x0 + ux * halfWidth, y0: y0 + uy * halfWidth, x1: x1 - ux * halfWidth, y1: y1 - uy * halfWidth, r: halfWidth };
-  }
-  const r = len / 2;
-  const mx = (x0 + x1) / 2;
-  const my = (y0 + y1) / 2;
-  const side = halfWidth - r;
-  return { kind: 'capsule', x0: mx + uy * side, y0: my - ux * side, x1: mx - uy * side, y1: my + ux * side, r };
 }
 
 /**

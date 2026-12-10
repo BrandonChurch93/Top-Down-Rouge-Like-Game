@@ -10,10 +10,9 @@
 // sight): the route is the lane itself, visible where no solid of the field bars it; no second sight line
 // is kept and no place where the rider was last seen. Held by tests/sim/enemies/charger-blind-corner.test.ts.
 import { addHazard } from '../contract/index';
-import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
+import type { BoxShape, Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
-import { bagOf, bearing, cardBox, dist, enter, hasRoom, faceRider, hazardBy, keysOf, laneStandIn, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
-import type { LaneCapsule } from './hand';
+import { bagOf, bearing, cardBox, dist, enter, hasRoom, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
@@ -70,11 +69,12 @@ function mayCharge(state: State, e: Enemy, dir: Vec, len: number): boolean {
  * The tell of a leg: the lane is locked from the body's feet at the rider and laid as the mark (l.206, l.217).
  * The whole lane of a leg from the body's feet along a bearing, as wide as the lane, from the origin to the
  * lane's far end (the manager's BUILD-36 of Dec 3, 2026: "nothing of a lane hurts beyond its card's
- * rectangle"; GAME-PLAN-settings.md l.133). STAND-IN (./hand.ts, laneStandIn): the capsule that lies in the
- * card's rectangle; the rectangle itself is the hazard's mark (laneMark).
+ * rectangle"; GAME-PLAN-settings.md l.133): the card's rectangle itself, square at its two ends (./hand.ts,
+ * cardBox; the keeper's row O778), what is told, what hurts and what Keep a way out asks with; the hazard's
+ * mark is the same rectangle.
  */
-function laneOf(e: Enemy, heading: string, dir: Vec, len: number): LaneCapsule {
-  return laneStandIn(e.pos.x, e.pos.y, e.pos.x + dir.x * len, e.pos.y + dir.y * len, num(heading, 'laneWidth_L') / 2);
+function laneOf(e: Enemy, heading: string, dir: Vec, len: number): BoxShape {
+  return cardBox(e.pos.x, e.pos.y, e.pos.x + dir.x * len, e.pos.y + dir.y * len, num(heading, 'laneWidth_L') / 2);
 }
 
 /** What a leg would lay if its tell began on this tick, for Keep a way out (l.39): the whole lane the charge crosses, from the tell's end through the travel. */
@@ -128,14 +128,14 @@ function advance(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
   if (h && h.phase !== 'spent') {
     // The swept test: from the rear edge the hurtbox had on the tick before to the front edge it has now,
     // the rear never behind the locked origin (l.208). Nothing of it hurts behind the feet, past the leading
-    // edge or outside the lane's width (BUILD-36). STAND-IN (./hand.ts, laneStandIn): the capsule that lies
-    // in that rectangle hurts; the rectangle is the mark.
+    // edge or outside the lane's width (BUILD-36): that rectangle hurts, corner to corner, and is the mark
+    // (./hand.ts, cardBox; the keeper's row O778).
     const rear = Math.max(Math.min(was, front) - depth, 0);
     const x0 = play.ox + k.dx * rear;
     const y0 = play.oy + k.dy * rear;
     const x1 = play.ox + k.dx * front;
     const y1 = play.oy + k.dy * front;
-    h.shape = laneStandIn(x0, y0, x1, y1, r);
+    h.shape = cardBox(x0, y0, x1, y1, r);
     if (h.mark) h.mark.shape = cardBox(x0, y0, x1, y1, r);
   }
   const speed = stepLen * went * ctx.data.stepHz;
