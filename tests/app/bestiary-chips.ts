@@ -1,5 +1,5 @@
-// The Bestiary's land row as two files of tests/app reach it (chip-pressed-place.test.ts, row O2663;
-// bestiary-chips-sideways.test.ts, row O2645): the account that opens it, the road to it and its chips.
+// The Bestiary's land row as the files of tests/app reach it (chip-pressed-place.test.ts, row O2663;
+// bestiary-chips-sideways.test.ts, row O2645; row-fade-follows-owed.test.ts, row O2662): the account that opens it, the road to it and its chips.
 // No test of its own; no number of the game.
 import type { Core } from '../../src/app/core';
 import type { Control } from '../../src/ui/compose';
@@ -29,19 +29,19 @@ export function walked(window: string, pct: number, path: readonly string[]): Co
   for (const id of path) core.act(id);
   return core;
 }
-/** The presses that lead from the Title to the Bestiary: found, not named. */
-export function roadTo(window: string, pct: number): string[] {
+/** The presses that lead from the Title to a screen (the Bestiary where none is named): found, not named. */
+export function roadTo(window: string, pct: number, screen: string = BESTIARY): string[] {
   const queue: string[][] = [[]];
   const seen = new Set<string>();
   while (queue.length > 0) {
     const path = queue.shift()!;
     const from = walked(window, pct, path);
-    if (from.screen().id === BESTIARY) return path;
+    if (from.screen().id === screen) return path;
     if (seen.has(from.screen().id)) continue;
     seen.add(from.screen().id);
     for (const id of new Set(composed(from).controls.filter((c) => c.enabled && c.id !== 'pause').map((c) => c.id))) queue.push([...path, id]);
   }
-  throw new Error('no press leads from the Title to the Bestiary');
+  throw new Error(`no press leads from the Title to ${screen}`);
 }
 /** The chips of the row, in the composing's order. */
 export const chipsOf = (controls: readonly Control[]): Picked[] => controls.filter((c) => c.list === CHIPS);
