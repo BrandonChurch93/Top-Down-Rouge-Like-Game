@@ -15,6 +15,7 @@ import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidt
 import { sizeAt } from '../text-size';
 import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
+import { layLines, topIn } from './g2/row-lines';
 import { ITEMS } from './store';
 
 export const screens = ['victory', 'defeat'] as const;
@@ -828,6 +829,9 @@ const ofTheDamage = (pane: LayoutElement, shorter: ReadonlySet<LayoutElement>): 
 /** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest in every window (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
 function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
   sumOutside(elements, file, shorter);
+  // The two lines of a weapon revealed, together, in the middle of their row: after the words have their lines
+  // (the sum beside the list narrows them) and before a window rests on whole things, which reads where they stand.
+  for (const row of revealedRows(elements)) layLines(row, kids(row), file, 0, topIn(elements, row) ?? 0);
   const homes = [elements, ...[...each(elements)].map(kids)];
   for (const pane of [...each(elements)].filter((el) => isWindow(el) && el.box !== undefined)) {
     // THE DAMAGE'S OWN WINDOW the hint made shorter (the lead's yes of Dec 6, 2026, 2:41 PM MT: "by my rule of
@@ -854,9 +858,21 @@ function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' |
       const cut = thingsOf(pane, true).filter((t) => t.top < pane.box![H]! - HAIR && t.foot > pane.box![H]! + HAIR);
       if (cut.length > 0) pane.box = [pane.box![X]!, pane.box![Y]!, pane.box![W]!, Math.min(...cut.map((t) => t.top))];
     }
+    // A window at rest has given the room under its things to them (restWhole: "a line of words grows by the room
+    // under it"): the two lines of a row that stands whole in it are set in the row's middle again. A row the
+    // window's foot cuts stays: the window rests on its lines.
+    for (const row of revealedRows(kids(pane))) if (row.box !== undefined && row.box[Y]! >= -HAIR && footOf(row) <= pane.box![H]! + HAIR) layLines(row, kids(row), file, 0, topIn(elements, row) ?? 0);
     fadeAtFoot(home, pane, file);
   }
 }
+
+/**
+ * THE TWO LINES OF A WEAPON REVEALED STAND TOGETHER IN THE MIDDLE OF THEIR ROW (the lead's order of Dec 9, 2026,
+ * 6:47 AM MT, (1), on the measures of the words' judge: "taken together they stand LOW", 14 to 19 px on the
+ * upright phone at Text 100 and 125): the rows that show the line of the weapon revealed (./g2/row-lines.ts
+ * `layLines` sets what such a row carries).
+ */
+const revealedRows = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter((row) => row.hidden !== true && kids(row).some((k) => k.text_key === REVEALED && k.hidden !== true));
 
 /**
  * What the first defeat's gold can buy (LEAD-RULINGS.md LR58: "The first defeat's results point to what the gold

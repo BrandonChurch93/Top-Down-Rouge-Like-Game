@@ -122,6 +122,49 @@ describe('with the field\'s pictures held', () => {
     expect(faceOf('no such style')).toBeNull();
   });
 
+  // The keeper's row O440 (rev 205): the cure of `face` (field.ts; the lead's mail of Dec 3, 2026, 7:50 AM MT,
+  // cure 3) was held by no test that paints a digit. Here the data's own table is handed to a fresh field.ts
+  // with ONE thing taken out, the plain colour of the treatment of the style of a plain number; nothing else
+  // of the data is changed, and no module another test holds is touched (a fresh copy of each, dropped after).
+  it('a digit of a style with no plain colour is painted with its white face, said once, and the other style keeps its own', async () => {
+    type Table = { styles: Record<string, { treatment?: string }>; treatments: Record<string, { color?: string }> };
+    const FILE = '../../../src/data/ui/styles.json';
+    const real = (await vi.importActual<{ default: Table }>(FILE)).default;
+    const bare = JSON.parse(JSON.stringify(real)) as Table;
+    const treatment = bare.styles[NUMBER_STYLES.plain]!.treatment!;
+    expect(bare.styles[NUMBER_STYLES.big]!.treatment, 'the two styles are of two treatments').not.toBe(treatment);
+    delete bare.treatments[treatment]!.color;
+    const gold = fieldNumbers().big;
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    vi.resetModules();
+    vi.doMock(FILE, () => ({ default: bare }));
+    try {
+      const pack = await import('../../../src/world/sheets/pack');
+      const field = await import('../../../src/world/marks/field');
+      pack.hold(PACK);
+      expect(field.fieldPictures()).toBe(true);
+      expect(field.faceOf(NUMBER_STYLES.plain)).toBeNull();
+      const one = recorder(screen);
+      field.number(item({ value: 8 }), one.sink);
+      const more = recorder(screen);
+      field.number(item({ value: 407, flags: FLAG.crit }), more.sink);
+      const big = recorder(screen);
+      field.number(item({ value: 8, flags: FLAG.big }), big.sink);
+      expect(one.pictures.map((p) => p.tint)).toEqual([0xffffff]);
+      expect(more.pictures.map((p) => p.tint)).toEqual([0xffffff, 0xffffff, 0xffffff]);
+      expect(big.pictures.map((p) => p.tint)).toEqual([gold]);
+      // Said once for the style, however many digits are painted, and it names the style.
+      const said = warn.mock.calls.map((c) => String(c[0]));
+      expect(said).toHaveLength(1);
+      expect(said[0]).toContain(`"${NUMBER_STYLES.plain}"`);
+      pack.drop(PACK);
+    } finally {
+      vi.doUnmock(FILE);
+      vi.resetModules();
+      warn.mockRestore();
+    }
+  });
+
   it('a number\'s size is never under the floor in points of the screen, and no size of the type table is under it', () => {
     const n = fieldNumbers();
     const tiny = { pointL: 0.02, numbersPt: { big: 2, plain: 1 } };
