@@ -1,0 +1,57 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/world/kit/ui_kit.memory.test.ts > the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) > together they are loaded at fewer bytes than as cut
+ui kit memory: 5 pictures held over a ride, 3709160 bytes loaded as cut, 3709160 at their widest draw, 0 fewer
+
+ ❯ tests/world/kit/ui_kit.memory.test.ts (4 tests | 3 failed) 22ms
+   ❯ the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) (4)
+     × builds with no fault, and the trim names each beside the base by the file its plan reads 13ms
+     × each row says it is trimmed, at the plan's size: no smaller than its widest draw and less than a px above it 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 4ms
+     × together they are loaded at fewer bytes than as cut 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) > builds with no fault, and the trim names each beside the base by the file its plan reads
+AssertionError: cap.trigger.wide: expected [ 'kit/badge.iron.png' ] to include 'kit/cap.trigger.wide.png'
+ ❯ tests/world/kit/ui_kit.memory.test.ts:56:61
+     54|     expect(made.faults).toEqual([]);
+     55|     expect(shipped.faults).toEqual([]);
+     56|     for (const name of PARTS) expect(BESIDE_THE_BASE, name).toContain(…
+       |                                                             ^
+     57|   });
+     58|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) > each row says it is trimmed, at the plan's size: no smaller than its widest draw and less than a px above it
+AssertionError: cap.trigger.wide: the plan holds no row of kit/cap.trigger.wide.png: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.memory.test.ts:63:66
+     61|       const row = made.register.parts[name]!;
+     62|       const p = plan[row.file];
+     63|       expect(p, `${name}: the plan holds no row of ${row.file}`).toBeD…
+       |                                                                  ^
+     64|       expect(row.trimmed, `${name}: not trimmed`).toBeDefined();
+     65|       expect(p!.from, name).toEqual(cut.register.parts[name]!.size);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) > together they are loaded at fewer bytes than as cut
+AssertionError: expected 3709160 to be less than 3709160
+ ❯ tests/world/kit/ui_kit.memory.test.ts:88:19
+     86|     const [before, after] = [bytes(cut), bytes(shipped)];
+     87|     console.log(`ui kit memory: ${PARTS.length} pictures held over a r…
+     88|     expect(after).toBeLessThan(before);
+       |                   ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  10:00:21
+   Duration  7.77s (import 99%, transform 1%)
+

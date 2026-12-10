@@ -3,7 +3,8 @@
 // EN3's giant), the Giant Briar Thrall of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.184 to l.192) and
 // the Giant Bog Drowned of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.187 to l.191), the Giant Sand
 // Skitterer of land 4 (game-plan/boss-cards/LA4-scorched-wastes.md l.201 to l.217) and the Giant Frost Draugr of
-// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.170 to l.182), the Giant Redcap Cutthroat of land 7
+// land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.170 to l.182), the Giant Ash Thrall of land 6
+// (game-plan/boss-cards/LA6-ashen-citadel.md l.169 to l.181), the Giant Redcap Cutthroat of land 7
 // (game-plan/boss-cards/LA7-gloaming-glade.md l.204 to l.215) and the Giant Marble Acolyte of land 8
 // (game-plan/boss-cards/LA8-dawnreach-terrace.md l.209 to l.221).
 // Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
@@ -21,6 +22,7 @@ export const GIANT_THRALL_PART: PartName = 'body-la2-giant-briar-thrall';
 export const GIANT_DROWNED_PART: PartName = 'body-la3-giant-bog-drowned';
 export const GIANT_SKITTERER_PART: PartName = 'body-la4-giant-sand-skitterer';
 export const GIANT_DRAUGR_PART: PartName = 'body-la5-giant-frost-draugr';
+export const GIANT_ASH_PART: PartName = 'body-la6-giant-ash-thrall';
 export const GIANT_REDCAP_PART: PartName = 'body-la7-giant-redcap-cutthroat';
 export const GIANT_ACOLYTE_PART: PartName = 'body-la8-giant-marble-acolyte';
 
@@ -42,6 +44,27 @@ const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
   [GIANT_ACOLYTE_PART, 2],
 ]);
 
+/**
+ * THE RECOVERY INTO THE OPENING (./big.ts, BigClips.openInto): the bodies of this file whose added attack's recovery
+ * brings them up before the opening lays them low again, and how many keys of that recovery each lays BEFORE its
+ * opening; the keys left out show as the opening closes. The counts are my pick from each body's own rows of the
+ * sheets of Dec 10, 2026 (assets-src/body-la1-giant-boar-raider/proof/, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json).
+ * RULED by the lead on Dec 10, 2026, 1:08 AM MT on those sheets: "RULED: ROAD C FOR EVERY GIANT, WITH YOUR OWN COUNTS:
+ * keeping two: Boar Raider, Battering Rammer, Sandstone Golem, Snow Stalker, Glacial Ram, Hellhound, Blackthorn
+ * Knight, Marble Acolyte, Dawn Lancer; keeping one: Frost Draugr, Ash Thrall, Iron Juggernaut, Gloam Hound; as built:
+ * Gargoyle Hound, Sand Skitterer, Jackal Raider, Redcap Cutthroat, Brazen Eye Wheel. The giants of lands 2 and 3 are
+ * not drawn now (held by pipeline/art/held.json): YES. A working look under the guard, not called finished."
+ * NOT NAMED, looked at on the same sheets: the Giant Sand Skitterer and the Giant Redcap Cutthroat (as built they go
+ * down and stay down). On no sheet: the two of lands 2 and 3 (pipeline/art/held.json passes them by).
+ * To undo a body: its line here.
+ */
+const INTO_OPENING: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_BOAR_PART, 2],
+  [GIANT_ACOLYTE_PART, 2],
+  [GIANT_DRAUGR_PART, 1],
+  [GIANT_ASH_PART, 1],
+]);
+
 /** The names the boss module gives a giant's two attacks (src/sim/boss/index.ts, AttackName). */
 const HOOK = 'hook';
 const WARCRY = 'warcry';
@@ -60,6 +83,7 @@ export function giantBody(part: PartName = GIANT_BOAR_PART): BigBody {
     openKeys: n('open'),
     deathKeys: n('death'),
     openFall: OPEN_FALL.get(part),
+    openInto: INTO_OPENING.get(part),
     attacks: [cardAttack(HOOK, 'hook', kit.giant.hook, n, times), cardAttack(WARCRY, 'cry', kit.giant.warcry, n, times)],
     times,
     motion: codeMotionOfBig(),

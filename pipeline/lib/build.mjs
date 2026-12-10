@@ -41,6 +41,7 @@ import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
 import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
+import { readLandRuleCarriers, LandRuleCarrierError } from './landrulecarriers.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
 import { readTougherStart, TougherStartError } from './tougherstart.mjs';
@@ -471,6 +472,21 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof LandRuleTargetError) throw new BuildError(e.message); throw e; }
+  // The bodies and the giants that carry each land's rule (views.landRuleCarriers): the lessons' cells of the
+  // rule's row of the land rule table (the data's table landLessons) and the giants of the one sentence of
+  // ENEMIES-bosses.md ("These giants carry it: ...", LR74). MEASURED Dec 10, 2026: seven files under
+  // src/sim/enemies type these names by hand; the move onto the view is their owners'.
+  try {
+    const bossesFile = `${planDir}/ENEMIES-bosses.md`, md = firstRun.byPath.get(bossesFile);
+    if (!md) throw new BuildError(`view landRuleCarriers: the plan holds no file ${bossesFile}`);
+    const lessons = ownTables.values.tables.landLessons, lessonsProv = ownTables.provenance.landLessons;
+    if (!lessons || !lessonsProv) throw new BuildError('view landRuleCarriers: the data holds no table landLessons');
+    const r = readLandRuleCarriers(lessons, lessonsProv, firstRun.rosters.values, levels.cards.values, { file: bossesFile, lines: md.lines }, views.values.landRuleTargets.order);
+    views.values.landRuleCarriers = r.value;
+    views.provenance.landRuleCarriers = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof LandRuleCarrierError) throw new BuildError(e.message); throw e; }
   // The minute pattern inside a level: the slots of every row of the two runs, in written order, with the words
   // of each row that are rules (views.minutePattern); a cell's prose beside its slots by the hand rows of
   // pipeline/minute-pattern.where.tsv, each held against the plan's own line.
@@ -855,11 +871,16 @@ export function buildData(root, opt = {}) {
   // The words of the land rules' own cards (views.landRuleWords): a body's name a card writes in its words, by a
   // key of pipeline/landrule-words.where.tsv (the body that comes in files, the Formation's When). Asked by the
   // enemies' owner (Dec 10, 2026, 4:04 AM MT): the director's file read that name by a pattern typed there. A
-  // view of its own beside views.landRuleAttacks, whose cards keep their shape. PICK: the keys (fileBody): the
+  // view of its own beside views.landRuleAttacks, whose cards keep their shape. PICK: the keys (fileBody, ownHandBody): the
   // cards give these names no key, so each is the name the code that reads it gives it. To undo: rename the row.
   const landRuleWordsWhere = 'pipeline/landrule-words.where.tsv';
   try {
-    const r = readLandRuleWords(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-behaviours.md`, landRuleNumbers.order,
+    // The land rules' own cards: the cards of the behaviours' file named "<rule>, ..." by a rule of the land rule
+    // table (views.landRuleCarriers), so a rule whose card has no measure by a key (views.landRuleAttacks) can still give a word.
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, carried = views.values.landRuleCarriers.order;
+    const ruleCards = enemyCards.values.cards.filter((c) => c.file === behavioursFile && carried.some((rule) => c.heading.startsWith(`${rule}, `))).map((c) => c.heading);
+    for (const card of landRuleNumbers.order) if (!ruleCards.includes(card)) throw new BuildError(`view landRuleWords: "${card}", a card of views.landRuleAttacks, is named by no rule of views.landRuleCarriers`);
+    const r = readLandRuleWords(enemyCards.values, enemyCards.provenance, behavioursFile, ruleCards,
       firstRun.rosters.values.lands.flatMap((l) => l.bodies.map((b) => b.name)), { path: landRuleWordsWhere, text: fs.readFileSync(path.join(root, landRuleWordsWhere), 'utf8') });
     views.values.landRuleWords = { order: [...r.order], names: [...r.names], cards: r.cards };
     views.counts.views++;

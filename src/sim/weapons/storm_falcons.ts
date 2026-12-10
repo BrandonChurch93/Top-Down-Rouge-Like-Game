@@ -32,7 +32,7 @@ interface Dive extends JsonObject {
   /** The foes this dive has hit. */
   taken: number[];
   /** Taken when the dive starts (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
-  damage: number; step: number; radius: number; shock: boolean; bolt: number; boltRadius: number;
+  damage: number; gain: number; step: number; radius: number; shock: boolean; bolt: number; boltRadius: number;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added the falcon, and its round. */
   share: number; extra: boolean; round: number;
   /** The tick the dive began: the shape's start for the scene. */
@@ -154,7 +154,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       quiver.push([d.round, e.id]);
     }
     d.taken.push(e.id);
-    hit(f, e, d.damage, { local: d.share, from });
+    hit(f, e, d.damage, { local: d.share, gain: d.gain, from });
     struck.push(e);
   }
   if (first && d.bolt > 0) {
@@ -165,7 +165,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     // target"): the lightning's circle, live on this one tick.
     flash(f, `bolt${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.boltRadius });
     for (const e of foes(f.state).filter((b) => inCircle(b, d.x, d.y, d.boltRadius)).sort(byNearThenOld(d))) {
-      hit(f, e, d.damage, { local: d.share * d.bolt, from: null });
+      hit(f, e, d.damage, { local: d.share * d.bolt, gain: d.gain, from: null });
       if (!struck.includes(e)) struck.push(e);
     }
   }
@@ -221,7 +221,7 @@ export function flock(f: Fire, spec: Flock): void {
       falcon: k, count, x: f.state.rider.pos.x, y: f.state.rider.pos.y, target: target.id, tx: target.pos.x, ty: target.pos.y,
       flyAt: f.now + f.ctx.ticks(num('w_falcons_windup_s') * scale), live: f.ctx.ticks(num('w_falcons_hit_s') * scale),
       until: -1, fromX: 0, fromY: 0, taken: [],
-      damage: spec.damage, step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
+      damage: spec.damage, gain: f.d.damageMult, step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
       shock: spec.shock, bolt: bolts ? spec.bolt : 0, boltRadius: bolts ? spec.boltRadius : 0,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, round, born: f.now,
       rx: f.state.rider.pos.x, ry: f.state.rider.pos.y,
@@ -290,3 +290,10 @@ export const stormFalcons: WeaponDef = {
   id: 'storm_falcons', key: 'falcons', prefix: 'w', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'extraCount', 'more.quiverHitShare'],
 };
+
+// NOTE to `gain` of a dive (l.35, l.157, l.168, l.224; the keeper's row O2532;
+// tests/sim/weapons/launch_values_landed.test.ts, clause 1): the build's Damage is a part of the dive's hit
+// and is taken with the row's when the dive starts (BALANCE-build.md l.30, "Active projectile hit, speed and
+// shape values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT on F-b), for the strike and
+// for the lightning of the dive. The chance of a critical hit is read on the tick of the hit, as before
+// (PICK L4 of longbow.ts). The flock of the_wild_hunt.ts is this file's `flock` and takes it with it.

@@ -8682,6 +8682,136 @@
       "Geometric Formation, LA8 Swarmer, Skirmisher and Charger"
     ]
   },
+  "landRuleCarriers": {
+    "order": [
+      "Briar Snags",
+      "Lingering Bile",
+      "Sand Ridges",
+      "Shatter Shards",
+      "Cinder Fall",
+      "Fae Glamour",
+      "Geometric Formation"
+    ],
+    "rules": {
+      "Briar Snags": {
+        "bodies": [
+          "Briar Thrall",
+          "Thorn Archer",
+          "Bramble Pod"
+        ],
+        "giants": [
+          {
+            "body": "Briar Thrall",
+            "name": "Giant Briar Thrall"
+          }
+        ],
+        "land": "LA2",
+        "rule": "Briar Snags"
+      },
+      "Cinder Fall": {
+        "bodies": [
+          "Hellhound",
+          "Obsidian Knight",
+          "Iron Juggernaut"
+        ],
+        "giants": [
+          {
+            "body": "Hellhound",
+            "name": "Giant Hellhound"
+          },
+          {
+            "body": "Iron Juggernaut",
+            "name": "Giant Iron Juggernaut"
+          }
+        ],
+        "land": "LA6",
+        "rule": "Cinder Fall"
+      },
+      "Fae Glamour": {
+        "bodies": [
+          "Gloam Hound",
+          "Will-o'-Wisp",
+          "Glamour Changeling"
+        ],
+        "giants": [
+          {
+            "body": "Gloam Hound",
+            "name": "Giant Gloam Hound"
+          }
+        ],
+        "land": "LA7",
+        "rule": "Fae Glamour"
+      },
+      "Geometric Formation": {
+        "bodies": [
+          "Marble Acolyte",
+          "Choir Cantor",
+          "Dawn Lancer"
+        ],
+        "giants": [
+          {
+            "body": "Marble Acolyte",
+            "name": "Giant Marble Acolyte"
+          },
+          {
+            "body": "Dawn Lancer",
+            "name": "Giant Dawn Lancer"
+          }
+        ],
+        "land": "LA8",
+        "rule": "Geometric Formation"
+      },
+      "Lingering Bile": {
+        "bodies": [
+          "Marsh Leech",
+          "Venom Toad",
+          "Bloat Corpse"
+        ],
+        "giants": [
+          {
+            "body": "Marsh Leech",
+            "name": "Giant Marsh Leech"
+          }
+        ],
+        "land": "LA3",
+        "rule": "Lingering Bile"
+      },
+      "Sand Ridges": {
+        "bodies": [
+          "Jackal Raider",
+          "Sandstone Golem",
+          "Dune Scorpion"
+        ],
+        "giants": [
+          {
+            "body": "Jackal Raider",
+            "name": "Giant Jackal Raider"
+          },
+          {
+            "body": "Sandstone Golem",
+            "name": "Giant Sandstone Golem"
+          }
+        ],
+        "land": "LA4",
+        "rule": "Sand Ridges"
+      },
+      "Shatter Shards": {
+        "bodies": [
+          "Snow Stalker",
+          "Rime Javelineer",
+          "Shatter Wisp"
+        ],
+        "giants": [
+          {
+            "body": "Snow Stalker",
+            "name": "Giant Snow Stalker"
+          }
+        ],
+        "land": "LA5",
+        "rule": "Shatter Shards"
+      }
+    }
+  },
   "landRuleDamageShare": {
     "byLand": [
       0,
@@ -8963,13 +9093,22 @@
         "words": {
           "fileBody": "Marble Acolyte"
         }
+      },
+      "Lingering Bile, LA3 Flanker, Skirmisher and Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Lingering Bile, LA3 Flanker, Skirmisher and Sapper",
+        "words": {
+          "ownHandBody": "Venom Toad"
+        }
       }
     },
     "names": [
-      "fileBody"
+      "fileBody",
+      "ownHandBody"
     ],
     "order": [
-      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger"
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
+      "Lingering Bile, LA3 Flanker, Skirmisher and Sapper"
     ]
   },
   "lineBreakRules": {

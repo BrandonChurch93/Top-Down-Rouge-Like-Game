@@ -13,7 +13,14 @@
 //     record's own word of how far it was judged before (`record_status`): the record is not edited;
 //   - what the record says of where the colours come from (`proposal`) stays as it was, and nothing a painter reads
 //     moves: the row is, key for key, what it was but for these three;
-//   - no other row by code is called kept: the two glyphs keep the record's word.
+//   - no row by code is called kept but by a ruling of the lead's that names it.
+//
+// KIT 131, THE TWO GLYPHS (the lead's mail kt29 of Dec 10, 2026, 2:04 AM MT, on the sheet of KIT 130: "icon.arrow and
+// icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished
+// before the look sample is approved"). A ruling of its own with its own hour: the five's words are not laid on the two.
+//   - the kit names the two under their own ruling (`KEPT_GLYPHS`), in the same kept word;
+//   - each of the two rows of `by_code` says the kept status, that ruling and the record's own word before it
+//     (`record_status`); nothing a painter reads moves.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -23,6 +30,7 @@ import * as partsScript from '../../../pipeline/parts.mjs';
 const { ROOT, SRC, build } = kitScript;
 const KEPT_BY_CODE = (kitScript as Record<string, unknown>).KEPT_BY_CODE as { status: string; ruled: string; names: string[] } | undefined;
 const FINAL = (partsScript as Record<string, unknown>).FINAL_STATUSES as string[];
+const KEPT_GLYPHS = (kitScript as Record<string, unknown>).KEPT_GLYPHS as { status: string; ruled: string; names: string[] } | undefined;
 
 /** The limit of a test that reads the built kit or a carried file (the lead's rule: a named number of its own). */
 const READS_MS = 60_000;
@@ -30,6 +38,11 @@ const READS_MS = 60_000;
 const FIVE = ['bar.fill.red', 'bar.fill.cyan', 'bar.fill.gold', 'bar.fill.steel', 'button.tool.spent'];
 /** The hour of the ruling and of the mail that says it. */
 const RULED_AT = ['2:53 PM', 'Dec 9, 2026'];
+/** The lead's two glyphs, in his order. */
+const TWO = ['icon.arrow', 'icon.plus'];
+/** The hour of the ruling of the two, and its words on what it is not. */
+const TWO_RULED_AT = ['2:04 AM', 'Dec 10, 2026'];
+const TWO_GUARD = 'not called finished before the look sample is approved';
 /** What the kit adds to a kept row; every other key is the record's. */
 const ADDED = ['status', 'ruled', 'record_status'];
 
@@ -68,12 +81,45 @@ describe('the five rows the lead keeps by code say so in the register, in the wo
     }
   });
 
-  it('no other row by code is called kept', () => {
-    const others = Object.entries(byCode).filter(([name]) => !FIVE.includes(name));
-    expect(others.length).toBeGreaterThan(0);
-    for (const [name, row] of others) {
+  it('no row by code is called kept but by a ruling that names it', () => {
+    const named = [...FIVE, ...(KEPT_GLYPHS?.names ?? [])];
+    for (const [name, row] of Object.entries(byCode)) {
+      if (named.includes(name)) continue;
       expect(FINAL, `${name}: status ${row.status}`).not.toContain(row.status);
       expect(row.ruled, name).toBeUndefined();
+    }
+  });
+});
+
+describe('the two glyphs the lead keeps by code say so in the register under their own ruling (KIT 131)', { timeout: READS_MS }, () => {
+  it('the kit names the two and their ruling with its hour and its guard, in the same kept word', () => {
+    expect(KEPT_GLYPHS, 'pipeline/art/ui_kit.mjs exports no KEPT_GLYPHS').toBeDefined();
+    expect([...KEPT_GLYPHS!.names].sort()).toEqual([...TWO].sort());
+    expect(KEPT_GLYPHS!.status).toBe(KEPT_BY_CODE?.status);
+    expect(FINAL).toContain(KEPT_GLYPHS!.status);
+    for (const word of TWO_RULED_AT) expect(KEPT_GLYPHS!.ruled).toContain(word);
+    expect(KEPT_GLYPHS!.ruled).toContain(TWO_GUARD);
+    expect(KEPT_GLYPHS!.ruled).not.toBe(KEPT_BY_CODE?.ruled);
+  });
+
+  it('each of the two rows says the kept status, its own ruling and the record\'s word before it', () => {
+    expect(made.faults).toEqual([]);
+    for (const name of TWO) {
+      const row = byCode[name];
+      expect(row, `${name}: no row by code`).toBeDefined();
+      expect(row.kind, name).toBe('glyph');
+      expect(FINAL, `${name}: status ${row.status}`).toContain(row.status);
+      expect(row.ruled, name).toBe(KEPT_GLYPHS?.ruled);
+      expect(typeof taken[name].status, `${name}: the record's word`).toBe('string');
+      expect(row.record_status, name).toBe(taken[name].status);
+    }
+  });
+
+  it('nothing else of the two rows moves: key for key the record\'s row', () => {
+    for (const name of TWO) {
+      const { status: _s, by_code: _b, ...record } = taken[name];
+      const rest = Object.fromEntries(Object.entries(byCode[name]).filter(([k]) => !ADDED.includes(k)));
+      expect(rest, name).toEqual(record);
     }
   });
 });

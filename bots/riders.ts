@@ -3,9 +3,10 @@
 import { dataTableIds, dataTableNumber, pricePerRankWeights, settings } from '../src/data/index';
 import type { DataTableId } from '../src/data/index';
 import { loanAt } from '../src/sim/cards/index';
-import { firstRideStart } from '../src/sim/contract/index';
+import { firstRideStart, parseLevelId } from '../src/sim/contract/index';
 import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
-import type { CampaignRule, RiderName } from './plan';
+import { CORRECTED_OUTPUT_FILE, MODEL_FILE, readBuyOrder, readLandArrival } from './plan';
+import type { CampaignRule, LandArrival, RiderName } from './plan';
 
 /** PICK (the contract's permanentRanks names no keys): the ranks are keyed by the settings' names. The ten kinds of permanent upgrade: the settings up_<kind> of BALANCE.md, section 11 (their worth a rank). */
 export function upgradeKinds(): string[] {
@@ -206,4 +207,37 @@ export function riderStart(rider: RiderName, options: RiderStartOptions): RunSta
     permanentRanks: Object.fromEntries(upgradeKinds().map((kind) => [kind, ranks])),
     purchases: { ...base.purchases, revive: true },
   };
+}
+
+/** What the start of the rider expected takes of his gold (RiderStartOptions): nothing of it at the first land. */
+export type ExpectedGold = Pick<RiderStartOptions, 'banked' | 'buyOrder' | 'rodeBefore'>;
+
+/**
+ * The gold the rider expected comes into a land with, as his start takes it: read once here for every command
+ * of the riders that starts him on a level alone (bots/command.ts, bots/levels-ride.ts, bots/record.ts; row
+ * O2419 of work/OWED.md), from the corrected copy's output and the model's own text. It is the reading of
+ * readLandArrival (bots/plan.ts, the PICK there): nothing at the first land, and at a land after it the gold
+ * the model's campaign has banked by the end of the land before, spent in the model's buy order, on a save
+ * that rode before.
+ */
+export function expectedGoldOf(correctedText: string, modelText: string, data: SimData, land: number): { arrival: LandArrival; gold: ExpectedGold } {
+  const arrival = readLandArrival(correctedText, CORRECTED_OUTPUT_FILE, data.tables.levels.map((l) => l.number), land);
+  if (arrival.after === null) return { arrival, gold: {} };
+  return { arrival, gold: { banked: arrival.banked, buyOrder: readBuyOrder(modelText).value, rodeBefore: true } };
+}
+
+/**
+ * The start of a rider on a level ridden alone, from the plan's files: riderStart, and for the rider expected
+ * the gold his level's land is come to with (expectedGoldOf). The files are read for him alone, so a caller who
+ * rides another rider owes no file.
+ * PICK (game-plan/BALANCE.md l.39, "before every attempt, spends 75% of all gold earned so far on upgrades",
+ * gives the rider expected of a level past the first of its land the gold of the levels before it too; a level
+ * ridden alone has no ride of those levels to take it from): he starts every level of a land with the gold of
+ * the land's start alone, as bots/command.ts starts him, and a table that rides him so says he is not the
+ * plan's there (bots/table.ts, NOT_THE_PLANS_EXPECTED); the campaign (bots/campaign-ride.ts) rides him with
+ * his gold. To undo: call riderStart with the gold a campaign of the land banked before the level.
+ */
+export function riderStartOfLand(rider: RiderName, options: Omit<RiderStartOptions, keyof ExpectedGold>, read: (file: string) => string): RunStart {
+  if (rider !== 'expected') return riderStart(rider, options);
+  return riderStart(rider, { ...options, ...expectedGoldOf(read(CORRECTED_OUTPUT_FILE), read(MODEL_FILE), options.data, parseLevelId(options.level).land).gold });
 }

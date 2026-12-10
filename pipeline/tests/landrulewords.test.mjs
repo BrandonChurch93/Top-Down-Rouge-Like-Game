@@ -13,7 +13,8 @@ import { readLandRuleWords, LandRuleWordError } from '../lib/landrulewords.mjs';
 const allViews = loadData('views.json'), view = allViews.landRuleWords, prov = loadData('provenance/views.json').landRuleWords;
 const enemyCards = loadData('enemy-cards.json'), enemyProv = loadData('provenance/enemy-cards.json');
 const bodies = loadData('rosters.json').lands.flatMap((l) => l.bodies.map((b) => b.name));
-const ruleCards = allViews.landRuleAttacks.order;
+// The land rules' own cards: the cards of the plan's file named "<rule>, ..." by a rule of views.landRuleCarriers.
+const ruleCards = enemyCards.cards.filter((c) => c.file === prov.file && allViews.landRuleCarriers.order.some((rule) => c.heading.startsWith(`${rule}, `))).map((c) => c.heading);
 const wherePath = prov.where, whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
 const rows = whereText.split('\n').filter(Boolean).slice(1).map((l) => l.split('\t'));
 const file = prov.file;
@@ -27,6 +28,7 @@ test('land rule words: the view is what the reader makes of the plan; each word 
   assert.deepEqual({ order: m.order, names: m.names, cards: m.cards }, view);
   assert.deepEqual(m.provenance, prov.cards);
   assert.ok(rows.length > 0);
+  for (const card of allViews.landRuleAttacks.order) assert.ok(ruleCards.includes(card), `${card} is a card of a land rule`);
   assert.equal(prov.counts.words, rows.length);
   const plan = recordText(file).split('\n');
   for (const [card, key] of rows) {

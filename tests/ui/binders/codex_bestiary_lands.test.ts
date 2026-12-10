@@ -17,6 +17,7 @@ import { judge } from '../fit/measure';
 import { asCarried, everyFile, said } from './screens3_helpers';
 import owed from './codex_owed.json';
 import rules from '../../../src/data/ui/rules.json';
+import { ruled } from './g3-rules';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
 await widths();
@@ -412,11 +413,11 @@ describe('the Bestiary\'s reducer and its moment, with a land chosen', () => {
       const sibling = (from: string): LayoutFile | null => files.find((f) => f.moment === from && f.family === family && f.size === size)?.file ?? null;
       bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view, sibling });
       // O2068: the title of a short header in the middle of its room, as the binder lays it first (src/ui/head-room.ts).
-      expect(elements, moment).toEqual(asCarried(laid(file, view)));
+      expect(elements, moment).toEqual(ruled(asCarried(laid(file, view))));
       // Until the window's page in wide tiles has come (the app lays the screen again when it has), the page stands in its columns.
       const early = structuredClone(file.elements);
       bind(early, { screen: SCREEN, state: null, ui: freshRunUi(), file, view, sibling: () => null });
-      expect(early, moment).toEqual(asCarried(bare(file, view)));
+      expect(early, moment).toEqual(ruled(asCarried(bare(file, view))));
       expect(landIn(elements), moment).toBe(land);
     }
   });
