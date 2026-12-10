@@ -4,6 +4,34 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SHATTER OF THE FROSTFIRE MAELSTROM HAS AN ITEM (the effects' painter's ask of Dec 9, 8:37 PM MT; the lead's sc58, sc59; written Dec 9, 9:12 PM MT by my clock)
+
+The lead's sc58: "The effects painters ask on the shatter is yours to answer to him"; sc59: he writes its row, R214.
+RED 8757a6f41a6390a791750b68b7316608624ce660 (3 of 4 fail; tsc 0), the cure 06f7fab4851a49a324d88b3d7b58f92337cee263,
+over the record 27e8609840a5320ff488ce8710741082604f9b81; main under it 988badfcc1f3260a6bc346f61221a67cef699955.
+src/data/MANIFEST.json does not move. No ride is stored. The scene is no part of the state (STATED; stored rides NOT RUN).
+Files moved (MEASURED, git: 3 files): src/scenes/level/kinds.ts (MAELSTROM_SHATTER l.1298, MAELSTROM_SHATTER_ID_FROM
+l.1300); src/scenes/level/model.ts (`shatters` l.689, the event l.2132, the listing l.5104);
+tests/scenes/level/maelstrom-shatter.test.ts (new, 4 cases).
+
+WHAT IS BUILT: at the event weaponFired of the weapon frostfire_maelstrom with the beat shatter
+(src/sim/weapons/frostfire_maelstrom.ts l.76) one item: kind `shape`, look `frostfire_maelstrom`, `state` 'shatter',
+`shape` 'circle' and size 0, `x`, `y` the beat's place, `x2`, `y2` the knight's shown place, `stateSince` the beat's
+tick, `t` the share of its life gone, `value` the slot, `form` the slot's form, an id of -1024 and down. One for
+each beat; listed with the shapes over the bodies and the knight; only where a painter answers the look.
+MEASURED: maelstrom-shatter.test.ts 4 of 4; the 31 files of tests/scenes/level that name a shape item, the Charge's
+block or weaponFired: 158 passed; tsc 0; npm run parts -- --check PASS. NOT RUN: the whole list, a build, a still, a
+stored ride, a real ride with the Maelstrom.
+
+PICK 1: the kind `shape` and the word in `state`, as the Charge's block (kinds.ts, CHARGE_BLOCK), so the painter of
+the weapon's look is asked and no new kind or look is laid. To undo: revert 06f7fab4.
+PICK 2: its life is the scene's burst's (standin-style.ts l.128, LIFE_S.burst). To undo: model.ts l.5104 on.
+PICK 3: it stays at the beat's place: the event names no body. PICK 4: no stand-in; none listed with no painter.
+BEYOND MY PIECE, said to the lead: whether src/contracts/world.ts is to say the word (the block's is not said there).
+WHAT A PLAYER SEES: nothing until the effects' painter lays his shards on the item; then a short burst of ice where a
+frozen foe is struck by the fire ring.
+
+
 ## R211: THE SCENE LISTS THE ITEM STATUS thawed OF A LIVING BODY (the lead's order sc58 of Dec 9, 8:59 PM MT; written Dec 9, 9:06 PM MT by my clock)
 
 The row: kit/REQUESTS.md l.227 at e278afebda097232e69001bcbb3b5063ccbeb4bd (read by git show; not under my branch).
