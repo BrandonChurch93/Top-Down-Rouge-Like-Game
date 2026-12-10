@@ -19,6 +19,7 @@ import type { SavedRun } from './fixtures/account';
 import { show as showCard } from './resume_panel';
 import { OPENS } from './g2/deeds';
 import type { Banner } from './g2/trouble';
+import { holdsNew } from './store';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 
@@ -119,7 +120,24 @@ export type MainMoment =
   | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
   | 'view_victory' | typeof VICTORY_BUILT | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
   | 'other_tab_not_approved' | `other_tab_tooltip${'' | '_codex'}_not_approved` | 'other_tab_view_victory_not_approved'
-  | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved';
+  | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved'
+  | 'early_new_not_approved' | `tooltip${'' | '_codex'}_new_not_approved`
+  | 'cannot_save_new_not_approved' | `cannot_save_tooltip${'' | '_codex'}_new_not_approved`;
+/**
+ * The file of a Main at rest (no Resume card, no VIEW VICTORY) that wears the gold `NEW` over STORE, by the file
+ * that shows the same without it (row O2418; pipeline/compose/moments/main_menu.py, not approved): the build's
+ * own, composed with the room the badge stands in. The Resume card's files and VIEW VICTORY's hold the badge
+ * themselves; under the other tab's banner STORE takes no press and no file wears one (PICK, LR430 (2), "Main's
+ * entry to that screen": a door that does not open is no entry; the planning's module lays none there).
+ */
+export const WITH_NEW: Readonly<Partial<Record<MainMoment, MainMoment>>> = {
+  early_locked: 'early_new_not_approved',
+  locked_row_tooltip: 'tooltip_new_not_approved',
+  locked_row_tooltip_codex: 'tooltip_codex_new_not_approved',
+  cannot_save_not_approved: 'cannot_save_new_not_approved',
+  cannot_save_tooltip_not_approved: 'cannot_save_tooltip_new_not_approved',
+  cannot_save_tooltip_codex_not_approved: 'cannot_save_tooltip_codex_new_not_approved',
+};
 
 /**
  * The composed moment of a view. With a ride saved the Resume card stands: read-only under the other tab's
@@ -131,11 +149,16 @@ export type MainMoment =
  * the Resume card's file, in the card's room (`layReceipt`), and what is not shown beside the card is not
  * shown beside it. Where the planning's `view_victory` is
  * asked for and `moments`, the moments the screen holds in this window, has the build's copy of it
- * (`VICTORY_BUILT`), the copy is taken in its place.
+ * (`VICTORY_BUILT`), the copy is taken in its place. While the Store holds a new thing (`fresh`), a Main at
+ * rest is the file composed with the gold `NEW` over STORE (`WITH_NEW`).
  */
 export function momentOf(view: MainView, moments: readonly string[] = []): MainMoment {
   const of = listed(view);
-  return of === 'view_victory' && moments.includes(VICTORY_BUILT) ? VICTORY_BUILT : of;
+  if (of === 'view_victory') return moments.includes(VICTORY_BUILT) ? VICTORY_BUILT : of;
+  // While the Store holds a new thing, the file composed with the badge and its room; where the window is told
+  // to hold no such file, the file without it (no badge is laid where no room is composed).
+  const worn = view.fresh === true ? WITH_NEW[of] : undefined;
+  return worn === undefined || (moments.length > 0 && !moments.includes(worn)) ? of : worn;
 }
 function listed(view: MainView): MainMoment {
   // A receipt stands in the Resume card's room on the card's own file, so that nothing else moves (LR385).
@@ -163,8 +186,39 @@ export function show(elements: LayoutElement[], view: MainView, from?: Pick<Bind
     if (door === undefined) continue;
     if (view.doors.includes(door)) delete el.state; else el.state = 'locked';
   }
+  if (view.fresh === false) clearBadge(elements);
   // The Resume card, where the file holds one: the ride kept, by the hands that lay it on the Resume panel.
   if (view.run && view.ride !== undefined) showCard(elements, { wallet: view.gold, open: view.open, run: view.ride });
+}
+
+
+/** The gold `NEW` over STORE, by its word's key in the data's text. */
+const NEW = 'menu.main.new';
+const isStore = (el: LayoutElement): boolean => el.text_key === STORE;
+const isBadge = (el: LayoutElement): boolean => el.text_key === NEW;
+/**
+ * THE GOLD `NEW` OVER STORE (row O2418; game-plan/SCREENS-menus.md l.113: "gold `NEW` over Store ... `NEW` is
+ * earned, not a sale tag"; LEAD-RULINGS.md LR430: "(2) The gold `badge` ... stands ... on Main's entry to that
+ * screen. (3) Each clears when nothing under it is new"). The badge and the room over the doors' row it stands
+ * in are a composed file's own (`momentOf` names the file: on the computer and the iPad STORE's row stands lower
+ * by the badge's rise, on the upright phone UPGRADES higher), so none is laid here: a badge laid on a file
+ * composed without it would stand on UPGRADES. Here it is only taken off, where nothing is new and the file
+ * holds one (the Resume card's file and VIEW VICTORY's, which the planning composes with it): the pair of the
+ * door and its badge gives its box back to the door.
+ * PICK (rule 24; no file of the Resume card or of VIEW VICTORY is composed without the badge): the room the file
+ * keeps over the doors' row stays, so nothing else of the page moves when the badge clears.
+ */
+function clearBadge(list: LayoutElement[]): boolean {
+  for (let at = 0; at < list.length; at += 1) {
+    const el = list[at]!, kids = el.children ?? [];
+    const door = kids.find(isStore);
+    if (door !== undefined && kids.some(isBadge)) {
+      list[at] = { ...door, ...(el.box === undefined ? {} : { box: [...el.box] }) };
+      return true;
+    }
+    if (clearBadge(kids)) return true;
+  }
+  return false;
 }
 
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
@@ -298,6 +352,7 @@ export function viewOf(account: Kept, was?: MainView): MainView {
   return {
     gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null,
     ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
+    fresh: holdsNew(account),
     ...(rideOf(account) === undefined ? {} : { ride: rideOf(account)! }),
     // The receipt of a ride just abandoned stays while Main stands (LR385); none beside a ride kept, none of nothing kept.
     ...(was === undefined || hasRun(account) === true || receiptOf({ ...was, run: false }) === null ? {} : { receipt: was.receipt! }),

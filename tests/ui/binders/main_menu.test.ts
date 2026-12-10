@@ -28,6 +28,8 @@ const COPIES = laid(SCREEN).filter((f) => f.moment === VICTORY_BUILT);
 const NONE = [].length;
 const doorOn = (elements: LayoutElement[], door: Door): LayoutElement | undefined => [...each(elements)].find((el) => el.text_key === doorKey(door));
 const lineOn = (elements: LayoutElement[]): LayoutElement => [...each(elements)].find((el) => el.text_key === 'menu.main.land_line')!;
+/** The word of the gold badge over STORE, by its key in the data's text. */
+const NEW = 'menu.main.new';
 const holds = (elements: LayoutElement[], key: string): boolean => [...each(elements)].some((el) => el.text_key === key);
 /** Two presentations owed, the older first: each points to its settled run and holds nothing else unseen. */
 const OWED: Pending[] = EARNED.map((run_id) => ({ run_id, mount: '', land: '', ending: false }));
@@ -42,6 +44,8 @@ function viewOn(elements: LayoutElement[]): MainView {
     tip: EARNED.find((d) => holds(elements, lockKey(d))) ?? null,
     ...(holds(elements, VIEW_VICTORY) ? { victory: OWED[NONE]! } : {}),
     ...Object.assign({}, ...BANNERS.filter((b) => holds(elements, SAYS[b]!)).map((trouble) => ({ trouble }))),
+    // The gold NEW over STORE (row O2418): a file that holds it shows a Store with a new thing.
+    fresh: holds(elements, NEW),
   };
 }
 const shown = (elements: LayoutElement[], view: MainView): LayoutElement[] => { const out = structuredClone(elements); show(out, view); return out; };
@@ -50,7 +54,8 @@ const DEAD: Record<string, string> = {
   back: 'with no tip open Back leaves Main for the Title: the road\'s to take (a null); with a tip open it is taken (the test of Back below)',
   ...Object.fromEntries(BANNERS.flatMap((b) => OFFERS[b]).map((id) => [id, 'an offer of a banner: the notices\' reducer takes it (src/ui/binders/save_notices.ts), held by the tests of the read-only Main and of the storage banner below'])),
 };
-const LOCKED: MainView = { gold: NONE, open: openLevel(emptyKept()), run: false, doors: [], tip: null };
+/** The view of an account that holds nothing: no gold, no door, no ride, and nothing new in the Store (row O2418: tests/ui/binders/main-new-badge.test.ts). */
+const LOCKED: MainView = { gold: NONE, open: openLevel(emptyKept()), run: false, doors: [], tip: null, fresh: false };
 const EARNT: MainView = { ...LOCKED, doors: EARNED };
 
 describe('the binder of the Main menu', () => {
@@ -70,6 +75,8 @@ describe('the binder of the Main menu', () => {
     const told = (view: MainView): number => FILES.filter((f) => f.moment === momentOf(view)).length;
     const moments = [{}, ...BANNERS.map((trouble) => ({ trouble }))].flatMap((under) => [
       { ...LOCKED, ...under }, ...EARNED.map((tip) => ({ ...LOCKED, ...under, tip })), { ...LOCKED, ...under, victory: OWED[NONE]! }, { ...LOCKED, ...under, run: true },
+      // While the Store holds a new thing, a Main at rest whose STORE takes a press is a file of its own, composed with the badge (row O2418).
+      ...(readOnly({ ...LOCKED, ...under }) ? [] : [LOCKED, ...EARNED.map((tip) => ({ ...LOCKED, tip }))].map((view) => ({ ...view, ...under, fresh: true }))),
     ]);
     expect(new Set(moments.map((v) => momentOf(v))).size).toBe(moments.length);
     expect(new Set(FILES.map((f) => f.moment)).size).toBe(moments.length);
@@ -87,8 +94,10 @@ describe('the binder of the Main menu', () => {
       }
       // The tip, VIEW VICTORY and the banner are the file's own: none is laid, none is taken away.
       for (const key of [...EARNED.map(lockKey), VIEW_VICTORY, ...BANNERS.flatMap((b) => OFFERS[b])]) expect(holds(made, key), `${of.name} ${key}`).toBe(holds(of.file.elements, key));
-      // Nothing else of the file moves: the boxes stand.
-      expect([...each(made)].map((el) => el.box), of.name).toEqual([...each(of.file.elements)].map((el) => el.box));
+      // Nothing else of the file moves: the boxes stand. The gold NEW over STORE is taken off where the other's Store holds
+      // nothing new, and STORE takes the box of the pair that held it (row O2418; tests/ui/binders/main-new-badge.test.ts holds its place).
+      const rest = (elements: LayoutElement[]) => [...each(elements)].filter((el) => ![NEW, STORE].includes(el.text_key ?? '') && !(el.children ?? []).some((kid) => kid.text_key === NEW)).map((el) => el.box);
+      expect(rest(made), of.name).toEqual(rest(of.file.elements));
     }
   });
   it('each earned door has its lock line in the words', () => {
@@ -334,7 +343,7 @@ describe('the road of the Main menu', () => {
     }
     // VIEW VICTORY and each lock tip stand under the banner, each a moment of its own, and are pressed as without it.
     const owed: MainView = { ...bare, victory: OWED[NONE]! }, tipped: MainView[] = EARNED.map((tip) => ({ ...LOCKED, trouble: UNSAVED, tip }));
-    const under = [unsaved, bare, owed, ...tipped].map((v) => momentOf(v));
+    const under = [unsaved, bare, owed, ...tipped, ...[bare, ...tipped].map((v) => ({ ...v, fresh: true }))].map((v) => momentOf(v));
     expect(new Set(under).size).toBe(under.length);
     for (const view of [owed, ...tipped]) expect(momentOf(view)).not.toBe(momentOf({ ...view, trouble: undefined }));
     expect(press(owed, VIEW_VICTORY)).toEqual({ kind: 'open', view: owed, screen: OPENS.victory, with: { presentation: OWED[NONE] } });
@@ -343,7 +352,8 @@ describe('the road of the Main menu', () => {
       expect(press(view, doorKey(view.tip!))).toEqual({ kind: 'stay', view: { ...view, tip: null } });
     }
     const files = FILES.filter((f) => under.includes(f.moment as typeof under[number]));
-    expect(files).toHaveLength(FILES.filter((f) => [saved, EARNT, { ...EARNT, victory: OWED[NONE]! }, ...EARNED.map((tip) => ({ ...LOCKED, tip }))].some((v) => momentOf(v) === f.moment)).length);
+    const tips: MainView[] = EARNED.map((tip) => ({ ...LOCKED, tip }));
+    expect(files).toHaveLength(FILES.filter((f) => [saved, EARNT, { ...EARNT, victory: OWED[NONE]! }, ...tips, ...[EARNT, ...tips].map((v) => ({ ...v, fresh: true }))].some((v) => momentOf(v) === f.moment)).length);
     for (const of of files) {
       const view = viewOn(of.file.elements), controls = pressable(of.file);
       expect(view.trouble, of.name).toBe(UNSAVED);
@@ -370,7 +380,7 @@ describe('the road of the Main menu', () => {
     const first = levels[NONE]!, done = first.levels.map((l) => l.level);
     const account = { ...empty, gold: done.length, clears: { [first.code!]: done.slice(NONE, done.length - [first].length) }, run: {}, doors: [EARNED[NONE]!] };
     const view = viewOf(account, { ...LOCKED, tip: EARNED[EARNED.length - [first].length]! });
-    expect(view).toEqual({ gold: account.gold, open: { land: first.code, level: done[done.length - [first].length] }, run: true, doors: [EARNED[NONE]], tip: EARNED[EARNED.length - [first].length] });
+    expect(view).toEqual({ gold: account.gold, open: { land: first.code, level: done[done.length - [first].length] }, run: true, doors: [EARNED[NONE]], tip: EARNED[EARNED.length - [first].length], fresh: false });
     expect(viewOf(account, { ...LOCKED, tip: EARNED[NONE]! }).tip).toBeNull();
     // A land won: the level to win next is the first of the land after it.
     const next = levels[[first].length]!;
