@@ -11,6 +11,8 @@ import { MARCH_CARD, PACK, installEffects, pennantFacts } from '../../../src/wor
 import { BONE } from '../../../src/world/effects/banner';
 import { PENNANT, PENNANT_CLOTH, PENNANT_STAFF, RALLIED_LOOK, STATUS_KIND, iconSizeL, pulseOf, rallyPennant } from '../../../src/world/effects/status';
 import type { PennantFacts } from '../../../src/world/effects/status';
+import { paintNumbers } from '../../../src/world/marks/numbers';
+import { widths } from '../../../src/world/marks/paint';
 
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
 
@@ -39,6 +41,36 @@ const light = (c: number): number => ((c >> 16) & 255) + ((c >> 8) & 255) + (c &
 const staff = (parts: Part[]): Part => parts.find((p) => p.shape === 'box')!;
 const cloths = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'tri');
 const motes = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'diamond');
+/** The cloth's body: the boxes after the staff's, the graphite and then the cloth within. */
+const bodies = (parts: Part[]): Part[] => parts.filter((p) => p.shape === 'box').slice(1);
+
+/** Is a place inside a part? A box about its middle; a tongue with its point half its length ahead of its middle and its foot as far behind (src/contracts/world.ts, WorldShape). */
+function holds(p: Part, x: number, y: number): boolean {
+  const dx = x - p.x, dy = y - p.y;
+  const lx = dx * Math.cos(p.rot) + dy * Math.sin(p.rot), ly = -dx * Math.sin(p.rot) + dy * Math.cos(p.rot);
+  if (p.shape === 'box') return Math.abs(lx) <= p.sx / 2 && Math.abs(ly) <= p.sy / 2;
+  if (p.shape === 'tri') return lx >= -p.sx / 2 && lx <= p.sx / 2 && Math.abs(ly) <= (p.sy / 2) * (p.sx / 2 - lx) / p.sx;
+  throw new Error(`the test reads boxes and tongues alone, got "${p.shape}"`);
+}
+/** THE PAINT SHOWN, read as the picture shows it: the parts laid in their order on a grid of `fine` places a side, the last part over a place is the one seen there. In places: the cloth's colour, the staff, the graphite round the cloth. */
+function shown(parts: Part[], fine = 400): { cloth: number; staff: number; edge: number } {
+  const reach = (p: Part): number => Math.hypot(p.sx, p.sy) / 2;
+  const x0 = Math.min(...parts.map((p) => p.x - reach(p))), x1 = Math.max(...parts.map((p) => p.x + reach(p)));
+  const y0 = Math.min(...parts.map((p) => p.y - reach(p))), y1 = Math.max(...parts.map((p) => p.y + reach(p)));
+  const step = Math.max(x1 - x0, y1 - y0) / fine;
+  const out = { cloth: 0, staff: 0, edge: 0 };
+  for (let y = y0 + step / 2; y < y1; y += step) {
+    for (let x = x0 + step / 2; x < x1; x += step) {
+      let seen = -1;
+      for (let i = 0; i < parts.length; i++) if (holds(parts[i]!, x, y)) seen = i;
+      if (seen < 0) continue;
+      if (parts[seen]!.colour === PENNANT_CLOTH) out.cloth++;
+      else if (seen === 0) out.staff++;
+      else out.edge++;
+    }
+  }
+  return out;
+}
 
 describe('the pennant and the data', () => {
   it('is named by installEffects for the kind status and its own look, in every form, the last line but the shot\'s', () => {
@@ -58,11 +90,13 @@ describe('the pennant and the data', () => {
 });
 
 describe('the pennant at rest', () => {
-  it('is a staff and a cloth of two tongues, shapes of the scene alone: the staff in the cue\'s graphite, a cloth half way from the plan\'s bone-white to its gold, the cue\'s graphite round the cloth', () => {
+  it('is a staff and ONE cloth, shapes of the scene alone: the staff in the cue\'s graphite, a cloth half way from the plan\'s bone-white to its gold, the cue\'s graphite round the cloth', () => {
     const parts = run();
-    expect(parts.map((p) => p.shape).sort()).toEqual(['box', 'tri', 'tri', 'tri', 'tri']);
+    // THE CLOTH IS A BODY AND TWO TAILS (O1683's sheet of Dec 9, 2026, fault 1; RED before the build: it was two tongues from the staff, four parts)
+    expect(parts.map((p) => p.shape).sort()).toEqual(['box', 'box', 'box', 'tri', 'tri', 'tri', 'tri']);
     expect(staff(parts).colour).toBe(PENNANT_STAFF);
-    // the graphite of both tongues first, then the cloth of both: one cloth with a torn end
+    // the graphite of the body and of both tails first, then the cloth of all three: one cloth with a torn end
+    expect(parts.slice(1).map((p) => `${p.shape} ${p.colour === GRAPHITE ? 'graphite' : p.colour === PENNANT_CLOTH ? 'cloth' : 'other'}`)).toEqual(['box graphite', 'tri graphite', 'tri graphite', 'box cloth', 'tri cloth', 'tri cloth']);
     expect(cloths(parts).map((p) => p.colour)).toEqual([GRAPHITE, GRAPHITE, PENNANT_CLOTH, PENNANT_CLOTH]);
     // THE FLAG (O1416; the lead's ruling of Dec 5, 2026, 4:33 AM MT): the staff is the cue's graphite itself, read by name
     expect(PENNANT_STAFF).toBe(GRAPHITE);
@@ -83,11 +117,11 @@ describe('the pennant at rest', () => {
     for (const p of parts) expect(p.alpha).toBe(1);
     // THE FLAG's words as ruled on its sheet ("no smaller than this in any window"): three quarters of the 0.8, 0.9 and 0.42 they were
     expect([PENNANT.cloth, PENNANT.staff, PENNANT.mote]).toEqual([0.6, 0.675, 0.315]);
-    // the cloth inside its graphite: each inner tongue is shorter and lower than its outer
+    // the cloth inside its graphite: each inner tail is shorter and lower than its outer
     const [o1, o2, i1, i2] = cloths(parts);
     expect(i1!.sx).toBeLessThan(o1!.sx); expect(i1!.sy).toBeLessThan(o1!.sy);
     expect(i2!.sx).toBeLessThan(o2!.sx); expect(i2!.sy).toBeLessThan(o2!.sy);
-    // ragged: the lower tongue is the shorter
+    // ragged: the lower tail is the shorter
     expect(o2!.sx).toBeLessThan(o1!.sx);
   });
   it('is as large as an overhead status mark: the plan\'s size, and never under its floor on the screen', () => {
@@ -95,7 +129,8 @@ describe('the pennant at rest', () => {
     expect(floored).toBeGreaterThan(plain);
     expect(staff(run()).sy).toBeCloseTo(plain * PENNANT.staff, 9);
     expect(staff(run({}, 0, 0.2)).sy).toBeCloseTo(floored * PENNANT.staff, 9);
-    expect(cloths(run())[0]!.sx).toBeCloseTo(plain * PENNANT.cloth, 9);
+    // the cloth's whole length, from the staff to the point of its longer tail: its body and that tail
+    expect(bodies(run())[0]!.sx + cloths(run())[0]!.sx).toBeCloseTo(plain * PENNANT.cloth, 9);
   });
   it('stands over the body and BEHIND its head the way it looks, the cloth flying backward: the middle over the head is left to the other marks', () => {
     const right = run({ facing: 1 }), left = run({ facing: -1 });
@@ -126,6 +161,81 @@ describe('the pennant at rest', () => {
   it('goes fainter with a body the rider cannot hit now, by the data\'s share, and lays nothing for a body of no size', () => {
     for (const p of run({ flags: UNTARGETABLE })) expect(p.alpha).toBe(FACTS.untargetableShare);
     expect(run({ size: 0 })).toHaveLength(0);
+  });
+});
+
+describe('the cloth carries the mark', () => {
+  // THE FAULT (O1683's sheet of the game's own page, Dec 9, 2026, `assets-src/fx-banner/pennant_game_faults.txt`, fault 1): at true size on
+  // the computer the pennant read as a small dark tick, near to a letter; the staff and the dark edge carried the mark and the plan's
+  // bone-gold was hardly seen (MEASURED on the stills: 31 pixels of the cloth's colour a pennant in the mean). The lead's RULED 5 of Dec 4,
+  // 2026 asked that "it reads as cloth and not as a letter". Kept as ruled: the cloth's colour (HALF), the staff's colour (the graphite),
+  // and the sizes ("no smaller than this in any window").
+  // The game's own sizes, read by name (index.ts, pennantFacts; the dark edge by the marks' own numbers): on the computer the mark stands at
+  // the plan's size in L and no floor holds it; on a phone the mark and the dark edge both stand on their floors in points, and a point of
+  // twice the mark's size over its floor is such a screen. No size of a window is typed here.
+  const REAL = pennantFacts();
+  const SIZES: { name: string; pointL?: number }[] = [
+    { name: 'the plan\'s size in L (the computer)' },
+    { name: 'the mark and its dark edge on their floors in points (a phone)', pointL: (2 * REAL.iconL) / REAL.iconMinPt },
+  ];
+  it.each(SIZES)('shows more of the cloth\'s colour than of the staff, and more than of the graphite round the cloth: $name', ({ pointL }) => {
+    if (pointL !== undefined) expect(iconSizeL({ pointL }, REAL)).toBeGreaterThan(REAL.iconL);
+    // at rest and at the swing's two ends
+    for (const now of [0, REAL.beatTicks / 4, (REAL.beatTicks * 3) / 4]) {
+      const paint = shown(run({}, now, pointL, REAL));
+      expect(paint.cloth).toBeGreaterThan(paint.staff);
+      expect(paint.cloth).toBeGreaterThan(paint.edge);
+    }
+  });
+  it('is a body the whole height of the cloth at the staff, torn at its far end into two tails: the upper to the cloth\'s whole length, the lower shorter', () => {
+    const parts = run();
+    const size = iconSizeL({}, FACTS), long = size * PENNANT.cloth, high = long * PENNANT.high;
+    const [outer, inner] = bodies(parts);
+    expect(outer!.sy).toBeCloseTo(high, 9);
+    expect(outer!.sx).toBeGreaterThan(0);
+    expect(outer!.sx).toBeLessThan(long);
+    // the cloth of the body: its dark edge short of the top and the foot, and joined to its tails with no edge between
+    expect(inner!.sy).toBeLessThan(outer!.sy);
+    expect(inner!.sy).toBeGreaterThan(outer!.sy / 2);
+    const [upper, lower] = cloths(parts);
+    expect(outer!.sx + upper!.sx).toBeCloseTo(long, 9);
+    expect(outer!.sx + lower!.sx).toBeLessThan(long);
+    // the two tails' feet fill the body's far end between them: neither is higher than the body, together no lower than it
+    expect(upper!.sy).toBeLessThan(high); expect(lower!.sy).toBeLessThan(high);
+    expect(upper!.sy + lower!.sy).toBeGreaterThanOrEqual(high - 1e-9);
+  });
+  it('is no smaller than ruled: the cloth as long and as high as it was, the staff as tall', () => {
+    const parts = run();
+    const size = iconSizeL({}, FACTS);
+    expect(staff(parts).sy).toBeCloseTo(size * 0.675, 9);
+    expect(bodies(parts)[0]!.sx + cloths(parts)[0]!.sx).toBeCloseTo(size * 0.6, 9);
+    expect(bodies(parts)[0]!.sy).toBeCloseTo(size * 0.6 * 0.6, 9);
+  });
+  // O2505 (the keeper's row of Dec 9, 2026, 10:17 PM MT; my own fault 4 of FX36's sheet, `assets-src/fx-banner/pennant_cure_faults.txt`:
+  // "small dark barbs at the tails' points"). THE CAUSE: each tail's cloth was its outline shrunk toward the foot, so past the cloth's point
+  // the outline ran on by the whole mitre of its sharp point: 3.5 dark edges of the cloth on the upper tail, 2.1 on the lower, all graphite.
+  it('O2505, no dark barb at a tail\'s point: the outline\'s point stands PENNANT.tip of the cloth\'s dark edge past the cloth\'s point and no farther, on both tails, at rest and at the swing\'s ends; the cloth\'s foot is as wide as it was', () => {
+    expect((PENNANT as Record<string, number>)['tip']).toBe(1);
+    const tip = (PENNANT as Record<string, number>)['tip']!;
+    const end = (p: Part, way: 1 | -1): { x: number; y: number } => ({ x: p.x + (way * Math.cos(p.rot) * p.sx) / 2, y: p.y + (way * Math.sin(p.rot) * p.sx) / 2 });
+    for (const { pointL } of SIZES) {
+      const edge = widths(paintNumbers(undefined, undefined), pointL, false, undefined).dark * PENNANT.clothEdge;
+      for (const now of [0, REAL.beatTicks / 4, (REAL.beatTicks * 3) / 4]) {
+        const [o1, o2, i1, i2] = cloths(run({}, now, pointL, REAL));
+        for (const [o, i] of [[o1!, i1!], [o2!, i2!]] as const) {
+          // the same foot, the same way
+          expect(i.rot).toBe(o.rot);
+          expect(Math.hypot(end(i, -1).x - end(o, -1).x, end(i, -1).y - end(o, -1).y)).toBeLessThan(1e-9);
+          // the point: one edge of graphite past the cloth's, as along its sides, where the mitre was longer
+          const mitre = (2 * edge * Math.hypot(o.sx, o.sy / 2)) / o.sy;
+          expect(mitre).toBeGreaterThan(edge * tip);
+          expect(Math.hypot(end(i, 1).x - end(o, 1).x, end(i, 1).y - end(o, 1).y)).toBeCloseTo(edge * tip, 9);
+          // the foot as it was: its two free sides in by the edge
+          expect(i.sy).toBeCloseTo(o.sy - (2 * edge * Math.hypot(o.sx, o.sy / 2)) / o.sx, 9);
+          expect(i.sy).toBeGreaterThan(0);
+        }
+      }
+    }
   });
 });
 
