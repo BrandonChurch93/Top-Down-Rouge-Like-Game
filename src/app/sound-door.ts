@@ -80,7 +80,9 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
     };
     return { masterPct: of('masterPct'), sfxPct: of('sfxPct'), musicPct: of('musicPct') };
   };
-  const engine = options.makeContext === null ? null : new SoundEngine(options.makeContext, levels());
+  // No setting is read as the door is made: the page makes it before the core whose store it reads. The engine
+  // stands on the plan's own volumes (src/sound/engine.ts, planLevels) until the first press reads the store's.
+  const engine = options.makeContext === null ? null : new SoundEngine(options.makeContext);
   let away = false;
   let muted = false;
   /**
@@ -98,7 +100,11 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
   }
   return {
     engine,
-    tap() { engine?.tap(); },
+    tap() {
+      if (engine === null) return;
+      if (!engine.started) engine.setLevels(levels());
+      engine.tap();
+    },
     hidden(is) { away = is; lay(); },
     covered(is) { if (is) engine?.cover(COVER.fullScreen); else engine?.uncover(COVER.fullScreen); },
     settingsMoved() { engine?.setLevels(levels()); lay(); },
