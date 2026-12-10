@@ -34,7 +34,8 @@ OTHER HELPERS' ASKS ANSWERED IN THIS STRETCH: floor reader 2, O1562 (YES to his 
 
 DISK: 1,807 MB free at 7:15 AM.
 
-MEASURED ON THIS HEAD: see the line added under this entry after the whole run.
+MEASURED ALONE ON b4fb0a518d865b76f08b6d1737b8d87d30c847f4 (the head under this line; this line alone is added after), 7:16:35 to 7:46:33 AM MT, nice 15, nothing beside it on the machine but short reads of files and three mails: plan-values --check 0; tsc --noEmit 0; build (node tools/build.mjs) 0; node tools/skips.mjs --check PASS, 150 rows; the ten files that read the judge 10 passed, 229 tests passed, 0 failed; tests/ui and tests/app whole 455 files passed, 1 skipped; 5,442 passed, 0 failed, 6 expected fail, 6 skipped, 1 todo; tests/tools 41 files, 752 passed. 1,808 MB free at the start, 1,797 at the end. NOT RUN: tests/bots, capture, config.test.ts, core, data, doorways, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world; the ride check and the page measure at Text 125 and 150.
+A CORRECTION OF MY LINE TO THE LEAD OF 7:18 AM (the Codex shows the lists' Save A to every player): I called it a fault of the first ten minutes. Main shows the Codex locked until the first boss kill (exact-rules l.145, I3), so a player meets it after his first clear, about the eleventh minute of a first ride that wins, not before.
 
 ## Dec 10, 2026, 4:24 AM MT: O2522 CURED IN MY JUDGE, RED FIRST; THE STRIPS' CAUSE FOUND; THE PAGE MEASURE AT TEXT 100 ON MAIN 817cc4b7 (over fa78c2c8b; no file of the game moves)
 
