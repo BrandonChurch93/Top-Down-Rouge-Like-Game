@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -659,11 +659,18 @@ const LAST_STEP = 1;
  * PICK (l.41 names no way a helper's card under way ends at the lord's tell): THE SEAM (seam.ts, NOT DONE):
  * Enemy.holdAttackUntil lets a card under way go on, and the contract gives the lord no word that ends a card
  * of the enemies', so the frame stops this one body by `stunUntil`, as it held every helper before the word.
- * A helper with no mark of its own is not stopped: it paces. To undo: the line that writes `stunUntil` here,
+ * A card under way is known two ways. A hazard of the body's that is not spent: the mark of its tell or the
+ * blow of its strike. A blow that is told and not yet laid (`told`, the contract's EnemiesModule.toldBlows):
+ * the tell of a card that lays no mark, whose strike would be laid after the shut, "Outside that window
+ * helpers never attack" (l.41). FOUND on the real loop of Land 2 (helper-told-cut.test.ts): the Dire Wolf let
+ * go began its Cut-in on the last tick of the rest and the blow was laid while the lord approached.
+ * A body stopped in its tell stays in it (the enemies' word: "A body held in its tell ... keeps its entry
+ * with the thaw counted in"), and its hold ends with its life, so the blow is never laid.
+ * A helper with no card under way is not stopped: it paces. To undo: the line that writes `stunUntil` here,
  * the day the enemies' module ends a card at a word of the lord's.
  */
-function cutHelper(c: CardCtx, e: Enemy): void {
-  let cut = false;
+function cutHelper(c: CardCtx, e: Enemy, told: readonly ToldBlow[]): void {
+  let cut = told.some((blow) => blow.ownerId === e.id);
   for (const z of c.state.hazards) {
     if (z.ownerId !== e.id || z.phase === 'spent') continue;
     z.phase = 'spent';
@@ -1533,12 +1540,15 @@ function closeWindow(c: CardCtx): void {
   if (!own.window && own.reserved < 0) return;
   own.window = false;
   own.reserved = -1;
+  if (own.helpers.length === 0) return;
+  // Asked once a shut, after the enemies' move of the tick (the loop's step 6: enemies.move, then boss.move).
+  const told = c.ctx.modules.enemies.toldBlows?.(state, c.ctx) ?? [];
   for (const h of own.helpers) {
     const e = enemyById(state, h.id);
     if (!e || e.gone) continue;
     holdHelper(c, e);
     // A helper's own tell or strike that still stands ends with the window.
-    cutHelper(c, e);
+    cutHelper(c, e, told);
   }
 }
 
