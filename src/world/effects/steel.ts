@@ -514,10 +514,13 @@ export function bigDeathSprayWith(BIG: BigWords, book: FrameBook, settings: Sett
       const rot = ((left ? up : -up) + lean) * side;
       const mirror = left !== (side === -1);
       const grow = BIG.spurt * mix(LOOK.sprayGrow, fly);
-      const fade = fadeAfter(own, LOOK.fadeFrom);
+      // every spurt thins with the WHOLE spray, not by its own life: the last begins at BIG.stagger and was whole
+      // and dark over a wreck that had nearly paled away (tests/world/effects/spray-fall.test.ts). The first
+      // spurt's own life is the spray's: it thins as it did.
+      const fade = fadeAfter(t, LOOK.fadeFrom);
       if (blood) {
         const whole = 1 - clamp01((own - LOOK.sprayParts * 0.5) / (LOOK.sprayParts * 0.5));
-        put(sink, book, 'blood-1', item.x + side * dx, y, grow, mirror, rot, whole, false);
+        put(sink, book, 'blood-1', item.x + side * dx, y, grow, mirror, rot, whole * fade, false);
         put(sink, book, 'blood-2', item.x + side * dx, y, grow, mirror, rot, (1 - whole) * fade, false);
       } else {
         put(sink, book, 'grit', item.x + side * dx, y, grow, mirror, rot, fade, false);
