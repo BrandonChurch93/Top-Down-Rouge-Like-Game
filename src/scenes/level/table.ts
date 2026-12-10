@@ -8,7 +8,7 @@ import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, Ri
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
-import { lookFor } from '../../world/index';
+import { frameInfo, lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
@@ -470,9 +470,15 @@ function rider(it: DrawItem, s: PartSink): void {
   const f = it.facing;
   const a = it.flags & FLAG.down ? ALPHA.down : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
-  const horse = flash ? COLOUR.riderFlash : COLOUR.horse;
-  const dark = flash ? COLOUR.riderFlash : COLOUR.horseDark;
-  const steel = flash ? COLOUR.riderFlash : COLOUR.knight;
+  // His flash at a hit: the data's colour of a hit's pulse, read and not typed (the mapper's row O2515, by
+  // the lead's word of Dec 9, 2026, 10:23 PM MT: the stand-in follows the painted knight's flash, which the
+  // knight's painter lays in `HitFlash_rgb`; kit/addenda/047, rule 4: "until a sheet of his shows it in this
+  // colour"). A working pick: it falls if Brandon refuses the colour on the knight. To undo: a colour of
+  // standin-style.ts in the place of `pulse`.
+  const pulse = flash ? hitFlashColour() : 0;
+  const horse = flash ? pulse : COLOUR.horse;
+  const dark = flash ? pulse : COLOUR.horseDark;
+  const steel = flash ? pulse : COLOUR.knight;
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
   // Separated dashes, as every harmless thing's ring (LEAD-RULINGS.md l.377, LR290 (1), (2); the lead's ruling
@@ -528,7 +534,7 @@ function rider(it: DrawItem, s: PartSink): void {
   const seatX = it.x - f * half * 0.3;
   rim(s, seatX, it.y - r * 1.15, r * 0.6, r * 0.8, r * 0.6, a);
   rim(s, seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, r * 0.6, a);
-  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.riderFlash : COLOUR.cape, a);
+  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? pulse : COLOUR.cape, a);
   s.add('disc', seatX, it.y - r * 1.15, r * 0.6, r * 0.8, 0, steel, a);
   s.add('disc', seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, 0, steel, a);
   s.add('box', it.x + f * half * 0.75, it.y - r * 0.85, half * 2.4, r * 0.14, -f * 0.1, COLOUR.lance, a);
@@ -1467,7 +1473,8 @@ function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: nu
 }
 
 /**
- * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
+ * The sink `s` for a standing solid that gives way: the picture that stands, every one whose frame says it
+ * stands (src/contracts/world.ts, FrameStand.lies) and, of those that say nothing, the last its painter lays
  * (GiveWay.pictures; measure.ts, turnedBoxOf), or every picture of a solid all of whose pictures stand
  * (GiveWay.flat: a raised row), is cut by `g` (layCut), and nothing else of it is changed (the
  * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
@@ -1488,7 +1495,10 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
     // and with every piece of it: a picture that sinks (the floors' pike row) sinks where it gives way too.
     sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
       made.seen++;
-      if (made.seen > made.give.flat) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      // Which picture stands: the frame's own word (FrameStand.lies), and by the count where it says nothing
+      // (measure.ts, turnedBoxOf, reads the same).
+      const lies = frameInfo(frame)?.lies;
+      if (lies === 'stands' || (lies === undefined && made.seen > made.give.flat)) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
       else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
     };
     made.sink = sink as PictureSink;

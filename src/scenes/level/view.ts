@@ -12,6 +12,7 @@ import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel, shareOf } from './model';
+import type { Camera, ListedBar } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
@@ -851,6 +852,25 @@ export class LevelView implements LevelScene {
    */
   hiddenDangers(): readonly HiddenDanger[] {
     return this.model.hiddenDangers();
+  }
+
+  /**
+   * The small health bars of the living bodies the last picture listed (model.ts, listedBars): the body's
+   * id, the bar's middle and the body's radius, in L. For the app, whose edge marker gives way to its own
+   * body's bar (the keeper's row O1829). The scene's own, used again by its next picture: copy what you keep.
+   */
+  listedBars(): readonly ListedBar[] {
+    return this.model.listedBars();
+  }
+
+  /**
+   * The camera of the last picture, its middle and its size in L, or null before a first picture and after
+   * reset() (model.ts, pictureCamera). A place on the ground stands in the window at the window's middle
+   * plus its distance from the camera's middle times the larger of width / w and height / h (lay), moved and
+   * rolled by `shake()` about the picture's middle where a shake runs.
+   */
+  pictureCamera(): Readonly<Camera> | null {
+    return this.model.pictureCamera();
   }
 
   /** Where the interface is drawn over the window, in shares of it, or null (model.ts, setDrawnOver; kit/addenda/041, rule 3). */

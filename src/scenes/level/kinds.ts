@@ -241,6 +241,14 @@ export interface DrawItem {
   until: number | undefined;
   card: string | undefined;
   /**
+   * kind enemy, a dead body of a fight alone (an item with `deadAt`; the fight's `enemyId` or one of its
+   * `enemyIds`): the word of `state` its living item said at the last tick the scene saw it alive
+   * (src/contracts/world.ts at the contract builder's 55453da8, WorldItem.diedIn, l.434; the lead's ct46 and
+   * ct47 of Dec 10, 2026). With it `stateSince`, `until` and `card` as that item said them, and `angle` its
+   * aim. Undefined where the living item said no state and on every other item.
+   */
+  diedIn: string | undefined;
+  /**
    * kind enemy, a living body of the form `boss`: where its body is, the body's own word (src/sim/contract/
    * types.ts, Enemy.pose: 'air' aloft, 'out' of the view, 'under' the ground), and nothing on the ground; and
    * in `poseSince` the first tick the scene saw the body with the word it has now, the ground's too (the
@@ -420,6 +428,18 @@ export interface DrawItem {
    */
   cast: readonly CastDisc[] | undefined;
   /**
+   * kinds hazard and warning (src/contracts/world.ts, WorldItem.board, the contract builder's
+   * b124812eeff9a408f5f696062d98d2ece2d6b966; row O2228 of work/OWED.md, the lead's word of Dec 9, 2026,
+   * 3:31 AM MT: "the scene hands the boxes of one cast as one board, as the discs of a cast are handed"):
+   * on a mark whose hazard's shape is a box and that shares its cast (Hazard.group) with at least one other
+   * such mark this picture lists: the boxes of all of them, this one among them, in the order of their ids,
+   * each as the state holds it (a middle, a half vector along its way, a half width; in L, not grown). In
+   * the tell and live alike. The same array on every item of the board, on both listings (`line`); the
+   * scene's own, used again by its next picture. Undefined on a box alone in its cast or with none, on a
+   * mark whose hazard's shape is no box and on every other item.
+   */
+  board: readonly BoardBox[] | undefined;
+  /**
    * kinds arena and arenaWall: the ring's gates as the rules hold them (src/sim/contract/types.ts,
    * BossRing.gates, B6 (b): "each at the angle `dir` from the ring's centre and open or barred"), in the
    * rules' own order, for the floors' painter of the wall (its ask of Dec 5, 2026, 4:39 AM MT). While the
@@ -472,6 +492,42 @@ export interface DrawItem {
   boltTold: number | undefined;
   boltOver: number | undefined;
   /**
+   * On the same items (src/contracts/world.ts, WorldItem.boltGround, the contract builder's
+   * 92e5f46b137f5758b937ce54fe237152f83aa8de; the marks' painter's ask of Dec 9, 2026, 6:30 PM MT;
+   * bolt-paths.ts): the place of `boltPath` at which the first piece still listed on the ground begins,
+   * the count of the thing's pieces, from its first and with none skipped, that are listed on the ground no
+   * more: over, or flying as the shot. From `boltOver` to the list's places less one; `boltOver` while no
+   * piece is the shot. Undefined on every item with no `boltPath`.
+   */
+  boltGround: number | undefined;
+  /**
+   * kind warning, the look `entry` alone (src/contracts/world.ts, WorldItem.entryForm, the contract builder's
+   * word; the mapper's row O2238): the form the land's card draws the call's marks in, the rules' own word
+   * as it stands (src/sim/contract/types.ts, EntryMarks.form), the same on every mark of the call through
+   * its tell and its strike. A field of its own: `form` holds the mark's phase. Undefined on a call that
+   * names no form (the plain mark), on a call read from a module's bag, and on every other item. A reader
+   * reads it and never writes it.
+   */
+  entryForm: string | undefined;
+  /**
+   * kinds hazard and warning (src/contracts/world.ts, WorldItem.strikeBeat, the contract builder's word; the
+   * mapper's row O2229): the beat of its card's strike the mark strikes on, the hazard's own number as it
+   * stands (src/sim/contract/types.ts, Hazard.strikeBeat), counted from one, on every listing of the mark
+   * from its tell to its end, its line and its edges with it. Undefined on a hazard that says none, on a
+   * shot and on every other item. A reader reads it and never writes it.
+   */
+  strikeBeat: number | undefined;
+  /**
+   * kind enemy, a living body that is held (src/contracts/world.ts, WorldItem.heldSince, heldUntil, the
+   * contract builder's words; kit/REQUESTS.md R212): `heldSince` the first tick of this hold on which the
+   * scene saw the body held (bodies.ts, heldSinceOf), the picture's own tick where it saw none before;
+   * `heldUntil` the rules' end of the hold (Enemy.stunUntil). Both or neither, with the bit `stunned`; the
+   * item then wears the bit `reduceMotion` while the option is on. Undefined on a body nothing holds, on a
+   * dead body and on every other item. A reader reads them and never writes them.
+   */
+  heldSince: number | undefined;
+  heldUntil: number | undefined;
+  /**
    * kind warning, look `trail` alone (src/contracts/world.ts, WorldItem.path; fox-trail.ts): the places the
    * Runner will stand on, in L, nearest first: the rules' own list as it stands (src/sim/boss/runner-la1.ts,
    * fight.own['runner.la1'].trail), handed and not copied. Undefined on every other item. A reader reads it
@@ -484,6 +540,15 @@ export interface DrawItem {
 export interface RingGate {
   dir: number;
   open: boolean;
+}
+
+/** One box of a board (DrawItem.board): a mark's box as the state holds it, the rules' BoxShape less its kind, in L. */
+export interface BoardBox {
+  x: number;
+  y: number;
+  hx: number;
+  hy: number;
+  w: number;
 }
 
 /** One disc of a cast (DrawItem.cast): a live patch's printed circle, in L. */
@@ -586,9 +651,9 @@ export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
   };
 }
 
@@ -984,6 +1049,21 @@ export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => [...ST
 export const STATUS_RALLIED = 'rallied';
 
 /**
+ * The look of the status item of a living body whose ice is gone (kit/REQUESTS.md R211, ordered by the lead's
+ * mail sc58 of Dec 9, 2026, 8:59 PM MT; kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.23, "The ice
+ * never leaves a living body in one frame: it breaks and falls away"). The word and the form of the item are
+ * the bodies' painter's (src/world/bodies/ice.ts, THAWED_ITEM): one item right after the body and its marks,
+ * from the first tick the scene saw `frozen` gone from the Enemy.shown of a body it saw held, for
+ * thawTimes().ticks ticks (src/world/bodies/plan.ts): `id` the body's; `x`, `y` the place its ice stood (the
+ * body's shown place as the thaw's tick began); `x2`, `y2` its shown place in this picture; `size` its
+ * radius; `facing` its; `t` the share of the thaw's life that is spent; `flags` the body's, and
+ * FLAG.reduceMotion while the option is on; `stateSince` the thaw's tick and no `until`; `form` '' as the
+ * ice's (DrawItem.form). None for a dead body, a body held anew, a body under ground. It is no look of
+ * STATUS_LOOKS: the scene has no stand-in for it and lists it only where a painter answers it.
+ */
+export const STATUS_THAWED = 'thawed';
+
+/**
  * The swing of a regular's close strike (kit/REQUESTS.md R72; game-plan/ENEMIES-behaviours.md l.84, "One thin
  * crescent at the edge follows the swing"; the seam agreed with the effects' painter on Dec 3, 2026, 12:22
  * PM MT; the line of WorldKind lent by the lead's mail of 1:52 PM MT): one item of the kind `swing` for each
@@ -1227,9 +1307,40 @@ export const CHARGE_LOOK = 'unbroken_charge';
 export const LANCE_LOOK = 'knight_lance';
 /** The Frost Horn: the look of its shapes, the weapon's id (src/sim/weapons/frost_horn.ts), plain and evolved alike. */
 export const HORN_LOOK = 'frost_horn';
+/** The Blight Curse: the look of its shapes, the weapon's id (src/sim/weapons/blight_curse.ts), plain and evolved alike. */
+export const CURSE_LOOK = 'blight_curse';
+/** The Saint's Ray: the look of its shapes, the weapon's id (src/sim/weapons/saints_ray.ts), plain and evolved alike. */
+export const RAY_LOOK = 'saints_ray';
+/** The Spiked Flail: the look of its shapes, the weapon's id (src/sim/weapons/spiked_flail.ts), plain and evolved alike. */
+export const FLAIL_LOOK = 'spiked_flail';
+/** The Comet Flail: the look of its shapes, the fusion's id (src/sim/weapons/comet_flail.ts). */
+export const COMET_LOOK = 'comet_flail';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
+
+/**
+ * THE SHATTER OF THE FROSTFIRE MAELSTROM (game-plan/BALANCE-weapons.md l.1115, "a foe still Frozen when it is
+ * hit shatters"; game-plan/SOUND.md l.349; the effects' painter's ask of Dec 9, 2026, 8:37 PM MT, mine to
+ * answer by the lead's mail sc58 of 8:59 PM MT: "an item listed at that place from the beat's tick, for a
+ * short show on the scene's own clock ... look `frostfire_maelstrom`, with a word I can tell it by"). The
+ * rules send the weapon's beat `shatter` with the foe's place and lay no shape
+ * (src/sim/weapons/frostfire_maelstrom.ts), so the scene lists one item of the kind `shape` for each such
+ * beat, as the Charge's block is one (CHARGE_BLOCK): the weapon's look, the shape `circle` with no size (a
+ * place; the painter's own size), `state` the beat's own word, `x`, `y` the beat's place (where the foe
+ * stood: the event names no body, so the item does not follow one), `x2`, `y2` the knight's shown place as
+ * on every circle (R48), `stateSince` the beat's tick, `t` the share of its life gone (0 on the beat's
+ * tick), `value` the slot, `form` the slot's form. Its id is one no shape of the rules and no block bears:
+ * MAELSTROM_SHATTER_ID_FROM and down, one for each show that stands.
+ * PICKS: (1) its life is the scene's own burst's (standin-style.ts, LIFE_S.burst; the painter's words: "the
+ * burst's life is the nearest thing you hold"). To undo: the life at model.ts, shapes. (2) It lies where
+ * every other shape lies, over the bodies and the knight (the painter: "over the foe"). (3) It is listed
+ * only where a painter answers the weapon's look: the scene has no stand-in for it.
+ */
+export const MAELSTROM_LOOK = 'frostfire_maelstrom';
+export const MAELSTROM_SHATTER = 'shatter' satisfies WeaponBeat;
+export const MAELSTROM_SHATTER_SHAPE = 'circle' satisfies AnyShape['kind'];
+export const MAELSTROM_SHATTER_ID_FROM = -1024;
 /** True for the item of the Charge's shield, in either state. */
 export function isChargeShield(it: { look: string; shape?: string | undefined }): boolean {
   return it.look === CHARGE_LOOK && it.shape === CHARGE_SHIELD_SHAPE;
@@ -1735,13 +1846,12 @@ export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
  */
 export const RINGS_UNDER_THE_MARKS: readonly RingLook[] = ['level'];
 /**
- * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
- * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
- * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
- * comparison of a list whose type cannot hold the word (TS2367). The narrow type comes back when that test
- * no longer names it.
+ * The list as other parts read it, typed by its own words (RingLook). It stood widened to plain words while
+ * the effects' painter's test compared each word of it with `riderHit` (strict tsc refuses the comparison
+ * of a list whose type cannot hold the word, TS2367); that test names the word no more
+ * (tests/world/effects/rings.test.ts), so the narrow type is back.
  */
-export const RING_LOOKS: readonly string[] = RING_LOOK_WORDS;
+export const RING_LOOKS: readonly RingLook[] = RING_LOOK_WORDS;
 
 /**
  * The look, on the kind `ring`, of the gold cue of an elite going off at a boss's warning (kit/REQUESTS.md
@@ -1940,7 +2050,8 @@ export const CATHEDRAL_LOOK = 'cathedral_of_dawn';
  * circle lies with the ground looks: under the bodies, in the ground looks' one layer under their one cap
  * (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"), by their stand-in (term
  * (d)), and inside a danger mark as they lie; never in the Censer's smoke's own layer (isSmokeLook is the
- * Censer's alone; kit/addenda/049, rule 3). The boxes stay over the bodies as they were (term (b)).
+ * Censer's alone; kit/addenda/049, rule 3). The boxes stayed over the bodies as they were (term (b)); since the
+ * sweep of Dec 10, 2026 they lie under the knight and over every enemy (SHAPES_UNDER_THE_KNIGHT).
  * tests/scenes/level/cathedral-ground.test.ts reads the kinds from the rules' own shapes. To undo: an empty
  * list.
  */
@@ -2030,6 +2141,37 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
  * rules root the cone at his place on the ground (src/sim/weapons/frost_horn.ts) about the way he rides:
  * ridden up the screen it lay over his whole picture. It rests on that word and on no plan line. To undo:
  * drop the row.
+ *
+ * AND THE BLIGHT CURSE'S THREAD (the effects' painter's ask of Dec 10, 2026, 2:28 AM MT, seen by him in the
+ * built game, LA1.1, the computer: "the Blight Curse's thread is drawn through the knight whenever the foe it
+ * strikes stands up the screen from him ... the vine runs from the hooves across horse and rider"): the
+ * curse's capsule, plain and evolved (one look). A cast's first thread is rooted at his place on the ground
+ * (src/sim/weapons/blight_curse.ts, thread: a capsule of no radius, live on the tick of its strike).
+ * PICK (Rule 24: the order of the scene's own list; no plan line; the painter's own pick): the pair, and so
+ * a jump from foe to foe and a return (both ends on one body) with it: the rules' shape does not say which a
+ * thread is, and where one of those crosses him it goes under him too. It stays over every enemy and its
+ * marks. To undo: drop the row.
+ *
+ * AND FOUR PAIRS OF THE EFFECTS' PAINTER'S SWEEP (his mail of Dec 10, 2026, 3:40 AM MT, by the lead's order
+ * of 2:38 AM MT: "The effects painter now sweeps every weapon and evolution that roots a shape at the place
+ * of the knight and names each further pair to you direct: take them"), each seen by him in the built game,
+ * Borderland Keep level 1, the computer and the upright phone, drawn over the horse and the rider:
+ *   the Saint's Ray's box: the beam, plain and evolved (one look), from the knight (src/sim/weapons/
+ *   saints_ray.ts), and its tell, a box of the same look (his pick: "it goes under him with the beam").
+ *   the Cathedral of Dawn's box: the beams of its star from the knight and their tells
+ *   (src/sim/weapons/cathedral_of_dawn.ts). Its smoke's circle stays on the ground (SHAPES_ON_THE_GROUND).
+ *   This moves term (b) of the lead's order of Dec 8, 2026, 12:09 PM MT on row O2110 ("the beams and their
+ *   tells keep their place over the bodies"): they stay over every enemy and its marks and go under the
+ *   knight, by his later order (tests/scenes/level/cathedral-ground.test.ts).
+ *   the Spiked Flail's circle: the ball, plain and evolved (one look; src/sim/weapons/spiked_flail.ts). The
+ *   painter lays the chain from the knight's place to the ball with that one item, so the chain crossed him.
+ *   the Comet Flail's circle: the ball, as the Flail's (src/sim/weapons/comet_flail.ts).
+ *   PICK (the rules' shape says no word that tells the fusion's ball from its fireball's blast, a circle of
+ *   the same look, tell and live: src/sim/weapons/fireball.ts, burst): the pair, and so the blast with it.
+ *   Where a blast lies across him he is drawn over it; it stays over every enemy and its marks. To undo:
+ *   drop the row, or a word on the ball's shape from the weapons' builder (WeaponShape.what).
+ * As every shape of this row, the striking parts of winding bodies and the enemy shots lie over them. They
+ * rest on that word and on no plan line. To undo: drop a row.
  */
 export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   ['mutation_steel', 'circle'],
@@ -2037,6 +2179,11 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [LANCE_LOOK, 'capsule'],
   [CHARGE_LOOK, 'capsule'],
   [HORN_LOOK, 'sector'],
+  [CURSE_LOOK, 'capsule'],
+  [RAY_LOOK, 'box'],
+  [CATHEDRAL_LOOK, 'box'],
+  [FLAIL_LOOK, 'circle'],
+  [COMET_LOOK, 'circle'],
 ];
 
 /**
@@ -2067,6 +2214,31 @@ export const PYRE_LOOK = 'pyre_nova';
  */
 export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   [PYRE_LOOK, 'ring'],
+];
+
+/** The Wild Hunt: the look of its shapes, the weapon's id (src/sim/weapons/the_wild_hunt.ts). */
+export const HUNT_LOOK = 'the_wild_hunt';
+/**
+ * The Wild Hunt's word of the shape that marks a body (WeaponShape.what; the weapons' builder's 14e03ea5,
+ * src/sim/weapons/shape_hits.ts, MARK, as the effects' painter quotes it: "one a marked body, r his
+ * hurtRadius, phase live, no flight, hits nothing").
+ * PICK (his file with the word is not under this tree): the word by its name here. To undo: his MARK
+ * imported in its place on the day it is.
+ */
+export const HUNT_MARK = 'mark';
+/**
+ * THE WEAPONS' SHAPES ON THE GROUND UNDER THE MARKS THAT ARE TOLD BY THEIR WORD TOO (the effects' painter's
+ * ask of Dec 9, 2026, 10:19 PM MT: "the circle of the_wild_hunt whose `what` is 'mark' ... listed ON THE
+ * GROUND UNDER THE DANGER MARKS AND THE BODIES, where the Pyre Nova's ring is ... the falcon's dive is a
+ * circle of the same look that says no word and must stay where it is, so the row needs the word"; why:
+ * "a ring of four arcs at the foe's feet ... listed as every other shape it lies over the foe's body"):
+ * the Wild Hunt's mark, live and kept alike, where the rows of SHAPES_UNDER_THE_MARKS lie.
+ * PICKS: (1) a list of its own beside SHAPES_UNDER_THE_MARKS, whose rows read no word, so the Pyre Nova's
+ * ring stays of the place whatever it says. (2) among the shapes of that place in the rules' own order
+ * (state.shapes), no order of the two looks named. To undo: drop the row.
+ */
+export const SHAPES_UNDER_THE_MARKS_BY_WORD: readonly (readonly [look: string, shape: AnyShape['kind'], what: string])[] = [
+  [HUNT_LOOK, 'circle', HUNT_MARK],
 ];
 
 /** The Greatsword: the look of its shapes, the weapon's id (src/sim/weapons/greatsword.ts), plain and evolved alike. */
@@ -2119,8 +2291,9 @@ export function isShapeReachUnderTheMarks(look: string, shape: string | undefine
 }
 
 /** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
-export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {
+export function isShapeUnderTheMarks(look: string, shape: string | undefined, what?: string): boolean {
   for (const [l, s] of SHAPES_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  for (const [l, s, w] of SHAPES_UNDER_THE_MARKS_BY_WORD) if (l === look && s === shape && w === what) return true;
   return false;
 }
 
@@ -2582,7 +2755,9 @@ export function hitFlashMostPerS(word: string = FLASHING.on): number {
  * The colour of the pulse a foe's body shows when a hit lands on it (kit/addenda/047, rule 1: "The pulse a
  * foe's body shows at a hit is drawn in `HitFlash_rgb`"; rule 2: "Every painter that lays the pulse reads the
  * colour from the data, and none types it: ... and the scene's stand-ins"), as the number a stand-in lays.
- * The knight's own flash is not this one (rule 4: "The knight is not ruled here"; standin-style.ts, riderFlash).
+ * The stand-in knight's own flash at a hit is laid in it too (the mapper's row O2515; table.ts, rider; rule 4:
+ * "The knight is not ruled here. His own flash at a hit stays as it is built until a sheet of his shows it in
+ * this colour").
  */
 export function hitFlashColour(): number {
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('HitFlash_rgb'));

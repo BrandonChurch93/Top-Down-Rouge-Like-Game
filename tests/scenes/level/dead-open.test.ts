@@ -16,7 +16,7 @@ import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { DEAD_ALOFT, POSE_ALOFT } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG } from '../../../src/scenes/level/kinds';
+import { FLAG, blankItem } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
@@ -64,9 +64,19 @@ const STATE_OPENING = 'opening';
 /** The words an open fight says of its body that are not the stand open (src/sim/boss/index.ts, showFight: an open recovery, a wall stun). */
 const OPEN_AND_NOT_THE_STAND = ['recovery', 'wallStun'] as const;
 
+/** What an item says of what its body does: the two ticks of its state, the code of its card, its aim (src/contracts/world.ts, WorldItem.stateSince, until, card, angle). */
+interface Did { stateSince: number | undefined; until: number | undefined; card: string | undefined; angle: number }
+const didOf = (it: DrawItem): Did => ({ stateSince: it.stateSince, until: it.until, card: it.card, angle: it.angle });
+/** What an item says none of: no tick, no card, the aim of a body with no act (WorldItem.angle: "0 where the body has no act"). */
+const DID_NONE: Did = { stateSince: undefined, until: undefined, card: undefined, angle: 0 };
+/** The word a dead item says of what its body did as it died (WorldItem.diedIn, at the contract builder's 55453da8, src/contracts/world.ts l.434). */
+const diedIn = (it: DrawItem): unknown => Reflect.get(it, 'diedIn');
+
 interface Death {
   /** What the body's living item said at each living tick, the last of them its last: the bit, and its word of state. */
   living: { open: boolean; state: string | undefined }[];
+  /** What the living item said of its state at each living tick: the state's first tick and its end, the code of its card, and its aim. */
+  did: Did[];
   /** Its dead item at the tick of its death, at each of two pictures, and at a tick after. */
   dead: DrawItem[];
 }
@@ -74,21 +84,24 @@ interface Death {
 /**
  * The body `one` lives through `said` (what its fight says at each tick), the last of them its last living
  * tick, then dies. `atDeath`: whether the fight is open on the tick of the death (null: the fight is gone
- * from the state, as after a boss's end). `before`: called at each living tick, before the scene looks.
+ * from the state, as after a boss's end). `before`: called at each living tick, after the fight's word is
+ * written and before the scene looks.
  */
-function deathAfter(who: Big, said: Said[], atDeath: boolean | null, before: (one: Enemy) => void = () => {}): Death {
+function deathAfter(who: Big, said: Said[], atDeath: boolean | null, before: (one: Enemy, state: State) => void = () => {}): Death {
   const { state, model, one } = fightOf(who);
   const living: Death['living'] = [];
+  const did: Death['did'] = [];
   for (const word of said) {
     state.clock.tick++;
     state.boss!.open = word !== false;
     if (word !== false) state.boss!.pose = word;
-    before(one);
+    before(one, state);
     model.tick(state, []);
     const it = copy(model.list(state, 0)).find((d) => d.kind === 'enemy' && d.id === one.id);
     expect(it, 'the living body is listed').toBeDefined();
     expect(it!.deadAt).toBeUndefined();
     living.push({ open: (it!.flags & FLAG.open) !== 0, state: it!.state });
+    did.push(didOf(it!));
   }
   state.clock.tick++;
   const killed: SimEvent = { type: 'enemyKilled', tick: state.clock.tick, id: one.id, body: one.body, form: one.form, weapon: state.meta.start.loadout.starter, credit: true, pos: { ...one.pos } };
@@ -107,8 +120,20 @@ function deathAfter(who: Big, said: Said[], atDeath: boolean | null, before: (on
   state.clock.tick++;
   model.tick(state, []);
   find(0);
-  return { living, dead };
+  return { living, did, dead };
 }
+
+/** How long before a living tick the act of the test's body began, and how long after it the act is to end, in ticks. The test's own, no number of the game. */
+const BEGAN_TICKS = 7;
+const ENDS_TICKS = 40;
+/**
+ * The act the rules write on the fight's body in a phase (src/sim/boss/index.ts, showFight: the phase's state,
+ * its first tick and its end): one that began BEGAN_TICKS before `tick` and ends ENDS_TICKS after it, with a
+ * card and an aim of that tick. The tests hand it the count of the living tick, so each living tick says two
+ * ticks, a card and an aim of its own; the aim is never to the right, which an item with no aim says too.
+ */
+const ACT_STATE = 'recover';
+const actAt = (tick: number): NonNullable<Enemy['act']> => ({ state: ACT_STATE, since: tick - BEGAN_TICKS, until: tick + ENDS_TICKS, card: `a test ${tick}`, dir: { x: -tick, y: 1 } });
 
 const isOpen = (it: DrawItem): boolean => (it.flags & FLAG.open) !== 0;
 
@@ -184,5 +209,138 @@ describe('the dead item of a giant, a boss and a lord: the bit of its opening', 
       expect(it.until).toBeUndefined();
       expect(it.card).toBeUndefined();
     }
+  }, TEST_MS);
+});
+
+describe('what a fight\'s body did as it died: `diedIn`, and with it the two ticks, the card and the aim of its living item (the lead\'s ct46 and ct47 of Dec 10, 2026, 2:02 and 2:38 AM MT; src/contracts/world.ts at the contract builder\'s 55453da8, l.416 to l.428)', () => {
+  it.each(BIG)('a %s killed in its stand open: its dead item says `diedIn` the word of the opening, and `stateSince`, `until`, `card` and `angle` as its living item said them at its last living tick, at every picture it is listed, whether the fight is open, shut or gone on the tick of the death; `state` says nothing', (who) => {
+    for (const atDeath of [true, false, null]) {
+      let now = 0;
+      const { living, did, dead } = deathAfter(who, [STATE_OPENING, STATE_OPENING], atDeath, (one) => { now++; one.act = actAt(now); });
+      expect(living[1]).toEqual({ open: true, state: STATE_OPENING });
+      // The living item said its act's two ticks, its card and its aim, other ones at each tick (or this proves nothing).
+      const last = did[1]!;
+      expect(last.until! - last.stateSince!).toBe(BEGAN_TICKS + ENDS_TICKS);
+      expect(last.card).toBeDefined();
+      expect(last.angle).not.toBe(DID_NONE.angle);
+      for (const key of ['stateSince', 'until', 'card', 'angle'] as const) expect(did[0]![key], key).not.toBe(last[key]);
+      for (const it of dead) {
+        const where = `the fight on the tick of the death: ${String(atDeath)}`;
+        expect(isOpen(it), where).toBe(true);
+        expect(diedIn(it), where).toBe(STATE_OPENING);
+        expect(didOf(it), where).toEqual(last);
+        expect(it.state, where).toBeUndefined();
+      }
+    }
+  }, TEST_MS);
+
+  it.each(BIG)('a %s killed aloft in its stand open says the word `aloft` in `state`, and `diedIn` and the rest as on the ground', (who) => {
+    let now = 0;
+    const { did, dead } = deathAfter(who, [false, STATE_OPENING], false, (one) => { now++; one.pose = POSE_ALOFT; one.act = actAt(now); });
+    for (const it of dead) {
+      expect(it.state).toBe(DEAD_ALOFT);
+      expect(isOpen(it)).toBe(true);
+      expect(diedIn(it)).toBe(STATE_OPENING);
+      expect(didOf(it)).toEqual(did[1]);
+    }
+  }, TEST_MS);
+
+  it.each(BIG)('a %s killed in an open recovery, in a wall stun or in a pose of a fight not open says that word in `diedIn` with the rest, and no bit; `state` says nothing', (who) => {
+    for (const [word, open] of [...OPEN_AND_NOT_THE_STAND.map((w) => [w, true] as const), ['a pose of the test', false] as const]) {
+      let now = 0;
+      const { living, did, dead } = deathAfter(who, [STATE_OPENING, open ? word : false], true, (one, state) => {
+        now++;
+        one.act = actAt(now);
+        // A fight that is not open says a pose too (src/sim/boss/index.ts, showFight: every phase's word).
+        if (!open && now > 1) state.boss!.pose = word;
+      });
+      expect(living[1]).toEqual({ open, state: word });
+      for (const it of dead) {
+        expect(isOpen(it), word).toBe(false);
+        expect(diedIn(it), word).toBe(word);
+        expect(didOf(it), word).toEqual(did[1]);
+        expect(it.state, word).toBeUndefined();
+      }
+    }
+  }, TEST_MS);
+
+  it.each(BIG)('a %s whose fight says no pose says its act\'s own state in `diedIn`; with no pose and no act it says no `diedIn`, no tick, no card and no aim', (who) => {
+    let now = 0;
+    const own = deathAfter(who, [STATE_OPENING, ''], true, (one) => { now++; one.act = actAt(now); });
+    expect(own.living[1]!.state).toBe(ACT_STATE);
+    for (const it of own.dead) {
+      expect(diedIn(it)).toBe(ACT_STATE);
+      expect(didOf(it)).toEqual(own.did[1]);
+    }
+    now = 0;
+    const none = deathAfter(who, [STATE_OPENING, ''], true, (one) => { now++; one.act = now === 1 ? actAt(now) : undefined; });
+    expect(none.living[1]!.state).toBeUndefined();
+    expect(none.did[0]).not.toEqual(DID_NONE);
+    expect(none.did[1]).toEqual(DID_NONE);
+    for (const it of none.dead) {
+      expect(diedIn(it)).toBeUndefined();
+      expect(didOf(it)).toEqual(DID_NONE);
+    }
+  }, TEST_MS);
+
+  it.each(BIG)('a %s that stood open with no act on its last living tick says the bit and `diedIn`, and no tick, no card and no aim: each is absent where its living item said none', (who) => {
+    let now = 0;
+    const { did, dead } = deathAfter(who, [STATE_OPENING, STATE_OPENING], true, (one) => { now++; one.act = now === 1 ? actAt(now) : undefined; });
+    expect(did[0]).not.toEqual(DID_NONE);
+    expect(did[1]).toEqual(DID_NONE);
+    for (const it of dead) {
+      expect(isOpen(it)).toBe(true);
+      expect(diedIn(it)).toBe(STATE_OPENING);
+      expect(didOf(it)).toEqual(DID_NONE);
+    }
+  }, TEST_MS);
+
+  /** A regular of the demo scene killed after one living tick with an act of the test and the fight's pose `word`; `shares`: whether it is one of the fight's `enemyIds`. */
+  function regularDies(word: string, shares: boolean): { living: DrawItem; dead: DrawItem } {
+    paint('enemy', () => {});
+    const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
+    const model = new SceneModel();
+    const other = state.enemies.find((e) => e.id !== state.boss!.enemyId && e.form === 'regular' && !e.gone && e.hp > 0)!;
+    expect(other).toBeDefined();
+    if (shares) state.boss!.enemyIds = [state.boss!.enemyId, other.id].sort((a, b) => a - b);
+    state.clock.tick++;
+    state.boss!.open = true;
+    state.boss!.pose = word;
+    other.act = actAt(1);
+    model.tick(state, []);
+    const living = copy(model.list(state, 0)).find((d) => d.kind === 'enemy' && d.id === other.id);
+    expect(living, 'the living body is listed').toBeDefined();
+    state.clock.tick++;
+    const killed: SimEvent = { type: 'enemyKilled', tick: state.clock.tick, id: other.id, body: other.body, form: other.form, weapon: state.meta.start.loadout.starter, credit: true, pos: { ...other.pos } };
+    state.enemies = state.enemies.filter((e) => e.id !== other.id);
+    model.tick(state, [killed]);
+    const dead = copy(model.list(state, 0)).find((d) => d.kind === 'enemy' && d.id === other.id && d.deadAt !== undefined);
+    expect(dead, 'the dead body is listed').toBeDefined();
+    return { living: living!, dead: dead! };
+  }
+
+  it('a body that shares the fight\'s bar (one of its `enemyIds`) says them too, and no bit: the bit is the fight\'s own body\'s', () => {
+    const { living, dead } = regularDies(STATE_OPENING, true);
+    expect(living.state).toBe(STATE_OPENING);
+    expect(didOf(living)).not.toEqual(DID_NONE);
+    expect(isOpen(dead)).toBe(false);
+    expect(diedIn(dead)).toBe(STATE_OPENING);
+    expect(didOf(dead)).toEqual(didOf(living));
+    expect(dead.state).toBeUndefined();
+  }, TEST_MS);
+
+  it('CONTROL: a body that is not of the fight says no `diedIn`, no tick and no card dead, though its living item said a state, two ticks, a card and an aim; its aim it keeps, as every dead body does (the lead\'s ct48 of Dec 10, 2026, 2:57 AM MT; dead-angle.test.ts)', () => {
+    const { living, dead } = regularDies(STATE_OPENING, false);
+    expect(living.state).toBe(ACT_STATE);
+    expect(didOf(living)).not.toEqual(DID_NONE);
+    expect(living.angle).not.toBe(DID_NONE.angle);
+    expect(diedIn(dead)).toBeUndefined();
+    expect(didOf(dead)).toEqual({ ...DID_NONE, angle: living.angle });
+    expect(dead.state).toBeUndefined();
+  }, TEST_MS);
+
+  it.each(BIG)('a dead %s says no `spin`: a count that runs is not kept', (who) => {
+    let now = 0;
+    for (const it of deathAfter(who, [STATE_OPENING, STATE_OPENING], true, (one) => { now++; one.act = actAt(now); }).dead) expect(it.spin).toBe(blankItem().spin);
   }, TEST_MS);
 });
