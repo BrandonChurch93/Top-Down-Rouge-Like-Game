@@ -37,6 +37,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 NEAR, WIDE = 15, 35      # PICK, degrees: how near a way must lie to be called that way
+BLAST_OFF = 0.3          # PICK, L: a blast's landing lies at least this far down (or up) the screen of the knight to be called down (or up)
 AFTER = 3                # PICK, steps: a shape of one step is shown this many steps later (the Blight Curse's vine has grown out by then)
 if '--after' in sys.argv:    # --after 0: the Cathedral of Dawn's star is whole on its one step and fades from the middle on the next
     AFTER = int(sys.argv[sys.argv.index('--after') + 1])
@@ -137,6 +138,37 @@ def main():
             if math.hypot(kx - (s['x0'] + u * dx), ky - (s['y0'] + u * dy)) <= body and e not in ups:
                 moments.append({**e, 'asked': 'jump-past', 'off': None})
                 break
+    if '--blasts' in sys.argv:
+        # A BLAST THAT LIES ACROSS THE KNIGHT (the scene builder's word of Dec 10, 2026, 4:03 AM MT: the Comet's fireball's blast is a
+        # circle of the Comet's look, a tell and then live, and goes under the knight with the ball's pair): every circle that is not a
+        # ball (listed for less than half the form's steps), with the knight's place on the ground inside it on both steps shown. For a landing DOWN the screen
+        # of him and for one UP the screen, the earliest blast of the ride: one still late in its tell, one on its second live step.
+        formsteps, seen = {}, {}
+        for l in scan['lines']:
+            formsteps[l['form']] = formsteps.get(l['form'], 0) + 1
+            kx, ky = track[l['step'] - 1][0], track[l['step'] - 1][1]
+            for s in l['shapes']:
+                if s['shape']['kind'] == 'circle':
+                    dx, dy = s['shape']['x'] - kx, s['shape']['y'] - ky
+                    seen.setdefault((l['form'], s['id']), []).append((l['step'], l['tick'], l['rank'], math.hypot(dx, dy), dy, s['shape'], s['phase']))
+        found = {}
+        for (form, sid), steps in sorted(seen.items(), key=lambda kv: kv[1][0][0]):
+            if len(steps) * 2 > formsteps[form]:
+                continue
+            steps.sort()
+            tells, live = [st for st in steps if st[6] == 'tell'], [st for st in steps if st[6] != 'tell']
+            if len(tells) < 4 or len(live) < 2:
+                continue
+            picks = (('tell', tells[(len(tells) * 3) // 4]), ('live', live[1]))
+            if any(st[3] > st[5]['r'] or st[0] in covered for _, st in picks):
+                continue
+            side = 'down' if picks[1][1][4] > BLAST_OFF else 'up' if picks[1][1][4] < -BLAST_OFF else None
+            if side is None or (form, side) in found:
+                continue
+            found[(form, side)] = True
+            for phase, st in picks:
+                moments.append({'form': form, 'kind': 'blast', 'id': sid, 'laid': steps[0][0], 'show': st[0], 'tick': st[1], 'rank': st[2], 'gap': round(st[3], 3), 'way': None, 'reach': st[5]['r'],
+                                'listed': len(steps), 'shape': st[5], 'asked': f'blast-{side}-{phase}', 'off': None})
     # one still a step: where two ways (or two balls) come to the same step of the same form and kind, the first keeps the still and names the others
     kept, first = [], {}
     for m in moments:
