@@ -27,27 +27,155 @@ name on the first line, each slot on a line of its own under it with its column'
 (`Primary`, `Secondary`), and the column heads over the list are not drawn; where the word and the slot do not
 hold one line (Text size 150%) the word stands over its slot. The controller's list has one slot and no column
 word: the slot stands beside the name where every name holds, else under it at the row's right end.
+
+BY WHAT IS ATTACHED (laid Dec 10, 2026 by screens_helper_2; the screens app builder's line of 4:06 AM MT: the view
+opens on the keyboard's list, which lays no tab, so with both attached the controller's list is not reached).
+GAME-PLAN-settings.md l.309: "with one of the two the view holds that one list and no tabs, with both the two
+tabs". The planning's module lays the two tabs on the controller's lists only, and no controller's list without
+them. more() asks, on the four shapes:
+  `list_tabs`: the module's `list` with the two tabs over it, KEYBOARD the chosen one (state `both`);
+  `controller_caps[_playstation|_nintendo]_alone`: the module's controller's list with no tabs, and without the
+  two caps of the legend that turn a tab (state `alone`).
+Each is the module's own build (on the upright phone, upright() below) with that one part more or less: the tabs
+are the library's, cut from the top of the room the module's foot leaves, as the module cuts them over the
+controller's list. The keyboard's legend stays the module's (Enter, Esc).
 """
 PHONES = ['upright_phone', 'sideways_phone']
+SHAPES = ['computer', 'ipad'] + PHONES
 END = '_not_approved'
 PROMPTS = 'menu.settings.gamepad_prompts.label'
+TABS = ['menu.remap.tab_keyboard', 'menu.remap.tab_controller']
+TURNS = ['menu.remap.previous_tab', 'menu.remap.next_tab']       # the legend's caps that turn a tab
+OPENS = 'list'                                                   # the module's moment the view opens on
 
 
 def more(mod):
-    return [
+    ours = [
         {'id': m['id'] + END, 'entry': m['entry'] + ', on a phone with a keyboard or a controller attached',
          'state': dict(m['state']), 'shapes': PHONES,
          'note': f'NOT APPROVED. PROPOSAL moment (not in the list): `{m["id"]}` on the two phones '
                  '(GAME-PLAN-settings.md l.55: the row is shown by what is attached, not by the shape). ' + m['note']}
         for m in mod.moments()
     ]
+    said = 'GAME-PLAN-settings.md l.309: with one of the two the view holds that one list and no tabs, with both the two tabs'
+    for m in mod.moments():
+        st = m['state']
+        if m['id'] == OPENS:
+            ours.append({'id': f'{m["id"]}_tabs{END}', 'entry': m['entry'] + ', a keyboard and a controller attached, the Keyboard tab',
+                         'state': dict(st, both=True), 'shapes': SHAPES,
+                         'note': f'NOT APPROVED. PROPOSAL moment (not in the list): `{m["id"]}` with the KEYBOARD and CONTROLLER tabs '
+                                 f'over the list, KEYBOARD the chosen one ({said}). ' + m['note']})
+        elif st.get('pad') and not st.get('capture'):
+            ours.append({'id': f'{m["id"]}_alone{END}', 'entry': m['entry'] + ', no keyboard attached',
+                         'state': dict(st, alone=True), 'shapes': SHAPES,
+                         'note': f'NOT APPROVED. PROPOSAL moment (not in the list): `{m["id"]}` with no tabs and no cap of the '
+                                 f'legend that turns a tab ({said}). ' + m['note']})
+    return ours
 
 
 def build(mod, S, m):
-    if S.name == 'upright_phone': lay = upright(mod, S, m)
-    elif S.name == 'sideways_phone' and m['state'].get('pad'): lay = sideways_pad(mod, S, m)
+    st = m['state']
+    if st.get('both') or st.get('alone'): lay = by_attached(mod, S, m)
+    elif S.name == 'upright_phone': lay = upright(mod, S, m)
+    elif S.name == 'sideways_phone' and st.get('pad'): lay = sideways_pad(mod, S, m)
     else: lay = mod.build(S, m)
     return wide_caps(mod, S, lay)
+
+
+# ------------------------------------------------------------------ by what is attached
+def by_attached(mod, S, m):
+    """The module's own build (upright() on the upright phone) of a list by what is attached: with both, the two
+    tabs over the keyboard's list; with a controller alone, its list with no tabs and no cap that turns one."""
+    w, K = mod.w, mod.K; st = m['state']
+    tabs = [K(k) for k in TABS]
+    real = dict(foot=mod.foot, legend_items=mod.legend_items, tabs_h=w.tabs_h, tabs=w.tabs)
+
+    def foot(S_, room, items, right, **k):
+        """The module's foot, and the tabs cut from the top of the room it leaves (as the module cuts them over the
+        controller's list): the module adds what the foot returns."""
+        out, rest = real['foot'](S_, room, items, right, **k)
+        tb, rest = rest.cut_top(real['tabs_h'](S_, tabs, rest.w), S_.gap)
+        return list(out) + [real['tabs'](S_, tb, tabs, 0)], rest
+
+    def bare(S_, room, items, right, **k):
+        """The module's foot; the room it leaves begins one gap higher, the gap the module's cut of the tabs takes
+        under them (cut_top(tabs_h, S.gap)), so with no tabs the list begins where the tabs would."""
+        out, rest = real['foot'](S_, room, items, right, **k)
+        return out, mod.Box(rest.x, rest.y - S_.gap, rest.w, rest.h + S_.gap)
+
+    def legend_items(S_, family=None):
+        return [i for i in real['legend_items'](S_, family) if getattr(i[1], 'ref', None) not in TURNS]
+
+    try:
+        if st.get('alone'):
+            mod.legend_items = legend_items
+            if S.name != 'upright_phone':
+                # the module's cut of the tabs takes nothing, and it adds no tabs
+                mod.foot = bare
+                w.tabs_h = lambda *a, **k: 0
+                w.tabs = lambda *a, **k: None
+        lay = None
+        if st.get('both') and S.name == 'sideways_phone':
+            try: lay = sideways_both(mod, S, m, tabs)
+            except _OwnLine: lay = None
+        if lay is None:
+            if st.get('both') and S.name != 'upright_phone': mod.foot = foot
+            lay = upright(mod, S, m) if S.name == 'upright_phone' else mod.build(S, m)
+    finally:
+        mod.foot, mod.legend_items, w.tabs_h, w.tabs = real['foot'], real['legend_items'], real['tabs_h'], real['tabs']
+    size = f'on the {S.name} at Text size {S.text_scale * 100:g}%'
+    if st.get('both'):
+        note = (f'NOT APPROVED, the build\'s own: {size} the tabs `{tabs[0].text}` and `{tabs[1].text}` stand over the keyboard\'s '
+                f'list, `{tabs[0].text}` the chosen one: a keyboard and a controller are both attached (GAME-PLAN-settings.md l.309).')
+        if lay.pop('_heads_on_line', None):
+            cols = ' and '.join(f'`{K(c).text}`' for c in mod.COLS)
+            note += (f' The column heads {cols} stand on the tabs\' line at its right, over their columns, not on a line of their '
+                     f'own: with a line of their own the list shows one row at Text size 125% and 150% on this shape. The tabs are '
+                     f'as wide as on the controller\'s list where the heads leave that room, so a tab pressed moves no tab.')
+    else:
+        note = (f'NOT APPROVED, the build\'s own: {size} the controller\'s list stands with no tabs, and the legend without the caps '
+                f'that turn a tab: a controller alone is attached (GAME-PLAN-settings.md l.309).')
+    lay['notes'] = [note] + lay.get('notes', [])
+    return lay
+
+
+class _OwnLine(Exception):
+    """The tabs and the column heads do not hold one line: the tabs keep a line of their own."""
+
+
+def sideways_both(mod, S, m, tabs):
+    """mod.build of the keyboard's list on the sideways phone, the two tabs on the column heads' line at its left:
+    the line is the one the controller's list keeps for its tabs (tabs_line), so both lists begin at one height."""
+    w, Box = mod.w, mod.Box
+    real = dict(foot=mod.foot, head_h=mod.head_h, heads=mod.heads); kept = {}
+
+    def at(S_): return kept.setdefault(S_.text_scale, {})        # by the Text size, as sideways_pad keeps its line
+
+    def foot(S_, room, items, right, **k):
+        out, rest = real['foot'](S_, room, items, right, **k); at(S_)['room'] = rest
+        return out, rest
+
+    def head_h(S_, cols):
+        # the line as the controller's list lays it (its moments are a controller's: S.using(device='pad'))
+        p = tabs_line(mod, S_.using(device='pad'), tabs, at(S_)['room'].w)
+        if not p: raise _OwnLine()
+        at(S_)['line'] = p
+        # the module cuts S.pad_s / 2 under the heads' line; the list begins one gap under the tabs, as the controller's
+        return p[2] + S_.gap - S_.pad_s / 2
+
+    def heads(S_, box, cols, list_w):
+        tw, _, h = at(S_)['line']; hh = real['head_h'](S_, cols); room = at(S_)['room']
+        hs = real['heads'](S_, Box(box.x, box.y + (h - hh) / 2, box.w, hh), cols, list_w)
+        tw = min(tw, min(e['box'][0] for e in hs) - S_.pad - room.x)
+        if tw <= 0 or w.tabs_h(S_, tabs, tw) > h + mod.TOL: raise _OwnLine()
+        th = w.tabs_h(S_, tabs, tw)
+        return list(hs) + [w.tabs(S_, Box(room.x, box.y + (h - th) / 2, tw, th), tabs, 0)]
+
+    mod.foot, mod.head_h, mod.heads = foot, head_h, heads
+    try: lay = mod.build(S, m)
+    finally: mod.foot, mod.head_h, mod.heads = real['foot'], real['head_h'], real['heads']
+    lay['_heads_on_line'] = True
+    return lay
 
 
 # ------------------------------------------------------------------ the triggers' caps
@@ -78,6 +206,23 @@ def wide_caps(mod, S, lay):
 
 
 # ------------------------------------------------------------------ the sideways phone with a controller
+def tabs_line(mod, S, items, width, tabs_h=None, setting_row_h=None):
+    """(the tabs' width, the row's width, the line's height): the read-only row `Button prompts` as narrow as holds
+    its words on one line for the widest of the three families, the tabs the rest; None where the tabs then take a
+    second row. tabs_h, setting_row_h: the library's own, where the caller stands in their place."""
+    w = mod.w; tabs_h = tabs_h or w.tabs_h; setting_row_h = setting_row_h or w.setting_row_h
+    label = mod.K(PROMPTS); shown = [mod.K('menu.settings.choice.' + f) for f in mod.FAMILY]
+    one = max(setting_row_h(S, label, width, 'value', shown=v) for v in shown); got = None
+    vw = 2 * w.row_side(S) + S.pad
+    while vw <= width:
+        if max(setting_row_h(S, label, vw, 'value', shown=v) for v in shown) <= one + mod.TOL: break
+        vw += 1
+    tw = width - S.gap - vw
+    if tw > 0 and tabs_h(S, items, tw) <= tabs_h(S, items, width) + mod.TOL:
+        got = (tw, vw, max(one, tabs_h(S, items, tw)))
+    return got
+
+
 def sideways_pad(mod, S, m):
     """mod.build, the read-only row `Button prompts` standing on the tabs' line at its right."""
     w, Box, K = mod.w, mod.Box, mod.K
@@ -85,20 +230,14 @@ def sideways_pad(mod, S, m):
     label = K(PROMPTS); shown = [K('menu.settings.choice.' + f) for f in mod.FAMILY]
     line = {}
 
+    def at(S_): return line.setdefault(S_.text_scale, {})
+
     def plan(S_, items, width):
-        """(the tabs' width, the row's width, the line's height): the row as narrow as holds its words on one line
-        for the widest of the three families, the tabs the rest; None where the tabs then take a second row."""
-        if 'plan' not in line:
-            one = max(real['setting_row_h'](S_, label, width, 'value', shown=v) for v in shown); got = None
-            vw = 2 * w.row_side(S_) + S_.pad
-            while vw <= width:
-                if max(real['setting_row_h'](S_, label, vw, 'value', shown=v) for v in shown) <= one + mod.TOL: break
-                vw += 1
-            tw = width - S_.gap - vw
-            if tw > 0 and real['tabs_h'](S_, items, tw) <= real['tabs_h'](S_, items, width) + mod.TOL:
-                got = (tw, vw, max(one, real['tabs_h'](S_, items, tw)))
-            line['plan'] = got
-        return line['plan']
+        """The line's plan at that Text size. The library lays the screen once more at Text size 100% inside a build
+        at 125% or 150% (dk.widgets _seen100: what a row or a group took at 100%), through these same parts: what is
+        kept is kept by the Text size, so the plan of the screen at 100% is never read at another size."""
+        if 'plan' not in at(S_): at(S_)['plan'] = tabs_line(mod, S_, items, width, real['tabs_h'], real['setting_row_h'])
+        return at(S_)['plan']
 
     def tabs_h(S_, items, width, *a, **k):
         p = plan(S_, items, width)
@@ -108,24 +247,24 @@ def sideways_pad(mod, S, m):
     def tabs(S_, box, items, selected=0, **k):
         p = plan(S_, items, box.w)
         if not p: return real['tabs'](S_, box, items, selected, **k)
-        th = real['tabs_h'](S_, items, p[0]); line['box'] = Box(box.x, box.y, box.w, p[2])
+        th = real['tabs_h'](S_, items, p[0]); at(S_)['box'] = Box(box.x, box.y, box.w, p[2])
         return real['tabs'](S_, Box(box.x, box.y + (p[2] - th) / 2, p[0], th), items, selected, **k)
 
     def setting_row_h(S_, label_, width, kind='toggle', **k):
-        return 0 if line.get('plan') else real['setting_row_h'](S_, label_, width, kind, **k)
+        return 0 if at(S_).get('plan') else real['setting_row_h'](S_, label_, width, kind, **k)
 
     def value_row(S_, box, label_, shown_=None, **k):
-        p = line.get('plan')
+        p = at(S_).get('plan')
         if not p: return real['value_row'](S_, box, label_, shown_, **k)
-        b = line['box']; vh = real['setting_row_h'](S_, label_, p[1], 'value', shown=shown_)
+        b = at(S_)['box']; vh = real['setting_row_h'](S_, label_, p[1], 'value', shown=shown_)
         return real['value_row'](S_, Box(b.x1 - p[1], b.y + (b.h - vh) / 2, p[1], vh), label_, shown_, **k)
 
     w.tabs_h, w.tabs, w.setting_row_h, w.value_row = tabs_h, tabs, setting_row_h, value_row
     try: lay = mod.build(S, m)
     finally:
         for n, f in real.items(): setattr(w, n, f)
-    if line.get('plan'):
-        tw, vw, h = line['plan']
+    if at(S).get('plan'):
+        tw, vw, h = at(S)['plan']
         lay['notes'] = [f'NOT APPROVED, the build\'s own: on the {S.name} at Text size {S.text_scale * 100:g}% the read-only row '
                         f'`{label.text}` stands on the tabs\' line at its right ({vw:g} wide, the tabs {tw:g}), not on a line of its own '
                         f'over the list: with a line of its own the list keeps less than one row of height on this shape.'] + lay.get('notes', [])
@@ -190,12 +329,13 @@ def upright(mod, S, m):
     scr.add(w.button(S, Box(body.x1 - bw, strip.y, bw, strip.h), reset, 'second', focus=focus == 'reset'))
     if lg is not None: scr.add(lg)
 
-    if fam:                                            # M26a: two tabs, the read-only row, the controller's list
-        tabs = [K('menu.remap.tab_keyboard'), K('menu.remap.tab_controller')]
+    if (fam and not st.get('alone')) or st.get('both'):  # M26a: two tabs; with both attached over the keyboard's list too, with a controller alone none (l.309)
+        tabs = [K(k) for k in TABS]
         tb, room = room.cut_top(w.tabs_h(S, tabs, room.w), S.gap)
         tb, shy = agreed_tabs(mod, S, tb, tabs)
-        scr.add(w.tabs(S, tb, tabs, 1, focus=1 if ring else None))
+        scr.add(w.tabs(S, tb, tabs, 1 if fam else 0, focus=1 if ring and fam else None))
         if shy: scr.told.append(shy)
+    if fam:                                            # the read-only row, the controller's list
         shown = K('menu.settings.choice.' + fam); label = K(PROMPTS)
         # one form for the three families: the row is cut and tried for the widest of their names
         wide = max((K('menu.settings.choice.' + f) for f in mod.FAMILY), key=lambda k: width_of(S, k, 'label'))

@@ -8,6 +8,7 @@ import { kids, named } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
 import { BIND, BUILT, CONTROL, DEVICES, RESET, bind, capFor, deviceOn, heard, keysOn, press, promptsOn, rowsOn, screens, slotControl, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
 import type { Keys, RemapView } from '../../../src/ui/binders/remap_keys';
+import { layClear } from '../../../src/ui/binders/g2/prompt-clear';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -21,7 +22,8 @@ vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files as carried; the files the build composed of the view on the two phones (not approved), read where they are laid, carried or not. */
 const PLANNED = carried('remap_keys').filter((c) => !c.moment.endsWith(BUILT));
-const OURS = built('remap_keys');
+/** Of the build's files, the twins of the planning's moments. The build's moments by what is attached (the keyboard's list with the two tabs, a controller's list alone) stand in four families and are held by ./remap-tabs.test.ts. */
+const OURS = built('remap_keys').filter((c) => PLANNED.some((p) => `${p.moment}${BUILT}` === c.moment));
 const [KEYBOARD, CONTROLLER] = DEVICES;
 function suite(title: string, FILES: Carried[]): void {
 const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
@@ -31,6 +33,12 @@ function shown(of: Carried, view?: RemapView, alone = false): LayoutElement[] {
   bind(elements, { screen: screens[0], state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(alone ? {} : { sibling: sibling(of) }), ...(view ? { view } : {}) } as BindContext);
   return elements;
 }
+/**
+ * A file as composed, its prompt set clear of the head dimmed under it and kept in its family's design box
+ * (src/ui/binders/g2/prompt-clear.ts, held by tests/ui/binders/prompt-over-head.test.ts; row O1750 (a)): a
+ * list with no prompt is the file itself.
+ */
+const composedOf = (c: Carried): LayoutElement[] => { const elements = structuredClone(c.file.elements); layClear(elements, c.file); return elements; };
 const PROMPT = 'capture prompt';
 const HEAD = 'capture prompt head word';
 const LEGEND = 'key legend';
@@ -62,10 +70,10 @@ describe(title, () => {
     }
   });
 
-  it('with no view, a file stays as composed, and every slot of every row is a control of its own', () => {
+  it('with no view, a file stays as composed but for its prompt set clear of the dimmed head, and every slot of every row is a control of its own', () => {
     for (const c of FILES) {
       const elements = shown(c);
-      expect(uncontrolled(elements), c.name).toEqual(c.file.elements);
+      expect(uncontrolled(elements), c.name).toEqual(composedOf(c));
       const ids = rowsOn(elements).flatMap((r) => r.slots.map((s) => s.control));
       expect(ids.length, c.name).toBeGreaterThan([].length);
       expect(new Set(ids).size, c.name).toBe(ids.length);
@@ -78,7 +86,7 @@ describe(title, () => {
   it('the view read off a file, laid on that file, gives the file; laid on the device\'s list at rest, gives its words, its caps and its prompt', () => {
     for (const c of FILES) {
       const view = viewOn(c.file.elements);
-      expect(uncontrolled(shown(c, view)), c.name).toEqual(c.file.elements);
+      expect(uncontrolled(shown(c, view)), c.name).toEqual(composedOf(c));
       const base = baseOf(c);
       expect(base, c.name).toBeDefined();
       const laid = uncontrolled(shown(base, view));
@@ -89,7 +97,7 @@ describe(title, () => {
       expect(slotsOf(laid), `${c.name} on ${base.name}`).toEqual(slotsOf(c.file.elements));
       // The prompt and what lies over the list, box and all.
       const over = (els: LayoutElement[]): LayoutElement[] => els.slice(els.findIndex((el) => el.name === PROMPT)).filter(() => named(els, PROMPT) !== null);
-      expect(over(laid), `${c.name} on ${base.name}`).toEqual(over(c.file.elements));
+      expect(over(laid), `${c.name} on ${base.name}`).toEqual(over(composedOf(c)));
     }
   });
 

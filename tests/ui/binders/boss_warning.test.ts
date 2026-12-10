@@ -1,5 +1,6 @@
 // The boss warning's binder: the name of the fight that is coming and its kind word, from the level's row
 // of the data; the HUD's readings from the run. Every expectation is read from the state or the data.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { bind, bossName, fightOf, fightsOf, kindKey, screens } from '../../../src/ui/binders/boss_warning';

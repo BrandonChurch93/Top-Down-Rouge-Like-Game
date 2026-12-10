@@ -325,7 +325,7 @@
    "box": [
     78.0,
     109.5,
-    394.0,
+    342.0,
     52.0
    ],
    "children": [
@@ -334,7 +334,7 @@
      "box": [
       0.0,
       0.0,
-      193.0,
+      167.0,
       52.0
      ],
      "role": "tab",
@@ -345,14 +345,14 @@
      "size": 18.0,
      "scales": false,
      "text_key": "menu.remap.tab_keyboard",
-     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): one row of 2, equal widths (193); every label 18 pt on one line; 34.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): one row of 2, equal widths (167); every label 18 pt on one line; 21.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
     },
     {
      "name": "tab CONTROLLER",
      "box": [
-      201.0,
+      175.0,
       0.0,
-      193.0,
+      167.0,
       52.0
      ],
      "role": "tab",
@@ -370,10 +370,10 @@
   {
    "name": "row Button prompts",
    "box": [
-    480.0,
-    98.5,
-    294.0,
-    74.0
+    428.0,
+    109.5,
+    346.0,
+    52.0
    ],
    "role": "read",
    "part": "plate.row",
@@ -382,24 +382,23 @@
      "name": "Button prompts label",
      "box": [
       10.0,
-      8.0,
-      130.0,
-      58.0
+      11.5,
+      182.0,
+      29.0
      ],
      "style": "label",
      "size": 20,
      "scales": true,
      "align": "left",
-     "lines": 2,
      "text_key": "menu.settings.gamepad_prompts.label"
     },
     {
      "name": "Button prompts value",
      "box": [
-      150.0,
+      202.0,
       0.0,
       134.0,
-      74.0
+      52.0
      ],
      "style": "label",
      "size": 20,
@@ -1288,6 +1287,6 @@
   }
  ],
  "notes": [
-  "NOT APPROVED, the build's own: on the sideways_phone at Text size 125% the read-only row `Button prompts` stands on the tabs' line at its right (294 wide, the tabs 394), not on a line of its own over the list: with a line of its own the list keeps less than one row of height on this shape."
+  "NOT APPROVED, the build's own: on the sideways_phone at Text size 125% the read-only row `Button prompts` stands on the tabs' line at its right (346 wide, the tabs 342), not on a line of its own over the list: with a line of its own the list keeps less than one row of height on this shape."
  ]
 }

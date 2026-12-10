@@ -84,6 +84,18 @@ const tailOf = (face: { tails?: Record<string, number>; hangs?: Record<string, n
 export interface Body { top: number; base: number; foot: number; lined: boolean }
 
 /**
+ * The lines the page draws of a word (row O2521). The breaker is asked of EVERY word, also of one whose element
+ * has one line: at a Text size over the first the composer asks it of every word that grows and the painter
+ * draws the lines it is told (src/ui/line-break.ts `linesTold`), so a word of one line in a room too narrow for
+ * it stands on two. Where the breaker tells nothing of a word of one line (the composer does not wrap it), the
+ * word as said is its line; of a word of more lines, nothing is told, as before.
+ */
+function linesOf(el: LayoutElement, file: Room, said: string, given: number, taken?: number): string[] | null {
+  const told = linesTold(el, file, said, taken);
+  return told === null && given === ONE_LINE ? [said] : told;
+}
+
+/**
  * The body of a word as the painter sets the word in its box, in the units of the box. `origin`: where the nought
  * of the box's units stands in the window, down from its top (`topIn`): the painter stands a baseline on a whole
  * unit of the WINDOW (src/ui/paint.ts `wordPlace`), and a row that begins on a half unit has its lines half a
@@ -101,7 +113,7 @@ export function bodyOf(el: LayoutElement, file: Room, origin: number = 0): Body 
   const given = el.lines ?? ONE_LINE;
   // The table of widths has not come, or the word says nothing: nothing is measured.
   if (caps === null || face === undefined || said === '' || wordWidth(el, file, said) === null) return null;
-  const told = given > ONE_LINE ? linesTold(el, file, said) : [said];
+  const told = linesOf(el, file, said, given);
   if (told === null || told.length === 0 || told.length > given) return null;
   const [top, tall] = [el.box[Y]!, el.box[H]!];
   const stems = face.ascent * size;
@@ -196,7 +208,7 @@ export function linedBody(el: LayoutElement, file: Room, origin: number = 0): Bo
   // Beside a picture the breaker is told what the picture and its gap take of the word's room (src/ui/compose.ts, `taken`): of a picture whose height or gap the file does not tell, nothing is read.
   const taken = el.icon === undefined ? undefined : el.icon_h === undefined || el.gap === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: UNIT }, el.icon_h) + el.gap;
   if (taken === null) return null;
-  const told = given > ONE_LINE ? linesTold(el, file, said, taken) : [said];
+  const told = linesOf(el, file, said, given, taken);
   if (told === null || told.length === 0 || told.length > given) return null;
   const [top, tall] = [el.box[Y]!, el.box[H]!];
   const line = size * Math.max(el.line_height ?? LINE_HEIGHT, UNIT);

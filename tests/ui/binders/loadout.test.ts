@@ -1,5 +1,6 @@
 // The Loadout's binder: the level, the starter and the mount of the start the app rides, from the data.
 // Every expectation is read from the data or from the layout as carried.
+import '../fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';

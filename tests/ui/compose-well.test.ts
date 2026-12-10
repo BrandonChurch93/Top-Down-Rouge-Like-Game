@@ -103,9 +103,9 @@ describe('a bar\'s fill in its track\'s well', () => {
     for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
       const bar = everyElement(file).find(({ el }) => el.part !== undefined && el.box !== undefined && (el.children ?? []).some((c) => c.well === true && (c.amount ?? 0) > 0));
       const still = moved(file, {});
-      if (bar === undefined || still.scrolls.length === 0) continue;
+      const list = still.scrolls.find((l) => everyElement(file).some(({ el }) => el.name === l.name && el.clip === 'y'));
+      if (bar === undefined || list === undefined) continue;
       lists += 1;
-      const list = still.scrolls[0]!;
       const copy = JSON.parse(JSON.stringify(file)) as LayoutFile;
       const row = everyElement(copy).find(({ el }) => el.name === list.name && el.clip === 'y')!.el;
       const { pin: _pin, ...track } = JSON.parse(JSON.stringify(bar.el)) as LayoutElement & { pin?: unknown };
