@@ -180,11 +180,15 @@ describe('the rider\'s moments on his item', () => {
     expect([under.hitAt, under.endAt]).toEqual([state.clock.tick, r.safetyUntil]);
     expect(under.angle).toBe(Math.atan2(r.pos.y - foe.pos.y, r.pos.x - foe.pos.x));
     // In every picture of the tick: on him, and on the marks on the ground (reduce-motion-marks.test.ts, of
-    // Dec 5, 2026: a danger mark's and a warning's painter steps its moving part by it); on no body, no
-    // solid, no shadow and no health mark.
+    // Dec 5, 2026: a danger mark's and a warning's painter steps its moving part by it), and on a living body
+    // that is held (kit/REQUESTS.md R212: "a held living body's item ... wears the bit reduceMotion while the
+    // option is on"; held-ticks.test.ts); on no other body, no solid, no shadow and no health mark.
     for (const alpha of [0, 0.5, 1]) {
       const list = copy(model.list(state, alpha));
-      for (const o of list) expect(o.flags & FLAG.reduceMotion, o.kind).toBe(o.kind === 'rider' || SAID_TOO.includes(o.kind) ? FLAG.reduceMotion : 0);
+      for (const o of list) {
+        const held = o.kind === 'enemy' && o.deadAt === undefined && (o.flags & FLAG.stunned) !== 0;
+        expect(o.flags & FLAG.reduceMotion, o.kind).toBe(o.kind === 'rider' || SAID_TOO.includes(o.kind) || held ? FLAG.reduceMotion : 0);
+      }
     }
     // Off again: the bit goes, the hit's three stay as they were.
     model.setReduceMotion(false);

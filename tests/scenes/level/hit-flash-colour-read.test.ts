@@ -3,8 +3,11 @@
 // that no painter of yours types a colour for the pulse"). Held by the deed and not by a search of the code:
 // ANOTHER colour stands in the data's place for the setting here, and the pulse laid must be that one. A
 // painter that typed the colour, the data's own value included, would lay its own.
-// RULE 4 ("The knight is not ruled here. His own flash at a hit stays as it is built"): his row lays no part
-// in the colour laid here, so his flash does not follow the setting.
+// RULE 4 ("The knight is not ruled here. His own flash at a hit stays as it is built until a sheet of his
+// shows it in this colour"): the painted knight's flash is laid in the setting since the knight's painter's
+// c38f9402, and the scene's stand-in of him follows it (the mapper's row O2515, by the lead's word of Dec 9,
+// 2026, 10:23 PM MT; a working pick, it falls if Brandon refuses it): his row too lays its turned parts in
+// the colour laid here. Until that row this file held the other: no part of his in this colour.
 // No colour is typed: the other colour is the setting's own, every channel turned over.
 import { describe, expect, it, vi } from 'vitest';
 import { settingWord } from '../../../src/data/index';
@@ -40,11 +43,11 @@ describe('the colour of a hit\'s pulse is read, not typed (addendum 047, rule 2)
     }
   }, TEST_MS);
 
-  it('leaves the knight\'s own flash as it is built: his row at a hit lays parts turned, and none in this colour', () => {
+  it('lays the stand-in knight\'s own flash in it too (O2515): his row at a hit lays parts turned, and every one in this colour', () => {
     const other = colourOf(settingWord('HitFlash_rgb'));
     const knight = hitKnight();
     const colours = turned(laid(knight, FLASHING.on), laid(unhit(knight)));
     expect(colours.length).toBeGreaterThan(0);
-    expect(colours.includes(other)).toBe(false);
+    expect([...new Set(colours)]).toEqual([other]);
   }, TEST_MS);
 });
