@@ -3,6 +3,123 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 8: THE VETERAN HUNTSMAN'S INWARD CHAIN SNAP RIDDEN; HE GOES STILL BESIDE A KNIGHT WHO STAYS NEAR (Dec 9, 2026; written 6:31 PM MT, the clock read)
+
+Without the lead's word (rule 24). A CORRECTION of the mail of LAND-7 7 first: its NEXT ("the land's cosmetics'
+prices read against the plan") was stale. The armour's and the mount's lock and price are held since piece 3
+(`tests/lands/la7/finds.test.ts`), and the store's side waits under the lead's ld7c ("write no test of the
+store now"). The piece built in its place is the second veteran trim of the land's named elites.
+
+### What the sha holds
+
+- NEW `tests/lands/la7/huntsman-snap.test.ts`: 16 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The plan's lines: game-plan/ENEMIES-elites.md l.448 to l.457, l.24.
+- NEW `tests/lands/la7/elite-ride.ts`: the hand of a ride that meets one named elite, shared (the lords' ride
+  suite's hand: the clock put one tick before his slot, 30 levels given through the real cards.gainXp, his
+  health and the knight's filled, the safety after a hit put out; each said in the file). NOT DONE:
+  `countess-echo.test.ts` still holds its own copy of the same hand.
+- The rides: the bed's rider steers the knight till a Chain-Snare Orbit is told; in its span he rides one of
+  four ways along the line from the Huntsman's boots to where he was. STAY (dives into the hollow and stays),
+  OUT (the same dive, rides out when a Snap is told), BAND (stands in the band), PAST (rides past the reach).
+  STAY and OUT on every level of the veteran's that holds him (LA7.6 to LA7.10, asked of the data), both
+  seeds of the bed; BAND and PAST on LA7.6; THE CONTROL, the plain Huntsman of LA7.1, the STAY knight.
+- Held: the Orbit is the card's (tell and strike as laid, a ring round his boots from `inner_L` to `reach_L`,
+  the card's class, clipped at walls, told within `range_L`); the hollow is safe; the band hurts once; past
+  the reach nothing hurts. The Snap is told only to a knight in the hollow, on the tick the Orbit ends, with
+  the trim's own tell and strike, whole in the window: a solid disk of `trimRadius_L` round the same boots,
+  the trim's class, clipped by nothing; it hurts the knight who stays once; the knight past its rim (his hurt
+  circle clear of it) is not hurt; the plain Huntsman tells none.
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the two new files and this report.
+
+### MEASURED (Dec 9, 2026, between 6:26 PM and 6:35 PM MT, niced, one at a time, nothing beside)
+
+| What | Command | Result |
+| --- | --- | --- |
+| Types | `nice -n 15 npx tsc --noEmit` | exit 0 |
+| The file alone | `LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7/huntsman-snap.test.ts` | 16 passed, 93.82 s |
+| The land's folder and the list's test | `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 9 files, 130 passed, 2 expected fails (D1, D2), 95.20 s |
+| The list | `node tools/skips.mjs --check` | exit 0, 140 rows, PASS |
+| The build | `nice -n 15 npm run build` | exit 0 |
+
+The types, the folder, the list and the build were run again after the last change (words of three comments);
+the numbers above are of that last run, the file alone of the run before it.
+NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### The readings of the rides (MEASURED, the file's own say, `LA7_SAY=1`)
+
+- By the data: Orbit tell 57 ticks, strike 15; Snap tell 51, strike 10; hollow 2.10 L, reach 3.10 L, Snap
+  1.60 L; the knight's hurt radius 0.32 L. The Huntsman's slots: LA7.1 at 90 s; LA7.2 at 375 s; LA7.3 to
+  LA7.5 at 165 s; LA7.6 to LA7.9 at 375 s; LA7.10 at 240 s.
+- STAY, 10 rides: 8 Orbits met (none on LA7.7 seed 20261202 nor on LA7.10 seed 20261203 before he withdrew).
+  The knight stood 0.84 to 0.89 L from his boots at each Orbit's end; 0 hits by an Orbit. 5 Snaps told, each
+  on the tick the Orbit ended, each hurt him once (Hit). After 3 Orbits no Snap was told (LA7.6 seed
+  20261202; LA7.8, both seeds).
+- OUT, 10 rides: the same 8 Orbits and 5 Snaps; he stood 2.53 to 2.58 L out when each Snap went live; 0 hits.
+- BAND (LA7.6): at 2.66 and 2.53 L, one Hit an Orbit, no Snap. PAST: at 3.79 and 3.78 L, 0 hits, no Snap.
+- CONTROL (LA7.1): 2 Orbits with the knight at 0.83 L, no Snap, 0 hits.
+- A ride is 952 to 4,230 steps: it ends after its first Orbit's span, or with him gone from the field (the
+  two rides with no Orbit: 3,330 steps on LA7.7, 4,230 on LA7.10). STATED, not read: that he goes at a
+  fight's warning (the plan's l.433, "On boss warning (LR4) ... withdraws").
+
+### WHY 3 SNAPS OF 8 WERE NOT TOLD (MEASURED by a probe that is NOT in the sha)
+
+One line of say put for one run into the elites' hand where an act's next act is asked
+(src/sim/enemies/elites/play.ts, the `pivot`), then taken out again (`git status` clean of it before the
+measures above). On the 8 Orbits of the STAY rides: the gate (the knight in the hollow), the lane, the sight
+and the shape whole in the window said yes all 8 times; the hand's test of the way out (`hasRoom`) said no
+3 times, and those are the 3 with no Snap. That is the plan's own second condition (l.457, "a clean outward
+exit past 1.60 L passes `EscapeGap`"). No row. What stood in the way each time is UNKNOWN (not read).
+
+### A QUESTION FOUND ON THE WAY (a row to the keeper; MEASURED by probes NOT in the sha)
+
+HE GOES STILL BESIDE A KNIGHT WHO STAYS NEAR. With the knight standing from the Huntsman's arrival on (the
+same hand, no bed's rider after he comes):
+- LA7.1, plain, both seeds: he walked onto the knight (0.00 L between them from tick 160 or so) and told NO
+  card in 13,230 steps. Both cards' cooldowns stood at 0, his hand idle, his Fae Glamour over (the copy popped
+  at tick 75).
+- LA7.10, veteran, seed 20261202: one Spear-Vault, one Orbit and its Snap, then nothing in some 4,000 steps,
+  the knight 0.03 L from him.
+- The cause, STATED (read, not run through): the Spear-Vault's When asks the knight between `rangeFrom_L` and
+  `range_L` (1.5 and 4.2 L by the data); the Orbit's When is coded `look.cool(0)`, the Vault on cooldown
+  (src/sim/enemies/elites/cards.ts l.1295; the plan's l.449: "after Glamour Spear-Vault or while Spear-Vault is
+  on cooldown"). A knight nearer than 1.5 L is told no Vault; with no Vault there is no cooldown, and so no
+  Orbit. The plan's Rider answer (l.456, "dive inside 2.10 L beside his boots ... to deal free melee hits")
+  and l.457 ("forcing a crisp dive-in, punish, dive-out rhythm") read as if the Orbit came again to a knight
+  who stays in; by the code it comes once a Vault, and a knight who hugs him is told nothing more.
+- Whose: the plan's line is the lead's or Brandon's to read; the `when` is the elites' builder's. Not marked
+  as an expected fail: the code does what l.449 says by one reading of it. UNKNOWN: whether other elites
+  whose first card has a `rangeFrom_L` and whose second waits on its cooldown do the same (MEASURED by a
+  search: the data's views name a `rangeFrom_L` on 30 cards, and cards.ts asks `look.cool(` in 7 places; none
+  of the others ridden here).
+
+### A SECOND READING, UNDER THE ROW OF LAND-7 6 (the hold)
+
+On seed 20261202 the Orbit's tell stood 79 ticks, not 57, on LA7.8, LA7.9 and LA7.10 (22 ticks slid each
+time, by a hold of his: a stun of the knight's weapons). The plan's l.450 says "0.95 s (constant per LR50)".
+The file reads a mark's tell as it was laid and its ticks as they stand, so it passes either way. It is the
+same question as the keeper's row of LAND-7 6 (a stun holds an elite and slides the mark); no new row.
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- The veteran's level of a ride is every level of the veteran's that holds him, not the one of his earliest
+  slot (that is LA7.10, where he is gone 4,230 steps after he comes). To undo: `meetingOf` in elite-ride.ts.
+- A ride ends after its first Orbit's span (he is told one Orbit, seldom two, before he withdraws). To undo:
+  `TIMES` in the file.
+- The knight's places are parts of the card's own lengths and his hurt radius: the hollow's middle clear of
+  the band; the band's middle; the reach and twice his hurt radius; the middle between the Snap's rim and the
+  reach. To undo: the four names under the card's numbers in the file.
+- "The trim lives" is held as more than one Snap told over the ten STAY rides (5 MEASURED), since the way out
+  cannot be read by a test. To undo: the count in that test.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: countess-echo.test.ts folded onto elite-ride.ts. The Giant Gloam Hound's Pounce Chain (not met
+  in the rides). The Snap on the judged window `wide` (the echo's gate is ridden there; this one is not).
+- UNKNOWN: what stood in the way out the 3 times; why no Vault was told to the plain Huntsman of LA7.1 as he
+  walked in from 8 L (his hand idle, the copy popped; not read further).
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
 ## LAND-7 7: THE ECHO'S GATE ON THE WIDE WINDOW, BOTH BRANCHES RIDDEN; THE 26 ABSENT ECHOES OF THE STORED TABLES ARE ALL THE WINDOW'S (Dec 9, 2026; written 6:06 PM MT, the clock read)
 
 Without the lead's word (rule 24), as said in the mail of LAND-7 6: "the wide-window ride of the gate (which
