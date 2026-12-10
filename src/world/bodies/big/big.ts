@@ -124,8 +124,9 @@ export interface BigClips {
    * NAMED BY THE BODY, after its own rows of the sheets were looked at. Absent, or no whole
    * number from 1 to the recovery's keys less one, or keys left out that stand as long as the opening: the
    * recovery whole and the opening's key to its last tick, as every body before.
-   * KNOWN LIMIT: a body killed while the keys left out show is frozen in the opening's key (a dead item says no
-   * state and no end: `bigPoseAt`), one switch of a key at the blow.
+   * KILLED WHILE THE KEYS LEFT OUT SHOW: `blowOf`, below. Where the dead item says the opening's clock it holds
+   * the key it showed alive and falls as a standing body; where it says none (every item before the scene writes
+   * the clause) it is frozen in the opening's key, one switch of a key at the blow, as before.
    */
   readonly openInto?: number | undefined;
   readonly attacks: readonly BigAttack[];
@@ -576,6 +577,33 @@ export function openEaseTicks(clips: Pick<BigClips, 'times' | 'deathKeys' | 'ope
   return clips.openEase === true ? Math.max(1, Math.round(deathShares(clips)[0] * OPEN_EASE_SHARE)) : 0;
 }
 
+/**
+ * THE MOMENT OF THE BLOW of a dead body, as its living painter read it, and whether it had COME UP out of its
+ * opening by then.
+ * THE WORD (the contract builder's clause, 3047436555e092eda5aadf94f369f9bb2702323e on agent/door-cover,
+ * src/contracts/world.ts l.415 to l.423, as he wrote it to me on Dec 10, 2026, 2:29 AM MT): "on a dead item that
+ * says the bit `open`, `stateSince` and `until` as its living item said them at the last tick the scene saw it
+ * alive ... each absent where the living item said none and on every dead body without the bit; no `state` but
+ * 'aloft', no key's name, no `card`." The scene lays the bit for a death in the word `opening` alone (the lead's
+ * ruling of Dec 8, 2026, 4:45 AM MT), so the bit with an end is the opening's own clock.
+ * A body that lays keys as its opening closes (BigClips.openInto) and died inside them is read as its living item
+ * was: in its opening, by that clock. So the freeze holds the key it showed, with no switch of a key at the blow.
+ * PICK, mine (a question inside my own piece; no line of the plan names a fall begun in a recovery's last keys;
+ * the cards write those keys as the body come up: game-plan/boss-cards/LA6-ashen-citadel.md l.194, "3. Scrambles
+ * back onto all four claws into prowling rest", l.208, "3. Squares back into wide hunched rest stance"): such a
+ * body falls as one killed standing, from the first key of its death and with no ease; the low key of a fall out
+ * of an opening (BigClips.openFall) and the ease (BigClips.openEase) are for a body that lies.
+ * ABSENT-SAFE: an item that says no end (every item until the scene writes the clause), a body that names no
+ * count, a death while the opening's key is held, a dead body without the bit: the moment as it is, as before.
+ * To undo: return `{ was, up: false }` alone.
+ */
+function blowOf(clips: BigClips, at: BigMoment): { readonly was: BigMoment; readonly up: boolean } {
+  const was: BigMoment = { ...at, deadAt: undefined };
+  const into = intoOpening(clips);
+  if (!into || !at.open || at.state !== undefined || at.until === undefined || at.deadAt === undefined) return { was, up: false };
+  return at.until - at.deadAt <= into.tail ? { was: { ...was, state: 'opening' }, up: true } : { was, up: false };
+}
+
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose {
   if (at.deadAt === undefined) return alive(clips, at, now);
@@ -585,7 +613,9 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   // KILLED IN ITS OPENING the dead item keeps the scene's bit `open` (src/scenes/level/model.ts, layDead; it says
   // no state), and `alive` shows a moment that is open and says no state in the opening's key: so the key of the
   // opening is held here, recoiled by the blow that killed it, and no body stands up for the freeze.
-  if (t < times.deathHitstop) return { ...alive(clips, { ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
+  // KILLED AS ITS OPENING CLOSES, where the dead item says the opening's clock: the key it showed alive (blowOf).
+  const blow = blowOf(clips, at), low = at.open && !blow.up;
+  if (t < times.deathHitstop) return { ...alive(clips, blow.was, at.deadAt), clip: 'hitstop', t };
   const u = t - times.deathHitstop, [stand] = deathShares(clips);
   // PICK (the card's last death key is "a short spray, fading": an effect and no pose): once the painted keys
   // are through, the last of them lies and fades to nothing by the end of the fall (l.231).
@@ -594,14 +624,14 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   // fall begun low; the lead's ruling of Dec 8, 2026, 3:31 AM MT, "the fall begun on the kneeling key reads
   // right"): the named key the longer, and no key of the fall the shorter.
   const last = clips.deathKeys - 1;
-  const from = at.open && clips.openFall !== undefined ? Math.min(Math.max(Math.floor(clips.openFall) - 1, 0), last) : 0;
+  const from = low && clips.openFall !== undefined ? Math.min(Math.max(Math.floor(clips.openFall) - 1, 0), last) : 0;
   const key = Math.max(Math.min(Math.floor(u / stand), last), from);
   const pose: BigPose = { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
   // THE EASE OUT OF THE OPENING'S KEY (BigClips.openEase), at this one switch and at no other: through its ticks
   // the picture the hitstop held stays whole beneath and the fall's key grows over it, a step a tick: 1 of
   // (ticks + 1) on the fall's first tick, then the opening's key is gone (way C of the sheet the lead ruled from).
-  const ease = at.open ? openEaseTicks(clips) : 0;
+  const ease = low ? openEaseTicks(clips) : 0;
   if (u >= ease) return pose;
-  const before = alive(clips, { ...at, deadAt: undefined }, at.deadAt);
+  const before = alive(clips, blow.was, at.deadAt);
   return { ...pose, ease: { frame: before.frame, squash: before.squash, tilt: before.tilt, grown: (u + 1) / (ease + 1) } };
 }
