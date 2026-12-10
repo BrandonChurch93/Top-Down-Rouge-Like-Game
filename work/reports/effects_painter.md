@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 10, 2026, 11:12 AM MT: THE ARSENAL AS THE GAME DRAWS IT IN THE FIRST MINUTES: each of the eighteen weapons as the starter on Borderland Keep level 1, the cell beside the rules' own shapes (two leaves and one close picture, no take, no code of the game); A FAULT OF THE FIRST SECONDS IN MY OWN PART: the mount's fire trail
+## Dec 10, 2026, 11:10 AM MT: THE ARSENAL AS THE GAME DRAWS IT IN THE FIRST MINUTES: each of the eighteen weapons as the starter on Borderland Keep level 1, the cell beside the rules' own shapes (two leaves and one close picture, no take, no code of the game); A FAULT OF THE FIRST SECONDS IN MY OWN PART: the mount's fire trail
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -39,9 +39,9 @@ WHAT ELSE A FRESH EYE WOULD FAULT (THE EYE'S; a line a weapon in `arsenal_verdic
 
 PICKS (all inside `assets-src/fx-arsenal/`, each with its reason in `RECIPE.md`): (1) this row itself, above; (2) the moment: the latest run, not the earliest (the first blows of a ride fall on an empty field); (3) the cut's three cases, said in the cell's line; `CELL` 440 px, `REACH` 100 px, `LIFT` 0.4 L, `HIM`, `EDGE` (arsenal_stills.py l.34 to l.38); `AFTER` 3 steps (arsenal_moments.py l.26); (4) the twins' lines worked from the rules' shapes and said as worked; (5) no cure of the trail before the look sample; (6) one window only, the computer's: the other three after the look sample or at the lead's word.
 
-SLIPS, said: none found in this piece. One cell's line was wrong on the first making of the leaves (the Thunder Bell's said "the live shapes whole" where the window's edge cuts one); found on the leaf before the commit, the script now says it, the leaves made anew.
+SLIPS, said: the time at the head of this entry was typed before the clock was read (11:12; the clock said 11:09 at the commit c0f80d0a); set right in the commit after it. One cell's line was wrong on the first making of the leaves (the Thunder Bell's said "the live shapes whole" where the window's edge cuts one); found on the leaf before the commit, the script now says it, the leaves made anew.
 
-NOT DONE: the other three windows; the evolved forms and the fusions as a player first meets them (my leaves of the rooted shapes hold seven of them in the game); every row that waits on the scene builder's landing (the Fireball on the iPad and the sideways phone, the Bell's other windows, the shatters in the other three windows) or on the look sample (the spurts, the trail, the ice ring's hoop, the shatter's hoop, the Stormward strike's rim, the heal's motes: the keeper's O2735).
+NOT DONE: the other three windows; the evolved forms and the fusions as a player first meets them (my leaves of the rooted shapes hold some of them in the game; how many is not counted here); every row that waits on the scene builder's landing (the Fireball on the iPad and the sideways phone, the Bell's other windows, the shatters in the other three windows) or on the look sample (the spurts, the trail, the ice ring's hoop, the shatter's hoop, the Stormward strike's rim, the heal's motes: the keeper's O2735).
 
 Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
 
