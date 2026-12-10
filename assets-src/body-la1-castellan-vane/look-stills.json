@@ -1,0 +1,10 @@
+{
+ "say": "THE KEYS OF THE LOOK ROWS, STILLED IN THE GAME BESIDE THE GUARD OF THEIR PHASE, AS THEY WERE AND AS CUT (the lead, Dec 10, 2026, 7:54 AM MT: `under the guard you build now what does not depend on the look ... and lay the looks on sheets for the sample`). No take, nothing cut by this file. The eight keys are the ones whose pictures the cures of the mapper's rows O1649, O1650, O1653, O1670, O1690 and O1702 changed (git names them: the keys of keys/ that differ between the main the branch holds and the branch's head). `clips` are the stills clip-stills.mjs takes with `--clips`: a clip's `keys` must all be stilled in one playing of its card; a key of `maybe` is stilled where the game lays it in that playing (the thrust's open recovery is laid only where the rules open him: src/world/bodies/lord.ts). look-stills-sheet.py rides them twice, once on the folder as main holds it and once on the folder as the head holds it, and sets the two side by side.",
+ "was": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "sayOfWas": "The main the branch holds by its one merge: the folder's keys.json, keys/, edge/, flash/, part.json and marks.json of this commit are the pictures `as they were`.",
+ "clips": [
+  {"name": "Phase I, the sweep's tell", "guard": "p1-guard-1", "card": "p1-v1-", "keys": ["p1-v1-tell-1", "p1-v1-tell-2", "p1-v1-tell-3", "p1-v1-tell-4"]},
+  {"name": "Phase II, the Banner", "guard": "p2-guard-1", "card": "p2-v6-", "keys": ["p2-v6-tell-2", "p2-v6-strike-1"]},
+  {"name": "Phase III, the thrust", "guard": "p3-guard-1", "card": "p3-v2-", "keys": ["p3-v2-tell-1"], "maybe": ["p3-v2-recopen-1"]}
+ ]
+}
