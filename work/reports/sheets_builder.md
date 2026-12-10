@@ -18,9 +18,10 @@ READ: the keeper's list rev 251 (257c5864 on `agent/phase2-map`, by the site's o
 
 O1717 (COST FIRST) AND O1718 (the 18 mutation stages' pictures), MEASURED on this tree (9dd9dab5; `public/assets/` byte for byte df803fd7's), from `pipeline/PICTURE-MEMORY.tsv` and the files:
 - 36 single files under `public/assets/mutations/` and their `pack.json`, two a stage for the 18 stages; none rides the items' sheet. First laid by e4bfeb860 (Dec 7), which is in main 57b00891 (MEASURED by ancestry).
-- THE CUES, 18 files, the ledger's hold `asked` (loaded when a card asks, as an item's picture is; so they count in a ride): 1,106,540 B loaded, 176,746 B of files, none larger than 144 x 113 px.
-- THE STALLS, 18 files, the hold `menus` (the Stable; let go when a land loads): 36,450,768 B loaded, 1,622,808 B of files, none larger than 822 x 617 px.
-- The ledger's `--check` of 10:43 AM MT: PASS, peak 295.2 MB of 300 MB with them in it.
+- THE CUES, 18 files, the ledger's mark `asked` (by the ledger's own head line: "held only while something that can show it stands", let go while a ride goes, and counted whole in the peak beside a land, "and their files as kept"): 1,106,540 B loaded, 176,746 B of files, none larger than 144 x 113 px.
+- THE STALLS, 18 files, the hold `menus` (the Stable; by the same head line let go when a land loads, their files kept as fetched, "so the peak counts them"): 36,450,768 B loaded while the menus stand, 1,622,808 B of files, none larger than 822 x 617 px.
+- SO THE 18 STAGES' SHARE OF THE PEAK beside the heaviest land, by the ledger's rule and my sum of its rows: 1,106,540 + 176,746 + 1,622,808 = 2,906,094 B (2.9 MB of the 295.2).
+- The ledger's `--check`, run again at 11:05 AM MT: PASS, peak 295.2 MB of 300 MB with them in it; the iPad's played 251.8 MB of the tripwire of 290 MB. `public/assets/` and the ledger differ in nothing from df803fd7 (`git diff --stat`, empty).
 - HELD BY: `tests/data/mutation-pictures.test.ts` and `tests/ui/mutation-art.test.ts`, run alone at 11:03 AM MT: 2 files, 21 passed, 0 failed. `src/ui/item-art.ts` l.67 to l.80 reads them.
 NOT RUN: a browser; the page with a stage on a card (the screens' stills are theirs).
 
