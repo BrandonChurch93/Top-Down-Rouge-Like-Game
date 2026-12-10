@@ -2,6 +2,26 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 57, first half: the third ruling read, its failing test measured red (Dec 9, 2026, 9:12 PM MT, clock read)
+
+A record alone: no src and no test in this sha (the test and the cure come together in ONE sha, the entry
+above this one when it stands).
+THE LEAD'S THIRD RULING (ld2j, 8:59 PM MT), "for the four second cards whose When names the rider (X-Cleave
+Finish l.383, Chain-Snare Orbit l.450, Belly Belch l.185, Horn-Toss Fissure l.251 of
+game-plan/ENEMIES-elites.md): from the end of the arrival, where the first card has never been made in this
+fight and the first card's own When does not hold, the second card comes when the rest of its own When holds
+and its Cooldown is over; where the first card's When holds, the first goes first. No number invented. A
+failing test first for each of the four, all in ONE sha over your head; name any stored ride that moves. Frost
+Giant Jarl: nothing (no such knight). Alpha Dire Wolf: a knight inside the Lunge's least range (1.10 L, l.108)
+meets no card; no cure now; a row to the keeper with your measure (no card in 2,568 ticks) for a play review."
+His word on the picks of ELITES 56: "Pick 1 YES: the Pack Snarl stays as built. Pick 2 yours."
+MEASURED, RED FIRST (9:05 PM MT, the test file as it will be committed, on the src of c1a20a16):
+tests/sim/enemies/elites/second-card-after-first.test.ts 14 failed, 19 passed of 33. The 14: for each of the
+four elites, the knight at the feet from the end of the arrival, plain and veteran (8: "begun with no <first
+card> ever made: expected 0 to be greater than 1"); the knight where both ranges hold with a wall across the
+first card's lane (4, the same words); the list of the cards that bear the word (1); the Dread Champion who
+leaves and returns never having made a Rush (1).
+
 ## ELITES 56, the stored rides: none moves (Dec 9, 2026, 8:41 PM MT, clock read)
 
 Of the cure's ONE sha 5aeb729c8a1c97b6c9da82b0e2e17e5bc0f2c597 (the entry below). No src in this sha.
