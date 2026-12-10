@@ -654,10 +654,10 @@ export type DamageClass = 'Graze' | 'Hit' | 'Heavy' | 'Crushing';
 /**
  * Contract 3 adds two words.
  *  - 'child' (E2; ENEMIES-behaviours.md l.343, l.366, l.369; ENEMIES-elites.md l.24, l.74): a body another
- *    body summoned. It pays no experience, no gold and no chest and is counted against its caster's own cap
- *    (LiveAdds), not as a boss's helper. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
- *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill') and pays nothing; that it
- *    pays nothing is read from the form by whoever pays. To undo: one line of killKind (state.ts).
+ *    body summoned, counted against its caster's own cap (LiveAdds), not as a boss's helper. NO MODULE BEARS
+ *    THE FORM TODAY, and it is not owed as a form (the lead's ruling of Dec 9, 2026, 8:42 AM MT). Such a body is known by Enemy.parent and by the keys of the module that pays: paysNothing (src/sim/enemies/index.ts)
+ *    reads the form 'helper', isSummon and small; src/sim/enemies/elites/play.ts sets the summon key on an elite's summon. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
+ *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill'). To undo: killKind (state.ts).
  *  - 'part' (B15; boss-cards/LA1-borderland-keep.md l.148, l.149; ENEMIES-bosses.md l.107): a boss's part
  *    that is a target and is neither the boss nor a helper (the Warchief's planted standard). It is owner
  *    'boss', targetable while its role says so, contact false; it pays no reward and has no place in any cap;
@@ -809,8 +809,8 @@ export interface Enemy {
   ai: JsonObject;
   // Contract 3: every field below is optional, and absent reads as the body read before it.
   /**
-   * E2: the id of the body that summoned it (SpawnRequest.parent); absent when none did.
-   * Contract 3A3: for a part of the enemies (EnemyForm, 'part'), the id of the body that holds it.
+   * E2: the id of the body that summoned it (SpawnRequest.parent), for a Small Child of a Splitter the id of
+   * its brood; absent when none did. Contract 3A3: for a part of the enemies ('part'), of the body that holds it.
    */
   parent?: number;
   /**
@@ -1109,7 +1109,7 @@ export type HazardShape = AnyShape | HoledShape;
  * Each is written by its hazard's maker, and the hash moves with it (a mark is state). Who writes a word
  * is said in ONE form, a writer and not every writer, and read against the tree by
  * tests/sim/contract/writers-named.test.ts (T53):
- * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/landrule.ts.
+ * WRITER of 'patch': `kind: 'patch'` in src/sim/enemies/skirmisher.ts, src/sim/enemies/lands/la2.ts, src/sim/enemies/lands/la3.ts.
  * WRITER of 'fuse': `kind: 'fuse'` in src/sim/boss/bombardier.ts.
  * PICK (ENEMIES-bosses.md l.409 and the patches' cards name the looks and no list of them; R71 above leaves
  * "a danger word on it is not ruled here" for a hazard with an effect): both words stand in THIS list, at
@@ -1130,7 +1130,7 @@ export type HazardShape = AnyShape | HoledShape;
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
  * Each maker writes it, and the hash moves with it.
- * WRITER of 'chevrons': `'chevrons'` in src/sim/enemies/index.ts, src/sim/enemies/elites/play.ts, src/sim/boss/index.ts, src/sim/boss/lords/sovereign.ts.
+ * WRITER of 'chevrons': `'chevrons'` in src/sim/enemies/index.ts, src/sim/enemies/elites/play.ts, src/sim/boss/index.ts, src/sim/boss/lords/warden.ts, src/sim/boss/lords/sovereign.ts.
  * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
  * painter's lines of 3:24 and 3:48 AM MT, written as sent):
  *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
@@ -1250,8 +1250,21 @@ export type HazardShape = AnyShape | HoledShape;
  * WRITER of 'sweep.against.head': none yet (`kind: 'sweep.against.head'`).
  * WRITER of 'cone.front': `kind: 'cone.front'` in src/sim/boss/lords/baron.ts, src/sim/boss/lords/sovereign.ts, src/sim/boss/lords/monarch.ts, src/sim/boss/lords/queen.ts.
  * WRITER of 'ring.front': `kind: 'ring.front'` in src/sim/boss/lords/monarch.ts.
+ * The Landing ring of a Dive (the lead's order of Dec 9, 2026, 10:08 AM MT; the marks' painter has built
+ * the ring for an item whose mark is the word):
+ *  - 'dive': the Landing ring of a Flier's Dive, whose tell is the plan's way A of a Landing ring, rotating
+ *    ticks (game-plan/ENEMIES-behaviours.md l.50, "Flier Dive: Landing ring", "**A**: rotating ticks,
+ *    FX6-6"; l.441, the Dive's Tell: "Two bright ticks turn clockwise across a still outer edge"). It says
+ *    the way of the tell and nothing of how the ring lands. Its maker writes it on the ring of a Dive, and
+ *    on each of the two rings of an Echo Dive (l.452, "Each has turning ticks around its own fixed rim"). A
+ *    Landing ring of way B keeps the word it has (l.51). The word is a family of its own (markFamilyOf of
+ *    marks.ts), as 'fuse' is; its maker will be startDive of src/sim/enemies/flier.ts.
+ * PICK (the order names the word and no place in the list): right behind 'ring.front', the ring's kin
+ * together; 'chevrons' stays the list's last word, where tests of two owners read it. To undo: take the
+ * word out; no maker writes it yet.
+ * WRITER of 'dive': `kind: 'dive'` in src/sim/enemies/flier.ts.
  */
-export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
+export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'dive', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 
 /**
@@ -1450,6 +1463,11 @@ export interface Hazard {
    * maker's, taken once for the whole cast (a hazard id of the cast serves). The rider keeps a group spent
    * until `groupUntil`, so a mark laid under the same number after the hit landed is spent from its first
    * tick; with no `groupUntil` a group is spent until no live hazard carries its number.
+   * A maker who lays a later `once` mark of the same cast (one that goes live after another of the cast
+   * may have landed) sets `groupUntil` past the step that mark goes live: the duty is the maker's. With
+   * none, such a mark still in its tell when the hit lands is spent with it only where it stands behind
+   * the landing hazard in state.hazards; before it, it lands a second hit when it goes live (found by the
+   * rider's builder, Dec 9, 2026; no maker is shown to lay a cast so).
    */
   group?: number;
   groupUntil?: Tick;
@@ -1823,7 +1841,7 @@ export interface Solid {
  *    of it. `passing` holds who still passes: enemy ids, and RIDER_PASSING for the knight. The field writes it.
  *  - `stopsShots`: true ends the weapons' straight floor-level shots and the enemies' shots at its near edge
  *    (l.564, the ridge); absent = it stops no shot. Area spells and airborne travel never read it.
- * At the raise the field moves the gems, coins, pickups and props under it to the nearest free place.
+ * At the raise the field moves the gems, coins, pickups, props and unopened chests under it to the nearest free place.
  */
 export interface Barrier extends Solid {
   class: 'barrier';

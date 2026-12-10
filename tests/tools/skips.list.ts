@@ -58,6 +58,37 @@
 // ADDED (Dec 8, 2026, the boss builder, with J 95 over main 17fae168, by the rule above, TO ADD A SKIP): 1 place
 // new, the measure of tests/sim/boss/ring-locks-rides (addendum 007, rule 9: the locks of real rides of land 1),
 // ridden only when asked.
+// ADDED (Dec 9, 2026, the team of Land 3, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
+// green ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
+// lifts: the row of the keeper)"): 4 places new, the expected fails of Land 3's differences D1 (the Giant Marsh
+// Leech lays no Lingering Bile; tests/lands/la3/giant-leech-bile.test.ts, 2) and D3 (level 4's two lessons in
+// the roster's order; tests/lands/la3/first-meetings.test.ts, 2). The owner of the cure takes mark and row out
+// in the sha of the cure.
+// ADDED (Dec 9, 2026, the team of Land 2, by the lead's rule R47 of 3:41 PM MT: "each place has its row in
+// tests/tools/skips.list.ts in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"):
+// 13 places new, all `it.fails` of tests/lands/la2, each a difference of the plan and the game that the
+// land's rides found (D1 to D5, work/reports/land-2.md): D1 one, D2 one, D3 two, D4 eight, D5 one. The owner
+// is the owner of the cure, who takes the mark and the row out in the sha of the cure.
+// ADDED (Dec 9, 2026, the Land 6 team, by the lead's rule R47 of 3:41 PM MT: "each place has its row in
+// tests/tools/skips.list.ts in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"): 2
+// places new, both of tests/lands/la6/: the expected fails D1 (the giants of the land tell no Cinder Fall) and
+// D2 (level 4 meets its two new roles in the roster's order). The owner of the cure takes each row out in the
+// sha of the cure.
+// ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 2 on agent/land-7; the lead's rule R47
+// of 3:41 PM MT: a difference of a land is an expected fail with its row here, the owner the owner of the cure):
+// 1 place new, the fails EXPECTED FAIL D1 of tests/lands/la7/first-meetings.test.ts (the order of level 4's two
+// lessons). The enemies builder takes the mark and this row out in the sha of the cure.
+// THE KEEPER'S ROWS (phase1_mapper, by mail, 4:03 PM MT, STATED): D1 is O2358, D2 is O2359, D3 is O2384, D4 is
+// O2385, D5 is O2386. The rows of D1 to D4 below still say "its O number UNKNOWN": they are left as they
+// were handed to the owner of their cure, who takes them out, so that his sha and this list do not clash.
+// TAKEN OUT (Dec 9, 2026, the team of Land 2, in the sha of D5's cure, src/sim/boss/marksman-la2.ts): the row of
+// D5, its mark gone from tests/lands/la2/level-1-kiter.test.ts.
+// TAKEN OUT (Dec 9, 2026, the team of Land 2, the elites' builder, in the sha of D6's cure,
+// src/sim/enemies/elites/play.ts): the row of tests/sim/enemies/elites/glyph-site-rest.test.ts, its mark gone.
+// ADDED (Dec 9, 2026, the team of Land 2, by the lead's rule R47, on the way of the keeper's row O2397): 2 places
+// new, D8 (a killed gold runner leaves no purse; tests/lands/la2/relic-stag-purse.test.ts, the field's) and D9
+// (on the Open Field the far removal takes a gold runner whose escape clock runs;
+// tests/lands/la2/relic-stag-left-behind.test.ts, the enemies'). The owner of the cure takes mark and row out.
 //
 // ADDED (Dec 9, 2026, the Land 5 team, by the lead's rule R47 in his mail ld5a of 3:42 PM MT: "each difference
 // is an expected fail (it.fails) named EXPECTED FAIL Dn ...; each place has its row in tests/tools/skips.list.ts
@@ -100,7 +131,14 @@ export const KEPT = [
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
+  { file: 'tests/lands/la2/level-4-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.708, l.646; the cure is enemies_builder (the director), on the data\\\'s view of pipeline_builder\\\'s): the entry\\\'s two roles are the roster\\\'s new roles of this level, and the first of them is met first', owner: 'enemies_builder', lifts: 'the keeper\'s row of Land 2\'s D2 (sent to phase1_mapper as R2, Dec 9, 2026; its O number UNKNOWN)' },
+  { file: 'tests/lands/la2/relic-stag-left-behind.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D9 (game-plan/ENEMIES-behaviours.md l.29, l.488, BALANCE.md l.197; the cure is in the folder of enemies_builder, src/sim/enemies/index.ts cleanUp): ridden away from at full tilt, the Stag is not gone before its clock is over', owner: 'enemies_builder', lifts: 'the keeper\'s row of Land 2\'s D9 (sent to phase1_mapper, Dec 9, 2026; its O number UNKNOWN)' },
+  { file: 'tests/lands/la2/relic-stag-purse.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (game-plan/BALANCE.md l.197, l.398, BALANCE-build.md l.127, ENEMIES-behaviours.md l.488; the cure is in the folder of rider_field_builder, src/sim/field/index.ts drop): killed by a hit, the Stag leaves one coin of the line purse on the ground, holding the purse of the data', owner: 'rider_field_builder', lifts: 'the keeper\'s row of Land 2\'s D8 (sent to phase1_mapper, Dec 9, 2026; its O number UNKNOWN)' },
+  { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\"): the director\'s lessons are the cell\'s, in the cell\'s order', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
+  { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\") in the real loop: the first role of the cell arrives before the second', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
   { file: 'tests/lands/la5/sign-hit-place.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.107, l.133; the cure is boss_roles_builder\\\'s): the seam hit of the signature of the %s is told the hit with its place', owner: 'boss_roles_builder', lifts: 'O2432' },
+  { file: 'tests/lands/la6/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.711, l.646; the cure is enemies_builder\'s, the director): ${holds}', owner: 'enemies_builder', lifts: 'O2359 (work/OWED.md): level 4 of a land meets its two new roles in the order of the plan\'s cell' },
+  { file: 'tests/lands/la7/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.713, l.646; the cure is enemies_builder\\\'s, the director): on every level of the table the lessons come in the cell\\\'s order', owner: 'enemies_builder', lifts: 'O2359, the keeper\'s row of the order of a level\'s two lessons (the Land 7 team\'s ROW A; the number is the keeper\'s word of Dec 9, 2026, 3:48 PM MT): the cure of src/sim/director/plan-of-level.ts, lessonRoles; the same difference as Land 2\'s D2' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },

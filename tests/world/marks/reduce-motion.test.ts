@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter } from '../../../src/contracts/world';
-import { FLAG } from '../../../src/scenes/level/kinds';
+import { FLAG, edgeMarkerInsetsL } from '../../../src/scenes/level/kinds';
 import { COMING_LOOK, GOING_LOOK, coming, going, hazard, warning } from '../../../src/world/marks/paint';
 import { item, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -27,7 +27,8 @@ const paint = (by: WorldPainter, it: WorldItem, now: number): Part[] => {
 const ROWS: readonly (readonly [string, WorldPainter, WorldItem])[] = [
   ['the going\'s cue', going, item('ring', { look: GOING_LOOK, form: 'elite', x: 3, y: 4, size: 0.5, angle: 0.7 })],
   ['the going\'s cue of a named elite', going, item('ring', { look: GOING_LOOK, form: 'namedElite', x: 3, y: 4, size: 0.6, angle: -2.2 })],
-  ['the coming\'s cue, outside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: -2, y: 5, x2: 0, y2: 5, size: 0.5, angle: 0 })],
+  // The second place as the scene lists it: on the plan's border (the lead's ruling of Dec 9, 2026, 4:55 AM MT; kinds.ts, edgeMarkerInsetsL).
+  ['the coming\'s cue, outside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: -2, y: 5, x2: edgeMarkerInsetsL().sides, y2: 5, size: 0.5, angle: 0 })],
   ['the coming\'s cue, inside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: 6, y: 5, x2: 6, y2: 5, size: 0.5, size2: 1.1, angle: 0.4 })],
   ['a lane\'s tell', hazard, { ...item('hazard', { look: 'capsule.Hit', form: 'tell', x: 1, y: 1, x2: 5, y2: 2, size: 0.8 }), mark: 'lane' } as WorldItem],
   ['a circle\'s strike', hazard, item('hazard', { look: 'circle.Hit', form: 'live', x: 1, y: 1, size: 1.5, t: 1 })],
@@ -67,7 +68,11 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
   // paint.ts; it went red, as it should, when a lane's teeth learnt the same step, teeth.test.ts, the
   // mapper's row O1474): read in three places of paint.ts, the third where a lane's tell is asked whether
   // it wears teeth (teethOf).
-  it('the bit is named once and read by the lane\'s chevrons, a cone\'s swept edge and a lane\'s teeth alone', () => {
+  // RESTATED Dec 9, 2026, 9:11 AM MT (before: "and a lane's teeth alone", the bit named four times in
+  // paint.ts; it went red, as it should, when the turning pair of a Flier's Dive learnt the same step,
+  // dive.test.ts, the lead's order of 8:42 AM MT; the step itself is PICK 77, not yet ruled): read in four
+  // places of paint.ts, the fourth where a round mark's tell is asked whether it wears the Dive's pair (diveOf).
+  it('the bit is named once and read by the lane\'s chevrons, a cone\'s swept edge, a lane\'s teeth and a Dive\'s turning pair alone', () => {
     const dir = new URL('../../../src/world/marks/', import.meta.url);
     const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
     expect(files.length).toBeGreaterThan(3);
@@ -76,7 +81,7 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
       const text = readFileSync(new URL(f, dir), 'utf8');
       const named = count(text, 'REDUCE_MOTION_BIT');
       if (f === 'numbers.ts') expect(named, f).toBe(1);
-      else if (f === 'paint.ts') expect(named, f).toBe(4);
+      else if (f === 'paint.ts') expect(named, f).toBe(5);
       else {
         expect(named, f).toBe(0);
         expect(text, f).not.toContain('reduceMotion');
