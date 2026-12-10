@@ -8,6 +8,26 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 5:30 PM MT, O1808 OVER THE SHEETS BUILDER'S PACK, UNDER HIS ONE HEAD (the lead's b6 of 4:37 PM and b7 of 4:55 PM MT; the sheets builder's mail of 4:43 PM MT)
+
+THE HEAD: this report's commit, over 4b76173882504e6cbb5024c9f5a302fedf0a5d1b, on agent/world-bodies-lord-pulse. It goes to the sheets builder, who lays it under his one head for the lead; it has no hand-in of its own (b7).
+
+WHAT IT ADDS OVER 1038f016 (the entry below), a line a commit:
+- 7ef130ba: merge of the sheets builder's 0dbcadd2 (land 1 packed over my 1d3678d2: public/assets, his tables; the knight painter's b6e80638, the two tougher forms at the closer cut). No conflict.
+- fa924882: assets-src/body-common/proof/outline-judge.json made anew over 0dbcadd2. Judge 4:49:30 to 5:15:18 PM MT, exit 0, alone: 28 bodies; the whole floor 112 numbers, 0 under the gate, the lowest 2.18 (body-la1-camp-looter.regular, wide); the cut a L smaller and larger 448 numbers, the lowest 2.28 (body-la1-boar-raider.regular, upright phone).
+- 4b761738: tests/world/bodies/outline-judge.test.ts, the list of (body, window) under the gate against a solid goes from 15 to 11: the Warhorn Herald's tougher form leaves it in its 4 windows. RED on fa924882, MEASURED 5:16 to 5:19 PM MT: tests/world/bodies 1 failed of 1,866 (`expected [ …(11) ] to deeply equal [ …(15) ]`).
+
+MEASURED, niced, alone, in my scratch tree:
+- On fa924882, 5:16 to 5:24 PM MT: tsc 0; tests/tools/skips 14 passed; the quick list 25 files, 336 passed, 0 failed; 4 files of tests/scenes/level 17 passed; `npm run build` exit 0. No `npm run art`: the pack is the committed one.
+- On 4b761738, 5:26:09 to 5:30:02 PM MT: tsc 0; tests/world/bodies 103 files, 1,812 passed, 1 FAILED, 53 skipped. The 1 is tests/world/bodies/ice-turn-proof.test.ts ("its sheet lies in proof/"): its sheet was among the pictures cleared from my scratch tree for the disk; a failure for space. With the 36 pictures of assets-src/body-ice/proof/ put back, 5:30 PM MT: that file and outline-judge.test.ts, 2 files, 30 passed, 0 failed. On fa924882 with every picture on the tree the same file passed (the run of 5:16 PM: 1 failed, the judge's list alone).
+- NOT RUN: the whole `npm test`; the quick list, the scene files and the build on 4b761738 (it moves one test file over fa924882). The stored rides: not read, not moved. MANIFEST: not touched.
+
+THE SAME FOUR PATHS ON A SECOND LINE: 6baca1f4 (agent/world-bodies-lord-flinch, over 439a8922, without O1808) holds src/world/bodies/lord.ts and the three test files as they stand at 9d3f82ed; RED c767059c. The lead took it for B2 at 4:55 PM MT. Its figures: 4:38:54 to 4:47:15 PM MT, tsc 0; tests/world/bodies 103 files, 1,813 passed, 0 failed, 53 skipped; quick list 24 files, 330 passed; scene 17 passed; build 0.
+
+OWED, NOT IN THIS HEAD: assets-src/body-common/proof/baked-ledger.json holds the sums of 0a1164f6 (land 1 baked 187,278,544 B). The pack 0dbcadd2 loads land 1 at 188,139,472 B, peak 296,537,983 B (STATED by the sheets builder, 4:43 PM MT). tests/world/bodies/baked.test.ts is green on it. The ledger is made anew after the cut.
+
+THE DISK: the checkout of 0dbcadd2 in my scratch tree took the free space from 1,502 to 1,175 MB at 4:48 PM MT, under my line of 1,200. Cure, in my scratch tree alone: 551 proof pictures of the bodies' folders (939 MB) taken off that tree and marked skip-worktree; nothing of the repo moved. Free 2,043 MB after.
+
 ## Dec 9, 2026, 3:29 PM MT, ONE HEAD FOR THE BATCH AFTER ROUND A (the lead's b5 of 1:51 PM MT; rows O1604, O1808, O1815; rule 24 of 1:08 PM MT)
 
 THE HEAD OF MY CODE: 1d3678d2a233de39dca96896e547f5b1fdc1c611 on agent/world-bodies-lord-pulse, a fast-forward of 439a8922, over main 988badfc. It holds 8ab446f2 (round A), a5437fe3 (the lord's top), 439a8922 (the flinch), e178e078 (O1808). Working minutes 8985. Start Dec 3, 12:53 AM MT. Takes 0 made, 0 kept.
