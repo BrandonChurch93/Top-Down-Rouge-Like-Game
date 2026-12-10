@@ -3494,17 +3494,35 @@
     "icon.banish": {
       "file": "kit/icon.banish.png",
       "size": [
-        72,
-        72
+        78,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 72,
-        "h": 72
+        "w": 78,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          72,
+          72
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.banish.png",
+        "of_sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+        "scale": 1.0833333333333333,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "level_up/hand_fallback_only_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "72 x 72 px made 78 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.banish.png",
       "asked_by": [
         "level_up",
@@ -3516,17 +3534,35 @@
     "icon.banish.light": {
       "file": "kit/icon.banish.png",
       "size": [
-        72,
-        72
+        78,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 72,
-        "h": 72
+        "w": 78,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          72,
+          72
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.banish.png",
+        "of_sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+        "scale": 1.0833333333333333,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "level_up/hand_fallback_only_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "72 x 72 px made 78 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.banish.png",
       "copy_of": "icon.banish",
       "ink": true,
@@ -4182,17 +4218,35 @@
     "icon.hold": {
       "file": "kit/icon.hold.png",
       "size": [
-        61,
-        75
+        64,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 61,
-        "h": 75
+        "w": 64,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          61,
+          75
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
+        "of_sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+        "scale": 1.04,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "banish_confirm/banish_carried_not_approved_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "61 x 75 px made 64 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.hold.png",
       "asked_by": [
         "level_up",
@@ -4203,17 +4257,35 @@
     "icon.hold.light": {
       "file": "kit/icon.hold.png",
       "size": [
-        61,
-        75
+        64,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 61,
-        "h": 75
+        "w": 64,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          61,
+          75
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
+        "of_sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+        "scale": 1.04,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "banish_confirm/banish_carried_not_approved_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "61 x 75 px made 64 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.hold.png",
       "copy_of": "icon.hold",
       "ink": true,
@@ -4662,17 +4734,35 @@
     "icon.reroll": {
       "file": "kit/icon.reroll.png",
       "size": [
-        69,
-        65
+        90,
+        84
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 69,
-        "h": 65
+        "w": 90,
+        "h": 84
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          69,
+          65
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+        "of_sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+        "scale": 1.2923076923076922,
+        "widest": {
+          "window": "1179 x 2556",
+          "layout": "chest/chest_summary_one_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "69 x 65 px made 90 x 84: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.reroll.png",
       "asked_by": [
         "level_up",
@@ -4683,17 +4773,35 @@
     "icon.reroll.light": {
       "file": "kit/icon.reroll.png",
       "size": [
-        69,
-        65
+        90,
+        84
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 69,
-        "h": 65
+        "w": 90,
+        "h": 84
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          69,
+          65
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+        "of_sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+        "scale": 1.2923076923076922,
+        "widest": {
+          "window": "1179 x 2556",
+          "layout": "chest/chest_summary_one_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "69 x 65 px made 90 x 84: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.reroll.png",
       "copy_of": "icon.reroll",
       "ink": true,

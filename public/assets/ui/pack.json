@@ -800,8 +800,8 @@
     },
     {
       "file": "kit/icon.banish.png",
-      "bytes": 8745,
-      "sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+      "bytes": 12902,
+      "sha256": "49ec1328a695f1a9a7ac5ce9c76667bd3d72a8805ce5e07d626c824388f3a9c8",
       "hold": "run"
     },
     {
@@ -932,8 +932,8 @@
     },
     {
       "file": "kit/icon.hold.png",
-      "bytes": 5188,
-      "sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+      "bytes": 6816,
+      "sha256": "364062df63f2e11fcc76a05785029bee5a44c16b0545dc9d8e565566e2a2ed66",
       "hold": "run"
     },
     {
@@ -1034,8 +1034,8 @@
     },
     {
       "file": "kit/icon.reroll.png",
-      "bytes": 6358,
-      "sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+      "bytes": 12959,
+      "sha256": "4acd48e2457d73388cc148d0b4842c168b8972f8110caa185e55bd174a3b70ca",
       "hold": "run"
     },
     {
@@ -1616,8 +1616,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 367314,
-      "sha256": "22693f0a2fc22b97f62c74090c1aac35620ac0630e5f5a80a51b411534149ca4"
+      "bytes": 372444,
+      "sha256": "e318cab77aaa8e3ace9ea7f1e90183b232bd8a59637493076a395d2d8a0c6817"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -2785,8 +2785,8 @@
       "sheet": 96,
       "x": 0,
       "y": 0,
-      "w": 72,
-      "h": 72,
+      "w": 78,
+      "h": 78,
       "from": [
         "assets-src/ui-kit/original/redraw/icon.banish.png"
       ]
@@ -3005,8 +3005,8 @@
       "sheet": 118,
       "x": 0,
       "y": 0,
-      "w": 61,
-      "h": 75,
+      "w": 64,
+      "h": 78,
       "from": [
         "assets-src/ui-kit/original/redraw/icon.hold.png"
       ]
@@ -3175,8 +3175,8 @@
       "sheet": 135,
       "x": 0,
       "y": 0,
-      "w": 69,
-      "h": 65,
+      "w": 90,
+      "h": 84,
       "from": [
         "assets-src/ui-kit/original/redraw/icon.reroll.png"
       ]
