@@ -42,6 +42,97 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 220: THE SWEEP OF fissure.ts AND trail.ts, TESTS ALONE: fissure-room.test.ts (32 TESTS) AND trail-room.test.ts (37 TESTS). MY CALL ON THE SEVEN SUMS OF numbers.ts THAT NO TEST HOLDS. NO FILE OF src CHANGES, NO STORED FILE MOVES.
+
+Dec 10, 2026. The lead's mp183 (1:20 PM MT): "the sweep where it stands (trail.ts next, then your eleven files), then the cure of O2707 ... On the seven sums of numbers.ts that no test holds: whether a test is owed for each is your call; say it in your next finished piece." The keeper's rows O2686 and O2699.
+Clock reads (`TZ=America/Boise date`): 1:16:30, 1:17:23 (the first journal pushed), 1:21:40, 1:27:43, 1:39:30, 1:48:20, 2:00:41, 2:02:51 (the second journal pushed), 2:15:05, 2:15:35 (the chain started), 2:24:49 PM (the chain read).
+
+THE HEADS over MARKS 219 fb8afd70: 8026de38 (the journal of 1:16 PM, the record alone), b799c4e7 (the journal of 2:02 PM, the record alone), this commit (the two test files and this block).
+
+### 1. fissure.ts (laneFissure)
+
+MEASURED (out/work/marks/a20/sweep.log): 331 changed copies; 267 failed a fast test of the list, 64 passed every one, none out of time, none on a line no test reaches.
+THE NEW FILE tests/world/marks/fissure-room.test.ts, 32 tests, asks the painter's own piece: where it says no and lays nothing (each number that is none, without end or under none, alone; a lane of no breadth under an outset that would hold the head by itself; a crack line so broad that the crack's two ends meet; a lane too narrow, a lane too short); where the head stands at the lock and at release (the release by the four corners of its surround against the far end's pale edge line, the test's own sum); the share under none and over one; the stepped head; every stretch of the crack by the fixture's places; the triangle at each bend, on the bend's outer side.
+MEASURED (out/work/marks/a20/kill-fissure-2.log): 28 of the 64 fail it, 36 live. The 36, each STATED by reading and named by line in the file's head: 20 a guard behind a guard (a number let past its own guard comes to a later one that says the same no before anything is laid); 7 the two guards of a bend, which hold each other; 2 the fixture's two numbers that are the same number (-0.005); 2 a corner of the surround that never lies nearest the far end (STATED, not measured); 5 the same to the last bit, or a loop left by its own `break`.
+NO FAULT OF PAINT FOUND. The file has more guards than it needs; none is wrong.
+SEEN, NOT CURED (the sweep is tests alone): on a lane that lies askew, with no room across for the crack (the paint inside the two edge lines no broader than the crack's own line), the crack's places are in one line but for the rounding of a sum, and each bend wears a triangle of no breadth: five pieces that show nothing. On a lane that lies along the picture the bends are straight to the last bit and no triangle is laid. No card of the game known to me is so narrow a lane (STATED, not measured). The test asks only that no such triangle is broader than a hair.
+
+### 2. trail.ts (dustAlong)
+
+MEASURED (sweep.log): 349 changed copies; 203 failed a fast test, 146 passed every one, none out of time.
+WHAT THE 146 SHOWED: the fast tests of the list ask where no dust may lie and how the dust changes from stride to stride. None asks that a thing IS laid where the law says so: a copy that lays no whole puff at all, and a copy that lays no fleck at all, passed all of them. Two slow tests reach the file too; they were not asked.
+THE NEW FILE tests/world/marks/trail-room.test.ts, 37 tests. It asks a place's first, second and third numbers of the painter's own `grain` and says by the law's words which places wear a whole puff, a small puff and a fleck, and how strong each is (the two ends' thinning, with a body and without); it reads a puff's own length and breadth off its heart and asks every lobe to be strung as the words say (the first at the puff's back, the last at its front, one between) and to lie inside the puff; the dust first, the hearts next, the flecks last; a tight round and forty corners for "where the path bends, smaller"; a path that is no path, one place, a path that stands still, things that are no places among places; two places.
+MEASURED (out/work/marks/a20/kill-trail-2.log): 107 of the 146 fail it, 39 live. The 39, each STATED by reading and named by line in the file's head: 18 read another of a place's own numbers, or the same to the other side (which number gives a size, a turn or a side is no law); 5 a fleck's turn and two parts in very many; 8 ask what is not there; 8 the same to the last bit or the same at none.
+NO FAULT OF PAINT FOUND.
+
+### 3. chevrons.ts, bolt-one.ts
+
+chevrons.ts: the fast pass stood at 558 of 565 copies when I stopped it for the chain (2:15 PM); started again at 2:24:58 PM with bolt-one.ts after it. Nothing judged.
+
+### 4. THE SEVEN SUMS OF numbers.ts THAT NO TEST HOLDS: MY CALL (mp183)
+
+The seven (MEASURED in the journal of 1:16 PM: 0 of 7 fail any of the 27 slow tests): l.122 the glow's reach (0.22 of the approved lane's 3.20 L); l.526, two, the patch's stripe (the way it runs; its width as 5 of the dark edge's 6); l.973 the broad entry line's left share; l.998 the bracket (an arm's share of a side, or the most a line is wide); l.1227 the arena ticks' width in darks; l.1521 the sweep's slice.
+Each is a number of a look, taken from an approved picture and written as the sum it was taken by. A test that says the same sum again holds nothing; what can be asked is the thing the file's own words say the number means, on the painter's parts.
+MY CALL:
+- OWED, a test each, FIVE sums on four constants: the glow's reach on a lane's tell (how far behind the head the brightening lies); the patch's stripe (which way it runs, and that it is narrower than the dark edge by the fixture's share); the bracket's arm or line; the arena ticks' width against the dark's. Each is in the game or asked by a test of its form today, and a change of each shows plainly (the glow a tenth as far; the stripe run the other diagonal or thirty times as wide; a tick nine times as wide).
+- NOT OWED while it stands so, ONE: the broad entry line (l.973): `ENTRY_BROAD.inGame` is false, no mark of the game wears it. The day the flag turns, it is owed.
+- NOT JUDGED YET, ONE: the sweep's slice (l.1521). I have not read what a slice of another size changes in the picture; I say so and judge it with the five.
+WHEN: next, before chevrons.ts is judged; one file, tests alone. A row for the keeper below.
+
+### FLOOR READER 2'S MAILS SINCE MARKS 219 (his, MEASURED by him, not repeated by me)
+
+- 12:38 and 12:39 PM, the ring with a gap, over fb8afd70: nothing red, no test, no head. The sliver probe 0 of 122 on the stored ride's ring and 0 on two other rings; his control on the small cone 28 of 171 over 097bf803 and 0 of 171 over fb8afd70 ("your cure holds by my probe too"). Under cuts, 352 pictures: nothing.
+- ONE THING HE SAW AND LEFT TO ME: 144 places where a LINE of the whole picture is bare beside a straight cut (flat hole, wall, wedge ray), at shares 0 and 0.3 only, at least 4.8 px clear of the cut; by his reading the grown ring's inner rim, a line's cut end and not a step bared. NOT JUDGED BY ME YET. A row for the keeper below.
+- 12:10 PM, O2552: he ran my held law facing-ride.test.ts alone on 097bf803 and gives the keeper its line. I did not stop him; I have not seen his figures.
+
+### THE CHAIN
+
+MEASURED on the tree of this commit but for this block (out/work/marks/a26/chk/; started 2:15:35, read 2:24:49 PM; the sweep and the kill check stopped first, no other job of mine beside it):
+- `npx tsc --noEmit -p .`: exit 0.
+- THE LIST (out/work/marks/a26/list-files.txt, 278 files: the 276 of MARKS 219 and the two new): 278 files passed, 4,670 tests passed, exit 0, 485.54 s.
+- `node tools/skips.mjs --check`: PASS, 149 rows.
+- `npm run build`: exit 0; dist/ removed after.
+Before the chain: `tsc` exit 0 on each new file; limits.test.ts green with each (the two new files set READ_LIMIT_MS by name; no `it` closes with a typed number).
+NOT RUN: the whole `npm test` (the rule).
+
+### PICKS (rule 24)
+
+- 160: fissure.ts's 36 and trail.ts's 39 are left alive with their reasons and the slow tests are not run on them: none changes a thing laid or a law (one slow test reaches each of fissure's, two reach trail's).
+- 161: trail-room asks a place's first, second and third numbers of the painter's own `grain` (the salts 0, 1, 2) to say where a puff and a fleck lie. Reason: the law is worded by those three numbers and by nothing a test could know otherwise; the further numbers (a lobe's size, turn, side) are not read by the test, only bounded.
+- 162: the corner law is asked on forty corners with a guard that some lobe is made smaller, not on one: whether a lobe stands near one corner is the place's chance.
+- 163: the Fissure's triangle of no breadth is said, not cured, and the test allows it (no broader than a hair): the sweep is tests alone.
+- 164: the seven sums: five owed, one not while its flag is false, one not judged (above).
+- 165: the two journal commits hold the record alone, with no chain: nothing of src or tests is in them.
+
+### MY FAULTS
+
+- fissure-room.test.ts was red at its first three runs by the test's own faults: a lane too short was sought on a lane whose round ends give the head its run by themselves; a lane with no room across was laid too narrow for the head; I asked "no triangle" where the painter lays triangles of no breadth, and then asked those to lie on the middle line, where they stand a quarter line off it by the painter's own rule.
+- trail-room.test.ts was red at its first three runs by the test's own faults: a guard asked a smaller lobe at ONE corner (chance); a lobe of the second leg was taken for one of the first; a guard that could not be met in forty corners.
+- A patch of a test was cut off in the middle of my own command and failed; nothing was written by it.
+- A folder's listing printed long (said in the journal of 1:16 PM).
+- I wrote "11:58 AM" as a time in a mail to floor reader 2 this morning with no read of the clock; the reads about it were 11:55:16 and 11:57:29.
+- The reach map is still MARKS 213's: the new files of MARKS 217 to 220 are not in it, so the sweep of a later file does not count what they hold.
+- Between 12:30 and 12:41 PM four turns of mine were ended by the platform (the lead's mp182). What I did in them I know by the files alone.
+
+### LOOKED AT / NOT
+
+LOOKED AT: the two files' lines, every copy's line that lived, the kill logs, the chain's four logs.
+NOT: no picture made or looked at; no ride run; the slow tests on fissure's 36 and trail's 39; floor reader 2's figures not repeated; his head b9d4b8cf (O2707) not fetched; the whole `npm test`.
+
+### OWED, named to the keeper
+
+- O2686, O2699 (the sweep): numbers.ts, fissure.ts, trail.ts done in tests; chevrons.ts running; bolt-one, gust, wall-cut, status, sweep, shapes, edge-ends, hole, edge-fade, paint to come.
+- NEW, mine, on nothing: tests for five of the seven sums of numbers.ts that no test holds (l.122, l.526 two, l.998, l.1227), and the judgement of l.1521. Next.
+- NEW, mine, on nothing: floor reader 2's 144 places where a line of a ring with a gap is bare beside a straight cut (his mail of 12:38 PM): to be judged by me.
+- NEW, mine, on nothing, small: the Fissure's triangles of no breadth on a lane askew with no room across (five pieces that show nothing).
+- O2707: measured by floor reader 2 (b9d4b8cf, red, his); the cure mine, after the sweep (mp177, mp183).
+- O2552: floor reader 2 gives the keeper its line himself.
+- O2572: the lead's word is owed, no hurry (mp173).
+
+### MAILS READ
+
+The lead: mp176 (12:15 PM), mp177 (12:29 PM), mp181 (12:51 PM), mp182 (1:16 PM), mp183 (1:20 PM). Floor reader 2: 12:07 PM (O2707), 12:10 PM (O2552), 12:16 PM, 12:38 PM, 12:39 PM. The sandbox prober: pr40's word of 11:58 AM (GIT_NO_LAZY_FETCH=1 before every git call that is no fetch, pull, push or checkout): kept from then on.
+
 ## JOURNAL, 2:02 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
 
 Clock reads: 1:21:40, 1:27:43, 1:39:30, 1:48:20, 2:00:41, 2:02:18 PM. The lead's mp183 (1:20 PM): the sweep by my own order, then O2707.
