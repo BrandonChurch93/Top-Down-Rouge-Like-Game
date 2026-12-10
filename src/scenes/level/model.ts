@@ -239,7 +239,7 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
  * PLACE); `rests`, whether the time rests at the last tick, his place out of the field again, and `at`, the
  * last tick the scene counted him at (tick: THE TIME RESTS).
  */
-interface Coming { dx: number; dy: number; shown: number; hid: boolean; rests: boolean; at: number; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
+interface Coming { dx: number; dy: number; shown: number; hid: boolean; rests: boolean; at: number; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean; /** How far past the view's edge the rules laid him, at the tick they laid him, in L; 0 while his cue is not listed (tick(), LAID FARTHER OUT). */ far: number }
 
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1; /** Whether the pictures of the last tick list his gold cue (tick(), cuedBodies). */ listed: boolean }
 
@@ -1906,6 +1906,25 @@ export class SceneModel {
         // Not yet on screen for the rules: a coming begun, or going on. Some of his box in the field
         // already (the rules say so at their next tick): the way he has is kept.
         if (c && inField) { c.shown = -1; c.hid = false; c.rests = false; } else this.comingWay(state, e);
+        // LAID FARTHER OUT (the enemies' builder's line of Dec 10, 2026, 3:34 PM MT, on a run of the real
+        // rules over his movers: the first elite of that ride is born behind a prop, the director bears
+        // him outward (src/sim/director/index.ts, freeOutward; game-plan/ENEMIES-behaviours.md l.29) to
+        // 2.73 L past the right edge, STATED by him, and no cue was listed at his arrival, since the cue is
+        // listed from the spawn margin and his radius (cuedBodies, below)). game-plan/ENEMIES-elites.md
+        // l.18 owes the arrow to each elite that enters and to each that re-enters.
+        // PICK (the plan names no distance; said to the lead and to the enemies' builder at 3:35 PM MT,
+        // the lead's word of 3:38 PM MT: "the cue is owed from the arrival"): at the tick the rules lay
+        // him, his cue is listed from where they laid him, however far. Laid: born at this tick (the
+        // rules' Enemy.spawnTick), or set at a new place (src/sim/enemies/index.ts, the far-behind
+        // recovery: his place is neither the one of the tick before nor where the rules say he was). One
+        // who walks out so far by himself, or whom a model first meets there, is not laid: he is the
+        // app's to point at, as before. To undo: `far` left 0 here.
+        const kept = this.elitePlace.get(e.id);
+        const set = kept !== undefined && kept.tick === now - 1 && (kept.x !== e.prev.x || kept.y !== e.prev.y) && (kept.x !== e.pos.x || kept.y !== e.pos.y);
+        if (e.spawnTick === now || set) {
+          const laid = this.comings.get(e.id);
+          if (laid) laid.far = Math.max(0, Math.abs(e.pos.x - v.x) - v.w / 2, Math.abs(e.pos.y - v.y) - v.h / 2);
+        }
         continue;
       }
       if (!c) continue;
@@ -1990,10 +2009,13 @@ export class SceneModel {
       // So one who stands on the line has one cue, and the app's own marker waits as long (cuedBodies).
       // PICK (the ruling: "the form is your pick"; said to the lead at 10:41 AM MT before it was built): the
       // slack is his radius. To undo: `slack` 0.
+      // Or from where the rules laid him, if that is farther (tick(), LAID FARTHER OUT): kept while his
+      // cue is listed, so one left behind beyond it and the slack is the app's again, from the margin.
       const slack = c.listed ? e.radius : 0;
-      const out = this.comingFrom + e.radius * RATIO.cull + slack;
+      const out = Math.max(this.comingFrom + e.radius * RATIO.cull, c.far) + slack;
       c.listed = Math.abs(e.pos.x - v.x) <= v.w / 2 + out && Math.abs(e.pos.y - v.y) <= v.h / 2 + out;
       if (c.listed) this.cued.push(id);
+      else c.far = 0;
     }
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
@@ -2444,7 +2466,7 @@ export class SceneModel {
     if (up < least) { least = up; dx = 0; dy = 1; }
     if (down < least) { dx = 0; dy = -1; }
     const c = this.comings.get(e.id);
-    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; c.rests = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, rests: false, at: 0, listed: false });
+    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; c.rests = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, rests: false, at: 0, listed: false, far: 0 });
   }
 
   /**

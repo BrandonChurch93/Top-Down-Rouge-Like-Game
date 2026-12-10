@@ -66,11 +66,14 @@ describe('the cue of an elite the rules lay farther out than the spawn margin', 
       const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
       const e = eliteOf(state);
       expect(e.spawnTick).not.toBe(state.clock.tick);
-      putOut(state, e, edge, farOf(e));
-      const model = new SceneModel();
-      model.tick(state, []);
-      expect(drawn(model, state, 0), edge).toEqual([]);
-      expect(model.cuedBodies(), edge).toEqual([]);
+      // There, and a step nearer (the last test below reads both).
+      for (const out of [farOf(e), farOf(e) - step]) {
+        putOut(state, e, edge, out);
+        const model = new SceneModel();
+        model.tick(state, []);
+        expect(drawn(model, state, 0), edge).toEqual([]);
+        expect(model.cuedBodies(), edge).toEqual([]);
+      }
     }
   });
 
@@ -167,12 +170,19 @@ describe('the cue of an elite the rules lay farther out than the spawn margin', 
     // And in again: none until the margin's own reach, then his cue.
     const back = Math.ceil((far + e.radius * 2) / step) + away;
     const phases: ('none' | 'cued')[] = ['none'];
+    let beyond = 0;
     for (let i = 0; i < back && e.onScreenTick < 0; i++) {
       walk(state, e, INTO[edge].dx * step, INTO[edge].dy * step);
       model.tick(state, []);
       const phase = model.cuedBodies().length === 1 ? 'cued' : 'none';
       if (phases[phases.length - 1] !== phase) phases.push(phase);
+      // Where he was laid counts no more: there, and a step nearer, he has none (the RED CONTROL's two places).
+      const past = Math.max(Math.abs(e.pos.x - state.view.x) - state.view.w / 2, Math.abs(e.pos.y - state.view.y) - state.view.h / 2);
+      if (past < far - step) continue;
+      beyond++;
+      expect(phase, `tick ${state.clock.tick}`).toBe('none');
     }
+    expect(beyond).toBeGreaterThan(away);
     expect(phases).toEqual(['none', 'cued']);
   });
 });
