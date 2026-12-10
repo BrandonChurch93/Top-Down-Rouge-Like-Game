@@ -38,12 +38,15 @@ export const GIANT_WHEEL_PART: PartName = 'body-la8-giant-brazen-eye-wheel';
  * death-2; Jackal Raider death-3 ..."
  * NOT NAMED by the same ruling: the Snow Stalker ("death-1 reads as a last heave ...; named, its fall is three
  * near-alike lying keys").
+ * RULED by the lead on Dec 9, 2026, 7:58 PM MT on the sheets of land 6's working looks: "The Giant Hellhound and
+ * the Giant Iron Juggernaut begin the fall out of an opening at death-2 (death-1 stands each of them up ...)".
  * The key stands through the ticks of the keys before it and its own; the fall takes the ticks it took. A death
  * with no bit `open` on the dead item is the death of before. To undo a body: its line here.
  */
 const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
   [GIANT_JACKAL_PART, 3],
   [GIANT_GLOAM_PART, 2],
+  [GIANT_HELLHOUND_PART, 2],
 ]);
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */

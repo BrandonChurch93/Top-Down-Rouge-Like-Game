@@ -65,6 +65,7 @@ import { GIANT_HELLHOUND_PART } from '../flanker';
 import { GIANT_ASH_PART } from '../giant';
 import { WORKING_LINES } from '../working';
 import { partKeys } from '../plan';
+import { paintedAs } from '../../plan';
 import { proseNumber } from '../../../../data/views';
 import { RING_WALL } from '../../../floors/look';
 import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
@@ -401,17 +402,20 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     if (mode === 'off') { unregister('enemy', part.look, part.form); continue; }
     const own = part.painter(frameInfo);
     // under `rules`: the part's item with the rules' words of it, remembered for its boss's death
-    paint(part.pack, 'enemy', part.look, part.form, mode !== 'rules' ? own : (item, sink) => {
+    paint(part.pack, 'enemy', part.look, part.form, paintedAs(part.form, mode !== 'rules' ? own : (item, sink) => {
       // a copy: the scene's items are its own to use again (src/scenes/level/model.ts, item)
       PART = { item: { ...walled(partFromRules(item)) }, painter: own };
       own(PART.item, sink);
-    });
+    }));
   }
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
   const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : painterOf(GIANT, fromRules);
   /** Under `rules` a layered body's item carries the rules' aim; under `item` it is the scene's own, as it stands. */
   const aimed = mode === 'rules' && !ELITE && layered(GIANT);
-  paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
+  // AS A BODY OF ITS FORM, as the game's own door names every line (../index.ts, installBig; ../../plan.ts, paintedAs):
+  // the hit of a boss and of a giant is the capped pulse with Flashing on too. Before Dec 9, 2026 the page named
+  // its painters bare, and a giant hit on the page was the whole white shape, which the game does not draw.
+  paint(LINE.pack, 'enemy', LINE.look, LINE.form, paintedAs(LINE.form, (item, sink) => {
     asked += 1;
     SPUN = null;
     const handed = aimed ? spinFromRules(aimFromRules(item)) : item;
@@ -434,7 +438,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
       else if (b.elite) { const el = b.elite; elitePainter(el, frameInfo, (it) => besideMoment(el, b, it.id, sink.now ?? 0))({ ...own, size: el.radiusL }, sink); }
       else if (b.plain) b.plain({ ...own, form: PLAIN_FORM }, sink);
     });
-  });
+  }));
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
@@ -681,19 +685,20 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       },
     };
     const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;
-    if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
+    // each painter as a body of its line's form, as the game's door names it (paintedAs): a giant's and a boss's hit is the capped pulse
+    if (ELITE) paintedAs(LINE.form, elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at })))(item, sink);
     else {
       // A moment that says a count of the crank's spin: the item says the moment's own words too, as the scene's item
       // would, so that what the body lays over its own item (LayeredBody.over) reads the same moment as its painter.
       // A moment that says the body's part: the part's own line first, then he with the moment's `deadAt` and `hitAt` on his item (StripMoment.part).
       const partLine = m.part === undefined ? undefined : BODIES.find((l) => l.look === LINE.look && l.form !== LINE.form);
       if (m.part !== undefined && !partLine) throw new Error(`The body "${LINE.look}" has no part: no line of its look under another form`);
-      if (partLine && m.part) partLine.painter(frameInfo)({ ...item, id: 1, form: partLine.form, flags: 0, ...m.part } as WorldItem, sink);
+      if (partLine && m.part) paintedAs(partLine.form, partLine.painter(frameInfo))({ ...item, id: 1, form: partLine.form, flags: 0, ...m.part } as WorldItem, sink);
       const whole = m.part === undefined ? item : ({ ...item, ...(m.at.deadAt === undefined ? {} : { deadAt: m.at.deadAt }), ...(m.at.hitAt === undefined ? {} : { hitAt: m.at.hitAt }) } as WorldItem);
       const aimed = m.angle === undefined ? whole : { ...whole, angle: m.angle };
       const said = m.at.spin === undefined ? aimed : ({ ...aimed, ...m.at, id: 0 } as WorldItem);
       const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
-      (m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);
+      paintedAs(LINE.form, m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);
     }
   });
   app.renderer.render(app.stage);

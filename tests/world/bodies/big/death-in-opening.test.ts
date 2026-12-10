@@ -14,6 +14,10 @@
 // death-2; Marble Acolyte death-2; Redcap Cutthroat death-2; Gloam Hound death-2; Jackal Raider death-3; Sandstone
 // Golem death-3; Powder-Badger death-2 ... NOT NAMED: the Giant Boar Raider ... the Snow Stalker ... a test names
 // each body and its key". NAMED below is that list and the Quarrelmaster: the bodies' own clips are held to it.
+// RULED by the lead on Dec 9, 2026, 7:58 PM MT on the three sheets of land 6's giants (working looks, in no door
+// of the game): "YES to your pick. The Giant Hellhound and the Giant Iron Juggernaut begin the fall out of an
+// opening at death-2 (death-1 stands each of them up ...); the Giant Ash Thrall is not named (death-1 ... reads
+// as his knees giving)."
 // THE WORD is the scene's bit `open` on the dead item (src/world/index.ts, FLAG.open), read by bigMomentOf into
 // `open`: a dead moment says no state. A dead moment without the bit is every death of before.
 // THE WORD IS READ FROM THE ITEM AS THE SCENE LAYS IT (the last tests of this file): the scene builder's sha
@@ -73,7 +77,7 @@ const BODIES: readonly Asked[] = [
 ];
 const QUARRELMASTER = BODIES.find((b) => b.part === QUARRELMASTER_PART)!;
 
-/** THE BODIES NAMED AND THE KEY EACH ONE'S FALL BEGINS ON OUT OF ITS OPENING, counted as the frames name it (death-<n>): the lead's rulings of Dec 8, 2026, 3:41 AM MT (the Quarrelmaster) and 4:21 AM MT (the seven). */
+/** THE BODIES NAMED AND THE KEY EACH ONE'S FALL BEGINS ON OUT OF ITS OPENING, counted as the frames name it (death-<n>): the lead's rulings of Dec 8, 2026, 3:41 AM MT (the Quarrelmaster) and 4:21 AM MT (the seven), and of Dec 9, 2026, 7:58 PM MT (the two of land 6). */
 const NAMED: ReadonlyMap<string, number> = new Map([
   [QUARRELMASTER_PART, 2],
   [GIANT_KNIGHT_PART, 2],
@@ -83,9 +87,11 @@ const NAMED: ReadonlyMap<string, number> = new Map([
   [GIANT_JACKAL_PART, 3],
   [GIANT_GOLEM_PART, 3],
   [BADGER_PART, 2],
+  [GIANT_HELLHOUND_PART, 2],
+  [GIANT_JUGGERNAUT_PART, 2],
 ]);
-/** The two the lead looked at and did NOT name (4:21 AM MT): each falls from its first key, as every death. */
-const LOOKED_AT_AND_NOT_NAMED: readonly string[] = [GIANT_BOAR_PART, GIANT_STALKER_PART];
+/** The three the lead looked at and did NOT name (Dec 8, 4:21 AM MT; the Giant Ash Thrall on Dec 9, 7:58 PM MT): each falls from its first key, as every death. */
+const LOOKED_AT_AND_NOT_NAMED: readonly string[] = [GIANT_BOAR_PART, GIANT_STALKER_PART, GIANT_ASH_PART];
 const namedBodies = BODIES.filter((b) => NAMED.has(b.part)).map((b) => [b.part, b, NAMED.get(b.part)!] as const);
 /** The keys of a body's fall out of an opening: from the key it names on. */
 const fallOutOfAnOpening = (b: Asked): string[] => keysOfDeath(b).slice((NAMED.get(b.part) ?? 1) - 1);
@@ -138,7 +144,7 @@ describe('a big body killed in its opening: the dead item keeps the scene\'s bit
     }
   });
 
-  it('a key is named for the fall out of an opening by the eight bodies the lead named and by no other, each its own key, a key the body holds and not its first', () => {
+  it('a key is named for the fall out of an opening by the ten bodies the lead named and by no other, each its own key, a key the body holds and not its first', () => {
     expect(NAMED.size).toBe(namedBodies.length);
     expect(new Map(BODIES.filter((b) => b.clips.openFall !== undefined).map((b) => [b.part, b.clips.openFall]))).toEqual(NAMED);
     for (const [part, b, key] of namedBodies) { expect(key, part).toBeGreaterThan(1); expect(key, part).toBeLessThanOrEqual(b.clips.deathKeys); }

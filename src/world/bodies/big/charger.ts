@@ -19,6 +19,20 @@ export const GIANT_RAM_PART: PartName = 'body-la5-giant-glacial-ram';
 export const GIANT_JUGGERNAUT_PART: PartName = 'body-la6-giant-iron-juggernaut';
 export const GIANT_LANCER_PART: PartName = 'body-la8-giant-dawn-lancer';
 
+/**
+ * THE FALL OUT OF AN OPENING (./big.ts, BigClips.openFall): the bodies of this file that are DOWN in their opening
+ * and stood up by death-1, and the key each one's fall begins on where it died in its opening (`death-<n>`).
+ * RULED by the lead on Dec 9, 2026, 7:58 PM MT on the body's own sheet (assets-src/<part>/proof/, KNEE-FALL.json):
+ * "The Giant Hellhound and the Giant Iron Juggernaut begin the fall out of an opening at death-2 (death-1 stands
+ * each of them up ...)". No other body of this file is named: the Battering Rammer, the Glacial Ram and the Dawn
+ * Lancer fall from their first key, as every death.
+ * The key stands through the ticks of the keys before it and its own; the fall takes the ticks it took. A death
+ * with no bit `open` on the dead item is the death of before. To undo a body: its line here.
+ */
+const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_JUGGERNAUT_PART, 2],
+]);
+
 /** The names the boss module gives a giant Charger's two attacks and the state its Wall Breaker ends in (src/sim/boss/index.ts). */
 const RAM = 'ram';
 const WALL_BREAKER = 'wallbreaker';
@@ -51,6 +65,7 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     flinch: even(n('flinch'), times.flinch),
     openKeys: n('open'),
     deathKeys: n('death'),
+    openFall: OPEN_FALL.get(part),
     attacks: [cardAttack(RAM, 'ram', g.ram, n, times), breaker],
     own: {
       [SLAM]: { prefix: 'breaker-strike', clip: held(ticksOf(g.wallbreaker.ringS)), keys: [n('breaker-strike') - 1] },
