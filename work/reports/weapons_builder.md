@@ -1,3 +1,40 @@
+## O2175 HELD AS BUILT: THE TICK OF THE BEAT `fire` OF src/sim/weapons/comet_flail.ts l.38 WHERE A CIRCLE IS A WHOLE COUNT OF STEPS (tests only); AND THE CUT PROBE OF THE 54 BEAT LINES RUN AGAIN (the lead's wb55)
+
+Written at 11:32:48 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The row: the keeper's mail of 10:56 AM (rev 252): "the ONE open row of your unit that waits on nothing is O2175 ...: a test that holds it as built, or an expected fail that names the step, no file of src, your pick".
+
+- THE SHA MEASURED: 77f4aa927091b17d44fd4813ed5860675a9709d4, one commit over bfbe0e9d44df86a8df38f27daccb0cca723eec47 (seen by the lead at 10:13 AM for the round after); main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, not merged anew (`git ls-remote origin refs/heads/main` at about 11:00: the same sha). Its one file: tests/sim/weapons/comet_flail_circle_step.test.ts (new, 4 tests). This record is the commit after it.
+
+WHAT IS BUILT (comet_flail.ts l.28, l.31, l.32; spiked_flail.ts l.15): each tick adds the tick's turn to `turned`, a sum in doubles; the beat of l.38 and the ball of l.40 come on the tick the sum reaches TURN, and TURN is taken from the sum. At `f_comet_period_s` a circle is N = 60 steps and the sum of N turns stands under TURN: the first beat is on tick N + 1 of the weapon's life, each later one N ticks after the one before. The plan: game-plan/BALANCE-weapons.md l.1137, game-plan/SOUND.md l.353, "each full circle". The lead's ruling: no cure now.
+
+THE TEST (FILE_MS 120,000 by name; the beds at the view of 1 BY NAME; every loop a count of ticks or of a list; every number read from the data or computed from it):
+- (1) the premise, of the data: N whole; the sum of N turns under TURN; by the sum the first circle whole on tick N + 1.
+- (2) AS BUILT at the row's own period: over `rank_cap` circles the beats on the ticks N + 1, 2N + 1 and so on, and on no other.
+- (3) AS BUILT at every whole count m of steps from N down to the ticks of `cooldown_min_s` (the attack rate laid by hand to N / m): the beats on the ticks the sum gives, and on no other.
+- (4) THE BOUND at each of those counts: `rank_cap` beats, the i-th on tick i x m or i x m + 1: never before its circle is whole, never more than one step after.
+WHEN O2175 IS CURED (the first beat on tick N): (2) and (3) go red by design and are written anew to the cure; (1) and (4) stay.
+IT BITES (MEASURED on a scratch tree, the file alone, comet_flail.ts put back by `git checkout` after each; 10:59:43 to 10:59:54; the tree clean after): l.31 with a rounding's leave (`turned >= TURN - Number.EPSILON * TURN * TURN`, the first beat on tick N): 2 of 4 red ((2), (3)). l.32 as `turned = 0`: 3 red ((2), (3), (4)). l.38 with no beat: 3 red ((2), (3), (4)). l.31 never true: 3 red ((2), (3), (4)).
+STATED (a probe's figures of 10:57, a scratch file deleted; attack rates typed in the probe only): the first beat on tick m + 1 at m = 60, 48, 24, 15; on tick m at m = 50, 40, 30, 20, 12.
+
+MEASURED on 77f4aa92, alone on my machine (beside it: three mails read, none written; no command run), 11:00:32 to 11:31:24, the tree clean before and after:
+- 172 files (the 171 of 827d5f91's list and the new file) at field_zoom_start 0.75: 172 passed, 6,758 passed, 4 expected fail, exit 0, 252.22 s (11:00:32 to 11:04:46). With l.2812 of src/data/settings.json laid to 1 and put back: 172 passed, 6,755 passed, 4 expected fail, exit 0, 254.59 s (11:04:46 to 11:09:03). 4 more than on 827d5f91 in each. The new file 4 of 4 at both.
+- `npx tsc --noEmit` exit 0 (11:09:03 to 11:09:19); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (11:09:19 to 11:09:41).
+- tests/sim/weapons whole: 142 files passed, 5,851 passed, 1 skipped, exit 0, 1,300.70 s (11:09:41 to 11:31:24).
+
+THE CUT PROBE RUN AGAIN (the lead's wb55 of 10:13 AM; MEASURED on bfbe0e9d, alone, 10:14:13 to 10:55:03, the tree clean before and after, each cut put back by `git checkout`; mailed at 10:55 AM): each of the 54 lines of src/sim/weapons that call `beat(f, ` cut one at a time, 112 files of tests/sim/weapons run (the 111 of the first probe and beats_each_line.test.ts; 4,671 tests each run): 54 cuts, 54 red (exit 1), 0 green, 0 stopped by the time limit. So the 42 lines STATED as held in the section below are MEASURED held, and the 12 again (each 1 failed; blight_curse.ts l.110: 2). Not in the probe's list: the 29 heavier files of the folder.
+
+NOT RUN ON THIS HEAD, named: `npm test` as one command and every test file outside the 172 and the folder (so every file of tests/lands and of tests/sim/enemies); the replay tool and main's ride-reading files (no file of src/ moves over a50c13ee); no ride of the bots.
+
+PICKS (rule 24 (1)):
+- V1: O2175 is held as built by tests that pass, with no expected fail. Reason: an expected fail's row stands in tests/tools/skips.list.ts (its l.1 to l.10: red where a place has no row), a file of another owner; the passing form needs no file outside my folder and names the step in its head and in clause (2). To undo: clause (2) as an `it.fails` that asks tick N, with its row.
+- V2: a tick is counted from 1 on the first tick the weapon fires in the bed; "tick N" is the tick that ends the first circle.
+- V3: (3) and (4) lay `attackRateMult` by hand to N / m. A bed, no build of a player; the period by frame.ts `periodS`.
+
+FAULTS OF THE PLAN OR THE DATA: none found by this piece. O2175 itself is a row of the build, ruled by the lead.
+
+WHAT A PLAYER SEES: nothing new. As built, the first ball of comet_flail.ts leaves one step (a 60th of a second) after the first circle is whole, and each later one a circle after the one before.
+
+DISK: free 1939 MB.
+
 ## EVERY LINE OF src/sim/weapons THAT SAYS A BEAT IS HELD BY A TEST OF THE RULES: THE 12 THAT WERE NOT (tests only; my own row by rule 24 (6))
 
 Written at 10:12:19 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The row: the keeper's mail of 8:39 AM ("NO open row of your unit waits on nothing that a build serves ... by rule 24 (6) you pick by your record"); the pick was named to the keeper at about 8:49 AM.
