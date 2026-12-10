@@ -22,6 +22,7 @@ import type { Banner } from './g2/trouble';
 import { holdsNew } from './store';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
+import { pointed } from './g2/pointed';
 
 export const screens = ['main_menu'] as const;
 
@@ -599,7 +600,8 @@ const laid: Binder = (elements, ctx) => {
   if (view !== undefined) show(elements, view, ctx);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
-export const bind: Binder = walleted(laid);
+// The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed(walleted(laid));
 
 /**
  * The view of an account. The doors earned are the account's `doors` (the save's own key: see

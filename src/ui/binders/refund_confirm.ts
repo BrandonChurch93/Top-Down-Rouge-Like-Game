@@ -15,6 +15,7 @@ import { walleted } from './g2/wallet';
 import { hasRun } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { pointed } from './g2/pointed';
 
 export const screens = ['refund_confirm'] as const;
 
@@ -53,7 +54,8 @@ export function newSaveView(): RefundView { return { forge: newForge(), savedRun
 
 const laid: Binder = (elements, ctx) => show(elements, viewIn<RefundView>(ctx) ?? newSaveView());
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), the head's row set by its ink (./g2/row-ink.ts), and the prompt set clear of the head of the panel dimmed under it (./g2/prompt-clear.ts). */
-export const bind: Binder = cleared(headed(walleted(laid)));
+// The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed(cleared(headed(walleted(laid))));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

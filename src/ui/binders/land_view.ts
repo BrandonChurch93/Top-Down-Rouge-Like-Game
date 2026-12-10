@@ -24,6 +24,7 @@ import findBadges from './g2/find-badges.json';
 import { FOUND_RULES, nearHalf, panelRules, smallPad } from './g2/level-panel';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
+import { pointed } from './g2/pointed';
 
 export const screens = ['land_view'] as const;
 
@@ -606,7 +607,8 @@ const shownBy: Binder = (elements, ctx) => {
   lay(elements, level, NO_VALUE, cleared ? level.level + 1 : level.level);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
-export const bind: Binder = walleted(laid);
+// The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed(walleted(laid));
 
 /**
  * The view of an account. The opener names the land (`with: { land }`, its code: the World Map's ENTER); a

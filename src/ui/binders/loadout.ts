@@ -17,6 +17,7 @@ import { turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { MOUNTS, mountOf, openWell } from './stable';
+import { pointed } from './g2/pointed';
 
 export const screens = ['loadout'] as const;
 
@@ -210,7 +211,8 @@ const laid: Binder = (elements, ctx) => {
   showStarter(elements, start.loadout.starter);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
-export const bind: Binder = walleted(laid);
+// The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed(walleted(laid));
 
 /**
  * The view of an account. The opener names the level (`with: { level }`: the Land view's START); a view
