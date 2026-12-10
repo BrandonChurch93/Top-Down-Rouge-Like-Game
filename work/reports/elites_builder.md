@@ -2,6 +2,24 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 70: O2397 and O2398 of the Land 2 team met on tests of main (9:39 AM MT, Dec 10, 2026)
+
+STATE: two more rows of my section, the Land 2 team's, are met on tests of main and named to the keeper; by my reading no row of my section now waits on nothing. No file of src and no test changed in this entry.
+
+MEASURED on a checkout of main 57b00891 itself, the five files together alone, niced, 9:34:19 to 9:37:23 AM: 5 files passed; 20 tests passed, 0 failed, 0 skipped (relic-stag-chase 2, relic-stag-left-behind 3, relic-stag-purse 2, level-3-ride 10, finds-app-save 3). node tools/skips.mjs --check exit 0 on that tree. NOT RUN: the 16 other rides of tests/lands/la2 in this measure (22 files, 178 passed on the boss' builder's head at 9:04 to 9:19 AM, ELITES 68), the whole npm test, the build.
+
+| row | found | the test of main and its line | left |
+|---|---|---|---|
+| O2397 the Plunderer's place, the Relic Stag's burst and gold spill, the wave table | MET | its two waits O2465 and O2466 are closed in the keeper's rev 242; READ on main: no `it.fails` under tests/lands/la2 and no row of relic-stag in tests/tools/skips.list.ts (the marks D8 and D9 are gone). The burst, the rest, the kick: relic-stag-chase.test.ts. The gem and the purse: relic-stag-purse.test.ts l.84, l.95. The removal: relic-stag-left-behind.test.ts l.118, l.126, l.133. The wave table and the runner's place on a ride: waves.ts through level.ts l.59 | the ride of level 3 run here drew 0 gold runners, so the runner's clauses stand there on none |
+| O2398 the finds of Land 2 through the app and the save | MET by the keeper's own pick ("a row closes here on a test of main") | finds-app-save.test.ts is a file of main: l.93 (the data's three unlocks are the plan's), l.101 (the found weapon's reveal in the save and the Store's sale), l.133 (the lord's first fall: the mount owned, the armour for sale, the next land open with the fog lifting) | NOT HELD by it, as the row says: the Stable's tile, the sale in the Armoury and the Loadout, the line of the results; READ: src/ui/binders/loadout.ts l.167 says of itself "NOT SHOWN: ... the found weapons row", the screens' own (the keeper's row O196), not sought further |
+| O2396 the signatures of Land 2 no ride draws | NOT MOVED | on main the Bramble Cutoff's call stands on levels 5 and 7; the call on level 3 is on this line (tests/lands/la2/level-3-ride.test.ts l.53), not landed | the lead's to close |
+
+Said to the keeper in one mail at 9:37 AM (clock read 9:37:54), low.
+
+STATED by others: G2 at 9:37 AM: my O2603 measure 4ac6c862 "goes under my line in my next head (begun now)".
+
+SLIP OF MINE, owned: el30 to the lead named 9c58143f and a97ac59e as heads at 9:33 AM, and this entry follows them within ten minutes; a head is named only once nothing follows it, and the rows of this entry were in sight in rev 245 before that mail.
+
 ## ELITES 69: the turn keys' kin held red on the Stable, the Loadout and the Outfitter; O2386 and O51 named met (9:32 AM MT, Dec 10, 2026)
 
 STATE: the Store's turn keys have their kin held red on the three other screens of the plan's row; two more rows of my section named met to the keeper on runs of main; the app's builder keeps both reds as proofs and builds nothing of them until the lead says. No file of src/sim/enemies/elites or of its tests changed in this entry.
