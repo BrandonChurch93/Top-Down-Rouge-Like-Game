@@ -1,5 +1,34 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 4:27 AM MT: THE SAME STEPS AFTER THE SCENE'S CURE (the lead's fx51, point 4): the five pairs under the knight on a built page, before and after, 78 steps; THE KNIGHT READS WHOLE IN EVERY ROW; the Comet's blast under him looked at; no code of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): working pictures; nothing here is called finished or judged.
+
+THE ORDER (fx51, 4:10 AM): "OWED BY YOU when you can build his head on scratch: the same leaf AFTER, the same steps, computer and upright phone at true size, and one line each on whether the knight now reads whole." And the scene builder's word of 4:03 AM: his head 99df4fe77dedc4a40b475f182e5a99118f688889 holds the four pairs and the curse's; "['comet_flail','circle'] takes the Comet's fireball's blast with it ... If that reads wrong on a page, say so"; "No page seen by me."
+
+WHAT WAS RUN (4:05 to 4:16 AM, ONE job at a time, 1,649 MB free or more throughout): his head fetched by its full sha (no space taken that df shows) and merged under my line on a LOCAL branch made for this look alone (`trial/q7-look-of-the-pairs-under-the-knight`, head cd627dbf, pushed nowhere, handed in nowhere; the merge was clean, his 46 paths and mine do not meet); ONE build of it (exit 0) and 11 still jobs: the same rides and the same steps as the sweep. For the blast: `--blasts` in rooted_moments.py picks, of the Comet's rides, the earliest blast with his place inside it late in its tell and on its second live step, one landed below him and one above, in each window; ONE build of my own line (c025b63e, exit 0) and 2 still jobs for the page before.
+
+WHAT I SAW (my eye on every pair at true size: STATED):
+- Blight Curse (plain, Pestilence, the palest paving, a jump that passes him): the knight reads whole; the thread leaves from behind him. Seen with it on step 1570: the strike's green burst at a foe beside him now lies under another weapon's white burst and is seen less (not faulted).
+- Saint's Ray (plain and Eye of Dawn): whole; the beam rises from behind him, his plume before it.
+- Spiked Flail (plain and Morning Star of Ruin), Comet Flail: whole; the chain rises from behind the rider. What a fresh eye may fault, slight: the chain leaves from behind his back and not from a hand (one thing reads as another).
+- Cathedral of Dawn: whole; he is no longer washed pale by the star, his health bar clear.
+- THE COMET'S BLAST UNDER HIM: before, a blast that landed on him hid him wholly (the computer, step 5284) or by half; after he stands whole over the fire. It reads better than before; nothing faulted. The fireball in the air passes behind the horse.
+
+A THING BEYOND MY PIECE, ASKED (rule 24 (2)): the Fireball's own blast (`['fireball','circle']`) is not listed and stays over him. It is laid by the same painters as the Comet's (weapons.ts, fireballOf), so where it lands on him it hides him as the Comet's did before: STATED from the code, NOT SEEN on a page. How often: MEASURED on two rides of 6,000 steps with the Fireball as the starter, his place stood inside a live blast in 1 of 62 blasts (computer) and 2 of 62 (upright phone); the Comet's had him inside at some step in 15 of 97 and 19 of 145. MY PICK: it joins the list, so that the one fireball of the game is laid one way; named to the scene builder, a copy line to the lead.
+
+THE SHEET (assets-src/fx-curse/proof/, by under_pairs.py; verdicts in under_verdicts.json; measures in proof/under-pairs.measures.json): four leaves, 12 rows, every cell of the sweep's listed rows and the eight of the blast, BEFORE left and AFTER right. MEASURED by the script before a leaf is written: each pair is of the same ride, step, tick and cut; both trees clean; 66 pairs are NOT equal pixel for pixel and are drawn, the pixels that differ counted and boxed under each; 12 steps ARE equal pixel for pixel, are not set side by side and are named in their rows (the shape did not reach his picture there). NOT MEASURED: whether the shape lies under him: the eye's. The page after holds his whole head, so a pixel that differs is not proved to be the pairs' alone.
+
+PICKS (mine): BLAST_OFF 0.3 L (rooted_moments.py l.40): how far below or above him a landing lies to be called so; the tell shown at three quarters of its steps and the blast on its second live step; an equal step is named, not drawn; LABEL 520, CAP 40, LEAF 2500 px (under_pairs.py l.41 to 44).
+
+MEASURED: two builds exit 0 (c025b63e; the trial cd627dbf); `python3 -m py_compile` of the scripts exit 0. No code of the game moved on my line, so no test and no tsc is owed; his tests are his. MANIFEST not moved; no stored ride moved.
+
+NOT DONE: the evolved Lance, Horn and Greatsword on a page; the Fireball's own blast on a page; the iPad and the sideways phone.
+
+Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 3:45 AM MT: THE SWEEP OF EVERY SHAPE ROOTED AT THE KNIGHT (the lead's fx50): 24 ids from the data, 15 rows looked at on the built page, FOUR NEW PAIRS NAMED TO THE SCENE BUILDER; one sheet of four leaves; no code of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

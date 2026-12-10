@@ -1,0 +1,65 @@
+{
+ "by": "the effects' painter's eye on every pair at true size, Dec 10, 2026 (STATED, not measured)",
+ "rows": {
+  "blight_curse|LA1.1|base|capsule": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the thread now leaves from behind the horse and is seen above his plume only; to the right it no longer crosses the legs or his health bar; down and to the left it starts under the hooves as before. Seen with it on step 1570: the strike's green burst at a foe beside him now lies under another weapon's white burst there and is seen less."
+  },
+  "blight_curse|LA1.1|base|jump": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "A jump that passes him runs behind the horse and the rider in both windows; foe to foe it lies over the foe it leaves, as ruled. Three jumps that do not touch his picture are equal before and after."
+  },
+  "blight_curse|LA1.1|evolved|capsule": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Pestilence: up the screen the thread behind him in both windows; the other ways start under the hooves."
+  },
+  "blight_curse|LA1.5|base|capsule": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "On the palest paving the thread up the screen lies behind him; it is still easy to find on the pale stone beside him."
+  },
+  "blight_curse|LA1.5|base|jump": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "On the palest paving the jump that passes him runs behind the horse's forehand."
+  },
+  "saints_ray|LA1.1|base|box": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the beam rises from behind him and his plume stands before it; to the sides and down it starts under the hooves and no longer crosses the legs."
+  },
+  "saints_ray|LA1.1|evolved|box": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Eye of Dawn: both beams behind him; the level one no longer crosses the horse's legs."
+  },
+  "spiked_flail|LA1.1|base|chain": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the chain rises from behind the rider to the ball; to the left it ends at the horse's chest. One step (the ball down the screen) is equal before and after. What a fresh eye may fault: the chain now leaves from behind his back and not from a hand (one thing reads as another, slight)."
+  },
+  "spiked_flail|LA1.1|evolved|chain": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Morning Star of Ruin: both chains behind him; the lower one starts under the hooves."
+  },
+  "cathedral_of_dawn|LA1.1|base|box": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "The star of six beams and its glow lie behind him in both windows: he is no longer washed pale, and his health bar is clear of the level beam."
+  },
+  "comet_flail|LA1.1|base|chain": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the chain rises from behind the rider to the burning ball. The steps with the ball to the right and down the screen are equal before and after."
+  },
+  "comet_flail|LA1.1|base|blast": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "THE SCENE BUILDER'S ONE THING: the blast goes under him with the ball. Before, a blast that landed on him hid him wholly (the computer, step 5284: no knight to be seen) or by half; after he stands whole over the fire and his health bar is clear, in both windows, landed up and down the screen. The fireball in the air now passes behind the horse where it crossed its neck. My eye faults nothing of it: it reads better than before."
+  }
+ }
+}

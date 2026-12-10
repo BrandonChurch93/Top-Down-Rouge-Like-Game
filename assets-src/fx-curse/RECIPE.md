@@ -83,3 +83,14 @@ How it is made again, one job at a time:
 6. `python3 assets-src/fx-curse/rooted_sheet.py --cells <cells> --lists <dir> --verdicts assets-src/fx-curse/rooted_verdicts.json --main <sha> --head <sha> --out assets-src/fx-curse/proof`: proves no two cells equal, every cell of the head clean and as large as its cut, then writes the leaves and `proof/rooted-sweep.measures.json`.
 
 PICKS: NEAR 15 and WIDE 35 degrees, AFTER 3 steps (rooted_moments.py l.39 to 40); CELL 320, JUMP 480 px, LIFT 0.4 L (rooted_stills.py l.26 to 28); LABEL 600, CAP 40, LEAF 2500 px (rooted_sheet.py l.49 to 53). The root rule reads `rider_body_radius_L` of src/data/settings.json by name.
+
+## The same steps before and after the scene's listing, Dec 10, 2026, 4:27 AM MT (the lead's fx51; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The cells BEFORE: steps 1 to 4 of the sweep above, on the effects' line. For the Comet's blast: `rooted_moments.py <scan> --balls --blasts`.
+2. The cells AFTER: the same moments and rides on a built page of a tree that holds the scene's listing (here a local trial branch, his head merged under this line; pushed nowhere), into a second folder.
+3. Look at every pair; write `under_verdicts.json`.
+4. `python3 assets-src/fx-curse/under_pairs.py --before <cells> --after <cells after> --main <sha> --verdicts assets-src/fx-curse/under_verdicts.json --out assets-src/fx-curse/proof`: proves each pair of one step and cut and not equal, names the equal steps, writes the leaves and `proof/under-pairs.measures.json`. Without `--verdicts` it writes working leaves for the look and no record.
+
+PICKS: BLAST_OFF 0.3 L (rooted_moments.py l.40); LABEL 520, CAP 40, LEAF 2500 px (under_pairs.py l.41 to 44).

@@ -36,7 +36,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', 'fx-snare'))
 sys.path.insert(0, HERE)
 from snare_sheet import BOLD, DIM, FONT, GROUND, INK, PARTNER, WARN, fit_text, head_of, save_under  # noqa: E402
-from rooted_sheet import FLOOR, GUARD, NO, ORDER, WINDOWS, YES, arg, under_the_knight  # noqa: E402
+from rooted_sheet import FLOOR, GUARD, NO, ORDER, WINDOWS, YES, arg, same_game, under_the_knight  # noqa: E402
 
 LABEL = 520      # PICK, px: the row's words
 GAP = 6          # PICK, px
@@ -45,10 +45,10 @@ LEAF = 2500      # PICK, px: the most a leaf's rows stand high
 WINDOW_SHORT = {'wide': 'the computer', 'phoneUpright': 'the upright phone'}
 ASKED_WORDS = {'up': 'the shape runs up the screen from him', 'right': 'the shape runs to the right from him', 'down': 'the shape runs down the screen from him',
                'left': 'the shape runs to the left from him', 'jump-past': 'a jump of the thread that passes him', 'jump-up': 'a jump of the thread up the screen, foe to foe',
-               'blast-down-tell': "the Comet's fireball in the air, its landing down the screen of him and he within the blast",
-               'blast-down-live': "the Comet's blast, landed down the screen of him and he within it",
-               'blast-up-tell': "the Comet's fireball in the air, its landing up the screen of him and he within the blast",
-               'blast-up-live': "the Comet's blast, landed up the screen of him and he within it"}
+               'blast-down-tell': 'the fireball in the air, he within its landing below him',
+               'blast-down-live': 'the blast landed below him, he within it',
+               'blast-up-tell': 'the fireball in the air, he within its landing above him',
+               'blast-up-live': 'the blast landed above him, he within it'}
 
 
 def words(weapon, c):
@@ -102,6 +102,10 @@ def main():
     if len(pages['after']) != 1:
         raise SystemExit(f"under pairs: the cells after are of more than one page: {sorted(pages['after'])}")
     after_head = next(iter(pages['after']))
+    first = sorted(pages['before'])[0]
+    for commit in sorted(pages['before']):
+        if not same_game(first, commit):
+            raise SystemExit(f'under pairs: the pages before are not of one game: something but this folder and the record moved between {first[:8]} and {commit[:8]}')
     # the pairs as the tree of the page AFTER writes them (read from that commit, not from the tree this script stands on)
     r = subprocess.run(['git', 'show', f'{after_head}:src/scenes/level/kinds.ts'], cwd=ROOT, capture_output=True, text=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
     if r.returncode != 0:
@@ -211,7 +215,7 @@ def main():
     if verdicts is not None:
         json.dump({'partner': PARTNER, 'guard': GUARD, 'main': main_sha, 'before': sorted(pages['before']), 'after': after_head, 'seed': 20261202,
                    'underTheKnightOfThePageAfter': [list(p) for p in pairs_now], 'rows': {'|'.join(k): verdicts['rows']['|'.join(k)] for k in ordered}, 'pairs': measured,
-                   'proved': {'steps': len(measured), 'pairsDrawn': sum(1 for m in measured if m['differ']), 'stepsEqualAndNotDrawn': sum(1 for m in measured if not m['differ']), 'everyPairOfOneStepAndCut': True, 'noPairDrawnEqual': True, 'bothTreesClean': True, 'underHim': "the eye's, not measured"}, 'leaves': made},
+                   'proved': {'pagesBeforeOfOneGame': True, 'steps': len(measured), 'pairsDrawn': sum(1 for m in measured if m['differ']), 'stepsEqualAndNotDrawn': sum(1 for m in measured if not m['differ']), 'everyPairOfOneStepAndCut': True, 'noPairDrawnEqual': True, 'bothTreesClean': True, 'underHim': "the eye's, not measured"}, 'leaves': made},
                   open(os.path.join(ROOT, out, 'under-pairs.measures.json'), 'w'), indent=1)
     print(f"under pairs: {sum(1 for m in measured if m['differ'])} pairs drawn of {len(measured)} steps in {len(ordered)} rows on {len(leaves)} leaves; {sum(1 for m in measured if not m['differ'])} steps equal and not drawn; every pair of one step and cut; after is the page of {after_head[:8]}")
     print('rows: ' + ' '.join('|'.join(k) for k in ordered))
