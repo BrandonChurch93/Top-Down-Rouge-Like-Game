@@ -1,5 +1,5 @@
 {
- "tree": "1a0e88a46875e0a404c891fc9fdb4469450443a8, no uncommitted file of src/ or assets-src/",
+ "tree": "bffb58c32b55d5d41ed9ca1aff537ef36ea81edf, no uncommitted file of src/ or assets-src/",
  "into": 12,
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
@@ -7,7 +7,7 @@
  "picturesTimed": 120,
  "sources": {
   "src/world/bodies/ice.ts": "4e462836ffec81157e807da9fa09b7940f8a869a0a2c12aab2fd8acba85e6c7d",
-  "src/world/bodies/regular.ts": "b5ba5b3571384b5f409cd41eca38934b0ba0ad6b32f8e2f7c1db8ac5bd6d1781"
+  "src/world/bodies/regular.ts": "5549029ad58928921025d361a615c73ca70cedbbe07a02b00c309d95bfd8d37b"
  },
  "cutL": 2.4,
  "cases": {
@@ -53,48 +53,48 @@
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.937,
+    "aCallIntoThePage": 0.959,
     "game": {
      "pictures": 120,
-     "median": 250.341,
-     "ninetyFifth": 284.535,
-     "worst": 348.126
+     "median": 245.026,
+     "ninetyFifth": 277.384,
+     "worst": 325.436
     },
     "built": {
      "pictures": 120,
-     "median": 253.267,
-     "ninetyFifth": 284.115,
-     "worst": 319.749
+     "median": 246.876,
+     "ninetyFifth": 287.458,
+     "worst": 313.701
     },
     "tint": {
      "pictures": 120,
-     "median": 251.518,
-     "ninetyFifth": 291.578,
-     "worst": 362.165
+     "median": 243.929,
+     "ninetyFifth": 276.098,
+     "worst": 306.364
     },
     "all": {
      "pictures": 120,
-     "median": 259.268,
-     "ninetyFifth": 294.345,
-     "worst": 363.233
+     "median": 253.973,
+     "ninetyFifth": 304.533,
+     "worst": 321.97
     },
     "shape": {
      "pictures": 120,
-     "median": 261.199,
-     "ninetyFifth": 292.471,
-     "worst": 379.184
+     "median": 255.614,
+     "ninetyFifth": 289.294,
+     "worst": 328.524
     },
     "builtOverTint": {
-     "median": 1.007,
-     "ninetyFifth": 0.974
+     "median": 1.012,
+     "ninetyFifth": 1.041
     },
     "allOverTint": {
-     "median": 1.031,
-     "ninetyFifth": 1.009
+     "median": 1.041,
+     "ninetyFifth": 1.103
     },
     "shapeOverTint": {
-     "median": 1.038,
-     "ninetyFifth": 1.003
+     "median": 1.048,
+     "ninetyFifth": 1.048
     }
    },
    "held": {
@@ -234,48 +234,48 @@
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.912,
+    "aCallIntoThePage": 0.829,
     "game": {
      "pictures": 120,
-     "median": 445.555,
-     "ninetyFifth": 472.7,
-     "worst": 551.793
+     "median": 443.998,
+     "ninetyFifth": 461.803,
+     "worst": 520.592
     },
     "built": {
      "pictures": 120,
-     "median": 446.544,
-     "ninetyFifth": 469.271,
-     "worst": 509.358
+     "median": 445.44,
+     "ninetyFifth": 475.559,
+     "worst": 518.793
     },
     "tint": {
      "pictures": 120,
-     "median": 446.591,
-     "ninetyFifth": 474.217,
-     "worst": 540.075
+     "median": 443.014,
+     "ninetyFifth": 469.202,
+     "worst": 489.227
     },
     "all": {
      "pictures": 120,
-     "median": 457.559,
-     "ninetyFifth": 481.221,
-     "worst": 529.915
+     "median": 456.802,
+     "ninetyFifth": 479.999,
+     "worst": 487.644
     },
     "shape": {
      "pictures": 120,
-     "median": 458.346,
-     "ninetyFifth": 489.111,
-     "worst": 506.577
+     "median": 455.821,
+     "ninetyFifth": 484.681,
+     "worst": 497.585
     },
     "builtOverTint": {
-     "median": 1,
-     "ninetyFifth": 0.99
+     "median": 1.005,
+     "ninetyFifth": 1.014
     },
     "allOverTint": {
-     "median": 1.025,
-     "ninetyFifth": 1.015
+     "median": 1.031,
+     "ninetyFifth": 1.023
     },
     "shapeOverTint": {
-     "median": 1.026,
-     "ninetyFifth": 1.031
+     "median": 1.029,
+     "ninetyFifth": 1.033
     }
    },
    "held": {
@@ -415,48 +415,48 @@
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.849,
+    "aCallIntoThePage": 0.811,
     "game": {
      "pictures": 120,
-     "median": 465.58,
-     "ninetyFifth": 498.714,
-     "worst": 521.96
+     "median": 461.741,
+     "ninetyFifth": 515.455,
+     "worst": 545.139
     },
     "built": {
      "pictures": 120,
-     "median": 465.431,
-     "ninetyFifth": 503.827,
-     "worst": 518.092
+     "median": 460.378,
+     "ninetyFifth": 494.739,
+     "worst": 541.592
     },
     "tint": {
      "pictures": 120,
-     "median": 464.901,
-     "ninetyFifth": 505.105,
-     "worst": 532.295
+     "median": 460.572,
+     "ninetyFifth": 497.318,
+     "worst": 520.463
     },
     "all": {
      "pictures": 120,
-     "median": 484.358,
-     "ninetyFifth": 529.934,
-     "worst": 569.051
+     "median": 477.585,
+     "ninetyFifth": 511.357,
+     "worst": 676.725
     },
     "shape": {
      "pictures": 120,
-     "median": 480.972,
-     "ninetyFifth": 520.949,
-     "worst": 578.436
+     "median": 477.382,
+     "ninetyFifth": 531.109,
+     "worst": 571.292
     },
     "builtOverTint": {
-     "median": 1.001,
-     "ninetyFifth": 0.997
+     "median": 1,
+     "ninetyFifth": 0.995
     },
     "allOverTint": {
-     "median": 1.042,
-     "ninetyFifth": 1.049
+     "median": 1.037,
+     "ninetyFifth": 1.028
     },
     "shapeOverTint": {
-     "median": 1.035,
-     "ninetyFifth": 1.031
+     "median": 1.036,
+     "ninetyFifth": 1.068
     }
    },
    "held": {
@@ -596,48 +596,48 @@
     }
    },
    "timeMs": {
-    "aCallIntoThePage": 0.938,
+    "aCallIntoThePage": 0.84,
     "game": {
      "pictures": 120,
-     "median": 285.853,
-     "ninetyFifth": 317.713,
-     "worst": 322.284
+     "median": 279.905,
+     "ninetyFifth": 324.315,
+     "worst": 365.929
     },
     "built": {
      "pictures": 120,
-     "median": 285.153,
-     "ninetyFifth": 317.146,
-     "worst": 361.608
+     "median": 279.234,
+     "ninetyFifth": 313.822,
+     "worst": 350.492
     },
     "tint": {
      "pictures": 120,
-     "median": 280.383,
-     "ninetyFifth": 323.077,
-     "worst": 350.283
+     "median": 277.785,
+     "ninetyFifth": 309.117,
+     "worst": 348.933
     },
     "all": {
      "pictures": 120,
-     "median": 327.224,
-     "ninetyFifth": 365.642,
-     "worst": 410.089
+     "median": 322.892,
+     "ninetyFifth": 353.549,
+     "worst": 371.04
     },
     "shape": {
      "pictures": 120,
-     "median": 325.844,
-     "ninetyFifth": 373.657,
-     "worst": 426.188
+     "median": 317.101,
+     "ninetyFifth": 361.563,
+     "worst": 380.821
     },
     "builtOverTint": {
-     "median": 1.017,
-     "ninetyFifth": 0.982
+     "median": 1.005,
+     "ninetyFifth": 1.015
     },
     "allOverTint": {
-     "median": 1.167,
-     "ninetyFifth": 1.132
+     "median": 1.162,
+     "ninetyFifth": 1.144
     },
     "shapeOverTint": {
-     "median": 1.162,
-     "ninetyFifth": 1.157
+     "median": 1.142,
+     "ninetyFifth": 1.17
     }
    },
    "held": {
