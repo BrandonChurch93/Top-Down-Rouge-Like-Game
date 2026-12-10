@@ -218,25 +218,36 @@ export const PENNANT = {
   cloth: 0.6, high: 0.6, staff: 0.675,
   /** The staff's foot over the body's place, in its radius (a painted body's head stands higher than its circle: STATUS.stunned.above), and behind its middle the way it looks. */
   above: 1.5, behind: 0.35,
-  /** "ragged": the cloth is two tongues, the upper the whole length and `upper` of the height, the lower `lowerLong` of the length, hung `lowerAt` of the height down. */
-  upper: 0.7, lowerLong: 0.62, lowerAt: 0.38,
+  /**
+   * "ragged", and ONE CLOTH (O1683's sheet of the game's own page, Dec 9, 2026, `assets-src/fx-banner/pennant_game_faults.txt`, fault 1: at
+   * true size on the computer the pennant read as a small dark tick, near to a letter; MEASURED on the stills, 31 pixels of the cloth's
+   * colour a pennant in the mean, the staff and the dark edge carrying the mark). PICK (Rule 24 (1); the lead's RULED 5 asked that "it
+   * reads as cloth and not as a letter"): the cloth is a BODY, the cloth's whole height at the staff and `body` of its length, torn at
+   * its far end into two tails: the upper, `tailUpper` of the height at its foot, to the cloth's whole length; the lower, from
+   * `tailLowerAt` of the height down, to `lowerLong` of the length. The outline is as long and as high as the two tongues it was (upper
+   * 0.7, lowerLong 0.62, lowerAt 0.38): no smaller, as ruled. To undo: the two tongues from the staff, those three words.
+   */
+  body: 0.45, tailUpper: 0.55, tailLowerAt: 0.45, lowerLong: 0.75,
   /** The cloth swings by this much of a turn, once in so many of the marks' beats. */
   swing: 0.035, beats: 1,
   /**
    * The staff's colour, this far from the cue's graphite to the plan's bone-white; its width, of the cue's dark edge. RULED 5 asked "a lighter
    * staff" and it stood at 0.5; THE FLAG (above; the lead: "The staff in the cue's graphite read by name: YES, that one, not the bodies' edge
    * colour") sets it to none of the way: the graphite itself, NEUTRAL.outer (game-plan/GAME-PLAN-settings.md l.120), so a knot's staffs add no pale paint.
+   * Its width stood at 0.8 of the dark edge and the staff showed more paint than the cloth (O1683's sheet, fault 1): PICK, half the dark
+   * edge, a pole and not the stem of a letter. To undo: 0.8.
    */
-  staffLight: 0, staffWide: 0.8,
+  staffLight: 0, staffWide: 0.5,
   /**
    * THE CLOTH (the lead's ruling of Dec 6, 2026, 12:21 AM MT, on the sheet of T51, `assets-src/fx-banner/proof/Dusk Knight - Pennant cloth
    * from pale to gold nothing built - 2 windows - main 054cb0ea - 1820x3618.png`, its cell HALF: "HALF, the cloth half way from the plans
    * bone-white to its gold ... the word named for what it does, the pulse as it is"): the cloth's colour, this far from the plan's bone-white
    * to the plan's gold (the two colours of LEAD-RULINGS.md l.259 the outline's warm bone is mixed of: banner.ts, PICK B1). It was `clothPale`
    * 0.6 of RULED 5 ("a paler cloth"), 14 percent of this way, and read as white clutter in a knot. The graphite round it, of the cue's dark
-   * edge (the first sheet's cloth carried 0.8 and read as a letter).
+   * edge (the first sheet's cloth carried 0.8 and read as a letter; at 0.5 the edge still showed more paint than the cloth it ran round,
+   * O1683's sheet, fault 1: PICK, a quarter of the dark edge, a line round the cloth and not a body of its own. To undo: 0.5).
    */
-  clothGold: 1 / 2, clothEdge: 0.5,
+  clothGold: 1 / 2, clothEdge: 0.25,
   /** RULED 6 (l.428 "one harmless bone pulse"): in the pulse the cloth stands this much longer at its start and its colour goes this far toward white. */
   swell: 0.45, white: 0.7,
   /** RULED 6 "over the cloth with larger lozenges": `motes` bone lozenges rise from the staff's top, each `mote` of the mark's size (the sheet's carried 0.28), parted by `apart` of it, climbing `rise` of it over the pulse and going out at its end; the outer ones climb `lag` less. THE FLAG: three quarters of the 0.42 it was. */
@@ -271,36 +282,66 @@ export function pulseOf(item: Pick<WorldItem, 'stateSince'>, now: number, pulseT
   return share >= 0 && share < 1 ? share : -1;
 }
 
+/** The pennant's words, each a share: the game's are PENNANT; a sheet's cure hands its own (dev/banner.ts). */
+export type PennantWords = { readonly [K in keyof typeof PENNANT]: number };
+
 /** The painter of the pennant: the look RALLIED_LOOK of the scene's kind `status`. As the other marks, `vfx_brightness_pct` does not dim it. */
 export function rallyPennant(facts: PennantFacts): WorldPainter {
+  return pennantWith(PENNANT, facts);
+}
+
+/** The pennant under words handed in: the game's painter is this one at the game's words, and a sheet's cure is this one at its own. */
+export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPainter {
+  const p = words;
+  const cloth0 = mix(BONE_WHITE, GOLD, p.clothGold);
+  const staff = mix(NEUTRAL.outer, BONE_WHITE, p.staffLight);
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0)) return;
     const sizeL = iconSizeL(sink, facts);
     if (!(sizeL > 0)) return;
     const dark = widths(paintNumbers(sink.highlightAttacks, sink.markPalette), sink.pointL, false, sink.pixelL).dark;
-    const p = PENNANT;
     const pulse = pulseOf(item, sink.now ?? 0, facts.pulseTicks);
     const lit = pulse >= 0 ? 1 - pulse : 0;
-    const cloth = mix(PENNANT_CLOTH, WHITE, p.white * lit);
+    const cloth = mix(cloth0, WHITE, p.white * lit);
     const a = faint(item, facts);
     const back = item.facing < 0 ? 1 : -1;
     const fx = item.x + back * item.size * p.behind, fy = item.y - item.size * p.above;
     const top = fy - sizeL * p.staff;
-    sink.add('box', fx, (fy + top) / 2, dark * p.staffWide, fy - top, 0, PENNANT_STAFF, a);
+    sink.add('box', fx, (fy + top) / 2, dark * p.staffWide, fy - top, 0, staff, a);
     const long = sizeL * p.cloth * (1 + p.swell * lit);
     const high = long * p.high;
     const turn = Math.sin((beats(sink, facts) / p.beats + own(item)) * TURN) * p.swing * TURN;
-    // the two tongues: the graphite of both first, then the cloth of both, so that the cloth is one cloth with a torn end
-    const tongues = [
-      { len: long, tall: high * p.upper, y: top + (high * p.upper) / 2, rot: turn },
-      { len: long * p.lowerLong, tall: high * (1 - p.lowerAt), y: top + high * p.lowerAt + (high * (1 - p.lowerAt)) / 2, rot: -turn },
-    ];
     const edge = dark * p.clothEdge;
+    // THE CLOTH'S OWN AXES: `u` along it, away from the staff; `v` down it, from its top. It hangs on the staff at its middle height and
+    // swings about that place as one cloth; the lower tail alone does not swing with it, so the torn end opens and closes.
+    const flat = back > 0 ? 0 : Math.PI;
+    const rot = flat + turn * back;
+    const ux = Math.cos(rot), uy = Math.sin(rot);
+    const vx = -uy * back, vy = ux * back;
+    const hangY = top + high / 2;
+    const at = (u: number, v: number): { x: number; y: number } => ({ x: fx + u * ux + (v - high / 2) * vx, y: hangY + u * uy + (v - high / 2) * vy });
+    const body = long * p.body;
+    const tails = [
+      { from: 0, to: high * p.tailUpper, len: long - body, rot },
+      { from: high * p.tailLowerAt, to: high, len: long * p.lowerLong - body, rot: flat },
+    ];
+    // the graphite of the body and of both tails first, then the cloth of all three, so that the cloth is one cloth with a torn end:
+    // the dark edge runs round the whole and not between the body and its tails
     for (const inner of [false, true]) {
-      for (const t of tongues) {
-        const rot = (back > 0 ? 0 : Math.PI) + t.rot * back;
-        const len = inner ? t.len - edge * 3 : t.len, tall = inner ? t.tall - edge * 2 : t.tall, start = inner ? edge : 0;
-        if (len > 0 && tall > 0) sink.add('tri', fx + Math.cos(rot) * (start + len / 2), t.y + Math.sin(rot) * (start + len / 2), len, tall, rot, inner ? cloth : NEUTRAL.outer, a);
+      const e = inner ? edge : 0;
+      if (body - e > 0 && high - e * 2 > 0) {
+        const mid = at((e + body) / 2, high / 2);
+        sink.add('box', mid.x, mid.y, body - e, high - e * 2, rot, inner ? cloth : NEUTRAL.outer, a);
+      }
+      for (const t of tails) {
+        const foot = t.to - t.from;
+        if (!(t.len > 0) || !(foot > 0)) continue;
+        // within: the two free sides come in by the edge, the foot stays on the body's end
+        const tall = inner ? foot - (e * 2 * Math.hypot(t.len, foot / 2)) / t.len : foot;
+        if (!(tall > 0)) continue;
+        const len = (t.len * tall) / foot;
+        const from = at(body, (t.from + t.to) / 2);
+        sink.add('tri', from.x + (Math.cos(t.rot) * len) / 2, from.y + (Math.sin(t.rot) * len) / 2, len, tall, t.rot, inner ? cloth : NEUTRAL.outer, a);
       }
     }
     if (pulse < 0) return;
