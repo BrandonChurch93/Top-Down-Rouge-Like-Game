@@ -1,7 +1,8 @@
 // The card's rectangle as the mark of a lane, a box and a strip (the manager's BUILD-36: "a lane hurts and
 // is painted as its card's rectangle, square at its two ends"; the lead's order of Dec 3, 2026, 5:27 PM MT:
-// "the card's rectangle is carried in the hazard's mark as a box for the paint", while what hurts stays the
-// capsule that lies in it). Every size is the card's own measure by its name.
+// "the card's rectangle is carried in the hazard's mark as a box for the paint"). What hurts is that same
+// rectangle, corner to corner (the keeper's rows O778, O780: the stand-in capsule that lay in it is gone).
+// Every size is the card's own measure by its name.
 import { describe, expect, it } from 'vitest';
 import type { AnyShape, Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId } from '../../../src/sim/enemies/bodies';
@@ -35,28 +36,13 @@ function beyond(box: AnyShape, p: Vec): number {
   return Math.max(along, across);
 }
 
-/** The outermost places of a capsule: beyond each end and to each side of each end. */
-function rimOf(shape: Hazard['shape']): Vec[] {
-  if (shape.kind !== 'capsule') throw new Error(`what hurts is a ${shape.kind}`);
-  const len = Math.sqrt((shape.x1 - shape.x0) * (shape.x1 - shape.x0) + (shape.y1 - shape.y0) * (shape.y1 - shape.y0));
-  const ux = len > 0 ? (shape.x1 - shape.x0) / len : 1;
-  const uy = len > 0 ? (shape.y1 - shape.y0) / len : 0;
-  const r = shape.r;
-  return [
-    { x: shape.x0 - ux * r, y: shape.y0 - uy * r }, { x: shape.x1 + ux * r, y: shape.y1 + uy * r },
-    { x: shape.x0 - uy * r, y: shape.y0 + ux * r }, { x: shape.x0 + uy * r, y: shape.y0 - ux * r },
-    { x: shape.x1 - uy * r, y: shape.y1 + ux * r }, { x: shape.x1 + uy * r, y: shape.y1 - ux * r },
-  ];
-}
-
-/** What hurts lies in the mark and reaches each of its four sides: the capsule that lies in the rectangle. */
+/** What hurts is the mark's own rectangle, side for side. */
 function fills(h: Hazard, label: string): void {
-  const rim = rimOf(h.shape);
-  for (const p of rim) expect(beyond(h.mark!.shape, p), label).toBeLessThanOrEqual(SLACK);
-  expect(Math.max(...rim.map((p) => beyond(h.mark!.shape, p))), label).toBeCloseTo(0);
+  expect(h.shape.kind, label).toBe('box');
+  expect(h.shape, label).toEqual(h.mark!.shape);
 }
 
-describe('the card\'s rectangle is the mark; what hurts is the capsule that lies in it (BUILD-36, the stand-in)', () => {
+describe('the card\'s rectangle is the mark, and what hurts is that rectangle itself (BUILD-36; the keeper\'s rows O778, O780)', () => {
   it('Crossing Pair, an elite Pack Flanker\'s lane: the whole lane in the tell, the moving front in the strike, the word chevrons (way A, ENEMIES-behaviours.md l.48, l.142; chevrons.test.ts)', () => {
     const bed = makeBed();
     const id = bodyId(bed.data, 'LA1', 'Gargoyle Hound');
@@ -81,7 +67,7 @@ describe('the card\'s rectangle is the mark; what hurts is the capsule that lies
           strikes += 1;
           // The front's rectangle is the lane's whole width across, however short it is along the lane.
           expect([long, short].some((s) => Math.abs(s - card.widthL) < SLACK), `strike ${long} ${short}`).toBe(true);
-          for (const p of rimOf(h.shape)) expect(beyond(h.mark!.shape, p), 'strike').toBeLessThanOrEqual(SLACK);
+          fills(h, 'strike');
           fronts.add(h.mark!.shape.kind === 'box' ? h.mark!.shape.x : 0);
         }
       }
