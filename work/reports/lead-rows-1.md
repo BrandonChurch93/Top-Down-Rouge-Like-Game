@@ -300,3 +300,148 @@ A row in two bins is written with both, the first being what closes most of it.
 - O908 (the lead), a Resume followed by a new Pause where every frame is over the stall length. **E-close.**
   Already said by the lead: "goes to the manager as a fact of the plan's rule; nothing is built for it"
   (STATED).
+
+## Rows 81 to 120 (O951 through O1359), written Dec 10, 2026, 4:30 AM MT
+
+ONE LINE THAT SETTLES WHOSE MANY OF THESE ARE: `kit/addenda/026-the-lead-is-its-own-manager.md` main l.8,
+"(a) Where the kit, an addendum or a mail says Project Planner or the manager, read: the lead. A question
+that the plan or the kit leaves open about the game itself (point 2) is yours." Every row below whose wait
+begins "to rule what this row held for the manager" is by that line the lead's own reading and no one
+else's; they are marked "by 026 (a)". Row O1256 holds them as one work.
+
+- O951 (the lead), few Sand Ridges stand in a real ride, and the body that lays a ridge crumbles it.
+  **E-close, by 026 (a).** Built as worded; its owner's pick is to leave it. The measure is of a scratch
+  counter, not committed; the fresh one of the Land 4 team has no test (STATED). Nothing is built for it.
+- O954 (boss_builder), the second warden's own open stagger has no word a scene can read. **A.** 29f34c81,
+  1d187494, 27fdbee6, fac5da5b and b319bc90 are all under main (29f34c81 and 1d187494 checked by hand as
+  well as by script). `src/sim/contract/types.ts` main l.2183 `openIds?: number[];`; `src/sim/boss/index.ts`
+  main l.3886 to l.3910 fills it, with its PICK at l.3895 (every body open beside the struck warden is
+  named, where the plan names the struck warden alone; yes by the lead, STATED). The row's wait still says
+  "held ... and not taken": it is older than main.
+- O971 (elites_builder), the built rim of the two elites is over 1 px a side wider than the approved
+  picture's gold line. **C, the look of O1021.** No line of the elites' folder draws the rim (STATED by its
+  builder); the built gold is the plan's width and the picture's gold falls under one pixel at the sheet's
+  scale (MEASURED by the bodies builder). Whether anything follows is answered by the same look as O1021.
+- O1021 (bodies_builder), the elite rim in device px, one sheet for Brandon. **C, then D.** 6ae5b8f5 and
+  9fc3e0a5 are under main. The lead looks first at the two pictures: the built rim beside a rim of 1 px
+  gold and 1 px dark; then Brandon, "whose word can replace the rule". The second picture is the body alone
+  on the proof page, not a still of a fight (STATED). The sheet's name is not in the row.
+- O1033 (screens_app_builder), one table: which variants of the boss's bar the game draws, and each block's
+  foot. **E-close, by 026 (a).** 28dd82c2 is under main. The table is "Rev M, section 1" of his report
+  (STATED); I did not find it under that heading in `work/reports/screens_app_builder.md` on main, NOT
+  PROVEN. Left: the lead's reading of it.
+- O1038 (capture_replay_builder), the sixteen stills and the six films of addendum 019. **E-act, then D.**
+  They are with the lead (mailed Dec 4, STATED) and go to Brandon; whether they have gone is in no line the
+  keeper holds.
+- O1056 (effects_painter), the burst at a death is gone with the blight's puff under the cap. **E-date.**
+  The look sample of Phase 3; nothing is built before it (owner's pick). A look, the sheet, then.
+- O1066 (scene_builder), whether the Moth's lane stays drawn while the Moth flies it. **E-close, by 026
+  (a).** Already ruled by the lead, 7:51 AM MT, Dec 4: "the lane behind him is left cleared" (STATED). Left
+  UNKNOWN by the scene builder: which item draws a thin line from the Moth toward the knight in the dive's
+  still.
+- O1067 (boss_builder), the Moth's fight, his half. **E-close, by 026 (a).** His answer stands in
+  `work/reports/boss_builder.md` main l.7235 to l.7241: on a tick of the dive the hazard's `shape` is the
+  leading band alone, and what lies behind the band "hurts nobody: spent". 1530f206 is under main. Nothing
+  of his to build is named.
+- O1104 (the lead), one line for the requests' file: how the painter lays a part that stretches, and a
+  plate with a unit. **E-act.** The line, or the word that none is owed. I found no such line in
+  `kit/REQUESTS.md` on main (searched "stretch", "plate with a unit"; R5 at l.21 is the nine-slice door and
+  older).
+- O1108 (scaffold_builder), addendum 021, rule 9, NOT STOPPED: the token's own write by a page that fell
+  silent in the middle of its taking. **E-close, by 026 (a); D for the stronger way.** No cure is built or
+  asked; the measure is given with test (c); a store that itself refuses a late write is on Brandon's list
+  by the addendum (STATED).
+- O1109 (scaffold_builder), Retry save after a blocked store writes memory over the brought copy.
+  **E-ruling.** d769ecfe is under main, and by its own paths that commit moves his report alone. The
+  question: whether the build ("Retry save over a moved account writes nothing"), which was not in the
+  addendum's order, is kept. I did not find its test by those words under `tests/app/save` on main, NOT
+  PROVEN.
+- O1110 (scaffold_builder), a page with one writer on a store whose plain name holds no account. **A on
+  trial/t63, not yet on main.** cd06a242 and 08a91835 are under t63 and not under main.
+  `src/app/save/saves.ts` t63 l.94, l.95: "OWED O1110): where the store's token names a holder whose own
+  name holds an account, the one writer goes on as" that holder. `tests/app/save` 218 passed by his measure
+  (STATED, not run by me).
+- O1122 (the lead), one line for `kit/REQUESTS.md`: a door of the scene's sink that lays a shape of many
+  corners as one part. **E-act.** His yes is given (5:54 AM MT, STATED); the line is not in `kit/REQUESTS.md`
+  on main by my search ("corners", "polygon"). Then the scene's door, then the marks painter.
+- O1131 (scaffold_builder), a page that is blocked and loses the claim keeps no memory for an export. **A on
+  trial/t63, not yet on main.** 89d0086a, 67a96c66, 3bfa4d0a, 5c57626f and aa1a8ae4 are under t63 and not
+  under main; 67a96c66 moves `src/app/save/saves.ts`, whose t63 l.776 reads "OWED O1131 (exact-rules l.131,
+  H7: "If shared progress changed while blocked, do not overwrite it". Ruled by the lead: the stored wallet
+  shows (STATED).
+- O1138 (the lead), the two chests' bodies come out at two scales. **E-close.** Ruled: no box grows
+  (BUILD-55, `work/manager/BUILD-55.md` on main, STATED by the kit painter; I did not read its line). What
+  a player sees where the chest changes size is the screens app builder's.
+- O1147 (effects_painter), three looks of effects: the rot's second take, the frost's breath, the steel
+  pulse. **E-date; C then.** The look sample of Phase 3 (owner's pick). Takes and films.
+- O1165 (the lead), a line that went to Brandon in a status was measured on a scratch tree; corrected on
+  the handed sha. **E-act, by 026 (a).** The correction goes into a status of the lead's; whether it has
+  gone is in no line the keeper holds.
+- O1175 (the lead), no part of the tree says where the lance's point is in each facing. **A for the point;
+  E-ruling for the rest.** e464baa4 is under main. `src/world/rider/index.ts` main l.747
+  `export function lanceAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan())`.
+  Left: the lead's word on where the thrust's paint begins, asked by the knight's painter with its pick.
+- O1190 (the lead), the manager's files to lay on main. **A.** On main:
+  `kit/addenda/026-the-lead-is-its-own-manager.md`, `work/manager/BUILD-57B.md`, `work/manager/BUILD-58.md`
+  (and BUILD-56, BUILD-57). What the row still names as not done is the keeper's own laying of rows from
+  those files.
+- O1213 (scene_builder), whether the cut of the lower wall's gate by the wide window's lower side is the
+  stand-in's alone. **E-act (one line to ask, or to answer).** Whether it was asked of the scene builder is
+  in no line the keeper holds. By 026 (a).
+- O1214 (the lead), the briefs: the stop at twelve takes said as Decision 132 words it. **E-ruling, his
+  own.** His mail of 7:23 AM MT, Dec 4, said to leave every brief; BUILD-53, an hour later, says to word
+  them; which stands is his.
+- O1217 (no owner named), what is drawn of a Freeze on a body under ground. **A.** `kit/REQUESTS.md` main
+  l.152, R136: "the mapper's row O1217, ruled YES by the lead Dec 5, 2026, 3:54 AM MT | the scene agent |
+  `src/scenes/level/` | No frozen status item is listed for a body under ground; the scene keeps it."
+- O1219 (the lead), two lines for the status he writes: generated pictures, and a play copy with no chest
+  drawn. **E-act.** His own status; which status first carried the new line is in no line the keeper holds.
+- O1221 (effects_painter), three takes of effects ordered anew or allowed. **E-date.** The look sample of
+  Phase 3 (owner's pick); beside O1147.
+- O1224 (the lead), things BUILD-55 and its fellow ask of the lead. **E-ruling and C, his own.** Three: the
+  ruling of the other states that cannot be struck (row O1196, when the owners' list is in), the count by
+  locks of rides (when rides on the walled fields exist), the look at the stills and films of addendum 019
+  (row O1038).
+- O1232 (the lead), sheets received and not yet looked at whole, update 25. **C.** His own list; the
+  painters' rows that wait on that eye say so each (O1187, O1147, O1199). Later list: O1285.
+- O1233 (the lead), what a ride holds and never draws, and who builds its letting go. **E-ruling, as O619.**
+  Decision 271 (b) rules the order of the levers and names no builder (STATED); the six lines of the check
+  the sandbox prober proposes are unanswered.
+- O1256 (the lead), what the end of the manager's seat leaves on the lead. **E-act, standing.** The 54 rows
+  "to rule what this row held for the manager"; their ids are in `work/reports/phase1_mapper-held.md` on
+  `agent/parts` (STATED). This file sorts the ones in its part, marked "by 026 (a)".
+- O1261 (scene_builder), the top of what stands by column, and a word telling a flat picture from a
+  standing one. **E-date, the landing.** f3cda40c stands in the lead's list of the round after the third in
+  the place of 5fa9adb3 (his mail of 3:31 AM MT, Dec 10, STATED). None of the three shas is in my clone,
+  so nothing of it is read by me.
+- O1268 (no owner named), the shade as a layer of its own over the marks at the upper wall. **E-date.** "For
+  the look sample, no order" (the lead's own words, STATED).
+- O1285 (the lead), looks the lead owes, update 26. **C.** `kit/PROGRESS.md` main l.3105, item 176, "What
+  waits at update 26, after the forty-fourth status". The sheets are named there, not in the row.
+- O1288 (the lead), after the landing of `trial/t42`: the copy for Brandon's play and the whole gate read
+  on the landed main, on which Phase 2 closes or does not. **E-act.** d45fe8dc is under main and long
+  behind it. The gate's reading of that day and the proof by play are his; whether the row should now name
+  a later main is his to say.
+- O1295 (giants_painter), the Giant Sandstone Golem's flinch sheet. **E-ruling, on a look.** His word on
+  the painter's pick: keep the second take with a factor of its own for each of its two keys, which needs a
+  new thing in `build.py`; by his own condition the take is not kept as it is (STATED).
+- O1306 (no owner named), the Great Roc's downdraft, two numbers for the tuning of land 4. **E-date.** Phase
+  4. Then it is mine to measure (`src/sim/boss/skylord-la4.ts`), on the riders builder's test riders, by
+  the lead's ruling of 11:03 PM MT (STATED).
+- O1308 (the lead), a rule on the addenda: the reading of a newer addendum over an older one's setting.
+  **E-date.** It waits on the first addendum that changes an older one's number by naming its setting; not
+  built before (ruled, STATED).
+- O1311 (floors_builder), the upper gate of land 1, the gate as a way through the wall. **E-ruling.** The
+  question, one word: must the game's own page with the cut in it be shown on a built site of main, or
+  does the working look served from the source (four windows, the fifty-first sheet) do. 41397d83 is not
+  in my clone. A look of Land 1; then the threshold (row O1362).
+- O1315 (scene_builder), R129: the War Banner's outline. **A on trial/t63, not yet on main.** bc65ef1c,
+  9dc54b2b, cc5a7961 and 72f5b52c are under t63 and not under main; 72f5b52c moves
+  `src/scenes/level/model.ts`. Seen in one ride and the octagon in none, by his line (STATED).
+- O1326 (the lead), Brandon asks to be told when a playable version is out. **E-act, to D.** What counts as
+  one is the lead's to say.
+- O1359 (no owner named), two lines of the plan differ on the Bombardier's re-supply. **E-ruling, by 026
+  (a); D if he will not rule the plan.** `game-plan/boss-cards/LA1-borderland-keep.md` main l.78: "what an
+  attack takes off the body comes back in the rest or opening that follows, never during a tell";
+  `game-plan/sound/cues.tsv` main l.322, B010: "the kegs come back onto the frame in the recovery". The
+  build stands on the bosses' line as a marked PICK (STATED).
