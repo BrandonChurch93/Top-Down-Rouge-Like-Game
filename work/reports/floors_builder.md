@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 9:34 AM MT: O2702, THE SCENE BUILDER'S CURE IS WRITTEN (13f722a8, his mail of 9:29 AM); MY GUARD OF BED (a) WITHDRAWN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SCENE BUILDER, 9:29 AM MT (STATED): ROW A is cured in 13f722a8ab357d244c30cb9fa0377fd4e7768699 on agent/scene-dead (over main 57b00891; his own red 07bf8d93 under it, tests/scenes/level/chest-after-death.test.ts). With my file of e645f3c4 laid in his tree and taken out again: GREEN passed; ROW A turned (0 of the 74 steps before the fade have the chest); bed b passed; bed a FAILED at its last expect (21 steps from 21558 on with no chest). He does not carry my file in his head (my line stands over main, the same file added in two lines would clash at the join) and asks me to turn the mark and take the row out in a sha of my own.
+- HIS READING OF THE BOUND, which I take: the scene cannot hold it. Where the knight comes into reach on a tick of the world the rules touch and open in one step (my bed b), so no picture lies between; and under the pick the step of the kill itself has the knight out of reach and no chest. My bed (a) laid the knight by hand while the world stood through the freeze, which no ride does. MY PICK OF FB23's QUESTION 1 IS WITHDRAWN (the scene shows a chest the knight stands in reach of): nothing in play is served by it. The bound, if it is to be held, is the rules' (the touch waits for the fade): the lead's to rule; the scene builder sent the rules' owner one line.
+- IN THIS COMMIT: tests/world/floors/giant-chest-after-fall.test.ts: the last expect of bed (a) is taken out (the guard) and two put in its place that say only what the rules do (the world stands at the kill's tick on every step before the opening; the chest opens on the first tick it goes on); the head says the pick is withdrawn and gives my yes to whoever cures the rules to rewrite the lines of both beds in that sha. ROW A's mark and row stand as they were (the cure is not on this line).
+- MEASURED on the tree of this commit, each job alone, 9:31 to 9:34 AM: the test alone (`GIANT_CHEST=all`): 4 tests, 3 passed, 1 expected fail, 0 failed; the same figures as at 9:00 AM (kill step 21558, fade step 21632, gone step 21646; 74 of 74; bed a opens 21 steps and 1 tick of the world after the kill). `node tools/skips.mjs --check` PASS (154 places, 154 rows); pre-push PASS (tests/tools 40 files, 751 passed; tests/sim/contract 123 files, 907 passed; the data set EQUAL); tsc 0.
+- src/data/MANIFEST.json does not move; no stored ride moves.
+
 ## Dec 10, 2026, 9:06 AM MT: ROW A IS THE KEEPER'S O2702; THE ROW OF THE KEPT LIST SAYS SO
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

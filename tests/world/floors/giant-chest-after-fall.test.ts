@@ -33,15 +33,20 @@
 //   2. THE RED (it.fails, the row of tests/tools/skips.list.ts): from the step of the kill to the last step his
 //      body is drawn whole, the chest is in no picture.
 //   3. THE BOUND (fb27: "a chest that the knight can take must be seen; if the rules let it be taken before it
-//      is shown, say so in your mail"), MEASURED AS THE RULES STAND on two beds laid by hand on the same ride:
-//      a. the knight laid on the chest's place the step after the kill: the rules open the chest while the
-//         giant's body is still drawn whole (before the pick would show it). Held with it, as the bound: the
-//         chest is in the picture of every step from its drop to the step before it opens.
-//         PICK (fb27 names the bound and no form of it; game-plan/GAME-PLAN-exact-rules.md l.47, "Touch opens
-//         it"): a chest the knight stands in reach of is listed. To undo: the one expect that says so.
+//      is shown, say so in your mail"), MEASURED AS THE RULES STAND on two beds laid by hand on the same ride.
+//      No expect of them holds a rule; whoever cures the rules (a touch that waits) rewrites the lines of both
+//      beds in that sha, with my yes given here:
+//      a. the knight laid on the chest's place the step after the kill (by hand: the world stands through the
+//         freeze): the rules open the chest on the first tick the world goes on, while the giant's body is
+//         still drawn whole (before the pick shows it).
 //      b. the knight laid on the giant's place on the step of the kill: the chest drops and opens in that one
-//         step and is in no picture at all, today, before any cure. No expect holds that as a rule: the test
-//         says what the rules do, and whoever rules on the bound rewrites the bed's lines in that sha.
+//         step and is in no picture at all, before any cure.
+//      A PICK OF MINE WITHDRAWN (Dec 10, 2026, 9:29 AM MT, on the scene builder's reading of his cure): bed (a)
+//      also held "the chest is in the picture of every step from its drop to the step before it opens". The
+//      scene cannot hold that: where the knight comes into reach on a tick of the world the rules touch and
+//      open in one step (bed b), so no picture lies between; and under the pick the step of the kill itself
+//      has the knight out of reach and no chest. The bound, if it is to be held, is the rules' (the touch
+//      waits for the fade): the lead's to rule.
 // `GIANT_CHEST=all` prints the steps and the ticks.
 // The fade is READ FROM WHAT THE PAINTER LAYS (the first step his strongest picture is paler than at the kill),
 // not from a tick of the plan: no number of the game and no name of a thing is typed.
@@ -49,7 +54,6 @@
 // (tests/scenes/level/stored-ride.ts), at the data's `field_zoom_start` as it stands and with the other start.
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -218,25 +222,24 @@ describe('the first giant\'s chest and the show of his death (the lead\'s fb27, 
     expect(before.filter((s) => s.chest).map((s) => s.step), 'the steps before the fade with the chest in the picture').toEqual([]);
   });
 
-  it('THE BOUND, a (measured as the rules stand): the knight laid on the chest\'s place the step after the kill: the rules open it while the giant\'s body is still drawn whole; and the chest is in the picture of every step from its drop to the step before it opens', () => {
-    const reach = settingNumber('pickup_collect_radius_L');
+  it('THE BOUND, a (measured as the rules stand, no rule held): the knight laid on the chest\'s place the step after the kill: the rules open it on the first tick the world goes on, while the giant\'s body is still drawn whole', () => {
     const bed = watch((n, kill, sim) => {
       if (kill === null || n !== kill.step + 1 || kill.dropped === null) return;
       sim.state.rider.pos.x = kill.dropped.x;
       sim.state.rider.pos.y = kill.dropped.y;
     }, (seen, kill) => seen[seen.length - 1]!.opened || seen.length > ride.seen.length || kill.dropped === null);
-    // The bed is the ride's: the same kill on the same step, the chest at the same place, the knight within the rules' reach of it.
+    // The bed is the ride's: the same kill on the same step, the chest at the same place.
     expect([bed.kill.step, bed.kill.tick, bed.kill.id]).toEqual([ride.kill.step, ride.kill.tick, ride.kill.id]);
     expect(bed.kill.dropped).toEqual(ride.kill.dropped);
-    expect(reach, 'the rules\' reach of a thing on the ground').toBeGreaterThan(0);
     const last = bed.seen[bed.seen.length - 1]!;
     // MEASURED AS THE RULES STAND: it opens, and on a step his body is still drawn whole, before the fade the pick names.
     expect(last.opened, 'the chest opens on the bed').toBe(true);
     expect(bed.seen.length - 1, 'the step it opens, counted from the kill').toBeGreaterThan(0);
     expect(bed.seen.length - 1, 'the step it opens against the step of the fade on the ride as stored').toBeLessThan(fade);
     expect(last.body && last.strength === bed.seen[0]!.strength, 'his body is drawn whole on the step the chest opens').toBe(true);
-    // THE BOUND: a chest the knight can take is seen. PICK (the header, 3a): listed at every step before it opens.
-    expect(bed.seen.slice(0, -1).filter((s) => !s.chest).map((s) => s.step), 'the steps from the drop to the opening with no chest in the picture').toEqual([]);
+    // The world stood from the kill to the step before: the chest opens on the first tick it goes on.
+    expect(bed.seen.slice(0, -1).every((s) => s.tick === bed.kill.tick), 'the world stands at the kill\'s tick on every step before the opening').toBe(true);
+    expect(last.tick, 'the world\'s tick on the step it opens').toBeGreaterThan(bed.kill.tick);
     if (process.env['GIANT_CHEST'] === 'all') console.log(`GIANT CHEST, bed a: the chest opens ${bed.seen.length - 1} steps and ${last.tick - bed.kill.tick} ticks of the world after the kill; the fade stands ${fade} steps after it on the ride as stored`);
   }, BED_MS);
 
