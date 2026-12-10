@@ -98,6 +98,18 @@ export interface RunFacts {
    * screens helper laid in the build's files of the prompt.
    */
   promptCaps?: { by: 'keys' | 'pad'; on: string | null } | null;
+  /**
+   * WHAT AN END OF THE RIDE BY THE PLAYER'S WORD WOULD BANK NOW (the lead's order of Dec 9, 2026, 12:53 AM MT,
+   * row O2199: "the three say what the end will bank; the rate read from the data, no 0.75 written in the
+   * binder"): the whole gold End the run or a Restart keeps of what the ride has collected (game-plan/
+   * SCREENS-run.md l.1099 to l.1100; game-plan/GAME-PLAN-exact-rules.md l.103, G6), as the field banks it
+   * (src/sim/field/index.ts `settleRun`: "End the run and Restart: the death share only"). The app's word
+   * (src/app/core.ts, after each step), since a binder works out no rule; tests/app/kept-prompt.test.ts holds it
+   * equal to the rules' own `runEnded { bankedGold }`. The Leave prompt, the End the run confirm and the
+   * Restart confirm say it (src/ui/binders/pause.ts `bindPrompt`). Absent: a state bound by hand, which says
+   * what it said before the order.
+   */
+  endKeeps?: number;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

@@ -24,6 +24,107 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 195: THE KEY `ticks` IN THE TEST'S KINDS AND ITS LIST OF DRESS WORDS, AHEAD OF THE CONTRACT'S WORD. ONE SHA OVER THE TAKEN 0b9bcb70, ONE TEST FILE (the contract builder's ask of 3:05 PM MT; 3:09 PM MT, Dec 9, 2026, clock read; 9,219 working minutes)
+
+THE TAKE BEFORE IT (the lead's mp31, 2:55 PM MT), STATED by him: 0b9bcb708e0f6336e0cee8b81489b1bd999a6d7c (MARKS 194) TAKEN, rides round B in the place of 1236f5a5. "(1) YES to PICK 78 (a), the word ticks, as dive was ruled: ordered of the contract builder into DANGER_MARK_KINDS (ct33), then of the boss builder on the Quakes mark (bb11), both for the round after B; add its key to your footprints test when the contracts sha is named to you. PICKS 78 (b) to (f), 79 and 80 are inside your piece and stand. (2) ONE LOOK of mine, no order: at the computers size the twelve arrowheads read small and few against the whole band between tell 25 and 75. If your own eye at true size agrees, a cure is yours to try before the word is written on the Quake ... (3) NEXT as you picked."
+
+THE ASK, STATED by the contract builder (3:05 PM MT, direct): he lays `ticks` in DANGER_MARK_KINDS right behind `dive`, a family of its own with no front (markFamilyOf('ticks') is 'ticks', markFrontOf null); with the word in the contract's list and no key in KINDS of this test, tsc is red at its l.56 (TS2322); "Please lay your two lines (the key in KINDS, the word in PAINTED_DRESS) AHEAD of the contract, over your 0b9bcb70, and name me the full sha in one line; I merge it under mine, so the one head is green by tsc."
+
+THE ORDER OF THE TWO, SAID PLAINLY: the lead's word was the key "when the contracts sha is named to you"; the contract builder asks it AHEAD, as `dive` went at MARKS 185 by the lead's own order of 10:17 AM. I laid it ahead: the test is green without the contract's word (KINDS is typed `Record<MarkKind, true> & Record<string, true>`; the family of a word with no point is the word itself, READ in src/sim/contract/marks.ts l.63), nothing of `src` moves, and it spares one round of mails. If the lead wanted it only behind the contract's sha, this sha is the one to send back.
+
+WHAT THE SHA HOLDS: `tests/world/marks/footprints.test.ts` and this block. No file of `src`. No MANIFEST, no stored ride (MEASURED by the sha's two paths).
+- The key `ticks: true` in KINDS, on a line of its own behind `dive` (where the contract builder says the word will stand).
+- `SHOCK_TICKS.word` (read from the painter, numbers.ts) in PAINTED_DRESS; `ticks` in the test's own MAKERS, with their count said (eleven); the title names it.
+- ONE TEST MORE (12 from 11): a round mark that carries `ticks` is read as the kind `ring` is: square ends as a ring's (none), no patch, a family of its own word.
+
+MEASURED on my machine (logs in `out/work/marks/a3/`, git-ignored):
+- RED FIRST, 3:08 PM, the key alone: `footprints.test.ts` 1 failed, 10 passed of 11: "the kind ticks: expected [] to have a length of 1" (`ticks-red.log`).
+- GREEN: 12 passed of 12 (`ticks-green.log`).
+- ON THE SHA'S OWN TREE (the Fissure piece's files set aside by a stash and put back): `npx tsc --noEmit -p .` exit 0, no line (`ticks-tsc.log`); `footprints.test.ts`, `limits.test.ts`, `reduce-motion.test.ts`, `shock-ticks.test.ts`: 4 files, 155 passed of 155 (`ticks-sha.log`).
+- NOT RUN: the LIST (one test file moved and no file of `src`; the whole marks folder was run at 3:03 PM on the tree before these lines: 2,988 passed, 1 failed of 2,989, the one a count of mine that the Fissure piece restates, `out/work/marks/a3/marks1.log`), the build, any picture.
+
+LOOKED AT: nothing painted. NOT LOOKED AT: the contract builder's tree (his word is STATED).
+
+ALSO IN (no answer owed, STATED by their writers):
+- The scene builder, 3:07 PM: db2154690d44e39b4cdbf3d763d0bd31847579b6 on agent/scene-dead over main 988badfc, my 1236f5a5 merged under. level.hazard, level.warning and level.arena STAY lines of STAND_INS and stand in FALLBACKS, state `fallback` in the register (`built` was refused by tests/tools/parts-rule.test.ts l.267 to l.270); my point is kept by a list of its own, FALLBACKS_NO_PACK of src/scenes/level/standins.ts, held by tests/scenes/level/fallbacks.test.ts. level.number is a fallback in the same head (the lead's sc46). level.enemy.health "is left a stand-in until you ask". MARKS 187 (LA1.4, the pale ring at the Gargoyle) is still owed by him: he holds no ride of LA1.4. NOT READ by me in his tree.
+- The keeper, 2:50 PM: OWED rev 219 (874784f8 on agent/phase2-map): ten rows of mine wait on nothing, my pick stands on each: O612 O626 O658 O1484 O1730 O1738 O1841 O1978 O2238 O2320. MY PICK OF THEIR ORDER, with its reason: the rows a player of the look sample meets first; so the Quake's ticks (the lead's look, mp31 (2)) behind the Fissure that was under my hand, then O2238's next (A4 CLAMP), and the nine others behind those.
+
+
+## MARKS 194: THE TICKS OF A SHOCKWAVE RING, WAY A, BUILT ON A WORD OF MY OWN (`ticks`) AND NOT WIRED: THE OGRE'S QUAKE STOMP, THE ONE DANGER MARK OF THE LOOK SAMPLE'S LEVEL WHOSE TELL IS NOT PAINTED IN THE PLAN'S FORM. A FAILING TEST FIRST. ONE SHA OVER THE TAKEN 1236f5a5
+
+Written 2:41 PM MT, Dec 9, 2026 (clock read; 9,191 working minutes). Over 1236f5a5eb551bf4750d7b75e19c66c9302408a8 (MARKS 193; TAKEN, thing 432, by the lead's mp30), which stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (fetched 2:31 PM MT and again at 2:41 PM before the push: unmoved both times, so there is nothing to merge).
+
+THE LEAD'S mp30 (2:08 PM MT, STATED by him): 1236f5a5 TAKEN; "Your four picks stand"; the scene builder strikes level.hazard, level.warning and level.arena from the register in one sha with his own list; level.ring is the effects painter's; level.number: the look sample's keeper sets its owner; the Chill pip as asked of the sheets builder, O2039 open until then; "Your next row by your own pick: right."
+
+THE ROW AND WHY (my pick by Rule 24 (6); the look sample first, mp29): row A2 of my count of lands 2 to 8 (O2238), taken FIRST because its first card is the boss of LA1.1, the look sample's own level. To find it I rode LA1.1 through the rules (MEASURED: out/work/marks/count/tally2-LA1.1.json, 39,304 steps, 120 hazards, 14 rows) and set each row beside its card. READ between 2:07 and 2:20 PM MT (the two lines marked * read again at 2:33 PM; the others not read again):
+
+| who | the attack (hazards in the ride) | shape, the word it carries | the plan's form | painted today | a gap |
+|---|---|---|---|---|---|
+| event | Landing ring (22) | circle, no word | way B: a Disk's fill from the centre | so | none |
+| event | Ring (3) | ring, no word | way B: the radial fill | so | none |
+| event | Stampede lane (5) | lane, `stampede` | the Stampede's lane | so | none |
+| Giant Boar Raider | Giant Hook (3) | sector, no word | a Cone's crescent | so | none |
+| Giant Boar Raider | Warcry Rally, G1 (1) | ring, no word | FX6-9, way B, and the entry marks | so | none |
+| Ogre | Breaker Charge, B1 (2) | lane, `lane` | the card words "two chevrons running along it"; RULED way B and no word (the contract's T50, src/sim/contract/types.ts l.1128) | way B | none (ruled) |
+| Ogre | Overhead Smash, B2 (1) | circle, no word | the card: the fill "closes from the edge toward the centre"; the settings' Disk law (GAME-PLAN-settings.md l.133, LR464 (3)): from the centre out | from the centre out | PICK 79 below |
+| Ogre | QUAKE STOMP, B3 (1) | sector with its hole, NO WORD | * "Shockwave ring (FX6-8, way A, LR217) drawn as its full path ... Short ticks run outward along the band" (ENEMIES-bosses.md l.280) | way B's radial fill, growing from the hole | THE GAP: this piece |
+| Boar Raider | Hook (2) | sector, `none` | no ground mark (LR467) | none | none |
+| Gargoyle Hound, elite | Crossing Pair (2) | lane, `chevrons` | chevrons | so | none |
+| Gargoyle Hound | Cut-in (42) | lane, `none` | no ground mark | none | none |
+| Ironclad Captain | Heavy Cleave (18, two rows of the ride) | sector, no word | * "Cone ... bright crescent sweeps outward from right falchion side to far left edge" (ENEMIES-elites.md l.54) | the Cone's crescent | PICK 80 below |
+| Ironclad Captain | Shield-Wall Rally (18) | circle, `aura` | the aura | so | none |
+
+So ONE mark of the look sample's level lacks its form: the Quake's ticks. Its hazard carries no mark word (READ: src/sim/boss/index.ts, layTell writes a mark for a run's lane alone) and its shape is a sector, so the ticks need a word; the contract's list has none for the dress of FX6-8 (READ: src/sim/contract/types.ts, DANGER_MARK_KINDS).
+
+WHAT IS BUILT (src/world/marks/, mine; NOTHING IS WIRED: no maker writes the word, the game's pictures are as before):
+- src/world/marks/numbers.ts: the block SHOCK_TICKS with PICK 78: the word `ticks`, the step 24 degrees, the tick's size (the Dive's ruled arrowhead, 0.29 L long, 0.24 L across), the least run.
+- src/world/marks/shock.ts (new): ticksRoom (whether a mark can wear them and how: the ways of the ticks and the two ends of the run) and shockTicks (the surrounds, then the arrowheads).
+- src/world/marks/dive.ts: the arrowhead's dark surround taken out of divePair into headSurround, exported, so that the two forms lay ONE tick; what the Dive lays is unchanged (MEASURED: tests/world/marks/dive.test.ts, 13 of 13).
+- src/world/marks/paint.ts: ticksOf (the word on a tell's item: the run's share, Reduce Motion's steps), a thirteenth ask of paintDanger, and in the front: the ticks IN PLACE of the growing fill, its head's arc and its glow; where the mark cannot hold them (a lane, a cone, a ring too small) it wears what it wears without the word.
+- tests/world/marks/shock-ticks.test.ts (new, 9 tests).
+- tests/world/marks/reduce-motion.test.ts: my guard of where the Reduce Motion bit is read went RED in the first run of THE LIST, as it should (paint.ts names the bit six times where it said five: ticksOf reads it), and is RESTATED with its date and its reason, as it was for the swept edge, the teeth and the Dive (out/work/marks/a2/list-first-1-red.log: 1 failed, 3,914 passed).
+
+A FAILING TEST FIRST: out/work/marks/a2/red.log (2:21 PM MT: with the numbers' block alone and no painter, 7 failed and 2 passed of 9). A SECOND RED after my own first stills (below): out/work/marks/a2/red2.log (2 failed, 7 passed: the run's end). GREEN: out/work/marks/a2/green2.log (2 files, 22 passed).
+
+WHAT THE FIRST STILLS SHOWED, AND THE CURE BEFORE ANY SHA (MEASURED, LOOKED AT: land 1, the computer window and the upright phone, the tell's end): my first build ran the ticks to the mark's PAINTED rim, the outset (0.47 L) beyond the card's edge, as PICK 59 runs a lane's chevrons. The Quake's band runs "out to the ring wall" (6 L, the ring's own radius), so its painted rim lies under the wall's palisade: at the tell's end NO tick was to be seen in either window (kept: out/work/marks/a2/first/hidden-under-the-wall.png and the two stills beside it). Cured: the run ends where each point's surround touches the CARD's own edge, the last ground the band hurts. The stills of the sheet are of the cured build.
+
+MY PICKS (Rule 24 (1); each a look or a gap of the plan inside my files):
+- PICK 78, the form (src/world/marks/numbers.ts holds it whole):
+  (a) the word `ticks`: MINE UNTIL RULED; the contract's T53 names no word for the dress of FX6-8.
+  (b) the glyph: the approved pictures' ARROWHEAD (FX6-8_m1 to m3, LOOKED AT: two pale arrowheads on a filled round's rim), at the size the lead ruled for the Dive (Dec 9, 8:42 AM MT: the pictures' arrowheads over the fixture's lines), pointing OUTWARD, the way the band runs, each in a round dark surround. The fixture's ticks are short lines (research/round6/tools/mark_paint.py l.300 to l.305); the pictures show no hole and no gap of 70 degrees and are older than the card's band, so of the pictures the glyph alone is taken, and the band, the hole and the gap are the card's.
+  (c) how many and where: on ONE circle about the mark's middle, 24 degrees apart (the fixture's step), the row centred in the band: 12 on the Quake, 13 degrees from each side of its gap, NONE IN THE GAP; on a whole ring 15, evenly round, one at 12 o'clock.
+  (d) the run: evenly with the tell, from where the ticks first stand whole (clear of the hole's two lines, of one another and of the band's sides) to the card's own edge at the tell's end. MEASURED on the Quake: the circle of their middles runs from 0.871 L to 5.824 L.
+  (e) the footprint stands whole from the tell's first frame, with its wash and its two edge lines unbroken: no break in the rim; the gap is the way out.
+  (f) Reduce Motion: the circle stands at the data's three steps (0, 50 and 90 percent of the run, chevronStep) and at its end at the tell's end.
+  (g) NOT BUILT: a tick that runs INWARD (the lords' five cards of this class, ENEMIES-lords.md l.228, l.261, l.439, l.450, l.495) and a second word for it; the Titan's four gaps of 40 degrees (one gap is read from a sector; four need the maker's shape); the hole of LA7's strip is cut as every piece is cut (tested with a hole, not looked at on LA7).
+- PICK 79, the Overhead Smash: the settings' Disk law stands over the card's phrase (the fill from the centre out, GAME-PLAN-settings.md l.133), as every Disk of the game is painted; no line changed.
+- PICK 80, the Heavy Cleave: I read "sweeps outward" as the Cone's own crescent on its way out from the apex (GAME-PLAN-settings.md l.135) and "from right falchion side to far left edge" as its breadth; no swept edge (the contract's `sweep`) is asked of its maker; no line changed.
+- The order of my rows: A2's first card before A3 to A7, by the look sample.
+
+MEASURED ON THE FINAL TREE (each heavy run niced and alone, on my machine):
+- tests/world/marks/shock-ticks.test.ts: 9 of 9; with tests/world/marks/dive.test.ts: 22 of 22.
+- THREE CONTROLS, each made, run and taken out again (out/work/marks/a2/controls.log; the two files compared back byte for byte): the step 23 degrees: 2 failed; the arrowheads pointing inward: 3 failed; the run to the painted rim again: 2 failed.
+- The cost (out/work/marks/a2/measure.log, a scratch test made and taken out): the Quake's tell at its half with the word lays 109 pieces, without it 130, in both windows; a whole ring of 1 to 4 L 110 with it, 105 without.
+- `npx tsc --noEmit -p .`: exit 0.
+- THE LIST (244 files: the 243 of MARKS 193 and the new one; out/work/marks/a2/list-files.txt): 244 files passed, 3,915 tests passed (3,905 before: the 9 new ones, and one more in tests/world/marks/limits.test.ts, which holds a test a file that names a limit), exit 0, 236.08 s. The first run was 1 failed and 3,914 passed: the guard of reduce-motion.test.ts above, restated; the whole list was run again after it.
+- `node tools/skips.mjs --check`: PASS, 138 rows, exit 0.
+- `npm run build`: exit 0; 0 outside addresses that could be loaded (dist/ removed after).
+- NOT RUN: the whole npm test (the rule); npm run picks (it fails on my head by work/PICKS.md l.2674 and l.2675, the lead's file, known to him by mp28); the game through its door with the word (no maker writes it); a ride of a level.
+- NOT MEASURED: a real GPU (the stills are software drawing); the iPad's window; a land other than land 1; the ticks under a pack of bodies.
+
+MANIFEST AND THE STORED RIDES: NOT MOVED. No line of the rules, of the data or of a pack changed; no hazard of any ride carries the word, so every picture of the game is as it was (the word's branch is reached by the word alone: tested, "the strike, a lane, a cone and a ring too small for the run: as without the word", and the Dive's own test unchanged).
+
+WHAT A PLAYER SEES: TODAY NOTHING CHANGES. Once the word is on the Quake's hazard: the whole band is marked from the tell's first frame (its wash and its dark and pale edge lines, the gap of 70 degrees left clear), and in place of the red fill that grows out from the Ogre twelve pale arrowheads in dark surrounds slide outward on one circle, from just outside the Ogre to the ring wall, each point at the wall's foot when the tell ends and the band starts. With Reduce Motion they stand at three steps instead of sliding. The strike is as it is today.
+THE SHEET (a WORKING PICTURE by the guard, not a finished look): out/work/marks/a2/A2 built - the ticks of a Shockwave ring, way A - the Quake Stomp of land 1 - the word set by hand, nothing wired - a working picture - 3000x2872.png. 26 stills of the marks' dev page (lay `entry`), land 1, 1920x1080 at 106.67 px/L and 1179x2556 at 128.59 px/L, software drawing; no fault of the world's door, no error of the page. HAND-SET, said on the sheet: the hazard is laid by a scratch tool in the dev server's memory as the boss's frame lays it (a sector of 1 to 6 L, the gap 70 degrees, the tell 1.0 s), the word written by hand, the Ogre the page's stand-in body, and no file of the repo is changed by it (out/work/marks/a2/still.mjs, sheet.py). LOOKED AT: the whole sheet in four crops, every row; at the tell's end in both windows the ticks stand whole at the wall's foot. NOT LOOKED AT: the ticks in motion (no clip was made).
+
+WHAT REACHES BEYOND MY PIECE (asked of the lead in the mail of this sha; nothing of mine waits on it):
+1. the word `ticks` into the contract's DANGER_MARK_KINDS (the contract builder's file), as `dive` was ruled;
+2. the boss builder writing it on the Quake's hazard (a mark of the kind with the band's own shape, from the tell's first tick): a stored ride of a boss fight then moves by its hash, its pictures by the Quake's tell alone;
+3. when the word is ruled: its key in KINDS and PAINTED_DRESS of tests/world/marks/footprints.test.ts, as `dive` has (mine, one line each).
+
+OPEN OF MINE AFTER THIS: O2039 (the painted Chill pip, waits on the sheets builder's frame); O2226, O2227; O1471, O2124; A3 to A7 and the rest of class B; A2's inward ticks and the Titan's four gaps (above, NOT BUILT).
+
+
 ## MARKS 193: THE LOOK SAMPLE (THE LEAD'S mp29): OF THE IDS OF UNIT SAMPLE, THREE ARE THE MARKS' AND A PLAYER OF LEVEL 1 MEETS NO STAND-IN OF THEM; THE PROOF IS ONE NEW TEST. NO LINE OF THE PAINTER CHANGED. THE PAINTED CHILL PIP ASKED OF THE SHEETS BUILDER. ONE SHA OVER THE TAKEN fa790052
 
 Written 2:04 PM MT, Dec 9, 2026 (clock read; 9,154 working minutes). Over fa79005218b720af3bd620e4351ec0bc1ef48705 (MARKS 190; TAKEN, round A, by the lead's mp29), which stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (fetched 1:58 PM MT and again before the push: unmoved both times, so there is nothing to merge). The record's blocks MARKS 191 and 192 ride in this sha ("none for the record alone").

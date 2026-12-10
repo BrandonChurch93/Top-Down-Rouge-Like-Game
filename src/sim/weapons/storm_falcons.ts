@@ -190,7 +190,7 @@ export function flock(f: Fire, spec: Flock): void {
   f.own['birds'] = count;
   // One clock for the flock: a round is one dive of every falcon, the falcon k of count leaving k / count of
   // the dive cooldown into it (l.137, "spread evenly across the dive cooldown"), so each falcon dives once a
-  // cooldown. PICK (BALANCE-weapons.md l.71): the first round starts on the first tick the weapon is carried.
+  // cooldown. PICK (BALANCE-weapons.md l.75): the first round starts on the first tick the weapon is carried.
   let roundAt = ownNumber(f.own, 'roundAt', f.now);
   let round = ownNumber(f.own, 'round', 0);
   let k = ownNumber(f.own, 'next', 0);

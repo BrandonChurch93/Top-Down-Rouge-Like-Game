@@ -6,7 +6,8 @@
 //       the stills of one built site: in each of the four windows a ride of the door's own is ridden to its
 //       first chest (window.showcase.startRun from the stored ride's start, kept alive, the first card taken at
 //       each hand), and the game's own picture is taken through the page's true door for stills
-//       (window.showcase.gamePng) at the step the chest lands, at the first step of the show's peak and at the
+//       (window.showcase.gamePng) at the last step of the show's first part (the chest has struck and settled;
+//       PICK, named where it is taken), at the first step of the show's peak and at the
 //       first step of the summary that follows it. Each still is written as <folder>/<window>--<moment>.png
 //       with one record, <folder>/stills.json.
 //   node tests/app/chest-ground-sheet.mjs --today <folder> --new <folder> --out <file.png>
@@ -45,6 +46,8 @@ const CHUNK = 600;
 const FAR = 4000;
 const SEED = 1;
 const SHOW_FAR = 2000;
+/** A part's last step, counted from nothing, stands this far under its length. */
+const LAST = 1;
 /** The sheet's own cell, in px (a layout of this sheet, not of the game). */
 const CELL = { w: 300, h: 300 };
 const STILLS = 'stills.json';
@@ -108,7 +111,7 @@ async function takeStills(folder) {
         const read = () => p.page.evaluate(() => {
           const g = window.game;
           const show = g.core.ui().chestShow ?? null;
-          return { step: window.showcase.clock().step, screen: window.showcase.screen(), part: show === null ? null : show.part, overlay: window.showcase.clock().overlay };
+          return { step: window.showcase.clock().step, screen: window.showcase.screen(), part: show === null ? null : show.part, showStep: show === null ? null : show.step ?? null, showSteps: show === null ? null : show.steps ?? null, overlay: window.showcase.clock().overlay };
         });
         const still = async (moment) => {
           const at = await read();
@@ -119,9 +122,22 @@ async function takeStills(folder) {
           taken.push({ window: name, moment, file: path, sha256: sha256(bytes), bytes: bytes.length, width: picture.width, height: picture.height, meanLight: meanLight(picture), ...at });
           console.log(`chest-ground-sheet: ${name} ${moment}: step ${at.step}, ${JSON.stringify(at.screen)}, the show's part ${at.part}; ${path}`);
         };
-        // The landing: the step the chest's screen first stands.
+        // The landing: the chest's screen stands, and the show's first part is ridden to its last step. There the
+        // chest has struck and has settled (src/ui/chest-show-look.ts, the part `lands`: "it falls in from above,
+        // strikes, squashes and settles"); on the part's first step it is not yet in the picture.
+        // PICK (kit/addenda/045-the-chests-show-on-a-darker-ground.md, rule 6, names "the chest landing" and no
+        // step of it; the lead's YES of Dec 7, 2026, 6:33 PM MT: "the first step after the strike has settled"):
+        // the last step of the part, by the app's own word of the show (ui.chestShow: step, steps), the same step
+        // of the same ride on both sides of the sheet, named in the record.
         let now = await read();
         if (now.screen.id !== CHEST || now.part === null) fail(`${name}: a chest is open and no show stands (${JSON.stringify(now)})`);
+        const landing = now.part;
+        if (typeof now.showStep !== 'number' || typeof now.showSteps !== 'number') fail(`${name}: the app's word of the show names no step of its part (${JSON.stringify(now)}): this site is older than the word`);
+        for (let n = 0; now.showStep < now.showSteps - LAST; n++) {
+          if (n > SHOW_FAR || now.overlay !== CHEST || now.part !== landing) fail(`${name}: the show's first part came to no last step (${JSON.stringify(now)})`);
+          await p.page.evaluate(() => window.showcase.advance(1));
+          now = await read();
+        }
         await still('lands');
         // The peak: the first step the app's word of the show says so.
         for (let n = 0; now.part !== 'peak'; n++) {
@@ -174,7 +190,7 @@ async function laySheetOf(today, next, out) {
     if (!differ) same += 1;
     console.log(`chest-ground-sheet: ${differ ? 'PASS' : 'FAIL'}  ${name} ${moment}: step ${before.step} and ${after.step}; mean light ${lightB.toFixed(1)} today, ${lightN.toFixed(1)} new${judged ? '' : ' (the show\'s lights stand: not judged)'}; ${sha256(b).slice(0, 12)} and ${sha256(n).slice(0, 12)}`);
     pictures.push({ ...pb, label: `${name} ${moment} today` }, { ...pn, label: `${name} ${moment} new` });
-    pairs.push({ window: name, moment, differ, lightJudged: judged, today: { file: before.file, sha256: sha256(b), step: before.step, meanLight: lightB, part: before.part, screen: before.screen }, new: { file: after.file, sha256: sha256(n), step: after.step, meanLight: lightN, part: after.part, screen: after.screen } });
+    pairs.push({ window: name, moment, differ, lightJudged: judged, today: { file: before.file, sha256: sha256(b), step: before.step, meanLight: lightB, part: before.part, showStep: before.showStep ?? null, showSteps: before.showSteps ?? null, screen: before.screen }, new: { file: after.file, sha256: sha256(n), step: after.step, meanLight: lightN, part: after.part, showStep: after.showStep ?? null, showSteps: after.showSteps ?? null, screen: after.screen } });
   }
   if (same > 0) fail(`${same} pair${same === 1 ? '' : 's'} of stills do not differ as the ground asks: no sheet is laid`);
   // Each window a row of its own: its three moments, today then new.
