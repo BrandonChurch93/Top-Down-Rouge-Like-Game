@@ -8,7 +8,7 @@
 // rosters, whole, so a pattern that catches too much or a renamed body stops the build by name. No name of the
 // game is typed here or in the where file: the pattern holds the plan's words about the name, never the name.
 //
-// PICK (the keys, e.g. fileBody): the cards give these names no key, so each key is the name the code that
+// PICK (the keys: fileBody, ownHandBody): the cards give these names no key, so each key is the name the code that
 // reads it gives it (as the keys of pipeline/landrule-numbers.where.tsv). To undo: rename the row.
 import { parseTsv, cmp } from './util.mjs';
 
@@ -20,7 +20,7 @@ const HEADER = ['card', 'key', 'read'];
  * @param {{cards: any[]}} enemyCards the enemy cards (heading, file, fields{raw})
  * @param {{cards: any[]}} enemyProv their provenance (file, line, fields{name: line})
  * @param {string} file the plan file whose cards the rows name
- * @param {string[]} ruleCards the land rules' own cards (views.landRuleAttacks.order)
+ * @param {string[]} ruleCards the land rules' own cards: the cards named "<rule>, ..." by a rule of views.landRuleCarriers
  * @param {string[]} bodies the names of the bodies of the rosters
  * @param {{path: string, text: string}} where
  */
@@ -37,7 +37,7 @@ export function readLandRuleWords(enemyCards, enemyProv, file, ruleCards, bodies
     const i = at.get(heading);
     if (i === undefined) throw new LandRuleWordError(`${rowAt}: ${file} holds no card "${heading}"`);
     if (i < 0) throw new LandRuleWordError(`${rowAt}: ${file} holds the card "${heading}" twice`);
-    if (!ruleCards.includes(heading)) throw new LandRuleWordError(`${rowAt}: "${heading}" is no card of the land rules (views.landRuleAttacks)`);
+    if (!ruleCards.includes(heading)) throw new LandRuleWordError(`${rowAt}: "${heading}" is no card of the land rules (a card named by a rule of views.landRuleCarriers)`);
     if (!cards[heading]) { cards[heading] = { heading, file, words: {} }; provenance[heading] = { file, line: enemyProv.cards[i].line, names: {} }; order.push(heading); }
     if (Object.hasOwn(cards[heading].words, key)) throw new LandRuleWordError(`${rowAt}: ${heading} has the key ${key} twice`);
     const mark = read.indexOf('/');

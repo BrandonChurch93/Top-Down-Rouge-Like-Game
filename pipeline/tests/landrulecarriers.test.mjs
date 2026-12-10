@@ -56,7 +56,8 @@ test('land rule carriers: the reader stops by name', () => {
   // the table: a row that no longer reads "<land>: <rule>", a rule the caps' table does not hold, a cell that is no body of the land
   const renamed = clone(lessons); renamed.rows[r.land].name = r.land;
   fails(/does not read "<land>: <rule>"/, { lessons: renamed });
-  fails(/are not the rules of the table of caps/, { rules: allViews.landRuleTargets.order.slice(1) });
+  fails(/are not the rules of the table of caps/, { rules: [...allViews.landRuleTargets.order].reverse() });
+  fails(/are not the rules of the table of caps/, { rules: [...allViews.landRuleTargets.order, 'No such rule'] });
   const stranger = clone(lessons), column = lessons.header.find((h) => lessons.rows[r.land].cells[h]?.raw === r.bodies[0]);
   stranger.rows[r.land].cells[column].raw = view.rules[other].bodies[0];
   fails(/is the name of 0 bodies of/, { lessons: stranger });

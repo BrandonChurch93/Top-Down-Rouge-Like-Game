@@ -613,10 +613,12 @@ export type LandRuleAttackMeasure =
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
 /** A land rule's own card that holds a word the view reads by a key of pipeline/landrule-words.where.tsv. */
 export type LandRuleWordCard =
-  | "Geometric Formation, LA8 Swarmer, Skirmisher and Charger";
+  | "Geometric Formation, LA8 Swarmer, Skirmisher and Charger"
+  | "Lingering Bile, LA3 Flanker, Skirmisher and Sapper";
 /** The keys of the land rules' words: each the name of a body of the rosters, as the card writes it. */
 export type LandRuleWordName =
-  | "fileBody";
+  | "fileBody"
+  | "ownHandBody";
 export interface LandRuleWords { heading: LandRuleWordCard; file: string; words: Partial<Record<LandRuleWordName, string>> }
 /** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
 export type LordNumberCard =
@@ -1012,6 +1014,17 @@ export type LandRuleTargetName =
   | "Lingering Bile"
   | "Sand Ridges"
   | "Shatter Shards";
+/** A land rule that has carriers: a rule of the plan's land rule table (views.landRuleCarriers), by the name its row gives it. */
+export type LandRuleCarrierRule =
+  | "Briar Snags"
+  | "Cinder Fall"
+  | "Fae Glamour"
+  | "Geometric Formation"
+  | "Lingering Bile"
+  | "Sand Ridges"
+  | "Shatter Shards";
+/** The bodies that carry a land's rule (the cells of its row, in the order of the lessons) and the giants that carry it, each with the body it is made large from. */
+export interface LandRuleCarriers { rule: LandRuleCarrierRule; land: string; bodies: string[]; giants: { name: string; body: string }[] }
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
 export interface LandRuleSpan { min: number; max: number; of: string | null; raw: string }
 /** What the table gives beside a land rule's cap: cap, the name of its setting; shares, the cell "Target share in normal crowds"; starts, the cell "Visible starts per active crowd minute". Targets of the play review, never a roll per body. */
@@ -1151,6 +1164,7 @@ export interface Views {
     rows: { startS: number; clock: string; cells: MinuteCell[] }[];
     runs: MinuteRow[][];
   };
+  landRuleCarriers: { order: LandRuleCarrierRule[]; rules: Record<LandRuleCarrierRule, LandRuleCarriers> };
   landRuleTargets: {
     levels: { from: number; to: number; raw: string };
     lowLevels: { from: number; to: number; cap: number; raw: string };
@@ -1604,6 +1618,14 @@ export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {
   const t = (views.landRuleTargets.rules as Record<string, LandRuleTarget | undefined>)[rule];
   if (!t) throw new Error('the table of the land rules holds no rule ' + rule);
   return t;
+}
+/** True when the plan's land rule table holds this rule with its carriers (views.landRuleCarriers). */
+export function landRuleCarriersHas(rule: string): rule is LandRuleCarrierRule { return Object.hasOwn(views.landRuleCarriers.rules, rule); }
+/** The bodies and the giants that carry a land's rule, by the rule's name (views.landRuleCarriers); throws on a name the table does not hold. */
+export function landRuleCarriersOf(rule: LandRuleCarrierRule): LandRuleCarriers {
+  const r = (views.landRuleCarriers.rules as Record<string, LandRuleCarriers | undefined>)[rule];
+  if (!r) throw new Error('the land rule table names no land rule ' + rule);
+  return r;
 }
 /** The rows of a run of the minute pattern, in written order: 'run', the column of level_length_s (levels 1 to 9); 'lord', the column of lord_level_length_s (level 10). A row the run does not have is left out; throws when the table holds no such column. */
 export function minuteRows(column: 'run' | 'lord'): readonly MinuteRow[] {
