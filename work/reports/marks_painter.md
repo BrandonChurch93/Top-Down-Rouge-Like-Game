@@ -42,6 +42,48 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 222: chevrons.ts JUDGED: chevrons-room.test.ts (59 TESTS) HOLDS WHAT THE SWEEP FOUND LOOSE. THE SWEEP IS STOPPED: A ROW IS RULED MINE (THE PREVIEW'S SHEET, O1476 WITH O1910). NO FILE OF src CHANGES, NO STORED FILE MOVES.
+
+Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 3:01:26 PM the file begun; 3:02:02 PM its first run; 3:16:49 PM the first kill check ended; 3:22:57 PM green with the rows added; 3:38:20 PM the second kill check ended; 3:39:12 PM the sweep stopped and the true src laid into the five shadows; 3:39:37 PM the chain begun; 3:48:10 PM the chain read.
+
+THE ORDERS. The lead's mp183 (1:20 PM): "the sweep where it stands (trail.ts next, then your eleven files)". The lead's mp185 (3:24 PM, read while the kill check ran): cc579130 is LISTED; "A ROW RULED, yours: O1476 with O1910 are ONE row: the look of a mark shown as a preview"; "Make that sheet first, in the four windows, on the palest and the darkest floor"; "No answer owed until the sheet." The lead's mp170: "THE SWEEP goes on only where no row of yours waits".
+
+WHAT IS IN THIS HEAD. One new test file, `tests/world/marks/chevrons-room.test.ts`, and this block. It calls the painter's own piece (`laneChevrons`) with the test's own lanes, outsets and line widths, and does the law's sums itself:
+- where it says no (a breadth under none or no number; an end that is no place; lines too coarse; a lane too short; an open arm of no length; no room inside the lines; a filled chevron of no breadth), and that it lays nothing then;
+- what it lays with no word of how (a lane's two in the lever's look, no train);
+- the open look: the five parts of a chevron, its arm, its lean, the room kept at both ends of the lane, the train's count by the step and its named most;
+- the filled look on nine lanes of the test (round ends, a lane as thin as a line, lines so broad that the chevron is narrowed, a chevron just 1 L to each side, one that just holds its pale line): how broad, where it stands at the first frame and at release, how far apart the two stand, and place by place what lies where (fill once, pale line, surround, nothing beyond); a chevron too small for its line laid whole; the train's count.
+
+MEASURED:
+- The file alone with limits.test.ts: 220 tests pass (59 of the file). `tsc --noEmit` exit 0 before it.
+- THE KILL CHECK (the sweep's own tool, this file alone against the 134 copies of chevrons.ts that lived: 119 that passed every fast test and 15 on lines no test reached): 50 fail now, 84 pass still. Log `out/work/marks/a20/kill-chevrons2.log`; rows `out/work/marks/a20/results/chevrons.ts.kill.jsonl`; the first check's rows kept beside them (`.kill1.jsonl`: 43 and 91).
+- So of the 565 copies of chevrons.ts: 481 fail a test, 84 pass. Each of the 84 is read at its line and judged no change of the look; the reasons stand in the test file's head, by line (the never-taken branch of a slanted bar, 32; pieces that lie under other pieces at full strength, 11; guards behind guards, 16; the same sum to either side of "equal", 11; and 14 more in six small kinds).
+- THE CHAIN (`out/work/marks/a28/chk/`): tsc exit 0; the list of 280 files, 4,753 tests pass, exit 0, 466.47 s; skips PASS, 149 rows; build exit 0, dist removed.
+- bolt-one.ts, the fast pass ended (`out/work/marks/a20/sweep.log`): 603 copies; 191 fail, 412 pass every fast test, 0 on lines unreached; 42 test files asked, none left out; 1,185 s. NOT JUDGED.
+- gust.ts stood at 356 of 741 rows when the sweep was stopped. It goes on from its missing rows.
+
+STATED: the 84's reasons are my reading of the lines, not a measure. Two of the kinds rest on a thing I read and did not run: that every arm leans back (so the other branch of a slanted bar is never taken), and that the two triangles at a cut end lie under the line's front and back pieces.
+
+UNKNOWN: why 412 of 603 copies of bolt-one.ts pass (tests that ask too little, or a fault of the sweep on that file; the count is too high to take as read). Whether a lane just as long, to the last bit, as holds its chevrons is laid (l.109, l.269: the sum takes a square root, no such lane is built here).
+
+PICK 170: on mp185 the piece in hand is closed first and the sweep stopped after it. Why: the test was written and green before the mail came and its kill check was running; left open it would be an untracked file beside a new row. The sweep's machine is not started again after the chain: by mp170 a row of mine waits, and a sweep beside the stills would slow both. bolt-one's 412 and gust wait behind the row.
+
+MY OWN FAULTS:
+1. The new file's first run was red, 2 of 53, by a fault of the test: a guard asked places of the fill on two lanes whose lines are too broad to hold any fill in. Mended in the test.
+2. My first draft let seven copies live that an honest row fails (an arm of no length, no room, a chevron of no breadth, the lines taking the whole outset, a chevron just 1 L to a side, a ring that just holds, the place at release on a narrowed lane). Found by the first kill check, rows added, second check run whole (about 15 minutes each beside the sweep).
+3. One edit of mine failed on a line found twice in the file; nothing was written by it; done again.
+4. A wait of mine was ended by the platform between 3:24 and 3:29 PM; the job ran on detached and nothing was lost.
+5. My mail to the sample mapper is longer than the "few lines" asked.
+
+LOOKED AT: chevrons.ts l.60 to l.298 at its live lines; hole.ts `right` and `equalSided`; the plan's lines of the preview (GAME-PLAN-settings.md l.173 to l.180, ENEMIES-bosses.md l.462 to l.470, ENEMIES-lords.md l.719 to l.722); model.ts l.5805 to l.5817; the keeper's rows O1476 and O1910. NOT: bolt-one.ts's survivors; floor reader 2's 144 bare line places; any look.
+
+MAILS READ: the lead's mp184 (2:39 PM) and mp185 (3:24 PM); the sample mapper's of 3:39 PM (his draft of the look lock: my recipe for a ground mark asked), answered at 3:41 PM in one mail.
+
+OWED, named to the keeper: O2686 and O2699 (the sweep): chevrons.ts is judged in this head. O1476 with O1910: mine by mp185; the sheet first. O2707: the cure after the sweep, floor reader 2's test first, stands as ruled (mp177). The slice test for sweep.ts stands owed with that file's turn.
+
+NEXT, in my own order: the preview's sheet (a dev lay of the dashes on the Cross Swoop's second lane and on First Light's later pair, the four windows, the palest and the darkest floor), then the sweep from bolt-one.ts.
+
+
 ## MARKS 221: THE FIVE SUMS OF numbers.ts HELD BY A TEST: numbers-sums.test.ts (22 TESTS). THE SWEEP'S SLICE JUDGED. A FAULT OF MY SWEEP FOUND AND MENDED (THE LAST SEVEN COPIES OF chevrons.ts). NO FILE OF src CHANGES, NO STORED FILE MOVES.
 
 Dec 10, 2026. The lead's mp183 (the seven sums: my call) and mp184 (2:39 PM MT: MARKS 220 fc246a15 is listed in fb8afd70's place; "Your call on the seven sums stands as a working pick"). The keeper's rows O2686 and O2699.
