@@ -269,9 +269,11 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     // the Storm Falcons have left it, base and evolved together (the lead, Dec 9, 2026, 9:05 AM MT, row O2275; tests/world/effects/falcons.test.ts)
     // the Saint's Ray has left it, base and evolved together (my pick by the lead's Rule 24 of Dec 9, 2026, 1:08 PM MT; tests/world/effects/ray.test.ts)
     // the Pyre Nova has left it, base and evolved together (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "my hold is lifted; your pick stands"; tests/world/effects/pyre.test.ts)
-    // the Stormward Snares have joined it: they wait on the trap's frame in the pack and on the word `bolt` of the rules (tests/world/effects/stormward.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual(['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares']);
+    // the Iron Snares have left it, base and the Maw of the Pit together (my pick by the lead's Rule 24; the two parts in the shared pack since f7e6cb2c; tests/world/effects/snares.test.ts)
+    // the Stormward Snares have joined it: they wait on the word `bolt` of the rules reaching the scene and on the scene's ground row (tests/world/effects/stormward.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares']);
     expect(got0.has('shape|pyre_nova')).toBe(true);
+    expect(got0.has('shape|iron_snares')).toBe(true);
     expect(got0.has('shape|saints_ray')).toBe(true);
     expect(got0.has('shape|storm_falcons')).toBe(true);
     expect(got0.has('shape|storm_falcons|evolved')).toBe(true);

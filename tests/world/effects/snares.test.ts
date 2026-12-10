@@ -20,10 +20,10 @@ import mawPart from '../../../assets-src/fx-maw/part.json';
 import snareCut from '../../../assets-src/fx-snare/pieces/index.json';
 import snarePart from '../../../assets-src/fx-snare/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { proseNumber, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
+import { PACK, WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { MAW_CUT, MAW_FORM, MAW_FRAME, MAW_PART, MAW_PART_SETTING, SNARES, SNARE_CUT, SNARE_FRAME, SNARE_LOOK, SNARE_PART, SNARE_PART_SETTING } from '../../../src/world/effects/snares';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -161,9 +161,6 @@ describe('the Iron Snares in the weapons\' register', () => {
     expect('dimInMark' in line().painter).toBe(false);
     expect(line().forms).toBeUndefined();
   });
-  it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT)', () => {
-    expect(WAITS_ON_A_LOOK).toContain(SNARE_LOOK);
-  });
   it('NO TAKE: the trap and the Maw\'s jaws are cut by script from the weapon\'s own two icons (assets-src/fx-snare/cut.py, assets-src/fx-maw/cut.py: the bytes and the box of the items\' recipe), each part cut for a radius of the data by name, all its paint inside that circle', () => {
     const recipe = JSON.parse(readFileSync(join(ROOT, 'assets-src/items/recipe.json'), 'utf8')) as { items?: { id: string; box: number[] | null; sha256: string }[] } | { id: string; box: number[] | null; sha256: string }[];
     const items = Array.isArray(recipe) ? recipe : recipe.items!;
@@ -195,6 +192,55 @@ describe('the Iron Snares in the weapons\' register', () => {
   it('a shape the rules do not lay for a snare lays nothing, nor a circle of no size', () => {
     expect(lay(waiting(ARMED_AT + 3, { shape: 'box' }), ARMED_AT + 3)).toEqual({ pics: [], parts: [] });
     expect(lay(waiting(ARMED_AT + 3, { size: 0 }), ARMED_AT + 3)).toEqual({ pics: [], parts: [] });
+  });
+});
+
+// THE IRON SNARES HAVE LEFT THE LIST OF LOOKS THAT WAIT, base and the Maw of the Pit together (the lead's RULE 24
+// of Dec 9, 2026, 1:08 PM MT: "(1) YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your
+// files"; "(4) ... A question of yours still open with me that lies inside your piece: your own pick stands, build
+// on it"; my record of 1:41 PM (5): "Each look leaves the list in one sha with its test and a sheet from the
+// pack, as the Falcons did"). The two parts stand in the shared pack since the sheets builder's f7e6cb2c. The
+// iron stays at the plan's cap (l.1211 names the snares: the cap is the plan's, not mine). A WORKING LOOK under
+// the guard of the lead's fx20 (1:51 PM MT), never a finished one.
+describe('the Iron Snares in the game\'s register', () => {
+  const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
+  const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, it does not say the word of a look held down in a mark, and it lays in every state of both forms what this file\'s clauses measure', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(SNARE_LOOK);
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    const handed = got.get(`shape|${SNARE_LOOK}|*`);
+    expect(handed).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${SNARE_LOOK}|`))).toEqual([`shape|${SNARE_LOOK}|*`]);
+    expect(handed!.pack).toBe(PACK);
+    expect('dimInMark' in handed!.painter).toBe(false);
+    for (const [what, it, now] of every) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      expect(a.laid, what).toEqual(lay(it, now, {}, packed));
+      expect(a.laid.pics.length, what).toBe(1);
+    }
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the trap and the Maw\'s jaws, and no other; each as the pack\'s own script cuts it from its part', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    for (const part of [SNARE_PART, MAW_PART]) expect(COMMON.parts[part], part).toBeDefined();
+    const seen = new Set<string>();
+    for (const [what, it, now] of every) {
+      const laid = lay(it, now, {}, packed);
+      expect(laid.pics.length, what).toBe(1);
+      for (const pic of laid.pics) {
+        seen.add(pic.frame);
+        expect(COMMON.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(COMMON.sheets[COMMON.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    expect([...seen].sort()).toEqual([SNARE_FRAME, MAW_FRAME].sort());
+    for (const frame of [SNARE_FRAME, MAW_FRAME]) {
+      const f = COMMON.frames[frame]!, own = FRAMES.get(frame)!;
+      expect([f.wL, f.hL, f.ax, f.ay].every((v, i) => near(v, [own.wL, own.hL, own.ax, own.ay][i]!, 1e-6)), frame).toBe(true);
+    }
   });
 });
 
