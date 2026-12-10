@@ -12,7 +12,7 @@ import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entr
 import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, edgeMarkerInsetsL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
@@ -61,6 +61,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
+import { comingTopL } from '../../world/marks/paint';
 import { aimAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
@@ -313,6 +314,10 @@ const NO_BODIES: readonly number[] = Object.freeze([]);
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
+/** `v` held between `lo` and `hi`; where the two cross, their middle. */
+function heldBetween(v: number, lo: number, hi: number): number {
+  return lo > hi ? (lo + hi) / 2 : v < lo ? lo : v > hi ? hi : v;
+}
 
 /** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
 function underMarks(h: Hazard): number {
@@ -692,6 +697,8 @@ export class SceneModel {
   private readonly comings = new Map<number, Coming>();
   private readonly comingLasts = ticksOf(eliteComingS());
   private readonly comingFrom = eliteComingFromL();
+  /** The plan's border the coming cue's second place stands on (kinds.ts, edgeMarkerInsetsL). */
+  private readonly comingBorder = edgeMarkerInsetsL();
   /** The elites whose going cue or coming cue the pictures of the last tick list (cuedBodies). */
   private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
@@ -2486,6 +2493,11 @@ export class SceneModel {
   /** The code of the land of the level last listed ("LA1"); empty before the first list. */
   landInHand(): string {
     return this.landCode;
+  }
+
+  /** The name of the level last listed, as the rules write it ("LA1.3"); empty before the first list. */
+  levelInHand(): string {
+    return this.landId;
   }
 
   /** The code of the land the run's level lies in ("LA2" for the level "LA2.7"): read once a level, by its id. */
@@ -4567,17 +4579,57 @@ export class SceneModel {
       // The player's word on motion, as on the going's cue (O817).
       if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
       // His drawn place held to the view of this picture (asked by the marks' painter, Dec 3, 2026, 10:27 AM
-      // MT): equal to `x`, `y` once he is inside; while he is outside, the place on the view's edge nearest
-      // him, where a painter lays the cue so that it is seen before he is.
+      // MT): equal to `x`, `y` once he is inside and clear of the side edges (ACROSS HIS WAY, below); while
+      // he is outside, the place on the view's edge nearest him, where a painter lays the cue so that it
+      // is seen before he is.
       // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", names no
       // rectangle): the view of this picture, the camera's, without the shake, less the top HUD strip as
       // the rules hold it (State.view.base.hudTop, in L at 1.00x, times the zoom that stands: the strip's
       // height in L of the view shown; the lead's yes of Dec 3, 2026, 12:10 PM MT, the app's builder's
       // word for the field). So a cue of an elite that comes from above lies under the strip, not behind
       // it. To undo: `top` back to the view's own edge.
+      // THIS PICK ENDED for the second place with the lead's ruling of Dec 9, 2026, 4:55 AM MT (it "stood
+      // for want of that line and ends here"): the plan names the rectangle (ON THE PLAN'S BORDER, below).
       const top = cam.y - halfH + state.view.base.hudTop * state.view.zoom;
-      it.x2 = Math.min(Math.max(x, cam.x - halfW), cam.x + halfW);
-      it.y2 = Math.min(Math.max(y, top), cam.y + halfH);
+      // ACROSS HIS WAY (the lead's ruling of Dec 9, 2026, 2:52 AM MT, on a still of the built page where
+      // the cue of an elite who came on at a corner stood half out through the side edge: "the place of
+      // the cue across the line he comes on is held to the view as its place along that line is, so that
+      // the whole cue stands inside the side edge"): along his way the second place is held to the edge
+      // he comes through, as before; across it, inside each side edge of the same rectangle by `inset`.
+      // So within `inset` of a side edge the second place is not his own across his way, inside the view
+      // or out of it; a painter lays the cue from the second place across his way and stands it whole.
+      // PICK (the ruling names no length): his radius. It is more than the stand-in's point reaches to a
+      // side (table.ts, goingCue: RATIO.leavingPoint of his radius) and more than the marks' painter's
+      // heads do (numbers.ts, GOING: an arm of armR of his radius at armDeg, and half a line), both held
+      // by tests/scenes/level/coming-corner.test.ts. A view narrower than its two holds: its middle.
+      // To undo: `inset` 0.
+      // UNDER THE TOP, for one who comes through a side edge (the lead's ruling of Dec 9, 2026, 3:31 AM
+      // MT: "the whole cue stands under the strip's edge ... the place is held under the top by the whole
+      // of what the painter's cue reaches up from it (his lift and his heads' reach), not by his radius;
+      // at the foot his radius stands ... you take it from him ... and copy no figure of his"): the marks'
+      // painter's read (src/world/marks/paint.ts, comingTopL, of his radius and one point of the screen
+      // in L at this picture; the name agreed by mail, 3:31 to 3:35 AM MT), which holds on a level way,
+      // the only way it is asked for here. His radius at the least, so that the stand-in's point stands
+      // whole whatever his number is. To undo: `under` to `inset`.
+      // ON THE PLAN'S BORDER (the lead's ruling of Dec 9, 2026, 4:55 AM MT, on the marks' painter's sheet
+      // of the built page, where the outer head of the cue met the edge he came through with no pixel to
+      // spare; game-plan/BALANCE-feel.md l.405, the HUD-safe edge-marker boundary: "the second place is
+      // held inside the plan's rectangle at every edge AND inside what my rulings of 2:52 and 3:31 AM
+      // hold; at each edge the inner of the two. So ALONG his way the place lies on the plan's border and
+      // no more on the view's own edge ... ACROSS his way nothing is loosened ... where the plan's inset
+      // is the greater, it holds"). The border is the one the other markers stand on (kinds.ts,
+      // edgeMarkerInsetsL; src/ui/edge-marker.ts, hudSafe), in the view of this picture. It ends the PICK
+      // of the rectangle above for the second place; `top` stays the strip's foot, which the border is
+      // counted from.
+      const inset = e.radius;
+      const border = this.comingBorder;
+      // His way is upright (through the top or the bottom edge) or level (through a side edge).
+      const upright = c.dy !== 0;
+      const under = Math.max(border.underStrip, upright ? 0 : Math.max(inset, comingTopL(e.radius, this.pointLOf(cam))));
+      const sideIn = Math.max(border.sides, upright ? inset : 0);
+      const footIn = Math.max(border.sides, upright ? 0 : inset);
+      it.x2 = heldBetween(x, cam.x - halfW + sideIn, cam.x + halfW - sideIn);
+      it.y2 = heldBetween(y, top + under, cam.y + halfH - footIn);
       // How far over his place the top of his health mark is, in L, by the painters registered now (asked
       // by the marks' painter; the lead's yes of the same mail): a cue laid over him starts clear of it.
       // 0 on a form with no health mark.

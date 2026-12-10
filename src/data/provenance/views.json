@@ -12189,11 +12189,47 @@
     "line": 157,
     "onDeath": {
       "Backlog Brood, elite Splitter on death": {
-        "line": 352
+        "line": 352,
+        "second": {
+          "line": 351,
+          "words": "Start the second cue"
+        }
       }
     },
     "where": "pipeline/elite-move-sounds.where.tsv",
     "words": "a playback rate of 0.89, about"
+  },
+  "eliteSummons": {
+    "cards": {
+      "Briar Ring Call, Elder Briar Witch": {
+        "cardLine": 149,
+        "line": 154
+      },
+      "Cinder Muster, Brimstone Warlock": {
+        "cardLine": 413,
+        "line": 418
+      },
+      "Drift Summon, Blizzard Caller": {
+        "cardLine": 347,
+        "line": 352
+      },
+      "Drowned Toll, Coven Mire-Witch": {
+        "cardLine": 204,
+        "line": 209
+      },
+      "Fairy Ring Snare, Armillary Countess": {
+        "cardLine": 470,
+        "line": 475
+      },
+      "Kennel Call, Houndmaster": {
+        "cardLine": 72,
+        "line": 77
+      }
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the Strike line of each card that says \"the clamped batch (<n> to <n> <body>)\": the child is the body of the rosters whose name opens the words after the counts (held to the caster's land; the caster is the heading's words after its last comma); the class is the line's one word the settings hold a health for, the gait the one word of a speed the line says with \"speed\" after it, else its one word of a speed",
+    "label": "Strike",
+    "line": 77
   },
   "eliteTimes": {
     "file": "game-plan/BALANCE.md",
@@ -13907,6 +13943,23 @@
     "sha256": "39fbb5537614c0825af13005331732cf69471d79c294b876ada418397e8654b1",
     "unitLine": 22
   },
+  "firstMeetings": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the table under the heading \"First meetings in the ten levels of each land\": a row by its land's code, a column by \"L<n>, <words>\", a cell as roles in the order written (\"<role>, <role>\") or as an event (\"<name> local event (<role>)\"); each entry held against the level the land's roster first meets its bodies on",
+    "line": 701,
+    "orderLine": 703,
+    "rows": {
+      "LA1": 707,
+      "LA2": 708,
+      "LA3": 709,
+      "LA4": 710,
+      "LA5": 711,
+      "LA6": 712,
+      "LA7": 713,
+      "LA8": 714
+    },
+    "table": 705
+  },
   "frameStallPause": {
     "file": "game-plan/BALANCE-feel.md",
     "how": "the measure in code marks right after the words; no setting holds it (pipeline/views.where.tsv)",
@@ -14940,6 +14993,2659 @@
       }
     }
   },
+  "lordNumbers": {
+    "cards": {
+      "A1. Furnace Lance, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 473,
+        "names": {
+          "coneR_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 475,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 111
+            }
+          },
+          "cone_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 475,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 110
+            }
+          },
+          "far_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 475,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 109
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 478,
+            "read": "Strike#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 113
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 478,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 114
+            }
+          },
+          "sparks_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 478,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 115
+            }
+          },
+          "wide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 478,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 112
+            }
+          }
+        }
+      },
+      "A2. Iron Thurible, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 484,
+        "names": {
+          "ball_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 489,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 120
+            }
+          },
+          "full_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 487,
+            "read": "Tell#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 117
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 487,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 118
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 489,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 119
+            }
+          },
+          "within_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 486,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 116
+            }
+          }
+        }
+      },
+      "A3. Bellows Close, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 495,
+        "names": {
+          "front_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 500,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 126
+            }
+          },
+          "innerFrom_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 498,
+            "read": "Tell#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 123
+            }
+          },
+          "innerOn_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 500,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 128
+            }
+          },
+          "innerTo_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 498,
+            "read": "Tell#L3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 124
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 501,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 129
+            }
+          },
+          "outerFrom_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 498,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 121
+            }
+          },
+          "outerOff_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 500,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 127
+            }
+          },
+          "outerTo_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 498,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 122
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 500,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 125
+            }
+          }
+        }
+      },
+      "A4. Rake the Furnace, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 506,
+        "names": {
+          "depth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 511,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 133
+            }
+          },
+          "long_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 508,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 130
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 512,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 134
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 511,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 132
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 508,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 131
+            }
+          }
+        }
+      },
+      "A5. Ember Litany, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 517,
+        "names": {
+          "firstOff_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 522,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 138
+            }
+          },
+          "hold_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 523,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 140
+            }
+          },
+          "radius_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 519,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 135
+            }
+          },
+          "secondOn_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 522,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 139
+            }
+          },
+          "step_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 519,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 136
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 522,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 137
+            }
+          }
+        }
+      },
+      "A6. Hung Chain, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 528,
+        "names": {
+          "diskOff_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 535,
+            "read": "Keys#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 145
+            }
+          },
+          "diskR_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 530,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 141
+            }
+          },
+          "full_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 530,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 142
+            }
+          },
+          "reach_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 530,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 143
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 533,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 144
+            }
+          },
+          "sweepOn_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 535,
+            "read": "Keys#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 146
+            }
+          },
+          "wedge_deg": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 533,
+            "read": "Strike#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 147
+            }
+          }
+        }
+      },
+      "A7. Last Draught, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 539,
+        "names": {
+          "apart_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 541,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 148
+            }
+          },
+          "depth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 544,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 154
+            }
+          },
+          "firstOff_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 546,
+            "read": "Keys#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 155
+            }
+          },
+          "hub_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 541,
+            "read": "When#L3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 152
+            }
+          },
+          "mouth_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 541,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 150
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 545,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 157
+            }
+          },
+          "rim_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 541,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 149
+            }
+          },
+          "secondOn_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 546,
+            "read": "Keys#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 156
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 544,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 153
+            }
+          },
+          "throat_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 541,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 151
+            }
+          }
+        }
+      },
+      "B1. Anchor Fall, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 217,
+        "names": {
+          "ahead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 219,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 30
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 223,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 31
+            }
+          }
+        }
+      },
+      "B2. Bog Gates, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 228,
+        "names": {
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 234,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 32
+            }
+          }
+        }
+      },
+      "B3. Mire Breath, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 239,
+        "names": {
+          "far_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 241,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 33
+            }
+          },
+          "nearEnd_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 244,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 34
+            }
+          }
+        }
+      },
+      "B4. Undertow Mooring, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 250,
+        "names": {
+          "laneWide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 252,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 35
+            }
+          },
+          "over_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 252,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 36
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 255,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 39
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 255,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 40
+            }
+          },
+          "turn1_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 252,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 37
+            }
+          },
+          "turn2_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit degree in the field",
+            "line": 252,
+            "read": "When#degree1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 38
+            }
+          }
+        }
+      },
+      "B5. The Toll Returns, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 261,
+        "names": {
+          "backAt_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 266,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 42
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 267,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 43
+            }
+          },
+          "outEnd_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 266,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 41
+            }
+          }
+        }
+      },
+      "B6. Empty Basin, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 272,
+        "names": {
+          "barWide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 274,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 45
+            }
+          },
+          "span_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 274,
+            "read": "When#L3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 46
+            }
+          },
+          "stemLong_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 274,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 44
+            }
+          }
+        }
+      },
+      "D1. Twin Pillar Sight, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 295,
+        "names": {
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 301,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 49
+            }
+          },
+          "seam_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 298,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 48
+            }
+          },
+          "wide_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 298,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 47
+            }
+          }
+        }
+      },
+      "D2. Sandstorm Wall, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 306,
+        "names": {
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 312,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 50
+            }
+          }
+        }
+      },
+      "D3. Beneath the Crown, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 317,
+        "names": {
+          "ahead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 319,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 51
+            }
+          },
+          "most_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 319,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 52
+            }
+          }
+        }
+      },
+      "D4. Sarcophagus Mouth, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 328,
+        "names": {
+          "cut_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 333,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 53
+            }
+          }
+        }
+      },
+      "D5. Crossed Horizons, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 339,
+        "names": {
+          "ahead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 341,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 54
+            }
+          },
+          "apart_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 341,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 56
+            }
+          },
+          "firstEnd_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 344,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 57
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 341,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 55
+            }
+          }
+        }
+      },
+      "D6. The Two Sand Glasses, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 350,
+        "names": {
+          "away_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 352,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 58
+            }
+          },
+          "linger_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 356,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 60
+            }
+          },
+          "nearEnd_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 355,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 59
+            }
+          }
+        }
+      },
+      "D7. Pillars of the Last Door, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 361,
+        "names": {
+          "corridor_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 363,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 62
+            }
+          },
+          "firstEnd_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 368,
+            "read": "Keys#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 64
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 367,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 66
+            }
+          },
+          "secondAt_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 368,
+            "read": "Keys#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 65
+            }
+          },
+          "turn_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 363,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 63
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 363,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 61
+            }
+          }
+        }
+      },
+      "F1. Boreal Sweep, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 384,
+        "names": {
+          "full_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 387,
+            "read": "Tell#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 69
+            }
+          },
+          "left_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 386,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 67
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 387,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 70
+            }
+          },
+          "right_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit degree in the field",
+            "line": 386,
+            "read": "When#degree1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 68
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 389,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 72
+            }
+          },
+          "wide_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 389,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 71
+            }
+          }
+        }
+      },
+      "F2. Needles in the Snow, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 395,
+        "names": {
+          "aside_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 397,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 74
+            }
+          },
+          "end_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 400,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 77
+            }
+          },
+          "hit_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 400,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 76
+            }
+          },
+          "radius_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 398,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 73
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 400,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 75
+            }
+          }
+        }
+      },
+      "F3. Glacier Draws In, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 406,
+        "names": {
+          "rim_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 409,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 78
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 411,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 79
+            }
+          }
+        }
+      },
+      "F4. Low Diamonds, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 417,
+        "names": {
+          "apart_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 419,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 83
+            }
+          },
+          "depth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 422,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 84
+            }
+          },
+          "long_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 419,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 81
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 423,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 87
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 422,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 85
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 422,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 86
+            }
+          },
+          "spread_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 419,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 82
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 419,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 80
+            }
+          }
+        }
+      },
+      "F5. Glass Faults, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 428,
+        "names": {
+          "hold_s": {
+            "field": "What changes",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 437,
+            "read": "What changes#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 88
+            }
+          },
+          "live_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 433,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 92
+            }
+          },
+          "long_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 430,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 90
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 433,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 91
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 430,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 89
+            }
+          }
+        }
+      },
+      "F6. Avalanche Gate, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 439,
+        "names": {
+          "arc_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 441,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 93
+            }
+          },
+          "depth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 444,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 97
+            }
+          },
+          "gap_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit degree in the field",
+            "line": 441,
+            "read": "When#degree1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 96
+            }
+          },
+          "inner_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 441,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 95
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 445,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 99
+            }
+          },
+          "outer_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 441,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 94
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 444,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 98
+            }
+          }
+        }
+      },
+      "F7. Crown of Rime, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 450,
+        "names": {
+          "innerOff_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 457,
+            "read": "Keys#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 107
+            }
+          },
+          "innerOn_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 457,
+            "read": "Keys#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 106
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 456,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 108
+            }
+          },
+          "outerOff_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 457,
+            "read": "Keys#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 105
+            }
+          },
+          "outerOn_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 457,
+            "read": "Keys#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 104
+            }
+          },
+          "refuge_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 452,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 100
+            }
+          },
+          "split_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 452,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 102
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 455,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 103
+            }
+          },
+          "wedge_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 452,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 101
+            }
+          }
+        }
+      },
+      "Fight, space and warnings": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 24,
+        "names": {
+          "clearAt_s": {
+            "field": "Arrival",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 26,
+            "read": "Arrival#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 2
+            }
+          },
+          "firstLoopExtra_s": {
+            "field": "Tell floors",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 33,
+            "read": "Tell floors#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 5
+            }
+          },
+          "inside_L": {
+            "field": "Arena",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 27,
+            "read": "Arena#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 3
+            }
+          },
+          "ring_L": {
+            "field": "Arena",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 27,
+            "read": "Arena#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 4
+            }
+          }
+        }
+      },
+      "G1. Thorn Courtesy, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 562,
+        "names": {
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 567,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 159
+            }
+          },
+          "within_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 564,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 158
+            }
+          }
+        }
+      },
+      "G2. Mirror Court, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 573,
+        "names": {
+          "beside_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 575,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 160
+            }
+          },
+          "linger_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 578,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 163
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 578,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 161
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 578,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 162
+            }
+          }
+        }
+      },
+      "G3. Bad Ground for Dancing, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 584,
+        "names": {
+          "band_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 587,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 165
+            }
+          },
+          "gap_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 586,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 164
+            }
+          },
+          "off_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 589,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 167
+            }
+          },
+          "on_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 589,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 166
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 590,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 168
+            }
+          }
+        }
+      },
+      "G5. Kindly Lie, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 606,
+        "names": {
+          "aside_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 608,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 169
+            }
+          },
+          "off_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 611,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 171
+            }
+          },
+          "on_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 611,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 170
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 612,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 172
+            }
+          }
+        }
+      },
+      "G6. Thorn Through Glass, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 617,
+        "names": {
+          "aside_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 619,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 174
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 619,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 173
+            }
+          }
+        }
+      },
+      "G7. Silver Footfall, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 628,
+        "names": {
+          "aside_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 630,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 175
+            }
+          },
+          "hold_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 633,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 176
+            }
+          }
+        }
+      },
+      "G8. Last Court, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 639,
+        "names": {
+          "apart_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit degree in the field",
+            "line": 641,
+            "read": "When#degree1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 179
+            }
+          },
+          "firstOff_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 646,
+            "read": "Keys#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 182
+            }
+          },
+          "full_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 641,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 177
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 645,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 184
+            }
+          },
+          "reach_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 641,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 178
+            }
+          },
+          "refuge_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 641,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 180
+            }
+          },
+          "seamFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 641,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 181
+            }
+          },
+          "secondOn_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 646,
+            "read": "Keys#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 183
+            }
+          }
+        }
+      },
+      "Phases, loops, helpers and the wall": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 36,
+        "names": {
+          "approach_s": {
+            "field": "Loops",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 40,
+            "read": "Loops#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 6
+            }
+          }
+        }
+      },
+      "R2. Divide the Terrace, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 673,
+        "names": {
+          "countsFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 675,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 186
+            }
+          },
+          "on_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 678,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 188
+            }
+          },
+          "turned_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 675,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 185
+            }
+          },
+          "wide_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 676,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 187
+            }
+          }
+        }
+      },
+      "R3. Procession of Blades, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 684,
+        "names": {
+          "off_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 686,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 190
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 690,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 191
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 686,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 189
+            }
+          }
+        }
+      },
+      "R4. Marble Sentence, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 695,
+        "names": {
+          "firstOff_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 702,
+            "read": "Keys#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 193
+            }
+          },
+          "secondOn_s": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 702,
+            "read": "Keys#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 194
+            }
+          },
+          "side_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 697,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 192
+            }
+          }
+        }
+      },
+      "R5. The Three Edicts, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 706,
+        "names": {
+          "firstOff_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 711,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 196
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 712,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 201
+            }
+          },
+          "secondOff_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 4 (from nought) of the unit s in the field",
+            "line": 711,
+            "read": "Strike#s4",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 198
+            }
+          },
+          "secondOn_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 711,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 197
+            }
+          },
+          "thirdOff_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 6 (from nought) of the unit s in the field",
+            "line": 711,
+            "read": "Strike#s6",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 200
+            }
+          },
+          "thirdOn_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 711,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 199
+            }
+          },
+          "wide_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 709,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 195
+            }
+          }
+        }
+      },
+      "R6. First Light, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 717,
+        "names": {
+          "firstOff_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 722,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 203
+            }
+          },
+          "full_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 719,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 202
+            }
+          },
+          "handover_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 5 (from nought) of the unit s in the field",
+            "line": 722,
+            "read": "Strike#s5",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 205
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 723,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 206
+            }
+          },
+          "secondOn_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 722,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 204
+            }
+          }
+        }
+      },
+      "R7. Hinge Line, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 728,
+        "names": {
+          "long_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 730,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 208
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 733,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 209
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 733,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 210
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 730,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 207
+            }
+          }
+        }
+      },
+      "R8. A Terrace Apart, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 739,
+        "names": {
+          "full_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 741,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 211
+            }
+          },
+          "hold_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 744,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 213
+            }
+          },
+          "inner_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 741,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 212
+            }
+          }
+        }
+      },
+      "V2. Gate Thrust, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 72,
+        "names": {
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 78,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 7
+            }
+          }
+        }
+      },
+      "V3. Pike Wall, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 83,
+        "names": {
+          "gap_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 85,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 8
+            }
+          }
+        }
+      },
+      "V4. Last Gate, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 94,
+        "names": {
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 100,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 11
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 99,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 9
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 99,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 10
+            }
+          }
+        }
+      },
+      "V6. To the Gate, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 116,
+        "names": {
+          "aside_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 118,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 12
+            }
+          }
+        }
+      },
+      "W1. Antler Rush, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 139,
+        "names": {
+          "fork_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 142,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 14
+            }
+          },
+          "notch_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 4 (from nought) of the unit L in the field",
+            "line": 142,
+            "read": "Tell#L4",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 16
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 144,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 17
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 144,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 18
+            }
+          },
+          "tip_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 142,
+            "read": "Tell#L3",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 15
+            }
+          },
+          "wide_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 142,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 13
+            }
+          }
+        }
+      },
+      "W2. Crooked Axe, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 150,
+        "names": {
+          "inner_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 153,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 20
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 156,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 21
+            }
+          },
+          "within_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 152,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 19
+            }
+          }
+        }
+      },
+      "W5. Cut Down the Trail, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 183,
+        "names": {
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 189,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 24
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 188,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 22
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 188,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 23
+            }
+          }
+        }
+      },
+      "W6. Crown in the Oak, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 194,
+        "names": {
+          "apart_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 196,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 26
+            }
+          },
+          "open_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 200,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 29
+            }
+          },
+          "pace_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 199,
+            "read": "Strike#L1",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 27
+            }
+          },
+          "pace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 199,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 28
+            }
+          },
+          "wide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 196,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 25
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "byName": 0,
+      "byPlace": 212,
+      "byWords": 0,
+      "cards": 51,
+      "numbers": 212
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
+    "line": 24,
+    "where": "pipeline/lord-numbers.where.tsv"
+  },
   "lordRules": {
     "baseRest": {
       "file": "game-plan/ENEMIES-lords.md",
@@ -15167,6 +17873,12 @@
     "supportsLine": 645,
     "where": "pipeline/minute-pattern.where.tsv"
   },
+  "oneBarBosses": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "headingLine": 88,
+    "how": "the one bullet \"- <Kind> bosses (the <name>) share one bar ...\" under the heading \"What the HUD shows\"; the names are the ones in its round brackets; each held equal to the name of one boss card of the data, with that card's land",
+    "line": 98
+  },
   "picks": {
     "file": "pipeline/picks.where.tsv",
     "how": "a word laid by an order, with its source beside it and marked PICK, by its row of pipeline/picks.where.tsv; no line of the plan gives it; the words of the plan it completes are found on their one line each",
@@ -15283,11 +17995,47 @@
         "line": 42,
         "words": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars"
       },
+      "GlamourAppear": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"A thin teal-white outline threads in over `GlamourAppear` <n> s, then matches the carrier's approach gait\" (pipeline/views.where.tsv line 145)",
+        "line": 595,
+        "words": "A thin teal-white outline threads in over `GlamourAppear` 0.25 s, then matches the carrier's approach gait"
+      },
+      "GlamourClearance": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"twice the carrier's body radius plus `GlamourClearance` <n> L.\" (pipeline/views.where.tsv line 144)",
+        "line": 594,
+        "words": "twice the carrier's body radius plus `GlamourClearance` 0.10 L."
+      },
+      "GlamourDissolve": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"release its cap place immediately. For `GlamourDissolve` <n> s,\" (pipeline/views.where.tsv line 147)",
+        "line": 598,
+        "words": "release its cap place immediately. For `GlamourDissolve` 0.20 s,"
+      },
+      "GlamourOffset": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"Offset is the greater of `GlamourOffset` <n> L or twice the carrier's body radius\" (pipeline/views.where.tsv line 143)",
+        "line": 594,
+        "words": "Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius"
+      },
+      "GlamourStep": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"lock the copy's current ground point for a separate `GlamourStep` <n> s.\" (pipeline/views.where.tsv line 146)",
+        "line": 595,
+        "words": "lock the copy's current ground point for a separate `GlamourStep` 0.22 s."
+      },
       "GuardMultiplier": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"reduces eligible direct frontal damage to <w> (`GuardMultiplier`)\" (pipeline/views.where.tsv line 14)",
         "line": 163,
         "words": "reduces eligible direct frontal damage to half (`GuardMultiplier`)"
+      },
+      "HeavyTellFloor": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`HeavyTellFloor` is at least <n> s for this file's Heavy-class hazards\" (pipeline/views.where.tsv line 149)",
+        "line": 723,
+        "words": "`HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards"
       },
       "HitFlash_lasts_s": {
         "agreesWith": "HitFlash_s",
@@ -15313,6 +18061,12 @@
         "how": "the plan's words \"`StartGap` is <n> s between starts of different enemies in the same behaviour\" (pipeline/views.where.tsv line 113)",
         "line": 38,
         "words": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour"
+      },
+      "TellFloor": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`TellFloor` is at least <n> s regular and <n> s elite\" (pipeline/views.where.tsv line 148)",
+        "line": 723,
+        "words": "`TellFloor` is at least 0.60 s regular and 0.70 s elite"
       },
       "WarningBudget": {
         "file": "game-plan/BALANCE.md",
@@ -16579,6 +19333,62 @@
       }
     }
   },
+  "relicTagFills": {
+    "column": "Fills",
+    "file": "game-plan/GAME-PLAN-text.md",
+    "how": "the cell \"Fills\" of each tag's row: the setting in code marks, then \"step\" (the part of the setting whose steps from rank to rank are the cell's figure at the ranks it names, every rank where it names none), \"change from the rank before (new / old - 1)\" (whole hundredths, held equal to the cell's figures) or the setting alone (a tag with no blank)",
+    "line": 948,
+    "tags": {
+      "card.relic.barding.armour": {
+        "line": 953
+      },
+      "card.relic.fletching.pierce": {
+        "line": 967
+      },
+      "card.relic.fletching.proj_speed": {
+        "line": 966
+      },
+      "card.relic.gamblers_bones.chests": {
+        "line": 975
+      },
+      "card.relic.gamblers_bones.crit": {
+        "line": 974
+      },
+      "card.relic.gilded_spurs.mount_speed": {
+        "line": 955
+      },
+      "card.relic.grimoire.area": {
+        "line": 962
+      },
+      "card.relic.hourglass.attack_speed": {
+        "line": 960
+      },
+      "card.relic.lodestone.pickup": {
+        "line": 972
+      },
+      "card.relic.quiver.extra_damage": {
+        "line": 957
+      },
+      "card.relic.quiver.projectiles": {
+        "line": 958
+      },
+      "card.relic.reliquary.duration": {
+        "line": 964
+      },
+      "card.relic.scholars_crown.experience": {
+        "line": 977
+      },
+      "card.relic.trolls_heart.health": {
+        "line": 969
+      },
+      "card.relic.trolls_heart.mend": {
+        "line": 970
+      },
+      "card.relic.whetstone.damage": {
+        "line": 951
+      }
+    }
+  },
   "roleCaps": {
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the numbers of two sentences of the plan, each standing once in the file: a number word at <w>, figures at <n>; the names are the rows' of the where table",
@@ -17079,6 +19889,13 @@
     "file": "game-plan/BALANCE-feel.md",
     "how": "the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names",
     "line": 271
+  },
+  "tougherTierStart": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "headingLine": 701,
+    "how": "the sentence \"From minute <n>, <words>.\" of the bullet \"- **Level <n>**\" under the heading \"First meetings in the ten levels of each land\"; the level held equal to tier2_from_level; the second by the minute pattern's row of that clock; the beat by the setting the line names in code marks",
+    "line": 717,
+    "rowLine": 656
   },
   "unlocks": {
     "file": "game-plan/GAME-PLAN-catalogue.md",

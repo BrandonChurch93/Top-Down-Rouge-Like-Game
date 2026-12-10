@@ -1,3 +1,211 @@
+## THE KEPT FIGURE (O2199): THE THREE PROMPTS OF THE PAUSE SAY WHAT THE END WILL BANK. (Dec 9, 2026, 3:36 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. OVER THE RESTART CURE fc7c4d73524adf3b4e206c382a588df590e1cefa (main 988badfcc1f3260a6bc346f61221a67cef699955, T61, under it by the merge 60945f8e; no merge of main laid here, none ordered). Under src THREE files: src/ui/run-moments.ts and src/app/core.ts (mine), src/ui/binders/pause.ts (G2's, three lines, by his YES).
+- 7d8a381faf1e1ef578ecb2f3a0bab1211ce5a5dd: RED (tests/app/kept-prompt.test.ts, new).
+- 063ba5477322b811d77eeccad7ee14353b773a5f: GREEN (the three files).
+- the top, this report.
+
+### 1. THE ORDER AND WHAT STANDS
+YOUR ORDER (12:53 AM, (1)): "the three say what the end will bank; the rate read from the data, no 0.75 written in the binder; the test holds prompt equal to bank on End the run and on Restart".
+RED 7d8a381f, MEASURED: `npx vitest run tests/app/kept-prompt.test.ts`: 8 failed of 8 ("expected '150' to be '112'": the prompt said all the gold gathered, the end banks the share); tsc 0.
+GREEN 063ba547, MEASURED: the same command, 8 passed. Beside it tests/ui/binders, tests/app/flow, kept-prompt, restart-begins, save-wiring, inputs, no-clock: 112 files passed, 915 tests passed, 5 expected fail, 1 skipped, 200 s; tsc 0.
+THE CURE, as built:
+- src/ui/run-moments.ts: `RunFacts` gains the fact `endKeeps?: number`, what an end of the run would bank as it stands.
+- src/app/core.ts, after each step of a ride: `ui.endKeeps = Math.floor(state.gold.collected * data.number('gold_kept_on_death'))`. The rate is read from the data by its name; no 0.75 stands in the code or in the test.
+- src/ui/binders/pause.ts, `bindPrompt` alone: it takes `ui`; the amount is the fact `endKeeps` read by its name, and where the fact is absent what it read before (`state.gold.collected`); the one call of it in `bind` hands `ui` on. No number and no English typed in the binder.
+G2'S YES (1:31 AM), quoted: "YES, YOUR EDIT, in your sha; quote this line in your hand-in. SCOPE: src/ui/binders/pause.ts `bindPrompt` alone: it takes `ui`, the line `const amount = count(state.gold.collected)` reads your new fact and falls back to what it reads today where the fact is absent, and the one call of it in `bind` (`if (screen !== 'pause') bindPrompt(elements, state);`) hands `ui` on: that call is a third line, yes to it too. No number and no English typed in the binder, the fact read by its name." No test of his turned red under it (tests/ui/binders whole in the 112 files above); no expectation of his moved.
+THE TESTS (tests/app/kept-prompt.test.ts, 8: two in each of the four windows of config/showcase.json): a real ride with gold gathered (the data's own figure of a chest's gold, given through the field's own `addGold`), Pause. (i) Leave, then End the run: the figure in the words `run.pause.leave_end_desc` on the Leave prompt and on the End the run confirm, bound as the page binds the carried file, each equals `runEnded.bankedGold` of the event the confirm then raises by the route endRun. (ii) Restart: the figure in `run.pause.restart_desc` on the Restart confirm equals `bankedGold` of the route restart. Each test also holds that the bank is less than what was gathered, else it would prove nothing.
+
+### 2. PICKS (each easy to undo; named again)
+- PICK 1: the app repeats the field's arithmetic (`floor(collected x gold_kept_on_death)`, as src/sim/field/index.ts `settleRun` l.694 has it, READ) rather than asking the field: no line of src/sim was needed and none was touched. What guards it: the test holds the prompt equal to the bank the field itself pays, so if the field's rule moves, the test turns red. Undo: one line of the core.
+- NOT A PICK, SAID: the three are the Leave prompt, the End the run confirm and the Restart confirm; all three hold the kept figure now. The line after a Restart (`run.pause.restart_kept`, "Kept {amount} gold from the last run.") is your order (2) and is not built here; READ: no file of src/ui/layouts holds that key today.
+
+### 3. THE ONE LINE ON (a) OF 2:35 AM (READ, nothing run in a browser)
+In NO window of the play copy does the family hold no Loadout today: each of the four families (computer, ipad, sideways_phone, upright_phone) carries the Loadout's files (src/ui/layouts/loadout: 24 files, the moments save_a and focus_ride_out on 4 families at 3 Text sizes). The line of src/app/core.ts l.1219 is reached only where `landCode` is null or the road's moment is not in the family's list. A row with no order, as you said.
+
+### 4. PROOFS ON 063ba547 (the tree clean; alone on my machine: nothing ran beside the chain; I read files and wrote drafts in /tmp)
+The chain's own stamps (clock read by the script at each line), 2:36 AM to 3:36 AM:
+- `npx tsc --noEmit`: exit 0.
+- `nice -n 15 npm run build`: exit 0; dist holds 1,008 files, 156,940,643 B; outside addresses that could be loaded 0. Identity of dist: 796009e3d1e22437578df6bfd8b17a0cdcba3a115c80bd0c91820566e5bfd3c3.
+- `npm run hostcheck -- --no-build`: exit 0, "PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE QUICK LIST, whole, in one run (`nice -n 15 npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): exit 0; 708 files passed, 1 skipped (709); 7,084 tests passed, 5 expected fail, 44 skipped, 5 todo (7,138); 3,544 s. NO RED FILE.
+- The tree at the start and at the end of the chain: 063ba547, 0 changed.
+- FREE SPACE: 761 MB (762 MB at its start) at the end of the chain.
+- THE TRAILER CHECK before the push: 0 lines with an empty field (read at the push of this report).
+
+### 5. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the whole page check (the words of two prompts change by a figure; no part's place or size moves; its last whole run is on 60945f8e, 822 PASS); tests/doorways (the boot and the kit's fetch are not touched); a browser: the prompt was not SEEN on a page.
+- UNKNOWN: the sender of the SIGTERM of 12:35:46 AM; it did not come again in this chain.
+- OPEN, named again: O2091 not ruled; the three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line with you; O2183 and O2184 with no cure ordered; the finding that `begin` sets `relay = null` (NOT PROVEN, for the keeper).
+- NEXT, in your order: O2207 (the plate over no picture, first ten minutes), then (2) the notice after a Restart, (3) End the run goes to Main, (4) no stall pressed under a standing Pause, then O2202.
+
+## THE RESTART CURE (O2194, O2195): A RESTART BEGINS A LATER RUN: firstRun FALSE, THE VIEW AND THE CAP ROW OF THE WINDOW AS IT STANDS. (Dec 9, 2026, 2:27 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. OVER THE O2155 PIECE 8a59142d (my pick; main 988badfcc1f3260a6bc346f61221a67cef699955, T61, under it by the merge 60945f8e; no merge of main laid here, none ordered). Under src ONE file: src/app/core.ts, `afterEnd` alone.
+- 58668e69285e5735027641f601ead0819a50a9bc: RED (tests/app/flow.test.ts bent to the ruling; tests/app/restart-begins.test.ts new).
+- ac4191dc429cab93d1d11af8c2bae1c24ca11e7c: GREEN (src/app/core.ts).
+- the top, this report.
+
+### 1. THE ORDER AND WHAT STANDS
+YOUR RULING (12:32 AM): "a Restart ends a run and begins a later one. Its start is the start of the ride before but for three things: firstRun is false; the view is the view of the window as it stands at the confirm, what a fresh ride of that window would hold; the cap row is the row of the window as it stands. All else as today." And (0) of 12:53 AM: "lay the start of a Restart as startOf lays any start ..., NOT the old start with an input view sent after it."
+RED 58668e69, MEASURED: `npx vitest run tests/app/flow.test.ts tests/app/restart-begins.test.ts`: 2 files failed, 5 tests failed, 24 passed; tsc 0. SAID: the red was seen on my branch, that is main 988badfc with the O2155 piece over it (which touches src/app/review-door.ts and no line of the core), NOT on bare main.
+GREEN ac4191dc, MEASURED: the same command, 2 files, 29 passed. The files that name a Restart (tests/app/flow, inputs, restart-begins, save-wiring, tests/ui/binders/words-with-gold): 5 files, 60 passed, 1 expected fail (the file's own, not mine).
+THE CURE, as built (src/app/core.ts `afterEnd`, route restart): the start is a copy of the ride's before (`structuredClone(last.start)`); `firstRun = false`; `view = viewNow(barMemoAtStart(data.level(start.level).fights).told)`, the same call by which `startOf` lays the view of a ride a screen begins; in the review copy `review?.atStart(start)` as before; then `begin(start, seed, capRowOfWindow())`. No input `view` is sent after it. A new seed as before (`mix32(options.seed + begun())`).
+THE TESTS (tests/app/restart-begins.test.ts, 4): a Restart of a first ride holds firstRun false and all else of the start as the ride's before; phoneUpright turned to phoneSideways, phoneSideways to phoneUpright, wide to ipad, each turned INSIDE the ride (the rest of the turn stepped out), then Pause, Restart, the confirm: `meta.start.view`, `state.view` and `meta.capRow` equal those of a fresh ride begun in the second window, to the letter, and firstRun is false. tests/app/flow.test.ts l.287 holds the ruling where the window is not turned. No number typed: every figure is read from a fresh core of the window.
+
+### 2. THE ONE QUESTION: WHAT ELSE OF A START CAN BE STALE (READ, nothing built)
+(i) NEXT AFTER A VICTORY, and RETRY: both go through the Loadout to `ride(first, deed)` and so to `startOf`: the view, the cap row, what was bought, the loan and the options are read fresh. NOT STALE. ONE THING SEEN BESIDE IT: Retry, where the window's family holds no Loadout, calls `ride(false)` with no deed (src/app/core.ts l.1219), which is the FIRST RIDE's level and not the level just lost. READ only; a row for the keeper if you take it.
+(ii) RESUME OF A SAVED RIDE: the core never reads a saved ride back into the rules (`createSim` is called in `begin` alone; checkpoints are written, none is read back). NOT BUILT, so nothing of it can be stale; when it is built, the saved start's view and cap row are the window's of the day it was saved, and the turn must come as the input `view` (the contract's own word, src/sim/contract/types.ts RunStart.view).
+(iii) THE OPTIONS at a Restart are the old start's; the first step of the new ride sends the logged input `options` with the keys changed since (src/app/core.ts, the step's head). Not stale in effect. One word and the start holds them instead.
+(iv) A TEXT SIZE changed in Pause's Settings in the ride before stood stale in the old start's view too: cured by the same line (the view is read at the confirm).
+(v) `begin` sets `relay = null`: a turn of the window whose rest is still running at the confirm is dropped, and `win`/`lay` stay the old window's until the next setWindow. READ only; whether a confirm can be pressed inside the rest (the run is frozen through it) is NOT PROVEN either way.
+(vi) THE TITLE'S RIDE gives firstRun true (`first = id === 'title'`, l.1136): the Title holds RIDE only on a profile with no ride counted (src/ui/binders/title.ts l.61, l.74: `fresh: !(account.rides > 0)`); a returning Title holds MAIN MENU alone. NOT STALE.
+(vii) `clearedBefore`, `keptAlive`, the loan and what was bought are carried from the old start: a Restart follows no Clear, and nothing is bought under a Pause. NOT STALE.
+(viii) Only src/sim/chests/index.ts l.246 reads `meta.start.firstRun` in the rules (READ by a search of src/sim; the other hits of the word are a table of the data).
+
+### 3. YOUR ROW (5): THE FIELD UNDER THE RIDE STOPPED PLATE IN A WINDOW LAID WHILE THE PLATE STANDS (READ, nothing built)
+WHAT HAPPENS TODAY: `setWindow` under a halt (src/app/core.ts l.2158 to l.2160) lays `win` and `lay` at once and tells the rules nothing; the page then calls `fit()` (src/app/game.ts l.1813, l.1981), which resizes the stage and tells the scene the new size (`scene.resize`). But `paint` under a halt goes to `paintPlate` alone (l.1132) and `scene.draw` (l.1162) is never called again: the scene keeps the picture it drew for the old window, with the old `state.view`, on a stage of the new size.
+WHAT A FIT WOULD TAKE, in my files alone: (1) a door of the core that gives the stilled state with the view of the window as it stands (a copy of the state whose `view` is `viewNow(...)`; no step of the rules, the state of the run not touched); (2) in src/app/game.ts, ONE `scene.draw` of that copy when the window was laid under the plate, inside the plate's own try (if the scene was what threw, the plate stands without the field, as `paintPlate` already does on a second throw). No file of src/sim, src/world or src/scenes. THE RISK, said: the road that threw is "not walked again" (the plate's own comment, O1168); a draw of the scene IS a walk of the scene, so a loop that threw in the scene's draw would throw again, be caught, and hide the field. UNKNOWN until built: whether `scene.draw` reads anything of the old size it kept beside `state.view`.
+
+### 4. PROOFS ON ac4191dc (the tree clean; alone on my machine: nothing ran beside the chain, I read files and wrote this in /tmp)
+The chain's own stamps (clock read by the script at each line), 1:28 AM to 2:26 AM:
+- `npx tsc --noEmit`: exit 0 (1:28:42 AM).
+- `nice -n 15 npm run build`: exit 0; dist holds 1,008 files, 156,940,544 B; outside addresses that could be loaded 0. Identity of dist (`find . -type f | sort | xargs sha256sum | sha256sum`): 12f269681f60e242291d018f2ee8d56e006fce960ee7484748993826c8cf90f5.
+- `npm run hostcheck -- --no-build`: exit 0, "PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE QUICK LIST, whole, in one run (`nice -n 15 npx vitest run tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts`): exit 0; 707 files passed, 1 skipped (708); 7,076 tests passed, 5 expected fail, 44 skipped, 5 todo (7,130); 3,450 s. NO RED FILE.
+- The tree at the start and at the end of the chain: ac4191dc, 0 changed.
+- THE TRAILER CHECK before the push: 0 lines with an empty field (read at the push of this report).
+
+### 5. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the whole page check (the cure moves no screen and no picture; its last whole run is on 60945f8e, 822 PASS); tests/doorways (your order (a) of 1:35 AM comes as its own line); a browser.
+- UNKNOWN: the sender of the SIGTERM of 12:35:46 AM. It did NOT come again: the quick list of this chain ran whole in one run.
+- G2's YES for sa8 (1), 1:31 AM, quoted: "YES, YOUR EDIT, in your sha ... SCOPE: src/ui/binders/pause.ts `bindPrompt` alone: it takes `ui`, the line `const amount = count(state.gold.collected)` reads your new fact and falls back to what it reads today where the fact is absent, and the one call of it in `bind` ... hands `ui` on".
+- NEXT, in your order: the kept figure of the three prompts (sa8 (1)); the plate over no picture (sa9 (b), O2207); then sa8 (2), (3), (4). tests/doorways on 8a59142d (sa9 (a)) before them, alone.
+- STILL OPEN, named again: O2091 not ruled; my three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line with you; O2183, O2184 no cure ordered.
+- DISK: 613 MB free at 2:27 AM (614 at the start of the chain); no gc, no repack, no prune. Nothing was cleared: the chain stood in it. Your word of 1:35 AM (clear room before any run and name what went) is taken for the runs after this one.
+
+## O2155: THE PLAY COPY'S BLOCK OF THE START VIEWS STANDS ON THE KIT'S ROW PLATE, OVER MAIN 988badfc (T61). (Dec 9, 2026, 1:25 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED (by my commits, nor by the merge: `git diff c376e2b9 60945f8e -- src/data/MANIFEST.json` is empty). Holds main 988badfcc1f3260a6bc346f61221a67cef699955 (T61) by the merge 60945f8e7e52082791869243b2e51e00ab654b10 (trailer on it; never rebased, never forced). No file of another builder is touched: src/app/review-door.ts and tests/app only (src/ui/sheet-inset.ts is read, not changed). src/ui/paint.ts is NOT moved (your 8:55 and 10:46 PM). No file of src/ui/layouts, of the kit or of the styles moves: nothing for the sheets' painter. THE SHAS, oldest first, over bba379a4 (handed in 10:16 PM, taken 10:23 PM):
+- 0a4cc57963c71adbf87ab1ac15433c60d6d059bd: RED (tests/app/review-plate.test.ts, 14 tests; the sheet's script tests/app/review-plate-sheet.mjs).
+- c376e2b9752e6692d67cd8b846838f1957a7b7b3: GREEN (src/app/review-door.ts; the test names the files of each kind; the script).
+- 60945f8e7e52082791869243b2e51e00ab654b10: the merge of main 988badfc (T61), laid when your 11:39 PM came.
+- the top, this report.
+
+### 1. WHAT WAS ASKED AND WHAT STANDS
+YOUR ORDER (8:52 PM, row O2155): "the block stands on the kits own shade or plate (no new form drawn, a piece the kit already holds), wide enough for its caption and rows, so that every row reads over the painting in the four windows. In the play copy alone; the shipped Title does not move by a pixel."
+RED 0a4cc579, MEASURED: `npx vitest run tests/app/review-plate.test.ts`: 14 failed of 14; tsc 0. (The test reads the plate's name and part from the door's file and finds none.)
+GREEN c376e2b9, MEASURED: the same command, 14 passed of 14; with tests/app/review-zoom.test.ts, tests/app/review-door.test.ts and tests/no-clock.test.ts: 4 files, 75 passed.
+WHAT IS BUILT: under the caption ("Field view at a level start: 75 chosen") and the four rows stands `plate.row`, the kit's row plate (src/data/ui/kit_parts.json: "only with words"; the dark plate with the gold rim that Pause and the results lay under words). It is one element of the layout laid before the words, says nothing and takes no press. The words stand in from each edge of the plate by the kit's inset (src/ui/sheet-inset.ts `kitInset`: the rules' `label_inset_pt` by the family's scale). No form is drawn, no number of the game is typed.
+IN THE FOUR WINDOWS, MEASURED by the test on the fresh Title of each (wide, ipad, phoneUpright, phoneSideways): the plate is there, holds the caption and every row by the inset, lies inside the design box, on no other element, and over no picture. SEEN by me on stills of the built play copy of c376e2b9 in all four (the two of the order on the sheets; ipad and phoneSideways at half size, in no commit): every row reads on the dark plate, the words clear of the rim and of the corner rivets, the plate clear of the knight.
+THE SHIPPED TITLE, MEASURED: the plain build's identity on c376e2b9 is 989cb27a6fb15247aba53180df320a2a90c79287a49ebe2f2d2b7bb8dca0db6c, the SAME as on 91a0045f and bba379a4 before the piece: `npm run build` moved by no byte, so the shipped Title by no pixel.
+ONE THING THE PLAY COPY NOW ASKS MORE: its Title waits for one more picture of the kit, `plate.row.webp`, through the door the page already has (`kitHolds` asks what a composed screen lacks). The boot and the kit's fetch are not touched; tests/doorways NOT RUN.
+
+### 2. EVERY CARRIED FILE OF THE TITLE AND OF MAIN, MEASURED by the test (it prints the lines)
+Title: the block on its plate in 58 files, with no plate in 0, no block in 38. Main: on its plate in 96, with no plate in 3 (early_locked_sideways_phone.json, locked_row_tooltip_codex_sideways_phone.json, locked_row_tooltip_sideways_phone.json), no block in 93.
+BEFORE THE PIECE, MEASURED (tests/app/review-zoom.test.ts on bba379a4): Title laid in 58, none in 38; Main laid in 99, none in 93. So NO FILE LOST THE CHOICE to the plate: 58 = 58 + 0; 99 = 96 + 3.
+The caption stands on the rows with no gap in 1 file of the Title (first_ride_sideways_phone.json) and 6 of Main (cannot_save_view_victory_not_approved_computer_t150.json, early_locked_upright_phone.json, locked_row_tooltip_codex_upright_phone.json, locked_row_tooltip_upright_phone.json, view_victory_ipad_t150.json, view_victory_not_approved_ipad_t150.json).
+SAID PLAINLY, NOT CURED: in 7 files of the Title and 11 of Main the plate lies over a picture. Title: the upright phone's files with a notice on them (cannot save, other tab) and the sideways phone's at larger text; none is the fresh Title of a window. MAIN: all 11 are the upright phone's, saved_upright_phone.json and view_victory_upright_phone.json among them, so ON THE UPRIGHT PHONE'S MAIN OF THE PLAY COPY THE PLATE LIES OVER A PICTURE (NOT SEEN on a still: my probe of the driven page did not get Main laid in 30 s and I left it; the test under Node is what holds it). The door lays the block so by its own order of bands, as before the piece (a band clear of the pictures first, then one over them); how many files stood over a picture before the piece is NOT MEASURED. The files are named by the test's line.
+
+### 3. PICKS (marked in src/app/review-door.ts at pick 5 (a), with your order's words; the game-plan names none of this)
+1. THE PIECE: `plate.row`, not a shade. The shades the kit names are the styles' dim layers (READ, src/data/ui/styles.json: dim_layer and its four kin), which the carried files lay over a whole window; the row plate is the kit's painted piece for words. To undo: one constant, `ZOOM_PLATE_PART`.
+2. THE INSET: `kitInset` (the rules' `label_inset_pt` by the scale). The register gives a frame a slice and no band for words, so the kit's one named inset is taken.
+3. THE WIDTH: the plate is as wide as its band (the column of RIDE and MAIN MENU), the rows inside it, so each row is narrower by the inset than before (MEASURED on the stills: computer rows 796 px across before, 773.6 after; upright phone 1,083 before, 1,035 after).
+4. WHERE THAT DOES NOT HOLD, in this order: the caption stands on the rows with no gap; then the plate reaches past the band's right end by its two insets and the words keep the band's whole width. The sideways phone's fresh Title takes both: its design box ends a point and a half short under the block, and "75 (today)" needs the column's whole width to stand on one line.
+5. WHERE NO BAND HOLDS A PLATE AT ALL, the block is laid as before the order, words alone, so no file loses the choice (the three files of Main above).
+6. THE DOOR'S LINE ("Review copy: every loaded level is open.") stays off the plate: your order names the block of the start views. One word and it joins the plate.
+7. MAIN'S BLOCK takes the plate too: it is the same block by the same function.
+8. THE WORDS KEEP THEIR SIZES. Your order says "small and hard to read" and cures by the plate; I changed no size. On the computer at true size the words are still small (SEEN on the sheet of true size): if they are to be larger, it is a text style of the kit, one word from you.
+
+### 4. THE SHEETS (in no commit; kept on my machine; attached to the mail)
+Made by `node tests/app/review-plate-sheet.mjs`: stills of the fresh Title through the page's true door (`window.showcase.gamePng`), each window opened as its device opens it (tests/app/true-window.mjs), software drawing. BEFORE: the play copy built on 91a0045f (no change of the door to bba379a4). AFTER: the play copy built on c376e2b9, tree clean. THE SCRIPT'S PROOF, MEASURED, both pairs PASS: one size, one moment (title/first_ride), other bytes, the cut round the block differs, as many rows as before.
+- review-plate.png (the whole windows, made smaller), 2560 x 674, 1,052,871 B, sha256 b923c4c48b839a4c8ad9d021896fd120a810e0413a7074244c90ecb8fbe0583b.
+- review-plate--true.png (the block cut pixel for pixel, nothing scaled), 2532 x 1868, 2,762,538 B, sha256 767e7b5db9f56d6cffd0776500d7dec8d59fa88c61f053c55c3ec4c3837a6356.
+The stills: wide before e8fd59e07e2c93133381059978edcb9fe2c7f0472765c453ab838bc178955069, after 5f11daf9d2daaf7a2b512ce361bc140ace3dd063720062cff45577bd9444cc3c; phoneUpright before aea79efc68dc9d20470d453a94cfda73a8a347f9ae738c2b503ffc09fe48e703, after 0319255aa75b8566d5a71eed34413b923ceb61418b3ed642b4d63dc623390c57. The after stills taken twice (once before the commit, once on the clean tree): the same bytes both times.
+The script changed with the green: it no longer judges the rows' width (inside the plate a row is narrower, by pick 3) and takes other windows on `--windows`.
+
+### THE PROOFS
+ALL ON THE MERGE 60945f8e7e52082791869243b2e51e00ab654b10, tree clean, ONE CHAIN ALONE on my machine, 11:42 PM to 1:22 AM MT (beside it I read files of the clone, each under a second, and wrote drafts in /tmp: no file of the clone written, no vitest, no browser):
+- `npx tsc --noEmit`: exit 0.
+- `nice -n 15 npm run build`: exit 0; the identity of dist/ bc162226dfb1e796cce873d82e54ffb9c9b58151a874de30377f4dea972eb36d, the same after the whole page check. (It differs from 989cb27a because main moved; the proof that my piece moves no byte of the plain build is on c376e2b9, section 1.)
+- `npm run hostcheck -- --no-build`: exit 0, PASS.
+- THE WHOLE PAGE CHECK, `nice -n 15 node tests/app/page-check.mjs`, 12:35 to 1:15 AM: exit 0, 822 PASS, 0 FAIL, 2,387 s; "all passed"; the page's own Pause resumed by the check 0 times in menus, mouse and face. Its part `review` green (the plain build holds no line of the door; the review copy's fresh Title).
+- THE QUICK LIST (tests/*.test.ts, tests/ui, tests/app, tests/sim/integration, tests/scenes, tests/bots/bar-view, tests/world/rider/page-view; 707 files on this tree), IN TWO RUNS, SAID PLAINLY: the first run was ended by a SIGTERM at 12:35:46 AM after 3,142 s (exit 143) with 161 files done and green, none red. WHO SENT IT IS UNKNOWN: no command of mine kills at that minute, and the chain's own script lived on and went to the page check. The other 546 files were then run alone, 1:15 to 1:22 AM: 545 passed, 1 skipped, 5,368 tests passed, 371 s. So every file of the list ran green on this tree, in two runs and not in one; the count of tests of the 161 files is not on record.
+- ON c376e2b9 (before the merge), one chain alone, 10:30 to 11:26 PM: tsc 0, build 0, identity 989cb27a6fb15247aba53180df320a2a90c79287a49ebe2f2d2b7bb8dca0db6c, hostcheck PASS, the quick list WHOLE in one run: 700 files passed, 1 skipped, 6,991 tests passed, 3,345 s.
+- THROWN AWAY, both times named: a whole page check on c376e2b9 begun 11:27 PM and stopped by me at 11:42 PM when main moved.
+- The stills taken again on the merge's play copy: wide, phoneUpright and phoneSideways are the SAME BYTES as on c376e2b9; the ipad's differs in one box over the lettering DUSK KNIGHT (x 404 to 1650, y 279 to 417 px), away from the plate: main's own move (T61) by where it lies, NOT examined further.
+NOT RUN: the whole `npm test`; tests/doorways (the boot and the kit's fetch are not touched); tests/sound, tests/packs, tests/capture, tests/world but the one file of the list. NOT MEASURED: a card that is not software; a real phone.
+DISK: 615 MB free now (654 before the fetch of main, which I made under the old floor on your word that the disk is my line; 632 after the chain). No gc, no repack, no prune.
+
+### STILL OPEN WITH YOU, NAMED AGAIN
+O2091 (the HUD under the dim layer): not ruled, nothing built. My three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line: no word yet, nothing built. NEW ROWS under me by the mapper's 11:12 PM (O2183, O2184, two facts of src/ui/compose.ts `cut`): no cure ordered, none built. YOUR ORDERS OF 12:32 AND 12:53 AM (the Restart's start; then the gold kept, the notice, End the run to Main, the stall under a Pause): next, in that order, the Restart cure first, over this piece.
+
+## O2088, O2089 AND THE CURE OF TWO CHECKS, OVER MAIN 8c47a60e (T60'S LANDING); O2091 AND O2154 ANSWERED. Tests and checks only: no file of src/. (Dec 8, 2026, 10:16 PM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED by my commits (main's own moves with the merge). Holds main 8c47a60e7bf0c8662b0ecb8d8a61f4b473061a6d by the merge 470492155708f8e59a69e2365accf2a95962d09d (trailer on it; never rebased, never forced). No file of another builder is touched. src/ui/paint.ts is NOT moved by this piece (your 8:55 PM). THE SHAS, oldest first, over d6368cf5 (handed in 6:41 PM):
+- 5e3a2f6a7a818d788aab1c5f1468b3cff04772be: RED of O2088 (three checks ask the family of the window they name).
+- 6dccbcfe496644fdb22b074ee0c2fc3d8ef6ad81: GREEN of O2088 (the three open the true windows).
+- dcc6fd36d205ed597515f0df1502dd8ec0c3fca4: hand-page: the watch does not end on a picture the page paused itself on (red shown by 6dccbcfe in three windows).
+- 7bb5b092dd01fc7c5b0c6c264abacc642171c7e7: O2088, page-check says the family each window is laid in.
+- 8255d687644614f50c51444d7b6c6d39d2be7b56: O2089 (a second chest's ride in the test of the shares; the sheet's landing still at the part's last step).
+- 470492155708f8e59a69e2365accf2a95962d09d: the merge of main 8c47a60e.
+- 91a0045ff2760493802ca7d832edf7a06626e3ec: page-check resumes a Pause the page lays on itself in menus, mouse, face (RED in my own whole run on the merge, below).
+- the top, this report.
+
+### 1. O2088: THE FOUR CHECKS AND THE WINDOWS THEY OPEN
+RED 5e3a2f6a, MEASURED in phoneUpright, each exit 1: hand-page "the page lays the family of the window, upright_phone (it lays computer)"; title-chunk the same line; way-back (`--window=phoneUpright --end=defeat`) the same line. tsc 0.
+GREEN 6dccbcfe: each context is `trueWindow(name).context` (tests/app/true-window.mjs: the window's points, its px a point, its touch). MEASURED on 6dccbcfe: title-chunk 7 PASS 0 FAIL in each of wide, ipad, phoneUpright, phoneSideways; way-back 52 PASS 0 FAIL (ipad and phoneUpright, both ends), 318 s; hand-page 12 PASS in wide and 11 PASS 1 FAIL in each of ipad, phoneUpright, phoneSideways: line 6, "after the choice ... the ride goes on (6 pictures ...; 4 of them paused by the page itself on a stalled picture and resumed)".
+WHY, AND ITS CURE dcc6fd36: in a true phone's window drawn in software most pictures pass the stall line (MEASURED: 61 of 78 in phoneUpright), the watch ended on its sixth picture whatever it was, and its row was read before the watch's own resume in that same picture. The watch now goes on to the first picture with no Pause of the page's own; a Pause that is not the page's own ends it at once and is red; one that never lifts is red by the check's patience. Nothing of what line 6 judges moved. MEASURED on dcc6fd36: 12 PASS 0 FAIL in each of the four windows; `--stall` (the held picture) 13 PASS 0 FAIL.
+PAGE-CHECK (7bb5b092), WHAT WAS FOUND FIRST, MEASURED by a probe on the built site (/tmp/o2088/probe.mjs, in no commit): the DRIVEN page (`mode=capture&window=<name>`) lays the named window in its own family in any browser window: computer, ipad, upright_phone, sideways_phone, scale 1 each. The LIVE page reads no window's name (READ, src/app/mode.ts l.9: "Never read in `live`"): `mode=live&window=ipad` in the check's 1280 by 720 lays computer at scale 0.667. So of page-check's 28 contexts the driven ones already proved the true families, and the live ones (save, menus, parts, mouse, face, and those with no window's name) are a computer's window smaller than the judged one.
+WHAT I DID: one line a judged window in the driven loop ("the driven page lays the family of the window, <family>"), and one line in the live parts save, menus, mouse, face that says the family and the scale the page lays. GREEN AT FIRST WRITING (the row's red is 5e3a2f6a's); 4 + 6 lines more in a whole run.
+PICK (row O2088; the plan names no window for a live check; marked in tests/app/page-check.mjs at `liveLays`): the live parts KEEP the smaller computer's window, since it proves the pointer and the layout under a scale; the judged windows as their devices open them are hand-page, title-chunk, hand-show, pointer-ride and way-back. To undo: one line a context. The address word `window=wide` of the live parts is dead and left as it stands.
+
+### 2. O2089: THE TWO THINGS OWED ON THE PROOFS OF THE TREASURE SHOW
+(a) tests/app/chest-show-shares.test.ts, a fifth test: "a second chest of the same ride: its show is counted from its own first step, no step and no flash of the first chest left in it". The first chest is collected by the player's control (`run.chest.collect`), a second is dropped under the rider in the same ride, and the core's word is held to the show's own player on every step. GREEN AT FIRST WRITING, said plainly. IT BITES, MEASURED: with a fault put in src/app/core.ts (the show not dropped with its chest and not begun anew where one stands; never committed, taken out by `git checkout`, `git diff --quiet HEAD -- src` after) the file reads 1 failed, 4 passed, the failed one this test. A first fault I tried (the drop alone) it did NOT catch: the show is begun anew at every chestOpened whatever stands, so the drop is not what keeps a second show clean. Said so that nobody reads more into the test than it holds.
+(b) tests/app/chest-ground-sheet.mjs: the still `lands` is taken at the LAST STEP OF THE SHOW'S FIRST PART, by the app's own word (ui.chestShow `step`, `steps`), and the record names both. PICK (addendum 045 rule 6 names "the chest landing" and no step; your YES of Dec 7, 6:33 PM: "the first step after the strike has settled"; marked in the file): the part's last step, the same step of the same ride on both sides. MEASURED, the stills taken once on the built site of d6368cf5's tree (8759f60c…1eae90), `--stills /tmp/o2089/stills`: exit 0, 12 stills, the landing at step 47 of 48 of the part and the ride's step 6844 in each of the four windows. SEEN by me in wide: the chest stands closed and settled under TREASURE.
+NOT DONE, SAID PLAINLY: THE SHEET ITSELF against "today" is not laid again. It needs a built site of the main before the darker ground, which is another head to check out and build; my disk stood at 1,028 MB then, under the floor for another head. The script is ready for whoever holds both sites; the stills are in no commit.
+
+### 3. O2091, YOUR QUESTION ANSWERED WITH MY PICK; NOTHING BUILT
+THE QUESTION: LR487 point 35 (game-plan/rulings/LR487.md l.91, READ) says the HUD's readouts stand above the dim layer at full strength and the Pause box under it. AS BUILT, MEASURED on the built site in wide, software, by the mean light of regions against the ride's own still (probe /tmp/o2091/stills.mjs, in no commit): under PAUSE the top strip (xp bar, level, health, gold, kills, the Pause box) stands at 0.25 of the ride, the field's own share; on the CHEST's show and its summary the strip and the clock at 0.15, the field's share, and the HUD's SLOTS at full strength (1.00); on the LEVEL UP hand the strip at 0.40 (the field 0.6), no clock and none of the HUD's slots.
+THE CAUSE, READ: the carried files lay the HUD after the dim layer; `underTheShade` in src/ui/strip-words.ts (the third screens helper's, l.435 to l.468) moves every piece of the play strip to just before the first whole-window shade and drops its state, by your rulings of Dec 6, 3:20 and 3:23 AM as its comment quotes them (STATED there). MEASURED under Node: in the composed Pause the strip is items 4 to 17 and the shade item 18.
+MY PICK: AS BUILT STANDS. Your later ruling is the newer word and the landed rule; nothing is changed, which is the easiest to undo. ONE SEAM, for your eye and Brandon's: on the chest the slots stand lit above the ground while the strip beside them is under it (SEEN in the landing still of section 2). If LR487 point 35 is to stand instead, it is one function of the helper's file and his to change, not mine.
+NOT MEASURED: the iPad and the phones; a card that is not software.
+
+### 4. O2154, YOUR ONE LINE: WHY 812 AGAINST 766 AND 2, AND WHETHER MY PIECE CURED THE TWO
+THE COUNTS, MEASURED by reading (no run): 766 + 2 = 768 lines on main c367cc51. My piece laid 44 lines more: 43 lines "no Pause the page laid on itself stands on a picture of the page's own making", one a page that rides by the clock (0033ef3d; `grep -c` in my log of cc14844a: 43), and 1 line of cb3d951f (every bar of another family asked for before the Title's first picture). 768 + 44 = 812. `git diff c367cc51 cc14844a -- tests/app/page-check.mjs`: 66 lines added, none taken out.
+THE TWO FAILS: NOT CURED BY d6368cf5. That piece changed nothing of the block `wide: mouse`; my run did not meet them because my machine did not stall there in that run. They are the page's own Pause on a stalled picture (software drawing), open before the check pressed its own: of his machine and its minute, and of a check that did not resume it.
+CURED NOW, in 91a0045f (section 5), for menus, mouse and face, with one line that stays red on such a ride, named there.
+
+### 5. THE RED OF MY OWN WHOLE RUN, AND ITS CURE (91a0045f)
+RED, MEASURED: the whole page check on the merge 47049215, 7:38 to 8:19 PM MT, alone: exit 1, 818 PASS, 4 FAIL, 2,491 s. All four in `menus`: the page paused itself at tick 40 on a picture of 517 ms (its own code 38 ms: the card's, not the page's), the part resumed nothing, the knight never fell, and Defeat and Main never came. The same kind as O2009's: one stalled picture early in a ride.
+RUN AGAIN, as your rule of a time-limit red asks, and made to bite: in a copy of the check (in no commit; removed) one picture of the ride was held 1,500 ms by the check itself. The OLD check: menus 4 FAIL (the same four lines), mouse 5 FAIL. The NEW: menus 0, mouse 1. (Each copy reads one FAIL more a page, the stall watch judging the hold itself: that is the watch working.)
+THE CURE: a watch put in the page before its own code in the three parts (`OWN_PAUSE_WATCH`), which at every picture resumes a Pause that is the page's own (`selfPause`) and no other: a Pause the player or the check pressed is not touched. A NOTE line a page says how often it resumed. The stalls stay counted and judged by tests/app/stall-watch.mjs, so a Pause on a picture of the page's own making is red as before.
+ONE LINE STAYS RED ON SUCH A RIDE, SAID PLAINLY: `wide: mouse: ... the pointer, where Ride was pressed, steers from the first step`. When the page pauses itself on the ride's first pictures the Pause drops the pointer's steer, and after the resume he stands until the pointer moves (MEASURED in the held copy: screen hud, steer 0, 0). I did not loosen the line and did not skip it. Whether a player should keep his steer through a Pause the page laid on itself is a question of the game, not of the check: NOT RULED, yours.
+WITHOUT A HOLD, MEASURED on the changed check: menus 7 PASS, mouse 94 PASS, face 94 PASS, 0 FAIL, the watch resumed 0 times in each.
+
+### THE PROOFS
+ON THE MERGE 470492155708f8e59a69e2365accf2a95962d09d, ONE CHAIN, ALONE (nothing uncommitted; beside it I read files and wrote drafts in /tmp: no file of the clone, no vitest, no browser), 7:21 to 9:16 PM MT:
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0; the site's identity 989cb27a6fb15247aba53180df320a2a90c79287a49ebe2f2d2b7bb8dca0db6c (main's T60 moved it from 8759f60c…1eae90; my commits hold no file of the site). `npm run hostcheck -- --no-build`: PASS.
+- chest-close 15 PASS; hand-page 12 PASS in each of wide, ipad, phoneUpright, phoneSideways; banish-panel 23; hand-finger 24; hand-rest-slow 10; hand-show 14; way-back 52 (315 s; no browser died); pointer-ride 49; hidden-page 11; title-chunk 7 in each of the four windows. Every one exit 0, 0 FAIL.
+- the whole page check: exit 1, 818 PASS, 4 FAIL (section 5), 2,491 s.
+- the quick list: exit 0, 699 files passed, 1 skipped; 6,977 passed, 5 expected fail, 44 skipped, 5 todo; 3,383 s.
+ON THE TOP OF THE CODE 91a0045ff2760493802ca7d832edf7a06626e3ec (the one file tests/app/page-check.mjs over the merge), ALONE, 9:36 to 10:16 PM MT:
+- `npx tsc --noEmit`: exit 0.
+- THE WHOLE PAGE CHECK: exit 0, 822 PASS, 0 FAIL, 2,334 s ("all passed"); the five NOTE lines of the watch each read "resumed by the check 0 times": no page paused itself in this run. The site's identity read after it: 989cb27a6fb15247aba53180df320a2a90c79287a49ebe2f2d2b7bb8dca0db6c, the same.
+NOT RUN: the whole `npm test`; `npm run replay`; the gate; tests/doorways (I touch neither the boot nor the kit's fetch); the quick list on 91a0045f (it holds one .mjs check more than the tree the list ran on, and the list reads no .mjs check); the sheet of section 2.
+UNKNOWN: everything above on a card that is not software.
+THE DISK: 1,028 MB before the fetch of main; I took out dist, out/work/dist-review (both made again by the chain) and my own stills in /tmp to stand at 1,379 MB, over the floor, before `git fetch`; the merge's blobs left 1,001 MB; 686 MB now, with the built site and the review copy standing. No gc, no repack, no prune.
+
+### PICKS OF THIS PIECE, each marked where it stands
+1. The live parts of page-check keep a computer's window of 1280 by 720 (section 1).
+2. The sheet's `lands` still at the last step of the show's first part (section 2).
+3. O2091: as built stands (section 3).
+4. The mouse line of the first step is left red on a ride the page paused itself in (section 5).
+
+### OWED BY ME STILL
+O2155 (your order of 8:52 PM, the first ten minutes: the block of the start views on the kit's own plate, in the play copy alone), next and alone. Then O2086, O921, the third helper's `lay` in BindContext, O2098 only on your word, Android Back, the ribbons, the chest's lock (not before T52), the face of a Level Up card (open until Brandon chooses). Your word on my three offers and on the STALLS line is awaited; none is built.
+
 ## O2009, THE SELF-PAUSE AFTER THE TREASURE SHOW: measured and held by a check; and O2090, the stand-in type gone. Two rows, each a sha of its own, one chain on the top. (Dec 8, 2026, 6:40 PM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. Holds main c367cc51 by the merge 00d2512ed0 (under 0033ef3d3d, handed in at 4:26 PM MT). THE SHAS, oldest first, each over the one before:

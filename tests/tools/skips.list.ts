@@ -55,10 +55,29 @@
 // (c03d26d4, aeb08e57, 69042cf9, de7a4605, by their titles) and confirmed by no owner yet; what lifts them
 // is UNKNOWN.
 //
+// ADDED (Dec 9, 2026, the team of Land 3, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
+// green ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
+// lifts: the row of the keeper)"): 4 places new, the expected fails of Land 3's differences D1 (the Giant Marsh
+// Leech lays no Lingering Bile; tests/lands/la3/giant-leech-bile.test.ts, 2) and D3 (level 4's two lessons in
+// the roster's order; tests/lands/la3/first-meetings.test.ts, 2). The owner of the cure takes mark and row out
+// in the sha of the cure.
+// ADDED (Dec 9, 2026, the team of Land 2, by the lead's rule R47 of 3:41 PM MT: "each place has its row in
+// tests/tools/skips.list.ts in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"):
+// 13 places new, all `it.fails` of tests/lands/la2, each a difference of the plan and the game that the
+// land's rides found (D1 to D5, work/reports/land-2.md): D1 one, D2 one, D3 two, D4 eight, D5 one. The owner
+// is the owner of the cure, who takes the mark and the row out in the sha of the cure.
+// ADDED (Dec 9, 2026, the Land 6 team, by the lead's rule R47 of 3:41 PM MT: "each place has its row in
+// tests/tools/skips.list.ts in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"): 2
+// places new, both of tests/lands/la6/: the expected fails D1 (the giants of the land tell no Cinder Fall) and
+// D2 (level 4 meets its two new roles in the roster's order). The owner of the cure takes each row out in the
+// sha of the cure.
 // ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 2 on agent/land-7; the lead's rule R47
 // of 3:41 PM MT: a difference of a land is an expected fail with its row here, the owner the owner of the cure):
 // 1 place new, the fails EXPECTED FAIL D1 of tests/lands/la7/first-meetings.test.ts (the order of level 4's two
 // lessons). The enemies builder takes the mark and this row out in the sha of the cure.
+// THE KEEPER'S ROWS (phase1_mapper, by mail, 4:03 PM MT, STATED): D1 is O2358, D2 is O2359, D3 is O2384, D4 is
+// O2385, D5 is O2386. The rows of D1 to D4 below still say "its O number UNKNOWN": they are left as they
+// were handed to the owner of their cure, who takes them out, so that his sha and this list do not clash.
 //
 // ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 5 on agent/land-7; rule R47): 1 place
 // new, the fails EXPECTED FAIL D2 of tests/lands/la7/queen-helpers.test.ts (a lord's helper that is not let go
@@ -79,7 +98,7 @@ export const KEPT = [
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
-  { file: 'tests/lands/la7/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.713, l.646; the cure is enemies_builder\\\'s, the director): on every level of the table the lessons come in the cell\\\'s order', owner: 'enemies_builder', lifts: 'O2359, the keeper\'s row of the order of a level\'s two lessons (the Land 7 team\'s ROW A; the number is the keeper\'s word of Dec 9, 2026, 3:48 PM MT): the cure of src/sim/director/plan-of-level.ts, lessonRoles; the same difference as Land 2\'s D2' },
+  { file: 'tests/lands/la2/level-1-kiter.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA2-blackwood-weald.md l.59, l.60, and the contract\\\'s T49, src/sim/contract/types.ts l.1848 to l.1859; the cure is the land\\\'s team\\\'s, in src/sim/boss/marksman-la2.ts, after the boss builder\\\'s round B head is merged under its line): Thorn Stakes: every stake says what it is, the contract\\\'s word for it', owner: 'elites_builder', lifts: 'O2386, the keeper\'s row of Land 2\'s D5 (sent to phase1_mapper as R10, Dec 9, 2026)' },
   { file: 'tests/lands/la7/queen-helpers.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/ENEMIES-lords.md l.558, l.41; the cure is lords_builder\\\'s, the lords\\\' frame): the other hound paces', owner: 'lords_builder', lifts: 'O2434, the keeper\'s row of a lord\'s helper that is not the reserved one and stands still all its life (the Land 7 team\'s ROW G; the number is the keeper\'s word of Dec 9, 2026, 5:10 PM MT): the cure of src/sim/boss/lords/frame.ts, holdHelper, which holds a helper by Enemy.stunUntil' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
