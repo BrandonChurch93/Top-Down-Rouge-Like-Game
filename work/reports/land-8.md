@@ -2,6 +2,66 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 3: `src/sim/boss/skylord-la8.ts` AND `src/sim/boss/marksman-la8.ts`
+
+Written Dec 10, 2026, 7:48 AM MT (clock read). No line of a source file is changed in this piece: each mutant was
+written into the file by a script outside the clone, the file's own test file run, and the source set back by
+`git checkout --` before the next (MEASURED at the end of each sweep: `git status` names the two test files
+and no source file). Every sweep and every run below ran alone on the machine, nothing beside it. The mutants
+are made as in piece 2: one change of one line each.
+
+### `src/sim/boss/skylord-la8.ts`: 48 mutants, 44 killed, 4 live
+
+- THE FIRST SWEEP (MEASURED, 7:32:10 to 7:34:45 AM MT) against `tests/sim/boss/skylord-la8.test.ts` as it
+  stood (35 tests): 40 killed, 8 lived, all eight in `overHead` (l.102 and l.103).
+- WHAT THE 8 SHOWED (a hole of the tests, no fault found in the rule): every scene's ring stands on the
+  floor's origin, so a reach reckoned from the origin and one reckoned from the ring's middle were one place.
+- THE TESTS WRITTEN (two, appended to that file; no old test changed; 37 tests now): the reach's place with
+  the ring off the floor's origin (its own radius inside the wall, on the line from the middle to the head);
+  the place given is never a negative nought.
+- THE 8 RUN AGAIN (MEASURED, 7:41:22 to 7:41:47 AM MT): 4 more killed.
+- THE 4 LEFT, each with its reason (line numbers read at this head):
+  - l.102 `out > most` made `>=`: at the bound itself both branches give the head's own place, to rounding.
+  - l.102 `out > 0` made `>=`: the same program (`out > most` and `most` is no less than nought in every
+    scene; a ring smaller than the body is in no data).
+  - l.102 `* most + 0` made `- 0`, twice (x and y): differs by a negative nought on the wall's branch alone,
+    and no scene I could build without a hand-set number puts one there.
+
+### `src/sim/boss/marksman-la8.ts`: 108 mutants, 96 killed, 12 live
+
+- THE FIRST SWEEP (MEASURED, 7:34:45 to 7:40:15 AM MT) against `tests/sim/boss/marksman-la8.test.ts` as it
+  stood (24 tests): 86 killed, 22 lived.
+- WHAT THE 22 SHOWED (holes of the tests, no fault found in the rule): the ring on the floor's origin again;
+  the tolerance asked well inside and well outside, never on its bound; the first Bearing Shot's free line
+  and the `locked` guards never asked apart; the halo's word asked only while the sidestep runs.
+- THE TESTS WRITTEN (five and one helper, appended to that file; no old test changed; 29 tests now): the
+  ring off the origin (the halo's click and a sidestep at the wall, which now asks the place AT the body's
+  radius inside the wall, not merely within it); the tolerance's bound itself counts; the first Bearing Shot
+  is given its line though no bearing is within the tolerance, the next is not; the `locked` guards (a Bolt
+  Wall's line, no line, and the control); the halo turns once the phase is no beat of the signature's.
+- THE 22 RUN AGAIN on the tests as committed (MEASURED, 7:46:33 to 7:47:40 AM MT): 10 killed, 12 live. (An
+  earlier run of the 22, 7:44:00 to 7:45:06 AM MT, killed 6; the wall's assertion was then tightened and
+  four more fell.)
+- THE 12 LEFT, each with its reason (line numbers read at this head):
+  - l.101 `own.tries > 0` made `>=`: differs only for a shot owed with no try made, and no beat of the fight
+    stands there.
+  - l.107, two (`deg > 0` made `>=`; `&&` made `||`): differ only for a step of nought or less, and no data
+    holds one. NOT HELD by a test: a guard against a row the pack does not carry.
+  - l.143 two, l.145 two, l.205 two (`+ 0` made `- 0`): a negative nought alone.
+  - l.199 `way > reach` made `>=` and l.202 `out > most` made `>=`: on the bound itself both give one place,
+    to rounding.
+  - l.202 `out > 0` made `>=`: the same program (`out > most`, and `most` is `Math.max(0, ...)`).
+
+### What was run at the end, and what was not
+
+- MEASURED alone, 7:45:49 to 7:46:25 AM MT: `npx tsc --noEmit` 105 lines, none outside `tests/world/effects`
+  (as on main); the two boss test files with the scanners (`tests/no-clock`, `tests/engine-math`,
+  `tests/tools/picks`, `tests/tools/picks-unnamed`, `tests/data/picks`, `tests/tools/skips`): 8 files, 149
+  tests passed.
+- NOT RUN: the whole `npm test`; a build; any stored ride; any other file of `tests/sim/boss/`.
+- `src/data/MANIFEST.json` does not move; no stored ride moves; no source file moves. Free disk
+  5053 MB.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 2: THE REST OF `src/sim/enemies/formation.ts` (l.84 to l.765: the measures, the aims, the giants' lanes, the file's march, its cue and its end)
 
 Written Dec 10, 2026, 7:29 AM MT (clock read). No line of a source file is changed in this piece: each mutant
