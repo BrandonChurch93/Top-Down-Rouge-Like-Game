@@ -17,6 +17,10 @@ export class TapWatch {
   begin(tap: Tap): void { this.held = tap; }
   /** A press is waiting on this finger. */
   waits(pointer: number): boolean { return this.held !== null && this.held.pointer === pointer; }
+  /** A press is waiting on another finger than this one (row O1523: the second finger; src/app/inputs/lists.ts `secondFinger`). */
+  other(pointer: number): boolean { return this.held !== null && this.held.pointer !== pointer; }
+  /** The press that waits on this finger, left waiting; null where none does. */
+  waiting(pointer: number): Tap | null { return this.held !== null && this.held.pointer === pointer ? this.held : null; }
   /**
    * The finger moved. `true`: it still rests where it landed (`rests` of its way from the landing, the stick's
    * dead zone), the press still waits and nothing moves. `false`: no press waits on it, or it has left its

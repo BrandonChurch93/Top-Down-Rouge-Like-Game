@@ -13,7 +13,7 @@ import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar, takesPress } from '../ui/compose';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar, takesPress } from '../ui/compose';
 import { KEY_CAPS } from '../ui/cap-lines';
 import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
@@ -64,7 +64,8 @@ import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
-import { Focus, listens, listsFor, oneEach, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, takeIntent } from './inputs/intents';
+import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -466,11 +467,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollAt: Record<string, number> = {};
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
+  /** The screen whose places were last stood for its opening (src/app/inputs/lists.ts `openedAt`): once a screen, as it comes. */
+  let openedOn = '';
   let scrollOf = '';
   /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
   let laidAs = '';
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
+  /** The slider a finger carries (row O1523; src/app/inputs/lists.ts `slides`): the finger, the slider and the screen it stood on. Its list is not dragged while it stands. */
+  let slide: { pointer: number; id: string; screen: string } | null = null;
   /**
    * The finger held back on a card or a tool of the open hand (`Core.handRest`; kit/addenda/037, rule 4): its
    * pointer. Null: none is.
@@ -1084,6 +1089,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       scrollOf = stands;
       scrollAt = Object.fromEntries(places);
       drag = null;
+      slide = null;
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
@@ -1318,6 +1324,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!stage) return;
     // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
     focus.sees(core.screen());
+    // A SCREEN'S BEGINNING, whichever device leads: a window that moves by its file's own word (the map of the
+    // phones) is stood where the control picked in it is whole, once, as the screen is first composed (row O1566:
+    // under a finger the map opened on its first land whatever land was picked). The keys' focus moves it after, to itself.
+    if (composed !== null && core.screen().id !== openedOn && laidAs.slice(0, laidAs.indexOf('/')) === core.screen().id) {
+      openedOn = core.screen().id;
+      const opened = openedAt(composed.controls, composed.scrolls, scrollAt);
+      if (opened !== null) { scrollAt = opened; refresh(); }
+    }
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as
@@ -1328,7 +1342,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const place = (of: string | null): string | null => (of === null ? null : of.slice(0, of.lastIndexOf('/')));
       if (at !== null && followed !== null && place(at) === place(followed)) soundSession.app('focusMove');
       followed = at;
-      const moved = listsFor(on, scrollAt);
+      // Each way the window moves (a map that moves both ways says its second in `across`: src/app/inputs/lists.ts).
+      const moved = placesFor(on, scrollAt);
       if (moved !== null) {
         scrollAt = moved;
         refresh();
@@ -1699,6 +1714,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     const within = hit === null || byMouse || hit.list === undefined ? undefined : composed?.scrolls.find((sc) => sc.name === hit.list);
     if (hit !== null && within !== undefined && keptUnder(within).over > 0) {
+      // A second finger on a list takes nothing: the first's press still waits and its drag goes on (row O1523; src/app/inputs/lists.ts `secondFinger`).
+      if (secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
       taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
       // The window dragged is the one under the finger, as where the finger lands beside the control.
       drag = { pointer: e.pointerId, name: (list ?? within).name, x: p.x, y: p.y, bar: false };
@@ -1716,9 +1733,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
-    if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, along); e.preventDefault(); return; }
+    if (hit !== null) {
+      focus.press(core.screen(), hit.id);
+      core.act(hit.id, along);
+      // A finger that pressed a slider carries it from here on (row O1523; src/app/inputs/lists.ts `carriedFrom`); a second finger takes none.
+      if (carriedFrom(composed?.items ?? [], hit, !byMouse) !== null && !secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) slide = { pointer: e.pointerId, id: hit.id, screen: screenKey() };
+      e.preventDefault();
+      return;
+    }
     if (list !== null) {
-      if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
+      // A second finger on a list drags nothing (row O1523); the mouse presses as it did.
+      if (!byMouse && secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
+      // A press on the track beside the thumb brings the thumb there; along the bar's own way (the pan bar lies sideways: row O766).
+      const to = bar ? barPressed(list, p) : null;
+      if (to !== null) scrollTo(list, to);
       drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
       e.preventDefault();
       return;
@@ -1751,6 +1779,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const rested = restedS(stamp);
     if (rested !== undefined) core.handRested(rested);
   };
+  /** The groove of the slider a control of the screen that stands is, where it takes a press; null for any other control (src/app/inputs/lists.ts `sliderOf`). */
+  const grooveOf = (id: string): ReturnType<typeof sliderOf> => {
+    const control = controlsNow().find((c) => c.id === id && c.enabled && !c.unseen);
+    return control === undefined || composed === null ? null : sliderOf(composed.items, control);
+  };
+  /** The slider carried is set where the pointer stands along its groove, on the screen it was taken on (row O1523). */
+  const slideTo = (x: number): void => {
+    if (slide === null || !core.pressed() || slide.screen !== screenKey()) return;
+    refresh();
+    const groove = grooveOf(slide.id);
+    if (groove !== null) core.act(slide.id, alongOf(groove, x));
+  };
   const onPointerMove = (e: PointerEvent): void => {
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
     if (rest === e.pointerId) {
@@ -1768,13 +1808,28 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
       return;
     }
+    // The slider a finger carries follows it (row O1523): set where the finger stands along its groove, each move.
+    if (slide !== null && slide.pointer === e.pointerId) { slideTo(toCanvas(e).x); return; }
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       // A finger still inside the stick's dead zone of its landing on a control has not begun to drag: nothing moves.
+      const waited = taps.waiting(e.pointerId);
       if (taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy))) return;
+      // THE FINGER HAS JUST LEFT ITS LANDING ON A SLIDER (row O1523; game-plan/GAME-PLAN-settings.md l.297: "drag
+      // a slider or tap its groove"): gone more sideways than up or down, the slider is the finger's from here and
+      // the list is not dragged; else the list is, as before (src/app/inputs/lists.ts `slides`, the PICK is there).
+      if (waited !== null && waited.screen === screenKey() && core.pressed() && grooveOf(waited.id) !== null && slides(p.x - waited.x, p.y - waited.y)) {
+        slide = { pointer: e.pointerId, id: waited.id, screen: waited.screen };
+        drag = null;
+        focus.press(core.screen(), waited.id);
+        slideTo(p.x);
+        return;
+      }
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
-      // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156).
-      if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : list.axis === 'x' ? drag.x - p.x : drag.y - p.y);
+      // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156),
+      // and one that moves both ways follows it both ways (src/app/inputs/lists.ts `dragged`).
+      if (list !== undefined && drag.bar) scrollBy(list, barDragged(list, p.x - drag.x, p.y - drag.y));
+      else if (list !== undefined) for (const m of dragged(composed!.scrolls, list, p.x - drag.x, p.y - drag.y)) scrollBy(m.list, m.by);
       drag.x = p.x;
       drag.y = p.y;
       return;
@@ -1789,8 +1844,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
-    // A wheel that turns one way alone moves a window that pans sideways too.
-    scrollBy(list, (list.axis === 'x' && e.deltaX !== 0 ? e.deltaX : e.deltaY) * core.window().deviceScale);
+    // A wheel that turns one way alone moves a window that pans sideways too; a window that moves both ways takes each turn its own way.
+    for (const m of wheeled(composed!.scrolls, list, e.deltaX * core.window().deviceScale, e.deltaY * core.window().deviceScale)) scrollBy(m.list, m.by);
     e.preventDefault();
   };
   const onPointerUp = (e: PointerEvent): void => {
@@ -1830,6 +1885,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       return;
     }
+    // The finger that carried a slider lifted, or was taken away: the slider stands where it was last set (row O1523).
+    if (slide !== null && slide.pointer === e.pointerId) { slide = null; return; }
     if (drag !== null && drag.pointer === e.pointerId) {
       drag = null;
       // The finger lifted where it landed: a tap. The control under the landing acts now, if it is still the one
@@ -1851,6 +1908,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     keys.clear();
     if (stick.pointer !== null) stick.end();
     drag = null;
+    slide = null;
     taps.drop();
     pick = null;
     lifts.clear();
