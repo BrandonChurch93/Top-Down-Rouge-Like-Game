@@ -467,15 +467,24 @@ function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: W
   // The ash: where a mark is burnt, from its burning end (under the bead) or its near cap to its far cap.
   const ash = all * FUSE.ashOfCord;
   if (ash > 0) {
+    // The ash lies where the cord stood, tip to tip (the fuse's finding C5, MARKS 203): beyond the middle of
+    // the cord's cap it runs on to where the cap's tip was, less its own round end, so that the bare rim
+    // between two burnt marks is the gap between two standing ones. One short piece, the same at every moment.
+    const on = (all - ash) / 2 / at;
+    const inner = (at - ash / 2) / (at + ash / 2);
     for (let k = 0; k < count; k++) {
       const s = stands(k);
       if (s >= 1) continue;
       const a0 = from(k);
       const a1 = from(k) + run;
       pieces(faint, a1, run * (1 - s), -1, ash);
-      faint('sector', px(a1), py(a1), ash / 2, ash / 2, a1 + HALF, HALF, 0);
+      if (on > 0) faint('sector', card.x, card.y, at + ash / 2, at + ash / 2, a1 + on / 2, on / 2, inner);
+      faint('sector', px(a1 + on), py(a1 + on), ash / 2, ash / 2, a1 + on + HALF, HALF, 0);
       // A mark burnt out: its ash is round at its near end too.
-      if (!(s > 0)) faint('sector', px(a0), py(a0), ash / 2, ash / 2, a0 - HALF, HALF, 0);
+      if (!(s > 0)) {
+        if (on > 0) faint('sector', card.x, card.y, at + ash / 2, at + ash / 2, a0 - on / 2, on / 2, inner);
+        faint('sector', px(a0 - on), py(a0 - on), ash / 2, ash / 2, a0 - on - HALF, HALF, 0);
+      }
     }
   }
   // The cords' dark: the surround whole along each, round at its ends.
