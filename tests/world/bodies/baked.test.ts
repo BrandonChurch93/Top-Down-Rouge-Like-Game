@@ -285,4 +285,26 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     }
     expect(held).toBeGreaterThan(0);
   });
+
+  // THE SUMS OF THE WHOLE (the map's row O2445: "baked-ledger.json's sums anew over the pack ... after the cut"). The
+  // case above holds each part; a side's two sums of the whole, the land's bytes and the peak, were held by no line
+  // (MEASURED on main 57b00891, Dec 10, 2026: the record's baked peak stood at another tree's figure and every test
+  // was green). Held here: where the pack of this tree says one side of every part of the record, that side's
+  // land bytes are the pack's own sum (`memoryBytes`) and its peak is the picture ledger's row of the peak
+  // (pipeline/PICTURE-MEMORY.tsv, `# peak`), as assets-src/body-common/baked-proof.py reads them. A tree whose
+  // pack holds parts of both sides is of neither side whole: its parts are held above, one by one.
+  it('the side of the record this tree\'s pack is of holds the land\'s bytes of the pack and the peak of the picture ledger', () => {
+    const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
+    const pack = JSON.parse(readFileSync(resolve('public/assets/la1/pack.json'), 'utf8')) as { parts: Record<string, { edge?: string }>; memoryBytes: number };
+    const sides = new Set(Object.keys(led.parts).filter((name) => pack.parts[name] !== undefined).map((name) => (pack.parts[name]!.edge === 'baked' ? 'baked' : 'two')));
+    expect(sides.size).toBeGreaterThan(0);
+    if (sides.size !== 1) return;
+    const side = led[[...sides][0] as 'baked' | 'two'];
+    const peaks = readFileSync(resolve('pipeline/PICTURE-MEMORY.tsv'), 'utf8').split('\n').map((line) => line.split('\t')).filter((row) => row[0] === '# peak');
+    expect(peaks).toHaveLength(1);
+    // the ledger writes its peak as "<figure> MB"; the record holds the figure
+    const peak = /^(\S+) MB$/.exec(peaks[0]![2] ?? '');
+    expect(peak, peaks[0]![2]).not.toBeNull();
+    expect(`land ${side.la1Bytes} B, peak ${side.peakMB} MB`).toBe(`land ${pack.memoryBytes} B, peak ${Number(peak![1])} MB`);
+  });
 });
