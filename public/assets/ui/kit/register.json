@@ -32,7 +32,6 @@
     "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
     "assets-src/ui-kit/original/node.cleared.webp": "ca96564af93af019ea6242ea997cd86fef901c09b7a85713d616e5356a537a5b",
     "assets-src/ui-kit/original/node.locked.webp": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf",
-    "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/panel.parchment.frame.frame.webp": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png": "7deaf9efa834270b911fc239049f550585f8d942ba48654f25533f0245bc25fe",
@@ -43,6 +42,7 @@
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png": "c8afbf007a6a180e53e3bfed033370c7d5b13b08e2d285d4db9a01d6caf9d2c5",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png": "996d9dacc5e3d57bffcb79dffa36ba1b962b98fb4873c1d2b4952d7eba88e7a1",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png": "0c7ca93848c70d5e952e9100f465966ca38a4eec6bbc17747de2b36255ed4a69",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png": "d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png": "eef13a28b15d9b16f5beec65d7c7a641b27af3ab3d2a24e25f9341f37c19cc34",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp": "9636e0d9f3904046d0b67521efaf6ef3334baf94e4e000eec7b123c4002f58b7",
@@ -175,6 +175,7 @@
     "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
     "assets-src/ui-kit/original/redraw/plate.wallet.plate.png": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
     "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0",
+    "assets-src/ui-kit/original/redraw/ribbon.card.png": "f28d4aec3554bb039c8ef7eb1bdfdceb55cd55efd64cdd26fdd9b5eb684d50bb",
     "assets-src/ui-kit/original/redraw/ring.medallion.ring.png": "2d7230fef9819afa22b946534b51e2e9bfc47d13597dbc5b588466ab1ff43d1d",
     "assets-src/ui-kit/original/redraw/scroll.thumb.png": "d1221c03f7cb45004d0cfb9a8b5b8b98503edac468f6e739ef96a8967d356408",
     "assets-src/ui-kit/original/redraw/seal.collar.collar.png": "6d1192fefea71238848888f21472164d68a77acea28eaaea54f0fce782a4e2af",
@@ -2814,6 +2815,35 @@
         "teach_captions"
       ],
       "hold": "run"
+    },
+    "divider.plain": {
+      "file": "kit/divider.plain.webp",
+      "size": [
+        1840,
+        44
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1840,
+        "h": 44
+      },
+      "kind": "plate",
+      "caps": [
+        6,
+        6
+      ],
+      "status": "not approved",
+      "bound": "KIT 121 (the lead's order of Dec 9, 2026, 2:26 PM MT: \"a plain rule with no star from divider.arm\"; the look sample's lines defeat.98, victory.103 and evolve_fuse_choice.146, the rules of those screens being hair lines by code). A WORKING PICTURE, NOT APPROVED, made by the scaffold builder (the hand: assets-src/ui-kit-hand/divider.plain/make.py, by script from the arm of the kit's own divider, no picture generated; his sha 5d69eb42) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the divider's own (takes/divider_t1.png, the take divider.arm is cut from); the size and the caps are his record's (assets-src/ui-kit-hand/divider.plain/divider.plain.json), held equal by tests/world/kit/ui_kit.hands.test.ts. A SPINDLE, thickest in its middle and thinning to both tips, laid stretched along; by his look in the four windows it reads as a rule from 2 pt of height, and the boxes of today are 1 pt high: the box is the laying rev's. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it.",
+      "take": "original/takes/divider_t1.png",
+      "from": "assets-src/ui-kit/original/takes/divider_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "defeat",
+        "evolve_fuse_choice",
+        "victory"
+      ],
+      "hold": "menus"
     },
     "divider.star": {
       "file": "kit/divider.star.png",
@@ -5668,7 +5698,7 @@
       "hold": "run"
     },
     "panel.frame": {
-      "file": "kit/panel.frame.webp",
+      "file": "kit/panel.frame.png",
       "size": [
         752,
         701
@@ -5690,58 +5720,50 @@
       "floor": "floor.iron",
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,
-      "run": [
-        512,
-        512
-      ],
-      "status": "fault",
-      "band_pt": [
-        13.92,
-        13.92,
-        14.21,
-        13.63
-      ],
-      "band_px": [
-        46,
-        46,
-        47,
-        46
-      ],
-      "band_from": "picture",
-      "trimmed": {
-        "from": [
+      "status": "not approved",
+      "bound": "KIT 121, THE SWAP (the lead's order of Dec 9, 2026, 2:26 PM MT: \"redraw panel.frame\"; his ruling R56 of 4:53 PM MT: \"the redraw of panel.frame takes the place of the faulty picture under the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha; no second row panel.frame.anew stands in the kit\"; the look sample's lines level_up.138 and banish_confirm.79, the fault being the piece's own: its joins). A WORKING PICTURE, NOT APPROVED, made by the tools builder (the hand, his SECOND take: assets-src/ui-kit-hand/panel.frame/make.py, by script from the approved kit sheet's own pixels, no picture generated; his sha ff510755) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the approved sheet itself, UI17-1. The picture is of the size the record's picture shipped at after its trim (752 x 701) and its slices are those that one shipped with (left 120, top 96, right 120, bottom 93), so it lies in every box the row lay in; the scale of the slices, the floor, its inset, the soft dark edge and the effect are the record's row's own, read from it and typed nowhere here. The record's picture (a fault: \"The joins failed the phone-size test.\") stays untouched under original/ and ships no more; the row says what the record held (record_row). The lead's word on the hand's first take (\"reads greyer and thinner in its gold than the kept one: weigh it beside the other rims of the kit\") is why the SECOND take is the one bound; the weighing is the sheet in assets-src/ui-kit/proof/ and RECIPE.md, KIT 121.",
+      "take": "original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+      "record_row": {
+        "kind": "frame",
+        "status": "fault",
+        "size": [
           1439,
           917
         ],
-        "of": "assets-src/ui-kit/original/panel.frame.frame.webp",
-        "scale": 0.9519083969465647,
-        "widest": {
-          "window": "1290 x 2796",
-          "layout": "abandon_confirm/abandon_and_ride_upright_phone",
-          "how": "composed"
+        "source": "references/kit/parts/panel.frame.frame.webp",
+        "original": "original/panel.frame.frame.webp",
+        "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+        "slice_pt": 29,
+        "floor": "floor.iron",
+        "floor_inset_pt": 10.5,
+        "inner_shadow_pt": 31.5,
+        "effect": "panel_shadow",
+        "slice": {
+          "left": 124,
+          "top": 100,
+          "right": 124,
+          "bottom": 96
         },
-        "short": 512,
-        "before": {
-          "slice": {
-            "left": 124,
-            "top": 100,
-            "right": 124,
-            "bottom": 96
-          },
-          "band_px": [
-            48,
-            48,
-            49,
-            47
-          ],
-          "run": [
-            1191,
-            721
-          ]
-        },
-        "says": "made of 1439 x 917 px at 752 x 701: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 512 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+        "run": [
+          1191,
+          721
+        ],
+        "fault": "The joins failed the phone-size test."
       },
-      "from": "assets-src/ui-kit/original/panel.frame.frame.webp",
+      "band_pt": [
+        13.29,
+        12.39,
+        12.39,
+        12.99
+      ],
+      "band_px": [
+        44,
+        41,
+        41,
+        43
+      ],
+      "band_from": "picture",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
       "asked_by": [
         "level_up",
         "victory",
@@ -7446,6 +7468,63 @@
       ],
       "hold": "menus"
     },
+    "ribbon.card": {
+      "file": "kit/ribbon.card.webp",
+      "size": [
+        555,
+        108
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 555,
+        "h": 108
+      },
+      "kind": "plate",
+      "caps": [
+        76,
+        76
+      ],
+      "run": 403,
+      "clear_from": [
+        48,
+        48
+      ],
+      "status": "not approved",
+      "bound": "KIT 121 (the lead's order of Dec 9, 2026, 2:55 PM MT, the state ribbon of a Level Up card: the look sample's line level_up.131: the cards of the Level up hand say their state on a dark pill where the approved picture UI3-1 shows a notched ribbon). The record holds ribbon.card as a FAULT (its long run is not one run; references/kit/parts/redraw/ribbon.card.png), so the kit did not take it. A WORKING PICTURE, NOT APPROVED, made anew of that picture by the floors builder (the hand: assets-src/ui-ribbon-card/make.py, by script, no picture generated; his sha 5c3ea6fb) and bound here as it lies in his folder, no copy and no hand of the kit in it. Its ends are its own (caps 76 and 76, a run of 403, the face from 48 px in at each end: his record assets-src/ui-ribbon-card/ribbon.json, held equal by tests/world/kit/ui_kit.hands.test.ts), and stand in the place of the record's (49 and 51, a run of 455). THE LEAD'S WORD (Dec 9, 2026, 3:57 PM MT): \"ribbon.card in the boxes of today lays the word over its notches; the wider boxes of its row 3 cure that and are a change of layout: yours to ask of the screens team\" - asked through him for kit/REQUESTS.md. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it.",
+      "take": "original/redraw/ribbon.card.png",
+      "record_row": {
+        "kind": "plate",
+        "status": "fault",
+        "caps": [
+          49,
+          51
+        ],
+        "size": [
+          555,
+          108
+        ],
+        "source": "references/kit/parts/redraw/ribbon.card.png",
+        "original": "original/redraw/ribbon.card.png",
+        "sha256": "f28d4aec3554bb039c8ef7eb1bdfdceb55cd55efd64cdd26fdd9b5eb684d50bb"
+      },
+      "face": [
+        48,
+        16,
+        49,
+        16
+      ],
+      "face_inset": [
+        23,
+        18
+      ],
+      "from": "assets-src/ui-kit/original/redraw/ribbon.card.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
+    },
     "ring.medallion": {
       "file": "kit/ring.medallion.webp",
       "size": [
@@ -8000,7 +8079,7 @@
       "awaited_by": [
         "chest"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "slot": {
       "file": "kit/slot.webp",
@@ -8913,6 +8992,41 @@
         "stable"
       ],
       "hold": "menus"
+    },
+    "well.lined": {
+      "file": "kit/well.lined.webp",
+      "size": [
+        100,
+        100
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 100
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 18,
+        "top": 18,
+        "right": 18,
+        "bottom": 18
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "status": "not approved",
+      "bound": "KIT 121 (the lead's order of Dec 9, 2026, 2:26 PM MT: \"a piece for the lined well\"; the look sample's line settings.172, the lined wells of Settings being a fill and a line by code). A WORKING PICTURE, NOT APPROVED, made by the scaffold builder (the hand: assets-src/ui-kit-hand/well.lined/make.py, by script from the kit's own pixels, no picture generated; his sha 5d69eb42 over aee6f02c) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the kit's own well of the art (redraw/well.art.normal.png), whose shade its middle is; the size, the slices and the middle are his record's (assets-src/ui-kit-hand/well.lined/well.lined.json), held equal by tests/world/kit/ui_kit.hands.test.ts. A frame with a middle of its own: the dark of the well is in the picture, no floor behind it. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it.",
+      "take": "original/redraw/well.art.normal.png",
+      "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
+      "asked_by": [],
+      "awaited_by": [
+        "delete_save",
+        "import_save",
+        "remap_keys",
+        "save_notices",
+        "settings"
+      ],
+      "hold": "over"
     }
   },
   "by_code": {
