@@ -3,6 +3,139 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 26: THE RUNNER'S LOOP ON THE REAL LOOP (Dec 9, 2026; written 10:25 PM MT, the clock read)
+
+One new file of mine, `tests/lands/la7/runner-loop.test.ts`, and this record. No file of the game is
+touched. `src/data/MANIFEST.json` is not moved; no stored ride is moved. With it the loops of all six bosses
+of the land are held on the real loop, in the plain and in the stronger form: the Marksman, the Warlord and
+the Bombardier (LAND-7 22), the Skylord (23), the Breaker (24) and the Runner (this piece).
+
+### What the sha holds
+
+`runner-loop.test.ts`, 87 tests, in the form of `breaker-loop.test.ts`. The Hob Horse-Thief (LA7.3, the
+level's second fight) and the Dread Hob Horse-Thief (LA7.7, the level's second fight) are come to through
+`simulate` and ridden till `bossEscaped`, each by two hands of the knight and on two seeds: 8 rides.
+
+- The hands. `tail`: the knight keeps `horsethief.shadow_length_L` from the Horse-Thief, always. `pin`: the
+  same, but while the shadow is stretched he rides for the middle of the shadow's head. So a stretch is
+  ridden to both of its ends: it shrinks back (tail) and it is pinned (pin).
+- Held, each on both seeds of every ride:
+  - the loop's order, each card in its own place, once a loop, no other card told (l.550, l.587);
+  - the first tell no sooner than the entry's end (LR108);
+  - each tell's length, the kit's longer one in the first loop and in no later one (l.146);
+  - the When of the Caltrop Spill, the Knife Flick and the Wheel and Gore (l.555, l.567, l.577);
+  - the Knife Flick's strike and recovery (l.570, l.571); the Cart Fishtail's, in the stronger form alone
+    (l.592, l.593);
+  - the Wheel and Gore's charge: `runner.gore.travel_s` down the card's lane, its share of that down a
+    lane the ring wall cuts short (l.580, l.154, l.581), and the opening as it ends;
+  - the land's rest after each attack but the last (l.550, l.559);
+  - Pin the Shadow (LA7 l.193, l.194, l.196): once a loop, in the rest after the Knife Flick, told as a
+    mark of no class; not pinned, it shrinks back after `horsethief.shadow_s` and the rest ends with it;
+    pinned, the Horse-Thief is open for `horsethief.pinned_open_s`, the shadow snaps back as that ends, and
+    the next attack is told at once;
+  - the opening after the Wheel and Gore, `runner.opening_s`, and no open stretch but the opening's and a
+    pin's (l.550, l.552);
+  - the escape (l.542, l.550, LA7 l.196): once the time has run out the attack under way is finished and
+    no other is told; the ride for the gate begins as that attack ends, or at once where none was under
+    way; no shadow stretches after; no open stretch outlasts the first tick of the ride for the gate.
+- One test a form of what the 4 rides come to, so that no test above passes on nothing: every card told; a
+  tell on the tick the loop allows it and one out of a run; a shadow shrunk back and one pinned; an
+  opening ridden whole; a charge down the card's whole lane.
+- LR67 is held as in the other loops: a Freeze the knight lays holds a run, a rest, a recovery and an
+  opening for its ticks, never a tell or a strike (the freezes read of `statusLaid`).
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| what | command | result |
+|---|---|---|
+| types | `npx tsc --noEmit` | exit 0 |
+| the file, first writing | `LA7_SAY=1 npx vitest run tests/lands/la7/runner-loop.test.ts` | 82 passed, 5 failed: the test's own (Readings), exit 1 |
+| the file, as handed | the same | 87 passed, 8.91 s, exit 0; what it says under `LA7_SAY` is the same, byte for byte, as the run before it |
+| my lands tests and the tool's | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 17 files, 718 passed, no expected fail, 111.73 s, exit 0 |
+| the list of skips | `node tools/skips.mjs --check` | exit 0, 142 rows, none of `tests/lands/la7` |
+| build | `npm run build` | exit 0 |
+
+NOT RUN: the whole `npm test`; any folder but `tests/lands/la7` and `tests/tools/skips.test.ts`; any ride
+of the tables.
+
+What the 8 rides came to (ticks counted from the ring's lock; MEASURED, said under `LA7_SAY`):
+
+| form | Caltrop | Flick | Cart | Gore | tells on the allowed tick | out of a run | shrunk | pinned | openings whole | lanes whole | lanes cut |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plain (LA7.3) | 12 | 12 | - | 9 | 25 | 8 | 4 | 5 | 8 | 4 | 5 |
+| stronger (LA7.7) | 12 | 11 | 8 | 8 | 29 | 10 | 4 | 4 | 8 | 8 | 0 |
+
+The escape time ran out 1,860 ticks after the lock on all 8 rides (the entry's 60 and 1,800: said, not
+held). The ride for the gate began between 1,860 and 1,897. In the plain form no attack was under way on
+any of the 4 rides (a stretched shadow twice, an opening, a pinned shadow's opening): it began on the tick
+itself 3 times and 7 ticks after it once, the Horse-Thief standing under a Freeze (LR67). In the stronger
+form an attack was under way on all 4 (a Knife Flick 3 times, a Caltrop Spill once): it began as that
+attack ended.
+
+### The bites (each on the test's side; each put back and the file compared the SAME after)
+
+| bite | what was bent | failed of 87 |
+|---|---|---|
+| 1 | the rest one tick longer | 8 |
+| 2 | the opening one tick longer | 9 |
+| 3 | the entry one tick longer | 8 |
+| 4 | the first loop's longer tell taken away | 9 |
+| 5 | the charge one tick longer | 11 |
+| 6 | the stretch one tick longer | 4 (the 4 `tail` rides) |
+| 7 | the pin's opening one tick longer | 4 (the 4 `pin` rides) |
+| 8 | a strike one tick longer (Flick and Cart) | 12 |
+| 9 | a recovery one tick longer (Flick and Cart) | 12 |
+| 10 | two cards of the loop changed places | 8 |
+| 11 | the When's range one L less | 8 |
+| 12 | the longer tell asked of the later loops, not the first | 8 |
+| 13 | the ride for the gate asked one tick sooner | 3 (the 3 rides with no attack under way and no Freeze) |
+| 14 | the rest asked to end one tick after the stretch | 4 (`tail`) |
+| 15 | the shadow asked to snap back one tick after the pin's opening | 4 (`pin`) |
+| 16 | no tell allowed in the entry's length before the escape time ends | 1 |
+| 17 | an open stretch asked to end before the ride for the gate, not on it | 2 |
+
+### Readings
+
+- The 5 failures of the first writing were the test's and were fitted to the plan's words, not bent to
+  the code. (a) A Wheel and Gore's charge is shorter where the ring wall cuts its lane: l.154 gives the
+  time as the cut length by the card's pace, and the test now holds exactly that (2.864 L in 21 ticks,
+  3.193 L in 23, the whole 5 L in 36). (b) LA7 l.196 says only that a stretch "never starts" on the way to
+  the gate; the test had asked that a stretch be over by then.
+- A FINDING OF MY OWN CODE, one tick wide, parked: where the escape time runs out under a stretched
+  shadow, the stretch's state ends ONE TICK after the ride for the gate begins (MEASURED on the first
+  run: gone at 1,868 against a gate of 1,867; at 1,861 against 1,860, twice). The PICK in
+  `src/sim/boss/runner-la7.ts` says "snaps back at once". Not against a word of the plan (l.196 speaks of
+  the start alone). STATED of the code, not measured: no pin can come on that tick, the pin is not asked
+  once it is leaving. No player would see it. It goes with the runner-la7 todos (no edit of a boss land
+  file before the merge for round B).
+- In the stronger form the first Caltrop Spill of seed 20261202 comes out of a run (told 85 ticks after
+  the lock, not 60): the knight stood 5.05 L off on the entry's last tick, outside the card's 5 L.
+- The test reads the fight's own word for an open stretch (`BossFight.open`), not the event `bossOpen`:
+  the boss builder's cure of that event (`7605e4d1`, his mail of 10:21 PM, not merged, not ridden by me)
+  is STATED not to reach this file; UNKNOWN till it is ridden over.
+
+### PICKS
+
+- The keep, `horsethief.shadow_length_L` (LA7 l.195: "stay on its tail"): it lies inside every card's
+  When, held by the data test. Two hands, so that both ends of a stretch are ridden.
+- Each attack is filed by the role's own loop and step, each rest, run and leaving by the role's own
+  phase, the lane's length by the role's own lane: read, never written (events alone do not say them).
+- The When is held by the reading "the knight after the tick, from the Horse-Thief before it", middle to
+  middle: the reading under which every tell of the 8 rides is within range. Easy to change: one line.
+- A tell is held "no sooner than" the tick the loop allows, with a run from that tick to the tell where
+  it is later (the boss builder's PICK in `seek`: a card is played on the first tick its When holds).
+- The middle of the shadow's head: half `horsethief.shadow_head_L` short of the shadow's far end,
+  straight behind the way the horse heads.
+
+### NOT HELD, NOT DONE, UNKNOWN, parked
+
+- NOT HELD: "behind it" (l.555, l.567: no angle named) and so nothing of the Cart Fishtail's When (l.589:
+  no place of the cart named); where a mark lies; the gaits and the bursts; the helpers; the gold; the
+  tick the escape time begins to run; the ride to the gate itself; the tick a stretch cut by the escape
+  time's end is gone.
+- Parked as before: the lure and runner-la7 todos (now with the one tick above), O1380 step 3, E3 and E4,
+  the wide window, O2473, O2435, O2476, O2484, O2501, O2502, the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 25: D2 LIFTED OVER THE LORDS BUILDER'S CURE, MERGED UNDER THIS LINE (Dec 9, 2026; written 10:06 PM MT, the clock read)
 
 A merge and two files of mine. The lead named the lords builder's ONE head
