@@ -937,6 +937,47 @@ describe('the verdict of a word on its container, across', () => {
     expect(rows.filter((r) => r.block).map((r) => [r.judged, r.judgedAcross, r.offAcross])).toEqual([[true, false, false]]);
     expect(rows.filter((r) => !r.block).map((r) => [r.judgedAcross, r.offAcross, r.across])).toEqual([[true, false, 0], [true, false, 0]]);
   }, LIMIT_MS);
+
+  // THE END OF A BAR'S FILLING IS NOT THE END OF ITS FACE (MEASURED on the built page, the sideways phone, the level 8 ride at step 14400: "21 / 100" on the HUD's
+  // bar.health.track said to stand 2.4 px off across, where "51 / 100" in the same room, 1,200 steps before, read 0.5. The ground left of the ink ended at px 491, the
+  // end of the red filling, where it had run to px 453, the end of the level's plate over the track). A filling is what the composer lays in a container as its WELL.
+  /** A bar's track of the kit; a piece of the kit that is no picture and no plate, for its filling. */
+  const TRACK = Object.keys(register).find((part) => register[part]!.kind === 'plate' && part.startsWith('bar.') && edges[part] !== undefined)!;
+  const FILL = Object.keys(register).find((part) => register[part]!.kind === 'piece' && !['icon.', 'art.', 'item.', 'portrait.'].some((head) => part.startsWith(head)))!;
+  /** A filling of the track `BOX` from its left end to `to`, as the composer tells one: with the container it fills as its WELL. */
+  const filling = (to: number, well: typeof BOX | null = BOX) => ({ kind: 'rect', rect: { x: BOX.x, y: BOX.y, width: to - BOX.x, height: BOX.height }, piece: { part: FILL }, fill: { color: 0, alpha: 1 }, alpha: 1, ...(well !== null ? { well: { piece: { part: TRACK }, rect: well } } : {}) });
+  /** As on the HUD: a picture at the track's left end, and the word left of the middle of the track and of the room the boxes tell, in the middle of the ground as the page reads it where no filling ends in it (`WHOLE`). `CUT`: the same ground ended at the filling. */
+  const SHIFT = 20;
+  const AT = CENTRE - SHIFT;
+  const FROM = AT - LETTERS / 2;
+  const WHOLE: [number, number] = [SEAL.x, 2 * AT - 2 - SEAL.x];
+  const FILL_END = (SEAL.x + SEAL.width + FROM) / 2;
+  const CUT: [number, number] = [FILL_END, WHOLE[1]];
+  const onBar = (fill: ReturnType<typeof filling>, ground: [number, number]) => [piece(TRACK, BOX), fill, piece(PICTURE, SEAL), lettersAt('21', FROM, TOP, LINE, ground)];
+  it('a word on a bar whose filling ends between the end of its room and the word, where the ground as read ends at the filling, is not judged across: the face\'s end is not read', () => {
+    expect(across(onBar(filling(FILL_END), CUT)).map((r) => r[0])).toEqual([false]);
+  }, LIMIT_MS);
+
+  it('the same word is judged up and down as it is with no filling beside it', () => {
+    const down = (things: Parameters<typeof look>[0]) => rowsOf(things).rows.map((r) => [r.judged, r.off, r.down]);
+    expect(down(onBar(filling(FILL_END), CUT))).toEqual(down(onBar(filling(AT), WHOLE)));
+  }, LIMIT_MS);
+
+  it('a filling that ends under the word, the ground read on to the ends of the room, leaves the word judged across: in the middle of the ground as read it is not off', () => {
+    expect(across(onBar(filling(AT), WHOLE)).map((r) => [r[0], r[1]])).toEqual([[true, false]]);
+  }, LIMIT_MS);
+
+  it('a filling that ends beside the word where the ground as read runs on past it leaves the word judged across', () => {
+    expect(across(onBar(filling(FILL_END), WHOLE)).map((r) => [r[0], r[1]])).toEqual([[true, false]]);
+  }, LIMIT_MS);
+
+  it('a thing that fills no well, ending where the ground as read ends, leaves the word judged across and off', () => {
+    expect(across(onBar(filling(FILL_END, null), CUT)).map((r) => [r[0], r[1]])).toEqual([[true, true]]);
+  }, LIMIT_MS);
+
+  it('the filling of another container, ending where the ground as read ends, leaves the word judged across and off', () => {
+    expect(across(onBar(filling(FILL_END, { ...BOX, y: BOX.y + BOX.height * 2 }), CUT)).map((r) => [r[0], r[1]])).toEqual([[true, true]]);
+  }, LIMIT_MS);
 });
 
 // A WORD THE KIT SEATS (src/ui/seat.ts: a socket and a rule at its plate's left end; the lead's order of Dec 8, 2026, 12:16 AM MT: "the ink's middle of a
