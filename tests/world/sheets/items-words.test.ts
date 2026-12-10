@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { ITEMS, buildItems, checkItems, readRecipe, webpSize, writeItems } from '../../../pipeline/art/items.mjs';
+import { ITEMS, buildItems, checkItems, isolate, readRecipe, webpSize, writeItems } from '../../../pipeline/art/items.mjs';
 import { blank } from '../../../pipeline/art/lib/image.mjs';
 import { encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { decodeWebp, encodeWebp, encodeWebpAlpha, encodeWebpLossy } from '../../../pipeline/art/lib/webp.mjs';
@@ -177,6 +177,67 @@ describe('the items\' recipe held to its form: a word for each thing it lacks', 
 
 });
 
+describe('the rule that cuts one item out of a picture of many: a piece is kept whole or not at all', () => {
+  type Cut = { img: Picture; cleared: number; kept: number; pieces: number };
+  const cut = (img: Picture, box: number[], grow: number, over: number): Cut => isolate(img, box, grow, over) as Cut;
+  /** 12 by 6 on a clear ground: A, 2 by 2 at (1, 1), and B, 2 by 2 at (5, 1); two clear px lie between them. */
+  const two = (): Picture => {
+    const img = blank(12, 6) as Picture;
+    for (const [x0, y0] of [[1, 1], [5, 1]]) for (let y = y0!; y < y0! + 2; y++) for (let x = x0!; x < x0! + 2; x++) img.data.set([90, 90, 90, 255], (y * 12 + x) * 4);
+    return img;
+  };
+  const alphaAt = (img: Picture, x: number, y: number): number => img.data[(y * img.width + x) * 4 + 3]!;
+  const painted = (img: Picture): number => { let n = 0; for (let i = 3; i < img.data.length; i += 4) if (img.data[i]! > 0) n += 1; return n; };
+  const OVER = 8;
+
+  it('keeps the piece the box holds whole, makes all else clear, and leaves the picture it was given as it was', () => {
+    const img = two();
+    const before = Uint8Array.from(img.data);
+    const got = cut(img, [0, 0, 4, 4], 0, OVER);
+    expect([got.kept, got.pieces, got.cleared]).toEqual([2 * 2, 1, 0]);
+    expect([got.img.width, got.img.height]).toEqual([12, 6]);
+    expect([alphaAt(got.img, 1, 1), alphaAt(got.img, 2, 2)]).toEqual([255, 255]);
+    expect([alphaAt(got.img, 5, 1), alphaAt(got.img, 6, 2)]).toEqual([0, 0]);
+    expect(painted(got.img)).toBe(2 * 2);
+    expect(img.data).toEqual(before);
+  });
+
+  it('keeps both where the box holds both, and counts the pieces by the join', () => {
+    expect((({ kept, pieces, cleared }) => [kept, pieces, cleared])(cut(two(), [0, 0, 8, 4], 0, OVER))).toEqual([2 * 2 * 2, 2, 0]);
+    // grown by one px each, A and B meet between them: one piece
+    expect((({ kept, pieces, cleared }) => [kept, pieces, cleared])(cut(two(), [0, 0, 8, 4], 1, OVER))).toEqual([2 * 2 * 2, 1, 0]);
+  });
+
+  it('keeps nothing of a piece the join ties to paint outside the box, and says how much of it lay inside', () => {
+    const got = cut(two(), [0, 0, 4, 4], 1, OVER);
+    expect([got.kept, got.pieces, got.cleared]).toEqual([0, 0, 2 * 2]);
+    expect(painted(got.img)).toBe(0);
+  });
+
+  it.each([
+    ['is the piece\'s own', [1, 1, 2, 2], 2 * 2, 0],
+    ['ends one px before the piece\'s right side', [1, 1, 1, 2], 0, 2],
+    ['begins one px after the piece\'s left side', [2, 1, 2, 2], 0, 2],
+    ['ends one px over the piece\'s foot', [1, 1, 2, 1], 0, 2],
+    ['begins one px under the piece\'s head', [1, 2, 2, 2], 0, 2],
+  ] as [string, number[], number, number][])('a box that %s', (_, box, kept, cleared) => {
+    const got = cut(two(), box, 0, OVER);
+    expect([got.kept, got.cleared]).toEqual([kept, cleared]);
+    expect(painted(got.img)).toBe(kept);
+  });
+
+  it('counts as paint only what is over the recipe\'s line: a px on the line ties no piece to the outside, a px over it does', () => {
+    const on = two(); on.data.set([90, 90, 90, OVER], (1 * 12 + 3) * 4);
+    const gotOn = cut(on, [0, 0, 3, 4], 0, OVER);
+    expect([gotOn.kept, gotOn.pieces, gotOn.cleared]).toEqual([2 * 2, 1, 0]);
+    // the px on the line is of no piece: made clear with all else
+    expect(alphaAt(gotOn.img, 3, 1)).toBe(0);
+    const over = two(); over.data.set([90, 90, 90, OVER + 1], (1 * 12 + 3) * 4);
+    const gotOver = cut(over, [0, 0, 3, 4], 0, OVER);
+    expect([gotOver.kept, gotOver.pieces, gotOver.cleared]).toEqual([0, 0, 2 * 2]);
+  });
+});
+
 type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string } & Record<string, unknown>;
 type Json = { packer: string; status: string; maxPx: number; sources: Record<string, string>; originals: Record<string, string>; sheets: Sheet[]; frames: Record<string, { sheet: number; from: string[] }>; memoryBytes: number };
 type Built = { faults: string[]; json: Json | null; files: Map<string, Buffer>; facts: { id: string; file: string; width: number; height: number; bytes: number; cut: [number, number]; scaled: boolean; cleared: number; pieces: number }[] };
@@ -251,6 +312,19 @@ describe('the items cut: a word where an original or a box is not what the recip
     expect(built.facts[0]!.cut).toEqual([28, 29]);
   }, SLOW_MS);
 
+  it('keeps the piece a box holds whole and clears the part of another the box cuts through, and says how much', () => {
+    // the box holds the square whole and of the block the columns 35 to 41 in the rows 3 to 17: 7 by 15 px made clear
+    const built = build(rootOf(recipeOf([item('left', [2, 2, 40, 16])])));
+    expect(built.faults).toEqual([]);
+    // 40 by 16 to the long side: 16 * 16 / 40 is 6.4
+    expect(built.facts.map((f) => [f.id, f.cut, f.scaled, f.width, f.height, f.pieces, f.cleared])).toEqual([['left', [40, 16], true, LONG, 6, 1, 7 * 15]]);
+    const left = decodeWebp(built.files.get('left.webp')!) as Picture;
+    let red = 0, other = 0;
+    for (let i = 0; i < left.data.length; i += 4) { if (left.data[i + 3]! > 0) { if (left.data[i]! > left.data[i + 2]!) red += 1; else other += 1; } }
+    expect(red).toBeGreaterThan(0);
+    expect(other).toBe(0);
+  }, SLOW_MS);
+
   it('says a box that cuts through its paint, or holds none: the rule keeps no piece in part', () => {
     const through = [2, 2, 8, 8];
     const empty = [18, 2, 10, 10];
@@ -303,6 +377,7 @@ describe('the check of the items\' folder: a word for each thing that is not as 
     ['a pack.json that traces an item to another original', (j: Json) => { j.frames['left/whole']!.from = [`${ITEMS.part}/original/other.png`]; }, [`${where}: left is in the recipe and pack.json does not trace left.webp to its original; run npm run art`]],
     ['a pack.json that traces an item to another item\'s file', (j: Json) => { j.frames['left/whole']!.sheet = 1; }, [`${where}: left is in the recipe and pack.json does not trace left.webp to its original; run npm run art`]],
     ['a pack.json that says another size of a file', (j: Json) => { j.sheets[0]!.width += 1; }, [`${where}/left.webp is 16 by 16; pack.json says 17 by 16`]],
+    ['a pack.json that says another height of a file', (j: Json) => { j.sheets[0]!.height += 1; }, [`${where}/left.webp is 16 by 16; pack.json says 16 by 17`]],
     ['a row without the word a picture is held by', (j: Json) => { delete j.sheets[1]![HOLD_FIELD]; }, [`${where}/right.webp: its row carries ${HOLD_FIELD} null, not "${ASKED}"; run npm run art`]],
   ] as [string, (j: Json) => void, string[]][])('says %s', (_, change, said) => {
     const { root, out } = written(change);
@@ -341,6 +416,15 @@ describe('the check of the items\' folder: a word for each thing that is not as 
     const { root, out } = written();
     rmSync(join(root, ITEMS.part, FILE));
     expect(check(root, out).faults).toEqual([`${REL} is not there`, `${where}: the original ${REL} is not the one pack.json holds; run npm run art`]);
+  }, SLOW_MS);
+
+  it('says an original that was changed after: that an original is never changed, and that it is not the one pack.json holds', () => {
+    const { root, out } = written();
+    writeFileSync(join(root, ITEMS.part, FILE), Buffer.concat([PNG, Buffer.from([0])]));
+    expect(check(root, out).faults).toEqual([
+      `${REL} is not the picture the recipe names (sha256 differs): an original is never changed`,
+      `${where}: the original ${REL} is not the one pack.json holds; run npm run art`,
+    ]);
   }, SLOW_MS);
 
   it('says a file longer than the recipe\'s long side, when the recipe\'s side is made shorter after', () => {
@@ -395,6 +479,11 @@ describe('a WebP file\'s size by its own header, for each kind the writers make'
     const opaque = encodeWebpLossy(img, 60) as Buffer;
     expect([kindOf(lossless), kindOf(alpha), kindOf(opaque)]).toEqual(['VP8L', 'VP8X', 'VP8 ']);
     for (const bytes of [lossless, alpha, opaque]) expect(webpSize(bytes, 'made.webp')).toEqual([w, h]);
+    // the opaque kind keeps two bits of a scale over each side's fourteen: they are no part of the size
+    const wide = Buffer.from(opaque); wide[27] = wide[27]! | 0xc0;
+    const high = Buffer.from(opaque); high[29] = high[29]! | 0xc0;
+    expect(webpSize(wide, 'made.webp')).toEqual([w, h]);
+    expect(webpSize(high, 'made.webp')).toEqual([w, h]);
   }, SLOW_MS);
 
   it('refuses a file that is too short, that is no RIFF, that is no WebP, by its name', () => {
