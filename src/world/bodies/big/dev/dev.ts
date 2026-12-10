@@ -28,6 +28,9 @@
 //                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
+//   closing(gone, lead)  the moments of a giant KILLED AS ITS OPENING CLOSES for two strips, tick by tick: the dead
+//                 item as the scene lays it under this tree and as the contract builder's clause has it laid
+//                 (./big.ts, blowOf). No rules and no scene: no claim of what the game shows at play;
 //   into(way, card, kept, every)  the moments of an attack's RECOVERY AND THE OPENING THE LOOP PLAYS AFTER IT for a
 //                 strip, a cell every so many ticks: as built, or by the page's own trials of which keys the recovery
 //                 shows (no code of the game draws the trials). No rules and no scene: a strip of them shows the
@@ -671,6 +674,41 @@ function fall(way: 'built' | 'plain' | 'cross' | 'over' | 'tint', open: boolean,
 }
 
 /**
+ * A GIANT KILLED AS ITS OPENING CLOSES, BEFORE AND NOW (./big.ts, blowOf; the lead's order of Dec 10, 2026, 2:38 AM
+ * MT: "then road C on the contract builders clause once the scene writes it"). A body that names a recovery into
+ * its opening (BigClips.openInto) lays the keys it left out as the opening closes. The blow falls when `gone` of
+ * those keys' time is past (a share of the page's own asking). Two rows of the same ticks, by the same painter:
+ *   'before'  the dead item as the scene lays it under this tree (src/scenes/level/model.ts, layDead): `deadAt`,
+ *             `hitAt` and the bit `open`, no clock.
+ *   'now'     the dead item as the contract builder's clause has the scene lay it (50f11079acadee227fec9e2bfb3eb690fd435d0d
+ *             on agent/door-cover: `stateSince` and `until` as the living item said them, `diedIn` 'opening').
+ * Each row begins with `lead` ticks of the living body before the blow (the same in both), then every tick of the
+ * death. No rules and no scene: the scene lays none of those words under this tree, so 'now' is the painter as it
+ * WILL draw and no claim at play. Gives the moments and what the page read: the ticks the keys left out stand, the
+ * ticks of them left at the blow, the hitstop and the fall.
+ */
+function closing(gone: number, lead: number): { before: StripMoment[]; now: StripMoment[]; tail: number; left: number; lead: number; opening: number; hitstop: number; fall: number } {
+  const c = GIANT.clips, a = c.attacks[c.attacks.length - 1], kept = c.openInto;
+  if (ELITE || kept === undefined || !a || !(kept >= 1 && kept < a.recovery.starts.length)) throw new Error(`closing: the body shown names no recovery into its opening (BigClips.openInto)`);
+  if (!(gone > 0 && gone < 1)) throw new Error('closing: the share of the closing keys\' time past at the blow, between 0 and 1');
+  if (!(lead >= 1 && Number.isInteger(lead))) throw new Error('closing: so many ticks of the living body before the blow, 1 or more');
+  const tail = a.recovery.ticks - a.recovery.starts[kept]!, base = 100000, total = deathTicks(c);
+  const left = Math.min(tail - 1, Math.max(1, Math.round(tail * (1 - gone))));
+  const until = base + left, stateSince = until - c.times.opening;
+  const alive: Partial<BigMoment> = { state: 'opening', stateSince, until, open: true };
+  const bare: Partial<BigMoment> = { deadAt: base, hitAt: base, open: true };
+  const worded: Partial<BigMoment> = { ...bare, stateSince, until, diedIn: 'opening' };
+  const key = (at: Partial<BigMoment>, now: number): string => (GIANT.poseAt ? GIANT.poseAt({ id: 0, open: false, ...at }, now) : bigPoseAt(c, { id: 0, open: false, ...at }, now)).frame;
+  const row = (dead: Partial<BigMoment>): StripMoment[] => {
+    const out: StripMoment[] = [];
+    for (let k = lead; k >= 1; k--) out.push({ at: alive, now: base - k, label: `alive, ${k} before the blow: ${key(alive, base - k)}` });
+    for (let t = 0; t < total; t++) out.push({ at: dead, now: base + t, label: `tick ${t}: ${key(dead, base + t)}` });
+    return out;
+  };
+  return { before: row(bare), now: row(worded), tail, left, lead, opening: c.times.opening, hitstop: c.times.deathHitstop, fall: c.times.deathFall };
+}
+
+/**
  * AN ATTACK'S RECOVERY AND THE OPENING THE LOOP PLAYS AFTER IT, AS BUILT OR BY THE PAGE'S OWN TRIALS (no code of
  * the game draws the trials; no rules and no scene). A giant's loop ends "G2 Pounce Chain, opening"
  * (game-plan/boss-cards/LA6-ashen-citadel.md l.194; the rules: a recovery, then the opening of `times.opening`
@@ -953,7 +991,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, fall, into, intoKeys, giants, wind, pick, before, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
+  load, says, fight, elite, where, strip, moments, fall, closing, into, intoKeys, giants, wind, pick, before, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

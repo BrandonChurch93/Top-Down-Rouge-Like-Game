@@ -66,6 +66,10 @@
 //                                      through that share of a key's time (dev.ts, fall: cross, over, tint; no code of
 //                                      the game draws them), so many cells a row; `--tints` the tint trial's colour by key;
 //                                      `--through 626e24` each strip on that second ground too (fall-sheet.py measures by the two what of the ground shows through)
+//   --closing 0.5:3:14               also a giant KILLED AS ITS OPENING CLOSES (dev.ts, closing; big.ts, blowOf), the blow at that share of the
+//                                      closing keys' time, so many ticks alive before it, so many cells a row: closing-before-<window>-1x.png (the
+//                                      dead item as the scene lays it under this tree) and closing-now-<window>-1x.png (as the contract builder's
+//                                      clause has it laid). No rules and no scene: the painter told those words, no claim at play (closing-sheet.py)
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
@@ -184,6 +188,13 @@ const FALL = typeof a.fall === 'string' ? (() => {
   if (where !== 'open' && where !== 'standing') throw new Error('still: --fall open:<share of a key\'s time>[:<cells a row>] or standing:...');
   const tints = Object.fromEntries((typeof a.tints === 'string' ? a.tints.split(',') : []).map((t) => { const [k, hex] = t.split('='); return [k, parseInt(hex, 16)]; }));
   return { open: where === 'open', share: Number(share ?? 0.33), perRow: Number(row ?? 13), tints, through: typeof a.through === 'string' ? parseInt(a.through, 16) : null };
+})() : null;
+
+/** --closing <share of the closing keys' time past at the blow>[:<ticks alive before the blow>[:<cells a row>]]: a giant killed as its opening closes (dev.ts, closing), the dead item as the scene lays it under this tree and as the contract builder's clause has it laid, a strip each at 1x. */
+const CLOSING = typeof a.closing === 'string' ? (() => {
+  const [gone, lead, row] = a.closing.split(':');
+  if (!(Number(gone) > 0 && Number(gone) < 1)) throw new Error('still: --closing <share of the closing keys\' time past at the blow, between 0 and 1>[:<ticks alive before the blow>[:<cells a row>]]');
+  return { gone: Number(gone), lead: Number(lead ?? 3), perRow: Number(row ?? 14) };
 })() : null;
 
 /** --into <attack>:<keys kept>[:<a cell every so many ticks>[:<cells a row>]]: the attack's recovery and the opening the loop plays after it too (dev.ts, into), as built and by the page's two trials, a strip each at 1x. */
@@ -436,6 +447,17 @@ try {
           facts.push({ file: out, window: name, body: giant.id, fall: way, second: tag !== '', open: FALL.open, share: FALL.share, tints: FALL.tints, ground, hitstop: f.hitstop, stand: f.stand, fallTicks: f.fall, ease: f.ease, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: FALL.perRow, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
           console.log(`big still: ${out}  ${s.width}x${s.height}  the fall ${way}, ${f.moments.length} ticks (hitstop ${f.hitstop}, a key ${f.stand}, the fall ${f.fall}, an ease ${f.ease})`);
         }
+      }
+    }
+    // --closing: a giant killed as its opening closes, before and now (dev.ts, closing), a strip each at 1x
+    if (CLOSING) {
+      const f = await page.evaluate(([g, l]) => window.bigDev.closing(g, l), [CLOSING.gone, CLOSING.lead]);
+      for (const way of ['before', 'now']) {
+        const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f[way], pxPerL, GROUND, CLOSING.perRow, FALL_ROOM]);
+        const out = `${OUT}/closing-${way}-${name}-1x.png`;
+        const sha256 = save(out, s.url);
+        facts.push({ file: out, window: name, body: giant.id, closing: way, gone: CLOSING.gone, lead: f.lead, tail: f.tail, left: f.left, opening: f.opening, hitstop: f.hitstop, fallTicks: f.fall, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: CLOSING.perRow, cellW: s.cellW, cellH: s.cellH, labels: f[way].map((m) => m.label), frames: s.frames, sha256 });
+        console.log(`big still: ${out}  ${s.width}x${s.height}  killed as the opening closes, ${way}: ${f[way].length} cells (${f.lead} alive, the closing keys ${f.tail} ticks, ${f.left} left at the blow, hitstop ${f.hitstop}, the fall ${f.fall})`);
       }
     }
     // --into: an attack's recovery and the opening the loop plays after it, as built and by the page's own trials (dev.ts, into), a strip each at 1x
