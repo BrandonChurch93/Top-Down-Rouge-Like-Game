@@ -199,6 +199,14 @@ export interface DrawItem {
    */
   givePart: GivePart | undefined;
   /**
+   * kind solid, on the edge of a walled map (MAP_WALL, MAP_GATE) alone, while the app names a box of the
+   * window under which what stands is drawn thin (model.ts, setCovered, `standing`: the run's clock; the
+   * mapper's row O2577): that box on the ground of this picture, in L: left, top, right, foot. The scene cuts
+   * the item's pictures by it itself (table.ts, thinInBox); a painter reads nothing for it. The model's own
+   * list and not a copy. Absent: no box. Not a word of src/contracts/world.ts.
+   */
+  thinIn: readonly number[] | undefined;
+  /**
    * kind enemy, on a body that left through a gate alone (gate-leaving.ts; the lead's order of Dec 5, 2026,
    * 3:53 AM MT, O1082: "thinning under the gate over his last steps"): the share of his picture the scene
    * takes away, his `t`. The scene thins every part laid for the item by it itself (table.ts, layItem), a
@@ -650,7 +658,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,

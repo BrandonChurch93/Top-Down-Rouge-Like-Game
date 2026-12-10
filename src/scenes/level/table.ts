@@ -15,7 +15,7 @@ import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 import { figurePale } from './row-figures';
 import type { LandBody } from './kinds';
 import { levelBodyLooks, levelEliteLooks } from './level-looks';
-import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
+import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow, solidSeenThroughShare } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isBarrierFoot, isStoneFoot, isWallFoot } from './wall-foot';
@@ -1403,6 +1403,79 @@ export function painterOf(it: DrawItem): WorldPainter | null {
   return lookFor(it.kind, it.look, it.form);
 }
 
+/** A sink that lays the pictures of a walled map's edge thin in a box of the ground: one for each sink it lays into, made once. */
+interface BoxThinner { sink: PictureSink; box: readonly number[] }
+const boxThinners = new WeakMap<PictureSink, BoxThinner>();
+
+/**
+ * The sink `s` for an item of a walled map's edge that carries a box to be drawn thin in (kinds.ts,
+ * DrawItem.thinIn; the mapper's row O2577: the iron of the upper gate under the run's clock). A picture that
+ * stands is laid in pieces by the sink's `part`:
+ *  - in the box, at the share a solid is seen through (kinds.ts, solidSeenThroughShare: one share for a
+ *    solid that gives way to a body and for one that gives way to the clock);
+ *  - about the box, FOOT_RAMP_STEPS frames, each a step wider on every side, from that share up to whole
+ *    (give-way.ts, rampUnder), so that no hard box stands in the wall (game-plan/SCREENS-run.md l.111, the
+ *    clock has "no box"); a step is THIN_STEP_OF_HEIGHT of the box's height;
+ *  - away from those, whole.
+ * Laid whole, as it came: a picture whose frame says it lies flat (src/contracts/world.ts, FrameStand.lies),
+ * one that does not reach the box and its frames, one that is turned (the box is of the ground, a piece of
+ * the picture's own frame), and every picture of a sink that cannot cut. A shape is not cut.
+ * PICK (the row names no look): every picture of the item that does not say it lies flat. To undo: the
+ * pictures that say they stand alone.
+ */
+function thinInBox(s: PictureSink, box: readonly number[]): PictureSink {
+  let t = boxThinners.get(s);
+  if (!t) {
+    const made: BoxThinner = { sink: s, box };
+    const sink = Object.create(s) as { picture: PictureSink['picture'] };
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      const [x0, y0, x1, y1] = made.box as [number, number, number, number];
+      const step = (y1 - y0) * THIN_STEP_OF_HEIGHT;
+      const reach = step * FOOT_RAMP_STEPS;
+      // The picture's own box on the ground: its anchor's share of its size from its place (the middle where none is handed).
+      const w = Math.abs(sx);
+      const h = Math.abs(sy);
+      const left = x - w * (sx < 0 ? 1 - (ax ?? 0.5) : ax ?? 0.5);
+      const top = y - h * (sy < 0 ? 1 - (ay ?? 0.5) : ay ?? 0.5);
+      const away = left >= x1 + reach || left + w <= x0 - reach || top >= y1 + reach || top + h <= y0 - reach;
+      if (!s.part || rot !== 0 || away || !(step > 0) || frameInfo(frame)?.lies === 'flat') {
+        s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+        return;
+      }
+      const lay = add === true;
+      const thin = solidSeenThroughShare();
+      // The box itself.
+      s.part(frame, x, y, sx, sy, rot, tint, alpha * thin, ax, ay, lay, x0, y0, x1, y1, cutFoot);
+      // The frames about it, from the box out: over, under, left, right of the frame before.
+      for (let i = 1; i <= FOOT_RAMP_STEPS; i++) {
+        const k = alpha * rampUnder(thin, FOOT_RAMP_STEPS + 1 - i);
+        const in0 = (i - 1) * step;
+        const out = i * step;
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x0 - out, y0 - out, x1 + out, y0 - in0, cutFoot);
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x0 - out, y1 + in0, x1 + out, y1 + out, cutFoot);
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x0 - out, y0 - in0, x0 - in0, y1 + in0, cutFoot);
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x1 + in0, y0 - in0, x1 + out, y1 + in0, cutFoot);
+      }
+      // The rest, whole: over, under, left, right of the last frame.
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, -Infinity, -Infinity, Infinity, y0 - reach, cutFoot);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, -Infinity, y1 + reach, Infinity, Infinity, cutFoot);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, -Infinity, y0 - reach, x0 - reach, y1 + reach, cutFoot);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x1 + reach, y0 - reach, Infinity, y1 + reach, cutFoot);
+    };
+    made.sink = sink as PictureSink;
+    boxThinners.set(s, made);
+    t = made;
+  }
+  t.box = box;
+  return t.sink;
+}
+/**
+ * How wide one step of the ramp about a box the edge is drawn thin in is, as a share of the box's height:
+ * the three together reach three eighths of the box's height past each side. The scene's own drawing
+ * fineness, no number of the game.
+ */
+const THIN_STEP_OF_HEIGHT = 1 / 8;
+
 /** A sink that lays a standing solid's pictures cut by what the solid gives way to: one for each sink it lays into, made once. */
 interface Cutter { sink: PictureSink; give: GiveWay; part: GivePart; seen: number }
 const cutters = new WeakMap<PictureSink, Cutter>();
@@ -1678,6 +1751,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   }
   // A solid that gives way (kinds.ts, DrawItem.gives): its pictures are cut by what it keeps for that.
   if (it.gives !== undefined) s = cutBy(s, it.gives, it.givePart ?? 'under');
+  // The edge of a walled map under a box the app names (kinds.ts, DrawItem.thinIn): its pictures are laid thin in it.
+  if (it.thinIn !== undefined) s = thinInBox(s, it.thinIn);
   if (painting) painting(true);
   try {
     painter(asWorldItem(it), asWorldSink(s));

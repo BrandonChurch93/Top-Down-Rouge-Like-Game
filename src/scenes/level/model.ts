@@ -925,6 +925,10 @@ export class SceneModel {
   private readonly figureBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   /** The boxes the app names as covered for a damage figure (setCovered), four numbers a box: left, top, right, foot, in pixels of the window. Empty: none. */
   private coveredFigures: number[] = [];
+  /** The boxes the app names as covered for what stands (setCovered, `standing`), four numbers a box as coveredFigures. Empty: none. */
+  private coveredStanding: number[] = [];
+  /** The box of the ground the edge of a walled map is drawn thin in at the picture in hand (thinUnder): left, top, right, foot, in L. Handed to the items, never copied. */
+  private readonly thinBox: number[] = [0, 0, 0, 0];
   private readonly markBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   /** The box of a body's health mark as laid, for an aura's beginning (auraBegins): used again at every call. */
   private readonly auraBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -1347,14 +1351,49 @@ export class SceneModel {
    * reset(); no rule reads it.
    * PICK (the order names the banner's foot and no more): a figure that does not meet the box (beside it,
    * over it or under it) is left. To undo: hold every figure of the view under the lowest foot.
+   * `standing` (the same builder's YES of 5:36 AM MT; the mapper's row O2577, settled with the kit's builder
+   * at 5:31 AM MT: the kit moves nothing, the scene gives): the boxes under which what STANDS at the edge of
+   * a walled map is drawn thin (the run's clock while the HUD shows it), in the same pixels. Null, an empty
+   * list or left out: none. The edge's items carry the box on the ground (DrawItem.thinIn; thinUnder).
    */
-  setCovered(boxes: readonly WindowBox[] | null): void {
-    this.coveredFigures.length = 0;
-    if (!boxes) return;
-    for (const b of boxes) {
-      if (!(b.width > 0) || !(b.height > 0)) continue;
-      this.coveredFigures.push(b.x, b.y, b.x + b.width, b.y + b.height);
+  setCovered(figures: readonly WindowBox[] | null, standing: readonly WindowBox[] | null = null): void {
+    const fill = (into: number[], boxes: readonly WindowBox[] | null): void => {
+      into.length = 0;
+      if (!boxes) return;
+      for (const b of boxes) {
+        if (!(b.width > 0) || !(b.height > 0)) continue;
+        into.push(b.x, b.y, b.x + b.width, b.y + b.height);
+      }
+    };
+    fill(this.coveredFigures, figures);
+    fill(this.coveredStanding, standing);
+  }
+
+  /**
+   * Hands the box of setCovered's `standing` to the items of a walled map's edge that this picture lists
+   * (the walls and the gates: kinds.ts, MAP_WALL, MAP_GATE), on the ground of the camera the picture is
+   * drawn by (DrawItem.thinIn). With no box, or for no screen, nothing is handed.
+   * PICKS (the row names the iron of the upper gate under the clock and no more):
+   *  - the edge of a walled map alone: a body, a mark, a prop and a solid of the ground keep their whole
+   *    strength under the clock. To undo: the test of the look below.
+   *  - where the app names more than one box, the one box about them all. To undo: a list of boxes on the
+   *    item, each cut for itself (table.ts, thinInBox).
+   */
+  private thinUnder(cam: Camera): void {
+    const c = this.coveredStanding;
+    const pointL = this.pointLOf(cam);
+    if (c.length === 0 || !(pointL > 0)) return;
+    const pxL = pointL / this.screenPxPerPt;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i < c.length; i += 4) {
+      x0 = Math.min(x0, c[i]!); y0 = Math.min(y0, c[i + 1]!);
+      x1 = Math.max(x1, c[i + 2]!); y1 = Math.max(y1, c[i + 3]!);
     }
+    const left = cam.x - (this.screenWidePt / 2) * pointL;
+    const top = cam.y - (this.screenTallPt / 2) * pointL;
+    const box = this.thinBox;
+    box[0] = left + x0 * pxL; box[1] = top + y0 * pxL; box[2] = left + x1 * pxL; box[3] = top + y1 * pxL;
+    for (const it of this.out) if (it.kind === 'solid' && (it.look === MAP_WALL || it.look === MAP_GATE)) it.thinIn = box;
   }
 
   /**
@@ -3450,7 +3489,7 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
-    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
+    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
@@ -5155,6 +5194,7 @@ export class SceneModel {
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
     const cutNumbers = numbersCut(state);
+    this.thinUnder(cam);
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || cutNumbers) continue;
       const it = this.effect(fx, flashNow, a, rx, ry);

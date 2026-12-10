@@ -588,9 +588,11 @@ export class LevelView implements LevelScene {
    * screens' app builder's door of Dec 10, 2026, 4:50 AM MT; the mapper's row O893): in the pixels resize
    * is told, from the window's top left. Null or an empty list: none. The app's word; it stands through
    * reset(). No line of the contract names it yet: the app asks whether the scene has it.
+   * `standing`: the boxes under which what stands at the edge of a walled map is drawn thin (the run's
+   * clock while the HUD shows it; the mapper's row O2577), in the same pixels; null or left out: none.
    */
-  setCovered(boxes: readonly WindowBox[] | null): void {
-    this.model.setCovered(boxes);
+  setCovered(figures: readonly WindowBox[] | null, standing: readonly WindowBox[] | null = null): void {
+    this.model.setCovered(figures, standing);
   }
 
   /**
