@@ -1,5 +1,70 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## A TOOL THAT LOADED THE RULES BUILT A STALE dist/ WITH VITE'S DEV WORD TRUE (THE SHEETS BUILDER'S FINDING): MEASURED AGAIN, A CURE IN TWO FILES THAT ARE NOT MINE, STANDING BY THE LEAD'S YES (Dec 10, 2026; written 12:40 AM MT)
+
+Why: the sheets builder's mail to me of 12:13 AM MT, Dec 10 ("A FAULT IN YOUR FILES ... asked of you direct
+(rule 24)"). Branch agent/tools-build-env, three commits over the second head f0a005e8; main c0a13e39 is not
+merged under. src/data/MANIFEST.json does not move; no ride is touched; no file of src/ changes.
+
+WHOSE THE FILES ARE (STATED, read): tools/load-ts.mjs is the lead's (kit/PROGRESS.md l.814, l.3373: commit
+793cc729, Dec 2); tools/build.mjs is the scaffold's and the lead's wiring, lent to me once by an order (this
+file's older block, "tools/build.mjs (lent by the order)"); tools/browser.mjs (`ensureBuilt`) is the scaffold's.
+None is mine. I changed the first two on my pick, in ONE commit of their own (0ade1e35), so that a no of the
+lead's takes them out whole; tools/browser.mjs is not touched.
+
+THE FAULT, MEASURED AGAIN on f0a005e8 (12:15 AM MT; scripts of mine in /tmp, not in the repo):
+- `env -u NODE_ENV node leak.mjs` (it prints the word, calls `openTs()`, prints it, closes, prints it):
+  undefined, then "development", then "development". Vite's createServer writes the word and leaves it.
+- One bundle of the site by vite.config.ts with nothing written (the child of tests/tools/build-same.test.ts),
+  four times: NODE_ENV unset and NODE_ENV=production give the same 595 lines of the build's sum;
+  NODE_ENV=development and NODE_ENV=test each move 58 lines of the two lists set side by side (59,251,829
+  bytes of chunks against 59,240,164). So every word but `production` builds with DEV true.
+- The 43, 67 and 82 files before the Title, and the 24 bars' scripts, are the sheets builder's measures on his
+  tree 76673ba8 (STATED: not measured here; this tree's index.html carries no `data-list`).
+- WHO IS HIT (STATED, by rg): the tools that open the rules and then call `ensureBuilt`: view, views,
+  playproof, determinism, judged, rates. The gate itself opens no rules (it imports `committedReplays` alone)
+  and its M1 runs `npm run build` in its own environment: a gate's own build was not hit. A dist/ so built is
+  "fresh" by its date, so a later tool that only reads dist/ (budget, the walk, the boot check) read it too.
+
+THE CURE (red first 4890819b: 2 failed of 6; then 0ade1e35):
+- tools/lib/build-env.mjs (new, mine): `siteEnv(env)`, the caller's environment with NODE_ENV taken out;
+  `keepingNodeEnv(step)`, a step that may write the word, with the word put back as it was found.
+- tools/build.mjs (NOT MINE): step 3, `vite build`, is started with `siteEnv(process.env)`. Whatever the
+  caller's word, Vite sets it itself, as in a clean shell. Steps 1 and 2 (the plan's values, tsc) keep the
+  caller's environment.
+- tools/load-ts.mjs (NOT MINE): `createServer` rides inside `keepingNodeEnv`, so the tool's process holds the
+  word it held. The loaded rules are not changed by it: 21 of 21 replays equal (below).
+- tests/tools/build-env.test.ts (new, 6 tests, limit 120,000 ms): the environment; that build.mjs hands it to
+  the one step that bundles (read from the file: the build runs at import, so no test can call it); that a
+  process so started sees no word; the step that writes; `openTs` leaves none where there was none, and the
+  old one where there was one, and still loads a module.
+
+MEASURED with the cure in the tree (f0a005e8 and the four files, alone each time):
+- 12:17:58 to 12:19:42 AM, four whole builds: (1) `env -u NODE_ENV node tools/build.mjs`: exit 0, 1,008 files,
+  156,940,522 bytes, the sum of dist/ (tools/lib/dist-sum.mjs) 5d03a374705c4fc0eaf1010fdf4ca853681614e747d047134fc9de2446ee5a09;
+  (2) `NODE_ENV=development node tools/build.mjs`: exit 0, THE SAME SUM; (3) as it was,
+  `NODE_ENV=development node node_modules/vite/bin/vite.js build`: 1,002 files (no replays copied),
+  155,632,821 bytes, sum 59dc27d5...: another build; (4) the first again, to leave a clean dist/: the same sum
+  as (1).
+- 12:19:53 to 12:21:26 AM: tsc exit 0; `npx vitest run tests/tools`: 38 files, 718 passed, 0 failed;
+  `node tools/skips.mjs --check` PASS.
+- 12:22:20 to 12:39:56 AM, `env -u NODE_ENV node tools/replay.mjs --json /tmp/g/dev/replay.json`: exit 0,
+  "21 of 21 replays equal at every checkpoint and at the end" (the 6 of replays/ and the 15 of judged/).
+- Free disk 1,962 MB after (dist/ of this clone is written anew, 150 MB).
+
+PICKS (1): the cure stands in tools/build.mjs and tools/load-ts.mjs, not in `ensureBuilt` alone, so that ANY
+caller's word is harmless (a shell that exports NODE_ENV, vitest's `test`), and the loader leaves no word to a
+later child of any tool. No number is picked. To undo: revert 0ade1e35.
+
+NOT DONE, said:
+- The whole `npm test`; a gate of any phase; the boot check and the count of scripts before the Title on a
+  build made by a tool (the sheets builder's measure, not mine); `--twice` and the picture rates of the
+  replays; the riders of bots/ (levels, campaign: hours) under the changed loader.
+- What else of the dev pages rides with DEV true: not looked at (the sheets builder's UNKNOWN stands).
+- tests/tools/build-same.test.ts still takes NODE_ENV out by its own hand; left as it is.
+- No test builds the whole site under NODE_ENV=development: the build writes dist/ of the tree it stands in.
+  The four builds above are by hand.
+
 ## RULE 24, SECOND HEAD: THREE TRIES WERE NOT ENOUGH FOR THE HOST'S LISTING (M15 FAIL AGAIN, 3 CUT OF 3), A TREE WHOSE WHOLE ANSWER DOES NOT COME IS LISTED BY ITS FOLDERS; THE FETCH BY NAME ASKS AGAIN (O2510) (Dec 9, 2026; written 11:11 PM MT)
 
 Why: the lead's tl14 of 10:52 PM MT: "Read your own there and take the next by your own pick ... ONE head over
