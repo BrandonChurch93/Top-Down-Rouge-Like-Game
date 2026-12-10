@@ -1,0 +1,120 @@
+{
+ "note": "MADE BY assets-src/rider/hit-colour.py of the cuts of hit-colour.mjs (scratch, never committed).",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "quality": 92,
+ "colourName": "HitFlash_rgb",
+ "colourRead": "#FFF4DE",
+ "replay": "replays/la1-1-none-seed-0.json",
+ "base": "/public/assets/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "boxL": [
+  -1.3,
+  -1.8,
+  1.3,
+  0.5
+ ],
+ "painterSha256": {
+  "before": "7c555300cd3b0f8d78cba0c21cd696e905409d3187b0b5bd90bfdc6d6740855c",
+  "after": "e9e35ac2461d7a39ea4c6c814f0e28a9902e8d1478a24a2bc022a760929b6353"
+ },
+ "proved": [
+  {
+   "window": "ipad",
+   "flashing": "on",
+   "flashingBy": "none asked",
+   "step": 1177,
+   "tick": 1177,
+   "key": "gallop-5",
+   "pixelsThatDifferBetweenTheTrees": 17807,
+   "pixelsTheHitChangedBefore": 102834,
+   "pixelsTheHitChangedAfter": 102835,
+   "colourRead": "#FFF4DE",
+   "pureWhite": "#FFFFFF",
+   "before": {
+    "pureWhitePx": 12398,
+    "dataColourPx": 0,
+    "sha256": "0a64fc8d318b22145918cf3ebb97b9ada1688ee0be31e720d6bf0f11b2c23d52"
+   },
+   "after": {
+    "pureWhitePx": 0,
+    "dataColourPx": 12461,
+    "sha256": "eef69d17ebdfd506afcb607271069f663a6bbf2d77dfe42141639c7cfb6ce92e"
+   }
+  },
+  {
+   "window": "ipad",
+   "flashing": "reduced",
+   "flashingBy": "the scene's setFlashing",
+   "step": 1177,
+   "tick": 1177,
+   "key": "gallop-5",
+   "pixelsThatDifferBetweenTheTrees": 17472,
+   "pixelsTheHitChangedBefore": 102834,
+   "pixelsTheHitChangedAfter": 102835,
+   "colourRead": "#FFF4DE",
+   "pureWhite": "#FFFFFF",
+   "before": {
+    "pureWhitePx": 1,
+    "dataColourPx": 0,
+    "sha256": "18f6336cfd6c565856641bc1433a2dd7ae9e37b994f9cae0ebd8bd6d1d9d498f"
+   },
+   "after": {
+    "pureWhitePx": 0,
+    "dataColourPx": 0,
+    "sha256": "baead68a6b18ba2bc37b340fbe409197e237ffb44bac55f3bfdff48a17306428"
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "flashing": "on",
+   "flashingBy": "none asked",
+   "step": 1118,
+   "tick": 1118,
+   "key": "gallop-3",
+   "pixelsThatDifferBetweenTheTrees": 16252,
+   "pixelsTheHitChangedBefore": 98285,
+   "pixelsTheHitChangedAfter": 98285,
+   "colourRead": "#FFF4DE",
+   "pureWhite": "#FFFFFF",
+   "before": {
+    "pureWhitePx": 11190,
+    "dataColourPx": 0,
+    "sha256": "1dc7d288e64af591d655e1bc95ac34197a3e82e35257d115ac245807d6d85fdc"
+   },
+   "after": {
+    "pureWhitePx": 0,
+    "dataColourPx": 11270,
+    "sha256": "2c9448e8532350bb8879e8c545456e6272d989d31c5246b15a6fea7e84fbba14"
+   }
+  },
+  {
+   "window": "phoneSideways",
+   "flashing": "reduced",
+   "flashingBy": "the scene's setFlashing",
+   "step": 1118,
+   "tick": 1118,
+   "key": "gallop-3",
+   "pixelsThatDifferBetweenTheTrees": 15912,
+   "pixelsTheHitChangedBefore": 98285,
+   "pixelsTheHitChangedAfter": 98285,
+   "colourRead": "#FFF4DE",
+   "pureWhite": "#FFFFFF",
+   "before": {
+    "pureWhitePx": 0,
+    "dataColourPx": 0,
+    "sha256": "094c3a53adeae63eb8e47c41e4e21dc95f4cc310fbf7ba1813213c367308a97c"
+   },
+   "after": {
+    "pureWhitePx": 0,
+    "dataColourPx": 0,
+    "sha256": "b1d7503cd547fbac291df493868e7551a949d7d9c0634c9018491384fb7b46aa"
+   }
+  }
+ ],
+ "sheet": {
+  "file": "assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg",
+  "bytes": 922887,
+  "sha256": "f6d817e34e2085801ab8f98ee69ea96e7e2a3a8a0c580c5128657dfb36f75fa9"
+ }
+}

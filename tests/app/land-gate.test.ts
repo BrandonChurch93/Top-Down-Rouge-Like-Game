@@ -29,7 +29,7 @@ import { BACK_LEADS, LAND_REFUSED, TRY_AGAIN } from '../../src/ui/land-refused';
 import { words } from '../../src/ui/words';
 import showcase from '../../config/showcase.json';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { composed, makeCore, SEED, WINDOW_NAMES, windowOf, toDefeat } from './helpers';
 
 const RIDE = 'menu.title.ride';
 /** A core whose page asks the door: the levels asked for are kept, and the test answers. */
@@ -191,8 +191,6 @@ describe('R119: nothing of a ride is written', () => {
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 /** The road from the Title to the Loadout of the level the map opens on. */
 const TO_LOADOUT = ['menu.title.main_menu', 'level_select', 'menu.map.enter', 'menu.land.start'];
-/** Pause's own prompts to the end of a run (Leave, End the run, its confirm). */
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 /** What stands on the screen: where the core is, what it shows of the account, and every control with whether it takes a press. */
 const stood = (core: Core): string => JSON.stringify({ screen: core.screen(), view: core.view() ?? null, controls: composed(core).controls.map((c) => [c.id, c.enabled]) });
 
@@ -272,7 +270,7 @@ describe('R119, the second ruling, 4: a refusal loses nothing; one test a door',
     at.core.onLandAsk = null;
     at.core.act(RIDE);
     at.core.step();
-    for (const id of END) { at.core.act(id); at.core.step(); }
+    toDefeat(at.core);
     expect(at.core.act('run.result.retry')).toBe('screen');
     expect(at.core.screen().id).toBe('loadout');
     const receipts = JSON.stringify(at.saves.account().receipts);
@@ -288,7 +286,7 @@ describe('R119, the second ruling, 4: a refusal loses nothing; one test a door',
     core.onLandAsk = null;
     core.act(RIDE);
     core.step();
-    for (const id of END) { core.act(id); core.step(); }
+    toDefeat(core);
     core.onLandAsk = (level) => { asked.push(level); };
     expect(core.act('run.result.retry')).toBe('screen');
     expect(core.screen().id).toBe('loadout');

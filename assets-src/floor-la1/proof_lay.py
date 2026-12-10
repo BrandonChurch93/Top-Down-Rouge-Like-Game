@@ -90,7 +90,7 @@ def main():
     d.text((PAD, foot), f'MEASURED on these two stills (join_step.py: the step of colour across the tile line where the base is bare; the median step of the still that way = 1):', font=f_small, fill=INK)
     d.text((PAD, foot + 20), f'the line down {bx:.2f} before, {ax:.2f} after; the line across {by:.2f} before, {ay:.2f} after. The two stills differ in {int(differ.sum())} of {W * H} pixels, all of them beside a tile line.', font=f_small, fill=INK)
     d.text((PAD, foot + 40), f'Before: {os.path.basename(stills)}/floor-{window}-start-floor-lay-tile.png sha256 {shas["tile"][:16]}; after: ...-lay-repeat.png sha256 {shas["repeat"][:16]}. Made by assets-src/floor-la1/proof_lay.py.', font=f_small, fill=DIM)
-    d.text((PAD, foot + 60), 'Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.', font=f_small, fill=DIM)
+    d.text((PAD, foot + 60), 'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.', font=f_small, fill=DIM)
     name = f'Dusk Knight - Floor LA1 the lay before and after the mend, {rp.WINDOWS[window]} at 100 and {TIMES}00 percent - {width}x{height}.jpg'
     out = os.path.join(HERE, 'proof', name)
     sheet.save(out, 'JPEG', quality=92)

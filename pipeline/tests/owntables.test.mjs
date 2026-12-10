@@ -154,7 +154,8 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   assert.ok(rows.length > 0);
   const fromProse = Object.keys(settingsProv).filter((n) => settingsProv[n].source === 'prose');
   assert.deepEqual(fromProse.sort(), rows.map((r) => r[0]).sort());
-  let picks = 0, plans = 0, inWords = 0, colours = 0, others = 0, otherColours = 0, namedValues = 0, codeWords = 0;
+  let picks = 0, plans = 0, inWords = 0, colours = 0, others = 0, otherColours = 0, namedValues = 0, codeWords = 0, landValues = 0;
+  const landCodes = loadData('rosters.json').lands.map((land) => land.code);
   for (const [name, file, pattern, why] of rows) {
     const s = settings[name], p = settingsProv[name];
     assert.equal(p.file, `${planDir}/${file}`);
@@ -164,9 +165,11 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     // <c>: a colour as the plan writes it; <any>: another number of the same words, which the row does not read
     // <k>: a named value of the plan in a word with a capital (a damage class)
     // <v>: a word the plan writes inside the code marks of its own setting (`name = value`)
-    const mark = ['<n>', '<w>', '<c>', '<k>', '<v>'].filter((m) => pattern.includes(m));
+    // <lands>: a value a land ("<n> on <land>, <land> and <land>, and <n> on <land>"): a map, a number under each land's code
+    const mark = ['<n>', '<w>', '<c>', '<k>', '<v>', '<lands>'].filter((m) => pattern.includes(m));
     assert.equal(mark.length, 1, name);
-    const inAWord = mark[0] === '<w>', colour = mark[0] === '<c>', named = mark[0] === '<k>', coded = mark[0] === '<v>';
+    const inAWord = mark[0] === '<w>', colour = mark[0] === '<c>', named = mark[0] === '<k>', coded = mark[0] === '<v>', byLand = mark[0] === '<lands>';
+    assert.equal(p.aValueALand === true, byLand, name);
     assert.equal(p.numberInAWord === true, inAWord, name);
     const [before, after] = pattern.split(mark[0]);
     // <anycolour>: another colour of the same words, which the row does not read
@@ -185,9 +188,21 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     if (colour) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'colour'); assert.ok(/^#[0-9A-Fa-f]+$/.test(number), name); colours++; }
     else if (coded) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'word'); assert.equal(p.wordInCodeMarks, true, name); assert.equal(p.words, '`' + name + ' = ' + number + '`', name); assert.ok(/^[a-z_]+$/.test(number), name); codeWords++; }
     else if (named) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'word'); assert.equal(p.namedValue, number.toLowerCase(), name); assert.ok(Object.hasOwn(settings, p.namedValue), name); namedValues++; }
+    else if (byLand) {
+      // the value's text is the words between; every land of the rosters has the number its clause writes, read here anew
+      assert.equal(s.raw, number, name); assert.equal(s.kind, 'map', name);
+      assert.deepEqual(Object.keys(s.value).sort(), landCodes.slice().sort(), name);
+      for (const code of landCodes) {
+        const at = number.search(new RegExp(`(?<![A-Za-z0-9])${code}(?![0-9])`));
+        assert.ok(at >= 0, `${name}: ${code}`);
+        const said = [...number.slice(0, at).matchAll(/(\d+(?:\.\d+)?) on /g)];
+        assert.equal(s.value[code], Number(said[said.length - 1][1]), `${name}: ${code}`);
+      }
+      landValues++;
+    }
     else if (inAWord) { assert.equal(planValue, { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one }[number.toLowerCase()], name); assert.equal(planRaw, number, name); inWords++; }
     else assert.equal(planValue, Number(number.replace(/,/g, '')), name);
-    if (!colour && !named && !coded) assert.equal(s.kind, 'number');
+    if (!colour && !named && !coded && !byLand) assert.equal(s.kind, 'number');
     assert.equal(s.parsed, true);
     assert.ok(planRaw.startsWith(number), name);
     // the unit stands after a space; the sign of a share in hundredths stands on the number ("8% height")
@@ -205,7 +220,7 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     }
   }
   assert.equal(picks + plans, rows.length);
-  console.log(`settings of the plan's words: ${rows.length} (${picks} names a PICK, ${plans} names the plan's own; ${inWords} numbers in a word, ${colours} colours, ${namedValues} named values, ${codeWords} words in code marks, ${others} rows that pass another number of the same words)`);
+  console.log(`settings of the plan's words: ${rows.length} (${picks} names a PICK, ${plans} names the plan's own; ${inWords} numbers in a word, ${colours} colours, ${namedValues} named values, ${codeWords} words in code marks, ${landValues} values a land, ${others} rows that pass another number of the same words)`);
   const plan = byPath();
   const without = Object.fromEntries(Object.entries(settings).filter(([n]) => !fromProse.includes(n)));
   const read = (text, st = without, pl = plan) => readProseSettings(pl, planDir, st, { path: where, text });

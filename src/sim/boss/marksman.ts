@@ -40,7 +40,7 @@ import { beats, beatsOwn, sameShape } from './beat';
 import { PIECE_OF, sayMoment } from './beats';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -346,6 +346,7 @@ function orderOf(own: MarksmanOwn): MarksmanVolley[] {
  * A bolt's line as it is told and as the way-out check asks it: as wide as the card, from the bow to the
  * wall and past neither (BUILD-36; the STAND-IN of role.ts, bandOn). It carries no box in a mark: a Bolt's
  * track is painted with round ends (rulings/LR490.md l.45).
+ * A bolt of one line says this capsule as its printed footprint (role.ts, boltMark; the keeper's row O2442).
  */
 const capsule = (b: Bolt, wideL: number): Shape => laneTold(lineOf(b), wideL);
 
@@ -447,9 +448,10 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       if (bolt.length === 1) {
         const l = lines[bolt[0]!]!;
         // A shot is spent by its first landed hit (l.156 "A volley is one attack: it can hit the knight once").
+        const line = capsule(l, card.wideL);
         const hazard = addHazard(state, {
-          ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: capsule(l, card.wideL),
-          liveAt: from, endAt: from + strike, once: true, raw, own: {},
+          ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: line,
+          liveAt: from, endAt: from + strike, once: true, raw, own: {}, mark: boltMark(line, state.clock.tick),
         });
         own.shots.push({ id: hazard.id, attack, nth: nth + j, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike, wideL: card.wideL });
         return;

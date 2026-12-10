@@ -1,11 +1,13 @@
 // Cinder Fall, LA6 (ENEMIES-behaviours.md l.581 to l.590): a warned Graze pulse at the feet of a Hellhound,
-// an Obsidian Knight or an Iron Juggernaut that the rider or an ally's blast killed. The file of Land 6's
+// an Obsidian Knight or an Iron Juggernaut that the rider or an ally's blast killed, and of the land's two
+// giants that carry the rule (LR74). The file of Land 6's
 // rule (the lead's en10 of Dec 9, 2026: a file a land); what every rule shares is ./shared.ts;
 // ../landrule.ts hands these names on under their old place.
 import type { Ctx, Enemy, Hazard, State } from '../../contract/index';
 import { enemyCardNumber } from '../../../data/index';
 import type { Host } from '../frame';
 import { classOf } from '../reads';
+import { giantName, isGiant } from '../ruleland';
 import { carries, inView, layEffect } from './shared';
 
 const CINDER = 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger';
@@ -15,8 +17,22 @@ export const PULSE = 'landrule.cinder';
 /** The bodies whose death plays Cinder Fall (l.509, the land rule table; l.583). */
 export const CINDER_CARRIERS: readonly string[] = ['Hellhound', 'Obsidian Knight', 'Iron Juggernaut'];
 
-/** True for a body whose death plays Cinder Fall. */
-export const carriesCinder = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, CINDER_CARRIERS);
+/**
+ * The giants whose death plays Cinder Fall (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant
+ * Hellhound and Giant Iron Juggernaut (Cinder Fall) ... The others carry none"; game-plan/boss-cards/
+ * LA6-ashen-citadel.md l.192 and l.206: the death "triggers Cinder Fall under LR74 using the sizes, caps
+ * and timing in `game-plan/ENEMIES-behaviours.md`"), by the names the plan shows for them.
+ */
+export const CINDER_GIANTS: readonly string[] = ['Giant Hellhound', 'Giant Iron Juggernaut'];
+
+/**
+ * True for a body whose death plays Cinder Fall: a regular or an elite of the three, or one of the two
+ * giants. A giant's killing hit comes to the module's kill as a regular's does (the boss asks it once, on
+ * the tick of the hit, the body at its final feet: src/sim/boss/index.ts, die; the boss builder's word of
+ * Dec 9, 2026, 3:28 PM MT), so the giant needs no word of its own.
+ */
+export const carriesCinder = (ctx: Ctx, e: Enemy): boolean =>
+  carries(ctx, e, CINDER_CARRIERS) || (isGiant(e) && CINDER_GIANTS.includes(giantName(ctx, e)));
 
 /** The pulse's measures: its radius in L, its tell and its strike in seconds (l.584, l.586). */
 export function cinderMeasures(): { radius: number; tell: number; strike: number } {

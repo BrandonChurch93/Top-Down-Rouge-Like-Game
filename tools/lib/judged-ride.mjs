@@ -470,6 +470,21 @@ export function firstMomentOf(io, id) {
   throw new Error(`there is no screen "${id}" in ${SCREEN_LISTS.join(' or ')}`);
 }
 
+/**
+ * Every moment the plan's lists give a screen, in the list's order (`moments[].id` of the screen's row): the
+ * moments a view of the screen reached by a road may stand on (tools/judged.mjs, screenViews).
+ * @param {{ read: (file: string) => string }} io
+ * @param {string} id the screen's id in the lists
+ */
+export function momentsOf(io, id) {
+  for (const file of SCREEN_LISTS) {
+    const screen = (JSON.parse(io.read(file)).screens ?? []).find((s) => s.id === id);
+    if (!screen) continue;
+    return (screen.moments ?? []).map((m) => m?.id).filter((m) => typeof m === 'string');
+  }
+  throw new Error(`there is no screen "${id}" in ${SCREEN_LISTS.join(' or ')}`);
+}
+
 /** The setting that gives the death moment its length (kit/addenda/012-sizes-and-lengths.md, rule 4; src/capture/game-interface.ts reads the same). */
 export const DEATH_MOMENT = 'death_moment_s';
 /** The rider's rig: `fallPlay.fly` is the share of the death moment the knight is in the air (src/world/rider/index.ts, fallAt). */

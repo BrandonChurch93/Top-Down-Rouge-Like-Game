@@ -1431,6 +1431,11 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           own.preview = -1;
           // The lane as it was laid: a capsule today (the STAND-IN), a box where the lane's form is one; the
           // way-out check reads either (role.ts, ownShape; BUILD-36, the box readers).
+          // WHY wholeOf (the keeper's row O1979, weighed Dec 9, 2026): the hazard is this role's own second
+          // lane, read back by its id (own.preview), and no line of the role or of a signature of it lays a
+          // lane with a hole: the word narrows the type and fills nothing. Were a lane ever laid with one,
+          // the fill is wrong toward the lane's cancelling only (a way out inside the hole is not counted):
+          // the frame's check takes whole shapes alone (role.ts, Frame.wayOut), and Frame takes no new door.
           const lane = second ? ownShape(wholeOf(second.shape)) : null;
           if (second && lane && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [lane])) {
             second.own['mark_state'] = 'tell';

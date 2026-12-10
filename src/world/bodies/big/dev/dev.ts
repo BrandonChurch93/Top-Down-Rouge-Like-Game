@@ -492,6 +492,15 @@ export interface StripMoment {
   widthPx?: number;
   /** A body in layers is drawn WITHOUT what it lays over its own item (LayeredBody.over: the Quarrelmaster's crank glint): the same picture less that, for a measure. */
   bare?: boolean;
+  /**
+   * The shown body's PART (a line of its look under another form: the Warchief's standard) is laid in this cell
+   * too, by its own line, at his place, BEFORE him: the scene lists a part held inside its boss's circle right
+   * before him (src/scenes/level/model.ts, heldParts) and the dead in the order they left, a boss's parts before
+   * him (src/sim/boss/index.ts: clearMade, then his own record). The part's item says these words (the
+   * contract's `stand`, and `deadAt` where it died with him); and his own item then carries the moment's
+   * `deadAt` and `hitAt`, as the scene's item does. None: the body alone, its item as before.
+   */
+  part?: { stand?: NonNullable<WorldItem['stand']>; deadAt?: number };
 }
 
 /**
@@ -587,6 +596,23 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       side = Math.max(side, f.wL * f.ax, f.wL * (1 - f.ax));
     }
   }
+  // Where a moment says the body's part (StripMoment.part: the Warchief's standard), a cell is as wide as the part
+  // reaches when it lies: from the rim it stands on, the greater side of each of its keys (a planted key laid
+  // down is as long as it stood tall), so that no cell's standard lies in its neighbour. The strips of before
+  // (no moment says a part) are laid as they were.
+  if (list.some((m) => m.part !== undefined)) {
+    const rim = standardBody(STANDARD_PART).radiusL;
+    // and as deep under his feet as his shadow reaches (the name of the pack's one shadow: ../../regular.ts,
+    // SHADOW_FRAME), so that no row's shadow lies in the row under it
+    const shadow = frameInfo('body-common/shadow');
+    if (shadow) down = Math.max(down, shadow.hL * (1 - shadow.ay) * Math.max(shown.shadowShare, standardBody(STANDARD_PART).shadowShare));
+    for (const [clip, count] of Object.entries(partKeys(STANDARD_PART).clips)) {
+      for (let k = 1; k <= count; k++) {
+        const f = frameInfo(`${STANDARD_PART}/${clip}-${k}`);
+        if (f) side = Math.max(side, rim + Math.max(f.wL, f.hL));
+      }
+    }
+  }
   const CELL_W = 2 * (side + MARGIN), CELL_H = up + down + 2 * MARGIN, FOOT = (up + MARGIN) / CELL_H;
   const rows = Math.ceil(list.length / perRow);
   const w = Math.ceil(Math.min(perRow, list.length) * CELL_W * px), h = Math.ceil(rows * CELL_H * px);
@@ -652,7 +678,12 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
     else {
       // A moment that says a count of the crank's spin: the item says the moment's own words too, as the scene's item
       // would, so that what the body lays over its own item (LayeredBody.over) reads the same moment as its painter.
-      const aimed = m.angle === undefined ? item : { ...item, angle: m.angle };
+      // A moment that says the body's part: the part's own line first, then he with the moment's `deadAt` and `hitAt` on his item (StripMoment.part).
+      const partLine = m.part === undefined ? undefined : BODIES.find((l) => l.look === LINE.look && l.form !== LINE.form);
+      if (m.part !== undefined && !partLine) throw new Error(`The body "${LINE.look}" has no part: no line of its look under another form`);
+      if (partLine && m.part) partLine.painter(frameInfo)({ ...item, id: 1, form: partLine.form, flags: 0, ...m.part } as WorldItem, sink);
+      const whole = m.part === undefined ? item : ({ ...item, ...(m.at.deadAt === undefined ? {} : { deadAt: m.at.deadAt }), ...(m.at.hitAt === undefined ? {} : { hitAt: m.at.hitAt }) } as WorldItem);
+      const aimed = m.angle === undefined ? whole : { ...whole, angle: m.angle };
       const said = m.at.spin === undefined ? aimed : ({ ...aimed, ...m.at, id: 0 } as WorldItem);
       const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
       (m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);

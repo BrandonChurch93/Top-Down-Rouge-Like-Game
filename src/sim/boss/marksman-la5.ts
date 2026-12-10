@@ -56,6 +56,9 @@ export const WALL_SHATTER_RICOCHET = 'Wall-Shatter Ricochet';
 /** The Frostpeak Pass. */
 const LAND = 5;
 
+/** No measure of the game: the rounding of the float a length to the wall may come back as, where it is none (as role.ts's own EDGE). */
+const EDGE = 1 / (1 << 30);
+
 /** A reflected shard: its line from the wall impact, and its hazard once the role has laid it. */
 export type Shard = {
   x0: number;
@@ -147,7 +150,13 @@ export function wallShatterRicochet(): Signature<MarksmanSeams> {
         const made: Shard[] = [];
         for (const aim of [back - off, back + off]) {
           const length = Math.min(ctx.data.number('frostbow.shard_length_L'), toFirstWall(state.field.bounds ?? null, fight.ring, from, aim));
-          if (length <= 0) continue;
+          // PICK (l.54 "back into the ring"; ENEMIES-bosses.md l.154 "drawn only up to it" names no least
+          // length): a length that is the float's rounding and no more is no length. An arrow that meets the
+          // wall far aslant ends a rounding inside it, and the shard that leads out of the ring came back so
+          // long: a line of nothing, told and flown (seen on the real loop, the steered ride of LA5.7,
+          // tests/lands/la5/frostbow-rebound.test.ts; red first in tests/sim/boss/marksman-la5.test.ts).
+          // A line the wall cuts short of its own width, yet longer than the rounding, stands as before.
+          if (length <= EDGE) continue;
           const u = unitOf(aim);
           made.push({ x0: from.x, y0: from.y, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length, asked: state.clock.tick, pair: own.pairs, hazard: -1, liveAt: 0, endAt: 0, struck: false });
         }

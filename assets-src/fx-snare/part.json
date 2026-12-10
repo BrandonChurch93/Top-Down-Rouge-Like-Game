@@ -1,0 +1,22 @@
+{
+  "part": "fx-snare",
+  "pack": "common",
+  "size": {
+    "px": 238.55,
+    "setting": "w_snares_trigger_radius_L",
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "open",
+      "anchor": [
+        211.5,
+        204.2
+      ],
+      "file": "pieces/open.png",
+      "from": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+    }
+  ]
+}

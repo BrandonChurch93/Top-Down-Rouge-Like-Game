@@ -20,7 +20,8 @@ interface Part {
   pack: string;
   size: { px: number; L: number; pick: string };
   anchor: [number, number];
-  frames: { name: string; file: string; from: string }[];
+  edge?: string;
+  frames: { name: string; file: string; from: string; of?: [string, string] }[];
   looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[];
 }
 interface Index {
@@ -82,24 +83,24 @@ describe('the regular Battering Rammer\'s keys', () => {
   });
 
   // THE FLASH IS NO FRAME OF THE PART (the lead's order of Dec 5, 2026, 3:53 AM MT, after T46's main 5c604899: the
-  // draw makes a key's white shape from the key's own frame, src/world/bodies/flash.ts, flashFrom): part.json
-  // names the key and its outline pair alone; `flash/<key>.png` stays in assets-src/, written by derive.py.
-  it('names a file that exists for every frame: every key with its outline pair and no flash, each from a sheet of the tool', () => {
+  // draw makes a key's white shape from the key's own frame, src/world/bodies/flash.ts, flashFrom);
+  // `flash/<key>.png` stays in assets-src/, written by derive.py.
+  // THE DARK EDGE IS BAKED INTO THE KEY (the lead's ruling of Dec 6, 2026, 12:49 AM MT, the regulars of land 1;
+  // assets-src/body-common/bake.py --again, run on Dec 9, 2026): part.json says the word, names ONE frame a key,
+  // `baked/<key>.png`, with the two files it is made of, and no frame named `edge-`. keys/ and edge/ stay beside
+  // it. tests/world/bodies/baked.test.ts holds each baked file to its two files pixel for pixel.
+  it('names a file that exists for every frame: one frame a key, baked from the key and its dark edge, no edge frame and no flash, each from a sheet of the tool', () => {
     const names = part.frames.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
-    expect(names.filter((n) => n.startsWith('flash-'))).toEqual([]);
+    expect(part.edge).toBe('baked');
+    expect(names.filter((n) => n.startsWith('flash-') || n.startsWith('edge-'))).toEqual([]);
     expect(part.frames.map((f) => f.file).filter((f) => f.startsWith('flash/'))).toEqual([]);
-    const keys = names.filter((n) => !n.startsWith('edge-'));
-    expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
-    for (const k of keys) {
-      expect(names, k).toContain(`edge-${k}`);
-      expect(existsSync(join(PART, 'flash', `${k}.png`)), `flash/${k}.png`).toBe(true);
-    }
-    expect(names).toHaveLength(keys.length * 2);
+    expect(names.slice().sort()).toEqual(Object.keys(index.keys).sort());
     for (const f of part.frames) {
-      expect(existsSync(join(PART, f.file)), f.file).toBe(true);
-      const key = f.name.replace(/^edge-/, '');
-      expect(f.from, f.name).toBe(index.keys[key]!.sheet);
+      expect(f.file, f.name).toBe(`baked/${f.name}.png`);
+      expect(f.of, f.name).toEqual([`keys/${f.name}.png`, `edge/${f.name}.png`]);
+      for (const file of [f.file, ...f.of!, `flash/${f.name}.png`]) expect(existsSync(join(PART, file)), file).toBe(true);
+      expect(f.from, f.name).toBe(index.keys[f.name]!.sheet);
       expect(existsSync(join(PART, f.from)), f.from).toBe(true);
     }
   }, FILE_MS);

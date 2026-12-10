@@ -141,7 +141,11 @@ export interface Look {
   e: Enemy;
   /** The distance to the rider, centre to centre. */
   d: number;
-  /** True while the body's card of that place is on its cooldown. */
+  /**
+   * True while the body's card of that place is on its cooldown. One card reads it, the Alpha Dire Wolf's Pack
+   * Snarl (l.119); the six others that did wait on the first card's MAKING since the lead's ruling of Dec 9,
+   * 2026, 7:35 PM MT (`Card.after`).
+   */
   cool(card: number): boolean;
   /** The card whose recovery ended on this tick, or -1. */
   fresh: number;
@@ -434,6 +438,58 @@ export interface Card {
   /** The body's rally links end as this card's recovery begins (the Captain's Heavy Cleave, l.57). */
   snaps: boolean;
   when(look: Look): Lock | null;
+  /**
+   * The place of the body's card that must have been MADE once in this fight before this one may begin by its
+   * own When; null: it waits on none. THE LEAD'S RULING of Dec 9, 2026, 7:35 PM MT, of ENEMIES-elites.md l.518
+   * ("Rider within 2.60 L after Cardinal Bastion March or while March is on cooldown") and of l.450, "which has
+   * the same words": "after the first card means once that card has been made in this fight; from then the
+   * second card comes whenever its own When holds and its own Cooldown is over; where both cards hold, the
+   * first goes first, as the plan lists them. Why: the plan gives the Cross a Cooldown of its own (4.40 s)
+   * longer than the March's (4.20 s), which the built reading can never reach". And his order: "the same read
+   * for every card built with that word": seven were built as "the first is on its cooldown"; the six whose
+   * When names the rider bear this, l.185, l.251, l.317, l.383, l.450, l.518; the seventh, Pack Snarl (l.119),
+   * stays as built (the PICK at its When). As built before, a rider nearer than the first card's least range
+   * met no card at all once the first had cooled (found on the Judicator by the team of Land 8, Dec 9, 2026).
+   * The hand asks it (./play.ts, `made`); a chain into the card (`chain`) asks nothing of it. To undo for one
+   * card: take its `after` out and put the look's `cool` of the first card back into its When.
+   */
+  after: number | null;
+  /**
+   * The body's ARRIVAL is a making of this card for a card that comes `after` it. THE LEAD'S RULING of Dec 9,
+   * 2026, 7:58 PM MT, for the Judicator of the Gate alone: "the Judicator's arrival is a march by the plan's
+   * own words (game-plan/ENEMIES-elites.md l.502: Marches straight onto an unblocked terrace inlay line), so
+   * it counts as the March once made for the When of the Cross (l.518). From the end of his arrival the Cross
+   * comes whenever its own When holds and its own Cooldown is over; where the March's When holds too, the March
+   * goes first. No number is invented; the March's own Cooldown is not begun by the arrival. Why: the plan
+   * names the Cross the anchor of the land's four-way lesson (LR53) and gives the knight in a diagonal quadrant
+   * the open stance of its Recovery; an elite with no card teaches nothing." Measured before it: a knight who
+   * came in between two axes and kept at his feet met no card at all (./second-card-after-first.test.ts in
+   * tests/sim/enemies/elites/). The end of the arrival is the host's word (`mayStart`: the grace is over), which
+   * the hand asks before any card begins. True on no other card: four of the others built with `after` come
+   * in the first card's stead (`instead`, his ruling of 8:59 PM MT).
+   */
+  arrives: boolean;
+  /**
+   * This card comes in the stead of the card it comes `after`, where that one was never made in this fight and
+   * may not begin where the body stands. THE LEAD'S RULING of Dec 9, 2026, 8:59 PM MT, "for the four second
+   * cards whose When names the rider (X-Cleave Finish l.383, Chain-Snare Orbit l.450, Belly Belch l.185,
+   * Horn-Toss Fissure l.251 of game-plan/ENEMIES-elites.md): from the end of the arrival, where the first card
+   * has never been made in this fight and the first card's own When does not hold, the second card comes when
+   * the rest of its own When holds and its Cooldown is over; where the first card's When holds, the first goes
+   * first. No number invented." Measured before it: a knight already nearer than the first card's least range
+   * when the arrival ended met no card at all of these four elites (./second-card-after-first.test.ts in
+   * tests/sim/enemies/elites/). True on those four and no other: the Jarl's Drag (l.317) has "no such knight"
+   * (his Cleave names no least range), the Judicator's Cross has his arrival (`arrives`), and Pack Snarl
+   * (l.119) is as built, "no cure now".
+   * PICK (the ruling's "the first card's own When does not hold"; the first cards' When lines, l.174, l.240,
+   * l.372, l.439, name the range, the "clear straight lane" and the "safe route"): the first card's When holds
+   * where the hand would let it begin by its place on this tick, all it asks of a card's place before the
+   * land's count of warnings (./play.ts, `lockFor`: its range, its lane, its sight, its clear ground, its shape
+   * whole in view, ENEMIES-behaviours.md l.37), as "where both cards hold, the first goes first" was built for
+   * `after`: the hand tries the cards in the plan's order. So a first card that could not begin for its lane
+   * or the view does not hold the second back. To undo: ask the first card's `when` alone in `think`.
+   */
+  instead: boolean;
   /** The check before a next act; null ends the chain. */
   again(look: Look): Lock | null;
   /** A link into the body's other card when the strike ends and the rider is within `within` L. */
@@ -595,6 +651,9 @@ interface CardInit {
   whole?: boolean;
   glamour?: boolean;
   when(look: Look): Lock | null;
+  after?: number;
+  arrives?: boolean;
+  instead?: boolean;
   again?(look: Look): Lock | null;
   chain?: { to: number; rest: number; within: number };
   summon?: Summon;
@@ -625,7 +684,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? c.acts.some((a) => a.marks.some((m) => m.cls !== null)), glamour: c.glamour ?? false,
-      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
+      when: c.when, after: c.after ?? null, arrives: c.arrives ?? false, instead: c.instead ?? false, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
       ...(c.clear ? { clear: c.clear } : {}),
     });
   };
@@ -668,7 +727,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'cone', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('cone_deg')), motion: STAND }) })],
       }, ...more],
-      when: (look) => (inRange(h, look) && (other < 0 || look.cool(other)) ? look.lock() : null),
+      // `other`: the card this one comes after (l.317, "while Glacial Cleave is on cooldown"; `Card.after`).
+      ...(other < 0 ? {} : { after: other }),
+      when: (look) => (inRange(h, look) ? look.lock() : null),
     });
   };
 
@@ -705,6 +766,14 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: look === 'aura' ? ticks(n('strike_s')) : 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0, pushCap },
+      // `other` (l.119, "while Triple Briar Lunge is on cooldown"): AS BUILT, the look's `cool`, and not the
+      // `after` of the six cards whose When names the rider (`Card.after`). PICK (l.119; the lead's order of Dec
+      // 9, 2026, 7:35 PM MT said "every card built with that word", and this is the one of the seven left out,
+      // said to him the same evening): its When names no rider, so the fault the ruling cures (a knight at the
+      // feet meets no card) is not this card's alone to cure, and under `after` the Alpha howls every time its
+      // own cooldown is over for a knight who keeps beyond the Lunge's reach as well: MEASURED on the rides of
+      // tests/lands/la2 (work/reports/elites_builder.md, ELITES 56). To give it the same read: `after: other`
+      // here and `cool` out of the When.
       when: (look) => (look.regulars(n('range_L'), who).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
     });
   };
@@ -949,8 +1018,12 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         // "Fixed 2.00 L radius disk clipped at walls" (l.188): the key, shadowed from the Troll's feet.
         marks: [mark({ form: 'disk', cls: cls(b), clip: WALLS, tell: ticks(n('tell_s')), live: IMPACT, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
-      // l.185: within range_L as the Stampede's Recovery ends, or inside near_L while the Stampede cools.
-      when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || (look.cool(0) && look.d <= n('near_L')) ? look.lock() : null),
+      // l.185: within range_L as the Stampede's Recovery ends, or inside near_L once the Stampede has been made
+      // ("while Stampede is on cooldown" as the lead ruled the word, `Card.after`: after the first card). With no
+      // Stampede ever made and none that may begin, "the rest of its own When" is the nearer ring (`Card.instead`):
+      // the wider one counts from a Stampede's Recovery (`fresh`), and there was none.
+      after: 0, instead: true,
+      when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || look.d <= n('near_L') ? look.lock() : null),
     });
   }
 
@@ -1061,7 +1134,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'strip', cls: cls(f), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => strip(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')) })],
       }],
-      when: (look) => (inRange(f, look) && look.cool(0) ? look.lock() : null),
+      // l.251, "while Lance-Charge is on cooldown": once the Lance-Charge has been made (`Card.after`), or in
+      // its stead where it was never made and may not begin (`Card.instead`).
+      after: 0, instead: true,
+      when: (look) => (inRange(f, look) ? look.lock() : null),
     });
   }
 
@@ -1216,7 +1292,11 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: x, line: 381, form: 'cone', forms: t ? 'cone x2, one to each side; a ring where he is killed' : 'cone x2, one to each side', ...(t ? { trim: t.name } : {}), ...(death ? { death } : {}),
       waits: t ? ['the ring\'s skip on an arena clear (l.390)'] : [],
       acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
-      when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
+      // l.383, "fires standalone when rider is inside 2.20 L while Rush is on cooldown": once the Rush has been
+      // made (`Card.after`), or in its stead where it was never made and may not begin (`Card.instead`). The
+      // chain from the Rush's stop is the Rush's own (`chain`) and asks nothing here.
+      after: 0, instead: true,
+      when: (look) => (look.d <= m('range_L') ? look.lock() : null),
     });
   }
 
@@ -1292,7 +1372,11 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         // from his boots. The Inward Chain Snap's line (l.457) says no clip, and bears none.
         marks: [mark({ form: 'donut', cls: cls(o), clip: WALLS, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: { kind: 'ring', x: l.ox, y: l.oy, rInner: n('inner_L'), rOuter: n('reach_L') }, motion: STAND }) })],
       }, ...inward],
-      when: (look) => (look.d <= n('range_L') && look.cool(0) ? look.lock() : null),
+      // l.450, "after Glamour Spear-Vault or while Spear-Vault is on cooldown": once the Spear-Vault has been
+      // made (`Card.after`, the lead's ruling), or in its stead where it was never made and may not begin
+      // (`Card.instead`).
+      after: 0, instead: true,
+      when: (look) => (look.d <= n('range_L') ? look.lock() : null),
     });
   }
 
@@ -1358,6 +1442,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: h, line: 505, form: 'rush', forms: 'rush on a cardinal axis', waits: [],
       acts: [rushAct(h, 'tell_s')],
       // l.507: in range and within axis_L of one of the four cardinal axes from his boots; the march runs down that axis.
+      // l.502, "Marches straight onto an unblocked terrace inlay line": his arrival is this card once made, for
+      // the Cross that comes after it (`Card.arrives`, the lead's ruling). Its own cooldown is not begun by it.
+      arrives: true,
       when: (look) => {
         if (!inRange(h, look)) return null;
         const l = look.lock();
@@ -1381,13 +1468,19 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // before his 0.85 s unguarded Recovery" (l.525). The four arms are the four cardinal ways turned by the
     // trim's angle: a turn of the four by it either way lays the same four diagonals.
     // PICK (l.525 names no strike time for the star): the card's own. To undo: `m('strike_s')` in the trim's act.
+    // THE STAR-TURN'S FOUR ARMS ARE A HIT OF THEIR OWN: "Heavy once" (l.521, the Cross) and "Hit once" (l.525, the
+    // star) are two hits of one cast, so the star's arms go under a group of their own and not the Cross's. Under
+    // the Cross's group a Cross that LANDED spent the star on the tick it was laid (the contract's H2, Hazard.group:
+    // "a mark laid under the same number after the hit landed is spent from its first tick"; ./play.ts `tend`,
+    // "its group lands once"): its tell was said and nothing stood or struck. Found by the team of Land 8 in a
+    // ride of LA8.6 (Dec 9, 2026); held by ./judicator-star-after-hit.test.ts in tests/sim/enemies/elites/.
     const t = trimOf(c);
     const star: Act[] = t ? [{
       tell: ticks(t.n('trimTell_s')), strike: ticks(m('strike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: CARDINALS.map((a) => {
         const u = turn(a.x, a.y, radians(t.n('trimTurn_deg')));
-        return mark({ form: 'strip', cls: trimCls(c, t), group: 1, tell: ticks(t.n('trimTell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, u.x, u.y, t.n('trimReach_L'), t.n('trimLaneWidth_L')) });
+        return mark({ form: 'strip', cls: trimCls(c, t), group: 2, tell: ticks(t.n('trimTell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, u.x, u.y, t.n('trimReach_L'), t.n('trimLaneWidth_L')) });
       }),
     }] : [];
     add({
@@ -1396,7 +1489,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
         marks: CARDINALS.map((a) => mark({ form: 'strip', cls: cls(c), group: 1, tell: ticks(m('tell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, a.x, a.y, m('reach_L'), m('laneWidth_L')) })),
       }, ...star],
-      when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
+      // l.518, "after Cardinal Bastion March or while March is on cooldown": once the March has been made
+      // (`Card.after`, the lead's ruling).
+      after: 0,
+      when: (look) => (look.d <= m('range_L') ? look.lock() : null),
     });
   }
 
