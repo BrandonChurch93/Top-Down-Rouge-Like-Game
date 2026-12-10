@@ -1,3 +1,142 @@
+## Dec 10, 2026, 3:13 PM MT: ROWS O2717 AND O2720: A HIT THE IRON BULWARK TURNS IS A LANDED HIT OF 0 (THE LEAD'S RULINGS OF 9:53 AM AND 11:02 AM MT); THE JOIN WITH THE CHEST; EIGHT FILES OF OTHER OWNERS RED ON THE JOIN, EACH NAMED WITH ITS CAUSE; ONE RED OF THE CHEST HEAD I HAD NOT RUN
+
+THE ONE HEAD of my line: branch `agent/rider-field-rows`, this commit, over the join
+18d9d37ede34b687a2496b4d88acf9e8677063bd (tree 4a1776e556148fd9ecac58038652059825ee67ef): the chest's
+ac42d55884dff1047f1c64286cefb4943deab088 and the Bulwark's line joined. THE BULWARK APART: branch
+`agent/rider-bulwark`, 1491d513d100d814097c39f777647199bb2b83d4 (no report in it): the contract builder's
+c7379d63c99da55d890d4212f3c9ed136d22cbf9 (agent/door-cover; his b466c1e5 holds `RiderHitResult.blocked?: true`),
+my red c4a8c12d279cce59859422511007d52ae7883bde, my cure 5ec7cfdb8faabd9fcbb7f7226af813a6df121e58. Main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c is under both. Paths of mine since ac42d558 (MEASURED,
+`git diff --cached --name-status` before each commit): M src/sim/rider/index.ts; M src/sim/rider/words.ts (a comment);
+A tests/sim/rider/block-spends.test.ts (18 tests); M tests/sim/rider/hits.test.ts (one own test turned); this report.
+src/data/MANIFEST.json NOT moved. No line of src/sim/weapons was needed. STORED RIDES: the Bulwark moves NONE of the
+23 (MEASURED); the six the chest moves stand as named in the entry below.
+
+### The rulings and the plan
+
+The lead, 9:53 AM MT (his rf42): "a shot of one hit that the Iron Bulwark blocks is spent as on a landed hit
+(ENEMIES-behaviours.md l.246 ...; BALANCE-weapons.md l.572 ...). And by l.257 ... a blocked hit is the casts one Hit:
+the marks of its cast after it are spent as on a landed hit." The lead, 11:02 AM MT (his rf43, row O2720): "a hit
+that the shield turns into 0 is a landed hit of 0 and starts safety_after_hit_s and contact_damage_interval_s,
+rider-wide, as the hit it stopped would have. Nothing else moves: no wind-up, no share of the push, no gap, no
+recharge." His word of 11:56 AM MT: "O2717 and O2720 as ONE head over b466c1e5: yes."
+The plan: `game-plan/ENEMIES-behaviours.md` l.27, l.246, l.257; `game-plan/BALANCE-weapons.md` l.572 to l.573;
+`game-plan/BALANCE.md` l.933 to l.934; `game-plan/BALANCE-feel.md` l.251.
+
+### What was wrong (STATED from the code, MEASURED by the red)
+
+`land` (src/sim/rider/index.ts) asked the shield and, on a block, returned as for a hit turned away: no clock
+started and `takeHits` spent nothing. So a bolt the shield turned flew on and its next step's touch landed (the
+shield was recharging); a lunge or a pulse the shield turned lay live and hurt him one step later; a body whose touch
+was turned touched again on the next step. A player with the Iron Bulwark saw his shield flash and lost the health
+all the same, one sixtieth of a second later.
+
+### The cure (5ec7cfdb)
+
+- `startClocks(state, ctx, hit, lord)`: the lines that start safety_after_hit_s (lord_hit_grace_s for a lord's hit),
+  contact_damage_interval_s and the grace of his motion, taken out of the landed path into one function; the landed
+  path calls it where the lines stood.
+- `land`: on `weapons.block(...)` true it calls `startClocks` and returns
+  `{ landed: false, taken: 0, waived: false, blocked: true }`. No health, no count of a landed hit, no riderHit
+  event, no flinch (revision 1; the lead's "Nothing else moves").
+- `takeHits`: the block that spends on a landed hit (the shot, the `once` hazard, the cast's group, the `again`
+  clock of a hazard that stays) runs on `result.landed || result.blocked === true`.
+
+### My picks (rule 24), each with its reason
+
+1. THE WHOLE OF THE HAZARD'S WORDS RUNS ON A TURNED HIT, the `again` clock of a pool that stays included, and the
+   cast's marks. Reason: the ruling says "spent as on a landed hit" and "the casts one Hit"; one branch, one rule,
+   and a pool that the shield turned would otherwise graze him on the next step under no safety of its own clock.
+   To undo: the one condition in `takeHits`.
+2. THE GRACE OF HIS MOTION RUNS WITH THE SAFETY A TURNED HIT STARTS (PICK in the code, src/sim/rider/index.ts at
+   `land`, BALANCE-feel.md l.251: the plan times the grace by that safety and names no second clock; the ruling
+   names the two clocks and not the grace). A player feels it: for 0.5 s after his shield turns a blow (0.75 s after
+   a lord's) he passes through bodies, as after a hit that landed. To undo: one line of `startClocks` behind
+   `!blocked`. ASKED of the lead with this pick; built on it.
+3. tests/sim/rider/hits.test.ts, one test of my own turned: the second Heavy of a pair was "blocked again"; it is now
+   turned by the safety the first block started, and the shield is asked once. The old expect read the old rule.
+
+### The tests
+
+RED FIRST, c4a8c12d: tests/sim/rider/block-spends.test.ts, 18 tests, 17 red before the cure (MEASURED between 11:24 and
+11:30 AM; the minute was not kept),
+18 green after. Each clause has its twin with no shield (the hit lands and the same things are spent), so the
+block is held equal to a landed hit in what it spends and unequal in health, count and event.
+
+### MEASURED
+
+Each run alone on this machine, niced, nothing beside it.
+- THE BULWARK APART, 5ec7cfdb (11:30:25 to 11:52:08 AM): tsc 0; 4 files, 80 passed, 0 failed; replay 23 of 23
+  equal at every checkpoint and at the end.
+- THE BULWARK APART over the contract builder's 4e2a0c2f, fb7ab489 (1:47:51 to 2:42:52 PM): tsc 0; tests/sim/rider,
+  tests/sim/field, tests/sim/integration and five land files: 255 files, 250 passed, 5 failed; 4,455 tests passed,
+  6 failed, 6 expected fail, 37 skipped, 4 todo.
+- THE JOIN, a8a72101 (over b466c1e5; 11:53:33 AM to 1:42:53 PM): plan-values 0; tsc 0; build 0; vitest
+  tests/sim/rider, tests/sim/field, tests/sim/integration, tests/lands and 85 named files: 427 files, 419 passed,
+  8 failed; 8,706 tests passed, 9 failed, 10 expected fail, 70 skipped, 4 todo; replay 17 of 23 equal, the same six
+  as the chest alone; skips RED by one place of the contract builder's (below).
+- THE JOIN, f3fb1df8 (the same src, the contract builder's 39883349 under it; 2:47:17 to 3:08:55 PM): plan-values
+  0; tsc 0; build 0; tests/sim/rider, tests/sim/field and 16 named files: 154 files, 147 passed, 7 failed; 3,148
+  tests passed, 8 failed, 3 expected fail: the seven files of the table below that were not yet turned.
+- THE JOIN, 18d9d37e (the same src, the contract builder's c7379d63 under it; 3:09:27 to 3:13:03 PM): tsc 0; six
+  files (his cross-snap-ride and freeze-hold-ride, tests/tools/skips.test.ts, my block-spends, hits and
+  boss-chest-wait): 6 passed; 191 tests passed, 3 expected fail, 0 failed; `node tools/skips.mjs --check` PASS,
+  153 places, 153 rows.
+- CONTROL, the contract builder's rider files with no line of mine (1:43:39 to 1:47:25 PM): the six files that
+  were red and are not known reds, 212 passed, 0 failed.
+- CONTROL, the chest alone, ac42d558 (2:43:23 to 2:46:38 PM): four files, 3 passed, 1 failed (boss-cards-ride-2).
+
+### THE REDS ON THE JOIN: none in a file of mine; each with its cause, MEASURED by the controls above
+
+| The file | The expect's word | Red under | Its owner | State |
+|---|---|---|---|---|
+| tests/lands/la5/elite-cards.test.ts l.404 | 0.030005575746548503 against 0.030001000000000003 | the chest | lords_builder | his turn 9babbb62 (agent/land-5-jarl), STATED by him green on my tree |
+| tests/lands/la5/boss-cards-ride-2.test.ts (boss-cards.ts l.415) | "Ice-Caltrop Toss: a ring, off the sled's heading: expected 75.1681316910043 to be greater than 89" | the chest alone | lords_builder | told 2:48 PM; A RED I HAD NOT RUN at my hand-in of ac42d558 |
+| tests/lands/la2/level-7-ride.test.ts (signs.ts l.178) | "the wall raised on tick 29616: a short wall of one disc has no line to read: expected 1 to be greater than 1" | the join only (green under each alone) | elites_builder | told 2:48 PM |
+| tests/lands/la2/level-3-kiter.test.ts l.65 | "the lob laid on tick 48014, 3 rings of 3, its last never seen live: its clouds: expected 1 to be +0" | the Bulwark | elites_builder | told 2:48 PM |
+| tests/lands/la7/giant-pounce.test.ts l.413, two seeds | "the lane told at tick 646: expected +0 to be 1"; "... tick 579 ..." | the Bulwark | core_math_builder | his turn 3ba762a5 (agent/core_math_builder-o2720-turn, over main), STATED by him green on main and on f3fb1df8; not under this head |
+| tests/lands/la7/countess-echo.test.ts l.340 | "expected { byDisk: +0, byRing: +0 } to deeply equal { byDisk: 1, byRing: +0 }" | the Bulwark | core_math_builder | the same turn 3ba762a5 |
+| tests/sim/integration/cross-snap-ride.test.ts l.216 | "expected 0 to be greater than 0" (no snap left in the watch, seed 20261203) | the Bulwark | contract_builder | TURNED by him (c7379d63), under this head, MEASURED green (46 of 46) |
+| tests/sim/integration/single-bolt-ride.test.ts | "the shot 199 of the body 871, its end 12503, was seen no more on the step 12496 ..." | the Bulwark | contract_builder | TURNED by him (0436df66), green under my lines |
+
+The la7 reds and la2 l.65 read the rule as it was: a lunge, a pulse or a ring the shield turned is now spent and
+hurts no more. The others are pins of rides that moved. No expect of another owner was touched by me.
+ALSO NOT MINE, and cured: `node tools/skips.mjs --check` was RED on the contract builder's heads to 39883349 (three
+places of his with no row); his c7379d63 adds the rows; PASS on 18d9d37e.
+STILL RED UNDER THIS HEAD, seven tests in six files: the two files of Land 5 (the chest), the two of Land 2, and
+the three tests of Land 7's two files till 3ba762a5 is joined. The lead lands the owners' turns; I merged none of them.
+
+### MY MISS, named
+
+At my hand-in of the chest (ac42d558, 11:23 AM) the lists I rode held tests/sim/rider, tests/sim/field and the files
+that name a chest; tests/lands and tests/sim/integration were NOT RUN as wholes, and I named that only as "the whole
+npm test NOT RUN". The whole of both on the join found boss-cards-ride-2 red under the chest alone. From here a
+hand-in of mine that moves a ride rides tests/lands and tests/sim/integration whole before the mail.
+A SECOND, small: four mails of mine to owners stamped 2:49 to 2:52 PM MT were sent at 2:47 and 2:48 PM by the
+clock; the stamps were written and not read.
+
+### NOT RUN, UNKNOWN
+
+- NOT RUN: the whole `npm test` (2,679 files; not feasible on this machine, entry below), the play proof, the bots.
+  The whole page check. On f3fb1df8 and 18d9d37e: tests/lands and tests/sim/integration beyond the files named,
+  and the replay and the build on 18d9d37e (the src of both is a8a72101's, byte for byte: `git diff --stat
+  a8a72101 18d9d37e -- src` is empty, MEASURED; the wholes were ridden there). The land teams' turns 9babbb62 and
+  3ba762a5 under this head: NOT RUN by me.
+- NOT RUN by me: the floor reader 3's tests/sound/block-heard-once.test.ts (his head 26f6e219, not under me): its
+  expected fail of O2720 names me the cure's owner; the cure is 5ec7cfdb. His head is not landed, so there is no
+  mark and no row under my head to take out; when it lands the mark and the row go out in the sha that joins them.
+- UNKNOWN: whether la2 level-7-ride's wall of one disc and la5's ring 75 degrees off the sled are pins alone or a
+  fault of the bosses the moved rides have uncovered; their owners read them.
+- O2748 (the lord's head cut by the wide window's top): RULED NOT A FAULT by the lead (the cards and chests
+  builder's mail of 12:42 PM MT, his ld8ac of 12:40 PM); no cure owed, nothing built.
+
+### What a player sees
+
+With the Iron Bulwark: when the shield turns a blow, the blow is over. A turned bolt or fan is gone; a turned lunge,
+pulse or ring hurts no more; the body whose touch was turned does not land that touch one step later. He is safe for
+0.5 s after it (0.75 s if a lord struck) and passes through bodies for that time, as after a hit that landed. He
+loses no health, is not thrown, and no hit is counted. Without the Bulwark nothing changes.
+
 ## Dec 10, 2026, 11:23 AM MT: ROW O2714: A BOSS'S CHEST IS NOT TOUCHED BEFORE IT IS SHOWN (THE LEAD'S YES OF 9:50 AM MT); A RULE MOVES; SIX STORED RIDES MOVE; ONE RED OF ANOTHER OWNER'S TEST NAMED
 
 Branch `agent/rider-field-rows`, over 071aeb327876e35f2b71473c8d36bfc558478bf9 (the second snare, rf42), main
