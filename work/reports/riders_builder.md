@@ -3,6 +3,213 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BK: THE HIERARCH'S STANDARD, THE SECOND AND THIRD MEASURES OF ADDENDUM 014, RULE 11 (O623): THE WALK AND THE SQUARE IN 80 RIDDEN FIGHTS (Dec 9, 2026, 11:43 PM MT)
+
+The lead's ld6l of 10:52 PM MT: "Read your own there and take the next by your own pick". The keeper's rev 230
+(work/OWED.md at 8489affb1fee694db4092b2bfd35ff0c3f32f006, written 10:33 PM MT) lists under 2.1 the same 13
+rows that RIDERS-BJ answered (his rev 231 of 11:19 PM MT lays those answers, STATED by his mail). MY PICK of
+the next: row O623, which stands in my section as waiting on the roles' builder and the scaffold's ("the pair
+(O621, O622) landed"); the pair is on main since T34 (the keeper's own row O622, STATED), so the row waits on
+nothing. Rule 11 of kit/addenda/014-the-hierarchs-standard.md (l.39): "The measures owed to the manager, one
+line each when they exist, whichever way they speak ... Second, the walk: its seconds, and the share of the
+Hierarch's health the test riders take in it. Third, how often the test riders break the square in a fight,
+and how often a square forms with the knight already inside it." The first and the fourth were the
+scaffold's (from sampled places, not rides); the second and third were never measured in a line I hold.
+ONE commit over RIDERS-BJ 43b6a4fbd1802dab4ae115b510a4895c15c7d621: this report alone. No file of bots/, of
+tests/ or of the rules moves; no table, no stored ride; RIDES_WITH empty; no lever pulled.
+
+### How it was measured (MEASURED; a scratch, its whole text at the foot of this section)
+
+The four levels of Land 8 that hold the Hierarch of the Host (src/data/levels.json: LA8.1 fight 2 and LA8.4
+fight 3, the plain form; LA8.7 fight 1 and LA8.9 fight 3, the Dread form), each ridden by the levels' own ride
+(bots/levels-ride.ts, levelRide) in the wide window on seeds 0 to 9 by two riders, 80 rides, 80 fights, every
+one won; the ride is cut when the Hierarch's fight ends. 11:00:50 to 11:42:02 PM MT, eight commands on four
+cores, nothing else running. The tree: agent/riders-t62 at 43b6a4fb, which holds main 988badfc (today's main
+c0a13e39 is NOT under it; whether src/sim/boss/warlord.ts or warlord-la8.ts moved between the two is UNKNOWN
+to me, not read).
+THE TWO RIDERS, and what they are not:
+- `kept-alive`: the levels' test rider (he starts and thinks as the rider `all` and the ride lets no hit kill
+  him). No rider of the plan.
+- `none, kept alive`: the rider `none` of the plan, his start handed `keptAlive` BY THE PROBE so that he comes
+  to a fight of Land 8 at all. No rider of the plan either, and no rider of any table of bots/.
+Both are blind to a wind-up with no mark, and NEITHER READS THE SQUARE OR ITS DOOR: the square, its open side
+and its clock are neutral (no hazard), and bots/policy.ts has no rule that seeks the open side. So "how often
+the test riders break the square" below is how often they break it BY CHANCE.
+What is read each tick, from the boss module's own bags (fight.own, `warlord` and `warlord.la8`): the walk is
+the role's phase `toPlace`, its seconds the ticks from its first to the tick the loop begins, the share the
+Hierarch's health lost between those two ticks over its whole health; a square formed is `formed` turning
+true, "the knight already inside" his middle within half of `hierarch.square_L` of the standard's place on
+both axes on that tick; a square broken is `broke` taking a new loop's number; a square that ends with no
+breaking is the one whose last guard died (warlord-la8.ts l.652).
+
+### The second measure: the walk (80 fights)
+
+- ITS SECONDS: median 3.03 s over the 80 fights (least 1.67, most 6.37; the medians of the eight rows lie
+  between 2.99 and 3.21). From the ring's lock to the loop's first tick: median 4.03 s (least 2.67, most
+  7.37); the entry before the walk is 1.00 s in all 80. The manager's sums in rule 6 ("3.0 s", "about 4.0 s
+  after the lock") hold at the median. The walk is as long as the place is far: the three longest (6.37, 6.07
+  and 5.38 s) are fights whose place lies 2.19, 2.10 and 2.46 L off the ring's middle. In all 80 the Hierarch
+  stood ON the place when its loop began (0 L off); no walk was given up; none began twice.
+- THE SHARE OF ITS HEALTH TAKEN IN THE WALK: by `kept-alive` median 7.9% (least 0.9%, most 34.2%, 40 fights);
+  by `none, kept alive` median 1.7% (least 0%, most 9.5%, 40 fights). By level below. The strong build takes
+  most of it on the plain form (LA8.1 median 14.1%, LA8.4 10.8%).
+
+### The third measure: the square (310 squares in 80 fights)
+
+- HOW OFTEN THE TEST RIDERS BREAK IT: `kept-alive` 0 of 132 squares, in 0 of 40 fights. `none, kept alive` 3 of
+  178 squares, in 3 of 40 fights (LA8.4 seed 8, LA8.7 seeds 4 and 9), once each.
+- HOW OFTEN A SQUARE FORMS WITH THE KNIGHT ALREADY INSIDE: `kept-alive` 0 of 132; `none, kept alive` 2 of 178
+  (LA8.9, seeds 3 and 9).
+- WHAT ENDS A SQUARE INSTEAD, the way the measure speaks: of the 310 squares, 250 ended by the death of their
+  last guard (110 of 132 and 140 of 178), 3 were broken, and 57 stood when the fight ended. The card's record
+  (LA8-dawnreach-terrace.md, DT5, l.276) says of the square "beaten by riding, not by damage"; these riders
+  beat it by damage to its guards four times in five and by riding once in a hundred. Whether a player does
+  so too is UNKNOWN: these riders do not look for the door.
+- HOW NEAR THEY COME: `none, kept alive` rode into a standing square 225 times, 79 of them through the open
+  side, and came as near as 0.96 L to the Hierarch; `kept-alive` 17 times, 4 through the open side. So the way
+  in through the open side is ridden by chance often enough, and what is seldom met with it is the nearness
+  the card asks in the same loop (`hierarch.inside_L`, once per loop).
+
+### By level and rider (10 fights a row; MEASURED)
+
+| level | form | rider | walk s: least, median, most | lock to loop s, median | share of health in the walk %: least, median, most | squares formed | formed with the knight inside | rode inside (through the open side) | broken | ended by the last guard's death | stood at the fight's end | fight s, median |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA8.1 | plain | kept-alive | 2.13, 3.21, 3.73 | 4.21 | 6.5, 14.1, 22.3 | 28 | 0 | 0 (0) | 0 | 24 | 4 | 23.0 |
+| LA8.1 | plain | none, kept alive | 2.50, 3.04, 4.35 | 4.04 | 0.0, 3.1, 9.5 | 41 | 0 | 64 (20) | 0 | 32 | 9 | 97.2 |
+| LA8.4 | plain | kept-alive | 2.45, 2.99, 6.07 | 3.99 | 3.7, 10.8, 34.2 | 35 | 0 | 4 (0) | 0 | 30 | 5 | 35.0 |
+| LA8.4 | plain | none, kept alive | 1.67, 3.08, 3.92 | 4.07 | 0.8, 3.2, 8.1 | 42 | 0 | 64 (22) | 1 | 31 | 10 | 96.4 |
+| LA8.7 | Dread | kept-alive | 2.98, 3.17, 4.20 | 4.17 | 0.9, 4.5, 7.1 | 34 | 0 | 6 (4) | 0 | 25 | 9 | 80.1 |
+| LA8.7 | Dread | none, kept alive | 2.75, 3.10, 3.65 | 4.10 | 0.0, 0.7, 1.4 | 33 | 0 | 58 (21) | 2 | 21 | 10 | 326.8 |
+| LA8.9 | Dread | kept-alive | 3.00, 3.04, 6.37 | 4.04 | 3.8, 8.0, 22.4 | 35 | 0 | 7 (0) | 0 | 31 | 4 | 52.5 |
+| LA8.9 | Dread | none, kept alive | 2.98, 3.00, 4.20 | 4.00 | 0.0, 2.1, 5.1 | 62 | 2 | 39 (16) | 0 | 56 | 6 | 164.8 |
+
+BESIDE THE FIRST MEASURE (the scaffold's, from 5,000 sampled locks a level; here 80 ridden locks, a small
+count): the ring's middle passed in 48 of the 80, a nearer place was taken in 32 (0.09 to 2.52 L from the
+middle), and in none did no place pass.
+
+### PICKS (2) and what is NOT DONE
+
+- PICK (kit/addenda/014-the-hierarchs-standard.md l.39, "the test riders", names no rider): the levels' kept-
+  alive rider and the rider `none` kept alive by the probe, as the two ends of a build's strength; the three
+  riders of M5's table are not ridden (whether the rider `none`, not kept alive, lives to a fight of Land 8 is
+  NOT RUN). To undo: name the rider and the probe rides him.
+- PICK (the same line, "in the walk"): the walk is the role's phase `toPlace` alone; the second of entry before
+  it is counted in "lock to loop" and not in the share.
+- NOT DONE: no rider that looks for the door (so the measure of a rider who PLAYS the square does not exist);
+  the other windows; more than 10 seeds; the same on today's main c0a13e39 or on the round's head after B2.
+- NOT RUN: tsc and tests/bots (no file of code moved since RIDERS-BJ's run of 10:08 PM MT); the whole
+  `npm test`; the build; any table. The probe is committed nowhere as a file: its text is here, so that the
+  measure can be made again (`node standard.mjs LA8.7 kept-alive 10`, from the repo's root path named in it).
+- Read, no answer owed: the weapons' builder, 11:06 PM MT (STATED): from 63b62048 a shot of five weapons keeps
+  its launch values, and four stored rides that carry the longbow end in another hash; my tables are measured
+  anew on the round's head, once, after B2.
+- Free disk: 3,961 MB.
+
+### The probe's text (a scratch; /tmp/t64/standard.mjs)
+
+```js
+// SCRATCH, committed nowhere but as text in work/reports/riders_builder.md (RIDERS-BK): the second and third measures
+// of kit/addenda/014-the-hierarchs-standard.md, rule 11, read off the levels' own ride (bots/levels-ride.ts).
+//   node standard.mjs LEVEL RIDER SEEDS      RIDER: kept-alive (the levels' test rider, who starts and thinks as `all`)
+//                                            or none (the rider `none`, his start handed keptAlive here)
+// One line of JSON a fight of the Hierarch of the Host; the ride is cut when that fight ends.
+import fs from 'node:fs';
+import path from 'node:path';
+const ROOT = '/home/user/workspace/dusk-knight';
+const { openTs } = await import(`${ROOT}/tools/load-ts.mjs`);
+const [LEVEL, RIDER, SEEDS] = process.argv.slice(2);
+const WINDOW = 'wide';
+const DONE = 'the fight of the Hierarch is over: the probe cuts the ride here';
+const ts = await openTs();
+try {
+  const levels = await ts.load('bots/levels-ride.ts');
+  const sim = await ts.load('src/sim/index.ts');
+  const warlord = await ts.load('src/sim/boss/warlord.ts');
+  const square = await ts.load('src/sim/boss/warlord-la8.ts');
+  const hudTop = await ts.load('src/ui/hud-top.ts');
+  const rule = await ts.load('src/ui/window-rule.ts');
+  const textPct = rule.textScales()[0] * 100;
+  const windowRule = {
+    shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
+    viewOf: (name, size, data, kind) => { const win = rule.referenceWindow(name, size); return hudTop.windowView(win, rule.layoutWindow(win), data, textPct, kind); },
+    bar: hudTop,
+    familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
+    from: 'scratch',
+  };
+  const io = { read: (file) => fs.readFileSync(path.join(ROOT, file), 'utf8'), write: () => {}, progress: () => {} };
+  const data = sim.buildData();
+  const hz = data.stepHz;
+  const half = data.number('hierarch.square_L') / 2;
+  const fights = [];
+  const simP = { ...sim, createSim: (start, seed, ...rest) => {
+    const run = sim.createSim(RIDER === 'none' ? { ...start, keptAlive: true } : start, seed, ...rest);
+    const step0 = run.step.bind(run);
+    let cur = null; let over = false;
+    const close = (st, killed) => {
+      if (cur === null) return;
+      cur.endTick = st.clock.tick; cur.fightS = +((cur.endTick - cur.lockTick) / hz).toFixed(2);
+      cur.killed = killed; if (cur.formedNow) cur.stoodAtEnd = true; delete cur.formedNow; delete cur.lastBroke; delete cur.walking; delete cur.wasWithin; delete cur.wasThrough;
+      fights.push(cur); cur = null; over = true;
+    };
+    run.step = (inputs) => {
+      if (over) throw new Error(DONE);
+      const out = step0(inputs);
+      const st = run.state;
+      const f = st.boss;
+      const killedNow = out.events.some((e) => e.type === 'bossKilled' && cur !== null && e.fight === cur.fightIndex);
+      if (!f || !(square.BREAK_THE_SQUARE_KEY in f.own) || f.ring === null || f.ring.locked !== true) { if (cur !== null) close(st, killedNow); return out; }
+      const sq = square.squareOwn(f);
+      const w = warlord.warlordOwn(f);
+      const body = st.enemies.find((e) => e.id === f.enemyId);
+      if (!body || !w) { if (cur !== null && killedNow) close(st, true); return out; }
+      const tick = st.clock.tick;
+      if (cur !== null && tick === cur.lastTick) return out;
+      if (cur === null) cur = { level: LEVEL, rider: RIDER, seed, fightIndex: f.fight, fight: f.fight + 1, card: f.card, stronger: f.stronger === true, lockTick: tick, place: sq.place, placeOffMiddleL: sq.place ? +Math.sqrt((sq.place.x - f.ring.x) ** 2 + (sq.place.y - f.ring.y) ** 2).toFixed(3) : null,
+        maxHp: body.maxHp, hpAtLock: body.hp, walks: 0, walkTicks: 0, walkS: null, hpAtWalk: null, hpAfterWalk: null, walkShare: null, lockToLoopS: null, offPlaceAtLoopL: null,
+        cameInside: 0, cameThrough: 0, insideTicks: 0, formedTicks: 0, nearestWhileFormedL: 1e9, wasWithin: false, wasThrough: false, forms: 0, formedKnightInside: 0, formedWithinWord: 0, breaks: 0, dissolved: 0, loops: 0, formedNow: false, lastBroke: -1, walking: false };
+      // The walk (rule 5): the role's phase `toPlace`.
+      if (w.phase === 'toPlace') {
+        if (!cur.walking) { cur.walking = true; cur.walks++; if (cur.hpAtWalk === null) { cur.hpAtWalk = body.hp; cur.walkFrom = tick; } }
+      } else if (cur.walking) {
+        cur.walking = false;
+        if (cur.hpAfterWalk === null) {
+          cur.hpAfterWalk = body.hp; cur.walkTicks = tick - cur.walkFrom; cur.walkS = +(cur.walkTicks / hz).toFixed(2); cur.lockToWalkS = +((cur.walkFrom - cur.lockTick) / hz).toFixed(2); cur.walkShare = +((cur.hpAtWalk - body.hp) / cur.maxHp).toFixed(4);
+          cur.lockToLoopS = +((tick - cur.lockTick) / hz).toFixed(2);
+          cur.offPlaceAtLoopL = sq.place ? +Math.sqrt((body.pos.x - sq.place.x) ** 2 + (body.pos.y - sq.place.y) ** 2).toFixed(3) : null;
+        }
+      }
+      // The square (rule 8; the card's l.170, l.171).
+      if (sq.formed && !cur.formedNow) {
+        cur.forms++;
+        const r = st.rider.pos;
+        if (sq.place && Math.abs(r.x - sq.place.x) <= half && Math.abs(r.y - sq.place.y) <= half) cur.formedKnightInside++;
+        if (sq.within) cur.formedWithinWord++;
+      }
+      if (sq.within && !cur.wasWithin) cur.cameInside++;
+      if (sq.through && !cur.wasThrough) cur.cameThrough++;
+      if (sq.within) cur.insideTicks++;
+      if (sq.formed) cur.formedTicks++;
+      cur.wasWithin = sq.within; cur.wasThrough = sq.through;
+      const dB = Math.sqrt((st.rider.pos.x - body.pos.x) ** 2 + (st.rider.pos.y - body.pos.y) ** 2);
+      if (sq.formed && dB < cur.nearestWhileFormedL) cur.nearestWhileFormedL = +dB.toFixed(3);
+      if (sq.broke !== cur.lastBroke) { if (sq.broke !== -1) cur.breaks++; cur.lastBroke = sq.broke; }
+      else if (!sq.formed && cur.formedNow) cur.dissolved++;
+      cur.formedNow = sq.formed; cur.lastTick = tick;
+      cur.loops = Math.max(cur.loops, w.loop ?? 0);
+      if (killedNow) close(st, true);
+      return out;
+    };
+    return run;
+  } };
+  const args = levels.parseLevelsArgs(['--levels', LEVEL, '--windows', WINDOW, '--jobs', '1', '--seeds', SEEDS, ...(RIDER === 'none' ? ['--rider', 'none'] : [])]);
+  const plan = levels.levelsPlan(args, simP, io, { buildCommit: 'scratch', rules: 'scratch', windowRule });
+  const rides = levels.levelRides(plan, null, io);
+  const strange = rides.filter((r) => !(r.thrown && r.thrown.message.includes(DONE))).map((r) => ({ seed: r.seed, end: r.end?.route ?? null, thrown: r.thrown ? r.thrown.message.slice(0, 160) : null }));
+  for (const f of fights) console.log(JSON.stringify(f));
+  console.log(JSON.stringify({ level: LEVEL, rider: RIDER, rides: rides.length, fights: fights.length, notCutAtTheFight: strange }));
+} finally { await ts.close?.(); }
+```
+
 ## RIDERS-BJ: THE 13 ROWS THAT WAIT ON NOTHING (ld6i, RULE 24): A CLEARED PROP IS LAID AND STOPS NO STEER (O247); THE LOCKED RING'S STAND COUNT ON TODAY'S RIDER (O1042); THE OTHER ELEVEN, EACH WITH ITS WORD (Dec 9, 2026, 10:14 PM MT)
 
 The lead's ld6i of 10:00 PM MT: "you own 13 rows that wait on nothing: O247, O403, O647 and O808 first. Take
