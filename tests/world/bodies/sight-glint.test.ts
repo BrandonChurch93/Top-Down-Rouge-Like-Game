@@ -47,14 +47,14 @@ const item = (look: string, over: Record<string, unknown> = {}): WorldItem =>
   ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form: 'regular', t: 0, value: 1, flags: 0, ...over }) as unknown as WorldItem;
 
 /** The glint as the effects' painter lays it for this item at this tick, by this test's own sum of the place: null where the key laid is not the sight's. */
-function glintAt(body: RegularBody, it: WorldItem, now: number, scale: number): Shape[] | null {
+function glintAt(body: RegularBody, it: WorldItem, now: number, scale: number, rel: Release = RELEASE): Shape[] | null {
   const pose = poseAt(body.clips, momentOf(it), now);
-  if (frameOf(pose) !== RELEASE.sight_key) return null;
+  if (frameOf(pose) !== rel.sight_key) return null;
   const c = body.clips.attacks.get(BOWMAN.card)!.windup;
   const from = c.starts[pose.key]!, to = c.starts[pose.key + 1] ?? c.ticks;
   const share = (pose.t - from) / (to - from);
   const rot = pose.tilt * it.facing, tall = 1 + pose.squash;
-  const lx = it.facing * RELEASE.sight_forward_L * scale, ly = -RELEASE.sight_up_L * tall * scale;
+  const lx = it.facing * rel.sight_forward_L * scale, ly = -rel.sight_up_L * tall * scale;
   const { sink, shapes } = shapesOf(now);
   sightGlint(sink, it.x + lx * Math.cos(rot) - ly * Math.sin(rot), it.y + lx * Math.sin(rot) + ly * Math.cos(rot), share, (behaviourAttackNumber(BOWMAN.card, 'shotDiameter_L') / 2) * scale);
   return shapes;
@@ -116,6 +116,38 @@ describe('THE SIGHT\'S GLINT ON THE BRIGAND CROSSBOWMAN\'S W3 (game-plan/ENEMIES
     expect(measured).toContain(BOWMAN.part);
     expect(sightParts().filter((p) => his.some((h) => h.part === p))).toEqual(measured);
     for (const h of his) expect(`${h.part}: ${regularBody(BOWMAN.id, h.part, h.elite).over !== undefined}`).toBe(`${h.part}: ${measured.includes(h.part)}`);
+  });
+
+  it('the elite lays it on his own W3, at the measure of his own folder, and lays none on his W4 (l.245: "W3 holds the straight aiming silhouette, sight glint at the origin. Elite W4 reveals a forked charge at the muzzle")', () => {
+    const part = `${BOWMAN.part}-elite`;
+    const rel = JSON.parse(readFileSync(`assets-src/${part}/release.json`, 'utf8')) as Release;
+    const windup = (JSON.parse(readFileSync(`assets-src/${part}/part.json`, 'utf8')) as { looks: { sets: { windup: string[] } }[] }).looks[0]!.sets.windup;
+    // his W4 is the last key of his wind-up and comes after the sight's key
+    const last = windup[windup.length - 1]!;
+    expect(windup.indexOf(rel.sight_key)).toBeGreaterThanOrEqual(0);
+    expect(windup.indexOf(last)).toBeGreaterThan(windup.indexOf(rel.sight_key));
+    // the measure is of his own keys: it is not the regular's place
+    expect([rel.sight_forward_L, rel.sight_up_L]).not.toEqual([RELEASE.sight_forward_L, RELEASE.sight_up_L]);
+    const elite = regularBody(BOWMAN.id, part, true);
+    const ea = elite.clips.attacks.get(BOWMAN.card)!;
+    const paint = regularPainter(elite, book(part), 0);
+    const lit = new Map<string, number>(), stood = new Set<string>();
+    let keyed = 0;
+    for (let now = 0; now < ea.times.tell; now++) {
+      const it = item(BOWMAN.id, { form: 'elite', state: 'tell', until: ea.times.tell, card: BOWMAN.card, x: 2, y: 1, facing: -1 });
+      const { sink, shapes } = shapesOf(now);
+      paint(it, sink);
+      const want = glintAt(elite, it, now, 1, rel);
+      expect(`step ${now}: ${JSON.stringify(shapes)}`).toBe(`step ${now}: ${JSON.stringify(want ?? [])}`);
+      const frame = frameOf(poseAt(elite.clips, momentOf(it), now));
+      stood.add(frame);
+      if (shapes.length > 0) lit.set(frame, (lit.get(frame) ?? 0) + 1);
+      if (want !== null) keyed++;
+    }
+    expect(keyed).toBeGreaterThan(1);
+    expect([...lit.keys()]).toEqual([rel.sight_key]);
+    expect(lit.get(rel.sight_key)).toBe(keyed - 1);
+    expect(stood.has(last)).toBe(true);
   });
 
   it('the Warhorn Herald, whose part names no sight, lays no shape through his tell', () => {
