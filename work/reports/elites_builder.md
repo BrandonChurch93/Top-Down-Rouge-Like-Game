@@ -18,7 +18,10 @@ node tools/skips.mjs --check exit 0. NOT RUN: his control (the sign of `side` tu
 STATED: 12 red, 25 passed), the whole npm test, a build.
 
 THREE ROWS THE KEEPER NAMED AT 8:00 AM (in no reader's hand), each read on main 57b00891, each owner asked
-in one line and not waited on (the lead's el16), each answered to the keeper in one line at 8:19 AM:
+in one line and not waited on (the lead's el16), each answered to the keeper in one line between 8:17:12 AM
+and 8:18 AM (the two readings of the clock about the mails). A SLIP OF MINE: the mails to the three owners
+bear "8:18 AM" and the one to the keeper "8:19 AM", stamps written with no reading of the clock; no measure
+rests on them, every time of a run here is read from the machine.
 
 | row | owner | found | head, file | measured |
 |---|---|---|---|---|
