@@ -6,6 +6,9 @@
 // never stands taller than it"; "the arm a plate, the star a piece, the whole laid arm, star, arm mirrored").
 // The carried files hold the pointed rule's stand-in in two forms: an element of the kit's first `divider`
 // (its row says `fault`), and a holder of two hairlines by code with a diamond of `pips` between them.
+// THE MENUS (the keeper's row O2373: thirty screens still laid the rule by code; the lead's ruling s2p: "each
+// binder calls it once"): the thirteen menus of MENUS below are held with the four, each file bound as the road
+// binds a file with no view told. The Title is not among them yet: its binder is moved by an unlanded head.
 // Held here, on every carried file of the screens G2 binds, bound as the page binds it:
 //   1. NO STAND-IN IS LEFT: no element names the part `divider`, and no holder is two hairlines and a diamond.
 //   2. EACH IS THE KIT'S THREE PARTS in the rule's own box: an arm from the box's left end to the star, the
@@ -16,12 +19,25 @@ import '../fit/limit-loop';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestPlace, Modules, Sim } from '../../../src/sim/index';
-import type { BindContext } from '../../../src/ui/bind';
+import type { BindContext, BinderModule } from '../../../src/ui/bind';
 import { each, kids } from '../../../src/ui/bind';
+import * as abandonConfirm from '../../../src/ui/binders/abandon_confirm';
+import * as buyConfirm from '../../../src/ui/binders/buy_confirm';
 import { bind as bindChest, chestOf, rewardRows, screens as chestScreens } from '../../../src/ui/binders/chest';
+import * as landView from '../../../src/ui/binders/land_view';
+import * as loadout from '../../../src/ui/binders/loadout';
+import * as mainMenu from '../../../src/ui/binders/main_menu';
+import * as mountWon from '../../../src/ui/binders/mount_won';
+import * as outfitter from '../../../src/ui/binders/outfitter';
 import { bind as bindPause, screens as pauseScreens } from '../../../src/ui/binders/pause';
+import * as refundConfirm from '../../../src/ui/binders/refund_confirm';
+import * as remapKeys from '../../../src/ui/binders/remap_keys';
 import { bind as bindResults, screens as resultScreens } from '../../../src/ui/binders/results';
 import { bind as bindSettings, screens as settingsScreens } from '../../../src/ui/binders/settings';
+import * as stable from '../../../src/ui/binders/stable';
+import * as store from '../../../src/ui/binders/store';
+import * as upgrades from '../../../src/ui/binders/upgrades';
+import * as worldMap from '../../../src/ui/binders/world_map';
 import { freshRunUi } from '../../../src/ui/flow';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -43,6 +59,9 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const HAIR = 1e-3;
 /** How many faults a red test shows of all it found. */
 const SHOWN = 12;
+
+/** The menus whose binders lay the rule (row O2373), each bound as the road binds a file with no view told. */
+const MENUS: readonly BinderModule[] = [abandonConfirm, buyConfirm, landView, loadout, mainMenu, mountWon, outfitter, refundConfirm, remapKeys, stable, store, upgrades, worldMap];
 
 const isFaulty = (el: LayoutElement): boolean => el.part === FAULTY;
 const isLine = (el: LayoutElement): boolean => el.fill !== undefined && el.part === undefined && kids(el).length === 0 && el.text === undefined && el.text_key === undefined;
@@ -124,6 +143,16 @@ function boundAll(): Bound[] {
       out.push({ at: at(screen, c), was: standIns(c.file.elements), elements });
     }
   }
+  // The menus: as the road binds a file with no view told.
+  for (const menu of MENUS) for (const screen of menu.screens) {
+    const files = carried(screen);
+    for (const c of files) {
+      const elements = structuredClone(c.file.elements);
+      const sibling = (moment: string): LayoutFile | null => files.find((o) => o.moment === moment && o.family === c.family && o.size === c.size)?.file ?? null;
+      menu.bind(elements, { screen, state: null, ui: freshRunUi(), file: { ...c.file, elements }, sibling } as BindContext);
+      out.push({ at: at(screen, c), was: standIns(c.file.elements), elements });
+    }
+  }
   return out;
 }
 let kept: Bound[] | null = null;
@@ -136,7 +165,7 @@ describe('the pointed rule is laid from the kit on the screens G2 binds', () => 
     expect(COMMITTED.parts[ARM]?.kind).toBe('plate');
     expect(COMMITTED.parts[STAR]?.kind).toBe('piece');
     const all = bound();
-    for (const screens of [chestScreens, resultScreens, pauseScreens, settingsScreens]) expect(all.some((b) => screens.some((s) => b.at.startsWith(`${s} `)) && b.was > 0), screens.join(', ')).toBe(true);
+    for (const screens of [chestScreens, resultScreens, pauseScreens, settingsScreens, ...MENUS.map((menu) => menu.screens)]) expect(all.some((b) => screens.some((s) => b.at.startsWith(`${s} `)) && b.was > 0), screens.join(', ')).toBe(true);
   });
 
   it('NO STAND-IN IS LEFT: no element names the first divider, no holder is two hairlines and a diamond', () => {
