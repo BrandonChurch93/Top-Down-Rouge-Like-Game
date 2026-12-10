@@ -1,6 +1,6 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## O1934'S FIRST REAL RIDE (NARROW) GREEN; O387: A PICK OF MINE WAS WRONG, CORRECTED, AND THE APP'S HIDDEN-PAGE CHECK JOINS THE SEAM (Dec 10, 7:54 to 8:55 AM MT)
+## O1934'S FIRST REAL RIDE (NARROW) GREEN; O387: A PICK OF MINE WAS WRONG, CORRECTED, AND THE APP'S HIDDEN-PAGE CHECK JOINS THE SEAM (Dec 10, 7:54 to 8:53 AM MT)
 
 Why: the lead's tb173 (7:54 AM: the narrow ride of O1934, then O387 in my own order) and the floors builder's
 asks for rows of tests/tools/skips.list.ts (7:59, 8:13, 8:31 AM). This entry lies on agent/tools-record over
