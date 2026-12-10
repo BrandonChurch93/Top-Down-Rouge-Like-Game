@@ -85,6 +85,8 @@ export interface ShapePainters {
   cathedralSmoke(settings: SettingsOf): WorldPainter;
   /** The Cathedral of Dawn's star (cathedral.ts): a box a beam. */
   cathedralStar(settings: SettingsOf): WorldPainter;
+  /** The Wild Hunt's arrow (hunt.ts): the Longbow's arrow, its storm trace and the crackle on its shaft. */
+  huntArrow(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -137,6 +139,29 @@ function reachOr(fill: WorldPainter, cut: WorldPainter): WorldPainter {
 /** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
 function only(shape: string, painter: WorldPainter): WorldPainter {
   return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
+}
+
+/** The Wild Hunt's two kinds of shape, each to its own painter: a circle a falcon's dive, a capsule an arrow (src/sim/weapons/the_wild_hunt.ts). */
+function huntOf(falcon: WorldPainter, arrow: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape === 'circle') falcon(item, sink);
+    else if (item.shape === 'capsule') arrow(item, sink);
+  };
+}
+
+/**
+ * The Stormward Snares' two things, both circles of the one look (src/sim/weapons/stormward_snares.ts), each to
+ * its own painter BY THE RULES' WORD ALONE (WorldItem.what on a shape: the contract's word for which of a
+ * weapon's shapes it is, the lead's fx23 of Dec 9, 2026, 2:33 PM MT), "by no guess from a size or a place": a
+ * circle that says no word is a snare (waiting or sprung), one that says STORMWARD_BOLT is the bolt a snap
+ * calls. A word the look does not know lays nothing.
+ */
+function stormwardOf(snare: WorldPainter, bolt: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'circle') return;
+    if (item.what === undefined) snare(item, sink);
+    else if (item.what === STORMWARD_BOLT) bolt(item, sink);
+  };
 }
 
 /** The Cathedral of Dawn's two kinds of shape, each to its own painter: the circle the smoke, a box a beam (src/sim/weapons/cathedral_of_dawn.ts). */
@@ -285,12 +310,14 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * the fireball of each full circle.
  * AND THE CATHEDRAL OF DAWN, the third, since the same day (cathedral.ts): WHOLE, the smoke and the star's beams
  * (the smoke lies with the scene's ground looks, which the scene holds down inside a mark as they lie).
- * OF THE PLAN'S LIST NOT HERE TODAY: three of the six fusions
- * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt): this folder names no line
- * of the register for their looks yet (shapeLines, below), and the list holds only looks it paints; each joins on
+ * AND THE WILD HUNT, the fourth, since the same day (hunt.ts): WHOLE, the falcons' dives and the arrows (the base
+ * Falcons' bird is not on the plan's list; the fusion's is, by "all six fusions").
+ * OF THE PLAN'S LIST NOT HERE TODAY: one of the six fusions
+ * (Frostfire Maelstrom): this folder names no line
+ * of the register for its look yet (shapeLines, below), and the list holds only looks it paints; it joins on
  * the day its painter is named.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'the_wild_hunt', 'stormward_snares'];
 
 /**
  * The form of the Storm Falcons whose painter says the word of a look held down inside a danger mark and near a
@@ -307,6 +334,12 @@ export const CATHEDRAL_OF_DAWN = 'cathedral_of_dawn';
 
 /** The Comet Flail's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
 export const COMET_FLAIL = 'comet_flail';
+/** The fusion of the Thunder Bell and the Iron Snares (src/sim/weapons/stormward_snares.ts): its id of the data. */
+export const STORMWARD_SNARES = 'stormward_snares';
+/** The word the fusion's bolt says for which of its shapes it is (stormward_snares.ts, `bolt<n>`; the weapons builder's, Dec 9, 2026, 3:20 PM MT); its snares say none. */
+export const STORMWARD_BOLT = 'bolt';
+/** The fusion of the Storm Falcons and the Longbow (src/sim/weapons/the_wild_hunt.ts): its id of the data. */
+export const THE_WILD_HUNT = 'the_wild_hunt';
 
 /** The Unbroken Charge's two shapes, each to its painter: the thrust's capsule, the wave's circle; no other shape is drawn. */
 function chargeOf(thrust: WorldPainter, wave: WorldPainter): WorldPainter {
@@ -405,6 +438,19 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // (smoke is where the rules say and nowhere after); a box a beam of the star, on its flash and for as long as
     // the scene lists it on; the beams the next flash will be, in the phase `tell`, are not drawn (notTell).
     { look: CATHEDRAL_OF_DAWN, painter: notTell(cathedralOf(whileListed(of.cathedralSmoke(settings)), of.cathedralStar(settings))) },
+    // THE WILD HUNT (the fusion of the Storm Falcons and the Longbow; game-plan/BALANCE-weapons.md l.1038, l.1119;
+    // the lead's order of Dec 9, 2026, 3:57 AM MT): a circle a falcon's dive, THE FALCONS' OWN, laid as the look
+    // `storm_falcons` lays its base form (the falcon; the rules lay no lightning for the Hunt); a capsule an arrow,
+    // from where it was to where it is, the Longbow's arrow with the storm riding on it (hunt.ts), where the rules
+    // say and nowhere after. The dive's circle while the bird rises and the tell at the foe are not drawn (notTell).
+    // The mark a dive lays on its foe (l.1122) has no shape of the rules and is not drawn.
+    { look: THE_WILD_HUNT, painter: notTell(huntOf(of.falcon(settings), whileListed(arrowOf(of.huntArrow(settings))))) },
+    // THE STORMWARD SNARES (game-plan/BALANCE-weapons.md l.1106: "Keeps from the Snares: three snares in a line
+    // behind the knight ... From the Bell: a bolt and Shock"): its snares are the Iron Snares' own painter (the
+    // trap; its tell IS drawn, as theirs: the trap landing), its bolt the Thunder Bell's own, fading as the
+    // Bell's. No picture of its own. The jumps of the bolt are listed by no shape of the rules and are laid by
+    // nothing here.
+    { look: STORMWARD_SNARES, painter: stormwardOf(of.snare(settings), fading(settings, of.bell)) },
   ];
   return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

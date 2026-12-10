@@ -165,7 +165,8 @@ export async function list(a) {
   mkdirSync(at(out), { recursive: true });
   writeFileSync(at(out, 'judged-list.md'), text);
   writeJson(`${out}/judged-list.json`, record({ made: mt(), config: CONFIG, views: made.views, set: made.set, units: made.units, unitsWhole: made.unitsWhole, waiting: made.waiting, rows: made.rows, rides }));
-  const faults = made.rows.filter((r) => !r.set && r.seed !== null);
+  // A view of a screen on the save of a ride (`ridden`) names a replay too: one missing or outgrown is a fault.
+  const faults = made.rows.filter((r) => !r.set && (r.seed !== null || typeof r.ridden === 'string'));
   for (const r of faults) console.error(`view: FAIL  ${r.unit} ${r.viewWord}: ${r.state}`);
   console.error(`view: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${countLine(made)} Kept: ${out}/judged-list.md`);
   return faults.length === 0 ? 0 : 1;

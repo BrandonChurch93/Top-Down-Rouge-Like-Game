@@ -1197,6 +1197,50 @@ export const TRACK = {
   ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
 } as const;
 
+// THE BOLT OF SEVERAL PIECES AS ONE LINE (bolt-one.ts; the keeper's row O1841, "the warning of a bent bolt of
+// several pieces is painted as one line ... a chain of 8 to 10 capsules in level 5 of land 7"; the plan,
+// game-plan/boss-cards/LA7-gloaming-glade.md l.76: "Three curved Bolt lines (new FX: the 0.25 L Bolt line
+// drawn as an arc)"; the lead's rulings of Dec 6, 2026, 12:29 PM MT, point 3, and 1:00 PM MT, point 5; the
+// contract's three words, src/contracts/world.ts, WorldItem.boltPath, boltTold, boltOver).
+// PICK 85 (MARKS 200, Dec 9, 2026; mine by Rule 24 (1), a look inside my files; A WORKING PICTURE under the
+// guard of that day, judged with the look sample and not before):
+//   (a) `inGame`, THE LEVER, IS ON: every round-ended lane in its tell that carries a list it stands on is
+//     painted as its share of the one line, WHATEVER ITS WORD; and a lane that names NO footprint and
+//     carries the list is a Bolt line, round at both ends (paint.ts, laneCard; rulings/LR490.md (12) 2: the
+//     Bolt's "ends are round"). Why: the plan asks ONE line drawn as an arc, the rules lay it as pieces
+//     with no word of a mark (src/sim/boss/marksman.ts l.347: "It carries no box in a mark"), so each was
+//     painted as a lane that names no footprint is, a rectangle with square ends, 1.19 L broad and 0.94 L
+//     longer than the piece of 0.84 L and less: the wash twice and three times along most of the arc and a
+//     dark rim across it at every joint. A lane that names a footprint keeps that footprint's ends. To
+//     undo: the flag (a piece is as before, list or no list); to take it out, this, bolt-one.ts and its
+//     lines of paint.ts.
+//   (b) The name `boltLine.one`, by which the one line was asked while the lever was off, is gone: it was
+//     in no main, no maker wrote it, and with the lever on it says nothing the list does not.
+//   (c) THE EVEN LINE ON A CIRCLE (bolt-one.ts, even and parted): a line of even pieces evenly bent is
+//     parted at every joint however short its pieces, where its circle's middle lies outside the paint and
+//     it turns no more than a half turn. Why: MEASURED over the arcs the rules can lay in a ring of 6 L
+//     (the numbers in the report), the rule of a piece as long as the paint is broad parts about three of
+//     four; this one parts every one. Every other line keeps the first rule.
+//   (d) A SPENT PIECE (SPENT below) lays the outline of its share, as its tell laid it at its first frame,
+//     in its tell and in its strike alike, and reads neither of the bolt's two numbers: a spent mark's
+//     outline is whole and fixed (LR279), so the pieces of a spent bolt wear ONE outline (the lead's look
+//     of MARKS 84, Dec 6, 2026, 9:50 PM MT: "(b) the seam of a listless spent bolt waits for BOLT_ONE:
+//     YES"). No thing of the game makes one today: Hazard.seen is written by the lords' frame alone and
+//     Hazard.pieceOf by the Marksman alone (READ).
+//   (e) IN THE STRIKE (form live) no cut: the scene lists a live piece as the shot, not as a ground mark
+//     (MEASURED, tests/world/marks/bolt-lure.test.ts), and a strike is the whole capsule as before.
+//   (f) No brightening toward the head: a round-ended lane wears none (paint.ts, laneGlow).
+//   `meetL`: how near two ends are one end, in L: a piece is found on its list where each of its two ends
+//     lies no farther than this from a place of it. A painter's own tolerance (a millionth of an L, the
+//     rounding of the scene's two sums), no number of the game.
+//   `even`: how near two lengths (in L) and the sines and cosines of two bends of a list are the same, for
+//     an even line (c). A painter's own tolerance (a millionth; the rules' pieces differ by the rounding of
+//     their sums, a few parts in a million million), no number of the game.
+//   `slack`: how far outside a piece's fill a place still counts as on its outline, a share of the fill's
+//     half breadth: the rounding of the sums that find where the head's line ends at a bend (bolt-one.ts,
+//     leaves). A painter's own tolerance, no number of the game.
+export const BOLT_ONE = { inGame: true as boolean, meetL: 1e-6, even: 1e-6, slack: 1e-9 } as const;
+
 // THE LOOK OF A SPENT STRIKE (paint.ts, paintSpent; src/contracts/world.ts, WorldItem.seen; the lead's ruling
 // of Dec 6, 2026, 3:30 PM MT: "a hazard seen and hurting no more stays to the end of its strike ... the look
 // of a spent strike: yours, a sheet first when the word stands"). The plan: game-plan/LEAD-RULINGS.md,
@@ -1573,14 +1617,14 @@ export function diveDescentTicks(): number {
 //     in the same round dark surround, pointing OUTWARD, the way the band will travel. Why: an arrowhead says
 //     the way in a still too (Reduce Motion stands it at three steps; a short line on a circle says no way),
 //     it is the glyph Brandon approved for this mark, and the game then has ONE tick.
-//   `stepDeg`: the fixture's 24 degrees between two ticks. On a ring with a gap or an arc: as many as the
-//     band's angle holds (never fewer than one), the row CENTRED in it (the fixture's stands 12 degrees from
-//     the one side and 14 from the other: 13 and 13 here), so none stands in the gap. On a whole ring: evenly
-//     round, one at 12 o'clock.
+//   `stepDeg`: the angle between two ticks of a circle (PICK 82 below: 15; the fixture's 24 until MARKS 197).
+//     On a ring with a gap or an arc: as many as the band's angle holds (never fewer than one), the row
+//     CENTRED in it, so none stands in the gap. On a whole ring: evenly round, one at 12 o'clock.
 //   THE RUN (as PICK 59 has a lane's chevrons; the fixture's is a sheet's three stages, "f = .10 + .80 * t"):
-//     the ticks' circle grows evenly with the tell from where they first stand whole (clear of the hole's two
-//     edge lines, of one another and of the band's two sides) to where each point's surround touches the
-//     CARD's own edge at release, the last ground the band hurts: "when it will start" (l.52), and all of it
+//     the ticks' circles grow as one, evenly with the tell: the last from where its ticks first stand whole
+//     (clear of the hole's two edge lines, of one another and of the band's two sides), the first to where
+//     each point's surround touches the CARD's own edge at release, the last ground the band hurts: "when it
+//     will start" (l.52), and all of it
 //     inside the two edge lines at every share (l.137). NOT to the painted rim, the outset beyond the card's
 //     edge: the Quake's band runs "out to the ring wall" (l.280), its painted rim lies under the wall's
 //     palisade, and a tick run to it was hidden before the tell ended (MEASURED on the sheet's first stills,
@@ -1590,11 +1634,160 @@ export function diveDescentTicks(): number {
 //     end at release.
 //   NOT BUILT: a tick that runs INWARD (the lords' five cards of this class, game-plan/ENEMIES-lords.md l.228,
 //     l.261, l.439, l.450, l.495), and a second word for it.
-// To undo: this block, shock.ts, and the lines of paint.ts that name `ticks`.
+// PICK 82 (MARKS 197, Dec 9, 2026; mine by Rule 24 (1), a look inside my files; the lead's look of mp31 (2),
+//   2:55 PM MT: "at the computers size the twelve arrowheads read small and few against the whole band
+//   between tell 25 and 75 ... a cure is yours to try before the word is written on the Quake"; my own eye
+//   at true size agreed: twelve heads of 31 px on a band 533 px deep and 290 degrees round). THE CURE IS
+//   MORE OF THEM, NOT LARGER ONES: the tick's size is the lead's ruling for the game's one tick and stays.
+//   `stepDeg` 15, and no longer the fixture's 24: nineteen on a circle of the Quake where there were twelve.
+//     THIS LEAVES THE FIXTURE'S NUMBER (mark_paint.py l.303), said plainly; the fixture's own ticks are short
+//     lines on a sheet's still, not this glyph at this size.
+//   `rows` 3, `rowGapL` 0.45: IN THREES, one behind another on the same way from the middle, as the lane's
+//     chevrons were ruled a train in threes (CHEVRON.groupOf, Dec 5, 2026): three in a file read as a way
+//     and as a thing that moves, where one reads as a dot. The gap leaves a head and both surrounds clear
+//     of the next (0.45 - 0.29 > 2 x 0.031) and keeps the three one figure. On the Quake: 57 heads.
+//   AS ONE, WHOLE FROM THE FIRST STEP: the three circles keep their gap for the whole tell; none comes in or
+//     goes out (a thing that appears in a tell reads as a second event). The last stands at the tell's first
+//     step where a single circle stood; the first comes to the card's edge at release, as before: "when it
+//     will start" (l.52) is still one moment, read off the first.
+//   A ring too short for three with a run of `leastRunHeads` for the first wears two, then one, then none.
+//   TRIED AND LEFT, each seen at tell 25, 50 and 100 %, wide window, land 1 (out/work/marks/a4/stills, a
+//     scratch copy of shock.ts with knobs): the second circle half a step aside (reads scattered, the way
+//     weaker); a train of circles back to the hole (clutter over the Ogre); one circle at 12 degrees (still
+//     few against the wall's length); 18 degrees in threes (thinner at the wall); two circles (a pair reads
+//     as a pair, not as a way).
+// To undo PICK 82 alone: `stepDeg` 24 and `rows` 1. To undo all: this block, shock.ts, and the lines of
+// paint.ts that name `ticks`.
 export const SHOCK_TICKS = {
   word: 'ticks',
-  stepDeg: 24,
+  stepDeg: 15,
+  rows: 3,
+  rowGapL: 0.45,
   headLongL: DIVE.headLongL,
   headAcrossL: DIVE.headAcrossL,
   leastRunHeads: 1,
+} as const;
+
+// THE FISSURE'S CRACK AND ITS PALE HEAD (fissure.ts; row A3 of my count of lands 2 to 8, the keeper's O2238).
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.467 (Erupt, Burrower): "Tell: Fissure strip, 0.95 s. An
+// outward-travelling bright fault runs along its long axis from the seam inside a fixed rectangular
+// footprint"; l.54: "lengthwise sweep for Fissure ... Fissure runs along the fixed 1.90 x 0.65 L strip with a
+// separate pale head"; game-plan/GAME-PLAN-settings.md l.134: "Art that stands for the danger itself (a
+// pool's liquid, a fissure's cracks, fire) fills the painted footprint"; l.136: "The fixtures are those of
+// `research/round6/tools/mark_paint.py` ... a Fissure's crack and pale head ... Where the front is along its
+// way is the same share of the painted footprint's length ... as the fixture's is of the card's; an angle is
+// not changed. What the fixture keeps at a set distance from the shape's edge keeps that distance, in L,
+// from the painted outline. A glyph's own size ... and every line weight are not scaled"; l.137: "a
+// Fissure's crack and a patch's stripes are `Core stroke` at 0.82 strength. Every pale line is `Bright
+// interior motion` at full strength, with the dark surround ... All of it lies inside the two edge lines";
+// l.103 (Reduce Motion): "a steady positional step at 0%, 50% and 90% of the authored tell".
+// THE FIXTURE (mark_paint.py, FX8-3, on a card of 1.90 x 0.65 L about its middle, x along and y down the
+// screen): a crack through seven places, 3 px wide (the pale line's own width), that does not move; a pale
+// slash from (shift - .05, .09) to (shift + .04, -.10), "shift = -.83 + 1.65 * f", "f = .10 + .80 * t".
+// NO APPROVED PICTURE shows a Fissure (references/approved/keys.json ends at FX7-2). The working picture of
+// round 5 (references/drafts/round-5, FX8-3) shows a PALE crack that grows from the seam; the settings' line
+// names the fixture of round 6, whose crack is whole from the first frame and whose head alone travels.
+// PICK 81 (mine by Rule 24 (1), a look inside my files and a gap of the plan inside them; a WORKING PICTURE
+//   under the lead's GUARD of Dec 9, 2026: not called finished, not judged):
+//   `word`: the contract's own (src/sim/contract/types.ts, DANGER_MARK_KINDS), written by its makers on the
+//     Burrower's Erupt and Double Break (src/sim/enemies/burrower.ts), the elites' strips
+//     (src/sim/enemies/elites/play.ts) and the Horned Warden's branches (src/sim/boss/lords/warden.ts).
+//   `inGame`: THE ONE FLAG. True: a lane's tell that says the word wears the crack and the head IN PLACE of
+//     way B's band and its glow, in the game from this sha on (no line of this folder named the word before:
+//     a Fissure wore the band every lane wears). False: the band as before, and nothing asks the form.
+//   THE FIXTURE OVER THE WORKING PICTURE: where the two part, the settings' line stands (l.136 names the
+//     fixture; the round-5 picture is not approved): the crack is the danger's art, fixed and whole, in the
+//     core's colour; the one thing that moves is the pale head.
+//   `cardLongL`: the fixture's card, 1.90 L long, the length its numbers are shares of.
+//   `crack`: the fixture's seven places. `endsL`: what the fixture keeps between the crack's two ends and the
+//     card's two ends (0.95 - 0.86 and 0.95 - 0.81): kept, in L, from the painted outline's two ends, on a
+//     strip of any length, and never less than the two edge lines' breadth and half the crack's own line
+//     (l.137: "All of it lies inside the two edge lines"; the fixture's 0.09 L is the two lines' own
+//     breadth, and its first stretch leans: at 0.09 L its flat end's corner lay 0.0056 L under the pale
+//     edge line, MEASURED by the test's first run; so the first end stands at 0.105 L, the far at 0.14 L). Between
+//     them the places are spread as the fixture has them, and ACROSS by the same ratio as along, so that no
+//     angle of the crack is changed (l.136); on a strip too narrow for that, as far across as its two edge
+//     lines leave. The crack's line is as wide as a pale line (the fixture's 3 px), in `Core stroke` at the
+//     plan's 0.82 by its name (PaintNumbers.stripeStrength, as a patch's stripes, PICK 36: a line between
+//     plain gaps, not a fill). At each bend the outer corner is filled flat, so the line is whole and no
+//     place but the bend's inner corner wears its colour twice.
+//   `head`: the fixture's slash by its two ends about its place `shift`: its own size, not scaled, and its
+//     lean to the strip's way kept on a strip of any way; on the strip's middle line.
+//   THE HEAD'S RUN (as PICK 59 has a lane's chevrons and PICK 78 a ring's ticks; the fixture's own,
+//     "f = .10 + .80 * t", is a sheet's three stages and ends short of the far end at release):
+//     FROM the place the fixture's head has on its card at the tell's first frame, `startL` from the CARD's
+//     first end (0.95 + shift at f = .10: 0.285 L), which on a Burrower's strip is the seam within 0.065 L
+//     (l.466: the strip starts 0.35 L behind the seam; l.467: "from the seam"). The first end is the end the
+//     strip's maker writes first (READ: burrower.ts, stripBox, the end behind the seam; warden.ts, laneBox
+//     from the knot; elites/play.ts, a strip's line from its origin). NOT the same share of the PAINTED
+//     length (l.136): that place lies 0.39 L behind the seam, under the body that comes up there.
+//     TO where the head's surround touches the far end's pale edge line, AT RELEASE, evenly with the tell:
+//     the game's one law of way A ("when it reaches the far end", the Bolt's track Brandon chose; the
+//     chevrons; the ticks), and the working picture's moment 3 (the fault whole at release).
+//   `leastRunHeads`: a strip wears the form only where that run is at least so many of the head's own length.
+//   REDUCE MOTION (l.103): the head stands at the data's three steps of the run (chevronStep).
+//   WHERE A STRIP CANNOT HOLD IT (the run too short; the run is the card's own length within 0.001 L at
+//     the test's point size, MEASURED, so: a strip a wall cut to under 0.21 L): way B's band, as every lane.
+//   THE STRIKE: as every lane's, the whole footprint filled.
+//   A LIMIT, NOT CURED (beyond my piece): a strip a wall cut SHORTER THAN IT IS WIDE is written with its
+//     length across its travel (src/sim/enemies/hand.ts, cardBox: "the same rectangle either way"), and no
+//     word of the item says the way of travel: its crack and its head then lie across it, as way B's band
+//     did before this sha.
+// To undo: `inGame` false; or this block, fissure.ts, and the lines of paint.ts that name `fissure`.
+export const FISSURE = {
+  word: 'fissure',
+  inGame: true,
+  cardLongL: 1.9,
+  crack: [[-0.86, 0], [-0.61, -0.1], [-0.34, 0.11], [-0.05, -0.07], [0.2, 0.06], [0.53, -0.09], [0.81, 0.03]] as readonly (readonly [number, number])[],
+  endsL: [0.09, 0.14] as readonly [number, number],
+  head: [[-0.05, 0.09], [0.04, -0.1]] as readonly [readonly [number, number], readonly [number, number]],
+  startL: 0.285,
+  leastRunHeads: 1,
+} as const;
+
+// THE CLAMP BOX'S TWO CLOSING SEAMS (clamp.ts; row A4 of my count of lands 2 to 8, the keeper's O2238).
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.54 ("FX8-2 ... inward closing seams for Clamp ... Clamp squeezes
+// toward its centreline in the card's fixed box (1.00 x 0.80 L for the Elite Shell Snap; a regular's 0.80 x
+// 0.62 L hit box is not painted, LR467 (1))"), l.319 ("Clamp box, 0.75 s, with two bright longitudinal seams
+// closing inward across the fixed rectangle"), l.330 ("Tell: 0.90 s Clamp box, full fixed footprint with two
+// longitudinal seams pinching toward the middle"); game-plan/GAME-PLAN-settings.md l.136 ("a Clamp's two
+// seams closing on the centreline ... What the fixture keeps at a set distance from the shape's edge keeps
+// that distance, in L, from the painted outline ... every line weight [is] not scaled"), l.137 ("Every pale
+// line is `Bright interior motion` at full strength, with the dark surround ... All of it lies inside the two
+// edge lines"), l.103 (Reduce Motion). The fixture: research/round6/tools/mark_paint.py l.313 to l.319 (FX8-2,
+// on a card of 0.80 x 0.62 L: "offset = .20 * (1 - .94 * t)", two pale lines "(-.29, offset * direction),
+// (.29, offset * direction)": along the card's length, 0.11 L inside each end, first 0.11 L inside each side).
+// UNTIL MARKS 198 a Clamp box wore way B's band, as any lane: a fill running along it, which says a thing
+// comes down its length, where the card's two halves shut across it.
+// PICK 83 (mine by Rule 24 (1), a look inside my files; the word is the contract's and its one maker writes
+//   it already: src/sim/enemies/splitter.ts l.300, the elite Splitter's Elite Shell Snap and a greater one's):
+//   `word`: the contract's `clamp` (src/sim/contract/types.ts, DANGER_MARK_KINDS). `inGame`: false puts every
+//     Clamp box back to the band.
+//   A SEAM: one pale stretch along the box's length, a pale line wide, in a dark stretch that holds it with
+//     the surround's breadth on every side (l.137); two of them, one to each side of the middle line. No
+//     part in the core's colour: the fixture has none.
+//   `sideL`: where a seam first stands: the fixture's 0.11 L inside the PAINTED side (l.136, a set distance),
+//     and no nearer it than where its surround touches the side's pale edge line (l.137: at the game's line
+//     weights that is the nearer bound, 0.136 L).
+//   THE RUN ENDS ON THE MIDDLE LINE AT RELEASE, the two pale stretches edge to edge: the game's one law of
+//     way A (the front arrives as the strike begins: the Bolt's track, the chevrons, the ticks, the
+//     Fissure's head), and l.136's own words, "closing on the centreline". The fixture's last stage stands
+//     0.012 L short of it, the two lines lying over one another; here they touch and read as one seam.
+//   `endsL`: each end keeps the fixture's 0.11 L from the painted END (and its surround clear of the end's
+//     pale edge line). THE LENGTH FOLLOWS THE OUTLINE: the painted outline is the card grown round (a true
+//     offset), so beside the round of a corner a seam is only as long as the corner leaves its surround
+//     inside the two edge lines: where it first stands about as long as the card, and longer as it closes,
+//     to the painted length less the two ends once it is inside the card's own breadth. One length for the
+//     whole run would be the shortest (the card's), and the seams would not span the box they shut.
+//   `leastLongL`: a box on which a seam is shorter than this where it first stands (a wall cut it) wears the
+//     band: never a tell without a front. The game's tick is as long (DIVE.headLongL): shorter is a dash.
+//   REDUCE MOTION (l.103): the seams stand at the data's three steps of the run (chevronStep), together at
+//     release.
+// To undo: `inGame` false; or this block, clamp.ts, and the lines of paint.ts that name the Clamp.
+export const CLAMP = {
+  word: 'clamp',
+  inGame: true,
+  sideL: 0.11,
+  endsL: 0.11,
+  leastLongL: 0.29,
 } as const;

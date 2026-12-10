@@ -129,3 +129,102 @@ describe('BossFight.entryMarks: the entry marks of a call on the ring\'s wall', 
     expect(hashState(said.state)).not.toBe(second);
   });
 });
+
+describe('EntryMarks.form: the form a land\'s card draws its entry marks in', () => {
+  // The marks' painter's ask of Dec 9, 2026, 6:30 PM MT (his A5 of the keeper's row O2238, sent on by the
+  // lead's mp36): game-plan/boss-cards/LA7-gloaming-glade.md l.159 and l.214 word the entry marks of the
+  // Herald and of the land's giant as rings of tiny toadstools, and no word of the marks said which form a
+  // call's marks are of. The word is the boss module's own, as FightGround.kind is; the contract lists none.
+  /** A form as a boss module might say it: a word of this file, no word of the game. */
+  const FORM = 'a_form_of_this_file';
+  /** The marks with the key, as the contract is to say it: read by name so that this file runs where it is not yet. */
+  type Formed = EntryMarks & { form?: string };
+  /** Counts of this file, no numbers of the game. */
+  const NO_LINE = 0;
+  const ONE_LINE = 1;
+
+  /** The comment over a line of a file, as one run of words: the comment's stars, its ticks and its line ends taken out. */
+  function sentenceOver(file: string, line: string): string {
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const at = text.indexOf(line);
+    expect(at, `the line "${line}" in ${file}`).toBeGreaterThan(-ONE_LINE);
+    return text.slice(text.lastIndexOf('/**', at), at).replace(/^\s*\/?\*+\/?/gm, ' ').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  it('the key is a may, and a word of one letter or more (held by tsc): marks that say none are what they were', () => {
+    const f = makeFixture({});
+    const fight = fightOf(f);
+    fight.entryMarks = call(f);
+    expect('form' in fight.entryMarks).toBe(false);
+    expect(entryMarksStray(fight)).toBe(false);
+    const formed: EntryMarks = { ...call(f), form: FORM };
+    fight.entryMarks = formed;
+    expect(entryMarksOf(fight)?.form).toBe(FORM);
+    expect(entryMarksStray(fight)).toBe(false);
+    expect(entryMarksStray(fight, f.state.clock.tick)).toBe(false);
+  });
+
+  it('the guard: a form that is an empty word, or no word, strays; taken off, the marks stray no more', () => {
+    const f = makeFixture({});
+    const fight = fightOf(f);
+    for (const bad of ['', BODY, null, true, [FORM]] as const) {
+      fight.entryMarks = { ...call(f), form: bad } as unknown as EntryMarks;
+      expect(entryMarksStray(fight), JSON.stringify(bad)).toBe(true);
+    }
+    const told: Formed = { ...call(f), form: FORM };
+    fight.entryMarks = told;
+    expect(entryMarksStray(fight)).toBe(false);
+    delete told.form;
+    expect(entryMarksStray(fight)).toBe(false);
+  });
+
+  it('the form is state: the hash moves with it and with its word, and marks without it hash as before the key', () => {
+    const plain = makeFixture({});
+    fightOf(plain).entryMarks = call(plain);
+    const said = makeFixture({});
+    const fight = fightOf(said);
+    const told: Formed = call(said);
+    fight.entryMarks = told;
+    const before = hashState(said.state);
+    expect(before).toBe(hashState(plain.state));
+    told.form = FORM;
+    const first = hashState(said.state);
+    expect(first).not.toBe(before);
+    told.form = FORM + FORM;
+    expect(hashState(said.state)).not.toBe(first);
+    delete told.form;
+    expect(hashState(said.state)).toBe(before);
+  });
+
+  it('the sentence over EntryMarks says the word, who writes it, that no rule reads it, its pick, and the plan\'s two lines of the toadstools', () => {
+    const said = sentenceOver('src/sim/contract/types.ts', 'export interface EntryMarks {');
+    for (const words of [
+      'form: the form the land\'s card draws the marks in, where it names one',
+      'an open word the boss module gives and lists',
+      'the same for the whole call',
+      'Absent: the plain mark',
+      'no rule reads it',
+      'entryMarksStray',
+      'To undo:',
+    ]) expect(said, words).toContain(words);
+    expect(said).toMatch(/PICK \(/);
+    const file = 'game-plan/boss-cards/LA7-gloaming-glade.md';
+    const plan = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n');
+    for (const words of ['Entry marks drawn as dashed grey rings of tiny toadstools', 'six dashed grey entry marks, drawn as tiny toadstool rings']) {
+      const rows = plan.map((row, i) => (row.includes(words) ? i + ONE_LINE : NO_LINE)).filter((row) => row > NO_LINE);
+      expect(rows.length, words).toBe(ONE_LINE);
+      expect(said, words).toContain(words);
+      expect(said, words).toContain(`l.${rows[NO_LINE]}`);
+    }
+    expect(said).toContain('LA7-gloaming-glade.md');
+  });
+
+  it('the README says the word, its guard and what moves', () => {
+    const readme = fs.readFileSync(path.join(ROOT, 'src/sim/contract/README.md'), 'utf8');
+    const from = readme.indexOf('### The form of a call\'s entry marks: `EntryMarks.form`');
+    expect(from, 'the section of the word in the README').toBeGreaterThan(-ONE_LINE);
+    const next = readme.indexOf('\n### ', from + ONE_LINE);
+    const section = readme.slice(from, next < NO_LINE ? undefined : next).replace(/`/g, '');
+    for (const words of ['form?: string', 'entryMarksStray', 'no rule reads it', 'WHAT MOVES', 'src/data/MANIFEST.json does not move']) expect(section, words).toContain(words);
+  });
+});
