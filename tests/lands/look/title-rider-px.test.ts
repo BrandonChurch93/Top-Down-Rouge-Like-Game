@@ -30,6 +30,14 @@
 // painting's ground lies is in no figure I hold (the row's `on_painting` is his own box said again as shares, no
 // reading of the bank). Not held either: the built page; windows other than the four judged; the look; a tree in
 // which the page makes his box by another line than `withPaintings` (the app builder's row O2762).
+// O1615'S LEFTOVER (the keeper's row of Dec 10, 2026, 2:02 PM MT: "the measure alone, on main's Title in the
+// upright phone: how far the rider's lowest drawn pixel stands above the ground the painting gives him ... Where
+// the painting names no ground line, say so and give the figure against the layout's own box"): the last clause.
+// The painting's row names NO ground, so it prints his lowest paint against the lower edge of his layer's box,
+// against the share his own row says of him on that painting, and, PICK (mine, rule 24, the keeper's row), against
+// the meadow's upper edge found in the painting's own paint by a rule of colour (the reading aids below), under
+// the columns of his hooves. That last is a reading aid and no figure of the tree; it is printed and nothing of
+// it is held, since no line of the plan I hold says where he must stand. No still is made or read by this file.
 // TREE: main 57b00891 under my line agent/sample-kit-lifts-133.
 //
 // No number of the game is typed: names, sizes, boxes and windows are read. No file of the kit's or of src is
@@ -55,6 +63,19 @@ const ROWS = 'O1450 (2), O1615';
 const SHIPPED = 'public/assets/ui';
 /** The family O1615 names. */
 const UPRIGHT: Family = 'upright_phone';
+/** The screen the leftover of O1615 names. */
+const TITLE = 'title';
+const TWO = 2;
+/**
+ * READING AIDS OF A PICTURE, mine, no numbers of the game and no figure of the tree: his paint is STRONG where its
+ * alpha (of 255) is over this, so the faint grass and shadow his picture carries under his hooves are not taken
+ * for a hoof; the painting is GREEN at a px where its green is over its blue by this much, and the meadow BEGINS,
+ * going down a column, at the first row from which it is green for this many rows of the window on end.
+ */
+const STRONG = 200;
+const GREEN_BY = 10;
+const GREEN_RUN = 14;
+const [GREEN, BLUE] = [1, 2];
 /** A picture's px: four bytes, the last its alpha. Of the picture's form, not of the game. */
 const BYTES = 4;
 const ALPHA = 3;
@@ -64,7 +85,8 @@ const ONE = 1;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 interface Drawn { width: number; height: number; x: number; y: number }
 interface Place { family: Family; screen: string; name: string; rider: Drawn; painting: Drawn | null }
-interface Read { places: Place[]; named: number; lost: string[]; cut: readonly [number, number]; shipped: { width: number; height: number }; lowest: number }
+interface Pixels { width: number; height: number; data: Uint8Array }
+interface Read { places: Place[]; named: number; lost: string[]; cut: readonly [number, number]; shipped: { width: number; height: number }; lowest: number; paint: Pixels }
 
 let made: Read | null = null;
 /** Every carried layout that names his layer, as the game lays it in its family's judged window. Made once. */
@@ -103,7 +125,7 @@ function read(): Read {
   for (let y = img.height - ONE; y >= NONE && lowest === NONE; y -= ONE) {
     for (let x = NONE; x < img.width; x += ONE) if (img.data[(y * img.width + x) * BYTES + ALPHA]! > NONE) { lowest = y; break; }
   }
-  made = { places, named, lost, cut: [row.size[NONE]!, row.size[ONE]!], shipped: { width: img.width, height: img.height }, lowest };
+  made = { places, named, lost, cut: [row.size[NONE]!, row.size[ONE]!], shipped: { width: img.width, height: img.height }, lowest, paint: img };
   return made;
 }
 
@@ -150,5 +172,77 @@ describe(`${ROWS}: the Title's rider, the px he is drawn at against the px his p
     }
     console.log(`${ROWS}, MEASURED (the px of each family's judged window):\n${lines.join('\n')}`);
     expect(r.places.length).toBeGreaterThan(NONE);
+  }, WALK_MS);
+
+  it('O1615\'s leftover: on the Title of the upright phone, prints where his lowest paint is drawn in the window and in the painting\'s own px, against the lower edge of his layer\'s box, against the share his row says of him on that painting, and against the painting\'s and the window\'s lower edge', () => {
+    const r = read();
+    const row = COMMITTED.parts[RIDER_ROW]! as (typeof COMMITTED.parts)[string] & { on_painting?: Record<string, Record<string, number>> };
+    const said = row.on_painting?.[UPRIGHT];
+    const art = COMMITTED.parts[paintingOf(UPRIGHT)]!;
+    const ref = referenceSize(UPRIGHT);
+    const mine = r.places.filter((p) => p.family === UPRIGHT && p.screen === TITLE && p.painting !== null);
+    expect(mine.length).toBeGreaterThan(NONE);
+    const lines: string[] = [`his row says of him on this painting (${RIDER_ROW} \`on_painting.${UPRIGHT}\`, shares of the painting, the knight painter's own): ${said === undefined ? 'nothing' : Object.entries(said).map(([key, n]) => `${key} ${n}`).join(', ')}; the painting's row (${paintingOf(UPRIGHT)}) names no ground and no line of it: ${Object.keys(art).join(', ')}`];
+    // THE GROUND, BY A RULE OF COLOUR (the reading aids above; PICK, mine, rule 24: the painting's row names no
+    // ground, so the meadow's upper edge is looked for in its paint, column by column, from the middle of his
+    // drawing down). His hooves are the columns of his picture whose strong paint lies under the lower edge of
+    // his layer's box, in the bleed (his row: "the ground under his feet that lies outside the box").
+    const land = decodeWebp(readFileSync(join(ROOT, SHIPPED, art.file))) as Pixels;
+    expect([land.width, land.height]).toEqual(art.size);
+    const footRow = r.cut[ONE] - (row.bleed?.bottom ?? NONE);
+    const hooves: { col: number; low: number }[] = [];
+    for (let x = NONE; x < r.paint.width; x += ONE) {
+      for (let y = r.paint.height - ONE; y >= footRow; y -= ONE) if (r.paint.data[(y * r.paint.width + x) * BYTES + ALPHA]! > STRONG) { hooves.push({ col: x, low: y }); break; }
+    }
+    expect(hooves.length).toBeGreaterThan(NONE);
+    const ground = (p: Place): string => {
+      const g = p.painting!;
+      const each = p.rider.height / r.cut[ONE];
+      const scale = g.height / art.size[ONE]!;
+      const green = (x: number, y: number): boolean => {
+        const [ax, ay] = [Math.floor((x - g.x) / scale), Math.floor((y - g.y) / scale)];
+        if (ax < NONE || ay < NONE || ax >= land.width || ay >= land.height) return false;
+        const at = (ay * land.width + ax) * BYTES;
+        return land.data[at + GREEN]! - land.data[at + BLUE]! > GREEN_BY;
+      };
+      const gaps: number[] = [];
+      const crests: number[] = [];
+      const lows: number[] = [];
+      for (const hoof of hooves) {
+        const x = Math.round(p.rider.x + (hoof.col + ONE / TWO) * each);
+        const low = p.rider.y + (hoof.low + ONE) * each;
+        let run = NONE;
+        let crest: number | null = null;
+        for (let y = Math.round(p.rider.y + p.rider.height / TWO); y < g.y + g.height && crest === null; y += ONE) {
+          run = green(x, y) ? run + ONE : NONE;
+          if (run >= GREEN_RUN) crest = y - GREEN_RUN + ONE;
+        }
+        if (crest === null) continue;
+        lows.push(low);
+        crests.push(crest);
+        gaps.push(low - crest);
+      }
+      if (gaps.length === NONE) return '; THE GROUND by the rule of colour: no green found under his hooves';
+      const sorted = (all: number[]): number[] => [...all].sort((a, b) => a - b);
+      const mid = (all: number[]): number => sorted(all)[Math.floor(all.length / TWO)]!;
+      const above = gaps.filter((gap) => gap < NONE).length;
+      return `; THE GROUND by the rule of colour, under the ${gaps.length} columns of his hooves: their strong paint ends from px ${px(sorted(lows)[NONE]!)} to px ${px(sorted(lows).at(-ONE)!)}; the meadow begins at px ${px(sorted(crests)[NONE]!)} at the least, ${px(mid(crests))} in the middle, ${px(sorted(crests).at(-ONE)!)} at the most; his hooves end ${px(Math.abs(mid(gaps)))} px ${mid(gaps) >= NONE ? 'BELOW the meadow\'s upper edge (in the grass)' : 'ABOVE the meadow\'s upper edge (over what lies behind it)'} in the middle (from ${px(sorted(gaps)[NONE]!)} to ${px(sorted(gaps).at(-ONE)!)}); columns where a hoof ends above the green: ${above} of ${gaps.length}`;
+    };
+    const groups = new Map<string, string[]>();
+    for (const p of mine) {
+      const g = p.painting!;
+      const each = p.rider.height / r.cut[ONE];
+      const low = p.rider.y + (r.lowest + ONE) * each;
+      // The lower edge of his layer's box: the picture less its bleed (src/ui/kit-register.ts `lay`).
+      const foot = p.rider.y + (r.cut[ONE] - (row.bleed?.bottom ?? NONE)) * each;
+      const scale = g.height / art.size[ONE]!;
+      const onArt = { x: (p.rider.x + p.rider.width / TWO - g.x) / scale, y: (low - g.y) / scale };
+      const saidAt = said?.hooves === undefined ? null : g.y + said.hooves * g.height;
+      for (const n of [low, foot, onArt.x, onArt.y]) expect(Number.isFinite(n), `${p.screen}/${p.name}`).toBe(true);
+      const line = `he is drawn ${px(p.rider.width)} x ${px(p.rider.height)} px at ${px(p.rider.x)}, ${px(p.rider.y)} (his middle at px ${px(p.rider.x + p.rider.width / TWO)} across); the lower edge of his layer's box at px ${px(foot)}; HIS LOWEST PAINT at px ${px(low)} from the window's top, ${px(low - foot)} px UNDER that edge (inside the picture's bleed); on the painting's own picture at px ${px(onArt.x)}, ${px(onArt.y)} of ${art.size.join(' x ')} (${share((low - g.y) / g.height)} of its height)${saidAt === null ? '' : `; his row says his lowest paint at ${said!.hooves} of the painting's height, px ${px(saidAt)} of this window: he is drawn ${px(Math.abs(low - saidAt))} px ${low > saidAt ? 'lower' : 'higher'} than that`}; ${px(g.y + g.height - low)} px above the painting's lower edge and ${px(ref.height * ref.pxPerPt - low)} px above the window's`;
+      groups.set(line, [...(groups.get(line) ?? []), p.name]);
+    }
+    for (const [line, names] of groups) lines.push(`${names.length} files of the Title (${names[NONE]}${names.length > ONE ? ` to ${names[names.length - ONE]}` : ''}): ${line}${ground(mine.find((p) => p.name === names[NONE])!)}`);
+    console.log(`O1615's leftover (the keeper's row of Dec 10, 2026, 2:02 PM MT), MEASURED on the Title of the ${UPRIGHT}, ${ref.width * ref.pxPerPt} x ${ref.height * ref.pxPerPt} px; where the painting's ground lies is in NO figure of the tree: it is read here by a rule of colour of mine (a reading aid, STATED as a rule, MEASURED as px) and by eye on a still; printed, not held by a rule, since no line of the plan I hold says where he must stand:\n${lines.join('\n')}`);
   }, WALK_MS);
 });
