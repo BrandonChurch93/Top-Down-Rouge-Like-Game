@@ -29,7 +29,7 @@ interface Bolt extends JsonObject {
   jumps: number; nextAt: Tick;
   /** The returns it has left to draw, and the amount of each (LR78). */
   back: number; each: number;
-  /** Taken when it is called (BALANCE-build.md l.34): its damage and its strike circle. */
+  /** Taken when it is called (BALANCE-build.md l.30): its damage and its strike circle. */
   damage: number; radius: number;
   /** The tick it was called, and its own number for the scene (frame.ts, nameOf). */
   born: Tick; n: number;
