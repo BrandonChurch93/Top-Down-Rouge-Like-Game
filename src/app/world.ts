@@ -522,10 +522,20 @@ export class WorldBoot {
     this.sendEach(due);
   }
 
-  /** The door is asked for a level's land, by a ride that begins (`begin`) or by a press (`ask`); the same level again asks nothing. */
+  /**
+   * The door is asked for a level's land, by a ride that begins (`begin`) or by a press (`ask`); the same level again asks nothing.
+   * ANOTHER LEVEL OF THE LAND THAT STANDS IS ENTERED WITH NO LEAVE BETWEEN (row O1562 of work/OWED.md, the third
+   * screens' helper's: "Between two levels of one land the land's base pictures are decoded again: the app
+   * leaves a level before it enters the next"). The door's own `enter` brings a land that stands to another of
+   * its levels: what the level adds is loaded, what it drops is let go, the rest stays
+   * (tests/world/sheets/groups.test.ts); its `leave` lets the whole land go, and the enter after it decoded
+   * the base again. The land of a level is the world's own word for it (src/world/index.ts `packOf`), so no
+   * name is cut apart here. A level of another land leaves the land before, as it did; the level's end
+   * (`drop`) leaves the level that stands, once.
+   */
   private enter(level: string, ride: State | null = null): Promise<boolean> {
     if (this.level === level && this.waiting !== null) return this.waiting;
-    if (this.level !== null) this.door.leave(this.level);
+    if (this.level !== null && world.packOf(this.level) !== world.packOf(level)) this.door.leave(this.level);
     this.level = level;
     this.stands = false;
     this.laid = false;
