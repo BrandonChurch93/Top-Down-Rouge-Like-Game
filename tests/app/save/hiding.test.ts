@@ -1379,4 +1379,24 @@ describe('addendum 021, rule 1, with one writer (addendum 015, rule 11): a store
     expect(next.saves.account().gold).not.toBe(LEFT);
     expect(next.saves.run().kind).toBe('none');
   }, LONG);
+
+  it('the bound of it: where the holder the store names kept no account under its own name (a page of a build older than addendum 021), the one writer reads and writes the plain name, as it did', async () => {
+    const store = ownCopies();
+    const old = await oneWriter(store.page().door);
+    expect((await old.saves.changeAccount((draft) => { draft.gold = LEFT; })).saved).toBe(true);
+    const saved = hashState(old.sim.saved());
+    // That older page's token: it names a page, and no account stands under its name.
+    const older = '3-gone';
+    store.kept.set(CLAIM_KEY, older);
+    expect(accountsOf(store.kept, older)).toEqual([]);
+    const door = haltingDoor(store.page().door);
+    const one = createSaves({ door, rules });
+    expect(await one.open()).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
+    expect(one.account().gold).toBe(LEFT);
+    expect(offeredHash(one)).toBe(saved);
+    expect((await one.changeAccount((draft) => { draft.gold = AFTER; })).saved).toBe(true);
+    expect(door.keys().filter((key) => key.startsWith(ACCOUNT)).every((key) => PLAIN.includes(key))).toBe(true);
+    expect(tokenAccounts(store.kept)).toEqual([]);
+    expect(store.kept.get(CLAIM_KEY)).toBe(older);
+  }, LONG);
 });
