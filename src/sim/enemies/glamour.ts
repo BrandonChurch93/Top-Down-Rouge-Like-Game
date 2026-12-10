@@ -33,7 +33,7 @@
 import { CLOCKWISE, addHazard, isHoled, shapeHits, touchesHoled } from '../contract/index';
 import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec, WeaponShape } from '../contract/index';
 import { hypot } from '../../core/math';
-import { landRuleAttackNumber, landRuleCarriersOf, type LandRuleCarrierRule } from '../../data/index';
+import { landRuleAttackNumber, landRuleCarriersOf, landRuleFightOf, type LandRuleCarrierRule } from '../../data/index';
 import { rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hasRoom, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
@@ -62,7 +62,7 @@ export const GLAMOUR_CARRIERS: readonly string[] = landRuleCarriersOf(GLAMOUR_RU
  * 3:23 AM MT, by the second hand's agent's mail): his copy is this file's, his cards the second hand's
  * (elites/play.ts), which asks the rule's `start` where his Glamour Spear-Vault is ready.
  */
-export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
+export const GLAMOUR_NAMED: readonly string[] = landRuleCarriersOf(GLAMOUR_RULE as LandRuleCarrierRule).elites;
 
 /**
  * The hounds of a fight that carry the rule (game-plan/boss-cards/LA7-gloaming-glade.md l.199, the Hob
@@ -85,7 +85,7 @@ export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
  * spends a copy with its body. To undo: a word of the contract on the helper for its fight, read in
  * `fightHound`.
  */
-export const GLAMOUR_FIGHT_HOUNDS = { fight: 'Hob Horse-Thief', body: 'Gloam Hound' } as const;
+export const GLAMOUR_FIGHT_HOUNDS: { readonly fight: string; readonly body: string } = landRuleFightOf(GLAMOUR_RULE as LandRuleCarrierRule);
 
 /**
  * The giant that carries the rule (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant Gloam
