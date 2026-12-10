@@ -15,7 +15,7 @@ import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdIn
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, laneBox, rad, toWall, unitOf, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
-import { PLACE, countWord, measure, named, words } from './numbers';
+import { PLACE, keyed, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const ARCHON_LAND = 8;
@@ -24,13 +24,6 @@ export const ARCHON_LAND = 8;
 const SEVENTH = PLACE.SIXTH + 1;
 /** The width of the arithmetic: two angles this near are as far as each other. No measure of the game. */
 const EDGE = 1e-9;
-/** The phases as the plan writes them ("In Phase III rotate", "In II use the diagonal"): numerals, no numbers of the game. */
-const ROMAN = ['', 'I', 'II', 'III'];
-function phaseOf(numeral: string | undefined, what: string): number {
-  const at = numeral === undefined ? -1 : ROMAN.indexOf(numeral);
-  if (at < 1) throw new Error(`${what}: "${numeral}" is no phase the plan names`);
-  return at;
-}
 
 /** The marks of the card under way that bear a name. */
 function parts(c: CardCtx, name: string): Hazard[] {
@@ -130,9 +123,10 @@ function justiciarPoint(code: string, heading: string): LordCard {
  */
 function divideTheTerrace(code: string, heading: string): LordCard {
   const turned = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const turnedIn = phaseOf(/In Phase (\w+) rotate/.exec(words(heading, 'When'))?.[1], `${code}'s When`);
+  // "In Phase III rotate": the phase by its name from the data (views.lordNumbers; the row O2543).
+  const turnedIn = keyed(heading, 'turnedInPhase');
   const countsFrom = measure(heading, 'When', 'L', PLACE.FIRST);
-  const rays = countWord(/^(\w+) radial/.exec(words(heading, 'Tell'))?.[1] ?? '');
+  const rays = keyed(heading, 'rays');
   const wide = measure(heading, 'Tell', 'L', PLACE.FIRST);
   const strikeS = named(heading, 'Strike', 'duration_s');
   const onS = measure(heading, 'Strike', 's', PLACE.SECOND);
@@ -168,7 +162,8 @@ function processionOfBlades(code: string, heading: string): LordCard {
   const off = measure(heading, 'When', 'L', PLACE.SECOND);
   const strikeS = named(heading, 'Strike', 'duration_s');
   const depth = named(heading, 'Strike', 'deep_L');
-  const diagonalIn = phaseOf(/In (\w+) use the diagonal/.exec(words(heading, 'What changes'))?.[1], `${code}'s What changes`);
+  // "In II use the diagonal": the phase by its name from the data.
+  const diagonalIn = keyed(heading, 'diagonalInPhase');
   /** The two strips beside an axis: each its start, its aim and its length. */
   const strips = (c: CardCtx, axis: number): { from: Vec; aim: number; length: number }[] => {
     const ring = c.fight.ring!;
@@ -223,7 +218,7 @@ function processionOfBlades(code: string, heading: string): LordCard {
  */
 function marbleSentence(code: string, heading: string): LordCard {
   const side = measure(heading, 'When', 'L', PLACE.FIRST);
-  const slabs = countWord(/^(\w+) square/.exec(words(heading, 'Tell'))?.[1] ?? '');
+  const slabs = keyed(heading, 'slabs');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "Four strike body keys: first stamp at 0.00 s, pivot at 0.65 s, second stamp at 0.78 s and wing
   // retraction at 1.45 s".
@@ -313,7 +308,7 @@ function marbleSentence(code: string, heading: string): LordCard {
  */
 function threeEdicts(code: string, heading: string): LordCard {
   const vertexR = named(heading, 'When', 'radius_L');
-  const sides = countWord(/^(\w+) /.exec(words(heading, 'Tell'))?.[1] ?? '');
+  const sides = keyed(heading, 'sides');
   const wide = measure(heading, 'Tell', 'L', PLACE.FIRST);
   const strikeS = named(heading, 'Strike', 'duration_s');
   // The Strike's times in their order: the strike, S1's end, S2's end, S3's end, side two's cutoff, S4's end,

@@ -3,6 +3,54 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## The Archon and the Queen read their numbers by name (O2543, O2544); the beyond band is asked for a step (O1415); branch agent/lords-named over 6a5f1fe8
+
+Written 1:02 PM MT, Dec 10, 2026 (clock read). The keeper's rows of 12:20 PM MT (his list's rev 255): O2543,
+O2544, O1773, "Red first each". The rows' paths `src/sim/lords/` are `src/sim/boss/lords/`.
+
+THE RED (MEASURED on 6a5f1fe8, before any file of src moved): NEW tests/sim/boss/lords/reads-no-pattern.test.ts:
+18 tests, 10 failed, 8 passed. The ten: a pattern run over a card's words that takes more than a follow-up's
+code, archon.ts l.133, l.135, l.171, l.226, l.316 and queen.ts l.380, l.381 (two tests, a file each); and
+eight, a key each, that the file reads `keyed(heading, '<key>')`. The eight that passed are THE CONTROL: for
+each key the number the data names (views.lordNumbers) is the word the old pattern took off the plan's own
+line (a count's word, a phase's numeral, a place's word; plan-lords.ts `takeWords`).
+THE CURE (two files of src, nothing else of src):
+- O2543, archon.ts: `turnedInPhase` and `rays` of R2 Divide the Terrace, `diagonalInPhase` of R3 Procession of
+  Blades, `slabs` of R4 Marble Sentence, `sides` of R5 The Three Edicts are read by `keyed` (numbers.ts). The
+  file's `ROMAN` and `phaseOf` are gone, and `countWord` out of its import.
+- O2544, queen.ts: `stepFromKey`, `stepToKey`, `windupKeys` of G7 Silver Footfall are read by `keyed`. The
+  file's `ORDINALS` and `ordinal` are gone, and `countWord` out of its import.
+- What a pattern still takes from a card's words in the two files: the code of the card that follows
+  (archon.ts l.539, `terraceApart`; queen.ts l.368), a word and no number, in neither row; it goes to the
+  data's word when the data's 67f3bb8f is on main (my standing item). `countWord` stays exported by
+  numbers.ts, read now by no rule of the lords: tests read by it, and src/world/marks/dev/slabs.ts.
+MEASURED after the cure: the new file 18 passed.
+- O1773: NOTHING BUILT ANEW, nothing red to write. `sweep.head` has its writer on main (monarch.ts, `hungChain`);
+  `sweep.against.head` needs none, MY PICK by rule 24 (game-plan/ENEMIES-lords.md l.533: "the far edge", no
+  side named), held by tests/sim/boss/lords/head-turn.test.ts, which is in 5acc37a8 and in this head and NOT
+  on main 57b00891. It closes at the landing of either. The contract's line "WRITER of 'sweep.against.head':
+  none yet" (src/sim/contract/types.ts l.1250) is the contract's builder's, and true.
+- O1415, THE GAP floor reader 3 named (his mails of 11:19 and 11:26 AM MT, STATED): tests/sim/boss/lords/lord-ride-by-play.test.ts,
+  clause (2) "beyond", asked a marker "at every step" of a band that could be empty. NOW: where the lord's
+  outer ring does not fit the window side to side at the camera's cap (`figures().fitsX` false: the upright
+  phone) the band must hold a step. PICK (the condition; game-plan/BALANCE-feel.md l.137, the edge markers):
+  on the three windows where the ring fits side to side the short ride's band is empty (MEASURED: "beyond: 0
+  steps" on wide, ipad, phoneSideways; 596 on phoneUpright) and nothing is asked of its size there. To undo:
+  take the one line out. THE CONTROL (MEASURED, not committed): the same ask where the ring does fit: 3
+  failed, 27 passed, 11 skipped. The four whole rides by play (LORD_RIDE=all) are NOT RUN on this head.
+
+MEASURED on the tree of this section's commit (each run alone):
+- tests/sim/boss/lords whole, tests/engine-math.test.ts, tests/no-clock.test.ts: 106 files, 105 passed, 1
+  skipped; 1660 tests, 1641 passed, 19 skipped, 0 failed; 150.21 s.
+- tests/lands/la5 and tests/tools/skips.test.ts: 16 files passed; 394 tests, 392 passed, 2 expected fail, 0
+  failed; 317.18 s. `node tools/skips.mjs --check` exit 0 (149 rows). tsc --noEmit: no error outside
+  tests/world/effects (sparse clone).
+NOT RUN: the whole npm test, the build, tests/capture, tests/data, tests/sim/contract. NOT PLAYED
+(tests/capture/players-ride.test.ts not run). WHAT IT MAY MOVE: STATED, nothing: each of the eight numbers
+is the one the pattern gave (the control's eight tests), so no fight of the Archon or the Queen steps
+otherwise; no test of a ride was run to hold that.
+PICKS in code: none (a read moves from a pattern to a name; no number is chosen). PICKS in tests: one, above.
+
 ## A FAULT OF MINE IN THE BOX, CURED: Math.tan in baron.ts (the engine's mathematics), branch agent/land-5-stall over 7b22d387
 
 Written 11:44 AM MT, Dec 10, 2026 (clock read). Found by the bosses' builder at 11:15 AM MT on his join of

@@ -407,6 +407,9 @@ for (const name of WINDOWS) {
 
       it('clause (2), beyond: at every step where no part of the lord is in the window his marker is laid, inside the HUD-safe rectangle', () => {
         const t = rode().bands.beyond;
+        // Not empty where his outer ring does not fit the window side to side at the camera's cap (the upright phone): there the
+        // clause is asked of steps the ride has, and is no clause of nothing (floor reader 3's line on the row O1415).
+        if (!figures(makeCore(name), name, LORD_BAR).fitsX) expect(t.steps).toBeGreaterThan(0);
         expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
       });
 

@@ -23,7 +23,7 @@ import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
 import { QUARTER, base, curveOf, say, tellSeconds } from './late';
-import { PLACE, countWord, lordHelpers, measure, named, words } from './numbers';
+import { PLACE, keyed, lordHelpers, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const QUEEN_LAND = 7;
@@ -108,14 +108,6 @@ function fold(c: CardCtx, code: string): void {
  */
 function foldAt(c: CardCtx, card: LordCard, strikeAt: number, of: number): number {
   return strikeAt + of + c.ctx.ticks(card.recoveryS);
-}
-
-/** Ordinal words of the plan's prose ("between the second and fourth keys"): words of English, no numbers of the game. */
-const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
-function ordinal(word: string): number {
-  const at = ORDINALS.indexOf(word.toLowerCase());
-  if (at < 0) throw new Error(`"${word}" is no place in a row the Queen's reader knows`);
-  return at + 1;
 }
 
 /**
@@ -377,10 +369,10 @@ function silverFootfall(code: string, heading: string): LordCard {
   if (!followUp) throw new Error(`${code}'s Strike names no follow-up for its disk that lingers`);
   // "Ease movement between the second and fourth keys over the actual marked distance" (Wind-up) of "Five
   // wind-up keys" (Keys).
-  const between = /between the (\w+) and (\w+) keys/.exec(words(heading, 'Wind-up'));
-  const keys = /^(\w+) wind-up keys/.exec(words(heading, 'Keys'));
-  if (!between || !keys) throw new Error(`${code} names no keys of its wind-up that her step lies between`);
-  const keyCount = countWord(keys[1]!);
+  // The three by their names from the data (views.lordNumbers; the row O2544).
+  const stepFromKey = keyed(heading, 'stepFromKey');
+  const stepToKey = keyed(heading, 'stepToKey');
+  const keyCount = keyed(heading, 'windupKeys');
   // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 7; the lead's mail of 3:45 AM MT,
   // C.7): "G7: eased, not an even pace (ENEMIES-lords.md l.632), and the disk is locked at the actual endpoint
   // before moving (l.630)". Her step is one ease in and out from the earlier key to the later one over the
@@ -427,8 +419,8 @@ function silverFootfall(code: string, heading: string): LordCard {
       c.own.mem['from'] = c.state.clock.tick;
       c.own.mem['strikeAt'] = strikeAt;
       const tellS = tellSeconds(c, strikeAt);
-      c.own.mem['stepFrom'] = keyAt(c, ordinal(between[1]!), tellS);
-      c.own.mem['stepTo'] = keyAt(c, ordinal(between[2]!), tellS);
+      c.own.mem['stepFrom'] = keyAt(c, stepFromKey, tellS);
+      c.own.mem['stepTo'] = keyAt(c, stepToKey, tellS);
       // "If stationary use the gate line": the copies stand to either side of that line.
       const path = travel > 0 ? c.own.aim : gateAngle();
       c.own.mem['path'] = path;
