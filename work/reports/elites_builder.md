@@ -2,6 +2,74 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 82: the far return of a chest elite on the real loop: the grace anew and the scene's gold cue anew, both MET on main; and the knot of the knight at the feet cured (Dec 10, 2026, written 3:20 PM Mountain Time, clock read)
+
+THE ROW (the lead's el30 (2), 2:39 PM): floor reader 4 MEASURED on ac42d558, LA5.6, a veteran ride, that
+eliteBack set the Jarl 7.70 L in one step, health kept, no event sent; UNKNOWN whether the scene shows the
+gold arrow anew and whether the grace runs anew. The plan: ENEMIES-elites.md l.18, ENEMIES-behaviours.md l.29,
+BALANCE-feel.md l.399 and l.400.
+
+HEAD: agent/elites-far-return b8298e157a69a50d7a1d40c1c68d8ce18d014c79, one new file over main 57b00891,
+tests/sim/enemies/elites/far-return-real-loop.test.ts. No file of src, no cure. Mailed as el47 at 2:58 PM.
+
+MEASURED (2:55:57 to 2:57:18 PM, alone, niced): that file with tests/engine-math.test.ts: 2 files, 22 passed,
+0 failed, 0 skipped; tsc 0; node tools/skips.mjs --check 0. The same counts on the run before the last
+change of one word of the log (2:53:39 to 2:54:58 PM).
+
+THE RIDE: createSim with the scene's own SceneModel fed the rules' state and events tick by tick; LA1.1, seed
+20261202, kept alive, the views 0.75 (field_zoom_start by name) and 1 (ZOOM_NONE); the first named elite
+(Ironclad Captain, 1:30) and the first elite-form body (Boar Raider, 3:00); a knight who turns back at the
+return and a knight who rides on down the screen. 8 tests.
+
+BOTH HALVES MET
+- THE GRACE ANEW: at each return alive, health kept, every cooldown (e.ai.cds and the elites' bag) the same
+  tick, contact off, no act; not on screen for the rules (onScreenTick none); in the new grace (his new
+  first tick on screen and arrival_grace_s) no harm by touch and no attack begun; a target throughout.
+  Log: harm by touch again 24 ticks after the new tick (5773 to 5797 the Captain at a view of 1; 11244 to
+  11268 the Boar Raider at 0.75); first card after it Shield-Wall Rally on tick 5893.
+- THE ARROW ANEW: the rules send no event of a far return (as reader 4 said). The scene reads the body:
+  while he waits outside within its reach (eliteComingFromL and his radius) it lists ONE ring of
+  RING_COMING at time 0 pointing into the view and names him in cuedBodies; once his place is in the field
+  the cue's time runs and it is gone at the grace's end; the scene's body counts its arrival from the new
+  tick. Nothing to name to the scene builder.
+
+TWO CHANGES BY HAND in src/sim/enemies/index.ts, one run each, put back (git status clean), 2:55 PM:
+- the first tick on screen not taken back at the return: RED, "tick 5765: not on screen for the rules:
+  expected 5408 to be less than 0";
+- contact not put out at the return: RED, "tick 5765: no harm by touch: expected true to be false".
+
+STATED (the log, held by no expect; for Brandon's eye)
+- The knight who turns back: the Captain's return on tick 5837 (0.75; 10.16 L past the left edge before, set
+  9.47 L) and 5765 (a view of 1; 9.81 L past the top, set 9.26 L, top to right edge); the Boar Raider's on
+  11237 and 11234 (set 9.40 and 9.73 L). 240 ticks (despawn_far_delay_s) past the margin with no cue of the
+  scene's before each.
+- The knight who rides on: a Walk elite he rides straight away from is brought back about every 370 ticks
+  (6.2 s), set 12.4 to 14.3 L each time from above the top to the right edge at the view's top line (the
+  manager's top rule in eliteBack), never on screen; the scene's cue is listed 25 to 36 ticks of each cycle,
+  the rest of it he is too far off for the scene's cue and the marker is the app's own (guideMarkers).
+- On an earlier run of the same file (r3, 2:50:55 to 2:53:03 PM, the ride not stopped at three returns) once,
+  at 0.75 on tick 13739, the right edge was not clear and he was set 29.56 L to the BOTTOM edge, ahead of
+  the knight, and came on screen 8 ticks later. Not in the head's log (the head stops at three returns).
+  It reads to me as l.18 ("the nearest clear camera edge") and the manager's top rule; no fault.
+
+PICKS (4, in the file, ENEMIES-elites.md l.18): a far return read by place (past the margin before the step,
+no farther than it after, set at least the margin less the spawn margin) since no event names it;
+AFTER_GRACES 30; RETURNS 3; the steer down the screen.
+QUESTION to the lead: a sound at a far return? My pick: none (l.18 names an arrow and a grace only).
+NOT RUN: whole npm test, build, the elites folder whole, a second seed, LA5.6 or a veteran ride, the app's
+own marker on this ride (tests/ui/cued-bodies.test.ts holds it apart).
+A FAULT OF MY OWN FIRST DRAFT, said: it read a return by onScreenTick going back to none and so saw one
+return of a body never on screen where the rules made one every six seconds; read by place since.
+
+THE KNOT (the data builder's line of 2:50 PM): my 229bcb38 and my 6a4a5de7 both wrote
+tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts (I wrote 6a4a5de7 on main and did not read
+that 229bcb38 had already widened the file: my miss). HEAD agent/elites-names-feet
+7b3cc648c16ec82e0c1f5c7b0a8921c4ae3f844d, a merge of the two, joined by hand: the first describe is
+6a4a5de7's (the Houndmaster and the Scarab-Guard, body hits in the log), the second 229bcb38's (the three of
+O2550), its log line saying the body hits too; one function levelOf for both. No expect dropped, none looser.
+MEASURED (3:00:13 to 3:08:29 PM, alone, niced): the file with engine-math: 2 files, 21 passed; tsc 0; skips
+0. Mailed as el48 at 3:09 PM; the data builder laid it clean at 3:19 PM (his mail, STATED).
+
 ## ELITES 81: the knight at the feet held for the Obsidian Scarab-Guard too; the body hits said in the log (Dec 10, 2026, written 2:22 PM Mountain Time)
 
 By the lead's el29 (2), my own pick by rule 24, named to the keeper at 2:03 PM. Beside O2499 (a plan's question

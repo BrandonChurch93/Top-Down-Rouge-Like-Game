@@ -3,6 +3,53 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## Two pins of rides turned for the rider's two rulings: the ring the Bulwark turns, the wall of one disc (3:20 PM MT Dec 10, clock read)
+
+THE ASK (the rider-field builder's mail of 2:50 PM): two files of mine red on his join. (a) level-3-kiter l.65,
+red under the Bulwark alone (his 44d9a601) and on the join: "the lob laid on tick 48014, 3 rings of 3, its
+last never seen live: its clouds: expected 1 to be +0". (b) level-7-ride (signs.ts l.178 on main), red on the
+join of his two rulings (f3fb1df8): "the wall raised on tick 29616: a short wall of one disc has no line to
+read: expected 1 to be greater than 1". His figures STATED by him; I did not run main's la2 files on his head.
+THE HEAD: agent/land-2-bulwark-turn bcced742f8389b4fa0e8db9a11f730d1273da1f1, one commit of three files of
+tests/lands/la2 over agent/elites-names-feet 7b3cc648 (which is 229bcb38 and 6a4a5de7 merged). It sits there
+because the first pin's sign, burstSeen, is 229bcb38's (not in main). No file of src. Mailed as el49, 3:19 PM.
+
+BOTH ARE PINS OF A RIDE, NOT FAULTS OF THE RULES
+(1) BACKDRAFT BLOOM (LA2-blackwood-weald.md l.87: "remains a cloud ... from impact"). The role lays the cloud
+    from its own list of blasts when the last ring's strike is over (bombardier-la2.ts, burst), whatever
+    became of the ring's mark. The lead's rulings O2717 and O2720: a hit the Iron Bulwark turns into 0 is a
+    landed hit of 0, its mark is spent, the clocks of safety start, no hit is counted. So the ring is gone on
+    the read of its live tick with no rise of stats.hitsTaken, and burstSeen (which read that rise) said
+    "no blast". THE TURN: ride.ts, SeenHazard.lastSafe and leftSafe (state.rider.safetyUntil at the last
+    sight and on the read it was gone); signs.ts, burstSeen: the count rose OR the clock of safety rose.
+    RED FIRST: burst-sign.test.ts, a sixth case (the rider's part played as his startClocks has it):
+    "its blast came: expected false to be true", 1 failed, 6 passed; after the cure 7 passed. The fourth
+    case (the maker took it off) now holds too that no clock of safety started.
+    NOT TOLD APART, said in signs.ts: a mark its maker took off on its live tick in the very step another's
+    hit landed or was turned.
+(2) BRAMBLE CUTOFF (l.168; the manager's BUILD-22 in runner.ts, startCaltrop: every ring any part of which
+    lies inside the ring's wall is laid, and a link is made of what it lays). With the Hart's back to the
+    ring's wall only the first ring is laid: a wall of one disc. The test asked more than one disc of every
+    short wall because one disc gives no line; that was the test's limit, not the plan's. THE TURN: of a
+    lone disc, held that a place one spacing from it straight out from the ring's middle is wholly beyond
+    the ring's wall (a lone disc farther in is no wall the rule lays); the log says "ONE of 5 ... no line
+    to read". Every line held of a wall of two or more is as it was.
+
+MEASURED
+- My head (main's rules), 3:10:05 to 3:14:03 PM, alone, niced: level-3-kiter, level-7-ride, level-3-ride,
+  level-5-ride, burst-sign: 5 files, 51 passed, 0 failed, 0 skipped. tsc 0; skips --check 0. Log: LA2.3
+  kiter 6 lobs, 6 whole; LA2.7 no wall linked; LA2.5 one wall, 3 of 5 on tick 27368.
+- His join f3fb1df8 with my five la2 files (burst-sign, level-3-kiter, level-3-ride, ride.ts, signs.ts) laid
+  over it for the run and put back, 3:14:53 to 3:18:54 PM: the same 5 files, 51 passed; tsc 0 there. Log:
+  LA2.7 one wall, ONE of 5 on tick 29616, 3 plain spills; LA2.3 kiter 6 lobs, 6 whole, a cloud each; LA2.5
+  one wall, 3 of 5 on tick 27434.
+NOT RUN: whole npm test, build, the other fifteen files of tests/lands/la2, his newer bf290bc3, his
+44d9a601 alone, main's la2 files on his heads (his reds are his MEASURED, mine STATED).
+PICKS (2, signs.ts): the rider's clock of safety as the sign of a turned hit (O2717, O2720); the place of a
+lone disc against the ring's wall (l.168).
+QUESTION to the lead: does l.168's "a wall 6.0 L long" want a least count of discs for a link? My pick: no
+change (BUILD-22 stands); a look for Brandon's list.
+
 ## Broken Hunt Count: the wolf's lane is its card's rectangle, the contract's box; the cure of the bosses' builder's failing test (1:13 PM MT Dec 10, clock read)
 
 THE ASK (the bosses' builder's mail of 12:36 PM, by the lead's bb37 (3); the lead's el26 of 12:46 PM: "the cure
