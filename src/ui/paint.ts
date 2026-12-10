@@ -39,7 +39,7 @@ import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -2565,6 +2565,25 @@ function partOf(texture: Texture, from: number, width: number): Texture {
   return strip;
 }
 
+/** Pixi's word for a crop that lies in its file a quarter turned with the clock (its groupD8; what a packer's `rotated` is read as). */
+const LYING = 2;
+/**
+ * The crop of a picture at a box of its own px, kept by the picture: a crop is made once. One that lies a quarter
+ * turned with the clock in its file (a side strip of a pack) is read upright: as wide as its box is high.
+ */
+function cropOf(texture: Texture, box: Rect, lying: boolean): Texture {
+  const key = `crop/${box.x}/${box.y}/${box.width}/${box.height}/${lying}`;
+  let cut = strips.get(texture);
+  if (cut === undefined) { cut = new Map(); strips.set(texture, cut); }
+  let crop = cut.get(key);
+  if (crop === undefined) {
+    const frame = new Rectangle(texture.frame.x + box.x, texture.frame.y + box.y, box.width, box.height);
+    crop = lying ? new Texture({ source: texture.source, frame, orig: new Rectangle(0, 0, box.height, box.width), rotate: LYING }) : new Texture({ source: texture.source, frame });
+    cut.set(key, crop);
+  }
+  return crop;
+}
+
 /**
  * THE BOX A PART IS DRAWN ON (src/ui/whole-px.ts; tests/ui/paint-whole-px.test.ts): a picture laid by its slices
  * (a frame, a plate) stands on the box of whole pixels, so its rim, about one pixel thick as drawn, lies in a
@@ -2586,6 +2605,9 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   const turned = laid.turned === true;
   let part: Container;
   let foot = laid.height;
+  // The crops the register lays the picture by (kit/REQUESTS.md R210; src/ui/kit-register.ts `framePieces`):
+  // none of a row with no such word, and none of a turned one (no row is both).
+  const crops = turned ? [] : framePieces(laid, [texture.width, texture.height]);
   if (laid.kind === 'slices' && laid.units !== undefined && !turned) {
     // A plate painted as one unit over and over (the register's `unit`): the two caps whole and the run piece by
     // piece, each at its painted size, in the picture's own px; the whole is drawn at the plate's scale.
@@ -2604,6 +2626,27 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
     put(texture.width - laid.cut.right, laid.cut.right, laid.width - laid.cut.right);
     run.scale.set(laid.scale);
     part = run;
+  } else if (crops.length > 0) {
+    // A picture drawn by its crops (tests/ui/paint-crops.test.ts): a frame with `repeat`, its corners as painted
+    // and each run in repeated lengths, in the place of the nine slices, whose one run is stretched; a piece or
+    // a frame written as `strips`, whose file is the pack and is never drawn whole. Each crop over its place,
+    // mirrored where the register says so.
+    // PICK (no line of the plan names a pixel; the third screens helper's finding of Dec 9, 2026, 11:40 PM MT,
+    // proved by him on stills against the nine slices): the crops are laid inside the picture's box by their
+    // shares as the register tells them, none rounded by itself, so two crops that meet share their edge and no
+    // seam opens. The box of a frame is the box of whole pixels as before (`boxDrawn`). To undo: this branch.
+    const frame = new Container();
+    for (const tile of crops) {
+      const crop = new Sprite(cropOf(texture, tile.source, tile.turned === true));
+      crop.anchor.set(0.5);
+      crop.width = tile.rect.width;
+      crop.height = tile.rect.height;
+      if (tile.flipX) crop.scale.x = -crop.scale.x;
+      if (tile.flipY) crop.scale.y = -crop.scale.y;
+      crop.position.set(tile.rect.x - laid.x + tile.rect.width / 2, tile.rect.y - laid.y + tile.rect.height / 2);
+      frame.addChild(crop);
+    }
+    part = frame;
   } else if (laid.kind === 'slices') {
     const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
     const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });
