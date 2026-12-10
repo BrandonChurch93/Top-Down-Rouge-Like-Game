@@ -953,6 +953,7 @@ THE SWEEP, BATCH Y (src/sim/rider/way-out.ts, 104 exact changes): RUN, MEASURED 
 the 52 rider files and the clause file (735 tests), src clean after it: 69 red, 35 survive. NOT DONE: the
 survivors against the two files outside the fast set (way-out-door.test.ts, way-out-door-rides.test.ts), the
 reading beside the plan's lines, the tests. Batches L, Q, U: not run.
+
 ## Dec 9, 2026, 2:30 PM MT: THE CURE OF THE RIM'S HAIR, AND ONE HEAD FOR ROUND B (the lead's rf21 of 1:51 PM): b9224720 MERGED INTO 351ff264
 
 Branch `agent/rider-field-round-b`: the merge 8b88c83b9b12f75905c0223f5ff3f88858170070 (tree 5c92e008) of

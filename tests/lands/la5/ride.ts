@@ -12,9 +12,16 @@
 // what the rules, the rider or the start throw is kept in `thrown`", and is read back here. Any other throw
 // of a ride is thrown on, so that a ride that broke fails its test with its own words.
 //
+// A STEER (the keeper's rows O2496 and O2497: what a card does only where the rider stands just so is owed a
+// test that brings it about) takes the reins from the test rider for the steps it answers: the `steer` among
+// the step's inputs is the steer's, every other input (an answer to a hand, a facing) stays the rider's, and
+// when the steer lets go the rider's last steering is said again. It is an input as a player gives one: no
+// body is placed, no clock is set, no health is written.
+//
 // No number of the game is typed: the levels, the seeds and the windows are read from their files.
 import * as simIndex from '../../../src/sim/index';
-import type { LevelId, SimEvent, State } from '../../../src/sim/contract/index';
+import { STEER_GRID } from '../../../src/sim/contract/index';
+import type { InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import type { SimApi } from '../../../bots/command';
 import { TEST_RIDER, levelRide, levelsSetup, rideWindows } from '../../../bots/levels-ride';
 import type { LevelRide } from '../../../bots/levels-ride';
@@ -30,6 +37,22 @@ export const STOP = 'tests/lands/la5/ride.ts: the watch ended the ride';
 
 /** What is asked at the end of every step: the state as it stands and the step's events. True ends the ride. */
 export type Watch = (state: State, events: readonly SimEvent[]) => boolean | void;
+
+/**
+ * What is asked before every step: the way to ride on it, a direction of any length (its length is not read:
+ * he rides at full tilt), `STAND` to stand, or null to leave the step to the test rider.
+ */
+export type Steer = (state: State) => Vec | null;
+
+/** The steer's word for standing still. */
+export const STAND: Vec = { x: 0, y: 0 };
+
+/** A way as a `steer` input on the grid of the contract, at full tilt; no minus zero goes into an input. */
+function steerOf(way: Vec): InputBody {
+  const long = Math.hypot(way.x, way.y);
+  if (!(long > 0)) return { type: 'steer', x: 0, y: 0 };
+  return { type: 'steer', x: Math.round((way.x / long) * STEER_GRID) + 0, y: Math.round((way.y / long) * STEER_GRID) + 0 };
+}
 
 /** The data the rides are made on. */
 export const landData = data;
@@ -48,15 +71,26 @@ export function windowNames(): string[] {
 /**
  * Ride a level of the land to its end, or to the step at which the watch answers true. `windowName`: a window
  * of config/showcase.json; the first when not given (the one the levels' table of the land is printed for).
+ * `steer`: the steer that may take the reins (above); none when not given, and the ride is the test rider's.
  */
-export function rideLevel(level: LevelId, watch: Watch, windowName?: string): LevelRide {
+export function rideLevel(level: LevelId, watch: Watch, windowName?: string, steer?: Steer): LevelRide {
   const watched: SimApi = {
     ...simIndex,
     createSim: (...args) => {
       const sim = simIndex.createSim(...args);
       const step = sim.step.bind(sim);
-      sim.step = (inputs) => {
-        const report = step(inputs);
+      /** The test rider's last steering, and whether the steer held the reins on the step before. */
+      let riders: InputBody | null = null;
+      let held = false;
+      sim.step = (inputs = []) => {
+        const said = inputs.find((i) => i.type === 'steer');
+        if (said) riders = said;
+        const way = steer ? steer(sim.state) : null;
+        let given = inputs;
+        if (way !== null) given = [...inputs.filter((i) => i.type !== 'steer'), steerOf(way)];
+        else if (held && !said && riders) given = [...inputs, riders];
+        held = way !== null;
+        const report = step(given);
         if (watch(sim.state, report.events) === true) throw new Error(STOP);
         return report;
       };

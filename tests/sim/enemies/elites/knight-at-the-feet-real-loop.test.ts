@@ -1,0 +1,157 @@
+// A KNIGHT AT THE HOUNDMASTER'S FEET ON THE REAL LOOP: THE LEVEL HE FIRST COMES ON, WHEN HE COMES, WHAT HE PLAYS.
+// A MEASURE, AND THE PLAN'S OWN LINES HELD.
+//
+// WHY: ./knight-at-the-feet.test.ts measures on the bed of one elite that five of the sixteen have no card for
+// a knight kept nearer than every least range their cards name. The one a player meets first is the
+// Houndmaster, the second named elite of Land 1 (game-plan/ENEMIES-elites.md l.64; l.74 Kennel Call "between
+// 2.20 and 5.00 L", l.85 Chain-Collar Lash "within 1.20 to 3.40 L"): by the plan's slots
+// (game-plan/ENEMIES-behaviours.md l.676 to l.684, "Body per clock slot") Level 1 of a land sends its first
+// named elite alone (E1) and Level 2 opens with its second (E2, slot 1). The lead, Dec 9, 2026, 10:52 PM MT:
+// "No cure: the game does what the plans lines say; whether a knight may stand inside the least reach of
+// every card is the plans question and goes to Brandon with a recommendation." What that review needs and
+// no line held: what a knight who rides at him meets on the real loop. This file rides it and says so in
+// its log.
+//
+// THE RIDES: the first level of the data that sends him, found by the director's own reading of those slots
+// (eliteSlotBodies; on this data LA1.2), as the app lays a ride of it (the bed's
+// start with the level's id and loan), on the real modules, under the bed's guards at every tick, kept
+// alive, on the bed's first seed, at a view of 1 BY NAME (ZOOM_NONE: the test is not about the view). Two
+// riders: THE KNIGHT AT THE FEET (the bed's fighter, who from the first asking a named elite is on the field
+// steers at the nearest such body, round a solid as the bed's riders go round one) and THE FIGHTER as he is.
+//
+// HELD, of both rides: the ride ends by a Clear inside its cap with no fault; the Houndmaster comes; and no
+// card that names a least range begins with the rider nearer than it (the plan's When; the watcher sees a
+// card no sooner than its first tick, and the rider may have ridden since, a stride a tick: that is the
+// slack). Of the knight at the feet too: he does come nearer than every least range of the Houndmaster's cards.
+// SAID IN THE LOG, held by no expect: each named elite that came, the second of the ride it came in, how long
+// the rider stood nearer than every least range of his cards, and each card he began.
+// No number of the game is typed: the level is found, the ranges are read by their keys.
+import { describe, expect, it } from 'vitest';
+import { STEER_GRID, ZOOM_NONE, levelId, ticksOf } from '../../../../src/sim/index';
+import type { InputBody, LevelData, RunStart, State } from '../../../../src/sim/index';
+import { loanAt } from '../../../../src/sim/cards/index';
+import { eliteSlotBodies } from '../../../../src/sim/director/index';
+import { eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { BED_SEEDS, FightRider, bedRun, clearSteer, data, start } from '../../integration/bed';
+import type { BedRider } from '../../integration/bed';
+import { idByName, PLAYS } from './bed';
+
+/** The time limit of one test of this file, in the machine's milliseconds: it rides the real loop (the lead's rule of Dec 4, 2026: "at least 240,000 for a test that rides the real loop"). No number of the game. */
+const LIMIT_MS = 480_000;
+/** Counts of the test, no number of the game. */
+const NONE = 0;
+/** The cap of a ride in the level's lengths, as the bed's own CAP_STEPS: a bound, not a figure of a rule. */
+const CAP_LENGTHS = 2;
+/** The bed's first seed. */
+const SEED = BED_SEEDS[NONE];
+/** The first and the second of a pair (a steer's x and y) and the first of a list. Places, no number of the game. */
+const FIRST = 0;
+const SECOND = 1;
+/** The seconds of a minute, to say a tick as a clock. */
+const MINUTE_S = 60;
+/** The elite of this file. */
+const HOUNDMASTER = 'Houndmaster';
+
+/** The sixteen by the bed's plays ("<card>, <elite>"): each elite's body id and his cards' headings. */
+const HEADINGS = PLAYS.map((p) => p.heading);
+const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
+const nameOf = (heading: string): string => heading.slice(NONE, heading.indexOf(','));
+const BODY_NAMES = new Map<string, string>([...new Set(HEADINGS.map(eliteOf))].map((elite) => [idByName(elite).id as string, elite]));
+/** The least range a card names ("Rider within 1.20 to 3.40 L": `rangeFrom_L`), or none. */
+const least = (heading: string): number => (eliteHas(heading, 'rangeFrom_L') ? eliteNumber(heading, 'rangeFrom_L') : NONE);
+/** Nearer than this the rider is nearer than every least range the elite's cards name; none when no card of his names one. */
+function feetOf(elite: string): number {
+  const leasts = HEADINGS.filter((h) => eliteOf(h) === elite).map(least).filter((d) => d > NONE);
+  return leasts.length === NONE ? NONE : Math.min(...leasts);
+}
+
+/** A card a named elite began, as the watcher first saw it: its heading, the tick its tell began, the tick it was seen, and how far the rider stood from the body then, in L. */
+interface Cast { card: string; since: number; seen: number; away: number }
+/** A named elite of the ride: who, the ticks he was first and last seen on, the askings the rider stood nearer than every least range of his cards, those of them on which he played no card, and his cards. */
+interface Seen { elite: string; from: number; to: number; nearest: number; atFeet: number; idleAtFeet: number; last: string; casts: Cast[] }
+
+type Who = 'the knight at the feet' | 'the fighter';
+
+/** The bed's fighter, watched; as 'the knight at the feet' he steers at the nearest named elite while one is on the field. It writes nothing. */
+class Watcher implements BedRider {
+  private readonly fighter = new FightRider();
+  readonly seen = new Map<number, Seen>();
+
+  constructor(private readonly who: Who) {}
+
+  inputs(state: State): InputBody[] {
+    let near = Infinity;
+    let way: readonly [number, number] | null = null;
+    for (const e of state.enemies) {
+      if (e.form !== 'namedElite' || e.gone) continue;
+      const elite = BODY_NAMES.get(e.body as string) ?? `a body of no name (${String(e.body)})`;
+      const dx = e.pos.x - state.rider.pos.x;
+      const dy = e.pos.y - state.rider.pos.y;
+      const d = Math.hypot(dx, dy);
+      const s = this.seen.get(e.id) ?? { elite, from: state.clock.tick, to: state.clock.tick, nearest: d, atFeet: NONE, idleAtFeet: NONE, last: '', casts: [] };
+      this.seen.set(e.id, s);
+      s.to = state.clock.tick;
+      s.nearest = Math.min(s.nearest, d);
+      const card = e.act?.card ?? '';
+      if (card !== '' && card !== s.last) s.casts.push({ card, since: e.act!.since, seen: state.clock.tick, away: d });
+      s.last = card;
+      if (d < feetOf(elite)) {
+        s.atFeet += 1;
+        if (card === '') s.idleAtFeet += 1;
+      }
+      if (d > NONE && d < near) {
+        near = d;
+        way = [dx / d, dy / d];
+      }
+    }
+    const ridden = this.fighter.inputs(state);
+    if (this.who === 'the fighter' || state.run.overlay !== null || way === null) return ridden;
+    // Round a solid as the bed's riders go round one; `+ 0` so that no minus zero goes into an input.
+    const [x, y] = clearSteer(state, way[FIRST], way[SECOND]) ?? way;
+    return [{ type: 'steer', x: Math.round(x * STEER_GRID) + 0, y: Math.round(y * STEER_GRID) + 0 }];
+  }
+}
+
+/** A tick as the ride's minute and second. */
+function clockOf(tick: number): string {
+  const s = Math.floor(tick / data.stepHz);
+  return `${Math.floor(s / MINUTE_S)}:${String(s % MINUTE_S).padStart(2, '0')}`;
+}
+
+/** The level he first comes on: the first of the data's levels, in their order, one of whose elite slots the director's reading of the plan gives to him as a named body. */
+function levelOfHis(): LevelData {
+  for (const land of data.tables.levels) {
+    for (const row of land.levels) {
+      const level = data.level(levelId({ land: land.number, level: row.level }));
+      if (eliteSlotBodies(level.landCode, level.level).some((slot) => slot.named && slot.name === HOUNDMASTER)) return level;
+    }
+  }
+  throw new Error(`No level of the data sends the ${HOUNDMASTER}`);
+}
+
+describe(`a knight at the ${HOUNDMASTER}'s feet on the real loop, on the level he first comes on (ENEMIES-elites.md l.74, l.85; ENEMIES-behaviours.md l.676 to l.684)`, () => {
+  for (const who of ['the knight at the feet', 'the fighter'] as const) {
+    it(`MEASURE, ${who}: the ride ends by a Clear under the bed's guards with no fault; the ${HOUNDMASTER} comes; no card that names a least range begins with the rider nearer than it; who came and what he played is said in the log`, () => {
+      const level = levelOfHis();
+      const begin: RunStart = { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
+      const cap = CAP_LENGTHS * ticksOf(level.lengthS);
+      const watcher = new Watcher(who);
+      const run = bedRun(`${who} on ${level.id}, seed ${SEED}, a view of 1, the named elites watched`, SEED, watcher, { start: begin, capSteps: cap });
+      const stride = data.number('knight_ride_speed_L_s') / data.stepHz;
+      const all = [...watcher.seen.values()];
+      const said = all.map((s) => `${s.elite}, seen from ${clockOf(s.from)} (tick ${s.from}) to ${clockOf(s.to)} (tick ${s.to}); the rider no nearer than ${s.nearest.toFixed(2)} L of him; nearer than every least range of his cards (${feetOf(s.elite)} L) on ${s.atFeet} askings, on ${s.idleAtFeet} of them no card of his under way; his cards: ${s.casts.length === NONE ? 'NONE' : s.casts.map((c) => `${nameOf(c.card)} at ${clockOf(c.since)} (the rider ${c.away.toFixed(2)} L of him)`).join(', ')}`);
+      console.log(`MEASURE, ${who} on ${level.id}, seed ${SEED}: ${run.steps} steps of a cap of ${cap} (${clockOf(run.steps)}), the end ${run.file.end?.route ?? 'none'}, faults ${run.faultCount}; ${all.length} named elites:\n  ${said.join('\n  ')}`);
+      expect(run.capped, run.faults.join('\n')).toBe(false);
+      expect(run.file.end?.route).toBe('clear');
+      expect(run.faults, `${level.id}: ${run.faultCount} faults`).toEqual([]);
+      const his = all.filter((s) => s.elite === HOUNDMASTER);
+      expect(his.length, `${HOUNDMASTER}s on ${level.id}`).toBeGreaterThan(NONE);
+      for (const s of all) {
+        for (const c of s.casts) {
+          if (least(c.card) > NONE) expect(c.away, `${c.card} begun on tick ${c.since}, seen on ${c.seen}: the rider no nearer than its least range`).toBeGreaterThanOrEqual(least(c.card) - stride * (c.seen - c.since + 1));
+        }
+      }
+      if (who === 'the knight at the feet') expect(his.reduce((sum, s) => sum + s.atFeet, NONE), `askings with the rider nearer than ${feetOf(HOUNDMASTER)} L of the ${HOUNDMASTER}`).toBeGreaterThan(NONE);
+    }, LIMIT_MS);
+  }
+});

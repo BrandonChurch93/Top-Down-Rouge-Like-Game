@@ -1,0 +1,66 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_ref_pages.py",
+ "tree": "c4cf3f5a055fec21fad9fbb502d1bacaa98957cc",
+ "the_old_sheet": {
+  "file": "Dusk Knight - Floor reference take 2 beside LA1 at game size and 200 percent - 3416x2088.png",
+  "commit": "acfa0275ce45b131063be45ca603ae7098938d94",
+  "blob": "9ea5b2692dd13645453f50bb3b11f148480b551c",
+  "sha256": "d5290cbeb981dd507ec5155e37772bc9e242b3b4c6768cda55cc029898454951",
+  "bytes": 11324080,
+  "size": [
+   3416,
+   2088
+  ]
+ },
+ "the_cut_rows": {
+  "head": [
+   0,
+   68
+  ],
+  "upper": [
+   68,
+   1073
+  ],
+  "lower": [
+   1073,
+   2088
+  ]
+ },
+ "takes_made": 0,
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Floor reference take 2 beside LA1, the sheet of Dec 3 in two pages, page 1 of 2, at the game's size - 3416x1375.jpg",
+   "bytes": 1778775,
+   "quality": 92,
+   "size": [
+    3416,
+    1375
+   ],
+   "the_old_sheets_rows": [
+    [
+     0,
+     1073
+    ]
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Floor reference take 2 beside LA1, the sheet of Dec 3 in two pages, page 2 of 2, at 200 percent - 3416x1385.jpg",
+   "bytes": 1227216,
+   "quality": 92,
+   "size": [
+    3416,
+    1385
+   ],
+   "the_old_sheets_rows": [
+    [
+     0,
+     68
+    ],
+    [
+     1073,
+     2088
+    ]
+   ]
+  }
+ ]
+}

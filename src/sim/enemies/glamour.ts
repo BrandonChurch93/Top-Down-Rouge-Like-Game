@@ -33,8 +33,8 @@
 import { CLOCKWISE, addHazard, isHoled, shapeHits, touchesHoled } from '../contract/index';
 import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec, WeaponShape } from '../contract/index';
 import { hypot } from '../../core/math';
-import { enemyCardNumber } from '../../data/index';
-import { measure, rosterBody } from './bodies';
+import { landRuleAttackNumber } from '../../data/index';
+import { rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hasRoom, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
 import { carries, inView, onFloor, ruleCap, ruleInPlay } from './landrule';
@@ -189,23 +189,20 @@ function wayOf(state: State, host: Host, e: Enemy, dx: number, dy: number): numb
   return isGiant(e) ? giantWay(state, e, dx, dy) : host.way(e, dx, dy);
 }
 
-/** A measure of the card by its place among the measures of one unit in one field. */
-function placed(field: string, unit: string, n: number): number {
-  const v = measure(cardOf(CARD), field, unit, n);
-  if (v === null) throw new Error(`The card "${CARD}" holds no ${unit} ${n} in its ${field}`);
-  return v;
-}
-
 /**
- * The rule's measures. PICK (the data names one measure of this card, its Recovery's `time_s`, which is
- * `GlamourDissolve`; `GlamourOffset`, `GlamourClearance`, `GlamourAppear` and `GlamourStep` are no settings
- * and no named measures): the four are read by place, as the frame reads a card outside the views
- * (bodies.ts, CARD_READS): the When's first length ("`GlamourOffset` 0.75 L") and second ("`GlamourClearance`
- * 0.10 L", l.594), the Tell's first time ("`GlamourAppear` 0.25 s") and second ("`GlamourStep` 0.22 s",
- * l.595). To undo: the four places below, when the data names them.
+ * The rule's measures, each asked of the data by its name (views.landRuleAttacks, `landRuleAttackNumber`; the
+ * map's row O1882): `GlamourOffset` and `GlamourClearance` of the card's When (l.594), `GlamourAppear` and
+ * `GlamourStep` of its Tell (l.595), and `GlamourDissolve`, the time of its Recovery. No measure of the card
+ * is read by its place on it: the view names all five (tests/sim/enemies/land-rule-measures-by-name.test.ts).
  */
 export function glamourMeasures(): { offset: number; clearance: number; appear: number; step: number; dissolve: number } {
-  return { offset: placed('When', 'L', 0), clearance: placed('When', 'L', 1), appear: placed('Tell', 's', 0), step: placed('Tell', 's', 1), dissolve: enemyCardNumber(CARD, 'Recovery', 'time_s') };
+  return {
+    offset: landRuleAttackNumber(CARD, 'offset_L'),
+    clearance: landRuleAttackNumber(CARD, 'clearance_L'),
+    appear: landRuleAttackNumber(CARD, 'appear_s'),
+    step: landRuleAttackNumber(CARD, 'step_s'),
+    dissolve: landRuleAttackNumber(CARD, 'dissolve_s'),
+  };
 }
 
 /**

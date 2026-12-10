@@ -31,7 +31,7 @@ interface Dive extends JsonObject {
   until: Tick; fromX: number; fromY: number;
   /** The foes this dive has hit. */
   taken: number[];
-  /** Taken when the dive starts (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
+  /** Taken when the dive starts (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
   damage: number; step: number; radius: number; shock: boolean; bolt: number; boltRadius: number;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added the falcon, and its round. */
   share: number; extra: boolean; round: number;

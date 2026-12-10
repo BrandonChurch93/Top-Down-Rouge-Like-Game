@@ -1,0 +1,5968 @@
+{
+ "main": "988badfc",
+ "head": "8a9cb3d5",
+ "page": {
+  "commit": "8a9cb3d5746cc1bf6feaeddc78100d6d3734bc4d",
+  "dirty": true,
+  "made": "Dec 9, 2026, 8:19 PM MT",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)"
+ },
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "leaves": [
+  {
+   "file": "Dusk Knight - Frostfire Maelstrom in the game, the darkest floor, upright phone - main 988badfc - 4734x3418.jpg",
+   "bytes": 2932087,
+   "quality": 63,
+   "size": [
+    4734,
+    3418
+   ],
+   "cells": 12,
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "floorLight": [
+    121.02979999999998,
+    127.1796
+   ]
+  },
+  {
+   "file": "Dusk Knight - Frostfire Maelstrom in the game, the darkest floor, computer - main 988badfc - 4830x2938.jpg",
+   "bytes": 2915213,
+   "quality": 66,
+   "size": [
+    4830,
+    2938
+   ],
+   "cells": 18,
+   "level": "LA1.1",
+   "window": "wide",
+   "floorLight": [
+    121.91959999999999,
+    127.11899999999999
+   ]
+  },
+  {
+   "file": "Dusk Knight - Frostfire Maelstrom in the game, the palest paving, upright phone - main 988badfc - 4734x3418.jpg",
+   "bytes": 2936360,
+   "quality": 61,
+   "size": [
+    4734,
+    3418
+   ],
+   "cells": 12,
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "floorLight": [
+    132.9542,
+    143.3284
+   ]
+  },
+  {
+   "file": "Dusk Knight - Frostfire Maelstrom in the game, the palest paving, computer - main 988badfc - 4830x2938.jpg",
+   "bytes": 2922719,
+   "quality": 69,
+   "size": [
+    4830,
+    2938
+   ],
+   "cells": 18,
+   "level": "LA1.5",
+   "window": "wide",
+   "floorLight": [
+    120.55589999999998,
+    143.31239999999997
+   ]
+  }
+ ],
+ "scratch": "the rules' word `what` of the two rings (weapons 40ec45d0, scene 7f9e7675), the frames fx-horn/front-a and front-b in the common pack, frostfire_maelstrom off the list of looks that wait; never pushed",
+ "covered": {
+  "phoneUpright": [
+   1,
+   24
+  ],
+  "wide": [
+   0,
+   36
+  ]
+ },
+ "rings": {
+  "ice": {
+   "read": 44,
+   "of": 44,
+   "worstPx": 6.163951977126141,
+   "meanPx": 1.5663636263599385,
+   "coverLeast": 0.8539936941671046,
+   "coverMean": 0.9594365143193777,
+   "innerMean": 6.629063179704961,
+   "outerMean": -3.608316652777663
+  },
+  "fire": {
+   "read": 15,
+   "of": 16,
+   "worstPx": 2.4825750652090823,
+   "meanPx": 1.3960253366735722,
+   "coverLeast": 0.2937697160883281,
+   "coverMean": 0.602016204619313,
+   "innerMean": 12.155185008672776,
+   "outerMean": -6.435806585651423
+  },
+  "ice kept": {
+   "read": 9,
+   "of": 16,
+   "worstPx": 4.593398683548151,
+   "meanPx": 1.9815460412508665,
+   "coverLeast": 0.11139657848355444,
+   "coverMean": 0.1497892946709303,
+   "innerMean": 11.385960977294117,
+   "outerMean": -18.03743739388235
+  }
+ },
+ "iceGone": {
+  "stills": 7,
+  "sceneKeepsSteps": 6,
+  "latestStepFound": 4
+ },
+ "cells": [
+  {
+   "file": "la1-1-phoneUpright-base-alone-a03.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 4,
+   "age": 3,
+   "tick": 4,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "947e5f78731b897bcb6e3154872dd824c94f187bc91d8bc7bf3fcc3dbb1635cc",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "ae2757b11e6f7db2761cc5d0a6315cd168bb19cdf3558ebd98abd8a770a026dc",
+   "pixelsSha256": "2b44d973dec7978bf92488e84356c034516e362e3a0b25596880bcd3f45dce5d",
+   "differsFromBare": 33066,
+   "bareSha256": "eb73bbff8e08a3e36e4e56744ab3074be194f3558ae3b6393fa7e201cd16bbd1",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.47657370176671066,
+      -0.8811155310621643
+     ],
+     "offsetPx": 1.0017420188324864,
+     "radius": 67.61026409190424,
+     "inner": 41.8,
+     "outer": 94.25,
+     "rulesInner": 34.29037945921261,
+     "rulesOuter": 98.58484094523625,
+     "which": "ice",
+     "cover": 0.9499478623566214
+    }
+   ],
+   "icePixels": 23390,
+   "firePixels": 5,
+   "floorLight": 126.05999999999999,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-a16.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 17,
+   "age": 16,
+   "tick": 17,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "8590486ec4066bfe0e6085d99e335061a09d5b88a8a08992f5b52a8dabd2c060",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     1.1333333333333333,
+     1.6333333333333333,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "beb01c12824ffb9f54f7e2e4f32282cd9b63b33a653a6b843ab7ca0e66d6ae3d",
+   "pixelsSha256": "e3b008923b46ab000d314e2ca3c404ab1278b97bdd268a5d065015cf40893b63",
+   "differsFromBare": 94442,
+   "bareSha256": "2347ef8c2b72161428bd61d59de42f10a98d23666075a773248e1f0096ae4e48",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.2973706117994652,
+      -0.3337569383789969
+     ],
+     "offsetPx": 0.4470156313576851,
+     "radius": 181.3003840731852,
+     "inner": 153.4074358100394,
+     "outer": 209.2574358100394,
+     "rulesInner": 145.7341127016536,
+     "rulesOuter": 210.02857418767726,
+     "which": "ice",
+     "cover": 0.9999164973418321
+    }
+   ],
+   "icePixels": 77839,
+   "firePixels": 0,
+   "floorLight": 126.05959999999999,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-a35.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 36,
+   "age": 35,
+   "tick": 36,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "a2c2f5cb3c23e9dd26a2bc60130a61ab2a2c29831ceadc4afdd4ba13fb1c6aa8",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "6b7486a546f14163ad8f88543239129af1830380c1812ebef4b203ca7b0ba6dc",
+   "pixelsSha256": "9fd92d236325b1147a7110ea8c60ec4a5c715aef066d9212879935ac88872213",
+   "differsFromBare": 178402,
+   "bareSha256": "4078398daa9e7f3808d4de7f90d1ace3df9115ed8e7820e02f82ea5083053eb4",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.3773984088833231,
+      -0.45321506071763906
+     ],
+     "offsetPx": 0.5897740671553449,
+     "radius": 343.66021693035657,
+     "inner": 315.73673824129935,
+     "outer": 371.98673824129935,
+     "rulesInner": 308.61341513291353,
+     "rulesOuter": 372.90787661893717,
+     "which": "ice",
+     "cover": 0.9999854729288028
+    }
+   ],
+   "icePixels": 147507,
+   "firePixels": 0,
+   "floorLight": 126.0636,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-a39.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 40,
+   "age": 39,
+   "tick": 40,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "65339df9cc28707df8def50f37a63cba8ef2af4ba2f9a9639a04151dc2829c50",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "395f6f043536a1d00cb275f61120be4506d73637d2e0ec8825601278ffde6ea2",
+   "pixelsSha256": "3af4176ad318d35559c00cf576016a5954e53f4d0068983600920ea63aae7e38",
+   "differsFromBare": 189161,
+   "bareSha256": "381ec9c7e2261a59939267c0537c3a285248f94a599906dfcdfcae38330915a3",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 53,
+     "of": 72,
+     "read": true,
+     "kept": 52,
+     "emptyRound": 20.0,
+     "offset": [
+      -1.356307608083057,
+      1.0007056441311875
+     ],
+     "offsetPx": 1.685521318150559,
+     "radius": 336.972510835467,
+     "inner": 322.48673824129935,
+     "outer": 350.6367382412993,
+     "rulesInner": 308.61341513291353,
+     "rulesOuter": 372.90787661893717,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      589.5,
+      480.31999999999994
+     ],
+     "cover": 0.16738817786945973
+    },
+    {
+     "rays": 44,
+     "of": 72,
+     "read": true,
+     "kept": 44,
+     "emptyRound": 35.0,
+     "offset": [
+      1.0405687824568304,
+      1.4957337253248966
+     ],
+     "offsetPx": 1.8220874754242682,
+     "radius": 66.52527304491602,
+     "inner": 54.25,
+     "outer": 79.9,
+     "rulesInner": 34.29037945921261,
+     "rulesOuter": 98.58484094523625,
+     "which": "fire",
+     "cover": 0.31301206614032473
+    }
+   ],
+   "icePixels": 23076,
+   "firePixels": 5084,
+   "floorLight": 126.06120000000001,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-a03.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15260,
+   "age": 3,
+   "tick": 14836,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "46ac8916693449749c05afebb813cde37f643ba3c5f9a49ba2f44278f02839b7",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    722,
+    1179,
+    960
+   ],
+   "knight": [
+    583.5167061560006,
+    480.059035649635
+   ],
+   "pxPerL": 103.06103020179462,
+   "camera": {
+    "x": 6.641732184204135,
+    "y": -3.3097823824219725,
+    "w": 11.439823546218246,
+    "h": 24.800838833022762
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 22,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 15257,
+    "lastStep": 15328,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 28,
+    "bodiesMean": 7.652777777777778,
+    "inViewMax": 71,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "53a87c1882dd0797f62d63cd0a431297650eab31c63ec0a8d2c33478c378f5cc",
+   "pixelsSha256": "e4e44e9e112a92da12f25ecce9807c5e0a8c11070fc5ae6bc4d77f7f55254c70",
+   "differsFromBare": 21110,
+   "bareSha256": "3c7b875776030c927133f097667bc0b026700fc30d1c637c833654ae1782bedd",
+   "iceLastStep": 15292,
+   "measured": [
+    {
+     "rays": 59,
+     "of": 72,
+     "read": true,
+     "kept": 59,
+     "emptyRound": 70.0,
+     "offset": [
+      -0.725228020088025,
+      -0.5956885455045153
+     ],
+     "offsetPx": 0.938509735893071,
+     "radius": 53.693164422749305,
+     "inner": 33.9,
+     "outer": 75.6,
+     "rulesInner": 27.482941387145228,
+     "rulesOuter": 79.01345648804254,
+     "which": "ice",
+     "cover": 0.8932320361885983
+    }
+   ],
+   "icePixels": 11049,
+   "firePixels": 713,
+   "floorLight": 124.62799999999999,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-a16.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15273,
+   "age": 16,
+   "tick": 14849,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "f6e3474eedb0e6831f1bac62f6118f32694d971bea8f37d4e7f1ed25af715107",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    733,
+    1179,
+    960
+   ],
+   "knight": [
+    592.3924580726414,
+    479.9153286386613
+   ],
+   "pxPerL": 103.03771442262327,
+   "camera": {
+    "x": 6.345003472922061,
+    "y": -3.923059852218782,
+    "w": 11.442412194472505,
+    "h": 24.806450864352605
+   },
+   "rings": [
+    [
+     1.1333333333333333,
+     1.6333333333333333,
+     "ice"
+    ]
+   ],
+   "bodies": 16,
+   "markShare": 0,
+   "speed": 1.9999999999999998,
+   "volley": {
+    "firstStep": 15257,
+    "lastStep": 15328,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 28,
+    "bodiesMean": 7.652777777777778,
+    "inViewMax": 71,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "563ddeb849c12224018e20e15158f9869b8f1929e7a7bedb0ba7206dfeef4225",
+   "pixelsSha256": "73848e7791135a52f9954fb2169c3c2026b186f1a079ab12c565f91a7acb9b95",
+   "differsFromBare": 59887,
+   "bareSha256": "44014e6174d59f1c38c9e12af23399c5825e77581aa8df4383c2cac997d2d74b",
+   "iceLastStep": 15292,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 70,
+     "emptyRound": 10.0,
+     "offset": [
+      0.17294035746306236,
+      0.6977251036474854
+     ],
+     "offsetPx": 0.7188384293423287,
+     "radius": 144.09667695717795,
+     "inner": 122.06476201885272,
+     "outer": 166.71476201885275,
+     "rulesInner": 116.7760763456397,
+     "rulesOuter": 168.29493355695132,
+     "which": "ice",
+     "cover": 0.9613575778591708
+    }
+   ],
+   "icePixels": 43361,
+   "firePixels": 61,
+   "floorLight": 125.4916,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-a35.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15292,
+   "age": 35,
+   "tick": 14868,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "37aff40c8fa300d61f39f2f5eca5138db26864e8c2f63d2386e90292612614ce",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    719,
+    1179,
+    960
+   ],
+   "knight": [
+    599.3679141125021,
+    479.69134065298476
+   ],
+   "pxPerL": 103.00369726911003,
+   "camera": {
+    "x": 5.864211588248767,
+    "y": -3.6719671462610433,
+    "w": 11.44619107137208,
+    "h": 24.814643238699777
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 15257,
+    "lastStep": 15328,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 28,
+    "bodiesMean": 7.652777777777778,
+    "inViewMax": 71,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "7e5e3587832312eb1379ee7941cd7b7b4ffdc3b464fc68f86b7a780e2e0e3a6f",
+   "pixelsSha256": "8018eb8f5bdcade5a92bbafd29059d271f790d1ab5bd1b6e3d07f4f0460ceb2b",
+   "differsFromBare": 112024,
+   "bareSha256": "fec7c5d518f219d2542e1862428249b3bac5d1b2ca8d869478ed2598fbfb6cae",
+   "iceLastStep": 15292,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 69,
+     "emptyRound": 15.0,
+     "offset": [
+      -1.0872128335934121,
+      -0.8095704835386641
+     ],
+     "offsetPx": 1.3555206060208906,
+     "radius": 274.7763403083176,
+     "inner": 252.90776426513105,
+     "outer": 297.707764265131,
+     "rulesInner": 247.20887344586407,
+     "rulesOuter": 298.7107220804191,
+     "which": "ice",
+     "cover": 0.9237647857830098
+    }
+   ],
+   "icePixels": 72986,
+   "firePixels": 390,
+   "floorLight": 127.1796,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-a39.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15296,
+   "age": 39,
+   "tick": 14872,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "9a5d8b098dcf7600f8785557df80bb3cf505ae2670b5ba7ee6d7bb6d2847820e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    717,
+    1179,
+    960
+   ],
+   "knight": [
+    602.6391077149747,
+    480.4865446499823
+   ],
+   "pxPerL": 102.99654481684483,
+   "camera": {
+    "x": 5.606917309939179,
+    "y": -3.5986305535398944,
+    "w": 11.446985936242566,
+    "h": 24.816366457197624
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 15257,
+    "lastStep": 15328,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 28,
+    "bodiesMean": 7.652777777777778,
+    "inViewMax": 71,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "cb484587790321d702ae0fc06ed3461aa1d92c1bfea18482896a706bb50d6048",
+   "pixelsSha256": "9924b455c6c03595cd467d857c66c7985f0da9668fba52626ff1367a21bac220",
+   "differsFromBare": 120617,
+   "bareSha256": "733ec878f6f384ccc310bc73f3aba139d1d0eee4048a62440da6d5355a6ee1b5",
+   "iceLastStep": 15292,
+   "measured": [
+    {
+     "rays": 45,
+     "of": 72,
+     "read": true,
+     "kept": 36,
+     "emptyRound": 45.0,
+     "offset": [
+      2.6220983099095747,
+      0.8340507309673058
+     ],
+     "offsetPx": 2.751552319811082,
+     "radius": 269.4029280260339,
+     "inner": 258.0927441153741,
+     "outer": 280.5927441153741,
+     "rulesInner": 247.19170756042757,
+     "rulesOuter": 298.68997996885,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      625.8676505635021,
+      474.14343209153185
+     ],
+     "cover": 0.15406825335718652
+    },
+    {
+     "rays": 45,
+     "of": 72,
+     "read": true,
+     "kept": 45,
+     "emptyRound": 35.0,
+     "offset": [
+      -0.32385061068589494,
+      1.9253224199385954
+     ],
+     "offsetPx": 1.9523692373011403,
+     "radius": 52.775328547198285,
+     "inner": 43.3,
+     "outer": 63.4,
+     "rulesInner": 27.46574528449195,
+     "rulesOuter": 78.96401769291437,
+     "which": "fire",
+     "cover": 0.29863045496750235
+    }
+   ],
+   "icePixels": 14030,
+   "firePixels": 4410,
+   "floorLight": 126.83509999999998,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-a06.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7387,
+   "age": 6,
+   "tick": 7207,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "1a141ac39d9dec85a0243bda0b18dc121e1a7028f952698a07b6ceca43e2cccb",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    714,
+    1179,
+    960
+   ],
+   "knight": [
+    584.142279825305,
+    480.45330371985324
+   ],
+   "pxPerL": 120.21185009808029,
+   "camera": {
+    "x": 7.506959653770494,
+    "y": 1.8122468681860324,
+    "w": 9.807685340821719,
+    "h": 21.26246287628525
+   },
+   "rings": [
+    [
+     0.4666666666666667,
+     0.9666666666666667,
+     "ice"
+    ]
+   ],
+   "bodies": 3,
+   "markShare": 0.74,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.6111111111111112,
+    "inViewMax": 17,
+    "markShareMax": 1,
+    "markPartSteps": 58,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "af89394fb1672da708796eae8fa866a56d8808c1dc9e5867df7ecda325b30366",
+   "pixelsSha256": "4ceb233348ec292b1467258968217453ab7dce01fd0313750aefabf8dc895ad4",
+   "differsFromBare": 43899,
+   "bareSha256": "909417d13e0a42e9e9c2a8955217f2f29453797188a58db7335cd92fba6fa503",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 69,
+     "of": 72,
+     "read": true,
+     "kept": 68,
+     "emptyRound": 20.0,
+     "offset": [
+      0.3344182573713397,
+      -1.510325760852993
+     ],
+     "offsetPx": 1.5469064208152528,
+     "radius": 85.84634780088858,
+     "inner": 67.03530834968005,
+     "outer": 104.63530834968006,
+     "rulesInner": 56.09886337910414,
+     "rulesOuter": 116.20478842814428,
+     "which": "ice",
+     "cover": 0.9530337493084158
+    }
+   ],
+   "icePixels": 15443,
+   "firePixels": 771,
+   "floorLight": 121.02979999999998,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-a16.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7397,
+   "age": 16,
+   "tick": 7217,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "ec3ad906c9d9afe84434fd013d2395f73b05832b729afd15d34bf295874a758f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    711,
+    1179,
+    960
+   ],
+   "knight": [
+    584.3776238444311,
+    480.39345049830763
+   ],
+   "pxPerL": 120.18895370199185,
+   "camera": {
+    "x": 7.760284016458756,
+    "y": 2.453694786308082,
+    "w": 9.809553737553344,
+    "h": 21.266513446298852
+   },
+   "rings": [
+    [
+     1.1333333333333333,
+     1.6333333333333333,
+     "ice"
+    ]
+   ],
+   "bodies": 3,
+   "markShare": 0.458,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.6111111111111112,
+    "inViewMax": 17,
+    "markShareMax": 1,
+    "markPartSteps": 58,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "f878f0e2e29301d8771053f67db8885ac8df0e25d2f1f9e750a4f87b3eb1c034",
+   "pixelsSha256": "197372ed8ac73e5903bf27f95f421c13e0f0843a282ef0325ec50add115f53e0",
+   "differsFromBare": 79361,
+   "bareSha256": "06cb2966fb454d3c30cd85be88bb2d74f28f017394420f5816784ec095d7bb46",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 71,
+     "of": 72,
+     "read": true,
+     "kept": 70,
+     "emptyRound": 10.0,
+     "offset": [
+      0.8748223363996885,
+      1.120096152606152
+     ],
+     "offsetPx": 1.4212422423172322,
+     "radius": 165.9617581594439,
+     "inner": 143.75746141832656,
+     "outer": 188.20746141832655,
+     "rulesInner": 136.2141475289241,
+     "rulesOuter": 196.30862437992002,
+     "which": "ice",
+     "cover": 0.9067811459611004
+    }
+   ],
+   "icePixels": 43450,
+   "firePixels": 26,
+   "floorLight": 121.9942,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-a34.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7415,
+   "age": 34,
+   "tick": 7235,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "8a47b6651e7aa1ffdef794093b0b0907127c6c3fe5edb778a093db99ef52415f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    719,
+    1179,
+    960
+   ],
+   "knight": [
+    579.5334224410435,
+    480.1544556842316
+   ],
+   "pxPerL": 120.14770644131238,
+   "camera": {
+    "x": 8.820413551554438,
+    "y": 2.5923536728220022,
+    "w": 9.812921402506314,
+    "h": 21.273814338257964
+   },
+   "rings": [
+    [
+     2.3333333333333335,
+     2.8333333333333335,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0.406,
+   "speed": 2,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.6111111111111112,
+    "inViewMax": 17,
+    "markShareMax": 1,
+    "markPartSteps": 58,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "15e426e4c7cb97529b7d164fdaf95f80c7f9746ad10f43fe7d74d46519f0e641",
+   "pixelsSha256": "0979cf550f142311f457a81e3e6de511986ee4e2ee28bc0afd1228702fbf3473",
+   "differsFromBare": 150890,
+   "bareSha256": "d388d6927baeff8c15a5833595b6810d3b9cf1f578b564a7dcee07dc747a859c",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      0.28784448810085905,
+      1.6701554998211918
+     ],
+     "offsetPx": 1.6947784052533301,
+     "radius": 311.5309906127192,
+     "inner": 287.7503364306685,
+     "outer": 336.9003364306685,
+     "rulesInner": 280.3446483630622,
+     "rulesOuter": 340.4185015837184,
+     "which": "ice",
+     "cover": 0.9946058055870881
+    }
+   ],
+   "icePixels": 91999,
+   "firePixels": 69,
+   "floorLight": 122.19279999999998,
+   "read": true
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-a35.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7416,
+   "age": 35,
+   "tick": 7236,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-phoneUpright-seed-20261202-none-kept-until-19626.json",
+   "replaySha256": "34210b75279c587d12744b530fdfdd6cdd202543b8c8bc44305a695da085564d",
+   "stillSha256": "e1e985e5f6e613d669ee656acd33a0ead060e76d9f448c25f2c2f7c9d2851e50",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    719,
+    1179,
+    960
+   ],
+   "knight": [
+    580.1217554808915,
+    480.34551018730986
+   ],
+   "pxPerL": 120.14541366131674,
+   "camera": {
+    "x": 8.83218495980369,
+    "y": 2.5907760021734303,
+    "w": 9.813108666166281,
+    "h": 21.274220314436825
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0.406,
+   "speed": 1,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.6111111111111112,
+    "inViewMax": 17,
+    "markShareMax": 1,
+    "markPartSteps": 58,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "3be35852037e2a061d3e29f2bad14d00a4e7fbae4dfcf90ec82a02126d8facdb",
+   "pixelsSha256": "27f6b1623c37b1c9efc0eae37fd920814bfcbdb741438b1a5d477935cd5dd76e",
+   "differsFromBare": 154745,
+   "bareSha256": "9d9ca0051bec27e30786f362a02eb9d57c21b1b1c1c4107771d9da36b0c703a4",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      0.2627521296865325,
+      1.7294192435413152
+     ],
+     "offsetPx": 1.7492654462904773,
+     "radius": 319.61926791602974,
+     "inner": 296.00536868876515,
+     "outer": 344.10536868876517,
+     "rulesInner": 288.34899278716017,
+     "rulesOuter": 348.42169961781855,
+     "which": "ice",
+     "cover": 0.9923364314896945
+    }
+   ],
+   "icePixels": 94389,
+   "firePixels": 60,
+   "floorLight": 122.0726,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-alone-a03.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 4,
+   "age": 3,
+   "tick": 4,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "2de4c2c320fa63f2e80019d0c9241838dd21c030956bd8a03d2f7e3e74d98b6f",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "9617632b8be262933e49b9fdd5005bc7b407bc2e5dc743159c6918f840166ef3",
+   "pixelsSha256": "e1f0ded45889edcd9e63e210cab50c5140d91926b3526884cada6b724961328c",
+   "differsFromBare": 22800,
+   "bareSha256": "1fe44503110b9ebd31b41629600e89c77e5a23c56b012378b8f46a4ade1b2e8d",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.5245710951552951,
+      -0.7697887380203383
+     ],
+     "offsetPx": 0.9315307483144991,
+     "radius": 56.04237082992522,
+     "inner": 34.9,
+     "outer": 78.0,
+     "rulesInner": 28.44444444444444,
+     "rulesOuter": 81.77777777777777,
+     "which": "ice",
+     "cover": 0.9505905298515549
+    }
+   ],
+   "icePixels": 16090,
+   "firePixels": 6,
+   "floorLight": 125.5702,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-alone-a10.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 11,
+   "age": 10,
+   "tick": 11,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "63bb3c44208e1f219824007031e8025e2c5dabef71573502c22c31034c3f90e2",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     0.7333333333333334,
+     1.2333333333333334,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "27e7c5d37f327e9d8698b6e0d80420fe7594c05d77cb5d3b97b88e9c6f893985",
+   "pixelsSha256": "587e6a26e87df6c272866aa08ef6938cc84e9b343254a1e816da021321058d6c",
+   "differsFromBare": 47632,
+   "bareSha256": "28ae02ad46dcc5e50cdc4202592fd8a4df45b262cca810f42a4149d6b9afdbf1",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.3539319166372934,
+      -0.10713270199943281
+     ],
+     "offsetPx": 0.3697907752395228,
+     "radius": 107.10899716988531,
+     "inner": 83.87222222222223,
+     "outer": 130.47222222222223,
+     "rulesInner": 78.22222222222223,
+     "rulesOuter": 131.55555555555557,
+     "which": "ice",
+     "cover": 0.9998577363000057
+    }
+   ],
+   "icePixels": 38040,
+   "firePixels": 0,
+   "floorLight": 125.5702,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-alone-a20.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 21,
+   "age": 20,
+   "tick": 21,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "9bc6116dda1a8d0d40a6f3c10ec3239cda6fae9b8ea2e4c51402a3e22682d134",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     1.4,
+     1.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "fafc767d446c9d1e68e0f65657124c92f024b55814972e1fcc980d8f211717f4",
+   "pixelsSha256": "261537216050c0ba630fb272e74e6f2cfba6d661a4810ab51a2de02229d3cb22",
+   "differsFromBare": 76653,
+   "bareSha256": "dbdbdb4a835cffb7fd80f30caed8bd9f5cb9854578467012aaf971cb7bf9d7f2",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.4846768924107323,
+      -0.5847405330943047
+     ],
+     "offsetPx": 0.759495346319078,
+     "radius": 178.4121595132448,
+     "inner": 155.23333333333338,
+     "outer": 201.53333333333336,
+     "rulesInner": 149.33333333333334,
+     "rulesOuter": 202.66666666666666,
+     "which": "ice",
+     "cover": 0.9999660786974219
+    }
+   ],
+   "icePixels": 63505,
+   "firePixels": 5,
+   "floorLight": 125.61739999999999,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-alone-a35.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 36,
+   "age": 35,
+   "tick": 36,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "48e114a7352dc1dabf29697af1bcfd05dd7eec42571af462371cea3cbb0647df",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "58bdfc0d72d30ae212812a8de0cacdac433e1fafa1e3fc9035b98e361f2f9ca0",
+   "pixelsSha256": "67fc41f9d3f28bb485e009743988d17a5feb4884055d7f2b2d7b0098f9edfa95",
+   "differsFromBare": 122722,
+   "bareSha256": "98f5a356cee13ac09ac3774925ebe1f4604c3c3bcdf8d5337b3e2be84d7b4fb5",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.5132131170038292,
+      -0.4166727665121357
+     ],
+     "offsetPx": 0.6610627033933035,
+     "radius": 285.16516562866946,
+     "inner": 262.0,
+     "outer": 308.25,
+     "rulesInner": 256.0,
+     "rulesOuter": 309.3333333333333,
+     "which": "ice",
+     "cover": 0.9999683394016147
+    }
+   ],
+   "icePixels": 101462,
+   "firePixels": 0,
+   "floorLight": 125.6164,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-alone-a39.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 40,
+   "age": 39,
+   "tick": 40,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "cff2ab49e5c85ab7083f494bc6bc11273a71f7ca5b59daefee60cd34c10d41bc",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "fb00e30fd88fc31e7418323a0008e2e41b60f0723cebfae86ae265869774483e",
+   "pixelsSha256": "88a434b82c85a412abd91e4cf18c9e0b4da0d6269e0eebfe2827166596bc7375",
+   "differsFromBare": 130153,
+   "bareSha256": "2926ab4aee9aca94a93f5258280da1f223a675b0bbf2f288c28c5798cbf2dac8",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 53,
+     "of": 72,
+     "read": true,
+     "kept": 52,
+     "emptyRound": 20.0,
+     "offset": [
+      -0.382165899142592,
+      0.16784988067792028
+     ],
+     "offsetPx": 0.4174019129221354,
+     "radius": 279.52600393261844,
+     "inner": 267.25,
+     "outer": 290.25,
+     "rulesInner": 256.0,
+     "rulesOuter": 309.3333333333333,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      400.0,
+      400.20000000000005
+     ],
+     "cover": 0.1672101736056145
+    },
+    {
+     "rays": 45,
+     "of": 72,
+     "read": true,
+     "kept": 45,
+     "emptyRound": 35.0,
+     "offset": [
+      0.8143973707171881,
+      1.304567449173362
+     ],
+     "offsetPx": 1.5379009418274514,
+     "radius": 55.05709002715627,
+     "inner": 44.8,
+     "outer": 65.5,
+     "rulesInner": 28.44444444444444,
+     "rulesOuter": 81.77777777777777,
+     "which": "fire",
+     "cover": 0.3141185393867158
+    }
+   ],
+   "icePixels": 15862,
+   "firePixels": 3467,
+   "floorLight": 125.5932,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-alone-a54.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 55,
+   "age": 54,
+   "tick": 55,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "847acacabff34cefcce4ef035512194a779e4d34131ae01d070bcbbb1a22da02",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     1.2666666666666666,
+     1.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "c8d97bdd48ab73a25fcc0350a20bab4cb6a03b6febb981cf47d95ceffcafda6b",
+   "pixelsSha256": "74e22bb9ecda4ffaa8b434e75289b58bb19fc6d3471ed0a4798abd352b6861b3",
+   "differsFromBare": 74965,
+   "bareSha256": "6c27e69e40ff079e502f63181ccfa694b6c3f87cb8c3000a1222389dfee4bf4f",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 0,
+     "of": 72,
+     "read": false,
+     "which": "ice kept",
+     "since": 19,
+     "place": [
+      400.0,
+      400.20000000000005
+     ],
+     "cover": 0.0
+    },
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.6421093245587031,
+      -0.28334654978675644
+     ],
+     "offsetPx": 0.7018473138520177,
+     "radius": 169.66428184509303,
+     "inner": 143.8111111111111,
+     "outer": 197.2111111111111,
+     "rulesInner": 135.11111111111111,
+     "rulesOuter": 188.44444444444446,
+     "which": "fire",
+     "cover": 0.991793150508087
+    }
+   ],
+   "icePixels": 1980,
+   "firePixels": 52335,
+   "floorLight": 125.59839999999998,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-crowd-a03.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15116,
+   "age": 3,
+   "tick": 14692,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "6f2dca259c4f6e1ff75860dfb8eedcb034398f9465c258a1f7afa6e16ed448db",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    563,
+    189,
+    800,
+    800
+   ],
+   "knight": [
+    399.79726990670156,
+    399.5841525162831
+   ],
+   "pxPerL": 85.70691982528919,
+   "camera": {
+    "x": -20.799887155345242,
+    "y": 2.373354943595129,
+    "w": 22.401925117760136,
+    "h": 12.601082878740078
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 8,
+   "markShare": 0,
+   "speed": 4.000000000000001,
+   "volley": {
+    "firstStep": 15113,
+    "lastStep": 15184,
+    "speedMin": 1.8000000000000003,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 12,
+    "bodiesMean": 3.986111111111111,
+    "inViewMax": 65,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "3fcddbd1e8b8c3f490a61c7dbb546a0f56fd9da29f06f2acb04fb25a846f8e6f",
+   "pixelsSha256": "49e4e9270ceea8336a915182103496ad20bb39b208787b094bfb5efba07f2cc6",
+   "differsFromBare": 14700,
+   "bareSha256": "43593e6e41be9999a8d3a9803d569c2156529294606eb4feca2239be17d8c4e2",
+   "iceLastStep": 15148,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.9037017737643396,
+      -0.41497855863491395
+     ],
+     "offsetPx": 0.9944265181658846,
+     "radius": 45.15675135240569,
+     "inner": 28.1,
+     "outer": 63.35,
+     "rulesInner": 22.855178620077112,
+     "rulesOuter": 65.70863853272171,
+     "which": "ice",
+     "cover": 0.9478187919463087
+    }
+   ],
+   "icePixels": 10491,
+   "firePixels": 7,
+   "floorLight": 125.3272,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-crowd-a10.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15123,
+   "age": 10,
+   "tick": 14699,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "6a881937cd2e3dc5c10c41d3bb3809fa4beb2e5436ea079ccd9bc397b65f90fb",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    553,
+    190,
+    800,
+    800
+   ],
+   "knight": [
+    399.9805638826913,
+    400.448178312418
+   ],
+   "pxPerL": 85.69633927727955,
+   "camera": {
+    "x": -20.28312964451596,
+    "y": 2.1296155349042682,
+    "w": 22.404690984379595,
+    "h": 12.602638678713522
+   },
+   "rings": [
+    [
+     0.7333333333333334,
+     1.2333333333333334,
+     "ice"
+    ]
+   ],
+   "bodies": 10,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 15113,
+    "lastStep": 15184,
+    "speedMin": 1.8000000000000003,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 12,
+    "bodiesMean": 3.986111111111111,
+    "inViewMax": 65,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "8de0087a28165591c18d8684e96272679d60ed14a825fb9aa1ee21cbf5fc01bb",
+   "pixelsSha256": "a8298f32782450c1f627ccc19a44125b98a29f6b370056d8f689db5b6f10c356",
+   "differsFromBare": 30591,
+   "bareSha256": "66f9cdbb39e0957b6f23af78f56870253ae461b2c4d456a568a8c807421e6e80",
+   "iceLastStep": 15148,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.999882317464369,
+      -0.7304978147367933
+     ],
+     "offsetPx": 1.2383019446456294,
+     "radius": 85.96174839717138,
+     "inner": 67.73508035348782,
+     "outer": 105.33508035348783,
+     "rulesInner": 62.84398213667168,
+     "rulesOuter": 105.69215177531144,
+     "which": "ice",
+     "cover": 0.9256041629917093
+    }
+   ],
+   "icePixels": 22671,
+   "firePixels": 11,
+   "floorLight": 124.5008,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-crowd-a20.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15133,
+   "age": 20,
+   "tick": 14709,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "9b701dae8d6869da93957e184c9b3c7b77b58074b73c9ab7597981fc1f421acb",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    550,
+    184,
+    800,
+    800
+   ],
+   "knight": [
+    400.3845395304901,
+    399.98719360080156
+   ],
+   "pxPerL": 85.6812378354,
+   "camera": {
+    "x": -19.82171679403576,
+    "y": 2.226227214817034,
+    "w": 22.408639843514656,
+    "h": 12.604859911976995
+   },
+   "rings": [
+    [
+     1.4,
+     1.9,
+     "ice"
+    ]
+   ],
+   "bodies": 8,
+   "markShare": 0,
+   "speed": 4,
+   "volley": {
+    "firstStep": 15113,
+    "lastStep": 15184,
+    "speedMin": 1.8000000000000003,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 12,
+    "bodiesMean": 3.986111111111111,
+    "inViewMax": 65,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "b5db7b6fbfe3085ec072671a73fa30acac86e9418377b4424c135b3edd44e244",
+   "pixelsSha256": "4a4fa299d28f82342d33d8e44924e3b6928f0ef518504882c6bf44a7f6db091d",
+   "differsFromBare": 46579,
+   "bareSha256": "bafb4bd29bf32c191eb8372abfc56733a6530f5e2da2732b35d239e4bf0d75ab",
+   "iceLastStep": 15148,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 71,
+     "emptyRound": 10.0,
+     "offset": [
+      -0.322178839902449,
+      -1.0811493103410612
+     ],
+     "offsetPx": 1.128132543689721,
+     "radius": 142.712851052515,
+     "inner": 123.64936161894,
+     "outer": 161.54936161894,
+     "rulesInner": 119.95373296956,
+     "rulesOuter": 162.79435188725998,
+     "which": "ice",
+     "cover": 0.8539936941671046
+    }
+   ],
+   "icePixels": 34926,
+   "firePixels": 16,
+   "floorLight": 125.9798,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-crowd-a35.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15148,
+   "age": 35,
+   "tick": 14724,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "c095ffde0265454b9a7877af378d5ee2a87fd4a850e8a3c3e5bec797bdf3ddaf",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    550,
+    174,
+    800,
+    800
+   ],
+   "knight": [
+    399.64699292101216,
+    400.2047420185802
+   ],
+   "pxPerL": 85.65861576805624,
+   "camera": {
+    "x": -19.213816165491234,
+    "y": 2.741401160940781,
+    "w": 22.414557867697944,
+    "h": 12.608188800580095
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 15113,
+    "lastStep": 15184,
+    "speedMin": 1.8000000000000003,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 12,
+    "bodiesMean": 3.986111111111111,
+    "inViewMax": 65,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "2ac01a0e54a6d5efc736fa2c11c728757aca5a3aad06088b73cf6f49cbef00be",
+   "pixelsSha256": "c3e21808ec6e391d8d650683890c1f1392f370d55f181a8811a14352dd7f5f3d",
+   "differsFromBare": 77762,
+   "bareSha256": "144e1bf8828d439fef58b63af7c09f01d8ce7c6afab2cbf97e75d17e24657e4b",
+   "iceLastStep": 15148,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 69,
+     "emptyRound": 15.0,
+     "offset": [
+      -0.3815072392175125,
+      -0.8344202791695352
+     ],
+     "offsetPx": 0.9174993056480933,
+     "radius": 228.57708033644823,
+     "inner": 210.6830931129181,
+     "outer": 247.1830931129181,
+     "rulesInner": 205.58067784333497,
+     "rulesOuter": 248.40998572736308,
+     "which": "ice",
+     "cover": 0.9160732701468349
+    }
+   ],
+   "icePixels": 52380,
+   "firePixels": 287,
+   "floorLight": 127.11899999999999,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-crowd-a39.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15152,
+   "age": 39,
+   "tick": 14728,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "3881fef37b58ac9f4d3f6ae68f6b8cbe286592c0c8a1dcc96065bab685d6d57c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    553,
+    173,
+    800,
+    800
+   ],
+   "knight": [
+    399.8884925153783,
+    400.4945681424565
+   ],
+   "pxPerL": 85.65258932282241,
+   "camera": {
+    "x": -19.266648910922072,
+    "y": 2.9088940454816687,
+    "w": 22.416134937422257,
+    "h": 12.60907590230002
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 15113,
+    "lastStep": 15184,
+    "speedMin": 1.8000000000000003,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 12,
+    "bodiesMean": 3.986111111111111,
+    "inViewMax": 65,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "23f1b8657a9d7a7d1837bc2304e6239dc41da6bc62951e00aabe99286d289544",
+   "pixelsSha256": "f91f29ae0227a6d3ee5a5a5bbb5570b30a42f0c7f4981e7f4e22560fb1b57ca6",
+   "differsFromBare": 83284,
+   "bareSha256": "d28f9b9959a22343398f824ab57c5e95edefb4c350da0a1b971bd956802055f7",
+   "iceLastStep": 15148,
+   "measured": [
+    {
+     "rays": 46,
+     "of": 72,
+     "read": true,
+     "kept": 45,
+     "emptyRound": 40.0,
+     "offset": [
+      -0.893567861156157,
+      -0.5592123579646682
+     ],
+     "offsetPx": 1.0541261707175253,
+     "radius": 226.00272217614483,
+     "inner": 215.67043757792706,
+     "outer": 235.47043757792704,
+     "rulesInner": 205.56621437477378,
+     "rulesOuter": 248.39250903618498,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      401.1729827459509,
+      386.8561363165056
+     ],
+     "cover": 0.14058355437665782
+    },
+    {
+     "rays": 51,
+     "of": 72,
+     "read": true,
+     "kept": 51,
+     "emptyRound": 30.0,
+     "offset": [
+      0.6786304729069457,
+      0.6614162040460769
+     ],
+     "offsetPx": 0.947634272139113,
+     "radius": 44.58730463176541,
+     "inner": 36.2,
+     "outer": 53.0,
+     "rulesInner": 22.840690486085972,
+     "rulesOuter": 65.66698514749717,
+     "which": "fire",
+     "cover": 0.30115830115830117
+    }
+   ],
+   "icePixels": 8811,
+   "firePixels": 3501,
+   "floorLight": 125.2118,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-crowd-a54.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 15167,
+   "age": 54,
+   "tick": 14743,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "33dbe1abbcf77a09e1cc59aa57b371d15011a407ad7fac901d0cbd639ba6a444",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    548,
+    178,
+    800,
+    800
+   ],
+   "knight": [
+    400.4745407008835,
+    400.4588797836417
+   ],
+   "pxPerL": 85.63001308036333,
+   "camera": {
+    "x": -18.492953027988587,
+    "y": 2.8784952870741507,
+    "w": 22.42204492247467,
+    "h": 12.612400268892001
+   },
+   "rings": [
+    [
+     1.2666666666666666,
+     1.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 1,
+   "markShare": 0,
+   "speed": 4.000000000000001,
+   "volley": {
+    "firstStep": 15113,
+    "lastStep": 15184,
+    "speedMin": 1.8000000000000003,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 12,
+    "bodiesMean": 3.986111111111111,
+    "inViewMax": 65,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 120
+   },
+   "cellSha256": "70f9f657bbd738b9c8dc94db3600e2bc6614e003f9a9c3d9cbc4da3429257b5a",
+   "pixelsSha256": "0548d6aa2b5c7562046f117cfc623dcd527e2d5f4d2789f70b3eb550ca9843ce",
+   "differsFromBare": 46032,
+   "bareSha256": "9c67a86529aaa080a789e98bf454fa856d0681023e86bcbb58c5d442a07b0d0d",
+   "iceLastStep": 15148,
+   "measured": [
+    {
+     "rays": 0,
+     "of": 72,
+     "read": false,
+     "which": "ice kept",
+     "since": 19,
+     "place": [
+      339.9229300507808,
+      384.4539487316979
+     ],
+     "cover": 0.00044241987284525137
+    },
+    {
+     "rays": 64,
+     "of": 72,
+     "read": true,
+     "kept": 63,
+     "emptyRound": 50.0,
+     "offset": [
+      -2.1475435694900398,
+      0.24460180222564532
+     ],
+     "offsetPx": 2.161428561047081,
+     "radius": 135.08115995873553,
+     "inner": 114.97567931101788,
+     "outer": 156.0756793110179,
+     "rulesInner": 108.46468323512687,
+     "rulesOuter": 151.27968977530853,
+     "which": "fire",
+     "cover": 0.9113496493487906
+    }
+   ],
+   "icePixels": 1252,
+   "firePixels": 27462,
+   "floorLight": 125.9914,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-mark-a06.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7387,
+   "age": 6,
+   "tick": 7207,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "174062bdc7f454ac0a492d3bbcb5084eb8db28dc242ae9498a9cd7b7c69b144c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    566,
+    189,
+    800,
+    800
+   ],
+   "knight": [
+    400.360940310837,
+    399.99071697653505
+   ],
+   "pxPerL": 99.71774432376739,
+   "camera": {
+    "x": -10.158386547965677,
+    "y": 2.932840937212232,
+    "w": 19.254346485877885,
+    "h": 10.83056989830631
+   },
+   "rings": [
+    [
+     0.4666666666666667,
+     0.9666666666666667,
+     "ice"
+    ]
+   ],
+   "bodies": 5,
+   "markShare": 0.76,
+   "speed": 4.000000000000001,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.8333333333333333,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 57,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 94.97833333333178
+   },
+   "cellSha256": "9248e35f25e34b9cea7296f8ec58d2ad66efc501dd5329d16f25bad542d059e6",
+   "pixelsSha256": "6e7164321a37a47157b02e9bc4c66d965f1473e0a92e13ed1b1f48ae77239a45",
+   "differsFromBare": 30448,
+   "bareSha256": "27cdb1f17452e3bd3e92ab76550530a285ff9ff31a926efe9c371fad716ea65c",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.767416968901216,
+      -4.130741585524163
+     ],
+     "offsetPx": 4.201422955444524,
+     "radius": 70.09491871409307,
+     "inner": 55.46962405396124,
+     "outer": 83.61962405396125,
+     "rulesInner": 46.53494735109145,
+     "rulesOuter": 96.39381951297514,
+     "which": "ice",
+     "cover": 0.9948594162084842
+    }
+   ],
+   "icePixels": 11647,
+   "firePixels": 72,
+   "floorLight": 123.2039,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-mark-a10.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7391,
+   "age": 10,
+   "tick": 7211,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "abbb6bca783e066a3559568e3d528ffaa7ba8c312db2e2c3db9d4dcca467d102",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    566,
+    190,
+    800,
+    800
+   ],
+   "knight": [
+    400.1582143223445,
+    399.9349088502894
+   ],
+   "pxPerL": 99.71014848494912,
+   "camera": {
+    "x": -10.30169395634905,
+    "y": 2.7058818748586653,
+    "w": 19.255813266488286,
+    "h": 10.83139496239966
+   },
+   "rings": [
+    [
+     0.7333333333333334,
+     1.2333333333333334,
+     "ice"
+    ]
+   ],
+   "bodies": 4,
+   "markShare": 0.594,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.8333333333333333,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 57,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 94.97833333333178
+   },
+   "cellSha256": "94626bf516267e112492b417632cbdfce4ed738bb81f131934e0806242d42895",
+   "pixelsSha256": "9fa4cf0175cbdd3c2937062da8d20f0d3a980a9024b919c4aa1ff79b575d429d",
+   "differsFromBare": 40940,
+   "bareSha256": "f838766a8bcc5a99920dbd3f99fd48e20f0f5801cea58e8a03757cb548475f0f",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -1.9556581840975014,
+      -2.3847123357688247
+     ],
+     "offsetPx": 3.084064178546799,
+     "radius": 98.62743575019283,
+     "inner": 81.50773101014461,
+     "outer": 115.75773101014462,
+     "rulesInner": 73.12077555562935,
+     "rulesOuter": 122.97584979810391,
+     "which": "ice",
+     "cover": 0.9941699508191382
+    }
+   ],
+   "icePixels": 18639,
+   "firePixels": 126,
+   "floorLight": 123.4142,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-mark-a20.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7401,
+   "age": 20,
+   "tick": 7221,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "3de36c7f880203d6b5bd292e7617394c01198ffff6aafd621939ad75c5057525",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    565,
+    192,
+    800,
+    800
+   ],
+   "knight": [
+    399.9354792784429,
+    399.85490511661817
+   ],
+   "pxPerL": 99.69115108335602,
+   "camera": {
+    "x": -10.544714483269303,
+    "y": 2.070670165818439,
+    "w": 19.259482703681556,
+    "h": 10.833459020820877
+   },
+   "rings": [
+    [
+     1.4,
+     1.9,
+     "ice"
+    ]
+   ],
+   "bodies": 4,
+   "markShare": 0.427,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.8333333333333333,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 57,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 94.97833333333178
+   },
+   "cellSha256": "0cd8a22c969986a439dfa6b35ca9d014f23a71acbf41cd1539cec510c3646cb9",
+   "pixelsSha256": "1b382eb68bfa0157251de38cd3dcdae5634b1b5cca9b610dda245ca2407c5f17",
+   "differsFromBare": 66475,
+   "bareSha256": "a3965ebb42e89e113df5d919a337a07e560253840e1be6348f0666392e644f64",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -1.1881635432122835,
+      -2.362414559893068
+     ],
+     "offsetPx": 2.6443780286134446,
+     "radius": 165.33246744608698,
+     "inner": 146.26026619169158,
+     "outer": 185.5602661916916,
+     "rulesInner": 139.5676115166984,
+     "rulesOuter": 189.41318705837642,
+     "which": "ice",
+     "cover": 0.9968167701863354
+    }
+   ],
+   "icePixels": 40084,
+   "firePixels": 35,
+   "floorLight": 121.91959999999999,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-mark-a34.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7415,
+   "age": 34,
+   "tick": 7235,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "f3afe1a7b5af3517147dc23cf38941ee1296afed5bf83b8212b6b673bf214f18",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    563,
+    188,
+    800,
+    800
+   ],
+   "knight": [
+    400.1970888423896,
+    399.98906553934944
+   ],
+   "pxPerL": 99.6645360854751,
+   "camera": {
+    "x": -10.84775655292535,
+    "y": 1.776442929695628,
+    "w": 19.264625868055553,
+    "h": 10.83635205078125
+   },
+   "rings": [
+    [
+     2.3333333333333335,
+     2.8333333333333335,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0.396,
+   "speed": 0,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.8333333333333333,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 57,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 94.97833333333178
+   },
+   "cellSha256": "fc92de2d4c3db35b09d7e83b4a1fd41bd21c96999d75bcf4efcf36c475accfc9",
+   "pixelsSha256": "7b51cc7ea765d31dade404c2f886b34c11412ba02cc2922c8dea3092b766632f",
+   "differsFromBare": 103559,
+   "bareSha256": "5e4b4f8e5784d73d7d22ffa487003854ad6635e782831cc87e94d8f299ec50dc",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 71,
+     "emptyRound": 10.0,
+     "offset": [
+      -1.3091035758941416,
+      -2.6844109247123242
+     ],
+     "offsetPx": 2.986605796742132,
+     "radius": 258.24752603265176,
+     "inner": 238.65122337379944,
+     "outer": 279.45122337379945,
+     "rulesInner": 232.55058419944194,
+     "rulesOuter": 282.38285224217947,
+     "which": "ice",
+     "cover": 0.977156038395714
+    }
+   ],
+   "icePixels": 64588,
+   "firePixels": 191,
+   "floorLight": 122.55739999999999,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-mark-a35.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7416,
+   "age": 35,
+   "tick": 7236,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "e3181e7fc2c513ea8ea80b13e2c962077a46b23cfb4e3c80a8694845faf483cd",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    563,
+    188,
+    800,
+    800
+   ],
+   "knight": [
+    399.91699771962317,
+    399.5687520640762
+   ],
+   "pxPerL": 99.66263418604332,
+   "camera": {
+    "x": -10.8449467725601,
+    "y": 1.7806511036299828,
+    "w": 19.264993502137187,
+    "h": 10.836558844952169
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0.406,
+   "speed": 0,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.8333333333333333,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 57,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 94.97833333333178
+   },
+   "cellSha256": "ababaa87a20f770d61dd9ca1de4c52d0df233b6fb862b3aa6b1a070af719b301",
+   "pixelsSha256": "79253fe6f5c02a09bc887402427f7c5e958adacfc73d04719cb9c5922f59f87c",
+   "differsFromBare": 105878,
+   "bareSha256": "5cbdbac1988abe61c0cda4fc4f8a3cf66da89a36fee0001cdabce7e82c48dd7a",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -1.3890678178566418,
+      -2.808170679909381
+     ],
+     "offsetPx": 3.1329430205651247,
+     "radius": 264.76791041494755,
+     "inner": 245.29153179069095,
+     "outer": 286.191531790691,
+     "rulesInner": 239.19032204650395,
+     "rulesOuter": 289.02163913952563,
+     "which": "ice",
+     "cover": 0.9679088776571304
+    }
+   ],
+   "icePixels": 64961,
+   "firePixels": 267,
+   "floorLight": 122.6318,
+   "read": true
+  },
+  {
+   "file": "la1-1-wide-base-mark-a54.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7435,
+   "age": 54,
+   "tick": 7255,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-1-wide-seed-20261202-none-kept-until-19614.json",
+   "replaySha256": "9ff1e0b4ab9e612147d94d308d972db104d95953f39cbcac705f37f2c9fbd07f",
+   "stillSha256": "721c34e5069992951d669cd9d1308a7e386e40a82066c6829c31749045d56e02",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    553,
+    187,
+    800,
+    800
+   ],
+   "knight": [
+    399.6477298434693,
+    400.21748545439505
+   ],
+   "pxPerL": 99.62647724748305,
+   "camera": {
+    "x": -9.694923086617225,
+    "y": 1.3500379348907654,
+    "w": 19.2719852497696,
+    "h": 10.8404917029954
+   },
+   "rings": [
+    [
+     1.2666666666666666,
+     1.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 2,
+   "markShare": 0.313,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7381,
+    "lastStep": 7452,
+    "speedMin": 0,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 5,
+    "bodiesMean": 1.8333333333333333,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 57,
+    "marks": [
+     [
+      "Stampede lane",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 94.97833333333178
+   },
+   "cellSha256": "8546c8ba797dd1a265f089bf92ab1f8f942065383ca8e356afef978fa5b6af5d",
+   "pixelsSha256": "dc7ccb385009e2d0b2f3968715442360814058ffa8686a405ca620898480d072",
+   "differsFromBare": 62480,
+   "bareSha256": "c15454c95874c6b2a766b4d724d0395cf64cadee800c531655c5b334ec405029",
+   "iceLastStep": 7416,
+   "measured": [
+    {
+     "rays": 0,
+     "of": 72,
+     "read": false,
+     "which": "ice kept",
+     "since": 19,
+     "place": [
+      295.34313087066334,
+      443.451967496153
+     ],
+     "cover": 0.002940180040654341
+    },
+    {
+     "rays": 65,
+     "of": 72,
+     "read": true,
+     "kept": 63,
+     "emptyRound": 45.0,
+     "offset": [
+      -1.2507939356873976,
+      -1.7006428231105701
+     ],
+     "offsetPx": 2.111083011477725,
+     "radius": 157.14398797692442,
+     "inner": 133.90559467256693,
+     "outer": 181.50559467256693,
+     "rulesInner": 126.19353784681186,
+     "rulesOuter": 176.00677647055338,
+     "which": "fire",
+     "cover": 0.9006341154090044
+    }
+   ],
+   "icePixels": 1256,
+   "firePixels": 35559,
+   "floorLight": 123.0624,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-a03.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 4,
+   "age": 3,
+   "tick": 4,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "cbe75b836d53e5f8aa36b7fd7440fac12bd96b769657fdb05eb19e7f1df74ae6",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "44a9a9b87e9d2f4ab3966b70365ce751a69ebd0928087eedd41f3868828724f0",
+   "pixelsSha256": "1c87e9610964c422e12fbda8f80d3a6dc67ab2fa87c0cca3343cf19bf1f90816",
+   "differsFromBare": 33025,
+   "bareSha256": "93c1f9551dc51311689947c3eaa9e1608c14618fd37de700b2426f566e1ef355",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.6115300068672695,
+      -0.7431891954458933
+     ],
+     "offsetPx": 0.9624443513921191,
+     "radius": 67.70473350215627,
+     "inner": 41.9,
+     "outer": 94.95,
+     "rulesInner": 34.29037945921261,
+     "rulesOuter": 98.58484094523625,
+     "which": "ice",
+     "cover": 0.9492030388797855
+    }
+   ],
+   "icePixels": 23233,
+   "firePixels": 9,
+   "floorLight": 143.3216,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-a16.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 17,
+   "age": 16,
+   "tick": 17,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "f492b66e2e02d073f13488a2b6ab280aac38f2b472f544efa133e085d7472b7b",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     1.1333333333333333,
+     1.6333333333333333,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "80fffefa9ee1c5bc498f828939441f6e75da020e964fba654514cb9fe308d5f2",
+   "pixelsSha256": "6fe6fff7e8fcc8420169acd34a5c89c434c054e2e8319d576b67d6fc977596c9",
+   "differsFromBare": 94424,
+   "bareSha256": "00e5dd07913eb8d24f74fd7a64530d9b1dd6ed717a339000ed5b1577649b2ef2",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.1975277497474508,
+      -0.3324523916644466
+     ],
+     "offsetPx": 0.38670635454269714,
+     "radius": 181.42037351647207,
+     "inner": 153.6574358100394,
+     "outer": 209.3074358100394,
+     "rulesInner": 145.7341127016536,
+     "rulesOuter": 210.02857418767726,
+     "which": "ice",
+     "cover": 0.9999164973418321
+    }
+   ],
+   "icePixels": 77695,
+   "firePixels": 2,
+   "floorLight": 143.32039999999998,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-a35.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 36,
+   "age": 35,
+   "tick": 36,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "7d4d6874fc7c016a7a04ee47ab9be60ff3fd273104f694ae1c71105322c571d0",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "09d05f734409c499ce65ed89017cd7957a4242df86ee4e2520c0355524d8d244",
+   "pixelsSha256": "647d8951a573b0aa1c5f9e2399e4df94e9ecb76bcb14f64813d8310405943037",
+   "differsFromBare": 178324,
+   "bareSha256": "e7905089509a492caea5ac0d100943e33e397d1ef80f0543900df21dab915a17",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.4471374749482493,
+      -0.5888949343360537
+     ],
+     "offsetPx": 0.7394113639847316,
+     "radius": 343.7574674064772,
+     "inner": 315.73673824129935,
+     "outer": 371.98673824129935,
+     "rulesInner": 308.61341513291353,
+     "rulesOuter": 372.90787661893717,
+     "which": "ice",
+     "cover": 0.9999491552508099
+    }
+   ],
+   "icePixels": 147085,
+   "firePixels": 1,
+   "floorLight": 143.3284,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-a39.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 40,
+   "age": 39,
+   "tick": 40,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "3cce0829f77e83244d40633f4a8d41773806adaa2d622c3d0c4c8311a28eb8f5",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.5,
+    480.31999999999994
+   ],
+   "pxPerL": 128.5889229720473,
+   "camera": {
+    "x": 0,
+    "y": 0.5963188603474716,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "68a441a6ee1355c81545fca10c41bbace9f3d2808f247096fcaa420dbcecc881",
+   "pixelsSha256": "3104074cf1b9313d7aea87a5addce77753ebf9c3e8c98b55fbee05354f43da5b",
+   "differsFromBare": 188961,
+   "bareSha256": "c8436ec6023abaf0d83c9a2c0c6e8584d3c0023e89e1a2bf10ce5021ff453d6d",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 47,
+     "of": 72,
+     "read": true,
+     "kept": 45,
+     "emptyRound": 25.0,
+     "offset": [
+      -1.2026757617835528,
+      1.248584952582803
+     ],
+     "offsetPx": 1.7336070407672697,
+     "radius": 336.28404315778124,
+     "inner": 321.3367382412994,
+     "outer": 350.53673824129936,
+     "rulesInner": 308.61341513291353,
+     "rulesOuter": 372.90787661893717,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      589.5,
+      480.31999999999994
+     ],
+     "cover": 0.1555631419149585
+    },
+    {
+     "rays": 51,
+     "of": 72,
+     "read": true,
+     "kept": 51,
+     "emptyRound": 30.0,
+     "offset": [
+      0.8514169593775023,
+      1.8904167137927175
+     ],
+     "offsetPx": 2.0733032075657647,
+     "radius": 66.30221707564175,
+     "inner": 53.0,
+     "outer": 80.7,
+     "rulesInner": 34.29037945921261,
+     "rulesOuter": 98.58484094523625,
+     "which": "fire",
+     "cover": 0.30571279606733204
+    }
+   ],
+   "icePixels": 21442,
+   "firePixels": 5499,
+   "floorLight": 143.3244,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-a03.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 10838,
+   "age": 3,
+   "tick": 10516,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "9e300e160c99bb42b45a94f46024591bc1d52361038c1e313c187d1380102e91",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    737,
+    1179,
+    960
+   ],
+   "knight": [
+    592.5664647827276,
+    480.05191178649306
+   ],
+   "pxPerL": 112.29941578632666,
+   "camera": {
+    "x": 7.762263680602929,
+    "y": -0.2346909511983155,
+    "w": 10.498718909128577,
+    "h": 22.760581451851266
+   },
+   "rings": [
+    [
+     0.2924444444444445,
+     0.7924444444444445,
+     "ice"
+    ]
+   ],
+   "bodies": 15,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 10835,
+    "lastStep": 10906,
+    "speedMin": 0.9999999999999999,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 17,
+    "bodiesMean": 5.708333333333333,
+    "inViewMax": 32,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "5f0fbd9b900bdf4db3907a74a41e70e1ce123b52874469e3cdf1299c35623a26",
+   "pixelsSha256": "b089196a6b2d8b824d29c01cc5713f98817b445b8e5782af0615ff6531499712",
+   "differsFromBare": 25987,
+   "bareSha256": "0641e5c0dc93cfafae283ef8cb8a502792773f63a547e4216cb4ebb0ac046c41",
+   "iceLastStep": 10870,
+   "measured": [
+    {
+     "rays": 70,
+     "of": 72,
+     "read": true,
+     "kept": 64,
+     "emptyRound": 30.0,
+     "offset": [
+      0.8590696938814517,
+      -1.4349069097050915
+     ],
+     "offsetPx": 1.6724110076368748,
+     "radius": 62.59852241783189,
+     "inner": 39.1,
+     "outer": 86.6,
+     "rulesInner": 32.841340261067984,
+     "rulesOuter": 88.99104815423131,
+     "which": "ice",
+     "cover": 0.8703944919985114
+    }
+   ],
+   "icePixels": 16623,
+   "firePixels": 354,
+   "floorLight": 142.3634,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-a16.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 10851,
+   "age": 16,
+   "tick": 10529,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "c21867ac5d6234dbfe33777a24b43f1fb2eb2c05ea07e6eb6bc6de28d9974b6b",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    738,
+    1179,
+    960
+   ],
+   "knight": [
+    595.3547468850169,
+    479.98702988998116
+   ],
+   "pxPerL": 112.26840673822369,
+   "camera": {
+    "x": 7.405564095719855,
+    "y": -1.0434842337103263,
+    "w": 10.501618703372847,
+    "h": 22.766868028686172
+   },
+   "rings": [
+    [
+     1.242888888888889,
+     1.742888888888889,
+     "ice"
+    ]
+   ],
+   "bodies": 14,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 10835,
+    "lastStep": 10906,
+    "speedMin": 0.9999999999999999,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 17,
+    "bodiesMean": 5.708333333333333,
+    "inViewMax": 32,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "22c330ec350d894793e1b9026e333dd4dfd1769780c6e8a0a2f95ff02a605527",
+   "pixelsSha256": "826e1ca56d2ddb2191571236a0251f93a0614d804a0f4fe5963fbd18d2f2ed65",
+   "differsFromBare": 78688,
+   "bareSha256": "b4c135f29c50b381813041bae6fcc90253bf2588a8b7fdc93fa4348a068bf369",
+   "iceLastStep": 10870,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.7342436778434376,
+      -1.075597867747888
+     ],
+     "offsetPx": 1.3023150738422944,
+     "radius": 169.43557507108562,
+     "inner": 145.8066332867296,
+     "outer": 193.95663328672958,
+     "rulesInner": 139.5371553081967,
+     "rulesOuter": 195.67135867730855,
+     "which": "ice",
+     "cover": 0.9512879928285101
+    }
+   ],
+   "icePixels": 57175,
+   "firePixels": 176,
+   "floorLight": 141.80059999999997,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-a35.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 10870,
+   "age": 35,
+   "tick": 10548,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "b2d11cada2490c1aece1b912b818b120004562e75544a064fcc0d61404b4af89",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    722,
+    1179,
+    960
+   ],
+   "knight": [
+    598.3967451327908,
+    479.76201067961824
+   ],
+   "pxPerL": 112.22310442341966,
+   "camera": {
+    "x": 6.780022123760912,
+    "y": -1.111050835859277,
+    "w": 10.505858005421176,
+    "h": 22.776058576638274
+   },
+   "rings": [
+    [
+     2.632,
+     3.132,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 10835,
+    "lastStep": 10906,
+    "speedMin": 0.9999999999999999,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 17,
+    "bodiesMean": 5.708333333333333,
+    "inViewMax": 32,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "ed665d9d4daca220987166989495a52faa9754e4edfcd378e5806a364fa11b66",
+   "pixelsSha256": "0d44a9fc94be0d94412a1d1760e8520d18466e552ee67367becb08c692c0b72f",
+   "differsFromBare": 146507,
+   "bareSha256": "779dc8f5c3536a84b8e2959d005f2fb024d9b534ea3000a82d91fe1209853523",
+   "iceLastStep": 10870,
+   "measured": [
+    {
+     "rays": 70,
+     "of": 72,
+     "read": true,
+     "kept": 69,
+     "emptyRound": 10.0,
+     "offset": [
+      -0.8420408010198344,
+      -0.27574198579452514
+     ],
+     "offsetPx": 0.8860397018825017,
+     "radius": 326.0389426464376,
+     "inner": 301.90427951541466,
+     "outer": 350.3042795154147,
+     "rulesInner": 295.3712108424406,
+     "rulesOuter": 351.4827630541504,
+     "which": "ice",
+     "cover": 0.9509717934325007
+    }
+   ],
+   "icePixels": 106808,
+   "firePixels": 302,
+   "floorLight": 141.9265,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-a39.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 10874,
+   "age": 39,
+   "tick": 10552,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "36b84282bb00f80e3f63307d04b63b94c2d7283fca690f86556b4ed6a522910a",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    716,
+    1179,
+    960
+   ],
+   "knight": [
+    594.731356765979,
+    480.3820813653406
+   ],
+   "pxPerL": 112.21356993343838,
+   "camera": {
+    "x": 6.863734580531885,
+    "y": -0.8167067212809325,
+    "w": 10.506750660364396,
+    "h": 22.777993798041898
+   },
+   "rings": [
+    [
+     0.2924444444444445,
+     0.7924444444444445,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 10835,
+    "lastStep": 10906,
+    "speedMin": 0.9999999999999999,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 17,
+    "bodiesMean": 5.708333333333333,
+    "inViewMax": 32,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "367f99e324358b1519bc3377dc74b01a0ae11c1c05ba7944c749576348eb28b3",
+   "pixelsSha256": "cfe88e71c3704eb44dd1a1c1f65c0335edae5b75236ec15301ca7b3ba7f6e265",
+   "differsFromBare": 155832,
+   "bareSha256": "d6410124fbe2987f3e2467b4c5f2540bd64d89715500bd4e46a62746abea794b",
+   "iceLastStep": 10870,
+   "measured": [
+    {
+     "rays": 30,
+     "of": 72,
+     "read": true,
+     "kept": 29,
+     "emptyRound": 90.0,
+     "offset": [
+      -2.8137208945490784,
+      -3.6307418241455593
+     ],
+     "offsetPx": 4.593398683548151,
+     "radius": 318.29045749541285,
+     "inner": 307.0820450847783,
+     "outer": 332.68204508477834,
+     "rulesInner": 295.34611606480985,
+     "rulesOuter": 351.452901031529,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      589.0023156419634,
+      452.7390839836678
+     ],
+     "cover": 0.11139657848355444
+    },
+    {
+     "rays": 54,
+     "of": 72,
+     "read": true,
+     "kept": 54,
+     "emptyRound": 30.0,
+     "offset": [
+      0.478491388898874,
+      1.8689457872774824
+     ],
+     "offsetPx": 1.9292258460410026,
+     "radius": 60.46823782466911,
+     "inner": 48.75,
+     "outer": 72.45,
+     "rulesInner": 32.81623511831221,
+     "rulesOuter": 88.9230200850314,
+     "which": "fire",
+     "cover": 0.3217764108299548
+    }
+   ],
+   "icePixels": 12812,
+   "firePixels": 5317,
+   "floorLight": 141.4464,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-a03.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 13964,
+   "age": 3,
+   "tick": 13540,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "098442a601a93bb72f763b210321f563581cbe4ca2a3677a9d3ba18418611420",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.4230157195631,
+    480.24755424040404
+   ],
+   "pxPerL": 96.44169222903547,
+   "camera": {
+    "x": 11.36696010578346,
+    "y": -1.623326580179219,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "rings": [
+    [
+     0.2924444444444445,
+     0.7924444444444445,
+     "ice"
+    ]
+   ],
+   "bodies": 1,
+   "markShare": 0.25,
+   "speed": 0.4683792105364454,
+   "volley": {
+    "firstStep": 13961,
+    "lastStep": 14032,
+    "speedMin": 0.34615401850172983,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 1,
+    "bodiesMean": 1.0,
+    "inViewMax": 1,
+    "markShareMax": 0.302,
+    "markPartSteps": 50,
+    "marks": [
+     [
+      "Powder Ring",
+      "circle",
+      "live"
+     ],
+     [
+      "Powder Ring",
+      "circle",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "d9ebb180a59770c1a04c9d7560d9f46260cfc2909718797fa7c903d4f051ff5a",
+   "pixelsSha256": "7936d939b01e89dde5850403ee1aa92360ab37f47d9f647e282b89a3eb81e8ad",
+   "differsFromBare": 18504,
+   "bareSha256": "1bb8f0bb6a7e38fc60828ab3d7b8fb5e699d1a2adca718d1df513ed21fc5ad3c",
+   "iceLastStep": 13996,
+   "measured": [
+    {
+     "rays": 58,
+     "of": 72,
+     "read": true,
+     "kept": 50,
+     "emptyRound": 35.0,
+     "offset": [
+      -1.6730090911312345,
+      -5.932566439350637
+     ],
+     "offsetPx": 6.163951977126141,
+     "radius": 49.42480604925342,
+     "inner": 35.45,
+     "outer": 65.05,
+     "rulesInner": 28.20383710520238,
+     "rulesOuter": 76.42468321972011,
+     "which": "ice",
+     "cover": 0.8712527611233828
+    }
+   ],
+   "icePixels": 6214,
+   "firePixels": 65,
+   "floorLight": 133.9526,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-a16.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 13977,
+   "age": 16,
+   "tick": 13553,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "b5ebdb25819dadc3ee9e976b26a898085987b40475facf7ae0cef4aea02579e2",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    588.5852766745209,
+    479.61713275523175
+   ],
+   "pxPerL": 96.44169222903547,
+   "camera": {
+    "x": 11.39554018949476,
+    "y": -1.6017451754414518,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "rings": [
+    [
+     1.242888888888889,
+     1.742888888888889,
+     "ice"
+    ]
+   ],
+   "bodies": 1,
+   "markShare": 0.292,
+   "speed": 0.5647930188042048,
+   "volley": {
+    "firstStep": 13961,
+    "lastStep": 14032,
+    "speedMin": 0.34615401850172983,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 1,
+    "bodiesMean": 1.0,
+    "inViewMax": 1,
+    "markShareMax": 0.302,
+    "markPartSteps": 50,
+    "marks": [
+     [
+      "Powder Ring",
+      "circle",
+      "live"
+     ],
+     [
+      "Powder Ring",
+      "circle",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "5bd7aa3d0d415f0b74e5f0db6d35cb822e93cef2eda19db72bb4d5b6d0e5dd4c",
+   "pixelsSha256": "2b632e86ef40343ca886d250c6a02bae11395498731c113b8eceb3668c09a63f",
+   "differsFromBare": 56164,
+   "bareSha256": "ec1688baf14692b27e995797446bf85cfa5d204671b19ca58e8ca6fa0d1b9ee5",
+   "iceLastStep": 13996,
+   "measured": [
+    {
+     "rays": 71,
+     "of": 72,
+     "read": true,
+     "kept": 71,
+     "emptyRound": 10.0,
+     "offset": [
+      -1.0894933123123565,
+      -0.4836504531749597
+     ],
+     "offsetPx": 1.192020737415962,
+     "radius": 143.12163218636022,
+     "inner": 128.03380002839944,
+     "outer": 159.63380002839943,
+     "rulesInner": 119.86630769711009,
+     "rulesOuter": 168.08715381162781,
+     "which": "ice",
+     "cover": 0.961199779856907
+    }
+   ],
+   "icePixels": 22645,
+   "firePixels": 27,
+   "floorLight": 133.25619999999998,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-a35.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 13996,
+   "age": 35,
+   "tick": 13572,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "fa445e599e52e698a31f019104c1d43af65fc899b2477c18985fc5e72f88db11",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    0,
+    722,
+    1179,
+    960
+   ],
+   "knight": [
+    590.7764833842168,
+    480.3332216971198
+   ],
+   "pxPerL": 96.44169222903547,
+   "camera": {
+    "x": 11.323781507776209,
+    "y": -1.6579242044110234,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "rings": [
+    [
+     2.632,
+     3.132,
+     "ice"
+    ]
+   ],
+   "bodies": 1,
+   "markShare": 0.167,
+   "speed": 1.1294501721693313,
+   "volley": {
+    "firstStep": 13961,
+    "lastStep": 14032,
+    "speedMin": 0.34615401850172983,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 1,
+    "bodiesMean": 1.0,
+    "inViewMax": 1,
+    "markShareMax": 0.302,
+    "markPartSteps": 50,
+    "marks": [
+     [
+      "Powder Ring",
+      "circle",
+      "live"
+     ],
+     [
+      "Powder Ring",
+      "circle",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "183f9dac68d808aa218330cee35b4a0bd6d790bf62fd93cb8c461e252fdbee9e",
+   "pixelsSha256": "7740628dd6533c9d44fdfbdfcdb10d787ee7759216c2ce02c5294001a4953161",
+   "differsFromBare": 106139,
+   "bareSha256": "d62804d7558388604ce37d8e7959a9336bcbe4339bc81bc08e9bda0a5585de84",
+   "iceLastStep": 13996,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -1.9324216598957946,
+      -0.48677940159427635
+     ],
+     "offsetPx": 1.9927889144239286,
+     "radius": 279.06540410477055,
+     "inner": 261.3020262781107,
+     "outer": 298.0520262781107,
+     "rulesInner": 253.83453394682135,
+     "rulesOuter": 302.0553800613391,
+     "which": "ice",
+     "cover": 0.9773083499572528
+    }
+   ],
+   "icePixels": 58622,
+   "firePixels": 5,
+   "floorLight": 132.9542,
+   "read": true
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-a39.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 14000,
+   "age": 39,
+   "tick": 13576,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-phoneUpright-seed-20261202-none-kept-until-14602.json",
+   "replaySha256": "ebb312ef31304ae326e3922af201d5bf772350ff2373fde129ba7664b2077e19",
+   "stillSha256": "bf063e2cb47ab00cec8419fc00c328f27a70dbdd4d7f54e89db63c087d8cf2ad",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    0,
+    721,
+    1179,
+    960
+   ],
+   "knight": [
+    589.70474563256,
+    480.4730100507461
+   ],
+   "pxPerL": 96.44169222903547,
+   "camera": {
+    "x": 11.3547895956994,
+    "y": -1.63294002147368,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "rings": [
+    [
+     0.2924444444444445,
+     0.7924444444444445,
+     "fire"
+    ]
+   ],
+   "bodies": 1,
+   "markShare": 0.26,
+   "speed": 0.42279735879591007,
+   "volley": {
+    "firstStep": 13961,
+    "lastStep": 14032,
+    "speedMin": 0.34615401850172983,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 1,
+    "bodiesMean": 1.0,
+    "inViewMax": 1,
+    "markShareMax": 0.302,
+    "markPartSteps": 50,
+    "marks": [
+     [
+      "Powder Ring",
+      "circle",
+      "live"
+     ],
+     [
+      "Powder Ring",
+      "circle",
+      "tell"
+     ]
+    ],
+    "hpMin": 110.00000000000001
+   },
+   "cellSha256": "8900557794e714390b09e36ae221f3512e2119ad84ca354fae9b74b218e36b81",
+   "pixelsSha256": "2b9222cf6a667c7e2afbf57602599515afc8d9cd94df32bb1175bae037aa86cb",
+   "differsFromBare": 111564,
+   "bareSha256": "62c642e163e78f3e4cf8e7833fe5995417e2f634ffff06f437bf5c66b8fe711d",
+   "iceLastStep": 13996,
+   "measured": [
+    {
+     "rays": 29,
+     "of": 72,
+     "read": true,
+     "kept": 26,
+     "emptyRound": 75.0,
+     "offset": [
+      1.3068202986072492,
+      -0.2906864343478901
+     ],
+     "offsetPx": 1.3387598350584882,
+     "radius": 276.93619911297264,
+     "inner": 263.9020262781107,
+     "outer": 290.45202627811074,
+     "rulesInner": 253.83453394682135,
+     "rulesOuter": 302.0553800613391,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      587.7860109121176,
+      478.92370481568264
+     ],
+     "cover": 0.12614591744644468
+    },
+    {
+     "rays": 11,
+     "of": 72,
+     "read": false,
+     "kept": 11,
+     "emptyRound": 90.0,
+     "offset": [
+      -0.6278071454158862,
+      -1.1485018784799195
+     ],
+     "offsetPx": 1.308892041654753,
+     "radius": 50.361388760721525,
+     "inner": 42.9,
+     "outer": 58.7,
+     "rulesInner": 28.20383710520238,
+     "rulesOuter": 76.42468321972011,
+     "which": "fire",
+     "cover": 0.23052644868072214
+    }
+   ],
+   "icePixels": 10799,
+   "firePixels": 1321,
+   "floorLight": 133.10219999999998,
+   "read": false
+  },
+  {
+   "file": "la1-5-wide-base-alone-a03.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 4,
+   "age": 3,
+   "tick": 4,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "33243a1d78a351ebbaa76c2d936d1482d901d47beb53d5de383cdbb6e28c558f",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "37702ce063bc24ff49d2f31599f5b7bbf6e3c6d826c963f15f926cf78f8e68d7",
+   "pixelsSha256": "a2ce600515fcb37ac334a8f4f79b4bf7602bbdd5a80ae1becc76637c3dc5b86a",
+   "differsFromBare": 22761,
+   "bareSha256": "1f2e028e64a861572b15b8a01017e563f1a3dd67330401abcc723b2d60ec8d98",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.5634684612979868,
+      -0.6400172131720296
+     ],
+     "offsetPx": 0.8527125776215642,
+     "radius": 56.13494483224636,
+     "inner": 35.05,
+     "outer": 77.85000000000001,
+     "rulesInner": 28.44444444444444,
+     "rulesOuter": 81.77777777777777,
+     "which": "ice",
+     "cover": 0.9494528117889263
+    }
+   ],
+   "icePixels": 15960,
+   "firePixels": 10,
+   "floorLight": 143.306,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-alone-a10.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 11,
+   "age": 10,
+   "tick": 11,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "277d8f3f112516226f2f69ee551ba724ad95a8bcd799d02c1c482bb6e45116d6",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     0.7333333333333334,
+     1.2333333333333334,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "d28e3da31d0b2855c08a33b01708cdcd2726ee923d08e819a7d23d5511b1f803",
+   "pixelsSha256": "14b06b284cf7a509fd8633364c2d64cd443e24a16b6d2d658594c3c32eb338ba",
+   "differsFromBare": 47587,
+   "bareSha256": "c57486919df25e2b1ae5a9047f89f7a7ac010f1b97870dd08f43102a40456880",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.4596733787012681,
+      -0.23754057065480083
+     ],
+     "offsetPx": 0.5174216247835491,
+     "radius": 107.06339679434778,
+     "inner": 83.92222222222223,
+     "outer": 130.42222222222222,
+     "rulesInner": 78.22222222222223,
+     "rulesOuter": 131.55555555555557,
+     "which": "ice",
+     "cover": 0.9998577363000057
+    }
+   ],
+   "icePixels": 38004,
+   "firePixels": 0,
+   "floorLight": 143.3068,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-alone-a20.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 21,
+   "age": 20,
+   "tick": 21,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "7fa475bb6b6a7c7daee5f5edd0aacde992688cf85d4b304fb6cc862f9c9e0368",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     1.4,
+     1.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "0d5f75ecfdab5fc5414b79d694df3903db7538ccc3ef70ed8ad1e7d40ce01e1e",
+   "pixelsSha256": "05f3be61d18356da0163208593de90c07a1dd6c0c1bea86b3b11870c904be29c",
+   "differsFromBare": 76647,
+   "bareSha256": "ea8c604e21603a4b18407e8ffe7ef8dfaad6bcdbf374fecc332354f976de8024",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.4731578968738859,
+      -0.4543117072305449
+     ],
+     "offsetPx": 0.6559554273735764,
+     "radius": 178.32210451897618,
+     "inner": 155.13333333333338,
+     "outer": 201.43333333333337,
+     "rulesInner": 149.33333333333334,
+     "rulesOuter": 202.66666666666666,
+     "which": "ice",
+     "cover": 0.999983039348711
+    }
+   ],
+   "icePixels": 63397,
+   "firePixels": 6,
+   "floorLight": 143.31239999999997,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-alone-a35.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 36,
+   "age": 35,
+   "tick": 36,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "92606dcfbc4e15032e142be9f7558130797d775527d409ad2512e5a01eb531af",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "142362d6e486c3ec841fa9bbe6ca638954eb581fb74c0fed2fbc4f14037172be",
+   "pixelsSha256": "8d0b430b40369bc2f42ec75af2b477259ba035a8dc473160689e8119252fd46e",
+   "differsFromBare": 122679,
+   "bareSha256": "5eccf0a854078698a28f7e2b04d84175cb20fdecd3e857d4c5f2ac005c0c9788",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.36541963122010657,
+      -0.41267441666650484
+     ],
+     "offsetPx": 0.5512092897004537,
+     "radius": 285.1784221488053,
+     "inner": 262.0,
+     "outer": 308.3,
+     "rulesInner": 256.0,
+     "rulesOuter": 309.3333333333333,
+     "which": "ice",
+     "cover": 0.9999472323360244
+    }
+   ],
+   "icePixels": 101194,
+   "firePixels": 1,
+   "floorLight": 143.31199999999998,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-alone-a39.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 40,
+   "age": 39,
+   "tick": 40,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "a501a2ea3f7fd348fefb6dab620d451419d63999a451da5e6cbd734fa77813e1",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "7c277b650672a11b83788b95c297e61207b7eb2856e2c71730e0eee4cbbbe745",
+   "pixelsSha256": "2cd0abcd09fde3f00589cc63ac0ce61b635c641843eb552fa5107c6a80a9de6d",
+   "differsFromBare": 130018,
+   "bareSha256": "340f0df84435557bd537226b3be5ee9106cea1d5072abfdf9649ee0a219cbdf9",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 50,
+     "of": 72,
+     "read": true,
+     "kept": 49,
+     "emptyRound": 20.0,
+     "offset": [
+      -1.012805001075776,
+      0.098806767816086
+     ],
+     "offsetPx": 1.017613260315708,
+     "radius": 279.4199678741518,
+     "inner": 267.2,
+     "outer": 290.2,
+     "rulesInner": 256.0,
+     "rulesOuter": 309.3333333333333,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      400.0,
+      400.20000000000005
+     ],
+     "cover": 0.1559178935148541
+    },
+    {
+     "rays": 53,
+     "of": 72,
+     "read": true,
+     "kept": 53,
+     "emptyRound": 30.0,
+     "offset": [
+      0.734487060378683,
+      1.1109308167505105
+     ],
+     "offsetPx": 1.3317802076430163,
+     "radius": 54.75402009991599,
+     "inner": 43.7,
+     "outer": 65.0,
+     "rulesInner": 28.44444444444444,
+     "rulesOuter": 81.77777777777777,
+     "which": "fire",
+     "cover": 0.3076714703651533
+    }
+   ],
+   "icePixels": 14790,
+   "firePixels": 3790,
+   "floorLight": 143.3108,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-alone-a54.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "rank": 1,
+   "step": 55,
+   "age": 54,
+   "tick": 55,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "77012a3a774dcd555334e80c5014a597b68185fa6d16a10bc1cbf54deb4cb2b3",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    183,
+    800,
+    800
+   ],
+   "knight": [
+    400.0,
+    400.20000000000005
+   ],
+   "pxPerL": 106.66666666666667,
+   "camera": {
+    "x": 0,
+    "y": -0.40500000000000025,
+    "w": 18,
+    "h": 10.125
+   },
+   "rings": [
+    [
+     1.2666666666666666,
+     1.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 0,
+   "volley": {
+    "firstStep": 1,
+    "lastStep": 72,
+    "speedMin": 0,
+    "speedMax": 0,
+    "bodiesMax": 0,
+    "bodiesMean": 0.0,
+    "inViewMax": 0,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "3b2d6e0c30262568a8b1222bd25d449206f1e8530c643a3e2665e49c2b063fa0",
+   "pixelsSha256": "24f88d0042204686c749c1e8fe2eae079991374eba33282fee81a6beb0a17599",
+   "differsFromBare": 74998,
+   "bareSha256": "c5e84942cff92fb21534075cb1775704ef95328d79862af85adb71cb0250fda6",
+   "iceLastStep": 36,
+   "measured": [
+    {
+     "rays": 0,
+     "of": 72,
+     "read": false,
+     "which": "ice kept",
+     "since": 19,
+     "place": [
+      400.0,
+      400.20000000000005
+     ],
+     "cover": 0.0
+    },
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.7132965731093464,
+      -0.3773640449675213
+     ],
+     "offsetPx": 0.8069669284696781,
+     "radius": 170.13369623161478,
+     "inner": 143.56111111111113,
+     "outer": 198.31111111111113,
+     "rulesInner": 135.11111111111111,
+     "rulesOuter": 188.44444444444446,
+     "which": "fire",
+     "cover": 0.9917747081496782
+    }
+   ],
+   "icePixels": 1990,
+   "firePixels": 54299,
+   "floorLight": 143.3108,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-crowd-a03.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 4300,
+   "age": 3,
+   "tick": 4180,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "70c28c0a63fa695bd6f9e1166599c1ce91375bcc2fbb9c4518272b4cd6a84e1e",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    559,
+    187,
+    800,
+    800
+   ],
+   "knight": [
+    399.59156362210024,
+    400.2451018979127
+   ],
+   "pxPerL": 104.65100405354958,
+   "camera": {
+    "x": -1.1481761269651578,
+    "y": -8.970437468975433,
+    "w": 18.34669449532985,
+    "h": 10.32001565362304
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 12,
+   "markShare": 0,
+   "speed": 4.000000000000001,
+   "volley": {
+    "firstStep": 4297,
+    "lastStep": 4368,
+    "speedMin": 3.9999999999999996,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 13,
+    "bodiesMean": 3.763888888888889,
+    "inViewMax": 18,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "93bd714594c5ab1a0250f71675eb343b1ef492487de48f6b8968ab88bf9081e3",
+   "pixelsSha256": "430355b5ad5c8e63e712550685d236aba9a26b67a906bcbafd8c0ade58e58e13",
+   "differsFromBare": 21870,
+   "bareSha256": "46d462b0acea3af7d67cf612352fe25d46ec7d97506e421c81ca22625d129a6f",
+   "iceLastStep": 4332,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -1.089311710276661,
+      -0.5420191638608003
+     ],
+     "offsetPx": 1.2167106378010448,
+     "radius": 55.21467706997408,
+     "inner": 34.45,
+     "outer": 77.45,
+     "rulesInner": 27.906934414279885,
+     "rulesOuter": 80.23243644105467,
+     "which": "ice",
+     "cover": 0.9485563122643103
+    }
+   ],
+   "icePixels": 15598,
+   "firePixels": 4,
+   "floorLight": 136.905,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-crowd-a10.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 4307,
+   "age": 10,
+   "tick": 4187,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "ea55817ef649f217684360128d29983c8de85addc4ef7f3ba52809dce292b726",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    559,
+    187,
+    800,
+    800
+   ],
+   "knight": [
+    399.9007135739914,
+    399.9125848318147
+   ],
+   "pxPerL": 104.64220682264103,
+   "camera": {
+    "x": -1.0487604208308632,
+    "y": -9.203000025688842,
+    "w": 18.34823689502482,
+    "h": 10.320883253451461
+   },
+   "rings": [
+    [
+     0.7333333333333334,
+     1.2333333333333334,
+     "ice"
+    ]
+   ],
+   "bodies": 13,
+   "markShare": 0,
+   "speed": 4,
+   "volley": {
+    "firstStep": 4297,
+    "lastStep": 4368,
+    "speedMin": 3.9999999999999996,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 13,
+    "bodiesMean": 3.763888888888889,
+    "inViewMax": 18,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "1e0d3c4630fb189f31770192005d916a89b6c003941b4c3877eb582434265459",
+   "pixelsSha256": "97799e2fc256844fe04af6ee7086f8ffb577e2b39375d9177d9f97505c857462",
+   "differsFromBare": 45807,
+   "bareSha256": "a00231982961882adc9d3eca79291e8362f76d77bf1de5c60f14897b082f212b",
+   "iceLastStep": 4332,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.22343456720074073,
+      0.3953937456329868
+     ],
+     "offsetPx": 0.45415770378346043,
+     "radius": 105.68116688475848,
+     "inner": 82.44495628981112,
+     "outer": 128.59495628981114,
+     "rulesInner": 76.73761833660343,
+     "rulesOuter": 129.05872174792395,
+     "which": "ice",
+     "cover": 0.9996748159754043
+    }
+   ],
+   "icePixels": 37476,
+   "firePixels": 10,
+   "floorLight": 134.6138,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-crowd-a20.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 4317,
+   "age": 20,
+   "tick": 4197,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "958827f05caa4c5fdeb2b3bf0161757326033a7fb66751c2be6553657e3523d2",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    558,
+    185,
+    800,
+    800
+   ],
+   "knight": [
+    400.4774231260617,
+    400.07056418938964
+   ],
+   "pxPerL": 104.62961227210198,
+   "camera": {
+    "x": -0.9266231654884424,
+    "y": -9.26203103122908,
+    "w": 18.35044552212243,
+    "h": 10.322125606193866
+   },
+   "rings": [
+    [
+     1.4,
+     1.9,
+     "ice"
+    ]
+   ],
+   "bodies": 5,
+   "markShare": 0,
+   "speed": 4,
+   "volley": {
+    "firstStep": 4297,
+    "lastStep": 4368,
+    "speedMin": 3.9999999999999996,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 13,
+    "bodiesMean": 3.763888888888889,
+    "inViewMax": 18,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "4b188114f2aadd661fd8f3b4e3dd93734a5334fa32a4ed7673b70c0625188863",
+   "pixelsSha256": "4fee3efc5d1b4f4b15d5a1a7b5d841497e23098514481e185b903c50f188e3a8",
+   "differsFromBare": 72430,
+   "bareSha256": "fa28b78bbff4541fa5dfcb07ee482f61530fdce92fac4004a5d71dea32108dc9",
+   "iceLastStep": 4332,
+   "measured": [
+    {
+     "rays": 69,
+     "of": 72,
+     "read": true,
+     "kept": 69,
+     "emptyRound": 20.0,
+     "offset": [
+      0.09655237940205552,
+      -1.1254386905748106
+     ],
+     "offsetPx": 1.1295727547223078,
+     "radius": 174.81561793443527,
+     "inner": 152.19257349931215,
+     "outer": 197.59257349931215,
+     "rulesInner": 146.48145718094275,
+     "rulesOuter": 198.79626331699376,
+     "which": "ice",
+     "cover": 0.8940942246026992
+    }
+   ],
+   "icePixels": 50310,
+   "firePixels": 127,
+   "floorLight": 134.21820000000002,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-crowd-a35.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 4332,
+   "age": 35,
+   "tick": 4212,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "622eab2fb2b8ed3b1333ca95484eaf1661f9393fe8aebc4a2ebebd1bbd28cb43",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    559,
+    179,
+    800,
+    800
+   ],
+   "knight": [
+    400.34456953458675,
+    400.06896312818526
+   ],
+   "pxPerL": 104.61066086071075,
+   "camera": {
+    "x": -0.8149919135497345,
+    "y": -8.401977630986119,
+    "w": 18.353769914105435,
+    "h": 10.323995576684307
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 4297,
+    "lastStep": 4368,
+    "speedMin": 3.9999999999999996,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 13,
+    "bodiesMean": 3.763888888888889,
+    "inViewMax": 18,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "e935cf6b56af4a4953ae162effc6b062e0689d9605ea26004b360e73bc81741b",
+   "pixelsSha256": "a8bf3cf45bc9e1ff42ced138010a17b88d2f806b3f3bed198566e331d9fe255d",
+   "differsFromBare": 117953,
+   "bareSha256": "890dde52fbad9337b54a601163447c97e66776dca29c6d0d6605d1f336569dfa",
+   "iceLastStep": 4332,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.4436196546502629,
+      -0.673962904946336
+     ],
+     "offsetPx": 0.8068608276745888,
+     "radius": 279.8017624106387,
+     "inner": 257.18238780749255,
+     "outer": 302.88238780749253,
+     "rulesInner": 251.0655860657058,
+     "rulesOuter": 303.37091649606117,
+     "which": "ice",
+     "cover": 0.9955108715933662
+    }
+   ],
+   "icePixels": 95417,
+   "firePixels": 70,
+   "floorLight": 137.61239999999998,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-crowd-a39.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 4336,
+   "age": 39,
+   "tick": 4216,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "581446a99d3775c4cc55cddec37388c6d08dbd54cee4fed2fc0c27d7b9c31d0c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    558,
+    178,
+    800,
+    800
+   ],
+   "knight": [
+    400.47232866149534,
+    400.38936980434255
+   ],
+   "pxPerL": 104.60559510160749,
+   "camera": {
+    "x": -0.6829305844897742,
+    "y": -8.163601495461673,
+    "w": 18.35465873632313,
+    "h": 10.324495539181763
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0,
+   "speed": 4.000000000000001,
+   "volley": {
+    "firstStep": 4297,
+    "lastStep": 4368,
+    "speedMin": 3.9999999999999996,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 13,
+    "bodiesMean": 3.763888888888889,
+    "inViewMax": 18,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "767ebf05fd16a889d68cf05d534651d5c5efb52964331a63029b5a1c68257e45",
+   "pixelsSha256": "68051aa2e48e9e385c5c894e814e07eac00d1a2c1759e2eb27d24b80711e29ed",
+   "differsFromBare": 125003,
+   "bareSha256": "7e0ef31afe2767c7cd7ab5743c8164531aeb2751c45a78a1f0ef341a7242c5be",
+   "iceLastStep": 4332,
+   "measured": [
+    {
+     "rays": 45,
+     "of": 72,
+     "read": true,
+     "kept": 41,
+     "emptyRound": 25.0,
+     "offset": [
+      -2.048997267113009,
+      -2.512318681466809
+     ],
+     "offsetPx": 3.241933829966877,
+     "radius": 274.14912582794756,
+     "inner": 261.67174971337573,
+     "outer": 285.27174971337575,
+     "rulesInner": 251.05342824385798,
+     "rulesOuter": 303.3562257946617,
+     "which": "ice kept",
+     "since": 4,
+     "place": [
+      387.53024735750455,
+      376.131593703627
+     ],
+     "cover": 0.16982996146964224
+    },
+    {
+     "rays": 39,
+     "of": 72,
+     "read": true,
+     "kept": 39,
+     "emptyRound": 95.0,
+     "offset": [
+      0.01604373038730955,
+      -0.043163427518152275
+     ],
+     "offsetPx": 0.046048699871499794,
+     "radius": 53.91048992821361,
+     "inner": 43.5,
+     "outer": 65.0,
+     "rulesInner": 27.89482536042866,
+     "rulesOuter": 80.1976229112324,
+     "which": "fire",
+     "cover": 0.2937697160883281
+    }
+   ],
+   "icePixels": 15770,
+   "firePixels": 3213,
+   "floorLight": 138.3766,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-crowd-a54.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "rank": 1,
+   "step": 4351,
+   "age": 54,
+   "tick": 4231,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "4220c674143ddb561e329fa3395b231c76eb81d55373562fb57f53c488715803",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    560,
+    177,
+    800,
+    800
+   ],
+   "knight": [
+    399.9455008981337,
+    400.47947168599705
+   ],
+   "pxPerL": 104.58655343673571,
+   "camera": {
+    "x": -0.6643183797516962,
+    "y": -7.2862148537417575,
+    "w": 18.35800049727622,
+    "h": 10.326375279717873
+   },
+   "rings": [
+    [
+     1.2666666666666666,
+     1.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 2,
+   "markShare": 0,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 4297,
+    "lastStep": 4368,
+    "speedMin": 3.9999999999999996,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 13,
+    "bodiesMean": 3.763888888888889,
+    "inViewMax": 18,
+    "markShareMax": 0,
+    "markPartSteps": 0,
+    "marks": [],
+    "hpMin": 100
+   },
+   "cellSha256": "a3255eecabebb22884166c72f58fa2e149b02b5df7d924f4ad4b2a8eaae7e688",
+   "pixelsSha256": "d2a1fdbaba5cf5136ce8358398fad3f83fe4bdc05d13a2ce7d39eb5aa202d2da",
+   "differsFromBare": 72062,
+   "bareSha256": "7c33e2b5c7c9acdecedbf2fef2bd65a40d679b0688c95e9826afc4bf7768a421",
+   "iceLastStep": 4332,
+   "measured": [
+    {
+     "rays": 0,
+     "of": 72,
+     "read": false,
+     "which": "ice kept",
+     "since": 19,
+     "place": [
+      383.5862949838229,
+      285.36617639904466
+     ],
+     "cover": 0.002097689158555978
+    },
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      0.06591790656915464,
+      -0.3357360392918167
+     ],
+     "offsetPx": 0.3421459607913209,
+     "radius": 166.86547575286488,
+     "inner": 141.15033498884452,
+     "outer": 193.0503349888445,
+     "rulesInner": 132.47630101986522,
+     "rulesOuter": 184.7695777382331,
+     "which": "fire",
+     "cover": 0.9788956678561835
+    }
+   ],
+   "icePixels": 2036,
+   "firePixels": 50081,
+   "floorLight": 141.5072,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-mark-a03.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7466,
+   "age": 3,
+   "tick": 7204,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "feebcc036b3b6b40759bc0c57602210107bd09243e3dd2a1a0633ded757e28c6",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    564,
+    189,
+    800,
+    800
+   ],
+   "knight": [
+    400.4075746206769,
+    400.2385653368657
+   ],
+   "pxPerL": 99.72344002858095,
+   "camera": {
+    "x": 4.689296279152927,
+    "y": -9.88276176668999,
+    "w": 19.25324677377479,
+    "h": 10.82995131024832
+   },
+   "rings": [
+    [
+     0.2666666666666666,
+     0.7666666666666666,
+     "ice"
+    ]
+   ],
+   "bodies": 7,
+   "markShare": 0.781,
+   "speed": 4.000000000000001,
+   "volley": {
+    "firstStep": 7463,
+    "lastStep": 7534,
+    "speedMin": 1,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 7,
+    "bodiesMean": 2.0972222222222223,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 62,
+    "marks": [
+     [
+      "Crow Sweep",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 103.17499999999868
+   },
+   "cellSha256": "7d0b6d1bdf1956ddd7e3ef04380db3c08cb2dbc3491d0b6c14ddbaf1876cb613",
+   "pixelsSha256": "8732f5e8f8a07b53a83742caa51cb6389b306b769b62145016468a557e48dda5",
+   "differsFromBare": 19598,
+   "bareSha256": "1b6348c08ff66a8352d816926480c34c819ca09c98f1c36855423b3e5a509902",
+   "iceLastStep": 7498,
+   "measured": [
+    {
+     "rays": 58,
+     "of": 72,
+     "read": true,
+     "kept": 55,
+     "emptyRound": 30.0,
+     "offset": [
+      -2.1217361832386246,
+      -4.571148516789265
+     ],
+     "offsetPx": 5.039559821433683,
+     "radius": 46.13982427320154,
+     "inner": 33.8,
+     "outer": 60.8,
+     "rulesInner": 26.592917340954916,
+     "rulesOuter": 76.4546373552454,
+     "which": "ice",
+     "cover": 0.911823026397323
+    }
+   ],
+   "icePixels": 4405,
+   "firePixels": 169,
+   "floorLight": 124.52699999999999,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-mark-a10.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7473,
+   "age": 10,
+   "tick": 7211,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "6448c6a03f373c94a192364f5c80986b91924979a1df950397f30490b3d23b63",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    564,
+    150,
+    800,
+    800
+   ],
+   "knight": [
+    400.39889642618823,
+    400.45365988264393
+   ],
+   "pxPerL": 99.71014848494912,
+   "camera": {
+    "x": 4.500815613380482,
+    "y": -9.88241288408675,
+    "w": 19.255813266488286,
+    "h": 10.83139496239966
+   },
+   "rings": [
+    [
+     0.7333333333333334,
+     1.2333333333333334,
+     "ice"
+    ]
+   ],
+   "bodies": 5,
+   "markShare": 0.51,
+   "speed": 4.000000000000001,
+   "volley": {
+    "firstStep": 7463,
+    "lastStep": 7534,
+    "speedMin": 1,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 7,
+    "bodiesMean": 2.0972222222222223,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 62,
+    "marks": [
+     [
+      "Crow Sweep",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 103.17499999999868
+   },
+   "cellSha256": "b74ec7f2a28fe7a28115eb38a6147beea0ae5262de82b0eefb1a2106c3de3d34",
+   "pixelsSha256": "bc08a4efc1e25abf3283858a38c6b031c73ef3855e18c05edd5cdd60eac57ad8",
+   "differsFromBare": 41080,
+   "bareSha256": "cb531216390b3bbe7258dfd4037010e85833a2b94fdd6531d7a5503f377bd58b",
+   "iceLastStep": 7498,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -0.38823057533880956,
+      -3.5306499104893874
+     ],
+     "offsetPx": 3.551930710200668,
+     "radius": 97.99964560213317,
+     "inner": 80.50773101014462,
+     "outer": 113.90773101014462,
+     "rulesInner": 73.12077555562935,
+     "rulesOuter": 122.97584979810391,
+     "which": "ice",
+     "cover": 0.9925771584841776
+    }
+   ],
+   "icePixels": 21592,
+   "firePixels": 60,
+   "floorLight": 121.05799999999998,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-mark-a20.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7483,
+   "age": 20,
+   "tick": 7221,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "f82fc491a9df83a1a7f89a56d1f48942b0313954a3ab5faf094e9b5a9250653f",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    568,
+    138,
+    800,
+    800
+   ],
+   "knight": [
+    399.98384689473994,
+    400.0678875595521
+   ],
+   "pxPerL": 99.69115108335602,
+   "camera": {
+    "x": 3.8329491367932165,
+    "y": -9.881914069968289,
+    "w": 19.259482703681556,
+    "h": 10.833459020820877
+   },
+   "rings": [
+    [
+     1.4,
+     1.9,
+     "ice"
+    ]
+   ],
+   "bodies": 4,
+   "markShare": 0.354,
+   "speed": 4,
+   "volley": {
+    "firstStep": 7463,
+    "lastStep": 7534,
+    "speedMin": 1,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 7,
+    "bodiesMean": 2.0972222222222223,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 62,
+    "marks": [
+     [
+      "Crow Sweep",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 103.17499999999868
+   },
+   "cellSha256": "89fa17cdf181d9f26c2c3b9a6180ed116f35e56bd95d48278df6146d680e2588",
+   "pixelsSha256": "b4dcfbbd17ef0f566d43938a50bb3baad710662dce5be55ca632c77d9f8bf44a",
+   "differsFromBare": 64883,
+   "bareSha256": "adae52a64b188f39ea7a65ef8c4071d237ac7910e1df06f133ba8747b85f2a08",
+   "iceLastStep": 7498,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 69,
+     "emptyRound": 20.0,
+     "offset": [
+      -1.0272935616678183,
+      -3.4287805708180485
+     ],
+     "offsetPx": 3.5793670201117256,
+     "radius": 164.16677429513626,
+     "inner": 145.76026619169158,
+     "outer": 183.8602661916916,
+     "rulesInner": 139.5676115166984,
+     "rulesOuter": 189.41318705837642,
+     "which": "ice",
+     "cover": 0.952540924714061
+    }
+   ],
+   "icePixels": 38424,
+   "firePixels": 193,
+   "floorLight": 121.28519999999999,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-mark-a35.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7498,
+   "age": 35,
+   "tick": 7236,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "667cbcabb5ab27950f6ef5a94a8d200e114981fa7124017c1e585cda0ef8a1ba",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    562,
+    180,
+    800,
+    800
+   ],
+   "knight": [
+    400.1181433450423,
+    400.05704006803967
+   ],
+   "pxPerL": 99.66263418604332,
+   "camera": {
+    "x": 3.693374471208267,
+    "y": -9.857125120486831,
+    "w": 19.264993502137187,
+    "h": 10.836558844952169
+   },
+   "rings": [
+    [
+     2.4,
+     2.9,
+     "ice"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0.167,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7463,
+    "lastStep": 7534,
+    "speedMin": 1,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 7,
+    "bodiesMean": 2.0972222222222223,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 62,
+    "marks": [
+     [
+      "Crow Sweep",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 103.17499999999868
+   },
+   "cellSha256": "8de80c5b6f6a9499fd8818d0889c9048070e92c5bdf98a7eac8bcb4814c345c3",
+   "pixelsSha256": "bc91a88acad243c91c4f6b680a6e9ac7b51eeb5ac729c1f1ed460f6cc2789d2d",
+   "differsFromBare": 103757,
+   "bareSha256": "7372404689848b9a63e72b183a7110b1db869196c7c580a6851eb1860319e1a8",
+   "iceLastStep": 7498,
+   "measured": [
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 71,
+     "emptyRound": 10.0,
+     "offset": [
+      0.46199441329133606,
+      -0.5948770071075842
+     ],
+     "offsetPx": 0.7532048137775559,
+     "radius": 266.36635955008177,
+     "inner": 244.89153179069095,
+     "outer": 288.59153179069096,
+     "rulesInner": 239.19032204650395,
+     "rulesOuter": 289.02163913952563,
+     "which": "ice",
+     "cover": 0.9399595940044277
+    }
+   ],
+   "icePixels": 69108,
+   "firePixels": 337,
+   "floorLight": 123.3094,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-mark-a43.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7506,
+   "age": 43,
+   "tick": 7244,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "3a8f9827f4533f622e052c5b5e23e7f9355ffa98254e11e847be61c4b811a0f0",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    557,
+    178,
+    800,
+    800
+   ],
+   "knight": [
+    399.6581522511947,
+    400.30556785257534
+   ],
+   "pxPerL": 99.64741503218649,
+   "camera": {
+    "x": 4.154178406860231,
+    "y": -9.50571230149777,
+    "w": 19.267935845398828,
+    "h": 10.83821391303684
+   },
+   "rings": [
+    [
+     0.5333333333333332,
+     1.0333333333333332,
+     "fire"
+    ]
+   ],
+   "bodies": 0,
+   "markShare": 0.708,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7463,
+    "lastStep": 7534,
+    "speedMin": 1,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 7,
+    "bodiesMean": 2.0972222222222223,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 62,
+    "marks": [
+     [
+      "Crow Sweep",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 103.17499999999868
+   },
+   "cellSha256": "3d6860896d476cf9efe366d415a8f7cb74b465153273c4dd8c98da98ea8dc212",
+   "pixelsSha256": "d047f7cf687bea96fd927fd59bedd18152645bad9c06756e8298499dea1a59d1",
+   "differsFromBare": 36841,
+   "bareSha256": "cddcc5da81a8822963e5bf54a92e323573ac1dd87a1ebc6cdb6829cfdf33770d",
+   "iceLastStep": 7498,
+   "measured": [
+    {
+     "rays": 0,
+     "of": 72,
+     "read": false,
+     "which": "ice kept",
+     "since": 8,
+     "place": [
+      359.1998988659459,
+      367.0335440674511
+     ],
+     "cover": 0.0
+    },
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 72,
+     "emptyRound": 5.0,
+     "offset": [
+      -2.4695261279482565,
+      0.25420396884936736
+     ],
+     "offsetPx": 2.4825750652090823,
+     "radius": 77.5839203358043,
+     "inner": 57.801063507510165,
+     "outer": 96.80106350751018,
+     "rulesInner": 53.145288017166116,
+     "rulesOuter": 102.96899553325936,
+     "which": "fire",
+     "cover": 0.905200278221022
+    }
+   ],
+   "icePixels": 6,
+   "firePixels": 15198,
+   "floorLight": 121.91639999999998,
+   "read": true
+  },
+  {
+   "file": "la1-5-wide-base-mark-a54.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "rank": 1,
+   "step": 7517,
+   "age": 54,
+   "tick": 7255,
+   "replay": "out/work/maelstrom/rides/maelstrom-la1-5-wide-seed-20261202-none-kept-until-15100.json",
+   "replaySha256": "51de9dabbadc2554f61c98f29d32affb363052218bc1dfe10c5c91adce9a7b3d",
+   "stillSha256": "2bf7dc02bfbebef7a23bd8910f2dab5bc427fa7aaf66682628d3ec6d417315d8",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    554,
+    179,
+    800,
+    800
+   ],
+   "knight": [
+    400.1892764891285,
+    399.7805640278159
+   ],
+   "pxPerL": 99.62647724748305,
+   "camera": {
+    "x": 4.733237923464194,
+    "y": -9.229759472949784,
+    "w": 19.2719852497696,
+    "h": 10.8404917029954
+   },
+   "rings": [
+    [
+     1.2666666666666666,
+     1.7666666666666666,
+     "fire"
+    ]
+   ],
+   "bodies": 1,
+   "markShare": 0.313,
+   "speed": 3.9999999999999996,
+   "volley": {
+    "firstStep": 7463,
+    "lastStep": 7534,
+    "speedMin": 1,
+    "speedMax": 4.000000000000001,
+    "bodiesMax": 7,
+    "bodiesMean": 2.0972222222222223,
+    "inViewMax": 20,
+    "markShareMax": 1,
+    "markPartSteps": 62,
+    "marks": [
+     [
+      "Crow Sweep",
+      "capsule",
+      "tell"
+     ]
+    ],
+    "hpMin": 103.17499999999868
+   },
+   "cellSha256": "451181b9898d90055f96125189dff4267b02dfea470f65aa49016e6e4bc39015",
+   "pixelsSha256": "033b1ab74af3800c1fa499546d166842ff0c01e8f67605244690ef6ad9601c50",
+   "differsFromBare": 63122,
+   "bareSha256": "ec13e97ca6c61f9a50da64e656baee31099b1cf82940045a435ee68c00451167",
+   "iceLastStep": 7498,
+   "measured": [
+    {
+     "rays": 0,
+     "of": 72,
+     "read": false,
+     "which": "ice kept",
+     "since": 19,
+     "place": [
+      304.5194423301084,
+      338.54027823103115
+     ],
+     "cover": 0.0001936155279653428
+    },
+    {
+     "rays": 72,
+     "of": 72,
+     "read": true,
+     "kept": 70,
+     "emptyRound": 10.0,
+     "offset": [
+      -0.4911934268697564,
+      0.4902467417959997
+     ],
+     "offsetPx": 0.6939833214434251,
+     "radius": 154.92316936959526,
+     "inner": 132.80559467256694,
+     "outer": 177.95559467256695,
+     "rulesInner": 126.19353784681186,
+     "rulesOuter": 176.00677647055338,
+     "which": "fire",
+     "cover": 0.8947457447933186
+    }
+   ],
+   "icePixels": 157,
+   "firePixels": 36764,
+   "floorLight": 120.55589999999998,
+   "read": true
+  }
+ ]
+}

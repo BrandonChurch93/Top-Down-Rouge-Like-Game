@@ -84,6 +84,7 @@ export function huntRide(endAfter?: number): HuntRide {
     out.events.push(...report.events);
     for (const shape of sim.state.shapes) {
       if (shape.weapon !== HUNT) continue;
+      if ('what' in shape) continue; // A shape with the contract's word (WeaponShape.what) is no dive and no arrow: the lead's yes of Dec 9, 2026, 7:35 PM MT, as 3dd82d2a.
       if (shape.shape.kind === 'circle') {
         const circle = circles.get(shape.id) ?? { from: shape.from, left: false, last: n };
         if (shape.phase !== 'tell') circle.left = true;

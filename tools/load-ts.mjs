@@ -11,19 +11,23 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { keepingNodeEnv } from './lib/build-env.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Opens the loader. Call `close()` when done, or the command does not end. */
 export async function openTs() {
-  const server = await createServer({
+  // Vite's createServer writes NODE_ENV=development into this process and leaves it: the word is put back as
+  // it was found, so that nothing this tool starts afterwards (a build of a stale dist/) inherits it
+  // (tools/lib/build-env.mjs).
+  const server = await keepingNodeEnv(() => createServer({
     configFile: false,
     root: ROOT,
     logLevel: 'error',
     appType: 'custom',
     server: { middlewareMode: true, hmr: false, watch: null },
     optimizeDeps: { noDiscovery: true, include: [] },
-  });
+  }));
   return {
     /** Loads a module by its path from the repo's root, for example 'src/sim/index.ts'. */
     load(file) {

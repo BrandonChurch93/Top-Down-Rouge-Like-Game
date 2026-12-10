@@ -190,25 +190,25 @@
       "from": "none"
     },
     "panel.frame": {
-      "of": "original/panel.frame.frame.webp",
-      "of_sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+      "of": "../ui-kit-hand/panel.frame/panel.frame.second.png",
+      "of_sha256": "1836e09f48cb9eed39e3e33e01cea783da6e0f8086323873919f71b65834fc36",
       "size": [
-        1439,
-        917
+        752,
+        701
       ],
       "slice_pt": 29,
-      "top": 100,
+      "top": 96,
       "px": [
-        48,
-        48,
-        49,
-        47
+        44,
+        41,
+        41,
+        43
       ],
       "band_pt": [
-        13.92,
-        13.92,
-        14.21,
-        13.63
+        13.29,
+        12.39,
+        12.39,
+        12.99
       ],
       "from": "picture"
     },
@@ -406,6 +406,25 @@
       ],
       "slice_pt": 6,
       "top": 37,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": null,
+      "from": "none"
+    },
+    "well.lined": {
+      "of": "../ui-kit-hand/well.lined/well.lined.png",
+      "of_sha256": "fe11ee662164d86483075349be0b6341d1214827fa41b6f9d68b14d60483ccb3",
+      "size": [
+        100,
+        100
+      ],
+      "slice_pt": 6,
+      "top": 18,
       "px": null,
       "unread": [
         "left",

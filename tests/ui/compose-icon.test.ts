@@ -138,7 +138,10 @@ describe('an icon beside words', () => {
       // A picture that stands in for a piece is told only where the kit has cut it (compose.ts `standInPart`;
       // tests/ui/compose-stand-in-piece.test.ts holds those): no part of this count.
       const stood = new Set(everyElement(file).map(({ el }) => standInPart(el.picture, () => true)));
-      const a = parts(bare), b = parts(cut).filter((item) => !stood.has(item.piece!.part));
+      // The thumb of a list's bar by rule is the kit's picture only where the kit holds it, laid standing
+      // (compose.ts `scrollBar`, `Piece.upright`; tests/ui/scroll-thumb.test.ts holds those): no part of this
+      // count either. A thumb a file names itself (the World Map's pan bar) lies, and is counted both times.
+      const a = parts(bare), b = parts(cut).filter((item) => !stood.has(item.piece!.part) && item.piece!.upright !== true);
       expect(b.length, `${screen}/${name}`).toBe(a.length);
       a.forEach((item, i) => {
         const other = b[i]!;

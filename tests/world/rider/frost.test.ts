@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
+import { hitPulseRgb } from '../../../src/world/bodies/plan';
 import { FROST, MOUNT, frostRank, poseAt, riderPainter } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
@@ -91,6 +92,18 @@ describe('the painter with the frost', () => {
     expect(at).toBeGreaterThan(0);
     expect(cold[at - 1]!.frame).toBe(`${MOUNT}/flash-horse-${state}`);
     expect(cold[at]!.alpha).toBe(cold[at - 1]!.alpha);
+  });
+
+  // THE COLOUR OF HIS FLASH (the mapper's row O1889, a working pick: src/world/rider/index.ts, riderPlan, `flashRgb`;
+  // the knight's own shapes: painter.test.ts): the data's HitFlash_rgb, read by the bodies' one reader, typed nowhere.
+  it('lays the frost\'s stored shape in a hit in the colour of the data\'s HitFlash_rgb, as the horse\'s own: at every rank that is cut, with Flashing on and reduced', () => {
+    for (const rank of RANKS) for (const flags of [FLAG.flash, FLAG.hitTint]) {
+      const cold = paint({ look: `${FROST}${rank}`, flags }, 3);
+      const state = poseAt(item({ flags }), 3).state;
+      const shapes = cold.filter((l) => l.frame === `${MOUNT}/flash-${FROST}-${rank}-horse-${state}` || l.frame === `${MOUNT}/flash-horse-${state}`);
+      expect(shapes.length, `${rank}`).toBe(2);
+      expect(shapes.map((l) => l.tint), `${rank}`).toEqual([hitPulseRgb(), hitPulseRgb()]);
+    }
   });
 
   it('draws the hurt\'s outline round the horse with its frost: the frost\'s white shape laid as often and as far out as the horse\'s, in both lines', () => {
