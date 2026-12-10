@@ -3843,6 +3843,66 @@
    "bytes": 3876,
    "notApproved": true
   },
+  "title/returning_resume_cannot_save_not_approved_computer.json": {
+   "sha256": "7ebc63fe822660bc52e78698b18b6bfb40c3aa87f9cc0e5ab41928809dae9190",
+   "bytes": 23609,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_computer_t125.json": {
+   "sha256": "9ac253e74e839cffc6d2d76829a0d969d24491a1ad98a8b20e16404521b1dfe4",
+   "bytes": 24049,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_computer_t150.json": {
+   "sha256": "92d185b15112d88a2079b09aed6e7ac7f1cce8a76a697a8a8f403c7752732d63",
+   "bytes": 24048,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_ipad.json": {
+   "sha256": "ed4012afad38a627e4b2af8fc2239a77add53616fc964e73a30f8cabd623fcd5",
+   "bytes": 23980,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_ipad_t125.json": {
+   "sha256": "c8fe126078114dfbfe92203097d1505362fb485788c846c83789520f104ec8b5",
+   "bytes": 23998,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_ipad_t150.json": {
+   "sha256": "419ac9616c62b58d736587ae2b664dc876798b235bf3ace031e7ea3dc752d07e",
+   "bytes": 6672,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_upright_phone.json": {
+   "sha256": "47cbd1ff4944c7cd2ee16a9ad11f408416d4946b6e4096d204aae8a3ff5d557e",
+   "bytes": 23524,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_upright_phone_t125.json": {
+   "sha256": "f2e6d2d734821d8ecff6043bb3c3ec30651322e8f22d5bc27c66c793057e9399",
+   "bytes": 23554,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_upright_phone_t150.json": {
+   "sha256": "7d2fd2e49db386a10f2d963ff329a8a7aa5ca6e206920af772e5315ba7daaad6",
+   "bytes": 23552,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_sideways_phone.json": {
+   "sha256": "f0bd75050ee7eb72a741595b5a22072c63282146e81266f2a76a9448db47fa75",
+   "bytes": 6709,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_sideways_phone_t125.json": {
+   "sha256": "9be33e2d6b8db85f31e8ec5fec970c64ec447cef98f46cfde68779f6aaaf0f8a",
+   "bytes": 6387,
+   "notApproved": true
+  },
+  "title/returning_resume_cannot_save_not_approved_sideways_phone_t150.json": {
+   "sha256": "afa296e46fd5778f1ae9b86f95049f5276b70a7fda0a2cee7cb5f91fe31eb4d1",
+   "bytes": 6820,
+   "notApproved": true
+  },
   "main_menu/cannot_save_not_approved_computer.json": {
    "sha256": "8d5791775e89249039e13089446f8cfeeac6f0d94704fb17b0ff192e672cb367",
    "bytes": 7371,
