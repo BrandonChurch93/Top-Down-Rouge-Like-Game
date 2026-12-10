@@ -17,7 +17,7 @@ interface Arrow {
   [key: string]: Json;
   x: number; y: number; dx: number; dy: number;
   /** The flight left in L, and the foes it may still hit. */
-  left: number; hits: number;
+  left: number; hits: number; damage: number; gain: number; big: number; chill: number; freeze: boolean; step: number; radius: number;
   taken: number[];
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its shot. */
   share: number; extra: boolean; shot: number;
@@ -46,7 +46,7 @@ function loose(f: Fire, arrows: Arrow[]): boolean {
     arrows.push({
       x: at.x, y: at.y, dx, dy, left: num('w_longbow_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
-      born: f.now, n: nameOf(f),
+      born: f.now, n: nameOf(f), damage: row(f, 'damage'), gain: f.d.damageMult, big: rowHas(f, 'big_bonus') ? row(f, 'big_bonus') : 0, chill: rowHas(f, 'chill_stacks') ? row(f, 'chill_stacks') : 0, freeze: rowFlag(f, 'freeze'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(), radius: sized(f, num('w_longbow_arrow_radius_L')),
     });
   }
   return true;
@@ -71,18 +71,18 @@ function tick(f: Fire): void {
   }
   // Quiver's hits on one foe in one shot (quiver_extra_same_target_cap): pairs of shot and foe.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);
-  const step = row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds();
-  const radius = sized(f, num('w_longbow_arrow_radius_L'));
+  // An arrow's step and radius are its own, taken at its release (BALANCE-build.md l.30; the note at the end
+  // of this file).
   const live: Arrow[] = [];
   for (const a of arrows) {
-    const go = Math.min(step, a.left);
+    const go = Math.min(a.step, a.left);
     const from: Vec = { x: a.x, y: a.y };
     a.x += a.dx * go;
     a.y += a.dy * go;
     a.left -= go;
     // A barrier that stops shots ends the arrow at its near edge (frame.ts, shotStop): what stood in the
     // stretch before the edge is hit, nothing past it.
-    const stop = shotStop(f, from.x, from.y, a.x, a.y, radius);
+    const stop = shotStop(f, from.x, from.y, a.x, a.y, a.radius);
     if (stop) {
       a.x = stop.x;
       a.y = stop.y;
@@ -97,10 +97,10 @@ function tick(f: Fire): void {
       a.left = 0;
     }
     // For the scene (contract 3, W1): the arrow in flight, from where it was to where it is on this tick.
-    show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: radius }, { from: a.born, until: f.now, flight: true });
-    const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, radius)).sort(byNearThenOld(from));
+    show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: a.radius }, { from: a.born, until: f.now, flight: true });
+    const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, a.radius)).sort(byNearThenOld(from));
     // A prop in the arrow's path breaks and spends none of its hits (frame.ts, strikeProps).
-    strikeProps(f, (b) => inCapsule(b, from.x, from.y, a.x, a.y, radius));
+    strikeProps(f, (b) => inCapsule(b, from.x, from.y, a.x, a.y, a.radius));
     for (const e of met) {
       if (a.hits <= 0) break;
       if (a.extra) {
@@ -109,16 +109,16 @@ function tick(f: Fire): void {
       }
       a.taken.push(e.id);
       a.hits -= 1;
-      const big = rowHas(f, 'big_bonus') && isBig(e, f.state) ? 1 + row(f, 'big_bonus') : 1;
+      const big = a.big > 0 && isBig(e, f.state) ? 1 + a.big : 1;
       // For a guard: a direct hit from the arrow's place; it pierces when its pierce count is 1 or more,
       // whatever gave it (the row's or Fletching's: the lead's pick of Dec 2, 2026, 10:47 PM MT).
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
       // of the arrow's path this tick, the place it came from (the tick's start), so an arrow that has
       // flown through a body in one tick still comes from the side it flew in from.
-      hit(f, e, row(f, 'damage'), { local: a.share * big, from, pierces: row(f, 'pierce') + f.d.extraPierce > 0 });
-      const chill = rowHas(f, 'chill_stacks') ? row(f, 'chill_stacks') : 0;
-      if (chill > 0) addChill(f, e, chill);
-      if (rowFlag(f, 'freeze')) freeze(f, e);
+      hit(f, e, a.damage, { local: a.share * big, gain: a.gain, from, pierces: row(f, 'pierce') + f.d.extraPierce > 0 });
+      // The row's Chill and Freeze, as the arrow took them at its release.
+      if (a.chill > 0) addChill(f, e, a.chill);
+      if (a.freeze) freeze(f, e);
     }
     if (a.hits > 0 && a.left > 0) live.push(a);
   }
@@ -130,3 +130,17 @@ export const longbow: WeaponDef = {
   id: 'longbow', key: 'longbow', prefix: 'w', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
 };
+
+// THE VALUES AN ARROW TAKES AT ITS RELEASE (BALANCE-build.md l.30, "Active projectile hit, speed and sha
+// pe values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b). The record of an arrow
+// holds, from the tick it leaves: `damage`, the row's hit; `gain`, the build's gain of Damage (frame.ts,
+// HitOptions.gain); `big`, the row's bonus on a big target (0 where the row has none); `chill`, the row's Chill
+// stacks (0: none); `freeze`, whether the row freezes; `step`,
+// its way a tick (the row's speed and the build's Projectile speed); `radius`, its size (the build's Area). A
+// rank taken, a card taken or a gain that ends while it flies moves none of them; the next arrow takes the new.
+// PICK (l.30 names "hit, speed and shape values" and no list): the row's bonus on a big target, its Chill and
+// its Freeze are parts of the arrow's hit and are taken with it. The chance of a critical hit is no value of
+// the shot (BALANCE-build.md l.45) and is read on the tick of the hit, as before; so is the word a guard reads
+// (`pierces`): every row of the file holds a pierce of 1 or more, so no rank and no card moves it. To undo: read
+// the named part on the tick of the hit again.
+// The note stands at the file's end so that no line above it moves (the records name lines of this file).

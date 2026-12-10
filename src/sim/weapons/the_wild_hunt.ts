@@ -37,7 +37,7 @@ interface Arrow extends JsonObject {
   /** The foe it homes on. */
   target: number;
   /** Taken when it is loosed (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
-  damage: number; step: number; radius: number; turn: number; chill: number; pierces: boolean;
+  damage: number; gain: number; step: number; radius: number; turn: number; chill: number; pierces: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its volley. */
   share: number; extra: boolean; shot: number;
   /** The tick it was loosed, and its own number for the scene (frame.ts, nameOf). */
@@ -75,7 +75,7 @@ function loose(f: Fire, arrows: Arrow[], marks: Mark[]): boolean {
       // A foe on the knight himself: the arrow leaves on the facing.
       heading: dist(t.pos, at) === 0 ? facingAngle(f.state) : atan2(t.pos.y - at.y, t.pos.x - at.x),
       left: num('w_longbow_range_L'), hits: 1 + pierce, taken: [], target: t.id,
-      damage: row(f, 'arrow_damage'), step: row(f, 'arrow_speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
+      damage: row(f, 'arrow_damage'), gain: f.d.damageMult, step: row(f, 'arrow_speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
       radius: sized(f, num('w_longbow_arrow_radius_L')), turn: row(f, 'turn_deg_s') * DEG * stepSeconds(),
       chill: row(f, 'chill_stacks'), pierces: pierce > 0,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, shot: ownNumber(f.own, 'attackNo', 0),
@@ -140,7 +140,7 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
     a.hits -= 1;
     // For a guard: a direct hit from the arrow's place, the place it came from this tick, as the Longbow's
     // arrow (longbow.ts); it pierces when its pierce count is 1 or more, whatever gave it.
-    hit(f, e, a.damage, { local: a.share, from, pierces: a.pierces });
+    hit(f, e, a.damage, { local: a.share, gain: a.gain, from, pierces: a.pierces });
     if (a.chill > 0) addChill(f, e, a.chill);
   }
   return a.hits > 0 && a.left > 0;

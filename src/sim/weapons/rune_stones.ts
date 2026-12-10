@@ -24,7 +24,7 @@ interface Stone extends JsonObject {
   /** The tick its life ends, the bounces it has left, the bodies it has hit. */
   until: Tick; bounces: number; taken: number[];
   /** Taken at the launch (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
-  damage: number; step: number; radius: number; shock: boolean;
+  damage: number; gain: number; step: number; radius: number; shock: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its cast. */
   share: number; extra: boolean; shot: number;
   /** While it returns (LR78): the amount of each return (-1 while it flies), the body, the returns left, the next one's tick. */
@@ -96,7 +96,7 @@ function loose(f: Fire, stones: Stone[]): void {
       until: f.now + f.ctx.ticks(num('w_runestones_life_s') * f.d.durationMult),
       // Fletching's pierce becomes bounces, one for one (l.722).
       bounces: row(f, 'bounces') + f.d.extraPierce, taken: [],
-      damage: row(f, 'damage'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
+      damage: row(f, 'damage'), gain: f.d.damageMult, step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
       radius: sized(f, num('w_runestones_radius_L')), shock: rowFlag(f, 'shock'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
       back: -1, last: -1, left: 0, nextAt: 0, born: f.now, n: nameOf(f),
@@ -226,7 +226,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // For a guard: a direct hit from the stone's place; a stone has no pierce (its Fletching is bounces).
     // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
     // of the stone's path this tick, the place it came from, as the Longbow's arrow.
-    const result = hit(f, e, s.damage, { local: s.share, from });
+    const result = hit(f, e, s.damage, { local: s.share, gain: s.gain, from });
     if (s.shock) addShock(f, e);
     // The hit after the last bounce ends the stone (l.718).
     if (s.bounces <= 0) return false;

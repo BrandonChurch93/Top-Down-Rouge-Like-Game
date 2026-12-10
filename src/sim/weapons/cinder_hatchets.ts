@@ -18,7 +18,7 @@ interface Hatchet {
   [key: string]: Json;
   x: number; y: number; dx: number; dy: number;
   /** The flight left in L, and the foes it may still hit. */
-  left: number; hits: number;
+  left: number; hits: number; damage: number; gain: number; burn: boolean; step: number; radius: number; burst: number; burstRadius: number;
   taken: number[];
   /** Where the body it hit last stood at that hit. */
   lastX: number; lastY: number;
@@ -56,7 +56,7 @@ function loose(f: Fire, hatchets: Hatchet[]): void {
     hatchets.push({
       x: at.x, y: at.y, dx: cos(a), dy: sin(a), left: num('w_hatchets_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
       lastX: at.x, lastY: at.y, share: h.extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra: h.extra, shot: ownNumber(f.own, 'attackNo', 0),
-      born: f.now, n: nameOf(f),
+      born: f.now, n: nameOf(f), damage: row(f, 'damage'), gain: f.d.damageMult, burn: rowFlag(f, 'burn'), step: num('w_hatchets_speed_L_s') * f.d.flightSpeedMult * stepSeconds(), radius: sized(f, num('w_hatchets_radius_L')), burst: rowHas(f, 'burst_share') ? row(f, 'burst_share') : 0, burstRadius: rowHas(f, 'burst_share') ? sized(f, row(f, 'burst_radius_L')) : 0,
     });
   }
 }
@@ -73,15 +73,15 @@ function loose(f: Fire, hatchets: Hatchet[]): void {
  */
 function burst(f: Fire, h: Hatchet): void {
   const at: Vec = { x: h.lastX, y: h.lastY };
-  const radius = sized(f, row(f, 'burst_radius_L'));
+  const radius = h.burstRadius;
   // The beat `burst` (game-plan/SOUND.md l.290): a hatchet that has hit a foe bursts where it ends.
   beat(f, 'burst', at);
   flash(f, `burst${h.n}`, { kind: 'circle', x: at.x, y: at.y, r: radius });
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
   for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
     // For a guard: a burst, an area hit from the burst's centre.
-    const result = hit(f, e, row(f, 'damage'), { local: h.share * row(f, 'burst_share'), from: at, area: true });
-    if (rowFlag(f, 'burn')) addBurn(f, e, result.basis);
+    const result = hit(f, e, h.damage, { local: h.share * h.burst, gain: h.gain, from: at, area: true });
+    if (h.burn) addBurn(f, e, result.basis);
   }
 }
 
@@ -97,19 +97,19 @@ function tick(f: Fire): void {
   }
   // Quiver's hits on one foe in one volley (quiver_extra_same_target_cap): pairs of volley and foe.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);
-  const step = num('w_hatchets_speed_L_s') * f.d.flightSpeedMult * stepSeconds();
-  const radius = sized(f, num('w_hatchets_radius_L'));
+  // A hatchet's step and radius, its hit, its Burn and its burst are its own, taken at its throw
+  // (BALANCE-build.md l.30; the note at the end of this file).
   const pierces = row(f, 'pierce') + f.d.extraPierce > 0;
   const live: Hatchet[] = [];
   for (const h of hatchets) {
-    const go = Math.min(step, h.left);
+    const go = Math.min(h.step, h.left);
     const from: Vec = { x: h.x, y: h.y };
     h.x += h.dx * go;
     h.y += h.dy * go;
     h.left -= go;
     // A barrier that stops shots ends the hatchet at its near edge (frame.ts, shotStop): what stood in the
     // stretch before the edge is hit, nothing past it; a hatchet that had hit a foe bursts as at any end.
-    const stop = shotStop(f, from.x, from.y, h.x, h.y, radius);
+    const stop = shotStop(f, from.x, from.y, h.x, h.y, h.radius);
     if (stop) {
       h.x = stop.x;
       h.y = stop.y;
@@ -125,10 +125,10 @@ function tick(f: Fire): void {
       h.left = 0;
     }
     // For the scene (contract 3, W1): the hatchet in flight, from where it was to where it is on this tick.
-    show(f, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: radius }, { from: h.born, until: f.now, flight: true });
-    const met = foes(f.state).filter((e) => !h.taken.includes(e.id) && inCapsule(e, from.x, from.y, h.x, h.y, radius)).sort(byNearThenOld(from));
+    show(f, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: h.radius }, { from: h.born, until: f.now, flight: true });
+    const met = foes(f.state).filter((e) => !h.taken.includes(e.id) && inCapsule(e, from.x, from.y, h.x, h.y, h.radius)).sort(byNearThenOld(from));
     // A prop in the hatchet's path breaks and spends none of its hits (frame.ts, strikeProps).
-    strikeProps(f, (b) => inCapsule(b, from.x, from.y, h.x, h.y, radius));
+    strikeProps(f, (b) => inCapsule(b, from.x, from.y, h.x, h.y, h.radius));
     for (const e of met) {
       if (h.hits <= 0) break;
       if (h.extra) {
@@ -141,11 +141,11 @@ function tick(f: Fire): void {
       h.lastY = e.pos.y;
       // For a guard: a direct hit from the hatchet's place at the tick's start (the side it flew in from, as
       // the Longbow's arrow has it); it pierces when its pierce count is 1 or more, whatever gave it.
-      const result = hit(f, e, row(f, 'damage'), { local: h.share, from, pierces });
-      if (rowFlag(f, 'burn')) addBurn(f, e, result.basis);
+      const result = hit(f, e, h.damage, { local: h.share, gain: h.gain, from, pierces });
+      if (h.burn) addBurn(f, e, result.basis);
     }
     if (h.hits > 0 && h.left > 0) live.push(h);
-    else if (h.taken.length > 0 && rowHas(f, 'burst_share')) burst(f, h);
+    else if (h.taken.length > 0 && h.burst > 0) burst(f, h);
   }
   f.own['hatchets'] = live;
   f.own['quiver'] = quiver;
@@ -155,3 +155,17 @@ export const cinderHatchets: WeaponDef = {
   id: 'cinder_hatchets', key: 'hatchets', prefix: 'w', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
 };
+
+// THE VALUES A HATCHET TAKES AT ITS THROW (BALANCE-build.md l.30, "Active projectile hit, speed and sha
+// pe values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b). The record of a hatchet
+// holds, from the tick it leaves: `damage`, the row's hit; `gain`, the build's gain of Damage (frame.ts,
+// HitOptions.gain); `burn`, whether the row lays Burn; `step`,
+// its way a tick (the build's Projectile speed); `radius`, its size (the build's Area); `burst`, the row's share
+// of the hit its burst deals (0: the row has no burst); `burstRadius`, the burst's size (the build's Area). A
+// rank taken, a card taken or a gain that ends while it flies moves none of them; the next hatchet takes the new.
+// PICK (l.30 names "hit, speed and shape values" and no list; BALANCE-weapons.md l.379, "each hatchet bursts at
+// its last hit"): the burst is a hit of its hatchet and a shape of it, so its share, its size and its Burn are
+// taken with the hatchet's. The chance of a critical hit is no value of the shot (BALANCE-build.md l.45) and is
+// read on the tick of the hit, as before; so is the word a guard reads (`pierces`): every row of the file holds
+// a pierce of 1, so no rank and no card moves it. To undo: read the named part on the tick of the hit again.
+// The note stands at the file's end so that no line above it moves (the records name lines of this file).
