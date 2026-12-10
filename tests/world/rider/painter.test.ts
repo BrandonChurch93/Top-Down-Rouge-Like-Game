@@ -4,7 +4,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
-import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
+import { hitPulseRgb, lineColour, lineNumber } from '../../../src/world/bodies/plan';
 import { CAPE, FLASH_LINE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, fallAt, flashShare, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
@@ -513,7 +513,8 @@ describe('the painter of the knight on the Destrier', () => {
     };
     const on = made(undefined, FLAG.flash), reduced = made('reduced', FLAG.flash), off = made('off', FLAG.flash);
     expect(white(on)).toHaveLength(5);
-    for (const l of white(on)) expect([l.alpha, l.tint, l.add]).toEqual([1, 0xffffff, false]);
+    // whole and not as light; its colour is the test after this one
+    for (const l of white(on)) expect([l.alpha, l.add]).toEqual([1, false]);
     // reduced: the same five shapes at the same places, at the cap's share, so his colours stand under them
     expect(white(reduced).map((l) => ({ ...l, alpha: 1 }))).toEqual(white(on));
     for (const l of white(reduced)) expect(l.alpha).toBe(rig.look.flashCap);
@@ -529,6 +530,28 @@ describe('the painter of the knight on the Destrier', () => {
     const said = paint({ flags: cap }, 300);
     expect(white(said)).toHaveLength(5);
     for (const l of white(said)) expect(l.alpha).toBe(rig.look.flashCap);
+  });
+
+  // THE COLOUR OF HIS OWN FLASH AT A HIT (kit/addenda/047-a-hits-pulse-is-warm-white.md, rule 4: `The knight is not
+  // ruled here. His own flash at a hit stays as it is built until a sheet of his shows it in this colour`; the sheet:
+  // assets-src/rider/flash-colour-look.py, Dec 7, 2026; the mapper's row O1889, its painter's by rule 24, his pick
+  // YES). The colour is the data's, read by the bodies' one reader (rule 2: read, not typed) and typed in no test.
+  const shapes = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-'));
+
+  it('lays the shape of a hit in the colour of the data\'s HitFlash_rgb, the colour every foe\'s pulse is laid in: whole with Flashing on and at the cap with reduced', () => {
+    for (const flags of [FLAG.flash, FLAG.hitTint]) {
+      const laid = shapes(paint({ flags }, 300));
+      expect(laid).toHaveLength(5);
+      expect(new Set(laid.map((l) => l.tint))).toEqual(new Set([hitPulseRgb()]));
+    }
+  });
+
+  it('lays the shape of the hit that felled him in that colour too, on the pose he was struck in', () => {
+    for (const bit of [FLAG.flash, FLAG.hitTint]) {
+      const laid = shapes(paint({ state: 'down', stateSince: 300, flags: FLAG.down | bit, hitAt: 300, endAt: 400 }, 300, every, 0));
+      expect(laid).toHaveLength(5);
+      expect(new Set(laid.map((l) => l.tint))).toEqual(new Set([hitPulseRgb()]));
+    }
   });
 
   // The golden aura of a rise: game-plan/SCREENS-run.md l.1130, l.1143; the manager's BUILD-31 (e).
@@ -655,7 +678,7 @@ describe('the painter of the knight on the Destrier', () => {
   });
 
   it('lays no white shape of a hit where no hit can be told by the world\'s ticks: under the revive prompt (the world stands, the bit of the hit that felled him stands with it) and through the safety of a rise (no hit lands in it; the bit is that hit\'s, left over)', () => {
-    const white = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-') && l.tint === 0xffffff && !l.add);
+    const white = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-') && l.tint === hitPulseRgb() && !l.add);
     for (const bit of [FLAG.flash, FLAG.hitTint]) {
       // under the prompt: no health, the run not ended; the same picture with the bit as without it
       for (const now of [300, 301, 330]) {
