@@ -367,9 +367,44 @@ Judicator of LA8.10 comes in its minute 4, whose mix is Swarmer 45, Heavy Shield
 Pack Flanker 25, no Heavy. So the refusal is the rule's own: the way out is asked "at the rider's actual
 speed after any crowd yield" (ENEMIES-behaviours.md l.39) and a Heavy the knight's circle overlaps slows him
 on a bearing that rides into it (BALANCE-feel.md l.250, read by `src/sim/rider/way-out.ts`, paceAt), and l.525
-gives the Star-Turn only where "safe route holds". No rule is held, so no failing test. NOT MEASURED: the one
-ride with no levels (LA8.10, seed 20261202) where the Cross itself is refused after its first; Levels 6 to 8
-by this line. The two tests stay asked of the greater part of the rides (the lead's yes, ld8k).
+gives the Star-Turn only where "safe route holds". No rule is held, so no failing test. The two tests stay
+asked of the greater part of the rides (the lead's yes, ld8k).
+
+O2455, THE TWO MEASURES THE KEEPER HELD IT OPEN FOR: MEASURED Dec 10, 2026, 3:18 to 3:22 AM MT, no difference;
+written Dec 10, 2026, 3:24 AM MT. What the rides were handed: the test's hand, not a replay and not a rider of the plan: `rideElite`
+with the rider who keeps by him, NO levels, the two bed seeds 20261202 and 20261203, the Judicator's own slot
+of each level (slot 3 on LA8.6 to LA8.9, slot 1 on LA8.10, read off the levels by the probe). Read by a print
+line in the elites' builder's `src/sim/enemies/elites/play.ts`, every 60 ticks while the Judicator holds no
+card: the Cross's cooldown, its When, lane, sight and full, and the rider's own `wayOut` asked five ways (as
+the field stands; with the Judicator alone on it; with the hazards set aside; with both; with the bodies of
+health class Heavy other than him set aside), and the count of bodies within 2 L of the knight. The line and
+the scratch probe are taken out again (`git checkout -- ` of his file, `git status --short` empty after). Two
+runs, each ALONE on this machine (nothing beside either): 3:18:06 to 3:18:26 AM (one ride) and 3:19:24 to
+3:22:10 AM (nine rides, one process).
+(1) THE RIDE WITH NO LEVELS, LA8.10, seed 20261202: the March, then ONE Cross (its tell at tick 229), no
+Star-Turn, and no card after it to the last reading (tick 3540). 50 readings, he may start in all 50. In 44
+the Cross is ready (cooldown over, When, lane, sight and full all held) and the way out is refused as the
+field stands; in every one of the 44 it is open with the Judicator alone and open with the Heavies other than
+him set aside, and still shut with the hazards alone set aside. Of the other 6: 3 the same picture with the
+cooldown still running, 2 (cooldown running) shut with the Judicator alone too, 1 before the When holds (tick 60).
+Within 2 L of the knight over the 49 readings where the When holds: 12 to 29 bodies of class Heavy, 33 to 55
+bodies in all. The second seed, 20261203, the same: two Crosses (ticks 215 and 2352) and one Star-Turn in 53
+readings; ready and refused in 43, of which 42 open with the Heavies other than him set aside (the one other
+opens only with bodies and hazards both set aside), 9 the same picture with the cooldown running, 1 before
+the When holds; 12 to 35 Heavies and 29 to 54 bodies in all within 2 L. So the cause is the one of the measure with 30 levels:
+the crowd of Heavy Shieldbearers of LA8.10's minutes 4 and 5 round a knight who stands by the Judicator, and
+the refusal is the rule's own ("Keep a way out", ENEMIES-behaviours.md l.39). No rule is held; no failing test.
+(2) LEVELS 6 TO 8 BY THIS LINE (and Level 9 beside them), both seeds, eight rides, 214 readings: NO body of
+class Heavy within 2 L of the knight at any reading (44 to 75 bodies in all where the When holds). The Cross
+is given 6 or 7 times a ride (its tells 386 to 525 ticks apart) and the Star-Turn 2 to 5 times. The Cross
+stood ready at 10 readings: the way out open at 4, refused at 6, and all 6 refused with the Judicator alone
+on the field too, 5 of them open once the hazards standing are set aside (the sixth once both are): the
+ground, not the crowd's bodies. UNKNOWN: whose hazards those are
+(the line counted up to 4 standing in a reading, it did not name their makers). No difference on Levels 6 to 9.
+FOR THE BALANCING OF THE LAND, NOT A ROW AND NOT A CHANGE: under
+this one hand, a knight with no levels who keeps by the Judicator of LA8.10 meets one or two Crosses in a
+ride where the same hand on Levels 6 to 9 meets six or seven. It is the test's rider, who does not clear the
+crowd; no rider of the plan and no replay was ridden, so nothing here says what a player meets.
 
 O1974, THE TWO STALE COMMENTS OF `warlord-la3.ts` AND `warlord-la4.ts`: ALREADY MENDED, on main. MEASURED:
 4361f1bedf57e2d84ddbc612b647fc9c9a879a32 ("Warlord LA3 and LA4: the guards' walk and pause wait no more")
