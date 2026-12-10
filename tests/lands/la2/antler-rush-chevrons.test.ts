@@ -11,14 +11,19 @@
 // (F4 Low Diamonds) YES, owner of the word the lords builder, each waits on its lands turn". Land 5's half is
 // cured by its team (tests/lands/la5/low-diamonds-chevrons.test.ts on agent/land-5); Land 2's turn is this.
 //
-// The build as it stands: the strip and the two tips of the fork are laid with the word 'lane'
-// (src/sim/boss/lords/warden.ts, antlerRush), so they print as a plain lane.
+// The build as it stood (held red at 512aad2c, an expected fail D7 with its row): the strip and the two tips
+// of the fork were laid with the word 'lane' (src/sim/boss/lords/warden.ts, antlerRush), so they printed as a
+// plain lane.
 // PICK (l.142 names the chevrons "inside a 1.8 L strip" and the fork as the strip's own flare; ENEMIES-
 // behaviours.md l.48, the chevrons "reach the far rim at release"): every mark of the lane carries the word,
 // the strip and the two tips of its fork, since the fork is the lane's far end and a lane the wall cuts to
 // its fork alone is still the card's lane. To undo: ask the word of the mark whose `own.part` is the strip.
-// THE CURE is in the lords' builder's folder (src/sim/boss/lords/warden.ts, with the word of W1 in
-// tests/sim/boss/lords/lane-marks.test.ts): his, or the Land 2 team's if he lends the two files by name.
+// CURED (Dec 9, 2026, the Land 2 team): the three marks are laid with the word 'chevrons'. The lord's file is
+// the team's of his land (the lead's ld5b, as the lords' builder gives it in his mail of 6:04 PM MT, STATED);
+// the word of W1 in tests/sim/boss/lords/lane-marks.test.ts is lent by the lords' builder by name in the same
+// mail. The clause below is a plain test again and its row is out of the kept list (the lead's R47). The
+// line of the contract that names the word's writers is the contract's builder's to grow by that file
+// (asked of him in one line; no test asks every writer of that line).
 //
 // The fight is the lords' own fixture (tests/sim/boss/lords/helpers.ts), as the card's own tests lay it
 // (tests/sim/boss/lords/warden-cards.test.ts, "W1 Antler Rush"). No number of the game is typed.
@@ -40,7 +45,7 @@ const CARD = 'Antler Rush';
 const WORD = 'chevrons';
 
 describe('Land 2: W1 Antler Rush prints chevrons (ENEMIES-lords.md l.142; the keeper\'s row O2439)', () => {
-  it.fails('EXPECTED FAIL D7 (game-plan/ENEMIES-lords.md l.142, ENEMIES-behaviours.md l.48; the cure is in the folder of lords_builder, src/sim/boss/lords/warden.ts): every mark of the lane of the tell, the strip and the two tips of its fork, carries the mark of the kind chevrons', { timeout: LIMIT_MS }, () => {
+  it('every mark of the lane of the tell, the strip and the two tips of its fork, carries the mark of the kind chevrons', { timeout: LIMIT_MS }, () => {
     const f = lordFixture({ land: LAND, rider: false });
     enter(f);
     toTell(f, 'W1', () => rideTo(f, f.state.boss!.ring!));

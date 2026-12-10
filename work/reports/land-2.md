@@ -3,6 +3,40 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## D7 CURED: the Antler Rush's lane carries the word chevrons (the keeper's row O2439) (6:17 PM MT Dec 9, clock read)
+
+WHOSE: the lords' builder's mail of 6:04 PM MT (STATED): src/sim/boss/lords/warden.ts is the Land 2 team's
+(the lead's ld5b: the team of Land N writes its lord's file); the W1 word of his
+tests/sim/boss/lords/lane-marks.test.ts is LENT by name, that word alone.
+THE CURE: warden.ts, antlerRush: the strip and the two tips are laid with 'chevrons' in place of 'lane'
+(three words and a comment with the PICK: the tips carry the word with the strip; to undo, 'lane' on the two
+tips). lane-marks.test.ts: the Antler Rush is asked 'chevrons', by a list of the lanes the lead's ruling
+names (RULED_CHEVRONS: W1 alone of lands 1 to 4), and one test holds that W1's own Tell words chevrons.
+My test is a plain test again; its row is out of the kept list (157 rows).
+A FINDING ON THE WAY (a row for the keeper, Land 1's): V4 Last Gate's Tell words chevrons too
+(ENEMIES-lords.md l.97, "Charge lane, 1.45 s. Two chevrons accelerate through the fill"). MEASURED: my first
+form asked the word of every Charge lane whose Tell words chevrons and went red on the Last Gate
+(['Last Gate', 'Antler Rush']). The lead's ruling names l.142 and l.420 alone, so the Last Gate keeps 'lane'
+and the list is by the ruling. Not cured, not mine.
+THE CONTRACT'S LINE: src/sim/contract/types.ts names the writers of 'chevrons' on one line (l.1133); the
+contract's builder gave his yes at 6:07 PM MT to add ", src/sim/boss/lords/warden.ts" to it in my sha; the
+lead's yes is asked in the mail of this piece. NOT in this sha. tests/sim/contract/writers-named.test.ts
+asks that a named file holds the word, not that every writer is named, and is green without it.
+MEASURED (6:05 to 6:17 PM MT):
+- tsc exit 0 (over the cure; again after the narrowing of lane-marks.test.ts).
+- tests/sim/boss/lords whole with my test, writers-named, mark-chevrons and tests/tools/skips.test.ts: 98
+  files, 96 passed, 1 skipped (live-shape.measure, as before), 1 failed: lane-marks.test.ts in my first form
+  (the Last Gate, above). After the narrowing: lane-marks.test.ts 6 passed and my test 1 passed, run alone.
+  The other 96 files were not run again (only the test file moved after them).
+- tests/lands/la2/level-10-ride.test.ts (the Warden's level) alone over the cure: 9 passed, 6:09 to 6:13 PM.
+- tests/world/marks and tests/sim/contract whole: 227 files, 3699 passed, exit 0, 6:13 to 6:16 PM.
+- node tools/skips.mjs --check exit 0.
+NOT RUN: the other 16 files of tests/lands/la2 over this sha (no file of theirs moved and no lord rides in
+them); tests/scenes, tests/capture, the bots; the whole npm test; build.
+UNKNOWN: whether a stored ride or a stored figure of LA2.10 holds a hash that the mark's word moves
+(bots/out/levels.md names LA2.10; the riders' builder's). The word moves no rule: the lane's shapes, times
+and hurt are as they were.
+
 ## D7: the Antler Rush's lane says 'lane' where the plan words chevrons (the keeper's row O2439) (5:59 PM MT Dec 9, clock read)
 
 THE DIFFERENCE: game-plan/ENEMIES-lords.md l.142 (W1 Antler Rush, the Horned Warden, the lord of LA2.10):
