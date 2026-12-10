@@ -8137,7 +8137,7 @@
     "M014": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the voice of a mount: its death moment, its reveal and its pick in the Stable",
+      "how": "the voice of a mount no land gives: its death moment and its pick in the Stable (it has no reveal)",
       "line": 15
     },
     "M015": {

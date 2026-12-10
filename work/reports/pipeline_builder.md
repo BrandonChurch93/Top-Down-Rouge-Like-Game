@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 5:09 AM MT: the reveal of a mount is paired only for a mount a land gives (O2601, asked by the weapons' helper on the lead's ruling pm179). THE DATA SET MOVES: `13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5` to `e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67`.
+
+**Why.** STATED (the lead's pm179, as the keeper quotes it in OWED rev 240): "the line of app.mountWon mount_destrier struck from the pairing, a test that no mount outside WON is paired". The mount of the start is given by no land, the screen of the mount won is never shown for it, and its pair could never be sent.
+
+**What.** `pipeline/lib/soundtriggers.mjs`: the voice of a mount is paired with `app.mountWon` only where the made unlocks (`views.unlocks.locks[<mount>].land`, the rows of `pipeline/unlocks.where.tsv`) name a land; no name is typed. A mount with no row of the unlocks, or unlocks not handed to the reader, is a fault said. `pipeline/lib/build.mjs` hands the unlocks over. Made again: `src/data/sound-triggers.json` (one line of M014 gone; `app.mountWon` 11 to 10; lines 2187 to 2186), its provenance (the rule's words of M014), `src/data/MANIFEST.json`.
+
+**MEASURED.** Red first (e4fbfc729): `node --test pipeline/tests/soundtriggers.test.mjs` 12 tests, 1 fail (actual holds `mount_destrier`). After: `node pipeline/data.mjs` 0; `--check` 0; `node --test pipeline/tests/` 311 of 311; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 139 files, 901 passed.
+
+**RED ON THIS HEAD ALONE, not mine to cure (MEASURED).** The sound's mirror of the rule: `tests/sound/pairing.test.ts` 2 failed and `tests/sound/callers.test.ts` 1 failed (of 76 in seven files of tests/sound): `tests/sound/gen/pairing-gen.ts` l.471 and `tests/sound/owed-calls.json` l.8 still hold the line of M014. The weapons' helper has asked the sound's owner for those and joins them with this head under his ONE head; this head is handed to him, not to a list.
+
+**NOT DONE.** The whole of tests/sound (its rides) not run. The stored rides not touched (no number of a ride reads the pairing; not measured).
+
 ## Dec 10, 2026, 1:32 AM MT: MEASURED, what the code reads off the raw words is what the data's new names hold (a test alone, my own pick by rule 24). THE DATA SET DOES NOT MOVE (`13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5`). One finding for the boss roles' builder, met by no player today
 
 **Why.** The lead's PB15 of 1:08 AM MT: "Next: your next open row by your own pick." I read the keeper's list at rev 233 (ffe554b8): of my nine rows none waits on nothing (each is not owed, built, or waits on a landing). MY PICK: the owners' halves of pb13 move their places onto the data's names; a test that holds each owner's own reading beside the name lets him move on a measured line and shows at once if the two ever part. No file of `src/data` and no file of the pipeline changes.

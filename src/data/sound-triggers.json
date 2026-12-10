@@ -17,7 +17,7 @@
       "app.focusMove": 1,
       "app.goldCount": 2,
       "app.landOpens": 2,
-      "app.mountWon": 11,
+      "app.mountWon": 10,
       "app.newMark": 1,
       "app.notice": 1,
       "app.panelOpens": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2187,
+    "lines": 2186,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -9881,10 +9881,6 @@
       {
         "key": "death|mount_destrier",
         "trigger": "runEnded.mount"
-      },
-      {
-        "key": "mount_destrier",
-        "trigger": "app.mountWon"
       },
       {
         "key": "mount_destrier",
