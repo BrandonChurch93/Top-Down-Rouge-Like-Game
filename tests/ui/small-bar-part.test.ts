@@ -12,12 +12,15 @@ import './fit/limit-loop';
 // clearOfHud beside the HUD's elements (the CLEARED marker), and his bar's box is read from what the registered
 // painter lays for the scene's item of the kind `health`.
 //  1. THE BED BITES: in every window at both views the bare marker lies over his bar at places off the foot.
-//  2. THE PART IS THE PAINTED BAR: wherever the painted bar shows in the window there is one part of his, and
-//     its rectangle is the painted bar's; where it does not show there is none.
-//  3. THE CLEARED MARKER meets his bar at no place, stays in the window, goes up alone, and is as the bare
-//     marker wherever the bare one did not meet the bar.
-//  4. THE PICK: a bar of a body that carries no marker is no part; markerBodies names the Captain; with every
-//     listed id handed (the undo) every painted bar that shows is a part.
+//  2. THE PART IS THE PAINTED BAR: wherever the painted bar shows in the window his part is one, and its
+//     rectangle is the painted bar's; where it does not show there is none. markerBodies names him at every place
+//     the page lays his arrow and at no other (one rule, the arrow's own), and his bar is a part there alone.
+//  3. THE CLEARED MARKER meets his bar at no place, stays in the window, goes up over a bar of the lower half
+//     or down under one of the upper half and no way else, and is as the bare marker wherever the bare one did
+//     not meet the bar.
+//  4. THE PICK: a bar of a body that carries no marker is no part; markerBodies names the Captain out of sight
+//     and not while he stands in sight or the scene cues his coming; with every listed id handed (the undo)
+//     every painted bar that shows is a part.
 //  5. NOTHING WHERE NOTHING IS PAINTED: no frame, a radius or a unit of 0, a view of no size, a bar off the window.
 // THE PAGE IS HELD TO THIS BY READING ALONE until its line stands (src/app/game.ts is the screens app builder's;
 // the scene's door to what it lists is the scene builder's): this file calls smallBarParts as the page will.
@@ -34,10 +37,10 @@ import { layItem } from '../../src/scenes/level/table';
 import { bound } from '../../src/ui/bound';
 import { CHEST_SOURCE, CHEVRON_SOURCE, ELITE_MARKER, FOOT_PINS, bossMarkerForm, chestMarkerForm, clearOfHud, guideMarkers, inDrawOrder, markerSource } from '../../src/ui/edge-marker';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
-import { hudRowShare, windowView } from '../../src/ui/hud-top';
+import { TOP_PINS, hudRowShare, windowView } from '../../src/ui/hud-top';
 import { REGISTER_FILE, readRegister } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { SMALL_BAR_PIN, markerBodies, smallBarBoxL, smallBarName, smallBarParts } from '../../src/ui/small-bar-part';
+import { SMALL_BAR_PIN, SMALL_BAR_TOP_PIN, markerBodies, smallBarBoxL, smallBarName, smallBarParts, smallBarPin } from '../../src/ui/small-bar-part';
 import type { ListedBar } from '../../src/ui/small-bar-part';
 import { layoutWindow, pinnedRect, textScales } from '../../src/ui/window-rule';
 import type { Pin, Rect, WindowLayout } from '../../src/ui/window-rule';
@@ -108,8 +111,10 @@ interface Place {
   off: number;
   /** His small bar as its painter lays it. */
   bar: Rect;
-  /** His bar's parts, as smallBarParts gives them (one, or none where the bar does not show). */
+  /** The parts as the page is to hand them: the bars of the bodies markerBodies names (his, where his arrow is laid and the bar shows). */
   parts: LayoutElement[];
+  /** markerBodies names him here. */
+  carries: boolean;
   /** The parts with every listed id handed: the PICK undone. */
   all: LayoutElement[];
   /** His marker as the page lays it today (the HUD's elements alone), and null where he has none. */
@@ -117,7 +122,7 @@ interface Place {
   /** His marker with the parts handed to clearOfHud beside the HUD's elements. */
   cleared: LayoutElement | null;
 }
-interface Bed { where: string; side: Side; lay: WindowLayout; places: Place[]; names: boolean; id: number }
+interface Bed { where: string; side: Side; lay: WindowLayout; places: Place[]; id: number }
 
 /** The Captain stood off a side at a station of it, a pixel of the window farther at each place, while his bar is listed. */
 function sweep(window: string, zoom: number, side: Side, station: number): Bed {
@@ -139,7 +144,7 @@ function sweep(window: string, zoom: number, side: Side, station: number): Bed {
   const row = hudRowShare(lay, TEXT_PCT);
   const track = frameInfo(HEALTH_FRAMES.track);
   const unitL = settingNumber(FIELD_UNIT_SETTING);
-  const out: Bed = { where: `${window}, view ${zoom}, off the ${side} at ${station} of it`, side, lay, places: [], names: markerBodies(state).includes(bed.e.id), id: bed.e.id };
+  const out: Bed = { where: `${window}, view ${zoom}, off the ${side} at ${station} of it`, side, lay, places: [], id: bed.e.id };
   const upright = side === 'bottom' || side === 'top';
   const far = side === 'bottom' || side === 'right' ? 1 : -1;
   let listed = false;
@@ -161,11 +166,14 @@ function sweep(window: string, zoom: number, side: Side, station: number): Bed {
     listed = true;
     // What the scene lists of small bars, as the page is handed it.
     const bars: ListedBar[] = list.filter((o) => o.kind === 'health').map((o) => ({ id: o.id, x: o.x, y: o.y, size: o.size }));
-    const parts = smallBarParts(bars, markerBodies(state), track, unitL, cam, lay);
+    // The scene's cued bodies, as the page reads them before it lays the arrows.
+    const cued = cuedOf(model);
+    const carry = markerBodies(state, row, cued);
+    const parts = smallBarParts(bars, carry, track, unitL, cam, lay);
     const all = smallBarParts(bars, bars.map((b) => b.id), track, unitL, cam, lay);
     // The page's own lines (src/app/game.ts): the gold markers, then clear of the HUD's parts as their binder leaves them.
     const hud = bound(screen.id, own, state, ui, true, sibling).elements;
-    const gold = guideMarkers(forms, state, lay, row, cuedOf(model), cut).filter((el) => el.name.startsWith(ELITE_MARKER));
+    const gold = guideMarkers(forms, state, lay, row, cued, cut).filter((el) => el.name.startsWith(ELITE_MARKER));
     const [bare] = clearOfHud(inDrawOrder([], gold), hud, lay, state.view);
     const [cleared] = clearOfHud(inDrawOrder([], gold), [...hud, ...parts], lay, state.view);
     const mark = recorder();
@@ -173,7 +181,7 @@ function sweep(window: string, zoom: number, side: Side, station: number): Bed {
     const inL = boxOf(mark.pictures);
     const kx = lay.widthPx / cam.w, ky = lay.heightPx / cam.h;
     const bar: Rect = { x: (inL.x - (cam.x - cam.w / HALF)) * kx, y: (inL.y - (cam.y - cam.h / HALF)) * ky, width: inL.width * kx, height: inL.height * ky };
-    out.places.push({ off, bar, parts, all, bare: bare ?? null, cleared: cleared ?? null });
+    out.places.push({ off, bar, parts, carries: carry.includes(bed.e.id), all, bare: bare ?? null, cleared: cleared ?? null });
   }
   return out;
 }
@@ -218,19 +226,29 @@ describe('the small bar of a body that carries a marker, as a part of the window
     console.info(`small-bar-part, the bed: ${say.join('; ')}`);
   }, BED_MS);
 
-  it('the part is the painted bar: one part of his wherever the painted bar shows in the window, its rectangle the painter\'s, pinned to the foot; none where the bar does not show', () => {
+  it('the part is the painted bar: one part of his wherever the painted bar shows in the window, its rectangle the painter\'s, pinned to the foot or the top by the half of the window it stands in; none where the bar does not show; handed where his arrow is laid and nowhere else', () => {
     expect(FOOT_PINS).toContain(SMALL_BAR_PIN);
+    expect(TOP_PINS).toContain(SMALL_BAR_TOP_PIN);
+    const pinned: Record<string, number> = {};
     let held = 0;
+    let handed = 0;
+    let unhanded = 0;
     for (const b of beds) {
-      expect(b.names, `${b.where}: markerBodies names the Captain`).toBe(true);
       for (const p of b.places) {
         const where = `${b.where}, ${p.off} px off`;
+        // One rule: the body is named where the page lays his arrow, and at no other place.
+        expect(p.carries, `${where}: markerBodies names the Captain where his arrow is laid and nowhere else`).toBe(p.bare !== null);
         expect(p.bar.width, `${where}: his bar is painted`).toBeGreaterThan(0);
         expect(p.bar.height, `${where}: his bar is painted`).toBeGreaterThan(0);
-        if (!shows(p.bar, b.lay)) { expect(p.parts, `${where}: a bar off the window is no part`).toEqual([]); continue; }
-        expect(p.parts.length, `${where}: one part`).toBe(1);
-        const part = p.parts[0]!;
-        expect(part.pin, where).toBe(SMALL_BAR_PIN);
+        const his = p.all.filter((el) => el.name === smallBarName(b.id));
+        if (!shows(p.bar, b.lay)) { expect(his, `${where}: a bar off the window is no part`).toEqual([]); expect(p.parts, where).toEqual([]); continue; }
+        expect(his.length, `${where}: one part`).toBe(1);
+        expect(p.parts, `${where}: his part is handed where his arrow is laid, and no part where it is not`).toEqual(p.carries ? his : []);
+        if (p.carries) handed++; else unhanded++;
+        const part = his[0]!;
+        // By the painter's own box: a bar whose middle stands in the window's upper half is a part of the top.
+        expect(part.pin, `${where}: the pin of the half the painted bar's middle stands in`).toBe(p.bar.y + p.bar.height / HALF < b.lay.heightPx / HALF ? SMALL_BAR_TOP_PIN : SMALL_BAR_PIN);
+        pinned[part.pin as string] = (pinned[part.pin as string] ?? 0) + 1;
         expect(part.name.startsWith(smallBarName(0).slice(0, -1)), where).toBe(true);
         // Nothing of it is drawn: a name, a box and a pin, and no more.
         expect(Object.keys(part).sort(), where).toEqual(['box', 'name', 'pin']);
@@ -243,6 +261,11 @@ describe('the small bar of a body that carries a marker, as a part of the window
       }
     }
     expect(held).toBeGreaterThan(beds.length);
+    expect(handed).toBeGreaterThan(beds.length);
+    expect(pinned[SMALL_BAR_PIN] ?? 0, 'the bed holds bars in the lower half').toBeGreaterThan(0);
+    expect(pinned[SMALL_BAR_TOP_PIN] ?? 0, 'the bed holds bars in the upper half').toBeGreaterThan(0);
+    console.info(`small-bar-part, the pins: ${JSON.stringify(pinned)}`);
+    console.info(`small-bar-part, the parts: ${held} places his painted bar shows at; handed at ${handed} (his arrow is laid), not handed at ${unhanded} (no arrow of his)`);
   }, BED_MS);
 
   it('the cleared marker meets his bar at no place and stays in the window; where the bare marker did not meet his bar it is as the bare marker', () => {
@@ -260,8 +283,9 @@ describe('the small bar of a body that carries a marker, as a part of the window
         if (meets(cleared, p.bar)) lies.push(`${where}: the cleared marker lies over his bar by ${px(meet(cleared, p.bar).w)} by ${px(meet(cleared, p.bar).h)} px`);
         if (!inWindow(cleared, b.lay)) lies.push(`${where}: the cleared marker leaves the window (${px(cleared.x)}, ${px(cleared.y)}, ${px(cleared.width)} by ${px(cleared.height)} px of ${b.lay.widthPx} by ${b.lay.heightPx})`);
         // It goes over the bar, to the field's side, and no way else.
-        expect(cleared.x, `${where}: moved up alone`).toBe(bare.x);
-        expect(cleared.y, `${where}: moved up alone`).toBeLessThan(bare.y);
+        expect(cleared.x, `${where}: moved up or down alone`).toBe(bare.x);
+        if (p.parts[0]!.pin === SMALL_BAR_PIN) expect(cleared.y, `${where}: over a bar of the lower half`).toBeLessThan(bare.y);
+        else expect(cleared.y, `${where}: under a bar of the upper half`).toBeGreaterThan(bare.y);
       }
     }
     expect(lies).toEqual([]);
@@ -278,12 +302,38 @@ describe('the small bar of a body that carries a marker, as a part of the window
       // the mount's own bar, which the scene lists as an item of the kind `health` too): the pick gives none of those.
       const his = smallBarName(b.id);
       expect(p.parts.every((el) => el.name === his), `${b.where}, ${p.off} px off: the pick names him alone`).toBe(true);
-      expect(p.all.filter((el) => el.name === his), `${b.where}, ${p.off} px off`).toEqual(p.parts);
+      if (p.carries) expect(p.all.filter((el) => el.name === his), `${b.where}, ${p.off} px off`).toEqual(p.parts);
+      else expect(p.parts, `${b.where}, ${p.off} px off: no arrow of his, no part`).toEqual([]);
       seen += p.parts.length;
       others += p.all.length - p.parts.length;
     }
     expect(seen).toBeGreaterThan(0);
     expect(others, 'the bed lists a bar of a body that carries no marker, which the pick leaves out').toBeGreaterThan(0);
+    // markerBodies, by the arrow's own rule: the Captain in sight is not named; out of sight he is; out of sight
+    // while the scene cues his coming he is not.
+    {
+      const win = windowOf(WINDOWS[0]!);
+      const lay = layoutWindow(win);
+      const bed = makeEliteBed(ELITE);
+      const state = bed.state;
+      const view = viewAtStart(windowView(win, lay, DATA, TEXT_PCT), VIEWS[0]!);
+      view.x = state.rider.pos.x; view.y = state.rider.pos.y;
+      state.view = view;
+      const row = hudRowShare(lay, TEXT_PCT);
+      bed.e.pos = { x: view.x, y: view.y };
+      expect(markerBodies(state, row, []), 'in sight: not named').toEqual([]);
+      bed.e.pos = { x: view.x, y: view.y + view.h };
+      expect(markerBodies(state, row, []), 'out of sight: named').toEqual([bed.e.id]);
+      expect(markerBodies(state, row, [bed.e.id]), 'out of sight and cued by the scene: not named').toEqual([]);
+      expect(markerBodies(state), 'out of sight, by the view\'s own strip: named').toEqual([bed.e.id]);
+    }
+    // The pin, by the half: the window's middle height and under it is the foot's, over it the top's.
+    {
+      const lay = layoutWindow(windowOf(WINDOWS[0]!));
+      expect(smallBarPin(0, lay)).toBe(SMALL_BAR_TOP_PIN);
+      expect(smallBarPin(lay.heightPx / HALF, lay)).toBe(SMALL_BAR_PIN);
+      expect(smallBarPin(lay.heightPx, lay)).toBe(SMALL_BAR_PIN);
+    }
     // A bar in the middle of the window, of a body nobody names and of a body somebody names.
     const lay = layoutWindow(windowOf(WINDOWS[0]!));
     const view = { x: 0, y: 0, w: lay.widthPx / lay.pxPerUnit, h: lay.heightPx / lay.pxPerUnit };
