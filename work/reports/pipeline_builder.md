@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 6:51 AM MT: the list of what the data offers and no file takes, made true on main 57b00891 (my own list, `pipeline/data-unread.read.tsv`; a list and no gate). THE DATA SET DOES NOT MOVE.
+
+**Why.** MEASURED on main 57b00891 (`node pipeline/data-unread.mjs`): 4 readings no longer stood at their lines, 1 offer had no reading, 2 readings were of offers a file of the game now takes.
+
+**What.** Two rows out: `views.firstMeetings` and `views.tougherTierStart` (the director takes both by name now: src/sim/director/tier.ts l.63 `tougherTierFromS`; src/sim/director/plan-of-level.ts l.241 `firstMeetingRoles`). Four lines set right: `groundMarkCounts` (tests/sim/boss/m9.test.ts l.315), `placeholders` (tests/ui/binders/results-own-rows.test.ts l.63), `settingOfLand` (src/world/marks/numbers.ts l.1238), `views.oneBarBosses` (src/ui/hud-top.ts l.151). One row in: `views.cueNumbers`, read by the fights by patterns of their own (src/sim/boss/runner.ts l.253); the move onto the names is the bosses' builders'.
+
+**MEASURED.** `node pipeline/data-unread.mjs` 0: no reading that no longer stands, no offer without a reading, no reading that may go. `node --test pipeline/tests/dataunread.test.mjs pipeline/tests/wordreadings.test.mjs` 13 of 13. `node pipeline/data.mjs --check` 0. One file of the pipeline changed; no file of `src/`.
+
+**NOT DONE.** The row of `views.lordNumbers` stays until the lords' head of O375 (ad939708, the land rules' builder's mail of 5:05 AM MT) is on main.
+
 ## Dec 10, 2026, 6:28 AM MT: the menus' music starts at the six screens the plan's row names beside the Title and Main (O2602, asked by the weapons' helper on the lead's ruling wh13). Main 57b00891 laid under this line once. THE DATA SET MOVES: `e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67` to `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477`.
 
 **Why.** STATED (the lead's wh13, as the weapons' helper quotes it): "a rule of the pairing and a test; no generated sound". The plan's row of S027 (game-plan/SOUND.md l.2319; game-plan/sound/coverage.tsv l.4066 to l.4083) names Upgrades, the Codex, the Stable, the Outfitter, the Loadout and Settings beside the Title; the pairing started the piece at `title` and `main` alone.
