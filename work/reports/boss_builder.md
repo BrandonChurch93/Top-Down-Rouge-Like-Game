@@ -1,5 +1,109 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 119: LAND 5 BY THE LEAD'S RULING bb26: A HOLD THAT COMES WHOLE WHILE THE ETTIN STANDS OPEN PAYS AS THAT OPEN STAND ENDS, NOT AT A LATER REST
+
+WRITTEN 5:23 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over 99f4eea4b (J 119), over a8e9b3775 (the head of origin before this push). Never rebased, never forced.
+
+### WHY THIS PIECE
+
+The lead's bb26 (4:10 AM), with the card LA5 open at l.29 to l.31, on my reading 3 of land 5: "(i) a hold
+that comes whole inside a tell or a strike waits for the end of that strike, no tell shortened; (ii) a hold
+that comes whole while the Ettin already stands open (an open recovery, a Wall Stun, an Opening) pays at the
+step that open state ends, its 1.8 s on top of it, and NOT at a later rest: 6 to 9 s late cuts the pay from
+the deed and a player cannot read why it came; (iii) still at most once a loop; the arc and the Quarrel
+never hurt. Red first."
+
+### WHAT A PLAYER SEES
+
+He holds the Ettin's blind flank while it lies stunned at the wall, or through the loop's Opening. The arc
+turns frost-white. As the Ettin would rise, the two heads erupt at once and it stays open 1.8 s more; then
+the next attack is told, as long as ever. Before, the heads erupted one or two attacks later (2.4 to 8.9 s),
+at a rest, with nothing on the screen to tie it to the hold.
+
+### WHAT WAS BUILT (three files of mine, no other boss card, no shared file)
+
+- src/sim/boss/breaker.ts: a new seam of a signature, `owing`. It is asked on the tick a Wall Stun ends
+  (not at the loop's last place, where the stun runs into the Opening) and on the tick the loop's Opening
+  ends. An answer keeps the Breaker open for so many seconds more: ONE stretch of open with the stand that
+  ended. The loop then goes on as it would have: the next place's tell after a Wall Stun, the new loop's
+  first tell after the Opening.
+- src/sim/boss/index.ts: `owes` asks it at those two places of nextPhase.
+- src/sim/boss/breaker-la5.ts: `owing` answers as `earned` does (one function, `quarrels`).
+- An open recovery needed nothing: the rest after it already asks on its first tick.
+- ONLY land 5 answers `owing`. The signatures of lands 1, 2, 3, 4, 6, 7 and 8 have none, so their loops are
+  asked nothing new and play as before.
+
+### RED FIRST
+
+- The fixture (tests/sim/boss/breaker-la5.test.ts, +3): in a Wall Stun; in the loop's Opening; a hold whole
+  in the tell or strike of a Charge that ends at the wall. Before the cure: 3 failed, 13 passed, each with
+  'tell' where 'earned' is asked.
+- The real loop (two-head-quarrel-can-do.test.ts): a new promise, "no attack's tell begins while a hold
+  that is whole waits for its quarrel". Before the cure: 10 failed of the 10 rides of the knight on the
+  blind side; 26 of 48 holds saw one, two or three further tells begin.
+- After: 37 passed of 37 in the two files.
+
+### MEASURED ON THE REAL LOOP (ten rides of the knight on the blind side, 60 loops asked)
+
+| | Before | After |
+|---|---|---|
+| Holds whole, each followed by its quarrel | 48 | 52 |
+| Holds that saw a further attack's tell begin before the pay | 26 | 0 |
+| The longest wait from the hold to the pay | 535 ticks | 125 ticks |
+| Quarrels in a loop, at most | 1 | 1 |
+| Each quarrel open, all through | 108 ticks | 108 ticks |
+| Hits in a quarrel; hits counted inside the arc | 0; 0 | 0; 0 |
+| The knight on the sighted side: holds whole | 0 | 0 |
+
+Where the 52 holds came whole, and the pay: in a Charge's strike 7 (18 to 29 ticks on, as the strike ends
+in a closed recovery); in the Smash's open recovery 19 (16 to 35 on, as it ends); in a Charge's Wall Stun
+22 (5 to 93 on, as the stun ends); in the Opening 3 (6 to 9 on, as it ends); in the stronger Ettin's Twin
+Charge's Wall Stun 1 (125 on: that stun runs into the Opening, and the pay comes as the Opening ends).
+
+### WHETHER A STORED RIDE OF LAND 5 OR A JUDGED FILE MOVES
+
+- A ride moves only from a step at which a quarrel is paid as a Wall Stun or an Opening ends. With no such
+  step it is the same, step for step: nothing else of the loop is changed.
+- MEASURED: the Land 5 team's own ride (tests/lands/la5/ride.ts: its test rider kept alive, the first
+  window, the model's first seed) of the five levels that hold an Ettin, by a probe of mine that is not
+  committed: LA5.3, 5, 6, 8 and 10 ridden to their end (43,832 to 71,095 steps), one Ettin's fight met in
+  each, 7 quarrels in all, every one after a strike, NONE paid as a Wall Stun or an Opening ends. Those
+  five rides do not move.
+- NOT MEASURED: the other rides behind the tables of tests/lands/la5/rides/ (five seeds, two riders).
+  UNKNOWN whether one of them holds such a step. No test holds those tables to the bit.
+- Judged files: judged/ holds replays of land 1 only, and land 1's signature answers no `owing`: none
+  moves. The unit land-5 of config/showcase.json is not yet set (its views wait on the capture agent).
+- The folder's run: see below.
+
+### MEASURED, THE HAND-IN
+
+- tests/sim/boss + tests/tools/skips.test.ts + tests/engine-math.test.ts: 332 files; 327 passed, 0 failed, 5 skipped;
+  5550 tests passed, 131 skipped, 10 todo; 932.83 s; ENDED 0 (the run before: 5547; the difference is the 3
+  new of breaker-la5).
+- tsc: exit 0. build: exit 0. plan-values --check: 0. skips --check: 0 (161 rows).
+- picks --check: exit 1, as on a branch. New by this head: breaker-la5.ts l.204 and l.208 in the code and not
+  in the file, l.178 in the file and no more in the code; index.ts l.1123 now stands at l.1124. work/PICKS.md
+  is the lead's and is not touched.
+
+### WORKING PICKS (rule 24), each with its undo
+
+1. A hold that came whole in the tell or the strike of a Charge that then ends at the wall is in neither of
+   the ruling's two cases by its words (it came whole in a strike; the Ettin then stands open). It waits
+   out the strike by (i) and the Wall Stun as by (ii), and pays as the stun ends. To undo: begin the quarrel
+   on the stun's first tick, laid over it, the times not added.
+2. The quarrel that begins as the Opening ends is the NEW loop's one (the frame turns the loop on that
+   tick), as it was while it waited for that loop's first rest. So a knight who holds through every Opening
+   has one quarrel a loop, not two. To undo: ask `owing` before the loop turns (index.ts, nextPhase,
+   'opening').
+3. Through a quarrel paid this way the Ettin keeps the facing of the stand that ended; it does not turn to
+   the rider first, as it does at a rest. To undo: turn it in `owes`.
+
+### NOT DONE
+
+- O2624 (land 3), mine: next.
+- The whole npm test was not run. The stored rides of other owners were not run, but the five named above.
+
 ## J 118: O2623 LAID IN (LAND 2, THE CROSSED GRAFT: A SEAM AFTER EVERY QUAKE STOMP), BUILT BY THE ELITES BUILDER ON A LENT LINE; ONE FAULT OF IT MENDED (ENGINE MATHEMATICS IN THE RULES)
 
 WRITTEN 5:05 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
