@@ -22,8 +22,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { levels, settingNumber } from '../../../src/data/index';
+import { buildData, levelId, ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, State } from '../../../src/sim/contract/index';
 import { LINE, field, landGoldFactor, receiptOf } from '../../../src/sim/field/index';
 import { ROOT, body } from '../rider/helpers';
@@ -116,6 +116,26 @@ describe('exact-rules G3: the land and the Gold gain are applied at earning, not
       total: kept + quarterGold + defeatFloor,
     });
     expect(f.state.gold.banked).toBe(kept + quarterGold + defeatFloor);
+  });
+});
+
+describe('game-plan/BALANCE.md l.1009: "A clear also pays the three it has passed"', () => {
+  // The model pays every mark on a clear (balance_model.py l.684); the field pays the marks reached. They are
+  // one where no level can be cleared before its last mark: the level ends with its last fight.
+  it('on every level of every land the last fight stands past the last quarter mark of the wave clock', () => {
+    const data = buildData();
+    let asked = 0;
+    for (const land of levels) {
+      for (const l of land.levels) {
+        const level = data.level(levelId({ land: land.number, level: l.level }));
+        const last = level.fights.filter((f) => f.last);
+        expect(last.length, `land ${land.number}, level ${l.level}`).toBe(1);
+        expect(level.quarterMarksS.length, `land ${land.number}, level ${l.level}`).toBeGreaterThan(0);
+        for (const mark of level.quarterMarksS) expect(last[0]!.atS, `land ${land.number}, level ${l.level}`).toBeGreaterThan(mark);
+        asked += 1;
+      }
+    }
+    expect(asked).toBeGreaterThan(levels.length);
   });
 });
 
