@@ -1,5 +1,38 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 9, 2026, 7:34 PM MT: THE LINED WELL ON SETTINGS (settings.172) HANDED TO G2; IT DOES NOT RIDE HIS HEAD YET, FOR A FAULT OF THE LOOK I MEASURED
+
+MANIFEST not moved (equals main c0a13e39's). Stored rides not moved (replays/, judged/).
+
+**The sha:** d80a210782259f7968a73c575c156d3b51378e15 on `agent/signs-b-b319-well` (pushed), over G2's 2f66ce1ec8a26e0f7349ca94ae99a14acc110026 (which holds KIT 121 b5ff7055 and main c0a13e39). `git diff 2f66ce1e d80a2107` is five files: `src/ui/lined-well.ts` (new), `tests/ui/binders/g2-lined-well.test.ts` (new), `src/ui/binders/settings.ts` (+3: import, call, one comment sentence), and the lines G2 lent at 7:08 PM in `tests/ui/binders/settings.test.ts` (import, helper `asLaid`, l.158, 173, 174, 192, 323) and `tests/ui/binders/settings-packs.test.ts` (import, helper, l.64). No rebase, no force; merges with `-X no-renames`.
+
+**The chain:** 2f2e73c1 red first (the module lays nothing: clause A red, "210 wells of 210 files; 840 faults") -> 6a89cd57 the cure -> a83d8ba0 merge of the kit's b5ff7055 -> 14d7edf7 the stand-in row out, clause A on the committed register -> 376c08ff the lent lines (G2's 5 tests red on 14d7edf7, green here) -> d80a2107 merge of G2's head.
+
+**THE FAULT, said first to G2 (MEASURED on the stills of d80a2107, computer window 1920 x 1080, 1 px per unit, software drawing):** the top line of the well's rim is all but lost. File `src/ui/layouts/settings/group_display_computer.json`, element `display well`, box [610.0, 234.5, 1042.0, 701.0]. Column x 1131: y 234 before (100,78,35), after (34,29,26); y 235 before (23,18,15), after (36,27,13). Bottom y 935 after (105,81,32); left x 610 after (119,91,35); right x 1651 after (119,92,36): those three stand. iPad and sideways phone: all four sides stand. The piece's bright ink is 2 px of its 3 px per pt (rows (128,98,34), (147,112,39), then (64,48,17)): 0.93 px on the computer. Of the 62 computer wells of Settings, 41 have the top alone on a half unit, 18 top and bottom, 3 neither; every left and right is whole. READ, not measured: the slices are drawn at 1.4/3 with linear sampling and nothing lays the frame on whole px; the px centre 234.5 lies on the frame's edge and is not filled.
+
+**G2's call, 7:20 PM MT (STATED by him):** the well does not ride this head; it rides his next one with the painter's line (a nine-slice frame laid with its four edges on whole px, `src/ui/paint.ts`, the screens app builder's, his reckoning about 11:30 PM MT). My sha stays as it is; the lent lines stay lent; nothing of the piece is cut again. The figures went to the screens app builder direct at 7:34 PM.
+
+**MEASURED on d80a2107 (niced 15, one at a time):**
+- `npx tsc --noEmit -p .`: exit 0.
+- vitest of 6 files (g2-lined-well, settings, settings-packs, g2-pointed-rule, world/kit ui_kit.let_go, ui_kit.hands): 6 passed; 39 tests passed, 0 failed.
+- `node src/ui/carry-layouts.mjs --check`: exit 0 (1104 layouts, 0 copies differ).
+- `node tools/skips.mjs --check`: exit 0, PASS.
+- `npm run build`: exit 0 (1013 files, 150.72 MiB).
+- The named run (`tests/ui/binders tests/ui/fit tests/world/kit tests/tools/parts-screens.test.ts`; beside it only two short reads of files): Test Files 1 failed | 177 passed (178); Tests 2 failed | 1316 passed | 20 expected fail | 1 skipped (1339). The two reds are the kit's known two of `tests/ui/binders/codex_bestiary.test.ts` (l.356, l.540), G3's cure, not touched.
+- Teeth: the one call out of the binder, clause A red again (840 faults); taken back, tree clean.
+- Clause A on COMMITTED: 284 files of Settings, 210 wells (computer 56, ipad 74, upright_phone 0, sideways_phone 80), 0 faults.
+- NOT RUN: the whole `npm test` (the rule of the hand-in).
+
+**The sheet (not committed, 905,619 bytes, 2000 x 1608):** Title -> settings -> `.group_display`, before | after in wide, ipad, phoneUpright, phoneSideways. The script proves the pairs: wide 579,808 px differ (box 1043 x 702), ipad 1,115,795 (1362 x 1040), phoneSideways 990,970 (2091 x 557), phoneUpright 0 px differ (no well there).
+
+**Picks:** (i) no colour typed in src: a well by code is known by its form (box, fill, stroke; no part, picture, kids or words) and its name's last word; the test knows it by the ink of the piece's record. (ii) the box is kept, so the rim lies inside it. (iii) the computer's radius 5.5 units is the same 4 pt. (iv) rows over a well are siblings, untouched. (v) the packs' Settings files go through the same binder; my test reads `carried` alone. (vi) the register's row has its middle its own and no floor, so the painter lays no floor.
+
+**A word of mine put right:** I wrote to G2 that the rim grows to 1 pt; MEASURED, its bright ink is 2/3 pt.
+
+**Disk (MEASURED):** 4,053 MB -> 3,550 MB over the merge of the kit's head; 3,515 -> 3,425 over the merge of G2's head; 3,665 MB at this writing. Never under 1,500 MB.
+
+**Owed still:** warlord-la8.ts back after J2's child; O1360 with the lead; no gate until the lead names a head.
+
 ## Dec 9, 2026, 5:58 PM MT: A RED OF MINE ON 8644a272 CURED BY THE TOOLS BUILDER, MERGED UNDER; THE LINED WELL PREPARED
 
 MANIFEST not moved. Stored rides not moved (replays/, judged/).
