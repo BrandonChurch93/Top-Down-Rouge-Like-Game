@@ -4,6 +4,62 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE DOOR OF A BODY'S BOX AS IT IS LAID: laidBodyBoxOf (the app builder's ask of Dec 9, 11:49 PM, under the lead's sa38 (1) on R48 (c); written Dec 10, 2026, 12:11 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge), over the taken bc65ef1c0d5188781703dbb9b3d1cc9a13442619.
+
+### The commits
+- RED a04c663dfbe0d615768de53c5a51ff93d825b69d: tests/scenes/level/body-box.test.ts, 5 of 6 failed against a stub that answers null; tsc 0. MEASURED.
+- CURE 4c310a73eae49c6455621c9c21ee736254a0b60b: src/scenes/level/body-box.ts l.158 `laidBodyBoxOf(state, e, into, pixelL = 0): BodyBox | null`; l.44 `BodyBox { left, right, top, low }`.
+
+### What the door is
+- The box on the ground in L, y down, of the pictures the scene lays of one living body at the state's own tick: his item by his painter, the contact shadow left out, the ice where `e.shown` holds STATUS_FROZEN and `e.pose` is not POSE_UNDER.
+- Null where no painter answers his look and form, or it lays no picture: the caller keeps its own box.
+- No SceneModel, no list, no memory. One asking is one call of his painter, and one of the ice's where he is frozen. The state is read and not changed (tested, body-box.test.ts l.216).
+- `pixelL`: one device pixel of the caller's window in L, handed to the painters as the sink's (src/contracts/world.ts l.1112); 0 for no screen.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at a04c663d and at 4c310a73.
+- tests/scenes/level/body-box.test.ts at 4c310a73: 8 of 8. Its last case (l.258) holds the committed packs of public/assets (read, not written) and the lords' own painter and the ice's: Castellan Vane in his guard, in tell, strike and recover of every card of `lordSection(data, land).cardHeading`, and in the ice; the door's box against what a SceneModel lists and `layItem` lays at `tick + shareOf(state, 0)`: equal in every one.
+- `npx vitest run tests/scenes/level tests/world/effects tests/world/marks` at 4c310a73: 419 files passed; 5,077 passed, 5 expected fail, 3 skipped.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames bc65ef1c 4c310a73`: 2 paths, src/scenes/level/body-box.ts and tests/scenes/level/body-box.test.ts. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+
+### PICKS (rule 24), each with its undo
+1. No memory. Reason: the app asks on every step a big body stands and must not pay a list (his mail). Undo: a door on the SceneModel that reads its item of the body.
+2. The facing is `facingAtFirst` (bodies.ts l.247): the side of the rider at this tick. Undo with 1.
+3. No hit is said (`hitAt`, `flinchAt` absent), `heldSince` is this tick, `poseSince` is absent. Undo with 1.
+4. The place is `Enemy.pos`; the moment handed to the painter is the picture's first share: the tick, and a whole tick on while `gateClosed(state)` (model.ts `shareOf`). Reason: it is the moment the weapons helper's test reads (tests/ui/bar-under-body.test.ts on fe1c77d7, `drawnOf`). Undo: a share handed to the door.
+5. The whole frame about its anchor, its clear rim with it, as measure.ts l.314 `boxOf` takes it. Undo: the painted pixels' box, from the packs' trims.
+6. The shadow is known by its frame, SHADOW_FRAME of src/world/bodies/regular.ts. Undo: a flag of the painter's.
+7. Status marks other than the ice, the health mark, an elite's rim and ring are not in the box. Reason: the app's words, "his own item ... and the ice". Undo: join them.
+8. The door asks painters outside the draw, as measure.ts l.246 `drawnTopOver` does. The bodies' painter then writes its one memo of the last body (src/world/bodies/ice.ts l.461) with this id and this moment; the draw writes it anew for each body before that body's ice reads it, so no picture moves. Undo with 1.
+
+### HOW FAR THE DOOR CAN PART FROM THE PICTURE (asked by the app builder, Dec 9, 11:52 PM)
+MEASURED on Castellan Vane with his committed pack, radius 0.6 L, by a case run once and not kept (a model's listed item changed in one field, laid, boxed against the door); figures are L from his place, left right top low.
+- THE HELD FACING: where the model holds the other facing, the picture is the door's box mirrored about his place. Guard: door -0.824 0.889, picture -0.889 0.824: 0.065 L a side. Rest key: 0.127 L a side. In the ice: 0.065 L a side. Top and low: 0 in all three.
+- A FLINCH: for the ticks of `boss_flinch_s` after a hit, where he rests or walks (src/world/bodies/lord.ts l.237), the picture is a flinch key and the door's is not.
+  - Walking or in his guard with an act (state approach): door top -2.465, picture top -2.666 and -2.680: the picture stands up to 0.215 L HIGHER than the door's box. Left up to 0.191 L further, right 0.358 L nearer.
+  - Resting (state rest): door top -2.783, picture -2.666 and -2.680: the picture up to 0.117 L lower. Left up to 0.477 L further.
+  - With no act, in a tell, a strike, a recovery and in the ice: 0 (the key stays the step's own, lord.ts l.233).
+- THE FIRST TICK OF A HOLD: 0 today. READ: no file of src/world names `heldSince` (`rg -c heldSince src/world`: none). It parts on the day a painter reads it.
+- `poseSince`: read by src/world/bodies/battlement.ts l.320 alone; NOT MEASURED.
+- BETWEEN TWO TICKS: STATED, not measured: a picture laid at a share between two steps lays him at most one step's stride back from `Enemy.pos`, its key at most one tick on.
+- `pixelL` 0 against a real window: the ice lays to whole pixels (src/world/bodies/ice.ts l.352); STATED: at most one device pixel a side.
+- Giants, the Warlord, the Battlements, a named body other than a lord: NOT MEASURED; the first describe of the test holds them by a painter of the test alone.
+
+### Read after the lead's sc64, nothing built for it
+- R215, R216 at 02c69b10 kit/REQUESTS.md l.231, l.232: as built, 0 words differ.
+- The keeper's rev 231 (d18a9281), my section: O1633 is built (f25308334, 264c6beb2; tests/scenes/level/number-stack.test.ts) and stale in the list; O1151 closed (rev 217); O1835: the reader stands (model.ts l.5313), waits on the marks painter; O1265: one candidate ruled out by reading (give-way.ts `strengthsAt`), cause UNKNOWN.
+- PICK (rule 24 (6)): no row of my section is left that I can finish without a look, a picture, a ride of another land or a device.
+
+### NOT RUN
+- No whole test list (the reader of the round runs it), no build, no ride, no still, no device.
+- tests/ui/bar-under-body.test.ts of the weapons helper: not on my tree.
+
+### What a player sees
+- Nothing until src/ui/hud-top.ts calls the door. No picture, no rule and no stored ride moves.
+
 ## THE BANNER'S OUTLINE UNDER ITS OWN LOOK (O1315, R129), THE STAND-IN KNIGHT'S FLASH IN THE DATA'S COLOUR (O2515), THE STILLS OF O1082 (the lead's sc61 (6), sc63; written Dec 9, 2026, 11:38 PM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge of main). Over 9dc54b2b: five commits, 8 paths
