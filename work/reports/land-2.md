@@ -36,7 +36,7 @@ price's figure against the plan's cell (the data's own tests).
 O2396, THE REMAINDER. No rider of mine does the deed each clause asks (strike the Thane in a wolf's
 recovery, ride across the Sentinel's seam and back, hit the Hart's hinge from the inside flank, stand beyond
 the Huntmistress's tether), so none is ridden on the level rides. Each is held by a test of its role on the
-role's own bed, the boss builder's and the Land 2 team's, MEASURED green on this head (7:19 PM MT: the eight
+role's own bed (the signatures' builders', by the subjects of the files' commits; none is mine), MEASURED green on this head (7:19 PM MT: the eight
 files tests/sim/boss/*-la2*.test.ts, 167 passed, 0 failed):
 - Broken Hunt Count: the second wolf, the first loop's extra, the hit, the blanked count, the opening:
   warlord-la2.test.ts ("with two living wolves the second lane shows only after the first wolf's whole
