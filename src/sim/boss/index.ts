@@ -3143,6 +3143,39 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   }
   const giant = enemyById(state, fight.enemyId);
   if (giant && born.length > 0) ctx.modules.enemies.landRuleCalled?.(state, ctx, giant, born);
+  marksAtBirth(fight, born);
+}
+
+/**
+ * The call's entry marks from the step its helpers are born (the lead's ruling ld8y of Dec 10, 2026, 7:54 AM
+ * MT, on the Land 8 team's row D8: "from the step of the birth on a mark is drawn only where a body stands
+ * on it or enters by it; the marks of the followers that left for their places behind their first end at the
+ * birth step, so that no empty mark stands and promises an entry"). Asked once, on that step, after the
+ * land's rule has made of the born what it makes (callHelpers): the key keeps the marks a body of this call
+ * stands on, in their order, with the call's ticks, to the strike's end as before (keepMarks); with none left
+ * the key is deleted (the contract's "never an empty list"). `own.marks`, the points the call was told by,
+ * is untouched.
+ * PICK (the ruling names "stands on it" and no measure): a body stands on a mark where its middle is no
+ * farther from the mark than its own radius, the measure of the Land 8 team's ride
+ * (tests/lands/la8/called-marks-ride.test.ts). To undo: another measure in `on`.
+ * PICK (the ruling names the followers of a file; ENEMIES-bosses.md l.108 "through the ring wall or on an
+ * entry mark"): the term is held of every mark no body of the call stands on at the birth, whatever emptied
+ * it: a follower gone behind its first; a helper that entered through the wall off its mark because the
+ * rider stood within boss_helper_clearance_L of it (entryOf); a mark whose helper the cap left unborn. The
+ * followers enter by their first's mark, which a body stands on, so that mark stays. To undo: keep the marks
+ * of the last two kinds.
+ */
+function marksAtBirth(fight: BossFight, born: readonly Enemy[]): void {
+  const told = fight.entryMarks;
+  if (!told) return;
+  const on = (m: Vec): boolean => born.some((e) => !e.gone && dist(e.pos, m) <= e.radius);
+  const kept = told.marks.filter(on);
+  if (kept.length === told.marks.length) return;
+  if (kept.length === 0) {
+    delete fight.entryMarks;
+    return;
+  }
+  told.marks = kept;
 }
 
 /**

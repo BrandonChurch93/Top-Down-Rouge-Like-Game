@@ -1,5 +1,81 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 122: LAND 8, THE ROW D8: A GIANT'S ENTRY MARKS, FROM THE STEP ITS HELPERS ARE BORN, STAND ONLY WHERE A BODY OF THE CALL STANDS
+
+WRITTEN 9:41 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-d8, this report's commit
+over 4176472c5 (J 122, the cure), over 91c7c45ef (red first: the test alone), over 44db89eff (J 120, listed by
+the lead's bb29). Never rebased, never forced. NOT A MOVER: no stored ride moves (see WHAT MOVES).
+THE BOX (J 121, a MOVER) is NOT in this head: it stands alone at agent/boss-39 0fbaa7767, for the round after
+(the lead's bb32). This head is laid beside it so that D8 can land without it.
+
+### WHY THIS PIECE
+
+The row D8 of the team of Land 8 under my name (their mail of 8:04 AM; tests/lands/la8/called-marks-ride.test.ts
+at 55d73f01b on agent/land-8-door, two rows EXPECTED FAIL). The lead's ruling ld8y of 7:54 AM: "from the step
+of the birth on a mark is drawn only where a body stands on it or enters by it; the marks of the followers
+that left for their places behind their first end at the birth step, so that no empty mark stands and
+promises an entry".
+
+### WHAT A PLAYER SEES
+
+A giant's Warcry Rally is told by its dashed grey marks as before, all of them, through the tell. On the step
+the helpers are born, a mark with no helper on it goes out; a mark a helper stands on stays to the strike's
+end, as before. Before, every mark stood on through the strike, empty or not. In Land 8, where the Acolytes
+come in files, the marks of the followers go out as the files are born.
+
+### THE CURE (one file of mine)
+
+src/sim/boss/index.ts: a new function `marksAtBirth`, asked once in `callHelpers` after the land's rule has
+been told of the born. It keeps in `BossFight.entryMarks` the marks a body of this call stands on, in their
+order, with the call's ticks; with none left the key is deleted (the contract: never an empty list). The
+points the call was told by (`own.marks`) and `keepMarks` are untouched. No setting is new.
+
+### RED FIRST
+
+tests/sim/boss/entry-marks.test.ts, five tests more (every body on its mark; a rule that takes every other
+body off; a rule that takes every body off; the rider beside a mark, so its helper enters through the wall;
+a call that bears no helper). On 91c7c45ef, before any line of src changed (9:21 AM): 4 failed, 5 passed.
+On 4176472c5: 9 passed.
+
+### MEASURED
+
+- My folder with the two guards (`tests/sim/boss tests/tools/skips.test.ts tests/engine-math.test.ts`),
+  9:22 to 9:38 AM: 340 files, 335 passed, 5 skipped; 5,662 tests passed, 131 skipped, 10 todo; 0 failed;
+  950 s.
+- The Land 8 team's ride, on a scratch join of this head with their 55d73f01b (one clean merge, never
+  pushed, the branch deleted): tests/lands/la8/called-marks-ride.test.ts, 4 tests: the two plain rows pass
+  on both bed seeds, and the two EXPECTED FAIL rows now hold, so `it.fails` reports "Expect test to fail".
+  That is the cure seen on the real loop. Theirs to do: the two rows turned plain and the row D8 struck from
+  tests/tools/skips.list.ts.
+- That ride on this head alone means nothing: main 57b00891e does not hold their files of three (formation.ts,
+  `called`), so every helper stands on its own mark there.
+- tsc --noEmit: 0. build: 0 (3,797 MB free). plan-values --check: 0. skips --check: 0. mathcheck: 0.
+  picks --check: exit 1 as on a branch; the two picks below are new at index.ts l.3174 and l.3177.
+- NOT RUN: the whole `npm test`; the other files of tests/lands/la8 on this head; any other land's rides.
+
+### WHAT MOVES
+
+No stored ride: the key `entryMarks` is read by the paint alone (entryMarksOf); no body, no hazard, no time
+and no draw of the rider's is changed by it. NOT MEASURED by two rides of each stored file; said from the
+code: `marksAtBirth` writes `fight.entryMarks` and nothing else.
+
+### WORKING PICKS, EACH WITH ITS UNDO (rule 24)
+
+1. "Stands on it" has no measure in the ruling: a body stands on a mark where its middle is no farther from
+   the mark than its own radius, the measure of the Land 8 team's ride. UNDO: another measure in `on`, one
+   line.
+2. The ruling names the followers of a file. I hold its term of every mark no body of the call stands on at
+   the birth, whatever emptied it: a follower gone behind its first; a helper that entered through the wall
+   off its mark because the rider stood within boss_helper_clearance_L of it; a mark whose helper the cap
+   left unborn. UNDO: keep the marks of the last two kinds.
+
+### NOT DONE
+
+- "Or enters by it" after the birth step: a first that walks off its mark while its followers still come in
+  by it keeps the mark to the strike's end (the mark was kept at the birth). No step after the birth is
+  asked again. The Land 8 team's test holds the birth step alone, by its own pick.
+- The join with the box: this report and J 121's both stand on top of this file, so the two heads meet in
+  a conflict in work/reports/boss_builder.md alone. I join them by one merge on the lead's word.
 ## J 121: A MOVER. THE KEEPER'S ROWS O779 AND O842: A LANE OF THE BOSSES HURTS BY ITS CARD'S RECTANGLE, THE CONTRACT'S BOX, IN THE PLACE OF THE STAND-IN CAPSULE
 
 WRITTEN 8:59 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
