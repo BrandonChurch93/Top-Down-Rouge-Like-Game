@@ -192,7 +192,12 @@ const TODAY: Record<string, string> = {
 // Remap list on the phone held sideways now ends softly over its last row (seen on a still of
 // remap_keys/list_not_approved; the first head of his line that holds it was not looked for). On the join d20f0235
 // the row still failed as expected. The red that said so: assets-src/ui-kit/red/, KIT 133 ("Expect test to fail").
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r'];
+// (y), Dec 10, 2026, 12:44 PM MT (KIT 137, the join the lead names in his kt42 and kt47): cured by the app builder's
+// line, not by a commit of the kit's. His ONE sha 6a90f24b (agent/screens-t64-slot) holds his cure of the dark row,
+// 8599b26c (MEASURED by ancestry; that it is the cure is his word, STATED). On the join 61d5d533 of that sha with the
+// kit's 4c964ef4 the row's expected fail came out red, the rule holding in each of its 16 cells, at Text 100 and
+// 150. The red that said so: assets-src/ui-kit/red/, KIT 137 ("Expect test to fail", 1 failed of 44).
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 'y'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
