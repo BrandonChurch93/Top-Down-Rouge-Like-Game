@@ -121,6 +121,8 @@ def main():
             my = ky - LIFT * per + clamp(((sy0 + sy1) / 2 - ky) / 2)
         x0 = min(max(int(round(mx - CELL / 2)), 0), W - CELL)
         y0 = min(max(int(round(my - CELL / 2)), 0), H - CELL)
+        if (x0, y0) != (int(round(mx - CELL / 2)), int(round(my - CELL / 2))):
+            how = how.replace('the live shapes whole', 'the live shapes as the window holds them') + '; the cell held in by the window\'s edge'
         cut = im.crop((x0, y0, x0 + CELL, y0 + CELL))
         twin = cut.copy()
         d = ImageDraw.Draw(twin)
