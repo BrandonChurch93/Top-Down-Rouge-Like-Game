@@ -476,7 +476,7 @@ function groupBy<V>(list: V[], key: (v: V) => number): V[][] {
 }
 
 /** The way the boss rode over the ticks before this one, in degrees; null where it stood. */
-function headingAt(f: Fight, tick: number): number | null {
+export function headingAt(f: Fight, tick: number): number | null {
   const now = tockAt(f, tick);
   for (let back = 1; back <= STRIDES; back += 1) {
     const then = tockAt(f, tick - back);
