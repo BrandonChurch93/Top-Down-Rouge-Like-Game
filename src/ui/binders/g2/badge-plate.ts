@@ -12,9 +12,14 @@
 // badge takes the width the SAME file composes for the badge of the word it now says, from its own leading
 // edge, where the file composes one; else it stays as it is. Reasons: the composer made that width for that
 // word at that Text size on that shape, so no width is reckoned or typed here; and the badge keeps its place.
+// What stands beside the badge on its line in the same card (the name, on the sideways phone at the first Text
+// size) begins as far after the badge as the file has it and ends where it ended: it gives or takes the room
+// the badge took or gave.
 import type { LayoutElement } from '../../layouts';
 
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
+/** Less than this of a unit is the arithmetic's own. */
+const HAIR = 1e-3;
 /** The keys of the badges' words begin so (game-plan/GAME-PLAN-text.md l.218, l.219). */
 const KEY_BADGE = 'run.chest.choice_badge_';
 
@@ -35,12 +40,22 @@ export function badgeFit(elements: readonly LayoutElement[]): (bound: readonly L
     const held = composed.get(el.text_key!);
     composed.set(el.text_key!, held === undefined || held === wide ? wide : null);
   }
-  return (bound) => {
-    for (const el of each(bound)) {
+  const fit = (parts: readonly LayoutElement[]): void => {
+    for (const el of parts) {
+      fit(kids(el));
       if (!isBadge(el)) continue;
       const wide = composed.get(el.text_key!);
       if (wide === undefined || wide === null) continue;
-      el.box = [el.box![X]!, el.box![Y]!, wide, el.box![H]!];
+      const [x, y, was, high] = el.box as [number, number, number, number];
+      const by = wide - was;
+      if (Math.abs(by) < HAIR) continue;
+      // What begins at the badge's end or after it, on its line: from its new end, to its own old end.
+      for (const k of parts) {
+        if (k === el || k.box === undefined || k.box[X]! < x + was - HAIR || k.box[Y]! >= y + high || k.box[Y]! + k.box[H]! <= y) continue;
+        k.box = [k.box[X]! + by, k.box[Y]!, k.box[W]! - by, k.box[H]!];
+      }
+      el.box = [x, y, wide, high];
     }
   };
+  return fit;
 }
