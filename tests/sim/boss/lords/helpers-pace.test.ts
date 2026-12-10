@@ -49,6 +49,12 @@ const now = (f: LordFixture): number => f.state.clock.tick;
 const heldBack = (f: LordFixture, e: Enemy): boolean => e.holdAttackUntil !== undefined && now(f) < e.holdAttackUntil;
 const stunned = (f: LordFixture, e: Enemy): boolean => now(f) < e.stunUntil;
 
+/**
+ * The one step more a helper takes on the tick its life runs out, before the frame takes it off (the loop's
+ * step 6: enemies.move, then boss.move): the hold stands over it. A count of the loop's order.
+ */
+const LAST_STEP = 1;
+
 /** The fight on the tick its lord's call has brought his helpers out. */
 function called(land: number): LordFixture {
   const f = lordFixture({ land });
@@ -78,10 +84,36 @@ describe('a lord\'s helper is held back from a tell and paces on (ENEMIES-lords.
       const life = f.ctx.ticks(kit(f).helperLifeS);
       for (const e of live(f)) {
         const born = own(f).helpers.find((h) => h.id === e.id)!.born;
-        expect(e.holdAttackUntil).toBe(born + life);
+        expect(e.holdAttackUntil).toBe(born + life + LAST_STEP);
         expect(stunned(f, e)).toBe(false);
         expect(e.contact).toBe(false);
       }
+    });
+
+    // FOUND by the Land 7 builder on the real loop (his mail of Dec 9, 2026, 9:24 PM MT; tests/lands/la7/
+    // queen-helpers.test.ts): "the first-born says a second Cut-in tell ... on the very tick it is taken off":
+    // the loop's step 6 calls enemies.move before boss.move, so on the tick its life runs out the body takes
+    // one step more before the frame takes it off, and a hold that ends ON that tick ("the body starts no
+    // tell before this tick") is over at that step. l.41: "Outside that window helpers never attack".
+    it(`land ${land}: on the tick a helper's life runs out and the frame takes it off, it is held back and harmless still`, () => {
+      const f = called(land);
+      const all = live(f);
+      expect(all.length).toBeGreaterThan(0);
+      const offAt = new Map<number, number>();
+      until(f, () => {
+        inRange(f);
+        for (const e of all) {
+          if (!e.gone || offAt.has(e.id)) continue;
+          offAt.set(e.id, now(f));
+          // The enemies' step of this tick came before the frame took it off: what it read.
+          expect(heldBack(f, e), `helper ${e.id}, taken off at tick ${now(f)}, hold to ${e.holdAttackUntil}`).toBe(true);
+          expect(harmlessAt(e, now(f)), `helper ${e.id}, taken off at tick ${now(f)}, harmless to ${e.harmlessUntil}`).toBe(true);
+        }
+        return offAt.size === all.length;
+      }, 'every helper of the call is taken off');
+      // Each lived its whole life: none was taken off by a gate or a blow in this walk.
+      const life = f.ctx.ticks(kit(f).helperLifeS);
+      for (const e of all) expect(offAt.get(e.id)).toBe(e.spawnTick + life);
     });
 
     it(`land ${land}: in the post-call rest the first-born is let go; the other stays held back and is not stunned`, () => {
@@ -102,7 +134,7 @@ describe('a lord\'s helper is held back from a tell and paces on (ENEMIES-lords.
       const life = f.ctx.ticks(kit(f).helperLifeS);
       for (const e of live(f)) {
         expect(harmlessAt(e, now(f))).toBe(true);
-        expect(e.harmlessUntil).toBe(own(f).helpers.find((h) => h.id === e.id)!.born + life);
+        expect(e.harmlessUntil).toBe(own(f).helpers.find((h) => h.id === e.id)!.born + life + LAST_STEP);
       }
       until(f, () => { inRange(f); return own(f).reserved >= 0; }, 'a helper is let go');
       for (const e of live(f)) expect(harmlessAt(e, now(f)), e.id === own(f).reserved ? 'the helper let go' : 'a held helper').toBe(e.id !== own(f).reserved);

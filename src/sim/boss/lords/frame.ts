@@ -638,10 +638,20 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
  */
 function holdHelper(c: CardCtx, e: Enemy): void {
   const born = c.own.helpers.find((h) => h.id === e.id)?.born ?? c.state.clock.tick;
-  const until = born + c.ctx.ticks(c.kit.helperLifeS);
+  const until = born + c.ctx.ticks(c.kit.helperLifeS) + LAST_STEP;
   e.holdAttackUntil = Math.max(e.holdAttackUntil ?? 0, until);
   e.harmlessUntil = Math.max(e.harmlessUntil ?? 0, until);
 }
+
+/**
+ * The hold of a helper stands over the tick its life runs out: the loop's step 6 calls enemies.move before
+ * boss.move, so on that tick the body takes one step more before the frame takes it off (tendHelpers), and
+ * the contract's words end ON the tick they name ("the body starts no tell before this tick"). FOUND by the
+ * Land 7 builder on the real loop (his mail of Dec 9, 2026, 9:24 PM MT): the first-born said a tell of its
+ * own on the very tick it was taken off; l.41 "Outside that window helpers never attack". A count of the
+ * loop's order, no number of the game.
+ */
+const LAST_STEP = 1;
 
 /**
  * A helper whose own tell or strike still stands when the window shuts: "no reservation crosses the next
