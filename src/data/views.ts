@@ -598,6 +598,156 @@ export type LandRuleAttackMeasure =
   | "step_s"
   | "tell_s";
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
+export type LordNumberCard =
+  | "A1. Furnace Lance, The Ashen Monarch"
+  | "A2. Iron Thurible, The Ashen Monarch"
+  | "A3. Bellows Close, The Ashen Monarch"
+  | "A4. Rake the Furnace, The Ashen Monarch"
+  | "A5. Ember Litany, The Ashen Monarch"
+  | "A6. Hung Chain, The Ashen Monarch"
+  | "A7. Last Draught, The Ashen Monarch"
+  | "B1. Anchor Fall, The Drowned Baron"
+  | "B2. Bog Gates, The Drowned Baron"
+  | "B3. Mire Breath, The Drowned Baron"
+  | "B4. Undertow Mooring, The Drowned Baron"
+  | "B5. The Toll Returns, The Drowned Baron"
+  | "B6. Empty Basin, The Drowned Baron"
+  | "D1. Twin Pillar Sight, Pharaoh of Dust"
+  | "D2. Sandstorm Wall, Pharaoh of Dust"
+  | "D3. Beneath the Crown, Pharaoh of Dust"
+  | "D4. Sarcophagus Mouth, Pharaoh of Dust"
+  | "D5. Crossed Horizons, Pharaoh of Dust"
+  | "D6. The Two Sand Glasses, Pharaoh of Dust"
+  | "D7. Pillars of the Last Door, Pharaoh of Dust"
+  | "F1. Boreal Sweep, The Winter Sovereign"
+  | "F2. Needles in the Snow, The Winter Sovereign"
+  | "F3. Glacier Draws In, The Winter Sovereign"
+  | "F4. Low Diamonds, The Winter Sovereign"
+  | "F5. Glass Faults, The Winter Sovereign"
+  | "F6. Avalanche Gate, The Winter Sovereign"
+  | "F7. Crown of Rime, The Winter Sovereign"
+  | "Fight, space and warnings"
+  | "G1. Thorn Courtesy, The Gloaming Queen"
+  | "G2. Mirror Court, The Gloaming Queen"
+  | "G3. Bad Ground for Dancing, The Gloaming Queen"
+  | "G5. Kindly Lie, The Gloaming Queen"
+  | "G6. Thorn Through Glass, The Gloaming Queen"
+  | "G7. Silver Footfall, The Gloaming Queen"
+  | "G8. Last Court, The Gloaming Queen"
+  | "Phases, loops, helpers and the wall"
+  | "R2. Divide the Terrace, The Dawn Archon"
+  | "R3. Procession of Blades, The Dawn Archon"
+  | "R4. Marble Sentence, The Dawn Archon"
+  | "R5. The Three Edicts, The Dawn Archon"
+  | "R6. First Light, The Dawn Archon"
+  | "R7. Hinge Line, The Dawn Archon"
+  | "R8. A Terrace Apart, The Dawn Archon"
+  | "V2. Gate Thrust, Castellan Vane"
+  | "V3. Pike Wall, Castellan Vane"
+  | "V4. Last Gate, Castellan Vane"
+  | "V6. To the Gate, Castellan Vane"
+  | "W1. Antler Rush, The Horned Warden"
+  | "W2. Crooked Axe, The Horned Warden"
+  | "W5. Cut Down the Trail, The Horned Warden"
+  | "W6. Crown in the Oak, The Horned Warden";
+/** The keys of the lords' measures: _L in L, _s in seconds, _deg in degrees. */
+export type LordNumberName =
+  | "ahead_L"
+  | "apart_L"
+  | "apart_deg"
+  | "approach_s"
+  | "arc_deg"
+  | "aside_L"
+  | "away_L"
+  | "backAt_s"
+  | "ball_L"
+  | "band_L"
+  | "barWide_L"
+  | "beside_deg"
+  | "clearAt_s"
+  | "coneR_L"
+  | "cone_deg"
+  | "corridor_L"
+  | "countsFrom_L"
+  | "cut_s"
+  | "depth_L"
+  | "diskOff_s"
+  | "diskR_L"
+  | "end_s"
+  | "far_L"
+  | "firstEnd_s"
+  | "firstLoopExtra_s"
+  | "firstOff_s"
+  | "fork_L"
+  | "front_L"
+  | "full_deg"
+  | "gap_L"
+  | "gap_deg"
+  | "handover_s"
+  | "hit_s"
+  | "hold_s"
+  | "hub_L"
+  | "innerFrom_L"
+  | "innerOff_s"
+  | "innerOn_s"
+  | "innerTo_L"
+  | "inner_L"
+  | "inside_L"
+  | "laneWide_L"
+  | "left_deg"
+  | "linger_s"
+  | "live_s"
+  | "long_L"
+  | "most_L"
+  | "mouth_L"
+  | "nearEnd_s"
+  | "notch_L"
+  | "off_L"
+  | "off_s"
+  | "on_s"
+  | "open_s"
+  | "outEnd_s"
+  | "outerFrom_L"
+  | "outerOff_s"
+  | "outerOn_s"
+  | "outerTo_L"
+  | "outer_L"
+  | "over_L"
+  | "pace_L"
+  | "pace_s"
+  | "radius_L"
+  | "reach_L"
+  | "refuge_L"
+  | "right_deg"
+  | "rim_L"
+  | "ring_L"
+  | "seamFrom_L"
+  | "seam_L"
+  | "secondAt_s"
+  | "secondOff_s"
+  | "secondOn_s"
+  | "side_L"
+  | "span_L"
+  | "sparks_s"
+  | "split_L"
+  | "spread_deg"
+  | "stemLong_L"
+  | "step_L"
+  | "strike_s"
+  | "sweepOn_s"
+  | "thirdOff_s"
+  | "thirdOn_s"
+  | "throat_L"
+  | "tip_L"
+  | "turn1_deg"
+  | "turn2_deg"
+  | "turn_deg"
+  | "turned_deg"
+  | "wedge_deg"
+  | "wide_L"
+  | "within_L";
+export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =
@@ -744,6 +894,18 @@ export type RosterChildBody =
   | "Shattered Idol";
 /** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A land that has a row in the plan's table of first meetings (views.firstMeetings), by its code. */
+export type FirstMeetingLand =
+  | "LA1"
+  | "LA2"
+  | "LA3"
+  | "LA4"
+  | "LA5"
+  | "LA6"
+  | "LA7"
+  | "LA8";
+/** The first-meeting entry of a level of a land: the cell's own words (raw), its regular roles in the order the words give them (the minute pattern's Lesson A is the first of them that is new, Lesson B the second: on level 1 minute zero teaches the first, so Lesson A is the one after it, by the clause Lesson slots), and, where the cell is an event of the land, the event's name and the role its bodies bear (then roles is empty: an event fills no regular slot). */
+export interface FirstMeeting { level: number; raw: string; roles: MinuteRole[]; event: { name: string; role: MinuteRole } | null }
 /** A roster body that raises bodies by the card Raise (views.rosterRaises). */
 export type RosterRaiseBody =
   | "Coven Hexer"
@@ -771,7 +933,9 @@ export type EliteMoveCard =
 /** An elite card's sound: its attack, its behaviour, the card and the attack of the regular's move it is the form of, whether a line of the sound triggers names its attack already (ownSound: it adds a sound of its own), and how many lines of the regular's it takes. */
 export interface EliteMoveSound { attack: string; behaviour: string; regular: string; regularAttack: string; ownSound: boolean; lines: number }
 /** The sound of an elite card played at its body's death: the regular's card, the trigger of a death, the cues of the regular's move with the lines that start them at a death (the key names the body alone; the form is the signal's), and the plan's words of the card's sound. */
-export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string }
+export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string; second?: EliteMoveSecondCue }
+/** The second cue of an elite card played at a death, where the card's own block gives one: the trigger and the beat the rules say it by, one line a body under each cue of the card's first cue, and the plan's words of its sound (the plan's sound list gives it no level). */
+export interface EliteMoveSecondCue { trigger: SoundTriggerName; beat: string; cues: Record<string, SoundTriggerLine[]>; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =
   | "Briar Snags"
@@ -860,6 +1024,7 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -885,6 +1050,8 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  /** The first meetings of a level in their written order: the plan's table of the lands by the levels (game-plan/ENEMIES-behaviours.md, "First meetings in the ten levels of each land"); the sentence that makes a cell's comma an order is orderWords. */
+  firstMeetings: { heading: string; orderWords: string; columns: { name: string; level: number; words: string }[]; order: FirstMeetingLand[]; lands: Record<FirstMeetingLand, { land: FirstMeetingLand; levels: FirstMeeting[] }> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
   eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
@@ -1204,6 +1371,16 @@ export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAtt
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
+/** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
+export function lordNumbers(card: LordNumberCard): LordNumbers { return views.lordNumbers.cards[card]; }
+/** True when the card of the lords' file holds this key. */
+export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boolean { return views.lordNumbers.cards[card].numbers[name] !== undefined; }
+/** One measure of a card of the lords' file by its key. Throws when the card holds none. */
+export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
+  const v = views.lordNumbers.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
 /** A giant's inherited move: its numbers by key and the damage class of its strike (null: no direct damage). */
 export function inheritedAttack(card: InheritedAttackCard): InheritedAttack { return views.inheritedAttacks.cards[card]; }
 /** One number of a giant's inherited move by its key. Throws when the card holds none. */
@@ -1256,6 +1433,16 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
 }
+/** The first-meeting entry of a level of a land, by the land's code as the plan's table writes it: the roles in their written order; null for a level the table has no column for (no role is first met there). It stops for a land the table has no row for. */
+export function firstMeeting(land: string, level: number): FirstMeeting | null {
+  const e = (views.firstMeetings.lands as Record<string, { levels: FirstMeeting[] } | undefined>)[land];
+  if (!e) throw new Error('the table of first meetings has no row for the land ' + land);
+  return e.levels.find((l) => l.level === level) ?? null;
+}
+/** The regular roles a level of a land first shows, in the order the plan writes them (the lessons of the minute pattern follow this order, less a role minute zero teaches); empty where the entry is an event alone or the table has no column for the level. */
+export function firstMeetingRoles(land: string, level: number): MinuteRole[] {
+  return firstMeeting(land, level)?.roles ?? [];
+}
 /** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
 export function rosterRaise(body: string): RosterRaise | null {
   return (views.rosterRaises.bodies as Record<string, RosterRaise | undefined>)[body] ?? null;
@@ -1268,6 +1455,14 @@ export function eliteMoveSoundLines(cue: string): SoundTriggerLine[] {
 export function eliteMoveDeathLines(cue: string): SoundTriggerLine[] {
   for (const card of views.eliteMoveSounds.onDeath.order) {
     const lines = (views.eliteMoveSounds.onDeath.cards[card]?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
+    if (lines) return lines;
+  }
+  return [];
+}
+/** The lines that start a cue at the second cue of an elite card played at its body's death (views.eliteMoveSounds.onDeath, the card's second): a beat of the card's own attack, one line a body; the plan gives the second's sound in words alone (second.words) and no level; none for a cue of no such card. */
+export function eliteMoveSecondLines(cue: string): SoundTriggerLine[] {
+  for (const card of views.eliteMoveSounds.onDeath.order) {
+    const lines = (views.eliteMoveSounds.onDeath.cards[card]?.second?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
     if (lines) return lines;
   }
   return [];

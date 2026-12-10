@@ -6646,6 +6646,45 @@
             ]
           },
           "regular": "Split, Splitter on death",
+          "second": {
+            "beat": "tell",
+            "cues": {
+              "E076": [
+                {
+                  "key": "enemy_la2_bramble_pod|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la4_sand_wraith|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la5_frost_revenant|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la6_ember_husk|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la7_glamour_changeling|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                },
+                {
+                  "key": "enemy_la8_shattered_idol|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                }
+              ],
+              "E077": [
+                {
+                  "key": "enemy_la3_leech_broodmother|Backlog Brood|tell",
+                  "trigger": "attackBeat"
+                }
+              ]
+            },
+            "trigger": "attackBeat",
+            "words": "the second quieter from beneath the crust"
+          },
           "trigger": "enemyBeat",
           "words": "Two separate split or chitter cues, the second quieter from beneath the crust."
         }
@@ -7426,6 +7465,511 @@
       "sideways_phone": "pt",
       "upright_phone": "pt"
     }
+  },
+  "firstMeetings": {
+    "columns": [
+      {
+        "level": 1,
+        "name": "L1, pursuit",
+        "words": "pursuit"
+      },
+      {
+        "level": 2,
+        "name": "L2, block and shot",
+        "words": "block and shot"
+      },
+      {
+        "level": 3,
+        "name": "L3, blast plus one",
+        "words": "blast plus one"
+      },
+      {
+        "level": 4,
+        "name": "L4, air plus one",
+        "words": "air plus one"
+      },
+      {
+        "level": 5,
+        "name": "L5, specialist",
+        "words": "specialist"
+      },
+      {
+        "level": 6,
+        "name": "L6, roster complete and tougher tier",
+        "words": "roster complete and tougher tier"
+      }
+    ],
+    "heading": "First meetings in the ten levels of each land",
+    "lands": {
+      "LA1": {
+        "land": "LA1",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": {
+              "name": "Carrion Crow-Swarm",
+              "role": "Swarmer"
+            },
+            "level": 5,
+            "raw": "Carrion Crow-Swarm local event (Swarmer)",
+            "roles": []
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA2": {
+        "land": "LA2",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Splitter",
+            "roles": [
+              "Sapper",
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, Summoner",
+            "roles": [
+              "Flier",
+              "Summoner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA3": {
+        "land": "LA3",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Splitter",
+            "roles": [
+              "Sapper",
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA4": {
+        "land": "LA4",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, Summoner",
+            "roles": [
+              "Flier",
+              "Summoner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          }
+        ]
+      },
+      "LA5": {
+        "land": "LA5",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Burrower",
+            "roles": [
+              "Burrower"
+            ]
+          }
+        ]
+      },
+      "LA6": {
+        "land": "LA6",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Summoner",
+            "roles": [
+              "Summoner"
+            ]
+          }
+        ]
+      },
+      "LA7": {
+        "land": "LA7",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Splitter",
+            "roles": [
+              "Sapper",
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Summoner",
+            "roles": [
+              "Summoner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Plunderer",
+            "roles": [
+              "Plunderer"
+            ]
+          }
+        ]
+      },
+      "LA8": {
+        "land": "LA8",
+        "levels": [
+          {
+            "event": null,
+            "level": 1,
+            "raw": "Swarmer, Pack Flanker",
+            "roles": [
+              "Swarmer",
+              "Pack Flanker"
+            ]
+          },
+          {
+            "event": null,
+            "level": 2,
+            "raw": "Heavy Shieldbearer, Skirmisher",
+            "roles": [
+              "Heavy Shieldbearer",
+              "Skirmisher"
+            ]
+          },
+          {
+            "event": null,
+            "level": 3,
+            "raw": "Sapper, Telegraphed Charger",
+            "roles": [
+              "Sapper",
+              "Telegraphed Charger"
+            ]
+          },
+          {
+            "event": null,
+            "level": 4,
+            "raw": "Flier, War Banner",
+            "roles": [
+              "Flier",
+              "War Banner"
+            ]
+          },
+          {
+            "event": null,
+            "level": 5,
+            "raw": "Splitter",
+            "roles": [
+              "Splitter"
+            ]
+          },
+          {
+            "event": null,
+            "level": 6,
+            "raw": "Summoner",
+            "roles": [
+              "Summoner"
+            ]
+          }
+        ]
+      }
+    },
+    "order": [
+      "LA1",
+      "LA2",
+      "LA3",
+      "LA4",
+      "LA5",
+      "LA6",
+      "LA7",
+      "LA8"
+    ],
+    "orderWords": "In each two-item cell the comma is order, not simultaneity"
   },
   "frameStallPause": {
     "raw": "0.50 s",
@@ -8532,6 +9076,728 @@
       "The Ashen Monarch",
       "The Gloaming Queen",
       "The Dawn Archon"
+    ]
+  },
+  "lordNumbers": {
+    "cards": {
+      "A1. Furnace Lance, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A1. Furnace Lance, The Ashen Monarch",
+        "numbers": {
+          "coneR_L": 1.65,
+          "cone_deg": 110,
+          "far_L": 5,
+          "pace_L": 5,
+          "pace_s": 0.6,
+          "sparks_s": 0.22,
+          "wide_L": 1.6
+        },
+        "strikeClass": "Heavy"
+      },
+      "A2. Iron Thurible, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A2. Iron Thurible, The Ashen Monarch",
+        "numbers": {
+          "ball_L": 0.6,
+          "full_deg": 120,
+          "reach_L": 3,
+          "strike_s": 0.4,
+          "within_L": 3
+        },
+        "strikeClass": "Heavy"
+      },
+      "A3. Bellows Close, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A3. Bellows Close, The Ashen Monarch",
+        "numbers": {
+          "front_L": 0.6,
+          "innerFrom_L": 2.2,
+          "innerOn_s": 0.65,
+          "innerTo_L": 1,
+          "open_s": 0.9,
+          "outerFrom_L": 6,
+          "outerOff_s": 0.45,
+          "outerTo_L": 4.5,
+          "strike_s": 1.1
+        },
+        "strikeClass": "Heavy"
+      },
+      "A4. Rake the Furnace, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A4. Rake the Furnace, The Ashen Monarch",
+        "numbers": {
+          "depth_L": 0.65,
+          "long_L": 2,
+          "open_s": 0.87,
+          "strike_s": 0.72,
+          "wide_L": 0.7
+        },
+        "strikeClass": "Hit"
+      },
+      "A5. Ember Litany, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A5. Ember Litany, The Ashen Monarch",
+        "numbers": {
+          "firstOff_s": 0.3,
+          "hold_s": 1.32,
+          "radius_L": 0.95,
+          "secondOn_s": 0.75,
+          "step_L": 2.85,
+          "strike_s": 1.05
+        },
+        "strikeClass": "Crushing"
+      },
+      "A6. Hung Chain, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A6. Hung Chain, The Ashen Monarch",
+        "numbers": {
+          "diskOff_s": 0.4,
+          "diskR_L": 1.4,
+          "full_deg": 100,
+          "reach_L": 3.1,
+          "strike_s": 1.35,
+          "sweepOn_s": 0.85,
+          "wedge_deg": 13
+        },
+        "strikeClass": "Heavy"
+      },
+      "A7. Last Draught, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A7. Last Draught, The Ashen Monarch",
+        "numbers": {
+          "apart_deg": 125,
+          "depth_L": 0.8,
+          "firstOff_s": 0.85,
+          "hub_L": 2.8,
+          "mouth_L": 2.4,
+          "open_s": 1.12,
+          "rim_L": 8,
+          "secondOn_s": 0.95,
+          "strike_s": 1.8,
+          "throat_L": 0.9
+        },
+        "strikeClass": "Crushing"
+      },
+      "B1. Anchor Fall, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "B1. Anchor Fall, The Drowned Baron",
+        "numbers": {
+          "ahead_L": 1.9,
+          "open_s": 1.11
+        },
+        "strikeClass": "Heavy"
+      },
+      "B2. Bog Gates, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "B2. Bog Gates, The Drowned Baron",
+        "numbers": {
+          "open_s": 1.12
+        },
+        "strikeClass": "Heavy"
+      },
+      "B3. Mire Breath, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "B3. Mire Breath, The Drowned Baron",
+        "numbers": {
+          "far_L": 2.6,
+          "nearEnd_s": 0.25
+        },
+        "strikeClass": "Hit"
+      },
+      "B4. Undertow Mooring, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "B4. Undertow Mooring, The Drowned Baron",
+        "numbers": {
+          "laneWide_L": 1.15,
+          "over_L": 5,
+          "pace_L": 5,
+          "pace_s": 0.9,
+          "turn1_deg": 55,
+          "turn2_deg": 35
+        },
+        "strikeClass": "Heavy"
+      },
+      "B5. The Toll Returns, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "B5. The Toll Returns, The Drowned Baron",
+        "numbers": {
+          "backAt_s": 0.62,
+          "open_s": 1.16,
+          "outEnd_s": 0.35
+        },
+        "strikeClass": "Crushing"
+      },
+      "B6. Empty Basin, The Drowned Baron": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "B6. Empty Basin, The Drowned Baron",
+        "numbers": {
+          "barWide_L": 1,
+          "span_L": 3,
+          "stemLong_L": 5
+        },
+        "strikeClass": "Heavy"
+      },
+      "D1. Twin Pillar Sight, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D1. Twin Pillar Sight, Pharaoh of Dust",
+        "numbers": {
+          "open_s": 1,
+          "seam_L": 2.1,
+          "wide_L": 0.8
+        },
+        "strikeClass": "Heavy"
+      },
+      "D2. Sandstorm Wall, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D2. Sandstorm Wall, Pharaoh of Dust",
+        "numbers": {
+          "open_s": 1.02
+        },
+        "strikeClass": "Heavy"
+      },
+      "D3. Beneath the Crown, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D3. Beneath the Crown, Pharaoh of Dust",
+        "numbers": {
+          "ahead_L": 1.3,
+          "most_L": 4.2
+        },
+        "strikeClass": "Heavy"
+      },
+      "D4. Sarcophagus Mouth, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D4. Sarcophagus Mouth, Pharaoh of Dust",
+        "numbers": {
+          "cut_s": 0.38
+        },
+        "strikeClass": "Hit"
+      },
+      "D5. Crossed Horizons, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D5. Crossed Horizons, Pharaoh of Dust",
+        "numbers": {
+          "ahead_L": 1.5,
+          "apart_deg": 90,
+          "firstEnd_s": 0.25,
+          "wide_L": 1
+        },
+        "strikeClass": "Crushing"
+      },
+      "D6. The Two Sand Glasses, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D6. The Two Sand Glasses, Pharaoh of Dust",
+        "numbers": {
+          "away_L": 2.4,
+          "linger_s": 1.4,
+          "nearEnd_s": 0.3
+        },
+        "strikeClass": "Heavy"
+      },
+      "D7. Pillars of the Last Door, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D7. Pillars of the Last Door, Pharaoh of Dust",
+        "numbers": {
+          "corridor_L": 2.1,
+          "firstEnd_s": 0.45,
+          "open_s": 1.18,
+          "secondAt_s": 1.1,
+          "turn_deg": 90,
+          "wide_L": 1.25
+        },
+        "strikeClass": "Crushing"
+      },
+      "F1. Boreal Sweep, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "F1. Boreal Sweep, The Winter Sovereign",
+        "numbers": {
+          "full_deg": 80,
+          "left_deg": 40,
+          "reach_L": 6.5,
+          "right_deg": 40,
+          "strike_s": 0.75,
+          "wide_L": 0.75
+        },
+        "strikeClass": "Heavy"
+      },
+      "F2. Needles in the Snow, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "F2. Needles in the Snow, The Winter Sovereign",
+        "numbers": {
+          "aside_L": 2.2,
+          "end_s": 0.76,
+          "hit_s": 0.22,
+          "radius_L": 0.85,
+          "strike_s": 0.8
+        },
+        "strikeClass": "Hit"
+      },
+      "F3. Glacier Draws In, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "F3. Glacier Draws In, The Winter Sovereign",
+        "numbers": {
+          "rim_L": 6.25,
+          "strike_s": 0.8
+        },
+        "strikeClass": null
+      },
+      "F4. Low Diamonds, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "F4. Low Diamonds, The Winter Sovereign",
+        "numbers": {
+          "apart_L": 1.8,
+          "depth_L": 0.5,
+          "long_L": 5.5,
+          "open_s": 0.9,
+          "pace_L": 5.5,
+          "pace_s": 0.82,
+          "spread_deg": 35,
+          "wide_L": 0.75
+        },
+        "strikeClass": "Hit"
+      },
+      "F5. Glass Faults, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "F5. Glass Faults, The Winter Sovereign",
+        "numbers": {
+          "hold_s": 1.3,
+          "live_s": 0.12,
+          "long_L": 4,
+          "strike_s": 0.5,
+          "wide_L": 0.9
+        },
+        "strikeClass": "Crushing"
+      },
+      "F6. Avalanche Gate, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "F6. Avalanche Gate, The Winter Sovereign",
+        "numbers": {
+          "arc_deg": 120,
+          "depth_L": 0.7,
+          "gap_deg": 36,
+          "inner_L": 3.2,
+          "open_s": 0.92,
+          "outer_L": 6,
+          "strike_s": 1.45
+        },
+        "strikeClass": "Heavy"
+      },
+      "F7. Crown of Rime, The Winter Sovereign": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "F7. Crown of Rime, The Winter Sovereign",
+        "numbers": {
+          "innerOff_s": 1.5,
+          "innerOn_s": 0.9,
+          "open_s": 1.1,
+          "outerOff_s": 0.45,
+          "outerOn_s": 0,
+          "refuge_L": 1.8,
+          "split_L": 4.05,
+          "strike_s": 1.5,
+          "wedge_deg": 75
+        },
+        "strikeClass": "Crushing"
+      },
+      "Fight, space and warnings": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "Fight, space and warnings",
+        "numbers": {
+          "clearAt_s": 1,
+          "firstLoopExtra_s": 0.2,
+          "inside_L": 2,
+          "ring_L": 8
+        },
+        "strikeClass": null
+      },
+      "G1. Thorn Courtesy, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G1. Thorn Courtesy, The Gloaming Queen",
+        "numbers": {
+          "reach_L": 2.6,
+          "within_L": 2.6
+        },
+        "strikeClass": "Hit"
+      },
+      "G2. Mirror Court, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G2. Mirror Court, The Gloaming Queen",
+        "numbers": {
+          "beside_deg": 60,
+          "linger_s": 0.45,
+          "pace_L": 6,
+          "pace_s": 0.5
+        },
+        "strikeClass": "Heavy"
+      },
+      "G3. Bad Ground for Dancing, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G3. Bad Ground for Dancing, The Gloaming Queen",
+        "numbers": {
+          "band_L": 0.65,
+          "gap_deg": 65,
+          "off_s": 0.8,
+          "on_s": 0.22,
+          "open_s": 0.85
+        },
+        "strikeClass": "Hit"
+      },
+      "G5. Kindly Lie, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G5. Kindly Lie, The Gloaming Queen",
+        "numbers": {
+          "aside_L": 2.5,
+          "off_s": 0.93,
+          "on_s": 0.28,
+          "open_s": 1
+        },
+        "strikeClass": "Crushing"
+      },
+      "G6. Thorn Through Glass, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G6. Thorn Through Glass, The Gloaming Queen",
+        "numbers": {
+          "aside_L": 2.2,
+          "wide_L": 1
+        },
+        "strikeClass": "Heavy"
+      },
+      "G7. Silver Footfall, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G7. Silver Footfall, The Gloaming Queen",
+        "numbers": {
+          "aside_L": 1.65,
+          "hold_s": 1.1
+        },
+        "strikeClass": "Heavy"
+      },
+      "G8. Last Court, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G8. Last Court, The Gloaming Queen",
+        "numbers": {
+          "apart_deg": 145,
+          "firstOff_s": 0.75,
+          "full_deg": 110,
+          "open_s": 1.05,
+          "reach_L": 5.5,
+          "refuge_L": 1.65,
+          "seamFrom_L": 3.5,
+          "secondOn_s": 1.1
+        },
+        "strikeClass": "Crushing"
+      },
+      "Phases, loops, helpers and the wall": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "Phases, loops, helpers and the wall",
+        "numbers": {
+          "approach_s": 1.2
+        },
+        "strikeClass": null
+      },
+      "R2. Divide the Terrace, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R2. Divide the Terrace, The Dawn Archon",
+        "numbers": {
+          "countsFrom_L": 2.1,
+          "on_s": 0.25,
+          "turned_deg": 45,
+          "wide_L": 0.85
+        },
+        "strikeClass": "Heavy"
+      },
+      "R3. Procession of Blades, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R3. Procession of Blades, The Dawn Archon",
+        "numbers": {
+          "off_L": 2,
+          "open_s": 0.84,
+          "wide_L": 1.25
+        },
+        "strikeClass": "Heavy"
+      },
+      "R4. Marble Sentence, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R4. Marble Sentence, The Dawn Archon",
+        "numbers": {
+          "firstOff_s": 0.65,
+          "secondOn_s": 0.78,
+          "side_L": 2.25
+        },
+        "strikeClass": "Heavy"
+      },
+      "R5. The Three Edicts, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R5. The Three Edicts, The Dawn Archon",
+        "numbers": {
+          "firstOff_s": 0.25,
+          "open_s": 1,
+          "secondOff_s": 0.7,
+          "secondOn_s": 0.45,
+          "thirdOff_s": 1.15,
+          "thirdOn_s": 0.9,
+          "wide_L": 0.85
+        },
+        "strikeClass": "Heavy"
+      },
+      "R6. First Light, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R6. First Light, The Dawn Archon",
+        "numbers": {
+          "firstOff_s": 0.35,
+          "full_deg": 90,
+          "handover_s": 2,
+          "open_s": 1.4,
+          "secondOn_s": 2.35
+        },
+        "strikeClass": "Crushing"
+      },
+      "R7. Hinge Line, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R7. Hinge Line, The Dawn Archon",
+        "numbers": {
+          "long_L": 4.4,
+          "pace_L": 4.4,
+          "pace_s": 0.94,
+          "wide_L": 0.7
+        },
+        "strikeClass": "Hit"
+      },
+      "R8. A Terrace Apart, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R8. A Terrace Apart, The Dawn Archon",
+        "numbers": {
+          "full_deg": 75,
+          "hold_s": 1.24,
+          "inner_L": 2.1
+        },
+        "strikeClass": "Heavy"
+      },
+      "V2. Gate Thrust, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "V2. Gate Thrust, Castellan Vane",
+        "numbers": {
+          "open_s": 1.36
+        },
+        "strikeClass": "Hit"
+      },
+      "V3. Pike Wall, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "V3. Pike Wall, Castellan Vane",
+        "numbers": {
+          "gap_L": 2.1
+        },
+        "strikeClass": "Heavy"
+      },
+      "V4. Last Gate, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "V4. Last Gate, Castellan Vane",
+        "numbers": {
+          "open_s": 1.4,
+          "pace_L": 5,
+          "pace_s": 0.5
+        },
+        "strikeClass": "Crushing"
+      },
+      "V6. To the Gate, Castellan Vane": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "V6. To the Gate, Castellan Vane",
+        "numbers": {
+          "aside_L": 3
+        },
+        "strikeClass": null
+      },
+      "W1. Antler Rush, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "W1. Antler Rush, The Horned Warden",
+        "numbers": {
+          "fork_L": 1.25,
+          "notch_L": 1.5,
+          "pace_L": 4.5,
+          "pace_s": 0.65,
+          "tip_L": 0.45,
+          "wide_L": 1.8
+        },
+        "strikeClass": "Heavy"
+      },
+      "W2. Crooked Axe, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "W2. Crooked Axe, The Horned Warden",
+        "numbers": {
+          "inner_L": 1.05,
+          "open_s": 1.12,
+          "within_L": 2.5
+        },
+        "strikeClass": "Hit"
+      },
+      "W5. Cut Down the Trail, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "W5. Cut Down the Trail, The Horned Warden",
+        "numbers": {
+          "open_s": 1.13,
+          "pace_L": 6,
+          "pace_s": 0.5
+        },
+        "strikeClass": "Heavy"
+      },
+      "W6. Crown in the Oak, The Horned Warden": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "W6. Crown in the Oak, The Horned Warden",
+        "numbers": {
+          "apart_deg": 45,
+          "open_s": 1.25,
+          "pace_L": 4.8,
+          "pace_s": 0.8,
+          "wide_L": 0.8
+        },
+        "strikeClass": "Crushing"
+      }
+    },
+    "names": [
+      "ahead_L",
+      "apart_L",
+      "apart_deg",
+      "approach_s",
+      "arc_deg",
+      "aside_L",
+      "away_L",
+      "backAt_s",
+      "ball_L",
+      "band_L",
+      "barWide_L",
+      "beside_deg",
+      "clearAt_s",
+      "coneR_L",
+      "cone_deg",
+      "corridor_L",
+      "countsFrom_L",
+      "cut_s",
+      "depth_L",
+      "diskOff_s",
+      "diskR_L",
+      "end_s",
+      "far_L",
+      "firstEnd_s",
+      "firstLoopExtra_s",
+      "firstOff_s",
+      "fork_L",
+      "front_L",
+      "full_deg",
+      "gap_L",
+      "gap_deg",
+      "handover_s",
+      "hit_s",
+      "hold_s",
+      "hub_L",
+      "innerFrom_L",
+      "innerOff_s",
+      "innerOn_s",
+      "innerTo_L",
+      "inner_L",
+      "inside_L",
+      "laneWide_L",
+      "left_deg",
+      "linger_s",
+      "live_s",
+      "long_L",
+      "most_L",
+      "mouth_L",
+      "nearEnd_s",
+      "notch_L",
+      "off_L",
+      "off_s",
+      "on_s",
+      "open_s",
+      "outEnd_s",
+      "outerFrom_L",
+      "outerOff_s",
+      "outerOn_s",
+      "outerTo_L",
+      "outer_L",
+      "over_L",
+      "pace_L",
+      "pace_s",
+      "radius_L",
+      "reach_L",
+      "refuge_L",
+      "right_deg",
+      "rim_L",
+      "ring_L",
+      "seamFrom_L",
+      "seam_L",
+      "secondAt_s",
+      "secondOff_s",
+      "secondOn_s",
+      "side_L",
+      "span_L",
+      "sparks_s",
+      "split_L",
+      "spread_deg",
+      "stemLong_L",
+      "step_L",
+      "strike_s",
+      "sweepOn_s",
+      "thirdOff_s",
+      "thirdOn_s",
+      "throat_L",
+      "tip_L",
+      "turn1_deg",
+      "turn2_deg",
+      "turn_deg",
+      "turned_deg",
+      "wedge_deg",
+      "wide_L",
+      "within_L"
+    ],
+    "order": [
+      "Fight, space and warnings",
+      "Phases, loops, helpers and the wall",
+      "V2. Gate Thrust, Castellan Vane",
+      "V3. Pike Wall, Castellan Vane",
+      "V4. Last Gate, Castellan Vane",
+      "V6. To the Gate, Castellan Vane",
+      "W1. Antler Rush, The Horned Warden",
+      "W2. Crooked Axe, The Horned Warden",
+      "W5. Cut Down the Trail, The Horned Warden",
+      "W6. Crown in the Oak, The Horned Warden",
+      "B1. Anchor Fall, The Drowned Baron",
+      "B2. Bog Gates, The Drowned Baron",
+      "B3. Mire Breath, The Drowned Baron",
+      "B4. Undertow Mooring, The Drowned Baron",
+      "B5. The Toll Returns, The Drowned Baron",
+      "B6. Empty Basin, The Drowned Baron",
+      "D1. Twin Pillar Sight, Pharaoh of Dust",
+      "D2. Sandstorm Wall, Pharaoh of Dust",
+      "D3. Beneath the Crown, Pharaoh of Dust",
+      "D4. Sarcophagus Mouth, Pharaoh of Dust",
+      "D5. Crossed Horizons, Pharaoh of Dust",
+      "D6. The Two Sand Glasses, Pharaoh of Dust",
+      "D7. Pillars of the Last Door, Pharaoh of Dust",
+      "F1. Boreal Sweep, The Winter Sovereign",
+      "F2. Needles in the Snow, The Winter Sovereign",
+      "F3. Glacier Draws In, The Winter Sovereign",
+      "F4. Low Diamonds, The Winter Sovereign",
+      "F5. Glass Faults, The Winter Sovereign",
+      "F6. Avalanche Gate, The Winter Sovereign",
+      "F7. Crown of Rime, The Winter Sovereign",
+      "A1. Furnace Lance, The Ashen Monarch",
+      "A2. Iron Thurible, The Ashen Monarch",
+      "A3. Bellows Close, The Ashen Monarch",
+      "A4. Rake the Furnace, The Ashen Monarch",
+      "A5. Ember Litany, The Ashen Monarch",
+      "A6. Hung Chain, The Ashen Monarch",
+      "A7. Last Draught, The Ashen Monarch",
+      "G1. Thorn Courtesy, The Gloaming Queen",
+      "G2. Mirror Court, The Gloaming Queen",
+      "G3. Bad Ground for Dancing, The Gloaming Queen",
+      "G5. Kindly Lie, The Gloaming Queen",
+      "G6. Thorn Through Glass, The Gloaming Queen",
+      "G7. Silver Footfall, The Gloaming Queen",
+      "G8. Last Court, The Gloaming Queen",
+      "R2. Divide the Terrace, The Dawn Archon",
+      "R3. Procession of Blades, The Dawn Archon",
+      "R4. Marble Sentence, The Dawn Archon",
+      "R5. The Three Edicts, The Dawn Archon",
+      "R6. First Light, The Dawn Archon",
+      "R7. Hinge Line, The Dawn Archon",
+      "R8. A Terrace Apart, The Dawn Archon"
     ]
   },
   "lordRules": {

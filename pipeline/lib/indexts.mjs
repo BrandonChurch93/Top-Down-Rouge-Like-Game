@@ -214,6 +214,11 @@ export type LandRuleAttackCard =${union([...views.landRuleAttacks.order])};
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =${union([...views.landRuleAttacks.names])};
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
+export type LordNumberCard =${union([...views.lordNumbers.order])};
+/** The keys of the lords' measures: _L in L, _s in seconds, _deg in degrees. */
+export type LordNumberName =${union([...views.lordNumbers.names])};
+export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =${union([...views.eliteBodies.order])};
@@ -280,6 +285,10 @@ export interface FieldNumberSize { role: string; growsWithTextSize: boolean; siz
 export type RosterChildBody =${union([...views.rosterChildren.order])};
 /** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A land that has a row in the plan's table of first meetings (views.firstMeetings), by its code. */
+export type FirstMeetingLand =${union([...views.firstMeetings.order])};
+/** The first-meeting entry of a level of a land: the cell's own words (raw), its regular roles in the order the words give them (the minute pattern's Lesson A is the first of them that is new, Lesson B the second: on level 1 minute zero teaches the first, so Lesson A is the one after it, by the clause Lesson slots), and, where the cell is an event of the land, the event's name and the role its bodies bear (then roles is empty: an event fills no regular slot). */
+export interface FirstMeeting { level: number; raw: string; roles: MinuteRole[]; event: { name: string; role: MinuteRole } | null }
 /** A roster body that raises bodies by the card Raise (views.rosterRaises). */
 export type RosterRaiseBody =${union([...views.rosterRaises.order])};
 /** What a land's Summoner raises in one cast: the swarm body of its own land (raised), how many (count; named when it is the count the card gives where the roster names it) and the words of its own roster line. */
@@ -289,7 +298,9 @@ export type EliteMoveCard =${union([...views.eliteMoveSounds.order])};
 /** An elite card's sound: its attack, its behaviour, the card and the attack of the regular's move it is the form of, whether a line of the sound triggers names its attack already (ownSound: it adds a sound of its own), and how many lines of the regular's it takes. */
 export interface EliteMoveSound { attack: string; behaviour: string; regular: string; regularAttack: string; ownSound: boolean; lines: number }
 /** The sound of an elite card played at its body's death: the regular's card, the trigger of a death, the cues of the regular's move with the lines that start them at a death (the key names the body alone; the form is the signal's), and the plan's words of the card's sound. */
-export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string }
+export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string; second?: EliteMoveSecondCue }
+/** The second cue of an elite card played at a death, where the card's own block gives one: the trigger and the beat the rules say it by, one line a body under each cue of the card's first cue, and the plan's words of its sound (the plan's sound list gives it no level). */
+export interface EliteMoveSecondCue { trigger: SoundTriggerName; beat: string; cues: Record<string, SoundTriggerLine[]>; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
@@ -355,6 +366,7 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -380,6 +392,8 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  /** The first meetings of a level in their written order: the plan's table of the lands by the levels (game-plan/ENEMIES-behaviours.md, "First meetings in the ten levels of each land"); the sentence that makes a cell's comma an order is orderWords. */
+  firstMeetings: { heading: string; orderWords: string; columns: { name: string; level: number; words: string }[]; order: FirstMeetingLand[]; lands: Record<FirstMeetingLand, { land: FirstMeetingLand; levels: FirstMeeting[] }> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
   eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
@@ -696,6 +710,16 @@ export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAtt
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
+/** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
+export function lordNumbers(card: LordNumberCard): LordNumbers { return views.lordNumbers.cards[card]; }
+/** True when the card of the lords' file holds this key. */
+export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boolean { return views.lordNumbers.cards[card].numbers[name] !== undefined; }
+/** One measure of a card of the lords' file by its key. Throws when the card holds none. */
+export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
+  const v = views.lordNumbers.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
 /** A giant's inherited move: its numbers by key and the damage class of its strike (null: no direct damage). */
 export function inheritedAttack(card: InheritedAttackCard): InheritedAttack { return views.inheritedAttacks.cards[card]; }
 /** One number of a giant's inherited move by its key. Throws when the card holds none. */
@@ -748,6 +772,16 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
 }
+/** The first-meeting entry of a level of a land, by the land's code as the plan's table writes it: the roles in their written order; null for a level the table has no column for (no role is first met there). It stops for a land the table has no row for. */
+export function firstMeeting(land: string, level: number): FirstMeeting | null {
+  const e = (views.firstMeetings.lands as Record<string, { levels: FirstMeeting[] } | undefined>)[land];
+  if (!e) throw new Error('the table of first meetings has no row for the land ' + land);
+  return e.levels.find((l) => l.level === level) ?? null;
+}
+/** The regular roles a level of a land first shows, in the order the plan writes them (the lessons of the minute pattern follow this order, less a role minute zero teaches); empty where the entry is an event alone or the table has no column for the level. */
+export function firstMeetingRoles(land: string, level: number): MinuteRole[] {
+  return firstMeeting(land, level)?.roles ?? [];
+}
 /** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
 export function rosterRaise(body: string): RosterRaise | null {
   return (views.rosterRaises.bodies as Record<string, RosterRaise | undefined>)[body] ?? null;
@@ -760,6 +794,14 @@ export function eliteMoveSoundLines(cue: string): SoundTriggerLine[] {
 export function eliteMoveDeathLines(cue: string): SoundTriggerLine[] {
   for (const card of views.eliteMoveSounds.onDeath.order) {
     const lines = (views.eliteMoveSounds.onDeath.cards[card]?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
+    if (lines) return lines;
+  }
+  return [];
+}
+/** The lines that start a cue at the second cue of an elite card played at its body's death (views.eliteMoveSounds.onDeath, the card's second): a beat of the card's own attack, one line a body; the plan gives the second's sound in words alone (second.words) and no level; none for a cue of no such card. */
+export function eliteMoveSecondLines(cue: string): SoundTriggerLine[] {
+  for (const card of views.eliteMoveSounds.onDeath.order) {
+    const lines = (views.eliteMoveSounds.onDeath.cards[card]?.second?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
     if (lines) return lines;
   }
   return [];
@@ -1066,6 +1108,10 @@ export function makeIndexTs(opt) {
   const text = Object.fromEntries(order.map((m) => [m, bodies.get(m).map(pure).join('\n').replace(/\n+$/, '') + '\n']));
   // The types a module gives, so another module can name them (a type import carries no data).
   const typesOf = Object.fromEntries(order.map((m) => [m, [...text[m].matchAll(/^export (?:type|interface) (\w+)/gm)].map((x) => x[1])]));
+  // A type's name inside a quoted string is no use of the type (a card's heading in a union of names, "Fight,
+  // space and warnings", holds the word of the levels' type Fight): the quoted strings are left out of the
+  // text the names are looked for in, or the module would import a type it never uses and tsc would stop.
+  const unquoted = Object.fromEntries(order.map((m) => [m, text[m].replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, "''")]));
   const used = new Set();
   const files = {};
   for (const m of order) {
@@ -1074,7 +1120,7 @@ export function makeIndexTs(opt) {
     for (const l of mine) { if (used.has(l)) throw new Error(`index.ts: two modules import ${l}`); used.add(l); head.push(l); }
     for (const other of order) {
       if (other === m) continue;
-      const names = typesOf[other].filter((n) => new RegExp(`\\b${n}\\b`).test(text[m])).sort(cmp);
+      const names = typesOf[other].filter((n) => new RegExp(`\\b${n}\\b`).test(unquoted[m])).sort(cmp);
       if (names.length) head.push(`import type { ${names.join(', ')} } from './${other}';`);
     }
     files[`${m}.ts`] = `${head.join('\n')}\n\n${text[m]}`;
