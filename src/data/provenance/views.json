@@ -2964,6 +2964,45 @@
           }
         }
       },
+      "Shield Shove, Heavy Shieldbearer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 165,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /; (\\w+) active, with/ (the count word \"one\")",
+            "line": 167,
+            "read": "When/; (\\w+) active, with/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 274
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /with a (\\w+) allowed from LA\\d onward/ (the order word \"second\")",
+            "line": 167,
+            "read": "When/with a (\\w+) allowed from LA\\d onward/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 275
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /allowed from LA(\\d) onward/",
+            "line": 167,
+            "read": "When/allowed from LA(\\d) onward/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 276
+            }
+          }
+        }
+      },
       "Single Bolt, Skirmisher": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 240,
@@ -3329,11 +3368,11 @@
     "counts": {
       "byCard": 35,
       "byName": 0,
-      "byPattern": 52,
+      "byPattern": 55,
       "byPlace": 181,
       "byWords": 4,
-      "cards": 24,
-      "numbers": 272
+      "cards": 25,
+      "numbers": 275
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
@@ -12216,7 +12255,8 @@
       "byPattern": 6,
       "byWords": 5,
       "elites": 5,
-      "numbers": 11
+      "numbers": 11,
+      "words": 1
     },
     "elites": {
       "Armillary Countess": {
@@ -12245,7 +12285,8 @@
               "line": 12
             }
           }
-        }
+        },
+        "words": {}
       },
       "Blizzard Caller": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -12284,7 +12325,8 @@
               "line": 10
             }
           }
-        }
+        },
+        "words": {}
       },
       "Elder Briar Witch": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -12312,7 +12354,8 @@
               "line": 5
             }
           }
-        }
+        },
+        "words": {}
       },
       "Houndmaster": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -12338,6 +12381,18 @@
             "where": {
               "file": "pipeline/elite-bodies.where.tsv",
               "line": 3
+            }
+          }
+        },
+        "words": {
+          "bandWhen": {
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's word at the group of the pattern /`RitualBand` [\\d.]+ to [\\d.]+ L when both moves are on (\\w+)\\./",
+            "line": 67,
+            "read": "Class words/`RitualBand` [\\d.]+ to [\\d.]+ L when both moves are on (\\w+)\\./",
+            "where": {
+              "file": "pipeline/elite-body-words.where.tsv",
+              "line": 2
             }
           }
         }
@@ -12368,13 +12423,15 @@
               "line": 7
             }
           }
-        }
+        },
+        "words": {}
       }
     },
     "file": "game-plan/ENEMIES-elites.md",
-    "how": "the named elites of the where file, by the name in the heading of the elite's own section: each key by its read (the plan's words before the number, or the plan's words as a pattern with one group)",
+    "how": "the named elites of the where file, by the name in the heading of the elite's own section: each key by its read (the plan's words before the number, or the plan's words as a pattern with one group); a word of a body (when it keeps its band) is the plan's own word at the group of its row's pattern, by the second where file",
     "line": 64,
-    "where": "pipeline/elite-bodies.where.tsv"
+    "where": "pipeline/elite-bodies.where.tsv",
+    "wordsWhere": "pipeline/elite-body-words.where.tsv"
   },
   "eliteMoveSounds": {
     "cards": {
@@ -12459,6 +12516,35 @@
     },
     "where": "pipeline/elite-move-sounds.where.tsv",
     "words": "a playback rate of 0.89, about"
+  },
+  "eliteNames": {
+    "cards": {
+      "Pack Snarl, Alpha Dire Wolf": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 117,
+        "names": {
+          "rallyBodies": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /regular \\(([^()]+)\\)/, whole in their brackets, parted by \", \": each the name of a body of the caster's land or the child of one",
+            "line": 119,
+            "read": "When/regular \\(([^()]+)\\)/",
+            "where": {
+              "file": "pipeline/elite-names.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "cards": 1,
+      "lists": 1
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the list of bodies at its one group (whole in its brackets, parted by \", \"), each a body of the caster's land or the child of one",
+    "line": 117,
+    "where": "pipeline/elite-names.where.tsv"
   },
   "eliteSummons": {
     "cards": {
@@ -15093,6 +15179,148 @@
     "line": 537,
     "where": "pipeline/landrule-numbers.where.tsv"
   },
+  "landRuleCarriers": {
+    "counts": {
+      "bodies": 21,
+      "elites": 3,
+      "fights": 2,
+      "giants": 10,
+      "rules": 7
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "giants": {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 612
+    },
+    "how": "the bodies: the cells of the lessons' columns (\"Level <n> lesson\") of the rule's row \"<land>: <rule>\" of the table landLessons, each the name of one body of the land; the giants: the one sentence \"These giants carry it: <giants> (<rule>), .... The others carry none.\", each the name of one giant of the rule's land and one of the rule's bodies made large; the named elites and the fights' helpers: the rows of pipeline/landrule-carriers.where.tsv (an elite by the caster of its attack card, which names the rule; a fight by its card's own line, which names the helpers' body and the rule), held against the elites' shared rule (\"every named elite that uses its land's regular rule (...)\") and every line of a boss's card that says \"use the land rule,\"",
+    "line": 509,
+    "others": {
+      "elitesListed": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 26
+      },
+      "rules": {
+        "Briar Snags": {
+          "elites": [
+            {
+              "card": "Triple Briar Lunge, Alpha Dire Wolf",
+              "elite": "Alpha Dire Wolf",
+              "field": "Strike",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 111,
+              "read": "Strike/attempts one exact \\S+ (.+?) warned neutral/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 2
+              }
+            }
+          ],
+          "fights": []
+        },
+        "Fae Glamour": {
+          "elites": [
+            {
+              "card": "Glamour Spear-Vault, Huntsman of the Glade",
+              "elite": "Huntsman of the Glade",
+              "field": "When",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 439,
+              "read": "When/exact \\S+ `([^`]+)` rule/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 5
+              }
+            }
+          ],
+          "fights": [
+            {
+              "body": "Gloam Hound",
+              "field": "Helpers and the land rule",
+              "fight": "Hob Horse-Thief",
+              "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+              "line": 199,
+              "read": "Helpers and the land rule/lets loose \\S+ (.+?)s \\(the land's [^()]+\\)\\. They use the land rule, ([^,]+),/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 6
+              }
+            }
+          ]
+        },
+        "Geometric Formation": {
+          "elites": [],
+          "fights": [
+            {
+              "body": "Marble Acolyte",
+              "field": "Helpers and the land rule",
+              "fight": "Smoke-Chain Bearer",
+              "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+              "line": 117,
+              "read": "Helpers and the land rule/calls up to \\S+ (.+?)s each loop\\. On this fight they use the land rule, ([^,]+),/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 7
+              }
+            }
+          ]
+        },
+        "Sand Ridges": {
+          "elites": [
+            {
+              "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+              "elite": "Obsidian Scarab-Guard",
+              "field": "Strike",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 243,
+              "read": "Strike/attempts one exact \\S+ (.+?) crosswise/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 3
+              }
+            },
+            {
+              "card": "Horn-Toss Fissure, Obsidian Scarab-Guard",
+              "elite": "Obsidian Scarab-Guard",
+              "field": "Strike",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 254,
+              "read": "Strike/Attempts one exact \\S+ (.+?) crosswise/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 4
+              }
+            }
+          ],
+          "fights": []
+        }
+      },
+      "where": "pipeline/landrule-carriers.where.tsv"
+    },
+    "rules": {
+      "Briar Snags": {
+        "line": 509
+      },
+      "Cinder Fall": {
+        "line": 513
+      },
+      "Fae Glamour": {
+        "line": 514
+      },
+      "Geometric Formation": {
+        "line": 515
+      },
+      "Lingering Bile": {
+        "line": 510
+      },
+      "Sand Ridges": {
+        "line": 511
+      },
+      "Shatter Shards": {
+        "line": 512
+      }
+    },
+    "table": "landLessons"
+  },
   "landRuleDamageShare": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
@@ -15172,6 +15400,74 @@
         "line": 530
       }
     }
+  },
+  "landRuleWords": {
+    "cards": {
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 603,
+        "names": {
+          "boltBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /\\. ([^.]+?) seeks within Single Bolt/, the name of a body of the rosters",
+            "line": 605,
+            "read": "When/\\. ([^.]+?) seeks within Single Bolt/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 4
+            }
+          },
+          "fileBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^(.+?) may use the waves' rostered column budget/, the name of a body of the rosters",
+            "line": 605,
+            "read": "When/^(.+?) may use the waves' rostered column budget/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 2
+            }
+          },
+          "ramBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /\\. ([^.]+?) looks for a legal grid-axis Ram/, the name of a body of the rosters",
+            "line": 605,
+            "read": "When/\\. ([^.]+?) looks for a legal grid-axis Ram/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 5
+            }
+          }
+        }
+      },
+      "Lingering Bile, LA3 Flanker, Skirmisher and Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 548,
+        "names": {
+          "ownHandBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /; ([^;]+?) at its glob's first legal/, the name of a body of the rosters",
+            "line": 550,
+            "read": "When/; ([^;]+?) at its glob's first legal/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 3
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "cards": 2,
+      "words": 4
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the name of a body of the rosters at its one group",
+    "line": 603,
+    "where": "pipeline/landrule-words.where.tsv"
   },
   "lineBreakRules": {
     "file": "research/round7/compose/dk/measure.py",
@@ -18066,6 +18362,86 @@
     },
     "how": "four sentences of the lords' file, each found by its own words: the two gates' shares, the keys of a gate, the keys of the death, the base rest by land",
     "line": 38
+  },
+  "lordWords": {
+    "cards": {
+      "A5. Ember Litany, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 517,
+        "names": {
+          "followUp": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /If followed by (\\w+) /, the code of another card of the same lord",
+            "line": 523,
+            "read": "Recovery/If followed by (\\w+) /",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 3
+            }
+          }
+        }
+      },
+      "D6. The Two Sand Glasses, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 350,
+        "names": {
+          "followUp": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /If followed by (\\w+) /, the code of another card of the same lord",
+            "line": 356,
+            "read": "Recovery/If followed by (\\w+) /",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      },
+      "G7. Silver Footfall, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 628,
+        "names": {
+          "followUp": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /If followed by (\\w+) /, the code of another card of the same lord",
+            "line": 633,
+            "read": "Strike/If followed by (\\w+) /",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 4
+            }
+          }
+        }
+      },
+      "R8. A Terrace Apart, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 739,
+        "names": {
+          "followUp": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern / if followed by (\\w+);/, the code of another card of the same lord",
+            "line": 744,
+            "read": "Strike/ if followed by (\\w+);/",
+            "where": {
+              "file": "pipeline/lord-words.where.tsv",
+              "line": 5
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "cards": 4,
+      "words": 4
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the code of another card of the same lord at its one group",
+    "line": 350,
+    "where": "pipeline/lord-words.where.tsv"
   },
   "minutePattern": {
     "clauses": {

@@ -1,0 +1,2 @@
+card	key	read
+2. Houndmaster (LA1 Named Elite 2)	bandWhen	Class words/`RitualBand` [\d.]+ to [\d.]+ L when both moves are on (\w+)\./
