@@ -2,6 +2,179 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE ENEMIES' BUILDER'S LEND: THE STAMPEDE'S LANE AS ITS MARK'S BOX; THE ELITES' "SAME CAP" (RED); THE MEASURE OF 337e410b (Dec 10, 2026, 10:56 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. STORED RIDES MOVE under the lane's head: NINE (named below, word for
+word); none is stored by me. The whole `npm test` was NOT RUN.
+
+### 1. O778, its last stand-in: the Stampede's lane in its tell is the rectangle of its mark
+
+THE HEAD: branch agent/weapons_helper-lanebox, **f4903e0bbb56ca48f92f2bd4ee781fd92e534f1a**, two commits over main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c: the failing test alone (e82a7f6dd0d29bc0970f22e66bf42f926a71b254), then the cure.
+
+THE YES: the enemies' builder's, 9:58 AM MT: "YOUR ROW, LENT: the Stampede's lane in its tell is a capsule still, the
+last stand-in of O778 ... The cure: the hazard's shape is the same rectangle as its mark, corner to corner, drawn in at
+a wall as today. FILES: src/sim/director/index.ts at that hazard alone, a new test under tests/sim/director/ ... BOUNDS:
+the director imports nothing of src/sim/enemies ...; no new number; it is a mover ...: name the stored rides that move,
+store none." And of 10:00 AM MT: "YES: turn those lines alone, to read the box, nothing loosened, each named in your
+hand-in: tests/sim/director/events.test.ts l.73 and l.123 to l.140, stampede-ring.test.ts l.229, walls.test.ts l.616 to
+l.621. NOT sweep.test.ts".
+
+WHAT IS BUILT (STATED; `git diff --stat 57b00891..f4903e0b`: 5 files):
+- src/sim/director/index.ts, `markEvent`, the stampede's branch alone (13 lines): the hazard is laid as
+  `shapeBox(laid.x0, laid.y0, laid.x1, laid.y1, laid.r)`, the box its mark held already; two boxes of the same
+  measures, one the hazard's and one the mark's, no shape shared between two places of the state. The middle line is
+  cut at a wall by `laneInside` as before (each end of the rectangle stands its half width short of the wall it runs
+  to). No import of src/sim/enemies; no new number; `laneInside` is not touched.
+- tests/sim/director/stampede-lane-box.test.ts (new, 3 tests): on an Open Field the hazard is a box, its mark's own
+  number by number (toBeCloseTo), half of `stampede_lane_wide_L` wide, along the bearing the event drew, its middle
+  line through the place of the warning, raw 0 and endAt = liveAt; a place in each of its four corners is the lane's
+  (`bodyInBox`) and a place past either end, nearer than the half width, is not; beside a Bridge's south parapet
+  (seeds 1 to 12) it is its mark's box and no corner lies past a wall.
+- THE LINES TURNED, each to read the box and none loosened (line numbers of the head):
+  events.test.ts l.73 to l.78 (the guard and the three lines it opens: the bodies' distance from the lane's middle
+  line, now from the box's middle along its half vector; the same measure); l.124 to l.126 (the mark is
+  `{ kind: 'stampede', shape: <the hazard's own box>, from }`, where it was the box made of the capsule's ends);
+  l.136 to l.142 (`w` for `r`; the middle `x, y` for the mean of the ends; the ends `x -+ hx, y -+ hy`);
+  stampede-ring.test.ts l.229 (`'box'` for `'capsule'`); walls.test.ts l.616 to l.621 (the ends `x -+ hx, y -+ hy`,
+  `w` for `r`).
+  ONE LINE BEYOND THE YES: events.test.ts l.7, `shapeBox` taken out of the import, since the turned l.126 no longer
+  calls it and tsconfig holds noUnusedLocals; asked of the owner in one line, not waited on.
+  sweep.test.ts: not touched; it is green under the cure (the Crow Sweep's lane is the enemies' own hazard).
+
+A FINDING (STATED, from `shapeBox` in src/sim/contract/state.ts and the capsule's shape): the mark's box runs from end
+point to end point, so the capsule held that box whole and reached its half width past each end; no corner of the
+rectangle lay outside the capsule. The place that was wrong is the reverse of the one the lend names: just past the
+lane's end, inside the round cap, which read as the lane's on the hazard and lay outside the rectangle the mark shows.
+The red test holds that place.
+
+MEASURED (my machine; Dec 10, 2026):
+- 10:33 AM, on main 57b00891, `npx vitest run tests/sim/director/stampede-lane-box.test.ts`: 3 failed (3), each
+  "the shape of the stampede's lane: expected 'capsule' to be 'box'".
+- 10:34 AM, on the cure, `npx tsc --noEmit -p tsconfig.json`: exit 0.
+- 10:34 AM, `npx vitest run` of stampede-lane-box, events, stampede-ring, walls, sweep (tests/sim/director): 5 files,
+  130 passed (130).
+- 10:34 to 10:42 AM, `npx vitest run tests/sim/director`: 46 files, 597 passed (597), 455 s.
+- 10:42 AM, the other readers of the lane: `npx vitest run` of tests/scenes/level/{stampede, event-mark-thins,
+  hazard-mark, hidden-mark, model, row-figures, seen-spent}.test.ts, tests/ui/edge-marker.test.ts,
+  tests/sim/integration/director-words-ride.test.ts, tests/sim/boss/m9-roles.test.ts,
+  tests/world/marks/chevron-crossing.test.ts, tests/sim/contract/director-words.test.ts,
+  tests/sim/enemies/director-words-asked.test.ts: 13 files, 215 passed (215).
+  (m9-roles.test.ts l.170, `'Stampede lane': 'capsule'`, is the bosses' table of their own cards, not this hazard.)
+- 10:43 to 10:50 AM, `node tools/replay.mjs replays/*.json judged/*.json --jobs 3`: "FAIL  14 of 23 replays equal at
+  every checkpoint and at the end". The NINE that fail, each on its first checkpoint that differs and none with the
+  words "the end differs" (the played end is the file's: route, tick, gold, level, kills):
+  replays/la1-1-all-seed-0.json (checkpoint 27 of 125, step 7384); replays/la1-1-none-seed-0.json (58 of 115, step
+  21580); replays/la7-5-all-seed-0.json (50 of 129, step 17128); judged/la1-1-none-seed-20261202-ipad.json (20 of 111,
+  step 7315); judged/la1-1-none-seed-20261202-phone-sideways.json (21 of 122, step 7384);
+  judged/la1-1-none-seed-20261202-phone-upright.json (59 of 114, step 26378);
+  judged/la1-1-none-seed-20261202-wide.json (61 of 116, step 26413);
+  judged/la1-1-none-seed-20261203-phone-upright.json (61 of 120, step 19371);
+  judged/la1-1-none-seed-20261203-wide.json (59 of 119, step 19972).
+- 10:51 to 10:55 AM, the same nine with main's src/sim/director/index.ts put back in the tree (then the cure
+  restored; `git status` clean): "PASS  9 of 9 replays equal at every checkpoint and at the end". So the nine move by
+  this cure alone.
+- UNKNOWN: how many checkpoints of each of the nine differ (the tool names the first alone). STATED: the hazard deals
+  nothing and ends on the tick it would go live, so what differs is the state's hash while a lane stands in its tell.
+- NOT RUN: the whole `npm test`; `npm run build`; no picture taken (the scene's tests of the lane are green above).
+
+PICKS: none new.
+
+### 2. The elites' "same cap": a red test alone, no src
+
+THE HEAD: branch agent/weapons_helper-samecap, **42b5a05ec78fbd856bb1ea239dc4d07300f035b7** = main 57b00891 + ONE file,
+tests/sim/enemies/elite-same-cap.test.ts (the enemies' builder's word of 9:58 AM: "SECOND, a read and a red test alone
+... index.ts is in my hand now ..., so a test file only"). Handed to him at 10:12 AM; the cure is his.
+
+THE PLAN (STATED): game-plan/ENEMIES-behaviours.md l.92, Raking Pair: "clear feet and same cap" (the Hook's, l.80: "At
+most two Swarmer Hooks in progress; at most three from LA6 onward, subject to `WarningBudget`"); l.141, Crossing Pair:
+"assigned half and cap" (the Cut-in's, l.129: "two active Cut-ins, one if this is the first lesson beat"); l.179, Braced
+Shove: "Same cap as Shield Shove" (l.167: "one active, with a second allowed from LA6 onward only on a different rider
+approach angle"). `capOf` (src/sim/enemies/index.ts l.814) gives an elite the land's WarningBudget alone.
+
+WHAT IT HOLDS: on the first level of each of the data's 8 lands, WarningBudget + 1 bodies of one form, each on a
+bearing of its own at its card's distance (LA1 Boar Raider, Gargoyle Hound, Ogre-Knight; the enemies' own bed, no
+director, so no lesson beat): the most of the elite's card under way at once is no more than the most of the regular's
+in the same places, and no more than the regular's cap where the data holds it as a number
+(`swarmer_hooks_in_progress_max`, `swarmer_hooks_in_progress_max_from_land`, `cut_ins_active_max`[0]); the regulars'
+ride reaches min(cap, budget) for the Hook and the Cut-in. The Shield Shove's "one active" is no number of the data on
+main, so the Braced Shove is held to the Shield Shove as the module plays it.
+
+MEASURED 10:11 AM, `npx vitest run tests/sim/enemies/elite-same-cap.test.ts` on the tree of 337e410b (main + O827;
+`git diff --stat 57b00891 337e410b` holds no file of src/sim/enemies): 11 failed, 14 passed (25); tsc exit 0. The reds:
+Raking Pair LA4, LA5 (3 over 2), LA8 (4 over 3); Crossing Pair LA4 to LA7 (3 over 2), LA8 (4 over 2); Braced Shove
+LA4, LA5 (3 over the Shield Shove's 2 as main plays it), LA8 (4 over 3). NOT RUN on main's own tree.
+
+NOT SETTLED BY THE PLAN, left to the one who cures (a PICK owed there): whether an elite's card and its regular's share
+ONE count. Each ride of the test holds one form alone, where both readings ask the same.
+
+### 3. The measure of 337e410b for the capture's builder (his ask of 9:51 AM; the lead's wh18 of 10:44 AM: "write the
+result lines into your record, then DROP the files of out/work/judged-337e")
+
+MEASURED, 9:53 to 10:27 AM, on 337e410b with dist built, `node tools/judged.mjs --set land-1,screens-run --trial
+out/work/judged-337e --jobs 4`, real 34m45s. Its last line: "PASS  2 units set from 15 rides; the views are out/work/judged-337e/land-1.json, out/work/judged-337e/screens-run.json". Nothing of the repo was
+written; the folder out/work/judged-337e was dropped at 10:51 AM by the lead's ruling.
+
+THE RIDES, as the command said them (each cut at its first 360 letters):
+- LA1.5, phoneUpright, rider none, seed 20261202: clear at step 45299 (755.0 s), the screen Victory, 136 checkpoints equal from its file, cap row phone, view 12.225 by 26.503; 265.6 s
+- LA1.5, wide, rider none, seed 20261202: clear at step 44616 (743.6 s), the screen Victory, 135 checkpoints equal from its file, cap row computer, view 24.000 by 13.500; 265.2 s
+- LA1.1, phoneUpright, rider none, seed 20261202: clear at step 47487 (791.5 s), the screen Victory, 114 checkpoints equal from its file, cap row phone, view 12.225 by 26.503; 259.5 s
+- LA1.1, wide, rider none, seed 20261202: clear at step 47742 (795.7 s), the screen Victory, 116 checkpoints equal from its file, cap row computer, view 24.000 by 13.500; 270.1 s
+- LA1.1, ipad, rider none, seed 20261202: clear at step 48554 (809.2 s), the screen Victory, 111 checkpoints equal from its file, cap row ipad, view 20.785 by 15.588; 254.5 s
+- LA1.1, phoneSideways, rider none, seed 20261202: clear at step 49038 (817.3 s), the screen Victory, 122 checkpoints equal from its file, cap row phone, view 26.503 by 12.225; 269.0 s
+- LA1.10, ipad, rider all, seed 20261203: clear at step 61245 (1020.8 s), the screen Victory, 187 checkpoints equal from its file, cap row ipad, view 20.785 by 15.588; 450.5 s
+- LA1.8, wide, rider none, seed 20261203: death at step 11491 (191.5 s), the screen Defeat; LACKS screens-run still5 (defeatInRing): the ride ends on the screen Defeat at the moment defeat_standard, and the view is the moment defeat_boss_ring; 40.3 s
+- LA1.8, wide, rider none, seed 20261204: death at step 15742 (262.4 s), the screen Defeat, 37 checkpoints equal from its file, cap row computer, view 24.000 by 13.500; 152.1 s
+- LA1.8, ipad, rider none, seed 20261203: death at step 17870 (297.8 s), the screen Defeat, 45 checkpoints equal from its file, cap row ipad, view 20.785 by 15.588; 57.3 s
+- LA1.8, phoneUpright, rider none, seed 20261203: death at step 13680 (228.0 s), the screen Defeat, 36 checkpoints equal from its file, cap row phone, view 12.225 by 26.503; 53.3 s
+- LA1.8, phoneSideways, rider none, seed 20261203: death at step 20612 (343.5 s), the screen Defeat; LACKS screens-run still8 (defeatInRing): the ride ends on the screen Defeat at the moment defeat_standard, and the view is the moment defeat_boss_ring; 70.4 s
+- LA1.8, phoneSideways, rider none, seed 20261204: death at step 23378 (389.6 s), the screen Defeat; LACKS screens-run still8 (defeatInRing): the ride ends on the screen Defeat at the moment defeat_standard, and the view is the moment defeat_boss_ring; 136.5 s
+- LA1.8, phoneSideways, rider none, seed 20261205: death at step 14628 (243.8 s), the screen Defeat, 37 checkpoints equal from its file, cap row phone, view 26.503 by 12.225; 73.5 s
+- LA1.5, wide, rider none, seed 20261203: clear at step 41341 (689.0 s), the screen Victory; LACKS screens-run still11 (knightThrown): the ride ends by clear, and the view is of a ride that ends by death; 221.2 s
+- LA1.5, wide, rider none, seed 20261204: clear at step 43471 (724.5 s), the screen Victory; LACKS screens-run still11 (knightThrown): the ride ends by clear, and the view is of a ride that ends by death; 241.9 s
+- LA1.5, wide, rider none, seed 20261205: death at step 15643 (260.7 s), the screen Defeat, 44 checkpoints equal from its file, cap row computer, view 24.000 by 13.500; 47.2 s
+- LA1.5, ipad, rider none, seed 20261203: death at step 15544 (259.1 s), the screen Defeat, 49 checkpoints equal from its file, cap row ipad, view 20.785 by 15.588; 45.8 s
+- LA1.5, phoneUpright, rider none, seed 20261203: clear at step 41858 (697.6 s), the screen Victory; LACKS screens-run still13 (knightThrown): the ride ends by clear, and the view is of a ride that ends by death; 204.8 s
+- LA1.5, phoneUpright, rider none, seed 20261204: clear at step 45150 (752.5 s), the screen Victory; LACKS screens-run still13 (knightThrown): the ride ends by clear, and the view is of a ride that ends by death; 244.0 s
+- LA1.5, phoneUpright, rider none, seed 20261205: clear at step 43684 (728.1 s), the screen Victory; LACKS screens-run still13 (knightThrown): the ride ends by clear, and the view is of a ride that ends by death; 207.5 s
+- LA1.5, phoneUpright, rider none, seed 20261206: clear at step 44579 (743.0 s), the screen Victory; LACKS screens-run still13 (knightThrown): the ride ends by clear, and the view is of a ride that ends by death; 218.4 s
+- LA1.5, phoneUpright, rider none, seed 20261207: clear at step 46312 (771.9 s), the screen Victory; LACKS screens-run still13 (knightThrown): the ride ends by clear, and the view is of a ride that ends by death; 254.9 s
+- LA1.5, phoneUpright, rider none, seed 20261208: death at step 21178 (353.0 s), the screen Defeat, 63 checkpoints equal from its file, cap row phone, view 12.225 by 26.503; 65.7 s
+- LA1.5, phoneSideways, rider none, seed 20261203: death at step 8719 (145.3 s), the screen Defeat, 29 checkpoints equal from its file, cap row phone, view 26.503 by 12.225; 22.8 s
+
+THE VIEWS, as the command said them (each cut at its first 330 letters):
+- land-1 still1 (phoneUpright): second 670.517 (step 40231) of seed 20261202: 111 enemies in the view, the most of the ride
+- land-1 clip (phoneUpright): second 211.5 (step 12690) of seed 20261202: the warning of the first boss (fight 1, steps 13200 to 13379) in the middle of the clip, the level before it and the fight after it
+- land-1 still2 (wide): second 227.433 (step 13646) of seed 20261202: the first boss (fight 1) with 4 of its marks on the ground, the most of the fight
+- land-1 still4 (phoneUpright): second 645.8 (step 38748) of seed 20261202: chest 2 drops in the view at step 38495 (drop 2 of 5 of the ride); the picture is 253 steps after it, the first step after the 39 steps of the drop's show at which the chest lies bare in the view (no body's picture and no part of the interface ov
+- land-1 still3 (ipad): second 982.317 (step 58939) of seed 20261203: the lord (fight 3) in phase 2 of 3, whole in the view and not in the white of a hit, with 2 of his marks on the ground, the most of his phases after the first
+- screens-run still2 (phoneUpright): second 747.033 (step 44822) of seed 20261202: the last hand of the ride, hand 16 of 16 (steps 44802 to 44822)
+- screens-run still1 (wide): second 774.05 (step 46443) of seed 20261202: the level's last boss (fight 2), the middle of the fight's 2412 moving steps (steps 45237 to 47669)
+- screens-run clip (wide): second 607.617 (step 36457) of seed 20261202: chest 2 of 4 (steps 37025 to 37087) opens into the evolved form of greatsword, in the middle of the clip; 1 hand opened and closed in the clip (steps 37249 to 37269), the most of the 2 chests of the ride that open into an evolution
+- screens-run still3 (ipad): second 453.433 (step 27206) of seed 20261202: the first chest's summary (steps 27186 to 27206)
+- screens-run still4 (phoneSideways): second 817.3 (step 49038) of seed 20261202: the end of the ride: the screen Victory
+- screens-run still5 (wide): second 262.367 (step 15742) of seed 20261204: the end of the ride: the screen Defeat, the moment defeat_boss_ring
+- screens-run still6 (ipad): second 297.833 (step 17870) of seed 20261203: the end of the ride: the screen Defeat, the moment defeat_boss_ring
+- screens-run still7 (phoneUpright): second 228 (step 13680) of seed 20261203: the end of the ride: the screen Defeat, the moment defeat_boss_ring
+- screens-run still9 (phoneUpright): second 228 (step 13680) of seed 20261203: the end of the ride: the screen Defeat, the moment defeat_boss_ring
+- screens-run still8 (phoneSideways): second 243.8 (step 14628) of seed 20261205: the end of the ride: the screen Defeat, the moment defeat_boss_ring
+- screens-run still10 (phoneSideways): second 243.8 (step 14628) of seed 20261205: the end of the ride: the screen Defeat, the moment defeat_boss_ring
+- screens-run still11 (wide): second 260.717 (step 15643) of seed 20261205: the knight thrown from the saddle: call 16 of 108 of the death moment after the ride's last step
+- screens-run still12 (ipad): second 259.067 (step 15544) of seed 20261203: the knight thrown from the saddle: call 16 of 108 of the death moment after the ride's last step
+- screens-run still13 (phoneUpright): second 352.967 (step 21178) of seed 20261208: the knight thrown from the saddle: call 16 of 108 of the death moment after the ride's last step
+- screens-run still14 (phoneSideways): second 145.317 (step 8719) of seed 20261203: the knight thrown from the saddle: call 16 of 108 of the death moment after the ride's last step
+
+AGAINST config/showcase.json (MEASURED, by a read of both): every view of land-1 (5) and of screens-run (15) holds the
+seed and the second the config holds today, but ONE: screens-run still13, today seed 20261206 at second 620.167, on
+337e410b seed 20261208 at second 352.967, the sixth of its 12 tries (seeds 20261203 to 20261207 clear). The file whose
+name moves: judged/la1-5-none-seed-20261206-phone-upright.json gives way to la1-5-none-seed-20261208-phone-upright.json.
+
+THE COURTIER (MEASURED): 10:28 AM, `npx vitest run tests/bots/courtier-ride.test.ts`: 1 file, 4 passed (4), 22.6 s.
+10:29 to 10:32 AM, `node bots/run.mjs --level LA7.5 --seeds 1 --rider all` (writes out/work/bots/ alone): "bots: PASS
+1 of 1 rides reached an end without error"; clear, tick 45307, 46094 steps, 134 checkpoints, "equal at 134 of 134
+checkpoints and at the end". The stored replays/la7-5-all-seed-0.json: clear at tick 45610, 46315 steps, 129
+checkpoints; the same start; the inputs equal for the first 2700 of 6193, the first that differs at tick 21498.
+
 ## O827, ITS FOURTH CLAUSE: THE SAFE OF A MINUTE'S OPTIONAL SLOT (Dec 10, 2026, 9:41 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. STORED RIDES MOVE: three (named below). The whole `npm test` was NOT RUN.
