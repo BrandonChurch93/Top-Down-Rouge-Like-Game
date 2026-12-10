@@ -1,0 +1,292 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Hellhound, the Pounce Chain at play, tell to opening - 3850x2466.jpg",
+ "bytes": 1766483,
+ "sha256": "17da4c02ac8a89b291d794610fed49ea8653d4ab1ff2c3c63dbcba4ded699d3e",
+ "width": 3850,
+ "height": 2466,
+ "coding": "JPEG, quality 92",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955, not merged since",
+ "ride": {
+  "file": "out/work/giants/rides/la6-1-none-keeps-seed-20261202-wide.json",
+  "level": "LA6.1",
+  "seed": 20261202,
+  "buildCommit": "1ae42cc2894f27039b68ef481452a9a72d0d25b4",
+  "steps": 20375,
+  "said": "a ride of my own under out/ (not committed), of this branch's rules"
+ },
+ "pack": "out/work/giants/la6/pack",
+ "clip": {
+  "folder": "out/work/giants/play-hellhound",
+  "frames": 336,
+  "perSecond": 60,
+  "fromStep": 19388,
+  "box": {
+   "w": 640,
+   "h": 420,
+   "left": 320,
+   "above": 290
+  },
+  "interface": false,
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "phases": [
+   {
+    "frame": 0,
+    "now": "rest cutin"
+   },
+   {
+    "frame": 17,
+    "now": "tell pounce"
+   },
+   {
+    "frame": 71,
+    "now": "strike pounce"
+   },
+   {
+    "frame": 89,
+    "now": "crouch pounce"
+   },
+   {
+    "frame": 98,
+    "now": "strike pounce"
+   },
+   {
+    "frame": 116,
+    "now": "crouch pounce"
+   },
+   {
+    "frame": 125,
+    "now": "strike pounce"
+   },
+   {
+    "frame": 143,
+    "now": "recovery pounce"
+   },
+   {
+    "frame": 203,
+    "now": "opening pounce"
+   },
+   {
+    "frame": 323,
+    "now": "approach cutin"
+   }
+  ],
+  "stepsTheRulesStood": 0
+ },
+ "each": 3,
+ "laid": [
+  {
+   "frame": 0,
+   "step": 19389,
+   "rules": "rest cutin",
+   "key": "rest-2",
+   "side": 1
+  },
+  {
+   "frame": 8,
+   "step": 19397,
+   "rules": "rest cutin",
+   "key": "rest-2",
+   "side": 1
+  },
+  {
+   "frame": 16,
+   "step": 19405,
+   "rules": "rest cutin",
+   "key": "rest-1",
+   "side": 1
+  },
+  {
+   "frame": 17,
+   "step": 19406,
+   "rules": "tell pounce",
+   "key": "pounce-tell-1",
+   "side": 1
+  },
+  {
+   "frame": 43,
+   "step": 19432,
+   "rules": "tell pounce",
+   "key": "pounce-tell-2",
+   "side": 1
+  },
+  {
+   "frame": 70,
+   "step": 19459,
+   "rules": "tell pounce",
+   "key": "pounce-tell-3",
+   "side": 1
+  },
+  {
+   "frame": 71,
+   "step": 19460,
+   "rules": "strike pounce",
+   "key": "pounce-travel-1",
+   "side": 1
+  },
+  {
+   "frame": 79,
+   "step": 19468,
+   "rules": "strike pounce",
+   "key": "pounce-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 88,
+   "step": 19477,
+   "rules": "strike pounce",
+   "key": "pounce-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 89,
+   "step": 19478,
+   "rules": "crouch pounce",
+   "key": "pounce-crouch-1",
+   "side": 1
+  },
+  {
+   "frame": 93,
+   "step": 19482,
+   "rules": "crouch pounce",
+   "key": "pounce-crouch-1",
+   "side": 1
+  },
+  {
+   "frame": 97,
+   "step": 19486,
+   "rules": "crouch pounce",
+   "key": "pounce-crouch-1",
+   "side": 1
+  },
+  {
+   "frame": 98,
+   "step": 19487,
+   "rules": "strike pounce",
+   "key": "pounce-travel-1",
+   "side": 1
+  },
+  {
+   "frame": 106,
+   "step": 19495,
+   "rules": "strike pounce",
+   "key": "pounce-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 115,
+   "step": 19504,
+   "rules": "strike pounce",
+   "key": "pounce-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 116,
+   "step": 19505,
+   "rules": "crouch pounce",
+   "key": "pounce-crouch-1",
+   "side": 1
+  },
+  {
+   "frame": 120,
+   "step": 19509,
+   "rules": "crouch pounce",
+   "key": "pounce-crouch-1",
+   "side": 1
+  },
+  {
+   "frame": 124,
+   "step": 19513,
+   "rules": "crouch pounce",
+   "key": "pounce-crouch-1",
+   "side": 1
+  },
+  {
+   "frame": 125,
+   "step": 19514,
+   "rules": "strike pounce",
+   "key": "pounce-travel-1",
+   "side": 1
+  },
+  {
+   "frame": 133,
+   "step": 19522,
+   "rules": "strike pounce",
+   "key": "pounce-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 142,
+   "step": 19531,
+   "rules": "strike pounce",
+   "key": "pounce-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 143,
+   "step": 19532,
+   "rules": "recovery pounce",
+   "key": "pounce-recovery-1",
+   "side": 1
+  },
+  {
+   "frame": 173,
+   "step": 19562,
+   "rules": "recovery pounce",
+   "key": "pounce-recovery-2",
+   "side": 1
+  },
+  {
+   "frame": 202,
+   "step": 19591,
+   "rules": "recovery pounce",
+   "key": "pounce-recovery-2",
+   "side": 1
+  },
+  {
+   "frame": 203,
+   "step": 19592,
+   "rules": "opening pounce",
+   "key": "open-1",
+   "side": 1
+  },
+  {
+   "frame": 263,
+   "step": 19652,
+   "rules": "opening pounce",
+   "key": "open-1",
+   "side": 1
+  },
+  {
+   "frame": 322,
+   "step": 19711,
+   "rules": "opening pounce",
+   "key": "pounce-recovery-3",
+   "side": 1
+  },
+  {
+   "frame": 323,
+   "step": 19712,
+   "rules": "approach cutin",
+   "key": "move-2",
+   "side": 1
+  },
+  {
+   "frame": 329,
+   "step": 19718,
+   "rules": "approach cutin",
+   "key": "move-3",
+   "side": 1
+  },
+  {
+   "frame": 335,
+   "step": 19724,
+   "rules": "approach cutin",
+   "key": "move-1",
+   "side": 1
+  }
+ ],
+ "treeOfTheSheet": "eb40111ea7ae15e901e8c5de5e851c421079f366, 0 uncommitted file(s) of src/ or assets-src/"
+}
