@@ -38,6 +38,13 @@ lead's ld5zd); what that turn did is not in my hands but by the tree, so all bel
   Sled-Robber twice ("Ice-Caltrop Toss: the way ridden after it: expected 0"; "the sled's stride at tick
   30329"). UNKNOWN yet for each: a pin of a ride that moved, or a fault. The rides of Land 5 move by the
   cure, as the lead said. Logs: /tmp/scratch/shards.
+- JOURNAL, 1:58 PM MT (clock read by the shell), after a second turn ended by the platform (about
+  1:48 PM MT, the lead's ld5zf). READ OFF THE TREE: the tree is clean; the cure is committed and pushed
+  (cad745de, the line above); nothing is unpushed. The head is still red in the three clauses named above
+  and is not handed in. In /tmp/scratch/shards lie two probe prints of the lost turn (probe.txt,
+  ride1-probe.log), not yet read again by me: what they show is UNKNOWN until I read them. PIECE 3 is
+  next: each of the three red clauses read as a pin of a ride that moved or a fault; then the stored
+  rides of Land 5 named.
 - NEXT (step 2, in pieces, each its own turn): read the three; run the new test red on the old shards.ts;
   the cure; the folder and the rule tests; name the stored rides of Land 5 it moves; one head to four.
 
