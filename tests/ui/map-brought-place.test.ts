@@ -31,12 +31,16 @@
 //   - the CLEARANCE of the plan's tool (world_map.py l.82, PAST_EDGE: on the upright phone the window's top
 //     stands that far under the foot of the plaque above, "no hairline shows there"): a number no file of the
 //     game carries (the builder's word of Dec 10, 2026, 4:15 AM MT: "no number ... a row for the keeper, not a
-//     constant in compose.ts"). So a place is asked to show what the file's own place shows, and to lie nearer
-//     to it than the least clear gap between two things of the map, a length read from the file; not to be it.
+//     constant in compose.ts"). So a place is asked to lie nearer to the file's own than the shape's least gap
+//     (src/data/ui/rules.json shapes.<shape>.gap_min, read), not to be it; and (his word of 4:27 AM MT) a thing
+//     may be WHOLE at one of the two places and CUT at the other, by no more than the two lie apart, each
+//     printed with what shows of it; never hidden at one and in view at the other; and never a plaque, which
+//     is a land's words and its count (LR501).
 //
 // No number of the game is typed here: every place and every length is read from a carried file.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
+import rules from '../../src/data/ui/rules.json';
 import { ACROSS, compose } from '../../src/ui/compose';
 import type { Composed, Control, Scroll } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -110,19 +114,15 @@ function shown(thing: LayoutElement, way: Way, place: number): 'whole' | 'cut' |
 const fallsIn = (thing: LayoutElement, way: Way, edge: number): boolean => edge > startOf(thing, way.axis) + NEAR && edge < startOf(thing, way.axis) + sizeOf(thing, way.axis) - NEAR;
 
 /**
- * The least clear gap between two things of a map along a way (on the upright phone, from a plaque's foot to
- * its flag's top): two places nearer than that, with the same things whole, cut and hidden at both, stand the
- * window's edges in the same gaps.
+ * The least gap of a shape, in the layout's units (src/data/ui/rules.json shapes.<shape>.gap_min, read): on the
+ * upright phone a plaque's foot and its flag's top stand that far apart, so two places nearer than that stand
+ * the window's edges in the same gaps of the column.
  */
-function leastGap(things: readonly LayoutElement[], way: Way): number {
-  const spans = things.map((thing) => [startOf(thing, way.axis), startOf(thing, way.axis) + sizeOf(thing, way.axis)] as const).sort((a, b) => a[0] - b[0]);
-  let reached = spans[0]![1];
-  let least = Infinity;
-  for (const [from, to] of spans) {
-    if (from > reached + NEAR) least = Math.min(least, from - reached);
-    reached = Math.max(reached, to);
-  }
-  return least;
+const leastGap = (file: LayoutFile): number => (rules.shapes as unknown as Record<string, { gap_min: number }>)[file.shape]!.gap_min;
+/** How much of a thing a window shows, one way, with the window at `place`, in the file's units. */
+function showsOf(thing: LayoutElement, way: Way, place: number): number {
+  const from = startOf(thing, way.axis) - place;
+  return Math.max(0, Math.min(from + sizeOf(thing, way.axis), way.room) - Math.max(from, 0));
 }
 
 /**
@@ -154,11 +154,12 @@ const keptAt = (map: MapOf, place: (way: Way) => number): Record<string, number>
 const asked = (map: MapOf, way: Way): boolean => !(map.ways.length > 1 && way.axis === 'y');
 
 describe('the game stands a map where the plan\'s own files stand it (LR501; world_map.py `offset`, `_column_place`)', () => {
-  it('a file that names its map\'s own place with the picked land whole in view there: the game, opening it, shows of each thing of the map what the file shows, the same place to the least clear gap between two things', () => {
+  it('a file that names its map\'s own place with the picked land whole in view there: the game, opening it, stands the map nearer to that place than the shape\'s least gap; no thing of the map is hidden at one of the two places and in view at the other; a thing whole at one and cut at the other is no plaque and is cut by no more than the two places lie apart', () => {
     const maps = mapsOf().filter((map) => map.ways.some((way) => way.own !== undefined));
     const wrong: string[] = [];
     const left: string[] = [];
     const byHand: string[] = [];
+    const slivers: string[] = [];
     let witnesses = 0;
     for (const map of maps) {
       const picked = map.lands.filter((c) => c.picked === true);
@@ -170,15 +171,25 @@ describe('the game stands a map where the plan\'s own files stand it (LR501; wor
       for (const way of map.ways) {
         const file = standsAt(own, map.el, way);
         const here = standsAt(game, map.el, way);
-        const things = map.el.children ?? [];
-        const differ = things.filter((thing) => shown(thing, way, file) !== shown(thing, way, here)).map((thing) => `${thing.name}: ${shown(thing, way, file)} in the file, ${shown(thing, way, here)} in the game`);
-        const grain = leastGap(things, way);
-        const line = `${map.name}, ${way.axis === 'y' ? 'down' : 'across'}: the file ${file}, the game ${here}${differ.length > 0 ? `; ${differ.join('; ')}` : ''}`;
-        if (differ.length === 0 && Math.abs(file - here) <= grain) continue;
-        (asked(map, way) ? wrong : left).push(line);
+        const apart = Math.abs(file - here);
+        const faults: string[] = [];
+        if (apart >= leastGap(map.file)) faults.push(`${apart} apart, the shape's least gap ${leastGap(map.file)}`);
+        for (const thing of map.el.children ?? []) {
+          const [inFile, inGame] = [shown(thing, way, file), shown(thing, way, here)];
+          if (inFile === inGame) continue;
+          const told = `${thing.name}: ${inFile} in the file, ${inGame} in the game (${showsOf(thing, way, file)} and ${showsOf(thing, way, here)} of ${sizeOf(thing, way.axis)} show)`;
+          // Whole at one place and cut at the other: a thing that is no plaque, and what the window cuts off it is
+          // no more than the two places lie apart (so less than the shape's least gap, by the bound above). A
+          // plaque is a land's words and its count, and no edge falls in it (LR501): shown unlike, it is a fault.
+          const cutOff = sizeOf(thing, way.axis) - Math.min(showsOf(thing, way, file), showsOf(thing, way, here));
+          const sliver = inFile !== 'hidden' && inGame !== 'hidden' && !thing.name.startsWith(PLAQUE) && cutOff <= apart + NEAR;
+          if (!sliver) faults.push(told);
+          else if (asked(map, way)) slivers.push(`${map.name}, ${told}`);
+        }
+        if (faults.length > 0) (asked(map, way) ? wrong : left).push(`${map.name}, ${way.axis === 'y' ? 'down' : 'across'}: the file ${file}, the game ${here}; ${faults.join('; ')}`);
       }
     }
-    console.log(`map-brought-place: ${maps.length} files name their map's own place; ${witnesses} are witnesses; moved by hand, no witness: ${byHand.join('; ') || 'none'}; not asked (a map that moves both ways, its way down): ${left.join(' | ') || 'none'}`);
+    console.log(`map-brought-place: ${maps.length} files name their map's own place; ${witnesses} are witnesses; moved by hand, no witness: ${byHand.join('; ') || 'none'}; not asked (a map that moves both ways, its way down): ${left.join(' | ') || 'none'}; whole at one place and cut at the other, by less than the two lie apart (the clearance no file carries, this file's head): ${slivers.join(' | ') || 'none'}`);
     expect(witnesses).toBeGreaterThan(0);
     expect(wrong).toEqual([]);
   }, MAP_PLACE_MS);
