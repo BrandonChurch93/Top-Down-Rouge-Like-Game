@@ -24,8 +24,13 @@
 // - THE SITE'S REST (l.523: "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same
 //   footprint may host another instance (any intersection of shapes counts as the same site)").
 // - THE LAND'S EFFECTS ARE DROPPED AT AN ARENA'S BOUNDARY (l.517: "Drop pending or live land effects on an
-//   arena boundary or stage end"; ENEMIES-bosses.md l.60, "At 1.0 s: the field clears"): no pool is seen
-//   waiting or standing after the field's clearing of a fight's warning, in any stage of that fight.
+//   arena boundary or stage end"; ENEMIES-bosses.md l.60, "At 1.0 s: the field clears"): no pool laid before
+//   the field's clearing of a fight's warning is seen waiting or standing after it, in any stage of that
+//   fight. A pool laid AFTER the clearing is the fight's own and is the plan's only where a giant laid it
+//   (ENEMIES-bosses.md l.612, LR74: a giant "also carries its land's rule wherever its regular carries it
+//   ... Giant Marsh Leech (Lingering Bile)"; boss-cards/LA3-blighted-mire.md l.200: "A completed Giant
+//   Cut-in can leave the regular's pool at its actual landing point"): any other pool seen past a clearing
+//   is a fault still (l.517: "arena helpers keep the plain attack").
 // - THE FIRST MEETINGS (l.701 to l.714; the land's row l.709): no regular of a role is met on a level
 //   before the level its cell names (cells.ts). The ORDER inside a level is the difference D3's own test
 //   (first-meetings.test.ts) and is not held here.
@@ -90,6 +95,8 @@ const SPLITTER_ROLE = 'Splitter';
 const REGULAR = 'regular';
 const GRAZE = 'Graze';
 
+/** The form of a giant's body (the contract's EnemyForm). */
+const GIANT = 'giant';
 /** The form of a called helper. */
 const HELPER = 'helper';
 /** The roles whose kit's own line sends its helpers in through the ring's wall with no mark (l.362; l.546 with l.85). */
@@ -316,9 +323,12 @@ export function landLevel(place: number): void {
     }, BED_MS);
 
     it('the land\'s rule, the arena\'s boundary: no pool of Lingering Bile waits or stands after the field\'s clearing of a fight\'s warning', () => {
-      const stood = poolsOf(ride).filter((h) => h.clearedSeen !== NO_TICK);
+      const past = poolsOf(ride).filter((h) => h.clearedSeen !== NO_TICK);
+      // The giant's own (LR74; the land's card l.200): laid after the clearing (first seen past it) by a giant.
+      const own = past.filter((h) => h.tick === h.clearedSeen && h.makerForm === GIANT);
+      const stood = past.filter((h) => !own.includes(h));
       const said = stood.map((h) => `${poolOf(h)}, first seen past the clearing on tick ${h.clearedSeen} (${h.clearedBy} past it) in the fight's ${String(h.clearedStage)}, last seen ${h.lastPhase} on tick ${h.lastTick}`);
-      console.log(`  ${level.id}: ${stood.length} pools seen past a fight's clearing${stood.length > NONE ? `: ${said.join('; ')}` : ''}`);
+      console.log(`  ${level.id}: ${stood.length} pools seen past a fight's clearing that no giant laid after it${stood.length > NONE ? `: ${said.join('; ')}` : ''}; ${own.length} laid after a clearing by a giant in his own fight`);
       expect(said).toEqual([]);
     }, BED_MS);
 

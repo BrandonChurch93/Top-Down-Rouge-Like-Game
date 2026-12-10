@@ -1,0 +1,41 @@
+{
+ "made": "fx-maw/cut.py; no take",
+ "original": "original/Rouge lite Game - Round 4 WE-EV9-3 - Clean - 1254x1254.png",
+ "sha256": "674f4409f2a8f1030b8bd43a7d6211c6dffd171bc596d0de9f034337cbce50ae",
+ "item": "evolved_maw_of_the_pit",
+ "box": null,
+ "join": null,
+ "file": "pieces/open.png",
+ "fileSha256": "cb79cd74acc836f1fd4758c11602cd81d29b8c85faab32d8d9766ffce6737a12",
+ "pieces": 25,
+ "clearedPx": 34,
+ "frame": [
+  891,
+  729
+ ],
+ "paintJustOutsideTheBoxPx": 0,
+ "paintOnTheOriginalsEdgePx": {
+  "top": 0,
+  "left": 0,
+  "bottom": 0,
+  "right": 0
+ },
+ "widestRow": 305,
+ "chainFromRow": 729,
+ "chainSays": "the first row under the widest whose solid paint is narrower than 0.3333 of it",
+ "chainClearedPx": 48363,
+ "solidAreaPx": 472001,
+ "farthestPaintPx": 470.22,
+ "middlePx": [
+  445.9,
+  398.2
+ ],
+ "farthestSolidPaintPx": 469.41,
+ "rim": 0.04,
+ "partRadiusPx": 488.97,
+ "paleIronPx": 21874,
+ "paleIron": "0xf8f1e2",
+ "emberPx": 35566,
+ "ember": "0xfbab17",
+ "emberSays": "solid paint whose red is over 230, green over 120, blue under 110"
+}

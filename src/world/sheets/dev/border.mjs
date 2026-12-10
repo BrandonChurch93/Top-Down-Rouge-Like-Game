@@ -1,7 +1,7 @@
 // THE SEAM PROOF OF THE BORDER (the lead's ruling of Dec 5, 2026, 1:50 PM MT, bound (c); PACK.md, The border).
 // The test part (pipeline/art/test-part, pictures made by code) is packed four times: with the border the
-// packer lays (`PAD` of pipeline/art/pack.mjs), with twice that border (the planning's 4 while PAD is 2), with
-// four times it, and with NO border, the red control. Each is entered in the REAL level (level.html: the scene
+// packer lays (`PAD` of pipeline/art/pack.mjs), with twice that border (2 while PAD is 1, the border laid until Dec 8, 2026), with
+// four times it (the planning's 4), and with NO border, the red control. Each is entered in the REAL level (level.html: the scene
 // of the build on a run of the real rules) and the same tick is drawn at the closest view and at the widest
 // ring, in the four windows of config/showcase.json. The pictures are compared pixel by pixel:
 //   twice against four times the border       THE FLOOR: neither can show a neighbour, so what differs is the

@@ -23,7 +23,7 @@ import type { DrawItem } from '../../src/scenes/level/kinds';
 import { SceneModel } from '../../src/scenes/level/model';
 import { lostOverLive } from '../../src/ui/flow';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { handLimit, makeCore } from './helpers';
+import { handLimit, makeCore, toDefeat } from './helpers';
 
 type ViewModule = typeof import('../../src/scenes/level/view');
 let viewModule: ViewModule;
@@ -129,7 +129,7 @@ describe('the field under the lost-controller prompt over live play (O1734, the 
     expect(b.core.act(RESUME)).toBe('screen');
     expect(b.halted()).toBe(false);
     // After the end the prompt cannot stand (src/app/core.ts `setControllerLost`), and the word is false.
-    for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { b.core.act(id); b.core.step(); }
+    toDefeat(b.core);
     expect(b.core.state()!.run.end).not.toBeNull();
     b.core.setControllerLost(true);
     expect(b.halted(), 'after the end').toBe(false);

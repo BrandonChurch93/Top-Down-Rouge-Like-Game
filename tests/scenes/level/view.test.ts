@@ -10,7 +10,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_IN_FLAG_COLOUR } from '../../../src/scenes/level/standin-style';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
-import { PHASE_1_WINDOWS, aspectOf, copy, layRow, madeRun, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, asAsked, aspectOf, copy, layRow, madeRun, recorder, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 type IndexModule = typeof import('../../../src/scenes/level/index');
@@ -24,8 +24,12 @@ beforeAll(async () => {
 });
 
 const world = (scene: LevelScene): Container => scene.root.children[0] as Container;
-/** The parts shown: a node that turns the wash's gate (wash.ts) is no part. */
-const laid = (scene: LevelScene): Container[] => (world(scene).children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
+/**
+ * The parts shown, as asked: a node that turns the wash's gate (wash.ts) is no part, and what the dim lays about
+ * its bit is no part of the list (run.ts, asAsked): since row O2162 was widened the line of a weapon's stand-in
+ * is laid a second time in a picture that holds a mark, and the demo's picture holds both.
+ */
+const laid = (scene: LevelScene): Container[] => asAsked(world(scene).children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
 
 /** The parts the table gives for a state, as the view should lay them. */
 function expectedParts(dev: ReturnType<typeof demoScene>, alpha: number, ticked: (m: SceneModel) => void) {
