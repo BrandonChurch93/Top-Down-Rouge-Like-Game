@@ -33,8 +33,8 @@ piece and lie within its sides; the box of his class does not reach it.
 - The test says WHERE a piece is thin, not HOW the rule comes to know it: no number of his height is in it.
 
 MEASURED:
-- RED, the file alone, on the merged tree with the test (11:13 PM, before the commit, the file as committed
-  but for C2's first lines): `npx vitest run tests/ui/bar-under-body.test.ts` 51 tests, 39 passed, 12 failed.
+- RED, the file alone, on the merged tree with the test (before the commit and the list, the clock not
+  read; the file as committed but for C2's first lines): `npx vitest run tests/ui/bar-under-body.test.ts` 51 tests, 39 passed, 12 failed.
 - THE LIST, alone, on fe1c77d7, 11:15:53 to 11:22:58 PM (`/tmp/hr-list.sh c1 "<the 24 files of piece 3>"`):
   175 test files, 1,932 tests, 1,918 passed, 12 failed, 1 skipped, 1 todo; the one failed file is
   tests/ui/bar-under-body.test.ts and its 12 are C1, C2, C3 in wide, ipad, phoneUpright, phoneSideways.
