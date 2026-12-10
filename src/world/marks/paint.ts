@@ -33,7 +33,7 @@ import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFro
 import { gust } from './gust';
 import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
-import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
+import { arcLine, fill, kite, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -1127,15 +1127,37 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     return;
   }
   core('sector', card.x, card.y, r, r, card.dir, card.half, inner);
-  roundGlow(card, r, from, true, sink, n, w);
+  // A disk with a notch (shapes.ts, wedgeBuild: `closing`, no hole): the notch is painted closed from the apex
+  // to the grown apex, a kite. Where the head stands short of the grown apex the notch is closed as far as the
+  // head stands, and the fill is the whole circle: the notch's own fan beside the card's. From the grown apex
+  // on, the kite whole, as `fill` lays it, so the strike's fill finds it where it lies.
+  const notch = build === 'closing' && from === 0 && under > 0 ? Math.PI - card.half : 0;
+  const shut = notch > 0 && r * Math.sin(notch) < under;
+  if (shut) core('sector', card.x, card.y, r, r, card.dir + Math.PI, notch, 0);
+  else if (notch > 0) kite(core, card.x, card.y, card.dir, notch, under);
+  roundGlow(card, r, from, !shut, sink, n, w);
   // The part of each grown side the fill has reached: a box that ends inside the fill's circle.
   const reach = Math.min(card.r, Math.sqrt(Math.max(0, r * r - under * under)));
   const start = build === 'band' ? card.hole : under / Math.tan(Math.PI - card.half);
   if (under > 0 && reach > start) {
+    // Beside a closed notch the head is near the grown apex at first, and one box's end would stand bare well
+    // behind the head's line: there each side is laid in strips along it, every strip as long as the fill's
+    // circle lets it be and so broad that its bare end lies under the line (the squares of the strips' far
+    // edges rise evenly, so every end is as deep). One strip is the one box, as on every other cone.
+    const hide = line + w.surround;
+    const room = r > hide ? r * r - (r - hide) * (r - hide) : r * r;
+    const strips = notch > 0 ? Math.min(END_SLICES, Math.max(1, Math.ceil((under * under) / room))) : 1;
     for (const side of [-1, 1] as const) {
       const e = card.dir + side * card.half;
-      const mid = (start + reach) / 2;
-      core('box', card.x + Math.cos(e) * mid + Math.cos(e + side * HALF) * (under / 2), card.y + Math.sin(e) * mid + Math.sin(e + side * HALF) * (under / 2), reach - start, under, e);
+      for (let k = 0; k < strips; k++) {
+        const near = under * Math.sqrt(k / strips);
+        const far = under * Math.sqrt((k + 1) / strips);
+        const end = Math.min(card.r, Math.sqrt(Math.max(0, r * r - far * far)));
+        if (!(end > start)) continue;
+        const mid = (start + end) / 2;
+        const off = (near + far) / 2;
+        core('box', card.x + Math.cos(e) * mid + Math.cos(e + side * HALF) * off, card.y + Math.sin(e) * mid + Math.sin(e + side * HALF) * off, end - start, far - near, e);
+      }
     }
   }
   // The arc runs on over the two grown sides, as far as they are wide where it stands: beside a side's
@@ -1146,7 +1168,8 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (past > 0) wide = Math.min(wide, Math.sqrt(Math.max(0, under * under - past * past)));
   const short = build === 'band' ? card.hole - (mid - around / 2) : 0;
   if (short > 0) wide = Math.min(wide, Math.sqrt(Math.max(0, under * under - short * short)));
-  const more = wide > 0 && mid > wide ? Math.asin(wide / mid) : 0;
+  // A notch that is closed where the line stands, however near the apex: the line runs the whole circle.
+  const more = wide > 0 && mid > wide ? Math.asin(wide / mid) : notch > 0 && wide > 0 ? Math.PI : 0;
   const half = Math.min(Math.PI, card.half + more);
   arcLine(dark, card.x, card.y, mid, card.dir - half, card.dir + half, around);
   arcLine(pale, card.x, card.y, mid, card.dir - half, card.dir + half, line);
@@ -1172,7 +1195,8 @@ function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: numbe
   }
 }
 
-// How many slices a round end of a lane is cut into where the band's head stands inside it.
+// How many slices a round end of a lane is cut into where the band's head stands inside it; and the most
+// strips a grown side beside a closed notch is laid in (front).
 const END_SLICES = 32;
 
 /**

@@ -332,7 +332,7 @@ export function fill(lay: Lay, card: Card, g: number, bands: Bands | null = null
  * `dir`: a kite from the apex to the apex grown by `g`, as two triangles on the chord between the feet of
  * the grown apex on the two sides.
  */
-function kite(lay: Lay, x: number, y: number, dir: number, b: number, g: number): void {
+export function kite(lay: Lay, x: number, y: number, dir: number, b: number, g: number): void {
   const cx = -Math.cos(dir);
   const cy = -Math.sin(dir);
   const chord = 2 * g * Math.cos(b);
