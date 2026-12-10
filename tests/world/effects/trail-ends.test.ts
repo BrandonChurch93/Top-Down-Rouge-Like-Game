@@ -6,7 +6,8 @@
 //
 // THE READING is made on the pack's own px: every frame as the packer cuts, trims and scales it of
 // assets-src/fx-trail/part.json (pipeline/art/pack.mjs, readPart, buildPart, at the pack's own px a L), and
-// the opacity drawn at a place is each laid picture's own alpha THERE times the opacity it was laid at, the
+// the opacity drawn at a place is each laid picture's own alpha THERE (read between its four px, as a screen
+// reads a sheet) times the opacity it was laid at, the
 // paints laid over each other as the screen lays them and the lights added on top. THE CONTROL is the same
 // painter with a book that holds the trail's frame alone: what the game drew before this cure.
 import { join } from 'node:path';
@@ -78,7 +79,12 @@ function alphaAt(p: Laid, px: number, py: number): number {
   const c = Math.cos(p.rot), s = Math.sin(p.rot);
   const u = ((px - p.x) * c + (py - p.y) * s) / p.sx + p.ax, v = (-(px - p.x) * s + (py - p.y) * c) / p.sy + p.ay;
   if (!(u >= 0 && u < 1 && v >= 0 && v < 1)) return 0;
-  return f.data[(Math.floor(v * f.height) * f.width + Math.floor(u * f.width)) * 4 + 3]! / 255;
+  // as the screen reads a sheet: between the four px round the place, and at a frame's edge its own edge px again (the pack
+  // repeats a frame's border outward: pipeline/art/lib/image.mjs, place)
+  const fx = u * f.width - 0.5, fy = v * f.height - 0.5;
+  const x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
+  const at = (x: number, y: number): number => f.data[(Math.min(f.height - 1, Math.max(0, y)) * f.width + Math.min(f.width - 1, Math.max(0, x))) * 4 + 3]! / 255;
+  return (at(x0, y0) * (1 - tx) + at(x0 + 1, y0) * tx) * (1 - ty) + (at(x0, y0 + 1) * (1 - tx) + at(x0 + 1, y0 + 1) * tx) * ty;
 }
 /** THE READING: the opacity drawn at a place, of everything laid in a picture. */
 function drawnAt(laid: readonly Laid[], px: number, py: number): number {
@@ -97,26 +103,60 @@ function grid(x0: number, y0: number, x1: number, y1: number, step = W / 16): [n
   for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) out.push([x + step / 3, y + step / 7]);
   return out;
 }
-/** A soft end laid, then mended: the two paints lie over each other and lose their product; a px of the pack is a 255th. */
-const MEND_LOSS = (CAP * TRAIL.body) ** 2 / 4 + (2 * CAP) / 255;
-/** The cap, with the 255ths two pictures of one place may round up by. */
-const CAP_AND_ROUNDING = CAP * (1 + 2 / 255);
+/** What the mend was lowered by for the packer's sharpening, at most, on the pack's own px (assets-src/fx-trail/cut_ends.py), as a share of the frame's alpha. */
+const MEND_LOWERED = (() => {
+  const of = (n: string): Uint8Array => FRAMES.get(`${TRAIL_PART}/${n}`)!.data;
+  let most = 0;
+  for (const [soft, mend] of [['soft-a', 'mend-a'], ['soft-b', 'mend-b']] as const) for (let i = 3; i < of('trail').length; i += 4) most = Math.max(most, of('trail')[i]! - of(soft)[i]! - of(mend)[i]!);
+  return most / 255;
+})();
+/** A soft end laid, then mended: the two paints lie over each other and lose their product; the mend is lowered where the packer sharpens; a px of the pack is a 255th. */
+const MEND_LOSS = (CAP * TRAIL.body) ** 2 / 4 + CAP * MEND_LOWERED + (2 * CAP) / 255;
+/**
+ * The cap, with a 255th for each picture that can share a place: a soft end, its mend, and the foot of the slope of a
+ * turn's piece beside them (each frame is rounded to whole 255ths by the packer, and a slope ends in less than one).
+ */
+const CAP_AND_ROUNDING = CAP * (1 + 3 / 255);
 
 const cured = trailFire(book, bright, CAP, STAMP, BAND);
 const before = trailFire(old, bright, CAP, STAMP, BAND);
 
 describe('the pieces of the ends and the turns', () => {
-  it('are cut of the trail by a script, a soft end and its mend the whole picture px for px, and the part names them', () => {
+  it('are cut of the trail by a script, a soft end and its mend no more than the whole picture on any px of the pack, and the part names them', () => {
     expect(trailPart.frames.map((f) => f.name)).toEqual(['trail', 'front', ...NEW]);
     for (const f of trailPart.frames) expect(f.from).toBe('original/t1_trail.png');
-    expect(ends.softAndMendAreTheTrail).toBe(true);
+    // in the folder a soft end and its mend are the trail px for px but where the mend was lowered for the packer's
+    // sharpening; ON THE PACK'S OWN PX, which is what the game draws, they are nowhere more than the trail's frame
+    // by more than the one 255th two rounded frames can be
+    expect(ends.softAndMendAreNoMoreThanTheTrail).toBe(true);
+    expect(ends.overOnThePack255ths).toBeLessThanOrEqual(1);
+    const px = (n: string): Packed => FRAMES.get(`${TRAIL_PART}/${n}`)!;
+    const whole = px('trail');
+    for (const sum of [['soft-a', 'mend-a'], ['soft-b', 'mend-b'], ['soft-ab', 'mend-a', 'mend-b']]) {
+      const parts = sum.map(px);
+      for (const part of parts) expect([part.width, part.height, part.wL, part.hL, part.ax, part.ay], sum.join(' + ')).toEqual([whole.width, whole.height, whole.wL, whole.hL, whole.ax, whole.ay]);
+      let over = 0, under = 0;
+      for (let i = 3; i < whole.data.length; i += 4) {
+        const d = parts.reduce((n, part) => n + part.data[i]!, 0) - whole.data[i]!;
+        over = Math.max(over, d);
+        under = Math.max(under, -d);
+      }
+      expect(over, sum.join(' + ')).toBeLessThanOrEqual(1);
+      expect(under, sum.join(' + ')).toBeLessThanOrEqual(ends.mendLowered['mend-a'].most);
+    }
     expect(ends.endPx * ends.endShare).toBe(ends.frame[0]);
     expect(TRAIL_ENDS.fanDeg).toBe(ends.fanDeg);
     for (const n of NEW) expect(FRAMES.has(`${TRAIL_PART}/${n}`), n).toBe(true);
     // a soft end keeps the picture's own place: its anchor is the trail's, on the seam
     for (const n of SOFT) expect(trailPart.frames.find((f) => f.name === n)!.anchor).toEqual(trailPart.frames[0]!.anchor);
     // the squares of the halves are painted from end to end (the painter draws them as long as their place is)
-    for (const n of ['side-a', 'side-b', 'tri-a', 'tri-b'] as const) expect(ends.pieces[n].paintedColumns).toEqual([0, ends.pieces[n].size[0]]);
+    for (const n of ['side-a', 'side-b'] as const) expect(ends.pieces[n].paintedColumns).toEqual([0, ends.pieces[n].size[0]]);
+    // a triangle and a wedge are cut of the square of their half: the painter draws them at that square's size
+    for (const h of ['a', 'b'] as const) {
+      expect(ends.pieces[`tri-${h}`].size).toEqual(ends.pieces[`side-${h}`].size);
+      expect(ends.pieces[`fan-${h}`].size[1]).toBe(ends.pieces[`side-${h}`].size[1]);
+      expect(ends.pieces[`side-${h}`].size[0]).toBe(ends.pieces[`side-${h}`].size[1]);
+    }
   });
 });
 
@@ -255,6 +295,8 @@ describe('the ends and the turns hold the cap', () => {
           const laid = picture(cured, list);
           let most = 0;
           for (const [x, y] of grid(x0 - W, y0 - W, x1 + W, y1 + W)) most = Math.max(most, drawnAt(laid, x, y));
+          // and round every joint, where the pieces of a turn lie edge on edge, at a quarter of that grid's step
+          for (const [jx, jy] of places.slice(1, -1)) for (const [x, y] of grid(jx - W, jy - W, jx + W, jy + W, W / 64)) most = Math.max(most, drawnAt(laid, x, y));
           expect(most).toBeLessThanOrEqual(CAP_AND_ROUNDING);
           expect(most).toBeGreaterThan(0.5 * CAP);
         }

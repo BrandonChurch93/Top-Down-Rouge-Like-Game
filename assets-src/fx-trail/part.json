@@ -77,13 +77,13 @@
     },
     {
       "name": "fan-a",
-      "anchor": [19, 142],
+      "anchor": [0, 142],
       "file": "pieces/fan-a.png",
       "from": "original/t1_trail.png"
     },
     {
       "name": "fan-b",
-      "anchor": [17, 0],
+      "anchor": [0, 0],
       "file": "pieces/fan-b.png",
       "from": "original/t1_trail.png"
     }
