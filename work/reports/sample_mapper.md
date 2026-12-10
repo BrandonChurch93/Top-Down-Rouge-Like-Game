@@ -6,6 +6,19 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## THE LEAD'S THREE ROWS THAT WAIT ON NOTHING (sm18): O1882 and O1627 built red first, O1554 found held; the list at its twenty-third text, 17 of the 74 lines stand (Dec 9, 2026, 10:13 PM MT, clock read)
+
+- ORDER, STATED: the lead's mail of 10:00 PM (sm18): by the keeper's rev 227 I own O1554, O1627 and O1882; a failing test first; ONE head over my last. The one line on the look sample went to the lead at 10:01 PM.
+- THE BRANCH: main `c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0` (round B1) merged under `agent/land-rules-grace` (`c6f3da2edcf387c347344711424ea7ace1cfa3ea`; the tree is main's with this report; no file of main's changed by the merge).
+- O1882, BUILT: red `eb13234f50eb7e032bbbcdee9ebb301f8a2163a6` (`tests/sim/enemies/land-rule-measures-by-name.test.ts`: another number is put in the view's place and the rule must follow it; 2 failed of 3), green `5e0d0297b9ed94b4b224f2fc62e6c8d3a93c72c0`: `glamourMeasures` (`src/sim/enemies/glamour.ts`) and `fileRelease` (`src/sim/enemies/formation.ts`) ask the data's view by the card's name and the measure's key (`landRuleAttackNumber`), no longer by place in a list. No number of the game is typed.
+- O1554, FOUND HELD, nothing built: main holds it in `tests/sim/enemies/glamour.hold.test.ts` (MEASURED 18 of 18 at 10:05 PM). The keeper of what is owed was told at 10:06 PM.
+- O1627, BUILT: red `cdc9d16a29146bdacc015d22f038fd4cf30ff3aa`, green `77ab9b39505aa450cf8a70998e44f2bf049096be`, the head. FOUND: the one cut-short of a ruled Giant Ram in play is the knight's Rise again (`BossModule.rest`); the boss says no end of it, by the seam's own word. MEASURED before the cure in the real loop: the rule counted the giant on 119 of the 119 ticks from the Rise to its next card; after the cure on none.
+- PICK in O1627 (`game-plan/ENEMIES-behaviours.md` l.605, "each through the end of its pattern", names the end and not who says it; `game-plan/ENEMIES-bosses.md` l.196): a lane laid whose body's act (the contract's E15, `Enemy.act`) says 'move' was cut short; the rule's next tick closes the lane and the axis with it. An act not written reads as 'move', as the contract says. To undo: `cutShort` and its one line in `giantLanes`. The old net (the giant's next asking closes an open lane) stays.
+- MEASURED by me, each run alone: the two files of the giant's Ram 50 of 50; then 20 files of the land rules, the boss's askings and the boss's rest together, 438 of 438, exit 0; `npx tsc --noEmit` exit 0 with no line.
+- NOT RUN: the whole `npm test`, `tools/plan-values.mjs --check`, `npm run build`, any browser; no file outside those 20 was run after the change.
+- STATED, for their owners, not mine to edit: the header comments of `tests/data/land-rule-attacks-in-play.test.ts` and `tests/data/role-names.test.ts` still describe the two PICKs as read by place.
+- THE LOOK SAMPLE, unchanged since 8:59 PM: text 23 at `b526952eba89611e85d8b97c88cdbe3652bcc170` on `agent/look-sample`; 17 lines stand; the latest forecast about 11:45 PM (STATED by the app builder); nothing new on a main.
+
 ## The list at its twenty-first text: three ONE heads handed in, the latest forecast moved to about 11:45 PM; 17 of the 74 lines stand (Dec 9, 2026, 8:37 PM MT, clock read)
 
 - DONE: text 21 of the list at `3d4fd34ef00fbfc9aa3a812ae131f6afdf4ac428` on `agent/look-sample`; the lead mailed at 8:36 PM because the latest time moved.
