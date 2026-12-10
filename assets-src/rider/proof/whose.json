@@ -1,0 +1,529 @@
+{
+ "note": "MADE BY assets-src/rider/whose.py of the cuts of whose.mjs (scratch, never committed).",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "quality": 92,
+ "replay": "replays/la1-1-none-seed-0.json",
+ "base": "/public/assets/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "window": "wide",
+ "width": 1920,
+ "height": 1080,
+ "boxL": [
+  -1.3,
+  -1.8,
+  1.3,
+  0.5
+ ],
+ "cut": {
+  "w": 272,
+  "h": 240,
+  "pxPerL": 104.51999437985268
+ },
+ "proved": [
+  {
+   "what": "still",
+   "step": 4383,
+   "tick": 4283,
+   "laidInTheCut": 46,
+   "firstInTheRenderOrder": {
+    "Graphics": 0,
+    "floor-la1/base": 5,
+    "floor-la1/wear_a": 17,
+    "floor-la1/wear_b": 19,
+    "floor-la1/wear_c": 25,
+    "floor-la1/paving_a_p2": 112,
+    "floor-la1/paving_a_p4": 113,
+    "floor-la1/wear_e": 125,
+    "fx-censer/curls": 211,
+    "smoke cap shown": 213,
+    "body-common/shadow": 222,
+    "body-la1-boar-raider/move-1": 223,
+    "body-la1-gargoyle-hound/move-1": 225,
+    "fx-bulwark/wave": 226,
+    "body-la1-gargoyle-hound/move-2": 229,
+    "status-mark/bleed": 258,
+    "status-mark/chill": 259,
+    "mount-destrier/tail-1": 264,
+    "mount-destrier/edge-tail-1": 265,
+    "mount-destrier/horse-gallop-4": 266,
+    "mount-destrier/edge-horse-gallop-4": 267,
+    "mount-destrier/frost-1-horse-gallop-4": 268,
+    "mount-destrier/mane-2": 269,
+    "mount-destrier/edge-mane-2": 270,
+    "rider/cape-2": 271,
+    "rider/edge-cape-2": 272,
+    "rider/knight": 273,
+    "rider/edge-knight": 274,
+    "ui-kit/health_track": 275,
+    "ui-kit/health_fill": 276,
+    "ui-kit/health_rim": 277
+   },
+   "shapesByCodeInTheCut": [
+    {
+     "n": 200,
+     "x": 181,
+     "y": -4,
+     "w": 43,
+     "h": 65,
+     "alpha": 0.18
+    },
+    {
+     "n": 201,
+     "x": 181,
+     "y": -2,
+     "w": 41,
+     "h": 63,
+     "alpha": 0.21
+    },
+    {
+     "n": 202,
+     "x": 182,
+     "y": -1,
+     "w": 40,
+     "h": 61,
+     "alpha": 0.27
+    },
+    {
+     "n": 203,
+     "x": 182,
+     "y": 1,
+     "w": 39,
+     "h": 60,
+     "alpha": 0.37
+    },
+    {
+     "n": 204,
+     "x": 186,
+     "y": 1,
+     "w": 34,
+     "h": 55,
+     "alpha": 0.2
+    },
+    {
+     "n": 205,
+     "x": 186,
+     "y": 3,
+     "w": 32,
+     "h": 53,
+     "alpha": 0.24
+    },
+    {
+     "n": 206,
+     "x": 186,
+     "y": 5,
+     "w": 31,
+     "h": 50,
+     "alpha": 0.32
+    },
+    {
+     "n": 207,
+     "x": 187,
+     "y": 7,
+     "w": 30,
+     "h": 48,
+     "alpha": 0.47
+    },
+    {
+     "n": 260,
+     "x": 213,
+     "y": 180,
+     "w": 6,
+     "h": 6,
+     "alpha": 1
+    },
+    {
+     "n": 261,
+     "x": 214,
+     "y": 181,
+     "w": 3,
+     "h": 3,
+     "alpha": 1
+    }
+   ],
+   "nearByTheRules": [
+    {
+     "id": 207,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.5685155683270855,
+     "dy": -0.2123798653183524,
+     "hp": 21.633333333333333
+    },
+    {
+     "id": 204,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.8075743259373453,
+     "dy": 0.4801519491684303,
+     "hp": 2.173499999999997
+    },
+    {
+     "id": 206,
+     "body": "enemy_la1_boar_raider",
+     "dx": -1.0498828011982333,
+     "dy": -0.5465962345277706,
+     "hp": 8.653333333333332
+    },
+    {
+     "id": 200,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 1.4633749307239468,
+     "dy": 0.9047924054594993,
+     "hp": 21.586666666666666
+    },
+    {
+     "id": 184,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 1.1947575843022866,
+     "dy": 1.5116337023640494,
+     "hp": 21.47
+    },
+    {
+     "id": 189,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 1.5227605243816917,
+     "dy": 1.7597510619642165,
+     "hp": 4.409466666666669
+    },
+    {
+     "id": 196,
+     "body": "enemy_la1_boar_raider",
+     "dx": 0.48333360587542007,
+     "dy": 2.3292755800220064,
+     "hp": 8.625333333333334
+    },
+    {
+     "id": 190,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.9300202321108584,
+     "dy": 2.45118940344973,
+     "hp": 21.51666666666667
+    },
+    {
+     "id": 202,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": -2.3559228824658316,
+     "dy": 1.2757241217900166,
+     "hp": 21.61
+    },
+    {
+     "id": 177,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": -0.4791446431448092,
+     "dy": 2.852590380790968,
+     "hp": 5.233444444444441
+    },
+    {
+     "id": 182,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.635447623129866,
+     "dy": 2.825189457575199,
+     "hp": 3.7147999999999985
+    }
+   ],
+   "dangerMarksNear": [],
+   "stills": [
+    {
+     "tag": "blade-away",
+     "off": [],
+     "blade": true,
+     "pixelsThatDifferFromTheWhole": 635,
+     "boxOfTheDifferenceInTheCut": [
+      181,
+      2,
+      214,
+      61
+     ],
+     "fewerLaidInTheCut": 8,
+     "sha256": "9247c80e193775f571ab9d78ab95049b6b2e873108198e809b79df06f8a30198"
+    },
+    {
+     "tag": "no-status",
+     "off": [
+      "status-mark/*"
+     ],
+     "blade": false,
+     "pixelsThatDifferFromTheWhole": 432,
+     "boxOfTheDifferenceInTheCut": [
+      198,
+      88,
+      235,
+      186
+     ],
+     "fewerLaidInTheCut": 0,
+     "sha256": "2312c63281ec959fe791a5a8a505674713cd1d4741b6e7c8d60356f1b7246423"
+    },
+    {
+     "tag": "no-knight",
+     "off": [
+      "mount-destrier/*",
+      "rider/*"
+     ],
+     "blade": false,
+     "pixelsThatDifferFromTheWhole": 12502,
+     "boxOfTheDifferenceInTheCut": [
+      42,
+      48,
+      236,
+      197
+     ],
+     "fewerLaidInTheCut": 0,
+     "sha256": "89e5848f1c5a4a1ba9fbf6cab42c3ba2c39ebe0419491ed971be26f2caca1154"
+    }
+   ]
+  },
+  {
+   "what": "hit",
+   "step": 4384,
+   "tick": 4284,
+   "laidInTheCut": 195,
+   "firstInTheRenderOrder": {
+    "Graphics": 0,
+    "floor-la1/base": 5,
+    "floor-la1/wear_a": 18,
+    "floor-la1/wear_b": 20,
+    "floor-la1/wear_c": 26,
+    "floor-la1/paving_a_p2": 113,
+    "floor-la1/paving_a_p4": 114,
+    "fx-censer/curls": 212,
+    "smoke cap shown": 214,
+    "body-common/shadow": 223,
+    "body-la1-boar-raider/move-1": 224,
+    "body-la1-gargoyle-hound/move-2": 226,
+    "fx-bulwark/wave": 227,
+    "status-mark/bleed": 259,
+    "status-mark/chill": 260,
+    "mount-destrier/tail-1": 265,
+    "mount-destrier/horse-gallop-4": 277,
+    "mount-destrier/flash-frost-1-horse-gallop-4": 289,
+    "mount-destrier/mane-2": 301,
+    "rider/cape-2": 313,
+    "rider/knight": 325,
+    "mount-destrier/edge-tail-1": 410,
+    "mount-destrier/edge-horse-gallop-4": 412,
+    "mount-destrier/frost-1-horse-gallop-4": 413,
+    "mount-destrier/edge-mane-2": 415,
+    "rider/edge-cape-2": 417,
+    "rider/edge-knight": 419,
+    "ui-kit/health_track": 426,
+    "ui-kit/health_fill": 427,
+    "ui-kit/health_rim": 428
+   },
+   "shapesByCodeInTheCut": [
+    {
+     "n": 201,
+     "x": 181,
+     "y": -4,
+     "w": 43,
+     "h": 65,
+     "alpha": 0.18
+    },
+    {
+     "n": 202,
+     "x": 181,
+     "y": -2,
+     "w": 41,
+     "h": 63,
+     "alpha": 0.21
+    },
+    {
+     "n": 203,
+     "x": 182,
+     "y": -1,
+     "w": 40,
+     "h": 61,
+     "alpha": 0.27
+    },
+    {
+     "n": 204,
+     "x": 182,
+     "y": 1,
+     "w": 39,
+     "h": 60,
+     "alpha": 0.37
+    },
+    {
+     "n": 205,
+     "x": 185,
+     "y": 1,
+     "w": 34,
+     "h": 55,
+     "alpha": 0.2
+    },
+    {
+     "n": 206,
+     "x": 186,
+     "y": 3,
+     "w": 32,
+     "h": 53,
+     "alpha": 0.24
+    },
+    {
+     "n": 207,
+     "x": 186,
+     "y": 5,
+     "w": 31,
+     "h": 50,
+     "alpha": 0.32
+    },
+    {
+     "n": 208,
+     "x": 186,
+     "y": 7,
+     "w": 30,
+     "h": 48,
+     "alpha": 0.47
+    },
+    {
+     "n": 261,
+     "x": 209,
+     "y": 181,
+     "w": 6,
+     "h": 6,
+     "alpha": 1
+    },
+    {
+     "n": 262,
+     "x": 211,
+     "y": 183,
+     "w": 3,
+     "h": 3,
+     "alpha": 1
+    }
+   ],
+   "nearByTheRules": [
+    {
+     "id": 207,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.4901101758770343,
+     "dy": -0.15774847904553013,
+     "hp": 21.633333333333333
+    },
+    {
+     "id": 204,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.7827349199029197,
+     "dy": 0.4948093417216164,
+     "hp": 2.173499999999997
+    },
+    {
+     "id": 206,
+     "body": "enemy_la1_boar_raider",
+     "dx": -1.0389470047761593,
+     "dy": -0.4685656317511633,
+     "hp": 8.653333333333332
+    },
+    {
+     "id": 200,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 1.432703792481477,
+     "dy": 0.9132933788831199,
+     "hp": 21.586666666666666
+    },
+    {
+     "id": 184,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 1.171329190277815,
+     "dy": 1.5199273726067375,
+     "hp": 21.47
+    },
+    {
+     "id": 189,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 1.4972331254788056,
+     "dy": 1.8213367449570796,
+     "hp": 4.409466666666669
+    },
+    {
+     "id": 196,
+     "body": "enemy_la1_boar_raider",
+     "dx": 0.45028360605245954,
+     "dy": 2.3515749998253366,
+     "hp": 8.625333333333334
+    },
+    {
+     "id": 190,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.9101948112849421,
+     "dy": 2.4597474343122734,
+     "hp": 21.51666666666667
+    },
+    {
+     "id": 202,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": -2.335603326657569,
+     "dy": 1.310060929794023,
+     "hp": 21.61
+    },
+    {
+     "id": 182,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": 0.6177265181012128,
+     "dy": 2.835868076958011,
+     "hp": 3.7147999999999985
+    },
+    {
+     "id": 177,
+     "body": "enemy_la1_gargoyle_hound",
+     "dx": -0.5022702802914267,
+     "dy": 2.860896837204322,
+     "hp": 5.233444444444441
+    }
+   ],
+   "dangerMarksNear": [],
+   "stills": [
+    {
+     "tag": "blade-away",
+     "off": [],
+     "blade": true,
+     "pixelsThatDifferFromTheWhole": 634,
+     "boxOfTheDifferenceInTheCut": [
+      181,
+      1,
+      214,
+      61
+     ],
+     "fewerLaidInTheCut": 8,
+     "sha256": "f9a0a511bccae3740108f4b02f69ecaca135d195b759a249fa096d6a08bcfee2"
+    },
+    {
+     "tag": "no-status",
+     "off": [
+      "status-mark/*"
+     ],
+     "blade": false,
+     "pixelsThatDifferFromTheWhole": 362,
+     "boxOfTheDifferenceInTheCut": [
+      194,
+      94,
+      231,
+      188
+     ],
+     "fewerLaidInTheCut": 0,
+     "sha256": "c2179bdc4df287ebc01dae3d0f3e8bc65626d140b58452e7c0e37e14a267f9d8"
+    },
+    {
+     "tag": "no-knight",
+     "off": [
+      "mount-destrier/*",
+      "rider/*"
+     ],
+     "blade": false,
+     "pixelsThatDifferFromTheWhole": 17138,
+     "boxOfTheDifferenceInTheCut": [
+      16,
+      48,
+      225,
+      200
+     ],
+     "fewerLaidInTheCut": 0,
+     "sha256": "f18c623702750a83282268959d283daa7147917f3e73d14b9ecb33965e163ff0"
+    }
+   ]
+  }
+ ],
+ "sheet": {
+  "file": "assets-src/rider/proof/Dusk Knight - whose picture stands by the knight at his first hit, stills with the layers turned off, computer - 2218x1581.jpg",
+  "bytes": 976018,
+  "sha256": "ff9b881c532baf65f1f7f7a69047986822494f963e66fbdecf6b1c3e383ddf2e"
+ }
+}

@@ -4,7 +4,8 @@
 // wider or taller than the most a side may be, each what the script gives; EACH IS BOUND AS A ROW OF ITS WINDOW'S
 // FAMILY, `art.title.<family>`, carrying the word `window` (the screens' reader: src/ui/kit-register.ts, WINDOW_KEY,
 // on agent/screens-3-ring b2f2ada87: a row whose `window` does not hold the window's family is not loaded at all),
-// so that a window fetches and decodes ONE painting; and the default rider's cut on clear, `art.title.rider`, is a
+// so that a window fetches and decodes ONE painting; and the rider, `art.title.rider` (the knight painter's picture
+// from KIT 122, the cut on clear of the approved KN1-1 before it: ui_kit.rider.test.ts), is a
 // row of every window ("the rider IS a layer", game-plan/SCREENS-menus.md l.86, l.116, l.624; LR382). All are held
 // `menus`: no ride holds one. The placeholders of the carried layouts stand for the rows (TITLE_STOOD_FOR) until the
 // screens name them (kit/REQUESTS.md R132).
@@ -43,8 +44,6 @@ const RIDER = 'art.title.rider';
 /** The placeholders of the carried layouts that the rows stand for until the screens name them. */
 const paintingAt = (family: string) => `PLACEHOLDER ART OWED: Title painting, ${pxOf(family).join(' x ')} px`;
 const RIDER_AT = 'rider layer (knight; Greatsword rider owed)';
-/** The picture Brandon approved for the knight on the horse, KN1-1, in the planning record. */
-const APPROVED = 'references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png';
 
 type Bind = { piece: string; take: string; take_from?: string; status: string; why: string; window?: string };
 type Part = { file: string; size: [number, number]; kind: string; status?: string; hold?: string; window?: string | string[]; from?: string; asked_by?: string[] };
@@ -152,11 +151,13 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
     }
   }, READS_MS);
 
-  it('holds the default rider as one cut on clear of the approved knight KN1-1, a row of every window, held with the menus', () => {
-    const b = binds[RIDER]!, row = parts[RIDER]!;
+  it('holds the rider as one row of every window, held with the menus, the layer\'s box in every family of the shape of his inner box (KIT 122: the knight painter\'s picture, ui_kit.rider.test.ts)', () => {
+    // KIT 122: the row held the cut on clear of the approved KN1-1 from KIT 60; it holds the knight painter's picture
+    // of the Title's rider now, bound from his folder (tests/world/kit/ui_kit.rider.test.ts holds the bind, the bleed
+    // and where he stands on each painting). What stays held here: one row, no window's word, the menus' hold, the
+    // layer that stands for it, and the layer's box.
+    const b = binds[RIDER]!, row = parts[RIDER]! as Part & { bleed?: { left: number; top: number; right: number; bottom: number } };
     expect(b, RIDER).toBeDefined();
-    expect(b.piece).toBe(`pieces/${RIDER}.png`);
-    expect(b.take_from).toBe(APPROVED);
     expect(b.status).toBe('not approved');
     expect(b.window).toBeUndefined();
     expect(row, RIDER).toBeDefined();
@@ -164,18 +165,16 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
     expect(row.kind).toBe('piece');
     expect(row.status).toBe('not approved');
     expect(row.hold).toBe(HOLDS.at(-1));
-    // the take is the approved picture, byte for byte, where the planning record is in the tree
-    const take = join(ROOT, SRC, b.take);
-    expect(existsSync(take)).toBe(true);
-    if (existsSync(join(ROOT, APPROVED))) expect(readFileSync(take).equals(readFileSync(join(ROOT, APPROVED)))).toBe(true);
-    // the layer's box in every family is of the cut's shape (the cut is laid whole, not pulled out of shape)
+    expect(existsSync(join(ROOT, SRC, b.take))).toBe(true);
     expect((TITLE_STOOD_FOR as Record<string, string>)[RIDER_AT]).toBe(RIDER);
     // The Defeat's list holds none of the Title's: the app's binder holds its own list to it (tests/app/defeat-art.test.ts).
     expect(Object.keys(STOOD_FOR as Record<string, string>).filter((n) => Object.hasOwn(TITLE_STOOD_FOR as Record<string, string>, n))).toEqual([]);
     const at = standing(RIDER_AT);
     expect([...at.shapes].sort()).toEqual([...FAMILIES].sort());
     expect(row.asked_by).toEqual([...at.screens].sort());
-    const [w, h] = row.size;
+    // the layer's box in every family is of the shape of the picture less its bleed (the picture is laid whole in it, not pulled out of shape, its bleed outside it)
+    expect(row.bleed, RIDER).toBeDefined();
+    const w = row.size[0] - row.bleed!.left - row.bleed!.right, h = row.size[1] - row.bleed!.top - row.bleed!.bottom;
     for (const screen of at.screens) {
       for (const f of readdirSync(join(ROOT, LAYOUTS, screen)).filter((n) => n.endsWith('.json'))) {
         const layout = read(`${LAYOUTS}/${screen}/${f}`) as { elements?: (El & { box?: number[] })[] };

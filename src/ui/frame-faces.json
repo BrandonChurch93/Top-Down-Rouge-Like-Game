@@ -11,6 +11,7 @@
   "plate.row": {"size": [748, 176], "top": 9.0, "foot": 10.0},
   "well.art.field": {"size": [564, 540], "top": 12.0, "foot": 13.0},
   "well.art.field.chosen": {"size": [564, 540], "top": 14.5, "foot": 13.0},
-  "well.art.field.locked": {"size": [564, 540], "top": 13.0, "foot": 13.0}
+  "well.art.field.locked": {"size": [564, 540], "top": 13.0, "foot": 13.0},
+  "well.lined": {"size": [100, 100], "top": 3.0, "foot": 3.0}
  }
 }

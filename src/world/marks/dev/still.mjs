@@ -14,7 +14,8 @@
 //   --crimson-edge install-crimson.ts: the look in use with the approved picture's crimson outer edge.
 //   --swept        install-swept.ts: the game's own page, every lane painted as the footprint `boltLine`.
 //   --word <w>     install-word.ts: the game's own page, every mark of the look `neutral` painted as the
-//                  neutral family <w> (spark, aura, spot, bracket), with [--size <L>] its radius, [--box
+//                  neutral family <w> (spark, aura, spot, bracket, or an aura that says which it is: aura.howl,
+//                  aura.toll, aura.sun, aura.chime), with [--size <L>] its radius, [--box
 //                  <long>x<thick>] [--turn <deg>] a box in its place, [--as solid] the tan, [--t <share>],
 //                  [--shift <dx>x<dy>] the mark that far (L) from its place.
 //   --line <show>  install-line.ts: the game's own page with the game's own pale line (the second item of a

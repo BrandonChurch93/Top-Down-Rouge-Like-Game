@@ -1,0 +1,17 @@
+{
+ "note": "Written by hand; read by lay.py and look.py. The look of ribbon.card on a Level Up card: which layouts, which elements, which style of the kit for the word. `folder` the layouts' folder; `moment` the moment of the screen `screen` (the one moment whose cards hold the four state tags the game has today: New, Evolve Ready, Mutation, Held; STAND-INS l.312 names a fifth, Found, which no layout of the game holds today); `layouts` its files for the computer and the iPad at Text 100; `windows` the judged window (config/showcase.json) each is drawn in; `tags` the elements' names; `stand_in` the part they are drawn as today; `ink` the kit's style (src/data/ui/styles.json) the word is drawn in on the cream; `zoom` the sheet's enlargement, in whole times; `pad` px of the still kept round a tag on the sheet; `differ` of 255, a channel: over it a px of the two stills differs; `grow` px by which what differs is grown before it is gathered into tags; `face_brighter_than` and `ink_darker_than`, luma of 255: the px of a drawn tag read as its face and as its word's ink.",
+ "screen": "level_up",
+ "moment": "hand_held_card",
+ "folder": "src/ui/layouts/level_up",
+ "layouts": ["hand_held_card_computer", "hand_held_card_ipad"],
+ "windows": {"wide": "hand_held_card_computer", "ipad": "hand_held_card_ipad"},
+ "tags": ["badge New", "badge Evolve Ready", "badge Mutation", "badge Held"],
+ "stand_in": "pill.dark.plain",
+ "ink": "ink_text",
+ "zoom": 3,
+ "pad": 14,
+ "differ": 8,
+ "grow": 2,
+ "face_brighter_than": 200,
+ "ink_darker_than": 60
+}
