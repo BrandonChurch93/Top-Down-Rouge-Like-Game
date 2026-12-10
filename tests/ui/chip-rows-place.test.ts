@@ -45,12 +45,13 @@
 //     the plan's, and what is asked here is the reading under which the lines agree: on the iPad and the
 //     computer no row of chips pans at a larger Text size that holds at the least.
 //
-// WHAT STANDS RED (the last two tests): LR489 (107)(b). The carried files are the witnesses: each file that
-// names its row's own place (`scroll_x`) stands its lit chip whole in the window and clear of the fades it
-// names, flush on one of them: the least move that clears the fade (the third test, green, measures that of the
-// files alone). The game moves a row of chips the least that shows the chip whole in the WINDOW (src/ui/compose.ts,
-// a control's `reach`: "A row of chips has heads alone, so no chip has a site, and the row keeps its own rule"),
-// so the chip it brings stands flush on the window's edge, under the fade, by the fade's whole width.
+// WHAT STOOD RED AT 213f548f (the last two tests) AND IS BUILT OVER IT: LR489 (107)(b). The carried files are
+// the witnesses: each file that names its row's own place (`scroll_x`) stands its lit chip whole in the window
+// and clear of the fades it names, flush on one of them: the least move that clears the fade (the third test
+// measures that of the files alone). BEFORE THE GREEN the game moved a row of chips the least that showed the
+// chip whole in the WINDOW (src/ui/compose.ts, a control's `reach`), so the chip it brought stood flush on the
+// window's edge, under the fade, by the fade's whole width: in all 10 witnesses, and in 1,177 of the 2,264
+// places of the last test. THE GREEN is src/ui/compose.ts `clearOfFade` (the builder's YES of 5:54 AM MT).
 // EVERY CHIP MAY BE THE LIT ONE (the binders move the lit look among the file's chips: src/ui/binders/
 // codex_armoury.ts, codex_bestiary.ts), and a chip's `reach` is the one road by which the game brings it: as
 // its screen opens (src/app/inputs/lists.ts `openedAt`, the chip PICKED) and under the keys' focus (`placesFor`).
@@ -62,9 +63,9 @@
 //     the note at the head of LR304 is to say in words that it speaks of a row that holds at the least Text size
 //     is THE LEAD'S, a word of the plan; no file of the game waits on it.
 //   - (107)(b), met under the two rows: A CURE OF THE GAME, the screens app builder's: a chip's `reach` in
-//     src/ui/compose.ts (one hand a file, his; this hand edits no file of the game for these rows). No binder
-//     is owed a change by this measure (src/ui/binders/codex_armoury.ts and codex_bestiary.ts, the screens
-//     helpers', move the lit look among the file's chips and name no place), and no layout (carried).
+//     src/ui/compose.ts, lent to this hand by his YES of 5:54 AM MT and built. No binder is owed a change by
+//     this measure (src/ui/binders/codex_armoury.ts and codex_bestiary.ts, the screens helpers', move the lit
+//     look among the file's chips and name no place), and no layout (carried).
 //   - NOT ASKED HERE, printed alone by the last test: which sides the composer TELLS the painter to fade once a
 //     row has been moved ((107)(a): "at each side where more of it lies"; the composer tells the file's own two
 //     widths wherever the row stands). A thing met, the builder's to rule.
