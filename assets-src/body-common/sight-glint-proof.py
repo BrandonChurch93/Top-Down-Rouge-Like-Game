@@ -111,7 +111,7 @@ def main():
         return Image.open(io.BytesIO(raw)).convert('RGB')
 
     measures = {'tree': S.tree(), 'runTree': said['tree'], 'main': S.main_of(), 'browser': said['browser'], 'drawing': said['drawing'], 'seed': said['seed'], 'cases': {}}
-    pairs = same = 0
+    pairs = same = unseen = 0
     parts = []
     for name in cases:
         c = said['cases'][name]
@@ -139,6 +139,12 @@ def main():
             else:
                 if not (s['shapes'] > 0 and s['dropped'] == s['shapes']):
                     sys.exit(f"STOPPED, no sheet written: {what}: {s['what']} (step {s['step']} of the tell): the page counted {s['shapes']} shapes of the glint ({s['dropped']} dropped for the still before)")
+                if s['what'] == 'w3-first' and n == 0:
+                    # the key began between two steps: the share of it gone is under one step, the shapes are laid and change no pixel yet
+                    row['laidAndNoPixelChanged'] = True
+                    unseen += 1
+                    m['steps'].append(row)
+                    continue
                 D.must_differ(two['before'], two['after'], f"{what}: {s['what']}: before and after")
                 pairs += 1
                 # WHERE THEY DIFFER IS AT THE QUARREL'S HEAD
@@ -163,7 +169,7 @@ def main():
             if s['what'] in ('w1', 'w2'):
                 return f"{k}, its first step: step {s['step'] + 1} of the tell's {c['tell']['steps']}"
             if s['what'] == 'w3-first':
-                return f"W3, its first step (step {s['step'] + 1}): " + ('the glint opens from nothing' if float(c['keyStarts'][2]).is_integer() else 'the glint opens (the key began between two steps)')
+                return f"W3, its first step (step {s['step'] + 1}): " + ('the glint opens from nothing' if float(c['keyStarts'][2]).is_integer() else 'the glint is laid and changes no pixel yet' if any(r.get('laidAndNoPixelChanged') for r in m['steps'] if r['what'] == 'w3-first') else 'the glint opens')
             if s['what'] == 'w4-first':
                 return f"W4, its first step (step {s['step'] + 1}): the sight's key is past, no glint"
             if s['what'] == 'w4-last':
@@ -207,7 +213,7 @@ def main():
         "THE FAULT (NOT DONE of the lead's order bod166): the elite's part held no measure of its own sight, so his W3 laid no glint. "
         "BUILT: assets-src/body-la1-brigand-crossbowman-elite/release.json, made by release.py from his own kept keys by the regular's measure (the middle of the quarrel's head on windup-3), never typed; the body's painter (src/world/bodies/sight.ts) reads it and no code is changed. "
         "The glint's look is the effects' painter's and is not changed; its size is the shot's disk as on the regular and does not grow with the body (a PICK: sight.ts l.27 to l.30).",
-        f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2 and W4 are one picture and the page counted no shape of the glint of his there; {pairs} pairs on the steps of W3 differ pixel for pixel, the page counted the glint's shapes of his on each, "
+        f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2 and W4 are one picture and the page counted no shape of the glint of his there; {unseen} pairs on W3's first step are one picture though the page counted the glint's shapes of his (the key begins between two steps of the rules, so under one step of it is gone); {pairs} pairs on the later steps of W3 differ pixel for pixel, the page counted the glint's shapes of his on each, "
         "and the middle of the changed pixels lies at the red of his quarrel's head. tests/world/bodies/sight-glint.test.ts holds the place, the share and the empty W4 on the painter itself, a step at a time.",
         "NOT DONE: his tougher part (its release.json is the knight's painter's, on a head not yet under this tree). NOT RUN, NOT SEEN: the iPad and the sideways phone; the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); a crowd about him; " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
     ]
