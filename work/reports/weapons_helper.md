@@ -80,6 +80,21 @@ judged/la1-10-all-seed-20261203-ipad.json: level LA1.10; fights at 300, 600, 900
   levels 3 to 9, 300 on levels 1, 2 and 10), and the ambush's second time is the second boss's on levels 3 to 9.
   So a player meets it at the first boss of every level. UNKNOWN: any level I did not play (the five rides are of
   LA1.1, LA1.5, LA1.8, LA1.10 and LA7.5).
+- THE GRID OVER ALL EIGHTY LEVELS, MEASURED 11:50 AM MT (a second scratch, not kept, no ride: for every level of
+  the data, each kind's times `ev_<kind>_first_s` plus whole periods `ev_<kind>_every_s`, beside each fight that is
+  not the last; a time counts where it lies in the `ev_boss_clear_s` before the fight's second or on it; 1 passed):
+
+```
+levels 80; levels whose first fight (not the last) has a kind's time in (atS - ev_boss_clear_s, atS]: 80
+16 levels (LA1.1, LA1.2, LA2.1, LA2.2, ...): fights 300, 600 (last) | fight 0 at 300: stampede due 300; fight 0 at 300: ambush due 300
+56 levels (LA1.3, LA1.4, LA1.5, LA1.6, ...): fights 210, 420, 600 (last) | fight 0 at 210: stampede due 210; fight 1 at 420: ambush due 420
+8 levels (LA1.10, LA2.10, LA3.10, LA4.10, ...): fights 300, 600, 900 (last) | fight 0 at 300: stampede due 300; fight 0 at 300: ambush due 300
+```
+
+  So on 80 of 80 levels the stampede's time is the very second of the first boss's warning, and on the 56 levels
+  of three fights the ambush's is the second boss's. Not counted here: a kind told late by the gap that then waits
+  in the clear window (the ring due 390, told one tick after the 420 boss in the ride of LA1.5 above). UNKNOWN: a
+  play of any level but the five rides'.
 
 ### 2. THE FAILING TEST ALONE
 
