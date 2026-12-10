@@ -43,17 +43,21 @@
 //    the health whole, from 0 to 1, as the receipt's own bar reads it (src/ui/binders/results.ts). To undo:
 //    one line here and the map's reader.
 //
-// NOT DONE here, each owed with the screens that show it: the Runner's escape record (G4), the deeds' progress
-// and their grants (G5). The NEW mark of a mount won is written here (`fresh`); no screen shows it on a mount
-// or takes it out yet (the Stable's, its binder's owner's). The doors of Main earned are the core's (`earnDoors`).
+// THE DEEDS' PROGRESS AND THEIR GRANTS (OWED O2722; l.101, G5) are laid last, by src/app/deeds.ts, on the
+// account as the lines below leave it: six of the nine deeds; the three it does not build are named there.
+//
+// NOT DONE here, owed with the screens that show it: the Runner's escape record (G4). The NEW mark of a mount
+// won is written here (`fresh`); no screen shows it on a mount or takes it out yet (the Stable's, its binder's
+// owner's). The doors of Main earned are the core's (`earnDoors`).
 import { buildData, stepHz } from '../sim/contract/index';
 import type { RunEnd, State } from '../sim/contract/index';
 import { receiptOf } from '../sim/field/index';
+import { CLEAR, layDeeds } from './deeds';
 import { knownIds, landCode } from './save/index';
-import type { Json, RideTallies, Settlement } from './save/index';
+import type { Account, Json, Receipt, RideTallies, Settlement } from './save/index';
 
-/** The route of a level won, as the rules name it (src/sim/contract/types.ts, EndRoute). */
-export const CLEAR: RunEnd['route'] = 'clear';
+/** The route of a level won, as the rules name it (its one home is src/app/deeds.ts, whose receipts read it too). */
+export { CLEAR };
 
 /**
  * The settlement of an ended ride. `state` is the rules' state at the end (its `run.end` is the report);
@@ -66,6 +70,32 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
   const won = lordWon(state, end);
   const ending = endingOwed(state, end);
   const lost = lordLost(state);
+  /** The tallies, the clear, the mount won and the presentation owed. */
+  const lay = (draft: Account, receipt: Receipt): void => {
+    // The tallies, on every terminal route (G5).
+    const name = String(start.level), survived = state.clock.wave / stepHz();
+    if (knownIds().levels.has(name) && survived > (draft.records.longest[name] ?? 0)) draft.records.longest[name] = survived;
+    for (const [body, count] of Object.entries(tallies?.slain ?? {})) {
+      if (knownIds().bestiary.has(body) && count > 0) draft.records.bestiary[body] = (draft.records.bestiary[body] ?? 0) + count;
+    }
+    // The lord's best of a lost fight: the lesser share alone, a tie keeps (G7).
+    if (lost !== null && land !== null && knownIds().lands.has(land) && lost < (draft.records.lord_best[land] ?? Infinity)) draft.records.lord_best[land] = lost;
+    // A level won is a level cleared, once (the save refuses a level named twice).
+    if (end.route !== CLEAR || land === null) return;
+    const done = draft.clears[land] ?? [];
+    if (!done.includes(level)) draft.clears[land] = [...done, level].sort((a, b) => a - b);
+    if (won === null) return;
+    // A mount won is NEW from the win (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it); one the profile
+    // holds is not won again (l.89, F6), so its mark, once taken out by the screen that showed it, stays out.
+    if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) {
+      draft.unlocks.mounts.push(won.mount);
+      if (!draft.fresh.includes(won.mount)) draft.fresh.push(won.mount);
+    }
+    // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
+    if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
+  };
+  // The ride's every true kill (G4); a count of before that key holds the kills by body alone, and they stand for it.
+  const kills = tallies?.kills ?? Object.values(tallies?.slain ?? {}).reduce((sum, count) => sum + count, 0);
   return {
     level: String(start.level),
     route: end.route,
@@ -74,27 +104,9 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
     end: structuredClone(end) as unknown as Json,
     ...(won !== null && won.mount !== '' ? { mountAwardedId: won.mount } : {}),
     also: (draft, receipt) => {
-      // The tallies, on every terminal route (G5).
-      const name = String(start.level), survived = state.clock.wave / stepHz();
-      if (knownIds().levels.has(name) && survived > (draft.records.longest[name] ?? 0)) draft.records.longest[name] = survived;
-      for (const [body, count] of Object.entries(tallies?.slain ?? {})) {
-        if (knownIds().bestiary.has(body) && count > 0) draft.records.bestiary[body] = (draft.records.bestiary[body] ?? 0) + count;
-      }
-      // The lord's best of a lost fight: the lesser share alone, a tie keeps (G7).
-      if (lost !== null && land !== null && knownIds().lands.has(land) && lost < (draft.records.lord_best[land] ?? Infinity)) draft.records.lord_best[land] = lost;
-      // A level won is a level cleared, once (the save refuses a level named twice).
-      if (end.route !== CLEAR || land === null) return;
-      const done = draft.clears[land] ?? [];
-      if (!done.includes(level)) draft.clears[land] = [...done, level].sort((a, b) => a - b);
-      if (won === null) return;
-      // A mount won is NEW from the win (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it); one the profile
-      // holds is not won again (l.89, F6), so its mark, once taken out by the screen that showed it, stays out.
-      if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) {
-        draft.unlocks.mounts.push(won.mount);
-        if (!draft.fresh.includes(won.mount)) draft.fresh.push(won.mount);
-      }
-      // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
-      if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
+      lay(draft, receipt);
+      // The deeds last: they read the tallies, the clears and the receipts as this settlement leaves them (G5).
+      layDeeds(draft, { state, won: end.route === CLEAR, kills });
     },
   };
 }

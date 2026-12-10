@@ -1246,7 +1246,7 @@ export function createSaves(options: SavesOptions): Saves {
 
     counted(told) {
       if (activeRun === null || refuses()) return;
-      tallies = { slain: { ...told.slain } };
+      tallies = { slain: { ...told.slain }, ...(told.kills !== undefined && told.kills > 0 ? { kills: told.kills } : {}) };
     },
 
     checkpoint(state, why) {

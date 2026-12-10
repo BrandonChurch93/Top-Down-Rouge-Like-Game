@@ -12,6 +12,13 @@
 // ride with no count, so the records of before this key read whole and `run_schema_version` does not move (it
 // is the plan's number, GAME-PLAN-settings.md l.333). To undo: a version of the run and a migrator that adds
 // the key.
+//
+// EVERY TRUE KILL OF THE RIDE (OWED O2722; l.99, G4: "Count rider kills committed through the terminal tick for
+// the run and lifetime tallies"; the achievements' table, Slayer of Hosts: "Lifetime true rider kills under
+// G4"). The kills by body are those of the Bestiary's bodies alone, and the rules' own count (`stats.kills`)
+// holds the boss helpers' deaths (G4: "raw run kills, not lifetime kills"); so the page's count of every true
+// kill rides beside the kills by body, as `kills`. PICK, as above: written only where it is one or more, and a
+// record without it (one of before this key) reads without one: who settles it takes the kills by body for it.
 import { DATA_SET_HASH } from '../../data/index';
 import type { State } from '../../sim/contract/index';
 import { versionOf } from './account';
@@ -36,9 +43,11 @@ export { rideOf, runIdOf } from './run-id';
 
 /**
  * What the page counted of a ride beside the rules' state. `slain`: the true kills, by the body killed (the
- * ids the Bestiary names), each a whole count of one or more; a body not killed has no key.
+ * ids the Bestiary names), each a whole count of one or more; a body not killed has no key. `kills`: every
+ * true kill of the ride, of whatever body, a whole count of one or more; left out where there is none, and
+ * in a record of before the key.
  */
-export interface RideTallies { slain: Record<string, number> }
+export interface RideTallies { slain: Record<string, number>; kills?: number }
 
 /** A ride's count with nothing in it. */
 export const noTallies = (): RideTallies => ({ slain: {} });
@@ -54,13 +63,17 @@ function talliesOf(value: Json | undefined): RideTallies | null {
     if (typeof count !== 'number' || !Number.isInteger(count) || count <= 0) return null;
     read[body] = count;
   }
-  return { slain: read };
+  const kills = value['kills'];
+  if (kills === undefined) return { slain: read };
+  if (typeof kills !== 'number' || !Number.isInteger(kills) || kills <= 0) return null;
+  return { slain: read, kills };
 }
 
 /** The run's record body. The state is written as it stands (the rules' own order of keys). */
 export function runBody(runId: string, why: string, state: State, rules: SaveRules, tallies?: RideTallies): string {
-  const counted = tallies !== undefined && Object.keys(tallies.slain).length > 0;
-  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain } } : {}), state });
+  const kills = tallies?.kills !== undefined && tallies.kills > 0 ? { kills: tallies.kills } : {};
+  const counted = tallies !== undefined && (Object.keys(tallies.slain).length > 0 || tallies.kills !== undefined && tallies.kills > 0);
+  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain, ...kills } } : {}), state });
 }
 
 /** The id a record body names, when it can be read at all. */

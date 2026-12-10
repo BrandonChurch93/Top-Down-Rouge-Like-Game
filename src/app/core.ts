@@ -728,6 +728,8 @@ export function createCore(options: CoreOptions): Core {
   let chestLessonStood = false;
   /** The ride's true kills by the body killed, as the rules told them (`slay`); a ride taken up begins with its record's. */
   let slain: Record<string, number> = {};
+  /** The ride's every true kill, of whatever body (`slay`; OWED O2722); a ride taken up begins with its record's. */
+  let kills = 0;
   /**
    * After a step: the first chest's lesson (kit/addenda/030, rule 13: "`run.teach.first_chest` stands through
    * the moving moments of the first chest, where Skip is"). The binder lays its plate wherever
@@ -866,6 +868,7 @@ export function createCore(options: CoreOptions): Core {
     riseSteps = null;
     chestLessonStood = false;
     slain = {};
+    kills = 0;
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -1059,6 +1062,8 @@ export function createCore(options: CoreOptions): Core {
     begin(start, seed, capRow.name, undefined, taken);
     // The kills of before the ride was left (OWED O354): the count its record holds.
     slain = { ...read.tallies.slain };
+    // Every true kill of before (OWED O2722); a record of before that count holds its kills by body alone, and they stand for it.
+    kills = read.tallies.kills ?? Object.values(slain).reduce((sum, count) => sum + count, 0);
     if (packs !== null) packThings = packs.runStarts();
     ours = true;
     steering = { x: 0, y: 0 };
@@ -2411,17 +2416,21 @@ export function createCore(options: CoreOptions): Core {
    * THE RIDE'S TRUE KILLS, BY BODY (OWED O354; l.99, G4: "Enemy types recorded in the Bestiary add one slain
    * count per true kill"; "Boss helper deaths count ... not lifetime kills, Bestiary"). The rules' state holds
    * no kill by body, so they are counted here from the events of each step, by the contract's one word of what
-   * a leaving is (`killKind`); a body the Bestiary does not record is not counted. The count is settled with
+   * a leaving is (`killKind`); a body the Bestiary does not record is not counted by body. EVERY true kill, of
+   * whatever body, is counted beside them (OWED O2722; G4: "Count rider kills committed through the terminal
+   * tick for the run and lifetime tallies"; the rules' own `stats.kills` holds the helpers' deaths, "raw run
+   * kills, not lifetime kills"): the lifetime kills of the deeds read it (src/app/deeds.ts). The count is settled with
    * the ride (src/app/settle.ts). At a step whose events tell a checkpoint the save is told the count as it
    * stands, before that checkpoint is written, so the record's count is its state's (l.121, H2) and a ride
    * taken up again begins with it (`takeUp`). NOT DONE, no line asks it: a page with no save tallies nothing.
    */
   function slay(events: readonly SimEvent[]): void {
     for (const event of events) {
-      if (event.type !== 'enemyKilled' || killKind(event) !== 'kill' || !knownIds().bestiary.has(event.body)) continue;
-      slain[event.body] = (slain[event.body] ?? 0) + 1;
+      if (event.type !== 'enemyKilled' || killKind(event) !== 'kill') continue;
+      kills += 1;
+      if (knownIds().bestiary.has(event.body)) slain[event.body] = (slain[event.body] ?? 0) + 1;
     }
-    if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) saves.counted({ slain });
+    if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) saves.counted({ slain, kills });
   }
 
   function away(): { state: State; why: string } | null {
@@ -2487,7 +2496,7 @@ export function createCore(options: CoreOptions): Core {
     }
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
-    const end = settlementOf(state, state.run.end, { slain });
+    const end = settlementOf(state, state.run.end, { slain, kills });
     settledRun = null;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
