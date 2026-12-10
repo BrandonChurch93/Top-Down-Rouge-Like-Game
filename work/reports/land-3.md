@@ -30,7 +30,7 @@ MEASURED (alone, 2:43:59 to 2:44:45 AM MT, with tsc before it; tsc exit 0): 5 pa
 "LA3, Runner: 6 rides, 12400 ticks of fight, 22 of bossOpen, 3 rides that opened, 0 faults".
 With it in one run: tests/sim/boss/open-stretch-roles.test.ts and tests/tools/skips.test.ts, 3 files, 25
 tests passed, 27.46 s; `node tools/skips.mjs --check` exit 0 (no mark is added: the file is green).
-THAT THE TEST SEES THE FAULT (MEASURED at 2:43 AM MT on a tree that is not in the sha: role.ts with the old
+THAT THE TEST SEES THE FAULT (MEASURED between the clock reads of 2:41:18 and 2:43:59 AM MT, on a tree that is not in the sha: role.ts with the old
 way put back by hand, `setOpen` sending at each change and the call's end sending nothing, then restored
 from a copy; `git status` clean of it): 2 failed, 3 passed; "LA3, Bombardier: ... 198 of bossOpen ... 8
 faults", "LA3, Runner: ... 28 of bossOpen ... 6 faults"; Skylord, Warlord and Marksman 0 faults, as the
