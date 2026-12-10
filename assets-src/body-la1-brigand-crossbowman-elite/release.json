@@ -1,0 +1,488 @@
+{
+ "part": "body-la1-brigand-crossbowman-elite",
+ "facing": 1,
+ "note": "Made by release.py from the kept keys, never typed. L from his ground point: forward along his facing (the keys face right; mirrored at facing -1, never turned with the aim), up from the ground. release_* is the bow's front end on S1 (strike-1), the quarrel gone; sight_* the middle of the quarrel's head on W3 (windup-3), a pick of the painter (no sight is painted; the plan sets the glint 'at the origin'). keys: every key's own point.",
+ "release_key": "strike-1",
+ "release_forward_L": 0.695,
+ "release_up_L": 0.6976,
+ "sight_key": "windup-3",
+ "sight_forward_L": 0.68,
+ "sight_up_L": 0.6667,
+ "tip_forward_L": 0.7183,
+ "tip_up_L": 0.6675,
+ "pxPerL": 300.0,
+ "groundPx": [
+  384,
+  600
+ ],
+ "keys": {
+  "recovery-3": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     617.5,
+     296.2
+    ],
+    "forward_L": 0.7783,
+    "up_L": 1.0128
+   },
+   "head": {
+    "px": [
+     602.5,
+     295.0
+    ],
+    "forward_L": 0.7283,
+    "up_L": 1.0167
+   }
+  },
+  "move-1": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     619.5,
+     308.5
+    ],
+    "forward_L": 0.785,
+    "up_L": 0.9717
+   },
+   "head": {
+    "px": [
+     608.5,
+     307.0
+    ],
+    "forward_L": 0.7483,
+    "up_L": 0.9767
+   }
+  },
+  "move-2": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     619.5,
+     308.2
+    ],
+    "forward_L": 0.785,
+    "up_L": 0.9728
+   },
+   "head": {
+    "px": [
+     609.0,
+     307.5
+    ],
+    "forward_L": 0.75,
+    "up_L": 0.975
+   }
+  },
+  "move-3": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     614.5,
+     287.3
+    ],
+    "forward_L": 0.7683,
+    "up_L": 1.0422
+   },
+   "head": {
+    "px": [
+     603.0,
+     286.5
+    ],
+    "forward_L": 0.73,
+    "up_L": 1.045
+   }
+  },
+  "move-4": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     611.5,
+     292.9
+    ],
+    "forward_L": 0.7583,
+    "up_L": 1.0237
+   },
+   "head": {
+    "px": [
+     599.0,
+     292.0
+    ],
+    "forward_L": 0.7167,
+    "up_L": 1.0267
+   }
+  },
+  "move-5": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     622.5,
+     300.5
+    ],
+    "forward_L": 0.795,
+    "up_L": 0.9983
+   },
+   "head": {
+    "px": [
+     611.5,
+     299.5
+    ],
+    "forward_L": 0.7583,
+    "up_L": 1.0017
+   }
+  },
+  "move-6": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     600.5,
+     275.3
+    ],
+    "forward_L": 0.7217,
+    "up_L": 1.0822
+   },
+   "head": {
+    "px": [
+     589.5,
+     275.5
+    ],
+    "forward_L": 0.685,
+    "up_L": 1.0817
+   }
+  },
+  "idle-1": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     592.5,
+     290.9
+    ],
+    "forward_L": 0.695,
+    "up_L": 1.0302
+   },
+   "head": {
+    "px": [
+     583.0,
+     290.5
+    ],
+    "forward_L": 0.6633,
+    "up_L": 1.0317
+   }
+  },
+  "idle-2": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     578.5,
+     273.0
+    ],
+    "forward_L": 0.6483,
+    "up_L": 1.09
+   },
+   "head": {
+    "px": [
+     568.0,
+     271.5
+    ],
+    "forward_L": 0.6133,
+    "up_L": 1.095
+   }
+  },
+  "idle-3": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     592.5,
+     288.3
+    ],
+    "forward_L": 0.695,
+    "up_L": 1.0389
+   },
+   "head": {
+    "px": [
+     581.0,
+     287.5
+    ],
+    "forward_L": 0.6567,
+    "up_L": 1.0417
+   }
+  },
+  "hit-1": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     568.5,
+     204.2
+    ],
+    "forward_L": 0.615,
+    "up_L": 1.3194
+   },
+   "head": {
+    "px": [
+     556.5,
+     209.0
+    ],
+    "forward_L": 0.575,
+    "up_L": 1.3033
+   }
+  },
+  "hit-2": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     435.5,
+     129.7
+    ],
+    "forward_L": 0.1717,
+    "up_L": 1.5676
+   },
+   "head": {
+    "px": [
+     427.5,
+     128.5
+    ],
+    "forward_L": 0.145,
+    "up_L": 1.5717
+   }
+  },
+  "hit-3": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     594.5,
+     300.7
+    ],
+    "forward_L": 0.7017,
+    "up_L": 0.9978
+   },
+   "head": {
+    "px": [
+     584.0,
+     299.0
+    ],
+    "forward_L": 0.6667,
+    "up_L": 1.0033
+   }
+  },
+  "arrival-1": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     597.5,
+     352.8
+    ],
+    "forward_L": 0.7117,
+    "up_L": 0.8242
+   },
+   "head": {
+    "px": [
+     586.5,
+     350.5
+    ],
+    "forward_L": 0.675,
+    "up_L": 0.8317
+   }
+  },
+  "arrival-2": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     613.5,
+     318.5
+    ],
+    "forward_L": 0.765,
+    "up_L": 0.9383
+   },
+   "head": {
+    "px": [
+     603.0,
+     318.5
+    ],
+    "forward_L": 0.73,
+    "up_L": 0.9383
+   }
+  },
+  "arrival-3": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     597.5,
+     319.9
+    ],
+    "forward_L": 0.7117,
+    "up_L": 0.9336
+   },
+   "head": {
+    "px": [
+     587.0,
+     319.0
+    ],
+    "forward_L": 0.6767,
+    "up_L": 0.9367
+   }
+  },
+  "arrival-4": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     609.5,
+     293.2
+    ],
+    "forward_L": 0.7517,
+    "up_L": 1.0228
+   },
+   "head": {
+    "px": [
+     598.5,
+     292.0
+    ],
+    "forward_L": 0.715,
+    "up_L": 1.0267
+   }
+  },
+  "windup-1": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     608.5,
+     351.2
+    ],
+    "forward_L": 0.7483,
+    "up_L": 0.8293
+   },
+   "head": {
+    "px": [
+     597.0,
+     350.0
+    ],
+    "forward_L": 0.71,
+    "up_L": 0.8333
+   }
+  },
+  "windup-2": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     600.5,
+     384.5
+    ],
+    "forward_L": 0.7217,
+    "up_L": 0.7183
+   },
+   "head": {
+    "px": [
+     589.5,
+     384.0
+    ],
+    "forward_L": 0.685,
+    "up_L": 0.72
+   }
+  },
+  "windup-3": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     599.5,
+     399.8
+    ],
+    "forward_L": 0.7183,
+    "up_L": 0.6675
+   },
+   "head": {
+    "px": [
+     588.0,
+     400.0
+    ],
+    "forward_L": 0.68,
+    "up_L": 0.6667
+   }
+  },
+  "windup-4": {
+   "quarrel": "on",
+   "what": "the quarrel's tip",
+   "tip": {
+    "px": [
+     607.5,
+     391.5
+    ],
+    "forward_L": 0.745,
+    "up_L": 0.695
+   },
+   "head": {
+    "px": [
+     597.0,
+     391.5
+    ],
+    "forward_L": 0.71,
+    "up_L": 0.695
+   }
+  },
+  "strike-1": {
+   "quarrel": "off",
+   "what": "the bow's front end, the quarrel gone",
+   "front": {
+    "px": [
+     592.5,
+     390.7
+    ],
+    "forward_L": 0.695,
+    "up_L": 0.6976
+   }
+  },
+  "strike-2": {
+   "quarrel": "off",
+   "what": "the bow's front end, the quarrel gone",
+   "front": {
+    "px": [
+     579.5,
+     357.3
+    ],
+    "forward_L": 0.6517,
+    "up_L": 0.8089
+   }
+  },
+  "strike-3": {
+   "quarrel": "off",
+   "what": "the bow's front end, the quarrel gone",
+   "front": {
+    "px": [
+     594.5,
+     373.7
+    ],
+    "forward_L": 0.7017,
+    "up_L": 0.7542
+   }
+  },
+  "strike-4": {
+   "quarrel": "off",
+   "what": "the bow's front end, the quarrel gone",
+   "front": {
+    "px": [
+     579.5,
+     361.8
+    ],
+    "forward_L": 0.6517,
+    "up_L": 0.7942
+   }
+  }
+ }
+}
