@@ -45,6 +45,13 @@ MEASURED on the tree of this section's commit (each run alone):
 - tests/lands/la5 and tests/tools/skips.test.ts: 16 files passed; 394 tests, 392 passed, 2 expected fail, 0
   failed; 317.18 s. `node tools/skips.mjs --check` exit 0 (149 rows). tsc --noEmit: no error outside
   tests/world/effects (sparse clone).
+THE JOIN (written 1:08 PM MT, clock read): this branch then takes in my agent/land-5-jarl 9babbb62 (tests
+alone: tests/lands/la5/elite-cards.test.ts and work/reports/land-5.md; MEASURED by the merge's own stat), so
+that one head holds all that is mine and not on main. MEASURED on the join: tests/lands/la5 and
+tests/tools/skips.test.ts: 16 files passed; 396 tests, 394 passed, 2 expected fail, 0 failed; 318.01 s;
+`node tools/skips.mjs --check` exit 0; tsc as above. The lords' folder is not run anew on the join (no file
+of it and no file of src moves by the merge). In land-5.md the Jarl's section is lifted to the top, where
+its stamp puts it.
 NOT RUN: the whole npm test, the build, tests/capture, tests/data, tests/sim/contract. NOT PLAYED
 (tests/capture/players-ride.test.ts not run). WHAT IT MAY MOVE: STATED, nothing: each of the eight numbers
 is the one the pattern gave (the control's eight tests), so no fight of the Archon or the Queen steps
