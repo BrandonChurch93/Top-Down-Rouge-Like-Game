@@ -10,7 +10,8 @@
 //      `fileMost(data)` and `fileGapL(data)` of src/sim/director/file.ts;
 //   2. the Fae Glamour: `lessonCap()` of src/sim/enemies/glamour.ts;
 //   3. the Crow Sweep: `sweepLimitPerBlock(data)` of src/sim/director/sweep.ts, with the setting and without it
-//      (the count word of the card's own sentence);
+//      (since the owner's move, the map's row O2542, the count word of the card's own sentence is read no
+//      more: with the setting taken out the hand stops and names the setting);
 //   4. the entry key of a cue: `entryKeyOf(cue)` of src/sim/boss/role.ts over EVERY cue of the plan's sound
 //      list: where the code reads a key of a cue the data names, the two are one number. TWO DIFFERENCES ARE
 //      HELD AND TOLD, neither met by a player today (no place of the code asks those cues): the code reads
@@ -76,12 +77,13 @@ describe('the numbers the code reads off a card\'s raw words, beside the data\'s
     expect(lessonCap()).toBe(landRuleAttackNumber(card, keyByWords(card, 'in lessons/')));
   });
 
-  it('the Crow Sweep: the limit a wave block, by the setting and by the card\'s own word, is one number', () => {
+  it('the Crow Sweep: the limit a wave block is the setting\'s number, and with the setting taken out the hand stops and names it', () => {
     const NAME = 'crow_sweep_limit_per_block';
     expect(sweepLimitPerBlock(data(settings))).toBe(settingNumber(NAME));
     const without = Object.fromEntries(Object.entries(settings).filter(([k]) => k !== NAME));
     expect(Object.keys(without)).toHaveLength(Object.keys(settings).length - 1);
-    expect(sweepLimitPerBlock(data(without))).toBe(settingNumber(NAME));
+    // the owner's place reads the name alone now (O2542): no word of the card stands in for a setting that is gone
+    expect(() => sweepLimitPerBlock(data(without))).toThrow(NAME);
   });
 
   it('the entry key of a cue: where the code reads one it is the data\'s; what the code\'s patterns miss and what the data leaves out is told', () => {

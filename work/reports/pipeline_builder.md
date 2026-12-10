@@ -2,6 +2,14 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 8:16 AM MT: the enemies' lent line (O2540, O2542) lies under the data's line by one merge, and the one test of the data it turned red is cured
+
+**Why.** The lead listed 3e4dfc09 (`agent/pipeline_builder-lent-enemies`, the director's two hands asking the data by name) beside bb6ccb08, not under it (his pb26, 7:54 AM MT, STATED). MEASURED in a scratch join, never pushed (bb6ccb08 with one merge each of the weapons' helper's 1344fdf2, of 35ef224d, 439165c1, 29698a06 and 3e4dfc09): every merge joins with no conflict, `--check` OK, tsc 0, and of 149 files (tests/data, the two quick, the tests the loans bring, tests/sound/ends and pairing) ONE test is red: tests/data/seam-names-in-play.test.ts, the Crow Sweep. The test of the data's line took the setting out and asked the card's own count word; the lent line's hand reads the setting alone and stops by name (the owner's row O2542: "the fall-back may go"). Neither head is red alone; the two together are.
+
+**What.** One merge of 3e4dfc09 under this line (bda9447b, red in that one test), then the cure of the test: with the setting taken out, `sweepLimitPerBlock` throws and names `crow_sweep_limit_per_block`. No file of the director is touched over the lent line; no data is made anew; THE DATA SET DOES NOT MOVE (f1b4fb7e...).
+
+**MEASURED.** tsc 0; tests/data, tests/sim/director/reads-by-name.test.ts and the two quick: 142 files, 910 tests green; `--check` OK; the three lists of unread exit 0. NOT RUN: the whole npm test, the stored rides. NOT DONE: nothing of this piece.
+
 ## Dec 10, 2026, 7:08 AM MT: the attack that may follow a lord's card is a named word of the data (views.lordWords, `followUp`), built for the builder of the lords of lands 5 to 8 (the map's rows O2543 and O2544). This line holds the list's upkeep (488c76d8) and the body that comes in files (463a1da1) under it. THE DATA SET MOVES: `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477` to `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871`.
 
 **Why.** STATED (the land rules' builder, 6:54 AM MT): "the follow-up's word comes as a named word of the data ... for each of the three cards the follow-up's code under one name, read by a reader that stops by name where the row is not there". MEASURED: FOUR cards of game-plan/ENEMIES-lords.md say "if followed by" (l.356 D6, l.523 A5, l.633 G7, l.744 R8), and four files read it by a pattern of their own (src/sim/boss/lords/pharaoh.ts l.372, monarch.ts l.262, queen.ts l.376, archon.ts l.544).
