@@ -36,6 +36,19 @@
 // measured: the kit's row says of the Land view, the World Map and Mount won that their painting \"is not this
 // row\"); windows other than the four judged.
 //
+// THE BOX THAT STAYS IN VIEW (the kit's builder's next row, Dec 10, 2026, 1:28 PM MT: "By the composer's own
+// anchor, the box of each picture that stays in view, in the picture's px (x0, x1 of 494), per window; say
+// whether it is the middle or another spot, and where the rule lies (file and line)"). WHERE THE RULE LIES:
+// research/round7/compose/SCHEMA.md l.96, "`anchor` | for `cover`: which spot stays in view, as `[fx, fy]` from
+// 0 to 1 (default `[0.5, 0.5]`)". This tree's src holds NO rule of it: src/ui/layouts.ts names no `anchor` and
+// the composer lays a plain plate (src/ui/compose.ts l.4). STATED, not of this tree and not read by this file:
+// the painter of the app's builder's line (src/ui/art-fill.ts l.24 `MIDDLE = 1 / 2` and l.40, his commit
+// 28ce04ca, read at his tip 0af803f3) keeps the middle and takes no anchor of the element at all. So the box is
+// reckoned here by the schema's words: the place's own `anchor` where its file writes one, else the default,
+// the middle (`MIDDLE`, the schema's default said again, not a number of the game). HELD: no place writes an
+// `anchor` or a `crop`, so on every card it is the middle. PRINTED: for each window and size of box, the box of
+// each size of picture that stays in view, in the picture's own px.
+//
 // No number of the game is typed: lands, rows, sizes, boxes, windows and Text sizes are read. No file of the
 // kit's or of src is touched by this file.
 import { existsSync, readFileSync } from 'node:fs';
@@ -67,12 +80,14 @@ const COVER = 'cover';
 const CONTAIN = 'contain';
 const NONE = 0;
 const ONE = 1;
+/** The spot of a side that stays in view where a place writes none: the schema's default (research/round7/compose/SCHEMA.md l.96). */
+const MIDDLE = ONE / 2;
 const here = (path: string): URL => new URL(`../../../${path}`, import.meta.url);
 
 /** The lands of the data that bear a code, in the data's order. */
 const LANDS: string[] = levels.flatMap((land) => (land.code !== undefined ? [land.code] : []));
 
-interface Place { screen: string; name: string; family: Family; text: number; el: string; fit: string; width: number; height: number }
+interface Place { screen: string; name: string; family: Family; text: number; el: string; fit: string; anchor: number[] | null; cropped: boolean; width: number; height: number }
 interface Held { land: string; from: string; width: number; height: number; file: string }
 interface Read { places: Place[]; held: Held[]; lacking: string[]; lost: string[]; elsewhere: Map<string, number> }
 
@@ -102,7 +117,7 @@ function read(): Read {
       const plate = laid[NONE];
       if (laid.length !== ONE || plate === undefined || plate.kind === 'text') { lost.push(`${held.screen}/${held.name}: ${laid.length} things are laid for "${el.name}"`); continue; }
       const rect = plate.rect;
-      places.push({ screen: held.screen, name: held.name, family: held.file.shape as Family, text: held.file.text_scale ?? ONE, el: el.name, fit: el.fit ?? COVER, width: rect.width, height: rect.height });
+      places.push({ screen: held.screen, name: held.name, family: held.file.shape as Family, text: held.file.text_scale ?? ONE, el: el.name, fit: el.fit ?? COVER, anchor: (el as { anchor?: number[] }).anchor ?? null, cropped: el.crop !== undefined, width: rect.width, height: rect.height });
     }
   }
   // The row of each land: the menus' pack first, then the kit's register; a land neither holds is lacking.
@@ -126,6 +141,15 @@ function drawn(p: Place, pw: number, ph: number): { scale: number; width: number
   const scale = p.fit === CONTAIN ? Math.min(sx, sy) : Math.max(sx, sy);
   const [width, height] = [pw * scale, ph * scale];
   return { scale, width, height, across: Math.max(NONE, ONE - p.width / width), down: Math.max(NONE, ONE - p.height / height) };
+}
+
+/** The box of a picture of `pw` by `ph` px that stays in view in a place, in the picture's own px: what the fit shows of it, about the place's spot or the middle. */
+function kept(p: Place, pw: number, ph: number): { x0: number; x1: number; y0: number; y1: number } {
+  const d = drawn(p, pw, ph);
+  const [wide, high] = [Math.min(pw, p.width / d.scale), Math.min(ph, p.height / d.scale)];
+  const [ax, ay] = [p.anchor?.[NONE] ?? MIDDLE, p.anchor?.[ONE] ?? MIDDLE];
+  const [x0, y0] = [(pw - wide) * ax, (ph - high) * ay];
+  return { x0, x1: x0 + wide, y0, y1: y0 + high };
 }
 
 const px = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(1));
@@ -186,5 +210,33 @@ describe(`${ROW}: the picture of the saved run's land on its card, the px it is 
     }
     console.log(`${ROW}, MEASURED (the px of each family's judged window; ${over} drawings larger than the picture holds, counted over every picture size, window and Text size):\n${lines.join('\n')}`);
     expect(r.held.length).toBeGreaterThan(NONE);
+  }, WALK_MS);
+
+  it('no place writes a spot to keep in view or a crop, so the schema\'s default stands, the middle; prints for each window and size of box the box of each size of picture that stays in view, in the picture\'s own px', () => {
+    const r = read();
+    expect(r.places.filter((p) => p.anchor !== null).map((p) => `${p.screen}/${p.name}`)).toEqual([]);
+    expect(r.places.filter((p) => p.cropped).map((p) => `${p.screen}/${p.name}`)).toEqual([]);
+    const sizes = new Map<string, Held>();
+    for (const h of r.held) if (!sizes.has(`${h.width} x ${h.height}`)) sizes.set(`${h.width} x ${h.height}`, h);
+    const lines: string[] = [];
+    for (const family of FAMILIES) {
+      const ref = referenceSize(family);
+      const boxes = new Map<string, Place[]>();
+      for (const p of r.places.filter((one) => one.family === family)) { const key = `${px(p.width)} x ${px(p.height)}`; boxes.set(key, [...(boxes.get(key) ?? []), p]); }
+      lines.push(`${family}, ${ref.width * ref.pxPerPt} x ${ref.height * ref.pxPerPt} px:`);
+      for (const [box, ps] of boxes) {
+        const where = [...new Set(ps.map((p) => p.screen))].join(', ');
+        const texts = [...new Set(ps.map((p) => Math.round(p.text * 100)))].sort((a, b) => a - b).join(', ');
+        const said = [...sizes].map(([key, h]) => {
+          const k = kept(ps[NONE]!, h.width, h.height);
+          for (const edge of [k.x0, k.x1, k.y0, k.y1]) expect(Number.isFinite(edge)).toBe(true);
+          expect(k.x0).toBeGreaterThanOrEqual(NONE);
+          expect(k.x1).toBeLessThanOrEqual(h.width);
+          return `of a ${key}: x ${px(k.x0)} to ${px(k.x1)}, y ${px(k.y0)} to ${px(k.y1)} (${px(k.x1 - k.x0)} x ${px(k.y1 - k.y0)} px of it; ${px(k.x0)} px left out at the left, ${px(h.width - k.x1)} at the right)`;
+        });
+        lines.push(`  box ${box} px (${ps.length} places: ${where}; Text ${texts}): ${said.join(' | ')}`);
+      }
+    }
+    console.log(`${ROW}, THE BOX THAT STAYS IN VIEW, MEASURED (the spot kept: the middle on all ${r.places.length} places, by the schema's default; ${r.places.filter((p) => p.anchor !== null).length} places write a spot of their own):\n${lines.join('\n')}`);
   }, WALK_MS);
 });
