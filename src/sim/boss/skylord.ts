@@ -32,6 +32,8 @@
 // - Every dive's lane (the Swoop's, both of the Cross Swoop) carries the contract's printed footprint
 //   (`Hazard.mark`, H7: kind `stampede`, the whole lane, from the tick its tell began), whole through its
 //   strike; the hazard's shape is what hurts on the tick (`laneMark`).
+// - The hold of its helpers (`Enemy.holdAttackUntil`, E7 (c)): written while the land's signature says its
+//   card lets no helper begin an attack (SkylordSeams.quiet; `hush`), on nobody else and at no other time.
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, wholeOf } from '../contract/index';
@@ -445,9 +447,28 @@ export interface SkylordSeams extends BeatSeams {
    * the perch's place. The role takes the block off the floor.
    */
   crashed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, lane: Lane, block: Block): { at: Vec; openS: number };
+  /**
+   * Asked last on every tick of the role's move, a held tick too: true while the land's card lets no helper
+   * of the fight begin an attack (LA3-blighted-mire.md l.96 "They never take part in the Feeding Reach beat
+   * and may not attack during it"; l.116 "no Plague Mosquito attack tells or other attacks may overlap
+   * it"). The role then writes the contract's hold on every living helper (`Enemy.holdAttackUntil`), to the
+   * tick after the helpers' next step, tick for tick: a helper begins no card while the answer stands, and
+   * "a card under way goes on" (the contract's words), so a signature answers true early enough for a card
+   * told before to be over. The hold ends of itself with the answer: the role takes none off, and leaves a
+   * hold that stands longer (a beat's grace, the frame's) as it is. False, or no seam: nobody is held.
+   */
+  quiet?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
 }
 
 const NO_LANE: Lane = { x0: 0, y0: 0, x1: 0, y1: 0, length: 0 };
+
+/**
+ * One tick ahead: the order of a step, no number of the game (src/sim/loop/sim.ts: in a tick enemies.move
+ * runs before boss.move). A hold this role writes on a helper in boss.move of a tick is asked at the
+ * helper's next step, the enemies' of the tick after, as `tick < holdAttackUntil`: so a hold that is to
+ * stand at that step names the tick after it (AHEAD twice), as the Warlord's does (warlord.ts, AHEAD).
+ */
+const AHEAD = 1;
 
 export type SkylordOwn = LoopOwn & BeatsOwn & {
   phase: SkylordPhase;
@@ -725,6 +746,23 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   /** The seams of the land's signature; null in a land whose signature was not handed in. */
   function seamsFor(state: State): SkylordSeams | null {
     return seamsOf(signs, 'Skylord', state.meta.level.land);
+  }
+
+  /**
+   * The land's quiet (SkylordSeams.quiet), last on every tick of the role's move: while the signature says
+   * so, every living helper carries the contract's hold to the tick after its next step, so it begins no
+   * card there; a card under way goes on (types.ts, Enemy.holdAttackUntil). Written tick for tick, the hold
+   * ends of itself the step after the answer does. A hold that stands longer is left as it is, and none is
+   * taken off: another's hold (a beat's grace, beat.ts `call`; the frame's own) is not this role's to end.
+   * The helpers of a Skylord's fight are every helper that lives (`helpers` above counts them so).
+   */
+  function hush(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    if (seamsFor(state)?.quiet?.(state, ctx, fight, body) !== true) return;
+    const until = state.clock.tick + AHEAD + AHEAD;
+    for (const e of state.enemies) {
+      if (e.form !== 'helper' || e.gone) continue;
+      if (until > (e.holdAttackUntil ?? 0)) e.holdAttackUntil = until;
+    }
   }
 
   /** A lane as it locks: the kit's from wall to wall, or cut where the land's signature ends it. */
@@ -1659,6 +1697,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       // is under way, and is gone on the tick the tell ends or is broken off (role.ts, keepEntryMarks). In a
       // beat or a stand the key is the beats' own: a beat that tells its helpers' marks (beat.ts, keepTold).
       if (own.phase !== 'beat') keepEntryMarks(fight, own.phase === 'tell' && own.attack === 'call', own.until, tick);
+      hush(state, ctx, fight, body);
     },
 
     /**

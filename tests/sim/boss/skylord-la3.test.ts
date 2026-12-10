@@ -1,5 +1,5 @@
 // Feeding Reach, the signature of the Blood-Drinker Queen (game-plan/boss-cards/LA3-blighted-mire.md l.111 to
-// l.117, and the loop's line l.110): one describe a line of its card, Sees, Happens, Can do, Never, and the
+// l.117, and the loop's line l.116): one describe a line of its card, Sees, Happens, Can do, Never, and the
 // stronger form's line. Every expected number is read from the data by its name, never from the role's kit or
 // the signature's file.
 //
@@ -81,7 +81,7 @@ describe('Feeding Reach: its place', () => {
   });
 });
 
-describe('Feeding Reach: Sees (l.112) and the loop (l.110)', () => {
+describe('Feeding Reach: Sees (l.112) and the loop (l.116)', () => {
   it('after the Swarm Whine, before what follows it: one beat at the joint after the call, at no other joint', () => {
     const q = queen();
     expect(q.beat(AFTER_WHINE)).not.toBeNull();
@@ -298,7 +298,7 @@ describe('Feeding Reach, through the role', () => {
     }, 'the beat ends');
   });
 
-  it('with no way out beyond the rim the signature is left out and the next slot of the kit runs (l.110, l.115)', () => {
+  it('with no way out beyond the rim the signature is left out and the next slot of the kit runs (l.116, l.115)', () => {
     const q = queen();
     q.f.answer = (marks) => (marks.some((m) => m.kind === 'circle' && m.r === n(q.f, 'queen.meal.scent_L')) ? false : true);
     const log = phaseLog(q.f, () => bag(q).phase === 'opening');
