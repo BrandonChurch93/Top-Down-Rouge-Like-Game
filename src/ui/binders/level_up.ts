@@ -462,18 +462,35 @@ export function tagsOf(kind: string, fresh: string | null, told: CardTold, held:
 const ELEMENT_KEY = 'card.element.';
 
 /**
- * How wide the pill of an element's word is: as the file draws that word where a card of it does; else as the
- * file's pill of the word nearest in length, a letter's share wider or narrower by each letter of difference
- * (the stand-in face's share, as the foot's words are told; not a value of the game).
- * PICK (research/round7/compose/look/level_up/RULES.md l.107, "the element (`Steel`, `Holy`) on `pill.pale`":
- * the composed files draw two of the six words, and no file of the plan tells the pill's width of the other
- * four): the width by the letters, as above, until the composer's own widths of the six words stand in the files.
+ * How wide the pill of an element's word is: as the file draws that word where a card of it does. The composed
+ * files draw two of the six words (research/round7/compose/look/level_up/RULES.md l.107, "the element (`Steel`,
+ * `Holy`) on `pill.pale`"), and no file of the plan tells the pill's width of the other four.
+ * PICK (the app's builder's, Dec 10, 2026, 3:07 PM MT, on the keeper's row O2831: `Storm` at 39 px was 120.4 px
+ * wide on a plate of 118 px on the computer at Text 150, and the painter drew it smaller): such a word is
+ * measured by the faces' own widths (`form.told`, src/ui/own-words.ts `wordWidth`) and its pill is that width
+ * and the room the file keeps beside its own drawn words, measured the same way in that file; of the file's
+ * own rooms the least, since that one the file surely keeps. No number is typed.
+ * PICK (the plan names no rounding): up to the next whole unit, as the files' own pills are whole.
+ * A pill is never narrower than the narrowest of the file's own.
+ * Where the faces' widths have not come yet (`form.told` null) the width is told by the letters, as it was: the
+ * file's pill of the word nearest in length, a letter's share wider or narrower by each letter of difference;
+ * the page lays again when the widths come (src/ui/own-words.ts `widthsOwed`).
+ * To undo: give back the width by the letters alone (the lines under "By the letters").
  */
 function pillWidth(key: string, pattern: LayoutElement, form: CardForm): number {
   const known = form.pillWidths[key];
   if (known !== undefined) return known;
+  const own = Object.entries(form.pillWidths);
+  // By the faces' widths: the word, and the room the file keeps beside each word it draws itself.
+  const told = (word: string): number | null => form.told({ ...pattern, text: undefined, text_key: word });
+  const asked = told(key);
+  const rooms = own.map(([word, width]) => { const takes = told(word); return takes === null ? null : width - takes; });
+  if (asked !== null && rooms.length > 0 && rooms.every((room): room is number => room !== null)) {
+    return Math.max(Math.min(...own.map(([, width]) => width)), Math.ceil(asked + Math.min(...rooms)));
+  }
+  // By the letters.
   const letters = words(key).length;
-  const [near] = Object.entries(form.pillWidths).sort((a, b) => Math.abs(words(a[0]).length - letters) - Math.abs(words(b[0]).length - letters) || a[0].localeCompare(b[0]));
+  const [near] = [...own].sort((a, b) => Math.abs(words(a[0]).length - letters) - Math.abs(words(b[0]).length - letters) || a[0].localeCompare(b[0]));
   if (near === undefined) return pattern.box?.[WIDTH] ?? 0;
   return near[1] + (letters - words(near[0]).length) * form.drawn(pattern, pattern.size ?? 0) * GLYPH_SHARE;
 }
