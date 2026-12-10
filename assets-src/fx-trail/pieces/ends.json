@@ -175,6 +175,119 @@
       ],
       "high": 142
     },
+    "side-a-thin": {
+      "file": "pieces/side-a-thin.png",
+      "size": [
+        36,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        36
+      ],
+      "paintedRows": [
+        16,
+        142
+      ],
+      "sha256": "827d92e729b341344b6418e385c49a4595bebc0fc9ce4b1fe4135dc40e614690",
+      "columnsOfTrail": [
+        109,
+        145
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "side-a-slim": {
+      "file": "pieces/side-a-slim.png",
+      "size": [
+        18,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        18
+      ],
+      "paintedRows": [
+        16,
+        142
+      ],
+      "sha256": "969f2f91dff64249ab8682830a436cb60579e4e590cdfa7b7222efdc1c1b1b3e",
+      "columnsOfTrail": [
+        118,
+        136
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "tri-a-thin": {
+      "file": "pieces/tri-a-thin.png",
+      "size": [
+        36,
+        142
+      ],
+      "paintedColumns": [
+        2,
+        36
+      ],
+      "paintedRows": [
+        43,
+        142
+      ],
+      "sha256": "b831ae4881700ab4c2c111164ecd3ec7f13fe968ba595b2003004a79886931b1",
+      "columnsOfTrail": [
+        109,
+        145
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "fan-a-thin": {
+      "file": "pieces/fan-a-thin.png",
+      "size": [
+        17,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        15
+      ],
+      "paintedRows": [
+        16,
+        123
+      ],
+      "sha256": "439d377cfc3b95a98181663bd6b7f6e9b57b15c108032c9b53bc4409b784463d",
+      "columnsOfTrail": [
+        119,
+        136
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ],
+      "high": 142
+    },
     "side-b": {
       "file": "pieces/side-b.png",
       "size": [
@@ -249,6 +362,119 @@
       "columnsOfTrail": [
         100,
         154
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "high": 125
+    },
+    "side-b-thin": {
+      "file": "pieces/side-b-thin.png",
+      "size": [
+        32,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        32
+      ],
+      "paintedRows": [
+        0,
+        122
+      ],
+      "sha256": "a728c1a9d606375c6b015f8838cad7ce7032c4d45407c5eccd77f01c445cdaf2",
+      "columnsOfTrail": [
+        111,
+        143
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "side-b-slim": {
+      "file": "pieces/side-b-slim.png",
+      "size": [
+        16,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        16
+      ],
+      "paintedRows": [
+        0,
+        119
+      ],
+      "sha256": "60f2aa8ff5b42e65b72b107de7d0f62c9de297f698e5e08d161b1d11c920a103",
+      "columnsOfTrail": [
+        119,
+        135
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "tri-b-thin": {
+      "file": "pieces/tri-b-thin.png",
+      "size": [
+        32,
+        125
+      ],
+      "paintedColumns": [
+        2,
+        32
+      ],
+      "paintedRows": [
+        0,
+        114
+      ],
+      "sha256": "1ed2f1dd7b7ec060f2c55a7cf15226f1a226eabe827d868c9454a44fc397b72f",
+      "columnsOfTrail": [
+        111,
+        143
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "fan-b-thin": {
+      "file": "pieces/fan-b-thin.png",
+      "size": [
+        15,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        14
+      ],
+      "paintedRows": [
+        19,
+        118
+      ],
+      "sha256": "3d679aed07eb0ad05d0ab20f19fc73053520480aed3809edc6ee430f724a79b8",
+      "columnsOfTrail": [
+        120,
+        135
       ],
       "rowsOfTrail": [
         170,
@@ -349,6 +575,8 @@
     "soft-b": 0.8061,
     "soft-ab": 0.6265
   },
+  "thinBy": 4,
+  "slimBy": 8,
   "triZeroPx": 2.5,
   "triRampPx": 2.0,
   "fanFadePx": 2.0,

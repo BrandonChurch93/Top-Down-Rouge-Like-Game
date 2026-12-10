@@ -25,6 +25,20 @@ by a share, or a crop of them):
                             and one side the frame's own edge: laid in pairs, each second one mirrored, each
                             drawn as wide as its share of the turn, they fill the outer wedge of a turn
 
+THE FOURTH CUT, the same picture again, NO TAKE (Dec 10, 2026; seen on the game's own page: the fill of a
+SHALLOW turn was a whole square drawn as short as a sliver, and the fire's cracks read there as fine hatching):
+
+  side-a-thin, side-b-thin  the middle columns of the same squares, a THIN-th of their length: a strip of the
+                            fire at its own scale, for a free half that is short
+  side-a-slim, side-b-slim  the same, a SLIM-th of their length, for a free half that is shorter still
+  tri-a-thin, tri-b-thin    the thin strip cut to a right triangle as tri is, its long side from the point on the
+                            seam at the strip's left end to its far corner: the inner triangle of a shallow turn
+  fan-a-thin, fan-b-thin    a wedge as fan is, a THIN-th as wide (its tangent the fan's by THIN): the outer wedge
+                            of a shallow turn
+
+None is scaled: each is a crop of the picture's own px, so that drawn near its own shape it shows the fire as
+the stamps beside it do. The painter lays, of a piece and its narrow fellows, the one nearest its own shape.
+
 Every number here is a PICK of the picture, none a number of the game. pieces/ends.json says what was made and
 MEASURES it (soft + mend no more than the trail on any px, what the mend was lowered by, the px kept for the box,
 the rows and columns that hold paint).
@@ -41,6 +55,8 @@ TRI_RAMP = 2.0  # PICK: px over which it rises to the whole
 TOP = 240       # PICK: the most alpha, of 255, a triangle or a wedge keeps. The packer's filter sharpens the trail's full alpha to as much as 14 of 255 over the full (MEASURED by over_on_the_pack.mjs before the mend is lowered) and clamps it; a piece drawn at a share of it is not clamped, and two shares on one line would add up to more than the whole
 FAN_TIP = 2.0   # PICK: px a wedge must be wide before it is drawn at all, and twice that before it is drawn whole
 FAN_FADE = 2.0  # PICK: px to either side of a wedge's slant over which it falls from the whole to nothing
+THIN = 4        # PICK: a narrow triangle and a narrow wedge are a quarter as long as the whole ones: a whole one drawn at half its length and a narrow one at twice meet there, and neither is ever laid further from its own shape
+SLIM = 8        # PICK: the slimmest strip is an eighth of the square: half of it is the free half of a turn of about four degrees, under which the fill is a few px of a window
 SS = 4          # the mask's edge is measured on SS x SS points a px (a covered share, no hard stair)
 
 
@@ -236,14 +252,44 @@ def main():
         f0 = (w - fw) // 2
         fan = px[r0:r1, f0:f0 + fw].copy()
 
-        def slope(x, r):
-            room = r * t - FAN_TIP                      # px between the slant and the pair's other edge, less what the scaling spreads
-            half = np.clip(room, 0.0, FAN_FADE)
+        def slope(x, r, t=t, tip=FAN_TIP, fade=FAN_FADE):
+            room = r * t - tip                          # px between the slant and the pair's other edge, less what the scaling spreads
+            half = np.clip(room, 0.0, fade)
             fall = smooth(np.clip(0.5 + (r * t - x) / (2 * np.maximum(half, 1e-9)), 0.0, 1.0))
-            return np.clip(room / FAN_TIP, 0.0, 1.0) * fall
+            return np.clip(room / tip, 0.0, 1.0) * fall
         keep = cover(fan.shape[:2], (lambda x, y: slope(x, side - y)) if name == 'a' else (lambda x, y: slope(x, y)))
         fan[:, :, 3] = np.floor(np.minimum(fan[:, :, 3], TOP) * keep + 0.5).astype(np.uint8)
         said['pieces'][f'fan-{name}'] = {**save(f'fan-{name}', fan), 'columnsOfTrail': [f0, f0 + fw], 'rowsOfTrail': [r0, r1], 'anchor': [0, side if name == 'a' else 0], 'high': side}
+        # THE FOURTH CUT: the narrow fellows of the three, crops of the same square's middle, nothing scaled
+        place = {'rowsOfTrail': [r0, r1], 'anchor': [0, side if name == 'a' else 0]}
+        for label, by in (('thin', THIN), ('slim', SLIM)):
+            sw = math.ceil(side / by)
+            n0 = c0 + (side - sw) // 2
+            got = save(f'side-{name}-{label}', px[r0:r1, n0:n0 + sw].copy())
+            if got['paintedColumns'] != [0, sw]:
+                raise SystemExit(f'side-{name}-{label}: a column of the strip holds no paint, and the packer would trim the length the painter reads')
+            said['pieces'][f'side-{name}-{label}'] = {**got, 'columnsOfTrail': [n0, n0 + sw], **place}
+        sw = math.ceil(side / THIN)
+        n0 = c0 + (side - sw) // 2
+        thin = px[r0:r1, n0:n0 + sw].copy()
+        # its long side runs from the point (the strip's left end, on the seam) to the strip's far corner: px inside that line
+        far = math.hypot(side, sw)
+        inside = (lambda x, y: (side * x + sw * y - sw * side) / far) if name == 'a' else (lambda x, y: (side * x - sw * y) / far)
+        keep = cover(thin.shape[:2], lambda x, y: smooth(np.clip((inside(x, y) - TRI_ZERO) / TRI_RAMP, 0.0, 1.0)))
+        tri = thin.copy()
+        tri[:, :, 3] = np.floor(np.minimum(tri[:, :, 3], TOP) * keep + 0.5).astype(np.uint8)
+        said['pieces'][f'tri-{name}-thin'] = {**save(f'tri-{name}-thin', tri), 'columnsOfTrail': [n0, n0 + sw], **place}
+        # the narrow wedge keeps the wedge's own FAN_TIP and FAN_FADE. TRIED (Dec 10, 2026) and left: a tip of 1 or 1.5 px
+        # fills more of its point, and round a shallow joint the turn is then drawn over the ground's cap (MEASURED on the
+        # pack's own px by tests/world/effects/trail-ends.test.ts, the rides of shallow turns: 1.0097 of the cap at 1.5 px)
+        tt = t / THIN
+        fw = math.ceil(side * tt + FAN_FADE)
+        f0 = (w - fw) // 2
+        fan = px[r0:r1, f0:f0 + fw].copy()
+        keep = cover(fan.shape[:2], (lambda x, y: slope(x, side - y, tt)) if name == 'a' else (lambda x, y: slope(x, y, tt)))
+        fan[:, :, 3] = np.floor(np.minimum(fan[:, :, 3], TOP) * keep + 0.5).astype(np.uint8)
+        said['pieces'][f'fan-{name}-thin'] = {**save(f'fan-{name}-thin', fan), 'columnsOfTrail': [f0, f0 + fw], **place, 'high': side}
+    said['thinBy'], said['slimBy'] = THIN, SLIM
     said['triZeroPx'], said['triRampPx'], said['fanFadePx'], said['fanTipPx'], said['topOfATurnsPiece'] = TRI_ZERO, TRI_RAMP, FAN_FADE, FAN_TIP, TOP
 
     with open(os.path.join(HERE, 'pieces', 'ends.json'), 'w') as f:

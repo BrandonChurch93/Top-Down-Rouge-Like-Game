@@ -81,6 +81,12 @@ export const TRAIL = {
 export const TRAIL_ENDS = {
   /** The wedge a `fan` frame is cut to, in degrees (a right triangle, one side the frame's edge): a turn's outer wedge is laid of as many pairs as it takes, each wedge drawn as wide as its share. */
   fanDeg: 22.5,
+  /**
+   * A narrow wedge (`fan-a-thin`, `fan-b-thin`) is cut to the angle whose tangent is the wedge's by this (THIN of
+   * cut_ends.py; pieces/ends.json says it as `thinBy`). The narrow squares and triangles say their own length
+   * as frames; an angle no frame says.
+   */
+  thinBy: 4,
 } as const;
 
 /** The arithmetic's own slack, in L and in opacity: no length of the game. A shared edge is not a shared place. */
@@ -222,15 +228,55 @@ function underOf(before: readonly LaidLength[], poly: readonly (readonly [number
 
 /** The frames of the soft ends and of the turns, as the book holds them: all of a set or none (a pack that holds a part of a set lays the trail as before). */
 interface EndFrames { softA: FrameFacts; softB: FrameFacts; softAB: FrameFacts; mendA: FrameFacts; mendB: FrameFacts }
-interface TurnFrames { sideA: FrameFacts; sideB: FrameFacts; triA: FrameFacts; triB: FrameFacts; fanA: FrameFacts; fanB: FrameFacts }
+/**
+ * The pieces of a turn on one half of the band (`a`, the frame's upper half, or `b`): each kind the whole piece
+ * first and then its NARROW fellows (cut_ends.py, the fourth cut), of which the painter lays the one nearest
+ * its own shape. A pack that holds a part of the narrow set lays the whole pieces alone, as before it.
+ */
+interface Piece { name: string; f: FrameFacts }
+/** `longL`: the length of the strip a triangle is cut of (the square, or the thin strip), which the packer's trim of the triangle does not say. */
+interface TriPiece extends Piece { longL: number }
+/** `tan`: the tangent of the angle a wedge is cut to. */
+interface FanPiece extends Piece { tan: number }
+interface HalfFrames { square: number; sides: Piece[]; tris: TriPiece[]; fans: FanPiece[] }
+interface TurnFrames { a: HalfFrames; b: HalfFrames }
+/** Of a piece and its narrow fellows, the one drawn nearest its own shape (`drawn`: what it would be drawn at, of its own length); the wider at a tie. */
+function nearest<T>(of: readonly T[], drawn: (p: T) => number): T {
+  let best = of[0]!, least = Math.abs(Math.log(drawn(best)));
+  for (let i = 1; i < of.length; i++) {
+    const far = Math.abs(Math.log(drawn(of[i]!)));
+    if (far < least - SLACK) { best = of[i]!; least = far; }
+  }
+  return best;
+}
 const frameOf = (name: string): string => `${TRAIL_PART}/${name}`;
 function endFrames(book: FrameBook): EndFrames | null {
   const softA = book(frameOf('soft-a')), softB = book(frameOf('soft-b')), softAB = book(frameOf('soft-ab')), mendA = book(frameOf('mend-a')), mendB = book(frameOf('mend-b'));
   return softA && softB && softAB && mendA && mendB ? { softA, softB, softAB, mendA, mendB } : null;
 }
 function turnFrames(book: FrameBook): TurnFrames | null {
-  const sideA = book(frameOf('side-a')), sideB = book(frameOf('side-b')), triA = book(frameOf('tri-a')), triB = book(frameOf('tri-b')), fanA = book(frameOf('fan-a')), fanB = book(frameOf('fan-b'));
-  return sideA && sideB && triA && triB && fanA && fanB ? { sideA, sideB, triA, triB, fanA, fanB } : null;
+  const tan = Math.tan(TRAIL_ENDS.fanDeg * DEG);
+  const halves: HalfFrames[] = [];
+  for (const h of ['a', 'b']) {
+    const side = book(frameOf(`side-${h}`)), tri = book(frameOf(`tri-${h}`)), fan = book(frameOf(`fan-${h}`));
+    if (!side || !tri || !fan) return null;
+    halves.push({ square: side.wL, sides: [{ name: frameOf(`side-${h}`), f: side }], tris: [{ name: frameOf(`tri-${h}`), f: tri, longL: side.wL }], fans: [{ name: frameOf(`fan-${h}`), f: fan, tan }] });
+  }
+  // the narrow set: all eight or none
+  const narrow: [FrameFacts, FrameFacts, FrameFacts, FrameFacts][] = [];
+  for (const h of ['a', 'b']) {
+    const thin = book(frameOf(`side-${h}-thin`)), slim = book(frameOf(`side-${h}-slim`)), tri = book(frameOf(`tri-${h}-thin`)), fan = book(frameOf(`fan-${h}-thin`));
+    if (thin && slim && tri && fan) narrow.push([thin, slim, tri, fan]);
+  }
+  if (narrow.length === halves.length) {
+    ['a', 'b'].forEach((h, i) => {
+      const [thin, slim, tri, fan] = narrow[i]!, half = halves[i]!;
+      half.sides.push({ name: frameOf(`side-${h}-thin`), f: thin }, { name: frameOf(`side-${h}-slim`), f: slim });
+      half.tris.push({ name: frameOf(`tri-${h}-thin`), f: tri, longL: thin.wL });
+      half.fans.push({ name: frameOf(`fan-${h}-thin`), f: fan, tan: tan / TRAIL_ENDS.thinBy });
+    });
+  }
+  return { a: halves[0]!, b: halves[1]! };
 }
 
 /** One picture of the trail: the paint, and the light added where the player's `flashing` lays it (flare.ts; game-plan/GAME-PLAN-settings.md l.36). */
@@ -270,6 +316,9 @@ interface Mine {
  *   the outer wedge: round the joint from the other stamp's end line to this stamp's, of `fan` frames in
  *     pairs, each second one mirrored, each drawn as wide as its share of the turn (a right triangle drawn
  *     narrower is a right triangle still, its sides where they must be).
+ * THE SHALLOW TURN: its three pieces are slivers, and a whole square, triangle or wedge drawn as short as a
+ * sliver shows the fire's cracks as fine hatching (seen on the game's own page at a turn of 14 degrees). So
+ * each piece is laid of the frame, whole or narrow, that is nearest its own shape there (`nearest`).
  * `end`: +1 at this stamp's start, -1 at its end. `other`: the end it joins. Returns the lengths the triangle
  * and the wedges fill, for the picture's own count: they are added to it when the turn is done, so that no
  * piece of this turn takes a neighbour of the same turn for a length under it.
@@ -291,14 +340,16 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
 
   // the free half
   const half: StampLine = { x: me.x, y: me.y, dx: me.dx, dy: me.dy, way: me.way, lo: innerB ? me.lo : 0, hi: innerB ? 0 : me.hi };
-  const side = innerB ? frames.sideA : frames.sideB;
-  const tile = side.wL * me.scale;
+  // the pieces of the free half and of the wedge are of this stamp's OUTER half, the triangle's of its inner
+  const outer = innerB ? frames.a : frames.b, inner = innerB ? frames.b : frames.a;
   for (const st of trailStretches(laid, half, me.alpha)) {
-    const len = st.to - st.from, n = Math.max(1, Math.round(len / tile));
+    const len = st.to - st.from;
+    const tile = nearest(outer.sides, (p) => len / (p.f.wL * me.scale)), side = tile.f;
+    const n = Math.max(1, Math.round(len / (side.wL * me.scale)));
     for (let i = 0; i < n; i++) {
       const from = st.from + (len * i) / n, long = len / n, over = i % 2 !== 0;
       const at = from + (over ? 1 - side.ax : side.ax) * long;
-      layTrail(sink, frameOf(innerB ? 'side-a' : 'side-b'), me.x + me.dx * at, me.y + me.dy * at, over ? -long : long, side.hL * me.scale, me.rot, st.alpha, side.ax, side.ay);
+      layTrail(sink, tile.name, me.x + me.dx * at, me.y + me.dy * at, over ? -long : long, side.hL * me.scale, me.rot, st.alpha, side.ax, side.ay);
     }
     const along = (st.from + st.to) / 2, across = (half.lo + half.hi) / 2;
     laid.push({ cx: me.x + me.dx * along - me.dy * across, cy: me.y + me.dy * along + me.dx * across, dx: me.dx, dy: me.dy, halfLong: len / 2, halfHigh: (half.hi - half.lo) / 2, alpha: st.alpha });
@@ -313,9 +364,10 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
     const poly: [number, number][] = [[jx, jy], [jx + ox * u, jy + oy * u], [jx + ox * u + inX * v, jy + oy * u + inY * v]];
     const alpha = Math.max(0, me.alpha - underOf(laid, poly));
     if (alpha > SLACK && u > SLACK && v > SLACK) {
-      // the triangle is half of the square its `side` frame is: as long as that square is, it is drawn `u` long and `v` high
-      const tri = innerB ? frames.triB : frames.triA, square = (innerB ? frames.sideB : frames.sideA).wL;
-      layTrail(sink, frameOf(innerB ? 'tri-b' : 'tri-a'), jx, jy, end * u * (tri.wL / square), v * (tri.hL / square), me.rot, alpha, tri.ax, tri.ay);
+      // the triangle is half of the strip it is cut of (the square its `side` frame is, or the thin strip): as long
+      // as that strip is and as high as the square, it is drawn `u` long and `v` high
+      const piece = nearest(inner.tris, (p) => u / (p.longL * me.scale)), tri = piece.f;
+      layTrail(sink, piece.name, jx, jy, end * u * (tri.wL / piece.longL), v * (tri.hL / inner.square), me.rot, alpha, tri.ax, tri.ay);
       out.push({ cx: jx + (ox * u + inX * v) / 2, cy: jy + (oy * u + inY * v) / 2, dx: ox, dy: oy, halfLong: u / 2, halfHigh: v / 2, alpha });
     }
   }
@@ -323,13 +375,13 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
   // the outer wedge, from the other stamp's outer end line round to this stamp's: right triangles in pairs,
   // each second one mirrored, so that an edge of a frame lies on a stamp's end line or on another frame's edge
   // and a slant lies on a slant
-  const fan = innerB ? frames.fanA : frames.fanB;
   // as far from the joint as the outer half's square is high (the wedge is cut of that square)
-  const reach = (innerB ? frames.sideA : frames.sideB).wL * me.scale;
+  const reach = outer.square * me.scale;
   if (reach > SLACK && hOut > SLACK) {
     const cut = TRAIL_ENDS.fanDeg * DEG;
     const n = 2 * Math.max(1, Math.ceil(theta / (2 * cut) - SLACK));
-    const each = theta / n, wide = Math.tan(each) / Math.tan(cut);
+    const each = theta / n;
+    const wedge = nearest(outer.fans, (p) => Math.tan(each) / p.tan), fan = wedge.f, wide = Math.tan(each) / wedge.tan;
     const first = Math.atan2(-s * other.ox, s * other.oy);
     // never brighter than either of the two stamps it lies between (a PICK: the weaker of the two)
     const own = Math.min(me.alpha, other.alpha);
@@ -344,7 +396,7 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
       const alpha = Math.max(0, own - underOf(laid, poly));
       if (!(alpha > SLACK)) continue;
       // the frame's point is on its foot (`a`, the upper half: its edge runs up the frame) or on its head (`b`: down)
-      layTrail(sink, frameOf(innerB ? 'fan-a' : 'fan-b'), jx, jy, (innerB ? opens : -opens) * fan.wL * me.scale * wide, fan.hL * me.scale, edge + (innerB ? Math.PI / 2 : -Math.PI / 2), alpha, fan.ax, fan.ay);
+      layTrail(sink, wedge.name, jx, jy, (innerB ? opens : -opens) * fan.wL * me.scale * wide, fan.hL * me.scale, edge + (innerB ? Math.PI / 2 : -Math.PI / 2), alpha, fan.ax, fan.ay);
       out.push({ cx: jx + (ex * reach + px * across) / 2, cy: jy + (ey * reach + py * across) / 2, dx: ex, dy: ey, halfLong: reach / 2, halfHigh: across / 2, alpha });
     }
   }

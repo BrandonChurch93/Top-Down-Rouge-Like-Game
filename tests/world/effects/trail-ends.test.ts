@@ -37,7 +37,9 @@ const FRAMES = new Map<string, Packed>((() => {
   return built.frames.map((f) => [f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay, width: f.img.width, height: f.img.height, data: f.img.data }] as [string, Packed]);
 })());
 const NEW = ['soft-a', 'soft-b', 'soft-ab', 'mend-a', 'mend-b', 'side-a', 'side-b', 'tri-a', 'tri-b', 'fan-a', 'fan-b'];
-const SOFT = NEW.slice(0, 5), TURNS = NEW.slice(5);
+/** The fourth cut: the narrow fellows of the pieces of a turn (assets-src/fx-trail/cut_ends.py). */
+const NARROW = ['side-a-thin', 'side-a-slim', 'tri-a-thin', 'fan-a-thin', 'side-b-thin', 'side-b-slim', 'tri-b-thin', 'fan-b-thin'];
+const SOFT = NEW.slice(0, 5), TURNS = [...NEW.slice(5), ...NARROW];
 /** The whole book: every frame of the part as the pack will hold it. */
 const book: FrameBook = (name) => FRAMES.get(name) ?? null;
 /** THE CONTROL's book: the trail's frame alone, as main's pack holds it today. */
@@ -120,7 +122,7 @@ const before = trailFire(old, bright, CAP, STAMP, BAND);
 
 describe('the pieces of the ends and the turns', () => {
   it('are cut of the trail by a script, a soft end and its mend no more than the whole picture on any px of the pack, and the part names them', () => {
-    expect(trailPart.frames.map((f) => f.name)).toEqual(['trail', 'front', ...NEW]);
+    expect(trailPart.frames.map((f) => f.name)).toEqual(['trail', 'front', ...NEW, ...NARROW]);
     for (const f of trailPart.frames) expect(f.from).toBe('original/t1_trail.png');
     // in the folder a soft end and its mend are the trail px for px but where the mend was lowered for the packer's
     // sharpening; ON THE PACK'S OWN PX, which is what the game draws, they are nowhere more than the trail's frame
@@ -300,6 +302,40 @@ describe('the pieces of a shallow turn are laid near their own shape', () => {
       });
     }
   }
+  it('the narrow pieces are crops of the same picture, nothing scaled: a strip is the middle of its square px for px, a narrow triangle and wedge no more than the picture', () => {
+    expect(ends.thinBy).toBe(TRAIL_ENDS.thinBy);
+    const pieces = ends.pieces as Record<string, { size: number[]; paintedColumns: number[]; columnsOfTrail: number[]; rowsOfTrail: number[]; anchor: number[]; high?: number }>;
+    for (const h of ['a', 'b']) {
+      const square = pieces[`side-${h}`]!, side = square.size[0]!;
+      for (const [n, by] of [[`side-${h}-thin`, ends.thinBy], [`side-${h}-slim`, ends.slimBy], [`tri-${h}-thin`, ends.thinBy]] as const) {
+        const strip = pieces[n]!;
+        // a `by`-th of the square, to the next whole px, of its middle, as high as it and anchored as it
+        expect(strip.size, n).toEqual([Math.ceil(side / by), side]);
+        expect(strip.columnsOfTrail[0]! - square.columnsOfTrail[0]!, n).toBe(Math.floor((side - strip.size[0]!) / 2));
+        expect([strip.rowsOfTrail, strip.anchor], n).toEqual([square.rowsOfTrail, square.anchor]);
+      }
+      // the painter reads a strip's length off its frame: no column of it is trimmed by the packer
+      for (const n of [`side-${h}-thin`, `side-${h}-slim`]) expect(pieces[n]!.paintedColumns, n).toEqual([0, pieces[n]!.size[0]]);
+      const thin = FRAMES.get(`${TRAIL_PART}/side-${h}-thin`)!, whole = FRAMES.get(`${TRAIL_PART}/side-${h}`)!;
+      expect(thin.wL / whole.wL).toBeCloseTo(pieces[`side-${h}-thin`]!.size[0]! / side, 6);
+      // the narrow wedge: its tangent the wedge's by `thinBy`, as wide as that angle is at the square's height and the fade more
+      const fan = pieces[`fan-${h}-thin`]!;
+      expect(fan.size).toEqual([Math.ceil((side * Math.tan((TRAIL_ENDS.fanDeg * Math.PI) / 180)) / ends.thinBy + ends.fanFadePx), side]);
+      expect([fan.rowsOfTrail, fan.anchor, fan.high]).toEqual([square.rowsOfTrail, square.anchor, side]);
+    }
+  });
+  it('a pack that holds the pieces of a turn without their narrow fellows, or with a part of them, lays a shallow turn of the whole pieces alone, as before the fourth cut', () => {
+    const th = (14 * Math.PI) / 180;
+    const its = run([[-LONG, 0], [0, 0], [LONG * Math.cos(th), LONG * Math.sin(th)]]);
+    const whole = picture(trailFire(bookOf(NEW), bright, CAP, STAMP, BAND), its);
+    expect(whole.some((p) => isOf(p, NARROW))).toBe(false);
+    expect(whole.some((p) => isOf(p, NEW.slice(5)))).toBe(true);
+    expect(picture(trailFire(bookOf([...NEW, ...NARROW.slice(1)]), bright, CAP, STAMP, BAND), its)).toEqual(whole);
+    // and with them a shallow turn is laid of narrow pieces, where the whole pieces lay
+    const narrow = picture(cured, its);
+    expect(narrow.some((p) => isOf(p, NARROW))).toBe(true);
+    expect(narrow.length).toBeGreaterThanOrEqual(whole.length);
+  });
 });
 
 // game-plan/BALANCE-weapons.md l.1211: ground effects "never draw above this opacity anywhere". The ends and the
@@ -314,6 +350,8 @@ describe('the ends and the turns hold the cap', () => {
   const rides: [string, readonly number[]][] = [
     ['straight', [0, 0]], ['a slow curve', [10, 10, 10]], ['45 and back', [45, -45]], ['two right angles', [90, 90]], ['a square, back onto itself', [90, 90, 90, 90]],
     ['135', [135]], ['about turn', [180]], ['a zigzag', [60, -120, 120, -60]], ['a tight ring', [72, 72, 72, 72, 72, 72]],
+    // the shallow turns, laid of the narrow pieces (the fourth cut)
+    ['a shallow weave', [14, -14, 8, -20]], ['a curve that tightens', [6, 12, 18, 24, 30]], ['a wide ring', [22, 22, 22, 22, 22, 22, 22, 22]], ['a weave of thirteen', [13, -13, 13]],
   ];
   for (const [name, degs] of rides) {
     it(`${name}: at no place of a fine grid is more drawn than the cap, old stamps and new, listed either way`, () => {

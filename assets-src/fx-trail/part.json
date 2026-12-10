@@ -86,6 +86,54 @@
       "anchor": [0, 0],
       "file": "pieces/fan-b.png",
       "from": "original/t1_trail.png"
+    },
+    {
+      "name": "side-a-thin",
+      "anchor": [0, 142],
+      "file": "pieces/side-a-thin.png",
+      "from": "original/t1_trail.png"
+    },
+    {
+      "name": "side-a-slim",
+      "anchor": [0, 142],
+      "file": "pieces/side-a-slim.png",
+      "from": "original/t1_trail.png"
+    },
+    {
+      "name": "tri-a-thin",
+      "anchor": [0, 142],
+      "file": "pieces/tri-a-thin.png",
+      "from": "original/t1_trail.png"
+    },
+    {
+      "name": "fan-a-thin",
+      "anchor": [0, 142],
+      "file": "pieces/fan-a-thin.png",
+      "from": "original/t1_trail.png"
+    },
+    {
+      "name": "side-b-thin",
+      "anchor": [0, 0],
+      "file": "pieces/side-b-thin.png",
+      "from": "original/t1_trail.png"
+    },
+    {
+      "name": "side-b-slim",
+      "anchor": [0, 0],
+      "file": "pieces/side-b-slim.png",
+      "from": "original/t1_trail.png"
+    },
+    {
+      "name": "tri-b-thin",
+      "anchor": [0, 0],
+      "file": "pieces/tri-b-thin.png",
+      "from": "original/t1_trail.png"
+    },
+    {
+      "name": "fan-b-thin",
+      "anchor": [0, 0],
+      "file": "pieces/fan-b-thin.png",
+      "from": "original/t1_trail.png"
     }
   ]
 }

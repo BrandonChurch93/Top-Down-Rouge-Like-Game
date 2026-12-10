@@ -102,6 +102,25 @@ What a fresh eye would fault, said before any still: a soft end lies INSIDE the 
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
+## The fourth cut, the narrow pieces of a shallow turn (Dec 10, 2026; NO TAKE)
+
+SEEN on the game's own page with the third cut laid (the Fireball's ride on Borderland Keep level 1, the iPad's window, step 1,100): at a turn of 14 degrees the fill of the turn is a small patch of fine hatching across the trail. The three pieces of a shallow turn are slivers, and the painter laid each of a whole square, triangle or wedge drawn as short as the sliver: the square at about a fifth of its length (MEASURED by the failing test: 0.21 at 14 degrees, 0.12 at 8, 0.44 at 30). kit/FAULTS.md: stretched or smeared surface.
+
+`python3 assets-src/fx-trail/cut_ends.py` now writes eight pieces more, each a CROP of the same squares' middle columns, nothing scaled, so that a narrow piece drawn near its own shape shows the fire at the scale of the stamps beside it:
+
+- `side-a-thin`, `side-b-thin`: a quarter of the square's length (36 of 142 px, 32 of 125 px; THIN = 4, a PICK: a whole piece drawn at half its length and a narrow one at twice meet there, and neither is ever laid further from its own shape).
+- `side-a-slim`, `side-b-slim`: an eighth (18 and 16 px; SLIM = 8, a PICK: half of it is the free half of a turn of about four degrees, under which the fill is a few px of a window).
+- `tri-a-thin`, `tri-b-thin`: the thin strip cut to a right triangle as `tri` is, its long side from the point on the seam at the strip's left end to the strip's far corner, the same slope (2.5 px in, over 2 px), the same 240 of 255.
+- `fan-a-thin`, `fan-b-thin`: a wedge as `fan` is, its tangent the fan's by THIN (5.9 degrees), the same 2 px of fade and of tip, the same 240 of 255. TRIED and left: a tip of 1 or of 1.5 px fills more of the wedge's point, and round a shallow joint the turn is then drawn over the ground's cap (MEASURED on the pack's own px: 1.0097 of the cap at 1.5 px in a weave of 13 degrees, where two 255ths over are the rounding allowed). So the point of a narrow wedge stays bare for 19 px of this picture from the joint and rises to the whole by 39 px, where the wedge of a turn of 14 degrees is under 10 px wide.
+
+The painter (`src/world/effects/mutations.ts`, `layTurn`, `nearest`) lays, of a piece and its narrow fellows, the one that is drawn nearest its own shape there: a free half of the strip whose length is nearest its own, as many end for end as it takes; the inner triangle of the one whose length is nearest; the wedges of the one whose angle is nearest. A pack that holds the eleven without the eight, or with a part of the eight, lays the whole pieces alone as before.
+
+MEASURED by `tests/world/effects/trail-ends.test.ts` (the failing test first: 14 failed, 25 passed before the cut; 45 passed after): at a turn of 8, 10, 14, 20, 30 and 45 degrees, to the right, to the left and listed the newest first, no square, triangle or wedge of the fill is drawn under half or over twice its own shape, along or across; the cap holds at every place of the fine grid in four rides of shallow turns more. MEASURED on the packer's own frames at the sharpest pack: the eight are 21x73, 10x73, 20x57, 9x62, 19x71, 9x69, 17x66 and 8x57 px, 30,036 B of px in all.
+
+What a fresh eye would fault, said before any still: the point of the narrow wedge is bare, a nick a few px long at the joint on the outer side of a shallow turn; a free half that takes two or three strips shows the same strip mirrored; the centre line of the band still bends at a joint and does not run through it.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## The prompt, whole
 
 ### `t1_trail.png`
