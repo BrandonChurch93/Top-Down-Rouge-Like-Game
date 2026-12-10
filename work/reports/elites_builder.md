@@ -2,6 +2,38 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 79: the keeper's row O2796, my half: the five giants of lands 6 to 8 that carry their land's rule, killed inside their tells: all five MET (1:48 PM MT, Dec 10, 2026)
+
+HEAD OF THE PROBE: agent/elites-o2796-probe fa329ad241c0ba27b16658d4db297b90bc90ab3a, ONE new file over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c: tests/sim/boss/giant-death-land-rule-la6-la8.test.ts. No file of src, no other test. Handed to the lead as el44 (1:47 PM), one line to the keeper. This record is on my own line agent/elites-o2449.
+
+THE ROW (the keeper, 1:33 PM, by the lead's pm198 (b)): killed inside the tell of his land's rule, does the told attack of a giant still strike after his death? Judge: ENEMIES-behaviours.md l.37 and l.576. My half: Giant Hellhound, Giant Iron Juggernaut (Cinder Fall), Giant Gloam Hound (Fae Glamour), Giant Marble Acolyte, Giant Dawn Lancer (Geometric Formation). The data's builder has lands 2 to 4 in tests/sim/boss/giant-death-land-rules.test.ts (STATED by him: 1abffd0d on agent/pipeline_builder-o2796); the Giant Snow Stalker is the bosses' builder's red 84f83203.
+
+YES of the owners (asked in one line, not waited on): the bosses' builder and the enemies' builder, both by their mails of 1:37 PM. STATED by both: none of the five is built or red on a head of theirs.
+
+FORM: the form of the bosses' builder's giant-death-land-rule.test.ts. The enemies' module and the lords, the rest stubs; the fight brought by its own warning; the giant killed by the boss module's damage with all his hp, then the enemies' cleanUp; killed on EVERY tick of a window, each a ride of its own, and ridden on as many ticks as the window is long. Each at the data's field_zoom_start and at ZOOM_NONE by name. All five are middle fights (LA6.1, LA6.4, LA7.2, LA8.4, LA8.2).
+
+MEASURED on fa329ad2, 1:46:03 to 1:46:22 PM: the file with tests/engine-math.test.ts, 2 files, 24 passed, 0 failed, 0 skipped (the file alone: 10). tsc --noEmit exit 0. node tools/skips.mjs --check exit 0. Before the commit, 1:45:17 to 1:45:20 PM on the same tree: tests/sim/enemies/giants-lands.test.ts, glamour.giant.test.ts and formation.giant.test.ts, 3 files, 102 passed, 0 failed.
+
+WHAT EACH SHOWED (MEASURED in this bed):
+- Giant Hellhound and Giant Iron Juggernaut: at every kill tick his own Cut-in or Ram is gone on the tick of his death; exactly one pulse of the land's rule stands told at his final feet, comes live for its own time, then nothing. That strike after his death is his card's own (boss-cards/LA6-ashen-citadel.md l.192, l.206; ENEMIES-behaviours.md l.583). The rule's tell BEGINS at his death, so no giant of Land 6 can be killed inside it; the question of the row has no case here. The enemies' kill clears a boss body's effects first and lays the death's own Cinder Fall after (src/sim/enemies/index.ts, kill).
+- Giant Gloam Hound: his copy stands through the copy and the step, then the Giant Cut-in is told and comes live. Killed on any tick of all of it: no copy and no lane on the tick of his death or after (l.598).
+- Giant Dawn Lancer: the Ram is told down a grid axis and stands in the rule's count through tell and strike; after his death no lane and the count is 0. The knight is kept beside the giant's row on each tick by the test's own hand (half of the rule's own ram side, read by name), so that a plain aim would lean and the axis can be told from it.
+- Giant Marble Acolyte: through his first Warcry Rally and the helpers it calls; after his death no card of his and no helper stands. His own part of the land's rule (his entry file, LA8-dawnreach-terrace.md l.220) is NOT BUILT on main: EXPECTED FAIL D6 of tests/lands/la8/helper-files-ride.test.ts stands. So he has no tell of the rule to be killed inside. UNKNOWN for that file once D6 is built; the test already reads the rule's name for it.
+
+MUTANTS (my checkout only, for one run each, committed nowhere, put back; `git status --short` empty after each):
+- The same machinery pointed at the Giant Snow Stalker (a scratch test, removed): RED, the known fault is seen.
+- src/sim/boss/index.ts, clearMade's spend of the boss's hazards removed: 10 failed of 10 (run again at 1:47 PM with the log kept: the Hound's faults name his Giant Cut-in's tell from window tick 123 on, none names his copy).
+- src/sim/enemies/glamour.ts, both of the giant's death drops removed: 10 passed. THE MUTANT SURVIVED: something else spends the copy at his death (UNKNOWN which line; glamour.ts's own comment says the frame spends a withdrawn body's hazards). So the Hound's copy clause is not shown able to fail by a mutant. What I added for it: the same reading that finds nothing after his death must find exactly one copy on every tick of the copy and of the step while he lives. That shows the reading sees a copy; it does not show the clause can go red.
+- The Lancer's count and the Acolyte's helpers: no mutant of their own was run. The clearMade mutant turned both tests red by their lanes and cards.
+
+A SLIP OF MINE, CURED BEFORE THE HEAD: the first run was 8 passed, 2 failed (1:42 PM), both the Lancer's, by my own check of the axis: the giant had walked onto the knight's row, where a plain aim and an axis are the same line. Cured in the test (the knight kept beside the row, the lean compared with a plain aim's), not by a looser expect.
+
+ODD, NOT LEANED ON (UNKNOWN why): in this bed the Hellhound, the Juggernaut, the Gloam Hound and the Lancer tell one inherited attack and no second inside the level's length (the stub knight does not move); the Acolyte loops as his card says.
+
+PICKS 2, both the test's own and no number of the game: OFF_AXIS_SHARE (how far off an axis a lane may lean against a plain aim's lean; ENEMIES-behaviours.md l.605) and FILE_LIMIT_MS (the lead's rule (1), a test's own named limit).
+
+NOT RUN: the whole npm test, the build, the real loop, later loops, the added attacks of the four giants that told one attack. Free disk 7,157 MB at 1:47 PM.
+
 ## ELITES 78: the hunt-lane cure over the boss builder's red; the folder tests/lands/la2 whole on both heads; what is listed for the round after (1:31 PM MT, Dec 10, 2026)
 
 HEAD: this record is on my own line agent/elites-o2449 (over 8d66f8d4), not a head of a round. A record of mine on a side head over another owner's head made a conflict at the join (work/reports/land-2.md, f5375427 against 8d66f8d4, found by `git merge-tree` before any join), so records go here.
