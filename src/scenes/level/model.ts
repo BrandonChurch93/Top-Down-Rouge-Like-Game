@@ -19,8 +19,8 @@ import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, topOver, turnedBoxOf } from './measure';
-import type { LaidBox } from './measure';
+import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
+import type { LaidBox, PaintedBox } from './measure';
 import type { WorldPainter } from '../../contracts/world';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { BARRIER_SINK_TICKS, GoneBarriers, goneTicks, passesRider, sinks } from './gone-barriers';
@@ -61,7 +61,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
-import { comingTopL } from '../../world/marks/paint';
+import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
@@ -218,9 +218,11 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
 /**
  * An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING); `shown`, the
  * tick the cue's time is counted from, -1 until then; `hid`, whether the scene saw him on screen by the
- * rules and wholly behind the top HUD strip (model.ts, tick: the PICK of the cue's time).
+ * rules with his place not in the field (model.ts, tick: the PICK of the cue's time, IN THE FIELD BY HIS
+ * PLACE); `rests`, whether the time rests at the last tick, his place out of the field again, and `at`, the
+ * last tick the scene counted him at (tick: THE TIME RESTS).
  */
-interface Coming { dx: number; dy: number; shown: number; hid: boolean; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
+interface Coming { dx: number; dy: number; shown: number; hid: boolean; rests: boolean; at: number; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
 
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1; /** Whether the pictures of the last tick list his gold cue (tick(), cuedBodies). */ listed: boolean }
 
@@ -317,6 +319,106 @@ const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
 /** `v` held between `lo` and `hi`; where the two cross, their middle. */
 function heldBetween(v: number, lo: number, hi: number): number {
   return lo > hi ? (lo + hi) / 2 : v < lo ? lo : v > hi ? hi : v;
+}
+
+/**
+ * The rectangle the gold cue of an elite coming on is held in (comingHold): the view of a picture, its top
+ * the foot of the top strip. In L of the ground, y down.
+ */
+export interface ComingField { left: number; right: number; top: number; bottom: number }
+/** What comingHold is asked with. */
+export interface ComingHoldAsk {
+  /** His drawn place in the picture. */
+  x: number;
+  y: number;
+  /** His way is upright (through the top or the bottom edge); else level (through a side edge). */
+  upright: boolean;
+  /** His radius. */
+  radius: number;
+  field: ComingField;
+  /** One point of the picture's screen in L (0: a list drawn for no screen), for the marks' painter's read. */
+  pointL: number;
+  /**
+   * The HUD's parts that lie over the field, as rectangles of the ground of the picture, `x`, `y` the upper
+   * left corner, y down (the contract's hudOverGround, laid in the picture's view): the cue stands clear of
+   * them (THE PARTS OVER THE FIELD, below). None or absent: the field alone holds the place.
+   */
+  over?: readonly ComingPart[];
+  /** His way as the cue's item says it, in radians, and how far over his place the top of his health mark is (the item's `size2`): asked with `over`, for the measure of the cue's paint; absent, the way level to the right or down by `upright`, and no health mark. */
+  angle?: number;
+  size2?: number;
+}
+/** A part of the HUD over the field, as comingHold is asked with it: the members of the contract's HudRect it reads. */
+export interface ComingPart { x: number; y: number; w: number; h: number }
+
+/** The box of the paint of a coming cue (comingPaint), used again at every ask. */
+const paintBox: PaintedBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+const paintItem: DrawItem = blankItem();
+/**
+ * The box of the paint of a coming cue with the second place `x2`, `y2`, into `paintBox`: what the marks'
+ * painter's own `coming` lays for such an item, asked of a sink that keeps the reaches and draws nothing
+ * (measure.ts, paintedBoxOf). False where he lays nothing.
+ * PICK (the painter gives one read of the cue's paint, comingTopL, how far up it stands; the lead's order
+ * of Dec 9, 2026, 7:00 AM MT asks the hold clear of rectangles, which wants its whole box, and "no figure
+ * copied"): the scene measures what he lays and reads no number of his. Said to the lead at 8:03 AM MT.
+ * To undo: a read of the painter's own in its place.
+ */
+function comingPaint(ask: ComingHoldAsk, x2: number, y2: number): boolean {
+  const it = paintItem;
+  it.kind = 'ring'; it.look = RING_COMING;
+  it.x = ask.x; it.y = ask.y; it.x2 = x2; it.y2 = y2;
+  it.size = ask.radius; it.size2 = ask.size2 ?? 0;
+  it.angle = ask.angle ?? (ask.upright ? Math.PI / 2 : 0);
+  return paintedBoxOf(marksComing, it, ask.pointL, paintBox) !== null;
+}
+/**
+ * THE HOLD OF THE GOLD CUE (kinds.ts, RING_COMING): the second place of the cue of an elite coming on, his
+ * drawn place held inside the field. The ONE place the hold is said (the lead's order of Dec 9, 2026, 5:57
+ * AM MT, on the marks' painter's mend of his tests, whose helper said these lines a second time: "the hold
+ * as ONE exported function of the scene ... the model calling it, nothing drawn otherwise"): the model's
+ * list asks it for every cue, and a test that lays a cue as the scene lists it asks it too.
+ * The rulings it holds are told where the list asks it (list(), the gold cue: ACROSS HIS WAY, 2:52 AM MT;
+ * UNDER THE TOP, 3:31 AM MT; ON THE PLAN'S BORDER, 4:55 AM MT): at each edge the inner of the plan's border
+ * (kinds.ts, edgeMarkerInsetsL) and of the hold across his way (his radius; under the top on a level way
+ * the marks' painter's comingTopL, his radius at the least). A field narrower than its two holds: its
+ * middle. `out` is written and given back (the list hands its own, so that a picture makes no object).
+ * THE PARTS OVER THE FIELD (the lead's order of Dec 9, 2026, 7:00 AM MT, S1, row O2289, on the marks'
+ * painter's measure of a made ride at 1920 by 1080, where the tray of slots hangs 69 px under the strip's
+ * foot at the upper left and lay over a cue held there: "the hold of the cues place stands clear of every
+ * part of the HUD that lies over the field, by the rectangles the contracts hudOverGround hands ... and the
+ * plans 0.30 L under them through the same number hudSafe takes, no figure copied; the result as the apps
+ * own marker of a chest, which stands under the tray (clearOfHud, src/ui/edge-marker.ts)"): where the paint
+ * of the cue as held would lie over a part (`over`), the place is held again with the foot of that part for
+ * the field's top, so it stands under the part as it stands under the strip: by the same inset and the same
+ * hold across his way. As clearOfHud: a pass for every part it could meet, the lowest foot of those it lies
+ * over; a cue that meets no part is not moved, and nothing moves sideways.
+ * PICK (the order says "stands clear", and not what of the cue): its paint, by the box of what the marks'
+ * painter lays (comingPaint). To undo: `over` not handed.
+ */
+export function comingHold(ask: ComingHoldAsk, out: { x: number; y: number } = { x: 0, y: 0 }): { x: number; y: number } {
+  const border = edgeMarkerInsetsL();
+  const inset = ask.radius;
+  const under = Math.max(border.underStrip, ask.upright ? 0 : Math.max(inset, comingTopL(ask.radius, ask.pointL)));
+  const sideIn = Math.max(border.sides, ask.upright ? inset : 0);
+  const footIn = Math.max(border.sides, ask.upright ? 0 : inset);
+  out.x = heldBetween(ask.x, ask.field.left + sideIn, ask.field.right - sideIn);
+  out.y = heldBetween(ask.y, ask.field.top + under, ask.field.bottom - footIn);
+  const parts = ask.over;
+  if (parts === undefined || parts.length === 0) return out;
+  // Each pass goes under every part the paint lies over; a part can be met once, so the passes end.
+  for (let pass = 0; pass <= parts.length; pass++) {
+    if (!comingPaint(ask, out.x, out.y)) break;
+    let foot = -Infinity;
+    for (const p of parts) {
+      if (paintBox.x0 < p.x + p.w && paintBox.x1 > p.x && paintBox.y0 < p.y + p.h && paintBox.y1 > p.y && p.y + p.h > foot) foot = p.y + p.h;
+    }
+    if (foot === -Infinity) break;
+    const y = heldBetween(ask.y, foot + under, ask.field.bottom - footIn);
+    // Not lower by it (his place is under the part already, or the field has no room): it stands.
+    if (!(y > out.y)) break;
+    out.y = y;
+  }
+  return out;
 }
 
 /** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
@@ -697,8 +799,13 @@ export class SceneModel {
   private readonly comings = new Map<number, Coming>();
   private readonly comingLasts = ticksOf(eliteComingS());
   private readonly comingFrom = eliteComingFromL();
-  /** The plan's border the coming cue's second place stands on (kinds.ts, edgeMarkerInsetsL). */
-  private readonly comingBorder = edgeMarkerInsetsL();
+  /** What the hold of a coming cue is asked with and what it answers, used again at every cue (comingHold). */
+  private readonly holdAsk: ComingHoldAsk = { x: 0, y: 0, upright: false, radius: 0, field: { left: 0, right: 0, top: 0, bottom: 0 }, pointL: 0 };
+  private readonly holdAt = { x: 0, y: 0 };
+  /** The HUD's parts over the field in the view of a picture, used again at every cue (list(), the gold cue). */
+  private readonly holdParts: ComingPart[] = [];
+  /** The rectangles holdParts is filled from, made once and written again (a picture makes none of its own). */
+  private readonly holdPartPool: ComingPart[] = [];
   /** The elites whose going cue or coming cue the pictures of the last tick list (cuedBodies). */
   private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
@@ -1505,31 +1612,74 @@ export class SceneModel {
     for (const g of this.goings) if (now < g.end) this.goings[going++] = g;
     this.goings.length = going;
     for (const g of this.goings) this.stepGoing(g, state, now);
-    // The elites coming on (kinds.ts, RING_COMING): one the rules have not yet on screen has his way set
-    // anew at every tick; once he is on screen it is kept, and the cue is done when his arrival's grace is
-    // spent, or when the rules hold him no more.
+    // The elites coming on (kinds.ts, RING_COMING): one with none of his box in the field (the view less
+    // the top strip) has his way set anew at every tick; once some of it is in the field the way is kept,
+    // and the cue is done when his arrival's grace is spent, or when the rules hold him no more.
+    // THE FIELD, NOT THE VIEW (the lead's ruling of Dec 9, 2026, 5:46 AM MT, row O2244, on the scene's
+    // trace of 35 cues over four stored rides, where four named the right edge for one who came over the
+    // top and the 35th named it for one who never showed under the strip: "The cue reads outside by the
+    // rectangle its time is counted by already, the view less the strip; while none of his box is in it
+    // the way is set anew each step from the four distances to its edges, the top being the strips foot;
+    // once he is in it the way is kept and the time runs, as now"). Before it the way was kept from the
+    // rules' own tick on screen, which the rules count by the view's own top.
+    // PICK (the ruling names the rectangle and not what a cue does that the rules let go behind the
+    // strip): one the rules have had on screen and who has never been in the field keeps his cue, at time
+    // 0, with the way set anew, for as long as the rules hold him and he is listed (cuedBodies, below);
+    // it is done when the rules hold him no more, or have him come on again. To undo: `comingWay` asked
+    // only while the rules have him not on screen (`e.onScreenTick < 0`), the way kept from their tick.
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
-      if (e.onScreenTick < 0) { this.comingWay(state, e); continue; }
       const c = this.comings.get(e.id);
+      const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+      const inField = Math.abs(e.pos.x - v.x) - v.w / 2 - e.radius < 0 && e.pos.y + e.radius > top && e.pos.y - e.radius < v.y + v.h / 2;
+      if (e.onScreenTick < 0) {
+        // Not yet on screen for the rules: a coming begun, or going on. Some of his box in the field
+        // already (the rules say so at their next tick): the way he has is kept.
+        if (c && inField) { c.shown = -1; c.hid = false; c.rests = false; } else this.comingWay(state, e);
+        continue;
+      }
       if (!c) continue;
       // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", and
       // ENEMIES-elites.md l.18, the arrival "over `arrival_grace_s`", name no rectangle; MEASURED by the
       // marks' painter on Dec 3, 2026, 2:13 PM MT: an elite from above had his cue gone while his body was
       // still behind the top HUD strip, since the rules count his first tick on screen from the view's own
       // top; weighed by the lead's order of 2:35 PM MT): the cue's time is counted from the first tick the
-      // rules have him on screen AND not the whole of his box is above the strip's lower side, which is the
-      // rules' own word for "on screen" (game-plan/BALANCE-feel.md l.404) with the view's top moved to
-      // where the second place of the cue is held (list(), `top`). Where the strip hides nothing of him at
-      // the rules' tick, that tick stands, so the other three edges and a view with no strip are as before.
+      // rules have him on screen AND he is in the field (THE FIELD, above), not from the rules' own tick.
       // A cue from above so outlasts his arrival's grace by the ticks he spends behind the strip. To undo:
       // `shown` is the rules' tick at once.
+      // IN THE FIELD BY HIS PLACE (the lead's YES of Dec 9, 2026, 7:56 AM MT, on the scene's read of
+      // elite 1513 of the computer's ride of LA1.1, seed 20261214, whose time began with 0.03 L of the
+      // foot of his box under the strip's foot and was spent 24 steps on with his place still behind the
+      // strip: "the time counted from the first step his PLACE is in the field, the way still read by his
+      // box ... the marker is the plans while his centre lies outside; and a cue that ends on one who is
+      // still behind the strip ... tells the player nothing"; game-plan/BALANCE-feel.md l.405, "an elite
+      // whose centre lies outside the safe rectangle"). Until this line the time ran from the first tick
+      // some of his box was in the field. So through every edge the time begins where his place crosses
+      // it, his radius later than the rules' tick; the way is kept from the tick some of his box is in
+      // the field, as before. Where his place is in the field at the rules' own tick, that tick stands.
+      // To undo: `placeIn` is `inField`.
+      // THE TIME RESTS (the lead's ruling of Dec 9, 2026, 8:56 AM MT, H1, on the scene's read of five
+      // rides, where 7 of 43 cues were done with his place outside the field, every one of them one who
+      // came in and went out again: "The cues time rests on the steps his place is out of the field and
+      // runs on when it is in again. It agrees with my earlier yes that one who is never in the field
+      // keeps his cue at time 0"). At a tick his place is out of the field the tick the time is counted
+      // from goes on with the clock, so the time counted stands; the pictures of such a tick show the
+      // whole ticks counted and no share between two ticks (list(), `rests`). The cue is done when the
+      // ticks counted are his grace, and so never on a tick his place is outside.
+      // PICK (the ruling speaks of the time alone): the way he has is kept while the time rests, with
+      // none of his box in the field too, as it was kept from the tick the time began. To undo: the way
+      // set anew there, by a setter that leaves the time (comingWay begins the time anew).
+      const placeIn = Math.abs(e.pos.x - v.x) < v.w / 2 && e.pos.y > top && e.pos.y < v.y + v.h / 2;
       if (c.shown < 0) {
-        const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
-        if (e.pos.y + e.radius > top) c.shown = c.hid ? now : e.onScreenTick;
-        else c.hid = true;
+        if (placeIn) c.shown = c.hid ? now : e.onScreenTick;
+        else { if (!inField) this.comingWay(state, e); c.hid = true; }
+      } else if (!placeIn) {
+        c.shown += now - c.at;
       }
-      if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
+      c.rests = c.shown >= 0 && !placeIn;
+      c.at = now;
+      // Resting, the time shown is the whole ticks counted: one more than the clock is past `shown`.
+      if (c.shown >= 0 && now + (c.rests ? 1 : 0) >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
     // Whose coming cue the pictures of this tick list (cuedBodies): said here, at the tick, since the app lays
     // its own edge markers before the scene's picture of the same frame, and one body shows one edge cue (the
@@ -1965,10 +2115,10 @@ export class SceneModel {
   }
 
   /**
-   * The way an elite comes on while the rules have him not yet on screen (Enemy.onScreenTick under 0: the
-   * whole of him outside the view): into the view, at a right angle to the edge of the rules' view nearest
-   * his place at this tick. It is set anew at every such tick, so that the way kept is that of his last
-   * tick outside, whatever the view did while he waited.
+   * The way an elite comes on while none of his box is in the field (the rules' view less the top strip;
+   * tick(), THE FIELD): into the field, at a right angle to the edge of it nearest his place at this tick.
+   * It is set anew at every such tick, so that the way kept is that of his last tick outside, whatever
+   * the view did while he waited.
    * PICK (game-plan/ENEMIES-elites.md l.18, "enters from an unblocked camera edge ... with a gold edge
    * arrow", and game-plan/ENEMIES-bosses.md l.71, "through the screen edge nearest where it left", name the
    * edge and no heading): the mirror of the going's rule (startGoing): the least of the four distances, of
@@ -1979,7 +2129,8 @@ export class SceneModel {
     const v = state.view;
     const left = e.pos.x - (v.x - v.w / 2);
     const right = v.x + v.w / 2 - e.pos.x;
-    const up = e.pos.y - (v.y - v.h / 2);
+    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD).
+    const up = e.pos.y - (v.y - v.h / 2 + v.base.hudTop * v.zoom);
     const down = v.y + v.h / 2 - e.pos.y;
     let least = left;
     let dx = 1;
@@ -1988,7 +2139,7 @@ export class SceneModel {
     if (up < least) { least = up; dx = 0; dy = 1; }
     if (down < least) { dx = 0; dy = -1; }
     const c = this.comings.get(e.id);
-    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, listed: false });
+    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; c.rests = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, rests: false, at: 0, listed: false });
   }
 
   /**
@@ -4571,7 +4722,9 @@ export class SceneModel {
       // Counted from the tick the scene took for it (tick(), the PICK of the cue's time); for a state the
       // scene was not ticked with since the rules had him on screen, from the rules' tick.
       const from = c.shown >= 0 ? c.shown : c.hid ? -1 : e.onScreenTick;
-      const spent = from >= 0 ? (now + a - from) / this.comingLasts : 0;
+      // The time rests at a tick his place is out of the field again (tick(), THE TIME RESTS): the whole
+      // ticks counted, with no share of this one.
+      const spent = from >= 0 ? (now + (c.rests ? 1 : a) - from) / this.comingLasts : 0;
       if (spent >= 1) continue;
       const it = this.item('ring', e.id, x, y, e.radius);
       it.look = RING_COMING;
@@ -4621,22 +4774,51 @@ export class SceneModel {
       // edgeMarkerInsetsL; src/ui/edge-marker.ts, hudSafe), in the view of this picture. It ends the PICK
       // of the rectangle above for the second place; `top` stays the strip's foot, which the border is
       // counted from.
-      const inset = e.radius;
-      const border = this.comingBorder;
+      // THE HOLD ITSELF is one function (comingHold, above; the lead's order of Dec 9, 2026, 5:57 AM MT),
+      // asked here with his drawn place, his way, his radius, the field of this picture and its point.
+      const ask = this.holdAsk;
+      ask.x = x;
+      ask.y = y;
       // His way is upright (through the top or the bottom edge) or level (through a side edge).
-      const upright = c.dy !== 0;
-      const under = Math.max(border.underStrip, upright ? 0 : Math.max(inset, comingTopL(e.radius, this.pointLOf(cam))));
-      const sideIn = Math.max(border.sides, upright ? inset : 0);
-      const footIn = Math.max(border.sides, upright ? 0 : inset);
-      it.x2 = heldBetween(x, cam.x - halfW + sideIn, cam.x + halfW - sideIn);
-      it.y2 = heldBetween(y, top + under, cam.y + halfH - footIn);
+      ask.upright = c.dy !== 0;
+      ask.radius = e.radius;
+      ask.field.left = cam.x - halfW;
+      ask.field.right = cam.x + halfW;
+      ask.field.top = top;
+      ask.field.bottom = cam.y + halfH;
+      ask.pointL = this.pointLOf(cam);
       // How far over his place the top of his health mark is, in L, by the painters registered now (asked
       // by the marks' painter; the lead's yes of the same mail): a cue laid over him starts clear of it.
       // 0 on a form with no health mark.
       it.size2 = FORMS_WITH_HEALTH.includes(e.form) ? healthTop(bodyLook(e.body).id, e.form, e.radius) : 0;
+      it.angle = Math.atan2(c.dy, c.dx);
+      // THE PARTS OVER THE FIELD (comingHold; the lead's order of Dec 9, 2026, 7:00 AM MT): the contract's
+      // rectangles (hudOverGround: the tray of slots on the computer), laid in the view of this picture as
+      // `top` is, from the camera's upper left corner. A window with none hands none.
+      const parts = this.holdParts;
+      parts.length = 0;
+      if (state.view.base.hudOver !== undefined) {
+        const v = state.view;
+        const dx = cam.x - halfW - (v.x - v.w / 2);
+        const dy = cam.y - halfH - (v.y - v.h / 2);
+        for (const p of hudOverGround(state)) {
+          let part = this.holdPartPool[parts.length];
+          if (part === undefined) {
+            part = { x: 0, y: 0, w: 0, h: 0 };
+            this.holdPartPool.push(part);
+          }
+          part.x = p.x + dx; part.y = p.y + dy; part.w = p.w; part.h = p.h;
+          parts.push(part);
+        }
+      }
+      ask.over = parts;
+      ask.angle = it.angle;
+      ask.size2 = it.size2;
+      const held = comingHold(ask, this.holdAt);
+      it.x2 = held.x;
+      it.y2 = held.y;
       const side = this.moments.facingOf(e.id, now);
       it.facing = side !== 0 ? side : facingAtFirst(e, rx, x);
-      it.angle = Math.atan2(c.dy, c.dx);
       it.t = clamp01(spent);
     }
 
