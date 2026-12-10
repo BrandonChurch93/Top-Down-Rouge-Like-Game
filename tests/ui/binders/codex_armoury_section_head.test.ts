@@ -21,8 +21,10 @@
 //   (5) the list stood at a chip's place, its end not reached: no tile of a section before it is in sight, and
 //       the section's first row stands nearer the list's top than its foot (its middle over the sight's middle);
 //   (6) the list stood at a chip's place, its end not reached: the section's head word, where the section has
-//       one, stands whole in the list's sight over the section's first row, its top where the top of the
-//       list's first row stands at rest;
+//       one, stands whole in the list's sight over the section's first row, and the place is the one at
+//       which the head's box, as its file lays it, has its top where the top of the list's first row stands
+//       at rest (by the file's own boxes; the drawn word is not asked to the pixel: the pass of the words on
+//       their containers moves a head between its rows, src/ui/strip-words.ts, the find of this piece's record);
 //   (7) what the binder names: for a section with a head, the element of the list that carries the chip's own
 //       words (the head's word: the rules of a head stand beside it, lower than its top), no tile, before the
 //       section's first tile and after every tile of the section before; for the first section, its tile.
@@ -39,7 +41,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { READS_FILES_MS } from '../fit/patience';
-import { WINDOWS, boundBy, everyFile, inWindow, momentsOf } from './screens3_helpers';
+import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf } from './screens3_helpers';
 
 const SCREEN = 'codex_armoury';
 const CHIPS = Object.keys(SECTION_CHIPS);
@@ -160,7 +162,7 @@ describe('the Armoury: a section\'s chip stands the list at the section\'s head 
     expect(lost.length, `${lost.length} of ${asked}: ${lost.slice(0, SHOWN).join(' | ')}`).toBe(0);
   }, READS_FILES_MS);
 
-  it('(6) the list stood at a chip\'s place, its end not reached: the section\'s head word stands whole in the list\'s sight over the section\'s first row, its top where the list\'s first row stands at rest', () => {
+  it('(6) the list stood at a chip\'s place, its end not reached: the section\'s head word stands whole in the list\'s sight over the section\'s first row, and the place lays the head\'s box where the list\'s first row stands at rest', () => {
     const lost: string[] = [];
     let asked = 0;
     each4((window, moment, s) => {
@@ -177,9 +179,16 @@ describe('the Armoury: a section\'s chip stands the list at the section\'s head 
           && item.rect.y >= sight.y - EPS && item.rect.y + item.rect.height <= sight.y + sight.height + EPS
           && item.rect.x >= sight.x - EPS && item.rect.x + item.rect.width <= sight.x + sight.width + EPS
           && !(item.rect.y >= control!.drawn.y - EPS && item.rect.y + item.rect.height <= control!.drawn.y + control!.drawn.height + EPS));
-        const restTop = Math.min(...s.rest.controls.filter((c) => c.list === s.list.name).map((c) => c.drawn.y));
+        // The place by the file's own boxes: the head's top less the first row's, in the window's pixels.
+        const filed = fileOf(SCREEN, moment, familyOf(window)).elements;
+        const box = [...each(filed)].find((el) => el.name === s.list.name);
+        const kids = box?.children ?? [];
+        const head = kids.find((el) => el.text_key === chip);
+        const rows = kids.filter((el) => s.tiles.some((t) => t.name === el.name));
+        const [high, top, tops] = [box?.box?.[3], head?.box?.[1], rows.map((el) => el.box?.[1]).filter((y): y is number => y !== undefined)];
+        const want = high === undefined || top === undefined || tops.length === 0 ? null : (top - Math.min(...tops)) * (sight.height / high);
         asked += 1;
-        if (heads.length !== 1 || row.length === 0 || heads[0]!.rect.y + heads[0]!.rect.height > row[0]!.drawn.y + EPS || Math.abs(heads[0]!.rect.y - restTop) > 1) lost.push(`${window} ${moment}: ${chip} at ${Math.round(to.reach)}: ${heads.length} head words whole in the list's sight${heads.length === 1 ? `, its top at ${Math.round(heads[0]!.rect.y)}, the first row's at rest ${Math.round(restTop)}` : ''}`);
+        if (heads.length !== 1 || row.length === 0 || heads[0]!.rect.y + heads[0]!.rect.height > row[0]!.drawn.y + EPS || want === null || Math.abs(to.reach - want) > 1) lost.push(`${window} ${moment}: ${chip} at ${Math.round(to.reach)}: ${heads.length} head words whole in the list's sight; by the file's boxes the place is ${want === null ? 'not told' : Math.round(want)}`);
       }
     });
     expect(asked).toBeGreaterThan(0);
