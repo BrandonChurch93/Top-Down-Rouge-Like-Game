@@ -11,6 +11,9 @@
 //       SHAPES_UNDER_THE_KNIGHT pairs them (kinds.ts), by no guess from a size or a place. The rules' own
 //       shapes are read here from the weapon itself, fired on the weapons' bed.
 //   (b) the beams and their tells keep their place over the bodies, and nothing laid for them moves.
+//       SINCE Dec 10, 2026 (the effects' painter's sweep, his mail of 3:40 AM MT, by the lead's order of 2:38
+//       AM MT; sweep-under.test.ts): the beams and the tells, boxes rooted at the knight's place, are listed
+//       under the knight and still over every enemy and its marks; nothing laid for them moves.
 //   (c) the circle lies in the ground looks' one layer alone, shown once at the ground looks' most, and inside
 //       a danger mark as the other ground looks lie; never in the smoke's second layer.
 //   (d) its stand-in is the other ground looks' stand-in: nothing new is drawn for it.
@@ -166,6 +169,8 @@ const beamsOf = (list: DrawItem[]): DrawItem[] => shapesOf(list).filter((it) => 
 /** What the ground looks lie over and under (weapon-shapes.test.ts, R60). */
 const UNDER: readonly ItemKind[] = ['ground', 'prop', 'arena', 'warning', 'hazard'];
 const OVER: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'solid', 'enemy', 'health', 'rider', 'shot'];
+/** What a beam and a tell lie over since they are under the knight: every body but him, and its marks (under-knight-shapes.test.ts). */
+const BEAMS_OVER: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'health'];
 
 function bed(set: (state: State) => void) {
   const name = PHASE_1_WINDOWS[0];
@@ -229,13 +234,14 @@ describe('the Cathedral of Dawn\'s smoke lies on the ground under the one cap; i
     // The scene's word for it: the pair, as SHAPES_UNDER_THE_KNIGHT pairs a look with a kind of shape.
     expect(pairs(), 'kinds.ts names the pairs of a look and a kind of shape that lie on the ground').toBeDefined();
     expect(pairs()!.map(([look, shape]) => `${look} ${shape}`)).toEqual([`${CATHEDRAL} circle`]);
-    // The look alone is no ground look: a beam of it is none. Nor is the pair of the shapes under the knight.
+    // The look alone is no ground look: a beam of it is none. Nor is the pair of the shapes under the knight:
+    // of that row is the beam's box alone (sweep-under.test.ts).
     expect(GROUND_SHAPE_LOOKS).not.toContain(CATHEDRAL);
-    expect(SHAPES_UNDER_THE_KNIGHT.some(([look]) => look === CATHEDRAL)).toBe(false);
+    expect(SHAPES_UNDER_THE_KNIGHT.filter(([look]) => look === CATHEDRAL).map(([, shape]) => shape)).toEqual(['box']);
     expect(isSmokeLook(CATHEDRAL)).toBe(false);
   }, TEST_MS);
 
-  it('(a), (b) the list: the smoke with the ground looks under every body, live and kept; the beams and the tells over the knight where a strike\'s shape of another weapon is, in every window of Phase 1', () => {
+  it('(a), (b) the list: the smoke with the ground looks under every body, live and kept; the beams and the tells under the knight and over every other body, a strike\'s shape of another weapon over him, in every window of Phase 1', () => {
     const { told, flashed } = rulesSay();
     for (const name of PHASE_1_WINDOWS) for (const said of [told, flashed]) {
       const dev = demoScene(aspectOf(name));
@@ -266,11 +272,12 @@ describe('the Cathedral of Dawn\'s smoke lies on the ground under the one cap; i
             if (UNDER.includes(it.kind) && it.line !== true) expect(at(it), `${where}: the smoke over ${it.kind} ${it.id}`).toBeLessThan(at(s));
             if (OVER.includes(it.kind)) expect(at(it), `${where}: the smoke under ${it.kind} ${it.id}`).toBeGreaterThan(at(s));
           }
-          // The beams and the tells: over the knight and every body, in the pass of the starter's shape.
+          // The beams and the tells: under the knight and over every body but him (the sweep of Dec 10, 2026:
+          // sweep-under.test.ts). RED CONTROL: the starter's shape in a beam's place and kind stays over him.
+          expect(at(strike), `${where}: the starter's shape over the knight`).toBeGreaterThan(knight);
           for (const b of beamsOf(list)) {
-            expect(at(b), `${where}: beam ${b.id} over the knight`).toBeGreaterThan(knight);
-            for (const it of list) if (OVER.includes(it.kind)) expect(at(it), `${where}: beam ${b.id} over ${it.kind} ${it.id}`).toBeLessThan(at(b));
-            for (const it of list.slice(Math.min(at(b), at(strike)), Math.max(at(b), at(strike)) + 1)) expect(it.kind, where).toBe('shape');
+            expect(at(b), `${where}: beam ${b.id} under the knight`).toBeLessThan(knight);
+            for (const it of list) if (BEAMS_OVER.includes(it.kind)) expect(at(it), `${where}: beam ${b.id} over ${it.kind} ${it.id}`).toBeLessThan(at(b));
           }
         }
       };
