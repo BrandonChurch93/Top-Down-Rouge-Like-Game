@@ -29,6 +29,12 @@
 //      plate; no air where no tool lies under the cards; the first card's plate before the tools'; up only
 //      where the lessons' own hand begins higher; no plate over the cards without the file of Text 100; what
 //      stands as high as the hand moves with it, and a moved hand meets nothing anew.
+//   3c. THE PART OF A HAND THAT A LAID PLATE LIES OVER (row O2750; the owner's PICK H10 of Dec 10, 2026, 12:00
+//      PM MT: "on a hand where a lesson's plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN
+//      on that hand"; PICK H11), on parts made here at a carried plate's place: the element of the hand's own
+//      list that is the part or holds it, where a laid plate meets something shown of it; none where the part
+//      only touches the plate, is hidden, is not of the list, or no plate is laid; and nothing is changed by
+//      the asking. (That the hand's binder does not draw it: tests/app/first-hand-lesson-strip.test.ts.)
 //   4. THE BANISH PROMPT: nothing is laid on its files, and the app's door names nothing on its screen.
 //   5. WHAT THE ACCOUNT HAS SEEN WHEN A HAND IS GONE: the lessons laid on any step of that hand, on the step it
 //      stands no longer (the hand closed, or the next hand of a chain in its place), never while it stands,
@@ -41,7 +47,7 @@
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { takesPress } from '../../../src/ui/compose';
-import { HAND_SCREEN, firstHandLesson, handLessonLaid, handLessonPlan, handLessonPlates, handLessonsAfter, handRoom, layFirstHandLesson, lowerHandForLesson } from '../../../src/ui/binders/first-hand-lesson';
+import { HAND_SCREEN, firstHandLesson, handLessonLaid, handLessonPlan, handLessonPlates, handLessonsAfter, handRoom, layFirstHandLesson, lowerHandForLesson, underLesson } from '../../../src/ui/binders/first-hand-lesson';
 import type { HandLessons } from '../../../src/ui/binders/first-hand-lesson';
 import { handCards, handTools } from '../../../src/ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, lessonsOf, platesOf, screens as LESSON_SCREENS } from '../../../src/ui/binders/teach_captions';
@@ -466,6 +472,56 @@ describe('the first hand\'s lessons: how far the hand is moved for them (O2673; 
     expect(handLessonPlan(ONE, null, lessons(u), lessons(u))).toEqual({ by: 0, plates: [] });
     expect(handLessonPlan(ONE, handOf(card(0)), null, null)).toEqual({ by: 0, plates: [] });
     expect(plan(BOTH, [], taught)).toEqual({ by: 0, keys: BOTH.keys });
+  });
+});
+
+describe('the first hand\'s lessons: the part of a hand that a laid plate lies over (O2750; PICK H10, H11)', () => {
+  // The plate is a carried one; a part is made here at its place, of its own lengths, and takes no press.
+  const plate = structuredClone(plateOf(twoPlates().file, FIRST_CARD));
+  const at = plate.box!;
+  const part = (box: readonly number[], children: LayoutElement[] = []): LayoutElement => ({ name: 'a part made here', box: [...box], ...(children.length > 0 ? { children } : {}) });
+  const under = [at[X]!, at[Y]! + at[H]!, at[W]!, at[H]!];
+  const corner = [at[X]! - at[X]!, at[Y]! - at[Y]!, at[W]!, at[H]!];
+
+  it('a part of the list in the plate\'s place is the part itself; one that only touches the plate is not met', () => {
+    const [met, clear] = [part(at), part(under)];
+    expect(takesPress(met), 'the part takes no press').toBe(false);
+    expect(underLesson([clear, met], [plate], met)).toBe(met);
+    expect(underLesson([clear, met], [plate], clear)).toBeNull();
+  });
+
+  it('a part laid in a frame of the list: the frame is what a plate lies over (PICK H11), where the plate meets the part or the frame alone', () => {
+    const inner = part(corner);
+    const frame = part(at, [inner]);
+    expect(underLesson([part(under), frame], [plate], inner)).toBe(frame);
+    // The part itself lies one height under the plate, in a frame the plate meets: an empty frame under the plate is met still.
+    const low = part([corner[X]!, corner[Y]! + at[H]!, at[W]!, at[H]!]);
+    const tall = part([at[X]!, at[Y]!, at[W]!, at[H]! + at[H]!], [low]);
+    expect(underLesson([tall], [plate], low)).toBe(tall);
+    // A frame that stands under the plate with its part: neither is met.
+    const away = part(corner);
+    expect(underLesson([part(under, [away])], [plate], away)).toBeNull();
+  });
+
+  it('none where the part is hidden or its frame is, where it is not of the list, where the hand names none, or where no plate is laid', () => {
+    const hidden: LayoutElement = { ...part(at), hidden: true };
+    expect(underLesson([hidden], [plate], hidden)).toBeNull();
+    const inner = part(corner);
+    expect(underLesson([{ ...part(at, [inner]), hidden: true }], [plate], inner)).toBeNull();
+    const met = part(at);
+    expect(underLesson([part(under)], [plate], met)).toBeNull();
+    expect(underLesson([met], [plate], undefined)).toBeNull();
+    expect(underLesson([met], [], met)).toBeNull();
+  });
+
+  it('any plate of those laid counts, and the asking changes nothing', () => {
+    const met = part(at);
+    const list = [part(under), met];
+    const before = structuredClone(list);
+    const other: LayoutElement = { ...structuredClone(plate), box: [at[X]!, at[Y]! - at[H]! - at[H]!, at[W]!, at[H]!] };
+    expect(underLesson(list, [other, plate], met)).toBe(met);
+    expect(underLesson(list, [other], met)).toBeNull();
+    expect(list).toEqual(before);
   });
 });
 

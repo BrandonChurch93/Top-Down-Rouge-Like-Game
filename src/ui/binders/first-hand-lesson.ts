@@ -82,6 +82,21 @@
 // PICK H9 (mine, by rule 24): what stands exactly as high as the hand, from its first card's top to its last
 // card's foot, is the hand's own (the pane beside the rows of a hand laid in rows) and moves with the cards;
 // and a moved hand may meet nothing of its file that it did not meet as carried. To undo: `spanOf` `moved`.
+// THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750 of the keeper's list: on a new save's first ride
+// the first card's plate lay over the build strip of the first hand; the lessons' own files lay their hands with
+// no build strip, and the hand's files have since been given one where the plate stands).
+// PICK H10 (the owner's, the screens and app builder, Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE (the
+// ruling stands); on a hand where a lesson's plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN
+// on that hand, as the lessons' own files hold none; it stands again on the next hand that lays no plate over
+// it"): `underLesson` says, of the plates laid on a frame, which element of the hand's own list is the strip or
+// holds it and is met by one; the hand's binder, which knows its strip, does not draw it on that frame
+// (src/ui/binders/level_up.ts). Nothing else is moved or freed by it: the plan of the shift reads the files as
+// carried, the strip among them. To undo: the binder's two lines after `layFirstHandLesson`.
+// PICK H11 (mine, by rule 24): THE STRIP'S OWN FRAME GOES WITH IT. Where the file lays the strip in a frame of
+// its own (the computer and the iPad at Text 100: a panel that holds the strip and nothing else), the element
+// of the file's own list is what is not drawn: an empty frame under the plate would be met by it still. To
+// undo: `underLesson` gives `part` itself.
+// KNOWN (the same frames as the line under this): through a choice no plate is laid, so the strip stands there.
 // KNOWN, NOT CURED HERE: under the Banish prompt (PICK H3) the hand stands where the prompt's own file lays it;
 // through a choice in a chain the cards before are drawn by the plan of the hand that follows.
 import type { State } from '../../sim/contract/types';
@@ -364,6 +379,22 @@ export function layFirstHandLesson(elements: LayoutElement[], file: LayoutFile, 
   show(laid, due);
   elements.push(...laid);
   return laid;
+}
+
+/**
+ * THE PART OF A HAND THAT A LAID PLATE LIES OVER (PICK H10, H11): the element of the hand's own list that is
+ * `part` or holds it, where a plate of `laid` (the plates laid on this frame, `layFirstHandLesson`) meets
+ * something shown of it, as the list stands; null where no plate is laid, where the list holds no such part,
+ * where it is not shown, or where no plate meets it. "Meets" is the boxes' own (PICK H1). Nothing is changed
+ * here: the binder that knows the part says what becomes of it.
+ */
+export function underLesson(elements: readonly LayoutElement[], laid: readonly LayoutElement[], part: LayoutElement | undefined): LayoutElement | null {
+  if (part === undefined || laid.length === 0) return null;
+  const holds = (el: LayoutElement): boolean => el === part || (el.children ?? []).some(holds);
+  const own = elements.find(holds);
+  if (own === undefined) return null;
+  const boxes = [...boxesOf(own)];
+  return laid.some((plate) => plate.box !== undefined && boxes.some((box) => meets(plate.box!, box))) ? own : null;
 }
 
 /** The lessons whose plates have been laid on a hand while it stood: the hand's number in its run and their keys. */

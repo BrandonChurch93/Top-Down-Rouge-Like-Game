@@ -22,7 +22,7 @@ import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
-import { layFirstHandLesson, lowerHandForLesson } from './first-hand-lesson';
+import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -779,8 +779,9 @@ const BOX_SIZE_AT = 2;
  * which the painter draws on any part) and the dimming of an empty one. A WORKING PICTURE: the kit's two rows
  * are not judged.
  */
+/** The build strip of a list as a hand's file names it, wherever it lies in it; undefined where the file lays none. */
+const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
 function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContext['state']>, sibling?: BindContext['sibling']): void {
-  const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
   const placesOf = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => STRIP_PLACE.test(k.name));
   const strip = stripOf(elements);
   if (strip === undefined) return;
@@ -933,7 +934,14 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
   // as carried and nowhere else (PICK H1); under the detail, which is laid last. Only on a frame that lays
   // the open hand's own cards: through a choice the hand BEFORE it is drawn, and its lesson went with it.
-  if (laid === overlay.cards) layFirstHandLesson(elements, file, state, ui);
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, file, state, ui) : [];
+  // THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750; PICK H10 of first-hand-lesson.ts, the screens
+  // and app builder's of Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE ...; on a hand where a lesson's
+  // plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN on that hand, as the lessons' own files
+  // hold none; it stands again on the next hand that lays no plate over it"): the strip, with the frame the
+  // file lays it in, where a plate laid on this frame meets it. To undo: these two lines.
+  const under = underLesson(elements, plates, stripOf(elements));
+  if (under !== null) under.hidden = true;
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.
