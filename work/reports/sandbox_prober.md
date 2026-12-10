@@ -2,6 +2,48 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 1:42 AM (clock read) MT: pr21: the hidden-page check on main 817cc4b7 (row O387), ALL PASS; my three rows out of the skips list (MY MISS); the ledger and the played ride HELD on a crossing of orders
+
+WHAT IT IS. One head over 802bebfad (taken for the third round by the lead's pr21 of 1:40 AM), branch
+agent/packs-t62: 667cb2177 (tests/tools/skips.list.ts, three lines out) and this record. No file of the game.
+
+(2) ROW O387, THE LEAD'S ORDER: "run tests/app/save/hidden-page-check.mjs on main 817cc4b7 as it stands, alone".
+RUN in my folder at 802bebfad, which is main 817cc4b7 in every path but tests/doorways and this record (MEASURED:
+`git diff --stat 817cc4b7 HEAD -- . ':!tests/doorways' ':!work/reports/sandbox_prober.md'` is empty; the check
+reads neither). ALONE, Dec 10, 1:41:05 to 1:41:10 AM, `node tests/app/save/hidden-page-check.mjs`: EXIT 0, 11
+PASS, 0 FAIL, "ALL PASS". Chrome/159.0.8154.6 started by hand, driven by the bare protocol. Its lines:
+- PASS a first launch (saved, local new, no run)
+- PASS a ride r0-s20261203 of 900 steps in the tab in front: visible, live, saved last for livePlay, rideStart
+- PASS another tab of its window in front: the browser told the page hidden (visibilitychange; no pagehide)
+- PASS the hidden page paused its ride: paused, steps 901 (one step, the pause)
+- PASS the hidden page saved its ride: a record saved for "background"
+- PASS in front again: the ride waits paused, nothing stepped
+- PASS hidden a second time: still the one pause, the ride as it stood (hash c1104b5241cea758)
+- PASS ended while hidden and opened again: the ride is taken up paused where the hidden page left it (the
+  same hash, tick 900)
+- PASS resumed and ridden on 600 steps it stands where a ride paused and resumed in one page stands (hash
+  aa02a3b52b75afa1)
+- PASS no fault of the page
+- PASS nothing asked of another site
+NOT PROVEN BY IT: the game's own page (the check builds the small page of tests/app/save/page/); a real device;
+a second run (run once).
+
+MY MISS, MENDED. bfc285050 made the three OWED tests of hand-paint.test.ts plain and left their three rows in
+tests/tools/skips.list.ts (the list's own rule: "TO LIFT ONE: take its row out in the same hand-in"). I did
+not run `node tools/skips.mjs --check` on 802bebfad, and my mail of 1:23 AM said NOT RUN of the whole list
+without naming this. Found by the landing builder at the join (his mail of 1:37 AM), who took the same three
+rows out of the joined list. MEASURED red on 802bebfad at 1:41 AM: --check "3 listed and gone", exit 1;
+tests/tools/skips.test.ts 2 failed, 12 passed. 667cb2177 takes the same three lines out and nothing else of the
+file, so my line and the join agree. After: --check PASS, 157 places, 157 rows; skips.test.ts 14 passed.
+FROM NOW: a test lifted or skipped by me goes with `node tools/skips.mjs --check` in the same hand-in.
+
+(1) THE LEDGER AND THE PLAYED RIDE ON trial/t63-join: NOT DONE, HELD. The landing builder (1:42 AM): the made
+steps run over fb681c1f and put children over it; by the lead's lb12 (3) pipeline/PICTURE-MEMORY.tsv is made
+anew in his steps and the played rows (pipeline/PICTURE-MEMORY.page.json, by my check's --write) are written at
+the join BY HIM, once the capture builder has stored the rides anew. pr21 gives the same two files to me. I
+answered him at 1:43 AM: the same files, the same two tools, no other; I make nothing on the join until the
+lead rules, and yield them if he says so.
+
 ## Dec 10, 2026, 1:22 AM (clock read) MT: the hand-paint row made again on the merged main 817cc4b7, its three OWED rows made plain (the lead's PR20: "Your offer: YES")
 
 WHAT IT IS. One head over 9ec53a09f (taken for round C by the lead's PR20 of 1:08 AM), branch agent/packs-t62.
