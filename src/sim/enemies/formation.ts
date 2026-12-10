@@ -7,8 +7,15 @@
 // stand on the field (its march, its release, its bracket); the rule's count of all three.
 // NOT BUILT HERE: the sending of a file (l.605, "the waves' rostered column budget"): the director's, which
 // writes the file's word in each body's bag at its birth (FILE_KEY below; src/sim/director/file.ts). The
-// word is the director's: the rule reads it and never writes it; what the rule knows of a body and its
+// word is the sender's: the rule reads it and never writes it; what the rule knows of a body and its
 // file stands in the rule's own note.
+// A FILE A FIGHT CALLS (l.517: "arena helpers keep the plain attack unless the fight explicitly calls for
+// the land variant"; game-plan/boss-cards/LA8-dawnreach-terrace.md l.117, the Smoke-Chain Bearer: "the kit
+// calls up to 3 Marble Acolytes each loop. On this fight they use the land rule, Geometric Formation,
+// exactly as the behaviours file sets it"): the fight's signature writes the same word in the bags of the
+// helpers it calls (src/sim/boss/bombardier-la8.ts), and that word is the fight's explicit call: a helper
+// of the Acolyte's body that carries it is a body of a file (gridPart), marched, bracketed, counted and let
+// go as a file of the waves is, but for its cue (`cued`, below). A helper with no word is as it ever was.
 // The parent attack is the hand's own from its tell to its recovery (l.606 to l.609: its warning, its hit,
 // its times, its push); the rule gives the aim alone. The way out and the land's place stay the host's
 // (Host.place, asked by the hand of the shapes on the axis), and so does StartGap (l.606, "each lane starts
@@ -23,7 +30,7 @@ import { enemyCardNumber, proseNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
-import { ruleCap } from './landrule';
+import { inView, ruleCap } from './landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
 import { giantCard, giantInCard, giantName, giantWay, isGiant, onRuleLand } from './ruleland';
 
@@ -134,7 +141,10 @@ const parts = new WeakMap<Ctx['data'], Map<Enemy['body'], 'file' | 'bolt' | 'ram
 export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
   // A giant of a fight: the Lancer's part for the Giant Dawn Lancer, none for another (FORMATION_GIANTS).
   if (isGiant(e)) return giantName(ctx, e) === FORMATION_GIANTS.ram ? 'ram' : null;
-  if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return null;
+  // A helper a fight called to a file (l.517; THE FILE A FIGHT CALLS, above): the file's part, for the
+  // Acolyte's body with the file's word in its bag; no part for any other helper.
+  const helper = e.owner === 'enemies' && e.form === 'helper' && fileWord(e) !== null;
+  if (!helper && (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite'))) return null;
   let of = parts.get(ctx.data);
   if (!of) parts.set(ctx.data, (of = new Map()));
   let part = of.get(e.body);
@@ -145,6 +155,7 @@ export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
     else part = name === FORMATION_CARRIERS.ram ? 'ram' : null;
     of.set(e.body, part);
   }
+  if (helper) return part === 'file' ? part : null;
   return part;
 }
 
@@ -210,8 +221,9 @@ const giantRam = (state: State, e: Enemy, note: Note): boolean => state.hazards.
 
 /**
  * The key of a file's word in a body's bag: `{ id, x, y }`, written at the body's birth by the side that
- * sends the file (the director's): `id`, the number the bodies of one file share; `x`, `y`, the file's
- * bearing, a unit vector on a floor axis (GRID_AXES). The word stays as the body was born with it: a body
+ * sends the file (the director's for the waves; a fight's signature for the helpers it calls to a file):
+ * `id`, the number the bodies of one file share; `x`, `y`, the file's bearing, a unit vector on a floor
+ * axis (GRID_AXES). The word stays as the body was born with it: a body
  * the rule let go is known by the rule's own note (`file`), not by a word taken away.
  */
 export const FILE_KEY = 'file';
@@ -663,11 +675,39 @@ function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
   const k = keysOf(e);
   k.fx = w.x;
   k.fy = w.y;
+  // A file a fight called stands under its cue (`cued`): turned to its bearing, no stride, no card.
+  if (cued(state, host, e, id)) {
+    e.vel = { x: 0, y: 0 };
+    return true;
+  }
   const d = host.stride(e, fileGait());
   const went = host.step(e, w.x * d, w.y * d);
   e.vel = { x: w.x * d * went * ctx.data.stepHz, y: w.y * d * went * ctx.data.stepHz };
   if (went < 1) letGo(state, ctx, id, 'blocked');
   return true;
+}
+
+/**
+ * True while a file a fight called stands under its cue (game-plan/boss-cards/LA8-dawnreach-terrace.md
+ * l.117: "its 0.40 s neutral file cue before the file moves"; the cue is the file's bracket, l.606, shown
+ * "for their full visible `arrival_grace_s`", 0.40 s): a body of the file is in view and the grace of none
+ * of them is over yet. A file of the waves marches under its bracket as it comes in past the screen's edge
+ * (l.606, l.608) and is not asked here: the helpers of a fight are born where they stand, in the ring.
+ * PICK (l.117 names the cue's length and not whose it is, where the bodies of a file come into view one
+ * after another): the file moves when the first grace of a body of it is over, the cue shown its 0.40 s;
+ * the bracket stands on until the last (the rule of `tick`). A file none of whose bodies is in view has no
+ * cue to stand under, and marches: it comes into view as a file of the waves does. To undo: this function,
+ * and its line in `march`.
+ */
+function cued(state: State, host: Host, e: Enemy, id: number): boolean {
+  if (e.form !== 'helper') return false;
+  let seen = false;
+  for (const o of state.enemies) {
+    if (marchingIn(o) !== id) continue;
+    if (host.graceOver?.(o) ?? true) return false;
+    seen ||= inView(state, o.pos, o.radius);
+  }
+  return seen;
 }
 
 /**

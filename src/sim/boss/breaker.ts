@@ -43,6 +43,17 @@ export type BreakerLee = {
   toL: number;
 };
 
+/**
+ * A Quake Stomp's gap set, as a land's card gives it in place of the kit's one turning gap
+ * (BreakerSeams.gaps): the bearing of each gap's middle from the Breaker's middle (radians, atan2(y, x), in
+ * any order) and the one width of them all (radians). The gaps do not meet: two middles are more than the
+ * width apart, round the whole turn. The band is laid in the fans between them.
+ */
+export type BreakerGaps = {
+  mids: readonly number[];
+  width: number;
+};
+
 /** The moments at which the frame asks a Breaker's signature. */
 export interface BreakerSeams {
   /** The fight begins: the tick the body stands in the ring. The signature lays its state. */
@@ -107,6 +118,20 @@ export interface BreakerSeams {
    * (LA7 l.50 "A lane clipped by its own planted stone stops there with no stun").
    */
   soft?(fight: BossFight): readonly number[];
+  /**
+   * Asked as the tell of a Quake Stomp begins, before the kit sets its gap. An answer is the land's own gap
+   * set, which takes the place of the kit's one turning gap (LA8 l.52 "`breaker.quake.gaps` = four, 40
+   * degrees each, on the compass points (replaces the one turning gap)"): the frame checks the way out on
+   * the gaps as answered, a place in any of them (LR29, as the kit's gap is checked: l.52 "a place in a gap
+   * at least `boss_safe_gap_L` wide must be reachable in the tell less 0.3 s (no credit for the band's
+   * travel); if none is, the kit swaps in B1"), and lays the band as ONE cast of as many hazards as there
+   * are gaps, the fans between them, each a sector with the card's radii from the tell's first tick: one
+   * Hazard.group, one tell and one strike said (beats.ts, PIECE_OF), the first fan the hazard handed to
+   * `locked` and `live`. Through the strike every fan carries the kit's band of the tick. `shelter` is not
+   * asked of a Quake whose gaps were answered. An answer with no gap, a width not above nothing, or gaps
+   * that meet is a fault and throws. Null: the kit's one gap, as it turns.
+   */
+  gaps?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow): BreakerGaps | null;
   /**
    * Asked as the tell of a Quake Stomp begins, its gap set and checked as the kit sets it (LR29) and its
    * mark not yet laid. An answer is a strip of floor the band is left unfilled in, from the tell's first

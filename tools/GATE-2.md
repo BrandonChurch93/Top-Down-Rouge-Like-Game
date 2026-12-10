@@ -95,7 +95,15 @@ clone that wrote the file out. So the code itself is read, by a test of `npm tes
 A builder who adds such a call asks the gate's builder (T1) for the row, with what is read and when: the row
 takes its paths from the file the reader takes them from, as every row does.
 
-What the walk does not see, said as it is: a path the code joins from parts or reads out of a file is on the
+A quoted `show` or `cat-file` in a file that names git is taken for a call, but for one proof (O1994, Dec 9,
+2026): where it is the first word given to a name that stands alone (`say('show', 0)`) and the file itself
+proves that name no hand of git (set in ONE line by `const`, `let` or `var`; no word of git or of a process
+in that line and no call of a name; standing nowhere else but where it is called), the word is passed over.
+Every case that is not so proven stands as a call, as before.
+
+What the walk does not see, said as it is: a word passed over by that proof is given to an object's own call
+inside the proven line (`page.evaluate(...)`), and the walk does not follow it;
+a path the code joins from parts or reads out of a file is on the
 list only by the row its reader was given; whether a file "is started by no test and no step" is the reading
 of the day the row was written (STATED in the row), and git's trace of every gate, and now of every record's
 maker (`gate-record: git reads: ...`, the trace `out/work/gate/record-<kind>-git-trace.jsonl`), names the

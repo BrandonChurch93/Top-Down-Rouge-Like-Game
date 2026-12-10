@@ -6,6 +6,8 @@
 //   node pipeline/parts.mjs --count    print the count by kind, by row of the kit's table and by unit; write nothing
 //   node pipeline/parts.mjs --state <kind>:<id>=<state> [...]   move the state of parts (the one way a state moves,
 //                                      but for the screens' stand-in lines: parts/struck/<owner>.tsv, see STRUCK_DIR)
+//   node pipeline/parts.mjs --state <kind>:<id>@<land>=<state> [...]   move the state a part of the scene has in
+//                                      ONE land (a state by land, see BY_LAND_LIST), the part's own state standing
 //   node pipeline/parts.mjs --painted  print the bodies a committed pack paints beside their state, and the one
 //                                      line of --state that moves those still counted a stand-in; write nothing
 //   node pipeline/parts.mjs --first-run <screen>=<way> [...] --by "<who proves it>"   name the screens a first run
@@ -21,7 +23,8 @@
 // the script fails on a row of it that no part stands in.
 //
 // Three rules of the register (kit/05-ARCHITECTURE.md, Placeholders):
-//   1. One line a part: id, kind, row, unit, state, file, hash (and `sample: true` on a part the first level meets).
+//   1. One line a part: id, kind, row, unit, state, file, hash (and `sample: true` on a part the first level meets;
+//      and `by_land` on a part of the scene that has another state in a named land, see BY_LAND_LIST).
 //   2. Nothing is removed. A part the sources no longer name keeps its line and gains `"gone": true`.
 //   3. Making the register never moves a state. A new line is `stand-in`; a line that is there keeps the state it
 //      has. A state moves by `--state` alone, so that a painted piece is `built` and passes.
@@ -492,7 +495,7 @@ export const FALLBACK_STATE = 'fallback';
 export const FALLBACK_KIND = 'scene_stand_in';
 export const FALLBACKS_HEAD = 'FALLBACKS';
 export function fallbacks(text) {
-  const list = /export const FALLBACKS[^=]*=\s*\[([\s\S]*?)\];/.exec(text);
+  const list = /export const FALLBACKS\b[^=]*=\s*\[([\s\S]*?)\];/.exec(text);
   const ids = list ? [...list[1].matchAll(/'([^']+)'/g)].map((m) => m[1]) : [];
   const lines = text.split('\n');
   return ids.map((id) => {
@@ -516,14 +519,119 @@ export function fallbacksOf(root) {
   return fallbacks(recordText(root, SCENE_STAND_INS_FILE));
 }
 
+/**
+ * A STATE BY LAND (row O2369 of work/OWED.md; the look sample's keeper's mail to the mapper of Dec 9, 2026,
+ * 2:16 PM MT: "level.enemy.flash stays a stand-in in the register for the lands with no pack though it has left
+ * LA1.1 on his head. If the register needs a state by land for the sample, that is your rule to write."; the
+ * lead's k199 of 3:05 PM MT: "the state by land for level.enemy.flash stays open under you.").
+ * THE RULE (PICK, the mapper's; kit/05-ARCHITECTURE.md l.106, the three states):
+ *   1. A part keeps ONE state, the state it has while any land lays it: a line the scene still draws by code in
+ *      one land is a stand-in left, and it is counted so, once. No count of the register moves by a land.
+ *   2. Beside it a part of the scene (FALLBACK_KIND, no other kind) may hold `by_land`: a land's code, the state
+ *      the part has in that land, written only where it is another than the part's own, in the data's order.
+ *      `stateIn(part, land)` reads it; `statesIn(parts, land)` counts a land.
+ *   3. The list is the scene's own, as FALLBACKS is: `FALLBACKS_BY_LAND` of src/scenes/level/standins.ts, read
+ *      here from the file's text,
+ *        export const FALLBACKS_BY_LAND: Readonly<Record<string, readonly string[]>> = {
+ *          <a land's code>: ['<id>', '<id>'],
+ *        };
+ *      a land a line: the ids a painter lays in every level of that land wherever that land's pack stands. A
+ *      file that names no such list reads as none (the tree of today). The script stops on a land the data does
+ *      not name, an id that is no line of the file, an id of FALLBACKS (a fallback of every land needs no land),
+ *      an id or a land named twice, and an id named in every land (it belongs in FALLBACKS).
+ *   4. A state by land moves as every state moves, by --state alone: `<kind>:<id>@<land>=<state>`. Moved to the
+ *      part's own state, the land leaves the line. tests/tools/parts-lands.test.ts holds the register equal to
+ *      the list and says the line; the check says a difference in the heading's line and does not fail on it
+ *      (the fallbacks' pick, above).
+ * BY LAND AND NOT BY LEVEL (PICK): the order's word is "by land", and a pack is a land's. A line that has left
+ * some levels of a land and not all of them is named in no line of the list and stays what it is.
+ * NOT HELD HERE: that the scene draws no such line in that land. That is the scene's test (tests/scenes/level).
+ */
+export const BY_LAND_LIST = 'FALLBACKS_BY_LAND';
+export const BY_LAND_HEAD = 'FALLBACKS BY LAND';
+/** The mark between a part's key and a land's code in a word of --state. No id of the register holds it. */
+export const LAND_MARK = '@';
+export function fallbacksByLand(text, lands) {
+  const list = new RegExp(`export const ${BY_LAND_LIST}\\b[^=]*=\\s*\\{([\\s\\S]*?)\\};`).exec(text);
+  if (!list) return [];
+  const where = `${SCENE_STAND_INS_FILE}: ${BY_LAND_LIST}`;
+  const every = fallbacks(text).map((f) => f.id);
+  const lines = text.split('\n');
+  const by = new Map();
+  for (const m of list[1].matchAll(/^\s*['"]?([^\s'":\[\]]+)['"]?\s*:\s*\[([^\]]*)\]/gm)) {
+    const [land, ids] = [m[1], [...m[2].matchAll(/'([^']+)'/g)].map((x) => x[1])];
+    if (!lands.some((l) => l.code === land)) throw new Error(`${where} names the land "${land}", which is no land of the data (${lands.map((l) => l.code).join(', ')})`);
+    if (by.has(land)) throw new Error(`${where} names the land "${land}" twice`);
+    for (const id of ids) {
+      if (!lines.some((l) => l.trimStart().startsWith(`{ id: '${id}',`))) throw new Error(`${where} names "${id}" in ${land}, which is no line of the file`);
+      if (every.includes(id)) throw new Error(`${where} names "${id}" in ${land}, and FALLBACKS names it: a fallback of every land needs no land`);
+      if (ids.indexOf(id) !== ids.lastIndexOf(id)) throw new Error(`${where} names "${id}" twice in ${land}`);
+    }
+    by.set(land, ids);
+  }
+  const all = [...new Set([...by.values()].flat())];
+  for (const id of all) if (lands.every((l) => by.get(l.code)?.includes(id))) throw new Error(`${where} names "${id}" in every land: it belongs in FALLBACKS`);
+  return lands.flatMap((l) => (by.get(l.code) ?? []).map((id) => ({ key: `${FALLBACK_KIND}:${id}`, id, land: l.code })));
+}
+
+/** The state a part has in a land: its state by land where it holds one, its own state elsewhere. */
+export const stateIn = (part, land) => part.by_land?.[land] ?? part.state;
+
+/** The count by state of the lines that stand, in one land. */
+export function statesIn(parts, land) {
+  const out = {};
+  for (const p of parts) if (!p.gone) out[stateIn(p, land)] = (out[stateIn(p, land)] ?? 0) + 1;
+  return out;
+}
+
+/**
+ * A part's states by land as the register keeps them: the lands in the data's order, a land that says no more
+ * than the part's own state left out; undefined where none is left. Stops on a kind that holds none, a land the
+ * data does not name and a state that is none.
+ */
+export function byLandKept(key, kind, state, held, lands) {
+  if (!held || !Object.keys(held).length) return undefined;
+  if (kind !== FALLBACK_KIND) throw new Error(`the part ${key} holds a state by land, and only a part of the kind ${FALLBACK_KIND} may: its kind is ${kind}`);
+  for (const [land, s] of Object.entries(held)) {
+    if (!lands.some((l) => l.code === land)) throw new Error(`the part ${key} holds a state in "${land}", which is no land of the data`);
+    if (!STATES.includes(s)) throw new Error(`the part ${key} has the state "${s}" in ${land}`);
+  }
+  const kept = lands.filter((l) => held[l.code] !== undefined && held[l.code] !== state).map((l) => [l.code, held[l.code]]);
+  return kept.length ? Object.fromEntries(kept) : undefined;
+}
+
+/** The line of the printed head for the states by land: none where the scene names none and the register holds none. A difference is said in it, with the line that moves it. */
+export function byLandLines(register, list) {
+  const live = register.parts.filter((p) => !p.gone);
+  const byKey = new Map(live.map((p) => [`${p.kind}:${p.id}`, p]));
+  const said = new Set(list.map((f) => `${f.key}${LAND_MARK}${f.land}`));
+  const extra = live.map((p) => ({ p, key: `${p.kind}:${p.id}`, lands: Object.keys(p.by_land ?? {}).filter((land) => !said.has(`${p.kind}:${p.id}${LAND_MARK}${land}`)) })).filter((x) => x.lands.length);
+  if (!list.length && !extra.length) return [];
+  const keys = [...new Set(list.map((f) => f.key))];
+  const one = (key) => {
+    const mine = list.filter((f) => f.key === key).map((f) => f.land);
+    const part = byKey.get(key);
+    const off = mine.filter((land) => !part || stateIn(part, land) !== FALLBACK_STATE);
+    return `${key}: ${mine.join(', ')}${off.length ? ` (COUNTED ${part ? [...new Set(off.map((land) => stateIn(part, land)))].join(', ') : 'NO PART'} IN THE REGISTER IN ${off.join(', ')}. Run: ${stateCommand(off.map((land) => `${key}${LAND_MARK}${land}`), FALLBACK_STATE)})` : ''}`;
+  };
+  const named = [...new Set(list.map((f) => f.land))];
+  const count = (land) => `in ${land}: ${Object.entries(statesIn(register.parts, land)).map(([s, n]) => `${s} ${n}`).join(', ')}`;
+  return [`parts: ${BY_LAND_HEAD}, ${keys.length} of the parts (${SCENE_STAND_INS_FILE}, ${BY_LAND_LIST}): each is a stand-in left while any land lays it by code, and is counted so, once; in the lands named here a painter lays it wherever that land's pack stands, and there it is a fallback: ${keys.map(one).join('; ') || 'none'}${named.length ? `; the parts by state ${named.map(count).join('; ')}` : ''}${extra.length ? `; HELD BY THE REGISTER AND NAMED BY NO LINE OF THE LIST: ${extra.map((x) => `${x.key} in ${x.lands.join(', ')} (Run: ${stateCommand(x.lands.map((land) => `${x.key}${LAND_MARK}${land}`), x.p.state)})`).join('; ')}` : ''}`];
+}
+
+/** The states by land as the tree's own file names them. */
+export function fallbacksByLandOf(root, lands) {
+  return fallbacksByLand(recordText(root, SCENE_STAND_INS_FILE), lands);
+}
+
 /** The screens' table as committed, or null where it is not there. */
 export function screensText(root) {
   const file = path.join(root, SCREENS_FILE);
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
-/** The lines of the printed head that say it: the kinds a rule holds, the screens' numbers, each kind and class no rule holds with its number, the kinds that wait, and the fallbacks. */
-export function ruleLines(register, screens = null, falls = [], struck = null) {
+/** The lines of the printed head that say it: the kinds a rule holds, the screens' numbers, each kind and class no rule holds with its number, the kinds that wait, the fallbacks, and the states by land. */
+export function ruleLines(register, screens = null, falls = [], struck = null, byLand = []) {
   const silent = notRuled(register);
   const whole = silent.filter((s) => s.of === undefined);
   const classes = silent.filter((s) => s.of !== undefined);
@@ -537,6 +645,7 @@ export function ruleLines(register, screens = null, falls = [], struck = null) {
     `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
     ...(held.length ? [`parts: WAITS ON ${names.join(' AND ').toUpperCase()}, ${held.length} kinds, ${held.reduce((n, h) => n + h.parts, 0)} parts: no builder owes a rule for these, so none is to be read as built, as owed or as not ruled: ${held.map((h) => `${h.kind} ${h.parts} (${h.what})`).join(', ')}`] : []),
     ...fallbackLines(register, falls),
+    ...byLandLines(register, byLand),
     ...(struck ? struckLines(register, struck) : []),
   ];
 }
@@ -715,6 +824,9 @@ export function buildRegister(sources, previous = null, files = new Map(), hash 
       // rule 3: a state is kept as it stands, but for a kind whose line says where its state is read
       const part = { id, kind: k.kind, row, unit, state: k.state ? k.state(sources, id) : (old?.state ?? 'stand-in'), file, hash: file ? hash(file) : null };
       if (sample.has(key)) part.sample = true;
+      // a state by land is kept as it stands too (BY_LAND_LIST): it moves by --state alone
+      const byLand = byLandKept(key, k.kind, part.state, old?.by_land, sources.levels?.lands ?? []);
+      if (byLand) part.by_land = byLand;
       parts.push(part);
     }
   }
@@ -886,7 +998,7 @@ function main() {
   const c = register.counts;
   const table = () => {
     console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
-    for (const line of ruleLines(register, screensText(root), fallbacksOf(root), sources.struck)) console.log(line);
+    for (const line of ruleLines(register, screensText(root), fallbacksOf(root), sources.struck, fallbacksByLandOf(root, sources.levels.lands))) console.log(line);
     for (const k of register.kinds) console.log(`parts:   ${k.kind.padEnd(16)} ${k.on ? String(c.by_kind[k.kind] ?? 0).padStart(5) : '    -'}  ${k.on ? k.from : `NOT REGISTERED: ${k.waits}`}`);
     console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
     for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
@@ -898,16 +1010,26 @@ function main() {
   const moves = wordsAfter('--state');
   if (args.includes('--state')) {
     // The one way a state moves: named part by named part. The register is made again around it.
-    if (!moves.length) { console.error('parts: --state needs <kind>:<id>=<state>'); process.exit(1); }
+    if (!moves.length) { console.error('parts: --state needs <kind>:<id>=<state>, or <kind>:<id>@<land>=<state> for the state in one land'); process.exit(1); }
     const held = JSON.parse(fs.readFileSync(out, 'utf8'));
     const byKey = new Map(held.parts.map((p) => [`${p.kind}:${p.id}`, p]));
     for (const move of [...new Set(moves)]) {
       const at = move.lastIndexOf('=');
-      const [key, state] = [move.slice(0, at), move.slice(at + 1)];
+      const [named, state] = [move.slice(0, at), move.slice(at + 1)];
+      // `<kind>:<id>@<land>`: the state in one land (BY_LAND_LIST); no id of the register holds the mark
+      const mark = byKey.has(named) ? -1 : named.lastIndexOf(LAND_MARK);
+      const [key, land] = mark < 0 ? [named, null] : [named.slice(0, mark), named.slice(mark + 1)];
       const part = byKey.get(key);
       if (at < 0 || !part) { console.error(`parts: FAIL: the register holds no part "${key}"`); process.exit(1); }
       if (KINDS.find((k) => k.kind === part.kind)?.state) { console.error(`parts: FAIL: the state of a ${part.kind} is not moved by --state: it is read from its owner's line of ${STRUCK_DIR}/<owner>.tsv (a line an id: the id, a tab, built or gone, a tab, the test that holds it or the reason). Write the line, then run: npm run parts`); process.exit(1); }
       if (!STATES.includes(state)) { console.error(`parts: FAIL: "${state}" is none of ${STATES.join(', ')}`); process.exit(1); }
+      if (land !== null) {
+        if (part.kind !== FALLBACK_KIND) { console.error(`parts: FAIL: a state by land is held by a part of the kind ${FALLBACK_KIND} alone, and "${key}" is a ${part.kind}`); process.exit(1); }
+        if (!sources.levels.lands.some((l) => l.code === land)) { console.error(`parts: FAIL: "${land}" is no land of the data (${sources.levels.lands.map((l) => l.code).join(', ')})`); process.exit(1); }
+        console.log(`parts: ${key} in ${land}: ${stateIn(part, land)} -> ${state}`);
+        part.by_land = { ...part.by_land, [land]: state };
+        continue;
+      }
       console.log(`parts: ${key}: ${part.state} -> ${state}`);
       part.state = state;
     }
@@ -941,7 +1063,7 @@ function main() {
     console.log(`parts:   ${'total'.padEnd(16)} ${String(record.register.total).padStart(5)} ${String(record.data.total).padStart(5)}  ${record.register.total === record.data.total ? 'equal' : 'DIFFERS'}`);
     console.log(`parts: by row of the table of ${METHOD_FILE}, the parts of the register in each:`);
     for (const r of record.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.parts ? 'has parts' : 'NO PART '}  ${r.name}`);
-    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root), fallbacksOf(root), sources.struck)) console.log(line);
+    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root), fallbacksOf(root), sources.struck, fallbacksByLandOf(root, sources.levels.lands))) console.log(line);
     console.log(`parts: by state: ${Object.entries(record.register.byState).map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}; lines kept of parts the data no longer names: ${record.gone.length}`);
     // Said, not failed on (PICK: the gate's step stays the register beside the data; tests/tools/parts-painted.test.ts
     // is what holds a painted body out of the stand-ins, so that a new pack is red in a test and not in the gate's step).

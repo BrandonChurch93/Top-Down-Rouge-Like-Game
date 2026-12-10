@@ -159,13 +159,10 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d), as the Sapper above: named Dec 7, 2026, 11:30 PM MT; RULED BY THE LEAD
   // 12:04 AM Dec 8.
   { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.80', px: [1193, 572], solid: 'small 5', still: 'over-small' },
-  // named to the lead Dec 6, 2026, with the hand-in of T53 on main 7e5612b0: the Herald's tougher form (the knight
-  // painter's part, judged since the further picture is laid: src/world/bodies/further.ts), in front of a solid alone as
-  // the first Herald is; its open floor and its whole floor are over the gate in every window.
-  { at: 'body-la1-warhorn-herald-tougher.regular, wide', p10: '1.86', px: [1032, 449], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald-tougher.regular, ipad', p10: '1.90', px: [1044, 721], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald-tougher.regular, phoneUpright', p10: '1.83', px: [542, 1260], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald-tougher.regular, phoneSideways', p10: '1.92', px: [2326, 783], solid: 'small 10', still: 'over-long' },
+  // THE HERALD'S TOUGHER FORM (the knight painter's part) STOOD HERE in its four windows since Dec 6, 2026 (T53, main
+  // 7e5612b0). It left the list on Dec 9, 2026: at the closer cut of the two tougher forms (the knight painter's
+  // b6e80638, in the sheets builder's pack 0dbcadd2) the judge names it under the gate against no solid (MEASURED by the
+  // judge on 0dbcadd2, 4:49 to 5:15 PM MT). The list is held exactly, so a pair that comes back turns this test red.
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
   // named to the lead and to the sheets builder Dec 6, 2026, on the closer trial (17a8a7a7): in front of a solid alone; its
   // open floor and its whole floor are over the gate in every window.

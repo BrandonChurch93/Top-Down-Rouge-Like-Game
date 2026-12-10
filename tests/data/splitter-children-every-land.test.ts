@@ -7,9 +7,12 @@
 // Briarling children on death") and l.310 (the Leech Broodmother: "Splits into 3 small Marsh Leech brood
 // children rather than 2").
 //
-// WHY THIS TEST: the Splitter's own test (tests/sim/enemies/splitter.test.ts) kills two bodies, one whose
-// roster names no count and one whose roster names three. The other lands' Splitters were killed in no
-// test: the second roster that names three (l.310) was held by no count in play.
+// WHY THIS TEST: when it was written (Dec 7, 2026) the Splitter's own test (tests/sim/enemies/splitter.test.ts)
+// killed two bodies, one whose roster names no count and one whose roster names three, and the other lands'
+// Splitters were killed in no test. Since round T60 the enemies' builder's
+// tests/sim/enemies/splitter-count.test.ts holds the rule's count for every Splitter of the rosters against
+// the data's view and kills one body of the greater count; this test is the one that kills the Splitter of
+// EVERY land in play, at both tiers, and counts the circles laid and the children that rise.
 //
 // WHAT IS ASKED, of the Splitter of every land's roster (the body whose Behaviour the roster gives as the
 // Splitter's), a regular body killed in the enemies' own bed of hands, at the plain tier and at the tougher:
@@ -20,8 +23,10 @@
 //   2. the counts the rosters name are the setting's two and no other ("2 ..., 3 where the roster names
 //      it"), the two differ, some roster names each; every Splitter of the rosters has a child in the view
 //      and the view holds no body that is no Splitter.
-// The count asked comes from the data's reading of the roster, apart from the game's own reading of it
-// (src/sim/enemies/splitter.ts reads the body's lines for the other count beside the word "children").
+// The count asked comes from the data's reading of the roster. When this was written the game read the
+// body's lines by itself; since round T60 the rule reads the same view (src/sim/enemies/splitter.ts,
+// childCount: `rosterChild`), so what is held here is the view's count met in play, body by body, and no
+// longer a second reading against the rule's own.
 // NOT asked: the elite Splitter's Backlog Brood; the children's class, place, grace and reward; a boss's
 // clear or a road's despawn, where no child is born; the LA7 copy, which splits nothing.
 // No number of the game is typed.

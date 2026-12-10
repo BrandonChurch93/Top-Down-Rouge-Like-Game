@@ -591,6 +591,34 @@ function tallerRow(row: LayoutElement, more: number): void {
 }
 
 /**
+ * A row of the damage lower by `less` (`closer`): `tallerRow` the other way. A ground or a rule that spans its
+ * middle is lower by it; one under its middle goes up by it. A box of words or the picture whose foot would
+ * stand under the row's foot goes up by what it stands under: THE WORDS KEEP THEIR BOX (the lines of a name ask
+ * it whole) and THE PICTURE KEEPS ITS SIZE (the lead's yes of Dec 6, 2026, 3:52 PM MT), so a row whose words or
+ * picture have no room over them gives nothing (`givesOf`).
+ */
+function shorterRow(row: LayoutElement, less: number): void {
+  const was = row.box![H]!;
+  const now = was - less;
+  row.box = [row.box![X]!, row.box![Y]!, row.box![W]!, now];
+  for (const k of kids(row)) {
+    if (k.box === undefined) continue;
+    if (saysWords(k) || isArt(k)) {
+      const under = Math.max(0, footOf(k) - now);
+      const up = Math.min(under, Math.max(0, k.box[Y]!));
+      k.box = [k.box[X]!, k.box[Y]! - up, k.box[W]!, k.box[H]!];
+    } else if (k.box[Y]! < was / HALF && footOf(k) > was / HALF) k.box = [k.box[X]!, k.box[Y]!, k.box[W]!, k.box[H]! - less];
+    else if (k.box[Y]! >= was / HALF) k.box = [k.box[X]!, k.box[Y]! - less, k.box[W]!, k.box[H]!];
+  }
+}
+/** What a row of the damage can give of its own frame: half a unit, where its words and its picture stay whole inside the lower row. */
+function givesOf(row: LayoutElement): number {
+  const less = 1 / HALF;
+  const fits = kids(row).every((k) => k.box === undefined || !(saysWords(k) || isArt(k)) || footOf(k) - (row.box![H]! - less) <= Math.max(0, k.box[Y]!) + HAIR);
+  return fits ? less : 0;
+}
+
+/**
  * The things of a window that scrolls grow, each by its share of `grows` (one for every thing, in their order
  * down the window), and everything under a thing that grew goes down by it. A row of the damage is taller by its
  * share (`tallerRow`). A thing that is no row keeps its height and takes its share as room: UNDER it (the window's
@@ -622,9 +650,45 @@ function growThings(pane: LayoutElement, things: readonly Thing[], grows: readon
       const row = things[i]!.el;
       row.box = [row.box![X]!, row.box![Y]! + shifts[i]! - shifts[first]!, row.box![W]!, row.box![H]!];
       if (isRow(row) && grows[i]! > 0) tallerRow(row, grows[i]!);
+      else if (isRow(row) && grows[i]! < 0) shorterRow(row, -grows[i]!);
     }
     holder.box = [holder.box![X]!, base + shifts[first]!, holder.box![W]!, holder.box![H]! + after[last]! - shifts[first]!];
   }
+}
+
+/**
+ * THE THING THE FOOT CUTS BY A LITTLE STANDS WHOLE, the things over it a little closer (rows O1820 and O1821 of
+ * the list of what is owed, mine by the lead's rule 24 of Dec 9, 2026, 1:08 PM MT; my faults of Dec 6 on my own
+ * sheets: "upright phone Text 100: the fold now rests under the head Damage by weapon; no row of the damage
+ * shows before a scroll"; "iPad Text 150, six weapons: two rows show where three showed; the first row's frame
+ * grew to about one and a half its height"). Where the window's foot cuts a thing by no more than the share of
+ * it a foot may show (`LAST_ROW_SHOWS`, LR494 (2)(h)), growing the things over it till the foot stands on the
+ * one before sends a thing nearly whole out of sight and leaves a head alone or a frame half as high again.
+ * PICK (rule 24; LR494 (2)(h) names the growing and no closing): there the rooms between the things over it
+ * and the room over it give what it lacks, alike in halves of a unit, each keeping at least half of itself; a
+ * row of the damage, whose frames stand foot on top, gives a half unit of its own frame (`shorterRow`, where
+ * its picture stays whole: `givesOf`), the cut row too. So the window's foot is that thing's foot: a whole row's foot, as the
+ * rule asks, and no type is smaller. Null where the cut is deeper or they cannot give it: the things grow as
+ * before. A share is less than nothing: a thing that is no row has that much less room under it, a row is
+ * that much lower (`growThings`).
+ */
+function closer(things: readonly Thing[], cut: number, room: number): number[] | null {
+  const lack = things[cut]!.foot - room;
+  if (lack > (things[cut]!.foot - things[cut]!.top) * LAST_ROW_SHOWS + HAIR) return null;
+  const most = things.slice(0, cut + 1).map((t, i) => (isRow(t.el) ? givesOf(t.el) : i === cut ? 0 : Math.max(0, Math.floor(things[i + 1]!.top - t.foot) / HALF)));
+  const takes = most.map(() => 0);
+  let left = lack;
+  while (left > HAIR) {
+    const before = left;
+    for (let i = 0; i <= cut && left > HAIR; i++) {
+      const step = Math.min(1 / HALF, left, most[i]! - takes[i]!);
+      if (step <= HAIR) continue;
+      takes[i] = takes[i]! + step;
+      left -= step;
+    }
+    if (before - left <= HAIR) return null;
+  }
+  return things.map((_, i) => (i <= cut ? -takes[i]! : 0));
 }
 
 /**
@@ -656,10 +720,14 @@ function restWhole(pane: LayoutElement, apart = false, endToo = false): void {
   const cut = things.findIndex((t) => t.foot > room + HAIR);
   if (cut < 0) return;
   if (!beside && cut > 0 && things[cut]!.top < room - HAIR) {
-    const slack = room - things[cut - 1]!.foot;
-    const alike = Math.floor((slack / cut) * HALF) / HALF;
-    const odd = Math.round((slack - alike * cut) * HALF);
-    growThings(pane, things, things.map((_, i) => (i < cut ? alike + (i < odd ? 1 / HALF : 0) : 0)));
+    const near = closer(things, cut, room);
+    if (near !== null) growThings(pane, things, near);
+    else {
+      const slack = room - things[cut - 1]!.foot;
+      const alike = Math.floor((slack / cut) * HALF) / HALF;
+      const odd = Math.round((slack - alike * cut) * HALF);
+      growThings(pane, things, things.map((_, i) => (i < cut ? alike + (i < odd ? 1 / HALF : 0) : 0)));
+    }
   }
   const laid = thingsOf(pane, apart);
   const over = Math.max(...laid.map((t) => t.foot)) - room;

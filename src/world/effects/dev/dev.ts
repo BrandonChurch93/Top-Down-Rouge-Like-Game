@@ -99,6 +99,7 @@ import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt,
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+import { FALCON_CUT } from '../falcons';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
@@ -972,6 +973,64 @@ function withShuffleStand(st: State): State {
 }
 
 /**
+ * THE WILD HUNT'S MARK ON A FOE, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's fx26 of Dec 9, 2026, 3:23 PM MT: "Step one, YES now: a SHEET laid by hand,
+ * nothing built: your thin pale violet ring under a marked foe, at true size on the darkest floor and the palest paving, computer and upright phone, alone, in a
+ * crowd of marked and unmarked foes, and inside a foes danger mark (held down there by l.1208)"). The rules mark a falcon's target for `f_wildhunt_mark_s` and the
+ * arrows home on the marked (game-plan/BALANCE-weapons.md l.1122); they list NO shape for a mark, and the plan names no drawn form. So the page reads the marks
+ * the rules hold (the slot's own `marks`, src/sim/weapons/the_wild_hunt.ts) and lists, in a COPY of the state, a twin on the ground at each marked foe: a ring of
+ * the Pyre Nova's look, which the scene lists under the danger marks and the bodies today (kinds.ts, SHAPES_UNDER_THE_MARKS), as the tells' twins. A painter of
+ * the page lays the mark on the twin and says the word of a held look (WorldPainter.dimInMark), so that the scene's own sink holds it down inside a mark.
+ * THE RING IS BROKEN (game-plan/LEAD-RULINGS.md LR328 (1): "A harmless ring on the floor is separated segments"; LR290 (2): "no closed outline ... no glow and
+ * no flat fill, and it touches the body or floor feature that makes it"): separated arcs about his ground point, each a dark edge under a pale core (LR162:
+ * "neutral paired edges on floor segments"), no light added, no fill. `ring`: the mark painted; `twin`: the twin listed and painted by nothing (the sheet's
+ * twin picture). The rules' state is not written. Taken out when the weapons builder's shape and the scene's row stand, or when the lead rules no.
+ */
+const HUNT_LOOK = 'the_wild_hunt';
+const HUNT_MARK_BASE = Number.MAX_SAFE_INTEGER - 9000;
+/**
+ * THE SHEET'S PICKS, typed here and nowhere in the game (no plan line gives a mark a look): the arcs and each arc's half angle; the ring's radius in the
+ * foe's own body radii (just outside his feet, so that it touches him); the two widths in L; the dark edge the falcon's own violet (falcons.ts, FALCON_CUT), the
+ * core a pale violet. THE STRENGTH, two ways for the sheet to set side by side: `cap`, the plan's most for a ground effect (`weapon_ground_alpha_max`,
+ * game-plan/BALANCE-weapons.md l.1211, read by name), and `firm`, a pick of the sheet over that cap (the ring lies UNDER the danger marks, where it hides none),
+ * held under the edge of a danger mark by the sheet's own measure. The dark edge and the pale core are laid side by side, never one over the other, so that
+ * no place of the ring is stronger than the strength said.
+ */
+const HUNT_MARK = { arcs: 4, halfRad: 0.5, over: 1.2, edgeWideL: 0.075, coreWideL: 0.035, pale: 0xd9ccff, firm: 0.55 } as const;
+type HuntMarkWay = 'cap' | 'firm' | 'twin';
+let huntMarkWay: HuntMarkWay | null = null;
+let huntMarkBefore: { painter: WorldPainter | null } | null = null;
+const isHuntMark = (id: number): boolean => id <= HUNT_MARK_BASE && id > HUNT_MARK_BASE - 1000;
+/** The foes the rules hold marked on this tick: each with the tick its mark ends. */
+function huntMarked(st: State): { foe: State['enemies'][number]; until: number }[] {
+  const out: { foe: State['enemies'][number]; until: number }[] = [];
+  for (const slot of st.build.weapons) {
+    if (slot.item !== HUNT_LOOK) continue;
+    for (const m of ((slot.own as { marks?: [number, number][] }).marks ?? [])) {
+      const foe = st.enemies.find((e) => e.id === m[0]);
+      if (foe && m[1] > st.clock.tick) out.push({ foe, until: m[1] });
+    }
+  }
+  return out;
+}
+function withHuntMarks(st: State): State {
+  if (!huntMarkWay) return st;
+  const now = st.clock.tick;
+  const twins = huntMarked(st).map(({ foe }) => ({ id: HUNT_MARK_BASE - (foe.id % 1000), slot: 0, weapon: PYRE_LOOK, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'ring', x: foe.pos.x, y: foe.pos.y, rInner: 0, rOuter: foe.radius * HUNT_MARK.over } }));
+  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
+}
+/** The mark laid on a twin: the separated arcs, each a dark edge, a pale core and a dark edge side by side; as paint alone, at the strength said. */
+function paintHuntMark(item: WorldItem, sink: WorldSink, alpha: number): void {
+  const r = item.size;
+  if (!(r > 0) || !(alpha > 0)) return;
+  const quarter = (2 * Math.PI) / HUNT_MARK.arcs;
+  const half = HUNT_MARK.edgeWideL / 2, core = HUNT_MARK.coreWideL / 2;
+  // each band from its outer radius in to its inner: the outer edge, the core, the inner edge
+  for (const [colour, out, inn] of [[FALCON_CUT.violet, r + half, r + core], [HUNT_MARK.pale, r + core, r - core], [FALCON_CUT.violet, r - core, r - half]] as const) {
+    for (let i = 0; i < HUNT_MARK.arcs; i++) sink.add('sector', item.x, item.y, out, out, i * quarter, colour, alpha, HUNT_MARK.halfRad, inn / out);
+  }
+}
+
+/**
  * THE WING SWEEP'S LIGHT LASTING TOWARD THE WING'S SPREAD, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's order of Dec 7, 2026, 2:32 AM MT: "ONE SHEET,
  * nothing built: the light as built beside one or two offers that let it last toward the wings spread (a longer fade of the crescents, or a second fainter
  * pass), at the gallop and standing"). No ride of the page reaches the holy line, so the page lists the wings' two boxes as the rules lay them (src/sim/
@@ -1033,7 +1092,7 @@ function withWingLast(st: State): State {
 }
 
 function shownState0(): State {
-  const real = withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state))));
+  const real = withHuntMarks(withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state)))));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
   const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
@@ -1822,6 +1881,38 @@ const effectsDev = {
       const [atPx, bootPx] = effectsDev.pointsDrawn([{ x: it.x, y: it.y }, { x: boot.x, y: boot.y }]);
       return { id: it.id, x: it.x, y: it.y, size: it.size, angle: it.angle, facing: it.facing, stateSince: it.stateSince ?? -1, t: it.t, flags: it.flags, age: st.clock.tick - (it.stateSince ?? st.clock.tick), atPx: atPx!, bootPx: bootPx!, radiusPx: it.size * k };
     });
+  },
+  /**
+   * THE WILD HUNT'S MARK, A SHEET'S STAND-IN (see `withHuntMarks`): `cap` and `firm` list the twins and paint the mark on them at that strength (HUNT_MARK), `twin` lists them and paints nothing,
+   * null takes them away. Every other ring of the Pyre Nova's look goes to the painter it had.
+   */
+  huntMarks(way: HuntMarkWay | null): void {
+    huntMarkWay = way;
+    const before = (huntMarkBefore ??= { painter: lookFor('shape', PYRE_LOOK, ANY) }).painter;
+    if (!way) { if (before) register('shape', PYRE_LOOK, ANY, before); return; }
+    register('shape', PYRE_LOOK, ANY, Object.assign((item: WorldItem, sink: WorldSink): void => {
+      if (!isHuntMark(item.id)) { before?.(item, sink); return; }
+      if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
+      else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
+    }, { dimInMark: true as const }));
+  },
+  /**
+   * For a sheet's choice of its moments and its measure on the drawn still: the foes the rules hold marked on this tick, each with where his ground point falls
+   * in the picture just drawn (the scene's own camera, `pointsDrawn`), the mark's radius and its two widths in px, whether that point lies in a foe's danger
+   * mark as the scene's own sink reads it (in-mark.ts, inMark, on the list just drawn), and the bodies within `nearL` of him, the marked among them. Read only.
+   */
+  huntMarksSeen(nearL: number): { tick: number; pxPerL: number; foes: number; marked: { id: number; body: string; x: number; y: number; r: number; until: number; px: number; py: number; ringPx: number; edgePx: number; corePx: number; inMark: boolean; near: number; nearMarked: number }[] } {
+    const st = need().state;
+    const cam = (scene as unknown as { model: { camera: { w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const marks = hazardsOf((scene as unknown as { model: { out: DrawItem[] } }).model.out, []);
+    const all = huntMarked(st);
+    const ids = new Set(all.map((m) => m.foe.id));
+    return { tick: st.clock.tick, pxPerL: k, foes: st.enemies.length, marked: all.map(({ foe, until }) => {
+      const [at] = effectsDev.pointsDrawn([{ x: foe.pos.x, y: foe.pos.y }]);
+      const near = st.enemies.filter((e) => e.id !== foe.id && Math.hypot(e.pos.x - foe.pos.x, e.pos.y - foe.pos.y) <= nearL);
+      return { id: foe.id, body: String(foe.body), x: foe.pos.x, y: foe.pos.y, r: foe.radius, until, px: at!.px, py: at!.py, ringPx: foe.radius * HUNT_MARK.over * k, edgePx: HUNT_MARK.edgeWideL * k, corePx: HUNT_MARK.coreWideL * k, inMark: marks.length > 0 && inMark(marks, foe.pos.x, foe.pos.y), near: near.length, nearMarked: near.filter((e) => ids.has(e.id)).length };
+    }) };
   },
   /**
    * A STAND-IN STEP (see `withShuffleStand`): one step laid `age` ticks ago, so far off the rider (in L), of the Ogre's own body radius as his painter of the

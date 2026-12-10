@@ -3,6 +3,394 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BI: THE RULES' REACH, A SWITCH OF THE MIND, OFF (O1941); WHY THE BED'S KITER IS CAPPED ON LAND 2 (O2420) (Dec 9, 2026, 6:04 PM MT)
+
+The next of my owed list (the lead's ld6f, 4:37 PM MT: "Your owed list stands in its order"; RIDERS-BH e787f88b
+TAKEN for B2 by his ld6g, 5:05 PM MT). Two commits over e787f88bcab29952d55a93a8af633348293d6f9a, which holds
+main 988badfcc1f3260a6bc346f61221a67cef699955: 0abab2ad (the switch, its test, the README's line) and this head
+(this report). bots/, tests/bots/ and this report alone. NO RIDE OF ANY FILE OF bots/ MOVES: the switch is off
+wherever it is not named, and nothing names it (RIDES_WITH stays empty; "Pull no lever").
+
+### 1. The switch (O1941)
+
+- THE ROW (my own pen, RIDERS-BD-ii, numbered O1941 by the keeper): "AT THE RIM OF A BOSS THAT LAYS MARKS ABOUT
+  ITSELF THE TEST RIDER'S CHEAPEST PLACE IS INSIDE ONE MARK." He keeps his own width about a mark (the data's
+  rider_hurt_radius_L plus rider_body_radius_L; bots/policy.ts, placeCost, `margin`); the rules hurt him by the
+  hurt radius alone (game-plan/BALANCE-feel.md l.188). Every mark within his width charges a place and the
+  charges add up, so a pocket no mark reaches by the rules, within his width of TWO marks, costs more than a
+  place inside ONE.
+- RED FIRST (MEASURED 5:01:53 PM, tests/bots/rules-reach.test.ts before the code): 2 failed, 3 passed. "is off
+  when it is not named": expected undefined to be false. "on: he keeps to the pocket": expected -0.356 to be
+  greater than or equal to 0.32, the place his steering takes him to lies 0.356 L INSIDE one of the two marks.
+  The scene: two wide bands, one north and one south of him, the gap between them a little wider than twice
+  his hurt radius (the rules reach its middle line from neither) and narrower than twice his own width.
+- THE CURE, A SWITCH (`MindOptions.rulesReach`, `Mind.rulesReach`, off when absent, as laneClock, laneDread and
+  bossBody are): on, a moment of his way is charged in full by every mark that reaches it by the rules and, of
+  the marks that only lie within his own width of it, by the ONE that charges it most. Off, the sums are the
+  sums of e787f88b, addition for addition (the charge of a mark is added where it was added).
+- PICK 1 (bots/policy.ts, placeCost; game-plan/BALANCE-feel.md l.188 says what the rules hurt him by, and the
+  plan gives the rider no rule of steering): the nearest mark alone, and not a share of each: no share holds
+  for every count of marks, and with the nearest alone a moment no mark reaches by the rules costs less than a
+  moment one does, however many marks he passes between. A place no mark reaches still costs what his width
+  charges it for one mark, so he keeps his width where he can. With laneClock or laneDread on beside it the
+  charges are theirs, and the order holds only between marks they charge alike. To undo: the switch off.
+- NOT CURED, and said: the row's second half, "a mark that does not hurt yet costs as when it hurts", is the
+  ground of the switches laneClock and laneDread (RIDERS-AT, RIDERS-AV), which stand off; nothing of them moves.
+- THE TEST (tests/bots/rules-reach.test.ts, 5 tests): off when not named, and named by no file of bots/ but
+  the policy; the scene is what it says (the rules reach him from neither mark, his width reaches both); off,
+  he leaves the pocket for a place inside one mark; on, he keeps to the pocket; on, a field with one mark or
+  none is steered as with it off.
+
+### 2. What the switch does on the same twenty of LA1.5 and LA1.1 (MEASURED)
+
+`node bots/run.mjs --level LA1.5 --seeds 20` and `--level LA1.1 --seeds 20` (the three riders, seeds 0 to 19;
+60 rides a table), four tables, all four exit 0, "60 of 60 rides reached an end without error". OFF: this
+tree as it stands in 0abab2ad (begun 5:03:49 PM on the working tree, whose bots/ and src/ are 0abab2ad's; the
+tables' heads say build e787f88bc, the commit under it). ON: a scratch copy of the same tree with the one line
+`RIDES_WITH = { rulesReach: true }` (begun 5:13:31 PM, ended 5:58:25 PM; the copy is deleted, no file of the
+repo held the line). The four ran beside each other and beside a scratch probe: no wall time of theirs is
+given. On a new save the rider expected is the rider none (the same rides), so one line holds both.
+
+| Level, rider | Switch | Clear, death | Hits in all, health | Powder Ring (hits, health) | First fight: runs hit, defeats, hits | Boss attacks met, hits landed |
+| --- | --- | --- | --- | --- | --- | --- |
+| LA1.5, none and expected | off | 8, 12 | 364, 3002.2 | 15, 336.0 | 15, 6, 27 | 490, 32 |
+| LA1.5, none and expected | on | 11, 9 | 375, 3104.2 | 14, 313.6 | 15, 5, 26 | 561, 36 |
+| LA1.5, all | off | 20, 0 | 67, 488.0 | 7, 135.8 | 9, 0, 12 | 327, 27 |
+| LA1.5, all | on | 20, 0 | 66, 501.8 | 7, 135.8 | 9, 0, 12 | 324, 27 |
+| LA1.1, none and expected | off | 17, 3 | 373, 2247.5 | no Badger | 11, 0, 23 | 454, 45 |
+| LA1.1, none and expected | on | 17, 3 | 371, 2228.5 | no Badger | 11, 0, 23 | 453, 43 |
+| LA1.1, all | off | 20, 0 | 78, 384.0 | no Badger | 2, 0, 2 | 144, 7 |
+| LA1.1, all | on | 20, 0 | 78, 384.0 | no Badger | 2, 0, 2 | 144, 7 |
+
+The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
+
+- WHAT IT SAYS: the switch moves little. On LA1.5 it takes ONE Powder Ring hit of 15 from the rider with no
+  upgrades (14; none of 7 from the rider with all), and one defeat of 6 in the Badger's fight; three more of
+  the twenty clear (8 to 11; 40%, 95% 21.9 to 61.3, against 55%, 95% 34.2 to 74.2: the intervals lie over one
+  another, twenty rides do not tell the two apart). On LA1.1 nothing but two boss hits of 45 moves, and the
+  rider with all upgrades rides the same twenty rides to every figure of this table.
+- SO THE POCKET IS NOT WHERE THE POWDER RING'S HITS COME FROM. The fault of the row is real (the test holds
+  it, and the tick I named in the row was one), and it is one hit of fifteen. Where the other fourteen come
+  from is UNKNOWN: not read here.
+- By the rows of game-plan/BALANCE.md the tables read: LA1.5, the rider none in 30 to 70% (l.47), met off and
+  on; the rider expected at the edge off (40% against 55 to 85%) and met on (55%). LA1.1, off and on alike:
+  none 85% (85% or more, met), expected 85% (90% or more, at the edge), all 100% (met). These are tables of a
+  tree before B2 and judge no level: the table mail of R50 is owed after B2, at the lead's word.
+- MY READING, for the lead's word and no lever pulled: the switch stays OFF. It mends the scene, and by these
+  four tables it is not shown to mend a level; a round that stores the rides anew would pay for it with
+  every stored boss fight moved.
+
+### 3. Why the bed's kiter is capped on four levels of Land 2 (O2420)
+
+The row (the keeper's rev 221, by the lead's ld6f): "the kiter capped on four levels of Land 2, a finding of
+the rider; why, and whether the kiter or the cap is to change, is yours to say." Land 2's record (a55278b9,
+work/reports/land-2.md l.13 to l.20, STATED): ridden to the end LA2.1, 2, 3, 5, 7, 9; to the cap LA2.4, 6, 8,
+10; "the fighter clears all ten".
+
+- WHO HE IS (MEASURED by a read of main 988badfc): not the riders' rider of bots/. He is the bed's kiter,
+  tests/sim/integration/bed.ts, `EveryTickRider` (not a file of mine): he wanders by a draw, turns away from
+  every body within his look, and seeks no gem ("takes what he rides over"). The land rides him kept alive
+  from the bed's start, to a cap of twice the level's length in steps (Land 2's tests/lands/la2/ride.ts,
+  `startOf`, CAP_LENGTHS, read at a55278b9).
+- MEASURED 5:15:34 to 5:29:05 PM by a scratch probe (deleted; the bed's first seed 20261202, the same start
+  and cap, on this tree; it ran beside the four tables of section 2):
+
+| Level, rider | End | Level and kills at the end | Fights begun, won | The fight the cap fell in |
+| --- | --- | --- | --- | --- |
+| LA2.4, kiter | cap | level 1, 0 kills, one weapon, the Greatsword at rank 1 | 1, 0 | the first, from tick 12,780: 59,220 ticks in it, the Giant Barkskin Treant at 2,175 of 2,246 health, he a mean 4.1 L off its rim |
+| LA2.10, kiter | cap | level 2, 425 kills | 1, 0 | the first, from tick 18,180 (level 1 then): 89,820 ticks in it, the Wolfmother Thane at 1,311 of 4,534, a mean 5.3 L off |
+| LA2.8, kiter | cap | level 11, 2,012 kills | 3, 2 | the third, from tick 58,948 of 72,000 steps: 12,811 ticks in it, the Thane at 6,399 of 8,805; the first two fights took 12,908 and 9,520 ticks of fighting |
+| LA2.5, kiter | clear, tick 53,614 | level 23, 2,363 kills | 3, 3 | none (level 5 at the first fight) |
+| LA2.4, fighter | clear, tick 42,195 | level 34, 6,710 kills | 3, 3 | none: level 13 at the first fight, the Treant down in 1,480 ticks, a mean 0.31 L off |
+
+- WHY: he flees what he must fight. He kills only what comes into the reach of his weapons while he turns
+  away, and gathers only what he rides over. Where the pack before the first fight gives him nothing (LA2.4:
+  no kill and no level in the whole ride) he meets the first boss with that one weapon at rank 1 and
+  stays four lengths off it; the boss holds the wave clock (bed.ts l.46 to l.48) and outlasts the cap. Where
+  he does level (LA2.8) each fight takes him two to three and a half minutes of fighting and the cap falls in
+  the third. LA2.6 NOT RIDDEN by me (Land 2: the cap falls after the Thane's death).
+- PICK 2 (the row asks it of me; no line of the plan names the bed's riders or their cap): NEITHER CHANGES.
+  The kiter is the bed's watcher of the rules at every tick, and no measure of a level: a ride of his to the
+  cap watches every tick it rides. A level's end is ridden by the fighter, who clears all ten; how hard a
+  level is, is read from the riders' tables against the bands (the lead's R50 says the same of the bed's
+  gatherer). A cap raised until he ends would be a number set by a rider who does not fight. To undo: the
+  contract's builder gives the bed a kiter who closes on a boss in its ring, in his own file.
+- No fault a player would meet is in this: it is the test rider's way, not the level's.
+
+### 4. Measured on this head
+
+- `npx tsc --noEmit -p .`: exit 0 (MEASURED 5:58:48 to 5:58:59 PM).
+- `NO_COLOR=1 npx vitest run tests/bots`: exit 0, 40 files, 445 of 445 passed (MEASURED 5:59:01 to 6:03:53 PM,
+  291.88 s; no ride and no other run beside it; one text file was written into /tmp while it ran). 439 before:
+  the five tests of rules-reach.test.ts and its one line of limits.test.ts.
+- The four tables and the probe: section 2 and section 3. Their files are scratch and not committed; no
+  stored ride, no MANIFEST and no file under bots/out/ moved (MEASURED: `git status --short` names nothing of
+  the tree but the untracked out/t54/).
+- NOT RUN: the whole `npm test`, `npm run build`, `node bots/run.mjs --check`, `npm run levels`, `npm run
+  replay`; no ride of a level past Land 1 with the switch on; the kiter on LA2.6.
+- Free disk 3,999 MB.
+
+### 5. Owed, in its order
+
+1. AFTER B2, at the lead's word: the levels' ride and the recorder handed the land's gold (O2419); the riders'
+   own campaign of Lands 1 to 5 (O2416); the tables of Land 6 ridden anew; the table mail of R50 with LA1.1
+   against its band.
+2. Nothing else of mine waits on nothing (the keeper's rev 221: O2416 waits on B2 by the lead's ld6g; O2420 is
+   answered in section 3).
+
+## RIDERS-BH: THE RIDER READS THE HOLE OF A MARK WITH A HOLE (O1847) (Dec 9, 2026, 4:58 PM MT)
+
+The next of my owed list (the lead's ld6f, 4:37 PM MT: "Your owed list stands in its order"). Two commits over
+RIDERS-BG e0ea5c44c86bd11e9e7ab7cd85155f1bb78ec379 (TAKEN for B2), which holds main
+988badfcc1f3260a6bc346f61221a67cef699955: 53790fcd (the code and its test) and this head (README, this report).
+bots/, tests/bots/ and this report alone.
+
+### 0. The order of the owed list, said
+
+- The first of the list, the riders' own campaign of Lands 1 to 5, is NOT STARTED and waits on B2 by my pick:
+  it is hours of rides a land (MEASURED today: a ride of LA6.1 143 s, of LA6.10 409 s, of LA7.6 178 s; a land
+  of the campaign is some hundreds of rides), and its gold would be of rules that B2 moves. It is ridden once
+  B2 is on main, with the re-ride of the tables, at the lead's word. Nothing is lost by the wait: the gold on
+  arrival stays the model's (RIDERS-BG, PICK 2), and every head says so.
+
+### 1. The hole
+
+- THE ROW (O1847, the contract's builder, Dec 6, 8:55 PM MT): bots/policy.ts filled a hazard's hole (`wholeOf`)
+  in three readers, shapeDistance, threatShape and laneOf: "A bot never shelters in the strip; no player sees
+  it; the rides' figures of LA7 read harder than the play." By the lead, as the row has it: no reader is
+  turned before the Quake lays the first hole. THE WAIT IS OVER (MEASURED by a read of the tree, main
+  988badfc): src/sim/boss/index.ts, `quakeMark`, lays the Quake's band as one mark with the strip as its hole
+  (src/sim/boss/breaker-la7.ts, the Briar Boggart's stone).
+- THE CURE: `shapeDistance` measures a shape with a hole by the contract's rule of it
+  (src/sim/contract/shapes.ts, touchesHoled: a body touches it when it touches the whole and does not lie
+  wholly inside the hole): the larger of the whole shape's distance and the depth in the hole. `threatShape`
+  gives the hazard's shape as it lies, `laneOf` remembers it so, and two shapes with holes are one by their
+  whole and their hole. No reader of bots/ fills a hole now (`wholeOf` is read nowhere in bots/).
+- PICK 1 (bots/policy.ts, shapeDistance; boss-cards/LA7-gloaming-glade.md l.53 says what floor is clear and
+  gives the rider no rule): he asks of the hole's edge the same width he asks of every mark's edge (his hurt
+  radius and his body's). To undo: fill the hole again in shapeDistance and threatShape.
+- ONE TEST OF MINE REWRITTEN, named for the lead: tests/bots/policy.test.ts, "fills the hole of a shape with a
+  hole: it threatens whole ..." held the old reading (the distance of the whole; he leaves the strip). It is
+  now "reads the hole of a shape with a hole ...": the distance in the hole is the depth in it, the hazard
+  threatens as it lies, he steers in the strip as on a field with no mark, and from the band beside it he
+  rides for it. The old truth is ended by the row's own cure; no expect of another test moved.
+- A shape with no hole is measured by the same lines as before: no ride of a level without a holed mark moves
+  (STATED by the code; MEASURED only as far as the rides below: the two rides of LA7.6 are equal to the old
+  through the third minute, before the Boggart's fight).
+
+### 2. MEASURED
+
+- RED first, 4:39:36 PM, `NO_COLOR=1 npx vitest run tests/bots/policy.test.ts -t "reads the hole"` over the
+  bots/ of e0ea5c44: 1 failed ("expected -8 to be 2": the hole filled). GREEN after, with the lanes' and the
+  pieces' tests beside it: 57 of 57 in 5 files, 4:40 PM.
+- THE WHOLE OF MY PART on this tree but for the words of this report: `npx tsc --noEmit -p .` 4:53:23 to
+  4:53:35 PM, alone, exit 0. `NO_COLOR=1 npx vitest run tests/bots` 4:53:35 to 4:58:34 PM, alone, exit 0: 39
+  files, 439 passed of 439 (the count of RIDERS-BG: one test rewritten, none added).
+- TWO REAL RIDES of LA7.6 (the Briar Boggart is its first fight, at 3:30 by the data), one after the other,
+  nothing beside them, `node bots/run.mjs --level LA7.6 --rider all --seeds 2`, written under out/t62/ and
+  deleted after: with this policy 4:41:03 to 4:47:02 PM, exit 0, 2 clears of 2, the replay of seed 0 equal at
+  141 of 141 checkpoints and at the end; with the policy of e0ea5c44 put in its place for the ride and taken
+  out after (git status clean of it after, MEASURED) 4:47:02 to 4:53:00 PM, exit 0, 2 clears of 2, the replay
+  equal at 138 of 138. THE TWO TABLES: the kills by minute are equal at 1:00, 2:00 and 3:00 (165, 380, 661)
+  and differ from 4:00 on (983 against 970.5), so a mark with a hole was met in the Boggart's fight and he
+  steered otherwise by it. In that fight, both seeds together: with the hole read 3 hits, 95.5 health (Overhead
+  Smash 1, Quake Stomp 2); with the hole filled 4 hits, 144.8 (Overhead Smash 2, Quake Stomp 2). TWO SEEDS:
+  no reading of the balance, and no proof that he shelters; the Quake hit him twice either way. The test
+  rider is blind to a wind-up with no mark; each table's head says so.
+
+### 3. NOT RUN, UNKNOWN, owed
+
+- NOT RUN: the whole `npm test`, `npm run build`, `node bots/run.mjs --check` (the gate's level holds no mark
+  with a hole), `npm run levels`.
+- UNKNOWN: how often he stands in the strip while the band passes. No count of it is made by any table; the
+  two rides show only that his ride changes. A count belongs in the fight table of Land 7's team if they ask.
+- NOT MOVED: every table of Land 7 made before this sha is of a rider who kept clear of the strip (LA7.2,
+  LA7.6, LA7.9 and LA7.10 hold the Boggart by the data's rows as far as I read them; the list is not whole).
+  The one stored ride of Land 7, replays/la7-5-all-seed-0.json, is of a level whose three fights are the
+  Marksman's, the Runner's and the Bombardier's by the data: no Boggart; it is not recorded anew by me.
+- OWED, mine, in order: O1941 (the rider's place cost at a boss's rim); after B2 lands: levels-ride.ts and
+  record.ts with the gold (the row given to the keeper at 4:38 PM), the riders' own campaign of Lands 1 to 5,
+  the re-ride of Land 6's tables, the table mail with LA1.1 against its band (the lead's R50).
+
+## RIDERS-BG: THE LORD'S KILL TIME IS READ UNDER ITS OWN ROW (R4); THE RIDER EXPECTED COMES TO A LAND WITH THE MODEL'S GOLD (O2356) (Dec 9, 2026, 4:26 PM MT)
+
+Ordered by the lead (3:42 PM MT, ld6d: "your R4 and the gold of the rider expected in the same sha or the
+next"). Two commits over 6b83ebfc776b1153c629f098d7b5b259f7ceba24 (RIDERS-BF), which holds main
+988badfcc1f3260a6bc346f61221a67cef699955: c8cdfb7e (R4) and this head. bots/, tests/bots/ and this report alone.
+A word owed on RIDERS-BF: its heading's stamp, "4:00 PM", was written at 3:59:36 PM by the clock.
+
+### 1. R4: the lord's kill time
+
+- THE FAULT (found by the Land 6 team's ride of LA6.10, Dec 9; MEASURED by the red test): on a lord's level the
+  table printed the lord's fight under "Boss kill time, last boss of a level" (game-plan/BALANCE.md l.57) and
+  judged it against that row's band, while "Lord kill time" (l.58) read "no measure of the riders answers this
+  row".
+- THE CURE: a measure `lordS` (bots/plan.ts: MEASURE_OF, the model's column "Boss kill s", its last part;
+  bots/table.ts, readingOf: the median of the level's last fight). The band is the land's own of l.58, read by
+  bots/bands.ts as before.
+- PICK 1 (bots/plan.ts, rowHolds): l.57 and l.58 do not say which of them a lord's level answers with its last
+  fight. Taken: the lord's row alone; l.57 says `not this level` on a lord's level, so one fight is judged
+  against one band. To undo: one line.
+- The gate's table (LA1.1, no lord's level) holds no changed row: l.57 holds there and l.58 reads `not this
+  level` as before (STATED by the code; `node bots/run.mjs --check` NOT RUN).
+
+### 2. The gold of the rider `expected` (row O2356)
+
+- THE FAULT (mine, named at 2:21 PM): `campaign` (bots/riders.ts) started `banked` at nothing, so
+  `node bots/campaign.mjs --land N` came to Land N with no gold, and `node bots/run.mjs` started the rider
+  expected on a new save at every level: on Lands 2 to 8 he was the rider none under another name.
+- THE CURE: bots/plan.ts, `readLandArrival`: the gold a land is come to with. `runCommand` (bots/command.ts)
+  hands it to `riderStart` for the rider expected with the model's buy order, on a save that rode before;
+  `campaign` takes a start (`bankedAtStart`), and `rideCampaign` gives it the same gold. The head of both
+  tables names the gold, the land it is of and the line it is read on.
+- PICK 2 (bots/plan.ts, readLandArrival): BALANCE.md l.39 makes the expected rider the rider of the model's
+  campaign ("the model plays the 80 levels in order"), and no line says with what gold a land ridden without
+  the lands before it is come to. Taken: the gold the model's campaign has banked by the end of the land
+  before, "Gold banked by land end" of the campaign table of the corrected copy
+  (research/round8/model/balance_model_corrected_output.txt), the one gold on arrival the model prints. It is
+  the model's gold and not the riders': the riders' own campaign of Lands 1 to 5 is not ridden (hours of
+  rides). To undo: `banked: 0, after: null` for every land.
+- PICK 3 (bots/command.ts, runCommand; the old PICK there, reworded): a level ridden alone past the first of
+  its land starts him with the gold of the land's start alone, and the head still says he is NOT ridden as
+  the plan means him there, who has the gold of that land's levels before it too. The model prints no gold
+  inside a land. To undo: hand no `banked`.
+- WHAT THE READING IS HELD BY (MEASURED, tests/bots/arrival.test.ts): at every land the share of that gold buys
+  exactly the count the same table prints as "Ranks on arrival" (0, 14, 20, 25, 31, 36, 42, 48 by the corrected
+  copy; read, not typed in the test).
+- NOT CHANGED, named: bots/levels-ride.ts (`npm run levels`) and bots/record.ts (the stored rides) start their
+  rider without it. The first land is as it was: nothing banked, a first run; the gate's table does not move.
+  The Revive of a rider of the model's lords table, and the ranks its cells print for levels 5 and 10, are not
+  read: a lord's level ridden alone has the land's start gold, and the head says so.
+- OWED still on this row: the riders' own campaign through Lands 1 to 5 (so that the gold is the riders'), and
+  the re-ride of the land tables with the rider expected. Row O2356 is cured as it is worded (a land past the
+  first is come to with gold); whether it closes is the keeper's and the lead's.
+
+### 3. MEASURED
+
+- R4, RED first, 4:06:12 PM, `NO_COLOR=1 npx vitest run tests/bots/lord-time.test.ts` over the old bots/: 3
+  failed of 3. GREEN after: 3 of 3.
+- THE GOLD, RED first, 4:09:17 PM, `NO_COLOR=1 npx vitest run tests/bots/arrival.test.ts` over the bots/ of
+  c8cdfb7e: 6 failed, 2 passed (the two that hold the first land as it was). GREEN after: 8 of 8.
+- THE WHOLE OF MY PART on this tree but for the words of this report: `npx tsc --noEmit -p .` 4:20:46 to
+  4:20:59 PM, alone, exit 0. `NO_COLOR=1 npx vitest run tests/bots` 4:20:59 to 4:25:54 PM, alone, exit 0: 39
+  files, 439 passed of 439 (426 at RIDERS-BF; 3 and 8 in the two new files, and 2 more of
+  tests/bots/limits.test.ts, which holds a test a file).
+- TWO REAL RIDES through the loop, one after the other, nothing beside them, 4:11:15 to 4:20:33 PM, written
+  under out/t62/ and deleted after (no table of bots/out/ moved, no stored ride made):
+  `node bots/run.mjs --level LA6.1 --rider expected --seeds 1`: exit 0, clear, the replay equal at 124 of 124
+  checkpoints and at the end; the head: "The rider expected comes to this land with 122606 gold banked: the
+  gold the model's campaign has banked by the end of land 5 (... l.15) ... Its share buys him 36 ranks; the
+  Revive is owned." and the line of the rules names main 988badfcc1f3260a6bc346f61221a67cef699955.
+  `node bots/run.mjs --level LA6.10 --rider all --seeds 1`: exit 0, clear, the replay equal at 204 of 204
+  checkpoints and at the end; "Lord kill time (l.58) | all | 70 to 160 s | no cell of the model for this level
+  | 144.0 s (1 seeds ...) | met"; "Boss kill time, last boss of a level (l.57) | every rider | ... | not this
+  level". ONE SEED EACH: these two rides show that the command rides and words it, and are no reading of the
+  balance. The test rider is blind to a wind-up with no mark; the head of each table says so.
+
+### 4. NOT RUN, and owed
+
+- NOT RUN: the whole `npm test` (no owner runs it before handing in), `npm run build`, `node bots/run.mjs
+  --check`, `npm run levels`, `node bots/campaign.mjs` on a real land (its start is held by the test on made-up
+  rides and by the real ride of run.mjs below).
+- OWED, mine, later: O1847 (the readers `wholeOf` of bots/policy.ts), O1941 (the rider's place cost at a
+  boss's rim), the re-ride of LA6.3's table with the loan and of Land 6's tables with the rider expected.
+
+## RIDERS-BF: THE RIDERS START A LEVEL WITH THE FIND IT LENDS; THE HEAD NAMES ITS MAIN WHOLE (Dec 9, 2026, 4:00 PM MT)
+
+Asked by three land teams and ordered by the lead (3:42 PM MT, ld6d: "In bots/: FIRST the loan laid as the app
+lays it (Lands 3 and 5 hold tests on it, Land 4 names it its D2)"; 2:26 PM MT: "mend the heads word in your next
+sha of bots/ so that it names by sha the main it measured, your pick how"). Built on
+80837e566f20bf26ff07136bce843b9247b104b7 (RIDERS-BE, taken as thing 438, not on main at 3:35 PM), which holds main
+988badfcc1f3260a6bc346f61221a67cef699955. bots/, tests/bots/ and this report alone.
+
+### 1. The loan
+
+- THE FAULT (STATED by Land 3 at 2:45 PM, Land 5 at 3:35 PM with a failing test, Land 7 at 3:40 PM; MEASURED by
+  my own red test, below): `riderStart` (bots/riders.ts) laid no `RunStart.loan`, so no rider of any table met
+  the find of a reveal level (LA1.5, LA1.8, the third level of Lands 2 to 7), where a player of the app is lent
+  it (src/app/core.ts, `start.loan = loanAt(start.level, start.poolUnlocks)`).
+- THE CURE: `riderStart` lays `loan: loanAt(level, poolUnlocks of a new save)`, by the rules' own function
+  (src/sim/cards/index.ts). Every maker of a start of bots/ goes through it (run.mjs, levels.mjs, stand.mjs,
+  campaign.mjs, record.ts), so all ride with it. `withUnlocks` (bots/command.ts, `--unlock`) ends the loan of a
+  weapon it unlocks. `--holds` (levels-ride.ts) puts its weapon in the loan's place, as before.
+- PICK 1 (bots/riders.ts, riderStart): game-plan/GAME-PLAN-exact-rules.md l.67 (E1) and l.75 (E5) speak of a
+  Ride of the game; no line says a rider of the tables is lent the find. Taken: he starts as a player does. To
+  undo: drop `loan` from `base`.
+- PICK 2 (bots/riders.ts imports `loanAt` of src/sim/cards/): until now the TypeScript of bots/ read the rules by
+  the contract and the data alone. Taken: one reader of the reveal schedule, the rules' own, as the app has it,
+  and no second reading of the weapons table in bots/. To undo: hand `loanAt` in by `RiderStartOptions`.
+- ONE EXPECT OF MINE CHANGED, NOT WEAKENED, named for the lead: tests/bots/held.test.ts, "leaves a ride of the
+  first table as it was: no loan" read `expect(starts[0].loan).toBeNull()` on the first of the held levels,
+  LA1.5, which is a reveal level. It now reads `toBe(loanAt(level, starts[0].poolUnlocks))` and that this is
+  the reveal schedule's weapon for the level: an equality still, of the new truth. Its title says so.
+- WHAT WAS MADE BEFORE THIS SHA IS OF A RIDER WITHOUT THE LOAN and is not moved by me: every table of a reveal
+  level (the lands' own LAx.3 tables, mine of LA6.3 among them; bots/out/levels.md and held.md at their reveal
+  levels) and the stored ride replays/la1-5-all-seed-0.json (it plays again from its own start; I record no
+  stored ride). bots/out/LA1.1.md, the gate's table, is of a level that lends nothing.
+
+### 2. The head's word
+
+- THE FAULT (MEASURED Dec 9 in my clone, RIDERS-BE section 5): the head read `git merge-base HEAD origin/main`
+  and printed eight letters; a clone that fetches by full sha alone never moves that ref, and the head said
+  82bb6099 while the tree held 988badfc.
+- THE MEND: bots/main-held.ts, new (it makes no sim: no row owed to signs A). `mainHeld(git)`: the newer of the
+  merge base with the clone's ref and the newest commit under HEAD whose message opens a line with main's own
+  landing words (`^Land round .* on main: merge `); `rulesLine` prints it whole, forty letters, in the words
+  the line had. run.mjs, levels.mjs and campaign.mjs read it there; their three copies of the old reading are
+  gone. PICK 3, marked in the file's head: the how is mine by the lead's word. To undo: the merge base alone.
+- The gate's comparison is not moved: `comparable` reads `main <7 to 40 hex>` as a commit, and the test holds
+  that the committed bots/out/LA1.1.md's own line compares equal with a whole sha in its place.
+
+### 3. MEASURED
+
+- RED first, 3:39:21 PM, `NO_COLOR=1 npx vitest run tests/bots/riders.test.ts` with the two new tests over the
+  old bots/: 2 failed, 5 passed ("none: expected null to be 'cinder_hatchets'"). GREEN after, 3:39:40 PM: 7 of 7.
+- LAND 5'S TEST (tests/lands/la5/find.test.ts at b9dffb18, copied to a scratch file of tests/bots/ with its
+  `./ride` landData swapped for the data of tests/bots/files, not committed): 4 passed of 4, 3:39:47 PM. On his
+  head it was 1 green, 3 red (STATED by him).
+- THE WHOLE OF MY PART on this tree but for the words of this report and of the README:
+  `npx tsc --noEmit -p .` 3:42:43 to 3:42:55 PM, alone, exit 0. `NO_COLOR=1 npx vitest run tests/bots` 3:43:03
+  to 3:48:01 PM, exit 0: 37 files passed of 37, 426 tests passed of 426; beside it I read files only (gh api,
+  git show, rg), no ride and no compiler.
+- OTHERS' TESTS THAT RIDE THROUGH riderStart, run to see that the loan turns none red (3:40:04 to 3:41:53 PM,
+  beside my edits, counts alone): tests/sim/enemies/sapper-boss-wave.test.ts (LA7.3, a reveal level; it seeks
+  its case over seeds) and tests/data/caught-runner-in-play.test.ts: 2 files, 17 tests passed of 17.
+- OTHERS' TESTS THAT READ bots/ AND tests/tools/skips.test.ts (3:48:18 to 3:56:54 PM, alone but for my writing
+  of this report): tests/capture/barrier-rides.test.ts, tests/capture/judged-set.test.ts,
+  tests/world/rider/ride-view.test.ts, tests/tools/skips.test.ts: 4 files passed of 4, 119 tests passed of 119.
+- A RIDE OF THE REAL RULES ON A REVEAL LEVEL (3:56:54 to 3:59:00 PM, alone): `node bots/run.mjs --level LA6.3
+  --seeds 1 --rider all --out out/t62/LA6.3.md` (scratch, deleted): exit 0, PASS 1 of 1 rides, 123.0 s; the
+  ride's file holds `"loan":"saints_ray"` in its start; played again from its file, equal at 147 of 147
+  checkpoints and at the end; the table's head: "The tree holds main 988badfcc1f3260a6bc346f61221a67cef699955".
+- By reading (STATED, not run): tests/sim/rider/way-out-door-rides, tests/sim/enemies/flanker-weight,
+  tests/data/gold-gain-in-play, food-in-play and tactical-items-in-play, tests/bots/lane-ride ride levels that
+  lend nothing (first levels, LA7.7, the ridge land's middle and last); tests/sim/boss/runner-chase.measure is
+  a measure ridden only when asked.
+- NOT RUN: the whole `npm test` (no owner runs it before handing in); `npm run build`; `node bots/run.mjs
+  --check` (the gate's ride); `npm run levels`; no stored ride recorded; no table of bots/out/ made anew.
+
+### 4. Rows of the owed list that are mine, by the mapper's word of 2:50 PM MT ("YOUR PICK STANDS: build on it and write it with its reason in your record")
+
+- O808 (the levels' table of main fc03d98d was not ridden). MY PICK: it is not ridden and will not be. Reason:
+  that main is many landings gone; a table of it measures rules no one plays. The levels are ridden on the
+  main of the day: Land 6's ten by me on 80837e56 over main 988badfc (tests/lands/la6/rides/levels.md on
+  agent/land-6: 10 of 10 end, 0 threw), the other lands' by their teams (rule 24).
+- O1941 (at the rim of a boss that lays marks about itself the test rider's cheapest place is inside one mark:
+  bots/policy.ts, placeCost, `margin`). MY PICK: not mended in this sha or the next. Reason: the mend moves
+  every ride of a boss's fight, so every table the seven land teams ride today; the loan (this sha) already
+  asks them to ride level 3 anew, and RIDES_WITH stays empty by the lead's standing word. Its turn is after R4
+  and the gold of the rider `expected` (the lead's order of 3:42 PM) and after O1847's readers. Until then every
+  table that counts harm carries the blind line, and this row stays owed under my name.
+- O1847 (the readers that fill a hazard's hole: `wholeOf` in bots/policy.ts, shapeDistance, threatShape,
+  laneOf): mine, waits on nothing, NOT DONE in this sha.
+
+### 5. Owed, named
+
+- R4: on a lord's level the lord's kill time is printed under "Boss kill time, last boss of a level"
+  (BALANCE.md l.57) and not under "Lord kill time" (l.58). Next sha (the lead: "in the same sha or the next").
+- The gold of the rider `expected` carried into a level ridden alone (RIDERS-BE, PICK 2). Next sha.
+- The land teams ride their reveal level anew over this sha when it is on their line.
+
 ## RIDERS-BE: `bots/run.mjs` RIDES A LEVEL THE MODEL PRINTS NO CELL FOR (Dec 9, 2026, 2:20 PM MT)
 
 The lead's order of 1:51 PM MT (rule 24, a team a land): each team rides "each level of" its land "by the bots on

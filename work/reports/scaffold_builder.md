@@ -1,5 +1,93 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 4:06 PM MT, Dec 9: O264 (the Horse-Thief's shadow on the data's own number): 2f25c016 on agent/signs-b-b319 over main 988badfc; O705 read: all four of it are on main
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. O264 (OWED rev 219: "the `it.todo` at l.479 of tests/sim/boss/runner-la7.test.ts still stands")
+
+- THE HEAD MEASURED: 2f25c016728a6c5e13dae4a78d4a30f5a84927ea = 74cde1e6 (divider.plain and its report, over main 988badfc) + one commit, tests/sim/boss/runner-la7.test.ts alone. The commit after it holds this report alone. Main read by ls-remote at 4:05 PM MT: 988badfc.
+- WHAT STOOD: the data names `horsethief.shadow_head_L` since DV16 (src/data/settings.json l.3454), so (1) the stand-in of l.36 (`herald.stilt_gap_L`) never stood (the helper stands in only for a name the data lacks); (2) the block under `if (unnamed(HEAD))` at l.477 was never declared: its `it.todo` doubled the named test of the value (l.160, which runs), and its one test, what the signature does on a data set with no such name, never ran.
+- WHAT I DID, in the one test file: the stand-in out (every test reads the data itself); the todo out; the block's test made LIVE on the data with that one name taken away (a stage of the test: asked for the name, it throws), under "Pin the Shadow, on a data set that names no length of the head". NO EXPECT MOVED: the three expects of that test are word for word as they were; the named test of the value is as it was but for reading the same data by default.
+- COUNTS of the file: before (7cb4f983's file) 30 passed, 1 todo of 31; after 31 passed, 1 todo of 32. The one todo left is another matter (l.465: the hounds' copies cannot be pinned, the hounds' land rule). Nothing loosened: one test more runs.
+- THE NEW LIVE TEST HAS TEETH (MEASURED, on a change never committed and put back): with the line of src/sim/boss/runner-la7.ts that returns when the data holds no name for the head taken out, that test fails (1 failed, 30 passed, 1 todo). src/ is not moved by this rev.
+- ON 2f25c016, niced 15, one at a time, nothing beside: `npx tsc --noEmit` exit 0; tests/sim/boss/runner-la7.test.ts 31 passed, 1 todo; with runner-la8 and skylord-la7: 3 files, 129 passed, 2 todo, 0 failed.
+- NOT RUN: tests/sim/boss whole on this sha (last whole on 27bc4931: 4,994 passed, 0 failed; since then one test file moved), the whole `npm test`, replay, the build, the gate. STORED RIDES: no source of the game moved, so none can.
+
+### 2. O705 (OWED rev 219: "V1's own: the row's NOT DONE"): read, nothing left to build
+
+- The row's four things, each ON MAIN 988badfc (by ancestry, `git merge-base --is-ancestor` exit 0, and by the file on this tree):
+  - B333, the tell of Pin the Shadow with no hazard: src/sim/boss/runner-la7.ts l.161; its test tests/sim/boss/runner-la7.test.ts l.510. In c9ed4e23, under main.
+  - B404, the tell of Rails with no hazard: src/sim/boss/runner-la8.ts l.378; its tests tests/sim/boss/runner-la8.test.ts l.872 and l.895. In c9ed4e23, under main.
+  - B314 and its end `cloudGone`: src/sim/boss/skylord-la7.ts l.147 and l.162; tests/sim/boss/skylord-la7.test.ts from l.587. 7ac8b716, under main.
+  - B319, the stronger Moth's eyes at key 3: src/sim/boss/skylord.ts l.69 and skylord-la7.ts l.129; tests from l.487. 8d7daac5 and 5ac77007, under main.
+- tests/sound/owed.json on this tree names none of B333, B404, B314, B319. The three test files run green here (above).
+- NOT MINE AND NOT READ: the acted rides of the sound's agent for these senders (row O821, S1's).
+
+Free disk 4,104 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 waits on the lead; no gate before the lead names a head. Of the keeper's rows of mine that wait on nothing, none is left unread: O264 (this rev), O705 (read), O1110 (written), O1389 (read), O1968 (taken for B2).
+
+## 4:01 PM MT, Dec 9: `divider.plain`, THE PLAIN RULE WITH NO STAR, for the kit builder (KIT 121): 4d9fc696 on agent/signs-b-b319 over main 988badfc; O1389 read
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. The piece (the kit builder's order of 3:56 PM MT; the look sample's lines defeat.98, victory.103, evolve_fuse_choice.146)
+
+- THE HEAD MEASURED: 4d9fc696159be9f90c26bd2b460090b9b64261e1 = 7cb4f983 (O1968, over main 988badfc) + one commit, the folder assets-src/ui-kit-hand/divider.plain/ alone. The commit after it holds this report alone. Main read by ls-remote at 4:01 PM MT: 988badfc.
+- WHAT IT IS: part `divider.plain`, file divider.plain.png, PNG, RGBA, 1840 x 44 px, a PLATE, caps [6, 6] (the arm's own left cap, read from the kit's row), status "not approved". A WORKING PICTURE: not called finished before Brandon approves the look sample.
+- HOW (his pick (3), kept): the kit's divider.arm (assets-src/ui-kit/pieces/divider.arm.png, 961 x 155, sha256 8d7a4165...17306f, held in the record) cut at COLUMN 920 and the columns 0 to 919 mirrored left to right and joined. Nothing scaled; px for px the arm's but for the cut. Each column equals its mirror, so the join has no step of its own (the step across the join is 0 by construction).
+- WHY 920: the largest column-to-column step of the arm is at column 945 (21.54, the mean change of a px between two columns: the notch). Read leftward from it, the first column whose step is no more than 0.15 of that is 927, so the notched end begins at 928; the cut lies 8 columns before it. The step at the cut is 1.46; the largest step among the kept columns is 2.57. His read was "near column 950" for the outline; the facet of the notch begins about 20 columns earlier.
+- ROWS (his (4)): rows 54 to 97 of the arm, 44 rows, one run: the rows in which a kept px has an alpha of at least 0.1 of the whole. His read was drawn rows 45 to 154 at any alpha above nil; the rows cut away hold the arm's soft shadow alone.
+- THE MIDDLE, for the composer (in px from the picture's top edge, at the rule's middle column): the whole body (alpha at least 0.5: the gold and the dark line round it) rows 0 to 42, its middle at 21.5; the lit gold (colour at least 0.5 of the column's strongest) rows 5 to 33, its middle at 19.5, 29 of 44 px = 0.6591 of a box's height. The picture's own middle is 22. At the cap (column 6) the body and the gold are rows 19 to 26, middle 23.0. So a box centred on the hairline puts the body within 0.5 px of 44 of it, and the lit gold 2.5 of 44 above (0.06 of the box's height).
+- MY PICKS, each said in make.py and held in make.json: (a) the cut by the largest step and `still_share` 0.15, `clear_px` 8; (b) `row_alpha_share` 0.1; (c) the body at `solid_alpha_share` 0.5, the gold at `gold_chroma_share` 0.5; (d) --check compares the px and the record as written, not the PNG's bytes (the px sha256 is in the record: 276f3714...1bc004).
+- THE SCRIPT reads no clock and no random number; it holds its numbers in make.json. `python3 assets-src/ui-kit-hand/divider.plain/make.py --check`: PASS on 4d9fc696. make.py and look.py run again on the commit: `git status` empty (the PNG, the record and both sheets byte for byte).
+
+### 2. The look (his (6)); two sheets under proof/, looked at by me whole and in parts: no word clipped, none over another
+
+- WHAT IS LAID: the layout's own element, by name, of defeat_boss_ring, victory_weapon_revealed and choice_two_changes in each shape, at the shape's px per pt (src/data/ui/rules.json), on the kit's floor.iron at that scale. Widths: computer 596.5, 800.5, 369 pt = 596, 800, 369 px; ipad 352, 415.5, 278.5 pt = 704, 831, 557 px; sideways phone 263.5, 309, 330 pt = 790, 927, 990 px; upright phone 295, 295, 207 pt = 885, 885, 621 px. BY CODE: the element's own fill, 1 pt high. THE PIECE: a plate as src/ui/kit-register.ts `lay` lays one, in a box 2, 3 and 4 pt high, the box's middle on the hairline's to the whole px.
+- THE CLOSE SHEET: the left tip and the middle of the Defeat rule in each shape at 300 percent; on the computer a second way too (a linear sampler with no smaller copies), the other bound of what the engine can draw.
+- WHAT I SEE (a look, mine): at 2 pt it reads as a rule in all four shapes; at 3 pt as a rule with weight; at 4 pt the middle reads as a bar (12 px on the phones). The piece is a spindle: thickest in the middle and thin at both tips over its whole length, not an even line that fades at its ends; and its gold is lit far brighter than the hairline's #8b6a25. On the computer a box 2 pt high is 2 px for 44 rows of picture.
+- NOT MEASURED: how the engine reduces a 44 px picture to 2 to 12 px (the sheet reduces by whole areas; the linear sampler at 4 px on the computer shows the tip dark and broken, so a reduction with no smaller copies would not do); no screen of the game was opened; the Evolve or Fuse card's own face (the look stands on floor.iron throughout).
+
+### 3. Measured on 4d9fc696, niced 15, one at a time, nothing beside
+
+- `npm run -s marks`: PASS, exit 0: 1163 pictures read (1138 named by a row, 25 with no row), the same counts as on aee6f02c before this folder: marks does not read assets-src/ui-kit-hand/.
+- `npm run -s art -- --check`: exit 0. `npx vitest run tests/tools/marks.test.ts tests/tools/after-push.test.ts`: 2 files, 83 passed, 0 failed.
+- NOT RUN: tsc (no .ts moved), tests/sim, the whole `npm test`, replay, the build, the gate. NOT TOUCHED: kit.json, binds.json, pipeline/art/ui_kit.*, public/assets/ui, src/, ASSETS.md (no row from me: the lead's pen).
+
+### 4. O1389 (OWED rev 219)
+
+- 4d30ea5fd4f390d489583c65d2785d503664d20b IS under main 988badfc: `git merge-base --is-ancestor` exit 0. Nothing more is owed by me on that row; one line goes to the mapper.
+
+Free disk 4,104 MB. STILL OWED BY ME: O264 and O705 next; warlord-la8.ts back after J2's child; O1360 waits on the lead; no gate before the lead names a head.
+
+## 3:43 PM MT, Dec 9: O1968, THE CITADEL'S SLAM THAT ENDS IN THE KEG LOB: 27bc4931 on agent/signs-b-b319 over main 988badfc; the kit builder took `well.lined`; my pick of O1110 written
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. O1968 (the mapper's row, OWED rev 219; my own word of Dec 7: taken up when a main holds J2's seam)
+
+- THE HEAD MEASURED: 27bc4931c44dfc7fef60e8152ea7110eeda00cce = aee6f02c (sb1, over main 988badfc) + two commits: 2f8e550f (red) and 27bc4931 (the cure). The commit after it holds this report alone. Main read by ls-remote at 3:42 PM MT: 988badfc.
+- WHAT IT DOES, in my two files only: src/sim/boss/bombardier-la6.ts, the one answer of `before` where the Hammer Warden's walk in has used its ticks and he still stands too far out for the plus: `{ plain: true }` where `{ skip: true }` stood, and the words above it. The role's seam (J2's, bombardier.ts `before`, on main since T58) then throws the Keg Lob in the Slam's place (ENEMIES-bosses.md l.144, l.145), as the role's own walk before a Powder Ring ends (O1807). No path of the roles' builder is touched.
+- RED FIRST, one clause, one test (2f8e550f): "a walk in that does not arrive ends in the Keg Lob": the first loop against a Hammer Warden held at the wall locks lob, roll, lob and the second lob, roll, ring. Red before the cure: 1 failed, 43 passed of 44 (the first loop locked lob, roll alone). With the cure 44 passed.
+- NO EXPECT MOVED: the titles of two tests of mine now say what follows the wait (the plain attack in the Slam's place); their expects stand as they were and pass.
+- ON 27bc4931, niced 15, one at a time, nothing beside (3:25:47 to 3:42:25 PM MT): `npx tsc --noEmit` exit 0; tests/sim/boss whole: 302 files (297 passed, 5 skipped), 5,044 tests: 4,994 passed, 0 failed, 40 skipped, 10 todo, exit 0, 755 s; the quick list (tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 76 files passed, 1,249 tests: 1,246 passed, 3 expected fail, exit 0, 144 s.
+- NOT RUN: the whole `npm test`, `npm run replay`, the build, any play, the gate. STORED RIDES: no file of replays/ or judged/ is named for land 6 (6 files of replays/ and 15 of judged/ read by name, 0 with `la6`), and this signature is the Citadel's alone; so none can reach the line. STATED from the names, not played.
+
+### 2. sb1 closed on my side
+
+- The kit builder's word of 3:27 PM MT (STATED): `well.lined` at aee6f02c is "TAKEN TO BIND as it is, no change asked"; my picks (a) to (g) stand; no row of ASSETS.md from me ("the lead's pen"); he binds it in KIT 121 with the sha256 held by a test. The piece stays a working picture, not approved.
+
+### 3. O1110 (OWED rev 219: mine by rule 24, "his pick standing, and he builds on it and writes it in his record")
+
+- THE PICK, as I wrote it on Dec 4 and keep it: a page with one writer on a store whose plain name holds a record that is no account reads it as invalid, writes nothing over it, and the reset is the player's (H9). NOTHING IS BUILT FOR IT.
+- THE REASON: no shipped page meets it (every shipped page claims between pages), and no tool opens such a store (MEASURED by search on Dec 4, agent/signs-b 1d904b13; not searched anew today). To write over a record the page cannot read would lose a player's save on a guess; to leave it and say so loses nothing.
+- LEFT UNKNOWN, and not measurable on this machine: a browser profile that gave the locks and the channel at one launch and gives none at a later one. If a tool or a page ever keeps a profile between runs, the row opens again.
+
+### 4. Said to others today
+
+- The capture builder (3:22 PM MT): I know no reason against `--disable-accelerated-2d-canvas` beside SOFTWARE_ARGS of tools/browser.mjs alone; three things I know, none a no (stored sha of stills may move once since the game's words are a 2D canvas; tests/app/hidden-page-check.mjs holds its own copy of the launch words; the first whole gate after it is its first measure across the phases).
+- STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 waits on the lead's word; no gate before the lead names a head. Free disk 4,116 MB.
+
 ## 3:21 PM MT, Dec 9: sb1, THE LINED WELL OF SETTINGS AS A KIT PIECE: `well.lined`, f7488ac8 on agent/signs-b-b319 over main 988badfc; a working picture, NOT APPROVED; and what was left of Dec 7
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).

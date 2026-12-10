@@ -4,7 +4,7 @@ sample): hud.160, the edge marker of an elite and of a boss at an edge and at a 
 hand with its slot and rank places beside the slot of the HUD. Computer and upright phone, true size. It reads the
 stills and records of work/reports/look-sample-leaf.mjs and lays ONE picture; it judges nothing. Everything is read
 and written OUTSIDE the repo but the carried layouts:
-  python3 work/reports/look-sample-leaf.py <folder of the stills> <folder of the approved pictures> <leaf.jpg>
+  python3 work/reports/look-sample-leaf.py <folder of the stills> <folder of the approved pictures> <leaf.jpg> [the main's sha]
 A marker is found by what the interface laid over the field (the still with the interface against the still of the
 field alone at the same step), nearest the place the state gives the body. Where a strip or a slot lies is read from
 the carried layout of its moment (src/ui/layouts). No number of the game is typed. The boxes on the approved
@@ -15,6 +15,7 @@ from scipy import ndimage
 from PIL import Image, ImageDraw, ImageFont
 
 STILLS, REFS, OUT = sys.argv[1:4]
+MAIN = sys.argv[4] if len(sys.argv) > 4 else '988badfc'  # the main whose built page the stills were taken on
 L = 'src/ui/layouts/'
 SHAPE = {'wide': 'computer', 'phoneUpright': 'upright_phone'}
 NAME = {'wide': 'computer', 'phoneUpright': 'upright phone'}
@@ -142,7 +143,7 @@ rows = []
 for win in SHAPE: rows += strip_cells(win)
 blocks.append(("level_up.132: the strip of a hand with its slot and rank places, beside the slots of the HUD.", rows))
 HEAD = [
-    "The second leaf of the look sample: hud.160 and level_up.132 as the game draws them. Built page of main 988badfc, computer (1920 x 1080) and upright phone (1179 x 2556) at their true size. NOT JUDGED HERE: the look is the lead's.",
+    "The second leaf of the look sample: hud.160 and level_up.132 as the game draws them. Built page of main " + MAIN + ", computer (1920 x 1080) and upright phone (1179 x 2556) at their true size. NOT JUDGED HERE: the look is the lead's.",
     'In each row: the part at true size, a part of it at 300 percent pixel for pixel, and the approved picture where one shows the same thing (fitted, not at true size). Under each how it was reached. Keeper of the look sample, Dec 9, 2026.',
     'NO approved picture shows an edge marker (UI2-1, UI18-1, UI18-2 looked); the composed form is drawn from a draft, Round 5 UI29-3 (the `ref` of the carried file, read). ' + ('NOT REACHED: ' + '; '.join(missed) + '.' if missed else 'Every case asked was reached.'),
 ]

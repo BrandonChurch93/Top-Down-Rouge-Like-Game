@@ -26,7 +26,7 @@ import { broodsCleared } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
+import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
@@ -552,9 +552,11 @@ function roomFor(state: State, ctx: Ctx, laid: readonly Laid[]): boolean {
  *    Asked once, told as begun or cancelled, as a later warning of a card is (roomFor).
  */
 function followUp(state: State, ctx: Ctx, e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
-  const ai = aiOf(e);
   const b = bookOf(state, ctx);
-  const passes = !e.gone && ai.place !== undefined && ai.off !== 1;
+  // A body of the boss's (a giant, R89; ENEMIES-bosses.md l.612) holds no place of this module, and its bag
+  // is the boss's own: nothing of it is read or written here (ruleland.ts, "WHAT A RULE MAY NOT ASK OF A
+  // GIANT"). Its follow-up needs a free place, as a body's that holds none.
+  const passes = e.owner === 'enemies' && !e.gone && aiOf(e).place !== undefined && aiOf(e).off !== 1;
   if (!passes && placesUsed(b, e) >= b.budget) return null;
   // A cast of several (Host.cast) is one instance: all of it on the ground, one asking, one place.
   const laid = inits.map((init) => addHazard(state, init));
@@ -1951,6 +1953,13 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
       const ai = aiOf(child);
       ai.parent = of;
+      // A body born of another body carries no coin (ENEMIES-behaviours.md l.369, of a Summoner's summons:
+      // "give no independent experience or loot"; l.343, of a Small Child; ENEMIES-elites.md l.21, of an
+      // elite's: "zero experience, zero gold, zero chest"): it pays none at its death (paysNothing), so it
+      // shows none while it lives. The lead's order en1 of Dec 9, 2026, 6:18 AM MT: the flag is cleared here,
+      // after the birth, and the birth's draw on the coins' stream stands as every body's of the waves does
+      // (enemies.spawn), so that no later draw of a run is moved.
+      child.carriesGold = false;
       if (small) {
         // A Small Child (l.343): the class it is given, Walk, Graze on touch only, no experience, no coin.
         const size = small.hpClass.toLowerCase();
@@ -1960,7 +1969,6 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.radius = ctx.data.number(`enemy_${size}_body_radius_L` as SettingName);
         child.hurtRadius = ctx.data.number(`enemy_${size}_hurt_radius_L` as SettingName);
         child.contactClass = 'Graze';
-        child.carriesGold = false;
         ai.small = 1;
         // The tier of the brood (./splitter.ts, childClassOf): the child of a tougher body carries the word.
         if (small.tough) markTougher(child);
@@ -2328,6 +2336,8 @@ export const enemies: EnemiesModule = {
         broodsCleared(state);
         blastsCleared(state);
       }
+      // The arena's other boundary, the fight's end (l.517; landrule.ts, arenaOver): what its giant left goes.
+      else if (arenaOver(state)) effectsCleared(state);
       // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
       shotsNoted(state, 'move');
     } finally {
@@ -2549,6 +2559,11 @@ export const enemies: EnemiesModule = {
     // it go.
     dies(state, ctx, e, weapon);
     leave(state, ctx, e);
+    // A middle boss's death is its fight's end, an arena's boundary (ENEMIES-behaviours.md l.517; landrule.ts,
+    // arenaOver): the boss ends the fight inside this very hit (it asks this kill and writes `state.boss`
+    // null), so no tick of the rules reads its stage 'dying' or 'dead', and what the giant left goes here.
+    // Before the death's own Cinder Fall, which is laid after the boundary and stands.
+    if (e.owner === 'boss') effectsCleared(state);
     // Cinder Fall (l.583): "On an actual lethal hit ... once per corpse at its final feet", after the body
     // let go of what was its own; a removal never comes this way.
     cinderFall(state, ctx, hostOf(state, ctx), e);
@@ -2589,7 +2604,12 @@ export const enemies: EnemiesModule = {
     if (how === 'withdrawn' && elites.plays(e)) aiOf(e).left = eliteBagOf(e, 0).left.slice();
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
     // of a kill. Every other way leaves nothing.
-    if (how === 'clearedOnScreen' && !isPart(e)) ctx.modules.field.drop(state, ctx, e, false);
+    // And a body that pays nothing at its own end leaves nothing at a clearing either (the lead's ruling of
+    // Dec 9, 2026, 12:24 PM MT, row O2307; ENEMIES-elites.md l.69, "summoned hounds are cleared by the arena
+    // boundary with no drops"; ENEMIES-behaviours.md l.59, "no-drop children, summons and fight helpers are
+    // not ordinary wave bodies", l.343, l.369; BALANCE-build.md l.126, "no helper or no-loot child drops";
+    // ENEMIES-bosses.md l.67 speaks of "every ordinary enemy"): the one question the kill and the fall ask.
+    if (how === 'clearedOnScreen' && !isPart(e) && !paysNothing(e)) ctx.modules.field.drop(state, ctx, e, false);
     // No kill: the record says so (the far removal comes this way too).
     noteDeparture(state, e, false, null);
   },

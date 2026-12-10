@@ -21,3 +21,16 @@ Written Dec 9, 2026, 7:56 AM MT (the machine's clock). NO TAKE was made for this
 ## How to make it again
 
 `python3 assets-src/fx-snare/cut.py` (Python 3 with numpy, Pillow, scipy), then the pack (`npm run pack`, the sheets' builder's alone to commit).
+
+## Rev 2, Dec 9, 2026, 6:03 PM MT: the look off the list of looks that wait, the sheet made anew
+
+The look left the list in a3439b8733e72a3da395d7fc5deef5da6c61f581 (the painter is rev 1's, not touched). The scene lists the snares on the ground now, under every body, so the sheet of the morning (the trap drawn over the bodies, the twin with the scene's stand-in ring) is not this head's picture. Rev 2 was made from the same four rides (their sha256 the same as the morning's, read by the script from the record) and stands beside rev 1, which is untouched.
+
+- The rides: `node assets-src/fx-falcon/falcon_ride.mjs --weapon iron_snares --name snare --level <LA1.1|LA1.5> --window <wide|phoneUpright> --kept --out out/work/snare/rides`.
+- The moments: `python3 assets-src/fx-snare/snare_moments.py <scan> [--skip 1581 for LA1.1 on the computer] --open`. `--open` is rev 2's: the armed step is the one on which the nearest body, a foe or the knight, stands farthest from the trap (the trap lies under the bodies; the morning's pick did not need to care). 30 of the 161 steps moved against the morning's.
+- The stills, twice at the same steps, `python3 assets-src/fx-falcon/falcon_stills.py out/work/snare/moments/*.json --cell 460x340 --out out/work/snare/cells/<with|without>`: WITH on the head as it is committed (66fe4a51217da5fee0b69518ca65f65cc3a1c47d, the page's record says not dirty; the frames from the shared pack of the tree); WITHOUT on a scratch that is never committed, in which the look's own line lays nothing (one line at the head of `ironSnare`), so that no snare and no stand-in is drawn and the difference of the two is the look's paint alone.
+- The sheet: `python3 assets-src/fx-snare/snare_sheet.py out/work/snare/cells --main 988badfc --out assets-src/fx-snare/proof --rev 2 --head 66fe4a51`. It breaks if the stills WITH are not of the head named and clean, or if the twin is not of a scratch.
+
+PICKS of rev 2's sheet, each with its reason:
+- THE TWIN LAYS NOTHING. A first pass made the twin with the look's name back on the list: the scene then draws its stand-in (a pale disc on the rules' circle, faint while the snare waits, plainer when it has sprung: seen by me on four cells of that pass), and the measure read that disc as the look's paint (offsets of 10 to 25 px that were the stand-in's, not the trap's). That pass is on no leaf.
+- A PLACE IS CLAIMED FOR THE OPEN TRAP THAT WAITS, and for no sprung step. A snare springs because a body stands in it, and the snare lies under the bodies: a sprung trap is covered by the rules' own doing. Each sprung cell says the iron's pixels seen in its circle and its raw offset, which claims nothing.

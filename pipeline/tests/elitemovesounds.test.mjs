@@ -175,3 +175,59 @@ test('elite move sounds: a table of other columns, a row twice or missing, a num
   for (const k of Object.keys(b5)) b5[k].cards = b5[k].cards.filter((c) => !view.order.includes(c));
   fails(() => made({ b: b5 }), /no card of .* is the card of an elite form/);
 });
+
+test('elite move sounds: a card played at a death whose block gives a second cue holds one line a body under each cue of its first cue, keyed by the body, the card\'s attack and the beat of the row secondBeat, with the plan\'s words of the second\'s sound; each fault of it stops the reader by name (the mapper\'s row O1380)', () => {
+  const view = views.eliteMoveSounds;
+  assert.ok(view?.onDeath, 'views.eliteMoveSounds.onDeath is not made');
+  const lines = cardsPlan.text.split('\n');
+  const withSecond = view.onDeath.order.filter((c) => view.onDeath.cards[c].second);
+  assert.ok(withSecond.length >= 1, 'no card played at a death holds a second cue');
+  const join = triggers.join;
+  for (const card of view.onDeath.order) {
+    const d = view.onDeath.cards[card], at = p.onDeath[card];
+    const from = p.cards[card].line;
+    let to = lines.findIndex((l, i) => i >= from && /^#{1,6} /.test(l));
+    if (to < 0) to = lines.length;
+    const gives = lines.slice(from, to).join('\n').split(W.secondCue).length - 1;
+    // a card holds a second cue when, and only when, its own block gives one
+    assert.equal(Boolean(d.second), gives === 1, card);
+    if (!d.second) { assert.equal(at.second, undefined, card); continue; }
+    assert.deepEqual(Object.keys(d.second).sort(), ['beat', 'cues', 'trigger', 'words']);
+    assert.equal(d.second.trigger, W.trigger);
+    assert.equal(d.second.beat, W.secondBeat);
+    assert.equal(d.second.words, W.secondSound);
+    assert.deepEqual(at.second, { line: lines.findIndex((l, i) => i >= from && i < to && l.includes(W.secondCue)) + 1, words: W.secondCue });
+    assert.ok(lines[at.line - 1].includes(W.secondSound) && d.words.includes(W.secondSound) && d.words !== W.secondSound, card);
+    const expected = {};
+    for (const [cue, list] of Object.entries(d.cues)) expected[cue] = list.map((l) => ({ trigger: W.trigger, key: [l.key.split(join)[0], view.cards[card].attack, W.secondBeat].join(join) }));
+    assert.deepEqual(d.second.cues, expected);
+    // no line of it is a line of the sound's list or of an elite form's move
+    const all = new Set([...Object.values(triggers.cues).flat(), ...Object.values(view.cues).flat()].map((l) => `${l.trigger} ${l.key}`));
+    for (const l of Object.values(d.second.cues).flat()) assert.ok(!all.has(`${l.trigger} ${l.key}`), l.key);
+  }
+  const fails = (run, re) => assert.throws(run, (e) => e instanceof EliteMoveSoundError && re.test(e.message), String(re));
+  const card = withSecond[0], s = view.onDeath.cards[card].second;
+  const row = (what) => `${what}\t${W[what]}\t`;
+  // the where table: a row gone, a beat that is no beat, words of the second that are no part of the card's sound
+  fails(() => made({ w: whereText.split('\n').filter((l) => !l.startsWith('secondCue\t')).join('\n') }), /holds no row "secondCue"/);
+  fails(() => made({ w: whereText.split('\n').filter((l) => !l.startsWith('secondBeat\t')).join('\n') }), /holds no row "secondBeat"/);
+  fails(() => made({ w: whereText.replace(row('secondBeat'), 'secondBeat\tnoSuchBeat\t') }), /is no beat of a line of/);
+  fails(() => made({ w: whereText.replace(row('secondSound'), `secondSound\t${W.deathSound}\t`) }), /are no part of the words of the row "deathSound"/);
+  fails(() => made({ w: whereText.replace(row('secondSound'), 'secondSound\tother words of a sound\t') }), /stand 0 times on .*the line of the sound of the card/);
+  // the plan: the second cue named twice in the card's block, and named in no card at all
+  const at = p.onDeath[card].second.line;
+  const twice = lines.map((l, i) => (i === at - 1 ? `${l} ${W.secondCue} again.` : l)).join('\n');
+  fails(() => made({ cards: { ...cardsPlan, text: twice } }), /stand 2 times in the card/);
+  fails(() => made({ cards: { ...cardsPlan, text: lines.map((l, i) => (i === at ? `${l} ${W.secondCue} again.` : l)).join('\n') } }), /stand 2 times in the card/);
+  fails(() => made({ cards: { ...cardsPlan, text: cardsPlan.text.split(W.secondCue).join('Start the later cue') } }), /no card played at a death gives a second cue/);
+  // the plan's words of the second's sound twice on the line of the card's sound
+  const soundAt = p.onDeath[card].line;
+  fails(() => made({ cards: { ...cardsPlan, text: lines.map((l, i) => (i === soundAt - 1 ? `${l} Again, ${W.secondSound}.` : l)).join('\n') } }), /stand 2 times on .*the line of the sound of the card/);
+  // a line of the sound's list that starts a cue by the same key already: the card then adds a sound of its
+  // own, which the plan's count on the line of the rule refuses first; the reader's own stop for a cue started
+  // twice stands behind it
+  const t2 = copy(triggers);
+  const anyCue = Object.keys(t2.cues)[0];
+  t2.cues[anyCue].push({ trigger: W.trigger, key: Object.values(s.cues)[0][0].key });
+  fails(() => made({ t: t2 }), /cards that add a sound of their own/);
+});
