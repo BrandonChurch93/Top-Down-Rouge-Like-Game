@@ -4,6 +4,31 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
+## LAND-3: the difference D6, found on the join of trial t64, carried as an expected fail and cured in the roles (written 2:37 PM MT, Dec 10, 2026)
+
+A record alone: no test, no file of src/ in this commit. The work it tells stands on two other lines, by the
+lead's orders, and is not on this line yet.
+
+- FOUND: on the join of trial t64 (932aadc73663e2912df2035289db7c95cc6d1c49, which held the weapons' head
+  ecc733f9) `tests/lands/la3/level.ts` l.407 went red on the rides of levels 4, 6 and 10: the helpers' clause.
+  STATED, a probe not committed: one guard of twelve on each of the three rides was born at the field's free
+  place beside a told entry mark that a solid of the field covered (0.357 L, 0.326 L, 0.727 L off its mark).
+  A TRUE FAULT, not a pin of the test: said in one line to the lead and the landing builder (11:25 AM MT).
+- CARRIED (R47): ONE commit of tests alone, b79ec92ff6da0fe4caffa2aacfa098b6840aaa16, on `agent/land-3-t64`,
+  its only parent 932aadc7 (the landing builder's lb66; taken by the lead's br172 of 11:56 AM MT):
+  `HELPERS_OWED` names the three levels; on them the helpers' clause is `it.fails`, EXPECTED FAIL D6, with a
+  plain test beside it for what stands; one row in `tests/tools/skips.list.ts` (owner: the boss roles
+  builder). MEASURED on it, each alone, 11:28 to 11:41 AM MT: level-4 14 passed and 1 expected fail; level-6
+  the same; level-10 17 and 1; queen-call-ride 4 passed; level-1 14 passed; `tests/tools/skips.test.ts` 14
+  passed; tsc 0; `node tools/skips.mjs --check` exit 0. The keeper's row: O2753.
+- CURED, in the roles (my other seat, J2): `src/sim/boss/warlord.ts`, `entryMarks`, failing test first
+  (`tests/sim/boss/warlord-marks-free.test.ts`), head c0dbd21757efdd2c5a604a77b83813241d01aea9 on
+  `agent/boss-2-rows`, handed to the lead 2:34 PM MT; its record is `work/reports/boss_roles_builder.md`.
+- OWED BY THIS SEAT: where the join that holds b79ec92f meets the cure, the mark and the row come out
+  (TO FLIP IT, in the row's own words: empty `HELPERS_OWED`, take the two tests of the `owed` arm and the row
+  out). My pick, said to the lead: one commit of tests alone over that join, when he names it.
+- NOT MEASURED: the three rides on a tree that holds both the weapons' head and the cure.
+
 ## LAND-3 r6: main of the round B2 under the line, the record of the clearing cure, the mends (1:22 AM MT, Dec 10, 2026)
 
 The lead's ld3p (1:08 AM MT, Dec 10): "MAIN IS NOW 817cc4b7e9933ebde92fd85ac76a8306f95982e7 (the round B2 of
