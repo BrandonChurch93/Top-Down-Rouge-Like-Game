@@ -148,16 +148,16 @@ its own count, a SoundSession that keeps what it is sent (tests/app/sound-lines.
 PICKS (each marked PICK in a comment with the plan's file and line):
 1. src/app/sound-signals.ts l.94, game-plan/SOUND.md l.2202 to l.2204, l.2207: a press sounds by the role of
    its control in the carried file: primary gold, tab tab, slider slider, any other iron.
-2. l.190, SOUND.md l.2214, l.2215: a buy into the ranks or the single purchases is `purchase upgrade`, any
+2. l.194, SOUND.md l.2214, l.2215: a buy into the ranks or the single purchases is `purchase upgrade`, any
    other `purchase buy`.
-3. l.203, SOUND.md l.2212: the keys set back to their defaults are a small task done.
-4. l.227, SOUND.md l.1618, l.2209: a panel sends `panelOpens` and no screen, so the bed under it plays on.
-5. l.246, SOUND.md l.2251, l.2252: the beam at the second moment of an evolution, the card once from the third
+3. l.207, SOUND.md l.2212: the keys set back to their defaults are a small task done.
+4. l.231, SOUND.md l.1618, l.2209: a panel sends `panelOpens` and no screen, so the bed under it plays on.
+5. l.250, SOUND.md l.2251, l.2252: the beam at the second moment of an evolution, the card once from the third
    moment of an evolution or a fusion.
-6. l.285, SOUND.md l.2223: a view that changed on the same screen of the Codex is an entry.
-7. l.297, SOUND.md l.2194 on: a press the rules take sends nothing here, so no press sounds twice.
-8. l.302, SOUND.md l.2210: a control of the file that took no press sounds locked; a press on nothing, nothing.
-9. l.313, SOUND.md l.1548 to l.1550: the results' lines stand together on one picture, so each kind sounds
+6. l.289, SOUND.md l.2223: a view that changed on the same screen of the Codex is an entry.
+7. l.301, SOUND.md l.2194 on: a press the rules take sends nothing here, so no press sounds twice.
+8. l.306, SOUND.md l.2210: a control of the file that took no press sounds locked; a press on nothing, nothing.
+9. l.317, SOUND.md l.1548 to l.1550: the results' lines stand together on one picture, so each kind sounds
    once a run: the stats, the things won where there is one, the gold lost where some was.
 10. src/app/sound-door.ts l.89, SOUND.md l.217: the sound is covered while the page is hidden AND the flag is
     on, and comes back when either ends.
