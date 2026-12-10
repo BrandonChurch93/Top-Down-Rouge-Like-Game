@@ -1,3 +1,110 @@
+## Dec 10, 2026, 12:12 AM MT: THE SWEEP OF THE SCHEDULES (the breakables, the food opportunity, the marks of the carriers)
+
+Branch `agent/rider-field-schedule-sweep`, over 5374278e045ff0063eace3418baa92dc3a23bc95 (the sweep of the end
+of a run, taken by the lead at 11:44 PM Dec 9 for the round after B2) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61); the lead has named no newer main to me and none is merged
+under. The head of the tests is 93a332f05b4475584d285013e4bd840a00782556 (tree 5c8d98197c2855a6a1ad5a19a0627721c59fd6a6): ONE new test file,
+tests/sim/field/schedule-held.test.ts, 11 tests; no file of src moved (MEASURED: `git diff --name-only
+e96dfd76 HEAD -- src`, 0 paths). This entry rides the commit over it and moves no other file. MANIFEST not
+moved. No stored ride moved (no file of src, of the data or of a ride is in the commit; the replay NOT RUN on
+this head, see below). Free disk 2960 MB (MEASURED 12:12 AM).
+
+WHY THIS ROW (RULE 24 (6), my own pick, noted here): the keeper's list (rev 230, by its mail of 10:41 PM Dec 9)
+holds no row of mine that waits on nothing. Of my own source the schedules of the wave clock were the part no
+sweep had read whole: what lies on the field to break, when food comes and who carries. A player meets the
+first breakable in the first half minute and the first food in the second minute of every ride.
+
+### What was done
+
+98 throwaway changes of src/sim/field/index.ts, each one exact change laid, the tests run, the file put back
+(the probe /tmp/o-box/sw/mut.mjs; after each list `src clean: true`, MEASURED): foodCount (5), tacticalCount
+(4), reserveTactical (3), rollPropItem (4), mayCarry (4), markCarriers (19), placeProp (24), dueProp (2),
+owedProps (3), schedule (26), cleanUp (4).
+- Against 32 fast files of the field (every file of tests/sim/field but lands-ride, court-ride, solids-kept,
+  barrier-edge, solids, walls and along-walls; 394 tests), 11:30:29 to 11:48:35 PM Dec 9: 78 red, 20 let
+  through.
+- The 20 against solids-kept, barrier-edge, solids, walls and along-walls, 11:48:48 to 11:52:16 PM: 6 more
+  red. 14 let through by every test of the field but the two whole rides (lands-ride, court-ride: NOT RUN
+  against the changes, a ride each of minutes).
+
+NO FAULT OF THE RULES WAS FOUND: in each of the 14 the code does what the plan and its own picks say and no
+test said so. The plan read for it: BALANCE-build.md l.122 (food), l.123 to l.125 (the limits,
+"reserved+loose"), l.130 (the carriers, the breakables), l.132 ("No tactical or food source is created by time
+spent in a fight with the wave clock stopped"; "Breakables exist only while legal on playable floor");
+BALANCE-feel.md l.398, l.404.
+
+### The tests (tests/sim/field/schedule-held.test.ts, 11 tests)
+
+ 1. l.122, l.130, who may carry: a regular that is gone on the tick it came takes no food mark; the mark still
+    waits and the next that comes takes it. (With the change the mark went to the gone body and was lost with
+    it: that food opportunity gave nothing.)
+ 2. The same body is not drawn for a tactical item: no draw of prop.drop on its tick; a live one is drawn.
+ 3. Where a breakable is laid: over a level's length on the open field the breakables come on every side of
+    the rectangle shown, left and right, above and below. (With half the bearings drawn every prop of a ride
+    lay below him; the test before asked more than one bearing only.)
+ 4. On the open field a breakable whose place a solid has goes on along its bearing to the solid's far side:
+    free of it by the knight's way, on its bearing, past the solid, never nearer the view than the margin and
+    its radius and never nearer than with no solid. The bed: the same level on the same seed twice, the first
+    to learn the place, the second with a solid raised a little past it, so that the shortest way out leads
+    back toward the view. 16 seeds tried, each with no solid of the level near; more than one must be a bed.
+ 5. On a walled yard a breakable that a solid moves into sight (its edge in the rectangle, its centre out) is
+    not laid: one draw, nothing laid; the standard props and the food prop due on the same tick wait behind it
+    with no draw; with the solid lowered all are laid on the next tick, oldest first, each whole out of sight.
+    This one test stands on four changes: laid in sight; its edge in sight; a newer laid before an older that
+    waits; the waiting ones tried newest first.
+ 6. The fallback of a food mark is made once: one food prop after food_carrier_fallback_s, none on the ticks
+    after, and one who comes then takes no food mark. (Before, only walls.test.ts reddened on a mark kept after
+    its fallback, by a side effect.)
+ 7. "reserved+loose": a mark that waits is counted to food_field_cap. With a food prop, the waiting mark and
+    loose food to the limit, the next opportunity is skipped and the mark's fallback alone is laid.
+ 8 to 11. The schedules stand when the run is not live: in each of the phases settling, victory, defeat and
+    ended, past the mark's wait, the next breakable and the next food opportunity, nothing is laid, no draw is
+    made, no body is marked, nothing is owed for later.
+
+AFTER THE TESTS, MEASURED 11:58:08 to 11:59:00 PM Dec 9: the 14 and the change of test 6 (15) against
+schedule-held alone: 10 red, 5 let through. `src clean: true`.
+
+### Left as they are, each with its reason (my picks inside my piece, RULE 24 (1))
+
+- markCarriers with no early return where no new body came: the loop then reads no body (every id is under
+  `from`). The same thing by construction.
+- The food mark given where foodMarkUntil > 0 for >= 0: a mark is the wave tick and food_carrier_fallback_s,
+  never 0, and -1 says none. The same on every state the schedule can make.
+- The kind of a marked carrier where the draw is past the sum of the carrier shares (the last kind, changed to
+  the first): the three shares of the plan sum to 1 but for the rounding of thirds; a draw in that hair is the
+  one case. Left: the guard stands for the rounding alone.
+- A walled map's place always taken as the nearest of the open border (for: as drawn where the whole prop lies
+  inside the walls): a place drawn inside the walls lies on the open border itself, and its nearest place is
+  itself but for the last bit of a sum.
+- The pouch of a standard prop by <= for <: a draw that equals breakable_gold_pouch_chance to the last bit.
+
+### MEASURED on 93a332f05 (alone on this machine, niced 15; nothing beside it but the writing of this entry)
+
+`/bin/sh /tmp/o-box/g24.sh`, 11:59:47 PM Dec 9 to 12:11:52 AM Dec 10:
+- `node tools/plan-values.mjs --check`: exit 0.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run` of tests/sim/rider, tests/sim/field, tests/sim/integration/stub-beside-real,
+  tests/data/settlement-every-level, tests/sim/integration/clear-gold, settle-camera and level-ends: 131 files
+  passed, 2595 tests passed, 1 expected fail, 0 failed, 706.62 s (the head before: 130 files, 2584 passed; the
+  11 more are this file's).
+- `node tools/skips.mjs --check`: PASS, 138 places, 138 rows.
+- `git status --short` after it: clean.
+
+NOT RUN: `npm run build` and the replay of the stored rides on this head (no file of src moved since
+e96dfd76, where both were MEASURED green: build 0, replay 21 of 21); the whole `npm test` (it cannot be green
+on this clone: other owners' tests read pictures of assets-src outside my sparse checkout); lands-ride and
+court-ride against the 98 changes. UNKNOWN: whether a change of the 14 would redden a test of another owner.
+
+PICKS: none new in the source (no file of src moved); the five left-as-they-are above.
+
+### What a player sees
+
+Nothing new: no rule moved. What these tests now hold for him: things to break come from every side as he
+rides; none appears in sight, on a walled yard too, where one that has no place out of sight waits its turn
+and the ones behind it keep their order; where a rock stands in a breakable's place the breakable lies behind
+the rock, never nearer; a food carrier that leaves the field on the tick it came does not take the food with
+it; a food opportunity with no carrier gives one food prop, once; after Victory or Defeat nothing more is laid.
+
 ## Dec 9, 2026, 11:27 PM MT: THE SWEEP OF THE END OF A RUN (settleRun, beginClear, settle, quarter, addGold, endRun, receiptOf); and O2511 DECIDED
 
 Branch `agent/rider-field-settle-sweep`, over ce43ea3242534e770166476c3f170782a3ec47c8 (D8 and O2268, taken by
