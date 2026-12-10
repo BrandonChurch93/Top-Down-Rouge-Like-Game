@@ -3,6 +3,100 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## O823, THE BOX: a lord's lane is told and hurts as the contract's box, not the stand-in capsule; branch agent/lords-box, over agent/lords-nine 5acc37a8
+
+Written 8:28 AM MT, Dec 10, 2026 (clock read). The lead's ruling (ld5w, 6:37 AM MT): "O823 is your next
+head, failing test first; a mover of the same one ride; named to me before my GO it rides in this round,
+after it in the next." The row (the keeper's rev 240): a moving front of a lord's lane hurt in the four short
+corners of the told capsule, and the way out did not know that corner; "it ends with the box as what hurts".
+
+THE HEADS (each a child of the one before; never rebased, never forced; main is not merged anew: the head
+below, 5acc37a8, stands over main 57b00891 by its one merge)
+- 7aeccebab8d881cea1c26269654478e8fcea9fed (6:35 AM MT by git): RED, tests/sim/boss/lords/lane-box.test.ts
+  alone: 24 failed, 8 passed. The test: of every hazard of a lord whose mark holds a box, in three rides of
+  every phase of the eight lords: (1) its shape is a box; (2) every place of a lattice that a live shape
+  holds lies in a shape told at that play; (3) what is told lies in the painted box, and is that rectangle.
+- a2ab10dfbb866d6d486eac41226bef1bbe5431c4 (6:57 AM MT by git): THE CURE, src/sim/boss/lords alone and my
+  own tests. lane-box.test.ts: 32 passed.
+- the commit of this section: the report alone.
+
+WHAT IS BUILT
+- geometry.ts `laneBox(from, aim, length, wide)`: the card's rectangle as the contract's box; it is what is
+  told, what hurts, what the way out asks and what the mark carries for the paint. `head()` (a moving front)
+  is a box. `boxRound` is gone (nothing reads it).
+- frame.ts `layLane` lays the box as the shape and as the mark: paint, tell and hurt are one rectangle.
+- warden.ts (the stretches), pharaoh.ts (the beams), archon.ts and sovereign.ts F4 (the lists of the first
+  legal lane), sovereign.ts F5 (the two ridges): by `laneBox`.
+- baron.ts B6 The Last Drain: the crossbar's two arms by `layLane`, each a rectangle from the stem's far end.
+- baron.ts B4 Undertow Stampede: a wake's pieces are rectangles along the straight lines between points of
+  its curve; every piece the front lies on is live with its own stretch of the front, a rectangle inside
+  the piece's own (two or three pieces live at once); a piece the front has left is spent.
+
+PICKS (4; each in its file with its plan line and its way back)
+1. geometry.ts `laneBox`, ENEMIES-lords.md l.28 ("a band or lane by full width"; types.ts BoxShape names no
+   box of no length): a lane of no length is its start alone, a place with no width.
+2. baron.ts `pieceOf`, l.253 ("Two curved Undertow Stampede lanes": one lane a wake, no gap in it): where
+   two pieces meet, each reaches past the meeting point by the half width times the tangent of half the turn
+   between them, so the wake is whole on its outer side. To undo: `more` nought.
+3. sovereign.ts F5 `arm`, l.436 ("it never becomes a gap") and l.430 ("joining at a right angle"): a ridge
+   begins half a width behind the corner, so the two make one square corner. It is the rectangle the arm's
+   mark already painted. To undo: `laneBox` from the corner itself.
+4. frame.ts `standProp` (the PICK that stood, its words set right): a solid prop that is a box is laid as the
+   capsule that lies in it. No lord stands a box today.
+
+LEFT A CAPSULE, BY RULE, NOT BY PICK (geometry.ts `lane` keeps its name for these two alone)
+- F1's beam (sovereign.ts): the contract's own rule of the word `sweep.beam` (src/sim/contract/marks.ts
+  `frontStrays`: "the rules' lane from the fan's point, a capsule drawn in at both ends by half the mark's
+  `wide`"), the lead's WAY A of Dec 6. A box there would be a stray by that rule; the rule is the contract
+  builder's.
+- V3's upright pikes (vane.ts): a row that blocks is a solid of the field, and types.ts `SolidShape` holds a
+  circle and a capsule and no box. The pikes are TOLD and HURT as boxes; the barrier that stands after is
+  the capsule inside its segment's rectangle (held by vane-pikes-after-hit.test.ts, clause 2).
+- Pharaoh's thin line (pharaoh.ts l.237, a capsule of no width): not a lane; untouched.
+
+B6 AND THE WIDTHS (ENEMIES-lords.md l.274: "a change to this card is checked against the widths again
+(LR471 (14) point 8)"). STATED from research/round7/reports/gap_recheck_lords/REPORT.md l.48: the gap was
+measured "from the crossbar's end corner to the rim", the corner of the rectangle. The box is the shape
+that check measured; the capsule had no such corner. I ran no new check of the widths: NOT RUN.
+
+MEASURED on a2ab10dfb (each run alone; the tree clean, no edit between a run and the commit)
+- tests/sim/boss/lords whole: 103 files (102 passed, 1 skipped); 1,607 passed, 19 skipped; 161 s.
+- the four whole rides by play (LORD_RIDE=all, lord-ride-by-play.test.ts; 7:29 to 7:43 AM MT): 63 passed,
+  14 skipped; 860 s.
+- tests/lands/la5 and tests/tools/skips.test.ts: 16 files, 392 passed, 2 expected fail; `node
+  tools/skips.mjs --check` exit 0.
+- the readers of a lord's shapes outside my folder (box-readers, mark-fronts, tests/world/marks whole,
+  tests/sim/boss/lanes and beats, the ridges' and shards' arenas): 136 files, 124 passed, 12 failed; 3,149
+  tests passed, 45 failed, 2 skipped. The twelve are tests/world/marks/status-*.test.ts, each on ENOENT of
+  assets-src/marks/status/pack.json, a file of HEAD's tree that my sparse clone does not hold; none names a
+  lord. box-readers 13, mark-fronts 25, sweep-beam 39, sweep-beam-wired 5, teeth 35, slabs 6, box-row 36:
+  passed.
+- 254 more files that name a lord or are of lands 2, 3, 4, 6, 7, 8 (the list: every test file of
+  tests/scenes, tests/sim, tests/world, tests/data, tests/capture that names `lord`, lordOf, lordFixture or
+  boss/lords, less my folder, tests/world/marks, tests/world/effects and players-ride; and tests/lands less
+  la5): 244 passed, 8 failed, 2 skipped; 4,611 tests passed, 35 failed, 3 expected fail, 32 skipped, 2 todo;
+  2,585 s. The eight (tests/world/bodies: baked, dead-spent-others, lord-level, outline-judge;
+  tests/world/floors/solids; tests/world/rider: bodies-pale-line, closer-regulars, vane-singles) each fail
+  on a file of assets-src that my sparse clone does not hold (ENOENT, or a proof record read as null); none
+  reached a shape of a lord. So those eight are NOT RUN in substance here.
+- tsc (`npx tsc --noEmit -p .`, less tests/world/effects, the sparse clone's): no line.
+- NOT RUN: the whole npm test, the build, a page, a still.
+
+THE RIDES IT MOVES, PLAYED on a2ab10dfb (tests/capture/players-ride.test.ts, alone, 1,211 s): 34 passed,
+1 failed. ONE: judged/la1-10-all-seed-20261203-ipad.json, "181 of 187 checkpoints equal; checkpoint 182 of
+187: recorded livePlay at step 58806 (world tick 57445) hash 0bbfd6dbd184f9c9, played ... hash
+2a6cf7d081c3fc4d". It is the one ride agent/lords-nine already moves, at the same checkpoint. No stored ride
+is made anew by me; no MANIFEST moved. A RULE MOVER OF HITS: a lane now hurts in its four corners, as its
+paint has shown since Dec 3, and a moving front hurts nowhere that was not told.
+
+NOT DONE, with whose it is
+- src/world/marks/dev/teeth-lay.ts and sweep-lay.ts (the marks' owner's dev pages) import `lane`, the
+  capsule: teeth-lay lays its teeth's hazard with it. Untouched (not my folder); a line for their owner: a
+  lord's lane is `laneBox` now.
+- The six `src/sim/boss/<role>-la5.ts` and the other roles' files lay no lane of mine: untouched.
+- The follow-up word of the data (`lordWord(card, 'followUp')`, the data agent's 67f3bb8f, not on main):
+  pharaoh.ts l.372 still reads it by its own pattern; the swap is mine when that head is on main.
+
 ## THE NINTH ROW, O2565, THE CARD: a lord's mark that can hurt says its card; over main 57b00891 by one merge; the rides played, branch agent/lords-nine
 
 Written 6:30 AM MT, Dec 10, 2026 (clock read). The lead's ruling (ld5s, 3:00 AM MT): "after the round lands,
