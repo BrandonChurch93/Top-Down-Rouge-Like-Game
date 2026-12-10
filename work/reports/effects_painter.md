@@ -1,5 +1,34 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 6:43 AM MT: THE ONE HEAD FOR THE ROUND AFTER: main 57b00891 merged under this line by one merge (360dcc26), measured anew on the merged tree; it stands in the place of b4066b39
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished or judged.
+
+THE MERGE (the lead's fx53: "Your next ONE head stands over this main by ONE merge of main, never a rebase, never force"): 360dcc26d345c3ca00b65334835a0d28834c635f, two parents: this line's 5c50fb49 and main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, fetched by its full sha.
+- THE DISK, read before and after each (MEASURED): 2,311 MB free before the fetch, 2,073 after it (238 MB drawn), 1,779 after the merge (294 MB drawn), 1,765 after the measures and the build. Over 1,600 throughout. Nothing removed, no gc, no repack.
+- ONE FILE MET: parts/PARTS.json, in its two counts alone (by_state of the row weapons and of the whole); the lines of the parts joined by themselves. Cured as its maker says (pipeline/parts.mjs l.57 to 58: "Where two owners' heads meet in parts/PARTS.json at a join, `npm run parts` on the joined tree makes the lines ... right again"): the markers taken out, `node pipeline/parts.mjs` run, `node pipeline/parts.mjs --check`: PASS. The row weapons: built 44, stand-in 41 (main 42 and 43: the two that are this line's, moved by --state in earlier commits). In all: built 317, stand-in 1,976, fallback 11. No state typed by hand.
+- Against main the merged tree differs in src/world/effects (2 files), tests/world/effects (5), assets-src/fx-curse, fx-snare, fx-lance, fx-falcon, work/reports/effects_painter.md and parts/PARTS.json, and in nothing else (MEASURED: git diff --no-renames --name-only 57b00891 against the merge). Against this line's 5c50fb49 nothing of src/world/effects, tests/world/effects or assets-src/fx-* moved: main touched none of my files.
+
+MEASURED ON THE MERGED TREE 360dcc26 (my folder and the quick list; the whole list is not mine to run):
+- npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts: 63 files, 1,054 passed, 0 failed, 0 skipped, 5 expected failures.
+- npx tsc --noEmit: exit 0.
+- npm run build: exit 0 (dist holds 1,013 files, 153.43 MiB).
+- Where the join lies and where the scene reads my lists: npx vitest run tests/tools/parts: 9 files, 73 passed, 0 failed, 0 skipped; tests/tools/parts-rule.test.ts with tests/scenes/level/fallbacks.test.ts, fallbacks-by-land.test.ts and sprung-snare-over.test.ts: 4 files, 20 passed, 0 failed, 0 skipped.
+- src/data/MANIFEST.json: NOT moved against main 57b00891 (git diff: no line).
+- STORED RIDES: none moves by this line, STATED from what the line holds (paint, its tests, sheets; nothing of src/sim); the capture's own check is not run by me and I store no ride.
+
+A STILL ON THE MERGED PAGE (scratch, on no sheet; one job): the Lance as the starter, land 1 level 1, the computer, a new ride of 3,000 steps of the merged rules. The thrusts fall on the same steps and ticks as before (11, 101, 1,181, 2,621) and the cuts are the same. THE EYE'S (STATED, at true size): the same picture as the after cells of the sheet; the band begins softly at his place in all four ways.
+- NOT a pixel proof across the two mains, and said so: the merged page's cells differ from the old main's after cells on 64,932 to 80,547 of 102,400 px a cell, by a mean of 2.0 to 2.6 levels of 255 a channel and at most 39 (MEASURED). The third round moved the picture's fine tone over the whole field; what did it is UNKNOWN to me and none of mine (nothing of my folders moved in the merge). The cure is held on the merged tree by its tests.
+- MY SCRATCH RIDES OF THE OLD MAIN ARE REFUSED BY THE MERGED PAGE, rightly (src/sim/loop/replay.ts l.23: the data set's hash moved with the round). They are made again where a still is next owed: the picture after the scene builder's cure of O2656.
+
+A THING I NAMED WRONGLY AT 6:16 AM, set right: "a pale square patch with a hard upright edge" at the start of the thrust was TWO things. (1) The band's ruled near end at the hooves: mine, cured (80034745), proved on the sheet. (2) A small pale wedge with a ruled outline inside the streak, about 65 px along the lane from his place, which stands after the cure on both pages: looked at enlarged, it is the QUIET MARK OF HIS FACING (src/scenes/level/kinds.ts l.2254 to 2273: Brandon's word of Dec 5, 2026, 9:31 PM MT, "I have no way to know where my attack is coming from"; kit/addenda/036, rule 7, "It is still: it does not pulse, glow, grow or fade"), laid by the scene and painted by the marks' painter, seen through the thrust's streak which lies over it. It is asked for and ruled, no seam of a painter; I touch nothing of it and ask no cure. What a fresh eye may say of it while a thrust lies over it: one thing reads as another (a pale bracket inside the streak). Named here alone; no row asked.
+
+PICKS (Rule 24): the join of parts/PARTS.json by its maker's own tool and not by hand (pipeline/parts.mjs l.57); the still on the merged page stays scratch (the sheet of the cure is of one main on both sides, which is what proves the cure alone moved).
+
+NOT DONE: the picture after the cure of O2656 (waits on the scene builder's head); the Fireball on the iPad and the sideways phone and its plain form's blast; Sunderlance and Crimson Oath on the iPad on level 3; the Maelstrom's, the Hunt's and stones.ts l.81's rows that wait on others' heads; the Stormward strike's hard rim (after the look sample); the Fox's short spray at key 4 (O2607, waits on the giants' painter's word on the call).
+
 ## Dec 10, 2026, 6:34 AM MT: THE LANCE'S BAND BEGINS SOFTLY: no ruled line at his hooves (a seam of the first minute, MY painter's; the failing test first 41cdddbd, the cure 80034745; 16 pairs of the game's own stills before and after, four windows, every differing pixel MEASURED inside the lane within the soft band of its near end)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
