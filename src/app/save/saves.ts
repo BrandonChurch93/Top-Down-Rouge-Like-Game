@@ -200,8 +200,24 @@ export interface Saves {
   /** A player setting by its name, from the account or from this device as the plan's table places it. */
   setting(name: string): SettingValue;
   setSetting(name: string, value: SettingValue): Promise<Saved>;
-  /** The ride the store holds, as open() or the last change left it. */
+  /**
+   * The ride the store holds, as a page opened again would read it (OWED O1360; exact-rules l.103, G6:
+   * "Resume then shows on Title and Main"; l.125, H4): what open() read, and from then on the last
+   * checkpoint the store took from this page. A checkpoint the store did not take is not offered (G6: "do
+   * not claim the run is saved"). A ride that can be taken up is read anew from its record at every call:
+   * the state handed is the caller's own (MEASURED: the rules' resumeSim steps the state it is given), and
+   * a call costs a reading of the whole record. Ask it when a ride is taken up or shown, not at every
+   * frame; `canResume` is the answer for every frame.
+   */
   run(): RunRead;
+  /**
+   * Whether this page may take a ride up now (exact-rules l.141, I1: "Do not show Resume if no usable run
+   * exists"): the store holds a record of the ride under way that this build reads. Read once for each
+   * record.
+   * PICK (l.129, H6: "starting, resuming ... is disabled there"): false on a page that reads only, and on
+   * a page whose loop has thrown; `run()` still says what the store holds.
+   */
+  canResume(): boolean;
   /**
    * Whether a ride is saved: one under way in this page, or one the store holds, read or refused (a ride this
    * build may not read is kept whole until the player discards it, H9). The account holds no ride (H1).
@@ -1153,6 +1169,7 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     run: () => run,
+    canResume: () => false,
     hasRun: () => activeRun !== null,
     rides: () => ridesBegun(account),
 

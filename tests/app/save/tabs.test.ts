@@ -268,6 +268,24 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(b.events).toEqual([]);
   }, LONG);
 
+  it('OWED O1360, I1 beside H6 ("starting, resuming ... is disabled there"): a page that reads only is shown the ride the store holds and may not resume it; after its Take over it may', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const a = await openPage(store.door(), web.tab());
+    await a.begin();
+    await a.ride(2);
+    expect(a.saves.canResume()).toBe(true);
+    const b = await openPage(store.door(), web.tab());
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(b.saves.run().kind).toBe('ready');
+    expect(b.saves.canResume()).toBe(false);
+    expect(await within(b.saves.takeOver())).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
+    expect(b.saves.canResume()).toBe(true);
+    expect(a.saves.status()).toBe('elsewhere');
+    expect(a.saves.run().kind).toBe('ready');
+    expect(a.saves.canResume()).toBe(false);
+  }, LONG);
+
   it('an old tab that runs and does not hear the line learns at once that its claim was taken: paused, the store\'s account shown, nothing written', async () => {
     const store = lastingStore();
     const web = browser();
