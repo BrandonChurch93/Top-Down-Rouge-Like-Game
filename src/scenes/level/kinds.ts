@@ -2254,11 +2254,20 @@ export const PYRE_LOOK = 'pyre_nova';
  * lies over the marks, and the ask is under them.
  * PICK (no plan line names the ring's place: game-plan/BALANCE-weapons.md l.422 to l.465 gives its rules and
  * l.1211 the ground effects' cap): the ask as it is worded; the row is the look WITH its kind, so a shape of
- * another kind under that look (the rules lay none) stays over the bodies as every other shape. The fusion's
- * ring (frostfire_maelstrom, which reads the same band) is not asked and not moved. To undo: drop the row.
+ * another kind under that look (the rules lay none) stays over the bodies as every other shape. To undo:
+ * drop the row.
+ * THE FROSTFIRE MAELSTROM'S RINGS, the second row (the keeper's row O2692; the lead's sc172 of Dec 10, 2026,
+ * 7:54 AM MT, on a finding of the effects' painter: "the pair frostfire_maelstrom with its ring joins
+ * SHAPES_UNDER_THE_MARKS, where the own ring of the Pyre Nova lies (BALANCE-weapons.md l.1114, read by me);
+ * the circle of the shatter stays over the foe. Today a young ring is drawn over the knight and hides his
+ * horse"): the rings the rules show as `ice` and `fire` (src/sim/weapons/frostfire_maelstrom.ts), live and
+ * kept alike. Until that word the fusion's ring was not asked and not moved.
+ * PICK (the order names the ring and the shatter's circle): the tell's circle of the same look (the rules'
+ * `tell@`) is a circle and stays over the bodies, as the Pyre Nova's tell does. To undo: drop the row.
  */
 export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   [PYRE_LOOK, 'ring'],
+  [MAELSTROM_LOOK, 'ring'],
 ];
 
 /** The Wild Hunt: the look of its shapes, the weapon's id (src/sim/weapons/the_wild_hunt.ts). */
