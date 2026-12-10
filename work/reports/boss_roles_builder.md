@@ -100,6 +100,122 @@ the beat names its places in `at`, or the beat throws on its first tick. The sig
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
 
+## J2: A BOLT LINE SAYS ITS PRINTED FOOTPRINT: the Marksman's bolt of one line, the Runner's knife (the keeper's row O2442, found by the marks' painter; LR490 (12) 2; piece 2 of the rows that wait on nothing; written 11:46 PM MT)
+
+ONE line over piece 1 (6284d305cd7a741e91edbdf7babbe9c36c630f3e, TAKEN by the lead's ld3n of 11:04 PM MT
+for the round after B2). The lead's word on it (ld3n): "YES, your pick: O2442 as its own sha over this one,
+taken or left apart. It moves the hash of a stored ride that holds a bolt".
+
+| Commit | What |
+| --- | --- |
+| 2d56f785b2 | the failing test alone: `tests/sim/boss/bolt-line-mark.test.ts` (3 failed, 1 passed of 4; 11:07:58 to 11:08:01 PM MT) |
+| cd57a81340 | the cure: `role.ts` `boltMark`; `marksman.ts` (the bolt of one line); `runner.ts` (each knife of a Knife Flick) |
+
+### Whose the word is (decided inside my piece; the keeper asked "if the word is the scene's to write, say so")
+
+MINE, the maker's. READ:
+- The plan names them Bolt lines: `game-plan/ENEMIES-bosses.md` l.315 "five Bolt lines", l.326 "three single
+  Bolt lines", l.349 "ten Bolt lines" (the Marksman), l.568 "three Bolt lines in a fan" (the Runner's Knife
+  Flick). `game-plan/rulings/LR490.md` (12) 2: "The track's ends are round".
+- The contract: the kind of a mark is "a word the MAKER of a hazard writes (Hazard.mark.kind)"
+  (`src/sim/contract/types.ts`, DANGER_MARK_KINDS, which holds `boltLine`); with no mark a hazard is "as
+  before, the shape itself".
+- The scene and the painter already read the word: `src/scenes/level/footprint.ts` lists a hazard of the
+  kind `boltLine` as ground AND as a shot (GROUND_AND_SHOT, by the lead's ruling written there), and
+  `src/world/marks/paint.ts` rounds a lane whose kind's term of the data has the shape `line`
+  (`squareEnded`). The elites' shots (`src/sim/enemies/elites/play.ts`), the shards and the Breaker's Venom
+  Spray (`breaker-la4.ts`) say it the same way. So no file of the scene's or the painter's is touched.
+
+### The cure
+
+`boltMark(told, from)` of `role.ts`: `{ kind: 'boltLine', shape: a copy of the told capsule, from: the tick
+it locks }`. A copy, because the role writes the hazard's shape anew on each tick of the flight
+(`flownPart`); the mark is what was printed and does not move. No `tellAt` is added (not asked; the scene
+takes the first tick it saw the hazard, which is the same tick).
+NOT TURNED, with the why: a piece of a bent bolt (one bent on a mirror of Sun-Mirror Flank, for one) keeps no mark. Its
+picture is the scene's path of the pieces (types.ts, Hazard.pieceOf), which the painter rounds already by
+his own word of 6:58 PM MT ("my paint rounds a lane that names no footprint and carries a boltPath only");
+a mark on each piece would print each piece's own round ends at the joints. Held by test 2.
+The comment of `marksman.ts` that said "It carries no box in a mark" is kept (it is true: the mark is a
+capsule) and now names `boltMark`.
+
+### What the test holds (`tests/sim/boss/bolt-line-mark.test.ts`, 4 tests, the roles' fixture, every land and form with the built signatures)
+
+1. The Marksman: every bolt that is one line carries, from the first tick it is seen in its tell, a mark of
+   a kind whose term of the data has the shape `line`; the mark's shape equals the told capsule and is not
+   the hazard's own object; plain data; `from` no later than that tick; the same mark through tell, flight
+   and after its strike, while the shape that hurts moved; no hazard strays (shotStrays, pieceStrays,
+   frontStrays, sweepStrays) on any tick.
+2. A piece of a bent bolt carries no mark, and bent bolts flew in a land of each form.
+3. The Runner: every knife of a Knife Flick, the same as 1 (the rider kept behind it so that it flicks).
+The kind is not typed in the test: it is read from the data's terms and the contract's list.
+CHANGED BEFORE THE RED COMMIT (so the red and the green are of the same test): the Runner's ride (a still
+rider met no flick), the reading of a line the role keeps no more (the clause "read spent" could not be met
+by the role's list alone). Test 2 is red in the red commit by the straight lines its ride reads beside the
+pieces, not by the pieces.
+
+### MEASURED
+
+Head cd57a81340614ba711e37f40b41fd511ad56a76f (the code; this record's commit adds this section alone),
+tree clean before and after, niced (nice -n 15), 11:16:36 to 11:46:04 PM MT; no run of node beside it
+(beside it I read files and `git log`, and wrote this record's draft outside the tree):
+- `npx tsc --noEmit -p .`: exit 0, no line.
+- `npx vitest run tests/sim/boss tests/sim/contract tests/scenes/level tests/sound`, with the 19 files of
+  `tests/world/marks` that name a Marksman, a Bolt line, a shot or a square end, six of
+  `tests/sim/integration` (stored-rides, run-away, run-every-tick, mirrors-ride, barrier-no-end,
+  carry-ride), `tests/app/slots-under.test.ts` and `tests/tools/skips.test.ts`: exit 0; 688 files (683
+  passed, 5 skipped); 8986 tests (8892 passed, 0 failed, 84 skipped, 10 todo); 1722.00 s.
+- `node tools/skips.mjs --check`: exit 0 (none added, none taken away).
+- `npm run build`: exit 0 (dist 1008 files; removed after).
+- Free disk after: 6,083 MB.
+BEFORE IT, a shorter run of 71 files that name these things (11:08:41 to 11:15:54 PM MT, on the tree of the
+cure before its commit): 67 passed, 1 skipped, 3 FAILED, 10 tests, every one "ENOENT ...
+assets-src/body-la1-brigand-quarrelmaster/layers/body.png": `tests/world/bodies/big/quarrelmaster.test.ts`,
+`crank-wind.test.ts`, `crank-down.test.ts` read painted pictures of `assets-src/`, which my sparse clone
+does not hold (it holds the json alone). Not a fault of the tree, and not measured by me: the bodies'
+builder's files, left out of the run above and named below.
+
+### What moves, and what I could not measure
+
+- A hazard of these two kinds gains the key `mark`; so a state that holds one hashes otherwise than before
+  (STATED: the hash is of the state whole). A stored ride with a Marksman's bolt of one line or a Runner's
+  knife standing at a checkpoint moves. UNKNOWN which: every stored ride on this tree is of another data
+  set and is skipped by name, so none could be played. The lead's ruling (ld3n): the rides are stored anew
+  in the round after B2; this sha rides that round if whole before it is ordered.
+- `src/data/MANIFEST.json`: not touched.
+- Nothing of what hurts moves: the shape, the ticks, the group, `once`, the raw are as they were (the diff
+  adds one key at two `addHazard` calls).
+
+### PICKS (none opens a comment's sentence in src; said here)
+
+- The mark's shape is the told capsule (wall to wall, as wide as the card), not a box: LR490 (12) 2 rounds
+  the track's ends, and the contract's capsule is that shape. To undo: `boltMark`.
+- `from` is the tick the line locks (the plan: "shown whole from the first frame of the tell"), also for a
+  bolt whose flight is delayed by a signature (it is told from the lock).
+- No mark on a piece of a bent bolt (above).
+
+### NOT DONE, NOT RUN
+
+- NOT RUN: the whole `npm test` (T51); `tests/world` but the 19 files named (the three of
+  `tests/world/bodies/big` above cannot run in my clone; the status files of `tests/world/marks` read
+  `assets-src/` too); `tests/app` but one file; `tests/bots`, `tests/capture`; the other real-loop rides of
+  `tests/sim/integration`.
+- NOT DONE: no picture was made or looked at (the land order: no painting, no generated picture; the look
+  is the marks' painter's). `tellAt` is not written on these hazards.
+- A slip: the first shape of test 3 rode a still rider and met no Knife Flick, and test 1 asked a spent
+  line of the role's own list; both mended before the red commit, which is of the test as it stands.
+
+### WHAT A PLAYER SEES
+
+- A straight bolt of a Marksman (the Fan Volley, the Tracking Burst, the stronger form's fan of ten lines) and
+  a knife of the Runner's Knife Flick: the track on the ground has round ends from the first frame of its
+  tell, as every other Bolt line of the game has, in the place of the square ends of a lane that names no
+  footprint; and the track stays on the ground under the shot while it flies (before, the ground went with
+  the tell's end and the shot flew alone), as the elites' shots do. STATED from the scene's and the
+  painter's code (READ) and their tests that passed; I looked at no picture.
+- A bent bolt: as before.
+- Nothing of when a bolt hurts, where, or how much changes.
+
 ## J2: THE ROWS THAT WAIT ON NOTHING, PIECE 1 (the lead's ld3l of 10:00 PM MT, Dec 9, 2026; rule 24; written 11:02 PM MT)
 
 Line `agent/boss-2-rows`, one line of commits over ef37a44daa0fd3f93ba1cbafdd466955e397543f (the Warlord's
