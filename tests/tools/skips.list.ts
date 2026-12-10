@@ -328,6 +328,13 @@
 // finding: the kit's own table lists the three files, and the kit's row O1401 is that list. The cure is the
 // kit's builder's, not ordered; its owner takes mark and row out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the keeper of the look sample, on the lead's word of 10:44 AM MT, sm31: "Go on with the
+// sample lines"): 1 place new, the expected fail of tests/lands/look/resume-card-land-picture.test.ts (the look
+// sample's line title.102: the land's picture on the Resume card of Main is a plain plate, the painter told no
+// picture for it). No new finding: the keeper's rows O1598 and O2620 hold it, laid under the app's builder
+// beside row O2591 (the lead's ruling there: a rule of the composer that gives a land's painting an address).
+// The cure is the app's builder's, not ordered; its owner takes mark and row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -347,6 +354,7 @@ export const KEPT = [
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'kit_builder', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
   { file: 'tests/lands/look/level-up-spent-tool-icons.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.133 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no light icon of the hand is drawn larger than it is cut in a judged window', owner: 'kit_builder', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: kit/icon.reroll.png, kit/icon.banish.png and kit/icon.hold.png stand in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over their cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
   { file: 'tests/lands/look/pause-icons-are-the-kits.test.ts', how: 'it.fails', name: 'EXPECTED FAIL settings.174 (game-plan/LEAD-RULINGS.md LR398, the Settings opened from Pause lie over the frozen run; the cure is screens_helper_2\\\'s, src/ui/binders/settings.ts, not ordered): where the Settings opened from Pause lay the HUD under the dim, its readings are the run\\\'s own', owner: 'screens_helper_2', lifts: 'O2729' },
+  { file: 'tests/lands/look/resume-card-land-picture.test.ts', how: 'it.fails', name: 'EXPECTED FAIL title.102 (src/ui/compose.ts, a picture that is no item\\\'s is laid as a plain plate; the cure is the app builder\\\'s, the keeper\\\'s rows O2620 and O2591, not ordered): the painter is told a picture for the land on the Resume card of Main', owner: 'screens_app_builder', lifts: 'O2620 (the land\\\'s picture on the Resume card and panel is a dark tile; beside it O1598 and O2591, the composer\\\'s address for a land\\\'s painting)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
