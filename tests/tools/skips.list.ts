@@ -83,6 +83,25 @@
 // none gone): the two rows of the refill above, by the lead's word, and the two rows kept there before them, READ
 // from the same switch of the test. What lifts them is no longer UNKNOWN: LOCK_WAITS is false from the day
 // src/ui/layouts/CARRY.json names the moment chest_lock_in and the carry lays its files.
+// ADDED (Dec 9, 2026, the team of Land 8, by the lead's rule R47 by mail of 4:26 PM MT: "each red test an
+// expected fail (it.fails) named EXPECTED FAIL Dn ...; each place has its row in tests/tools/skips.list.ts in
+// the same sha (owner: the owner of the cure; lifts: the keepers row)"): 11 places new, all `it.fails` of
+// tests/lands/la8, each a difference of the plan and the game that the land's rides found (D1 to D6,
+// work/reports/land-8.md): D1 one, D2 three, D3 two, D4 two, D5 one, D6 two. The owner is the owner of the
+// cure, who takes the mark and the row out in the sha of the cure.
+//
+// LIFTED (Dec 9, 2026, the team of Land 8, in the sha of the two cures): 3 of those 11, the two of D3 (the
+// Chariot's Rails among pillars, src/sim/boss/runner-la8.ts) and the one of D5 (the Bearer's Lattice on the
+// compass, src/sim/boss/bombardier-la8.ts). 8 stand: D1 one, D2 three, D4 two, D6 two.
+// LIFTED (Dec 9, 2026, the team of Land 8, in the sha of the cure): 1 of those 8, the Bearer's of D6 (its
+// called Acolytes come as a file, src/sim/boss/bombardier-la8.ts and src/sim/enemies/formation.ts, on the
+// seam of the boss roles builder's e48cc4a8). 7 stand: D1 one, D2 three, D4 two, D6 one (the giant's).
+// LIFTED (Dec 9, 2026, the team of Land 8, at the join over the enemies builder's 2e38a8a5, by the lead's
+// rulings R53 and R60): the three of D2. Two (the Star-Turn's tell that stood on no step, its strike never
+// said) are cured by the elites builder's 1fafb65b (src/sim/enemies/elites/cards.ts), which that line brings;
+// the third (the Cross's strike marks gone at the step's end) was no difference: a hit that lands spends its
+// group on that tick (the contract's H2), and the test is mended to read it so. 4 stand: D1 one, D4 two, D6
+// one (the giant's).
 // ADDED (Dec 9, 2026, the team of Land 3, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
 // green ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
 // lifts: the row of the keeper)"): 4 places new, the expected fails of Land 3's differences D1 (the Giant Marsh
@@ -139,6 +158,10 @@ export const KEPT = [
   { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\") in the real loop: the first role of the cell arrives before the second', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
   { file: 'tests/lands/la6/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.711, l.646; the cure is enemies_builder\'s, the director): ${holds}', owner: 'enemies_builder', lifts: 'O2359 (work/OWED.md): level 4 of a land meets its two new roles in the order of the plan\'s cell' },
   { file: 'tests/lands/la7/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.713, l.646; the cure is enemies_builder\\\'s, the director): on every level of the table the lessons come in the cell\\\'s order', owner: 'enemies_builder', lifts: 'O2359, the keeper\'s row of the order of a level\'s two lessons (the Land 7 team\'s ROW A; the number is the keeper\'s word of Dec 9, 2026, 3:48 PM MT): the cure of src/sim/director/plan-of-level.ts, lessonRoles; the same difference as Land 2\'s D2' },
+  { file: 'tests/lands/la8/card-overrides-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\\\'s team\\\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\\\'s that is not built yet): every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', owner: 'cards_chests_builder', lifts: 'O2389 (the keeper\'s row of Land 8\'s D4, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
+  { file: 'tests/lands/la8/card-overrides-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\\\'s team\\\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\\\'s that is not built yet): every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', owner: 'cards_chests_builder', lifts: 'O2389 (the keeper\'s row of Land 8\'s D4, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
+  { file: 'tests/lands/la8/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.714; the cure is enemies_builder\\\'s): on every level the cell names, the lessons are the cell\\\'s roles in the cell\\\'s order, less the ones the level\\\'s first row teaches', owner: 'enemies_builder', lifts: 'O2359 (the keeper\'s row of Land 8\'s D1, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
+  { file: 'tests/lands/la8/helper-files-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\\\'s team\\\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\\\'s that is not built yet): the file\\\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', owner: 'cards_chests_builder', lifts: 'O2391 (the keeper\'s row of Land 8\'s D6, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
