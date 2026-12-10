@@ -272,7 +272,9 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     // the Iron Snares have left it, base and the Maw of the Pit together (my pick by the lead's Rule 24; the two parts in the shared pack since f7e6cb2c; tests/world/effects/snares.test.ts)
     // the Stormward Snares have joined it: they wait on the word `bolt` of the rules reaching the scene and on the scene's ground row (tests/world/effects/stormward.test.ts)
     // the Plague Mire has left it, base and the Drowned Fen together (my pick by the lead's Rule 24; the part's two frames in the shared pack since f7e6cb2c; tests/world/effects/mire.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual(['comet_flail', 'cathedral_of_dawn', 'stormward_snares']);
+    // the Comet Flail has left it (my pick by the lead's Rule 24; its ten frames in the shared pack since f7e6cb2c; tests/world/effects/comet.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['cathedral_of_dawn', 'stormward_snares']);
+    expect(got0.has('shape|comet_flail')).toBe(true);
     expect(got0.has('shape|pyre_nova')).toBe(true);
     expect(got0.has('shape|plague_mire')).toBe(true);
     expect(got0.has('shape|iron_snares')).toBe(true);
