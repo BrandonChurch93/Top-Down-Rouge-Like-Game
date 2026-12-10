@@ -1103,7 +1103,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /**
    * The plate of a loop that threw, painted over the stilled picture: the ride's scene as it was last drawn
-   * (it is not drawn again: the rules' state is not read) and the plate.
+   * (it is not drawn again: the rules' state is not read; but once in a window laid under the plate, from the
+   * core's copy: row O2202, below) and the plate.
    * PICK (BUILD-55 2 (b) names no case where the stilled picture itself cannot be drawn again, as where the
    * throw came from the painting): a second throw here is told in the console as the first was, and the plate
    * is painted alone, without the scene; a third is told and nothing more is tried.
@@ -1113,6 +1114,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function paintPlate(): void {
     if (!stage) return;
     try {
+      // Row O2202 (the lead's order of Dec 9, 2026, 2:35 AM MT): a window laid while the plate stands is never
+      // told to the rules (no step is taken), so the scene, sized to it (`fit`), held the picture of the view
+      // before. ONE drawing of the stilled ride with the view of the window as it stands (the core's `stilled`,
+      // a copy: the ride's own state is not read here and not touched), once a window laid, at the share of a
+      // step the field was last drawn at. A throw of it is the catch's: the field is hidden and the plate stands.
+      if (scene.root.visible && drawnFor !== null && drawnFor.lay !== core.layout()) {
+        const still = core.stilled();
+        drawnFor = { lay: core.layout(), alpha: drawnFor.alpha };
+        if (still !== null) scene.draw(still, drawnFor.alpha);
+      }
       refresh();
       showScreen();
     } catch (fault) {
@@ -1124,6 +1135,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
   }
 
+  /** The window the field was last drawn in, and the share of a step it was drawn at (`paintPlate`); null before a field is drawn. */
+  let drawnFor: { lay: ReturnType<Core['layout']>; alpha: number } | null = null;
   /** The standing screen was laid at its full strength in the picture painted before this one (src/app/rest-word.ts `restNow`). */
   let wholeBefore = false;
   function paint(alpha: number): void {
@@ -1160,6 +1173,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     wholeBefore = rest !== null && rest.whole;
     if (rest !== null) world.tend(state!, rest.atRest);
     if (shown) scene.draw(state, alpha);
+    if (shown) drawnFor = { lay: core.layout(), alpha };
     showScreen();
   }
 

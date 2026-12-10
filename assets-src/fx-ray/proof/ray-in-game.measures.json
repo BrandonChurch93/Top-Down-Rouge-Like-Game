@@ -1,0 +1,8184 @@
+{
+ "main": "988badfc",
+ "pages": {
+  "with": {
+   "la1-1-phoneUpright": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:54 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-1-wide": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:53 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-phoneUpright": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:53 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-wide": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:55 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   }
+  },
+  "without": {
+   "la1-1-phoneUpright": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-1-wide": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:57 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-phoneUpright": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:57 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-wide": {
+    "commit": "e24b99c6d4e35e7f21c187a91933a40bb19762f1",
+    "dirty": true,
+    "made": "Dec 9, 2026, 6:58 AM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   }
+  }
+ },
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "named": {
+  "coreWide": 0.18,
+  "root": 0.18,
+  "tip": 0.1,
+  "kindleFrom": 0.35
+ },
+ "seen": 24,
+ "wide": 3,
+ "aheadPx": 2,
+ "leaves": [
+  {
+   "file": "Dusk Knight - Saint's Ray base in the game, the darkest floor, upright phone - main 988badfc - 3458x3132.jpg",
+   "bytes": 2782318,
+   "quality": 79,
+   "size": [
+    3458,
+    3132
+   ],
+   "cells": 12,
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "floorLight": [
+    122.98899999999999,
+    126.8346
+   ]
+  },
+  {
+   "file": "Dusk Knight - Eye of Dawn evolved in the game, the darkest floor, upright phone - main 988badfc - 3842x3420.jpg",
+   "bytes": 2951016,
+   "quality": 71,
+   "size": [
+    3842,
+    3420
+   ],
+   "cells": 12,
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "floorLight": [
+    124.4876,
+    127.0612
+   ]
+  },
+  {
+   "file": "Dusk Knight - Saint's Ray base in the game, the darkest floor, computer - main 988badfc - 2898x2712.jpg",
+   "bytes": 2917488,
+   "quality": 83,
+   "size": [
+    2898,
+    2712
+   ],
+   "cells": 12,
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "floorLight": [
+    123.216,
+    127.9168
+   ]
+  },
+  {
+   "file": "Dusk Knight - Eye of Dawn evolved in the game, the darkest floor, computer - main 988badfc - 3218x2952.jpg",
+   "bytes": 2828054,
+   "quality": 79,
+   "size": [
+    3218,
+    2952
+   ],
+   "cells": 12,
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "floorLight": [
+    125.0624,
+    127.85470000000001
+   ]
+  },
+  {
+   "file": "Dusk Knight - Saint's Ray base in the game, the palest paving, upright phone - main 988badfc - 3458x3132.jpg",
+   "bytes": 2946108,
+   "quality": 79,
+   "size": [
+    3458,
+    3132
+   ],
+   "cells": 12,
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "floorLight": [
+    132.1524,
+    144.01999999999998
+   ]
+  },
+  {
+   "file": "Dusk Knight - Saint's Ray base in the game, the palest paving, computer - main 988badfc - 2906x2718.jpg",
+   "bytes": 2894342,
+   "quality": 83,
+   "size": [
+    2906,
+    2718
+   ],
+   "cells": 12,
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "floorLight": [
+    111.19409999999999,
+    144.0121
+   ]
+  },
+  {
+   "file": "Dusk Knight - Eye of Dawn evolved in the game, the palest paving, computer - main 988badfc - 3226x2958.jpg",
+   "bytes": 2756563,
+   "quality": 79,
+   "size": [
+    3226,
+    2958
+   ],
+   "cells": 12,
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "floorLight": [
+    114.28059999999999,
+    142.94859999999997
+   ]
+  }
+ ],
+ "covered": {
+  "phoneUpright": [
+   1,
+   48
+  ],
+  "wide": [
+   3,
+   72
+  ]
+ },
+ "offsets": {
+  "the first step (kindling)": {
+   "beams": 30,
+   "worstOffLinePx": 0.9701355536531077,
+   "meanOffLinePx": 0.26709113885026003,
+   "worstTurnOffDeg": 0.17364611760520157,
+   "meanTurnOffDeg": 0.04297689237916756,
+   "farthestShareMost": 0.9965485241129255,
+   "farthestShareLeast": 0.9163389042337614
+  },
+  "in its turn": {
+   "beams": 56,
+   "worstOffLinePx": 2.1701933785664744,
+   "meanOffLinePx": 0.3360015611531956,
+   "worstTurnOffDeg": 0.5117183090951053,
+   "meanTurnOffDeg": 0.07346665814257917,
+   "farthestShareMost": 0.9978753235412827,
+   "farthestShareLeast": 0.7324076254558345
+  },
+  "let go (closing)": {
+   "beams": 30,
+   "worstOffLinePx": 0.7156713183997025,
+   "meanOffLinePx": 0.21828150617653702,
+   "worstTurnOffDeg": 0.2265527018714111,
+   "meanTurnOffDeg": 0.05300596805909621,
+   "farthestShareMost": 0.9940220389669064,
+   "farthestShareLeast": 0.8958211918815248
+  }
+ },
+ "aheadPxInAll": 2,
+ "aheadPxMostInOneBeam": 2,
+ "fewestPxUnlikeTheTwin": 17534,
+ "cells": [
+  {
+   "file": "la1-1-phoneUpright-base-alone-0-first.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 18601,
+   "tick": 18178,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.199999999999998,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "83cdcc92fbe3219a7358781c0efaecd7b436ddacce45ca9e18b0cfc0dbba600c",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_warning",
+   "cut": [
+    138,
+    792,
+    860,
+    860
+   ],
+   "knight": [
+    429.986676272148,
+    429.6248539971025
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.98667627214763,
+      429.6248539971025
+     ],
+     "tip": [
+      740.2768904237298,
+      169.2604497445907
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 18178,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18601
+   },
+   "cellSha256": "3a3eafc2f8d0a4610a086b0ec01962106e5b77b7c48c5861210e33aee28613ff",
+   "pixelsSha256": "52e4397e6979dafda226b7fc80aea1f7f516db7f818da68fd3a9cce11939ff85",
+   "twinPixelsSha256": "e5ab4b7de7934180306322915aadbdcd1b1d9d9dfc9c2f252dac4d77c9c16af4",
+   "differPx": 27193,
+   "laidPx": 20015,
+   "laidNotDarkerPx": 11206,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619491,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 11206,
+     "coreOwnPx": 2531.3601600000015,
+     "aheadPx": 0,
+     "strongPx": 1745,
+     "offLinePx": -0.9701355536531077,
+     "turnOffDeg": -0.17364611760520157,
+     "farthestShare": 0.9485439600961874,
+     "read": true
+    }
+   ],
+   "floorLight": 126.8346
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 18624,
+   "tick": 18201,
+   "turned": 0.3333333333333333,
+   "life": 72,
+   "lengthL": 4.199999999999998,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "a45c0f36703d98519c15fa21bb9429530d4cc88160b8ece042ed62be305a0ee6",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    145,
+    794,
+    860,
+    860
+   ],
+   "knight": [
+    429.9605104846049,
+    429.926712008624
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.9605104846046,
+      429.9267120086238
+     ],
+     "tip": [
+      534.7964865859238,
+      821.1799012798217
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 18178,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18601
+   },
+   "cellSha256": "5d656a5f1cea835ec25475670945a34d586a140bbb2447b9346187af95b6ca6f",
+   "pixelsSha256": "f890bbac615f4542139746df4136c9dacf2c18194a4951fbb7a9c534cfee658e",
+   "twinPixelsSha256": "7c3fae23918eed4dae846b6c677758f7d9cbd5c8f443d415fc31611c931769ce",
+   "differPx": 52913,
+   "laidPx": 36385,
+   "laidNotDarkerPx": 31088,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194924,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 31088,
+     "coreOwnPx": 2531.3601600000015,
+     "aheadPx": 0,
+     "strongPx": 2933,
+     "offLinePx": 0.011876516580034182,
+     "turnOffDeg": -0.006657368876976377,
+     "farthestShare": 0.9522413617960632,
+     "read": true
+    }
+   ],
+   "floorLight": 126.184
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 18639,
+   "tick": 18216,
+   "turned": 0.5416666666666666,
+   "life": 72,
+   "lengthL": 4.199999999999998,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "cc4645c0d0e9d7388f9121fee6a3247d56f0effb29f20b11cbd20404e0c33a3e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    157,
+    799,
+    860,
+    860
+   ],
+   "knight": [
+    430.38904122787903,
+    429.741578872967
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      430.38904122787903,
+      429.741578872967
+     ],
+     "tip": [
+      79.60102831979856,
+      632.2691325539415
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 18178,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18601
+   },
+   "cellSha256": "bc2f4489ee5bba9663543b47c7feb58f2f573fdca7b5e66eb5f4719abaf27436",
+   "pixelsSha256": "5c1930725260f95e065f5c0bc6b202f418eee29b76ab15e5fdac88c7f915794b",
+   "twinPixelsSha256": "dce1fa9402e74192fd9f219dfb1b876e3bb1d6103725a702c7f9661df738c298",
+   "differPx": 53034,
+   "laidPx": 36173,
+   "laidNotDarkerPx": 30877,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619485,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 30877,
+     "coreOwnPx": 2531.3601599999974,
+     "aheadPx": 0,
+     "strongPx": 3050,
+     "offLinePx": -0.006831241675987494,
+     "turnOffDeg": 0.00575784803456655,
+     "farthestShare": 0.955513448115204,
+     "read": true
+    }
+   ],
+   "floorLight": 124.6292
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-3-after.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 18675,
+   "tick": 18252,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.199999999999998,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "d33733855bbf1c10ea2afe31dee15ab4fc5d29a47e20e36d4127da9350abf511",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    179,
+    784,
+    860,
+    860
+   ],
+   "knight": [
+    429.5533317297537,
+    429.64542992534075
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      448.84167017556047,
+      429.64542992534075
+     ],
+     "tip": [
+      735.2588833454397,
+      143.2282167554613
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 18178,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18601
+   },
+   "cellSha256": "291fa77a641e7e61a1ac9a5195fa6e0d0c37d409617a4f6290801ce2530e56d9",
+   "pixelsSha256": "e6b7f048be4e93f0238b0904b0162b66f9192da2ea19c9c1df01c860dd1a641c",
+   "twinPixelsSha256": "919ed2d70cf0be2c83922b8c19909df7a1a24291e864607ed61eade1681de4e5",
+   "differPx": 51390,
+   "laidPx": 10537,
+   "laidNotDarkerPx": 5539,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194924,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 5539,
+     "coreOwnPx": 885.9760560000005,
+     "aheadPx": 0,
+     "strongPx": 1351,
+     "offLinePx": -0.13873750984774127,
+     "turnOffDeg": -0.033998297409250026,
+     "farthestShare": 0.9371010802891097,
+     "read": true
+    }
+   ],
+   "floorLight": 123.4796
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-0-first.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 19609,
+   "tick": 19186,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "81f414bda3e0a9334b3ea6ed13d0ffe8191910bb815c58d9c4126e8d062f41f8",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    167,
+    803,
+    860,
+    860
+   ],
+   "knight": [
+    430.177104825687,
+    430.1819455327161
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      430.17710482568737,
+      430.1819455327161
+     ],
+     "tip": [
+      308.2795362694467,
+      43.90403679332576
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 2,
+   "marked": 0,
+   "sweep": {
+    "from": 19186,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19609
+   },
+   "cellSha256": "571ac867572712d55686e748d523bd3e8027179548f627935252ff368a71e2dc",
+   "pixelsSha256": "a46f1548e36c507cee2bf3f68411145b89bd250977a7e674052c3c2886366872",
+   "twinPixelsSha256": "f863083d095debbe9c8144388da1d421dd89ee5b2d1a1eda0b8417d4a41d7615",
+   "differPx": 27257,
+   "laidPx": 20574,
+   "laidNotDarkerPx": 11414,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619492,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 11406,
+     "coreOwnPx": 2531.3601600000015,
+     "aheadPx": 0,
+     "strongPx": 1878,
+     "offLinePx": -0.1741620907560549,
+     "turnOffDeg": -0.004198805460816979,
+     "farthestShare": 0.937470840827396,
+     "read": true
+    }
+   ],
+   "floorLight": 122.98899999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 19632,
+   "tick": 19209,
+   "turned": 0.3333333333333333,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "86ce36e7fb494ef7a5a02109595f793085a8db276518b0a07c2a83171f1e292d",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    180,
+    786,
+    860,
+    860
+   ],
+   "knight": [
+    430.3561670285851,
+    430.4058207653625
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      430.3561670285851,
+      430.4058207653625
+     ],
+     "tip": [
+      831.958982212983,
+      483.1772035022814
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 3,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 3,
+   "marked": 0,
+   "sweep": {
+    "from": 19186,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19609
+   },
+   "cellSha256": "4d9d350a3d7bd49838244241b0359bd51d6a1a215cd33afb01bdf1e288f7a6fb",
+   "pixelsSha256": "84eb9dd3a93ec17ebec4cc4b3892af8ff44e1ff0b7ad66473a35e2dd80e66dfd",
+   "twinPixelsSha256": "edde1ac7ba132f4f44e2e1dee5edcb4cfe2bd7123acb86fac9eca111225464fb",
+   "differPx": 53038,
+   "laidPx": 36286,
+   "laidNotDarkerPx": 30971,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194896,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 30971,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 2839,
+     "offLinePx": 0.005725900550784206,
+     "turnOffDeg": 0.001160898358595941,
+     "farthestShare": 0.9539557778461867,
+     "read": true
+    }
+   ],
+   "floorLight": 124.63599999999998
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 19648,
+   "tick": 19225,
+   "turned": 0.5555555555555556,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "fd4b17e8ee10867bb59ce7f4ef44dac87d5552692a4fcca6cef6c3b1d59dc26c",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    186,
+    779,
+    860,
+    860
+   ],
+   "knight": [
+    430.1203528902731,
+    430.12532706130924
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      430.1203528902731,
+      430.12532706130924
+     ],
+     "tip": [
+      447.8882830364604,
+      834.7905475316632
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 3,
+     "marks": []
+    }
+   ],
+   "touched": 1,
+   "inReach": 3,
+   "marked": 0,
+   "sweep": {
+    "from": 19186,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19609
+   },
+   "cellSha256": "a29ee2ac5e9c64fc63556c1f4edc9c070adb596f78a580487b251655ebfc5da5",
+   "pixelsSha256": "1a640a2d28b8988dd5003799bddf42c5e68b42e767cc9cd2c3d79329e83264b5",
+   "twinPixelsSha256": "c1c2d4e59239e269871b7624002d3e7b2b73ae3719b66e72d824a65616ff3815",
+   "differPx": 52655,
+   "laidPx": 36594,
+   "laidNotDarkerPx": 31595,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619489,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 31595,
+     "coreOwnPx": 2531.3601599999997,
+     "aheadPx": 0,
+     "strongPx": 2608,
+     "offLinePx": -0.11230933774098915,
+     "turnOffDeg": -0.018775431221408168,
+     "farthestShare": 0.9602117413449113,
+     "read": true
+    }
+   ],
+   "floorLight": 125.4956
+  },
+  {
+   "file": "la1-1-phoneUpright-base-crowd-3-after.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 19683,
+   "tick": 19260,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "7fdf5dad978af756f497982de2a15ae495d6d3d68619f71382c317dde755087d",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    185,
+    759,
+    860,
+    860
+   ],
+   "knight": [
+    430.24250532795736,
+    430.096484374016
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      443.8814202408081,
+      416.45756946116444
+     ],
+     "tip": [
+      288.78137069161266,
+      42.27363791166954
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 19186,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19609
+   },
+   "cellSha256": "802e3bda2f571c469bf5652a619fe9a60234f52bab51a59b7a30c60a4708da7d",
+   "pixelsSha256": "282f6b1e4899e25e0ac349cb478a32642c3c1024bccfb1c3b7fe74a9c8245e62",
+   "twinPixelsSha256": "dce73ad1995a59a934f4a1db2ab90dfc07ac2331ed34d38e9eac556b0acbf405",
+   "differPx": 51650,
+   "laidPx": 11216,
+   "laidNotDarkerPx": 5993,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619489,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 5993,
+     "coreOwnPx": 885.9760559999999,
+     "aheadPx": 0,
+     "strongPx": 1410,
+     "offLinePx": -0.05187893984746863,
+     "turnOffDeg": -0.023801470753621396,
+     "farthestShare": 0.9254931559770507,
+     "read": true
+    }
+   ],
+   "floorLight": 123.4234
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-0-first.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 19897,
+   "tick": 19474,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "9e0f688b5c6bc5f64829c5d59b51d493f7c4b11d9e7f638b8cb54dd423e9501e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    188,
+    1000,
+    860,
+    860
+   ],
+   "knight": [
+    429.5482467515196,
+    430.0476478816854
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.5482467515196,
+      430.0476478816854
+     ],
+     "tip": [
+      70.30605804944639,
+      242.92552236857478
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 0,
+   "sweep": {
+    "from": 19474,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19897
+   },
+   "cellSha256": "a5a38dc388b5ba341b205460de0cc510cc05fd04019495f6d6d757573f947043",
+   "pixelsSha256": "fb7598b9629ceab17133764d8f111335dd9ac1678dabedd8af4b28a00965bbe9",
+   "twinPixelsSha256": "6df12ae24812f3d050988d039ac9851934ecd491ac1f0565ba3245f6e54529a5",
+   "differPx": 27261,
+   "laidPx": 20859,
+   "laidNotDarkerPx": 12068,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194935,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 12062,
+     "coreOwnPx": 2531.360160000003,
+     "aheadPx": 0,
+     "strongPx": 2153,
+     "offLinePx": -0.25511182387008,
+     "turnOffDeg": -0.024188018038653412,
+     "farthestShare": 0.960191189613173,
+     "read": true
+    }
+   ],
+   "floorLight": 123.2818
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 19938,
+   "tick": 19515,
+   "turned": 0.5833333333333334,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "d92137aebb623a8c462fe5a023fcce5051df8eb3f8a6d067d2411d304c371b05",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    169,
+    834,
+    860,
+    860
+   ],
+   "knight": [
+    429.98218524566187,
+    429.69094600964263
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.98218524566187,
+      429.6909460096424
+     ],
+     "tip": [
+      676.4849508808643,
+      751.1034948222186
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 1,
+     "marks": [
+      [
+       "Giant Hook",
+       "tell",
+       "sector",
+       null,
+       1
+      ]
+     ]
+    }
+   ],
+   "touched": 1,
+   "inReach": 1,
+   "marked": 1,
+   "sweep": {
+    "from": 19474,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19897
+   },
+   "cellSha256": "3314dec44722f53a34ee37ff3270b4135e84822be9479bec78943e1619bad06d",
+   "pixelsSha256": "66fb71c7b75d99b88f668b17b7c17bc09cb9c89b74a0f64648e86c05c5a87f09",
+   "twinPixelsSha256": "37938d2dd141f1faea09bc120e4dc2e4689659d253814c1fb75f01708261977b",
+   "differPx": 53032,
+   "laidPx": 35247,
+   "laidNotDarkerPx": 29956,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194924,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 29956,
+     "coreOwnPx": 2531.3601600000015,
+     "aheadPx": 0,
+     "strongPx": 2772,
+     "offLinePx": -0.37911345235221156,
+     "turnOffDeg": -0.047396115725793775,
+     "farthestShare": 0.9396722155774606,
+     "read": true
+    }
+   ],
+   "floorLight": 123.0022
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 19959,
+   "tick": 19536,
+   "turned": 0.875,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "9ce7e281f72601da5a5f39e2d542b71210e3986e88a012ea747fc418df993bab",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    140,
+    794,
+    860,
+    860
+   ],
+   "knight": [
+    430.38467751975315,
+    430.17419807892657
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      430.38467751975315,
+      430.17419807892657
+     ],
+     "tip": [
+      56.12438531145699,
+      585.089896690012
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 1,
+     "marks": [
+      [
+       "Giant Hook",
+       "tell",
+       "sector",
+       null,
+       6
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 6,
+   "sweep": {
+    "from": 19474,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19897
+   },
+   "cellSha256": "69092aeae8be50b923c7a40b1de6ed9031317be4aada12c21e5a454aaa4ee2e8",
+   "pixelsSha256": "d31e1e6ea75538742ea2d912ab6f1523d9e5a87e4ee6429f2de8d8a13606c1ee",
+   "twinPixelsSha256": "5b69cdc35c5d25b8b19122e667ab55ebe16022259157cce24bbda7a343df51b8",
+   "differPx": 51787,
+   "laidPx": 27140,
+   "laidNotDarkerPx": 21859,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194884,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 21858,
+     "coreOwnPx": 2531.3601599999993,
+     "aheadPx": 0,
+     "strongPx": 1500,
+     "offLinePx": -0.9202952404753156,
+     "turnOffDeg": -0.11182607494977562,
+     "farthestShare": 0.9596485687595019,
+     "read": true
+    }
+   ],
+   "floorLight": 124.2096
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-3-after.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 19971,
+   "tick": 19548,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "7ac198056a632a73c044f36514f88461006370e1f8a191ac4a93d1d652ad6a5c",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    134,
+    780,
+    860,
+    860
+   ],
+   "knight": [
+    429.714812070392,
+    430.1163838778259
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      410.4264736245849,
+      430.1163838778259
+     ],
+     "tip": [
+      36.24254207508989,
+      275.0163343286306
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 19474,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 19897
+   },
+   "cellSha256": "28c7661363559a70524bf6361d0dc76266c6401852d862a51abdb9a9ad1473e4",
+   "pixelsSha256": "dba24488274ccb72f67413bcb26647ac56b709ac1cbf0650c21d69d23109704f",
+   "twinPixelsSha256": "b12e1655400ddf7b9246a8b9ee220e231ad2afee61df47ff632c4f870182c621",
+   "differPx": 49656,
+   "laidPx": 10545,
+   "laidNotDarkerPx": 5476,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194896,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 5476,
+     "coreOwnPx": 885.9760560000002,
+     "aheadPx": 0,
+     "strongPx": 1757,
+     "offLinePx": -0.11131750319059262,
+     "turnOffDeg": -0.029811648812226314,
+     "farthestShare": 0.9516767363515258,
+     "read": true
+    }
+   ],
+   "floorLight": 125.16919999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-0-first.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 20552,
+   "tick": 20026,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "358af63a145bb22a9dd82d39dbc8185f336ca06c61e006b24a83ef3b249227c2",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    97,
+    728,
+    956,
+    956
+   ],
+   "knight": [
+    478.4238737185086,
+    477.86574504592204
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      478.4238737185086,
+      477.86574504592204
+     ],
+     "tip": [
+      769.7840403820339,
+      825.0952704060257
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    },
+    {
+     "root": [
+      478.4238737185086,
+      477.86574504592204
+     ],
+     "tip": [
+      187.0637070549834,
+      130.63621968581833
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 2,
+   "marked": 0,
+   "sweep": {
+    "from": 20026,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 20552
+   },
+   "cellSha256": "545251208a87c4740e3df4c20cf42206c7c5fd17b73a195dd01dd4fedaee0536",
+   "pixelsSha256": "75c1607245e8673f656eca0a8cd8925ce2e7d7ab399c7a4ad193073e360f2253",
+   "twinPixelsSha256": "cf88750791e00e35168bf1dad88c661588f9cd73a07e25907229f7f5e678081b",
+   "differPx": 63604,
+   "laidPx": 47472,
+   "laidNotDarkerPx": 28220,
+   "measured": [
+    {
+     "lengthPx": 453.27595347646684,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 13730,
+     "coreOwnPx": 2832.7125600000013,
+     "aheadPx": 0,
+     "strongPx": 2204,
+     "offLinePx": -0.4617111143162922,
+     "turnOffDeg": -0.05416354842970605,
+     "farthestShare": 0.9610219281289822,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764668,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 14489,
+     "coreOwnPx": 2832.712560000001,
+     "aheadPx": 0,
+     "strongPx": 2372,
+     "offLinePx": -0.0839187177722647,
+     "turnOffDeg": -0.02654599546972902,
+     "farthestShare": 0.9377796816051406,
+     "read": true
+    }
+   ],
+   "floorLight": 125.98219999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 20587,
+   "tick": 20061,
+   "turned": 0.5,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "5b20805f6058d08d8014d406f60e03460ac25321cd8732f86f863b33e52e8386",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    95,
+    741,
+    956,
+    956
+   ],
+   "knight": [
+    478.2497768802158,
+    477.51719363024495
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      478.2497768802158,
+      477.51719363024495
+     ],
+     "tip": [
+      157.73527642820807,
+      157.00269317823734
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    },
+    {
+     "root": [
+      478.2497768802158,
+      477.51719363024495
+     ],
+     "tip": [
+      798.7642773322239,
+      798.0316940822524
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 0,
+   "sweep": {
+    "from": 20026,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 20552
+   },
+   "cellSha256": "b172914514d29cecd6335280fb39a102ee58a35fe88a961f2df049b015dd8aa4",
+   "pixelsSha256": "1686f454082764270e462edcb42ffacecaa06381162dae0ea93e6f974c8dcae1",
+   "twinPixelsSha256": "d637c37c60fb0e581c3a494d0bf667464ab613534566c624c4a671d2930462e2",
+   "differPx": 126272,
+   "laidPx": 78694,
+   "laidNotDarkerPx": 67063,
+   "measured": [
+    {
+     "lengthPx": 453.2759534764667,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 37899,
+     "coreOwnPx": 2832.712560000001,
+     "aheadPx": 0,
+     "strongPx": 2669,
+     "offLinePx": -0.1892324499105224,
+     "turnOffDeg": -0.03942580025761844,
+     "farthestShare": 0.943431529084619,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764669,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 28809,
+     "coreOwnPx": 2832.7125600000018,
+     "aheadPx": 0,
+     "strongPx": 1861,
+     "offLinePx": 0.16579105554173493,
+     "turnOffDeg": 0.047592582552843286,
+     "farthestShare": 0.9550785200453231,
+     "read": true
+    }
+   ],
+   "floorLight": 126.628
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 20607,
+   "tick": 20081,
+   "turned": 0.7777777777777778,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "a1308d54e179fe9cd1faa012e31fd120315b0a564b190871928a64a1ec162d15",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    112,
+    749,
+    956,
+    956
+   ],
+   "knight": [
+    477.86631065235065,
+    478.31545008826765
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      477.86631065235065,
+      478.31545008826765
+     ],
+     "tip": [
+      849.1682345696404,
+      218.32704400961302
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      477.86631065235065,
+      478.31545008826765
+     ],
+     "tip": [
+      106.56438673506142,
+      738.3038561669225
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 20026,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 20552
+   },
+   "cellSha256": "55e469553a49c62c9454752387d0a971baf2baf92591288a3fadc61220fcd156",
+   "pixelsSha256": "e62f3e712765f5f51ecdbd3c9245d09b80f5c1186ccd46ac5eb345bc05ea4b08",
+   "twinPixelsSha256": "9ca5e19e57ccb5294388d44fad2d0c42ba4722f05de411ffc55e06bf28159211",
+   "differPx": 129196,
+   "laidPx": 86829,
+   "laidNotDarkerPx": 75313,
+   "measured": [
+    {
+     "lengthPx": 453.27595347646695,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 36515,
+     "coreOwnPx": 2832.7125600000018,
+     "aheadPx": 0,
+     "strongPx": 3288,
+     "offLinePx": -0.8414145756457023,
+     "turnOffDeg": -0.22018190142327684,
+     "farthestShare": 0.945979654193123,
+     "read": true
+    },
+    {
+     "lengthPx": 453.27595347646667,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 38469,
+     "coreOwnPx": 2832.71256,
+     "aheadPx": 0,
+     "strongPx": 3177,
+     "offLinePx": -0.04539790986245207,
+     "turnOffDeg": -0.011538150305309015,
+     "farthestShare": 0.9544576414778692,
+     "read": true
+    }
+   ],
+   "floorLight": 126.13619999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-3-after.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 20626,
+   "tick": 20100,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "0564c7c8f3a69269aa23e2cd3c214ed3c2f92d48530fc0e048bb6c2fe2ed7c4f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    121,
+    749,
+    956,
+    956
+   ],
+   "knight": [
+    478.38868705250763,
+    478.1459825504867
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      492.0276019653587,
+      491.7848974633382
+     ],
+     "tip": [
+      812.5421024173668,
+      812.2993979153457
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      492.02760196535905,
+      491.7848974633382
+     ],
+     "tip": [
+      171.51310151335167,
+      171.27039701133026
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 20026,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 20552
+   },
+   "cellSha256": "f09307d32dd46951080efc2523e1ac3703af177309d10181aed05eeb1fe81a44",
+   "pixelsSha256": "ced79fab983309c604b1dbea24b0580deba528f0f3d0491a3e798eb3f1df6600",
+   "twinPixelsSha256": "9822a6982b824ffccd6d0e2bf4a70008b022ecf8456fe14969e3cfa3df7dd070",
+   "differPx": 126731,
+   "laidPx": 24154,
+   "laidNotDarkerPx": 12451,
+   "measured": [
+    {
+     "lengthPx": 453.2759534764669,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 6069,
+     "coreOwnPx": 991.4493960000005,
+     "aheadPx": 0,
+     "strongPx": 2174,
+     "offLinePx": -0.36180201972297843,
+     "turnOffDeg": -0.07364759754548264,
+     "farthestShare": 0.9643674462458015,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764667,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 6382,
+     "coreOwnPx": 991.4493960000002,
+     "aheadPx": 0,
+     "strongPx": 1295,
+     "offLinePx": -0.007809478465516719,
+     "turnOffDeg": -0.018164966346808288,
+     "farthestShare": 0.9481825292951268,
+     "read": true
+    }
+   ],
+   "floorLight": 127.0612
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-crowd-0-first.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 25060,
+   "tick": 24514,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "092f33d199838e4195f85de52e05aa3d37d18dc93606a88436e726a6c7607cbb",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    90,
+    742,
+    956,
+    956
+   ],
+   "knight": [
+    478.15325935979035,
+    478.02505381181913
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      478.15325935979035,
+      478.02505381181913
+     ],
+     "tip": [
+      825.3827847198938,
+      186.66488714829393
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 17,
+     "marks": []
+    },
+    {
+     "root": [
+      478.15325935979035,
+      478.02505381181913
+     ],
+     "tip": [
+      130.9237339996867,
+      769.3852204753443
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 17,
+     "marks": []
+    }
+   ],
+   "touched": 1,
+   "inReach": 17,
+   "marked": 0,
+   "sweep": {
+    "from": 24514,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25060
+   },
+   "cellSha256": "143602c101bb5eda2926a8c26f608543db9c9464ab518216f260212929a7d8b7",
+   "pixelsSha256": "a325e379410d8025c80d0803fbdc37c36479e9d439ce1e157ad575678035a970",
+   "twinPixelsSha256": "c4488e6e95824bfc7c1a072d51603772b8cc8806820a15ec71dd5d0f2909ad0a",
+   "differPx": 62653,
+   "laidPx": 45003,
+   "laidNotDarkerPx": 25171,
+   "measured": [
+    {
+     "lengthPx": 453.2759534764666,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 14259,
+     "coreOwnPx": 2832.71256,
+     "aheadPx": 0,
+     "strongPx": 2315,
+     "offLinePx": 0.02421662756139945,
+     "turnOffDeg": 0.00627896679908766,
+     "farthestShare": 0.9436701467945213,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764667,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 10907,
+     "coreOwnPx": 2832.712560000001,
+     "aheadPx": 0,
+     "strongPx": 1617,
+     "offLinePx": -0.494130637720158,
+     "turnOffDeg": -0.12544620506372448,
+     "farthestShare": 0.9965485241129255,
+     "read": true
+    }
+   ],
+   "floorLight": 125.92719999999998
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-crowd-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 25072,
+   "tick": 24526,
+   "turned": 0.18055555555555555,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "6321600d8f70115444154f136c1733d1dc1dfec2f7c38d6e958b3e7abcba1c78",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    93,
+    740,
+    956,
+    956
+   ],
+   "knight": [
+    478.077404252478,
+    478.3696063874006
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      478.07740425247835,
+      478.3696063874006
+     ],
+     "tip": [
+      904.0174729140102,
+      633.399112961501
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 14,
+     "marks": []
+    },
+    {
+     "root": [
+      478.077404252478,
+      478.3696063874006
+     ],
+     "tip": [
+      52.13733559094538,
+      323.3400998133002
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 14,
+     "marks": []
+    }
+   ],
+   "touched": 2,
+   "inReach": 14,
+   "marked": 0,
+   "sweep": {
+    "from": 24514,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25060
+   },
+   "cellSha256": "520786baf16ed2a3f4561d25012d466521c3f83494e2d103cf25dcb06f985344",
+   "pixelsSha256": "01954326a0092e89ab0c2df064463be50fa8daad239bbf230ffa2ba7244e50cc",
+   "twinPixelsSha256": "19750711400f9fad53ab22723e8227740b61ceb371661806313379ad6292e946",
+   "differPx": 125334,
+   "laidPx": 75078,
+   "laidNotDarkerPx": 65486,
+   "measured": [
+    {
+     "lengthPx": 453.2759534764662,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 35528,
+     "coreOwnPx": 2832.712559999997,
+     "aheadPx": 0,
+     "strongPx": 3239,
+     "offLinePx": 0.8851907491921738,
+     "turnOffDeg": 0.11173074036607732,
+     "farthestShare": 0.9978753235412827,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764669,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 29585,
+     "coreOwnPx": 2832.7125600000018,
+     "aheadPx": 0,
+     "strongPx": 2207,
+     "offLinePx": -1.4401162958264797,
+     "turnOffDeg": -0.2640131044363498,
+     "farthestShare": 0.9866735925013289,
+     "read": true
+    }
+   ],
+   "floorLight": 125.914
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-crowd-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 25090,
+   "tick": 24544,
+   "turned": 0.4305555555555556,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "abd81ac90454c3d325b43b1b5e8c92ddbd000ac7a9bb4a4147d81e340ff362d7",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    122,
+    744,
+    956,
+    956
+   ],
+   "knight": [
+    478.24240062932984,
+    477.5266630974686
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      478.2424006293295,
+      477.5266630974686
+     ],
+     "tip": [
+      323.21289405522936,
+      903.466731759001
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 17,
+     "marks": []
+    },
+    {
+     "root": [
+      478.24240062932984,
+      477.5266630974686
+     ],
+     "tip": [
+      633.2719072034299,
+      51.58659443593592
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 17,
+     "marks": []
+    }
+   ],
+   "touched": 1,
+   "inReach": 17,
+   "marked": 0,
+   "sweep": {
+    "from": 24514,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25060
+   },
+   "cellSha256": "1b22e40271b52c2001d6ffbeef70b14b92ef6369d4468e251157ba2f0a58d095",
+   "pixelsSha256": "41e0b0488a9f34576457b081c83cc839d2ed8caf980a3f9cbb223e982b2022c7",
+   "twinPixelsSha256": "ae90a642b7d5399a604ab18c26d8b4462ffb92b6b61ece76a39c3ccc2501c7d0",
+   "differPx": 128415,
+   "laidPx": 83457,
+   "laidNotDarkerPx": 71984,
+   "measured": [
+    {
+     "lengthPx": 453.2759534764666,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 36402,
+     "coreOwnPx": 2832.71256,
+     "aheadPx": 0,
+     "strongPx": 2286,
+     "offLinePx": -0.3028870927884788,
+     "turnOffDeg": -0.08513909592716633,
+     "farthestShare": 0.9500899884174379,
+     "read": true
+    },
+    {
+     "lengthPx": 453.27595347646684,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 35285,
+     "coreOwnPx": 2832.7125600000013,
+     "aheadPx": 0,
+     "strongPx": 2848,
+     "offLinePx": -0.4750613516441287,
+     "turnOffDeg": -0.03370717453007709,
+     "farthestShare": 0.9436153907602198,
+     "read": true
+    }
+   ],
+   "floorLight": 125.1438
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-crowd-3-after.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 25134,
+   "tick": 24588,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "4e454147c16d4a01c54fada81bc03ba8453c532ad86098d2868a5ec2073eedd5",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    88,
+    715,
+    956,
+    956
+   ],
+   "knight": [
+    478.1712321719309,
+    477.5417118468645
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      460.35294971719304,
+      470.1559952016646
+     ],
+     "tip": [
+      780.867450169201,
+      149.64149474965689
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      460.35294971719304,
+      470.1559952016646
+     ],
+     "tip": [
+      139.83844926518566,
+      790.6704956536728
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 24514,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25060
+   },
+   "cellSha256": "483a08c3450f4a5c52326f009c03adcb3a75cd20ec10fb0c9a282571048d6ed3",
+   "pixelsSha256": "8574f6888b25ae900ccf96aa457a03f0b885d9a7d6f6a628bbdee82e87197b32",
+   "twinPixelsSha256": "4cc1973ae79cb0ecc057657f60cb5e20b23b838a4994effe38aff66508ce1fc4",
+   "differPx": 125303,
+   "laidPx": 21828,
+   "laidNotDarkerPx": 11720,
+   "measured": [
+    {
+     "lengthPx": 453.275953476467,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 6429,
+     "coreOwnPx": 991.4493960000007,
+     "aheadPx": 0,
+     "strongPx": 1540,
+     "offLinePx": -0.0724440884249309,
+     "turnOffDeg": -0.011111510179441116,
+     "farthestShare": 0.9325678629850063,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764669,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 5291,
+     "coreOwnPx": 991.4493960000005,
+     "aheadPx": 0,
+     "strongPx": 1565,
+     "offLinePx": -0.06980757036838067,
+     "turnOffDeg": -0.011022308487552436,
+     "farthestShare": 0.9940220389669064,
+     "read": true
+    }
+   ],
+   "floorLight": 125.56099999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-0-first.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 21344,
+   "tick": 20818,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "f2d51172efc3c875df601e51908ed084c01c1462e50b57708cf8be1a8abb5f7e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    90,
+    718,
+    956,
+    956
+   ],
+   "knight": [
+    477.9351977991854,
+    478.11285916022075
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      477.9351977991854,
+      478.11285916022075
+     ],
+     "tip": [
+      910.1985718646939,
+      341.70367529966575
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 9,
+     "marks": []
+    },
+    {
+     "root": [
+      477.9351977991854,
+      478.11285916022075
+     ],
+     "tip": [
+      45.671823733677456,
+      614.5220430207755
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 9,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 9,
+   "marked": 0,
+   "sweep": {
+    "from": 20818,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 21344
+   },
+   "cellSha256": "a85e4abf2edbab6e543cac865dd1d9f9f7b44cd481f3d445b63c7b3da9751594",
+   "pixelsSha256": "87c0adbc92fe3b0ac584bb793c1b6ca3df3dbc56309c7035225aa8988d8c77f3",
+   "twinPixelsSha256": "a8c091b94847b68ccf305ce2a6f1cac93cd56cbafe07ca82bb64f78d07b104a8",
+   "differPx": 70388,
+   "laidPx": 51023,
+   "laidNotDarkerPx": 28486,
+   "measured": [
+    {
+     "lengthPx": 453.2759534764672,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 14645,
+     "coreOwnPx": 2832.712560000003,
+     "aheadPx": 0,
+     "strongPx": 2422,
+     "offLinePx": -0.2832266478593282,
+     "turnOffDeg": -0.030888833220265883,
+     "farthestShare": 0.9609076008243046,
+     "read": true
+    },
+    {
+     "lengthPx": 453.27595347646655,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 13841,
+     "coreOwnPx": 2832.712559999999,
+     "aheadPx": 2,
+     "strongPx": 2159,
+     "offLinePx": -0.04687905597616464,
+     "turnOffDeg": -0.014792947062993039,
+     "farthestShare": 0.9431021406632754,
+     "read": true
+    }
+   ],
+   "floorLight": 125.90359999999998
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 21365,
+   "tick": 20839,
+   "turned": 0.3055555555555556,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "706f7242aefbf1e49dd0359a0db04b7be3604b4bfae90ee5c73e7431126702e9",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    84,
+    724,
+    956,
+    956
+   ],
+   "knight": [
+    477.7296121396215,
+    478.04732691985737
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      477.72961213962117,
+      478.04732691985737
+     ],
+     "tip": [
+      497.6127720651166,
+      930.886978398587
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 3,
+     "marks": []
+    },
+    {
+     "root": [
+      477.72961213962185,
+      478.04732691985737
+     ],
+     "tip": [
+      457.8464522141263,
+      25.20767544112789
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 3,
+     "marks": [
+      [
+       "Landing ring",
+       "tell",
+       "circle",
+       null,
+       2
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 3,
+   "marked": 2,
+   "sweep": {
+    "from": 20818,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 21344
+   },
+   "cellSha256": "576a20d264591086baa2c4d7c5093574fd21b0221aacd61c785a81f94b0f356d",
+   "pixelsSha256": "ce564a7cf003dbaea103f0b7de54aadcf886479775b40dbeb9f4c2ec94710a93",
+   "twinPixelsSha256": "f51523a13b58d748518503e4e7d5e0c3dc1eca296667de15115a17cc860e225b",
+   "differPx": 129344,
+   "laidPx": 69404,
+   "laidNotDarkerPx": 56744,
+   "measured": [
+    {
+     "lengthPx": 453.27595347646684,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 28455,
+     "coreOwnPx": 2832.7125600000013,
+     "aheadPx": 0,
+     "strongPx": 2978,
+     "offLinePx": -0.10888868040299428,
+     "turnOffDeg": -0.019619254247372424,
+     "farthestShare": 0.9506473344124914,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764667,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 28036,
+     "coreOwnPx": 2832.712560000001,
+     "aheadPx": 0,
+     "strongPx": 2634,
+     "offLinePx": -0.826141376710458,
+     "turnOffDeg": -0.21651515858382564,
+     "farthestShare": 0.8804679529803028,
+     "read": true
+    }
+   ],
+   "floorLight": 124.7712
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 21386,
+   "tick": 20860,
+   "turned": 0.5972222222222222,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "d4ccf19acf7f17c4b611c6605744a6cfc93f1ab7c37cfba0748dcb78ebfd7fb0",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    98,
+    717,
+    956,
+    956
+   ],
+   "knight": [
+    477.72127339747146,
+    478.0300024312344
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      477.72127339747146,
+      478.03000243123415
+     ],
+     "tip": [
+      35.16561840088855,
+      380.03213393122314
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    },
+    {
+     "root": [
+      477.72127339747146,
+      478.0300024312346
+     ],
+     "tip": [
+      920.2769283940545,
+      576.0278709312456
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 1,
+     "marks": [
+      [
+       "Landing ring",
+       "tell",
+       "circle",
+       null,
+       2
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 2,
+   "sweep": {
+    "from": 20818,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 21344
+   },
+   "cellSha256": "318f87827262a986d1990afa2319bc36ae312e92e7514ae7a50ea8678bed24fa",
+   "pixelsSha256": "005de1835df267327df257535dbcc27637d42f7767780e8d23a7b6b808392325",
+   "twinPixelsSha256": "88146fec67da47e5196583c837607c44b1b196463cd5ff1374d8c575c11d219c",
+   "differPx": 129682,
+   "laidPx": 81962,
+   "laidNotDarkerPx": 70203,
+   "measured": [
+    {
+     "lengthPx": 453.27595347646667,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 37119,
+     "coreOwnPx": 2832.71256,
+     "aheadPx": 0,
+     "strongPx": 3148,
+     "offLinePx": -0.1103510393381399,
+     "turnOffDeg": -0.02110619090100683,
+     "farthestShare": 0.9564691098211534,
+     "read": true
+    },
+    {
+     "lengthPx": 453.2759534764668,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 32805,
+     "coreOwnPx": 2832.712560000001,
+     "aheadPx": 0,
+     "strongPx": 2471,
+     "offLinePx": -0.07916211777333738,
+     "turnOffDeg": -0.030030493833164352,
+     "farthestShare": 0.958595175193449,
+     "read": true
+    }
+   ],
+   "floorLight": 124.4876
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-3-after.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 21418,
+   "tick": 20892,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "275a627af29e33f1ce1fcaeea967f60ef1115672e869a5641a930fcad0b07394",
+   "stillSha256": "1dd41a76399c4ec67c17cea77576e5b0f4b989bdcb0105b5faa3997884dbbbf4",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    132,
+    706,
+    956,
+    956
+   ],
+   "knight": [
+    478.0298714409921,
+    477.5541262324939
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      495.8481538957301,
+      470.1684095872945
+     ],
+     "tip": [
+      914.5777915820697,
+      296.6040684250992
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      495.8481538957301,
+      470.1684095872945
+     ],
+     "tip": [
+      77.11851620939046,
+      643.7327507494899
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 20818,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 21344
+   },
+   "cellSha256": "94ef27b520a1d50fd179d3310b752715c636b727ab5a83f9b9613df7bb5d9b82",
+   "pixelsSha256": "5fcfece426ae21a625d27f674d8531873e5138fa7a9749016176f4d26b759b30",
+   "twinPixelsSha256": "18bafcbc6afe5e5cbd810cb0fa7d1650f51f874379c73cad51d4b6faba682d8e",
+   "differPx": 126439,
+   "laidPx": 22738,
+   "laidNotDarkerPx": 11199,
+   "measured": [
+    {
+     "lengthPx": 453.2759534764669,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 5915,
+     "coreOwnPx": 991.4493960000005,
+     "aheadPx": 0,
+     "strongPx": 1537,
+     "offLinePx": -0.12335998636143553,
+     "turnOffDeg": -0.03450117765836738,
+     "farthestShare": 0.9225375659410713,
+     "read": true
+    },
+    {
+     "lengthPx": 453.27595347646695,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 5284,
+     "coreOwnPx": 991.4493960000005,
+     "aheadPx": 0,
+     "strongPx": 1931,
+     "offLinePx": 0.007043425669980568,
+     "turnOffDeg": -0.00380628384114845,
+     "farthestShare": 0.9265549053051093,
+     "read": true
+    }
+   ],
+   "floorLight": 124.6308
+  },
+  {
+   "file": "la1-1-wide-base-alone-0-first.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 20470,
+   "tick": 19946,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "433ebd8142e14d31fc448f03e5cea9d59e3a3e2a86cd18740c239608b6ae34f3",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    604,
+    202,
+    720,
+    720
+   ],
+   "knight": [
+    359.5344218684222,
+    359.6603908281056
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      359.5344218684222,
+      359.6603908281056
+     ],
+     "tip": [
+      330.25009230520914,
+      694.3818093869321
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 2,
+   "marked": 0,
+   "sweep": {
+    "from": 19946,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 20470
+   },
+   "cellSha256": "f02a944abb46786c48edca3dddbc331ed300a1de0a93a0eb3acdaf641a16a9c4",
+   "pixelsSha256": "fe812ddfd5841a90456405fc701f746334fe2ff6cd200638e9e71685014807cf",
+   "twinPixelsSha256": "400c90e0a4b4fc64fc513973eeb5442055e2a1f5f525a2e6481dbd8bdda1e3a4",
+   "differPx": 17858,
+   "laidPx": 11638,
+   "laidNotDarkerPx": 9019,
+   "measured": [
+    {
+     "lengthPx": 336.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9019,
+     "coreOwnPx": 1741.824,
+     "aheadPx": 0,
+     "strongPx": 1522,
+     "offLinePx": -0.3147384921773916,
+     "turnOffDeg": -0.037960701721317866,
+     "farthestShare": 0.9518101840204942,
+     "read": true
+    }
+   ],
+   "floorLight": 124.4944
+  },
+  {
+   "file": "la1-1-wide-base-alone-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 20487,
+   "tick": 19963,
+   "turned": 0.25,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "dbbc86b02e3cde615a22f6dee7e26c27fc7058418bf05a2d9b87aea88da8a9b6",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    611,
+    207,
+    720,
+    720
+   ],
+   "knight": [
+    360.4380390252278,
+    359.51090375955687
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.4380390252278,
+      359.51090375955687
+     ],
+     "tip": [
+      24.438039025227795,
+      359.51090375955687
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 0,
+   "sweep": {
+    "from": 19946,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 20470
+   },
+   "cellSha256": "3df115269de521bc3ea187792b939d6395ed66ba5a8a34d9f14f3b24bf823488",
+   "pixelsSha256": "358761ce36532dbd6a07da4c6565abd0f77c09f98f9f147bf910dd7985982a96",
+   "twinPixelsSha256": "528c4bc139b5fd715ffa4f94d1c10f8d909ff9a061f363bf129349195a0f659d",
+   "differPx": 36314,
+   "laidPx": 24083,
+   "laidNotDarkerPx": 22619,
+   "measured": [
+    {
+     "lengthPx": 336.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 22619,
+     "coreOwnPx": 1741.824,
+     "aheadPx": 0,
+     "strongPx": 2026,
+     "offLinePx": 0.17033120279477515,
+     "turnOffDeg": 0.04492474430170709,
+     "farthestShare": 0.9492203542417494,
+     "read": true
+    }
+   ],
+   "floorLight": 125.35879999999999
+  },
+  {
+   "file": "la1-1-wide-base-alone-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 20502,
+   "tick": 19978,
+   "turned": 0.4583333333333333,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "4b30e15c7a066460f4bd0ef743d90ff1f52de7fc4be02605e241c88fa1edc824",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    618,
+    214,
+    720,
+    720
+   ],
+   "knight": [
+    360.46347631570916,
+    359.98452315580926
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.46347631570916,
+      359.98452315580926
+     ],
+     "tip": [
+      273.50027716126226,
+      35.43344552268229
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 2,
+   "marked": 0,
+   "sweep": {
+    "from": 19946,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 20470
+   },
+   "cellSha256": "ecd7a388b61724a871c1302412b2927ab37e8cf1266b3ab34bb3b52e5562dd08",
+   "pixelsSha256": "bc09ec6c7dc92387d51c9d98a5318d7b601d8ac9df7e443d4cd6568ecffb3128",
+   "twinPixelsSha256": "0f25a1a9408c6bef92787d54e19ce3fa10727cf93a0e93bdb6715093afa6ab45",
+   "differPx": 35905,
+   "laidPx": 20796,
+   "laidNotDarkerPx": 19367,
+   "measured": [
+    {
+     "lengthPx": 336.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 19366,
+     "coreOwnPx": 1741.824,
+     "aheadPx": 0,
+     "strongPx": 1769,
+     "offLinePx": -0.31793776510151567,
+     "turnOffDeg": -0.032420951632942535,
+     "farthestShare": 0.9465222681032995,
+     "read": true
+    }
+   ],
+   "floorLight": 124.7042
+  },
+  {
+   "file": "la1-1-wide-base-alone-3-after.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 20544,
+   "tick": 20020,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "6d24fe581cc8f2e44dce09ace01604ed7fc598766b239f8b803f57392f89618d",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    598,
+    207,
+    720,
+    720
+   ],
+   "knight": [
+    359.5769521128593,
+    360.39644421877415
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      364.50380675228837,
+      347.6875856398765
+     ],
+     "tip": [
+      364.50380675228837,
+      683.6875856398767
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 19946,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 20470
+   },
+   "cellSha256": "6995788b88b0a0ecd2214b6b8de70c96caba2a5a62ad8775cc7bc13d658f0bfe",
+   "pixelsSha256": "de1aad6cacb46c54e9a087d13c7de523e67c8bed41545276f11a17a5396254a1",
+   "twinPixelsSha256": "8c36d1e53d7956fb20ab17c3f0b11201b1674e0d50eb8af4646460fcb487d150",
+   "differPx": 34316,
+   "laidPx": 4960,
+   "laidNotDarkerPx": 3512,
+   "measured": [
+    {
+     "lengthPx": 336.0000000000002,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3512,
+     "coreOwnPx": 609.6384000000004,
+     "aheadPx": 0,
+     "strongPx": 924,
+     "offLinePx": -0.06978632130470425,
+     "turnOffDeg": -0.02355845133638508,
+     "farthestShare": 0.930989328452748,
+     "read": true
+    }
+   ],
+   "floorLight": 124.91799999999999
+  },
+  {
+   "file": "la1-1-wide-base-crowd-0-first.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 25970,
+   "tick": 25386,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "88b04f4531a4d5954a0a8ff04feba43d944ddd3cc0e8b1f6a463402ea57e550d",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    610,
+    231,
+    720,
+    720
+   ],
+   "knight": [
+    360.2599361824489,
+    359.6145940465973
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.259936182449,
+      359.6145940465973
+     ],
+     "tip": [
+      25.538517623622397,
+      330.330264483384
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 30,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 30,
+   "marked": 0,
+   "sweep": {
+    "from": 25386,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25970
+   },
+   "cellSha256": "28b4a224493ed0f671573d58fb468339a70b96ebcbbd83b20aebc6e89c9ff8e7",
+   "pixelsSha256": "1c21090c10b14a65b20330dac4099918077d9a1d62ddef1b0256d20a4321084f",
+   "twinPixelsSha256": "dda7824e20f6822c571067ec4ad8c726c9543f2584c0d098668590f0f33e2aa7",
+   "differPx": 17534,
+   "laidPx": 11616,
+   "laidNotDarkerPx": 9314,
+   "measured": [
+    {
+     "lengthPx": 336.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9314,
+     "coreOwnPx": 1741.8240000000008,
+     "aheadPx": 0,
+     "strongPx": 1351,
+     "offLinePx": -0.7740449254462802,
+     "turnOffDeg": -0.10439647659752309,
+     "farthestShare": 0.9402540838692981,
+     "read": true
+    }
+   ],
+   "floorLight": 125.84339999999999
+  },
+  {
+   "file": "la1-1-wide-base-crowd-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 25980,
+   "tick": 25396,
+   "turned": 0.1527777777777778,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "7279ad3bc57d91cdf1e09c917de03fca828dd025cf86d2578933aa2c50e16838",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    613,
+    232,
+    720,
+    720
+   ],
+   "knight": [
+    360.4103037548624,
+    359.5269941833142
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.4103037548624,
+      359.5269941833145
+     ],
+     "tip": [
+      167.68862114091075,
+      84.29190730221296
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 28,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 28,
+   "marked": 0,
+   "sweep": {
+    "from": 25386,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25970
+   },
+   "cellSha256": "bd2d6fcf203d346e83673d4aab734271347dbb1551d343c31930cafc8e446b4b",
+   "pixelsSha256": "a496101f3b576f3578411439ad6dd520a76ac2eecf999e8df7a5427ad0f6547f",
+   "twinPixelsSha256": "03342d25b79af9af73c9b43bce7e2d0028b79f2bdfea1dcaae4f985afd143c28",
+   "differPx": 36106,
+   "laidPx": 23094,
+   "laidNotDarkerPx": 21636,
+   "measured": [
+    {
+     "lengthPx": 336.00000000000034,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 21636,
+     "coreOwnPx": 1741.8240000000017,
+     "aheadPx": 0,
+     "strongPx": 2014,
+     "offLinePx": -0.0199218425574583,
+     "turnOffDeg": -0.006664921914030985,
+     "farthestShare": 0.9527576326789106,
+     "read": true
+    }
+   ],
+   "floorLight": 126.68219999999998
+  },
+  {
+   "file": "la1-1-wide-base-crowd-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 25997,
+   "tick": 25413,
+   "turned": 0.3888888888888889,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "a54decb6b86384396510b32bbd3b23e20fdefd701b50a63db0316b62dadb24cb",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    613,
+    226,
+    720,
+    720
+   ],
+   "knight": [
+    360.05016882472626,
+    359.6388735864522
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.05016882472626,
+      359.6388735864525
+     ],
+     "tip": [
+      617.4411017127029,
+      143.66223673177495
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 24,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 24,
+   "marked": 0,
+   "sweep": {
+    "from": 25386,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25970
+   },
+   "cellSha256": "6f2e470abe2a7fe58c7e8412b90542bbfbc8ec64807849ee4d409e0dfb4a35e8",
+   "pixelsSha256": "4cfc379e8d26738fa9cc89c480226992a7a3cde8e566b54ab3cfc841b5c8d3cd",
+   "twinPixelsSha256": "aec98cc8060d70bf4e85ed220bc994d95675feea8102d744488a7bd886e82866",
+   "differPx": 36473,
+   "laidPx": 23066,
+   "laidNotDarkerPx": 21491,
+   "measured": [
+    {
+     "lengthPx": 336.0000000000002,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 21491,
+     "coreOwnPx": 1741.8240000000012,
+     "aheadPx": 0,
+     "strongPx": 1927,
+     "offLinePx": -0.3871469322144891,
+     "turnOffDeg": -0.07791961997007585,
+     "farthestShare": 0.9383629130476804,
+     "read": true
+    }
+   ],
+   "floorLight": 126.6412
+  },
+  {
+   "file": "la1-1-wide-base-crowd-3-after.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 26044,
+   "tick": 25460,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "e9781a1febc6db5de05c59768af8ce35f7216a9bb3919e536b0577213276e956",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    601,
+    205,
+    720,
+    720
+   ],
+   "knight": [
+    359.79327699349255,
+    359.5028066203571
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      361.83546890572336,
+      343.9092853142614
+     ],
+     "tip": [
+      25.83546890572336,
+      343.9092853142614
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 25386,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25970
+   },
+   "cellSha256": "18dd9a223c057bde871516299db3714e4a0849cc18b4d974f4709bc1ee013121",
+   "pixelsSha256": "cd961367e78d222199ac31c8791e9c0524c84fc89b98974b0560c431f0c6e0b0",
+   "twinPixelsSha256": "a5526a426090d45d2fde67fe170ac75083357a8537de605f28e3661c5898f44f",
+   "differPx": 34361,
+   "laidPx": 5000,
+   "laidNotDarkerPx": 3601,
+   "measured": [
+    {
+     "lengthPx": 336.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3601,
+     "coreOwnPx": 609.6383999999999,
+     "aheadPx": 0,
+     "strongPx": 919,
+     "offLinePx": -0.2403338369899498,
+     "turnOffDeg": -0.07624289492316891,
+     "farthestShare": 0.9563555622194148,
+     "read": true
+    }
+   ],
+   "floorLight": 127.2828
+  },
+  {
+   "file": "la1-1-wide-base-mark-0-first.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 25698,
+   "tick": 25114,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "2554844c5c2346b3119eb2e3af99ef8f9d2cc9cd4cfe69851195f39e36a5187c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    605,
+    246,
+    720,
+    720
+   ],
+   "knight": [
+    360.317527505106,
+    359.52958396082556
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.317527505106,
+      359.52958396082545
+     ],
+     "tip": [
+      515.5384666555487,
+      61.53216778200283
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 21,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 21,
+   "marked": 0,
+   "sweep": {
+    "from": 25114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25698
+   },
+   "cellSha256": "19ee8b6928ef6cf041567daef2673140386fc77f37bf3d3e1b49d1cdac64708c",
+   "pixelsSha256": "0f6542384e57f4d03515e5b1976c048eb59f806765f1ff3d71733b4372222273",
+   "twinPixelsSha256": "ada529aeb4abe8e6a9ba0c06da984a7663f24569922eb4b150c8ca56dc784ce8",
+   "differPx": 18659,
+   "laidPx": 12087,
+   "laidNotDarkerPx": 9132,
+   "measured": [
+    {
+     "lengthPx": 335.9999999999998,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9132,
+     "coreOwnPx": 1741.8239999999992,
+     "aheadPx": 0,
+     "strongPx": 1282,
+     "offLinePx": -0.16836462445150066,
+     "turnOffDeg": -0.042204527487557,
+     "farthestShare": 0.9440498072133221,
+     "read": true
+    }
+   ],
+   "floorLight": 127.9168
+  },
+  {
+   "file": "la1-1-wide-base-mark-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 25721,
+   "tick": 25137,
+   "turned": 0.3333333333333333,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "74f873d470fde88381a60ba3bec9601aca0646fa0196c5e95580d41350ecc641",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    583,
+    238,
+    720,
+    720
+   ],
+   "knight": [
+    360.41316141524453,
+    359.87414878812024
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.41316141524453,
+      359.87414878812024
+     ],
+     "tip": [
+      564.891336725394,
+      626.4912446800225
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 17,
+     "marks": [
+      [
+       "Stampede lane",
+       "tell",
+       "capsule",
+       "stampede",
+       15
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 17,
+   "marked": 15,
+   "sweep": {
+    "from": 25114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25698
+   },
+   "cellSha256": "627c144f4ca68dbd9b74639ce5a7b323ea1ca5d6d28c156a2ce27908530946fe",
+   "pixelsSha256": "ceae683d38fa3352da0ef38c8a64a4ad8e2db228e739c5a9f62aa2c37b851e59",
+   "twinPixelsSha256": "3507e395f9cffdacc11402daee02d2bca34d7697ffaff8aeed0a6d497950f39f",
+   "differPx": 36405,
+   "laidPx": 5487,
+   "laidNotDarkerPx": 3993,
+   "measured": [
+    {
+     "lengthPx": 336.00000000000006,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3993,
+     "coreOwnPx": 1741.8240000000005,
+     "aheadPx": 0,
+     "strongPx": 1574,
+     "offLinePx": -0.11107341708678144,
+     "turnOffDeg": -0.024840604346652518,
+     "farthestShare": 0.913103338218323,
+     "read": true
+    }
+   ],
+   "floorLight": 123.216
+  },
+  {
+   "file": "la1-1-wide-base-mark-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 25744,
+   "tick": 25160,
+   "turned": 0.6527777777777778,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "c8f31cc823a59b7e0c9a0d266ad7f207fc85e1c7807f44a355485a80bd77295f",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    585,
+    224,
+    720,
+    720
+   ],
+   "knight": [
+    360.23082148960316,
+    360.00797604191644
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.23082148960316,
+      360.00797604191644
+     ],
+     "tip": [
+      32.17746031218962,
+      432.65088498836076
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 5,
+     "marks": [
+      [
+       "Stampede lane",
+       "tell",
+       "capsule",
+       "stampede",
+       11
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 5,
+   "marked": 11,
+   "sweep": {
+    "from": 25114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25698
+   },
+   "cellSha256": "0db97d7963cca0117bbf6d756f3b8de5b1e37181f5c5b5f5864ae42e01934057",
+   "pixelsSha256": "f30a6a3183389406bef996f3e14df77564dcf447dba318ab1ed41342d906b85c",
+   "twinPixelsSha256": "f57aeb17d328705e99c66f787d6b7076e170e3193abcef4a0c7d4e2784ba17f3",
+   "differPx": 30750,
+   "laidPx": 6049,
+   "laidNotDarkerPx": 4758,
+   "measured": [
+    {
+     "lengthPx": 335.9999999999999,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 4758,
+     "coreOwnPx": 1741.8239999999998,
+     "aheadPx": 0,
+     "strongPx": 193,
+     "offLinePx": 0.041619267063199836,
+     "turnOffDeg": -0.6482666017927494,
+     "farthestShare": 0.9983222269866371,
+     "read": false
+    }
+   ],
+   "floorLight": 123.56609999999999
+  },
+  {
+   "file": "la1-1-wide-base-mark-3-after.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 25772,
+   "tick": 25188,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.199999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "8cd1a6fb5b0fe00ef946fc71285f0362b709a5f101343119d323aa5ff55e2573",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    612,
+    237,
+    720,
+    720
+   ],
+   "knight": [
+    360.12943264644036,
+    359.52561931705327
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      371.4431411454251,
+      370.83932781603767
+     ],
+     "tip": [
+      500.1012316159695,
+      60.44748553200907
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 25114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 25698
+   },
+   "cellSha256": "2e0adb8155968dbbde21ebd4ca5b4c44f0739bf7fbfba1fc8c0a3ade9b76e800",
+   "pixelsSha256": "b177dad58eca2bb02479d80c65102da7ba4cc001cebee28643ea9f3c02a2cdd0",
+   "twinPixelsSha256": "78a9474bfb423c9219257a59696c4f8d9e75dc4996e54afc39fa934f3ebc8c6b",
+   "differPx": 34359,
+   "laidPx": 5319,
+   "laidNotDarkerPx": 3765,
+   "measured": [
+    {
+     "lengthPx": 336.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3765,
+     "coreOwnPx": 609.6384000000003,
+     "aheadPx": 0,
+     "strongPx": 909,
+     "offLinePx": -0.0710916133530099,
+     "turnOffDeg": -0.021109461668581353,
+     "farthestShare": 0.9261487306943378,
+     "read": true
+    }
+   ],
+   "floorLight": 124.28479999999999
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-0-first.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 30239,
+   "tick": 29533,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "581f279a4be16b240bfbdb9796862fe82da1c2af106f838375468f988468e8b9",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    568,
+    160,
+    800,
+    800
+   ],
+   "knight": [
+    399.500585353608,
+    400.3725694097907
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.5005853536079,
+      400.3725694097907
+     ],
+     "tip": [
+      225.80096297096952,
+      733.8458684670447
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 6,
+     "marks": []
+    },
+    {
+     "root": [
+      399.50058535360813,
+      400.3725694097907
+     ],
+     "tip": [
+      573.2002077362465,
+      66.89927035253652
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 6,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 6,
+   "marked": 0,
+   "sweep": {
+    "from": 29533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 30239
+   },
+   "cellSha256": "ca84eef987422a5d6573ebe37fc3db55b348790088c4c09f65de11846581a46a",
+   "pixelsSha256": "3fec3f0ba7a06512a0dc15ddb297e4c5c37a68c9d750589b945980bff38bc07f",
+   "twinPixelsSha256": "57a5631f5fe44c6243fb5d8f2e9d2c5a329ddda9b72dc2c27d1a45339136c0f5",
+   "differPx": 43585,
+   "laidPx": 27521,
+   "laidNotDarkerPx": 20887,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9296,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 1596,
+     "offLinePx": -0.24302711361826948,
+     "turnOffDeg": -0.04360296398021707,
+     "farthestShare": 0.9482986548249929,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000006,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 11591,
+     "coreOwnPx": 1949.1840000000004,
+     "aheadPx": 0,
+     "strongPx": 1983,
+     "offLinePx": -0.04649252885117842,
+     "turnOffDeg": -0.01627056339284838,
+     "farthestShare": 0.9619471735977291,
+     "read": true
+    }
+   ],
+   "floorLight": 125.7014
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 30266,
+   "tick": 29560,
+   "turned": 0.3888888888888889,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "fb265fc9eaa15e213280cb143ef2ccd7f5b7bdba32d9962ec00a12f6eb27d5fc",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    582,
+    184,
+    800,
+    800
+   ],
+   "knight": [
+    399.6861184150365,
+    399.5643835215817
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.6861184150364,
+      399.5643835215816
+     ],
+     "tip": [
+      286.709068183309,
+      40.93897153724146
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    },
+    {
+     "root": [
+      399.6861184150365,
+      399.5643835215817
+     ],
+     "tip": [
+      512.6631686467642,
+      758.1897955059218
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 2,
+   "marked": 0,
+   "sweep": {
+    "from": 29533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 30239
+   },
+   "cellSha256": "4b198c85432dd32e9eef8c079b1d8a3eeb82003f039edc40c40d4f7bf988edad",
+   "pixelsSha256": "cae69eb9c89917708c844abd163c63ab0ee68f9b6afa8797f5a07fe2da019071",
+   "twinPixelsSha256": "c4d1d0ac67df0bbaf857d9823ba5dee77c8e9fbc2d8d4ae1afbe84a53750c38a",
+   "differPx": 88429,
+   "laidPx": 54245,
+   "laidNotDarkerPx": 50789,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 26865,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 2219,
+     "offLinePx": 0.03147742980404808,
+     "turnOffDeg": 0.023354400788025136,
+     "farthestShare": 0.933208203056604,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 23709,
+     "coreOwnPx": 1949.1840000000002,
+     "aheadPx": 0,
+     "strongPx": 1809,
+     "offLinePx": -0.08957791240419143,
+     "turnOffDeg": -0.0180775094852972,
+     "farthestShare": 0.9441897567443441,
+     "read": true
+    }
+   ],
+   "floorLight": 125.5256
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 30293,
+   "tick": 29587,
+   "turned": 0.7638888888888888,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "6a6a5139bc3619e4a49843d129a31b5f41161356872f40a031e14f03c0b0e145",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    562,
+    181,
+    800,
+    800
+   ],
+   "knight": [
+    399.71165163225976,
+    399.8895423162951
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.71165163225976,
+      399.8895423162951
+     ],
+     "tip": [
+      733.1849506895139,
+      573.5891646989336
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 3,
+     "marks": []
+    },
+    {
+     "root": [
+      399.7116516322599,
+      399.8895423162952
+     ],
+     "tip": [
+      66.23835257500582,
+      226.18991993365677
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 3,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 3,
+   "marked": 0,
+   "sweep": {
+    "from": 29533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 30239
+   },
+   "cellSha256": "bf1fd8d9a80d07174356a8253144b36c7346e9348cc2944afa380eec66f9f32c",
+   "pixelsSha256": "3371a0cc25220e1ae0aa74958144820098695fd088ca55b1173a3113773dd820",
+   "twinPixelsSha256": "ee3c1dc5d909c8d6e845675a9a6a43f067c2824d306937240ce993d43d7ebbd2",
+   "differPx": 88812,
+   "laidPx": 55364,
+   "laidNotDarkerPx": 52167,
+   "measured": [
+    {
+     "lengthPx": 376.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 26053,
+     "coreOwnPx": 1949.184000000001,
+     "aheadPx": 0,
+     "strongPx": 1746,
+     "offLinePx": 0.13074386035004706,
+     "turnOffDeg": 0.057468363881668684,
+     "farthestShare": 0.931539761810932,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 25850,
+     "coreOwnPx": 1949.1840000000002,
+     "aheadPx": 0,
+     "strongPx": 2147,
+     "offLinePx": -0.11774358314749725,
+     "turnOffDeg": -0.04236497253147756,
+     "farthestShare": 0.9561500085849257,
+     "read": true
+    }
+   ],
+   "floorLight": 125.0676
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-3-after.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 30313,
+   "tick": 29607,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "604f05d409c38eb099a207e8c464d1e86696ae75fa6fa5419fed465820580298",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    579,
+    186,
+    800,
+    800
+   ],
+   "knight": [
+    400.31970315184276,
+    399.58661543206915
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      416.31970315184253,
+      399.58661543206915
+     ],
+     "tip": [
+      272.34517333956694,
+      746.9298675118152
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      416.31970315184276,
+      399.58661543206915
+     ],
+     "tip": [
+      560.2942329641185,
+      52.243363352322945
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 29533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 30239
+   },
+   "cellSha256": "2dfcc6ab569e2a2232613b5cce72f3ef57a6be365c1c566260489ed1f496805f",
+   "pixelsSha256": "3c7e9b6d1298dedc136158666f978f15e36d7beb1095251b8950c9eecbde7b1c",
+   "twinPixelsSha256": "16e2730bc8e73963bd6d72df91f354bdad80c7ac3b21e956dde86fe995d0ddda",
+   "differPx": 84145,
+   "laidPx": 11539,
+   "laidNotDarkerPx": 7780,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999983,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3710,
+     "coreOwnPx": 682.2143999999996,
+     "aheadPx": 0,
+     "strongPx": 933,
+     "offLinePx": -0.2837801151168466,
+     "turnOffDeg": -0.05712692593712103,
+     "farthestShare": 0.9537860195871293,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 4070,
+     "coreOwnPx": 682.2144000000001,
+     "aheadPx": 0,
+     "strongPx": 1053,
+     "offLinePx": -0.18575561284401876,
+     "turnOffDeg": -0.05613437402660179,
+     "farthestShare": 0.9185659432184721,
+     "read": true
+    }
+   ],
+   "floorLight": 125.565
+  },
+  {
+   "file": "la1-1-wide-evolved-crowd-0-first.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 27324,
+   "tick": 26658,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "8ee86b5b7dbdbaf3b32cf552ea1f7d3d2553cd80d4035db5ebb9a0d95875e9cb",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    561,
+    179,
+    800,
+    800
+   ],
+   "knight": [
+    399.79948879107405,
+    400.19142386764577
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.79948879107405,
+      400.19142386764577
+     ],
+     "tip": [
+      66.32618973382,
+      226.4918014850074
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 29,
+     "marks": []
+    },
+    {
+     "root": [
+      399.79948879107417,
+      400.19142386764577
+     ],
+     "tip": [
+      733.2727878483283,
+      573.8910462502841
+     ],
+     "halfPx": 20.0,
+     "touched": 2,
+     "inReach": 29,
+     "marks": []
+    }
+   ],
+   "touched": 2,
+   "inReach": 29,
+   "marked": 0,
+   "sweep": {
+    "from": 26658,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 27324
+   },
+   "cellSha256": "97ae6214f4c3457ddefabff53ff53912330ccbd48edc75b141c161da0839dccd",
+   "pixelsSha256": "0901ba19bb4f31f5d9f93e488fe8f4e30e1d37b97c2b7f02243609c2c826df48",
+   "twinPixelsSha256": "895b9df390a0e11f4120bd470ceb9ba968bff4486fa644c33f66e4d3b64154b1",
+   "differPx": 41682,
+   "laidPx": 26499,
+   "laidNotDarkerPx": 20732,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9667,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 1801,
+     "offLinePx": -0.24820298481822994,
+     "turnOffDeg": -0.04663540272808273,
+     "farthestShare": 0.9567280986327663,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000006,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 11065,
+     "coreOwnPx": 1949.1840000000004,
+     "aheadPx": 0,
+     "strongPx": 1682,
+     "offLinePx": -0.02649133140901128,
+     "turnOffDeg": -0.013107354356491603,
+     "farthestShare": 0.9726833889512144,
+     "read": true
+    }
+   ],
+   "floorLight": 125.40499999999999
+  },
+  {
+   "file": "la1-1-wide-evolved-crowd-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 27334,
+   "tick": 26668,
+   "turned": 0.1527777777777778,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "5bcb94b745c4030a3718821702121cd9093ce9e739ff6b97d6824d7a7971a026",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    563,
+    178,
+    800,
+    800
+   ],
+   "knight": [
+    400.0513553994915,
+    400.29002155547573
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.0513553994915,
+      400.29002155547573
+     ],
+     "tip": [
+      318.76048110227964,
+      33.18268880932237
+     ],
+     "halfPx": 20.0,
+     "touched": 2,
+     "inReach": 28,
+     "marks": []
+    },
+    {
+     "root": [
+      400.0513553994915,
+      400.29002155547573
+     ],
+     "tip": [
+      481.3422296967035,
+      767.3973543016291
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 28,
+     "marks": []
+    }
+   ],
+   "touched": 2,
+   "inReach": 28,
+   "marked": 0,
+   "sweep": {
+    "from": 26658,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 27324
+   },
+   "cellSha256": "edfc65942da3133a5a5fdb5be734360b9ebbb1baf93e0aead328163ccc15bc2b",
+   "pixelsSha256": "12b66ff215c77539cc4b36d62b8e4815027b7b59928949cd89ef1d306af0aa26",
+   "twinPixelsSha256": "af3877a245b73f2fdea720bd44672714449cbccd82fcff2bc3c1bbfee8eb9835",
+   "differPx": 88338,
+   "laidPx": 54254,
+   "laidNotDarkerPx": 51003,
+   "measured": [
+    {
+     "lengthPx": 376.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 24844,
+     "coreOwnPx": 1949.184000000001,
+     "aheadPx": 0,
+     "strongPx": 2182,
+     "offLinePx": -0.5332254401316839,
+     "turnOffDeg": -0.2489851202880078,
+     "farthestShare": 0.9975640933054805,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 25987,
+     "coreOwnPx": 1949.184000000001,
+     "aheadPx": 0,
+     "strongPx": 2254,
+     "offLinePx": 0.012920050901705848,
+     "turnOffDeg": -0.005921024479311367,
+     "farthestShare": 0.9602571549248331,
+     "read": true
+    }
+   ],
+   "floorLight": 126.5586
+  },
+  {
+   "file": "la1-1-wide-evolved-crowd-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 27386,
+   "tick": 26720,
+   "turned": 0.875,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "c3650da1443543f33ec9a86471bf47b664d7b9f0212d945ffb75812bd74190f5",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    574,
+    173,
+    800,
+    800
+   ],
+   "knight": [
+    399.88981107243967,
+    399.909865684092
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.88981107243967,
+      399.909865684092
+     ],
+     "tip": [
+      52.475675779057724,
+      543.713268280664
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 19,
+     "marks": []
+    },
+    {
+     "root": [
+      399.88981107243967,
+      399.909865684092
+     ],
+     "tip": [
+      747.3039463658215,
+      256.10646308751996
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 19,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 19,
+   "marked": 0,
+   "sweep": {
+    "from": 26658,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 27324
+   },
+   "cellSha256": "db99aa5750fba275a880d270761a6d759a42e741bd72e57e1f21e52f67947927",
+   "pixelsSha256": "7aec815e5e41fb136bcb4f8265dc8788159045c7c069b43a9a4f04477e5b0d63",
+   "twinPixelsSha256": "f48dd62ccb1b79468e9331189991f0d9b9c6a8ca3ea85659a68c8a4393274929",
+   "differPx": 87271,
+   "laidPx": 50686,
+   "laidNotDarkerPx": 47498,
+   "measured": [
+    {
+     "lengthPx": 376.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 21610,
+     "coreOwnPx": 1949.184000000001,
+     "aheadPx": 0,
+     "strongPx": 1239,
+     "offLinePx": -0.9417195629222931,
+     "turnOffDeg": -0.17231141019484397,
+     "farthestShare": 0.9578670394698796,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 25811,
+     "coreOwnPx": 1949.1840000000002,
+     "aheadPx": 0,
+     "strongPx": 2003,
+     "offLinePx": -0.028803307317850906,
+     "turnOffDeg": -0.0033421926429227466,
+     "farthestShare": 0.9507628480680139,
+     "read": true
+    }
+   ],
+   "floorLight": 127.85470000000001
+  },
+  {
+   "file": "la1-1-wide-evolved-crowd-3-after.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 27398,
+   "tick": 26732,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "1ce14bcf8af68676750d71aba773a172a0edf56678aac058808cd654d2c28b82",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    570,
+    174,
+    800,
+    800
+   ],
+   "knight": [
+    400.28357267952526,
+    400.1237667352293
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      395.3567180400962,
+      402.16595864746023
+     ],
+     "tip": [
+      48.01346596034989,
+      258.1914288351846
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      395.3567180400962,
+      402.16595864746023
+     ],
+     "tip": [
+      742.6999701198424,
+      546.140488459736
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 26658,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 27324
+   },
+   "cellSha256": "a9caf901e6088bf041f07b7f58db605202478eb637e3222282b50ba12663af7a",
+   "pixelsSha256": "e667fa5fe2b8119af7354cedb3ccd6e30c1c31a573fb75c2636a67ae268bc533",
+   "twinPixelsSha256": "81c8e95e29319dffa1cbfc995d07befcec06d162665b7a2aa327ef324f68fd47",
+   "differPx": 83334,
+   "laidPx": 10608,
+   "laidNotDarkerPx": 7142,
+   "measured": [
+    {
+     "lengthPx": 376.00000000000006,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3238,
+     "coreOwnPx": 682.2144000000001,
+     "aheadPx": 0,
+     "strongPx": 832,
+     "offLinePx": -0.2853430960826237,
+     "turnOffDeg": -0.06336850810451858,
+     "farthestShare": 0.9634958792834639,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3904,
+     "coreOwnPx": 682.2144000000001,
+     "aheadPx": 0,
+     "strongPx": 1122,
+     "offLinePx": -0.2969924191111873,
+     "turnOffDeg": -0.10961385331176858,
+     "farthestShare": 0.9631493128772451,
+     "read": true
+    }
+   ],
+   "floorLight": 126.7054
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-0-first.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 28199,
+   "tick": 27533,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "9c8d5d7dbc44f499ab47c5c9b9709886eec15f663ef98aa3ae7076c12285e714",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    582,
+    191,
+    800,
+    800
+   ],
+   "knight": [
+    399.99820053415476,
+    400.36922707033045
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.99820053415476,
+      400.36922707033045
+     ],
+     "tip": [
+      66.52490147690071,
+      226.66960468769213
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 17,
+     "marks": []
+    },
+    {
+     "root": [
+      399.99820053415476,
+      400.36922707033045
+     ],
+     "tip": [
+      733.4714995914089,
+      574.0688494529688
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 17,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 17,
+   "marked": 0,
+   "sweep": {
+    "from": 27533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28199
+   },
+   "cellSha256": "16fc781b52ff823c3c63dd7fe3364e35e0ab7d5e2fd75392320e383068824cb6",
+   "pixelsSha256": "fb18efa446e76dc1d7d6cd13e3a01cbf2dc034444a4b69351cd54921a5d4e7be",
+   "twinPixelsSha256": "9fce849834dfe32fec9ef6fb5162efdf34e2f4b0fcded7b561719380459193b9",
+   "differPx": 41821,
+   "laidPx": 25924,
+   "laidNotDarkerPx": 20244,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 10817,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 1636,
+     "offLinePx": -0.4525630562292238,
+     "turnOffDeg": -0.09757214866419922,
+     "farthestShare": 0.9550565002754358,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000006,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9417,
+     "coreOwnPx": 1949.1840000000004,
+     "aheadPx": 0,
+     "strongPx": 1567,
+     "offLinePx": -0.24448181098777594,
+     "turnOffDeg": -0.061321341212017995,
+     "farthestShare": 0.9576465998536955,
+     "read": true
+    }
+   ],
+   "floorLight": 125.275
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-1-turn-a.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 28221,
+   "tick": 27555,
+   "turned": 0.3194444444444444,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "a5c78c7905605f59ef60bd52c3785e4a0e5acd6bd4d5db5eb48da6fbba3dbcba",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    546,
+    174,
+    800,
+    800
+   ],
+   "knight": [
+    399.6545055953925,
+    399.8312236230604
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.6545055953925,
+      399.8312236230604
+     ],
+     "tip": [
+      676.933344520502,
+      145.87759501275093
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 9,
+     "marks": [
+      [
+       "Landing ring",
+       "tell",
+       "circle",
+       null,
+       2
+      ]
+     ]
+    },
+    {
+     "root": [
+      399.6545055953925,
+      399.8312236230604
+     ],
+     "tip": [
+      122.37566667028273,
+      653.7848522333699
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 9,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 9,
+   "marked": 2,
+   "sweep": {
+    "from": 27533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28199
+   },
+   "cellSha256": "062b88413907fc2cf51655ab81e7b8da17591cef029d98e15a22c8703c06e3e0",
+   "pixelsSha256": "177e5237d4ad1444d2ddeaaaf10ca085b092119553bba0a795817929030be37b",
+   "twinPixelsSha256": "5224f06fa5d7f7585685d855132befdaae3214ee77509f5f4feb9248811ce90e",
+   "differPx": 87152,
+   "laidPx": 38769,
+   "laidNotDarkerPx": 35798,
+   "measured": [
+    {
+     "lengthPx": 375.9999999999998,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 23193,
+     "coreOwnPx": 1949.1839999999988,
+     "aheadPx": 0,
+     "strongPx": 1018,
+     "offLinePx": -0.5141163190602206,
+     "turnOffDeg": -0.05912662711546446,
+     "farthestShare": 0.7781307914606732,
+     "read": true
+    },
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 12397,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 1151,
+     "offLinePx": 0.21169034077093393,
+     "turnOffDeg": 0.06324550637602232,
+     "farthestShare": 0.9348705449395069,
+     "read": true
+    }
+   ],
+   "floorLight": 125.573
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-2-turn-b.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 28242,
+   "tick": 27576,
+   "turned": 0.6111111111111112,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "3cf39f770d2cb79f9b07f3ebe0aacbd8ec2ca8f3ed0fb3414ec58942ab2b3937",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    567,
+    186,
+    800,
+    800
+   ],
+   "knight": [
+    400.3809225416783,
+    399.7703896767546
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.3809225416783,
+      399.7703896767546
+     ],
+     "tip": [
+      573.9162467784663,
+      733.3292169352051
+     ],
+     "halfPx": 20.0,
+     "touched": 2,
+     "inReach": 4,
+     "marks": [
+      [
+       "Landing ring",
+       "tell",
+       "circle",
+       null,
+       2
+      ]
+     ]
+    },
+    {
+     "root": [
+      400.3809225416783,
+      399.7703896767546
+     ],
+     "tip": [
+      226.84559830489025,
+      66.21156241830414
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 4,
+     "marks": []
+    }
+   ],
+   "touched": 2,
+   "inReach": 4,
+   "marked": 2,
+   "sweep": {
+    "from": 27533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28199
+   },
+   "cellSha256": "5618ea2b71dd5c0e27e561103c0979ee025b5717edcb9f63225cc437bc7e8e99",
+   "pixelsSha256": "ae9a95fa4fa805cfe3b648b59c0514478307aa3c88816fadedd9b9090106121f",
+   "twinPixelsSha256": "4d34994748e68d0849c7bc015f33df4a99ecf729643605b758109a7fcdc96e25",
+   "differPx": 86728,
+   "laidPx": 44694,
+   "laidNotDarkerPx": 41379,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 22951,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 1552,
+     "offLinePx": 0.06865098429655651,
+     "turnOffDeg": 0.04140548825121226,
+     "farthestShare": 0.7324076254558345,
+     "read": true
+    },
+    {
+     "lengthPx": 375.9999999999999,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 18198,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 2455,
+     "offLinePx": 0.034898873656536884,
+     "turnOffDeg": 0.03200912853985169,
+     "farthestShare": 0.9439638891861459,
+     "read": true
+    }
+   ],
+   "floorLight": 125.0624
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-3-after.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 28273,
+   "tick": 27607,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.7,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "16946fbd47bd3689f509f26c5a1629803c4375b998c78ff6c5be17eea366df06",
+   "stillSha256": "16d23b59ead3f7db23b14a3be09e110e1bc8f9b795392b109f503130fccc6bca",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    575,
+    169,
+    800,
+    800
+   ],
+   "knight": [
+    399.6136887070305,
+    399.7148978679452
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      414.8007313192219,
+      395.6305140434836
+     ],
+     "tip": [
+      67.45747923947567,
+      251.65598423120804
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      414.8007313192219,
+      395.6305140434836
+     ],
+     "tip": [
+      762.143983398968,
+      539.6050438557595
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 27533,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28199
+   },
+   "cellSha256": "bf1a2ef1156c545cf32e61e765c426080fc8cc782686dfe86a30569f3d83e197",
+   "pixelsSha256": "26e49897a9008e855fe485b07172d0e22402d008e01109ac4938204bae2bfc48",
+   "twinPixelsSha256": "00a233fa9425fd861b2427e611371c9c893b940877fdb1216d833ffcc4e42264",
+   "differPx": 84465,
+   "laidPx": 10323,
+   "laidNotDarkerPx": 7116,
+   "measured": [
+    {
+     "lengthPx": 375.9999999999999,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3446,
+     "coreOwnPx": 682.2143999999998,
+     "aheadPx": 0,
+     "strongPx": 1445,
+     "offLinePx": -0.1558104890501394,
+     "turnOffDeg": -0.014387769867396897,
+     "farthestShare": 0.9525973304191006,
+     "read": true
+    },
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 3670,
+     "coreOwnPx": 682.2143999999998,
+     "aheadPx": 0,
+     "strongPx": 1344,
+     "offLinePx": -0.08097566935718294,
+     "turnOffDeg": -0.023558131218358144,
+     "farthestShare": 0.9557675369550689,
+     "read": true
+    }
+   ],
+   "floorLight": 127.52749999999999
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-0-first.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 16511,
+   "tick": 16210,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "5ae95960920426bbe913331fc77643bb16f81e1e7acfefc124c846dd5e891c3d",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    160,
+    890,
+    860,
+    860
+   ],
+   "knight": [
+    429.9364632207745,
+    430.4118003189931
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.9364632207745,
+      430.4118003189931
+     ],
+     "tip": [
+      43.658554481384215,
+      552.3093688752335
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 16210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 16511
+   },
+   "cellSha256": "64f76021a735503d6b676648d4588b53980b3c8220224e6d69b9c05fc564a92a",
+   "pixelsSha256": "4b667b7136b461758da399edb31f23ad064a04c085a03b94d5250cd360f4a830",
+   "twinPixelsSha256": "9a4b8fdfc6028374dc01b6cb5ffa9444382a7737f06b7488ac76da845c055808",
+   "differPx": 27010,
+   "laidPx": 17602,
+   "laidNotDarkerPx": 8513,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194907,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 8513,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 1936,
+     "offLinePx": -0.5156375289161942,
+     "turnOffDeg": -0.040066487329693735,
+     "farthestShare": 0.9411640610852249,
+     "read": true
+    }
+   ],
+   "floorLight": 136.3674
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 16534,
+   "tick": 16233,
+   "turned": 0.3333333333333333,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "38c4c5b7790938308822e62f123a5198878ecb69456417f01e0ffa9f4aeb0509",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    160,
+    890,
+    860,
+    860
+   ],
+   "knight": [
+    429.55300418003355,
+    430.4118003189931
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.55300418003355,
+      430.4118003189931
+     ],
+     "tip": [
+      482.32438691695234,
+      28.808985134595105
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 16210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 16511
+   },
+   "cellSha256": "41dc53006b5500f70404c39b72418aacdb45d40c6aebef2634db48629babb48b",
+   "pixelsSha256": "f2d2f02fb1094e15b50dd79bdd99468761bb1c63c3755fe4369959a1c5090c21",
+   "twinPixelsSha256": "0b507a5800af9f6427d86fe66cc784b4453f8d4c8a29fc3e9a2a05cacf4b428c",
+   "differPx": 53046,
+   "laidPx": 35233,
+   "laidNotDarkerPx": 29805,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194907,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 29804,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 3059,
+     "offLinePx": -0.21330759400232843,
+     "turnOffDeg": -0.032521258977662594,
+     "farthestShare": 0.9407800465079914,
+     "read": true
+    }
+   ],
+   "floorLight": 144.01999999999998
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 16549,
+   "tick": 16248,
+   "turned": 0.5416666666666666,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "5e6209fc923990ed5ed73d90c4ac320c6b7cc5107cae70bd0aa195b3d101527b",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    160,
+    890,
+    860,
+    860
+   ],
+   "knight": [
+    429.51340155545563,
+    430.4118003189931
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.51340155545563,
+      430.4118003189931
+     ],
+     "tip": [
+      831.0901715411701,
+      377.442584657058
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 0,
+   "sweep": {
+    "from": 16210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 16511
+   },
+   "cellSha256": "8fbd622ec87496009fbb6842cd662070633bd90fb924f82493cee1334961735f",
+   "pixelsSha256": "5f35ffed1768f7d067e8e62772c2484f5e21badbb07d1581261f70f4cbdf39ce",
+   "twinPixelsSha256": "affbff5170d31b1c37d283bc60ac0db755cbea994fe8468a6cabef13ccca3cf3",
+   "differPx": 53019,
+   "laidPx": 33576,
+   "laidNotDarkerPx": 28286,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194896,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 28286,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 2923,
+     "offLinePx": 0.03186329037875068,
+     "turnOffDeg": 0.0033398560562451574,
+     "farthestShare": 0.9499078159068581,
+     "read": true
+    }
+   ],
+   "floorLight": 143.5928
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-3-after.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 16585,
+   "tick": 16284,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "882f95bcfe33367d3e72f857185abea9b005e89a50db2e31f9b225b586cf7ada",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    160,
+    890,
+    860,
+    860
+   ],
+   "knight": [
+    429.5004942918133,
+    430.4118003189931
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.50049429181365,
+      430.4118003189931
+     ],
+     "tip": [
+      55.31656274231864,
+      585.5118498681888
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 16210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 16511
+   },
+   "cellSha256": "92f7ca3e62e6c5e450f3214565826a801f0bbac03a2a76f702cda61fbdd347c0",
+   "pixelsSha256": "bbc8828c537b18e4f16a7586fda349a1ed5dc44444b177595fb73904ca6f0b6f",
+   "twinPixelsSha256": "10ac8c6284a23b79c94e65bef06a67b93e1dd31fd261c40daa9578eb1fa5d8e4",
+   "differPx": 51645,
+   "laidPx": 8213,
+   "laidNotDarkerPx": 2979,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619491,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 2979,
+     "coreOwnPx": 885.9760560000005,
+     "aheadPx": 0,
+     "strongPx": 806,
+     "offLinePx": -0.32672503327013314,
+     "turnOffDeg": -0.08593901218704336,
+     "farthestShare": 0.94600500099074,
+     "read": true
+    }
+   ],
+   "floorLight": 142.4626
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-0-first.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 26918,
+   "tick": 26394,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "1d24857ed822b134794b74128bbcd5713bfbd0b5931b813fe171ba7e8467d872",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    170,
+    745,
+    860,
+    860
+   ],
+   "knight": [
+    429.5833950915696,
+    429.6008140425979
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.58339509156974,
+      429.6008140425979
+     ],
+     "tip": [
+      394.2805163557065,
+      833.1145644315543
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 47,
+     "marks": []
+    }
+   ],
+   "touched": 1,
+   "inReach": 47,
+   "marked": 0,
+   "sweep": {
+    "from": 26394,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 26918
+   },
+   "cellSha256": "e4f643abd6ca9256440318874a60e4e1baaac477306072272a8535eee7a82bee",
+   "pixelsSha256": "c8a401791ed6be9312afcd439f7d5b413ddf5ed9bd1107766ffb20d34f84a98f",
+   "twinPixelsSha256": "bc85e77095d3ad797b09015de0eba78a9ca07d1ca27d84a9180273c5d9845476",
+   "differPx": 27293,
+   "laidPx": 17974,
+   "laidNotDarkerPx": 8950,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194907,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 8950,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 1752,
+     "offLinePx": -0.5626887047777199,
+     "turnOffDeg": -0.03685820966711024,
+     "farthestShare": 0.9420901576713322,
+     "read": true
+    }
+   ],
+   "floorLight": 136.9906
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 26933,
+   "tick": 26409,
+   "turned": 0.2222222222222222,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "9eb3f316ecd7ed0f3a899831a77dc15d6f0b304a11c6ecd627dade1069c7885a",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    164,
+    786,
+    860,
+    860
+   ],
+   "knight": [
+    429.717093568143,
+    430.3102071897522
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.717093568143,
+      430.3102071897522
+     ],
+     "tip": [
+      30.815683440903285,
+      500.64728843783746
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 47,
+     "marks": []
+    }
+   ],
+   "touched": 1,
+   "inReach": 47,
+   "marked": 0,
+   "sweep": {
+    "from": 26394,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 26918
+   },
+   "cellSha256": "84653359437706b6575e9bb010c9e6088ac82dd49dcd884bbe5e3184e3806af6",
+   "pixelsSha256": "27b9a53b2ac508e052798285a4c4863c79f86684e9c454dde3626d73cd1fa6c7",
+   "twinPixelsSha256": "06c9fb69deefa7da199d34740ef58146ec529ca98ace5b1b83b231f936089026",
+   "differPx": 52499,
+   "laidPx": 32394,
+   "laidNotDarkerPx": 27491,
+   "measured": [
+    {
+     "lengthPx": 405.055107361949,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 27491,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 2231,
+     "offLinePx": -1.1518069044082766,
+     "turnOffDeg": -0.1950511795869089,
+     "farthestShare": 0.9386359367521366,
+     "read": true
+    }
+   ],
+   "floorLight": 138.51819999999998
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 26951,
+   "tick": 26427,
+   "turned": 0.4722222222222222,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "08e393be830ec3962075a3e8686dc211e1a24ea747b6753b96348285926d0536",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    160,
+    902,
+    860,
+    860
+   ],
+   "knight": [
+    430.3098924344072,
+    430.0402378645947
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      430.3098924344072,
+      430.0402378645947
+     ],
+     "tip": [
+      359.9728111863218,
+      31.138827737355086
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 1,
+     "inReach": 44,
+     "marks": []
+    }
+   ],
+   "touched": 1,
+   "inReach": 44,
+   "marked": 0,
+   "sweep": {
+    "from": 26394,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 26918
+   },
+   "cellSha256": "e024c24653be2ba4db6ef4997c2d4d4b31ba6b615182d073d4ece2dfef721b0d",
+   "pixelsSha256": "9131b0acd7b2de13283d65a9e4e723d78730522a5ef9cc74e0529e8ab1b6c798",
+   "twinPixelsSha256": "21eefacd956ef1a60627300970f7a09370b5fa28a99a85e25b229681b5663292",
+   "differPx": 52453,
+   "laidPx": 28416,
+   "laidNotDarkerPx": 23603,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194896,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 23600,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 2002,
+     "offLinePx": 0.04181330846638399,
+     "turnOffDeg": -0.04034972527602234,
+     "farthestShare": 0.9425474294850451,
+     "read": true
+    }
+   ],
+   "floorLight": 136.7668
+  },
+  {
+   "file": "la1-5-phoneUpright-base-crowd-3-after.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "crowd",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 26992,
+   "tick": 26468,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "4f572f798ff63ddcc22a8cc5738372ce73cb190778bfe28539df1bf8c7210574",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    155,
+    1037,
+    860,
+    860
+   ],
+   "knight": [
+    429.6687436982627,
+    430.4021814730761
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      418.1142282079619,
+      415.37014404626257
+     ],
+     "tip": [
+      418.1142282079619,
+      820.4252514082116
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 26394,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 26918
+   },
+   "cellSha256": "fc9344e23879e3f0f61ccde4712f5a97b6110f4d0081d28bc65ff46c2de2ba4f",
+   "pixelsSha256": "d7ad06da36da7828a202273111252e7169261720306b11ac6f26e27be5a9021f",
+   "twinPixelsSha256": "25164dfcf19fa673ef156e86f3e60761381e6c1274b305ef385241f1fc5c16be",
+   "differPx": 51611,
+   "laidPx": 8784,
+   "laidNotDarkerPx": 3558,
+   "measured": [
+    {
+     "lengthPx": 405.055107361949,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 3558,
+     "coreOwnPx": 885.9760560000002,
+     "aheadPx": 0,
+     "strongPx": 1163,
+     "offLinePx": 0.020935000739200894,
+     "turnOffDeg": -0.009342578894306947,
+     "farthestShare": 0.9434021420998253,
+     "read": true
+    }
+   ],
+   "floorLight": 137.0324
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-0-first.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 29698,
+   "tick": 29114,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "771bfe6800347260623521bd984863150e11e3fd130a57e6cc3071545649f9b8",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    147,
+    1434,
+    860,
+    860
+   ],
+   "knight": [
+    429.85801504400354,
+    429.65667229303244
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.85801504400365,
+      429.65667229303244
+     ],
+     "tip": [
+      616.9801405571142,
+      70.41448359095966
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 29114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 29698
+   },
+   "cellSha256": "ae53640015359968337b170dae205090061641939f37960c6addd5ed4845e8ea",
+   "pixelsSha256": "0b78fda06f3a125366825804fefabc6d72bc83e2f5aaf660c2b84cc7742e14e8",
+   "twinPixelsSha256": "0d3c9096800cc600436e0188584227b838abed0d9047fbf7dd301cafe448f143",
+   "differPx": 27259,
+   "laidPx": 18250,
+   "laidNotDarkerPx": 9111,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619489,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 9111,
+     "coreOwnPx": 2531.3601599999997,
+     "aheadPx": 0,
+     "strongPx": 1305,
+     "offLinePx": -0.08536285007333094,
+     "turnOffDeg": 0.014383684284382338,
+     "farthestShare": 0.9198919605676874,
+     "read": true
+    }
+   ],
+   "floorLight": 142.9923
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 29721,
+   "tick": 29137,
+   "turned": 0.3333333333333333,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "31daf5a265167467bb2cf0ff7773bab692dea6ac17de9ba9f0a3e2c58d8e2e7e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    140,
+    1346,
+    860,
+    860
+   ],
+   "knight": [
+    429.70502904028285,
+    429.7513489327662
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      429.70502904028297,
+      429.7513489327662
+     ],
+     "tip": [
+      676.2077946754854,
+      751.1638977453422
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": [
+      [
+       "Swoop",
+       "tell",
+       "capsule",
+       "stampede",
+       15
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 15,
+   "sweep": {
+    "from": 29114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 29698
+   },
+   "cellSha256": "699e1ef31153a72d62238d75ce40db01b66ac1f7373a9746f5ac687f2345abf0",
+   "pixelsSha256": "f33b39cb4e32b91ebcebd8fe3539a1b876760a4b1c53667dda86bcce4d00bbf0",
+   "twinPixelsSha256": "8ab5faab4ba0220ad67d8629b6adec7cd69abb0ed3398ea18b3a777b0ca886e4",
+   "differPx": 52607,
+   "laidPx": 9022,
+   "laidNotDarkerPx": 4207,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194907,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 4207,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 2345,
+     "offLinePx": -0.19377526519778973,
+     "turnOffDeg": -0.0428659742769579,
+     "farthestShare": 0.9611954369578818,
+     "read": true
+    }
+   ],
+   "floorLight": 136.3164
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 29747,
+   "tick": 29163,
+   "turned": 0.6944444444444444,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "2a1826a0aef15240dead082d5b3ac2d7360492ceb656369b0a1198e3ca7ccd25",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    134,
+    1289,
+    860,
+    860
+   ],
+   "knight": [
+    430.1879706861864,
+    430.48879598465965
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      430.1879706861864,
+      430.48879598465965
+     ],
+     "tip": [
+      25.522750215832446,
+      412.7208658384725
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": [
+      [
+       "Swoop",
+       "tell",
+       "capsule",
+       "stampede",
+       11
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 11,
+   "sweep": {
+    "from": 29114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 29698
+   },
+   "cellSha256": "28b82a9b9a903472e0b9b71a15cc9a61d6b9bf1b2d76f2c991e52a32839777c1",
+   "pixelsSha256": "57ce8862ec1c92bdfb05576f17bdc236ce418b34f1dd4e8c8dc9724a4e51d6f8",
+   "twinPixelsSha256": "2da0fce290370b25ccb0228168274ed56d19a145fe2dfa733cbc24cd501e9b44",
+   "differPx": 49295,
+   "laidPx": 11244,
+   "laidNotDarkerPx": 6441,
+   "measured": [
+    {
+     "lengthPx": 405.05510736194896,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 6440,
+     "coreOwnPx": 2531.3601600000006,
+     "aheadPx": 0,
+     "strongPx": 287,
+     "offLinePx": 1.0038254222007086,
+     "turnOffDeg": -0.04136928644952969,
+     "farthestShare": 0.9110721932020459,
+     "read": false
+    }
+   ],
+   "floorLight": 134.66819999999998
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-3-after.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 29772,
+   "tick": 29188,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.2,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "6ecffa4a96ba0739f8f828560e0f710e7414784d3db86d7446af51a14068508f",
+   "stillSha256": "399cfa0005ee541a3b377ea230a782934f8615de0597521d70093538fdc454e6",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    132,
+    1272,
+    860,
+    860
+   ],
+   "knight": [
+    430.4710872650053,
+    430.2554571458602
+   ],
+   "pxPerL": 96.44169222903547,
+   "beams": [
+    {
+     "root": [
+      412.6528048102673,
+      437.64117379106006
+     ],
+     "tip": [
+      567.7528543594628,
+      63.45724224156493
+     ],
+     "halfPx": 24.110423057258867,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 29114,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 29698
+   },
+   "cellSha256": "73c24b36f607a7add0b5a1c986f29d54b2de85f7a0995b12bc771f4258a87d0e",
+   "pixelsSha256": "4236dd19f186fdef893ec09a8c4fece2228777a2738c8b68770cf7293c44cff5",
+   "twinPixelsSha256": "a6547ff66b8d336d8ea9e9e1d310e05a8cabbf061fb9afe6a60d035c110999a8",
+   "differPx": 51677,
+   "laidPx": 9530,
+   "laidNotDarkerPx": 4359,
+   "measured": [
+    {
+     "lengthPx": 405.0551073619492,
+     "halfPx": 24.110423057258867,
+     "laidInBoxWidenedPx": 4359,
+     "coreOwnPx": 885.9760560000005,
+     "aheadPx": 0,
+     "strongPx": 483,
+     "offLinePx": -0.4682020517786366,
+     "turnOffDeg": -0.1595467896899102,
+     "farthestShare": 0.9523845833261957,
+     "read": true
+    }
+   ],
+   "floorLight": 132.1524
+  },
+  {
+   "file": "la1-5-wide-base-alone-0-first.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 18089,
+   "tick": 17746,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "2afd732176f9791c0338871f45383159295619e1296641cce7c6427393e6b836",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    595,
+    237,
+    722,
+    722
+   ],
+   "knight": [
+    361.10119593227523,
+    360.85858953314573
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      361.10119593227637,
+      360.85858953314573
+     ],
+     "tip": [
+      40.67719688254101,
+      461.97466556943175
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 17746,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18089
+   },
+   "cellSha256": "1a77d2a8288f3c70ae7134c83b908c8ca5762f4f89b779b3a08fc95158fac5dc",
+   "pixelsSha256": "76806a57ca141930bd84af7ee9f92d9e1b2aa251680e1683418439b28cb81e4a",
+   "twinPixelsSha256": "b25e335b40cf97210de2fc8a992da14b9c46b33cd7c2ecf466e87c47ec3be11e",
+   "differPx": 18863,
+   "laidPx": 9907,
+   "laidNotDarkerPx": 6825,
+   "measured": [
+    {
+     "lengthPx": 336.00000000000114,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 6823,
+     "coreOwnPx": 1741.824000000006,
+     "aheadPx": 0,
+     "strongPx": 1621,
+     "offLinePx": -0.3664393421440782,
+     "turnOffDeg": -0.03432016476661003,
+     "farthestShare": 0.9454071492955652,
+     "read": true
+    }
+   ],
+   "floorLight": 138.9422
+  },
+  {
+   "file": "la1-5-wide-base-alone-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 18112,
+   "tick": 17769,
+   "turned": 0.3333333333333333,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "c1f28cc5250331932bdcf5a397c3fd9cabaf97a416b5d0ea1f8bd2732f39deb5",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    618,
+    216,
+    722,
+    722
+   ],
+   "knight": [
+    361.36538515451616,
+    360.7568929775176
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      361.36538515451616,
+      360.7568929775176
+     ],
+     "tip": [
+      405.14013154664394,
+      27.620627196823875
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 17746,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18089
+   },
+   "cellSha256": "e8524117c9a39103ea4dba00209efd61013b82000a7ccc99e0ae94047313f40b",
+   "pixelsSha256": "450b807aa372ad5eaadb35a736c332e391254fd4f2efd542e9418dc2355d6317",
+   "twinPixelsSha256": "2b53557d33ec01fe089381aa8d618ca31dd25281f61a5605864dc9ab0c572dc7",
+   "differPx": 36467,
+   "laidPx": 21563,
+   "laidNotDarkerPx": 19963,
+   "measured": [
+    {
+     "lengthPx": 336.00000000000017,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 19963,
+     "coreOwnPx": 1741.8240000000012,
+     "aheadPx": 0,
+     "strongPx": 2070,
+     "offLinePx": -0.12777505323542185,
+     "turnOffDeg": -0.03619512780624896,
+     "farthestShare": 0.9591839456070365,
+     "read": true
+    }
+   ],
+   "floorLight": 141.7336
+  },
+  {
+   "file": "la1-5-wide-base-alone-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 18127,
+   "tick": 17784,
+   "turned": 0.5416666666666666,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "14f8be87a8da3be42615e94b75d658751c1b0e858ff7f366e994e829f17d0d40",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    620,
+    212,
+    722,
+    722
+   ],
+   "knight": [
+    360.80078697757585,
+    361.13034298965465
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.80078697757585,
+      361.13034298965465
+     ],
+     "tip": [
+      693.915447829462,
+      317.1914908706847
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 17746,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18089
+   },
+   "cellSha256": "fb854cfdb413b385441ca97c587153154270ee71196377795dd38a174f8f072d",
+   "pixelsSha256": "d4dccf288e5758aaf30688ae87c7dfb2179c8290e04e696df144017e5d84f4f4",
+   "twinPixelsSha256": "c232543b3c157a63cda43c665a177f8078d400e0cd7e1ac9d7b99e6fd2a05417",
+   "differPx": 36497,
+   "laidPx": 21936,
+   "laidNotDarkerPx": 20450,
+   "measured": [
+    {
+     "lengthPx": 335.9999999999998,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 20450,
+     "coreOwnPx": 1741.8239999999992,
+     "aheadPx": 0,
+     "strongPx": 1942,
+     "offLinePx": -0.11656345940317207,
+     "turnOffDeg": -0.0068940621461381635,
+     "farthestShare": 0.9370799999504509,
+     "read": true
+    }
+   ],
+   "floorLight": 142.3674
+  },
+  {
+   "file": "la1-5-wide-base-alone-3-after.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 18163,
+   "tick": 17820,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.200000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "7564e4bbf84f7fdeff5bb720dbe7f7cd6bee6595f118c01450ddd1ee1d67a417",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    593,
+    201,
+    722,
+    722
+   ],
+   "knight": [
+    361.2640133318332,
+    361.39476919815013
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      349.95030483284677,
+      350.0810606991654
+     ],
+     "tip": [
+      39.558462548820444,
+      478.73915116971
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 17746,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 18089
+   },
+   "cellSha256": "85d27bbc85529822a7456d02821d8b6228ccd282ec6ad4297769ce90df259a13",
+   "pixelsSha256": "79c90ae01325e4c3c6de26c5c9ddb9a1b17ba0ebdb047a4dd93f7be25eb13415",
+   "twinPixelsSha256": "17ae9d925976ac178349c7a4d1dcdc8aaa9a2c2c7ccbf289cebf8d6a6c6c226c",
+   "differPx": 34353,
+   "laidPx": 3784,
+   "laidNotDarkerPx": 2294,
+   "measured": [
+    {
+     "lengthPx": 335.99999999999807,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2294,
+     "coreOwnPx": 609.6383999999965,
+     "aheadPx": 0,
+     "strongPx": 264,
+     "offLinePx": -0.5576398904205909,
+     "turnOffDeg": -0.2265527018714111,
+     "farthestShare": 0.9053417212571779,
+     "read": true
+    }
+   ],
+   "floorLight": 144.0121
+  },
+  {
+   "file": "la1-5-wide-base-crowd-0-first.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 22613,
+   "tick": 22210,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.200000000000002,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "1b4a738fbf6deeb0d5731b5755667808641e83cb566af76c1b7df920d64c97bf",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    586,
+    202,
+    722,
+    722
+   ],
+   "knight": [
+    361.27534323929603,
+    361.1785408017636
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      361.2753432392983,
+      361.1785408017636
+     ],
+     "tip": [
+      577.2519800939735,
+      618.5694736897401
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 36,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 36,
+   "marked": 0,
+   "sweep": {
+    "from": 22210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22613
+   },
+   "cellSha256": "9c9986d1cca3dbb23a9a743291239bb33078238c945261cf1d1fe12da051550d",
+   "pixelsSha256": "2dda2886f59a8b577f59642f914d7cc7de5bd53a02c88334fecc7f17bd612986",
+   "twinPixelsSha256": "00934034c86cab987b25cfce467be37648fa660d55120c8e9329b1d20172d4db",
+   "differPx": 17874,
+   "laidPx": 9858,
+   "laidNotDarkerPx": 7280,
+   "measured": [
+    {
+     "lengthPx": 335.99999999999864,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 7277,
+     "coreOwnPx": 1741.8239999999932,
+     "aheadPx": 0,
+     "strongPx": 765,
+     "offLinePx": -0.1885623505135405,
+     "turnOffDeg": -0.044015448024970226,
+     "farthestShare": 0.9324951716572257,
+     "read": true
+    }
+   ],
+   "floorLight": 140.0866
+  },
+  {
+   "file": "la1-5-wide-base-crowd-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 22624,
+   "tick": 22221,
+   "turned": 0.16666666666666666,
+   "life": 72,
+   "lengthL": 4.200000000000002,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "f177d2b756bd05be0346642b3135d0f2b93c3c704f62cd55a48ccb6d65308b5e",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    583,
+    204,
+    722,
+    722
+   ],
+   "knight": [
+    361.378989240538,
+    360.9169222194994
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      361.378989240538,
+      360.9169222194994
+     ],
+     "tip": [
+      274.4157900860905,
+      685.4679998526263
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 40,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 40,
+   "marked": 0,
+   "sweep": {
+    "from": 22210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22613
+   },
+   "cellSha256": "185bf3fbba0e6a9732c19551c189f0d5ad8ff969bd1d714dadfca75f93c3fa15",
+   "pixelsSha256": "3b8a5a5f01f43ae49659ab26f2606375a0471af53a68477202acdf0ef3fc18b6",
+   "twinPixelsSha256": "b8b67ef9c4cab672cfad1ffc65974c15a68273c2dda1dc0b0b056f85e6cae9f4",
+   "differPx": 34235,
+   "laidPx": 18157,
+   "laidNotDarkerPx": 16920,
+   "measured": [
+    {
+     "lengthPx": 336.00000000000017,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 16920,
+     "coreOwnPx": 1741.8240000000012,
+     "aheadPx": 0,
+     "strongPx": 1184,
+     "offLinePx": -0.16836287276802397,
+     "turnOffDeg": -0.03928698486909462,
+     "farthestShare": 0.9609080073011997,
+     "read": true
+    }
+   ],
+   "floorLight": 140.82760000000002
+  },
+  {
+   "file": "la1-5-wide-base-crowd-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 22639,
+   "tick": 22236,
+   "turned": 0.375,
+   "life": 72,
+   "lengthL": 4.200000000000002,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "fba33f3d134bc89d82c85393522f1a3fc1c3705a591b9846506b49d2088d3ace",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    207,
+    722,
+    722
+   ],
+   "knight": [
+    361.3045317722117,
+    361.4032353441369
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      361.3045317722117,
+      361.4032353441369
+     ],
+     "tip": [
+      25.304531772212613,
+      361.4032353441369
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 36,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 36,
+   "marked": 0,
+   "sweep": {
+    "from": 22210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22613
+   },
+   "cellSha256": "3e54a0359243434c9ec3e56e0fcccf69f79bcfb9bc25839e772c513337f15863",
+   "pixelsSha256": "226e938fb5cf4454357ab31094d934b077269befa8eea3aa218bb07430aaf2ae",
+   "twinPixelsSha256": "7987104c6e1937b37986b320da963d71852a07ee3dff430e24ff5daf4fd8d823",
+   "differPx": 36485,
+   "laidPx": 21628,
+   "laidNotDarkerPx": 20197,
+   "measured": [
+    {
+     "lengthPx": 335.9999999999991,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 20196,
+     "coreOwnPx": 1741.8239999999953,
+     "aheadPx": 0,
+     "strongPx": 1781,
+     "offLinePx": -0.04005494221910567,
+     "turnOffDeg": -0.017100097301147595,
+     "farthestShare": 0.9517992017030136,
+     "read": true
+    }
+   ],
+   "floorLight": 139.71
+  },
+  {
+   "file": "la1-5-wide-base-crowd-3-after.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "crowd",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 22687,
+   "tick": 22284,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.200000000000002,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "e27774d1fd6958408c8bc3a7eae2a2b63ac1b7d124066f9625f3a2f3542643d2",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    576,
+    218,
+    722,
+    722
+   ],
+   "knight": [
+    361.11016310246123,
+    361.21732394678986
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      345.11016310246214,
+      361.21732394678986
+     ],
+     "tip": [
+      582.6980415811422,
+      598.8052024254698
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 22210,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22613
+   },
+   "cellSha256": "9348698dc6457a1b9bfcc44d060167dbe1b4a746b39e49f775c337f72113cedb",
+   "pixelsSha256": "74c3e5cd035d0ad357a89aae1d3101b5dc834c94969a223921e44364df5f7a92",
+   "twinPixelsSha256": "322dbb3edf43996bdb79b15e429acc8eec8e83f6db1215bbe130dcccc2ee6eb5",
+   "differPx": 34254,
+   "laidPx": 3749,
+   "laidNotDarkerPx": 2243,
+   "measured": [
+    {
+     "lengthPx": 336.00000000000006,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2243,
+     "coreOwnPx": 609.6384000000002,
+     "aheadPx": 0,
+     "strongPx": 216,
+     "offLinePx": -0.29183456506431926,
+     "turnOffDeg": -0.062323540201399255,
+     "farthestShare": 0.8958211918815248,
+     "read": true
+    }
+   ],
+   "floorLight": 139.7456
+  },
+  {
+   "file": "la1-5-wide-base-mark-0-first.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 22017,
+   "tick": 21634,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.1999999999999975,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "7f5e6d24bc278bd355906aa1cb60a67199b895a410549d9d738593e83d368025",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    608,
+    97,
+    720,
+    720
+   ],
+   "knight": [
+    359.5353429807592,
+    360.1260061135358
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      359.5353429807592,
+      360.12600611353594
+     ],
+     "tip": [
+      204.31440383031895,
+      658.1234222923586
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 16,
+     "marks": [
+      [
+       "Crow Sweep",
+       "tell",
+       "capsule",
+       "stampede",
+       2
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 16,
+   "marked": 2,
+   "sweep": {
+    "from": 21634,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22017
+   },
+   "cellSha256": "dfa31fb27053f073a6358183bad4cad1f81ab4951c528cb4f662c5bf42f43790",
+   "pixelsSha256": "0879d45d5a36669594f4e574157e9e3c2a941fd2cff8099fdd23a261642db44e",
+   "twinPixelsSha256": "67fedda01569b8600017d7e6025cb2a7198f714c05e1209526e56c9b800fe8ae",
+   "differPx": 18283,
+   "laidPx": 8978,
+   "laidNotDarkerPx": 6184,
+   "measured": [
+    {
+     "lengthPx": 335.99999999999864,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 6184,
+     "coreOwnPx": 1741.8239999999932,
+     "aheadPx": 0,
+     "strongPx": 1263,
+     "offLinePx": -0.021811401730198927,
+     "turnOffDeg": -0.005815415053380428,
+     "farthestShare": 0.9473961888633813,
+     "read": true
+    }
+   ],
+   "floorLight": 111.19409999999999
+  },
+  {
+   "file": "la1-5-wide-base-mark-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 22030,
+   "tick": 21647,
+   "turned": 0.19444444444444445,
+   "life": 72,
+   "lengthL": 4.1999999999999975,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "6e19d2f66969e7eec162c36207c8332dd55934fca3837ee0f24eb76ca2822b0d",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    606,
+    152,
+    720,
+    720
+   ],
+   "knight": [
+    360.00502119324346,
+    359.93016864130743
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      360.00502119324346,
+      359.93016864130755
+     ],
+     "tip": [
+      24.32843890405502,
+      345.191372806833
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 10,
+     "marks": [
+      [
+       "Crow Sweep",
+       "tell",
+       "capsule",
+       "stampede",
+       15
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 10,
+   "marked": 15,
+   "sweep": {
+    "from": 21634,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22017
+   },
+   "cellSha256": "2bf23f8fa33d91e11204f6d5ce627f70fd7e0f962be560302443ea778fc1f630",
+   "pixelsSha256": "5633c4b9b055be83f2a1b4b190602ee3ae0fbbfc972c9a833794afa1956aaae8",
+   "twinPixelsSha256": "b046bc1acd77c28f1051119c38180d7230b2ad3491f220f4ad443c2bb24d1744",
+   "differPx": 34916,
+   "laidPx": 10874,
+   "laidNotDarkerPx": 9412,
+   "measured": [
+    {
+     "lengthPx": 336.0000000000009,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9412,
+     "coreOwnPx": 1741.8240000000046,
+     "aheadPx": 0,
+     "strongPx": 173,
+     "offLinePx": 0.8427175918900002,
+     "turnOffDeg": 0.28983618102093606,
+     "farthestShare": 0.8532344321230363,
+     "read": false
+    }
+   ],
+   "floorLight": 123.48230000000001
+  },
+  {
+   "file": "la1-5-wide-base-mark-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 22059,
+   "tick": 21676,
+   "turned": 0.5972222222222222,
+   "life": 72,
+   "lengthL": 4.1999999999999975,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "5155dd89e869e2f22a2c0cd7d5c76c2d535db921fea4f7ee1a0b66f140d02471",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    588,
+    205,
+    720,
+    720
+   ],
+   "knight": [
+    359.6246203493679,
+    359.9699512019263
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      359.6246203493679,
+      359.9699512019263
+     ],
+     "tip": [
+      643.0486049423412,
+      179.50708810416302
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 19,
+     "marks": [
+      [
+       "Crow Sweep",
+       "tell",
+       "capsule",
+       "stampede",
+       10
+      ]
+     ]
+    }
+   ],
+   "touched": 0,
+   "inReach": 19,
+   "marked": 10,
+   "sweep": {
+    "from": 21634,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22017
+   },
+   "cellSha256": "a0ad020dbb6abe83174b3264e33fc926146bfb21d2f6e660804b3b526c2cc803",
+   "pixelsSha256": "181ca06b4f3f0ef46e2eba7d82da4f6afa060bba41227c3cf2ffc02d39da7a8c",
+   "twinPixelsSha256": "25899c594c436504f6bb851e166157fa5995c4763f48cb56caee57cc379441fe",
+   "differPx": 36446,
+   "laidPx": 11367,
+   "laidNotDarkerPx": 9875,
+   "measured": [
+    {
+     "lengthPx": 336.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 9875,
+     "coreOwnPx": 1741.824,
+     "aheadPx": 0,
+     "strongPx": 1516,
+     "offLinePx": -0.5059621220293062,
+     "turnOffDeg": -0.12722987360185178,
+     "farthestShare": 0.9385979263090116,
+     "read": true
+    }
+   ],
+   "floorLight": 119.684
+  },
+  {
+   "file": "la1-5-wide-base-mark-3-after.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 22091,
+   "tick": 21708,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.1999999999999975,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "f9d1577229e567e68e934e6cf257017a6a490ed727302387678fb5226f778cf8",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    578,
+    216,
+    720,
+    720
+   ],
+   "knight": [
+    360.00649397687266,
+    360.4767372165429
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      345.2259300585838,
+      354.35016147985016
+     ],
+     "tip": [
+      216.56783958803953,
+      664.7420037638788
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 21634,
+    "life": 72,
+    "beamCount": 1,
+    "firstStep": 22017
+   },
+   "cellSha256": "816ef7abe987589d45d775b761a09668a9fc3186dadb33a85b51c4f649048781",
+   "pixelsSha256": "55ea0e72c27ca11d2df3d963826c5418501b816d69d039be4a75387e8d04ed0b",
+   "twinPixelsSha256": "7a4ae90c80e321c073207f00d259026b22ed20fdf60600533a63abe65c357feb",
+   "differPx": 34165,
+   "laidPx": 3723,
+   "laidNotDarkerPx": 2315,
+   "measured": [
+    {
+     "lengthPx": 336.00000000000006,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2315,
+     "coreOwnPx": 609.6384000000002,
+     "aheadPx": 0,
+     "strongPx": 346,
+     "offLinePx": -0.07571233408350726,
+     "turnOffDeg": -0.03139911205312011,
+     "farthestShare": 0.9275298565298274,
+     "read": true
+    }
+   ],
+   "floorLight": 115.2978
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-0-first.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 25045,
+   "tick": 24478,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "00987bf68b891b883d00fc0995a290614d20931af7e2a23d1daaa1edd71169e3",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    536,
+    184,
+    802,
+    802
+   ],
+   "knight": [
+    400.96125914997765,
+    400.8144805484777
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.96125914997765,
+      400.8144805484777
+     ],
+     "tip": [
+      642.6494003921166,
+      688.8471911612135
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    },
+    {
+     "root": [
+      400.96125914997765,
+      400.8144805484777
+     ],
+     "tip": [
+      159.2731179078387,
+      112.78176993574198
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 2,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 2,
+   "marked": 0,
+   "sweep": {
+    "from": 24478,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25045
+   },
+   "cellSha256": "4c2a36572570e9cc4f980b6415e08edb4df1dbe4018943e69303691009f46e1e",
+   "pixelsSha256": "c37a261fb8d3b8f7f44f5803ca83c6e94a5d5ce7d2859d9a1a0aa4d41ef8d06d",
+   "twinPixelsSha256": "93cf88a716dfa840e5aeb0d4b596401905b5bdca0e221ac1a179609a571354b8",
+   "differPx": 43809,
+   "laidPx": 23148,
+   "laidNotDarkerPx": 16511,
+   "measured": [
+    {
+     "lengthPx": 376.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 7907,
+     "coreOwnPx": 1949.184000000001,
+     "aheadPx": 0,
+     "strongPx": 1623,
+     "offLinePx": -0.008848095691514807,
+     "turnOffDeg": 0.007331719842090733,
+     "farthestShare": 0.9360661585931197,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0000000000001,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 8604,
+     "coreOwnPx": 1949.184000000001,
+     "aheadPx": 0,
+     "strongPx": 1525,
+     "offLinePx": 0.14232056492681003,
+     "turnOffDeg": 0.044214065850343216,
+     "farthestShare": 0.9242648929239479,
+     "read": true
+    }
+   ],
+   "floorLight": 142.94859999999997
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 25060,
+   "tick": 24493,
+   "turned": 0.2222222222222222,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "b23451fef607b376bb2e3ad0d9bc933b334f897e5c27cef499c7dbeb84861a8c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    537,
+    174,
+    802,
+    802
+   ],
+   "knight": [
+    401.0818224870768,
+    401.4498358529984
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      401.0818224870768,
+      401.4498358529984
+     ],
+     "tip": [
+      185.417082419081,
+      709.4510045056593
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    },
+    {
+     "root": [
+      401.0818224870768,
+      401.4498358529984
+     ],
+     "tip": [
+      616.7465625550726,
+      93.44866720033747
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 0,
+   "sweep": {
+    "from": 24478,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25045
+   },
+   "cellSha256": "e0971c3fe8ae210e3fd5000a5eddc856eb440be66d1a33364dbe7fa4253ed361",
+   "pixelsSha256": "2231407f4b029f1a4d56b423be2fc6b0b6f8dc07370bd4d0be913e270769abc5",
+   "twinPixelsSha256": "6dd6c2594e19b81e4e884e293ce5cab43c93a5540e058ef9d86b5dfcef570329",
+   "differPx": 88918,
+   "laidPx": 54226,
+   "laidNotDarkerPx": 50891,
+   "measured": [
+    {
+     "lengthPx": 376.0000000000014,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 25501,
+     "coreOwnPx": 1949.1840000000077,
+     "aheadPx": 0,
+     "strongPx": 2194,
+     "offLinePx": -0.031398441069876784,
+     "turnOffDeg": -0.008900957160940167,
+     "farthestShare": 0.9489956842772032,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0000000000014,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 25208,
+     "coreOwnPx": 1949.1840000000077,
+     "aheadPx": 0,
+     "strongPx": 2124,
+     "offLinePx": -0.18057709994111593,
+     "turnOffDeg": -0.02266315477570926,
+     "farthestShare": 0.9284816793096877,
+     "read": true
+    }
+   ],
+   "floorLight": 142.62519999999998
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 25094,
+   "tick": 24527,
+   "turned": 0.6944444444444444,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "a3cd1843d3d76ad0f7c215ce11f263c96ab498fc48a41ae3d79438f81e656000",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    564,
+    184,
+    802,
+    802
+   ],
+   "knight": [
+    400.642223206929,
+    400.52049408257733
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.6422232069267,
+      400.52049408257733
+     ],
+     "tip": [
+      559.5466896214325,
+      59.74876615679693
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    },
+    {
+     "root": [
+      400.64222320693125,
+      400.52049408257733
+     ],
+     "tip": [
+      241.73775679242544,
+      741.2922220083578
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 1,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 1,
+   "marked": 0,
+   "sweep": {
+    "from": 24478,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25045
+   },
+   "cellSha256": "44dad3d9c6da77bfda6c781add2cbf3977382d48bdd4faef034c7a597a556064",
+   "pixelsSha256": "d55dea72013a2e816c6d7d683fd47cfb0c3791282d7e118538a6f66d157211ae",
+   "twinPixelsSha256": "c9482359f887f89b18d26c0fe2f601b10744291cadce5329d55495f7d11c8f69",
+   "differPx": 88688,
+   "laidPx": 52222,
+   "laidNotDarkerPx": 48817,
+   "measured": [
+    {
+     "lengthPx": 376.0000000000012,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 23707,
+     "coreOwnPx": 1949.1840000000063,
+     "aheadPx": 0,
+     "strongPx": 1737,
+     "offLinePx": -0.3256666455615628,
+     "turnOffDeg": -0.07837869179083978,
+     "farthestShare": 0.9647031169064361,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0000000000013,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 24897,
+     "coreOwnPx": 1949.184000000007,
+     "aheadPx": 0,
+     "strongPx": 1990,
+     "offLinePx": -0.06708483951865288,
+     "turnOffDeg": -0.016601131425863606,
+     "farthestShare": 0.9294308115541599,
+     "read": true
+    }
+   ],
+   "floorLight": 142.4672
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-3-after.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 25119,
+   "tick": 24552,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.700000000000001,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "045107b5007a4b5dad42c01ac6e130e459f8fed1e7e096a8445895df5811df51",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    562,
+    162,
+    802,
+    802
+   ],
+   "knight": [
+    400.96190876781793,
+    400.7525937517038
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      394.83533303112654,
+      385.97202983341674
+     ],
+     "tip": [
+      660.7074827572687,
+      651.8441795595586
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      394.83533303112654,
+      385.97202983341674
+     ],
+     "tip": [
+      128.96318330498434,
+      120.09988010727471
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 24478,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 25045
+   },
+   "cellSha256": "edd2f935738d76b74c2d69aee4a683d1e2ee7d3ca78d19833c8c82dd1aa4a9d8",
+   "pixelsSha256": "525026c492829b53ab0633b7e1eb2eeefd8f73bea69dfead540dada7b1fc4847",
+   "twinPixelsSha256": "309b9aa511b5e7d43c5f798ffa9c29532a85a23d024fa71051bc64ef2cc948ab",
+   "differPx": 82941,
+   "laidPx": 9130,
+   "laidNotDarkerPx": 5690,
+   "measured": [
+    {
+     "lengthPx": 376.0000000000002,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2809,
+     "coreOwnPx": 682.2144000000004,
+     "aheadPx": 0,
+     "strongPx": 464,
+     "offLinePx": -0.5736515257609869,
+     "turnOffDeg": -0.11936760403308666,
+     "farthestShare": 0.9406638447288918,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000034,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2881,
+     "coreOwnPx": 682.2144000000006,
+     "aheadPx": 0,
+     "strongPx": 602,
+     "offLinePx": 0.7156713183997025,
+     "turnOffDeg": 0.02403129722952425,
+     "farthestShare": 0.9173720590272475,
+     "read": true
+    }
+   ],
+   "floorLight": 142.78740000000002
+  },
+  {
+   "file": "la1-5-wide-evolved-crowd-0-first.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 26913,
+   "tick": 26326,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "52975a53f9d1a65db3b11aa086f40e59886f9a5b0d87b86619e1c747fb58a602",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    576,
+    167,
+    800,
+    800
+   ],
+   "knight": [
+    400.04469398228275,
+    399.7323664731274
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.0446939822816,
+      399.7323664731274
+     ],
+     "tip": [
+      112.01198336954712,
+      641.4205077152662
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 33,
+     "marks": []
+    },
+    {
+     "root": [
+      400.04469398228275,
+      399.7323664731274
+     ],
+     "tip": [
+      688.0774045950184,
+      158.04422523098845
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 33,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 33,
+   "marked": 0,
+   "sweep": {
+    "from": 26326,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 26913
+   },
+   "cellSha256": "aaa922198c63f492b80659e469fca5563cef8c06b4e784800cd53692ccb22621",
+   "pixelsSha256": "270a77b873dda0137fb4a72c3e9641c67278cf7ae6e7df5a64add27127791edf",
+   "twinPixelsSha256": "00ce0dda1df55ec5b5f4b846a79ebc048da45a5ca8d20f9813e9950fbb467c17",
+   "differPx": 40475,
+   "laidPx": 20138,
+   "laidNotDarkerPx": 14115,
+   "measured": [
+    {
+     "lengthPx": 375.9999999999991,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 7032,
+     "coreOwnPx": 1949.1839999999956,
+     "aheadPx": 0,
+     "strongPx": 871,
+     "offLinePx": -0.23667837518419516,
+     "turnOffDeg": -0.04504777839421696,
+     "farthestShare": 0.9347888182532599,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 7083,
+     "coreOwnPx": 1949.1840000000002,
+     "aheadPx": 0,
+     "strongPx": 1082,
+     "offLinePx": -0.23917617245513167,
+     "turnOffDeg": -0.058568227891687974,
+     "farthestShare": 0.9163389042337614,
+     "read": true
+    }
+   ],
+   "floorLight": 140.0866
+  },
+  {
+   "file": "la1-5-wide-evolved-crowd-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 26953,
+   "tick": 26366,
+   "turned": 0.5694444444444444,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "ddf4c9adc3b1b735a24fcc18b1d85d5616bfe7e73c7c75ae51e9ebfecfb65756",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    574,
+    164,
+    800,
+    800
+   ],
+   "knight": [
+    399.86838547050274,
+    399.6742181945052
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      399.86838547050274,
+      399.6742181945052
+     ],
+     "tip": [
+      753.1928108860038,
+      271.07464430405355
+     ],
+     "halfPx": 20.0,
+     "touched": 2,
+     "inReach": 42,
+     "marks": []
+    },
+    {
+     "root": [
+      399.868385470505,
+      399.6742181945052
+     ],
+     "tip": [
+      46.54396005500166,
+      528.2737920849567
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 42,
+     "marks": []
+    }
+   ],
+   "touched": 2,
+   "inReach": 42,
+   "marked": 0,
+   "sweep": {
+    "from": 26326,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 26913
+   },
+   "cellSha256": "407a24c4b5787969ae3152412cb5019d54b00fef1f5c95496abcaf6d5f1fc7bb",
+   "pixelsSha256": "307a2cfab360bafb48d73be4cfb90885b76a8f7c4091c32d41ad4c9128b2c2b9",
+   "twinPixelsSha256": "9a3e81aa5a4fd72b71c86b4e68e3dbcb2f5c9f8d7facf0b57e2ad4354e2c25e5",
+   "differPx": 86573,
+   "laidPx": 51125,
+   "laidNotDarkerPx": 47768,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999966,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 22341,
+     "coreOwnPx": 1949.1839999999984,
+     "aheadPx": 0,
+     "strongPx": 2090,
+     "offLinePx": -0.03777246002040606,
+     "turnOffDeg": 0.026738441547617398,
+     "farthestShare": 0.9644826231201796,
+     "read": true
+    },
+    {
+     "lengthPx": 376.0000000000017,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 25208,
+     "coreOwnPx": 1949.184000000009,
+     "aheadPx": 0,
+     "strongPx": 1936,
+     "offLinePx": -0.030842026220323462,
+     "turnOffDeg": -0.002787208538670402,
+     "farthestShare": 0.9412356988134152,
+     "read": true
+    }
+   ],
+   "floorLight": 138.60920000000002
+  },
+  {
+   "file": "la1-5-wide-evolved-crowd-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 26968,
+   "tick": 26381,
+   "turned": 0.7777777777777778,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "f2525c7ffbc75399267b994f2bd984071d3b738c5eaa9e466db8ba76a649d090",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    568,
+    163,
+    800,
+    800
+   ],
+   "knight": [
+    400.3104220990572,
+    399.59617200674927
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.3104220990572,
+      399.59617200674927
+     ],
+     "tip": [
+      615.9751621670507,
+      707.5973406594101
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 40,
+     "marks": []
+    },
+    {
+     "root": [
+      400.3104220990572,
+      399.59617200674927
+     ],
+     "tip": [
+      184.64568203106137,
+      91.59500335408825
+     ],
+     "halfPx": 20.0,
+     "touched": 11,
+     "inReach": 40,
+     "marks": []
+    }
+   ],
+   "touched": 11,
+   "inReach": 40,
+   "marked": 0,
+   "sweep": {
+    "from": 26326,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 26913
+   },
+   "cellSha256": "9f5d1614a98a30f73de28dafe08e17e2838ffc207b891666e55a8d3fbf364471",
+   "pixelsSha256": "9717b27f989892a9c772260cf0cf285cf9c4d4c84c6465e2a39be3cf0ff0d0d8",
+   "twinPixelsSha256": "8d276b08f41ba6adea6da31194cd55a30a9989feda41c3f230323cbc74fa4465",
+   "differPx": 88508,
+   "laidPx": 51039,
+   "laidNotDarkerPx": 47916,
+   "measured": [
+    {
+     "lengthPx": 376.0,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 24319,
+     "coreOwnPx": 1949.1840000000002,
+     "aheadPx": 0,
+     "strongPx": 2156,
+     "offLinePx": 0.038984713597698756,
+     "turnOffDeg": 0.00947908068913701,
+     "farthestShare": 0.9439405441721697,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000153,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 23360,
+     "coreOwnPx": 1949.1840000000084,
+     "aheadPx": 0,
+     "strongPx": 2728,
+     "offLinePx": -0.8644911057863386,
+     "turnOffDeg": -0.24025077068338455,
+     "farthestShare": 0.9522763609670526,
+     "read": true
+    }
+   ],
+   "floorLight": 137.7376
+  },
+  {
+   "file": "la1-5-wide-evolved-crowd-3-after.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "crowd",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 26987,
+   "tick": 26400,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.699999999999999,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "038c0e967f60fbbc4b1356e8d715d0454ff0e195572adf9d3e7ca461a8921c21",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    554,
+    161,
+    800,
+    800
+   ],
+   "knight": [
+    400.05132240530975,
+    399.96536429397565
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      393.92474666861835,
+      385.1848003756886
+     ],
+     "tip": [
+      128.05259694247616,
+      651.0569501018308
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      393.92474666861835,
+      385.1848003756886
+     ],
+     "tip": [
+      659.7968963947606,
+      119.31265064954641
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 26326,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 26913
+   },
+   "cellSha256": "c13266212b6218a05950764cf2154b1488cd2dd66a0fc61c3819bb837b714136",
+   "pixelsSha256": "ffece649e1c23414ea95efdcdeb1052554458e3a18a1cadf3d6b585af6405590",
+   "twinPixelsSha256": "56aef52b3a4829d33b33142171cc2b00f23be580e03f901b74b5f238503d3bee",
+   "differPx": 84300,
+   "laidPx": 11071,
+   "laidNotDarkerPx": 7587,
+   "measured": [
+    {
+     "lengthPx": 376.00000000000045,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2589,
+     "coreOwnPx": 682.2144000000009,
+     "aheadPx": 0,
+     "strongPx": 1145,
+     "offLinePx": -0.049756006674421885,
+     "turnOffDeg": -0.007438470298459518,
+     "farthestShare": 0.9548573380399565,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000045,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 4998,
+     "coreOwnPx": 682.2144000000009,
+     "aheadPx": 0,
+     "strongPx": 735,
+     "offLinePx": -0.5632967293158898,
+     "turnOffDeg": -0.1190568877176189,
+     "farthestShare": 0.9614772631012433,
+     "read": true
+    }
+   ],
+   "floorLight": 139.01440000000002
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-0-first.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "first",
+   "n": 0,
+   "rank": 5,
+   "step": 28253,
+   "tick": 27646,
+   "turned": 0.013888888888888888,
+   "life": 72,
+   "lengthL": 4.700000000000009,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "172b7650537ecfb1c731e5b93b034d932ed3cdfe4a3cc85e95e860272e0690e8",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    582,
+    185,
+    802,
+    802
+   ],
+   "knight": [
+    400.55541753941543,
+    400.7992757821331
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.55541753941543,
+      400.7992757821331
+     ],
+     "tip": [
+      25.986211056918364,
+      368.02871650901363
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 18,
+     "marks": []
+    },
+    {
+     "root": [
+      400.55541753941543,
+      400.7992757821331
+     ],
+     "tip": [
+      775.1246240219125,
+      433.5698350552526
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 18,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 18,
+   "marked": 0,
+   "sweep": {
+    "from": 27646,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28253
+   },
+   "cellSha256": "3efab51bb25fcfbed174d08fabf41062682c78d18cb1bccb18f194cdab792a50",
+   "pixelsSha256": "93c3fee57ffdcbecec1435b3eb8a7ae71a4d8537264be523dcc47d4781d3ba32",
+   "twinPixelsSha256": "2f7a6d529f9f042c066efb7977b95d73f78802ab92f8e95a7535569c22b34ef7",
+   "differPx": 42058,
+   "laidPx": 22572,
+   "laidNotDarkerPx": 16578,
+   "measured": [
+    {
+     "lengthPx": 376.00000000000074,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 8449,
+     "coreOwnPx": 1949.1840000000038,
+     "aheadPx": 0,
+     "strongPx": 1532,
+     "offLinePx": -0.32273916285047655,
+     "turnOffDeg": -0.02486575443383713,
+     "farthestShare": 0.9258352541331036,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000074,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 8129,
+     "coreOwnPx": 1949.1840000000038,
+     "aheadPx": 0,
+     "strongPx": 1627,
+     "offLinePx": 0.010570478770899314,
+     "turnOffDeg": 0.010598898546270918,
+     "farthestShare": 0.9345102070159846,
+     "read": true
+    }
+   ],
+   "floorLight": 128.18439999999998
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-1-turn-a.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "turn-a",
+   "n": 1,
+   "rank": 5,
+   "step": 28264,
+   "tick": 27657,
+   "turned": 0.16666666666666666,
+   "life": 72,
+   "lengthL": 4.700000000000009,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "6897f581f7103e2209f42a5c3284b98e2d08a7e8409d772a28bfcd4e3874dff5",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    581,
+    178,
+    802,
+    802
+   ],
+   "knight": [
+    400.9996622527492,
+    400.5117184530634
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.9996622527492,
+      400.5117184530634
+     ],
+     "tip": [
+      212.99966225274738,
+      74.88616663011453
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 15,
+     "marks": []
+    },
+    {
+     "root": [
+      400.9996622527492,
+      400.5117184530634
+     ],
+     "tip": [
+      588.999662252751,
+      726.1372702760123
+     ],
+     "halfPx": 20.0,
+     "touched": 5,
+     "inReach": 15,
+     "marks": [
+      [
+       "Chain-Collar Lash",
+       "tell",
+       "box",
+       "chevrons",
+       11
+      ]
+     ]
+    }
+   ],
+   "touched": 5,
+   "inReach": 15,
+   "marked": 11,
+   "sweep": {
+    "from": 27646,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28253
+   },
+   "cellSha256": "9105e93465b23240fe620cbcf66a86cfd4a5157109e999e1270d0e1ff4d3bd4e",
+   "pixelsSha256": "5c7ff2c3af9fb224f37e1ed449d9065888740b06973e0c4b051634edcc1fe889",
+   "twinPixelsSha256": "1b223f32f2a1296e188d6dbaa657c3720ff82b130da31d3d256bbd728986083e",
+   "differPx": 85732,
+   "laidPx": 39939,
+   "laidNotDarkerPx": 35973,
+   "measured": [
+    {
+     "lengthPx": 376.00000000000085,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 25604,
+     "coreOwnPx": 1949.1840000000047,
+     "aheadPx": 0,
+     "strongPx": 2917,
+     "offLinePx": -1.1340622749362261,
+     "turnOffDeg": -0.28570296843170606,
+     "farthestShare": 0.9768351930959756,
+     "read": true
+    },
+    {
+     "lengthPx": 376.00000000000085,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 10213,
+     "coreOwnPx": 1949.1840000000047,
+     "aheadPx": 0,
+     "strongPx": 332,
+     "offLinePx": -1.4280452404688717,
+     "turnOffDeg": -0.20047981044210866,
+     "farthestShare": 0.9873249335382538,
+     "read": false
+    }
+   ],
+   "floorLight": 127.3292
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-2-turn-b.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "turn-b",
+   "n": 2,
+   "rank": 5,
+   "step": 28306,
+   "tick": 27699,
+   "turned": 0.75,
+   "life": 72,
+   "lengthL": 4.700000000000009,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "88f742181d4e87f5fc07721e76e53335d39a45819fb466922f454afcdb715068",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    582,
+    92,
+    802,
+    802
+   ],
+   "knight": [
+    400.56873824517925,
+    400.739658139366
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      400.56873824517925,
+      400.739658139366
+     ],
+     "tip": [
+      400.56873824517925,
+      776.7396581393659
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 4,
+     "marks": [
+      [
+       "Ram",
+       "tell",
+       "capsule",
+       "lane",
+       6
+      ]
+     ]
+    },
+    {
+     "root": [
+      400.56873824517925,
+      400.739658139366
+     ],
+     "tip": [
+      400.56873824517925,
+      24.739658139366043
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 4,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 4,
+   "marked": 6,
+   "sweep": {
+    "from": 27646,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28253
+   },
+   "cellSha256": "c8adb0630ec646637d87cb831607e944160b080b14ff0f7a0bcbea15abdcc4f7",
+   "pixelsSha256": "9307bad096b70769414e91ff558d337a4d885426996f57f2d9c86dd62ca27800",
+   "twinPixelsSha256": "fb01739e5fb4c0b9b7039e42c88770547004d6aeead3552efd2727a3d94b7555",
+   "differPx": 88605,
+   "laidPx": 48925,
+   "laidNotDarkerPx": 45533,
+   "measured": [
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 16864,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 703,
+     "offLinePx": 0.7159644187212103,
+     "turnOffDeg": 0.12352203067646457,
+     "farthestShare": 0.9514902709059416,
+     "read": true
+    },
+    {
+     "lengthPx": 375.99999999999994,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 28436,
+     "coreOwnPx": 1949.1839999999997,
+     "aheadPx": 0,
+     "strongPx": 4948,
+     "offLinePx": -2.1701933785664744,
+     "turnOffDeg": -0.5117183090951053,
+     "farthestShare": 0.9767012184557607,
+     "read": true
+    }
+   ],
+   "floorLight": 114.28059999999999
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-3-after.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "after",
+   "n": 3,
+   "rank": 5,
+   "step": 28327,
+   "tick": 27720,
+   "turned": null,
+   "life": 72,
+   "lengthL": 4.700000000000009,
+   "halfL": 0.25,
+   "replay": "out/work/ray/rides/ray-la1-5-wide-seed-20261202-none.json",
+   "replaySha256": "a828fae6a5b475b1c1457cc2c0da5d640c779f3b627041e565ede2e20836af1f",
+   "stillSha256": "5fff22410c7cbb6d3cffa11273b66a5123bf3fff284f7d894f75cae4f89dd76c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    580,
+    119,
+    802,
+    802
+   ],
+   "knight": [
+    401.421391322458,
+    400.7733735310385
+   ],
+   "pxPerL": 80.0,
+   "beams": [
+    {
+     "root": [
+      416.2019552407469,
+      394.64679779434596
+     ],
+     "tip": [
+      40.20195524074779,
+      394.64679779434596
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    },
+    {
+     "root": [
+      416.2019552407469,
+      394.64679779434573
+     ],
+     "tip": [
+      792.201955240746,
+      394.64679779434573
+     ],
+     "halfPx": 20.0,
+     "touched": 0,
+     "inReach": 0,
+     "marks": []
+    }
+   ],
+   "touched": 0,
+   "inReach": 0,
+   "marked": 0,
+   "sweep": {
+    "from": 27646,
+    "life": 72,
+    "beamCount": 2,
+    "firstStep": 28253
+   },
+   "cellSha256": "d7747d9c2975dd931376cfd7e2e73411abeea31f02b34f8e3eaad01d786efe47",
+   "pixelsSha256": "544425ebde4edacc465ef7ac1e4b334d7b65a3605fcf3d1b2cd9c738695ada86",
+   "twinPixelsSha256": "2c464718b370df81cd591960dabd93c288aefb083729b5ecb3257a386723ee50",
+   "differPx": 83163,
+   "laidPx": 7859,
+   "laidNotDarkerPx": 4611,
+   "measured": [
+    {
+     "lengthPx": 375.9999999999991,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2519,
+     "coreOwnPx": 682.2143999999985,
+     "aheadPx": 0,
+     "strongPx": 970,
+     "offLinePx": 0.03545758816039029,
+     "turnOffDeg": 0.0061619730403115235,
+     "farthestShare": 0.9380371150019886,
+     "read": true
+    },
+    {
+     "lengthPx": 375.9999999999991,
+     "halfPx": 20.0,
+     "laidInBoxWidenedPx": 2092,
+     "coreOwnPx": 682.2143999999985,
+     "aheadPx": 0,
+     "strongPx": 828,
+     "offLinePx": -0.25549344651964295,
+     "turnOffDeg": -0.05405344312889625,
+     "farthestShare": 0.9662182041469521,
+     "read": true
+    }
+   ],
+   "floorLight": 120.58699999999999
+  }
+ ]
+}

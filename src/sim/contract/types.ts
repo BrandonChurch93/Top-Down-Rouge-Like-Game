@@ -1130,7 +1130,7 @@ export type HazardShape = AnyShape | HoledShape;
  *    lane's. A reader that asks a mark whether it is a lane takes 'chevrons' with 'lane'
  *    (src/scenes/level/footprint.ts, CUT_BEHIND): the scene's line, in the round the word rides.
  * Each maker writes it, and the hash moves with it.
- * WRITER of 'chevrons': `'chevrons'` in src/sim/enemies/index.ts, src/sim/enemies/elites/play.ts, src/sim/boss/index.ts.
+ * WRITER of 'chevrons': `'chevrons'` in src/sim/enemies/index.ts, src/sim/enemies/elites/play.ts, src/sim/boss/index.ts, src/sim/boss/lords/warden.ts, src/sim/boss/lords/sovereign.ts.
  * T52 (the lead's ruling of Dec 6, 2026, 3:15 AM MT on the swept cone and his word of 3:29 AM MT; the marks'
  * painter's lines of 3:24 and 3:48 AM MT, written as sent):
  *  - 'sweep' and 'sweep.against': a cone whose tell a bright edge crosses (game-plan/ENEMIES-lords.md l.64,
@@ -1262,7 +1262,7 @@ export type HazardShape = AnyShape | HoledShape;
  * and its maker's line with it.
  * PICK (the order ct33 names the word and no place in the list): right behind 'dive', the ring's kin together; 'chevrons' stays the list's last word. To undo: take the word out, and its maker's line with it.
  * WRITER of 'dive': `kind: 'dive'` in src/sim/enemies/flier.ts.
- * WRITER of 'ticks': none yet (`kind: 'ticks'`).
+ * WRITER of 'ticks': `kind: 'ticks'` in src/sim/boss/index.ts.
  */
 export const DANGER_MARK_KINDS = ['cone', 'sweep', 'sweep.against', 'sweep.beam', 'sweep.head', 'sweep.against.head', 'cone.front', 'lane', 'ring', 'ring.front', 'dive', 'ticks', 'boltLine', 'fissure', 'clamp', 'stampede', 'teeth', 'patch', 'fuse', 'patch.cross', 'chevrons'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];

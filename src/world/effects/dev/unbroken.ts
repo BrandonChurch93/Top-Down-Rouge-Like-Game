@@ -15,7 +15,7 @@
 //     From the Bulwark: the shockwave and the block."; l.1100: "one wave round the knight (one per attack,
 //     not per foe). While couched, the shield blocks one enemy hit every `f_unbroken_block_every_s`
 //     (Shielded while galloping); not couched, it does not block."; l.1101: "Couched lane 6.0 L";
-//     l.1239: "Unbroken Charge as Lance and Bulwark"; l.1206: the six fusions hold their light down inside
+//     l.1239: "Unbroken Charge as Lance and Bulwark"; l.1208: the six fusions hold their light down inside
 //     a danger mark.
 //   game-plan/SOUND.md l.346 (W072): "the lance lands and the shield answers ... a deep plate-backed boom
 //     leaving on all sides with a warm ring of bronze inside it".
@@ -47,7 +47,7 @@ export interface ChargeWords {
   warm: boolean;
   /** The share of the block's flash that is gone; under 0: no block on this tick. */
   block: number;
-  /** The fusion's light held down inside a danger mark (BALANCE-weapons.md l.1206): the scene's sink does it for a painter that says the word. */
+  /** The fusion's light held down inside a danger mark (BALANCE-weapons.md l.1208): the scene's sink does it for a painter that says the word. */
   dim: boolean;
   /** The dark edge round the ready crescent (U7); absent: laid. `false`: the crescent as the sheet of Dec 5 showed it, for a still to be laid beside. */
   edge?: boolean;

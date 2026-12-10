@@ -99,7 +99,8 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
  *    rule that stands meets it (a claim that waits for its place, `own.claim`, has no footprint yet);
  *  - "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host
  *    another instance (any intersection of shapes counts as the same site)": no site at rest meets it;
- *  - "or obscure another mark": no mark of an attack in its tell meets it;
+ *  - "or obscure another mark": no mark of an attack in its tell meets it, and no slowing patch of no
+ *    rule that waits or stands;
  *  - the lead's ruling of Dec 3, 2026, 11:34 AM MT: a hazard with effect 'solid' (contract 3B: ground that
  *    will stand, or stands, as a solid), in its tell or live, bars the site whether or not it carries a
  *    rule's name, and whoever laid it.
@@ -149,8 +150,16 @@ export function siteFree(state: State, footprint: HazardShape): boolean {
       } else if (h.own['claim'] !== true && meets(h.shape)) return false;
       continue;
     }
-    // A mark of an attack in its tell: one that hurts. Of the marks with an effect, 'solid' is barred above;
-    // 'none' and 'slow' of no rule are no attack's mark and bar nothing.
+    // A slowing patch of no rule that waits or stands (an elite's own, ENEMIES-elites.md l.143, the Hex-Cross
+    // Root Glyph: "no overlap ... 1.16 L to a solid or another patch"): a mark on the ground, and an effect
+    // laid over it obscures it (l.519; Land 2's team, Dec 9, 2026, MEASURED by a ride of LA2.6: a Thorn
+    // Archer's snag laid over the Witch's glyph while it stood).
+    // PICK (l.519, "or obscure another mark", names no phase of the mark; a patch is a mark for as long as
+    // it is on the ground, its live time as its tell): it bars while it waits and while it stands, and where
+    // the two shapes meet, as the marks below. To undo: this one line.
+    if (h.effect === 'slow' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;
+    // A mark of an attack in its tell: one that hurts. Of the marks with an effect, 'solid' is barred above
+    // and 'slow' in the line before; 'none' of no rule is no attack's mark and bars nothing.
     if (h.phase === 'tell' && h.effect === undefined && meets(h.shape)) return false;
   }
   return true;

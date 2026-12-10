@@ -1,0 +1,22 @@
+{
+  "part": "fx-cathedral",
+  "pack": "common",
+  "size": {
+    "px": 400,
+    "setting": "f_cathedral_smoke_radius_L",
+    "times": 1.65,
+    "closer": "field_zoom_start"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "smoke",
+      "file": "pieces/smoke.png",
+      "from": "original/t3_curls.png"
+    }
+  ]
+}

@@ -2,6 +2,140 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 55, second half: D6 CURED, the glyph's site rests with the module (Dec 9, 2026, 6:55 PM MT, clock read)
+
+OVER WHAT: the enemies builder's ONE sha 2e38a8a59eec77807fd60c078df157a1c2320568 (agent/enemies-lands),
+merged under agent/land-2 at fa723e9e (the lead's ld2f and ld2g; the join as the enemies builder worded it at
+6:34 PM MT). His sha lifted the D6 mark and row of tests/lands/la2/level-6-kiter.test.ts; this sha lifts the
+mark and row of my own test.
+THE CURE: src/sim/enemies/elites/play.ts, seedPatch: a patch that is not the land's rule's own (the Elder
+Briar Witch's Hex-Cross Root Glyph) lays its site's rest with the module too, by the land's own `restSite`
+(src/sim/enemies/landrule.ts, now from lands/shared.ts), under the glyph's name, from the glyph's end. The
+bag's note stays (her own next glyph reads it). One line of code and its comment; no number typed (the
+rest's length is the module's).
+THE TESTS: tests/sim/enemies/elites/glyph-site-rest.test.ts is a plain test (name without EXPECTED FAIL, row
+out of tests/tools/skips.list.ts). tests/sim/enemies/elites/bed.ts gains `restsOf`; module.test.ts,
+soak.test.ts and sixteen-loop.test.ts count a site at rest apart from a live hazard where they counted the
+elite's hazards (the rest is a hazard of the state that shows, slows and hurts nothing).
+MEASURED (6:38 to 6:54 PM MT, on the tree of this sha and the next one together, one run after the other):
+- tsc exit 0.
+- tests/sim/enemies/elites whole: 59 files, 2749 passed, 1 skipped, 0 failed (6:38 to 6:39 PM).
+- the nine files that read a site's rest or a patch (tests/sim/contract/mark-patch-cross, tests/sim/enemies/
+  host-rest, land-frame, lingering-bile, patch-word, sand-ridges, toad, tests/world/marks/footprints, patch)
+  with tests/tools/skips.test.ts, writers-named, plunderer and three of tests/lands/la2: 15 files, 195
+  passed, 2 expected fail (D8 and D9 of Land 2, new), 0 failed.
+- the 17 level files of tests/lands/la2, three side by side: 17 files exit 0, 165 passed, 1 expected fail (D2,
+  level 4's order), 0 failed; level-6-kiter 7 passed with the D6 clause plain.
+- node tools/skips.mjs --check exit 0.
+NOT RUN: the rest of tests/sim/enemies, tests/scenes, tests/capture, the bots, the whole npm test, build.
+UNKNOWN: whether a stored ride holds a cast of the glyph: the rest is one more hazard of the state from the
+glyph's end, so a stored hash of a ride with a glyph moves. No stored file is touched here. Told to the
+capture builder.
+
+## ELITES 55, first half: D6's failing test of its own, as an expected fail until the cure (Dec 9, 2026, 5:46 PM MT, clock read)
+
+THE DIFFERENCE (D6 of Land 2, the keeper's row O2392; game-plan/ENEMIES-behaviours.md l.523,
+ENEMIES-elites.md l.143): the site of the Elder Briar Witch's Hex-Cross Root Glyph rests in her bag alone
+(play.ts `seedPatch`), where only her own next glyph reads it; the land's rule asks the module's reader
+(src/sim/enemies/landrule.ts `siteFree`), which reads the module's mark of a site at rest (`restSite`). So
+a regular's Briar Snag is taken on the glyph's site inside the site's rest.
+
+THE TEST: tests/sim/enemies/elites/glyph-site-rest.test.ts, 2 tests on a bed of the hand (one cast, then on
+to the rest's end): (1) on every tick from the glyph's end for the rest's length, `siteFree` says no to a
+snag's disc on the glyph's middle and to one that only meets it, yes to one clear of it, and yes on the
+middle on the tick the rest is over; (2) the rest shows nothing, slows nothing, hurts nothing and takes no
+slot of the snags' count. MEASURED as a plain test (between 5:31 and 5:45 PM MT by the la2 ride's log; no clock read at the run): (1) RED for its own reason ("a snag on the
+glyph's middle, 0 ticks after the glyph's end (the rest is 90): expected true to be false"); (2) passes
+(nothing rests today, so it guards the cure and proves nothing yet). COMMITTED AS AN EXPECTED FAIL (R47),
+EXPECTED FAIL D6, with its row in tests/tools/skips.list.ts (owner elites_builder, lifts O2392): the lead's
+order puts the cure after the enemies builder's one sha (D1, D3, D4) is under this line, because that sha
+lifts the D6 mark of tests/lands/la2/level-6-kiter and a cure before it would red that mark.
+
+MEASURED: the file and tests/tools/skips.test.ts: 2 files passed, 15 passed, 1 expected fail; node
+tools/skips.mjs --check exit 0 (157 rows); tsc --noEmit exit 0. Over 649470c3 (ELITES 54), 5:29 to 5:44 PM
+MT, niced, three lanes: tests/lands/la2 17 files, 17 exit 0; 132 tests: 115 passed, 17 expected fails, 0
+failed, 0 skipped (as on 08ce9852).
+NOT DONE: the cure (one call of `restSite` where the glyph is laid). NOT RUN: the whole elites folder over
+this commit (a new test file and a row; no file of src moved), the whole npm test, build.
+NOTED, not done (the data builder's mail of 5:29 PM, no order): the six summoned children's names typed in
+cards.ts can be read from views.eliteSummons once agent/data-views 4e5452e1 is on main; a sha of its own.
+
+## ELITES 54: the two readers that filled a hazard's hole (the keeper's row O2022), and the lanes' pick written with its reason (row O317) (Dec 9, 2026, 5:28 PM MT, clock read)
+
+THE ROW (O2022, the keeper's words, STATED): "to say, for each of the two readers, whether it stays filled
+by its why and which test holds it with a shape that has a hole, or to turn it red first". Both are in
+src/sim/enemies/elites/play.ts; the contract's word is src/sim/contract/shapes.ts `wholeOf`.
+
+1. `placeOf` (where a mark's beat is heard, the middle of the mark): STAYS FILLED. Its why: "the hole
+   moves no middle". No card of this hand lays a holed shape today (STATED by reading cards.ts: every
+   `make` gives an AnyShape), but Hazard.shape is the contract's field and may be holed while a mark
+   stands. HELD NOW by tests/sim/enemies/elites/hole-readers.test.ts (new, 1 test, a time limit of its
+   own): the plain Judgement Halberd-Cross on twin beds, each arm of one twin given a hole round its own
+   middle on the tick it is laid; each strike beat's place is the whole arm's middle and is the plain
+   twin's. MEASURED: green as the file stands; RED with the fill taken out of `placeOf` for one run
+   ("the strike of hazard 1: its place, x: expected undefined to be close to ..."), then put back.
+2. `shown` (whether a tell lies whole in the window): TURNED. It is asked only of shapes this hand makes
+   itself before they are hazards (`paintedOf`, a pool, a felled veteran's ring). It and `paintedOf` now
+   take and give an AnyShape and it fills nothing; tsc holds that no holed shape reaches it. There is no
+   run of it with a hole, so no test of a hole: the type is what holds it. No behaviour moved (MEASURED
+   only as: the folder's tests below pass unchanged).
+
+MEASURED (5:26 to 5:28 PM MT, niced): tests/sim/enemies/elites/ 58 files, 58 passed; 2748 tests: 2747
+passed, 0 failed, 1 skipped (the one of glamour-pair that stood before); tsc --noEmit exit 0.
+NOT RUN: the whole npm test, npm run build, the riders' expected file, the stored rides, the app's rides.
+No number of the game typed; no pick of the game; the test's time limit is a pick of the test (the least
+the lead's rule names for a reader, marked in the file).
+
+ROW O317 (the lanes), the keeper's word: "YOUR PICK STANDS: build on it and write it with its reason in
+your record". THE PICK, as built since ELITES 5 (code e015b10f; cards.ts `lane`): every lane, strip and
+lash of the sixteen cards is a capsule as wide as its card's width, SET IN by half that width at both
+ends. ITS REASON: a card's plan line gives a length and a width from the elite's body, and a mark may
+hurt nowhere the plan's length does not reach: set in, the capsule reaches nothing behind its origin and
+nothing past the card's far end (measured in the section "MEASURED by me, by a test file made for the
+measure" below: 0.0000 L past either end, tell and life), while a capsule not set in would reach half a
+width past both. What it costs, said there too: the four corners fall short of the card's rectangle by
+(the root of two less one) times half the width. The shots are disks and not lanes (BUILD-28, 2). What
+undoes it: a hazard that may hold the contract's box for a lane, square at its ends; one function
+(`lane`) is the place. Nothing of work/PICKS.md written by me.
+
+## ELITES 53: the veteran Judicator's Star-Turn after a Cross that landed, found by Land 8 (Dec 9, 2026, 4:37 PM MT, clock read)
+
+FOUND BY the team of Land 8 (/root/cards_chests_builder, 4:10 PM; their tests/lands/la8/judicator-ride.test.ts
+at d2d8b606 on agent/land-8, a ride of LA8.6): the Star-Turn's tell beats name marks that stand on no step
+and no arm of it strikes. game-plan/ENEMIES-elites.md l.521 ("Heavy once") and l.525 ("a fresh 0.95 s tell
+... Hit once, 4 Strike keys").
+
+THE CAUSE, read and then MEASURED: in src/sim/enemies/elites/cards.ts the veteran's Star-Turn (the Cross's
+second act) laid its four arms under the Cross's own group of one hit. The contract's H2
+(src/sim/contract/types.ts, Hazard.group: "a mark laid under the same number after the hit landed is spent
+from its first tick") and this hand's own count (play.ts `tend`) then spent the star on the tick it was
+laid whenever the Cross had hit the rider. The trims' own tests ride a bed with no rider to be hit, so
+they did not see it. No other card of the sixteen, plain or veteran, shares a group across two acts
+(MEASURED by the new test's first clause).
+
+RED FIRST: tests/sim/enemies/elites/judicator-star-after-hit.test.ts, 3 tests, MEASURED 3 failed of 3
+without the cure, each for its own reason ("act 1 lays under group 1 of an act before it"; "the
+Star-Turn's arms that stood on a tick: expected +0 to be 4", twice). Committed alone, red, before the cure.
+
+THE CURE: the star's marks go under a group of their own (one word of cards.ts and its comment). MEASURED
+with it: tests/sim/enemies/elites/ 57 files, 57 passed; 2747 tests: 2746 passed, 0 failed, 1 skipped (the
+one of glamour-pair that stood before); tsc --noEmit exit 0. The whole folder was run once before the
+test's last form (56 files passed, the new file red on a clause of MINE that was wrong: a hit that lands
+on the first live tick spends the four arms on that tick, so they are not seen live after the step; the
+clause now holds the whole tell tick by tick and the hit on the tick the tell ends, and a second ride
+where he stays between the arms holds the arms live their whole strike).
+
+NOT CURED BY THIS, and why (STATED by reading, not measured): Land 8's FIRST clause, "every strike beat of
+the Cross names a mark that stands on the step it is said". The rider spends every live mark of a group
+on the tick its hit lands (H2; src/sim/rider/words.ts), which is the strike's first tick, so a strike
+beat said on that step names marks already spent at the step's end. That is the contract's rule and the
+beat's timing, not this card.
+
+NOT RUN: the whole npm test, npm run build, the riders' expected file, the stored rides, the app's rides,
+Land 8's own test (their folder is not on my line). STATED, not measured: a stored ride in which a veteran
+Judicator's Cross lands on the rider may move, since the star now stands and can hit. No stored file
+changed by me; src/data/MANIFEST.json not moved.
+
 ## ELITES 52: ELITES 50 and 51 as ONE sha over the T55 trial head; the stored rides that move on that tree; a judged ride that moves on the trial head itself (Dec 6, 2026, 11:05 PM MT, clock read)
 
 THE CODE SHA 848e1b8bd72df07f7e8d5509b12a552a8f9b2e04 on agent/elites: the merge of trial/t55

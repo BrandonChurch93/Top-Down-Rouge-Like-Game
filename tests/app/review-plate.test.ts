@@ -4,6 +4,11 @@
 // windows ... I CHANGE THAT PICK: the block stands on the kits own shade or plate (no new form drawn, a piece the
 // kit already holds), wide enough for its caption and rows, so that every row reads over the painting in the four
 // windows. In the play copy alone; the shipped Title does not move by a pixel."
+// THE PLATE LIES OVER NO PICTURE (the lead's order of Dec 9, 2026, 1:35 AM MT, sa9 (b); row O2207, marked for the
+// first ten minutes: a ride left by closing the page, and a private window, are things of a first day): "on the
+// upright phone the plate lies over a picture in 11 carried files of Main and 7 of the Title ... The cure: where
+// the block is laid the plate lies over no picture, in every carried file; your pick how (another place, a
+// narrower plate, or the block left off where no room holds it; say which and its undo)".
 // No number of the game is typed here: the plate's part, the kit's list of parts, the register, the inset of the
 // kit and the design box are read.
 import '../ui/fit/limit-loop';
@@ -20,7 +25,7 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
 import { kitInset } from '../../src/ui/sheet-inset';
 import { designBox } from '../../src/ui/window-rule';
-import { READS_FILES_MS } from '../ui/fit/patience';
+import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
 import { layoutsOf } from '../ui/fit/walk';
 import { composed, layoutFile, makeCore, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
@@ -34,6 +39,7 @@ const file = doorFile as unknown as {
   zoomControl(row: number): string;
   zoomCaption(chosen: number | null): string;
   ZOOM_CAPTION_NAME: string;
+  REVIEW_NAME: string;
   /** The name of the plate's element, and the part of the kit it is. */
   ZOOM_PLATE_NAME?: string;
   ZOOM_PLATE_PART?: string;
@@ -157,24 +163,61 @@ describe('the review door\'s choice on its plate (O2155): the fresh Title of the
 
 describe('the review door\'s choice on its plate (O2155): every file of the Title and of Main', () => {
   const laid = file.reviewDoor();
+  // The Main a first day meets (a first ride ended, none kept to resume; the moment is the core's own word): the
+  // choice stands on it in the four windows, clear of every picture.
+  for (const window of WINDOWS) {
+    it(`main_menu, ${window}: the Main a first ride that was ended leaves holds the choice, over no picture`, () => {
+      const core = createCore({ window: windowOf(window), seed: SEED, review: laid as never });
+      // The road of a first day: the first ride, ended from its Pause, and Main from where the end leaves the player
+      // (the result's own door where a result stands).
+      core.act('menu.title.ride');
+      core.step();
+      for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+      if (core.screen().id !== 'main_menu') expect(core.act('run.result.main_menu')).toBe('screen');
+      const screen = core.screen();
+      expect(screen.id).toBe('main_menu');
+      const family = core.layout().family;
+      const out = laid.lay(layoutFile('main_menu', screen.moment!, family), screen, (other) => { try { return layoutFile('main_menu', other, family); } catch { return null; } });
+      const { plate, caption, rows } = blockOf(out);
+      expect(caption, `${window}: the caption on ${screen.moment}`).toBeDefined();
+      expect(rows.every((r) => r !== undefined), `${window}: every row`).toBe(true);
+      const pictures = out.elements.filter((el) => el.picture !== undefined && el.box !== undefined);
+      for (const piece of [plate, caption, ...rows]) if (piece !== undefined) expect(pictures.filter((el) => hits(boxOf(piece), boxOf(el))).map((el) => el.name), `${window}: pictures under ${piece.name}`).toEqual([]);
+    }, RIDES_LOOP_MS);
+  }
   for (const screen of ['title', 'main_menu']) {
     it(`${screen}: where the plate stands it holds the block as the order asks; where the block stands without it, the file is named`, () => {
-      const plated: string[] = [], bare: string[] = [], none: string[] = [], tight: string[] = [], overPicture: string[] = [];
+      const plated: string[] = [], bare: string[] = [], none: string[] = [], tight: string[] = [], overPicture: string[] = [], bareOverPicture: string[] = [], leftOff: string[] = [];
       for (const held of layoutsOf(screen)) {
         const at = momentOfName(held.name);
         if (at === null) continue;
         const out = laid.lay(held.file, { id: screen, moment: at.moment }, siblingOf(screen, held));
         const { plate, caption } = blockOf(out);
-        if (caption === undefined) { expect(plate, `${held.name}: no plate without its block`).toBeUndefined(); none.push(held.name); continue; }
-        if (plate === undefined) { bare.push(held.name); continue; }
+        if (caption === undefined) {
+          expect(plate, `${held.name}: no plate without its block`).toBeUndefined();
+          none.push(held.name);
+          // The door stands in the file (its line is laid) and the choice does not: the block was left off.
+          if (out.elements.some((el) => el.name === file.REVIEW_NAME)) leftOff.push(held.name);
+          continue;
+        }
+        const pictures = out.elements.filter((el) => el.picture !== undefined && el.box !== undefined);
+        if (plate === undefined) {
+          bare.push(held.name);
+          const words = [caption, ...blockOf(out).rows.filter((r) => r !== undefined)];
+          if (words.some((w) => pictures.some((el) => hits(boxOf(w!), boxOf(el))))) bareOverPicture.push(held.name);
+          continue;
+        }
         judgePlate(out, held.name);
         plated.push(held.name);
         const rows = blockOf(out).rows;
         if (boxOf(rows[0]!)[Y] - (boxOf(caption)[Y] + boxOf(caption)[H]) < HAIR) tight.push(held.name);
-        if (out.elements.some((el) => el.picture !== undefined && el.box !== undefined && hits(boxOf(plate), boxOf(el)))) overPicture.push(held.name);
+        if (pictures.some((el) => hits(boxOf(plate), boxOf(el)))) overPicture.push(held.name);
       }
-      console.log(`review door's plate: ${screen}: the block on its plate in ${plated.length} files; the block with no plate in ${bare.length}: ${bare.join(', ')}; no block in ${none.length}; the caption on the rows with no gap in ${tight.length}: ${tight.join(', ')}; the plate over a picture in ${overPicture.length}: ${overPicture.join(', ')}`);
+      console.log(`review door's plate: ${screen}: the block on its plate in ${plated.length} files; the block with no plate in ${bare.length}: ${bare.join(', ')}; no block in ${none.length}; the caption on the rows with no gap in ${tight.length}: ${tight.join(', ')}; the plate over a picture in ${overPicture.length}: ${overPicture.join(', ')}; the block with no plate over a picture in ${bareOverPicture.length}: ${bareOverPicture.join(', ')}; the block left off beside the door's line in ${leftOff.length}: ${leftOff.join(', ')}`);
       expect(plated.length).toBeGreaterThan(0);
+      // O2207: where the block is laid, the plate lies over no picture, in every carried file; nor do the words of a block with no plate.
+      expect(overPicture, `${screen}: the plate over a picture`).toEqual([]);
+      expect(bareOverPicture, `${screen}: the block with no plate over a picture`).toEqual([]);
     }, READS_FILES_MS);
   }
 });

@@ -1,0 +1,87 @@
+{
+ "made": "fx-eagle/cut.py; one take (RECIPE.md)",
+ "take": "original/t1_eagle_dive.png",
+ "sha256": "54038ce6d72f8b58d50b60943fedf4ffbbb5f8d639a04aaa3962cdc23ea571e2",
+ "takePx": [
+  1254,
+  1254
+ ],
+ "paintBox": [
+  8,
+  0,
+  1223,
+  1214
+ ],
+ "paintOnTheToolsEdgePx": {
+  "top": 17,
+  "bottom": 0,
+  "left": 0,
+  "right": 0
+ },
+ "solidPaintOnTheToolsEdgePx": 0,
+ "topRowsThinned": 16,
+ "file": "pieces/dive.png",
+ "fileSha256": "bbca6c1d489bdeaf2376420886fc101135e2c7c59d2fa53865f469aad84ea3c3",
+ "frame": [
+  1215,
+  1214
+ ],
+ "solidAreaPx": 697209,
+ "middlePx": [
+  656.6,
+  578.5
+ ],
+ "farthestSolidPaintPx": 742.9,
+ "rim": 0.04,
+ "wider": 1.3,
+ "partRadiusPx": 595.27,
+ "beakPx": [
+  1200.5,
+  987.4
+ ],
+ "ownRad": 0.64471,
+ "ownSays": "the turn of the line from the middle of the paint to the beak in the picture, radians clockwise on the screen from the picture's right",
+ "edge": {
+  "look": "a soft light: at its most on the outline, whole nowhere",
+  "peak": 0.85,
+  "reach": 0.19,
+  "under": 0.03,
+  "bright": 250,
+  "rim": {
+   "file": "pieces/rim.png",
+   "fileSha256": "65e6fc9e888783fb0810508eb2eaf27ed3996847309a3fccb091b4bebbf16fb4",
+   "frame": [
+    1447,
+    1446
+   ],
+   "pad": 116,
+   "anchorPx": [
+    772.6,
+    694.5
+   ],
+   "colour": "0xd697ff",
+   "colourOf": "assets-src/fx-eaglebolt/pieces/strike.png",
+   "colourOfPx": 69550
+  },
+  "falcon-rim": {
+   "file": "pieces/falcon-rim.png",
+   "fileSha256": "d678d4f707cade7985937cf9d816081e10113c60d5a3ad08724f1b86520109d2",
+   "frame": [
+    1099,
+    1108
+   ],
+   "pad": 116,
+   "anchorPx": [
+    590.4,
+    540.6
+   ],
+   "colour": "0x7fd7ff",
+   "colourOf": "assets-src/fx-bell/pieces/strike.png",
+   "colourOfPx": 6817,
+   "outlineOf": "assets-src/fx-falcon/pieces/dive.png",
+   "outlineSha256": "bcbbacada68831a32dca4bd9a15ce848cdb2cd1f336cf59627826e62195e6dda",
+   "falconPartPx": 337.75,
+   "scaled": 1.762457
+  }
+ }
+}

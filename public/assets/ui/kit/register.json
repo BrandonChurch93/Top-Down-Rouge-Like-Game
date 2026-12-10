@@ -322,9 +322,13 @@
       "from": "assets-src/ui-kit/original/takes/title_wide_t1.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
@@ -349,9 +353,13 @@
       "from": "assets-src/ui-kit/original/takes/title_ipad_t3.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
@@ -402,9 +410,13 @@
       "from": "assets-src/ui-kit/original/takes/title_wide_t1.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
@@ -429,9 +441,13 @@
       "from": "assets-src/ui-kit/original/takes/title_tall_t7.png",
       "asked_by": [
         "abandon_confirm",
+        "delete_save",
+        "import_save",
         "main_menu",
+        "remap_keys",
         "resume_panel",
         "save_notices",
+        "settings",
         "title"
       ],
       "hold": "menus"
@@ -3977,7 +3993,7 @@
       "hold": "run"
     },
     "icon.guide_arrow.elite": {
-      "file": "kit/icon.guide_arrow.elite.webp",
+      "file": "kit/icon.guide_arrow.elite.png",
       "size": [
         112,
         112
@@ -4003,7 +4019,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "icon.hits_taken": {
       "file": "kit/icon.hits_taken.png",
@@ -7452,7 +7468,7 @@
       "hold": "over"
     },
     "scroll.thumb": {
-      "file": "kit/scroll.thumb.webp",
+      "file": "kit/scroll.thumb.png",
       "size": [
         36,
         127
@@ -7480,7 +7496,39 @@
       "asked_by": [
         "world_map"
       ],
-      "hold": "menus"
+      "awaited_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "chest",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "controller_lost",
+        "credits",
+        "defeat",
+        "delete_save",
+        "end_run_confirm",
+        "evolution",
+        "fusion",
+        "import_save",
+        "land_view",
+        "leave_prompt",
+        "loadout",
+        "outfitter",
+        "pause",
+        "refund_confirm",
+        "remap_keys",
+        "restart_confirm",
+        "resume_panel",
+        "save_notices",
+        "settings",
+        "stable",
+        "store",
+        "teach_captions",
+        "upgrades",
+        "victory"
+      ],
+      "hold": "run"
     },
     "scroll.track": {
       "file": "kit/scroll.track.webp",
@@ -7916,6 +7964,43 @@
         "chest"
       ],
       "hold": "run"
+    },
+    "section.strip.iron.tall.bare": {
+      "file": "kit/section.strip.iron.tall.bare.webp",
+      "size": [
+        1896,
+        230
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1896,
+        "h": 230
+      },
+      "kind": "plate",
+      "caps": [
+        153,
+        153
+      ],
+      "status": "not approved",
+      "bound": "KIT 120. THE CHEST'S RIBBON WITH NO RIVETS: a WORKING PICTURE, NOT APPROVED (the look sample's line chest.282, the second screens helper's ask of Dec 9, 2026, 2:09 PM MT: the approved picture of the chest shows its ribbons with no rivets, and the kit's three ribbons all carry two; the lead's yes of 2:15 PM MT, (B): \"a working picture by script, marked not approved, no generated take ... It stays a working look under the guard until Brandon approves the look sample\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the tall chest ribbon `section.strip.iron.tall` (KIT 71: the kept ribbon made higher of its own px; its `take` is this row's, the kit's own picture under original/, which stays as it came) with the field of another stretch of itself, in its own rows, laid over each stud and its shade by assets-src/ui-kit/bare/make.py, joined along the cut on which the two differ least (the tall ribbon's own first step, tall/ribbon.py); every px outside the two ends is the tall ribbon's where it stood, no alpha moves, and its caps are the tall ribbon's (held by the make). No layout names it and no code lays it yet: the chest's binder or the composer's table of tall kinds is to lay it in the place of `section.strip.iron.tall` on the chest (pipeline/art/ui_kit.mjs `LAID_BY_CODE`), and until that rev it is let go at a land's load (`NOT_DRAWN_YET`). Its face is measured on its own picture (faces/faces.json, faces/insets.json).",
+      "take": "original/section.strip.iron.webp",
+      "face": [
+        49,
+        22,
+        49,
+        24
+      ],
+      "face_inset": [
+        38,
+        37
+      ],
+      "from": "assets-src/ui-kit/original/section.strip.iron.webp",
+      "asked_by": [],
+      "awaited_by": [
+        "chest"
+      ],
+      "hold": "menus"
     },
     "slot": {
       "file": "kit/slot.webp",
@@ -8841,7 +8926,9 @@
       "gloss_at": 0.37,
       "gloss_strength": 1,
       "proposal": "by code (G22 way 5), flat with a gloss band (P2C-41 (g), Dec 1, 2026). Colours: the lead's, from the kit comparer's read (THIRD-LIST.md T2): (6, 165, 239) with a gloss band 1.8 pt of (170, 255, 255). Where the band stands: MEASURED by the compose tool builder on UI56-1 take 2 (clean, 852 by 1846), experience bar, x 49 to 149: the fill is rows 17 to 30 (14 px, 6.5 pt), the gloss rows 19 to 24 with its weight 3.9 px (0.28 of the height) about row 21.2 (0.37 of the height from the top). PROPOSAL: a flat band of that height there; the painted one has soft edges. Before: a ramp #0B91D4 to #0B7AB5, gloss #8AE0FE",
-      "status": "not judged"
+      "status": "kept by the lead",
+      "ruled": "the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper's sheet (his mail kt5 of 3:00 PM MT): \"the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent\"",
+      "record_status": "not judged"
     },
     "bar.fill.gold": {
       "kind": "ramp",
@@ -8866,7 +8953,9 @@
         ],
         "what": "the compose tool's own value for a ramp whose row of the record names none"
       },
-      "status": "not judged"
+      "status": "kept by the lead",
+      "ruled": "the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper's sheet (his mail kt5 of 3:00 PM MT): \"the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent\"",
+      "record_status": "not judged"
     },
     "bar.fill.red": {
       "kind": "ramp",
@@ -8874,7 +8963,10 @@
       "bottom": "#B00806",
       "gloss": "#E00C08",
       "flat": true,
-      "gloss_strength": 0
+      "gloss_strength": 0,
+      "status": "kept by the lead",
+      "ruled": "the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper's sheet (his mail kt5 of 3:00 PM MT): \"the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent\"",
+      "record_status": "not judged"
     },
     "bar.fill.steel": {
       "kind": "ramp",
@@ -8883,7 +8975,9 @@
       "gloss": "#AEB6BD",
       "gloss_strength": 0,
       "proposal": "by code, added on Dec 2, 2026, 4:49 AM MT (PROPOSAL of Project Planner, 3:05 AM MT, Dec 2, 2026: a ramp so the tool cuts the steel to the well of its track, \"well\": true, as it cuts the other fills). Colours: PROPOSAL: the two the Boss writer draws by code today (screens/boss_bar.py, INK steel: linear-gradient(#aeb6bd, #6f7880)), top to bottom, no gloss. No steel fill is MEASURED on a painting, and the kit holds no steel fill piece to bind (the names under references/kit/ on main at 4dae2c7e)",
-      "status": "not judged"
+      "status": "kept by the lead",
+      "ruled": "the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper's sheet (his mail kt5 of 3:00 PM MT): \"the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent\"",
+      "record_status": "not judged"
     },
     "button.tool.spent": {
       "kind": "dashed",
@@ -8897,7 +8991,9 @@
       "content": "#A09E9A",
       "painted_as": "disabled",
       "proposal": "by code (RULINGS-G2 P2C-131 (c), Dec 1, 2026): a dashed outline with rounded corners and a see-through dark face. Colours MEASURED by the compose tool builder on lead/kit-redraw/order_crops/button.tool.spent.webp: the dashes (213, 211, 206); the face (33, 31, 27) over a ground of (11, 10, 2), which \"face\" at \"face_alpha\" gives back over that ground (the pair is a PROPOSAL: one crop cannot say how see-through the face is); \"content\": the words and the picture on it as the crop has them, (160, 158, 154), for the library. Sizes: the line 1 pt (the lead: about 1 px at the painting's size); on the crop the line is about 2.5 px, a dash 14, a gap 10 to 11, the corner about 12, so the dash, the gap and the radius are 5.5, 4 and 5 times the line (PROPOSAL). Changed on Dec 2, 2026, 4:49 AM MT: \"face\" #211F1B (the face MEASURED on the crop, (33, 31, 27)) and \"face_alpha\" 1, so the plate lets nothing through (PROPOSAL of Project Planner, round 3 read, chest, 1, 2:57 AM MT, Dec 2, 2026). Before: \"face\" #282622, \"face_alpha\" 0.75",
-      "status": "not judged"
+      "status": "kept by the lead",
+      "ruled": "the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper's sheet (his mail kt5 of 3:00 PM MT): \"the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent\"",
+      "record_status": "not judged"
     },
     "icon.arrow": {
       "kind": "glyph",

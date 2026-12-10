@@ -1,11 +1,12 @@
-// THE BORDER AND ITS REASON (the lead's ruling of Dec 5, 2026, 1:50 PM MT, bound (b); PACK.md, The border).
+// THE BORDER AND ITS REASON (the lead's ruling of Dec 5, 2026, 1:50 PM MT, bound (b), and his GO of Dec 8,
+// 2026, 11:41 AM MT, on the border of what a draw reads; PACK.md, The border).
 // Every frame of a sheet has `PAD` pixels of its own edge around it (pipeline/art/pack.mjs), so that a draw
-// that reads past the frame's edge reads the frame and never its neighbour. The border is twice what a draw
-// reads ONLY because the game draws its sheets with linear filtering and with no mipmaps: a linear read takes
+// that reads past the frame's edge reads the frame and never its neighbour. The border is what a draw reads
+// ONLY because the game draws its sheets with linear filtering and with no mipmaps: a linear read takes
 // the pixels on either side of its point and no further. With mipmaps a read of a smaller level takes pixels
 // two, four, eight apart, and the border would have to grow with them.
 // So this file is red the day the game's load asks for mipmaps, or another filter, or the border is laid
-// under twice the reach: the two are held TOGETHER, by the door the game itself enters a level through.
+// under the reach: the two are held TOGETHER, by the door the game itself enters a level through.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FILTER_REACH, PAD } from '../../../pipeline/art/pack.mjs';
 import { SHARED, enter, install, leave } from '../../../src/world/index';
@@ -54,11 +55,13 @@ function page(): void {
 }
 
 describe('the border around a frame and the load it rests on', () => {
-  it('is twice what a draw reads past a frame\'s edge, or more, and a draw reads a pixel', () => {
+  it('is what a draw reads past a frame\'s edge, or more, and a draw reads a pixel: two frames lie twice the reach apart or more', () => {
     expect(Number.isInteger(FILTER_REACH)).toBe(true);
     expect(FILTER_REACH).toBeGreaterThan(0);
     expect(Number.isInteger(PAD)).toBe(true);
-    expect(PAD).toBeGreaterThanOrEqual(FILTER_REACH + FILTER_REACH);
+    expect(PAD).toBeGreaterThanOrEqual(FILTER_REACH);
+    // between two frames: the border of the one and the border of the other
+    expect(PAD + PAD).toBeGreaterThanOrEqual(FILTER_REACH + FILTER_REACH);
   });
 
   it('holds only while the game loads every sheet with linear filtering and no mipmaps: the door\'s own load, the shared pack and a level\'s land', async () => {
