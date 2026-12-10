@@ -103,6 +103,32 @@ export function rooted(state: State, e: Enemy): boolean {
   return until !== undefined && state.clock.tick < until;
 }
 
+/**
+ * In its recovery a Burrower that broke out under the knight pulls clear of him (ENEMIES-behaviours.md l.462,
+ * l.470: "R2 pulls hind or lower body clear, R3 shakes loose soil and walks").
+ * RULED (the lead's wh21, Dec 10, 2026, 1:16 PM MT, (2b), on ENEMIES-behaviours.md l.26): "May an Elite-row
+ * body pass through a standing knight: in a walk or a run, NO, by l.26: soft body circles". The keeper's row
+ * O2807: a Burrower that broke out under a standing knight stood on his very centre, its contact on, for as
+ * long as he stood: the chase ends at touch, and it had no way to walk.
+ * PICK (the ruling names the fault and not the cure; where the card breaks out stays as the card has it;
+ * l.462 has a harmless emergence come up "outside rider overlap"): through its recovery the body is carried
+ * straight off him, no farther a step than the separation's cap (BALANCE-feel.md l.248,
+ * enemy_sep_push_L_s), until its circle is off his body circle (`rider_body_radius_L`, l.26), so that its
+ * walk begins clear of him; on his very centre, along `fallback`. A solid stops it (Host.step), and a root
+ * ("A root stops travel and nothing else", BALANCE-build.md l.108). The strike is over when a recovery
+ * begins: no mark and no strike origin is moved (l.248). A lane's rush is not asked this (index.ts,
+ * roundKnight: its card has the body stand at its landed feet). To undo: the call in burrower.ts.
+ */
+export function offKnight(state: State, ctx: Ctx, e: Enemy, host: Host, fallback: Vec): void {
+  if (rooted(state, e) || !(e.slowMult > 0)) return;
+  const clear = e.radius + ctx.data.number('rider_body_radius_L');
+  const gap = dist(e.pos, state.rider.pos);
+  if (gap >= clear) return;
+  const out = bearing(state.rider.pos, e.pos, fallback);
+  const far = Math.min(clear - gap, ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz);
+  host.step(e, out.x * far, out.y * far);
+}
+
 /** Lock the bearing of an attack and turn the body to it. */
 export function lock(e: Enemy, dir: Vec): void {
   const k = keysOf(e);

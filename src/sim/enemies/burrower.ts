@@ -11,7 +11,7 @@ import type { BoxShape, Ctx, Enemy, JsonObject, State, Vec } from '../contract/i
 import { cos, hypot, sin } from '../../core/math';
 import { radians } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, cardBox, dist, enter, hasRoom, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
+import { bagOf, bearing, cardBox, dist, enter, hasRoom, keysOf, lock, offKnight, over, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Burrower';
@@ -343,6 +343,9 @@ export const burrower: Hand = {
     }
     if (k.st === 'recover') {
       e.vel = { x: 0, y: 0 };
+      // It pulls clear of a knight it broke out under (./hand.ts, offKnight; l.470, "R2 pulls hind or lower
+      // body clear"): on his very centre, back against the bearing it broke out on.
+      offKnight(state, ctx, e, host, { x: 0 - k.fx, y: 0 - k.fy });
       if (!over(state, e)) return 'busy';
       k.hz = -1;
       // Double Break (l.477): "After first recovery, use a second 0.24 s targetable dig only if the rider is
