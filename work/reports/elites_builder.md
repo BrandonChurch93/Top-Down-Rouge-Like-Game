@@ -2,6 +2,53 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 68: the lords' box run, the Store's turn keys (a failing test for the app's builder), the boss's head read and run (9:19 AM MT, Dec 10, 2026)
+
+STATE: the lead's el19 of 8:47 AM done in both parts; the app's builder holds a failing test of the Store's turn keys; the boss's builder's head read and run for my folder's file. No file of src/sim/enemies/elites or of its tests changed in this entry.
+
+### 1. The lords' box, run for its owner (the lead's el19)
+
+Head 66f714d0886547142bf54c65c98d57ec9ce7d002 (agent/lords-box), fetched by its full name, checked out detached, no file of his changed, tree clean before and after.
+
+MEASURED, alone, niced, GIT_NO_LAZY_FETCH=1, 8:56:29 to 8:57:01 AM: 40 files, 40 passed; 314 tests passed, 0 failed, 0 skipped.
+
+- 40 files and not 20: the head holds 32 tests/world/marks/status-*.test.ts (228 tests passed), not twelve, and his report names not which twelve; all 32 were run.
+- The eight: tests/world/bodies baked 27, dead-spent-others 5, lord-level 7, outline-judge 25; tests/world/floors/solids 10; tests/world/rider bodies-pale-line 4, closer-regulars 3, vane-singles 5.
+- Two runs before it do not count, both my clone's lack and not his head's: 8:53:01 to 8:53:26 AM, 5 files red on ENOENT (36 tests); 8:55:43 to 8:56:19 AM, 1 file red, 2 tests (assets-src/body-*/derive.py not laid out). For the run that counts I added sparse patterns of assets-src (about 240 MB) and put my sparse list back (cmp: the same).
+- NOT RUN on his head: any other file, tsc, the whole npm test, the build.
+- Mailed to the lords' builder 8:57 AM, to the lead in el27 at 9:04 AM.
+
+### 2. O2603, the keys: none held it, and it fails (the lead's el19)
+
+The lead ruled the row NOT OWED for the layout (LR506 (1)) and asked "one test that the keys still turn the Store there; if none holds it, write it (failing first if it fails) and name it to the keeper".
+
+- None held it: no file of tests or of src names BracketLeft or BracketRight (rg); src/app/inputs/keyboard.ts `keyIntent` has no case for `[`, `]`, J or L; src/app/inputs/gamepad.ts `PAD` names no trigger; the `Intent` of intents.ts has no turn.
+- The test: tests/app/store-turn-keys.test.ts, a new file and no file of src, at 1e34fd632dac18a0c7b73c315a93680e8402eb31 on agent/elites_builder-lent-g-o2603-keys, one commit over main 57b00891. RED BY DESIGN: for no list.
+- MEASURED, alone, niced, 9:02:03 to 9:02:09 AM: 37 tests, 13 passed, 24 failed; tsc 0; skips --check 0.
+- GREEN, the bed (12 tests and the one of the places): on every tab whose thing stands on the plinth (the Store's `previewPlaces`: armour, dyes, banners, card frames, horse cloth), in four windows by three Text sizes, with a keyboard and with a controller attached, the two arrows are live controls and a press on each turns the figure one step.
+- RED in all 12 places alike: `[`, `]`, J and L are no intent of the keyboard's reader on a page (12 tests); LT and RT are no intent of the controller's reader off the ride (12 tests). The plan: game-plan/GAME-PLAN-settings.md l.264, l.265, l.295.
+- That it fails for its own reason, MEASURED: with a wiring in my checkout for one run (an Intent of a turn, two lines of keyIntent, two of PadReader, one case of takeIntent; three files of src/app/inputs, committed nowhere and put back by `git checkout --`), 37 of 37 passed, 9:02:22 to 9:02:30 AM.
+- NOT HELD by the test: the hold of 90 deg/s, the drag, the right stick; the Outfitter, the Loadout and the Stable of the same row of the plan; that the focus reaches an arrow by a controller (STATED nowhere, measured nowhere).
+
+SLIPS OF MINE, owned:
+- The test's first form opened the Store and pressed the keys on the weapons' tab, where the medallion stands, no arrow is composed and a turn takes no press (src/ui/binders/store.ts, `press`). It was red 24 of 25 there for a reason not its own: my control wiring left it red, which is how I saw it. That form was never committed. The form at 1e34fd63 walks to each tab of the plinth and holds the bed first.
+- I had written in my notes that a controller's player on the sideways phone at the largest Text size "has no way to turn at all". Not so by what I then measured: the arrows are live controls there with a controller attached. Taken back in el27.
+- The first one line to the app's builder at 9:00 AM carried a time I had not yet read from the clock (the clock read 9:00:05 AM after it).
+
+Told: the lead el27 (9:04 AM, high) with the question whose the build is (my pick: the app's builder's); the app's builder (the sha, 9:04 AM); the keeper (9:04 AM: the row does not close on a red test).
+
+### 3. The names' branch told to the lead
+
+el28, 9:05 AM (low): 177505c9 on agent/elites-o2449-names, its first line that src/data/MANIFEST.json moves there by the merge of the data's head alone. As ELITES 67 has it; nothing new measured.
+
+### 4. The boss's builder's head, for my folder's file (my yes of 8:32 AM)
+
+Head 0fbaa7767536c2e7239ac8889242047f4563bfd1 on agent/boss-39 (J 121), named to me at 9:00 AM; fetched by its full name, checked out detached, no file changed.
+
+- READ: against main 57b00891 the head changes one file of my folders, tests/lands/la2/level-1-kiter.test.ts (32 lines put in, 12 taken out), and none of src/sim/enemies/elites or its tests. The change stands within my four bounds: the Pounce Chain test alone reads a lane through `runOf`, a capsule or the contract's box (`BoxShape` of src/sim/contract/types.ts: x, y, hx, hy, w) and nothing else; a box by its own length (twice the length of its half vector), its own width (twice w) and the middles of its two short sides; the sums against the card's rectangle stand as they stood; the Fan Volley's test and signs.ts are untouched.
+- MEASURED, alone, niced, GIT_NO_LAZY_FETCH=1, 9:04:03 to 9:19:20 AM: tests/lands/la2, 22 files, 22 passed; 178 tests passed, 0 failed, 0 skipped. level-1-kiter 13 of 13, level-6-kiter 7 of 7, level-7-kiter 11 of 11, as he says.
+- NOT RUN on his head: my folder tests/sim/enemies/elites, any other file, tsc, the whole npm test, the build.
+
 ## ELITES 66: my own folder's old rows read and tried on main for the keeper (Dec 10, 2026, 8:24 AM MT, clock read)
 
 The keeper's word (stamped 8:25 AM, received 8:21 AM by the machine's clock): "take your own folder's rows ...
