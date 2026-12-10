@@ -1307,3 +1307,76 @@ describe('addendum 021, rule 7: the old name of the account', () => {
     expect({ gold: page.saves.account().gold, ride: offered(took) }).toEqual(shown);
   }, LONG);
 });
+
+// OWED O1110 (the saves' builder's own row by rule 24). A page with one writer (the browser gives no
+// locks or no line: no claim between pages; addendum 015, rule 11) on a store that a page between pages
+// left: the store's token names that holder, the account stands under the holder's name and the plain name
+// holds the record that is no account. Addendum 021, rule 1: "No page reads an account under any name but
+// the one that the store's token names"; its rule 10 asks nothing new of one writer and has no line on a
+// store that names a holder. Until this cure such a page read the plain name: local data it may not read
+// (H9), and its explicit reset wrote a profile that the next page between pages never showed and wrote over.
+describe('addendum 021, rule 1, with one writer (addendum 015, rule 11): a store that names a holder', () => {
+  /** A wallet a page between pages saved, a wallet the one writer saves after it: counts of a test, no numbers of the game. */
+  const LEFT = 2;
+  const AFTER = 9;
+  /** A store as a page between pages left it: a wallet and a ride under its token's name, and the page gone. */
+  async function leftStore(): Promise<{ store: Store; web: Web; token: string; saved: string; plain: string[] }> {
+    const store = ownCopies();
+    const web = browser();
+    const page = await openPage(store.page().door, web.tab());
+    expect(page.saves.status()).toBe('saved');
+    expect((await page.saves.changeAccount((draft) => { draft.gold = LEFT; })).saved).toBe(true);
+    await page.begin();
+    page.sim!.step([{ type: 'background' }]);
+    expect((await page.saves.checkpoint(page.sim!.saved(), 'pick')).saved).toBe(true);
+    const saved = hashState(page.sim!.saved());
+    page.tab.end();
+    const token = store.kept.get(CLAIM_KEY)!;
+    expect(accountsOf(store.kept, token).length).toBeGreaterThan(0);
+    expect(namesOf(store.kept, token).length).toBeGreaterThan(0);
+    const plain = whole(store.kept).filter((line) => PLAIN.some((key) => line.startsWith(`${key}=`)));
+    expect(plain.length).toBe(1);
+    return { store, web, token, saved, plain };
+  }
+  const offeredHash = (saves: Saves): string | null => {
+    const run = saves.run();
+    return run.kind === 'ready' ? hashState(run.state) : null;
+  };
+
+  it('the one writer shows the wallet and the ride under the name the store\'s token names and goes on under that name: nothing is written under the plain name, and a page between pages after it shows what the one writer saved', async () => {
+    const { store, web, token, saved, plain } = await leftStore();
+    const door = haltingDoor(store.page().door);
+    const one = createSaves({ door, rules });
+    expect(await one.open()).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
+    expect(one.account().gold).toBe(LEFT);
+    expect(offeredHash(one)).toBe(saved);
+    expect((await one.changeAccount((draft) => { draft.gold = AFTER; })).saved).toBe(true);
+    // Every write of it went to the holder's names; the token and the plain name stand letter for letter.
+    const wrote = door.keys().filter((key) => key === CLAIM_KEY || key.startsWith(ACCOUNT) || key.startsWith(RIDE));
+    expect(wrote.length).toBeGreaterThan(0);
+    expect(wrote.filter((key) => !key.startsWith(`${ACCOUNT}${token}.`) && !key.startsWith(`${RIDE}${token}.`))).toEqual([]);
+    expect(store.kept.get(CLAIM_KEY)).toBe(token);
+    expect(whole(store.kept).filter((line) => PLAIN.some((key) => line.startsWith(`${key}=`)))).toEqual(plain);
+    // The browser gives its locks and its line again: the page between pages takes the profile as the one writer left it.
+    const next = await openPage(store.page().door, web.tab());
+    expect(next.saves.status()).toBe('saved');
+    expect(next.saves.local()).toBe('loaded');
+    expect(next.saves.account().gold).toBe(AFTER);
+    expect(offeredHash(next.saves)).toBe(saved);
+  }, LONG);
+
+  it('Delete save by the one writer: no name of the account is left, and a launch of a page with one writer and of a page between pages is a first launch, not the deleted profile', async () => {
+    const { store, web } = await leftStore();
+    const one = createSaves({ door: store.page().door, rules });
+    await one.open();
+    expect((await one.deleteAll()).saved).toBe(true);
+    expect([...store.kept.keys()].filter((key) => key.startsWith(ACCOUNT))).toEqual([]);
+    expect(rideKeys(store.kept)).toEqual([]);
+    expect(await createSaves({ door: store.page().door, rules }).open()).toMatchObject({ local: 'new', run: { kind: 'none' } });
+    const next = await openPage(store.page().door, web.tab());
+    expect(next.saves.status()).toBe('saved');
+    expect(next.saves.local()).toBe('new');
+    expect(next.saves.account().gold).not.toBe(LEFT);
+    expect(next.saves.run().kind).toBe('none');
+  }, LONG);
+});
