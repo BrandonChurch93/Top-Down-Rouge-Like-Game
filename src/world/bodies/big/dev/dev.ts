@@ -512,6 +512,15 @@ export interface StripMoment {
    * `deadAt` and `hitAt`, as the scene's item does. None: the body alone, its item as before.
    */
   part?: { stand?: NonNullable<WorldItem['stand']>; deadAt?: number };
+  /**
+   * THE PAGE'S OWN TRIAL OF AN EASE BETWEEN TWO KEYS (no code of the game draws so; the lead's order of Dec 9, 2026,
+   * 8:59 PM MT: "as built and with the cross-fade done by the page alone"): before the cell's own picture the body
+   * of ANOTHER moment (the key before) is laid at the strength `under`, and the cell's own at the strength `over`.
+   * Where `under` is whole the shadow of the cell's own is not laid (one shadow, the one beneath). None: as built.
+   */
+  ease?: { at: Partial<BigMoment>; now: number; under: number; over: number };
+  /** The page's own trial too: the cell's own pictures are laid times this colour (a tint that eases out); none: as built. */
+  tintBy?: number;
 }
 
 /**
@@ -562,6 +571,49 @@ function eliteMoments(body: EliteBody): StripMoment[] {
   return out;
 }
 
+/**
+ * A GIANT'S FALL TICK BY TICK, AS BUILT OR WITH THE PAGE'S OWN TRIAL OF AN EASE (the lead's order of Dec 9, 2026,
+ * 8:59 PM MT; no code of the game draws the trials): a cell a tick from the tick it died to the fall's last, the
+ * item saying what the scene's dead item says (src/scenes/level/model.ts, layDead: `deadAt`, `hitAt`, and the bit
+ * `open` where it died in its opening; no flash).
+ *   'built'  the painter as it is: a key is switched whole in one tick.
+ *   'cross'  through the first `share` of a new key's time the key before it (as its last tick showed it) is laid
+ *            beneath, paling, and the new key over it, growing: the two strengths add to one.
+ *   'over'   the key before stays whole beneath through that time and the new key grows over it; then it is gone.
+ *   'tint'   no second picture: the new key is laid times `tints[its frame]` (a colour the sheet's script reckons
+ *            from the two keys' own pixels), eased to white through that time.
+ * Gives the moments and, beside them, what the rules of the page read: the ticks of the hitstop, of a key, of the
+ * fall, and how many ticks an ease lasts.
+ */
+function fall(way: 'built' | 'cross' | 'over' | 'tint', open: boolean, share: number, tints: Record<string, number> = {}): { moments: StripMoment[]; hitstop: number; stand: number; fall: number; ease: number } {
+  const c = GIANT.clips, base = 100000, total = deathTicks(c);
+  const at: Partial<BigMoment> = { deadAt: base, hitAt: base, open };
+  const stand = Math.min(c.times.deathKey, c.times.deathFall / Math.max(c.deathKeys, 1));
+  const ease = Math.max(1, Math.round(stand * share));
+  const key = (t: number): string => (GIANT.poseAt ? GIANT.poseAt({ id: 0, open: false, ...at }, base + t) : bigPoseAt(c, { id: 0, open: false, ...at }, base + t)).frame;
+  const mix = (a: number, b: number, u: number): number => {
+    const ch = (sh: number) => Math.round(((a >> sh) & 0xff) + (((b >> sh) & 0xff) - ((a >> sh) & 0xff)) * u);
+    return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+  };
+  const out: StripMoment[] = [];
+  for (let t = 0; t < total; t++) {
+    const k = key(t);
+    let since = 0;
+    while (t - since - 1 >= 0 && key(t - since - 1) === k) since += 1;
+    const before = t - since - 1;
+    const m: StripMoment = { at, now: base + t, label: `tick ${t}: ${k}` };
+    if (way !== 'built' && before >= 0 && since < ease) {
+      const u = (since + 1) / (ease + 1);
+      if (way === 'cross') m.ease = { at, now: base + before, under: 1 - u, over: u };
+      else if (way === 'over') m.ease = { at, now: base + before, under: 1, over: u };
+      else if (tints[k] !== undefined) m.tintBy = mix(tints[k]!, 0xffffff, u);
+      m.label += way === 'tint' ? (m.tintBy === undefined ? '' : `, times ${m.tintBy.toString(16).padStart(6, '0')}`) : `, ${Math.round(u * 100)} of 100 over ${key(before)}`;
+    }
+    out.push(m);
+  }
+  return { moments: out, hitstop: c.times.deathHitstop, stand, fall: c.times.deathFall, ease };
+}
+
 /** Every key of the body at the middle of its time, clip by clip: the page's own list for the proof. */
 function moments(): StripMoment[] {
   if (ELITE) return eliteMoments(ELITE);
@@ -591,9 +643,9 @@ function moments(): StripMoment[] {
 
 /**
  * Draw the moments in rows of `perRow` at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's
- * own pixels show), on a ground of one colour. Gives the PNG's data address, its size and the frames laid.
+ * own pixels show), on a ground of one colour, `room` L of clear ground more under each row, the cells of `whole` pixels where asked. Gives the PNG's data address, its size and the frames laid.
  */
-async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][]; places: number[][][] }> {
+async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1, room = 0, whole = false): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][]; places: number[][][] }> {
   // The room a figure gets, in L, and where its feet stand in it: the reach of the body's own frames about their
   // foot point, as the pack holds them, with a margin of the page's own.
   const MARGIN = 0.15;
@@ -624,7 +676,10 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       }
     }
   }
-  const CELL_W = 2 * (side + MARGIN), CELL_H = up + down + 2 * MARGIN, FOOT = (up + MARGIN) / CELL_H;
+  // `room`: so many L of clear ground more under each figure (the page's own, for a strip whose cells are cut one by one: a soft shadow reaches under the frames' own box)
+  // `whole`: a cell is a whole count of pixels wide and high (rounded up), so that every figure stands at the same share of a pixel and two cells of one key are the same pixels
+  const fit = (l: number): number => (whole ? Math.ceil(l * px) / px : l);
+  const CELL_W = fit(2 * (side + MARGIN)), CELL_H = fit(up + down + 2 * MARGIN + room), FOOT = (up + MARGIN) / CELL_H;
   const rows = Math.ceil(list.length / perRow);
   const w = Math.ceil(Math.min(perRow, list.length) * CELL_W * px), h = Math.ceil(rows * CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;
@@ -637,7 +692,9 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
   const cells: string[][] = list.map(() => []);
   /** Where each of those pictures was laid, in the strip's own pixels before any zoom: the point its anchor stands on. */
   const places: number[][][] = list.map(() => []);
-  list.forEach((m, i) => {
+  /** One moment laid in the cell `i`: as built where `strength` is whole, `tintBy` white and `shadow` true (the page's trial of an ease says otherwise). */
+  const lay = (m: StripMoment, i: number, strength: number, tintBy: number, shadow: boolean, counted: boolean): void => {
+    const times = (a: number, b: number): number => (Math.round((((a >> 16) & 0xff) * ((b >> 16) & 0xff)) / 0xff) << 16) | (Math.round((((a >> 8) & 0xff) * ((b >> 8) & 0xff)) / 0xff) << 8) | Math.round(((a & 0xff) * (b & 0xff)) / 0xff);
     const sink: WorldSink = {
       now: m.now,
       ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
@@ -646,19 +703,20 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
         const t = frame(name);
         if (!t) return;
+        if (!shadow && name.includes('shadow')) return;
         const s = new Sprite(t);
         s.anchor.set(ax, ay);
         s.position.set(x * px, y * px);
         s.scale.set((sx * px) / t.width, (sy * px) / t.height);
         s.rotation = rot;
-        s.tint = tint;
-        s.alpha = alpha;
+        s.tint = tintBy === 0xffffff || name.includes('shadow') ? tint : times(tint, tintBy);
+        s.alpha = alpha * strength;
         // a picture laid as light (the contract's `add`: the crank's glint under Flashing on) is added to what lies under it
         if (add) s.blendMode = 'add';
         row.addChild(s);
         cells[i]!.push(name);
         places[i]!.push([x * px, y * px]);
-        if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
+        if (counted && !name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
       },
       // A key's shape in one colour (the contract's `shapeOf`; ../shape.ts): the packs hold no flash frame of the big
       // bodies since Dec 5, 2026, so a strip whose sink had `picture` alone would show no hit, no reduced tint and
@@ -678,7 +736,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
           0, 0, 0, 0, ((colour >> 16) & 0xff) / 0xff,
           0, 0, 0, 0, ((colour >> 8) & 0xff) / 0xff,
           0, 0, 0, 0, (colour & 0xff) / 0xff,
-          0, 0, 0, alpha, 0,
+          0, 0, 0, alpha * strength, 0,
         ];
         s.filters = [one];
         row.addChild(s);
@@ -700,6 +758,11 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
       paintedAs(LINE.form, m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);
     }
+  };
+  list.forEach((m, i) => {
+    // the page's trial of an ease: the key before beneath, then the cell's own (StripMoment.ease, tintBy)
+    if (m.ease) lay({ at: m.ease.at, now: m.ease.now, label: m.label }, i, m.ease.under, 0xffffff, true, false);
+    lay(m, i, m.ease?.over ?? 1, m.tintBy ?? 0xffffff, !(m.ease && m.ease.under >= 1), true);
   });
   app.renderer.render(app.stage);
   const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom, cells, places };
@@ -713,7 +776,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
+  load, says, fight, elite, where, strip, moments, fall, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

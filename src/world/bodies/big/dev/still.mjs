@@ -50,6 +50,11 @@
 //                                      more by the page (dev.ts, wall): the side away from the rider and how far the
 //                                      ring's wall stands on that side. No rules and no scene write them on this tree:
 //                                      such a picture shows the painter at the wall and is no claim at play
+//   --fall open:0.33:13 --tints death-2=ffe3ca   also the body's FALL TICK BY TICK (killed in its opening, or `standing`),
+//                                      a strip each at 1x: as built, and by the page's own three trials of an ease
+//                                      through that share of a key's time (dev.ts, fall: cross, over, tint; no code of
+//                                      the game draws them), so many cells a row; `--tints` the tint trial's colour by key;
+//                                      `--through 626e24` each strip on that second ground too (fall-sheet.py measures by the two what of the ground shows through)
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
@@ -158,6 +163,15 @@ const TAG = ELITE ? `elite-${M_PHASE}` : `fight${FIGHT}`;
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 /** The page's own: figures in one row of a strip. */
 const PER_ROW = 8;
+/** The page's own: the L of clear ground more under each row of a fall's strip, so that no shadow of a row lies in the cells of the next (fall-sheet.py cuts them one by one; its cells are of whole pixels, so that two ticks of one key are the same pixels and a change from tick to tick can be measured). */
+const FALL_ROOM = 0.5;
+/** --fall: the body's fall tick by tick too (dev.ts, fall), killed in its opening or standing, an ease through that share of a key's time, the tints of the 'tint' trial by key. */
+const FALL = typeof a.fall === 'string' ? (() => {
+  const [where, share, row] = a.fall.split(':');
+  if (where !== 'open' && where !== 'standing') throw new Error('still: --fall open:<share of a key\'s time>[:<cells a row>] or standing:...');
+  const tints = Object.fromEntries((typeof a.tints === 'string' ? a.tints.split(',') : []).map((t) => { const [k, hex] = t.split('='); return [k, parseInt(hex, 16)]; }));
+  return { open: where === 'open', share: Number(share ?? 0.33), perRow: Number(row ?? 13), tints, through: typeof a.through === 'string' ? parseInt(a.through, 16) : null };
+})() : null;
 
 /** The packs the page enters: made here of assets-src/, or the committed ones of public/assets/ (`--pack committed`). */
 const COMMITTED = a.pack === 'committed';
@@ -381,6 +395,20 @@ try {
       facts.push({ file: out, window: name, body: giant.id, width: s.width, height: s.height, pxPerL, zoom, perRow: PER_ROW, cellW: s.cellW, cellH: s.cellH, labels: moments.map((m) => m.label), frames: s.frames, sha256 });
     }
     console.log(`big still: ${name}: strips of ${moments.length} moments at 1x and 4x of ${giant.id}`);
+    // --fall: the body's fall tick by tick, as built and by the page's own trials of an ease (dev.ts, fall), a strip each at 1x
+    if (FALL) {
+      for (const way of ['built', 'cross', 'over', 'tint']) {
+        const f = await page.evaluate(([w, o, sh, t]) => window.bigDev.fall(w, o, sh, t), [way, FALL.open, FALL.share, FALL.tints]);
+        // each strip on the strips' ground and, where --through names one, on a second ground too: what of the ground shows through a body is measured from the two (fall-sheet.py)
+        for (const [ground, tag] of [[GROUND, ''], ...(FALL.through === null ? [] : [[FALL.through, '-through']])]) {
+          const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f.moments, pxPerL, ground, FALL.perRow, FALL_ROOM]);
+          const out = `${OUT}/fall-${way}${tag}-${name}-1x.png`;
+          const sha256 = save(out, s.url);
+          facts.push({ file: out, window: name, body: giant.id, fall: way, second: tag !== '', open: FALL.open, share: FALL.share, tints: FALL.tints, ground, hitstop: f.hitstop, stand: f.stand, fallTicks: f.fall, ease: f.ease, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: FALL.perRow, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
+          console.log(`big still: ${out}  ${s.width}x${s.height}  the fall ${way}, ${f.moments.length} ticks (hitstop ${f.hitstop}, a key ${f.stand}, the fall ${f.fall}, an ease ${f.ease})`);
+        }
+      }
+    }
     // (the clip of the wide window, or of the one window named: a ride begun in that window's own shape)
     if (clipS > 0 && (name === 'wide' || names.length === 1)) {
       const dir = name === 'wide' ? `${OUT}/clip` : `${OUT}/clip-${name}`;
