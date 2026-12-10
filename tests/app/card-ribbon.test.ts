@@ -11,6 +11,12 @@
 // notched ends and the face's inset take of a box, by the row of the register (`face`, `face_inset`, `size`), read
 // here and typed nowhere.
 //
+// AND A HAND WHOSE RIBBONS DO NOT FIT KEEPS THE FILE'S OWN TAGS, EVERY CARD OF IT (R209 says nothing of a row wider
+// than its card; the cards of a hand stand closer to each other than such a row overhangs, so on the computer at
+// the largest Text size and on the iPad at the middle one the points of two cards' ribbons would lie over each
+// other): where the row of any card of the hand would be wider than its card as ribbons, no card of that hand wears
+// one, and the hand reads as the carried file composes it.
+//
 // The hands and the builds are MADE as tests/app/hand-told.test.ts makes them; what a card tells is asked of the
 // rules' door. No item, rank, word, width or place is typed here.
 import '../ui/fit/limit-loop';
@@ -34,6 +40,8 @@ import { layoutFile, makeCore, toHand } from './helpers';
 /** The kit's ribbon (the register's row; STAND-INS.md l.312) and the shapes that lay it (RULES.md l.107). */
 const RIBBON = 'ribbon.card';
 const RIBBON_SHAPES = ['computer', 'ipad'];
+/** The ink of a word on the ribbon: the dark ink of the ribbon's maker's look sheet (assets-src/ui-ribbon-card/look.json `ink`), a style of src/data/ui/styles.json. */
+const INK = 'ink_text';
 /** The five state tags (game-plan/GAME-PLAN-text.md l.141 to l.145), by their keys. */
 const NEW = 'run.card.badge_new';
 const HELD = 'run.card.badge_held';
@@ -66,7 +74,11 @@ function cardsOf(elements: LayoutElement[]): LayoutElement[] {
 /** What stands beside a tag's word: its picture's width and the gap, in the layout's units (src/ui/compose.ts lays the two as one group). */
 const besideOf = (tag: LayoutElement): number => (tag.icon === undefined || tag.icon_h === undefined ? 0 : iconWidth(COMMITTED, { part: iconPart(tag.icon), pt: 1 }, tag.icon_h) + (tag.gap ?? 0));
 /** The word of a tag and what stands beside it, on one line at the file's Text size. */
-const groupOf = (tag: LayoutElement, file: LayoutFile): number => wordWidth(tag, file, words(tag.text_key!))! + besideOf(tag);
+const groupOf = (tag: LayoutElement, file: LayoutFile): number => wordWidth({ ...tag, style: INK }, file, words(tag.text_key!))! + besideOf(tag);
+/** R209: how wide a state tag is as a ribbon: its word (and what stands beside it) plus the ends' share of the box's height, up to the next whole unit. */
+const asRibbon = (tag: LayoutElement, file: LayoutFile): number => Math.ceil(groupOf(tag, file) + share() * tag.box![HEIGHT]! - HAIR);
+/** How wide a card's row of tags would be with its state tags as ribbons, `gap` between two tags. */
+const rowAsRibbons = (tags: LayoutElement[], file: LayoutFile, gap: number): number => tags.reduce((sum, tag) => sum + (STATES.includes(tag.text_key ?? '') ? asRibbon(tag, file) : tag.box![WIDTH]!), 0) + gap * Math.max(0, tags.length - 1);
 
 function openHand(): { state: State; ui: RunUi } {
   const core = makeCore();
@@ -115,9 +127,10 @@ describe('the state tag of a Level Up card is the kit\'s ribbon on the iPad and 
 
   for (const family of FAMILIES) for (const scale of textScales()) {
     const ribbons = RIBBON_SHAPES.includes(family);
-    it(`${family} at ${scale}: ${ribbons ? 'every state tag is the ribbon, its word in ink between the notches, the row about the middle the file gives it' : 'every tag stays the file\'s own dark pill'}`, () => {
+    it(`${family} at ${scale}: ${ribbons ? 'every state tag of a hand whose ribbons fit is the ribbon, its word in ink between the notches, the row about the middle the file gives it; a hand whose ribbons do not fit keeps the file\'s own tags' : 'every tag stays the file\'s own dark pill'}`, () => {
       const found: string[] = [];
       const seen: Record<string, number> = Object.fromEntries(STATES.map((key) => [key, 0]));
+      const worn: Record<string, number> = Object.fromEntries(STATES.map((key) => [key, 0]));
       let kinds = 0;
       for (const moment of MOMENTS) {
         const file = layoutFile('level_up', moment, family, scale);
@@ -134,7 +147,10 @@ describe('the state tag of a Level Up card is the kit\'s ribbon on the iPad and 
           carry(scene.weapons, scene.relics);
           for (const c of scene.cards()) {
             setHand(state, samples.map(() => c));
-            cardsOf(bound('level_up', file, state, ui, true).elements).forEach((card, place) => {
+            const hand = cardsOf(bound('level_up', file, state, ui, true).elements);
+            // The ribbons are laid where the shape lays them and every card's row of this hand is no wider than its card with them.
+            const laid = ribbons && hand.every((card, place) => { const tags = tagsOf(card); return tags.length === 0 || rowAsRibbons(tags, file, gaps[place]!) <= card.box![WIDTH]! + HAIR; });
+            hand.forEach((card, place) => {
               const where = `${moment} place ${place + 1}, ${scene.what}, ${c.item ?? c.kind}${c.held ? ' held' : ''}`;
               const tags = tagsOf(card);
               if (tags.length === 0) return;
@@ -146,25 +162,26 @@ describe('the state tag of a Level Up card is the kit\'s ribbon on the iPad and 
                 const key = tag.text_key ?? '';
                 const ofState = STATES.includes(key);
                 if (!ofState) kinds += 1;
-                if (!ribbons || !ofState) {
-                  // the kind's tag everywhere, and every tag of a phone: the file's own
+                if (!laid || !ofState) {
+                  // the kind's tag everywhere, every tag of a phone, and every tag of a hand whose ribbons do not fit: the file's own
                   if (!standIn.has(tag.part)) found.push(`${where}: ${key} on ${tag.part}, the file's ${[...standIn].join()}`);
                   if (ofState && !gold.has(tag.style)) found.push(`${where}: ${key} in ${tag.style}, the file's ${[...gold].join()}`);
                   if (ofState) seen[key]! += 1;
                   continue;
                 }
                 seen[key]! += 1;
+                worn[key]! += 1;
                 if (tag.part !== RIBBON) { found.push(`${where}: ${key} on ${tag.part}, not the ribbon`); continue; }
-                if (gold.has(tag.style)) found.push(`${where}: ${key} keeps the gold of the dark pill (${tag.style}) on the cream`);
+                if (gold.has(tag.style) || tag.style !== INK) found.push(`${where}: ${key} in ${tag.style} on the cream, not ${INK}`);
                 const high = tag.box![HEIGHT]!;
                 const group = groupOf(tag, file);
                 // R209: as wide as the word (and what stands beside it) plus the ends' share of the height, up to the next whole unit.
-                const want = Math.ceil(group + share() * high - HAIR);
+                const want = asRibbon(tag, file);
                 if (Math.abs(tag.box![WIDTH]! - want) > HAIR) found.push(`${where}: ${key} is ${tag.box![WIDTH]} wide, its word asks ${want} (${group.toFixed(2)} and ${share().toFixed(3)} of ${high})`);
                 // The word clears the notches: the group, centred, begins right of the face's inset as the plate is drawn.
-                const laid = lay(COMMITTED, { part: RIBBON, pt: 1 }, { x: 0, y: 0, width: tag.box![WIDTH]!, height: high });
-                if (laid.kind !== 'slices') { found.push(`${where}: the ribbon is laid as ${laid.kind}`); continue; }
-                const inset = (row!.face![LEFT]! + row!.face_inset![ALONG]!) * laid.scale;
+                const plate = lay(COMMITTED, { part: RIBBON, pt: 1 }, { x: 0, y: 0, width: tag.box![WIDTH]!, height: high });
+                if (plate.kind !== 'slices') { found.push(`${where}: the ribbon is laid as ${plate.kind}`); continue; }
+                const inset = (row!.face![LEFT]! + row!.face_inset![ALONG]!) * plate.scale;
                 if ((tag.box![WIDTH]! - group) / ENDS < inset - HAIR) found.push(`${where}: the word of ${key} begins ${((tag.box![WIDTH]! - group) / ENDS).toFixed(2)} in, the face ${inset.toFixed(2)}`);
               }
             });
@@ -175,8 +192,41 @@ describe('the state tag of a Level Up card is the kit\'s ribbon on the iPad and 
       expect(kinds).toBeGreaterThan(0);
       // Every state the rules make here was met (Found is the loan's: no hand of these builds wears it).
       for (const key of STATES.filter((k) => k !== level.FOUND)) expect(seen[key], key).toBeGreaterThan(0);
+      // And where the shape lays the ribbon every one of them was met ON it: no Text size leaves a state without its ribbon in every hand.
+      if (ribbons) for (const key of STATES.filter((k) => k !== level.FOUND)) expect(worn[key], `${key} on the ribbon`).toBeGreaterThan(0);
       expect(found.slice(0, 12)).toEqual([]);
       expect(found.length).toBe(0);
     });
   }
+
+  it('a hand of the iPad or the computer with one card whose ribbons do not fit wears no ribbon on any card; the same cards without that one wear theirs', () => {
+    const found: string[] = [];
+    let mixed = 0;
+    for (const family of RIBBON_SHAPES) for (const scale of textScales()) for (const moment of MOMENTS) {
+      const file = layoutFile('level_up', moment, family, scale);
+      const samples = cardsOf(file.elements);
+      const gaps = samples.map((card) => { const [a, b] = kidsOf(card).filter(isTag).sort((p, q) => p.box![X]! - q.box![X]!); return a === undefined || b === undefined ? 0 : b.box![X]! - right(a); });
+      for (const scene of scenes) {
+        carry(scene.weapons, scene.relics);
+        const cards = scene.cards();
+        // Each card of the scene alone in every place: does its row fit as ribbons?
+        const fits = cards.map((c) => { setHand(state, samples.map(() => c)); return cardsOf(bound('level_up', file, state, ui, true).elements).every((card, place) => { const tags = tagsOf(card); return tags.length === 0 || rowAsRibbons(tags, file, gaps[place]!) <= card.box![WIDTH]! + HAIR; }); });
+        const over = cards.find((_, i) => !fits[i]);
+        const well = cards.find((_, i) => fits[i]);
+        if (over === undefined || well === undefined || samples.length < [over, well].length) continue;
+        mixed += 1;
+        const where = `${family} at ${scale}, ${moment}, ${scene.what}`;
+        const ribbonsIn = (hand: HandCard[]): number => { setHand(state, hand); return cardsOf(bound('level_up', file, state, ui, true).elements).flatMap(tagsOf).filter((tag) => tag.part === RIBBON).length; };
+        // The one that does not fit in the first place, the one that fits in every other: no ribbon on any card.
+        const withOver = ribbonsIn(samples.map((_, i) => (i === 0 ? over : well)));
+        if (withOver !== 0) found.push(`${where}: ${withOver} ribbons in a hand whose first card's row is wider than its card`);
+        // The one that fits in every place: its ribbons stand.
+        if (ribbonsIn(samples.map(() => well)) === 0) found.push(`${where}: no ribbon in a hand whose every row fits`);
+      }
+    }
+    carry(began.weapons, began.relics);
+    expect(mixed, 'a build of these whose two cards differ in it').toBeGreaterThan(0);
+    expect(found.slice(0, 12)).toEqual([]);
+    expect(found.length).toBe(0);
+  });
 });
