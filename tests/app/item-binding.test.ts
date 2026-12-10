@@ -17,7 +17,7 @@ import { itemAddress, itemOf, shownItem } from '../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
 import type { Core } from '../../src/app/core';
-import { composed, layoutFile, makeCore, stepTo, toHand, WINDOW_NAMES } from './helpers';
+import { composed, layoutFile, makeCore, stepTo, toHand, WINDOW_NAMES, toDefeat } from './helpers';
 import showcase from '../../config/showcase.json';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -99,7 +99,7 @@ describe('the items\' pictures on the run\'s screens are the run\'s own', () => 
       expect(core.screen().id).toBe('pause');
       expect(shown(files(core).laid.elements, (el) => el.name.startsWith('row ')).map(itemsIn)).toEqual(carried(core).map((id) => [id]));
       // Defeat: a row for each weapon that dealt damage, the most first.
-      for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+      toDefeat(core);
       expect(core.screen().id).toBe('defeat');
       const state = core.state()!;
       const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([item]) => item);

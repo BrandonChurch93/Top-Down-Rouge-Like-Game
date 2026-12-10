@@ -7,6 +7,7 @@ import type { BindContext, Binder } from '../../../src/ui/bind';
 import * as buy_confirm from '../../../src/ui/binders/buy_confirm';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
 import { kept, keptOf } from '../../../src/ui/binders/g2/account';
+import { layClear } from '../../../src/ui/binders/g2/prompt-clear';
 import { layHead, layPrice } from '../../../src/ui/binders/g2/row-ink';
 import { viewIn } from '../../../src/ui/binders/g2/view';
 import { walletRoom } from '../../../src/ui/binders/g2/wallet';
@@ -48,9 +49,11 @@ function bound(screen: Screen, of: Carried, view?: unknown): LayoutElement[] {
 /** The screens whose binders set the head's row by its ink, and the one that sets a price so (src/ui/binders/g2/row-ink.ts, row O2069). */
 const HEADED: readonly string[] = ['world_map', 'store', 'stable', 'upgrades', 'buy_confirm', 'refund_confirm'];
 const PRICED: readonly string[] = ['buy_confirm'];
+/** The screens whose binders set their prompt clear of the head of the panel dimmed under it (src/ui/binders/g2/prompt-clear.ts; the lead's order of Dec 9, 2026, 4:11 AM MT). */
+const CLEARED: readonly string[] = ['buy_confirm', 'refund_confirm'];
 /**
  * What a binder shows of a view: its own showing, the wallet's pill as wide as the gold shown (src/ui/binders/g2/wallet.ts; a screen with no wallet has none to fit),
- * and, on the screens that lay them, the head's row and the price set by their ink.
+ * and, on the screens that lay them, the head's row and the price set by their ink and the prompt set clear of the dimmed head.
  */
 function showing(screen: Screen, of: Carried): LayoutElement[] {
   const elements = structuredClone(of.file.elements);
@@ -59,6 +62,7 @@ function showing(screen: Screen, of: Carried): LayoutElement[] {
   fit();
   if (HEADED.includes(screen.id)) layHead(elements, of.file);
   if (PRICED.includes(screen.id)) layPrice(elements, of.file);
+  if (CLEARED.includes(screen.id)) layClear(elements);
   return elements;
 }
 

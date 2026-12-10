@@ -1,0 +1,1446 @@
+{
+ "main": "988badfc",
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "named": {
+  "most": 0.35,
+  "shut": 0.55,
+  "ironL": {
+   "base": 0.4,
+   "evolved": 0.6
+  },
+  "solid": {
+   "base": 96472,
+   "evolved": 472001
+  },
+  "partRadiusPx": {
+   "base": 238.55,
+   "evolved": 488.97
+  }
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - Iron Snares trial, the iron at the cap and whole, both floors, upright phone at true size - main 988badfc - 1830x2542.jpg",
+   "bytes": 2854988,
+   "quality": 93,
+   "size": [
+    1830,
+    2542
+   ],
+   "pairs": 24
+  },
+  {
+   "file": "Dusk Knight - Iron Snares trial, the iron at the cap and whole, both floors, computer at true size - main 988badfc - 1830x2254.jpg",
+   "bytes": 2943171,
+   "quality": 94,
+   "size": [
+    1830,
+    2254
+   ],
+   "pairs": 21
+  }
+ ],
+ "armed": {
+  "LA1.1, base, armed": {
+   "pictures": 4,
+   "cap": [
+    16.236702127659573,
+    29.425265957446808
+   ],
+   "whole": [
+    29.93971631205674,
+    72.52746525479814
+   ]
+  },
+  "LA1.1, evolved, armed": {
+   "pictures": 4,
+   "cap": [
+    17.635976583288983,
+    21.516460424935794
+   ],
+   "whole": [
+    50.55738868192301,
+    56.489960308195194
+   ]
+  },
+  "LA1.5, base, armed": {
+   "pictures": 3,
+   "cap": [
+    19.516671112296613,
+    32.46974140229272
+   ],
+   "whole": [
+    45.64737263270205,
+    78.3425753132498
+   ]
+  },
+  "LA1.5, evolved, armed": {
+   "pictures": 4,
+   "cap": [
+    17.072188719404043,
+    34.03621753813905
+   ],
+   "whole": [
+    48.94519333096843,
+    62.62955630604402
+   ]
+  }
+ },
+ "placeOfTheWholeIron": {
+  "pictures": 45,
+  "medianPx": 0.4468786855014813,
+  "worstPx": 13.100225784379889,
+  "within2Px": 33,
+  "alone": {
+   "pictures": 24,
+   "worstPx": 2.5823076646826144,
+   "meanPx": 0.7390729899518442
+  }
+ },
+ "pairs": [
+  {
+   "file": "la1-1-phoneUpright-base-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "armed",
+   "step": 19483,
+   "tick": 19203,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 29.425265957446808,
+    "whole": 66.24414893617022
+   },
+   "wholeOffset": [
+    0.3684861579727965,
+    0.23462457659650227
+   ],
+   "wholeLaidInCirclePx": 2913,
+   "differPx": 19949,
+   "sha256": {
+    "with": "8f8d01337761733b9360594e9e962def716bffca58d15cc936446cce2da787f8",
+    "whole": "7faa3cd397784a2976abaa429df8ae2988632ada5ee94b563ca74f2d433025b9"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 19825,
+   "tick": 19545,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 7.457191780821918,
+    "whole": 21.362585616438356
+   },
+   "wholeOffset": [
+    0.8514355314844977,
+    0.5091342651356285
+   ],
+   "wholeLaidInCirclePx": 1280,
+   "differPx": 9601,
+   "sha256": {
+    "with": "482f7c39ce763814bd8d149e19c4348869d21b9db6f4b898012933e1485810a9",
+    "whole": "ed3eca36a9aa6b8431df584d36757a25b3ba552ec15b4a7a5f8e44565ab7bc48"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-alone-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 19827,
+   "tick": 19547,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 6.524705882352941,
+    "whole": 18.687486631016043
+   },
+   "wholeOffset": [
+    2.1431141945582226,
+    0.3250986640989879
+   ],
+   "wholeLaidInCirclePx": 1275,
+   "differPx": 9658,
+   "sha256": {
+    "with": "436f287c88c5477fc29b9d4078297db28d96742a5d7a2067d859c455dd3e5618",
+    "whole": "ea5393b2b13152503d2e02cef5478956294ebecdc382af5d3e85895fc74aadda"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "armed",
+   "step": 14160,
+   "tick": 13940,
+   "rank": 5,
+   "pxPerL": 104.74526206443764,
+   "marks": [
+    [
+     "Heavy Cleave",
+     "live",
+     "sector",
+     null
+    ]
+   ],
+   "change": {
+    "with": 16.236702127659573,
+    "whole": 29.93971631205674
+   },
+   "wholeOffset": [
+    -1.1307230666188843,
+    -0.8017339625142199
+   ],
+   "wholeLaidInCirclePx": 2266,
+   "differPx": 6732,
+   "sha256": {
+    "with": "69b678204fa423f1425e1c112740e71dbdb66f25e26e44495d73821c2f56a719",
+    "whole": "33b5aa9342e2955a013577bd5c8b92dfba4b3f0f0bdce4a773ec030f49d893b9"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "sprung-1",
+   "step": 14163,
+   "tick": 13943,
+   "rank": 5,
+   "pxPerL": 104.73937815689145,
+   "marks": [],
+   "change": {
+    "with": 7.2331277213352685,
+    "whole": 15.831821480406386
+   },
+   "wholeOffset": [
+    -0.685654999530243,
+    0.45442827898702376
+   ],
+   "wholeLaidInCirclePx": 1340,
+   "differPx": 4706,
+   "sha256": {
+    "with": "4eb9ee1f2ea93abf3e55bb93c17f7801249b7ba489d061a6500fde423b0e8efd",
+    "whole": "0a551f3fe086c93c03afa3e6fbd3b220e6c624fdc67827c5cecb68ae10a5590f"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "sprung-2",
+   "step": 14165,
+   "tick": 13945,
+   "rank": 5,
+   "pxPerL": 104.73545643008147,
+   "marks": [],
+   "change": {
+    "with": 5.772958257713249,
+    "whole": 16.52377495462795
+   },
+   "wholeOffset": [
+    -2.4006322428270153,
+    -0.031058479292056518
+   ],
+   "wholeLaidInCirclePx": 1457,
+   "differPx": 1912,
+   "sha256": {
+    "with": "8f4e9208f7c6cf907d756e8cc9ce46d35396449337342f5ab75555950d1c3859",
+    "whole": "e198aa1ded903e27fc2bae202611b50276047bef540a6e6211bdd2ac4318747a"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "armed",
+   "step": 42410,
+   "tick": 41661,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 21.516460424935794,
+    "whole": 56.489960308195194
+   },
+   "wholeOffset": [
+    0.4171433123771635,
+    0.8140873523881567
+   ],
+   "wholeLaidInCirclePx": 4885,
+   "differPx": 6995,
+   "sha256": {
+    "with": "b59a31e7371a0e8304c02bac5da29e42776870e3245946ad48ada61adc40a4c1",
+    "whole": "d349cd008a8d37cc507fb51fc4c3f08f6596572214fc8cc25bdb5293cd31ee0a"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 42418,
+   "tick": 41669,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 25.43095316441812,
+    "whole": 51.16200504551936
+   },
+   "wholeOffset": [
+    0.29479557457253236,
+    0.06429092363828204
+   ],
+   "wholeLaidInCirclePx": 4378,
+   "differPx": 3933,
+   "sha256": {
+    "with": "55a07669288ec68c9dc63d49bd622a3008dd03b231132cfe5a09ced6e849bab2",
+    "whole": "91580a0ab1904aa8fa9770aa4021733c7dba2e9699238c8d9945ff8d0b99ba1f"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 42430,
+   "tick": 41681,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 34.63747118867303,
+    "whole": 77.14806278125343
+   },
+   "wholeOffset": [
+    0.020137494613209128,
+    -0.004579878853036234
+   ],
+   "wholeLaidInCirclePx": 7373,
+   "differPx": 7174,
+   "sha256": {
+    "with": "c4f84e02c0f28034e316de1d7cb362879befc9fb543eea7dde79f316795b2b83",
+    "whole": "7cc27a9f9e3ab7247eadf2404b0d46630edf8d1acbfb565c7c979057fed5f8fc"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "armed",
+   "step": 34031,
+   "tick": 33383,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 20.670586865393574,
+    "whole": 52.258849557522126
+   },
+   "wholeOffset": [
+    -0.034773467535956115,
+    0.27629036124406525
+   ],
+   "wholeLaidInCirclePx": 5085,
+   "differPx": 7222,
+   "sha256": {
+    "with": "017b37849e1952a3660e0fd8dfcfb10c9350bd517c6da9ee32b282827d580dd1",
+    "whole": "6381e37976d5bfdbb56fed0399303a88ca73df26e2285deb0878d14fbeac8a1b"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-1",
+   "step": 34032,
+   "tick": 33384,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 24.493747257569108,
+    "whole": 47.51941641070645
+   },
+   "wholeOffset": [
+    0.03406233213789278,
+    -0.10684188713642584
+   ],
+   "wholeLaidInCirclePx": 4414,
+   "differPx": 3981,
+   "sha256": {
+    "with": "6263b70f1af90bb0e600224ad412430e9c22caf2975fd613460883dae48390cd",
+    "whole": "d958dc7878909621d601413e4bd28034912692ba6eebc5cdaeeeec6901ac7f8a"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-2",
+   "step": 34044,
+   "tick": 33396,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 34.01216971823265,
+    "whole": 71.89902422979937
+   },
+   "wholeOffset": [
+    -0.17439818057772527,
+    -0.2185671702476384
+   ],
+   "wholeLaidInCirclePx": 7345,
+   "differPx": 7166,
+   "sha256": {
+    "with": "e8359bb26a7f1461d9ed5f6bfde721aeab548b3140539dbb3a065d9d62c53023",
+    "whole": "0290bab30ea055829398fcebe1598a6894350995bede4d06bd9db6bd55c203bd"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "armed",
+   "step": 18549,
+   "tick": 18309,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [],
+   "change": {
+    "with": 17.793012524719842,
+    "whole": 50.99274884640738
+   },
+   "wholeOffset": [
+    0.28290464887103894,
+    0.14925043517811787
+   ],
+   "wholeLaidInCirclePx": 1125,
+   "differPx": 4125,
+   "sha256": {
+    "with": "7856800776c1f2d70ee3a06c3e29b97b45d96cc8e18a6d13aa53030872375c1e",
+    "whole": "c1b2ed14575d776dbba56772495cbcdc5c74bd84b07fc30016a375e29b25b5b5"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-alone-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 18752,
+   "tick": 18512,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [],
+   "change": {
+    "with": 7.582625118035883,
+    "whole": 21.73748819641171
+   },
+   "wholeOffset": [
+    -0.3882821123582687,
+    -0.17330951078608337
+   ],
+   "wholeLaidInCirclePx": 658,
+   "differPx": 6749,
+   "sha256": {
+    "with": "f1e9d5b315ad9d27f85772532b4eeda93cb4b2fab21fc9c92df7000584e56448",
+    "whole": "d8a0d5624cd0f3e6ee2308de376f45d8636003fac85fdde1cf2ca0903761c4b1"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-alone-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 18754,
+   "tick": 18514,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [],
+   "change": {
+    "with": 7.636921624173749,
+    "whole": 21.91265344664778
+   },
+   "wholeOffset": [
+    -0.08876581505501235,
+    -0.07795775369427815
+   ],
+   "wholeLaidInCirclePx": 673,
+   "differPx": 6735,
+   "sha256": {
+    "with": "dac2fcd93ab1b62efddacadcb9a6f03be4c0ce534f2f7f7837dda0fb45e56fd7",
+    "whole": "1a3774e2486e330373580f6b4c5b765f7e54139e3b9ca4611157197bcc801718"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "armed",
+   "step": 21507,
+   "tick": 21267,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [
+    [
+     "Warcry Rally",
+     "live",
+     "ring",
+     null
+    ]
+   ],
+   "change": {
+    "with": 25.307081403044343,
+    "whole": 72.52746525479814
+   },
+   "wholeOffset": [
+    -0.2626508453658687,
+    0.1327370769292031
+   ],
+   "wholeLaidInCirclePx": 1128,
+   "differPx": 6088,
+   "sha256": {
+    "with": "812ffc072dbb22d1d580abb7a287d9bb85513a626f9b6c089681155e04e2ec9b",
+    "whole": "5fd949baccf41a52472568c27d083ac71b42e4069daa5a2031d16d0a46b88388"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "sprung-1",
+   "step": 21848,
+   "tick": 21608,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [],
+   "change": {
+    "with": 2.4950213371266003,
+    "whole": 7.131816026552869
+   },
+   "wholeOffset": [
+    12.853832931927911,
+    -2.528812875603336
+   ],
+   "wholeLaidInCirclePx": 254,
+   "differPx": 3216,
+   "sha256": {
+    "with": "76863ad10c2372d39fcbcb1ea6707ce7a166d2d888fb0ec3b8613cfd5c24eab5",
+    "whole": "d219570c410f2eb495864ac95dd2f62c28292a75f993e3cd876a8b27894b85bc"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "col": "sprung-2",
+   "step": 21850,
+   "tick": 21610,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [],
+   "change": {
+    "with": 3.8188715030820295,
+    "whole": 10.908961593172119
+   },
+   "wholeOffset": [
+    2.8537964105190667,
+    0.8165700878898576
+   ],
+   "wholeLaidInCirclePx": 539,
+   "differPx": 3433,
+   "sha256": {
+    "with": "6e19d1d97acecff013f491dbe0a417940ac6d7d448387ad407074c605c003907",
+    "whole": "90d1c063c14d5a88483e63694f614f9d98b969da7a98650052143ed3ccb1b57c"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "armed",
+   "step": 41564,
+   "tick": 40749,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [],
+   "change": {
+    "with": 18.2600035568202,
+    "whole": 52.31762404410457
+   },
+   "wholeOffset": [
+    -0.21959468917123104,
+    0.9022567344854053
+   ],
+   "wholeLaidInCirclePx": 3183,
+   "differPx": 7378,
+   "sha256": {
+    "with": "377ae7fa6439dc5f664f72e95924e3c9feaa1f30a2f564db2f4267afddd69be2",
+    "whole": "8c0c1d3f2e4fb6bc1a8161c471f68751c220f939b70035dfd48745132029f9af"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 41750,
+   "tick": 40935,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [],
+   "change": {
+    "with": 11.258266076542567,
+    "whole": 32.26243165842229
+   },
+   "wholeOffset": [
+    0.04641055911127978,
+    -0.0016140835378735119
+   ],
+   "wholeLaidInCirclePx": 1666,
+   "differPx": 6513,
+   "sha256": {
+    "with": "be5997b830345737e0ee1321b415242ebf4d7b0e497887ebb427eb5ab5dc24df",
+    "whole": "542ab695289b3b2f3eb23a0e66ddc245f7399ba29692788141b5d58b960e54db"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 41762,
+   "tick": 40947,
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "marks": [],
+   "change": {
+    "with": 20.46928682977616,
+    "whole": 58.43805309734513
+   },
+   "wholeOffset": [
+    0.04922180127880438,
+    0.2856225388499922
+   ],
+   "wholeLaidInCirclePx": 2950,
+   "differPx": 8016,
+   "sha256": {
+    "with": "882a785ec60afbe6916873e2b48111e91e81521b219faa4cd1d12d6ee5486534",
+    "whole": "737c7adc23a9fee3bf449b90d1c7b2ee577a291548b038b3f6a54c1bbe076d2f"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "armed",
+   "step": 34149,
+   "tick": 33560,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 17.635976583288983,
+    "whole": 50.55738868192301
+   },
+   "wholeOffset": [
+    0.12707673017018806,
+    -0.7283882104991903
+   ],
+   "wholeLaidInCirclePx": 3088,
+   "differPx": 7332,
+   "sha256": {
+    "with": "4f2ad02db012153bdfafdddae095e850947445fec4402e4fba490985ddf37bd8",
+    "whole": "52e1104632bcb1526d3c57f10a25d2ebe0fa4084b6fe54b26d26dbbfe9f6ad74"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-1-sprung-1.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-1",
+   "step": 34150,
+   "tick": 33561,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 15.242897027426507,
+    "whole": 45.13434061422237
+   },
+   "wholeOffset": [
+    -2.2043257800771414,
+    1.7132128415254329
+   ],
+   "wholeLaidInCirclePx": 2076,
+   "differPx": 4959,
+   "sha256": {
+    "with": "51a6ecd41a11109ff2dbf670498adb93b9e3c2448146f71255e8d5b2cf691022",
+    "whole": "d584b5ba55509d3fb43504410f58c591f8c9d61b06fc03d99d1a65feee92195c"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-2-sprung-2.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-2",
+   "step": 34162,
+   "tick": 33573,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 15.149194873480118,
+    "whole": 43.366743345382844
+   },
+   "wholeOffset": [
+    -2.4264633173334573,
+    -0.08814979605784856
+   ],
+   "wholeLaidInCirclePx": 3575,
+   "differPx": 7112,
+   "sha256": {
+    "with": "1ce4cbcabdacb0a48582b5768f3ffc4e32b9ee003714e90c897f1e981a919355",
+    "whole": "24f554c1d59c4d69dd1ce7183d3ef4d70bce10b7278978476d7c6920310b6390"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "armed",
+   "step": 13367,
+   "tick": 13167,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 32.46974140229272,
+    "whole": 78.3425753132498
+   },
+   "wholeOffset": [
+    -0.5436106860344125,
+    1.410441811709262
+   ],
+   "wholeLaidInCirclePx": 2682,
+   "differPx": 6074,
+   "sha256": {
+    "with": "cc444c9907b58c3860684494c39917e7b11bbf4f4250436cf8a5d7bd11ad2cc8",
+    "whole": "fcf3a6ab7b6f7ab52ac422d217cd95178eb42ef6eea69c63cc6ae3216470a3f5"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-1-sprung-1.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 13576,
+   "tick": 13376,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 11.812794180573384,
+    "whole": 33.81771501925546
+   },
+   "wholeOffset": [
+    0.1198560489749525,
+    -0.16584650366243636
+   ],
+   "wholeLaidInCirclePx": 1498,
+   "differPx": 9796,
+   "sha256": {
+    "with": "0be1de70287d0edd092797262548e37c3d524cc3e821529903b3555d092cf90c",
+    "whole": "5b9ab4aa3b09ddc792317f24057ffb5e9987df9488ce9ffccee9ce2e22ad2baf"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-2-sprung-2.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 13578,
+   "tick": 13378,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 11.627727856225931,
+    "whole": 33.302738553701325
+   },
+   "wholeOffset": [
+    0.11204349398792601,
+    -0.2452559583294942
+   ],
+   "wholeLaidInCirclePx": 1501,
+   "differPx": 9337,
+   "sha256": {
+    "with": "e9c57eb962b19c7752d48e55e37b4bc96a8f0e2569cbf511ae58ca5f2887295a",
+    "whole": "dfc42f772c006c25fc48b08c0f62b8a19297a9073e0a2f7167aa49c92be49ee3"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "armed",
+   "step": 17068,
+   "tick": 16868,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Fuse Roll",
+     "tell",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "change": {
+    "with": 19.516671112296613,
+    "whole": 45.64737263270205
+   },
+   "wholeOffset": [
+    -4.8689740881955,
+    -9.946630110451423
+   ],
+   "wholeLaidInCirclePx": 1708,
+   "differPx": 12123,
+   "sha256": {
+    "with": "45e9d9427321b2ad0dbf1e6e046808d5c3d6cfbbb4f5d727490e452a7074f3cf",
+    "whole": "72cba6cf362348f093550f6cc592cdec7d7bcce7bf21ffcb1255236fc367c408"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-1-sprung-1.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "sprung-1",
+   "step": 17069,
+   "tick": 16869,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Fuse Roll",
+     "tell",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "change": {
+    "with": 7.886869118905047,
+    "whole": 22.55923866552609
+   },
+   "wholeOffset": [
+    -8.615621397352953,
+    -3.2992967113638656
+   ],
+   "wholeLaidInCirclePx": 1021,
+   "differPx": 10986,
+   "sha256": {
+    "with": "37eac91c5492faf7e0b98993a43e092c96ed841ad7f9eeb1a486c36bba9c446c",
+    "whole": "ed30a0b03bcdbd507a1079f1fd5eba3c11b5d3e92f4d04563ba0ed9b25b51817"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-2-sprung-2.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "col": "sprung-2",
+   "step": 17071,
+   "tick": 16871,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Fuse Roll",
+     "tell",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "change": {
+    "with": 12.08071076857204,
+    "whole": 34.6062941554271
+   },
+   "wholeOffset": [
+    -0.29778312693221665,
+    -0.28867919660018515
+   ],
+   "wholeLaidInCirclePx": 1492,
+   "differPx": 10790,
+   "sha256": {
+    "with": "eb76cc2cbac9bcbcfeb63ee1b21f140b7a53cf12aa1048cf7060078cb4415f4a",
+    "whole": "5951059faec16838c73d9d0914667cc611d4146252f3dc16dc3754746c21cead"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "armed",
+   "step": 34052,
+   "tick": 33507,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 34.03621753813905,
+    "whole": 62.62955630604402
+   },
+   "wholeOffset": [
+    2.0791123064082058,
+    1.2966980642280816
+   ],
+   "wholeLaidInCirclePx": 5500,
+   "differPx": 20195,
+   "sha256": {
+    "with": "dd0182f2af1c8b004574482248dd007e1bccec518bc4457957a400001a2ad12c",
+    "whole": "96bba0e37ed3d695722cb83beb65af3eed432c2c46bfbf201d31dea4c4af19b7"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-alone-1-sprung-1.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 34381,
+   "tick": 33836,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 50.34276626083141,
+    "whole": 89.24635296698476
+   },
+   "wholeOffset": [
+    1.4802022544857323,
+    2.1159664838777417
+   ],
+   "wholeLaidInCirclePx": 7320,
+   "differPx": 11864,
+   "sha256": {
+    "with": "efbdc05cd7d60da822392b0239f0d91a9d4cf1717e0d4ef93e17a238470b5287",
+    "whole": "b6fbeeb593cb5bff215ebb7099e77353efd43884a622961c7909892a0356c4cd"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-alone-2-sprung-2.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 34393,
+   "tick": 33848,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [],
+   "change": {
+    "with": 58.41708763452669,
+    "whole": 95.04008346145399
+   },
+   "wholeOffset": [
+    -0.3272515836260652,
+    -0.6697811453978204
+   ],
+   "wholeLaidInCirclePx": 8058,
+   "differPx": 10926,
+   "sha256": {
+    "with": "06f89203353c40ca1274c545e43555e0047e95016790b4f6dfbaf89b0693c470",
+    "whole": "d876e37edadbc1d3e59588677e88a71a463e757f3cc7bc1776623dafee4142ee"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-mark-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "armed",
+   "step": 33094,
+   "tick": 32549,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Dive",
+     "tell",
+     "circle",
+     null
+    ],
+    [
+     "Swoop",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 21.516211803125728,
+    "whole": 56.673314672264986
+   },
+   "wholeOffset": [
+    5.468917997949944,
+    -0.7501603808937318
+   ],
+   "wholeLaidInCirclePx": 4506,
+   "differPx": 7054,
+   "sha256": {
+    "with": "6b5b38fe4a2971787e0323cc1cb0bf7257e23e3ad4de180bbc8dd4bc8714987f",
+    "whole": "4fd2ddcc383cec8d3bc6f48723f0fce99e0bca3c35d6e26355ba3803eb07e3d9"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-mark-1-sprung-1.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-1",
+   "step": 33095,
+   "tick": 32550,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Dive",
+     "tell",
+     "circle",
+     null
+    ],
+    [
+     "Swoop",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 21.85986842105263,
+    "whole": 43.95625
+   },
+   "wholeOffset": [
+    10.526605767528906,
+    -1.4234269095140917
+   ],
+   "wholeLaidInCirclePx": 3435,
+   "differPx": 3892,
+   "sha256": {
+    "with": "e1525c361e1c754b9f06ee3e049522c2bfb3557129bcd009bfe3081a732ada2a",
+    "whole": "d43d02636c6618854d6c3a14249ab97851a495b1d2c750bb4b4c596a09cbb12c"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-mark-2-sprung-2.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-2",
+   "step": 33107,
+   "tick": 32562,
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "marks": [
+    [
+     "Dive",
+     "tell",
+     "circle",
+     null
+    ],
+    [
+     "Swoop",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "change": {
+    "with": 42.25666337611056,
+    "whole": 98.79905670725019
+   },
+   "wholeOffset": [
+    0.068406043001346,
+    -0.11494727811924577
+   ],
+   "wholeLaidInCirclePx": 7427,
+   "differPx": 7504,
+   "sha256": {
+    "with": "b54f18e651e98f0a85635b1ace3b39537e14931aed52672f266515650b49f8ad",
+    "whole": "d5da00cf3190ed064d5927bd8fb654cb439470f1ddec1f0c39cffd009e9fe1aa"
+   }
+  },
+  {
+   "file": "la1-5-wide-base-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "armed",
+   "step": 11499,
+   "tick": 11339,
+   "rank": 5,
+   "pxPerL": 91.531134224883,
+   "marks": [],
+   "change": {
+    "with": 21.020939276099313,
+    "whole": 60.24319473526772
+   },
+   "wholeOffset": [
+    -0.30332290431093156,
+    -0.030073463922491328
+   ],
+   "wholeLaidInCirclePx": 2354,
+   "differPx": 8262,
+   "sha256": {
+    "with": "3d92529658f14ac29feb552ca13f14f5b7f671ded61fe69c07f6ddec620627b2",
+    "whole": "8e8334307c7cc5ef3de4ec2bd8378f1a5cf66d916a44c539091051b20b3519c7"
+   }
+  },
+  {
+   "file": "la1-5-wide-base-alone-1-sprung-1.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 11515,
+   "tick": 11355,
+   "rank": 5,
+   "pxPerL": 91.51508723124195,
+   "marks": [],
+   "change": {
+    "with": 9.381744711195626,
+    "whole": 26.897076301402425
+   },
+   "wholeOffset": [
+    0.0007084455871222417,
+    -0.1832206995034369
+   ],
+   "wholeLaidInCirclePx": 1343,
+   "differPx": 6996,
+   "sha256": {
+    "with": "08cec46ec9ffa47a1e39368ced4e73b4a74261471a1002d7e496c542a1944426",
+    "whole": "960ad537b25116293d85990c351cfffabab87fa6756b848879c8e7c7538379e1"
+   }
+  },
+  {
+   "file": "la1-5-wide-base-alone-2-sprung-2.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 11517,
+   "tick": 11357,
+   "rank": 5,
+   "pxPerL": 91.51123865443878,
+   "marks": [],
+   "change": {
+    "with": 9.387303851640514,
+    "whole": 26.871849738468853
+   },
+   "wholeOffset": [
+    0.06267937790443057,
+    -0.1834033390136085
+   ],
+   "wholeLaidInCirclePx": 1348,
+   "differPx": 6955,
+   "sha256": {
+    "with": "9d9c34ee38c507ef3f32ceabd8bb1ba99322650b95a346b9de8af1aeed1d5aae",
+    "whole": "8f4132251abceea6fcc390ce839ddb2f13a0f79d00a4decd353834af8f64631b"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "armed",
+   "step": 23907,
+   "tick": 23463,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [],
+   "change": {
+    "with": 17.072188719404043,
+    "whole": 48.94519333096843
+   },
+   "wholeOffset": [
+    0.5998158987351303,
+    0.13791526973483315
+   ],
+   "wholeLaidInCirclePx": 3281,
+   "differPx": 13016,
+   "sha256": {
+    "with": "19c5a37c6848a1eab5f64cf2799897170f189604172100c471389085efcf46cc",
+    "whole": "bd8934ef7e656696abff9dd40b7fcc6bccd65e1466c518f7dc3842722980d487"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-1-sprung-1.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-1",
+   "step": 24063,
+   "tick": 23619,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [],
+   "change": {
+    "with": 13.748767663489977,
+    "whole": 39.71886296418008
+   },
+   "wholeOffset": [
+    1.119266433009244,
+    -0.9464213505863199
+   ],
+   "wholeLaidInCirclePx": 2473,
+   "differPx": 9506,
+   "sha256": {
+    "with": "42fc4a624b2c623097ea4c996e28ac4833c8cbb7b54323278974e28d016f8468",
+    "whole": "1b634fedd20d7903d2c1f3f3c336ed508aad2345263df0ba06dcc9f3e8afcd29"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-2-sprung-2.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "col": "sprung-2",
+   "step": 24075,
+   "tick": 23631,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [],
+   "change": {
+    "with": 20.08358012504113,
+    "whole": 57.55923000987167
+   },
+   "wholeOffset": [
+    0.026081123851383836,
+    -0.24766151838156247
+   ],
+   "wholeLaidInCirclePx": 4597,
+   "differPx": 11878,
+   "sha256": {
+    "with": "cc585f1acb1e303e63cd86c3661f1d1e30d10870b196d9f2eebdd8381c92713b",
+    "whole": "ca8df4ec6b62d26a9939e13f1d24f20743c47d2c4e7cb4adb5cd4cbde6154069"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-0-armed.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "armed",
+   "step": 43445,
+   "tick": 42636,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [
+    [
+     "Ram",
+     "tell",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "change": {
+    "with": 20.950231070031993,
+    "whole": 60.033771773906864
+   },
+   "wholeOffset": [
+    -0.08321968977830352,
+    0.4390615478366726
+   ],
+   "wholeLaidInCirclePx": 3282,
+   "differPx": 7417,
+   "sha256": {
+    "with": "caa701c2160bfc0067514de65ba767023de8be20293ae16a863de0bd86b489ff",
+    "whole": "4f4a043fe88a98c1a96cd22985df2188ad1d37187a73b1f66335cbad7144afad"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-1-sprung-1.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-1",
+   "step": 43446,
+   "tick": 42637,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [
+    [
+     "Ram",
+     "tell",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "change": {
+    "with": 15.323403554970374,
+    "whole": 43.97037524687294
+   },
+   "wholeOffset": [
+    -0.121727418531691,
+    -0.04346978557504144
+   ],
+   "wholeLaidInCirclePx": 2565,
+   "differPx": 5161,
+   "sha256": {
+    "with": "696e0646db7b6d6201519c966c93154451304084d39fb2a3e0800db37fc17d32",
+    "whole": "5bc3687ccbd472c21a59b48831d85af87a0c9d0ae349baa532d1770bd6346e07"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-2-sprung-2.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "col": "sprung-2",
+   "step": 43458,
+   "tick": 42649,
+   "rank": 5,
+   "pxPerL": 80.0,
+   "marks": [
+    [
+     "Ram",
+     "tell",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "change": {
+    "with": 27.17034233048058,
+    "whole": 77.862409479921
+   },
+   "wholeOffset": [
+    0.2754423683529126,
+    0.19792117799912035
+   ],
+   "wholeLaidInCirclePx": 4618,
+   "differPx": 7411,
+   "sha256": {
+    "with": "9a345f8d17c8e0a0f049368c24ace0c574113b024b3001a4a0968c5ce9a552b4",
+    "whole": "a0f25f4c3368bff6a3a1255883140f5fbe43c97db9a78eda31529764e4e29cff"
+   }
+  }
+ ]
+}

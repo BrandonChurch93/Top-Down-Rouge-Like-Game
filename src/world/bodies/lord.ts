@@ -32,7 +32,7 @@ import { FLAG } from '../index';
 import { easeInOut } from './clip';
 import { noteBody } from './ice';
 import type { CodeMotion } from './plan';
-import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, hitLookOf, lineNumber, reducedHitTint } from './plan';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, hitLookOf, hitPulseRgb, lineNumber, reducedHitTint } from './plan';
 import type { FrameBook } from './regular';
 import { SHADOW_FRAME } from './regular';
 
@@ -307,7 +307,7 @@ const HALF = 1 / 2;
  * He is drawn at his part's own size (the Lord's drawn length), whatever the item's radius.
  */
 export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint();
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   const counts = new Map<string, number>();
   const keys: KeysOf = (set) => {
     let n = counts.get(set);
@@ -338,12 +338,13 @@ export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
     sink.picture(name, item.x, item.y, w, h, 0, WHITE, alpha, f.ax, f.ay);
     const edgeName = `${body.part}/edge-${pose.frame}`, edge = frames(edgeName);
     if (edge) sink.picture(edgeName, item.x, item.y, edge.wL * item.facing, edge.hL * (1 + pose.squash), 0, WHITE, alpha, edge.ax, edge.ay);
-    // The hit (plan.ts, hitLookOf, reducedHitTint): the key's own shape in white, made at the draw where the
-    // sink has the word (the contract's WorldSink.shapeOf): his part holds no flash frame. Under `reduced` the
-    // bodies' tint for its own time; under `off` nothing.
+    // The hit (plan.ts, hitLookOf, hitPulseRgb, reducedHitTint): the key's own shape in the pulse's colour (the
+    // setting HitFlash_rgb, kit/addenda/047-a-hits-pulse-is-warm-white.md, typed nowhere), made at the draw where
+    // the sink has the word (the contract's WorldSink.shapeOf): his part holds no flash frame. Under `reduced`,
+    // and as a line of a capped form of the register, the bodies' tint for its own time; under `off` nothing.
     if ((item.flags & FLAG.flash) !== 0 && sink.shapeOf !== undefined) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') sink.shapeOf(name, item.x, item.y, w, h, 0, WHITE, alpha, f.ax, f.ay);
+      if (hit === 'white') sink.shapeOf(name, item.x, item.y, w, h, 0, pulse, alpha, f.ax, f.ay);
       else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) sink.shapeOf(name, item.x, item.y, w, h, 0, tint.rgb, tint.alpha * alpha, f.ax, f.ay);
     }
     // He tells the box of the key he stands in (ice.ts, noteBody), so that a status mark of the scene's laid

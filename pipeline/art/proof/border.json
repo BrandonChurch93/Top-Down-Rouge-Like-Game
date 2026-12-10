@@ -6,20 +6,28 @@
   "second": 30,
   "filterReach": 1,
   "border": {
-    "laid": 2,
-    "twice": 4,
-    "far": 8,
+    "laid": 1,
+    "twice": 2,
+    "far": 4,
     "none": 0
   },
   "closest": 0.67,
   "widest": 1.25,
   "packs": [
     {
+      "border": 1,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "124x216"
+      ]
+    },
+    {
       "border": 2,
       "frames": 12,
       "sheets": [
         "197x197",
-        "128x260"
+        "132x224"
       ]
     },
     {
@@ -27,15 +35,7 @@
       "frames": 12,
       "sheets": [
         "197x197",
-        "256x152"
-      ]
-    },
-    {
-      "border": 8,
-      "frames": 12,
-      "sheets": [
-        "197x197",
-        "128x372"
+        "156x220"
       ]
     },
     {
@@ -43,7 +43,7 @@
       "frames": 12,
       "sheets": [
         "197x197",
-        "128x240"
+        "120x204"
       ]
     }
   ],
@@ -55,49 +55,49 @@
       "view": "closest",
       "zoom": 0.67,
       "tick": 1800,
-      "bodies": 24,
-      "pictures": 75,
+      "bodies": 29,
+      "pictures": 80,
       "standIns": 22,
       "floorTwiceAgainstFar": {
-        "differ": 23,
+        "differ": 16,
         "most": 1,
         "at": [
-          605,
-          2
-        ],
-        "box": [
-          586,
-          2,
-          834,
-          122
-        ]
-      },
-      "laidAgainstTwice": {
-        "differ": 43,
-        "most": 1,
-        "at": [
-          777,
+          770,
           0
         ],
         "box": [
-          605,
+          563,
           0,
-          834,
-          189
+          982,
+          224
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 14,
+        "most": 1,
+        "at": [
+          770,
+          0
+        ],
+        "box": [
+          603,
+          0,
+          932,
+          152
         ]
       },
       "noneAgainstLaid": {
-        "differ": 315,
-        "most": 33,
+        "differ": 770,
+        "most": 37,
         "at": [
-          605,
-          93
+          538,
+          24
         ],
         "box": [
-          586,
+          453,
           0,
-          839,
-          189
+          987,
+          250
         ]
       },
       "ok": true
@@ -109,49 +109,49 @@
       "view": "widest",
       "zoom": 1.25,
       "tick": 1800,
-      "bodies": 24,
-      "pictures": 182,
+      "bodies": 29,
+      "pictures": 189,
       "standIns": 22,
       "floorTwiceAgainstFar": {
-        "differ": 3,
+        "differ": 6,
         "most": 1,
         "at": [
-          805,
-          240
+          874,
+          113
         ],
         "box": [
-          771,
-          240,
-          874,
-          324
+          815,
+          113,
+          960,
+          367
         ]
       },
       "laidAgainstTwice": {
-        "differ": 7,
+        "differ": 2,
         "most": 1,
         "at": [
-          773,
-          232
+          928,
+          265
         ],
         "box": [
-          771,
-          232,
-          993,
-          860
+          803,
+          265,
+          928,
+          327
         ]
       },
       "noneAgainstLaid": {
-        "differ": 182,
-        "most": 30,
+        "differ": 289,
+        "most": 38,
         "at": [
-          890,
-          287
+          838,
+          286
         ],
         "box": [
-          423,
-          93,
-          1017,
-          866
+          454,
+          107,
+          953,
+          384
         ]
       },
       "ok": true
@@ -163,49 +163,49 @@
       "view": "closest",
       "zoom": 0.67,
       "tick": 1800,
-      "bodies": 27,
-      "pictures": 71,
+      "bodies": 29,
+      "pictures": 76,
       "standIns": 22,
       "floorTwiceAgainstFar": {
         "differ": 19,
         "most": 1,
         "at": [
-          813,
-          87
+          640,
+          65
         ],
         "box": [
-          570,
-          87,
-          864,
-          304
+          541,
+          65,
+          868,
+          381
         ]
       },
       "laidAgainstTwice": {
-        "differ": 21,
+        "differ": 26,
         "most": 1,
         "at": [
-          599,
-          118
+          640,
+          65
         ],
         "box": [
-          595,
-          118,
-          871,
-          291
+          541,
+          65,
+          878,
+          381
         ]
       },
       "noneAgainstLaid": {
-        "differ": 758,
-        "most": 32,
+        "differ": 1265,
+        "most": 41,
         "at": [
-          844,
-          273
+          702,
+          336
         ],
         "box": [
-          551,
-          60,
-          1099,
-          447
+          491,
+          59,
+          1034,
+          405
         ]
       },
       "ok": true
@@ -217,49 +217,49 @@
       "view": "widest",
       "zoom": 1.25,
       "tick": 1800,
-      "bodies": 27,
-      "pictures": 165,
+      "bodies": 29,
+      "pictures": 195,
       "standIns": 22,
       "floorTwiceAgainstFar": {
-        "differ": 33,
+        "differ": 13,
         "most": 1,
         "at": [
-          811,
-          393
+          933,
+          247
         ],
         "box": [
-          790,
-          393,
-          1090,
-          1280
+          798,
+          247,
+          936,
+          557
         ]
       },
       "laidAgainstTwice": {
-        "differ": 23,
+        "differ": 6,
         "most": 1,
         "at": [
-          765,
-          156
+          878,
+          451
         ],
         "box": [
-          765,
-          156,
-          1090,
-          1280
+          798,
+          451,
+          878,
+          557
         ]
       },
       "noneAgainstLaid": {
-        "differ": 299,
+        "differ": 499,
         "most": 39,
         "at": [
-          844,
-          511
+          868,
+          476
         ],
         "box": [
-          765,
-          148,
-          1090,
-          1284
+          738,
+          18,
+          1306,
+          574
         ]
       },
       "ok": true
@@ -271,49 +271,49 @@
       "view": "closest",
       "zoom": 0.67,
       "tick": 1800,
-      "bodies": 27,
-      "pictures": 74,
+      "bodies": 23,
+      "pictures": 72,
       "standIns": 22,
       "floorTwiceAgainstFar": {
-        "differ": 15,
+        "differ": 12,
         "most": 1,
         "at": [
-          334,
-          398
+          454,
+          55
         ],
         "box": [
-          164,
-          398,
-          1139,
-          1754
+          189,
+          55,
+          784,
+          699
         ]
       },
       "laidAgainstTwice": {
-        "differ": 21,
+        "differ": 13,
         "most": 1,
         "at": [
-          231,
-          381
+          480,
+          95
         ],
         "box": [
-          177,
-          381,
-          1139,
-          1733
+          12,
+          95,
+          784,
+          706
         ]
       },
       "noneAgainstLaid": {
-        "differ": 998,
-        "most": 36,
+        "differ": 1121,
+        "most": 38,
         "at": [
-          314,
-          392
+          274,
+          539
         ],
         "box": [
-          126,
-          353,
-          1139,
-          1778
+          4,
+          41,
+          817,
+          726
         ]
       },
       "ok": true
@@ -325,49 +325,49 @@
       "view": "widest",
       "zoom": 1.25,
       "tick": 1800,
-      "bodies": 27,
-      "pictures": 189,
+      "bodies": 23,
+      "pictures": 176,
       "standIns": 22,
       "floorTwiceAgainstFar": {
-        "differ": 29,
+        "differ": 81,
         "most": 1,
         "at": [
-          336,
-          418
+          513,
+          620
         ],
         "box": [
-          336,
-          418,
-          1140,
-          1919
+          358,
+          620,
+          690,
+          948
         ]
       },
       "laidAgainstTwice": {
-        "differ": 22,
+        "differ": 92,
         "most": 1,
         "at": [
-          323,
-          397
+          534,
+          620
         ],
         "box": [
-          323,
-          397,
-          491,
-          994
+          279,
+          620,
+          690,
+          974
         ]
       },
       "noneAgainstLaid": {
-        "differ": 368,
-        "most": 29,
+        "differ": 456,
+        "most": 39,
         "at": [
-          499,
-          905
+          442,
+          911
         ],
         "box": [
-          308,
-          54,
-          1145,
-          1924
+          279,
+          312,
+          711,
+          982
         ]
       },
       "ok": true
@@ -383,45 +383,45 @@
       "pictures": 73,
       "standIns": 22,
       "floorTwiceAgainstFar": {
-        "differ": 16,
+        "differ": 12,
         "most": 1,
         "at": [
-          1052,
-          10
+          811,
+          7
         ],
         "box": [
-          837,
-          10,
-          1121,
-          234
+          267,
+          7,
+          1009,
+          300
         ]
       },
       "laidAgainstTwice": {
-        "differ": 16,
+        "differ": 8,
         "most": 1,
         "at": [
-          986,
-          17
+          889,
+          12
         ],
         "box": [
-          830,
-          17,
-          1077,
-          142
+          267,
+          12,
+          1318,
+          1177
         ]
       },
       "noneAgainstLaid": {
-        "differ": 578,
-        "most": 48,
+        "differ": 611,
+        "most": 88,
         "at": [
-          1034,
-          35
+          987,
+          106
         ],
         "box": [
-          811,
-          8,
-          1414,
-          741
+          260,
+          0,
+          1340,
+          1175
         ]
       },
       "ok": true
@@ -437,45 +437,45 @@
       "pictures": 163,
       "standIns": 22,
       "floorTwiceAgainstFar": {
-        "differ": 56,
+        "differ": 71,
         "most": 1,
         "at": [
-          979,
-          101
+          1293,
+          6
         ],
         "box": [
-          971,
-          101,
-          1186,
-          339
+          748,
+          6,
+          1293,
+          442
         ]
       },
       "laidAgainstTwice": {
-        "differ": 49,
+        "differ": 79,
         "most": 1,
         "at": [
-          969,
-          104
+          1293,
+          6
         ],
         "box": [
-          969,
-          104,
-          1186,
-          339
+          1037,
+          6,
+          1319,
+          921
         ]
       },
       "noneAgainstLaid": {
-        "differ": 303,
-        "most": 54,
+        "differ": 431,
+        "most": 58,
         "at": [
-          1147,
-          292
+          1052,
+          243
         ],
         "box": [
-          967,
-          98,
-          1351,
-          667
+          732,
+          6,
+          1319,
+          921
         ]
       },
       "ok": true

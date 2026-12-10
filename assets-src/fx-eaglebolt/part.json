@@ -1,0 +1,30 @@
+{
+  "part": "fx-eaglebolt",
+  "pack": "common",
+  "size": {
+    "px": 219,
+    "setting": "w_falcons_bolt_radius_L_evolved"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "bolt",
+      "anchor": [
+        74.0,
+        350.0
+      ],
+      "file": "pieces/bolt.png",
+      "from": "original/t1_eagle_bolt.png"
+    },
+    {
+      "name": "strike",
+      "anchor": [
+        359.5,
+        312.5
+      ],
+      "file": "pieces/strike.png",
+      "from": "original/t1_eagle_bolt.png"
+    }
+  ]
+}
