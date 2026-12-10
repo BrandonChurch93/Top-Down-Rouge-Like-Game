@@ -26,14 +26,6 @@ export const WAY_BACK = Object.freeze([]);
  */
 export const FALL_ON = 'defeat';
 export const FALL_BACK = Object.freeze([[FALL_ON, 'run.result.main_menu']]);
-/**
- * THE STORED RIDE THAT ENDS IN A DEATH, for a check that plays the page by the clock and wants the Defeat screen
- * to stand as a player comes to it (tests/doorways/stand-in-check.mjs; row O2440): the file, and the word its
- * end carries. The ride is the capture builder's (his word of Dec 9, 2026, 6:53 PM MT: R59 (c) "stands on
- * replays/la1-1-death.json, no new ride"); it is read and never written here. tests/doorways/stand-in-roads.test.ts
- * plays it back on the app's own core.
- */
-export const FALL_RIDE = Object.freeze({ file: 'replays/la1-1-death.json', route: 'death' });
 /** The press that takes a paused ride up again. */
 export const RESUME = 'run.pause.resume';
 /**
@@ -41,5 +33,7 @@ export const RESUME = 'run.pause.resume';
  * are laid to nothing, after which the rules end the ride by the route of a death in their next step (the way of
  * tests/app/helpers.ts `toDefeat` and of tests/app/page-check.mjs, by the lead's ruling of Dec 9, 2026, 3:57 AM
  * MT: "a real death by the tests hand ... Defeat by the route death"). The fields are named, no number is typed.
+ * The heavy ride falls so (tests/doorways/heavy-ride.mjs), and the stand-in check's third ride
+ * (tests/doorways/stand-in-roads.mjs; row O2440).
  */
 export const FALL = Object.freeze(['reviveLeft', 'hp']);
