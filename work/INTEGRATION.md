@@ -2656,3 +2656,13 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - RED BY THROWAWAY: `born: readonly Enemy[]` turned to `born: Enemy[]`: tsc red on the file's one `@ts-expect-error` and 2 failed of 5.
 - WHO SAYS IT: the boss (`src/sim/boss/index.ts`, `callHelpers`; the boss' builder's `742e171d` on `agent/boss-39` reads it guarded, not under this head). WHO FILLS IT: the enemies' side (the Land 8 team). No stored ride moves by this cut; `src/data/MANIFEST.json` does not move.
 - NOT HELD here: that a giant tells it (the boss' builder's `tests/sim/boss/giant-call-seam.test.ts`, STATED); what a rule makes of the helpers.
+
+### The two forms a lord writes `harmlessUntil` and `pausedUntil` in, in the sentences (Dec 9, 2026, 6:50 PM MT; `tests/sim/contract/enemy-sent-paused.test.ts`; the lords' builder's ask of 6:28 PM MT by the lead's ld5g, row O2434, STATED by him)
+
+- THE PLAN: `game-plan/ENEMIES-lords.md` l.41, "Outside that window helpers never attack, deal contact damage or block the rider's escape"; "keep pacing and recheck while time remains".
+- THE ASK: a lord's frame, in boss.move, writes on its own helpers `harmlessUntil` ONCE, to the end of the helper's life (and the present tick on a helper it lets go), and `pausedUntil` as the tick and two more on each tick a card paces a helper. The sentences said "a tick ahead for as long as" and "once".
+- My reading, said to him at 6:30 PM MT (my mail's stamp of 6:33 PM was not read from the clock: a fault of mine): "its boss" is the boss module's body that owns the helper, so a lord's frame is that for its own helpers; both forms are whole ticks, never NO_TICK, and the one reading of each (`harmlessAt`, `pausedAt`) reads them as it reads the first form. No key, no guard and no reading moves.
+- WHAT IS WRITTEN: the two sentences of `src/sim/contract/types.ts` hold both forms and the lords' line; the file keeps 2,398 lines, and `holdAttackUntil`, `harmlessUntil` and `pausedUntil` stand on l.864, l.959 and l.975 as before.
+- THE TEST: 1 test more (12 in the file). RED FIRST on `9ed20992`: 1 failed of 12.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract` with the two guards of the quick list and `tests/tools/picks.test.ts`: 116 files, 881 passed, exit 0 (6:49:32 to 6:49:48 PM MT); the filtered tsc: no error.
+- NOT HELD here: that a lord writes them so (the lords' builder's `915f2457`, local with him, STATED); what a player meets of a pacing helper.

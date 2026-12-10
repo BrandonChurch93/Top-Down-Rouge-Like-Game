@@ -943,31 +943,31 @@ export interface Enemy {
    */
   goTo?: Vec;
   /**
-   * A helper whose touch deals nothing for a time (OWED O297; ASKS N5; boss-cards/LA3-blighted-mire.md
-   * l.141, "Already risen guards walk to the indicated bank, harmless while moving"). The tick the time
-   * ends: on every tick before it the body's touch (Enemy.contact) lands no hit on the rider. Absent = no
-   * such time: its touch is its own. WRITTEN by its boss alone, in boss.move, a tick ahead for as long as
-   * the body is to be harmless (it ends by itself if the boss writes no more), and taken off (deleted) or
-   * left to pass. READ through harmlessAt(enemy, tick) of sent.ts, the one reading, where a body's touch is
-   * tested against the rider. Enemy.contact is not written for it: that stays the body's own word.
-   * Hashed where given (rule 5 of hash.ts). sentStrays(enemies) of sent.ts names what a list breaks of this
-   * form (a whole tick from nought on; never NO_TICK); the bed holds it on every ride.
+   * A helper whose touch deals nothing for a time (OWED O297; ASKS N5; boss-cards/LA3-blighted-mire.md l.141, "Already risen guards walk to
+   * the indicated bank, harmless while moving"). The tick the time ends: on every tick before it the body's touch (Enemy.contact) lands no
+   * hit on the rider. Absent = no such time: its touch is its own. WRITTEN by its boss alone (a lord for its own helpers), in boss.move, in
+   * one of two forms: a tick ahead for as long as the body is to be harmless (it ends by itself if the boss writes no more), or once, with
+   * the tick the time ends, and the present tick on a body let go sooner (a lord's helper outside its window, to the end of its life:
+   * ENEMIES-lords.md l.41, "Outside that window helpers never attack, deal contact damage or block the rider's escape"); taken off
+   * (deleted) or left to pass. READ through harmlessAt(enemy, tick) of sent.ts, the one reading, where a body's touch is tested against the
+   * rider. Enemy.contact is not written for it: that stays the body's own word. Hashed where given (rule 5 of hash.ts). sentStrays(enemies)
+   * of sent.ts names what a list breaks of this form (a whole tick from nought on; never NO_TICK); the bed holds it on every ride.
    * PICK (LA3-blighted-mire.md l.141 says "harmless" of the walk and names no strike under way): the touch
    * alone. A strike the body began before it was sent runs out as it stands; that it begins none after is
    * Enemy.holdAttackUntil. To undo: the reader of a hazard's hit asks harmlessAt of its owner too.
    */
   harmlessUntil?: Tick;
   /**
-   * A helper its boss stands still for a time (OWED O297; ASKS N6; boss-cards/LA4-scorched-wastes.md l.158,
-   * "pauses that opposite flank's guards for 1.0 s"). The tick the pause ends: on every tick before it the
-   * body does not walk. Absent = no pause. WRITTEN by its boss alone, in boss.move, once, with the tick
-   * the pause ends (it ends by itself), and taken off (deleted) or left to pass. READ through
-   * pausedAt(enemy, tick) of sent.ts, the one reading, by the body's owner in its walk, one tick later.
-   * It is no stun: no status is shown for it (Enemy.shown), Enemy.stunUntil stays the weapons', and a push
-   * or a carry of the rider's moves the body as on any tick. That it begins no attack is
-   * Enemy.holdAttackUntil, which the same boss writes beside it. Hashed where given (rule 5 of hash.ts).
-   * sentStrays(enemies) of sent.ts names what a list breaks of this form (a whole tick from nought on;
-   * never NO_TICK); the bed holds it on every ride.
+   * A helper its boss stands still for a time (OWED O297; ASKS N6; boss-cards/LA4-scorched-wastes.md l.158, "pauses that
+   * opposite flank's guards for 1.0 s"). The tick the pause ends: on every tick before it the body does not walk. Absent = no
+   * pause. WRITTEN by its boss alone (a lord for its own helpers), in boss.move: once, with the tick the pause ends, or anew on
+   * each tick its boss keeps the body standing, two ticks ahead, since the body's owner reads it one tick later (a lord's card
+   * that paces a helper by the card's own step: ENEMIES-lords.md l.41, "keep pacing and recheck while time remains"); it ends
+   * by itself, and is taken off (deleted) or left to pass. READ through pausedAt(enemy, tick) of sent.ts, the one reading, by
+   * the body's owner in its walk, one tick later. It is no stun: no status is shown for it (Enemy.shown), Enemy.stunUntil stays
+   * the weapons', and a push or a carry of the rider's moves the body as on any tick. That it begins no attack is
+   * Enemy.holdAttackUntil, which the same boss writes beside it. Hashed where given (rule 5 of hash.ts). sentStrays(enemies) of
+   * sent.ts names what a list breaks of this form (a whole tick from nought on; never NO_TICK); the bed holds it on every ride.
    * PICK (LA4-scorched-wastes.md l.158 says "pauses" and no more): the feet alone, by its own walk; a
    * paused body that is also sent (goTo) stands until the pause ends and walks on then. To undo: one line
    * of the owner's walk.
