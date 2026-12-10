@@ -29,18 +29,25 @@
 // state.due.bossWarning; the knight, kept alive by the rules' own test switch, kites between the four ends of
 // the ring for a named count of crossings). No ride by play, and not called one.
 //
-// THE MARKER, AS THE PAGE LAYS IT (src/app/game.ts, the border's marks, the lines this file repeats): the
-// warning's composed marker by bossMarker on the view's own strip while the screen of the boss's bar shows,
-// then clearOfHud over the screen's own bound parts. Not ridden of the page: the entry chevrons, the gold
-// arrows, the bars of the small bodies (they move no box of the lord's marker on main 57b00891).
+// THE CURE (the apps' builder's PICK of Dec 10, 2026, 6:02 AM MT, src/ui/marker-aside.ts markerAside): "THE
+// MARKER GIVES WAY: while the start of a mark of his that has a way lies under the marker's box, the marker
+// stands aside along its own border, by the plan's inset (BALANCE-feel.md l.405) ... unmoved where neither
+// fits; back at its place the step the start is clear. The place alone, no look."
+//
+// THE MARKER, THREE WAYS, each on the view's own strip while the screen of the boss's bar shows, and each
+// settled as the page settles it (src/app/game.ts: clearOfHud over the screen's own bound parts):
+//   as it stood  : bossMarker alone (the fault's own measure, so that the ride is seen to bite);
+//   the reader   : bossMarker, then markerAside judging the settled box;
+//   the app      : what src/ui/border-danger.ts dangerOnBorder lays, handed the page's settling as its sixth
+//                  (the apps' builder's two lines, his file; a head without them lays the marker as it stood).
+// Not ridden of the page: the gold arrows and the bars of the small bodies (they move no box of his marker).
 //
 // TOLD BESIDE IT AND HELD BY NOTHING (each window's line of console.info): the steps the middle of the marker's
-// box lies on the ground of a mark of his (`plateOnMark`: the row's own words, "over his live mark", read as
-// any ground of the mark and not its start; a rule of that is not this file's to pick), and the same fault
-// against the marker before clearOfHud (`underBare`: on the upright phone the page moves the top side's marker
-// down under the boss's block, and the two counts part there).
+// box lies on the ground of a mark of his (`plateOnMark`; the apps' builder's word of 6:02 AM: "NOT ruled
+// against: no assertion on it"), as it stood and with the reader.
 //
 // No number of the game is typed: the ride's numbers are this file's own named choices.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { settingNumber } from '../../src/data/index';
@@ -50,17 +57,20 @@ import { makerOf } from '../../src/sim/contract/maker';
 import { inShape } from '../../src/sim/boss/lords/geometry';
 import { bound } from '../../src/ui/bound';
 import { pctOf } from '../../src/ui/chest-extras';
-import { bossMarker, bossMarkerForm, clearOfHud, markerSource } from '../../src/ui/edge-marker';
-import { barKindOf, viewInputOf, windowView } from '../../src/ui/hud-top';
+import { dangerOnBorder } from '../../src/ui/border-danger';
+import { bossMarker, bossMarkerForm, bossSafe, clearOfHud, entryChevrons, markerSource } from '../../src/ui/edge-marker';
+import { barKindOf, hudRowShare, viewInputOf, windowView } from '../../src/ui/hud-top';
+import { chevronsBeside } from '../../src/ui/lane-entry';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { markerAside } from '../../src/ui/marker-aside';
 import { pinnedRect, textScales } from '../../src/ui/window-rule';
-import type { Pin, Rect } from '../../src/ui/window-rule';
+import type { Pin, Rect, WindowLayout } from '../../src/ui/window-rule';
 import type { Core } from '../../src/app/core';
-import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
 import { WINDOW_NAMES, composed, layoutFile, makeCore, windowOf } from './helpers';
 
 // THE TIME LIMIT: the file rides the real loop (tests/ui/fit/patience.ts, 240,000 ms). A window's ride took
-// about 2 s, the file 18 s alone on this machine (MEASURED Dec 10, 2026).
+// about 3 s, the file 22 s alone on this machine (MEASURED Dec 10, 2026).
 vi.setConfig({ testTimeout: RIDES_LOOP_MS });
 
 /** The windows ridden: the four of config/showcase.json, or those LORD_MARK_WINDOWS names. */
@@ -90,8 +100,11 @@ const ENDS: readonly { x: number; y: number }[] = [{ x: -1, y: 0 }, { x: 1, y: 0
 const CROSSINGS = 12;
 /** The most steps an overlay may stand with no control taking a press before the ride is called stuck. */
 const STUCK_STEPS = 600;
-/** How many of the first faults are kept in words. */
+/** How many of the first faults are kept in words, a marker's way and a phase. */
 const KEPT_FAULTS = 4;
+/** The two ways of the marker that are held, as the faults name them. */
+const READER = 'the reader';
+const APP = 'the app';
 
 type Vec = { x: number; y: number };
 type Phase = 'tell' | 'live';
@@ -104,22 +117,36 @@ interface Rode {
   steps: number;
   withMarker: number;
   sides: Record<string, number>;
-  /** Marker-steps clearOfHud moved the marker from where bossMarker laid it, and the most it moved it, in device pixels. */
+  /** Marker-steps the page's settling (clearOfHud) moved the marker as it stood, and the most it moved it, in device pixels. */
   movedByHud: number;
   mostMovedPx: number;
-  /** Told beside the fault, held by nothing: the steps the start lay under the marker's box as bossMarker laid it, before clearOfHud. */
-  underBare: Count;
   /** Steps a mark of his with a way showed, by the attack's name; the marks' kinds of shape seen. */
   shown: Record<string, Count>;
   shapes: Record<string, number>;
   /** Marker-steps a mark of his with a way showed. */
   both: Count;
-  /** THE FAULT: steps the start of a mark of his lay under his marker's box, by the attack's name; the strikes (hazards) it was of. */
-  under: Count;
-  underBy: Record<string, Count>;
+  /** THE FAULT AS IT STOOD: steps the start of a mark of his lay under his marker's box; the strikes (hazards) it was of. */
+  stood: Count;
+  stoodBy: Record<string, Count>;
   strikes: Set<number>;
-  /** Told beside it, held by nothing: marker-steps the middle of the marker's box lay on the ground of a mark of his. */
+  /** THE SAME under the reader's marker, and under the app's. */
+  reader: Count;
+  app: Count;
+  /** The reader: steps it stood the marker aside, the most it moved it along its border in device pixels, and the steps of them it went to the far side. */
+  aside: number;
+  mostAsidePx: number;
+  /** The reader: steps a start lay under the marker and it stayed (neither side fits). */
+  stayed: number;
+  /** The reader: steps the settled marker left the HUD-safe rectangle, or its own border's line. */
+  outOfSafe: number;
+  offBorder: number;
+  /** The reader's marker and the lanes' chevrons stood beside it (lane-entry.ts chevronsBeside), settled: marker-steps a chevron is laid, those of them the marker stood aside, and those a chevron shares ground with the marker. */
+  withChevron: number;
+  asideWithChevron: number;
+  chevronMeets: number;
+  /** Told beside it, held by nothing: marker-steps the middle of the marker's box lay on the ground of a mark of his, as it stood and with the reader. */
   plateOnMark: Count;
+  plateOnMarkReader: Count;
   faults: string[];
   end: string;
 }
@@ -142,24 +169,37 @@ function answer(core: Core): boolean {
   return false;
 }
 
+type Settle = (marker: LayoutElement) => LayoutElement;
 /**
- * THE SEAM: the lord's marker as the page lays it (src/app/game.ts: `barShown ? bossMarker(form, state, lay) :
- * null`, then `clearOfHud(more, laid.elements, lay, state.view)` over the screen's bound parts). `bare` is the
- * marker before clearOfHud.
+ * dangerOnBorder as the app is to call it (src/app/game.ts): the page's settling handed as its sixth, the apps'
+ * builder's line. A head whose dangerOnBorder takes five lays the marker as it stood, and the app's tests fail.
  */
-function laidMarker(core: Core, state: State): { marker: LayoutElement; bare: LayoutElement } | null {
+const lays: (form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle?: Settle) => LayoutElement[] = dangerOnBorder;
+
+interface Laid { form: LayoutElement; bare: LayoutElement; settle: Settle; stood: LayoutElement; reader: LayoutElement; unsettled: LayoutElement; app: LayoutElement }
+/**
+ * THE SEAM: the lord's marker the three ways of the file's head, each settled by the page's own line
+ * (src/app/game.ts: `clearOfHud(more, laid.elements, lay, state.view)` over the screen's bound parts). Null
+ * where the page lays none: no warning's form, another screen than the boss's bar, the lord in view.
+ */
+function laidMarker(core: Core, state: State): Laid | null {
   const source = markerSource(state);
   const screen = core.screen();
   if (source === null || screen.id !== BAR_SCREEN || screen.moment === null) return null;
   const lay = core.layout();
   // The files of the Text size the store holds, as the page takes them.
-  const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
+  const pct = core.store.textSizePct();
+  const scale = textScales().find((s) => pctOf(s) === pct) ?? textScales()[0]!;
   const form = bossMarkerForm(layoutFile(source.id, source.moment, lay.family, scale));
   const bare = form === null ? null : bossMarker(form, state, lay);
-  if (bare === null) return null;
+  if (form === null || bare === null) return null;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
   const hud = bound(screen.id, layoutFile(screen.id, screen.moment, lay.family, scale), state, core.ui(), true, sibling, core.view()).elements;
-  return { marker: clearOfHud([bare], hud, lay, state.view)[0]!, bare };
+  const settle: Settle = (marker) => clearOfHud([marker], hud, lay, state.view)[0]!;
+  const unsettled = markerAside(bare, state, lay, bossSafe(state.view), settle)!;
+  const app = lays(form, state, lay, true, hudRowShare(lay, pct), settle).find((el) => el.name === bare.name);
+  if (app === undefined) throw new Error(`tick ${state.clock.tick}: dangerOnBorder lays no ${bare.name} where bossMarker lays one`);
+  return { form, bare, settle, stood: settle(bare), reader: settle(unsettled), unsettled, app: settle(app) };
 }
 
 /** The marker's box in the window, in device pixels. */
@@ -193,13 +233,16 @@ function startOf(shape: Hazard['shape'], maker: Vec): Vec | null {
 
 /** THE ONE JUDGE: true where a place of the window lies under the marker's box (the PLACE alone; the PICK of the head). */
 const hides = (box: Rect, p: Vec): boolean => p.x >= box.x && p.x <= box.x + box.width && p.y >= box.y && p.y <= box.y + box.height;
+const sharing = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+/** What a place in device pixels may stand off its whole by the arithmetic alone. No measure of the game. */
+const HAIR = 1e-6;
 
 /** One short ride of the lord's level in a window, and what the marker and his marks did in it. */
 function ride(name: string): Rode {
   const core = makeCore(name);
   const { level, at } = lordLevel(core);
   core.rideAt(level, true);
-  const rode: Rode = { window: name, level, steps: 0, withMarker: 0, sides: {}, movedByHud: 0, mostMovedPx: 0, underBare: none(), shown: {}, shapes: {}, both: none(), under: none(), underBy: {}, strikes: new Set(), plateOnMark: none(), faults: [], end: 'not ended' };
+  const rode: Rode = { window: name, level, steps: 0, withMarker: 0, sides: {}, movedByHud: 0, mostMovedPx: 0, shown: {}, shapes: {}, both: none(), stood: none(), stoodBy: {}, strikes: new Set(), reader: none(), app: none(), aside: 0, mostAsidePx: 0, stayed: 0, outOfSafe: 0, offBorder: 0, withChevron: 0, asideWithChevron: 0, chevronMeets: 0, plateOnMark: none(), plateOnMarkReader: none(), faults: [], end: 'not ended' };
   // The most steps the ride may take: the lord's level twice over, and his fight as long again. A limit of the test.
   const patience = Math.ceil(settingNumber('lord_level_length_s') / stepSeconds()) * (HALF + HALF);
 
@@ -263,17 +306,41 @@ function ride(name: string): Rode {
     if (fight.stage === 'dead') { rode.end = 'the lord fell'; break; }
     if (fight.stage !== 'warning' && lord !== undefined && !lord.gone && state.run.overlay === null) {
       rode.steps += 1;
+      const lay = core.layout();
+      const v = state.view;
       const laid = laidMarker(core, state);
-      const box = laid === null ? null : boxOf(core, laid.marker);
-      if (laid !== null) {
+      const boxes = laid === null ? null : { stood: boxOf(core, laid.stood), reader: boxOf(core, laid.reader), app: boxOf(core, laid.app) };
+      const side = laid === null ? '' : laid.bare.name.slice(laid.bare.name.lastIndexOf(' ') + 1);
+      const lying = side === 'top' || side === 'bottom';
+      if (laid !== null && boxes !== null) {
         rode.withMarker += 1;
-        const side = laid.marker.name.slice(laid.marker.name.lastIndexOf(' ') + 1);
         rode.sides[side] = (rode.sides[side] ?? 0) + 1;
-        if (laid.marker !== laid.bare) { rode.movedByHud += 1; rode.mostMovedPx = Math.max(rode.mostMovedPx, Math.abs(box!.y - boxOf(core, laid.bare).y)); }
+        const bare = boxOf(core, laid.bare);
+        if (laid.stood !== laid.bare) { rode.movedByHud += 1; rode.mostMovedPx = Math.max(rode.mostMovedPx, Math.abs(boxes.stood.y - bare.y)); }
+        // The reader's marker: aside along its own border alone, inside the HUD-safe rectangle as the window shows it.
+        if (laid.unsettled !== laid.bare) {
+          rode.aside += 1;
+          const went = boxOf(core, laid.unsettled);
+          rode.mostAsidePx = Math.max(rode.mostAsidePx, lying ? Math.abs(went.x - bare.x) : Math.abs(went.y - bare.y));
+          if (lying ? went.y !== bare.y : went.x !== bare.x) rode.offBorder += 1;
+        }
+        const safe = bossSafe(v);
+        const px = (l: number): number => ((l - (v.x - v.w / HALF)) / v.w) * lay.widthPx;
+        const py = (l: number): number => ((l - (v.y - v.h / HALF)) / v.h) * lay.heightPx;
+        const r = boxes.reader;
+        if (!(r.x >= px(safe.left) - HAIR && r.x + r.width <= px(safe.right) + HAIR && r.y >= py(safe.top) - HAIR && r.y + r.height <= py(safe.bottom) + HAIR)) rode.outOfSafe += 1;
+        // The lanes' chevrons, stood beside the reader's marker and settled as the marker is.
+        const chevrons = chevronsBeside(entryChevrons(laid.form, state, lay), laid.unsettled, state, lay, safe).map(laid.settle);
+        if (chevrons.length > 0) {
+          rode.withChevron += 1;
+          if (laid.unsettled !== laid.bare) rode.asideWithChevron += 1;
+          if (chevrons.some((c) => sharing(boxOf(core, c), r))) rode.chevronMeets += 1;
+        }
       }
-      const middle = box === null ? null : toGround(core, state.view, { x: box.x + box.width / HALF, y: box.y + box.height / HALF });
-      const blank = (): { both: boolean; under: boolean; plate: boolean; bare: boolean } => ({ both: false, under: false, plate: false, bare: false });
+      const middleOf = (box: Rect): Vec => toGround(core, v, { x: box.x + box.width / HALF, y: box.y + box.height / HALF });
+      const blank = (): { both: boolean; stood: boolean; reader: boolean; app: boolean; plate: boolean; plateReader: boolean } => ({ both: false, stood: false, reader: false, app: false, plate: false, plateReader: false });
       const seen: Record<Phase, ReturnType<typeof blank>> = { tell: blank(), live: blank() };
+      let anyUnder = false;
       for (const h of state.hazards) {
         if (makerOf(h) !== lord.id || h.phase === 'spent') continue;
         const drawn = drawnOf(h, tick);
@@ -283,22 +350,30 @@ function ride(name: string): Rode {
         const kind = 'kind' in drawn ? drawn.kind : 'holed';
         rode.shapes[kind] = (rode.shapes[kind] ?? 0) + 1;
         (rode.shown[h.attack] ??= none())[phase] += 1;
-        if (box === null || middle === null) continue;
+        if (laid === null || boxes === null) continue;
         seen[phase].both = true;
-        if (inShape(drawn, middle)) seen[phase].plate = true;
-        const at2 = toWindow(core, state.view, start);
-        if (hides(boxOf(core, laid!.bare), at2)) seen[phase].bare = true;
-        if (!hides(box, at2)) continue;
-        seen[phase].under = true;
-        (rode.underBy[h.attack] ??= none())[phase] += 1;
-        rode.strikes.add(h.id);
-        if (rode.faults.filter((f) => f.includes(` ${phase} `)).length < KEPT_FAULTS / HALF) rode.faults.push(`tick ${tick}: the start of the ${phase} mark of ${h.attack} (hazard ${h.id}, a ${kind}) at ${Math.round(at2.x)},${Math.round(at2.y)} lies under the marker ${laid!.marker.name} at ${Math.round(box.x)},${Math.round(box.y)}, ${Math.round(box.width)} by ${Math.round(box.height)}`);
+        if (inShape(drawn, middleOf(boxes.stood))) seen[phase].plate = true;
+        if (inShape(drawn, middleOf(boxes.reader))) seen[phase].plateReader = true;
+        const at2 = toWindow(core, v, start);
+        const words = (which: string, box: Rect): string => `tick ${tick}, ${which}: the start of the ${phase} mark of ${h.attack} (hazard ${h.id}, a ${kind}) at ${Math.round(at2.x)},${Math.round(at2.y)} lies under the marker ${laid.bare.name} at ${Math.round(box.x)},${Math.round(box.y)}, ${Math.round(box.width)} by ${Math.round(box.height)}`;
+        const keep = (which: string, box: Rect): void => { if (rode.faults.filter((f) => f.includes(`, ${which}: `) && f.includes(` ${phase} `)).length < KEPT_FAULTS / HALF) rode.faults.push(words(which, box)); };
+        if (hides(boxes.stood, at2)) {
+          seen[phase].stood = true;
+          anyUnder = true;
+          (rode.stoodBy[h.attack] ??= none())[phase] += 1;
+          rode.strikes.add(h.id);
+        }
+        if (hides(boxes.reader, at2)) { seen[phase].reader = true; keep(READER, boxes.reader); }
+        if (hides(boxes.app, at2)) { seen[phase].app = true; keep(APP, boxes.app); }
       }
+      if (laid !== null && anyUnder && laid.unsettled === laid.bare) rode.stayed += 1;
       for (const phase of ['tell', 'live'] as const) {
         if (seen[phase].both) rode.both[phase] += 1;
-        if (seen[phase].under) rode.under[phase] += 1;
+        if (seen[phase].stood) rode.stood[phase] += 1;
+        if (seen[phase].reader) rode.reader[phase] += 1;
+        if (seen[phase].app) rode.app[phase] += 1;
         if (seen[phase].plate) rode.plateOnMark[phase] += 1;
-        if (seen[phase].bare) rode.underBare[phase] += 1;
+        if (seen[phase].plateReader) rode.plateOnMarkReader[phase] += 1;
       }
     }
     if (left >= 0 && --left < 0) { rode.end = 'the short ride\'s span'; break; }
@@ -316,6 +391,8 @@ function rodeIn(name: string): Rode {
   return rides.get(name)!;
 }
 
+const faultsOf = (rode: Rode, which: string, phase: Phase): string[] => rode.faults.filter((f) => f.includes(`, ${which}: `) && f.includes(` ${phase} `));
+
 describe('O1811: the lord\'s edge marker and the start of his own mark', () => {
   it('the four judged windows of the showcase are ridden, or those named', () => {
     expect(WINDOWS.length).toBeGreaterThan(0);
@@ -323,24 +400,44 @@ describe('O1811: the lord\'s edge marker and the start of his own mark', () => {
   });
 
   for (const name of WINDOWS) {
-    it(`${name}: the ride bites (the marker is laid, and marks of his with a way show beside it, in the tell and live)`, () => {
+    it(`${name}: the ride bites (the marker is laid, marks of his with a way show beside it in the tell and live, and as it stood the start of one lies under it)`, () => {
       const rode = rodeIn(name);
       expect(rode.end, 'the ride\'s end').toBe('the short ride\'s span');
       expect(rode.withMarker, 'steps his marker is laid').toBeGreaterThan(0);
       expect(rode.both.tell, 'marker-steps a mark of his in its tell shows').toBeGreaterThan(0);
       expect(rode.both.live, 'marker-steps a live mark of his shows').toBeGreaterThan(0);
+      expect(rode.stood.tell + rode.stood.live, 'steps the start of a mark of his lies under the marker as it stood').toBeGreaterThan(0);
     });
 
-    it(`${name}: at no step does the start of a mark of his IN ITS TELL lie under his marker's box`, () => {
+    it(`${name}: THE READER (markerAside): at no step does the start of a mark of his lie under his marker's box, in its tell or live; the marker stands aside along its own border alone, inside the HUD-safe rectangle, at every step a start was under it; no chevron shares ground with it`, () => {
       const rode = rodeIn(name);
-      expect(rode.faults.filter((f) => f.includes(' tell ')), 'the first such steps').toEqual([]);
-      expect(rode.under.tell, 'steps the start of a mark in its tell lies under the marker').toBe(0);
+      expect(faultsOf(rode, READER, 'tell'), 'the first such steps, the tell').toEqual([]);
+      expect(faultsOf(rode, READER, 'live'), 'the first such steps, live').toEqual([]);
+      expect(rode.reader, 'steps the start of a mark lies under the reader\'s marker').toEqual(none());
+      expect(rode.aside, 'steps the marker stood aside (the cure bites)').toBeGreaterThan(0);
+      expect(rode.stayed, 'steps a start lay under it and neither side fitted').toBe(0);
+      expect(rode.offBorder, 'steps it left its own border\'s line').toBe(0);
+      expect(rode.outOfSafe, 'steps it left the HUD-safe rectangle').toBe(0);
+      expect(rode.chevronMeets, 'marker-steps a lane\'s chevron shares ground with it').toBe(0);
     });
 
-    it(`${name}: at no step does the start of a LIVE mark of his lie under his marker's box`, () => {
+    it(`${name}: THE APP (dangerOnBorder, handed the page's settling): at no step does the start of a mark of his IN ITS TELL lie under his marker's box`, () => {
       const rode = rodeIn(name);
-      expect(rode.faults.filter((f) => f.includes(' live ')), 'the first such steps').toEqual([]);
-      expect(rode.under.live, 'steps the start of a live mark lies under the marker').toBe(0);
+      expect(faultsOf(rode, APP, 'tell'), 'the first such steps').toEqual([]);
+      expect(rode.app.tell, 'steps the start of a mark in its tell lies under the marker').toBe(0);
+    });
+
+    it(`${name}: THE APP (dangerOnBorder, handed the page's settling): at no step does the start of a LIVE mark of his lie under his marker's box`, () => {
+      const rode = rodeIn(name);
+      expect(faultsOf(rode, APP, 'live'), 'the first such steps').toEqual([]);
+      expect(rode.app.live, 'steps the start of a live mark lies under the marker').toBe(0);
     });
   }
+
+  it('the page hands dangerOnBorder its own settling, clearOfHud (src/app/game.ts, read)', () => {
+    const page = readFileSync(new URL('../../src/app/game.ts', import.meta.url), 'utf8');
+    const calls = page.split('\n').filter((line) => line.includes('dangerOnBorder(') && !line.trimStart().startsWith('import'));
+    expect(calls.length, 'the page\'s calls of dangerOnBorder').toBeGreaterThan(0);
+    for (const line of calls) expect(line, 'the call hands the page\'s clearOfHud as the marker\'s settling').toContain('clearOfHud(');
+  }, READS_FILES_MS);
 });
