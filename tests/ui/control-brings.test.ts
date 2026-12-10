@@ -10,11 +10,16 @@
 // WHAT IS HELD:
 //   (1) no carried file of any screen holds the field;
 //   (2) the Armoury's binder, as the road calls it (with a view), lays on each of the four section chips the
-//       name of the first tile of its section, as that tile is named after the binding, on every carried file;
-//       `show` alone (a file laid as its account) lays none;
+//       name of what OPENS its section in the list, on every carried file: the section's head (the element of
+//       the tiles' list that carries the chip's own key), and for the section with no head its first tile, as
+//       that tile is named after the binding; `show` alone (a file laid as its account) lays none;
 //   (3) composed in the four judged windows by the binder as the road calls it, each section chip's control
-//       carries the control id of that tile, and no other control of the screen brings anything;
-//   (4) an element that brings a name no control holds gives a control that brings nothing.
+//       carries the place of its list (`bringsTo`, tests/ui/control-brings-to.test.ts); the chip of the
+//       section with no head carries the control id of that tile too (`brings`), a chip of a headed section
+//       none (a head is no control); and no other control of the screen brings anything;
+//   (4) an element that brings a name no control and no element holds gives a control that brings nothing.
+// MOVED WITH THE SECOND PIECE (Dec 10, 2026; the screens app builder's yes of 3:07 PM MT: the section's head at
+// the list's top): clauses (2) and (3) asked the section's first tile of every chip (the first piece).
 // The page's word is held in tests/app/pressed-brings.test.ts, the app's road by floor reader 8's
 // tests/ui/binders/codex_armoury_section_jump.test.ts.
 // No word and no number of the game is typed: the chips are the binder's, the files the carried ones.
@@ -64,7 +69,7 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
     expect(holding).toEqual([]);
   }, READS_FILES_MS);
 
-  it('(2) the Armoury\'s binder with the road\'s view lays on each section chip the name of the first tile of its section, on every carried file, and `show` alone lays none', () => {
+  it('(2) the Armoury\'s binder with the road\'s view lays on each section chip the name of what opens its section (its head, and the first tile where it has none), on every carried file, and `show` alone lays none', () => {
     const lost: string[] = [];
     for (const f of files) {
       const alone = structuredClone(f.file.elements);
@@ -76,17 +81,22 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
       const tiles = tilesOf(laid);
       const chips = chipsOf(laid);
       expect(chips.map((c) => c.text_key).sort(), at(f)).toEqual([...CHIPS].sort());
+      const rows = [...each(laid)].find((el) => (el.children ?? []).includes(tiles[0]!.tile))?.children ?? [];
       for (const chip of chips) {
         const first = tiles.find((t) => sectionOf(t.id) === SECTION_CHIPS[chip.text_key!]);
-        if (first === undefined || brought(chip) !== first.tile.name) lost.push(`${at(f)}: ${chip.text_key} brings ${String(brought(chip))}, its section's first tile is ${first?.tile.name ?? 'none'}`);
+        const head = rows.find((el) => el.text_key === chip.text_key);
+        const opens = head ?? first?.tile;
+        if (opens === undefined || brought(chip) !== opens.name) lost.push(`${at(f)}: ${chip.text_key} brings ${String(brought(chip))}, its section opens with ${opens?.name ?? 'nothing'}`);
       }
+      // One section stands with no head (rule 26 of the screen's RULES.md), the others with one.
+      expect(chips.filter((chip) => !rows.some((el) => el.text_key === chip.text_key)).length, `${at(f)}: the sections with no head`).toBe(1);
       const others = [...each(laid)].filter((el) => !chips.includes(el) && brought(el) !== undefined);
       expect(others.map((el) => el.name), at(f)).toEqual([]);
     }
-    expect(lost.length, `${lost.length} chips do not bring their section's first tile: ${lost.slice(0, CHIPS.length).join(' | ')}`).toBe(0);
+    expect(lost.length, `${lost.length} chips do not bring what opens their section: ${lost.slice(0, CHIPS.length).join(' | ')}`).toBe(0);
   }, READS_FILES_MS);
 
-  it('(3) composed in the four judged windows, each section chip\'s control carries the control id of its section\'s first tile, and no other control brings anything', () => {
+  it('(3) composed in the four judged windows, each section chip\'s control carries the place of its list, the chip of the section with no head its first tile\'s control id too, and no other control brings anything', () => {
     let seen = 0;
     for (const window of WINDOWS) for (const moment of momentsOf(SCREEN)) {
       const laid = inWindow(road, SCREEN, moment, window);
@@ -94,17 +104,22 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
       for (const chip of CHIPS) {
         const control = laid.controls.find((c) => c.id === chip);
         expect(control, `${window} ${moment}: ${chip} is a control`).toBeDefined();
-        const to = laid.controls.find((c) => c.id === (control as { brings?: string }).brings);
-        expect(to, `${window} ${moment}: ${chip} brings a control of the screen`).toBeDefined();
-        expect(to!.list, `${window} ${moment}: what ${chip} brings lies in a list`).toBeDefined();
+        const place = control!.bringsTo;
+        expect(place, `${window} ${moment}: ${chip} carries the place of a list`).toBeDefined();
+        expect(laid.scrolls.some((sc) => sc.name === place!.list), `${window} ${moment}: the list ${chip} names is a list of the screen that moves`).toBe(true);
         seen += 1;
       }
-      expect(laid.controls.filter((c) => (c as { brings?: string }).brings !== undefined).map((c) => c.id).sort(), `${window} ${moment}`).toEqual([...CHIPS].sort());
+      // The chips that bring a control: the one of the section with no head, and the control is in the list the chip names.
+      const withControl = laid.controls.filter((c) => c.brings !== undefined);
+      expect(withControl.length, `${window} ${moment}: the chips that bring a control`).toBe(1);
+      expect(CHIPS.includes(withControl[0]!.id), `${window} ${moment}: ${withControl[0]!.id} is a section's chip`).toBe(true);
+      expect(laid.controls.find((c) => c.id === withControl[0]!.brings)?.list, `${window} ${moment}: what ${withControl[0]!.id} brings lies in the list it names`).toBe(withControl[0]!.bringsTo?.list);
+      expect(laid.controls.filter((c) => c.bringsTo !== undefined).map((c) => c.id).sort(), `${window} ${moment}`).toEqual([...CHIPS].sort());
     }
     expect(seen).toBeGreaterThan(0);
   }, READS_FILES_MS);
 
-  it('(4) an element that brings a name no control holds gives a control that brings nothing', () => {
+  it('(4) an element that brings a name no control and no element holds gives a control that brings nothing', () => {
     const astray: Binder = (elements, context) => {
       road(elements, context);
       for (const chip of chipsOf(elements)) (chip as { brings?: string }).brings = `${chip.name} ${chip.name}`;
@@ -117,6 +132,7 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
         const control = laid.controls.find((c) => c.id === chip);
         expect(control, `${window}: ${chip} is a control`).toBeDefined();
         expect('brings' in control!, `${window}: ${chip}`).toBe(false);
+        expect('bringsTo' in control!, `${window}: ${chip}`).toBe(false);
         seen += 1;
       }
     }

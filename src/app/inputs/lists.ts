@@ -92,7 +92,7 @@ export function placesFor(on: { list?: string; reach?: number; across?: { list: 
  */
 export function pressedAt(
   id: string,
-  controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number }; brings?: string }[],
+  controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number }; brings?: string; bringsTo?: { list: string; reach: number } }[],
   at: Readonly<Record<string, number>>,
 ): Record<string, number> | null {
   const pressed = controls.find((control) => control.id === id);
@@ -101,6 +101,11 @@ export function pressedAt(
   // first tile of its section; RULES.md of codex_armoury l.22, "The chips jump the list"): the list of the one
   // brought stands where that one asks, over the pressed one's own places, which stay as they were (its own row
   // still brings it whole). A control that brings nothing, or a name no control holds, is as before.
+  // A PLACE WORKED OUT FOR WHAT IT BRINGS (`Control.bringsTo`: the section's head at the list's top, the list's
+  // end where it is the last section; the second piece, by the same yes of 3:07 PM MT): the list stands THERE,
+  // from above and from below alike, not by the least move; null where it stands there already and nothing else moves.
+  const to = pressed?.bringsTo;
+  if (to !== undefined) return own === null && (at[to.list] ?? 0) === to.reach ? null : { ...(own ?? at), [to.list]: to.reach };
   const brought = pressed?.brings === undefined ? undefined : controls.find((control) => control.id === pressed.brings);
   return brought === undefined ? own : placesFor(brought, own ?? at) ?? own;
 }
