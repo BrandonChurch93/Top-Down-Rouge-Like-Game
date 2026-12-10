@@ -189,6 +189,12 @@ export interface Control {
    */
   picked?: true;
   /**
+   * The id of the control a press of this one brings whole into its list: the control of the element its
+   * element names (`LayoutElement.brings`, src/ui/layouts.ts; the Armoury's section chips bring the first tile
+   * of their section). Not there where the element names none, or a name no control of the screen holds.
+   */
+  brings?: string;
+  /**
    * Where a window cuts the control: that window's edge on each side it cuts. The hit rectangle ends there
    * (game-plan/rulings/LR515.md l.17 (f): "A row that the window cuts is pressed only on the part of it that
    * shows, and its hit rectangle ends at the window's edge"), so on that axis it may be less than a touch side.
@@ -2006,6 +2012,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const controls = found.map((f, i): Control => ({
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), role: f.el.role ?? '', unseen: f.cut,
     ...(isPicked(f.el) ? { picked: true as const } : {}),
+    ...(f.el.brings === undefined || found.every((to) => to.el.name !== f.el.brings) ? {} : { brings: found.find((to) => to.el.name === f.el.brings)!.id }),
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(f.across === undefined ? {} : { across: f.across }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit

@@ -246,6 +246,32 @@ function lightSection(elements: LayoutElement[], section: Section | undefined): 
 }
 
 /**
+ * WHAT A SECTION'S CHIP BRINGS (RULES.md of codex_armoury l.22: "The chips jump the list"; rule 25, l.63: "Four
+ * chips jump the one list"; game-plan/LEAD-RULINGS.md l.666, LR507 (3); found by floor reader 8, Dec 10, 2026,
+ * on the built page: after a press of a chip the list stood where it was). Each chip of the sections' row names
+ * the first tile of its section, as that tile is named after the binding (`LayoutElement.brings`,
+ * src/ui/layouts.ts); the composer hands the page that tile's control and the page stands the list where the
+ * tile is whole (src/app/inputs/lists.ts `pressedAt`). Where the list stands is the page's; the binder says
+ * only what a chip brings, and only with the road's view (`bindView`): `show` alone lays a file as its account,
+ * element for element, and a file opened from outside stands as written.
+ * PICK (rule 17 of the same RULES.md is the place's own rule and names no place after a jump): the least move
+ * that shows the section's first row whole, as the focus is followed; the section's head over that row may
+ * stand above the list's sight. To undo: lay nothing here.
+ */
+function bringSections(elements: LayoutElement[], tiles: readonly { tile: LayoutElement; id: string }[]): void {
+  const keys = Object.keys(SECTION_CHIPS);
+  for (const el of each(elements)) {
+    const chips = (el.children ?? []).filter((kid) => kid.text_key !== undefined && SECTION_CHIPS[kid.text_key] !== undefined);
+    if (!keys.every((key) => chips.some((chip) => chip.text_key === key))) continue;
+    for (const chip of chips) {
+      const first = tiles.find((t) => sectionOf(t.id) === SECTION_CHIPS[chip.text_key!]);
+      if (first !== undefined) chip.brings = first.tile.name;
+    }
+    return;
+  }
+}
+
+/**
  * Lay a view over a copy of a file of the tab. With the file's `room`, the detail's boxes take the height the
  * shown entry's own words need, and the pane scrolls (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3,
  * 2026, 3:39 AM MT, point 4), and a pill takes its word's width (`pillHold`); without it the boxes stay as
@@ -447,6 +473,14 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
 /** The road's view as the binder lays it: the first section named where no chip was pressed yet (the PICK in `bindView`). */
 export const atRest = (view: ArmouryView): ArmouryView => (view.section === undefined ? { ...view, section: Object.values(SECTION_CHIPS)[0]! } : view);
 /**
+ * The road's view laid over a file: `show` with the first section lit where no chip was pressed (`atRest`), and
+ * on each section's chip what a press of it brings (`bringSections`: the list jumps).
+ */
+export function onRoad(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
+  show(elements, atRest(view), room);
+  bringSections(elements, tilesOf(elements));
+}
+/**
  * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the detail of the
  * entry it chooses (`armouryMoment`), with the boxes of that entry's own words at the height they need. Until
  * the save exists the account is otherwise Save A. A file whose chosen entry that account has not met (the
@@ -465,7 +499,7 @@ const bindView: Binder = (elements, ctx) => {
   // chip lit is the section last gone to by a chip, the first where none was. A list moved by the wheel, a
   // drag or the keys moves no chip until the list's place is handed to the binder. To undo: `given` as it is.
   if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
-    show(elements, atRest(given), ctx.file);
+    onRoad(elements, given, ctx.file);
     return;
   }
   const view = shownView();

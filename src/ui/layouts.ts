@@ -68,6 +68,18 @@ export interface LayoutElement {
   /** The room kept free left and right of the words, in the layout's units: one number for both, or [left, right] (SCHEMA.md l.135). */
   pad?: number | number[];
   valign?: string;
+  /**
+   * The NAME of an element of the same file that a press of this one brings whole into its list (the Armoury's
+   * section chips: research/round7/compose/look/codex_armoury/RULES.md l.22, "The chips jump the list"; rule 25,
+   * l.63; game-plan/LEAD-RULINGS.md l.666, LR507 (3)). The composer gives the control the id of that element's
+   * control (src/ui/compose.ts `Control.brings`) and the page asks it after a press (src/app/inputs/lists.ts
+   * `pressedAt`).
+   * PICK (no line of the plan or of research/round7/compose/SCHEMA.md names how a chip tells the list where to
+   * go; the screens app builder's yes of Dec 10, 2026, 1:43 PM MT): set by a binder alone, in no carried file
+   * (tests/ui/control-brings.test.ts holds it). To undo: remove the field, `Control.brings` and its line of
+   * `pressedAt`; a chip that jumps a list then moves nothing, as before.
+   */
+  brings?: string;
   lines?: number;
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
   scales?: boolean;

@@ -9,10 +9,11 @@
 //
 // WHAT IS HELD:
 //   (1) no carried file of any screen holds the field;
-//   (2) the Armoury's binder lays on each of the four section chips the name of the first tile of its section,
-//       as that tile is named after the binding, on every carried file, whatever the view;
-//   (3) composed in the four judged windows, each section chip's control carries the control id of that tile,
-//       and no other control of the screen brings anything;
+//   (2) the Armoury's binder, as the road calls it (with a view), lays on each of the four section chips the
+//       name of the first tile of its section, as that tile is named after the binding, on every carried file;
+//       `show` alone (a file laid as its account) lays none;
+//   (3) composed in the four judged windows by the binder as the road calls it, each section chip's control
+//       carries the control id of that tile, and no other control of the screen brings anything;
 //   (4) an element that brings a name no control holds gives a control that brings nothing.
 // The page's word is held in tests/app/pressed-brings.test.ts, the app's road by floor reader 8's
 // tests/ui/binders/codex_armoury_section_jump.test.ts.
@@ -23,6 +24,7 @@ import { each } from '../../src/ui/bind';
 import { SECTION_CHIPS, bind, chosenIn, entries, foundWeapons, sectionOf, show, shownView, tilesOf } from '../../src/ui/binders/codex_armoury';
 import type { ArmouryView } from '../../src/ui/binders/codex_armoury';
 import type { Binder } from '../../src/ui/bind';
+import { freshRunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 import { READS_FILES_MS } from './fit/patience';
@@ -44,6 +46,11 @@ const chipsOf = (elements: LayoutElement[]): LayoutElement[] => {
   return [];
 };
 const at = (f: { moment: string; family: string; size: string }): string => `${f.moment} ${f.family}${f.size}`;
+/** The screen's binder as the road calls it: with a view, the file's own entry chosen (a file opened from outside with no view stands as written and brings nothing). */
+const road: Binder = (elements, context) => {
+  const sample = chosenIn(elements);
+  bind(elements, { ...context, view: sample === null ? whole : { ...whole, chosen: sample } });
+};
 
 describe('what a control brings: the field of a layout element, the Armoury\'s section chips, the composer\'s carrying', () => {
   it('(1) no carried file of any screen holds the field: a binder alone sets it', () => {
@@ -57,12 +64,15 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
     expect(holding).toEqual([]);
   }, READS_FILES_MS);
 
-  it('(2) the Armoury\'s binder lays on each section chip the name of the first tile of its section, on every carried file', () => {
+  it('(2) the Armoury\'s binder with the road\'s view lays on each section chip the name of the first tile of its section, on every carried file, and `show` alone lays none', () => {
     const lost: string[] = [];
     for (const f of files) {
+      const alone = structuredClone(f.file.elements);
+      const sample = chosenIn(alone);
+      show(alone, sample === null ? whole : { ...whole, chosen: sample });
+      expect([...each(alone)].filter((el) => brought(el) !== undefined).length, `${at(f)}: \`show\` alone lays none`).toBe(0);
       const laid = structuredClone(f.file.elements);
-      const sample = chosenIn(laid);
-      show(laid, sample === null ? whole : { ...whole, chosen: sample });
+      road(laid, { screen: SCREEN, state: null, ui: freshRunUi(), file: f.file });
       const tiles = tilesOf(laid);
       const chips = chipsOf(laid);
       expect(chips.map((c) => c.text_key).sort(), at(f)).toEqual([...CHIPS].sort());
@@ -79,7 +89,7 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
   it('(3) composed in the four judged windows, each section chip\'s control carries the control id of its section\'s first tile, and no other control brings anything', () => {
     let seen = 0;
     for (const window of WINDOWS) for (const moment of momentsOf(SCREEN)) {
-      const laid = inWindow(bind, SCREEN, moment, window);
+      const laid = inWindow(road, SCREEN, moment, window);
       if (laid === null) continue;
       for (const chip of CHIPS) {
         const control = laid.controls.find((c) => c.id === chip);
@@ -96,7 +106,7 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
 
   it('(4) an element that brings a name no control holds gives a control that brings nothing', () => {
     const astray: Binder = (elements, context) => {
-      bind(elements, context);
+      road(elements, context);
       for (const chip of chipsOf(elements)) (chip as { brings?: string }).brings = `${chip.name} ${chip.name}`;
     };
     let seen = 0;
