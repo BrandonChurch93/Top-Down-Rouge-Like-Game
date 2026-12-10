@@ -20,10 +20,10 @@ import '../ui/fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
-import { dataTableIds, dataTableRow } from '../../src/data/index';
+import { dataTableIds, dataTableRow, fusions } from '../../src/data/index';
 import type { DataTableId } from '../../src/data/index';
-import { createSaves, knownIds, memoryDoor } from '../../src/app/save/index';
-import type { Receipt, RideTallies, Saves } from '../../src/app/save/index';
+import { accountFault, createSaves, knownIds, memoryDoor } from '../../src/app/save/index';
+import type { Evidence, Receipt, RideTallies, Saves } from '../../src/app/save/index';
 import { CLEAR, settlementOf } from '../../src/app/settle';
 import { levelId } from '../../src/sim/contract/data';
 import { killKind } from '../../src/sim/contract/state';
@@ -36,6 +36,7 @@ import { ITEMS, deedTarget } from '../../src/ui/binders/store';
 import { MAIN_MENU as TO_MAIN, RIDE } from '../../src/ui/binders/title';
 import { LANDS } from '../../src/ui/binders/world_map';
 import { handLimit, quietField, SEED, toDefeat, windowOf } from './helpers';
+import { planRules } from './save/kit';
 
 type Deed = DataTableId<'achievements'>;
 const SLAYER: Deed = 'achievement_slayer_of_hosts';
@@ -44,6 +45,9 @@ const DAWN: Deed = 'achievement_dawnbringer';
 const UNSCATHED: Deed = 'achievement_unscathed';
 const ABLAZE: Deed = 'achievement_all_six_ablaze';
 const RIDER: Deed = 'achievement_rider_of_every_beast';
+const FORGE: Deed = 'achievement_forge_master';
+const UNION: Deed = 'achievement_bound_in_union';
+const OATH: Deed = 'achievement_unbroken_oath';
 
 const PAUSE = 'pause';
 const LEAVE = 'run.pause.leave';
@@ -308,5 +312,161 @@ describe('OWED O2722, G5 l.101: the deeds as the settlement of one ended ride la
     await fresh.changeAccount((draft) => { draft.records.achievements = { ...granted.records.achievements }; draft.unlocks.cosmetics = [...granted.unlocks.cosmetics]; draft.fresh = [...granted.fresh]; });
     expect(fresh.account().unlocks.cosmetics).toContain(reward);
     expect(fresh.previewCode(fresh.exportCode())).toMatchObject({ ok: true });
+  });
+
+  // THE THREE DEEDS THAT COUNT DIFFERENT IDS OVER ALL RIDES (game-plan/GAME-PLAN-catalogue.md l.156: "Treat an ID
+  // set as a distinct count, not the number of events. Add committed run evidence at settlement, once per run
+  // receipt. Evidence from committed chest or stage events survives a lost or ended run where the deed has no
+  // Clear requirement. Clear-required deeds use only a Clear receipt").
+  /** The lords' levels, one a land (the data names a lord's fight by no name of his own: his level tells him), and a level of no lord. */
+  const levels = (): { lords: string[]; plain: string } => {
+    const data = createCore({ window: windowOf('wide'), seed: SEED }).data;
+    const lords = LANDS.flatMap((land) => land.levels.map((l) => levelId({ land: land.number, level: l.level })).filter((id) => data.level(id).fights.some((f) => f.row.lord === true)).map(String));
+    const plain = LANDS.flatMap((land) => land.levels.map((l) => String(levelId({ land: land.number, level: l.level })))).find((id) => !lords.includes(id))!;
+    return { lords, plain };
+  };
+  const ride = (n: number, evidence: Evidence | undefined, route: string = lost.route, level: string = receipt.level): Receipt =>
+    ({ run_id: `a ride of evidence ${n}`, level, route, gold: 0, mount_used_id: receipt.mount_used_id, mount_awarded_id: '', end: null, ...(evidence === undefined ? {} : { evidence }) });
+  const withRides = (rides: Receipt[]) => (d: Draft): void => {
+    for (const deed of [FORGE, UNION, OATH]) delete d.records.achievements[deed];
+    for (const r of rides) d.receipts[r.run_id] = r;
+  };
+  const NO_FORMS = { evolved: [], fused: [] };
+
+  it('the rosters of the three are the data\'s own: the weapons, the fusions and the lords\' levels (one a land) are as many as the deeds\' targets', () => {
+    expect(knownIds().weapons.size).toBe(deedTarget(FORGE));
+    expect(Object.keys(fusions).length).toBe(deedTarget(UNION));
+    const { lords } = levels();
+    expect(lords.length).toBe(deedTarget(OATH));
+    expect(lords.length).toBe(LANDS.length);
+    for (const land of LANDS) expect(land.levels.filter((l) => lords.includes(String(levelId({ land: land.number, level: l.level })))), land.name).toHaveLength(1);
+  });
+
+  it('the settlement hands the ride\'s evidence to its receipt: the weapons evolved, the fusions made and the rises, on every route', () => {
+    const [a, b] = [...knownIds().weapons] as [string, string];
+    const [f] = Object.keys(fusions) as [string];
+    const rises = state.stats.rises;
+    try {
+      state.stats.rises = 2;
+      expect(settlementOf(state, lost, { slain: {}, evolved: [a, b], fused: [f] }).evidence).toEqual({ evolved: [a, b], fused: [f], rises: 2 });
+      expect(settlementOf(state, won, { slain: {}, evolved: [a] }).evidence).toEqual({ evolved: [a], fused: [], rises: 2 });
+      state.stats.rises = 0;
+      expect(settlementOf(state, lost).evidence, 'a ride with none says so: no rise is evidence too').toEqual({ evolved: [], fused: [], rises: 0 });
+    } finally { state.stats.rises = rises; }
+  });
+
+  it('Forge Master: the different weapons evolved over all settled rides, of a ride lost too; the same weapon twice is one, a fusion is none, a name of no weapon is none', () => {
+    const [a, b, c] = [...knownIds().weapons] as [string, string, string];
+    const [f] = Object.keys(fusions) as [string];
+    const draft = laid(lost, withRides([
+      ride(0, { evolved: [a, b], fused: [], rises: 0 }), ride(1, { evolved: [b, c], fused: [f], rises: 3 }, CLEAR),
+      ride(2, { evolved: ['a weapon of no rack', f], fused: [], rises: 0 }), ride(3, undefined),
+    ]));
+    expect(of(draft, FORGE)).toBe([a, b, c].length);
+    expect(of(laid(lost, withRides([ride(0, { ...NO_FORMS, fused: [f], rises: 0 })])), FORGE), 'a fusion alone is not an evolution').toBe(0);
+  });
+
+  it('Bound in Union: the different fusions made over all settled rides; the same fusion twice is one, a name of no fusion is none', () => {
+    const [f, g] = Object.keys(fusions) as [string, string];
+    const [a] = [...knownIds().weapons] as [string];
+    const draft = laid(lost, withRides([
+      ride(0, { evolved: [], fused: [f], rises: 0 }), ride(1, { evolved: [a], fused: [f, g], rises: 1 }, CLEAR),
+      ride(2, { evolved: [], fused: ['a fusion of no recipe', a], rises: 0 }), ride(3, undefined),
+    ]));
+    expect(of(draft, UNION)).toBe([f, g].length);
+  });
+
+  it('Unbroken Oath: the different lords of the lords\' levels cleared with no rise; a rise, a ride lost, a level of no lord and a receipt of no evidence are none', () => {
+    const { lords, plain } = levels();
+    const [first, second] = lords as [string, string];
+    const none = { ...NO_FORMS, rises: 0 };
+    const draft = laid(lost, withRides([
+      ride(0, none, CLEAR, first), ride(1, none, CLEAR, first),
+      ride(2, { ...NO_FORMS, rises: 1 }, CLEAR, second),
+      ride(3, none, lost.route, second),
+      ride(4, none, CLEAR, plain),
+      ride(5, undefined, CLEAR, second),
+    ]));
+    expect(of(draft, OATH)).toBe([first].length);
+    const more = laid(lost, withRides([ride(0, none, CLEAR, first), ride(1, none, CLEAR, second)]));
+    expect(of(more, OATH)).toBe([first, second].length);
+  });
+
+  it('a count of the three held is never lowered by a settlement whose receipts tell less', () => {
+    const held = 2;
+    const draft = laid(lost, (d) => { for (const deed of [FORGE, UNION, OATH]) d.records.achievements[deed] = held; });
+    for (const deed of [FORGE, UNION, OATH]) expect(of(draft, deed), deed).toBe(held);
+  });
+
+  it('an account whose receipts hold evidence is one the save keeps and its code carries whole; evidence that is none is refused', async () => {
+    const [a] = [...knownIds().weapons] as [string];
+    const [f] = Object.keys(fusions) as [string];
+    const fresh = createSaves({ door: memoryDoor(new Map()) });
+    await fresh.open();
+    const kept = ride(0, { evolved: [a], fused: [f], rises: 1 });
+    await fresh.changeAccount((draft) => { draft.receipts[kept.run_id] = kept; });
+    expect(fresh.account().receipts[kept.run_id]).toEqual(kept);
+    expect(fresh.previewCode(fresh.exportCode())).toMatchObject({ ok: true });
+    for (const bad of [{ evolved: [a, a], fused: [], rises: 0 }, { evolved: [''], fused: [], rises: 0 }, { evolved: [], fused: 'many', rises: 0 }, { evolved: [], fused: [], rises: -1 }, { evolved: [], fused: [] }, { evolved: [], fused: [], rises: 0, more: 1 }, null]) {
+      const draft = structuredClone(fresh.account()) as unknown as { receipts: Record<string, unknown> };
+      draft.receipts[kept.run_id] = { ...kept, evidence: bad };
+      expect(accountFault(draft, planRules()), JSON.stringify(bad)).not.toBeNull();
+    }
+  });
+});
+
+describe('OWED O2722: the forms made in a ride reach its receipt through the page that rode it', () => {
+  const [WEAPON] = [...knownIds().weapons] as [string];
+  const [FUSION] = Object.keys(fusions) as [string];
+  /** A quiet field whose enemies tell, once, an evolution and a fusion as the rules tell them (src/sim/contract/events.ts). */
+  const told = (): Modules => {
+    const quiet = quietField();
+    let done = false;
+    return {
+      ...quiet,
+      enemies: {
+        ...quiet.enemies,
+        move(state, ctx) {
+          quiet.enemies.move(state, ctx);
+          if (done) return;
+          done = true;
+          ctx.emit({ type: 'evolved', item: WEAPON, into: `${WEAPON} (evolved, of a test)` });
+          ctx.emit({ type: 'evolved', item: WEAPON, into: `${WEAPON} (evolved, of a test)` });
+          ctx.emit({ type: 'fused', parents: [], into: FUSION });
+        },
+      },
+    };
+  };
+  const heardForms = (at: Page): void => {
+    let heard = 0;
+    const count = at.core.onStep;
+    at.core.onStep = (state, events) => { count?.(state, events); heard += events.filter((event) => event.type === 'evolved' || event.type === 'fused').length; };
+    for (let n = 0; heard === 0 && n < handLimit(); n += 1) at.core.step();
+    expect(heard, 'the three were told').toBe(3);
+  };
+
+  it('a ride ended on the page that heard them: its receipt names each once, and the two deeds count them', async () => {
+    const at = await page(new Map(), told);
+    expect(at.core.act(RIDE)).toBe('screen');
+    heardForms(at);
+    await endToMain(at);
+    const [receipt] = Object.values(at.saves.account().receipts) as [Receipt];
+    expect(receipt.evidence).toEqual({ evolved: [WEAPON], fused: [FUSION], rises: 0 });
+    expect(countOf(at.saves, FORGE)).toBe(1);
+    expect(countOf(at.saves, UNION)).toBe(1);
+  });
+
+  it('H4 l.125: a ride saved and left, taken up by a page loaded again and ended there, settles with the forms of before', async () => {
+    const first = await page(new Map(), told);
+    expect(first.core.act(RIDE)).toBe('screen');
+    heardForms(first);
+    await saveAndLeave(first);
+    const again = await loadedAgain(first);
+    expect(again.core.act(RESUME)).toBe('screen');
+    again.core.step();
+    await endToMain(again);
+    const [receipt] = Object.values(again.saves.account().receipts) as [Receipt];
+    expect(receipt.evidence).toEqual({ evolved: [WEAPON], fused: [FUSION], rises: 0 });
+    expect(countOf(again.saves, FORGE)).toBe(1);
   });
 });

@@ -186,3 +186,66 @@ describe('OWED O2722, G4 l.99: every true kill of the ride rides in its record b
     }
   });
 });
+
+describe('OWED O2722, the achievements\' table (Forge Master, Bound in Union): the weapons evolved and the fusions made in the ride ride in its record', () => {
+  const [A, B] = [...knownIds().weapons] as [string, string];
+  /** A name of this file's own: the record keeps what the page tells; who counts a deed reads the data. */
+  const FUSION = 'a fusion of a test';
+  const forms = (): RideTallies => ({ slain: {}, evolved: [A, B], fused: [FUSION] });
+
+  it('the weapons of this file are two of the data\'s', () => {
+    expect(typeof A).toBe('string');
+    expect(typeof B).toBe('string');
+    expect(A).not.toBe(B);
+  });
+
+  it('told, they are written by the next checkpoint and by the hiding, and a page opened again on the store reads them', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(forms());
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect(ready(saves.run()).tallies).toEqual(forms());
+    expect(ready((await again(store)).run()).tallies).toEqual(forms());
+    const other = lastingStore();
+    const hidden = await begun(other.door());
+    hidden.saves.counted(forms());
+    await hidden.saves.leave(hidden.sim.saved(), 'background');
+    expect(ready((await again(other)).run()).tallies).toEqual(forms());
+  });
+
+  it('lists told with nothing in them write no key', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted({ slain: {}, evolved: [], fused: [] });
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect([...store.kept.values()].some((text) => text.includes('"tallies"'))).toBe(false);
+    expect(ready(saves.run()).tallies).toEqual(NONE);
+  });
+
+  it('the lists handed are the save\'s own: what the page adds after does not move the record', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    const told = forms();
+    saves.counted(told);
+    told.evolved!.push('a weapon told after');
+    told.fused!.push('a fusion told after');
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect(ready((await again(store)).run()).tallies).toEqual(forms());
+  });
+
+  it('a record with no list (a record of before) reads without one', () => {
+    const read = ready(readRun(runBody('ride', 'pause', newRide().saved(), rules, tallies()), rules)).tallies;
+    expect('evolved' in read || 'fused' in read, 'no list is made up for it').toBe(false);
+  });
+
+  it('H9 l.135: a list that is no list of different names is a record that does not read whole', () => {
+    const whole = JSON.parse(runBody('ride', 'pause', newRide().saved(), rules, forms())) as Record<string, unknown>;
+    expect(ready(readRun(JSON.stringify(whole), rules)).tallies).toEqual(forms());
+    for (const key of ['evolved', 'fused']) {
+      for (const bad of [null, {}, 'many', 1, [], [''], [1], [A, A]]) {
+        const read = readRun(JSON.stringify({ ...whole, tallies: { ...forms(), [key]: bad } }), rules);
+        expect(read.kind, `${key}: ${JSON.stringify(bad)}`).toBe('corrupt');
+      }
+    }
+  });
+});
