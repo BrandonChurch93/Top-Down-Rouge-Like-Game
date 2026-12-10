@@ -1214,6 +1214,7 @@
    "dustTakenOut": 0,
    "loose": 0,
    "looseTakenOut": 3,
+   "hazeTakenOutPx": 1465,
    "sheet": "original/t1_fall.png",
    "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
    "sheetBox": [

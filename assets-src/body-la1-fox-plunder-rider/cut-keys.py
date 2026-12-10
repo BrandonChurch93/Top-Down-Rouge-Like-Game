@@ -53,7 +53,9 @@ holds more loose coins than keys.json allows, or when a planted key's hoof is no
 THE LOOSE PIECES TAKEN OUT (keys.json, layers.baked.looseTakenOut; Dec 10, 2026): a baked key named there is written
 with its body alone. Every other piece of paint is cleared with its own faint rim, and the count is written into
 keys/index.json (`looseTakenOut`; `loose` is then 0). It stops when a loose piece's rim runs into the body's, or when
-more than one piece is left. Held by tests/world/rider/fox-last-key.test.ts.
+more than one piece is left. With them goes the haze: every pixel of the faintest cover that hangs together with no
+paint (`hazeTakenOutPx`), so that the key ends in no cover the pack clears. Held by tests/world/rider/fox-last-key.test.ts
+and tests/world/rider/fox-reach-kept.test.ts.
 """
 import hashlib, json, os, sys
 import numpy as np
@@ -542,7 +544,7 @@ def main():
             most = allow.get(n, lay_['over']['coinsAtMost'])
             if loose > most:
                 stop(f'{n}: {loose} loose pieces, keys.json allows {most}')
-            taken = 0
+            taken, hazed = 0, 0
             if n in taken_out and loose:
                 # THE LOOSE PIECES TAKEN OUT (keys.json, `looseTakenOut`): every piece of paint but the largest, the
                 # body, with its own faint rim (the pixels of any cover that hang together with it and not with the body)
@@ -553,13 +555,18 @@ def main():
                 gone = np.isin(rims, np.unique(rims[paint & (lab != body)]))
                 if (gone & (lab == body)).any():
                     stop(f"{n}: a loose piece's faint rim runs into the body's; it is not taken out by this rule")
-                px[gone] = 0
+                # THE HAZE: the flecks of the faintest cover that hang together with no paint at all (the take's own
+                # leavings in the air). While the coins were the key's farthest paint no reader met them; with the
+                # coins gone they are the key's farthest pixels, of a cover the pack clears, and the reader of the
+                # tops stops on such a key (src/world/bodies/big/tops.mjs, `read`). They go with the coins.
+                haze = (px[..., 3] > 0) & ~np.isin(rims, np.unique(rims[paint]))
+                px[gone | haze] = 0
                 c = Image.fromarray(px, 'RGBA')
-                taken, loose = loose, 0
+                taken, loose, hazed = loose, 0, int(haze.sum())
                 if ndimage.label(px[..., 3] > ALPHA_MIN)[1] != 1:
                     stop(f'{n}: more than the body is left after its loose pieces were taken out')
             c.save(os.path.join(HERE, 'keys', n + '.png'), optimize=True)
-            index[n] = {'dustTakenOut': len(small), 'loose': loose, **({'looseTakenOut': taken} if n in taken_out else {}),
+            index[n] = {'dustTakenOut': len(small), 'loose': loose, **({'looseTakenOut': taken, 'hazeTakenOutPx': hazed} if n in taken_out else {}),
                         'sheet': 'original/' + sheet, 'sheetSha256': sha(os.path.join(HERE, 'original', sheet)),
                         'sheetBox': list(box), 'factor': f_, 'box': [ox, oy, im.width, im.height], **extra}
 
