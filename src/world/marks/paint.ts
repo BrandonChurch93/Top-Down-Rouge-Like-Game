@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -178,12 +178,28 @@ const SHAPE_SAID: readonly string[] = [SOLID_LOOK, NEUTRAL_LOOK];
  * footprint's kind). Each is a form of the broken mark (brokenMark): a spark, an aura and a spot on a whole
  * circle, a bracket on a lane. tests/world/marks/looks.test.ts holds this list against the contract's.
  */
-export const NEUTRAL_WORDS = ['spark', 'aura', 'spot', 'bracket'] as const;
+export const NEUTRAL_WORDS = ['spark', 'aura', 'aura.howl', 'aura.toll', 'aura.sun', 'aura.chime', 'spot', 'bracket'] as const;
 export type NeutralWord = (typeof NEUTRAL_WORDS)[number];
+/**
+ * The auras that say which they are (MARKS 204; the keeper's row O1738; the contract builder's f3aa72e1 of
+ * Dec 9, 2026, 10:35 PM MT, on agent/door-cover: "'aura.howl' = Pack Snarl, Alpha Dire Wolf (ENEMIES-elites.md
+ * l.120); 'aura.toll' = Drowned Toll, Coven Mire-Witch (l.207); 'aura.sun' = Solar Standard, Sun-Priestess
+ * (l.273); 'aura.chime' = Harmonic Cadence, Chime Caller (l.552). Plain 'aura' stays the Captain's (l.43) and
+ * the War Banner's"; "Each says which aura it is and nothing of its look; no rule reads which"). Each is of the
+ * aura's FAMILY (src/sim/contract/marks.ts, markFamilyOf) and is painted as a form of the aura (brokenMark;
+ * numbers.ts, PICK 86). AHEAD OF THE CONTRACT on a head that holds no main with f3aa72e1: the words stand
+ * here as plain words, and tests/world/marks/looks.test.ts holds them against the contract's list where it
+ * has them and as words ahead of it where it has not.
+ */
+export const AURA_WORDS = ['aura.howl', 'aura.toll', 'aura.sun', 'aura.chime'] as const satisfies readonly NeutralWord[];
+/** The word of the aura's family, the plain aura's own. */
+const AURA_FAMILY: NeutralWord = 'aura';
+/** Whether a form is of the aura's family: the plain aura, or one that says which it is. */
+const isAura = (form: string): boolean => markFamilyOf(form) === AURA_FAMILY;
 /** The forms of a broken mark: its footprint's plain rim in pieces, or one of the neutral families. */
 type Form = 'plain' | NeutralWord;
 /** The families that are a form of a whole circle alone. */
-const CIRCLE_WORDS: readonly string[] = ['spark', 'aura', 'spot'] satisfies readonly NeutralWord[];
+const CIRCLE_WORDS: readonly string[] = ['spark', 'aura', ...AURA_WORDS, 'spot'] satisfies readonly NeutralWord[];
 
 /**
  * Every look of the row `warning` this file has a case for: the shapes of an event's mark, the entry mark, a
@@ -1587,7 +1603,7 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  * with another effect (none: a Dead Fuse, a rally; slow until its maker writes its look), which hurts no
  * rider, wears the look `neutral` and is its footprint's rim in separated neutral pieces, or, where its
  * footprint's word names one (the contract's R71: spark, aura, spot, bracket; the item's `mark`), that
- * family's own form.
+ * family's own form; an aura that says which it is (AURA_WORDS) wears its own form of the aura's.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
   warningOf(it, sink, FADE.inGame);
@@ -1651,9 +1667,12 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     }
     const form = formOf(it, card);
     // The aura's pale inside is a word of its own in the data's picks (numbers.ts, PICK 33); every other form's is the cue's off-white.
+    // Of the auras that say which they are, the howl's and the toll's are words of their own (PICK 86 (a)).
+    const aura = isAura(form);
+    const pale = it.look === SOLID_LOOK ? SOLID.tan : form === 'aura.howl' ? NEUTRAL.auraHowl : form === 'aura.toll' ? NEUTRAL.auraToll : aura ? NEUTRAL.aura : NEUTRAL.inner;
     // A neutral patch in its harmless fade (numbers.ts, FADE): the key of this tick, where the keys are asked.
     const key = fade && it.look === NEUTRAL_LOOK ? fadeKeyOf(it, sink.now) : -1;
-    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : form === 'aura' ? NEUTRAL.aura : NEUTRAL.inner, form, it.t, it.form === 'live', form === 'aura' ? auraClear(it) : 0, key);
+    brokenMark(card, into, pale, form, it.t, it.form === 'live', aura ? auraClear(it) : 0, key);
     return;
   }
   dangerOf(it, sink);
@@ -1717,6 +1736,28 @@ function cueLozenge(c: CueLine, x: number, y: number, a: number, from: number, t
   lay(c.inner, q - (c.dark * side) / half, half - (c.dark * side) / q);
 }
 
+/**
+ * A fang of a cue on the bearing `a` about x, y (numbers.ts, AURA_HOWL): a pointed tooth, the two ends of its
+ * base on the radius `rim`, `half` to each side of the bearing, its point at the radius `tip` toward the
+ * middle: the graphite one, and the inner one a dark edge within it on each of its three sides (none where
+ * the tooth is too small to hold it).
+ */
+function cueFang(c: CueLine, x: number, y: number, a: number, rim: number, tip: number, half: number): void {
+  if (!(half > 0) || !(rim > half)) return;
+  const base = Math.sqrt(rim * rim - half * half);
+  const high = base - tip;
+  if (!(high > 0)) return;
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  c.outer('tri', x + ux * (base - high / 2), y + uy * (base - high / 2), high, half * 2, a + Math.PI);
+  // The same tooth drawn in by the dark edge at right angles to each side: the share of it about the middle
+  // of the circle that touches its three sides.
+  const k = 1 - (c.dark * (half + Math.hypot(half, high))) / (half * high);
+  if (!(k > 0)) return;
+  const within = base - c.dark;
+  c.inner('tri', x + ux * (within - (k * high) / 2), y + uy * (within - (k * high) / 2), k * high, k * half * 2, a + Math.PI);
+}
+
 /** A piece of a cue's line on a circle, its middle at the radius `r`. */
 function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: number, core = true): void {
   if (!(r > 0)) return;
@@ -1776,6 +1817,9 @@ function fadeKey(card: { readonly x: number; readonly y: number; readonly r: num
  *     ("expands with notched shield-rim ticks"), whole in the strike. Where the item says the radius its
  *     line begins clear of (`clear`; auraClear), the rim begins that and the line's breadth out, so that
  *     no part of the line lies under the small bar of the body it stands about.
+ *     An aura that says which it is (AURA_WORDS; numbers.ts, PICK 86) keeps that run and that clear radius;
+ *     `aura.howl` adds a fang in each notch, `aura.toll` is the aura's own form, `aura.sun` is rays alone,
+ *     `aura.chime` straight dashes on the sides of an octagon.
  *   - `spot` on a whole circle (ENEMIES-behaviours.md l.367, l.378; numbers.ts, SPOT): the cue's three arcs,
  *     turning and drawing in over the tell ("broken rings rotate toward the centres").
  * `t` is the share of the tell gone and `live` the strike, as the item says them: no clock of the painter's.
@@ -1835,19 +1879,56 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
     }
     return;
   }
-  if (whole && form === 'aura') {
+  if (whole && isAura(form)) {
     // Where the rim begins: a share of its radius, or, where the item says the radius the whole line stands
     // clear of when it begins (`clear`, auraClear), that and the line's own breadth if that is farther out;
     // never past its radius. From there it runs out by the same share of the way on every step of the tell.
+    // An aura that says which it is (numbers.ts, PICK 86) begins as far out as its own innermost paint needs
+    // to stand clear: a fang's or a ray's point, the middle of a straight dash's inner edge.
     const before = card.r * AURA.from;
     const told = clear > 0 ? line(Math.max(before, clear)) : null;
-    const from = told ? Math.min(card.r, Math.max(before, clear + told.wide)) : before;
+    const corner = Math.PI / AURA_CHIME.sides;
+    const needs = !told ? 0
+      : form === 'aura.sun' ? clear / (1 - AURA_SUN.long)
+        : form === 'aura.chime' ? (clear + told.wide) / Math.cos(corner)
+          : form === 'aura.howl' ? Math.max(clear + told.wide, clear / (1 - AURA_HOWL.fang))
+            : clear + told.wide;
+    const from = told ? Math.min(card.r, Math.max(before, needs)) : before;
     const r = from + (card.r - from) * run;
     const c = line(r);
     if (!c) return;
+    if (form === 'aura.sun') {
+      // The sunburst (ENEMIES-elites.md l.273): rays alone, long and short by turns, each outer point on the rim;
+      // none reaches in past the radius told.
+      const lap = lapOf(sink);
+      for (let i = 0; i < AURA_SUN.rays; i++) {
+        const inner = Math.max(r * (1 - (i % 2 === 0 ? AURA_SUN.long : AURA_SUN.short)), clear);
+        if (r - inner > c.dark * 2) cueLozenge(c, card.x, card.y, (TURN * i) / AURA_SUN.rays, inner, r, (c.wide * AURA_SUN.broad) / 2, lap);
+      }
+      return;
+    }
+    if (form === 'aura.chime') {
+      // The octagon (l.552): a straight dash on the middle of each side, the side's outer edge its own; the
+      // corners, which lie on the rim, are bare.
+      const middle = r * Math.cos(corner) - c.wide / 2;
+      const half = r * Math.sin(corner) * AURA_CHIME.along;
+      for (let i = 0; i < AURA_CHIME.sides; i++) {
+        const a = (TURN * i) / AURA_CHIME.sides;
+        cuePiece(c, card.x + Math.cos(a) * middle, card.y + Math.sin(a) * middle, -Math.sin(a), Math.cos(a), -half, half, 0);
+      }
+      return;
+    }
     for (let i = 0; i < AURA.segments; i++) {
       const a = AURA.firstDeg * RAD + (TURN * i) / AURA.segments;
       cueArc(c, card.x, card.y, r - c.wide / 2, a, a + AURA.segmentDeg * RAD);
+    }
+    if (form === 'aura.howl') {
+      // The fangs (l.120): one in each bare notch, on its middle bearing, its base on the rim.
+      const notch = TURN / AURA.segments - AURA.segmentDeg * RAD;
+      for (let i = 0; i < AURA.segments; i++) {
+        const a = (AURA.firstDeg + AURA.segmentDeg) * RAD + notch / 2 + (TURN * i) / AURA.segments;
+        cueFang(c, card.x, card.y, a, r, Math.max(r * (1 - AURA_HOWL.fang), clear), (r * notch * AURA_HOWL.ofNotch) / 2);
+      }
     }
     return;
   }
