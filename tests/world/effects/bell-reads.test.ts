@@ -3,12 +3,20 @@
 // minutes, the Bell as the starter, at the middle step of a strike's six: a small blue-white spark on the foe
 // and no bolt over it).
 // WHY IT READ SO: the plan's bolt is live for `w_bell_hit_s` (game-plan/BALANCE-weapons.md l.1197, "bolts ...
-// live"), and the scene says the share of that span gone on every tick (0 on the first, under 1 on the last).
-// The painter let the bolt stand whole for under a third of the span and took it away by a little over the
-// half: for the later half of the time the bolt can hit, only the strike on the ground was left. Held here:
-//   - the bolt is laid on EVERY tick the rules list its strike live;
+// live"), and the scene says the share of that span gone on every tick. The painter let the bolt stand whole
+// for under a third of the span and took it away by a little over the half: for the later half of the time
+// the bolt can hit, only the strike on the ground was left. Held here:
+//   - the bolt is laid on every tick the rules list its strike live but the LAST, on which the scene says 1;
 //   - through the first half of that span it stands whole;
 //   - it goes out with the strike at the span's end, never after it (the scene lists a strike let go at 1).
+// THE SHARES, SAID ANEW (Dec 10, 2026, 3:13 PM MT; this file's first commit, 3c605810, had them as i of n, "under 1
+// on the last", which the scene does not say): the rules list a strike from the tick it lands to the tick
+// before its `until` (src/sim/weapons/thunder_bell.ts l.105: `from` the tick it lands, `until` one less than
+// its own), n ticks in all for a span of n, and the scene says (now - from) / (until - from) on each
+// (src/scenes/level/model.ts l.5079): 0 on the first and ONE on the last. SEEN on the dev page's stills of the
+// first ride with the Bell as the starter: listed live at the ticks 327 to 332, let go at 333; on 332 nothing
+// of the Bell is drawn. That last tick is the strike's own thinning to nothing at the life's end (open.ts, BELL,
+// the pick of Dec 3; tests/world/effects/open.test.ts holds it) and is NOT cured here: one tick of the six.
 // Nothing of the rules is read but the span's length by name, and nothing is changed: a painter is a function
 // of its item.
 import { describe, expect, it, vi } from 'vitest';
@@ -45,16 +53,19 @@ function laid(t: number): Laid[] {
 }
 /** The bolt's paint (not its light) at a share of the strike's life: its strength, 0 where it is not laid. */
 const bolt = (t: number): number => laid(t).find((p) => p.frame === `${BELL_PART}/bolt` && !p.add)?.alpha ?? 0;
-/** The ticks the rules list a strike live, and the share the scene says on each: 0 on the first, under 1 on the last. */
+/** The ticks the rules list a strike live, and the share the scene says on each: 0 on the first, 1 on the last. */
 const TICKS = ticksOf(settingNumber('w_bell_hit_s'));
-const SHARES = Array.from({ length: TICKS }, (_, i) => i / TICKS);
+const SHARES = Array.from({ length: TICKS }, (_, i) => i / (TICKS - 1));
+/** All of them but the last, on which the scene says 1. */
+const BEFORE_THE_LAST = SHARES.slice(0, -1);
 
 describe("the Thunder Bell's bolt, for as long as it can hit", () => {
-  it('the span is more than one tick: there is a later half to speak of', () => {
-    expect(TICKS).toBeGreaterThan(1);
+  it('the span is more than two ticks: there is a later half to speak of, and the scene says 0 on its first tick and 1 on its last', () => {
+    expect(TICKS).toBeGreaterThan(2);
+    expect([SHARES[0], SHARES[SHARES.length - 1]]).toEqual([0, 1]);
   });
-  it('is laid on every tick the rules list its strike live', () => {
-    for (const t of SHARES) expect(bolt(t), `the share ${t}`).toBeGreaterThan(0);
+  it('is laid on every tick the rules list its strike live but the last', () => {
+    for (const t of BEFORE_THE_LAST) expect(bolt(t), `the share ${t}`).toBeGreaterThan(0);
   });
   it('stands whole through the first half of that span', () => {
     const whole = bolt(0);
@@ -65,7 +76,7 @@ describe("the Thunder Bell's bolt, for as long as it can hit", () => {
   it('never grows: each tick it is as strong as the tick before or weaker', () => {
     SHARES.forEach((t, i) => { if (i > 0) expect(bolt(t), `the share ${t}`).toBeLessThanOrEqual(bolt(SHARES[i - 1]!)); });
   });
-  it('goes out with its strike at the end of the span and not after it: a strike let go (the scene says 1) lays nothing', () => {
+  it('goes out with its strike at the end of the span and not after it: on the last tick and on a strike let go (the scene says 1 on both) nothing is laid', () => {
     expect(laid(1)).toEqual([]);
   });
 });
