@@ -72,12 +72,15 @@ export const FILTER_REACH = 1;
  * Pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter
  * (research/motion-test/tools/pack_atlas.py l.25, PAD, and l.76, extrude: the planning's atlas kept 4, and so
  * did this packer until Dec 5, 2026).
- * RULED (the lead, Dec 5, 2026, 1:50 PM MT, on the sheets' builder's pick and figures of 1:47 PM MT; PACK.md,
- * The border): twice what a draw reads. Two frames then lie four times the reach apart. At 4 the Skull-Banner
- * Warchief's frames put the ledger's peak over its limit; at this border no picture is smaller and he fits.
- * To undo: the planning's 4 here and `npm run art`.
+ * RULED (the lead, Dec 5, 2026, 1:50 PM MT; PACK.md, The border): twice what a draw reads, 2 px, in the place
+ * of the planning's 4, so that the Skull-Banner Warchief fit the ledger.
+ * RULED ANEW (the lead, Dec 8, 2026, 11:41 AM MT, on the sheets' builder's offer in
+ * work/reports/sheets_builder.md, "THE ONE OFFER": "THE OFFER: GO, the sheets laid tighter, both rules"): what
+ * a draw reads and no more, 1 px. A draw then reads the frame's own border at the furthest and never a
+ * neighbour; two frames lie twice the reach apart. No picture is smaller: only the empty pixels between two
+ * frames are fewer. To undo: `2 * FILTER_REACH` here and `npm run art`.
  */
-export const PAD = 2 * FILTER_REACH;
+export const PAD = FILTER_REACH;
 /** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
 export const PACKER = 1;
 /** The pack every level draws from (src/world/index.ts, SHARED): it is never cut into groups. */

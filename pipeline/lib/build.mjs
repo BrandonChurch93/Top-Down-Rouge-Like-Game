@@ -42,6 +42,11 @@ import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
 import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
+import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
+import { readTougherStart, TougherStartError } from './tougherstart.mjs';
+import { readOneBarBosses, OneBarBossesError } from './onebarbosses.mjs';
+import { readRelicTagFills, RelicTagFillsError } from './relictagfills.mjs';
+import { readEliteSummons, EliteSummonsError } from './elitesummons.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -52,7 +57,7 @@ import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
-import { readProseSettings } from './prosesettings.mjs';
+import { readProseSettings, holdLandsOfProseSettings, ProseSettingError } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
 import { readAddendaWords, AddendumWordError } from './addendawords.mjs';
 import { readAttackCards } from './attackcards.mjs';
@@ -61,7 +66,7 @@ import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs'
 import { readWindowPromise } from './windowpromise.mjs';
 import { readStylesAdded, StyleAddedError } from './stylesadded.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
-import { readEliteNumbers } from './elitenumbers.mjs';
+import { readEliteNumbers, EliteNumberError } from './elitenumbers.mjs';
 
 // The plan file of the packs, and the plan's own words for the list a pack's name is filled from.
 const PACKS_PLAN_FILE = 'PACKS.md';
@@ -225,6 +230,9 @@ export function buildData(root, opt = {}) {
   const wherePath = 'pipeline/first-run.where.tsv';
   const firstRun = readFirstRun(mds, planDir, settings, { path: wherePath, text: fs.readFileSync(path.join(root, wherePath), 'utf8') });
   for (const n of firstRun.notParsed) notParsed.push(n);
+  // A setting of the plan's words that is a value a land (a row of pipeline/settings.prose.tsv with <lands>) names
+  // every land of the rosters once and no other: held here, where the rosters are read.
+  try { holdLandsOfProseSettings(proseSettings.provenance, settings, firstRun.rosterLands.map((land) => land.code)); } catch (e) { if (e instanceof ProseSettingError) throw new BuildError(e.message); throw e; }
   const levels = readLevels(firstRun.byPath, planDir, firstRun.rosterLands, settings);
   for (const n of levels.notParsed) notParsed.push(n);
   const catalogue = readCatalogue(firstRun.byPath, planDir, settings);
@@ -359,6 +367,13 @@ export function buildData(root, opt = {}) {
     views.values.relicCardLines = cardLines.value;
     views.provenance.relicCardLines = cardLines.provenance;
     views.counts.views++;
+    // What each tag of a relic's card is filled with: the cell "Fills" of its row (views.relicTagFills).
+    try {
+      const fills = readRelicTagFills(cardLines.value, words.strings, words.provenance, textMd.md.lines, settings);
+      views.values.relicTagFills = fills.value;
+      views.provenance.relicTagFills = fills.provenance;
+      views.counts.views++;
+    } catch (e) { if (e instanceof RelicTagFillsError) throw new BuildError(e.message); throw e; }
     const sizesWhere = 'pipeline/field-numbers.where.tsv';
     const record = new Map();
     const sizes = readFieldNumberSizes((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); }, Object.keys(ui.rules.shapes ?? {}),
@@ -468,6 +483,46 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof MinutePatternError) throw new BuildError(e.message); throw e; }
+  // The first meetings of a level in their written order: the plan's own table of the lands by the levels, each
+  // entry held against the rosters (views.firstMeetings). The minute pattern's two lessons are read from it.
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view firstMeetings: the plan holds no file ${behavioursFile}`);
+    const r = readFirstMeetings({ file: behavioursFile, lines: md.lines, headings: md.headings, tables: md.tables }, firstRun.rosters.values, views.values.minutePattern.roles);
+    views.values.firstMeetings = r.value;
+    views.provenance.firstMeetings = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof FirstMeetingsError) throw new BuildError(e.message); throw e; }
+  // From which minute of a level the tougher forms are shown: one sentence of the bullet of that level, the
+  // second by the minute pattern's own row (views.tougherTierStart).
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view tougherTierStart: the plan holds no file ${behavioursFile}`);
+    const r = readTougherStart({ file: behavioursFile, lines: md.lines, headings: md.headings }, settings, views.values.minutePattern, views.provenance.minutePattern);
+    views.values.tougherTierStart = r.value;
+    views.provenance.tougherTierStart = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof TougherStartError) throw new BuildError(e.message); throw e; }
+  // What a summoning card of an elite raises: the brackets and the words of its Strike line (views.eliteSummons).
+  try {
+    const r = readEliteSummons(enemyCards.values.cards, enemyCards.provenance.cards, firstRun.rosters.values, settings);
+    views.values.eliteSummons = r.value;
+    views.provenance.eliteSummons = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof EliteSummonsError) throw new BuildError(e.message); throw e; }
+  // The bosses that share one bar: the one bullet of "What the HUD shows" (views.oneBarBosses).
+  try {
+    const bossesFile = `${planDir}/ENEMIES-bosses.md`, md = firstRun.byPath.get(bossesFile);
+    if (!md) throw new BuildError(`view oneBarBosses: the plan holds no file ${bossesFile}`);
+    const r = readOneBarBosses({ file: bossesFile, lines: md.lines, headings: md.headings }, levels.cards.values);
+    views.values.oneBarBosses = r.value;
+    views.provenance.oneBarBosses = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof OneBarBossesError) throw new BuildError(e.message); throw e; }
   // How many roles a block of a level may hold: the numbers of two sentences of the rule of escalation
   // (views.roleCaps), by the rows of pipeline/role-caps.where.tsv.
   const roleCaps = (() => {
@@ -794,6 +849,31 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The lords' measures by name (the mapper's rows O375 and O397; the lead's ruling of Dec 5, 2026, 2:38 AM MT:
+  // "names by card are a row of Phase 3 (one sha of the data, one of the lords)"): the measures of the lords'
+  // cards and of the two shared cards above them that the plan gives no name and the lords' code read by their
+  // place in the field. The same reader, their own where file, their own view (views.lordNumbers). The strike's
+  // class is the attack cards' for a lord's card and null for a shared card, which is no attack.
+  // PICK (game-plan/ENEMIES-lords.md, the cards from l.24 on: the plan names none of these measures): the keys
+  // are the names the lords' code gives them where it has one, spelled as the other cards' views spell theirs
+  // (_L, _s, _deg). The view is new and of its own: nothing the agents read today moves.
+  const lordNumbersWhere = 'pipeline/lord-numbers.where.tsv';
+  const lordNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'lords').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    let r;
+    try {
+      r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-lords.md`,
+        (heading) => classes.get(heading) ?? null,
+        { path: lordNumbersWhere, text: fs.readFileSync(path.join(root, lordNumbersWhere), 'utf8') });
+    } catch (e) { if (e instanceof EliteNumberError) throw new BuildError(e.message); throw e; }
+    if (r.order.length === 0) throw new BuildError(`${lordNumbersWhere}: the file names no card`);
+    views.values.lordNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.lordNumbers = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: lordNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+
   // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
   // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.
   const kitNumbersWhere = 'pipeline/kit-numbers.where.tsv';
@@ -1013,6 +1093,7 @@ export function buildData(root, opt = {}) {
   counts.groundMarks = groundMarks.counts;
   counts.eliteNumbers = eliteNumbers.counts;
   counts.behaviourNumbers = behaviourNumbers.counts;
+  counts.lordNumbers = lordNumbers.counts;
   counts.kitNumbers = kitNumbers.counts;
   counts.lordFights = lordFights.counts;
   counts.eliteBodies = eliteBodies.counts;

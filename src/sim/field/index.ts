@@ -327,9 +327,21 @@ function rollPropItem(state: State, ctx: Ctx, propId: number): void {
   }
 }
 
-/** Eligible to carry: a natural, payout-eligible ordinary regular; no helper, elite, boss or Plunderer (BALANCE-build.md l.130). */
+/**
+ * Eligible to carry: a natural, payout-eligible ordinary regular; no helper, elite, boss or Plunderer
+ * (BALANCE-build.md l.130: "Eligible carrier means a natural, payout-eligible ordinary regular, not a
+ * scripted helper, summoned no-loot body, elite, boss or Plunderer").
+ * A BODY BORN OF ANOTHER BODY IS NOT NATURAL (the lead's order rf11 of Dec 9, 2026, 6:18 AM MT: "mayCarry
+ * reads Enemy.parent ...: a body with a parent is not natural and carries no mark"): a Summoner's summon, an
+ * elite's summon and a Small Child are of form regular, each carries the id of the body it came of
+ * (Enemy.parent, src/sim/contract/types.ts, E2; written by the enemies' birth of a child), and a summon and
+ * a Small Child die paying nothing (l.127, "no helper or no-loot child drops"), so a mark on one was an item
+ * lost. Such a body takes no food mark, which waits for the next natural regular (l.122), and no draw of
+ * prop.drop is made for it. The word is read, not the parent: a child whose parent is dead and gone is a
+ * child still.
+ */
 function mayCarry(e: Enemy): boolean {
-  return !e.gone && e.owner === 'enemies' && e.form === 'regular' && e.role !== PLUNDERER;
+  return !e.gone && e.owner === 'enemies' && e.form === 'regular' && e.role !== PLUNDERER && e.parent === undefined;
 }
 
 /**

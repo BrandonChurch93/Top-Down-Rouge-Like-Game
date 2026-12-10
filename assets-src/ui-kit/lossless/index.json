@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12170423,
-  "bytes": 8636126,
+  "from_bytes": 12153411,
+  "bytes": 8624368,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -453,18 +453,6 @@
       "size": [
         186,
         186
-      ]
-    },
-    "kit/icon.guide_arrow.elite.png": {
-      "ships": "kit/icon.guide_arrow.elite.webp",
-      "file": "lossless/kit/icon.guide_arrow.elite.webp",
-      "from_sha256": "4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db",
-      "from_bytes": 10207,
-      "sha256": "0f6d0a5167d6a530e5f9bab9ca29a08fcfef491943bc8fe596c8e43b90861d1c",
-      "bytes": 6568,
-      "size": [
-        112,
-        112
       ]
     },
     "kit/icon.horse.gold.png": {
@@ -1197,18 +1185,6 @@
       "size": [
         411,
         375
-      ]
-    },
-    "kit/scroll.thumb.png": {
-      "ships": "kit/scroll.thumb.webp",
-      "file": "lossless/kit/scroll.thumb.webp",
-      "from_sha256": "d1221c03f7cb45004d0cfb9a8b5b8b98503edac468f6e739ef96a8967d356408",
-      "from_bytes": 6805,
-      "sha256": "5a835ac45e8626d8be1ab4b080eebdc56d6f78df5f835d656cce6a815ef4d331",
-      "bytes": 5190,
-      "size": [
-        36,
-        127
       ]
     },
     "kit/scroll.track.rim.png": {

@@ -124,8 +124,18 @@ function theLevel(): LevelId {
  *   LA5.10: 109; 4; 6.  LA6.10: 76; 1; 1.   LA7.10: 69; 26; 0.  LA8.10: 74; 6; 0.
  * (land 7 with the weapons of main 054cb0ea, the same seed: 110; 19; 1.) The land with the most bodies in the
  * air of those that show both is taken. To undo: this one number.
+ * PICKED AGAIN, Dec 9, 2026, 10:35 AM MT (the Longbow's hold at the release: BALANCE-weapons.md l.312, the
+ * lead's ruling of Dec 9, 2026, 8:56 AM MT; longbow.ts). That rule moved this ride as the note above foresaw,
+ * no rule failed: on land 5 the ride showed no body pushed in a locked ring and none in the air (the red:
+ * "bodies pushed in the locked ring", 0; before the rule 1 and 1). Ridden again on the rule, the last level
+ * of each of the eight lands with the bed's first seed; each: capsules; in a locked ring; in the air (a
+ * probe's figures, the scratch files deleted; this file's own ride holds the land picked):
+ *   LA1.10: 59; 5; 0.   LA2.10: 51; 12; 2.  LA3.10: 51; 6; 0.   LA4.10: 81; 1; 2.
+ *   LA5.10: 149; 0; 0.  LA6.10: 106; 1; 2.  LA7.10: 77; 38; 2.  LA8.10: 160; 3; 2.
+ * Five lands show both, each with as many in the air; of them the land with the most bodies in the ring is
+ * taken. To undo: this one number.
  */
-const RING_LAND = 5;
+const RING_LAND = 7;
 
 /** The last level of a land by the data: its boss locks a ring. */
 function lastLevelOf(land: number): LevelId {

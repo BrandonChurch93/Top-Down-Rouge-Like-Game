@@ -1,0 +1,126 @@
+{
+  "what": "The Title's painted rider, a WORKING PICTURE, bound nowhere (kp1; work/OWED.md O1615). Made by assets-src/rider/title-rider.py; the kit's row and binds.json are the kit builder's.",
+  "file": "assets-src/rider/title/rider.png",
+  "size": [
+    1382,
+    1050
+  ],
+  "bleed": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 103
+  },
+  "inner": [
+    1382,
+    947
+  ],
+  "take": "assets-src/rider/original/t11_title.png",
+  "take_sha256": "ec2162b62a26f8ee2a5ef0573abb0a9af2f8362180a3b42819146f1375a89e06",
+  "model": "gpt-image-2.6-flare",
+  "read": {
+    "painting": "assets-src/ui-kit/title/art.title.wide.webp",
+    "painting_sha256": "1bb73cec749ddce3408d1182636fdedb2cf82aa1f017984debc052276629a450",
+    "layout": "src/ui/layouts/title/first_ride_computer.json",
+    "layer": "rider layer (knight; Greatsword rider owed)",
+    "box_px": [
+      908.0,
+      622.5
+    ],
+    "sun_px": [
+      1653.0,
+      286.0
+    ],
+    "sun_in_box": [
+      0.7874,
+      0.0562
+    ]
+  },
+  "on_painting_what": "BY EACH FAMILY'S NAME, where he stands in that family's painting, in shares of the painting: `foot_line` (of its height, from its top): the lower edge of his inner box, under which the kit lays the bleed; `foot_middle` (of its width, from its left): the middle of his picture; `height`, `width`: his inner box; `bleed`: the picture's rows under the foot's line (of the painting's height); `hooves`: the lowest row of his paint (of the painting's height), inside the bleed. As on the sheets the lead took: the painting laid to cover the family's reference window, the picture laid by the kit's rule in the layer's box of the Title's first moment.",
+  "on_painting": {
+    "computer": {
+      "painting": "assets-src/ui-kit/title/art.title.wide.webp",
+      "painting_sha256": "1bb73cec749ddce3408d1182636fdedb2cf82aa1f017984debc052276629a450",
+      "painting_size": [
+        1920,
+        1080
+      ],
+      "layout": "src/ui/layouts/title/first_ride_computer.json",
+      "foot_line": 0.808656,
+      "foot_middle": 0.725,
+      "height": 0.576108,
+      "width": 0.472917,
+      "bleed": 0.06266,
+      "hooves": 0.870099
+    },
+    "ipad": {
+      "painting": "assets-src/ui-kit/title/art.title.ipad.webp",
+      "painting_sha256": "ace0b38d7f55c1e69901705f48e380197051e50f89563da3bcc77a3ac9577d38",
+      "painting_size": [
+        2048,
+        1536
+      ],
+      "layout": "src/ui/layouts/title/first_ride_ipad.json",
+      "foot_line": 0.83787,
+      "foot_middle": 0.741211,
+      "height": 0.406861,
+      "width": 0.445312,
+      "bleed": 0.044252,
+      "hooves": 0.881263
+    },
+    "sideways_phone": {
+      "painting": "assets-src/ui-kit/title/art.title.sideways.webp",
+      "painting_sha256": "811fac33753c778900ced560679f6d4b64a9a8a207a1e6a451226a5ce3540b52",
+      "painting_size": [
+        2048,
+        945
+      ],
+      "layout": "src/ui/layouts/title/first_ride_sideways_phone.json",
+      "foot_line": 0.887841,
+      "foot_middle": 0.72007,
+      "height": 0.714635,
+      "width": 0.481221,
+      "bleed": 0.077727,
+      "hooves": 0.964059
+    },
+    "upright_phone": {
+      "painting": "assets-src/ui-kit/title/art.title.upright.webp",
+      "painting_sha256": "d62583da0a8c38b7e92570991cb77faa57988c8658e4bac66280b729fe4e6e6f",
+      "painting_size": [
+        945,
+        2048
+      ],
+      "layout": "src/ui/layouts/title/first_ride_upright_phone.json",
+      "foot_line": 0.676643,
+      "foot_middle": 0.499364,
+      "height": 0.240023,
+      "width": 0.759119,
+      "bleed": 0.026106,
+      "hooves": 0.702242
+    }
+  },
+  "picks": {
+    "ALPHA_FLOOR": 8,
+    "SHADE": [
+      0.74,
+      0.66,
+      0.86
+    ],
+    "SHADE_K": 0.85,
+    "SHADE_NEAR": 0.35,
+    "SHADE_REACH": 0.9,
+    "SATURATION": 0.9,
+    "RIM": [
+      1.0,
+      0.66,
+      0.3
+    ],
+    "RIM_K": 1.5,
+    "RIM_REACH": 12,
+    "RIM_SOFT": 0.8,
+    "BRIGHTEST": 0.998,
+    "FOOT": 22,
+    "LOWER": 30
+  },
+  "sha256": "49db9bc4b232eed643e19255c1351867c2edac54743d85d9ce551dc634f876a2"
+}

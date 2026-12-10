@@ -80,11 +80,13 @@ describe('the death moment (addendum 012, rule 4)', () => {
     momentThenDefeat(core);
   });
 
-  it('no moment for an end that is no death: End the run opens Defeat in its own step', () => {
+  // End the run goes to the Main menu (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3); exact-rules l.113).
+  it('no moment for an end that is no death: End the run leaves the ride for Main in its own step', () => {
     const core = riding();
     for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
-    expect(core.state()!.run.end!.route).toBe('endRun');
-    expect(core.screen().id).toBe('defeat');
+    expect(core.ui().deathMomentLeft ?? 0).toBe(0);
+    expect(core.screen().id).toBe('main_menu');
+    expect(core.state()).toBeNull();
   });
 
   it('a state that ended in a death, with nothing of the app held: Defeat (the moment is the app\'s to start)', () => {

@@ -544,11 +544,14 @@ export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
  * the loop moves the clock first), true also when the marks' end is that tick or behind it: the key is
  * taken off in the step of the tick `endAt` (the sentence at BossFight.entryMarks), so the state of the
  * tick `endAt` is the first without it. With no tick the form alone is judged.
+ * EntryMarks.form (Dec 9, 2026): true also when the marks name a form that is no word of one letter or
+ * more; marks that name none are judged as before the key.
  */
 export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
   const told = entryMarksOf(fight);
   if (told === null) return false;
   if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
+  if (told.form !== undefined && !(typeof told.form === 'string' && told.form.length > 0)) return true;
   return tick !== undefined && told.endAt <= tick;
 }
 
@@ -593,11 +596,11 @@ const HELPER_FORM: EnemyForm = 'helper';
  * PICK (the manager's ruling of Dec 2, 2026, 7:08 PM MT, "add `helper: boolean` beside credit"): the event's
  * `helper` is optional in revision 1 and the form is read when it is absent, so no merged module breaks
  * and the kind is right before an owner fills the field; the two never disagree, as both come from the form.
- * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): a summoned child (form 'child') pays no
- * experience, gold or chest, and its credited kill is a 'kill' here.
+ * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): a summoned body pays no experience, gold or
+ * chest, and its credited kill is a 'kill' here. No module writes the form 'child': it is born 'regular'.
  * PICK (work/CONTRACT-3-ASKS.md, E2 and section 4; ENEMIES-behaviours.md l.369): a child's kill counts in
- * the tallies as any kill; what it does not do is pay, and that is read from the form by who pays. To undo:
- * a fourth kind.
+ * the tallies as any kill; what it does not do is pay, and that is the enemies' own rule, read from no
+ * form. To undo: a fourth kind.
  */
 export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolean }): KillKind {
   if (!of.credit) return 'removal';

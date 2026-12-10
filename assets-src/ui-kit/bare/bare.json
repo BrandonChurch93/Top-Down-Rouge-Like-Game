@@ -1,0 +1,13 @@
+{
+  "note": "Written by hand; held by `python3 assets-src/ui-kit/bare/make.py --check`. KIT 120: the chest's ribbon with no rivets, `section.strip.iron.tall.bare` (the look sample's line chest.282; the lead's yes of Dec 9, 2026, 2:15 PM MT: \"a working picture by script, marked not approved, no generated take\"). Every number is a px of the picture the row is made `of` (the tall chest ribbon as the kit binds it, a file of binds.json), read on that picture, and each is the tall ribbon's own word of tall/ribbon.json where that file has it: `inside` the first column of the field clear of the side rim's shade, the same from both ends; `field` the first and the last row of the field clear of the rim's shade over it and under it; `shade` what a stud's shade takes round the stud's box, toward the near end, over it, toward the middle, under it; `reach` how far past a stud toward the middle the piece laid over it may reach; `far` how many columns nearer the middle the field laid over a stud stood.",
+  "rows": {
+    "section.strip.iron.tall.bare": {
+      "of": "section.strip.iron.tall",
+      "inside": 46,
+      "field": [44, 188],
+      "shade": [6, 6, 14, 22],
+      "reach": 60,
+      "far": 400
+    }
+  }
+}

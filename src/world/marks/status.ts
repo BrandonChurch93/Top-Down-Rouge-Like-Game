@@ -339,7 +339,8 @@ export function layStatusPicture(sink: Pick<WorldSink, 'add' | 'picture'>, look:
 /**
  * CHILL'S STACK PIPS (game-plan/GAME-PLAN-systems.md l.175, the row of Chill: "To be drawn: a snowflake with
  * stack pips for Chill"; MARKS 133). One pip a whole stack of Chill, a small round in the mark's own tone
- * with the marks' outline about it, laid by code over the mark by code and over its picture alike. A pip
+ * with the marks' outline about it, laid by code over the mark by code; over the mark's picture it is laid
+ * from its own picture where the register holds that (STATUS_PIP_PICTURE, MARKS 199), else by code. A pip
  * never leaves the mark's own painted box (statusMarkBox), so a row keeps its gaps and nothing reaches under
  * the row's foot. Never more pips than the stacks a foe carries before it Freezes (the same row of the plan:
  * at `status_chill_stacks_to_freeze` stacks the foe Freezes), read by name.
@@ -437,14 +438,45 @@ export function statusPipParts(look: string, count: number, way: StatusPipWay, p
 }
 
 /**
+ * THE PIP'S PICTURE (MARKS 199; the keeper's row O2039). WHY: the renderer has no antialias, so a pip by
+ * code, a round of a few pixels, takes another shape at every place of a walking foe (MARKS 192); a picture
+ * carries its own soft edge. THE FRAME is the sheets' builder's (his mail of Dec 9, 2026, 3:38 PM MT): the
+ * part `status-pip`, a part of its own made by code (assets-src/status-pip/draw.py, which READS `r`, `blue`,
+ * `rim` and `outline` of this file and types none), its one frame `pip`: the working pip (blue), flat, at
+ * the px a L of the five marks' cut. His part's name is written here, and nowhere else.
+ * WHOEVER CHANGES `STATUS_PIP.r`, `STATUS_PIP.blue`, `STATUS_MARK.rim` or `STATUS_MARK.outline`: his script's
+ * `--check` and his test then fail until he draws and packs again. Mail him.
+ */
+export const STATUS_PIP_PICTURE = { part: 'status-pip', frame: 'pip' } as const;
+
+/** The name of the pip's frame in the register. */
+export const statusPipFrame = (): string => `${STATUS_PIP_PICTURE.part}/${STATUS_PIP_PICTURE.frame}`;
+
+/**
  * Lays the pips of one mark whose middle is at x, y and which is `size` long and high (in L), for so many
  * stacks, and gives the parts laid: none for a look that carries none, for no stack, and for a size or a
  * strength that is none.
+ * `pictured`: the mark is laid from its picture (layStatusRow says it). Then each pip of the WORKING look
+ * (STATUS_PIP.look: the frame is that look's alone) is ONE picture of the pip's frame where the register
+ * holds it and the sink lays pictures: the frame's anchor on the middle the pip by code has, unturned and
+ * untinted. ITS SIZE (a PICK, MARKS 199): the frame's own size on the ground (the pack's `wL`, `hL`: what
+ * it stands for beside a mark of the plan's size `status_icon_L`, at which the five are cut and the pip is
+ * drawn) times this mark's size over the plan's; so the round in the picture is 2 x (r + rim) of the mark's
+ * size, as the pip by code is, at every size a mark is laid at. No frame, a frame of no size, another look,
+ * a row by code: the pips by code, as before. A stack is never left unsaid for a pack that did not come.
  */
-export function layStatusPips(sink: Pick<WorldSink, 'add'>, look: string, x: number, y: number, size: number, stacks: unknown, alpha = 1, way: StatusPipWay = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look): number {
+export function layStatusPips(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSink, 'picture'>>, look: string, x: number, y: number, size: number, stacks: unknown, alpha = 1, way: StatusPipWay = STATUS_PIP.way, pip: StatusPipLook = STATUS_PIP.look, pictured = false): number {
   const count = statusPipCount(look, stacks);
   if (count === 0 || !(size > 0) || !(alpha > 0)) return 0;
   const parts = statusPipParts(look, count, way, pip);
+  const f = pictured && pip === STATUS_PIP.look && typeof sink.picture === 'function' ? frameInfo(statusPipFrame()) : null;
+  const plan = f ? proseNumber('status_icon_L') : 0;
+  if (f && plan > 0 && f.wL > 0 && f.hL > 0 && Number.isFinite(f.wL) && Number.isFinite(f.hL) && parts.length === count * 2) {
+    const k = size / plan;
+    // The parts are every pip's outline, then every pip's middle (statusPipParts): the second half, the middles.
+    for (const p of parts.slice(count)) sink.picture!(statusPipFrame(), x + p.x * size, y + p.y * size, f.wL * k, f.hL * k, 0, 0xffffff, alpha, f.ax, f.ay);
+    return count;
+  }
   for (const p of parts) sink.add(p.shape, x + p.x * size, y + p.y * size, p.sx * size, p.sy * size, p.rot, p.colour, alpha);
   return parts.length;
 }
@@ -555,7 +587,7 @@ export function layStatusRow(sink: Pick<WorldSink, 'add'> & Partial<Pick<WorldSi
     const fit = count > 0 ? statusPipFit(look, count, way, pip) : { k: 1, dy: 0 };
     if (picture) layStatusPicture({ add: sink.add.bind(sink), picture: picture.bind(sink) }, look, cx, cy + fit.dy * size, size * fit.k, alpha);
     else layStatusMark(sink, look, cx, cy + fit.dy * size, size * fit.k, alpha);
-    if (count > 0) layStatusPips(sink, look, cx, cy, size, count, alpha, way, pip);
+    if (count > 0) layStatusPips(sink, look, cx, cy, size, count, alpha, way, pip, picture !== undefined);
   });
   return places.length;
 }

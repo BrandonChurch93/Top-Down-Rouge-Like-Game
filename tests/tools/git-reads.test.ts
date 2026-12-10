@@ -352,6 +352,58 @@ describe('the calls of git for an object by name, read from a text of code', () 
   });
 });
 
+// ---- The word rule made narrower (O1994, Dec 9, 2026): a quoted `show` that is proven a word to another hand.
+//
+// The case (the first cut of round T58, 4b557790): src/world/bodies/dev/tougher-level.mjs says `say('show', 0)`
+// to the bodies' own page, and asks git only `rev-parse HEAD`; the walk took the word for git's, and the file
+// needed a row that says it calls no object. The rule passes over such a word only where the file itself
+// proves it; every case that is not proven stands as a call, as before.
+describe('a quoted word of git that is proven a word to another hand of the same file', () => {
+  const GIT = 'const head = execFileSync(\'git\', [\'rev-parse\', \'HEAD\']).toString();';
+  const SAY = 'const say = (fn, ...rest) => page.evaluate(([f, r]) => window.dev[f](...r), [fn, rest]);';
+  const lines = (...l: string[]) => gitCallsIn([GIT, ...l].join('\n'));
+
+  it('passes over the word as the first word given to a name the file sets in ONE line that names no git, starts no process and calls no other name', () => {
+    expect(lines(SAY, 'await say(\'show\', 0);', '  const now = await say(\'show\');')).toEqual([]);
+    expect(lines(SAY, 'await say([\'cat-file\', \'x\']);')).toEqual([]);
+    expect(lines('export const tell = (word) => page.keyboard.type(word);', 'tell("show");')).toEqual([]);
+  });
+
+  it('still reads a call where the name is a hand of git: set in a line that names git, or that calls another name', () => {
+    expect(lines('const git = (...a) => execFileSync(\'git\', a);', 'git(\'show\', `HEAD:${p}`);')).toEqual([{ line: 3, sub: 'show' }]);
+    expect(lines('const read = (a) => git(a).toString();', 'read([\'show\', p]);')).toEqual([{ line: 3, sub: 'show' }]);
+    expect(lines('const read = (a) => lib.gitOf(a);', 'read([\'cat-file\', \'-e\', p]);')).toEqual([{ line: 3, sub: 'cat-file' }]);
+    expect(lines('const read = (a) => child.spawnSync(tool, a);', 'read([\'show\', p]);')).toEqual([{ line: 3, sub: 'show' }]);
+  });
+
+  it('still reads a call where the file does not prove the name: set over more lines, a function, set twice, handed on, or set nowhere in the file', () => {
+    expect(lines('const say = (fn) => {', '  return page.evaluate(fn);', '};', 'say(\'show\');')).toEqual([{ line: 5, sub: 'show' }]);
+    expect(lines('function say(fn) { return page.evaluate(fn); }', 'say(\'show\');')).toEqual([{ line: 3, sub: 'show' }]);
+    expect(lines(SAY, 'const one = (o) => o.name;', 'const one = (...p) => spawnSync(\'git\', p);', 'one(\'cat-file\', \'-t\', sha);')).toEqual([{ line: 5, sub: 'cat-file' }]);
+    expect(lines(SAY, 'gather(from, say);', 'say(\'show\', 0);')).toEqual([{ line: 4, sub: 'show' }]);
+    expect(lines('export function gather(from, run = git) {', '  run([\'cat-file\', \'--batch-check\']);', '}')).toEqual([{ line: 3, sub: 'cat-file' }]);
+    expect(lines('import { say } from \'./page.mjs\';', 'say(\'show\', 0);')).toEqual([{ line: 3, sub: 'show' }]);
+  });
+
+  it('still reads the word where it is not the first word given to a name, where the name is another\'s, and beside a quoted git', () => {
+    expect(lines(SAY, 'const words = [\'show\', \'hide\'];')).toEqual([{ line: 3, sub: 'show' }]);
+    expect(lines(SAY, 'say(0, \'show\');')).toEqual([{ line: 3, sub: 'show' }]);
+    expect(lines(SAY, 'other.say(\'show\', 0);')).toEqual([{ line: 3, sub: 'show' }]);
+    expect(lines(SAY, 'say(\'show\', spawnSync(\'git\', [\'show\', p]));')).toEqual([{ line: 3, sub: 'show' }]);
+    expect(lines(SAY, 'say(\'show\', 0); run([\'show\', p]);')).toEqual([{ line: 3, sub: 'show' }]);
+    // A script of Python sets no name by `const`: nothing of it is proven.
+    expect(gitCallsIn('import subprocess\nG = [\'git\']\nsay = lambda w: page.say(w)\nsay(\'show\')')).toEqual([{ line: 4, sub: 'show' }]);
+  });
+
+  it('reads the file of the case with no call, on this tree', () => {
+    const text = readFileSync(at('src/world/bodies/dev/tougher-level.mjs'), 'utf8');
+    // The file still names git (which commit, whether clean), so the word rule is on for it.
+    expect(/['"`]git['"`]/.test(text)).toBe(true);
+    expect(text).toContain('say(\'show\', 0)');
+    expect(gitCallsIn(text)).toEqual([]);
+  });
+});
+
 describe('the register of the files that call git by name, held against what the code does', () => {
   const found = [{ file: 'a.mjs', calls: [{ line: 3, sub: 'show' }] }, { file: 'b.py', calls: [{ line: 1, sub: 'cat-file' }, { line: 9, sub: 'show' }] }];
   const good = [{ file: 'a.mjs', calls: 1, held: ['parts'] }, { file: 'b.py', calls: 2, not: 'a script run by hand' }];

@@ -12,7 +12,7 @@
 // reads is reckoned here from whole numbers alone.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { count, each, kids } from '../../../src/ui/bind';
@@ -24,7 +24,6 @@ import { carried, G2_READS_FILES_MS, TOTAL_STOP } from './g2-kit';
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 const RATE = 'run.result.damage_dps';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const DIGITS = '0123456789';
 const TEN = DIGITS.length;
 /** The time every weapon is held, the test's own: a thousand seconds. */
@@ -38,7 +37,7 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };

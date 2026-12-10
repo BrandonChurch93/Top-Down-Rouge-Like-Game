@@ -97,6 +97,20 @@ function awayOf(f: BossFixture): number {
  * first and more: a mark laid under the knight in the tell's last tick is told by the first reading and is
  * late by the second (GAME-PLAN-enemies.md, the tell is the time to read the mark and ride off it).
  */
+/**
+ * What a tell shows of a hazard, as the scene lists it (src/scenes/level/model.ts, `hazard`: the item's shape
+ * is the printed footprint where the hazard carries one, else the whole of its shape; and the hole of
+ * Hazard.shape is said beside either, `it.hole = holeOf(h.shape)`): the footprint WITH the hazard's hole. A
+ * footprint holds no hole of its own (HazardMark.shape is a shape or a box), so a reading that took the
+ * footprint alone would fill the strip a Quake leaves unfilled (the Quake's mark under the word `ticks`,
+ * index.ts, quakePrint) and control 2 below would prove nothing: it went red on the first tree that wrote
+ * that mark, and by that this reading is held.
+ */
+function toldOf(h: Hazard): HazardShape {
+  if (h.mark === undefined) return h.shape;
+  return isHoled(h.shape) ? shapeHoled(h.mark.shape, h.shape.hole) : h.mark.shape;
+}
+
 function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor: Floor } {
   const seen = new Map<number, Seen>();
   /** What the tell of a group showed: the shape of every piece of it on every tick of its tell. */
@@ -136,7 +150,7 @@ function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor
           if (!now.has(mark)) now.set(mark, []);
           if (hide === undefined || !hide(h, toldTicks.get(mark) ?? 0)) {
             // What a tell shows: the printed footprint where the hazard carries one (Hazard.mark), else its shape.
-            const shape = h.mark?.shape ?? h.shape;
+            const shape = toldOf(h);
             tells.set(JSON.stringify(shape), { ...shape });
             now.get(mark)!.push({ ...shape });
           }
