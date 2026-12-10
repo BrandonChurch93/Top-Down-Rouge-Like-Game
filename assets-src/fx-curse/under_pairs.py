@@ -8,22 +8,25 @@ seen by me", and the Comet Flail's pair takes the Comet's fireball's blast with 
     python3 assets-src/fx-curse/under_pairs.py --before out/work/rooted/cells --after out/work/rooted/cells-trial \
       --main 817cc4b7 [--verdicts assets-src/fx-curse/under_verdicts.json] --out assets-src/fx-curse/proof
 
-WHAT IS SHOWN: of every ride the cells whose shape runs UP the screen from him (where the sweep saw it drawn
-through him), every cell of the Cathedral, the Blight Curse's jump that passes him, and the Comet's blasts
-that lie across him. Left of each pair the page BEFORE (the effects' line, the pairs not listed), right the
-page AFTER (the trial: the scene builder's head merged under the effects' line), each cut at the window's
-own pixels and pasted pixel for pixel.
+WHAT IS SHOWN: every cell of the sweep's rows whose pair the scene has listed (the same rides, the same
+steps, the four ways, both windows), and the Comet's blasts that lie across him. Left of each pair the page
+BEFORE (the effects' line, the pairs not listed), right the page AFTER (the trial: the scene builder's head
+merged under the effects' line), each cut at the window's own pixels and pasted pixel for pixel.
 
 WHAT IS MEASURED before a leaf is written (the script stops otherwise): each pair is of the same ride, the
 same step, the same tick of the rules and the same cut; each page's tree was clean; the two cells of every
-pair are NOT equal pixel for pixel (the count of the pixels that differ and the box they lie in are written
-under the pair and into the record). WHAT IS NOT MEASURED: whether the shape now lies under him. That is the
-eye's, read from the verdicts file, written after every pair was looked at.
+pair DRAWN are NOT equal pixel for pixel (the count of the pixels that differ and the box they lie in are
+written under the pair and into the record). A step whose two cells ARE equal pixel for pixel is not set side
+by side: it is named in a line under its row (the shape did not reach his picture on that step, or the scene
+lists it as before). WHAT IS NOT MEASURED: whether the shape now lies under him. That is the eye's, read from
+the verdicts file, written after every pair was looked at. The page after holds the scene builder's whole
+head, so a pixel that differs is not proved to be the pairs' alone.
 
 Without --verdicts the leaves are working leaves for that look (their name says LOOK) and no record is written.
 """
 import json
 import os
+import subprocess
 import sys
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -40,26 +43,27 @@ GAP = 6          # PICK, px
 CAP = 40         # PICK, px: the two lines under a pair
 LEAF = 2500      # PICK, px: the most a leaf's rows stand high
 WINDOW_SHORT = {'wide': 'the computer', 'phoneUpright': 'the upright phone'}
-ASKED_WORDS = {'up': 'the shape runs up the screen from him', 'right': 'the star about him', 'down': 'the star about him, a later one',
-               'jump-past': 'a jump of the thread that passes him',
+ASKED_WORDS = {'up': 'the shape runs up the screen from him', 'right': 'the shape runs to the right from him', 'down': 'the shape runs down the screen from him',
+               'left': 'the shape runs to the left from him', 'jump-past': 'a jump of the thread that passes him', 'jump-up': 'a jump of the thread up the screen, foe to foe',
                'blast-down-tell': "the Comet's fireball in the air, its landing down the screen of him and he within the blast",
                'blast-down-live': "the Comet's blast, landed down the screen of him and he within it",
                'blast-up-tell': "the Comet's fireball in the air, its landing up the screen of him and he within the blast",
                'blast-up-live': "the Comet's blast, landed up the screen of him and he within it"}
 
 
-def shown(weapon, c):
-    """True for the cells this sheet shows."""
-    asked = c['asked']
-    return asked == 'up' or 'up' in c.get('also', []) or asked == 'jump-past' or c['kind'] == 'blast' or weapon == 'cathedral_of_dawn'
+def words(weapon, c):
+    """What a cell shows, in a line."""
+    if weapon == 'cathedral_of_dawn':
+        return 'the star of six beams about him'
+    also = ''.join(' and ' + ASKED_WORDS[a].split('runs ')[1].replace(' from him', '') for a in c.get('also', []))
+    return ASKED_WORDS.get(c['asked'], c['asked']) + also
 
 
 def main():
     before_dir, after_dir, main_sha, out = arg('--before'), arg('--after'), arg('--main'), arg('--out')
     verdicts = json.load(open(arg('--verdicts'))) if '--verdicts' in sys.argv else None
     data = json.load(open(os.path.join(ROOT, 'src/data/weapons.json')))
-    pairs_now = under_the_knight()
-    rows, pages, measured = {}, {'before': set(), 'after': set()}, []
+    rows, equal, pages, measured = {}, {}, {'before': set(), 'after': set()}, []
     for name in sorted(os.listdir(os.path.join(ROOT, after_dir))):
         if not name.endswith('.cells.json'):
             continue
@@ -71,8 +75,6 @@ def main():
             pages[side].add(d['page']['commit'])
         was = {c['file']: c for c in before['cells']}
         for c in after['cells']:
-            if not shown(after['weapon'], c):
-                continue
             b = was.get(c['file'])
             if b is None:
                 raise SystemExit(f"under pairs: {c['file']} has no cell before")
@@ -85,16 +87,28 @@ def main():
                 raise SystemExit(f"under pairs: {c['file']}: the cells are not as large as their cut")
             diff = ImageChops.difference(ib, ia).convert('L').point(lambda v: 255 if v else 0)
             box = diff.getbbox()
-            count = sum(1 for v in diff.getdata() if v)
-            if box is None:
-                raise SystemExit(f"under pairs: {c['file']}: the cell before and the cell after are EQUAL pixel for pixel: the cure moved nothing on this step")
+            count = sum(diff.histogram()[1:])
             key = (after['weapon'], after['level'], c['form'], 'blast' if c['kind'] == 'blast' else 'jump' if c['asked'].startswith('jump') else c['kind'])
+            if box is None:
+                if b['sha256'] != c['sha256']:
+                    raise SystemExit(f"under pairs: {c['file']}: equal by the pixels and not by the record")
+                equal.setdefault(key, []).append((after['window'], c))
+                measured.append({'file': c['file'], 'window': after['window'], 'step': c['show'], 'tick': c['tick'], 'cut': c['cut'], 'differ': 0, 'drawn': False,
+                                 'before': {'commit': before['page']['commit'], 'sha256': b['sha256']}, 'after': {'commit': after['page']['commit'], 'sha256': c['sha256']}})
+                continue
             rows.setdefault(key, []).append((after['window'], c, ib, ia, count, box))
             measured.append({'file': c['file'], 'window': after['window'], 'step': c['show'], 'tick': c['tick'], 'cut': c['cut'], 'knightAt': c['knightAt'], 'differ': count,
                              'box': list(box), 'before': {'commit': before['page']['commit'], 'sha256': b['sha256']}, 'after': {'commit': after['page']['commit'], 'sha256': c['sha256']}})
     if len(pages['after']) != 1:
         raise SystemExit(f"under pairs: the cells after are of more than one page: {sorted(pages['after'])}")
     after_head = next(iter(pages['after']))
+    # the pairs as the tree of the page AFTER writes them (read from that commit, not from the tree this script stands on)
+    r = subprocess.run(['git', 'show', f'{after_head}:src/scenes/level/kinds.ts'], cwd=ROOT, capture_output=True, text=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+    if r.returncode != 0:
+        raise SystemExit(f'under pairs: src/scenes/level/kinds.ts of {after_head} cannot be read')
+    pairs_now = under_the_knight(r.stdout)
+    for k in equal:
+        rows.setdefault(k, [])
     ordered = sorted(rows, key=lambda k: (ORDER.index(k[0]), k[1], k[3] == 'blast', k[2] != 'base', k[3] == 'jump'))
 
     small, word, bold = ImageFont.truetype(FONT, 15), ImageFont.truetype(FONT, 18), ImageFont.truetype(BOLD, 21)
@@ -130,14 +144,19 @@ def main():
             text.append((f"AFTER (the eye's): {v['after'].upper()}", NO if v['good'] else YES, bold))
             for line in wrap(v['faults'], word, LABEL - 28):
                 text.append((line, INK, word))
+        for window, c in sorted(equal.get(k, []), key=lambda r: (WINDOWS.index(r[0]), r[1]['show'])):
+            for line in wrap(f"EQUAL pixel for pixel before and after, not drawn: {WINDOW_SHORT[window]}, step {c['show']}, {words(weapon, c)}.", small, LABEL - 28):
+                text.append((line, DIM, small))
         listed = (weapon, look_kind) in pairs_now
-        for line in wrap(f"['{weapon}', '{look_kind}'] " + ('is in' if listed else 'is NOT in') + ' SHAPES_UNDER_THE_KNIGHT of the tree this sheet was made on.', word, LABEL - 28):
+        for line in wrap(f"['{weapon}', '{look_kind}'] " + ('is in' if listed else 'is NOT in') + ' SHAPES_UNDER_THE_KNIGHT of the page after.', word, LABEL - 28):
             text.append((line, DIM, word))
-        cells = sorted(rows[k], key=lambda r: (WINDOWS.index(r[0]), r[1]['asked'], r[1]['show']))
+        if not rows[k]:
+            raise SystemExit(f"under pairs: every cell of {'|'.join(k)} is equal before and after: the listing moved nothing of this row")
+        cells = sorted(rows[k], key=lambda r: (WINDOWS.index(r[0]), r[1]['show']))
         size = max(r[2].size[1] for r in cells)
         per_line = 2 if size > 400 else 4
         lines_of_pairs = -(-len(cells) // per_line)
-        blocks.append((k, text, max(lines_of_pairs * (size + CAP + GAP), 16 + 26 * len(text)), size, cells, per_line))
+        blocks.append((k, text, max(lines_of_pairs * (size + CAP + GAP), 16 + sum(26 if f is not small else 19 for _, _, f in text)), size, cells, per_line))
 
     width = LABEL + 4 * (2 * 320 + GAP + 14) + 16
     common = [(PARTNER, WARN), (GUARD, WARN),
@@ -145,7 +164,8 @@ def main():
                f"AFTER (right): the built page of a TRIAL made for this look alone and handed in nowhere, {after_head[:8]}: the scene builder's 99df4fe7 merged under the effects' line. "
                'Both trees clean (the pages\' own records); rides of the real rules, seed 20261202; every cell cut about the knight at the size of the window itself and pasted pixel for pixel.', INK),
               ('MEASURED by the script before this leaf was written: each pair is of the same ride, step, tick and cut; the two cells of every pair are NOT equal pixel for pixel (under each pair: how many pixels differ and the box '
-               "they lie in, in the cell's own pixels). NOT MEASURED: whether the shape now lies under him. That is the eye's (STATED).", INK)]
+               "they lie in, in the cell's own pixels); a step whose two cells are EQUAL pixel for pixel is not drawn and is named in its row. NOT MEASURED: whether the shape now lies under him: the eye's (STATED). "
+               "The page after holds the scene builder's whole head, so a pixel that differs is not proved to be the pairs' alone.", INK)]
     leaves, cur, tall = [], [], 0
     for b in blocks:
         if cur and tall + b[2] > LEAF:
@@ -169,13 +189,13 @@ def main():
             ty = y + 4
             for line, ink, font in text:
                 d.text((16, ty), line, font=fit_text(d, line, BOLD, 21, LABEL - 28) if font is bold else font, fill=ink)
-                ty += 26
+                ty += 26 if font is not small else 19
             for i, (window, c, ib, ia, count, box) in enumerate(cells):
                 x = LABEL + (i % per_line) * (2 * size + GAP + 14)
                 yy = y + (i // per_line) * (size + CAP + GAP)
                 leaf.paste(ib, (x, yy))
                 leaf.paste(ia, (x + size + GAP, yy))
-                cap = f"BEFORE | AFTER. {WINDOW_SHORT[window]}, step {c['show']}: {ASKED_WORDS.get(c['asked'], c['asked'])}"
+                cap = f"BEFORE | AFTER. {WINDOW_SHORT[window]}, step {c['show']}: {words(k[0], c)}"
                 d.text((x, yy + size + 2), cap, font=fit_text(d, cap, FONT, 15, 2 * size), fill=DIM)
                 d.text((x, yy + size + 20), f'{count} pixels differ, within x {box[0]} to {box[2]}, y {box[1]} to {box[3]} of the cell', font=small, fill=DIM)
             y += height + 2 * GAP
@@ -190,10 +210,10 @@ def main():
         print(f"  {m['bytes']} B  q{m['quality']}  {m['file']}")
     if verdicts is not None:
         json.dump({'partner': PARTNER, 'guard': GUARD, 'main': main_sha, 'before': sorted(pages['before']), 'after': after_head, 'seed': 20261202,
-                   'underTheKnightOfThisTree': [list(p) for p in pairs_now], 'rows': {'|'.join(k): verdicts['rows']['|'.join(k)] for k in ordered}, 'pairs': measured,
-                   'proved': {'pairs': len(measured), 'everyPairOfOneStepAndCut': True, 'noPairEqual': True, 'bothTreesClean': True, 'underHim': "the eye's, not measured"}, 'leaves': made},
+                   'underTheKnightOfThePageAfter': [list(p) for p in pairs_now], 'rows': {'|'.join(k): verdicts['rows']['|'.join(k)] for k in ordered}, 'pairs': measured,
+                   'proved': {'steps': len(measured), 'pairsDrawn': sum(1 for m in measured if m['differ']), 'stepsEqualAndNotDrawn': sum(1 for m in measured if not m['differ']), 'everyPairOfOneStepAndCut': True, 'noPairDrawnEqual': True, 'bothTreesClean': True, 'underHim': "the eye's, not measured"}, 'leaves': made},
                   open(os.path.join(ROOT, out, 'under-pairs.measures.json'), 'w'), indent=1)
-    print(f"under pairs: {len(measured)} pairs in {len(ordered)} rows on {len(leaves)} leaves; every pair of one step and cut; no pair equal; after is the page of {after_head[:8]}")
+    print(f"under pairs: {sum(1 for m in measured if m['differ'])} pairs drawn of {len(measured)} steps in {len(ordered)} rows on {len(leaves)} leaves; {sum(1 for m in measured if not m['differ'])} steps equal and not drawn; every pair of one step and cut; after is the page of {after_head[:8]}")
     print('rows: ' + ' '.join('|'.join(k) for k in ordered))
 
 

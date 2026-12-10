@@ -58,9 +58,10 @@ def arg(name, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
 
-def under_the_knight():
+def under_the_knight(src=None):
     """The pairs of SHAPES_UNDER_THE_KNIGHT as the head's file writes them (read as text; its names resolved in the same file)."""
-    src = open(os.path.join(ROOT, 'src/scenes/level/kinds.ts')).read()
+    if src is None:
+        src = open(os.path.join(ROOT, 'src/scenes/level/kinds.ts')).read()
     body = re.search(r'export const SHAPES_UNDER_THE_KNIGHT[^=]*=\s*\[(.*?)\n\];', src, re.S).group(1)
     pairs = []
     for look, kind in re.findall(r"\[\s*([A-Z_]+|'[^']+')\s*,\s*'([a-z]+)'\s*\]", body):
