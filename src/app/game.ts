@@ -57,7 +57,7 @@ import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { overRide, withPaintings } from './title-art';
-import { DisplayDoors, valuesOf } from './display-doors';
+import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
@@ -124,6 +124,12 @@ export interface AppGame extends Game {
    */
   laid(): string | null;
   /**
+   * The edge cues of the frame last laid (row O920): the bodies the scene cues, as the app read them for that
+   * frame, and the names of the gold markers the app laid at the border for it. Both empty where no live
+   * screen was laid. A door for the checks (tests/app/cued-page-check.mjs): it changes nothing.
+   */
+  edgeCues(): { cued: number[]; markers: string[] };
+  /**
    * The pieces of one part of the kit as they stand composed now, each with its place down the canvas and its
    * strength (the panel's own frame of a results screen that rises: kit/addenda/043). A door for the checks
    * (tests/app/way-back-check.mjs): it reads what is laid, lays nothing and changes nothing.
@@ -160,6 +166,12 @@ export interface AppGame extends Game {
   flashings(): string[];
   setFlashing(word: string): void;
   reduceMotion(): boolean;
+  /**
+   * The setting Screen shake set as a player's row sets it (the scene is told at the next drawing, by the
+   * display doors): for a maker of stills that draws a ride with the shake off (the capture's builder's ask
+   * of Dec 10, 2026, 2:00 AM MT).
+   */
+  setScreenShake(pct: number): void;
   /** The setting Guide arrows, read and set (the scene is told at the next drawing). */
   guideArrows(): boolean;
   setGuideArrows(on: boolean): void;
@@ -230,6 +242,8 @@ const S_PER_MIN = 60;
 /** The bytes of a dot of a picture held by the card: red, green, blue and its light (the door `wayBack`). */
 const BYTES_A_DOT = 4;
 const LIVE = LIVE_SCREENS;
+/** The display door of the Screen shake (src/app/display-doors.ts): its setting is read there, by the contract's member. */
+const SHAKE_DOOR = DISPLAY_DOORS.find((door) => door.member === 'setScreenShake')!;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
 /** The control of a card of the hand, by its place: the id a number key sends (src/app/inputs/intents.ts, `quick`). */
 const cardOf = (position: number): string => `card:${position}`;
@@ -553,6 +567,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * ride's own pictures asked beside the land, and the share its bar shows. Null where no marked press waits.
    */
   let laidNow: { laid: LayoutFile; family: Family } | null = null;
+  /** What `edgeCues` answers: made anew at each laying, empty where the screen laid is no live one. */
+  let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
   let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
   const TAKEN_KEY = 'the press taken';
 
@@ -1002,6 +1018,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tableHolds = null;
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
+    edgeCuesNow = { cued: [], markers: [] };
     if (state !== null && LIVE.includes(screen.id)) {
       // A row of slots a big body stands under is thinned so the body reads through it (src/ui/slots-thin.ts
       // `thinUnder`; the lead's ruling of Dec 5, 2026, 12:51 PM MT), before the border's markers are laid: they keep their strength.
@@ -1038,6 +1055,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const cued = cuedOf(scene as NamesCued);
       if (arrows) gold.push(...guideMarkers({ chest: chestForm, elite: elites ? form : null }, state, lay, row, cued, cut));
       if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued, chestForm, cut));
+      edgeCuesNow = { cued: [...cued], markers: gold.map((el) => el.name) };
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
@@ -2017,6 +2035,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
     flashings: () => choicesOf('flashing'),
     setFlashing(word) { core.store.setSetting('flashing', word); },
+    setScreenShake(pct) { core.store.setSetting(SHAKE_DOOR.setting, pct); },
     guideArrows: () => core.store.guideArrows(),
     setGuideArrows(on) { core.store.setGuideArrows(on); },
     displayDoors: () => display.report((name) => core.store.setting(name)).map((door) => ({ ...door, values: valuesOf(door.setting) })),
@@ -2045,6 +2064,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
+    edgeCues: () => ({ cued: [...edgeCuesNow.cued], markers: [...edgeCuesNow.markers] }),
     aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
