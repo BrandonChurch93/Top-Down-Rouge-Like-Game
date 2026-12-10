@@ -1,0 +1,149 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.rider.test.ts (7 tests | 6 failed) 20ms
+   ❯ the Title's rider, the knight painter's picture bound from his folder (KIT 122) (6)
+     × binds the hand's picture as it lies in his folder, with his take and his record, a working picture of every window 8ms
+     × ships it whole as the one row, held with the menus, traced to the hand's take by its own path 3ms
+     × carries the bleed the hand's record says, four sides in px of the picture, and leaves his inner box 1ms
+     × carries where he stands in each family's painting, the six shares of the hand's record and nothing else 1ms
+     ✓ stands on the paintings the kit binds: the painting of each family is the file the hand read his shares on 2ms
+     × ships no file of the cut of KN1-1 that the row held 2ms
+   ❯ the least height of the plain rule, the word least_pt (KIT 122) (1)
+     × says on the row of divider.plain the least height the hand looked at his rule at, read from his look 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.rider.test.ts > the Title's rider, the knight painter's picture bound from his folder (KIT 122) > binds the hand's picture as it lies in his folder, with his take and his record, a working picture of every window
+AssertionError: expected 'pieces/art.title.rider.png' to be '../rider/title/rider.png' // Object.is equality
+
+Expected: "../rider/title/rider.png"
+Received: "pieces/art.title.rider.png"
+
+ ❯ tests/world/kit/ui_kit.rider.test.ts:63:21
+     61|   it('binds the hand\'s picture as it lies in his folder, with his tak…
+     62|     const b = binds[RIDER]!;
+     63|     expect(b.piece).toBe(`../${hand.file.slice('assets-src/'.length)}`…
+       |                     ^
+     64|     expect(b.take).toBe(`../${hand.take.slice('assets-src/'.length)}`);
+     65|     expect(b.take_from).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider.test.ts > the Title's rider, the knight painter's picture bound from his folder (KIT 122) > ships it whole as the one row, held with the menus, traced to the hand's take by its own path
+AssertionError: expected [ 792, 543 ] to deeply equal [ 1382, 1050 ]
+
+- Expected
++ Received
+
+  [
+-   1382,
+-   1050,
++   792,
++   543,
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider.test.ts:87:22
+     85|     expect(row.window).toBeUndefined();
+     86|     expect(row.hold).toBe(HOLDS.at(-1));
+     87|     expect(row.size).toEqual(hand.size);
+       |                      ^
+     88|     expect(row.frame).toEqual({ x: 0, y: 0, w: hand.size[0], h: hand.s…
+     89|     expect(sizeOf(made.files.get(row.file)!, row.file)).toEqual(hand.s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider.test.ts > the Title's rider, the knight painter's picture bound from his folder (KIT 122) > carries the bleed the hand's record says, four sides in px of the picture, and leaves his inner box
+AssertionError: expected undefined to deeply equal { left: +0, right: +0, top: +0, …(1) }
+
+- Expected:
+{
+  "bottom": 103,
+  "left": 0,
+  "right": 0,
+  "top": 0,
+}
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.rider.test.ts:100:23
+     98|   it('carries the bleed the hand\'s record says, four sides in px of t…
+     99|     const row = parts[RIDER]!;
+    100|     expect(row.bleed).toEqual(hand.bleed);
+       |                       ^
+    101|     expect(Object.keys(row.bleed!).sort()).toEqual([...SIDES].sort());
+    102|     expect([row.size[0] - row.bleed!.left - row.bleed!.right, row.size…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider.test.ts > the Title's rider, the knight painter's picture bound from his folder (KIT 122) > carries where he stands in each family's painting, the six shares of the hand's record and nothing else
+AssertionError: expected [] to deeply equal [ 'computer', 'ipad', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "computer",
+-   "ipad",
+-   "sideways_phone",
+-   "upright_phone",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.rider.test.ts:109:55
+    107|   it('carries where he stands in each family\'s painting, the six shar…
+    108|     const row = parts[RIDER]!;
+    109|     expect(Object.keys(row.on_painting ?? {}).sort()).toEqual([...FAMI…
+       |                                                       ^
+    110|     for (const family of FAMILIES) {
+    111|       const says = hand.on_painting[family]!, got = row.on_painting![f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider.test.ts > the Title's rider, the knight painter's picture bound from his folder (KIT 122) > ships no file of the cut of KN1-1 that the row held
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "assets-src/rider/original/t11_title.png",
++   "assets-src/ui-kit/original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider.test.ts:137:18
+    135|     const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).…
+    136|     const from = Object.entries(pack.frames).filter(([k]) => k.startsW…
+    137|     expect(from).toEqual([hand.take]);
+       |                  ^
+    138|     expect([...made.files.keys()].filter((f) => f.startsWith(`kit/${RI…
+    139|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider.test.ts > the least height of the plain rule, the word least_pt (KIT 122) > says on the row of divider.plain the least height the hand looked at his rule at, read from his look
+AssertionError: expected undefined to be '../ui-kit-hand/divider.plain/look.json' // Object.is equality
+
+- Expected:
+"../ui-kit-hand/divider.plain/look.json"
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.rider.test.ts:145:31
+    143|   it('says on the row of divider.plain the least height the hand looke…
+    144|     const look = read(LOOK) as { heights_pt: number[] };
+    145|     expect(binds[RULE]!.look).toBe(`../${LOOK.slice('assets-src/'.leng…
+       |                               ^
+    146|     expect(look.heights_pt.length).toBeGreaterThan(0);
+    147|     expect(parts[RULE]!.least_pt).toBe(Math.min(...look.heights_pt));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  03:20:21
+   Duration  2.93s (import 97%, transform 2%, tests 1%)
+

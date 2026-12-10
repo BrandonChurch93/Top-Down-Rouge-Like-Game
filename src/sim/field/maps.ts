@@ -2,10 +2,11 @@
 // l.451): the Walled Courtyard's square and the Bridge's corridor, their walls and their gates, as pure
 // functions of the level and the data. Nothing is kept and no stream is drawn.
 //
-// The contract carries no wall yet (asked as L1 of CONTRACT 3, Dec 3, 2026, 12:32 AM MT: a place for the
-// bounds in the state, and the classes wall, pillar and gate). Until it does, the field's object carries
-// two calls of its own, walls and gates, which the rider reads as it reads solidsNear, and every other
-// module reads nothing: the enemies are not held by the walls yet.
+// The contract carries the walls (asked as L1 of CONTRACT 3, Dec 3, 2026, 12:32 AM MT): the bounds in the
+// state (state.field.bounds) and the solids' classes wall, pillar and gate, and the gates are handed on by
+// its one door, field.gatesNear (solids.ts, gatesNear). The field's object still carries `walls`, `gates`
+// and `bounds` of its own (index.ts, BuiltField): its tests read them. A `nearestGate` stood here until
+// Dec 9, 2026 (OWED O2268): no file under src called it, and it is taken out.
 //
 // The Courtyard's eight pillars (l.305) are solids of the field: solids.ts, courtyardSolids.
 //
@@ -254,22 +255,4 @@ export function gatesOf(state: State, ctx: Ctx, x0 = -Infinity, x1 = Infinity): 
     if (south >= x0 && south <= x1) out.push({ id: `S${k}`, ...planPoint(south, -half), along: 'x', width });
   }
   return out;
-}
-
-/** The gate nearest to a place, by the way to its middle; null on an Open Field. Ties go to the first in gatesOf's order. */
-export function nearestGate(state: State, ctx: Ctx, pos: Vec): Gate | null {
-  const walls = wallsOf(state, ctx);
-  if (walls === null) return null;
-  const spacing = walls.halfX === null ? ctx.data.number('bridge_escape_gate_spacing_L') : 0;
-  const gates = walls.halfX === null ? gatesOf(state, ctx, pos.x - spacing, pos.x + spacing) : gatesOf(state, ctx);
-  let best: Gate | null = null;
-  let least = Infinity;
-  for (const g of gates) {
-    const d = (g.x - pos.x) * (g.x - pos.x) + (g.y - pos.y) * (g.y - pos.y);
-    if (d < least) {
-      least = d;
-      best = g;
-    }
-  }
-  return best;
 }

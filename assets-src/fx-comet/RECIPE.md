@@ -35,6 +35,17 @@ The icon shows the whole look the plan words (game-plan/BALANCE-weapons.md l.113
 - PICK (the same; l.1209): the flame answers to the player's Effect brightness, the ball and its chain do not.
 - PICK (`src/world/effects/weapons.ts`; l.1137, "Each full circle hurls one fireball"): the fireball and its blast are the Fireball's own painters. KNOWN FAULT: the fireball leaves THE KNIGHT, as the Fireball's does, not the comet: the item of the blast names the knight's place and not the ball's.
 
+## Rev 2, Dec 9, 2026, 6:53 PM MT: the look off the list of looks that wait; the sheet made anew on the head as committed
+
+The look left the list in 33b2672860dba56d312a36f7d8aed2caf690e656 (the painter and the cut are rev 1's, not touched; no take made). The morning's sheet was made on a scratch: the name off the list and the ten frames laid in the common pack by the packer's own code. Both stand in the tree now (the shared pack since the sheets builder's f7e6cb2c), so rev 2 is the head as it is committed. It stands beside rev 1, which is untouched.
+
+- The rides: `node assets-src/fx-falcon/falcon_ride.mjs --weapon comet_flail --name comet --level <LA1.1|LA1.5> --window <wide|phoneUpright> --kept --out out/work/comet/rides`, the two of LA1.5 with `--until 11250` (one step before a chest draws the fusion a rank), run from the root of the tree. Their sha256 are the morning's (867114b1, 77e64a64, 5b4ec116, 1a320bf8: read by the script from both records).
+- The moments: `python3 assets-src/fx-comet/comet_moments.py out/work/comet/rides/<ride>.scan.json > out/work/comet/moments/<level-window>.json`, run from the root (the moments name the ride by that path; the sheet reads the scans again for the blasts let go). The 64 steps shown are the morning's, every one.
+- The stills, twice at the same steps: `python3 assets-src/fx-falcon/falcon_stills.py out/work/comet/moments/*.json --cell 760x760 --cases alone,crowd,mark,fire --out out/work/comet/cells/<with|bare>` after `node tools/build.mjs`. WITH on the head as it is committed (086c4728548c6ab225099020aea085b01184d9f2, the page's record says not dirty). BARE on a scratch that is never committed: one line at the head of the painter (`cometFlail`) so that it lays nothing, neither the comet nor its fireball; the floor, the bodies and every other paint as in the first.
+- The sheet: `python3 assets-src/fx-comet/comet_sheet.py out/work/comet/cells --main 988badfc --out assets-src/fx-comet/proof --rev 2 --head 086c4728`. It breaks if the stills WITH are not of the head named and clean, or if the twin is not of a scratch.
+
+MEASURED, rev 2 against rev 1 (`proof/comet-in-game-rev2.measures.json` against `proof/comet-in-game.measures.json`): the same 64 cells at the same steps, ticks and boxes of the same four rides; the ball read in 48 of 48, its offset at most 0.68 px (0 wanted), its size 1.00 to 1.02 of the rules' radius, 0 px outside, 0 px ahead, the tail's sweep 84 to 86 degrees, the fewest pixels unlike the twin 5,215: EQUAL number for number; the pixels laid in a cell differ in 23 cells, by 68 px at the most (of 21,201 laid in that cell). No cell is equal pixel for pixel to the morning's (the head holds other paint since: the shared pack, the other looks). So the head as committed draws the comet the morning's scratch drew.
+
 ## How to make it again
 
 `python3 assets-src/fx-comet/cut.py` (Python 3 with numpy, Pillow, scipy; `COMET_CUT_DEBUG=<path>` writes a picture of what it read), then the pack (`npm run pack`, the sheets builder's alone to commit).

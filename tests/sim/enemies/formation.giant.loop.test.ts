@@ -10,6 +10,11 @@
 // THE COUNT (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern"):
 // a Ram the rule gave its axis is one place of the rule's cap on every tick from its tell until the boss
 // says its end (EnemiesModule.landRuleEnded, heard here by a wrap of the door that hands every word on).
+// A RAM CUT SHORT (the map's row O1627; ENEMIES-bosses.md l.196, a Rise again: "every enemy attack in flight
+// ... is removed ... The boss returns to its rest pose"; the seam says an end "never for a cancelled one"):
+// the knight rises again while a Ram the rule gave its axis travels (the rider's own call, BossModule.rest,
+// with the data's rest). The boss says no end of it; the pattern is over all the same, and the rule counts
+// the giant on no tick after the Rise.
 import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { InputBody, LevelId, Vec } from '../../../src/sim/index';
@@ -258,7 +263,100 @@ function strays(): Strays {
   return out;
 }
 
+/** What the rule's count held of a Ram that a Rise again cut short, over one ride. */
+interface Risen {
+  reached: boolean;
+  /** True when a Ram on the rule's axis stood in the rule's count on the tick the knight rose again. */
+  cut: boolean;
+  /** Ends the boss said of a Ram between the Rise and the giant's next card (R89: "never for a cancelled one"). */
+  said: number;
+  /** Ticks from the Rise to the giant's next card told. */
+  until: number;
+  /** Of those, the ticks on which the rule still counted the giant. */
+  stale: number;
+}
+
+/**
+ * One ride: the knight rises again on the first tick a Ram the rule gave its axis can hurt (it travels), as
+ * the rider's module says it to the boss (src/sim/rider/index.ts: BossModule.rest with `revive_boss_rest_s`),
+ * and the rule's count of the giant is read on every tick from there to the giant's next card.
+ */
+function risen(): Risen {
+  const level = fightOf();
+  const row = data.level(level.id);
+  const modules = buildModules();
+  let saidAt = -1;
+  const door = modules.enemies.landRuleEnded!;
+  modules.enemies.landRuleEnded = (s, c, b, end) => {
+    saidAt = s.clock.tick;
+    door.call(modules.enemies, s, c, b, end);
+  };
+  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  modules.weapons.rebuild(state, ctx);
+  state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
+  state.clock.wave = ctx.ticks(row.fights[level.fight]!.atS) - 1;
+  const span = ctx.ticks(SPAN_S);
+  const cap = 4 * ctx.ticks(data.number('boss_warning_s')) + span;
+  const off = OFF_SHARE * formationMeasures().ramSide;
+  const seen = new Set<number>();
+  const out: Risen = { reached: false, cut: false, said: 0, until: 0, stale: 0 };
+  let fought = 0;
+  let row0: number | null = null;
+  let ram = -1;
+  let rose = false;
+  for (let i = 0; i < cap && fought < span; i++) {
+    state.rider.hp = state.rider.maxHp;
+    const fight = state.boss;
+    const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+    if (out.reached && body === undefined) break;
+    let inputs: InputBody[] = [];
+    if (body !== undefined) {
+      row0 ??= state.rider.pos.y;
+      inputs = [{ type: 'steer', x: 0, y: state.rider.pos.y - row0 < off ? STEER_GRID : 0 }];
+    }
+    const before = saidAt;
+    sim.step(inputs);
+    if (fight === null || body === undefined) continue;
+    out.reached = true;
+    fought += 1;
+    const note = body.ai['formation'] as { at: number } | undefined;
+    let told = false;
+    for (const h of state.hazards) {
+      if (h.owner !== 'boss' || h.ownerId !== body.id || seen.has(h.id)) continue;
+      seen.add(h.id);
+      told = true;
+      if (!rose && h.shape.kind === 'capsule' && note !== undefined && note.at >= 0 && h.tellAt === note.at) ram = h.id;
+    }
+    if (rose) {
+      // The giant's next card is told: the ride's reading is over.
+      if (told) break;
+      out.until += 1;
+      if (saidAt !== before) out.said += 1;
+      if (inPattern(state, body)) out.stale += 1;
+      continue;
+    }
+    if (ram >= 0 && state.hazards.some((h) => h.id === ram && h.phase === 'live')) {
+      out.cut = inPattern(state, body);
+      modules.boss.rest!(state, ctx, data.number('revive_boss_rest_s'));
+      rose = true;
+    }
+  }
+  return out;
+}
+
 describe('Geometric Formation, the Giant Dawn Lancer in the real loop', () => {
+  it('a Ram cut short by a Rise again is in the rule\'s count on no tick after it, though the boss says no end of it (l.605, "each through the end of its pattern"; ENEMIES-bosses.md l.196; the map\'s row O1627)', () => {
+    const r = risen();
+    expect(r.reached).toBe(true);
+    console.log(`READING a Ram cut short by a Rise again: counted at the Rise ${r.cut}, ${r.said} ends said after it, ${r.until} ticks to the giant's next card, ${r.stale} of them still counted`);
+    expect(r.cut).toBe(true);
+    expect(r.said).toBe(0);
+    expect(r.until).toBeGreaterThan(0);
+    expect(r.stale).toBe(0);
+  });
+
   it('a Ram told while the knight stands a little off the giant\'s row runs along a grid axis and not at him (l.605, "Pick the legal axis with least perpendicular distance to the rider")', () => {
     const r = ride();
     expect(r.reached).toBe(true);

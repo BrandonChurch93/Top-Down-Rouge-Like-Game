@@ -11,6 +11,10 @@
 // Held here, on every carried file of the hand that lays the two side by side, the three Text sizes:
 //   - NO HAND WAITS: the banner (the words, their plate, what lies on the plate) has its middle where the
 //     middle of the banner and the counter together is in the file; each piece keeps its place on the banner;
+//     WHERE THE WORDS STAND ON NO PLATE (the upright phone) THE BANNER IS THE WORDS ALONE: what only laps the
+//     words' own box there (the rule under the head, which its file lays in the panel's middle already) stays
+//     where the file lays it (the weapons helper's find of Dec 9, 2026, 3:18 PM MT, G's yes of 3:19 PM: carried
+//     with the words, the rule stood right of the panel's middle by what the counter's hiding moved them);
 //   - A HAND WAITS: the counter is shown and every piece stands where the file lays it;
 //   - where the file lays the counter UNDER the words (the phone held sideways) nothing moves.
 // No length is typed: every place is read from the file's own boxes.
@@ -48,7 +52,7 @@ function listOf(elements: LayoutElement[], key: string): { list: LayoutElement[]
   return null;
 }
 /** The banner of a file: the words, the counter, the piece the words stand on (their plate, else themselves) and all that lies on it. */
-function bannerOf(elements: LayoutElement[]): { words: LayoutElement; counter: LayoutElement; base: LayoutElement; pieces: LayoutElement[]; beside: boolean } | null {
+function bannerOf(elements: LayoutElement[]): { words: LayoutElement; counter: LayoutElement; base: LayoutElement; pieces: LayoutElement[]; lapping: LayoutElement[]; beside: boolean } | null {
   const at = listOf(elements, QUEUE);
   if (at === null) return null;
   const words = at.list.find((el) => el.text_key === TITLE);
@@ -56,8 +60,12 @@ function bannerOf(elements: LayoutElement[]): { words: LayoutElement; counter: L
   const counter = at.el;
   const boxed = at.list.filter((el) => el.box !== undefined && el !== counter && !holds(el, counter));
   const plates = boxed.filter((el) => el !== words && el.part !== undefined && holds(el, words)).sort((a, b) => a.box![W]! * a.box![H]! - b.box![W]! * b.box![H]!);
-  const base = plates[0] ?? words;
-  return { words, counter, base, pieces: boxed.filter((el) => el === base || el === words || laps(el, base)), beside: words.box[Y]! < foot(counter) && counter.box![Y]! < foot(words) };
+  const plate = plates[0];
+  const base = plate ?? words;
+  // On a plate, all that lies on it is of the banner; on no plate the banner is the words alone, and `lapping`
+  // is what only laps their box.
+  const lapping = plate === undefined ? boxed.filter((el) => el !== words && laps(el, words)) : [];
+  return { words, counter, base, pieces: boxed.filter((el) => el === base || el === words || (plate !== undefined && laps(el, base))), lapping, beside: words.box[Y]! < foot(counter) && counter.box![Y]! < foot(words) };
 }
 const round = (n: number): number => Number(n.toFixed(DECIMALS));
 
@@ -89,6 +97,9 @@ describe('the words LEVEL UP stand in the middle where no counter stands beside 
 
   it('stands on files of every shape, and on files that lay the two side by side', () => {
     for (const family of FAMILIES) expect([family, files.some((of) => of.family === family)]).toEqual([family, true]);
+    // Files whose words stand on a plate, and files whose words stand on none with a thing that laps them.
+    expect(files.some((of) => { const b = bannerOf(of.file.elements)!; return b.beside && b.base !== b.words; })).toBe(true);
+    expect(files.some((of) => { const b = bannerOf(of.file.elements)!; return b.beside && b.lapping.length > 0; })).toBe(true);
     expect(files.some((of) => bannerOf(of.file.elements)!.beside)).toBe(true);
     expect(files.some((of) => !bannerOf(of.file.elements)!.beside)).toBe(true);
   }, READS_FILES_MS);
@@ -98,7 +109,7 @@ describe('the words LEVEL UP stand in the middle where no counter stands beside 
     for (const of of files) {
       const b = bannerOf(of.file.elements)!;
       if (!b.beside) continue;
-      const now = again(bound(of, alone), [...b.pieces.map((el) => el.name), b.counter.name]);
+      const now = again(bound(of, alone), [...b.pieces.map((el) => el.name), ...b.lapping.map((el) => el.name), b.counter.name]);
       const want = (Math.min(b.base.box![X]!, b.counter.box![X]!) + Math.max(right(b.base), right(b.counter))) / HALVES;
       const base = now.get(b.base.name)!;
       if (now.get(b.counter.name)!.hidden !== true) off.push([of.name, 'the counter is shown']);
@@ -107,6 +118,11 @@ describe('the words LEVEL UP stand in the middle where no counter stands beside 
       for (const el of b.pieces) {
         const it = now.get(el.name)!;
         if (round(it.box![X]! - base.box![X]!) !== round(el.box![X]! - b.base.box![X]!) || round(it.box![Y]!) !== round(el.box![Y]!)) off.push([of.name, el.name, 'left its place on the banner']);
+      }
+      // What only laps the words where they stand on no plate stays where its file lays it.
+      for (const el of b.lapping) {
+        const it = now.get(el.name)!;
+        if (round(it.box![X]!) !== round(el.box![X]!) || round(it.box![Y]!) !== round(el.box![Y]!)) off.push([of.name, el.name, 'was carried with the words', round(it.box![X]! - el.box![X]!)]);
       }
     }
     expect(off).toEqual([]);

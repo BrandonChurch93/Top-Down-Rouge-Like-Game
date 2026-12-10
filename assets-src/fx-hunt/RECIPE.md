@@ -47,3 +47,21 @@ node src/world/effects/dev/still.mjs --packed public/assets --out <work> --windo
    (a floor and a window a job; what it writes, huntmark-<window>-t*.png and huntmark-<window>.json, moved to <stills>/<LA11-wide and so on>)
 python3 assets-src/fx-hunt/hunt_mark_sheet.py <stills> --main 988badfc --head <sha> --out assets-src/fx-hunt/proof
 ```
+
+## THE MARK BY THE GAME'S OWN PAINTER, WHOLE AND THROUGH ITS FADE (Dec 9, 2026, 10:40 PM MT; the painter built, the item a dev page stand-in)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A WORKING LOOK (the lead's fx20). The painter is the game's (`huntMark` of `src/world/effects/hunt.ts`, the picks `MARK`, its tests `tests/world/effects/hunt-mark.test.ts`). The rules' word for the mark is on no main yet (the weapons builder's 14e03ea5), so the item is a stand-in of the dev page (`src/world/effects/dev/dev.ts`, `withHuntMarks`, the way `game`): a twin under each foe the rules hold marked, in the Pyre Nova's ring's layer (the layer the lead's row R215 asks of the scene), the foe's own radius, handed to the game's painter with the rules' word; its time left laid by hand. The rides and the moments are the mark's sheet's own (above; the `alone` and `crowd` moments of `hunt_mark_moments.json`).
+
+```
+ln -s /dev/shm/<work> out/work/<work>     (the still job serves its copy of the pack from INSIDE the repo: an --out outside it fails with "Failed to fetch")
+node src/world/effects/dev/still.mjs --packed public/assets --out out/work/<work>/LA11-wide --windows wide --replay out/work/hunt/rides/<ride> --huntfade <tick>,<tick> --near 3
+   (a floor and a window a job; it writes huntfade-<window>-t<tick>-{whole,fade,f0.75,f0.5,f0.25,last,over,cap,twin}.png and huntfade-<window>.json)
+python3 assets-src/fx-hunt/hunt_fade_sheet.py <stills> --main 988badfc --head <sha> --out assets-src/fx-hunt/proof
+```
+
+- `hunt_fade_sheet.py`: proves the stills and writes the sheet. Its head says each proof (six).
+- `proof/hunt-fade.measures.json`: every moment's place, ticks laid and ticks the painter saw, the ring measured on the still, the mean step of each cell.
+- THE MOMENT SHOWN: the dev page draws a tick at the end of its step, so the painter sees the ticks laid less one; the job reads that share from the sink the game's painter was handed (`effectsDev.huntMarkDrawn`) and lays that much more. Every count of ticks on the sheet is what the painter saw.
+
