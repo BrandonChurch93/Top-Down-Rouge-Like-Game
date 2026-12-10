@@ -103,6 +103,27 @@ export interface BigClips {
    * Juggernaut's sheet of the same kind). Absent: the switch in one tick, as every death.
    */
   readonly openEase?: boolean | undefined;
+  /**
+   * THE RECOVERY INTO THE OPENING: how many keys of the recovery of the body's LAST attack (a giant's added
+   * attack, whose loop the rules end in the opening: src/sim/boss/index.ts, afterAttack) are laid BEFORE the
+   * opening. Those show through the recovery, spread evenly over its ticks; the opening's key is held; the keys
+   * left out show as the opening closes, each through the ticks it stands in the recovery as built, with the
+   * recovery's own motion of those ticks (`intoOpening`, below). The same painted keys in another order: none is
+   * added and none goes unseen.
+   * WHY (seen on the sheets at play, assets-src/body-la1-giant-boar-raider/proof/, INTO-ALL.json): a card's
+   * recovery poses end by bringing the body up into its rest (game-plan/boss-cards/LA6-ashen-citadel.md l.194:
+   * "3. Scrambles back onto all four claws into prowling rest") and the same line writes the first of them as
+   * the opening itself ("1. Skids long across the basalt into the open Opening pose"): played whole before the
+   * opening's key, the body went down, came up and was laid low again.
+   * BUILT ON MY PICK, NOT RULED (held since my mail of Dec 9, 2026, 11:53 PM MT; game-plan/ENEMIES-bosses.md
+   * l.230 says "Opening: one held pose for `boss_opening_s`", which this shortens by the keys left out: the
+   * lead's to rule). NAMED BY THE BODY, after its own rows of the sheets were looked at. Absent, or no whole
+   * number from 1 to the recovery's keys less one, or keys left out that stand as long as the opening: the
+   * recovery whole and the opening's key to its last tick, as every body before.
+   * KNOWN LIMIT: a body killed while the keys left out show is frozen in the opening's key (a dead item says no
+   * state and no end: `bigPoseAt`), one switch of a key at the blow.
+   */
+  readonly openInto?: number | undefined;
   readonly attacks: readonly BigAttack[];
   /**
    * The clips of the states of its own, by the word the rules say for the state (the boss module's phase:
@@ -318,7 +339,20 @@ export function attackOf(clips: BigClips, card: string | undefined): BigAttack |
   return (card !== undefined ? clips.attacks.find((a) => a.names.includes(card)) : undefined) ?? clips.attacks[0];
 }
 
-function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined): BigPose {
+/**
+ * The recovery into the opening of a body that names one (BigClips.openInto): the attack, the keys laid before
+ * the opening and the ticks the keys left out stand in the recovery as built. Undefined where the body names none
+ * or names what cannot be laid.
+ */
+function intoOpening(clips: BigClips): { readonly a: BigAttack; readonly kept: number; readonly tail: number } | undefined {
+  const kept = clips.openInto, a = clips.attacks[clips.attacks.length - 1];
+  if (kept === undefined || a === undefined || !Number.isInteger(kept) || kept < 1 || kept >= a.recovery.starts.length) return undefined;
+  const tail = a.recovery.ticks - a.recovery.starts[kept]!;
+  return tail < clips.times.opening ? { a, kept, tail } : undefined;
+}
+
+/** `kept`, in a recovery alone: the first keys of it that show, spread evenly over its ticks (BigClips.openInto). */
+function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined, kept?: number): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, hold = clips.times.hold;
   if (state === 'tell') {
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
@@ -343,7 +377,8 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
     const named = runs && runs.length > 0 ? runs[clamp(Math.floor(run ?? 0), 0, runs.length - 1)]![at] : undefined;
     return { frame: named ?? `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt, alpha: 1 };
   }
-  const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), share = t / c.ticks;
+  const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), share = t / c.ticks;
+  const key = kept === undefined ? keyAt(c, t) : Math.min(Math.floor(share * kept), kept - 1);
   // forward and down, easing to upright: never back past upright, never toward the tell (ENEMIES-animation.md l.64)
   return { frame: `${a.prefix}-recovery-${key + 1}`, clip: `${a.prefix}-recovery`, key, t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * (1 - easeInOut(share)), alpha: 1 };
 }
@@ -416,14 +451,21 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
   const left = at.until !== undefined ? at.until - now : undefined;
   const clock = (ticks: number): number => (still ? 0 : phased(now, at.id, ticks));
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
-    const a = attackOf(clips, at.card);
-    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run), at, now);
+    const a = attackOf(clips, at.card), into = state === 'recovery' ? intoOpening(clips) : undefined;
+    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run, into && into.a === a ? into.kept : undefined), at, now);
   }
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {
     // a state of its own, key by key to the tick it ends; a key that stands long breathes hard, as the opening does
     const c = own.clip, t = clamp(c.ticks - left, 0, c.ticks), shown = keyAt(c, t), key = own.keys?.[shown] ?? shown, breath = HOLDS_A_BREATH * times.hold;
     return recoiled(clips, { frame: `${own.prefix}-${key + 1}`, clip: own.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
+  }
+  if (at.state === 'opening' && left !== undefined) {
+    // THE KEYS LEFT OUT OF THE RECOVERY, as the opening closes (BigClips.openInto): what the recovery as built
+    // showed over its last ticks, tick for tick, so that the body comes up out of its opening into its walk. Read
+    // by the rules' own clock of the opening and by no other: an opening that says no end holds its key.
+    const into = intoOpening(clips);
+    if (into && left <= into.tail) return recoiled(clips, attackPose(clips, into.a, 'recovery', left, 0, undefined), at, now);
   }
   if (state === 'open' || (state === undefined && at.open)) {
     // one held pose, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229). A body

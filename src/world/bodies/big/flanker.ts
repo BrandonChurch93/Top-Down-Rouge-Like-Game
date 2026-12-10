@@ -50,6 +50,22 @@ const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
 ]);
 
 /**
+ * THE RECOVERY INTO THE OPENING (./big.ts, BigClips.openInto): the bodies of this file whose added attack's recovery
+ * brings them up before the opening lays them low again, and how many keys of that recovery each lays BEFORE its
+ * opening; the keys left out show as the opening closes. MY PICK from each body's own rows of the sheets at play of
+ * Dec 10, 2026 (assets-src/body-la1-giant-boar-raider/proof/, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json), BUILT ON IT AND NOT RULED (the
+ * lead's standing word: a held question comes with my pick and I build on it unless told no).
+ * NOT NAMED, looked at on the same sheets: the Giant Gargoyle Hound, the Giant Jackal Raider and the Giant Brazen Eye
+ * Wheel (as built they go down and stay down). On no sheet: the two of lands 2 and 3 (pipeline/art/held.json).
+ * To undo a body: its line here.
+ */
+const INTO_OPENING: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_STALKER_PART, 2],
+  [GIANT_HELLHOUND_PART, 2],
+  [GIANT_GLOAM_PART, 1],
+]);
+
+/**
  * THE EASE OUT OF THE OPENING'S KEY (./big.ts, BigClips.openEase): the bodies of this file whose fall out of an
  * opening does not switch from the opening's key in one tick. RULED by the lead on Dec 9, 2026, 10:00 PM MT on the
  * Giant Hellhound's sheet (assets-src/body-la6-giant-hellhound/proof/, FALL-SHEET.json): "row A turns from warm to
@@ -152,6 +168,7 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
     openKeys: n('open'),
     deathKeys: n('death'),
     openFall: OPEN_FALL.get(part),
+    openInto: INTO_OPENING.get(part),
     openEase: OPEN_EASE.has(part) ? true : undefined,
     attacks: [
       cardAttack(CUT_IN, 'cutin', g.cutin, n, times),
