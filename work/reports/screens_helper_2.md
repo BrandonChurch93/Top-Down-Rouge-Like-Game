@@ -4,6 +4,125 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## MAIN'S DARK CARD (O2618), A PROMPT'S LINES OF GOLD (O2284), O2659 HELD AS OWED, OVER MAIN 57b00891 (12:07 PM MT Dec 10, 2026, clock read)
+
+One head over dec6b5264e1a45ead9c8875e0b1b6400c89a1325 (handed in 11:29 AM Dec 10), main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c under it (no new join of main). The full sha is in the mail: this file is
+in the head it names. src/data/MANIFEST.json NOT moved; no stored ride moved. MOVED: src/ui/layouts/MANIFEST.json
+and CARRY.json (36 files of main_menu carried), pipeline/compose/layouts/main_menu (24 files), parts/PARTS.json,
+parts/SCREENS.md, assets-src/ui-kit/owed/ICONS-OWED.md (the makers' own run).
+
+### Joined under this head (floor reader 3's three reds, each one new file over main, named to me 11:12 AM, ONE merge each)
+- 528a42ab: cf4085f492dd1d1ca533346dbc29477c47547da1 (O2618, tests/ui/binders/main-dark-card.test.ts).
+- e5f97e40: e0e026655663cf6b62838c03b3fa4faa0dfde4e6 (O2284, tests/ui/binders/gold-words-bound.test.ts).
+- 728595b6: 292d4e796ba1d9b6803e0e9398180d80443aeb02 (O2659, tests/ui/binders/prompt-and-head-in-box.test.ts).
+MEASURED on 728595b6, the three files: 9 failed, 3 passed of 12.
+
+### O2618: the dark Resume card of a ride the build cannot read stands on Main (368956be, 3c18d4f7, a3f292e8, 02c88ac9)
+CAUSE: the planning composed the card (`saved_unreadable`, 12 files, its module's view `unread`) and the build
+carried none of them; the binder knew no such ride. A player whose ride an older build saved met Main with no card.
+CURE:
+- carried: `saved_unreadable` (the planning's 12 files, equal to 57b00891 by `lay.py main_menu --prove`: 207 equal,
+  12 equal but for the root of a path, 0 differ);
+- composed by the build, NOT APPROVED, by the planning's own module: `cannot_save_unreadable_not_approved` and
+  `other_tab_unreadable_not_approved` (12 files each): the dark card under each of Main's two banners;
+- src/ui/binders/main_menu.ts: `MainView.unread` (the account's ride is the Resume panel's `UNREADABLE`); the three
+  moments; the dark card takes the press of the Resume card (LR390: "it can be pressed and can take the focus") and
+  opens the Resume panel; no door renamed or dropped (`Door`, `EARNED`, `doorKey` as they were; `MainView` gains one
+  optional field).
+PICKS (rule 24 (1), each inside my files):
+- under the other tab's banner the dark card and its words are shut, as `second_tab` shuts the gold card (the panel
+  it opens offers DISCARD RUN, a write; a read-only tab writes nothing);
+- no lock tip and no VIEW VICTORY beside the dark card, as beside the gold card (no file composes either);
+- floor reader 3's test asked the warning icon on the reason line; the planning's own card lays it on the heading
+  where the reason is long (the sideways phone at Text 150). The clause now reads: one warning icon, on the heading
+  or on the reason, as the planning's card of that window and size. Said to him;
+- THE NOTICE OVER A COLUMN THAT SCROLLS: on the sideways phone at Text 125 and 150 the dark-card files hold their
+  column in a list with `clip` (no other file of Main does). The list is one thing of the page, a control, by its own
+  box; the place beside the column's top stands by the foot of what the list shows of its highest control;
+- A THING'S WHOLE REACH: the notice's judge of what a plate covers reads a thing by its box and what of its own
+  stands out of it (the NEW badge over the top of its door stood out of its holder's box and was not seen);
+- step (d) of the notice's place: where no named place holds at all (each on a control or past a margin: the
+  scrolled column under a banner at the widest text), the room of the page that covers least.
+THE REGISTER: main_menu goes built -> stand-in by the register's own rule (`npm run parts -- --state
+screen:main_menu=stand-in`, asked by tests/tools/parts-screens.test.ts): the dark card's open mark is `icon.arrow`,
+drawn by code by a row of no status, 36 pieces, as on resume_panel. parts/SCREENS.md: built 44 -> 43.
+THE APP: src/app/core.ts on main says `run: null` always, and holds no road from Main to the Resume panel; the
+scaffold builder's 649185a holds `toldRun()`. Once this head is under his, `account()` may hand `run: UNREADABLE`.
+STATED/scratch (reverted at once, not committed): with a scratch account line in src/app/core.ts the page shows the
+card in the four windows at Text 100 and 150 (sheet /tmp/one/nh/dark-sheet.jpg, 12 stills each unlike every other);
+the press of the card is not taken by the app on this tree (the app's road, his).
+MEASURED: main-dark-card 5 of 5; main_menu.test.ts and main-pack-notice.test.ts with it: 27 passed, 0 failed.
+The notice (tests/ui/binders/main-pack-notice.test.ts, its own judge): 1296 notices on 216 bound files; with no room
+free 20 over the lettering in 6 kinds of file, 353 on the rider's picture in 39 (on dec6b526: 1080 on 180; 15, 237).
+tests/data/mutation-pictures.test.ts (not in my list of 17; in `npm test`): 2 failed, 13 passed of 15 on this
+tree, MEASURED: assets-src/mutations/recipe.json says "the 98 places" and the script makes "the 131 places" from the
+carried layouts, the figures the landing builder named at the join of f3f5844a (11:27 AM: "the data agent makes
+the recipe anew"). STATED, not measured: that this head's carry does not move the 131. The file is the data's.
+
+### O2284: a prompt's words of the gold kept stand at their full size on the lines they need (fbf63e46)
+CAUSE: the carried files give those words the lines of their sample figure; with a figure as long as the most a
+wallet keeps they ask a line more and the painter draws them smaller. CURE: src/ui/binders/g2/prompt-lines.ts (new),
+`layPromptLines`: the words' box takes the height of its lines, what the prompt lays under them goes down by as
+much, the panel grows by as much, the prompt goes up by half of it and stays in the design box of its family. Called
+by abandon_confirm.ts `bind` and by pause.ts `bind` for the three prompts over the Pause; `bindPrompt` not touched.
+PICK (rule 24 (1)): up by half of what it grew, as the composer lays a prompt about the middle; further where its
+foot would pass the design box's foot, never over its top.
+MEASURED: gold-words-bound 5 of 5 (was 4 failed); my tests/ui/binders/g2-prompt-lines.test.ts 4 of 4 (abandon 21 of
+36 files grow, leave 6 of 12, end the run 5 of 12, restart 7 of 12; each stays in the design box).
+STATED (my probe on the page, state set by the script): a ride of 1,000,000 gold keeps 750,000 by the app's
+reckoning and the Restart prompt holds it on one line on the computer and the iPad: no still of a grown prompt.
+
+### O2659: held as OWED, not cured (3733c620)
+floor reader 3's clause is `it.fails` with its row in tests/tools/skips.list.ts (owner screens_helper_2, lifts
+O2659; skips --check 0, 150 places). 12 of the 58 carried prompts that lay a seal on a dimmed head are with it
+higher than the design box (Buy 8, Refund 2, Leave 2; the sideways phone and one of the iPad). The cure is a lower
+composed prompt in files of the planning's own: a planning file laid anew by the build reaches beyond my piece.
+QUESTION to the lead, my pick: the build's own files of those twelve, named not approved, the prompt composed
+lower (its panel closer about its words), carried in place of the planning's for those windows alone.
+
+### What the whole list found on 3733c620, and its cures (c9d3f4e0, 1a62e2fd, 48e7603c)
+MEASURED on 3733c620 (the list of 17, 2328 s): 2 files failed, 574 passed, 1 skipped; 3 failed, 6872 passed,
+21 expected fail, 6 skipped, 1 todo. The three reds, each of the dark card's column that scrolls on the sideways
+phone at Text 125 and 150 (the first list of Main the composer's rule gives a bar):
+- tests/ui/seat-moments.test.ts (G3's file): under the other tab's banner the noted button UPGRADES lies under the
+  list's foot at rest; the composer lays nothing of it and the walk called it missing. CURE c9d3f4e0, by G3's YES of
+  12:50 PM: such a button is counted and named (OUT OF SIGHT AT REST), every other missing one stays a fault. G3
+  takes a row for its seat once scrolled into sight.
+- tests/world/kit/ui_kit.thumb.test.ts, two clauses: the thumb's list of the kit's script lacked main_menu. CURE
+  1a62e2fd, ONE WORD in pipeline/art/ui_kit.mjs by the kit builder's YES of 12:51 PM, and 48e7603c, the pack alone by
+  the makers' run (public/assets/ui/kit/register.json, public/assets/ui/pack.json: MOVED; every maker's --check 0,
+  no other made file moved).
+
+MEASURED on 48e7603c51e83153d05a571030bf0df31c3aca59 (the code of this head; this file alone lies over it), the
+list of 17 whole (2396 s): 576 files passed, 1 skipped, 0 failed; 6875 passed, 21 expected fail, 6 skipped, 1 todo.
+tsc 0; plan-values --check 0; npm run build 0; carry --check 0; panel_rules --check 0; frame-faces 0; npm run
+parts -- --check 0; node tools/skips.mjs --check 0 (150 rows). The whole `npm test` NOT RUN as one command.
+A run of tests/world/kit beside it was ended by a signal at ui_kit.lay.test.ts (13 minutes alone) and is no measure;
+the whole list above holds tests/world/kit whole, ui_kit.lay.test.ts among it, green.
+
+### Lent out and offered (the keeper's pairing of 12:07 PM: the sound's builder, core_math_builder)
+- O2755 (the hand's `card pane` shows its file's sample): his 867483c27d63cc6e0a0c1bf3137b269038071987, `handPane`
+  in my src/ui/binders/hand-detail.ts (lent) with its test; by the lead's cm175 it goes in under the app builder's
+  ONE sha, who lays the call in level_up.ts. Not joined here. STATED (his measures, not run by me).
+- O2754 (a name on more lines than its room): PICK (d), settled by the lead 12:46 PM: by RULES.md point 13 (a)
+  every name of the hand steps down its ladder together, no box moved. STATED (his probe): of 47 names over their
+  room 43 mend at `name`, 4 at the size of the card's own words, 0 stay. The rungs stood in no table of the build:
+  my maker pipeline/compose/hand_names.py and src/ui/binders/g2/hand-names.json, e6f61c5f7ec6c589b4d9401f2024221eb3cb7f73
+  on agent/screens-2-hand-names (main + ONE commit, NOT in this head; MEASURED: wrote, --check 0). PICK: the step
+  of two points stands in the rule's sentence alone, so the table names no rung between `name` and the floor; on both
+  phones that is exactly one step of two points. The data's builder makes the table with the step (the lead's pb35);
+  his takes the place of mine when it lands.
+- O2768 (the iPad at Text 150 hides the whole choice): by the lead's s2an ONE head, the pen his: lent
+  src/ui/binders/hand-parts.ts and my tests hand-parts, hand-detail, hand-strip, hand-flight. His
+  09d37fd7b271067525b298424a0950b53694e699 (over cad0f3af, over 867483c2): `handWhole` beside `handCards`, the whole
+  choice no card of the count. STATED (his measures). Not joined here. MY FAULT, corrected in 14 minutes: I told
+  him hand-parts.ts was G3's; it is mine (this record, and the file's log).
+- O2771 (Settings' Save status row): lent floor reader 6 the lines of src/ui/binders/settings.ts that bind the
+  row's value; his 4b3ce0af882e2cb29f81d9969ca6767c81d070f1, handed to the app builder. STATED. Not joined here.
+- Yes given to failing tests alone: reader 10 (O2755's second, O2768's two), the sample keeper (O2754's second),
+  floor reader 1 (a hunk of tests/ui/binders/hand-flight.test.ts for O2750: the facts read without `lesson`).
+
 ## THE NOTICE'S PLACE ON MAIN (O206), O1822, O2687, SETTINGS' HUD OVER A PAUSED RIDE, OVER MAIN 57b00891 (10:41 AM MT Dec 10, 2026, clock read)
 
 One head over ff40b055bb653d0d3466f9673e872ddc4a6cf3ae (handed in 9:37 AM Dec 10), with main
