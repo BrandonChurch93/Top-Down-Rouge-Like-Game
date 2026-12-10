@@ -556,6 +556,11 @@ function rowClauses(card: string, row: Row, stronger: boolean): Clause[] {
         if (row.runsOn) {
           // "continues running": no recovery, and the sled rides on through the act that follows.
           expect(a.state, `${row.attack}: no recovery`).toBe('move');
+          // A signature's cue that takes the card's place at its end is no recovery of the card ("Triggers
+          // come before rests", game-plan/ENEMIES-bosses.md l.161): the pose there is the beat's, and whether
+          // the body rides in it is the signature's to say (Cut Loose makes its ring where the sled stands;
+          // the cue's own clauses hold it). So nothing is asked of the way ridden in a beat.
+          if (tockAt(f, a.at)?.pose === 'beat') continue;
           // An act that names no end runs until another takes its place (the ride for the gate, when the
           // escape time ran out as the card ended): its way is read to the tick the next act is first seen,
           // or to the fight's last tick.
@@ -1005,6 +1010,10 @@ function sledClauses(): Clause[] {
         for (let i = 1; i < f.ticks.length; i += 1) {
           const [a, b] = [f.ticks[i - 1]!, f.ticks[i]!];
           if (b.tick <= c.until || b.tick - a.tick !== 1) continue;
+          // "Poles the sled ... at Walk speed" is the sled's ride between its cards. The travel of a card's own
+          // strike (Sled-Horn Ram down its Charge lane) goes at the card's pace (game-plan/ENEMIES-bosses.md
+          // l.154, "Its travel time is the clipped length divided by the card's pace") and is no Sprint burst.
+          if (b.act === 'strike') continue;
           expect(dist(a.boss, b.boss), `the sled's stride at tick ${b.tick}`).toBeLessThanOrEqual(walk + SLACK);
         }
         expect(f.beats.filter((b) => b.at >= c.since && b.moment === 'sprint').length, 'the sprints after the cut').toBe(0);

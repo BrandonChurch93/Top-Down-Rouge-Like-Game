@@ -83,9 +83,11 @@ interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phase
 /**
  * One step of a body between its cards: where the rider stood, and how the body moved. `pressed`: at the
  * step's end a body of the crowd no lighter than he stood so near him that the crowd's parting may have
- * moved him on this step (see `pressers`).
+ * moved him on this step (see `pressers`). `resuming`: a body that came back, on a step before the fresh
+ * grace of its return is over (ENEMIES-elites.md l.18, "re-enters ... with ... fresh `arrival_grace_s`"; the
+ * grace counts from the first tick it is on screen again).
  */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean }
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; resuming: boolean }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -167,7 +169,7 @@ function ride(level: LevelId): Seen {
         const away = dist(before.pos, rider);
         const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0 });
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace) });
       }
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick });
       stay.adds = Math.max(stay.adds, state.enemies.filter((c) => !c.gone && c.parent === e.id).length);
@@ -515,13 +517,17 @@ function caller(seen: () => Seen): void {
     for (const s of staysOf(seen(), CALLER)) expect(s.adds).toBeLessThanOrEqual(n(SUMMON, 'liveAdds'));
   });
 
-  it('the Caller, her band: beyond its far edge she walks on at Slow and nears him; with the rider inside the distance she backs off at she steps away from him; in the band and not on her way back she takes no step toward him; never faster than Slow (l.331)', () => {
+  it('the Caller, her band: beyond its far edge she walks on at Slow and nears him; with the rider inside the distance she backs off at she steps away from him; in the band and not on her way back she takes no step toward him (the grace of a return apart: the test after this one); never faster than Slow (l.331)', () => {
     const band = eliteBand(CALLER)!;
     const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
     const steps = staysOf(seen(), CALLER).flatMap((s) => s.steps).filter((s) => s.seen);
     const far = steps.filter((s) => Math.min(s.before, s.after) > band.to + stride);
     const near = steps.filter((s) => Math.max(s.before, s.after) < band.retreat - stride);
-    const held = steps.filter((s) => Math.min(s.before, s.after) > band.from + stride && Math.max(s.before, s.after) < band.to - stride);
+    // Her band is held from the tick she may begin a card. A Caller that came back is the shared pursuit's
+    // until the fresh grace of her return is over (src/sim/enemies/elites/play.ts, `playOn`: the remainders of
+    // her cooldowns "count from the first tick the host lets the body start a card again"), so a rider who
+    // closes on her in that grace finds her walking in. Those steps are held by the test after this one.
+    const held = steps.filter((s) => !s.resuming && Math.min(s.before, s.after) > band.from + stride && Math.max(s.before, s.after) < band.to - stride);
     expect([far.length > 0, near.length > 0, held.length > 0]).toEqual([true, true, true]);
     expect(Math.max(...steps.map((s) => s.moved))).toBeLessThanOrEqual(stride + SLACK);
     // Beyond the band she is the shared pursuit's (ENEMIES-behaviours.md): it may take her round a solid, a
@@ -532,6 +538,17 @@ function caller(seen: () => Seen): void {
     expect(far.filter((s) => s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider').toBe(0);
     expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
     expect(held.filter((s) => s.toward > SLACK).length, 'steps in the band toward the rider').toBe(0);
+  });
+
+  it('the Caller come back: in the fresh grace of her return (l.18) she is the shared pursuit\'s, in her band too: no step of it is longer than Slow, and a stay has no more of them than the grace has ticks', () => {
+    const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
+    const grace = ticksOf(landData.number('arrival_grace_s'));
+    for (const stay of staysOf(seen(), CALLER)) {
+      const steps = stay.steps.filter((s) => s.seen && s.resuming);
+      if (!stay.returned) expect(steps.length, 'a Caller that never left has no such step').toBe(0);
+      expect(steps.length, `the steps seen in the grace of the return of ${stay.id}`).toBeLessThanOrEqual(grace);
+      for (const s of steps) expect(s.moved).toBeLessThanOrEqual(stride + SLACK);
+    }
   });
 }
 

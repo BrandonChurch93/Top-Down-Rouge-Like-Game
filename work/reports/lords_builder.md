@@ -45,6 +45,32 @@ lead's ld5zd); what that turn did is not in my hands but by the tree, so all bel
   ride1-probe.log), not yet read again by me: what they show is UNKNOWN until I read them. PIECE 3 is
   next: each of the three red clauses read as a pin of a ride that moved or a fault; then the stored
   rides of Land 5 named.
+- PIECE 3, 2:36 PM MT (clock read by the shell): THE THREE RED CLAUSES READ, EACH A PIN OF A RIDE
+  THAT MOVED, NONE A FAULT OF THE CURE. Tests alone; no file of src moves in this piece.
+  (1) boss-cards-ride-1, "Ice-Caltrop Toss: the way ridden after it". On the moved ride of LA5.3 the third
+  Toss ends on the tick the Cut Loose cue begins (tick 29940; the cue stands to 29994, the stall after
+  it). The clause read the cue as the Toss's recovery. NOW: nothing is asked of the way ridden in a
+  signature's beat. PICK (game-plan/ENEMIES-bosses.md l.161, "Triggers come before rests").
+  (2) boss-cards-ride-1, "the sled's stride at tick 30329". After the cut the Sled-Robber throws Sled-Horn
+  Ram (R3; tell 30275, strike 30329 to 30365) and travels its lane at the card's pace. The clause held
+  every stride after the cut to Walk. NOW: the strides of a card's own strike are left out. PICK
+  (ENEMIES-bosses.md l.154, the card's pace; the card's "at Walk speed with no Sprint bursts" is the ride
+  between cards; the sprints after the cut are still asked to be none).
+  (3) elite-cards, the Caller's band, "steps in the band toward the rider: 6". A Caller that came back
+  (the far removal's return; first on screen again at tick 15980) walks in at Slow to tick 16003, the last
+  tick of her fresh grace, and stands from 16004. The rider closed on her, so six of those steps fell in
+  her band. The rule is the elites' builder's and is not moved by me (src/sim/enemies/elites/play.ts
+  `playOn`: a body that came back is the pursuit's until the host lets it begin a card). NOW: the band's
+  clause leaves out the steps of that grace (`Step.resuming`), and a NEW test holds them: none longer than
+  Slow, no more a stay than the grace has ticks, none for a Caller that never left. PICK
+  (game-plan/ENEMIES-elites.md l.18, "fresh `arrival_grace_s`"; the plan does not say she holds her band
+  in it: a row goes to the keeper for the elites' builder).
+  Also: an unused import out of shards-death.test.ts (tsc said so; my fault in piece 1).
+  MEASURED after this piece, one run: tests/lands/la5, tests/tools/skips.test.ts, the eight files of
+  tests/sim/boss that ride a giant or a land's rule, shards-death and shatter-shards: 26 files passed; 626
+  passed, 2 expected fail, 36 skipped, 0 failed; 353.40 s. `node tools/skips.mjs --check` exit 0. tsc
+  --noEmit: no error outside tests/world/effects. The enemies' folder whole was run on the cure before
+  this piece (above) and not again: no file of src moved since. NOT PLAYED yet.
 - NEXT (step 2, in pieces, each its own turn): read the three; run the new test red on the old shards.ts;
   the cure; the folder and the rule tests; name the stored rides of Land 5 it moves; one head to four.
 

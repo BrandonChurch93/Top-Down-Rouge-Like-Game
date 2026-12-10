@@ -18,7 +18,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { makeFixture, stubModules } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, EnemyHit, Fixture, Hazard, LevelId, State, Vec } from '../../../src/sim/contract/index';
-import { hypot, sin } from '../../../src/core/math';
+import { sin } from '../../../src/core/math';
 import { lords } from '../../../src/sim/boss/lords/index';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { ruleInPlay } from '../../../src/sim/enemies/landrule';
