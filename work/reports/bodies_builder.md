@@ -8,6 +8,79 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 7:53 AM MT, ONE HEAD OVER MAIN 57b00891 BY ONE MERGE: the elite Brigand Crossbowman's sight glint (bod170), the Phial's record on the rides of round C (O2574), the dev page's faults, the pack cure (bod171)
+
+HEAD: the commit of this entry on agent/world-bodies-hold-end. The code and records under it are b9268014dc529d0a743f1c10787e7f237c16f80d; this entry adds no code.
+Under it: f217ae5f2c561cd57c83be477e598815bb3d99c2 (LISTED, bod169), then 11 commits to 2604df91, then b8e2c9f9 = ONE merge of main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, then faf5b134, b9268014.
+The merge: one conflict, parts/PARTS.json, the two counts; main's taken (315 built, 1978 stand-in). `node pipeline/parts.mjs --check`: exit 0.
+Against main 57b00891 this head moves 54 files, all in src/world/bodies/ (not big/), tests/world/bodies/ (not big/), assets-src/body-common/, body-ice/, body-la1-brigand-crossbowman-elite/ and this file.
+
+MEASURED on b9268014, tree clean, alone, niced, 7:39 to 7:52 AM MT:
+- tsc --noEmit: 0.
+- tests/world/bodies: 110 files, 110 passed; 1864 tests passed, 53 skipped, 0 failed.
+- tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts: 26 files, 26 passed; 343 tests passed, 0 failed (7:47 to 7:52 AM).
+- tests/scenes/level/seam-marks.test.ts, tests/world/marks/status-row-rest.test.ts, tests/scenes/level/lord-mark-under-body.test.ts, tests/scenes/level/bar-over-body.test.ts: 4 files passed, 17 tests passed.
+- npm run build: 0 (7:46 AM). dist removed after.
+- Free space: 8,569 MB at the start, 8,568 MB at the end.
+- MEASURED on the merge b8e2c9f9 before the Phial's record (6:59 to 7:02 AM): tests/world/bodies 110 files, 1 failed (ice-phial.test.ts l.90), 1863 passed.
+- A FAULT OF MY LAUNCH, NOT OF THE TREE: the first quick list (7:42 to 7:45 AM) ran under GIT_NO_LAZY_FETCH=1 and gave 1 failed of 343: tests/world/sheets/items.test.ts l.159, "fatal: bad object HEAD:research/round7/compose/art/art_index.json". Since the pack cure the clone holds no file that is not checked out; the test asks git for one (280,095 B). Run again without the bar: 343 of 343.
+NOT RUN: the whole npm test; sight-glint-proof.py in its regular mode after the edits; the glint on iPad and sideways phone; any film.
+MANIFEST and the stored rides: not moved by me. src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json is main's (the capture's 94f5b7b0), byte for byte. Takes: none.
+
+THE PHIAL'S RECORD ON THE RIDES OF ROUND C (O2574): faf5b134, b9268014.
+- Cause: main's 94f5b7b0 made my folder's stored ride anew (294,409 B, sha256 5d7a66ec...). ice-phial.test.ts l.90 holds the ride by its sum, so main 57b00891 is red there until this head lands.
+- MEASURED 7:04 to 7:37 AM MT, alone, software drawing (a phone's own chip UNKNOWN), `node src/world/bodies/dev/ice-phial.mjs` on tree b8e2c9f9, held in view and all over tint (median, 95th):
+  - wide, replays/la1-1-none-seed-0.json, step 11293: 41 of 42; 1.027, 1.010.
+  - upright phone, judged/la1-1-none-seed-20261203-phone-upright.json, step 29479: 20 of 25; 1.026, 1.017.
+  - sideways phone, src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json, step 27093: 45 of 54; 1.053, 1.046.
+  - stand-in of the page, judged/la1-1-none-seed-20261202-wide.json, step 36874: 161 of 161; 1.120, 1.066.
+- The heaviest real Freeze of this tree's rides holds 45 in view (before: 59). The heaviest ever measured, 94, is of an older data set and NOT made anew.
+- faf5b134, PICK (rule 24, a proof tool): assets-src/body-ice/phial-proof.py SEEN is the share of the body's own square (FOOT_L a side about the cut's middle), not of the whole cut. MEASURED before it: "STOPPED: phoneUpright: 0 held bodies of a baked part lie whole inside the still"; a body alone and whole changes 0.03 of its cut. Reason: the old share needed three bodies in a cut.
+- Three sheets anew, names say main 57b00891: wide 2240x2087 (1,819,707 B), upright phone 2340x2167 (1,865,471 B), sideways phone 2340x2167 (1,898,230 B). Looked at each at full size. The three of main 817cc4b7 are removed.
+- A fresh eye would fault (kit/FAULTS.md): one thing reads as another (the three ways differ little at 100 percent; on the sideways phone's palest floor an effect's light lies over the body); flat or plastic material (the tint). The look is not judged (b5).
+- NOT MADE ANEW on round C's rides: the thaw's four sheets and thaw-ride-measures.json, turn-measures.json, mark-measures.json, hold-end's sheet. Their names say their main. No test holds them by a ride's sum.
+
+THE ELITE BRIGAND CROSSBOWMAN'S SIGHT GLINT (bod170; O2576): b4653503 (RED), c62954ce (cure), 978aaa13 (the test on the card the rules give).
+- Files: assets-src/body-la1-brigand-crossbowman-elite/release.py, release.json (new); tests/world/bodies/sight-glint.test.ts. src/world/bodies/sight.ts is not changed.
+- MEASURED red first: sight-glint.test.ts on b4653503: 1 failed, 6 passed.
+- MEASURED by probes, seed 20261202, 600 s each: LA1.2 to LA1.5 give no elite Brigand Crossbowman; LA1.6 gives him. He plays 'Fan Shot, elite Skirmisher' (game-plan/ENEMIES-behaviours.md l.252 to l.256), so the test runs every card of his.
+- PICK: the glint's size is the shot's disk (sight.ts l.27 to l.30), not grown with the body. Both cards say 0.22 L (game-plan/ENEMIES-behaviours.md l.246, l.256). Reason: the plan gives the glint no size; the disk is the one size the shot has.
+
+THE DEV PAGE'S FAULTS, FOUND BY THE STILL AND CURED (src/world/bodies/dev/, no file of the game):
+- 1fcc08d5 (RED): tests/world/bodies/dev-whole-sink.test.ts, 2 failed, 1 passed. Fault: "TypeError: sink.add is not a function" in the glint, called by the scene's measuring of a body's top through the page's spread sinks.
+- 0d224ec7: src/world/bodies/dev/whole-sink.ts, `wholeSink`. 3 of 3.
+- 4baacda9: the counted wrap of dev.ts uses it.
+- 68a9f650: the glint is counted a body and not in the scene's measuring; sight-glint-still.mjs takes the first whole step of a key that begins between steps.
+- 8fd7691d: the counted wrap hands a measuring asking on. MEASURED before it: 18 cuts held no body.
+- NOT CURED, SEEN: dev.ts l.1070 and l.1576 wrap by Object.create and keep a measured top of a SHAPE on the wrap. They are pages of old trials.
+
+THE TWO SHEETS (2d6fdaa0 stills' rule, fd7405bc one sheet a window, 2604df91 the sheets; assets-src/body-la1-brigand-crossbowman-elite/proof/):
+- wide 2344x2111, 1,919,693 B; upright phone 2350x2347, 2,648,415 B. Their names say main 817cc4b7: the stills are of tree 2d6fdaa0, before the merge of main 57b00891.
+- MEASURED by assets-src/body-common/sight-glint-proof.py elite: LA1.6, seed 20261202. Wide: body 583, tell at steps 20319 to 20375. Upright phone: body 457, tell at 20443 to 20499.
+- Keys begin at 0, 14.93, 29.87, 44.8 steps; first whole steps 0, 15, 30, 45. Shapes of the glint step by step: 0 0 6 6 6 6 6 0 0.
+- 8 pairs of stills are one picture (W1, W2, W4); 10 pairs on W3 differ. The glint's middle lies 0.3 to 0.6 px beside and 0.1 to 0.3 px over or under the red of the quarrel's head.
+- A fresh eye would fault (kit/FAULTS.md): flicker or pop (whole on W3's last step, gone on W4's first; about 10 of 56 steps); empty or unfinished area (W4 shows no forked charge that reads at game size, game-plan/ENEMIES-behaviours.md l.245); one thing reads as another (small on the larger body; a pickup's sparkle; on the phone it lies over the Boar-Raider before the muzzle; the fan's lines run through it); flat or plastic material; parts pass through each other (wide: the knight rides before him from mid W3); does not match the approved picture (it covers the red head; there is no approved picture of a glint).
+- NOT LOOKED AT: the glint over another body's danger mark; in motion; the bar's rise step by step; iPad; sideways phone.
+- NOT RUN: sight-glint-proof.py in its regular mode after the edits.
+
+THE PACK CURE (bod171; the prober's third making, sha256 dc921cbd..., floor 600), 6:46 to 6:57 AM MT, in the foreground, machine quiet:
+- Free space 1,386 MB before, 10,650 MB after. Packs 824 (11,795 MB) before, 3 (2,749 MB) after.
+- Round 1: won 4,184 MB (399 packs go). Round 2: 4,148 MB (302 go). Round 3: 707 MB (123 go). Round 4: STOP, 0 MB.
+- git prune-packed (the lead's pr36, 6:51 AM): dry line 2757 files, 210 MB; prune-packable 2757 before, 0 after; free 10,432 to 10,650 MB. Round 5 after it: STOP.
+- Before it, 16 commits of 4 old branches that were local only were pushed under side names: agent/world-bodies-frost f1c74669, agent/world-bodies-herald 8cbf773e, agent/world-bodies-t60-ride a764be9c, agent/world-bodies-scratch-flash-laid 35683ff8. Old, not handed in.
+- The lines went to the prober at 6:57 AM.
+- After it the merge of main, the move of the worktree and the one read of items.test.ts l.159 fetched 9 small packs (12 packs now); three plain commits made under GIT_NO_LAZY_FETCH=1 fetched nothing.
+
+SIDE NAMES, IN NO LIST: agent/world-bodies-merge-57b00891 = 861dc6b3 (a merge of main over c62954ce, never measured; this head's merge b8e2c9f9 stands in its place).
+
+ANSWERED: floor reader 7 on O2587: NO to a new test, it is built and held on f217ae5f (tests/world/bodies/sight-glint.test.ts l.52 to l.63). Floor reader 8 on O2633: not mine, src/world/bodies/big/fox.ts is the giants' painter's.
+STANDS: the giants' painter's pick on boss-flash.json.
+WAITS: the outline judge once (the knight's painter's asks; his heads e05f08e5, cc2101c7, 9b52cb98, e385b403 are in no pack: the sheets' builder, 7:24 AM).
+
+PICKS OF MY OWN PIECE (rule 24): the glint's size is the shot's disk; SEEN by the body's own square; main's counts in parts/PARTS.json; O2504, O789 as before.
+NOT DONE: the glint on the tougher Brigand Crossbowman (the knight's painter's release.json is not on this tree); the glint on iPad and sideways phone; the hold-end sheet anew (3,006,191 B, not kept); the iPad's first body on a thaw sheet.
+NOT TAKEN UP: O421, O1022, O1216, O1242, O1534, O1535, O1607, O1995, O1448.
+
 ## Dec 10, 2026, 5:10 AM MT, ONE HEAD: the baked record anew over abf86aae (bod168), the sight's glint (bod166), the Phial's record (BOD165), the thaw's sheets (bod162), the dead heading (ct48)
 
 HEAD: the commit of this entry on agent/world-bodies-hold-end. The code under it is e0a65dcfb538bae8c42250dbbfd1a4ced43ede9e; this entry adds no code.
