@@ -6,13 +6,16 @@
 // The shape is the one the owner of src/world/index.ts mailed (Q1, Dec 3, 2026): `install(base?)` gives a door
 // with `ready`, `enter(level)`, `leave(level)` and `faults()`; enter never rejects; twice is one load.
 import type { Texture } from 'pixi.js';
+import { settingNumber } from '../data/index';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
 import type { State } from '../sim/contract/index';
 import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
+import type { BarFrame, ListedBar, Shown } from '../ui/small-bar-part';
 import * as world from '../world/index';
+import { FIELD_UNIT_SETTING, HEALTH_FRAMES } from '../world/marks/field';
 
 /**
  * A body a level can show, as the scene will say it on a body's item: the look, the form and the picture
@@ -212,6 +215,25 @@ export interface TakesGuideArrows { setGuideArrows?(on: boolean): void }
 export interface NamesCued { cuedBodies?(): readonly number[] }
 /** The elites the scene cues now, copied: the scene's list is its own and is used again by its next tick. */
 export const cuedOf = (scene: NamesCued): number[] => [...(scene.cuedBodies?.() ?? [])];
+/**
+ * The part of a scene that hands the small health bars its last picture listed and that picture's camera (the
+ * level's view, `listedBars` and `pictureCamera`; the keeper's row O1829: the edge marker gives way to its own
+ * body's bar, src/ui/small-bar-part.ts). Absent on a scene before those doors: then no bar is a part and the
+ * marks stand as they stood.
+ */
+export interface ListsBars { listedBars?(): readonly ListedBar[]; pictureCamera?(): Shown | null }
+/** What src/ui/small-bar-part.ts `smallBarParts` is handed of the scene and of the bars' painter. */
+export interface BarsSeen { readonly bars: readonly ListedBar[]; readonly track: BarFrame | null; readonly unitL: number; readonly cam: Shown }
+/**
+ * The bars of the scene's last picture, the bar's frame and the part's unit as their painter reads them
+ * (src/world/marks/field.ts), and the picture's camera; null where the scene has no such door or no picture yet.
+ */
+export function barsSeen(scene: ListsBars): BarsSeen | null {
+  const cam = scene.pictureCamera?.() ?? null;
+  const bars = scene.listedBars?.();
+  if (cam === null || bars === undefined) return null;
+  return { bars, track: world.frameInfo(HEALTH_FRAMES.track), unitL: settingNumber(FIELD_UNIT_SETTING), cam };
+}
 
 /**
  * The part of the screens' kit that holds its pictures by the time (src/ui/paint.ts `Kit.hold`): `run` where a

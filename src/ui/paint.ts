@@ -1508,6 +1508,76 @@ function warm(renderer: unknown): void {
   });
 }
 
+/**
+ * A MASK OF LIGHT INSIDE A HOLDER UNDER A MASK OF LIGHT (the kit builder's sight of Dec 10, 2026, 6:09 AM MT:
+ * the Achievements of the Codex on the computer and the iPad stood with their rows over the header and the
+ * tabs; the Settings' rows the same). A list that is cut keeps its things in one holder under a mask of light
+ * (`Ended`); a bar's fill in it is held in its well by a second (`Shaped`, its shape no Sprite). The library
+ * draws such a shape into a picture of its own first, and when that is done it goes back to the surface at
+ * the top of its own stack, the canvas, and not to the picture the outer holder is being drawn into: its
+ * filters bind their picture and put nothing on that stack (READ in pixi.js 8.23.0: lib/filters/
+ * FilterSystem.mjs, `renderTarget.bind`; lib/rendering/mask/alpha/AlphaMaskPipe.mjs, `renderTarget.push` and
+ * `pop`; lib/rendering/renderers/shared/renderTarget/RenderTargetSystem.mjs, `pop`). So every thing of the
+ * list after its first fill was drawn straight on the canvas, cut by nothing and shifted by the holder's own
+ * corner. MEASURED on the built page (tests/app/page-check.mjs `only=cut`): 22 screens of 81 in the four
+ * windows drew outside their lists.
+ * THE MEND: on a renderer that draws a painter's root, what stood bound before a `push` is noted (the
+ * library's own `getBindState`), and after the matching `pop` it is bound again where the library went back
+ * to something else. Where the two are the same, as they are for every drawing that is not inside a filter,
+ * nothing more is done than the library does. Once a renderer; a renderer without these four calls is left
+ * as it is.
+ * PICK (no line of the plan names it; it is the painter's own): the library's fault is mended where it lies,
+ * for every holder under a mask in a holder under a mask, and the soft end of a list (row O1740) stays. The
+ * other way, a list with a fill in it cut hard as before O1740, would take the soft end from the Settings
+ * and the Achievements. To undo: this word; the 22 screens then stand as measured.
+ */
+export const TARGETS_MENDED = true;
+
+/** The library's keeper of the surface it draws into, as far as the mend reads it. */
+interface Targets {
+  readonly renderSurface: unknown;
+  getBindState(): { target: unknown };
+  bind(options: { target: unknown }): unknown;
+  push(...told: unknown[]): unknown;
+  pop(): unknown;
+  renderStart(...told: unknown[]): unknown;
+}
+
+/** The keepers that are mended: each once. */
+const MENDED = new WeakSet<object>();
+
+/** The mend of `TARGETS_MENDED`, laid on a renderer's keeper of its surfaces. */
+export function mendTargets(renderer: unknown): void {
+  if (!TARGETS_MENDED || typeof renderer !== 'object' || renderer === null) return;
+  const targets = (renderer as { renderTarget?: Targets | null }).renderTarget;
+  if (typeof targets !== 'object' || targets === null || MENDED.has(targets)) return;
+  MENDED.add(targets);
+  const { push, pop, bind, getBindState, renderStart } = targets;
+  if ([push, pop, bind, getBindState, renderStart].some((call) => typeof call !== 'function')) return;
+  /** What stood bound before each push that waits for its pop; null where nothing was bound yet. */
+  const stood: ({ target: unknown } | null)[] = [];
+  // A picture begins: the library empties its stack and pushes the root, which no pop follows.
+  targets.renderStart = function started(this: Targets, ...told: unknown[]): unknown {
+    stood.length = 0;
+    return renderStart.apply(this, told);
+  };
+  targets.push = function pushed(this: Targets, ...told: unknown[]): unknown {
+    stood.push(this.renderSurface === null || this.renderSurface === undefined ? null : getBindState.call(this));
+    return push.apply(this, told);
+  };
+  targets.pop = function popped(this: Targets): unknown {
+    const back = pop.call(this);
+    const was = stood.pop() ?? null;
+    return was !== null && was.target !== this.renderSurface ? bind.call(this, was) : back;
+  };
+}
+
+/** The first drawing of a renderer that draws a painter's root: its surfaces mended, its programs made. */
+function first(renderer: unknown): void {
+  mendTargets(renderer);
+  warm(renderer);
+}
+
 /** The layer's name of a word's copy that a guest is cut to, and its one whole colour (a mask is read by its light). */
 const SHAPE_LAYER = 'shape';
 const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
@@ -1568,8 +1638,9 @@ export class ScreenPainter {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
     this.turn = kit.turn?.() ?? 0;
     PAINTERS.add(this);
-    // The renderer that draws this root makes the painter's programs at its first drawing (`PROGRAMS_BEFORE_A_RIDE`).
-    this.root.onRender = warm;
+    // The renderer that draws this root has its surfaces mended (`TARGETS_MENDED`) and makes the painter's programs
+    // (`PROGRAMS_BEFORE_A_RIDE`) at its first drawing.
+    this.root.onRender = first;
   }
 
   /**

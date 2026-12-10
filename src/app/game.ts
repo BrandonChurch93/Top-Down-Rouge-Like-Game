@@ -22,6 +22,7 @@ import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SO
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
+import { markerBodies, smallBarParts } from '../ui/small-bar-part';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Depth, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments } from '../ui/layouts';
@@ -42,10 +43,10 @@ import { referenceWindow } from '../ui/window-rule';
 import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
-import { BACK, createCore, SETTINGS } from './core';
+import { BACK, createCore } from './core';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
-import { PAD, PadReader } from './inputs/gamepad';
+import { PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { listBoxes } from './list-boxes';
@@ -64,7 +65,7 @@ import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
-import { Focus, listens, oneEach, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
 import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
@@ -93,9 +94,9 @@ import { rideFetch } from './ride-fetch';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
-import { cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
+import { barsSeen, cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
-import type { NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
+import type { ListsBars, NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -251,8 +252,6 @@ const SHAKE_DOOR = DISPLAY_DOORS.find((door) => door.member === 'setScreenShake'
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
 /** The control of a card of the hand, by its place: the id a number key sends (src/app/inputs/intents.ts, `quick`). */
 const cardOf = (position: number): string => `card:${position}`;
-/** The controller's Confirm button among the presses that wait for their lift (`lifts`): no key's code is this word. */
-const PAD_CONFIRM = 'pad.confirm';
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
 function readInsets(): Insets {
@@ -524,6 +523,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
+  /** The attached controller's own word (W3C Gamepad `id`), where the browser gives one. */
+  let padId: string | undefined;
   let keysThere = false;
   let dead = false;
   const clock = frameClock();
@@ -1063,18 +1064,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const barShown = screen.id === 'boss_bar';
       const row = hudRowShare(lay, pct);
       // The chevrons, the gates' marks and the boss's marker, in their order (src/ui/border-danger.ts; rows O877, O1372).
-      if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row));
-      // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
-      // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
       // An elite whose going cue the scene draws has no square of the app's either, while the scene names him (O1662).
       const cued = cuedOf(scene as NamesCued);
+      // A mark gives way to its own body's small bar (the keeper's row O1829; src/ui/small-bar-part.ts): the bars
+      // the scene's last picture listed, of the bodies whose mark is laid, are parts the marks are cleared of
+      // beside the HUD's. None where the scene hands no bars (src/app/world.ts `barsSeen`).
+      const seen = barsSeen(scene as ListsBars);
+      const barParts = smallBarParts(seen === null ? [] : seen.bars, markerBodies(state, row, cued), seen === null ? null : seen.track, seen === null ? 0 : seen.unitL, seen === null ? state.view : seen.cam, lay);
+      if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row, (marker) => clearOfHud([marker], [...laid.elements, ...barParts], lay, state.view)[0]!));
+      // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
+      // border, and one that would lie over the block goes under it (clearOfHud).
       if (arrows) gold.push(...guideMarkers({ chest: chestForm, elite: elites ? form : null }, state, lay, row, cued, cut));
       if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued, chestForm, cut));
       edgeCuesNow = { cued: [...cued], markers: gold.map((el) => el.name) };
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
-      if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
+      if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, [...laid.elements, ...barParts], lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
     // The view of a land that did not load holds no list and moves none: after its BACK the screen the press
@@ -1457,25 +1463,35 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
     const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
-    if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
+    // Which controller it is goes with it (its own word, W3C Gamepad `id`): the caps' family is read off it where the player's setting leaves it to the controller (src/app/inputs/gamepad.ts `promptsFamily`).
+    if ((found !== undefined) !== padThere || (found !== undefined && found.id !== padId)) {
+      padThere = found !== undefined;
+      padId = found?.id;
+      core.setAttached({ controller: padThere, ...(found?.id !== undefined ? { pad: found.id } : {}) });
+    }
     if (!found) {
       padAim = null;
-      lifts.drop(PAD_CONFIRM);
+      // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
+      for (const source of PAD_SOURCES) lifts.drop(source);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
     }
     const riding = ground() === 'ride';
-    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS, core.bindings(), ground() === 'listen');
+    // The shoulders are the tabs' on every screen that holds tabs (src/app/inputs/intents.ts `tabbed`: GAME-PLAN-settings.md l.288, l.294, l.296, l.297).
+    const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
-    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) {
-      // The Confirm button on a card of the open hand waits for its lift (`lifts`, above).
+    if (read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
+      // A button's press on a card of the open hand (Confirm; a quick pick set on a button) waits for the lift
+      // of THAT button, under its own word (row O2642; floor reader 9's `PadRead.by`, `padSource`).
       const card = liftCard(i);
-      if (card !== null) lifts.press(PAD_CONFIRM, card.id, handKey()); else intent(i);
+      const by = read.by[n] ?? null;
+      if (card !== null && by !== null) lifts.press(padSource(by), card.id, handKey()); else intent(i);
     }
-    if (lifts.holds(PAD_CONFIRM) && found.buttons[PAD.a]?.pressed !== true) liftOf(PAD_CONFIRM);
+    // The buttons lifted since the reading before: the one a press waits under chooses its card (`PadRead.lifted`).
+    for (const place of read.lifted) if (lifts.holds(padSource(place))) liftOf(padSource(place));
   }
 
   function steerFromKeys(): void {
@@ -1486,6 +1502,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
   function steerFromTouch(): void {
+    // THE RIDE GOES ON after a screen stood over it (rows O1874, O1929; src/app/inputs/touch.ts `turns`, `anew`):
+    // a thumb that held the stick has it anew where it rests, and a finger that waited begins it there.
+    if (stick.turns(ground() === 'ride')) {
+      stick.fit(core.layout().scale * core.window().deviceScale);
+      stick.anew(stickRest(core.window(), core.layout()));
+    }
     if (lastDevice !== 'pointer' || stick.pointer === null) return;
     const s = steerOn(ground(), stick.steer());
     core.steer(s.x, s.y);
@@ -1658,7 +1680,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   const onPointerDown = (e: PointerEvent): void => {
     soundDoor.tap();
-    if (!core.pressed()) return;
+    // A finger says where it landed: the first landing in the stick's zone after a Pause the player did not ask for is dropped (src/app/deaf-moment.ts, O1365).
+    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) return;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
     // it back", said of the mouse that steers): a pointer pressed in a window of touch is the touch; in a window
@@ -1754,6 +1777,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
+    // A finger landed off the ride, in the stick's zone, on no control (a dimmed one is one) and on no list: it
+    // waits for the ride (row O1929; src/app/inputs/touch.ts `waits`).
+    if (!byMouse && under === null && ground() !== 'ride' && p.y >= stickZoneTop(win.height)) stick.waits(e.pointerId, p.x, p.y);
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
       stick.fit(core.layout().scale * win.deviceScale);
@@ -1834,8 +1860,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       drag.y = p.y;
       return;
     }
-    if (stick.pointer !== e.pointerId) return;
     const p = toCanvas(e);
+    // A finger that waits for the ride rests where it slid to (row O1929).
+    if (stick.pointer !== e.pointerId) { stick.slid(e.pointerId, p.x, p.y); return; }
     stick.move(p.x, p.y);
     steerFromTouch();
   };
@@ -1899,7 +1926,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       return;
     }
-    if (stick.pointer !== e.pointerId) return;
+    // A finger that waited for the ride and lifted waits no more (row O1929).
+    if (stick.pointer !== e.pointerId) { stick.lifted(e.pointerId); return; }
     stick.end();
     core.steer(0, 0);
   };
@@ -1907,6 +1935,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const letGo = (): void => {
     keys.clear();
     if (stick.pointer !== null) stick.end();
+    stick.lifted();
     drag = null;
     slide = null;
     taps.drop();
@@ -2146,7 +2175,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
-    lists() { refresh(); return stale ? [] : listBoxes(composed); },
+    lists() { refresh(); return stale ? [] : listBoxes(composed, kit.register.list_fade?.pt); },
     capsShown() {
       refresh();
       if (composed === null) return [];

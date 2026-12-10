@@ -122,7 +122,7 @@ const FIXED = new Map<string, { confirm: number; back: number }>();
 /**
  * THE FIXED TWO: the places of Confirm's button and of Back's in a family of caps (none named: the Xbox's,
  * l.269), read from the plan's table: the south and the east face, and in the Nintendo's family the east and
- * the south (l.268, `rowPlace`). The page reads Confirm's for the lift of a card (src/app/game.ts, `pollPad`).
+ * the south (l.268, `rowPlace`). The reader says Confirm's with each Confirm, for its lift on a card (`PadRead.by`).
  */
 export function fixedPlaces(family?: string): { confirm: number; back: number } {
   const known = FIXED.get(family ?? '');
@@ -228,8 +228,26 @@ export function boundButton(kept: Keys | undefined, family: string, action: stri
 /** `id`: the browser's word of the controller (W3C Gamepad, `Gamepad.id`), where the page hands it. */
 export interface PadLike { connected: boolean; axes: readonly number[]; buttons: readonly { pressed: boolean }[]; id?: string }
 
-/** `aim`: the right stick's lean after the dead zone, nothing inside it (BALANCE-feel.md l.281: the radial dead zone "on both sticks"); the page's facing reads it (src/app/inputs/face.ts). */
-export interface PadRead { steer: { x: number; y: number }; aim: { x: number; y: number }; intents: Intent[]; active: boolean }
+/**
+ * THE WORD A BUTTON'S PRESS WAITS UNDER FOR ITS LIFT (src/app/lift-choice.ts, `source`: "the key's code or the
+ * button's name"): a button by its place, each its own word. kit/addenda/037-level-up-is-a-moment.md l.112,
+ * rule 10, and the lead's ruling of Dec 7, 2026, 3:33 AM MT: "A key chooses at its lift, on the card that had
+ * the focus at its press ... The same for a controller button": the button that was pressed, so a press waits
+ * under its own button's word and is lifted by that button alone (`PadRead.by`, `PadRead.lifted`).
+ */
+export const padSource = (place: number): string => `pad.${place}`;
+/** Every word a press of the controller may wait under: the page drops them all when the controller goes. */
+export const PAD_SOURCES: readonly string[] = Object.values(PAD).map(padSource);
+
+/**
+ * `aim`: the right stick's lean after the dead zone, nothing inside it (BALANCE-feel.md l.281: the radial dead zone "on both sticks"); the page's facing reads it (src/app/inputs/face.ts).
+ * `by`: for each intent, in the intents' order, the place of the button that said it where it is one whose
+ * press may wait for its lift on a card of a hand (Confirm; a quick pick set on a button), else null.
+ * `lifted`: the places of the buttons that were down at the reading before and are up at this one, on any
+ * ground: the lift the page chooses at (`padSource`). A button down when the controller came back is told
+ * when it lifts; one that was down when the controller went is told by nobody (the page drops `PAD_SOURCES`).
+ */
+export interface PadRead { steer: { x: number; y: number }; aim: { x: number; y: number }; intents: Intent[]; active: boolean; by: (number | null)[]; lifted: number[] }
 
 /**
  * `ride`: the D-pad steers and LB and RB are no tabs. Elsewhere the D-pad and the stick (neutral-reset) move the focus.
@@ -269,11 +287,19 @@ export class PadReader {
     /** Confirm's button and Back's, fixed (l.309), on the faces the family gives them (l.268; `fixedPlaces`). */
     const { confirm, back } = fixedPlaces(family);
     /** A fresh press of a button of a row: the ones the app holds of it (a slot may hold none), else the row's own. */
-    const plays = (action: string): boolean => (bindings?.controller?.[action] ?? ownButtons(family)[action] ?? []).some((cap) => {
-      const place = cap === null ? null : padPlace(cap, family);
-      return place !== null && fresh(place);
-    });
+    const playedBy = (action: string): number | null => {
+      for (const cap of bindings?.controller?.[action] ?? ownButtons(family)[action] ?? []) {
+        const place = cap === null ? null : padPlace(cap, family);
+        if (place !== null && fresh(place)) return place;
+      }
+      return null;
+    };
+    const plays = (action: string): boolean => playedBy(action) !== null;
     const intents: Intent[] = [];
+    /** The button that said an intent whose press may wait for its lift (`PadRead.by`). */
+    const saidBy = new Map<Intent, number>();
+    const waits = (intent: Intent, place: number): void => { saidBy.set(intent, place); intents.push(intent); };
+    const lifted = this.was.flatMap((was, i) => (was && !down(i) ? [i] : []));
     let x = pad.axes[PAD_AXES.leftX] ?? 0;
     let y = pad.axes[PAD_AXES.leftY] ?? 0;
     let len = Math.sqrt(x * x + y * y);
@@ -294,7 +320,7 @@ export class PadReader {
       this.back = false;
       this.stickWas = len > 0 ? 1 : 0;
       this.was = pad.buttons.map((b) => b.pressed);
-      return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, aim, intents, active };
+      return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, aim, intents, active, by: [], lifted };
     }
     // The focus: the D-pad's fresh press, or the stick past the dead zone after it was at rest.
     const focus = (): void => {
@@ -322,8 +348,8 @@ export class PadReader {
       if (fresh(back)) intents.push({ kind: ride ? 'pause' : 'back' });
     }
     if (!ride && !listen) {
-      if (fresh(confirm)) intents.push({ kind: 'confirm' });
-      QUICKS.forEach((row, position) => { if (plays(row)) intents.push({ kind: 'quick', position }); });
+      if (fresh(confirm)) waits({ kind: 'confirm' }, confirm);
+      QUICKS.forEach((row, position) => { const place = playedBy(row); if (place !== null) waits({ kind: 'quick', position }, place); });
       if (plays(ROW.reroll)) intents.push({ kind: 'reroll' });
       if (plays(ROW.banish)) intents.push({ kind: 'banish' });
       // The shoulders' two rows a way (l.262, l.263): the tabs where the screen has them, the hand's tools elsewhere.
@@ -340,7 +366,7 @@ export class PadReader {
     // (neutral-reset)"): a stick that was leaning when a screen opened moves no focus until it has been at rest.
     this.stickWas = len > 0 ? 1 : 0;
     this.was = pad.buttons.map((b) => b.pressed);
-    return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, aim, intents, active };
+    return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, aim, intents, active, by: intents.map((i) => saidBy.get(i) ?? null), lifted };
   }
   /** The controller went away: nothing is held any more, and what is held when it comes back is not fresh. */
   forget(): void { this.was = []; this.stickWas = 0; this.back = true; }
