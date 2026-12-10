@@ -164,6 +164,30 @@ describe('a regular reveal teaches one pool before mixing it with other announce
     expect(mixing(bed, toad).length).toBeGreaterThan(NONE);
   });
 
+  it('an elite waits as the others do (l.646, "A timed elite still arrives but cannot steal that first tell place"): it begins no card before the tell or while the pool lies', () => {
+    const bed = makeBed(undefined, VIEW_OF_ONE);
+    const toad = toadOf(bed);
+    const elite = set(bed, LAND, 'Boar Raider', 'elite', 2, near(HOOK, true));
+    beginBeat(bed, toad.role);
+    toad.stunUntil = bed.state.clock.tick + graceOf(bed) * TWICE;
+    let most = NONE;
+    const watch = (): void => {
+      note(bed, toad);
+      most = Math.max(most, mixing(bed, toad).length);
+    };
+    let n = NONE;
+    while (rings(bed).length === NONE && n < beatOf(bed)) {
+      bed.step(ONE, watch);
+      n += ONE;
+    }
+    const ring = rings(bed)[NONE]!;
+    expect(ring).toBeDefined();
+    bed.step(ring.endAt - bed.state.clock.tick - ONE, watch);
+    expect(most).toBe(NONE);
+    bed.step(TWICE);
+    expect(placeOf(elite)).toBeDefined();
+  });
+
   it('the pool of a Toad that fell after its release is taught as well: the others wait through its last live tick', () => {
     const bed = makeBed(undefined, VIEW_OF_ONE);
     const toad = toadOf(bed);
