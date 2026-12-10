@@ -17,6 +17,10 @@
 //       back), filling 1.0 s. The ground inside 1 L and beyond 4 L is not struck. ... for a rider in front,
 //       riding out past 4 L is the way out the check finds".
 //     l.661, Strike: "0.8 s: it slams the edge into the ground; the band grows from 1 to 4 L. Heavy."
+//     l.662, Recovery: "1.0 s: the shield is down in the ground; its back is open. Open from behind only:
+//       hits from the half behind the giant take `open_bonus_giant`; hits from the front land on the planted
+//       shield at normal damage."
+//     l.663: "ride round behind it before the slam."
 //   The kit's addendum 010, rule 6: "A When's range is measured from the giant's middle to the rider's middle".
 //   The land's fights: the first level of the land whose list of fights holds a giant made of the Swarmer (the
 //   Giant Redcap Cutthroat) and of the Heavy (the Giant Blackthorn Knight), asked of the data.
@@ -32,10 +36,24 @@
 // the tick its recovery is said he goes one of two ways:
 //   - STAND: he stands where he is.
 //   - OUT: he rides out past the card's far end and his own hurt circle.
-// A ride ends when the TIMES-th card's recovery is said, or the fight is over.
+//   - ROUND (the Slam alone): he keeps ROUND_L, one band's thickness past the struck ground's near end, in
+//     place of HOME; from the tell he rides round the giant at that distance, the way that keeps clear of
+//     the ring's wall, to the line behind it, and stays there to the recovery's end.
+// A ride ends when the TIMES-th card's recovery is said (the Slam's: is over), or the fight is over. A ROUND
+// ride is ridden to one card: so near the giant the Slam is seldom told again (MEASURED, the report,
+// LAND-7 11: 2 more in 14,307 steps on one seed, none in 36,000 on the other).
 //
-// NOT HELD HERE, said so: the Bulwark Slam's open back (l.662, the bonus from behind), and the knight who
-// rides round behind it (l.663): no ride of this file goes round.
+// THE OPEN BACK (l.662) is read off the knight's own blows, the event enemyHit: a blow's amount, its weapon,
+// and where the knight stood (the event names no place of a blow of his: its `from` is a foe's blow's
+// alone). A weapon's PLAIN amounts are those of its blows in the fight while nothing is open and no guard
+// cut them; a blow of the recovery is held against them. Critical blows are left out, and a blow of a
+// weapon with no plain amount in the ride is not judged.
+//   - From behind (ROUND): each blow is a plain amount and the giant's bonus.
+//   - From the front (STAND): each blow is a plain amount, or a plain amount and the bonus, and nothing
+//     else; and a weapon is found whose blows there were plain and in the same seed's ROUND took the bonus.
+//     The front is not held to plain alone: a strike with no place on the ground (a curse, a tick of a
+//     status) has no side by the boss's marked PICK (src/sim/boss/index.ts, onShield: "it does not land on
+//     the shield and takes the bonus"), and the event does not say which blow is one. Counted in the report.
 //
 // No number of the game is typed here: each time and length is the kit's, read of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -86,8 +104,16 @@ const cardOf = (kind: string, c: typeof W | typeof B, innerL: number, outerL: nu
 const RALLY = cardOf('Swarmer', W, 0, W.radiusL, null, null);
 const SLAM = cardOf('Heavy', B, B.innerL, B.outerL, Math.PI - B.gap / 2, B.withinL);
 
-type Way = 'stand' | 'out';
+type Way = 'stand' | 'out' | 'round';
 const WAYS = ['stand', 'out'] as const;
+/** ROUND: where he keeps, how far ahead round the giant he steers, and the cards a ride of it is ridden to. */
+const ROUND_L = B.innerL + B.bandL;
+const LEAD = Math.PI / 6;
+const ROUND_TIMES = 1;
+const timesOf = (way: Way): number => (way === 'round' ? ROUND_TIMES : TIMES);
+/** The Slam's recovery in ticks, and the bonus of a blow on its open back. */
+const REC = ticksOf(B.recoveryS);
+const BONUS = KIT.giant.openBonus;
 
 interface Where {
   level: LevelId;
@@ -124,6 +150,18 @@ interface Hurt {
   rIn: number;
   rOut: number;
 }
+interface Blow {
+  tick: number;
+  /** The weapon, and beside it the word of a status' tick where the event says one. */
+  key: string;
+  amount: number;
+  /** A tick of a status, by the event's own word. */
+  status: boolean;
+  /** Where the knight stood, off the mark's line: from 0 (dead in front) to pi (dead behind). */
+  off: number;
+  /** The fight said open on that tick. */
+  open: boolean;
+}
 interface Told {
   hz: number;
   told: number;
@@ -153,6 +191,11 @@ interface Told {
   /** The entry marks: how many, how far the farthest lies off the ring's wall, and their three ticks. */
   marks: { n: number; off: number; from: number; liveAt: number; endAt: number } | null;
   /** The helpers alive before the strike's tick, and those that came in it: body, form, how far from the knight and off the nearest mark. */
+  /** ROUND: the way round he took (1 or -1; 0: none), and the least angle his middle lay past the arc's edge in the strike. */
+  side: number;
+  deep: number;
+  /** The Slam: his blows on the giant in its recovery that were not critical. */
+  blows: Blow[];
   before: number;
   came: { body: string; form: string; away: number; mark: number }[];
   /** The helpers that came and left in the strike's one step (felled as they stepped in). */
@@ -169,6 +212,8 @@ interface Ride {
   tells: string[];
   /** The most helpers alive on one tick. */
   most: number;
+  /** A weapon's plain amounts: of its blows on the giant while nothing was open, not critical, cut by no guard. */
+  plain: Record<string, number[]>;
   stray: number;
   ended: string;
 }
@@ -193,11 +238,25 @@ function place(state: State, giant: Vec, d: number): Vec {
   return { x: ring.x, y: ring.y };
 }
 
+/** ROUND: round the mark's middle at one distance, the way that keeps clear of the ring's wall, to the line behind the giant. */
+function round(state: State, t: Told, r: number): InputBody[] {
+  const k = state.rider.pos;
+  const front = t.dir ?? 0;
+  const a = Math.atan2(k.y - t.at.y, k.x - t.at.x);
+  const at = (angle: number): Vec => ({ x: t.at.x + Math.cos(angle) * r, y: t.at.y + Math.sin(angle) * r });
+  if (t.side === 0) {
+    const mid = state.boss?.ring ?? t.at;
+    t.side = dist(at(front + Math.PI / 2), mid) <= dist(at(front - Math.PI / 2), mid) ? 1 : -1;
+  }
+  return Math.abs(fold(front + Math.PI - a)) <= LEAD ? rideTo(state, at(front + Math.PI), HURT / 2) : rideTo(state, at(a + t.side * LEAD), 0);
+}
+
 function ride(card: Card, where: Where, seed: number, way: Way): Ride {
   const { sim, bed, cap } = begin({ level: where.level, atS: where.atS }, seed);
   const state = sim.state;
-  const out: Ride = { seed, level: where.level, way, steps: 0, fought: -1, told: [], tells: [], most: 0, stray: 0, ended: 'cap' };
-  const home = (card.innerL + card.outerL) / 2;
+  const out: Ride = { seed, level: where.level, way, steps: 0, fought: -1, told: [], tells: [], most: 0, plain: {}, stray: 0, ended: 'cap' };
+  const home = way === 'round' ? ROUND_L : (card.innerL + card.outerL) / 2;
+  const rec = card.half === null ? 0 : REC;
   const clear = card.outerL + HURT + HURT + HURT;
   const seen = new Set<number>();
   let id = -1;
@@ -205,14 +264,16 @@ function ride(card: Card, where: Where, seed: number, way: Way): Ride {
     hands(state, id);
     const body = id < 0 ? undefined : state.enemies.find((e) => e.id === id && !e.gone);
     const now = out.told[out.told.length - 1];
-    const open = now !== undefined && now.rest < 0;
+    const open = now !== undefined && (now.rest < 0 || (way === 'round' && state.clock.tick < now.rest + rec));
     let inputs: InputBody[] | null = null;
     if (body !== undefined && state.run.overlay === null) {
       if (!open) inputs = rideTo(state, place(state, body.pos, home), HURT / 2);
       else if (way === 'stand') inputs = steer(0, 0);
+      else if (way === 'round') inputs = round(state, now, home);
       else inputs = rideTo(state, place(state, now.at, clear), HURT / 2);
     }
     const was: Vec = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const openWas = state.boss?.open === true;
     const helpersWas = new Set(state.enemies.filter((e) => e.form === 'helper' && !e.gone).map((e) => e.id));
     const events: readonly SimEvent[] = sim.step(inputs ?? bed.inputs(state)).events;
     out.steps += 1;
@@ -242,6 +303,7 @@ function ride(card: Card, where: Where, seed: number, way: Way): Ride {
         knight: { x: state.rider.pos.x, y: state.rider.pos.y }, band: [], near: Number.POSITIVE_INFINITY, far: 0, hurts: [],
         marks: m === undefined || ring === undefined || ring === null ? null
           : { n: m.marks.length, off: Math.max(...m.marks.map((p) => Math.abs(dist(p, ring) - ring.r))), from: m.from, liveAt: m.liveAt, endAt: m.endAt },
+        side: 0, deep: Number.POSITIVE_INFINITY, blows: [],
         before: -1, came: [], fell: 0,
       });
     }
@@ -258,6 +320,9 @@ function ride(card: Card, where: Where, seed: number, way: Way): Ride {
       const d = dist(state.rider.pos, t.at);
       t.near = Math.min(t.near, d, dist(was, t.at));
       t.far = Math.max(t.far, d, dist(was, t.at));
+      if (t.dir !== null && t.half !== null && tick < t.endAt) {
+        for (const p of [was, state.rider.pos]) t.deep = Math.min(t.deep, Math.abs(fold(Math.atan2(p.y - t.at.y, p.x - t.at.x) - t.dir)) - t.half);
+      }
       if (tick === t.liveAt) {
         t.before = helpersWas.size;
         const marks = fight?.entryMarks?.marks ?? [];
@@ -274,6 +339,18 @@ function ride(card: Card, where: Where, seed: number, way: Way): Ride {
       if (e.type === 'bossKilled' || e.type === 'bossEscaped') over = true;
       if (e.type === 'attackBeat' && e.id === id && e.beat === 'tell') out.tells.push(e.attack);
       if (e.type === 'attackBeat' && e.id === id && e.attack === card.name && e.beat === 'recovery' && t !== undefined && t.rest < 0) t.rest = tick;
+      if (e.type === 'enemyHit' && e.id === id && !e.crit && e.source !== 'enemy') {
+        const key = `${e.weapon ?? '(no weapon)'}${e.kind === undefined ? '' : ` ${e.kind}`}`;
+        const isOpen = fight?.open === true;
+        // Plain: nothing open before the step nor after it, so that a blow of an opening's last step is left out.
+        if (!isOpen && !openWas && e.guarded !== true) {
+          const list = (out.plain[key] ??= []);
+          if (!list.includes(e.amount)) list.push(e.amount);
+        }
+        if (t !== undefined && t.dir !== null && t.rest >= 0 && tick > t.rest && tick < t.rest + rec) {
+          t.blows.push({ tick, key, amount: e.amount, status: e.kind === 'status', off: Math.abs(fold(Math.atan2(was.y - t.at.y, was.x - t.at.x) - t.dir)), open: isOpen });
+        }
+      }
       if (e.type === 'riderHit' && e.from === id && e.attack === card.name) {
         if (t === undefined || tick < t.liveAt || tick > t.endAt) {
           out.stray += 1;
@@ -288,7 +365,7 @@ function ride(card: Card, where: Where, seed: number, way: Way): Ride {
         });
       }
     }
-    if (out.told.length >= TIMES && t !== undefined && t.rest >= 0) {
+    if (out.told.length >= timesOf(way) && t !== undefined && t.rest >= 0 && tick >= t.rest + rec) {
       out.ended = 'cards';
       break;
     }
@@ -315,6 +392,9 @@ function ridden(card: Card, where: Where, seed: number, way: Way): Ride {
 /** How far a band's far edge grows in one tick of its strike. */
 const growOf = (card: Card): number => (card.outerL - card.innerL) / card.strike;
 
+/** True where an amount is one of a list's, each times a factor, by the measure's own share of rounding. */
+const among = (amount: number, list: readonly number[], times: number): boolean => list.some((a) => Math.abs(amount - a * times) <= EPS * Math.max(1, Math.abs(amount)));
+
 const REGULAR = regularOf(RALLY.kind);
 const CAP = KIT.giant.helperCap;
 const CLEARANCE = KIT.helperClearanceL;
@@ -322,15 +402,16 @@ const CLEARANCE = KIT.helperClearanceL;
 describe.each([RALLY, SLAM].map((card) => ({ card, where: whereOf(card.kind) })).map((c) => ({ ...c, title: `the ${c.card.name} (card ${c.card.code}) of the ${c.where.giant}, ${c.where.level}, the fight at ${c.where.atS} s` })))('$title', ({ card, where }) => {
   const of = (seed: number, way: Way): Ride => ridden(card, where, seed, way);
   beforeAll(() => {
-    if (SAY) console.log(JSON.stringify({ consts: { card, where, grow: growOf(card), CAP, CLEARANCE, REGULAR, HURT } }));
+    if (SAY) console.log(JSON.stringify({ consts: { card, where, grow: growOf(card), CAP, CLEARANCE, REGULAR, HURT, ROUND_L, REC, BONUS } }));
   });
 
-  describe.each(WAYS.map((way) => ({ way, name: way.toUpperCase() })))('$name', ({ way }) => {
-    it.each(SEEDS)(`$name: the fight is come to, and the card is told ${TIMES} times, each to its recovery`, ({ seed }) => {
+  const ways: readonly Way[] = card.half === null ? WAYS : [...WAYS, 'round'];
+  describe.each(ways.map((way) => ({ way, name: way.toUpperCase(), times: timesOf(way) })))('$name', ({ way, times }) => {
+    it.each(SEEDS)(`$name: the fight is come to, and the card is told ${times} times, each to its recovery`, ({ seed }) => {
       const r = of(seed, way);
       expect(r.fought, 'the tick the ring was locked').toBeGreaterThan(0);
       expect(r.ended).toBe('cards');
-      expect(r.told).toHaveLength(TIMES);
+      expect(r.told).toHaveLength(times);
       for (const t of r.told) expect(t.rest, 'the tick its recovery was said').toBeGreaterThan(0);
     });
 
@@ -421,11 +502,70 @@ describe.each([RALLY, SLAM].map((card) => ({ card, where: whereOf(card.kind) }))
   if (card.withinL !== null) {
     const within = card.withinL;
     it.each(SEEDS)('$name, l.658: each card is told with the knight within the When\'s range, middle to middle; no helper comes', ({ seed }) => {
-      for (const way of WAYS) {
+      for (const way of ways) {
         const r = of(seed, way);
         for (const t of r.told) expect(dist(t.knight, t.giant), `${way}, the card told at tick ${t.told}`).toBeLessThanOrEqual(within);
         expect(r.most, way).toBe(0);
       }
+    });
+
+    it.each(SEEDS)('$name, ROUND, l.659 and l.663: the knight who rides round behind it, his middle in the gap through the strike, is not hurt', ({ seed }) => {
+      for (const t of of(seed, 'round').told) {
+        const at = `the card told at tick ${t.told}`;
+        expect(t.side, at).not.toBe(0);
+        expect(t.deep, at).toBeGreaterThan(0);
+        expect(t.near, at).toBeGreaterThanOrEqual(card.innerL);
+        expect(t.far, at).toBeLessThanOrEqual(card.outerL);
+        expect(t.hurts, at).toHaveLength(0);
+      }
+    });
+
+    it.each(SEEDS)('$name, ROUND, l.662 "its back is open": a blow of the recovery from the half behind takes the giant\'s bonus over a plain amount of its weapon', ({ seed }) => {
+      const r = of(seed, 'round');
+      let judged = 0;
+      for (const t of r.told) {
+        for (const b of t.blows) {
+          const at = `the blow of ${b.key} at tick ${b.tick}, ${b.amount}`;
+          expect(b.open, at).toBe(true);
+          expect(b.off, at).toBeGreaterThan(Math.PI / 2);
+          const plain = r.plain[b.key];
+          if (plain === undefined) continue;
+          judged += 1;
+          expect(among(b.amount, plain, 1 + BONUS), `${at}, against ${JSON.stringify(plain)}`).toBe(true);
+        }
+      }
+      expect(judged, 'blows judged').toBeGreaterThan(0);
+    });
+
+    it.each(SEEDS)('$name, STAND, l.662 "hits from the front land on the planted shield at normal damage": a weapon whose blows of the recovery are plain from the front takes the bonus from behind', ({ seed }) => {
+      const r = of(seed, 'stand');
+      /** Per weapon, its blows of the recovery that are a plain amount and no plain amount with the bonus. */
+      const plainOnly = new Map<string, number>();
+      for (const t of r.told) {
+        for (const b of t.blows) {
+          const at = `the blow of ${b.key} at tick ${b.tick}, ${b.amount}`;
+          expect(b.open, at).toBe(true);
+          expect(b.off, at).toBeLessThan(Math.PI / 2);
+          const plain = r.plain[b.key];
+          if (plain === undefined) continue;
+          const isPlain = among(b.amount, plain, 1);
+          const isMore = among(b.amount, plain, 1 + BONUS);
+          expect(isPlain || isMore, `${at}, against ${JSON.stringify(plain)}`).toBe(true);
+          if (isPlain && !isMore && !b.status) plainOnly.set(b.key, (plainOnly.get(b.key) ?? 0) + 1);
+        }
+      }
+      expect(plainOnly.size, 'weapons with a plain blow from the front').toBeGreaterThan(0);
+      // The same weapons from behind, the same seed: not one of their blows is plain alone.
+      const back = of(seed, 'round');
+      let both = 0;
+      for (const key of plainOnly.keys()) {
+        const blows = back.told.flatMap((t) => t.blows).filter((b) => b.key === key);
+        const plain = back.plain[key];
+        if (blows.length === 0 || plain === undefined) continue;
+        both += 1;
+        for (const b of blows) expect(among(b.amount, plain, 1 + BONUS), `${key} from behind at tick ${b.tick}, ${b.amount}`).toBe(true);
+      }
+      expect(both, 'weapons that struck from the front and from behind').toBeGreaterThan(0);
     });
     return;
   }

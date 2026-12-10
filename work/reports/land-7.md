@@ -3,6 +3,95 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 11: THE KNIGHT WHO RIDES ROUND BEHIND THE BULWARK SLAM, AND ITS OPEN BACK (Dec 9, 2026; written 7:15 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. It takes up the two lines piece
+10 named NOT DONE: game-plan/ENEMIES-bosses.md l.662 (the open back) and l.663 ("ride round behind it").
+
+### What the sha holds
+
+- `tests/lands/la7/giant-rings.test.ts` grows from 58 tests to 74, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The Rally's tests and the Slam's STAND and OUT tests are as they were, but a
+  Slam ride now ends at the last card's recovery's end (`recovery_s` of the kit), not at its first tick.
+- A third way for the Slam alone, ROUND, both seeds: between cards the knight keeps `from_L` and one band's
+  thickness from the giant; from the tell he rides round the mark's middle at that distance, the way whose
+  quarter point is nearer the ring's middle, a twelfth of a turn ahead of himself each step, to the point
+  dead behind, and stays to the recovery's end. Ridden to ONE card (see the picks).
+- Held on ROUND (l.659 the gap, l.663): the card told once, to its recovery; the mark, the tell, the strike,
+  the band and the hurts by the same tests as the other ways; a side is taken; through the whole strike his
+  middle is past the arc's edge (`deep` over 0), between the card's near and far ends; hurts 0.
+- Held on ROUND (l.662 "its back is open"): each blow of his on the giant in the recovery falls while the
+  fight says open, from the half behind; each that has a plain amount of its weapon in the ride is a plain
+  amount and `open_bonus_giant`; at least one is judged.
+- Held on STAND (l.662 "hits from the front land on the planted shield at normal damage"): each blow of the
+  recovery falls while open, from the front; each is a plain amount or a plain amount and the bonus, nothing
+  else; a weapon is found whose blows there are plain alone, and in the same seed's ROUND that weapon's
+  blows of the recovery all took the bonus; at least one weapon struck from both sides.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-rings.test.ts` | 74 passed, 7.59 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 11 files, 238 passed, 2 expected fail (D1, D2), 94.21 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites | the bonus taken out of the ROUND test's line, the file run, the file put back (`cmp` same) | 2 failed, 72 passed |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`, the file's own say)
+
+| Seed | Told at tick | Tell | Side | Least angle past the arc's edge | From the giant | Hurts | Blows in the recovery |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261202 | 536 | 72 | -1 | 0.77 rad | 1.59 L | 0 | 20, all 3.13 rad off the mark's line |
+| 20261203 | 535 | 72 | 1 | 0.76 rad | 1.58 L | 0 | 20, all 3.12 rad off the mark's line |
+
+- ROUND, blows of the recovery against the ride's plain amounts (not critical): seed 20261202, 20 judged,
+  20 a plain amount and the bonus (Greatsword 22.68 over 15.12, Longbow 24.3 over 16.2, Fireball 30.78 over
+  20.52; 13 ticks of a status; 4 of the Blight Curse). Seed 20261203, 20 judged, 20 with the bonus
+  (Greatsword 38.49 over 25.66, Iron Bulwark 40.63 over 27.09, Fireball 32.08 over 21.38, the Censer 6.42
+  over 4.28; 14 ticks of a status; 2 of the Blight Curse).
+- STAND, the same from the front: seed 20261202, 28 blows in 3 recoveries: Longbow 3 and Fireball 2 plain
+  alone; 12 ticks of a status (the Fire mutation's) with the bonus; the Blight Curse 4 with the bonus and 7
+  that fit either way. Seed 20261203, 37 blows: Iron Bulwark 3 and Fireball 3 plain alone; 20 ticks of a
+  status with the bonus; the Blight Curse 1 with the bonus and 10 that fit either way.
+- So the same weapon is plain on the shield and takes the bonus from behind: Longbow and Fireball on seed
+  20261202, Iron Bulwark and Fireball on seed 20261203. The bonus read of the kit is 0.5.
+- From the front, a tick of a status and a blow of the Blight Curse take the bonus. STATED (read of
+  src/sim/boss/index.ts, onShield, and src/sim/contract/hits.ts, hitOrigin): a strike with no place on the
+  ground has no side and takes the bonus, the boss's marked PICK on l.662. No row sent: it is his marked
+  pick, not a new finding. The event enemyHit names no place of a knight's blow (its `from` is a foe's
+  blow's), so the test cannot tell such a blow from a cut, and holds the front as written above.
+- UNKNOWN: why the Blight Curse's plain amounts hold a pair one and a half times apart (0.257 and 0.385;
+  0.339 and 0.508) with nothing open before the step or after it. Its small blows fit either way for that.
+- MEASURED with the probe before this file's form (not with the handed file): a knight who keeps 1.6 L is
+  seldom told the Slam again: seed 20261202, 3 Slams in 14,307 steps; seed 20261203, 1 in 36,000 (the cap).
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- ROUND keeps `from_L` and `band_L` from the giant (1.6 L): inside the arc's ground, so the way round is
+  short enough for the tell at the knight's ride speed. To undo: `ROUND_L`.
+- ROUND is ridden to one card (`ROUND_TIMES`): so near, the giant seldom tells the Slam again (above).
+- The side is the one whose quarter point is nearer the ring's middle; the lead ahead is a twelfth of a turn.
+- A blow's side is where the knight stood before the step: the event names no place of his blow.
+- A weapon's plain amounts are those of its blows in the same ride with nothing open before the step or
+  after it, not critical, cut by no guard; a blow of a weapon with none is not judged. No amount is typed.
+- The front is held as "plain, or plain and the bonus, and a weapon plain there takes the bonus behind":
+  the boss's pick lets a strike with no place take the bonus in front, and the event does not name it.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: a knight who turns hard after each lunge of the Pounce Chain (l.643); the Snap on the judged
+  window `wide`; the giants' inherited moves (Giant Hook, Giant Cut-in, Giant Shield Shove) are told in
+  these rides and not held; a second Slam ridden round; critical blows on the open back.
+- The lords' cure of D2 (915f2457, his mail, "NOT for B2") is not merged: the lead's ld7f binds the merge
+  to his naming it TAKEN for this head's round. D1 (the enemies' cure, O2359) and D2 stand, marks and rows.
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules).
+
 ## LAND-7 10: THE LAND'S OTHER TWO GIANTS' CARDS RIDDEN: THE WARCRY RALLY AND THE BULWARK SLAM (Dec 9, 2026; written 7:04 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
