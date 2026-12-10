@@ -661,6 +661,49 @@ function restack(elements: LayoutElement[], rows: LayoutElement[], grew: Map<Lay
   return asks;
 }
 
+/**
+ * THE CARDS SHOWN OF A ROW THAT HOLDS MORE stand in the middle of the row as composed (research/round7/compose/
+ * look/chest/RULES.md l.102, rule 13: "The three wide shapes: one row; on the iPad and the computer two rows,
+ * the lower centred"). The binder shows a file's rows by the rewards, the first of them, and the others are not
+ * drawn where they stand: three cards of a war chest's five stood at the row's left with the room of two bare
+ * at its right (seen by me on the stills of row CP1, Dec 9, 2026; tests/ui/binders/chest-fewer-rows.test.ts).
+ * `noted`: a place of the chest pays the overflow's gold. The cards of the page of such a chest come centred
+ * already, with the note under them (src/ui/chest-extras.ts `withNote`); its cards in a window do not, and no
+ * chest without such a place does. The step is kept on the half of a unit, as the layouts are laid.
+ */
+function centreCards(elements: LayoutElement[], rows: LayoutElement[], shown: number, noted: boolean): void {
+  if (shown <= 0 || shown >= rows.length || (noted && elements.includes(rows[0]!))) return;
+  for (const top of new Set(rows.map((row) => boxOf(row)[Y]!))) {
+    const all = rows.filter((row) => boxOf(row)[Y] === top);
+    const some = all.filter((row) => rows.indexOf(row) < shown);
+    if (some.length === 0 || some.length === all.length) continue;
+    // Half of the room the cards not shown leave, on the half of a unit.
+    const by = Math.round(Math.max(...all.map(right)) - Math.max(...some.map(right))) / HALF;
+    for (const row of some) row.box = [boxOf(row)[X]! + by, boxOf(row)[Y]!, boxOf(row)[W]!, boxOf(row)[H]!];
+  }
+}
+
+/**
+ * THE LINES OF A LIST THAT ARE NOT SHOWN GIVE THEIR ROOM BACK (RULES.md l.105, rule 16: "One line for each
+ * position that ranks [...] The panel is as high as its lines ask and stands centred in its room"; l.126, rule
+ * 37: "never a bare band under the last whole row"). Three lines of a war chest's five stood in a frame as high
+ * as five, the room of two bare under the last (the same stills; the same test). Each line not shown closes by
+ * what it took of the frame as composed, its own foot less the foot of the line over it, and `restack` takes
+ * that up as it takes up a line that asks less: the frame ends as it did under its last line, and stands
+ * centred where the file holds no chest. Not here: a list in the file's own window, which ends on the last
+ * thing it shows (`ownWindow`), and the chest that pays the overflow's gold, whose frame comes ended under its
+ * last line with the note under it (src/ui/chest-extras.ts `withNote`).
+ */
+function closeLines(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, stood: Map<LayoutElement, number>): void {
+  rows.forEach((row, i) => {
+    const over = rows[i - 1];
+    if (row.hidden !== true || over === undefined) return;
+    const holder = [...each(elements)].find((el) => kids(el).includes(row));
+    if (holder === undefined || isPane(holder) || !kids(holder).includes(over)) return;
+    grew.set(row, stood.get(over)! - stood.get(row)!);
+  });
+}
+
 /** The rows of cards as they stand: from the top, each from the left. */
 function cardRows(cards: LayoutElement[]): LayoutElement[][] {
   const groups: LayoutElement[][] = [];
@@ -1637,6 +1680,9 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   const stood = new Map(rows.map((row) => [row, bottom(row)] as const));
   const grew = new Map<LayoutElement, number>();
   const gave = new Map<LayoutElement, number>();
+  // A file that holds more rows than the chest gives ranks: its cards shown stand in the middle of their row.
+  const noted = overlay.places.some((p) => p.kind === 'gold');
+  if (form !== null && !form.list) centreCards(elements, rows, rewards.length, noted);
   rows.forEach((row, i) => {
     const reward = rewards[i];
     if (reward === undefined) { row.hidden = true; return; }
@@ -1650,6 +1696,8 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     const m = /^hairline (\d+)$/.exec(el.name);
     if (m && Number(m[1]) >= Math.min(rows.length, rewards.length)) el.hidden = true;
   }
+  // The lines of a list that are not shown give their room back to the frame.
+  if (form?.list === true && !noted) closeLines(elements, rows, grew, stood);
   // A list's own window ends on the last thing it shows; on a file that holds no chest its frame stands centred in its room.
   if (form !== null && !form.list) stackCards(elements, rows, grew, gave, stood, file); else restack(elements, rows, grew, stood, form?.list === true ? { centred: chestOn(file.elements) === null } : null);
 
