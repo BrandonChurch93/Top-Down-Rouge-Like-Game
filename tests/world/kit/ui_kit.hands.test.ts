@@ -3,18 +3,23 @@
 // script from the approved pictures own pixels where you can"; his order of 2:55 PM MT, the state ribbon of a Level
 // Up card; his words of 3:42 and 3:57 PM MT: the three hands' pieces "yours to take under KIT 121 and to bind").
 //
-// Each is a row of its own BESIDE what stands, a WORKING PICTURE, NOT APPROVED, bound from the hand's own file as it
+// Each is a WORKING PICTURE, NOT APPROVED, bound from the hand's own file as it
 // lies in the hand's folder (no copy of it in the kit's folder):
-//   - `panel.frame.anew`: the panel's frame drawn anew from the approved kit sheet (the tools builder, his second
-//     take), the slices and the scale of the kept `panel.frame` as it ships, and what lies behind it the kept row's;
-//     the kept row stays as it is, and stays laid;
+//   - `panel.frame` (THE SWAP, the lead's ruling R56 of Dec 9, 2026, 4:53 PM MT: "the redraw of panel.frame takes the
+//     place of the faulty picture under the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha;
+//     no second row panel.frame.anew stands in the kit"): the panel's frame drawn anew from the approved kit sheet (the tools builder, his second
+//     take), in the place of the record's picture of that name (a fault: its joins), with the slices and the scale
+//     that picture shipped with, and what lies behind it the record's row's own; every screen that asks the row gets
+//     it, and it is of a run as before;
 //   - `well.lined`: the lined well of Settings and the save's screens (the scaffold builder), a frame that paints its
 //     own middle;
 //   - `ribbon.card`: the state tag of a Level Up card (the floors builder), made anew of the record's own picture of
 //     that name, whose row (a fault) the bound row keeps the words of;
 //   - `divider.plain`: the plain rule with no star (the scaffold builder), of the take of `divider.arm`.
-// NO RIDE HOLDS ONE YET: no code lays them, so each stands on NOT_DRAWN_YET and is of the menus until the rev that
-// lays it (KIT 107's rule); the table of a ride's base names each on the list of what is let go alone.
+// NO RIDE HOLDS ONE YET: no code lays them. Each that a screen of a ride waits for stands on NOT_DRAWN_YET and is of
+// the menus until the rev that lays it (KIT 107's rule), and the table of a ride's base names it on the list of what
+// is let go alone. `well.lined` waits on screens of the menus alone: it is of the menus by its own waiters, stands on
+// no list, and the table of a ride's base has no line of it.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -22,7 +27,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 
-const { HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, ROOT, SRC, build } = kitScript;
+const { HALVES, HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, RIDE_OVER, ROOT, SRC, build } = kitScript;
+/** The screens of a ride that is going on: the run half's, less those of a ride that is over (as tests/world/kit/ui_kit.let_go.test.ts reads them). */
+const going = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id).filter((s) => !(RIDE_OVER as string[]).includes(s));
 
 /** The limit of a test that reads the built kit, a carried file or decodes pictures (the lead's rule: a named number of its own). */
 const READS_MS = 60_000;
@@ -30,9 +37,11 @@ const READS_MS = 60_000;
 const MAKES_MS = 240_000;
 const KEPT = 'panel.frame';
 const ARM = 'divider.arm';
+/** The row whose picture is swapped (R56); the three others are rows new to the kit. */
+const SWAPPED = 'panel.frame';
 /** Each piece: its row, the hand's folder (from the repo's root), its file, the hand's record of it where he wrote one, the screens that wait for it, its script. */
 const HANDS = {
-  'panel.frame.anew': { folder: 'assets-src/ui-kit-hand/panel.frame', file: 'panel.frame.second.png', record: null, kind: 'frame', screens: null, checks: [['make.py', '--check']] },
+  'panel.frame': { folder: 'assets-src/ui-kit-hand/panel.frame', file: 'panel.frame.second.png', record: null, kind: 'frame', screens: null, checks: [['make.py', '--check']] },
   'well.lined': { folder: 'assets-src/ui-kit-hand/well.lined', file: 'well.lined.png', record: 'well.lined.json', kind: 'frame', screens: 'screens', checks: [['make.py', '--check']] },
   'ribbon.card': { folder: 'assets-src/ui-ribbon-card', file: 'ribbon.card.png', record: 'ribbon.json', kind: 'plate', screens: null, checks: [['make.py', '--check']] },
   'divider.plain': { folder: 'assets-src/ui-kit-hand/divider.plain', file: 'divider.plain.png', record: 'divider.plain.json', kind: 'plate', screens: null, checks: [['make.py', '--check']] },
@@ -42,7 +51,7 @@ const NAMES = Object.keys(HANDS) as Name[];
 
 type Part = { file: string; size: [number, number]; kind: string; caps?: number[]; slice?: Record<string, number>; slice_pt?: number; middle?: string; floor?: string; floor_inset_pt?: number; inner_shadow_pt?: number; status?: string; hold?: string; from?: string; face?: number[]; face_inset?: number[]; awaited_by?: string[]; asked_by?: string[]; fault?: string };
 type Bind = { piece: string; take: string; kind?: string; caps?: number[]; status?: string };
-type KitRow = { sha256: string; original: string; take?: string; record_row?: { status?: string; original?: string } };
+type KitRow = { sha256: string; original: string; take?: string; size?: [number, number]; record_row?: { status?: string; original?: string; source?: string; sha256?: string; slice_pt?: number; floor?: string; floor_inset_pt?: number; inner_shadow_pt?: number } };
 type Record_ = { kind: string; size: [number, number]; caps?: number[]; slice?: Record<string, number>; slice_pt?: number; middle?: string; status: string; screens?: string[] };
 
 const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
@@ -52,7 +61,7 @@ const kit = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { 
 const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 const recordOf = (name: Name): Record_ | null => (HANDS[name].record === null ? null : (JSON.parse(readFileSync(join(ROOT, HANDS[name].folder, HANDS[name].record!), 'utf8')) as Record_));
 
-describe('the four pieces of the hands, each a row beside what stands, a working picture not approved (KIT 121)', { timeout: READS_MS }, () => {
+describe('the four pieces of the hands, each a working picture not approved: the panel\'s frame in the place of the faulty one, three rows new (KIT 121)', { timeout: READS_MS }, () => {
   it('builds with no fault; each row is of the hand\'s own file as it lies in his folder, of his kind, not approved', () => {
     expect(made.faults).toEqual([]);
     for (const name of NAMES) {
@@ -84,22 +93,35 @@ describe('the four pieces of the hands, each a row beside what stands, a working
     }
   });
 
-  it('the panel\'s frame drawn anew has the kept frame\'s size, slices and scale as it ships, and what lies behind it is the kept row\'s; the kept row stays as it is', () => {
-    const anew = parts['panel.frame.anew']!;
-    const kept = parts[KEPT]!;
-    expect(anew).toBeDefined();
-    expect(anew.size).toEqual(kept.size);
-    expect(anew.slice).toEqual(kept.slice);
-    expect(anew.slice_pt).toBe(kept.slice_pt);
-    expect(anew.floor).toBe(kept.floor);
-    expect(anew.floor).toBeDefined();
-    expect(anew.floor_inset_pt).toBe(kept.floor_inset_pt);
-    expect(anew.inner_shadow_pt).toBe(kept.inner_shadow_pt);
-    expect(anew.middle).toBeUndefined();
-    // the kept row: still the record's, still a fault, another picture
-    expect(kept.status).toBe('fault');
-    expect(kept.file).not.toBe(anew.file);
-    expect((kept.asked_by ?? []).length).toBeGreaterThan(0);
+  it('THE SWAP: the panel\'s frame drawn anew stands under the ONE row panel.frame, in the place of the record\'s faulty picture, which leaves the pack; what lies behind it is the record\'s row\'s own', () => {
+    const row = parts[SWAPPED]!;
+    const held = kit[SWAPPED]!;
+    expect(row).toBeDefined();
+    // no second row: the name the lead struck stands nowhere in the register nor in the kit
+    expect(Object.keys(parts).filter((n) => n.startsWith(`${SWAPPED}.`))).toEqual([]);
+    expect(Object.keys(kit).filter((n) => n.startsWith(`${SWAPPED}.`))).toEqual([]);
+    // the row says what the record held: a fault, its picture kept under original/ as it came; and that picture ships no more
+    expect(held.record_row?.status).toBe('fault');
+    expect(held.record_row?.original).toMatch(/^original\//);
+    expect(held.original).not.toBe(held.record_row?.original);
+    expect(held.sha256).not.toBe(held.record_row?.sha256);
+    const faulty = createHash('sha256').update(readFileSync(join(ROOT, SRC, held.record_row!.original!))).digest('hex');
+    expect(faulty).toBe(held.record_row?.sha256);
+    // the frame is laid by the bind's own slices at the record's scale, a hollow frame over the record's floor
+    expect(row.size).toEqual(held.size);
+    expect(row.slice).toEqual((binds[SWAPPED] as Bind & { slice: Record<string, number> }).slice);
+    expect(row.slice_pt).toBe(held.record_row?.slice_pt);
+    expect(row.slice_pt).toBeDefined();
+    expect(row.floor).toBe(held.record_row?.floor);
+    expect(row.floor).toBeDefined();
+    expect(row.floor_inset_pt).toBe(held.record_row?.floor_inset_pt);
+    expect(row.inner_shadow_pt).toBe(held.record_row?.inner_shadow_pt);
+    expect(row.middle).toBeUndefined();
+    // every screen that asks the row gets it: asked by the carried layouts, held for a run, on no list of what is let go or laid by code
+    expect((row.asked_by ?? []).length).toBeGreaterThan(0);
+    expect(row.hold).toBe(HOLDS[0]);
+    expect(Object.keys(NOT_DRAWN_YET as Record<string, unknown>)).not.toContain(SWAPPED);
+    expect(Object.keys(LAID_BY_CODE as Record<string, unknown>)).not.toContain(SWAPPED);
   });
 
   it('the plain rule is of the arm\'s take; the card\'s ribbon stands in the place of the record\'s own picture of that name, a fault, and has a measured face', () => {
@@ -113,9 +135,9 @@ describe('the four pieces of the hands, each a row beside what stands, a working
     expect(row.face_inset?.length).toBe(['along', 'across'].length);
   });
 
-  it('NO RIDE HOLDS ONE YET: its screens wait for it, no code lays it, it is of the menus, and the table of a ride\'s base names it as let go alone', () => {
+  it('NO RIDE HOLDS ONE OF THE THREE NEW ROWS YET: its screens wait for it, no code lays it, it is let go at a land\'s load; and each a ride\'s screen waits for stands on the list and in the table of a ride\'s base as let go alone', () => {
     const table = readFileSync(join(ROOT, SRC, 'BASE-TABLE.md'), 'utf8').split('\n');
-    for (const name of NAMES) {
+    for (const name of NAMES.filter((n) => n !== SWAPPED)) {
       const row = parts[name]!;
       expect(row, name).toBeDefined();
       const laid = (LAID_BY_CODE as Record<string, { screens: string[]; what?: string }>)[name]!;
@@ -126,13 +148,20 @@ describe('the four pieces of the hands, each a row beside what stands, a working
       if (record?.screens !== undefined) expect([...laid.screens].sort(), name).toEqual([...record.screens].sort());
       expect(row.awaited_by, name).toEqual([...laid.screens].sort());
       expect(row.asked_by ?? [], name).toEqual([]);
-      const notYet = (NOT_DRAWN_YET as Record<string, { by: string; proof: string; until: string }>)[name]!;
-      expect(notYet, name).toBeDefined();
-      for (const word of ['by', 'proof', 'until'] as const) expect(notYet[word].length, `${name} ${word}`).toBeGreaterThan(0);
-      expect(row.hold, name).toBe(HOLDS.at(-1));
+      const notYet = (NOT_DRAWN_YET as Record<string, { by: string; proof: string; until: string }>)[name];
       const named = table.filter((line) => line.includes(row.file));
-      expect(named.length, name).toBe(1);
-      expect(named[0], name).toContain('NOT_DRAWN_YET');
+      expect(row.hold, name).not.toBe(HOLDS[0]);
+      if (laid.screens.some((s) => going.includes(s))) {
+        // a screen of a ride waits for it: let go by the list, and the table of a ride's base says so on its one line
+        expect(notYet, name).toBeDefined();
+        expect(row.hold, name).toBe(HOLDS.at(-1));
+        for (const word of ['by', 'proof', 'until'] as const) expect(notYet![word].length, `${name} ${word}`).toBeGreaterThan(0);
+        expect(named.length, name).toBe(1);
+        expect(named[0], name).toContain('NOT_DRAWN_YET');
+      } else {
+        // screens of the menus alone wait for it: of the menus by its own waiters, on no list
+        expect(notYet, name).toBeUndefined();
+      }
     }
   });
 
