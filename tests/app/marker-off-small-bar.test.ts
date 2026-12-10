@@ -174,7 +174,7 @@ function sweep(window: string, zoom: number): Bed {
     const [bare] = clearOfHud(inDrawOrder([], gold), hud, lay, state.view);
     // The cure: the bars the scene lists, of the bodies that carry a marker, as parts of the foot beside the HUD's elements.
     const bars = list.filter((o) => o.kind === 'health').map((o) => ({ id: o.id, x: o.x, y: o.y, size: o.size }));
-    const parts = smallBarParts(bars, markerBodies(state), frameInfo(HEALTH_FRAMES.track), settingNumber(FIELD_UNIT_SETTING), cam, lay);
+    const parts = smallBarParts(bars, markerBodies(state, row, cued), frameInfo(HEALTH_FRAMES.track), settingNumber(FIELD_UNIT_SETTING), cam, lay);
     const [marker] = clearOfHud(inDrawOrder([], gold), [...hud, ...parts], lay, state.view);
     const mark = recorder();
     layItem({ ...item }, Object.assign(mark.sink, { now: state.clock.tick + shareOf(state, STANDS_AT), pixelL: 1 / Math.max(win.width / cam.w, win.height / cam.h) }));

@@ -39,7 +39,7 @@ import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -1006,6 +1006,12 @@ export class Shaped extends Container {
     this.by = new AlphaMask({ mask: shape });
     this.addEffect(this.by);
   }
+  /** The shape, out of this holder and no longer its mask: the well of a bar is kept (`ScreenPainter.wellOver`); the holder is then let go. */
+  release(): Container {
+    this.removeEffect(this.by);
+    this.removeChild(this.shape);
+    return this.shape;
+  }
 }
 
 /**
@@ -1508,6 +1514,76 @@ function warm(renderer: unknown): void {
   });
 }
 
+/**
+ * A MASK OF LIGHT INSIDE A HOLDER UNDER A MASK OF LIGHT (the kit builder's sight of Dec 10, 2026, 6:09 AM MT:
+ * the Achievements of the Codex on the computer and the iPad stood with their rows over the header and the
+ * tabs; the Settings' rows the same). A list that is cut keeps its things in one holder under a mask of light
+ * (`Ended`); a bar's fill in it is held in its well by a second (`Shaped`, its shape no Sprite). The library
+ * draws such a shape into a picture of its own first, and when that is done it goes back to the surface at
+ * the top of its own stack, the canvas, and not to the picture the outer holder is being drawn into: its
+ * filters bind their picture and put nothing on that stack (READ in pixi.js 8.23.0: lib/filters/
+ * FilterSystem.mjs, `renderTarget.bind`; lib/rendering/mask/alpha/AlphaMaskPipe.mjs, `renderTarget.push` and
+ * `pop`; lib/rendering/renderers/shared/renderTarget/RenderTargetSystem.mjs, `pop`). So every thing of the
+ * list after its first fill was drawn straight on the canvas, cut by nothing and shifted by the holder's own
+ * corner. MEASURED on the built page (tests/app/page-check.mjs `only=cut`): 22 screens of 81 in the four
+ * windows drew outside their lists.
+ * THE MEND: on a renderer that draws a painter's root, what stood bound before a `push` is noted (the
+ * library's own `getBindState`), and after the matching `pop` it is bound again where the library went back
+ * to something else. Where the two are the same, as they are for every drawing that is not inside a filter,
+ * nothing more is done than the library does. Once a renderer; a renderer without these four calls is left
+ * as it is.
+ * PICK (no line of the plan names it; it is the painter's own): the library's fault is mended where it lies,
+ * for every holder under a mask in a holder under a mask, and the soft end of a list (row O1740) stays. The
+ * other way, a list with a fill in it cut hard as before O1740, would take the soft end from the Settings
+ * and the Achievements. To undo: this word; the 22 screens then stand as measured.
+ */
+export const TARGETS_MENDED = true;
+
+/** The library's keeper of the surface it draws into, as far as the mend reads it. */
+interface Targets {
+  readonly renderSurface: unknown;
+  getBindState(): { target: unknown };
+  bind(options: { target: unknown }): unknown;
+  push(...told: unknown[]): unknown;
+  pop(): unknown;
+  renderStart(...told: unknown[]): unknown;
+}
+
+/** The keepers that are mended: each once. */
+const MENDED = new WeakSet<object>();
+
+/** The mend of `TARGETS_MENDED`, laid on a renderer's keeper of its surfaces. */
+export function mendTargets(renderer: unknown): void {
+  if (!TARGETS_MENDED || typeof renderer !== 'object' || renderer === null) return;
+  const targets = (renderer as { renderTarget?: Targets | null }).renderTarget;
+  if (typeof targets !== 'object' || targets === null || MENDED.has(targets)) return;
+  MENDED.add(targets);
+  const { push, pop, bind, getBindState, renderStart } = targets;
+  if ([push, pop, bind, getBindState, renderStart].some((call) => typeof call !== 'function')) return;
+  /** What stood bound before each push that waits for its pop; null where nothing was bound yet. */
+  const stood: ({ target: unknown } | null)[] = [];
+  // A picture begins: the library empties its stack and pushes the root, which no pop follows.
+  targets.renderStart = function started(this: Targets, ...told: unknown[]): unknown {
+    stood.length = 0;
+    return renderStart.apply(this, told);
+  };
+  targets.push = function pushed(this: Targets, ...told: unknown[]): unknown {
+    stood.push(this.renderSurface === null || this.renderSurface === undefined ? null : getBindState.call(this));
+    return push.apply(this, told);
+  };
+  targets.pop = function popped(this: Targets): unknown {
+    const back = pop.call(this);
+    const was = stood.pop() ?? null;
+    return was !== null && was.target !== this.renderSurface ? bind.call(this, was) : back;
+  };
+}
+
+/** The first drawing of a renderer that draws a painter's root: its surfaces mended, its programs made. */
+function first(renderer: unknown): void {
+  mendTargets(renderer);
+  warm(renderer);
+}
+
 /** The layer's name of a word's copy that a guest is cut to, and its one whole colour (a mask is read by its light). */
 const SHAPE_LAYER = 'shape';
 const SHAPE_PAINT: Paint = { color: 0xffffff, alpha: 1 };
@@ -1527,6 +1603,18 @@ export class ScreenPainter {
   /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
+  /**
+   * THE WELL OF A BAR IS PUT TOGETHER ONCE AND KEPT (row O1664 of work/OWED.md; tests/ui/bar-well-kept.test.ts,
+   * floor reader 4's red): the shapes of the wells of the screen that stands, each in its holder (`wellsOn`),
+   * and between a screen let go and the one laid after it the shapes taken out of their holders, by the well
+   * they are the shape of (`wellsIdle`: the register's laying of it, whole, so a well in another place or of
+   * another size is another well). A bar that stands in the screen laid after takes its own shape again
+   * (`wellOver`); a shape no bar took is let go (`drain`).
+   */
+  private wellsOn: Shaped[] = [];
+  private wellsIdle = new Map<string, Container[]>();
+  /** The well a kept shape is the shape of, and the picture it was made with: a picture loaded anew makes a new shape. */
+  private readonly wellKept = new WeakMap<Container, { key: string; texture: Texture }>();
   /**
    * WHAT WAS MADE AHEAD OF A SCREEN (`ahead`): every word made then, on the stage or off it (`aheadWords`);
    * those of them that lie off the stage, by their label (`aheadIdle`); the fading grounds, by their keys of
@@ -1568,8 +1656,9 @@ export class ScreenPainter {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
     this.turn = kit.turn?.() ?? 0;
     PAINTERS.add(this);
-    // The renderer that draws this root makes the painter's programs at its first drawing (`PROGRAMS_BEFORE_A_RIDE`).
-    this.root.onRender = warm;
+    // The renderer that draws this root has its surfaces mended (`TARGETS_MENDED`) and makes the painter's programs
+    // (`PROGRAMS_BEFORE_A_RIDE`) at its first drawing.
+    this.root.onRender = first;
   }
 
   /**
@@ -1731,6 +1820,15 @@ export class ScreenPainter {
       if (child instanceof Faded || child instanceof Ended) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
       put(child);
     };
+    // The wells come out of their holders before the holders are let go with what they hold (O1664).
+    for (const holder of this.wellsOn) {
+      const shape = holder.release();
+      const key = this.wellKept.get(shape)!.key;
+      const idle = this.wellsIdle.get(key) ?? [];
+      idle.push(shape);
+      this.wellsIdle.set(key, idle);
+    }
+    this.wellsOn = [];
     for (const child of this.root.removeChildren()) free(child);
     this.holders = [];
     this.used.clear();
@@ -1834,7 +1932,9 @@ export class ScreenPainter {
       // multiplies the holder by the shape's alpha, so the two are made clear as one picture (a fill made clear
       // alone under a whole rim, or each made clear by itself, shows the track's dark row by the share it is clear).
       if (shape !== null && rim !== null) shape.alpha = item.alpha;
-      const inWell = shape !== null ? [new Shaped(shape, rim !== null ? [...made, rim.over()] : made)] : made;
+      const held = shape !== null ? new Shaped(shape, rim !== null ? [...made, rim.over()] : made) : null;
+      if (held !== null) this.wellsOn.push(held);
+      const inWell = held !== null ? [held] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
       const drawn = item.turn !== undefined ? [turned(item.about ?? { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 }, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
@@ -1867,10 +1967,12 @@ export class ScreenPainter {
       // A ground that fades round a middle: its own picture, made of bytes.
       if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
       if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
-      // A fill under its track's rim is painted whole in its grown box; the rim goes into its holder with it.
-      const rim = item.kind === 'rect' ? this.rimOver(item) : null;
-      const painted = item.kind === 'rect' ? this.painted(rim !== null ? { ...item, rect: rim.rect, alpha: 1 } : item) : null;
-      if (painted !== null) { add(item, painted, rim); continue; }
+      // A fill lies in its track as the track is drawn (`inTrack`), and under its track's rim it is painted whole
+      // in its grown box; the rim goes into its holder with it.
+      const fill = item.kind === 'rect' ? this.inTrack(item) : item;
+      const rim = fill.kind === 'rect' ? this.rimOver(fill) : null;
+      const painted = fill.kind === 'rect' ? this.painted(rim !== null ? { ...fill, rect: rim.rect, alpha: 1 } : fill) : null;
+      if (painted !== null) { add(fill, painted, rim); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
@@ -2141,11 +2243,19 @@ export class ScreenPainter {
       this.aheadIdle.set(label, kept);
     }
     this.pool.clear();
+    // A well no bar of the screen laid took again is let go (O1664: kept while its bar stands, no longer).
+    for (const list of this.wellsIdle.values()) for (const shape of list) shape.destroy({ children: true });
+    this.wellsIdle.clear();
     for (const [key, crop] of this.crops) {
       if (this.used.has(key)) continue;
       crop.destroy(false);
       this.crops.delete(key);
     }
+  }
+
+  /** A fill in its track as the track is drawn (`fillDrawn`), by the register this painter draws by. */
+  private inTrack<T extends Exclude<Item, { kind: 'text' }>>(item: T): T {
+    return fillDrawn(this.kit.register, item);
   }
 
   /**
@@ -2162,8 +2272,19 @@ export class ScreenPainter {
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
     const rim = rimOf(this.kit.register, track.piece, on);
     if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
+    // The well this bar had in the screen let go, made with the picture that stands, is its well again (O1664).
+    const key = JSON.stringify(laid);
+    const idle = this.wellsIdle.get(key);
+    const at = idle?.findIndex((one) => this.wellKept.get(one)!.texture === texture) ?? -1;
+    if (idle !== undefined && at !== -1) {
+      const [kept] = idle.splice(at, 1);
+      // The strength a fill under a rim laid on it is the laying's, not the well's (`add`).
+      kept!.alpha = 1;
+      return kept!;
+    }
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
+    this.wellKept.set(shape, { key, texture });
     return shape;
   }
 
@@ -2635,6 +2756,8 @@ export class ScreenPainter {
     // A guest is its owner's: taken out before the root is let go with all it holds.
     for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);
     this.guests.clear();
+    // The wells that stand are let go with the root, in their holders.
+    this.wellsOn = [];
     this.root.destroy({ children: true });
   }
 }
@@ -2684,6 +2807,29 @@ function boxDrawn(register: KitRegister, piece: Piece | undefined, rect: Rect): 
   if (lay(register, piece, rect).kind !== 'slices') return rect;
   const to = wholeBox(rect);
   return to === rect || lay(register, piece, to).kind !== 'slices' ? rect : to;
+}
+
+/**
+ * A FILL LIES IN ITS TRACK AS THE TRACK IS DRAWN (tests/ui/fill-whole-px.test.ts, tests/ui/fill-in-track-walk.test.ts;
+ * the kit builder's finding of Dec 10, 2026: one dark row of the track's floor under a full slider's fill, since
+ * the tracks stand on whole pixels). The composer gives a fill the well of its track's box as the box came
+ * (./compose.ts); the track, the shape of its well and its rim are drawn on the box of whole pixels
+ * (`boxDrawn`). So the fill is laid from the one well into the other, side for side: a side on the well's wall
+ * stands on the wall as drawn (and is grown under the rim there, `fillUnder`), and a bar's own end stands at
+ * its own share of the run. The item itself where it names no track, or its track is drawn on its box as it came.
+ */
+export function fillDrawn<T extends Exclude<Item, { kind: 'text' }>>(register: KitRegister, item: T): T {
+  const track = trackOf(item);
+  if (track === undefined) return item;
+  const on = boxDrawn(register, track.piece, track.rect);
+  if (on === track.rect) return item;
+  const from = wellOf(register, track.piece, track.rect);
+  const to = wellOf(register, track.piece, on);
+  if (!(from.width > 0) || !(from.height > 0)) return item;
+  const across = (x: number): number => to.x + ((x - from.x) / from.width) * to.width;
+  const down = (y: number): number => to.y + ((y - from.y) / from.height) * to.height;
+  const [x, y] = [across(item.rect.x), down(item.rect.y)];
+  return { ...item, rect: { x, y, width: across(item.rect.x + item.rect.width) - x, height: down(item.rect.y + item.rect.height) - y } };
 }
 
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */

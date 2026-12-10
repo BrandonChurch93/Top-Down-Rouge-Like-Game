@@ -81,6 +81,18 @@ function planButton(action: string): string {
 const placeOf = (cap: string, family?: string): number => { const place = padPlace(cap, family); if (place === null) throw new Error(`the cap "${cap}" is on no button the reader knows`); return place; };
 /** Confirm and Back: `A` and `B`, fixed (l.309). */
 const CONFIRM = placeOf(planButton('Confirm')), BACK_BUTTON = placeOf(planButton('Back'));
+/** The faces of the right cluster by where they sit, in the standard mapping (W3C Gamepad, "Standard Gamepad": buttons[0] the bottom one, [1] the right, [2] the left, [3] the top). */
+const FACE: Readonly<Record<string, number>> = { south: PAD.a, east: PAD.b, west: PAD.x, north: PAD.y };
+/**
+ * The place of Confirm's button or of Back's in a family of caps, as the plan says it: the face the family's
+ * cell names (l.268: the Nintendo's "`A` (east face) confirms and the button marked `B` (south face) goes
+ * back"), else the place of the row's Xbox label (l.269). No family: the Xbox's.
+ */
+function fixedOf(action: 'Confirm' | 'Back', family?: string): number {
+  const cell = family === undefined ? undefined : table?.rows.find((r) => r[0] === action)?.[table.header.findIndex((h) => h.includes(`\`${family}\``))];
+  const face = /\((\w+) face\)/.exec(cell ?? '')?.[1];
+  return face !== undefined && FACE[face] !== undefined ? FACE[face] : placeOf(planButton(action));
+}
 /** The D-pad, fixed (l.309), by the standard mapping's own names (src/app/inputs/gamepad.ts, PAD). */
 const D_PAD = [PAD.up, PAD.down, PAD.left, PAD.right];
 
@@ -357,13 +369,16 @@ describe('the reader of the controller reads every row of its list from what the
         // With no slot listening no button is handed.
         for (const g of PAD_GROUNDS) expect(fresh(placeOf(cap, caps), g, bindings).map(kindOf), `${moment}: ${cap} on the ${g.name}, no slot listening`).not.toContain('heard');
       }
-      // l.309: A confirms and B is the way back (the capture's cancel), whatever listens.
-      expect(freshHeard(CONFIRM, bindings), `${moment}: A while a slot listens`).toEqual([{ kind: 'confirm' }]);
-      expect(freshHeard(BACK_BUTTON, bindings), `${moment}: B while a slot listens`).toEqual([{ kind: 'back' }]);
+      // l.309: A confirms and B is the way back (the capture's cancel), whatever listens; each on the face its
+      // family gives it (l.268: the Nintendo's two change places. MOVED Dec 10, 2026 by this file's writer:
+      // these two expects held the Xbox's faces in every family, against l.268).
+      const confirm = fixedOf('Confirm', caps), back = fixedOf('Back', caps);
+      expect(freshHeard(confirm, bindings), `${moment}: A while a slot listens`).toEqual([{ kind: 'confirm' }]);
+      expect(freshHeard(back, bindings), `${moment}: B while a slot listens`).toEqual([{ kind: 'back' }]);
       // The D-pad and the stick move the focus, as on any page; a button whose cap the reader knows no word of is nobody's.
       for (const place of D_PAD) expect(freshHeard(place, bindings).map(kindOf), `${moment}: the D-pad's button ${place} while a slot listens`).toEqual(['focus']);
       expect(readPad(new PadReader(), pad([], { x: 1, y: 0 }), false, false, bindings, true).intents.map(kindOf), `${moment}: the stick while a slot listens`).toEqual(['focus']);
-      const bare = PLACES.filter((place) => !places.includes(place) && place !== CONFIRM && place !== BACK_BUTTON && !D_PAD.includes(place as never));
+      const bare = PLACES.filter((place) => !places.includes(place) && place !== confirm && place !== back && !D_PAD.includes(place as never));
       for (const place of bare) expect(freshHeard(place, bindings), `${moment}: the button ${place}, of no cap, while a slot listens`).toEqual([]);
       console.log(`remap-pad-played: ${moment}: handed to a slot: ${borne.join(' ')}; never: A, B, the D-pad, the stick, the places ${bare.join(' ')}`);
     }

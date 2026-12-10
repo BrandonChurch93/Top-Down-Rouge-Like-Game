@@ -74,6 +74,31 @@ export function placesFor(on: { list?: string; reach?: number; across?: { list: 
 }
 
 /**
+ * WHERE THE LISTS STAND AFTER A PRESS (rows O65 and O2663 of work/OWED.md; THE RULE, the screens app builder's
+ * word of Dec 10, 2026, 8:40 AM MT: "the pressed thing is brought whole into its list's view after the press"):
+ * the places once the window of the control PRESSED, as the screen is composed after the press, has been moved
+ * to show it whole, each way it moves (`placesFor`, the road the keys' focus moves a list by), or null where
+ * nothing moves: the control stands whole, lies in no list, or the screen that stands holds it no more (the
+ * press opened another). A press may lay a list anew under the pointer: an arrow of the Settings' Text size
+ * row steps the size, the rows above it grow, and the row pressed lay under the list's foot, both its arrows
+ * out of reach (game-plan/GAME-PLAN-settings.md l.18: "Every setting takes effect immediately without restart";
+ * l.297: "tap a stepper's arrow"); a chip of a row that pans, pressed while the row's edge cut it, stayed cut
+ * (game-plan/LEAD-RULINGS.md l.334, LR247 (19): "the chosen chip is brought into view"; game-plan/rulings/
+ * LR489.md l.454, (107) (b): "The lit chip is brought whole into view and clear of the fade"). The page asks it
+ * once after a press, of the screen as it then stands, whichever device pressed.
+ * PICK (no line of the plan names where a list stands after a press that lays its rows anew): the least move
+ * that shows the control pressed whole, as the focus is followed; the pointer is not followed (the arrow
+ * pressed may stand elsewhere than under it). To undo: ask nothing after a press.
+ */
+export function pressedAt(
+  id: string,
+  controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number } }[],
+  at: Readonly<Record<string, number>>,
+): Record<string, number> | null {
+  return placesFor(controls.find((control) => control.id === id), at);
+}
+
+/**
  * WHERE THE PLACES STAND AS A SCREEN OPENS, whichever device leads: each window that moves by its file's own
  * word (a map: `Scroll.place`) is stood where the control PICKED in it asks (`Control.picked`: the plaque of
  * the land the knight stands on, as the World Map opens; its `reach` and its `across`, which src/ui/compose.ts

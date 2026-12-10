@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=parts]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=parts | only=cut]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -119,7 +119,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' || only === 'parts' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' || only === 'parts' || only === 'cut' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -615,7 +615,12 @@ try {
     await page.keyboard.up('KeyD');
     say(again.screen === 'hud' && again.count === underPauseUp.count + 1 && again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: resumed, the key pressed again steers; the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
 
-    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down, it steers when the ride comes back.
+    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down when
+    // the ride comes back, the stick is anew where it rests and steers nothing, and slid back to where it first
+    // landed it leans that way (rows O1874, O1929: the lead's pick of Dec 6, 2026, 6:48 PM MT, "it anchors the
+    // stick anew where it rests"; src/app/inputs/touch.ts `anew`; tests/app/stick-anew-check.mjs holds it whole).
+    // Until the cure of those rows this part held the stick's middle kept through the hand (the lean of before the
+    // hand steered again at once); floor reader 10's whole run on 1bfb3ea9 met that reading red, Dec 10, 9:45 AM MT.
     const finger = (type, id, at) => run(({ type, id, at }) => {
       const canvas = document.getElementById('stage');
       const r = canvas.getBoundingClientRect();
@@ -641,12 +646,15 @@ try {
     const moved = await lastSteer();
     await run(() => { window.game.pressControl('card:0'); window.game.advance(3); });
     const resumed = await lastSteer();
-    await finger('pointerup', FIRST, LEAN);
+    await finger('pointermove', FIRST, LAND);
+    await run(() => window.game.advance(2));
+    const slidBack = await lastSteer();
+    await finger('pointerup', FIRST, LAND);
     await run(() => window.game.advance(2));
     const lifted = await lastSteer();
     say(leaning.last.x > 0 && opened.screen === 'level_up' && opened.count === leaning.count + 1 && opened.last.x === 0 && opened.last.y === 0 && moved.count === opened.count
-      && resumed.screen !== 'level_up' && resumed.count === opened.count + 1 && resumed.last.x === leaning.last.x && lifted.count === resumed.count + 1 && lifted.last.x === 0,
-      `devices: the finger on the stick through a hand: no steer off the ride, the steer again when the ride comes back: ${JSON.stringify({ leaning, opened, moved, resumed, lifted })}`);
+      && resumed.screen !== 'level_up' && resumed.count === opened.count && slidBack.count === resumed.count + 1 && slidBack.last.x < 0 && lifted.count === slidBack.count + 1 && lifted.last.x === 0 && lifted.last.y === 0,
+      `devices: the finger on the stick through a hand: no steer off the ride; the ride back, the finger at rest steers nothing (the stick anew where it rests, O1874); slid back to its first landing it leans that way; lifted, it stops: ${JSON.stringify({ leaning, opened, moved, resumed, slidBack, lifted })}`);
     // A finger that went down on a control never becomes the stick.
     await run(async () => { await window.game.draw(); });
     await finger('pointerdown', SECOND, zone.pause);
@@ -1047,6 +1055,97 @@ try {
       say(retryAt !== null && fell.screen === 'defeat' && held === 'defeat' && lifted === 'defeat' && fresh !== 'defeat' && p.faults.length === 0,
         `defeat: a thumb held on the ride where Retry will stand, through the moment, and lifted on Defeat is no press; a tap there is one: ${JSON.stringify({ fell, held, lifted, fresh, faults: p.faults.length })}`);
       await p.context.close();
+    }
+  }
+  // WHAT A LIST'S WINDOW CUTS STAYS CUT ON THE CANVAS (the kit builder's sight of Dec 10, 2026, 6:09 AM MT, on
+  // the head 3f875a44: the Achievements of the Codex on the computer and the iPad stood with its rows over the
+  // header and the tabs, out of the pane; game-plan/LEAD-RULINGS.md LR363: "a list longer than its box scrolls"
+  // inside that box). The composing was whole and no test of it could see the fault: the library drew the rows
+  // after the first bar's fill straight on the canvas (src/ui/paint.ts, `mendTargets`). So this part reads the
+  // canvas itself. In each window, on the first moment of each screen that carries a list which moves up and
+  // down and is longer than its box (the page's door `lists()`): the canvas is read, the wheel is turned over
+  // the list's middle by half the list's height, and the canvas is read again. Above the list's top and under
+  // its foot, in the rows of the canvas no list of the screen stands in, NO PIXEL MAY DIFFER: what moves with a
+  // list is inside its window. A list's rows here are its box and one soft end's length over and under it (the
+  // page's door names the length, `soft`): at an end that cuts nothing the painter's mask reaches that far, so
+  // that the glow of a lit row and a row's shadow stand whole past the box (src/ui/paint.ts `endBands`); MEASURED
+  // on the upright phone, Upgrades at its top: the lit first row's glow stands 21 px over the list's box. The canvas is read twice before the wheel as well: a page that does not stand
+  // still there (a part that plays) is a NOTE and is not judged. No number of the game is typed: the boxes
+  // are the page's.
+  if (only === null || only === 'cut') {
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    const oneScreen = process.argv.find((a) => a.startsWith('screen='))?.slice('screen='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      await page.evaluate(async () => { await window.showcase.ready; });
+      /** The canvas as drawn now, the lists of the screen laid, and where the canvas stands on the page. */
+      const read = async () => {
+        const got = await page.evaluate(async () => {
+          await window.game.draw();
+          const c = document.getElementById('stage');
+          const r = c.getBoundingClientRect();
+          return { lists: window.game.lists(), url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
+        });
+        return { ...got, picture: decodePng(new Uint8Array(Buffer.from(got.url.split(',')[1], 'base64'))) };
+      };
+      /** The rows of the canvas no list of the screen stands in (a list's box and its soft end's reach, grown to whole pixels), and the pixels of them that differ between two readings. */
+      const differ = (a, b, lists) => {
+        if (a.picture.width !== b.picture.width || a.picture.height !== b.picture.height) return { rows: 0, pixels: -1, first: null };
+        const { width, height, data } = a.picture;
+        // The soft end's length the page names of a list a thing of which is cut (`soft`), the longest of them.
+        const reach = Math.max(0, ...lists.map((l) => l.soft ?? 0));
+        let rows = 0;
+        let pixels = 0;
+        let first = null;
+        for (let y = 0; y < height; y += 1) {
+          if (lists.some((l) => y >= Math.floor(l.y - reach) && y < Math.ceil(l.y + l.height + reach))) continue;
+          rows += 1;
+          for (let x = 0; x < width; x += 1) {
+            const i = (y * width + x) * 4;
+            if (data[i] === b.picture.data[i] && data[i + 1] === b.picture.data[i + 1] && data[i + 2] === b.picture.data[i + 2] && data[i + 3] === b.picture.data[i + 3]) continue;
+            pixels += 1;
+            if (first === null) first = { x, y };
+          }
+        }
+        return { rows, pixels, first };
+      };
+      const moments = await page.evaluate(() => window.game.moments());
+      const done = new Set();
+      let judged = 0;
+      for (const m of moments) {
+        const [id, moment] = m.split('/');
+        if (done.has(id) || (oneScreen !== null && id !== oneScreen)) continue;
+        const ok = await page.evaluate(([i, mo]) => { try { window.game.openScreen(i, mo); return window.game.screen().id === i; } catch { return false; } }, [id, moment]);
+        if (!ok) continue;
+        const rest = await read();
+        const list = rest.lists.find((l) => l.axis === 'y' && l.over > 0) ?? null;
+        if (list === null) continue;
+        done.add(id);
+        const again = await read();
+        const still = differ(rest, again, rest.lists);
+        if (still.pixels !== 0) { console.log(`page-check: NOTE  ${name}: cut: ${m} does not stand still before the wheel (${still.pixels} pixels differ outside its lists): not judged`); continue; }
+        // The pointer rests at the canvas's corner at both readings and stands over the list only to turn the
+        // wheel: what a pointer lights as it rests on a row (and what a screen says of the row it rests on) is
+        // then the same in both.
+        await page.mouse.move(rest.left, rest.top);
+        const hovered = await read();
+        await page.mouse.move(rest.left + (list.x + list.width / 2) * rest.kx, rest.top + (list.y + list.height / 2) * rest.ky);
+        await page.mouse.wheel(0, (list.height / 2) * rest.ky);
+        await page.mouse.move(rest.left, rest.top);
+        const turned = await read();
+        const now = turned.lists.find((l) => l.name === list.name) ?? null;
+        if (now === null || now.at === list.at) { console.log(`page-check: NOTE  ${name}: cut: ${m}: the wheel did not move the list ${list.name}: not judged`); continue; }
+        const past = differ(hovered, turned, [...hovered.lists, ...turned.lists]);
+        judged += 1;
+        if (stills && past.pixels !== 0) for (const [word, got] of [['before', hovered], ['after', turned]]) writeFileSync(`${out}/cut--${name}--${id}--${moment}--${word}.png`, Buffer.from(got.url.split(',')[1], 'base64'));
+        say(past.pixels === 0 && faults.length === 0, `${name}: cut: ${m}: the list ${list.name} wheeled from ${list.at} to ${now.at}: outside the rows of its lists (${[...hovered.lists, ...turned.lists].map((l) => `${l.name} ${l.axis} ${Math.round(l.x)},${Math.round(l.y)} ${Math.round(l.width)}x${Math.round(l.height)} soft ${l.soft === undefined ? 'none' : Math.round(l.soft)}`).filter((w, i, all) => all.indexOf(w) === i).join('; ')}; ${past.rows} rows of the canvas) ${past.pixels} pixels differ${past.first === null ? '' : `, the first at ${past.first.x}, ${past.first.y}`}${faults.length ? `; faults: ${faults.join('; ').slice(0, 200)}` : ''}`);
+      }
+      say(judged > 0, `${name}: cut: ${judged} screens with a list longer than its box were wheeled and judged`);
+      await context.close();
     }
   }
   // The scroll bar (LEAD-RULINGS.md l.391, LR304: "on touch it shows the place only and the list is dragged, and
