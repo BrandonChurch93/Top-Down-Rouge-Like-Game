@@ -1,5 +1,40 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## FOUR MEASURES FOR THE KEEPER, NO FILE CHANGED: O2761 (TWO TESTS ON THE RUNNER'S OWN LIMIT), O2767 (THE PHIAL'S RECORD BEHIND ITS RIDE), O1836 (THE TEST THAT HOLDS THE HAND BEHIND THE BANISH PANEL), O1930 (THE WORKING SHEET OF THE STILL ON THE WAY BACK). Dec 10, 2026, 12:20 to 12:37 PM MT, written 12:37 PM MT (clock read)
+
+All on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (a detached checkout of it for O2767, O1836 and O1930; O2761 on 25dae110, which changes neither file). No rev: nothing committed but this report. The knight's painter ran the keys-laid tool on his seat (his mail of 12:26 PM MT, STATED): `--check` exit 0 with the same counts as mine, the test 103 passed and 7 expected fail; he takes the pick of the Node rides. The lead's tb177 (12:29 PM MT): 25dae110 is listed for the round after; nothing more is owed on it.
+
+### 1. O2761: tests/engine-math.test.ts (14 tests) and tests/no-clock.test.ts (2) name no limit
+
+- OWNERS. engine-math: the core math builder. MEASURED: the file's plain `git log` is one commit, 23c104fa9, first held by 11ce303bf, a merge into agent/core-math. STATED: kit/PROGRESS.md item 9 lends him the file by name. no-clock: the scaffold builder. MEASURED: one commit, 49753f556, landed by 7d78749bf "Merge agent/scaffold". STATED: that the branch is his, by its name.
+- TIMES, MEASURED: three runs of each file alone, `npx vitest run tests/<file> --reporter=json`, 12:22:01 to 12:22:42 PM MT, exit 0 each. engine-math: the worst test 4.5 ms, the 14 together 10 ms; its walk of src/sim and bots (231 files) is in the describe's body and under no test's limit (the file 926 ms, 95% import). no-clock: "finds the source files" 2.0, 2.0, 2.2 ms; "finds none of them" 819, 846, 862 ms (884 files of src read inside the test).
+- A LIMIT IS OWED for both (neither holds `testTimeout` or `setConfig`, MEASURED by rg). no-clock is the one at risk: by the figure STATED in tests/tools/picture-helpers.test.ts (1,163 ms alone, 7,566 ms in a whole run that was not alone) 862 ms comes to about 5,600 ms.
+- PICK, the owners' to refuse: 60,000 ms for both, as the tools' tests name it.
+
+### 2. O2767: tests/world/bodies/ice-phial.test.ts l.90 is red on main alone
+
+- MEASURED: `npx vitest run tests/world/bodies/ice-phial.test.ts`, alone, 12:25:47 to 12:25:54 PM MT, exit 1: 1 failed, 9 passed, at l.90. The record expects the ride at 295,483 bytes, sha256 3faf7081c086c2a9…; main's file is 294,409 bytes, 5d7a66ecdfc4a953….
+- WHOSE: the record assets-src/body-ice/proof/phial-measures.json is the bodies' builder's. MEASURED: its plain `git log` is six commits, each with a subject of the bodies; the newest d110b53a7 (Dec 8, 5:01 PM MT). STATED: the owner, by the subjects and the folder.
+- WHICH COMMIT, MEASURED by `git log` of src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json and `git rev-parse <commit>:<path>`: the ride's blob stood (d0620932) from 964db58cf through the record's d110b53a7; the capture's 74e6bfdaf (Dec 9, 10:25 PM MT, "the stored rides anew on the joined head of round B2") made it anew first (blob 34df23d6, 293,150 bytes); the capture's 94f5b7b09 (Dec 10, 3:04 AM MT, round C) made the bytes main holds (blob b86a500c). The record was made anew after neither.
+- NOT MEASURED: the bytes of the blob d0620932 (not in my clone, not fetched), so that it is the record's 295,483 is read from the order of the commits alone.
+
+### 3. O1836: the test of main that holds the hand behind the Banish panel
+
+- tests/ui/level-banish-hand.test.ts. MEASURED: `npx vitest run tests/ui/level-banish-hand.test.ts --reporter=verbose`, alone on main, 12:26:04 to 12:26:18 PM MT, exit 0, 4 passed of 4; its second test is "every card behind the panel says the player's own card in its place, whichever card is asked for".
+- ON THE BUILT PAGE: NONE. STATED: tests/app/banish-panel-check.mjs holds Back, the ring and the caps on the page, and no line of it holds the cards behind the panel. NOT RUN by me.
+
+### 4. O1930: the working sheet, by the app's builder's YES (12:28 PM MT) and his word that my reading of before beside after is his
+
+- MEASURED: `npm run build` on main, alone, 12:26:25 to 12:27:03 PM MT, exit 0; dist 1,013 files, 160,878,186 bytes (the prober's figures of main's own). `node tests/app/way-back-check.mjs --stills=out/work/stills/way-back-o1930`, alone, 12:30:27 to 12:36:26 PM MT, exit 0, last line `way-back: PASS`, 52 PASS lines, 0 FAIL, software drawing; 16 stills.
+- THE SHEETS, by `node tools/sheet.mjs`, three across (at rest before the press, the wait after it, the menu), Defeat over Victory: out/work/sheets/way-back-o1930/way-back-ipad.png (3136 by 1628, sha256 03543df5e4d8…) and way-back-phoneUpright.png (1834 by 2648, sha256 94e4976b0a11…), each with its record beside it. Not committed (out/work is not tracked).
+- THE STILLS DIFFER, by the check's own count of the still of the wait beside the still at rest: Defeat iPad 17,396 of 3,145,728 dots, Defeat upright phone 449 of 3,013,524, Victory iPad 11,366, Victory upright phone 484; in each, 0 dots that were not black at rest are black on the way back.
+- MEASURED beside it: the still `pressed-rising` of the second visit is the same bytes as the still `back` in each of the four (sha256 equal), so it is not laid on the sheet.
+- JUDGED BY NO SEAT: the look is the lead's. NOT MADE: a BEFORE from a page built before the cure (c8cd11acc), by its owner's word not wanted.
+
+### Disk
+
+1,660 MB free after the build (156 MB), the stills (80 MB) and the sheets (12 MB): 60 MB over the line of a whole build. Nothing removed.
+
 ## THE GUARD OF THE BOOT MARK NAMES ITS OWNER (O1932), AND A TOOL THAT SAYS WHICH KEYS OF A LORD'S PART THE GAME EVER LAYS (THE KNIGHT'S PAINTER'S O1704 WITH O1650; THE KEEPER'S NEW ROW O2758). Dec 10, 2026, written 12:15 PM MT (clock read)
 
 Two heads, both over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, neither landed.
