@@ -6,6 +6,15 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## ROUND B1 LANDED: the two leaves drawn anew, chest.281 out of the count, 17 of the 74 lines stand; the list at its nineteenth text (Dec 9, 2026, 6:49 PM MT, clock read)
+
+- ORDER, STATED: the lead's mail of 6:26 PM (sm16): round B1 is on main `c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0`; draw the two leaves anew over it; do not merge main under without need (the disk).
+- DONE: free disk said first (3,048 MB); that main fetched by its full sha and checked out by itself, no merge; `npm run build` exit 0; the sheet (four windows) and the second leaf (computer, upright phone) drawn anew and sent to the lead at 6:43 PM; text 19 of the list at `eb9b1cdc02be58e5dfb2b66118110bad7278af7c` (the list and the two leaf scripts, which take the main's name as an argument); the lead mailed at 6:48 PM.
+- MEASURED by me: the new leaves against the old pixel by pixel: the second leaf, no cell differs; the sheet, one cell, in the edge of a boss's name only. The register at that main: the four weapons of the sample say built, `level.rider` says fallback. The judged tapes of the computer and the upright phone reach a real chest and end on the real Victory: on the chest's summary the pointed rule is laid (chest.281, told by eye on the stills). The door `openScreen` shows a moment unbound: the old divider stands there pixel for pixel.
+- STATED: G2's words on chest.283 (by code at main, not met on level 1, cured in his head) and on his struck file (it turns `tests/tools/parts.test.ts` l.307 red; passed by me to the keeper of what is owed at 6:39 PM, whose test it is).
+- NOT RUN: no test of the repo. NOT MEASURED: a real Defeat, Pause, Settings or Banish prompt (no judged tape of level 1 reaches one); the iPad and the sideways phone on the real chest (running).
+- OPEN: the measure of the page's list and of the two views on this main (running); G3's hour for banish_confirm.78 and evolve_fuse_choice.145 (asked 6:47 PM); the owners' heads of tonight (KIT 121 at 7:30 PM, G's head about 7:30 PM, the latest about 10:00 PM); the four stills and the one final mail when the list is whole; O1882 and O1554.
+
 ## MEASURED AGAIN ON THE NEW MAIN (round A landed): F1 is gone; the list stands at its eighteenth text, 18 of the 74 lines still stand (Dec 9, 2026, 6:05 PM MT, clock read)
 
 - ORDER, STATED: the lead's mails of 5:27 PM (sm14: Brandon has picked the Title's lettering, take 1) and 5:44 PM (sm15: main is `29327d4d17f780b551a3475fda78c420125915fb`, round A landed; round B1 lands next).
