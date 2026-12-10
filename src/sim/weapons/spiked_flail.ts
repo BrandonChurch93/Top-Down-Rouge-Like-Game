@@ -5,7 +5,7 @@
 // Attack speed shortens the circle; Area scales chain and ball.
 import { cos, sin } from '../../core/math';
 import { CLOCKWISE, stepSeconds } from '../contract/index';
-import type { Json, JsonObject } from '../contract/index';
+import type { JsonObject } from '../contract/index';
 import { addRot, beat, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, show, strikeProps, TURN, wrap } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial, sized } from './shapes';
@@ -16,7 +16,13 @@ export function flailStep(f: Fire, periodRow: number): number {
 }
 
 /**
- * One tick of balls on a chain: each ball's swept path this tick against every foe, under the re-hit gate.
+ * Where a ball keeps its re-hit gate in the weapon's own state. The first ball's keeps the name the one gate
+ * had, so the state of a weapon of one ball (ranks 1 to 5, the Comet Flail) is as it was.
+ */
+const gateName = (ball: number): string => (ball === 0 ? 'gate' : `gate${ball}`);
+
+/**
+ * One tick of balls on a chain: each ball's swept path this tick against every foe, under that ball's re-hit gate.
  * `onHit` lays what the weapon lays. Shared with the Comet Flail.
  */
 export function swing(f: Fire, periodRow: number, balls: number, chain: number, ballRadius: number, damage: number, onHit: (e: ReturnType<typeof foes>[number], basis: number, x: number, y: number) => void): void {
@@ -25,10 +31,14 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
   const before = ownNumber(f.own, 'angle', facing);
   const after = before + flailStep(f, periodRow);
   f.own['angle'] = after % TURN;
-  const gate = (f.own['gate'] ??= {}) as JsonObject;
   const gateTicks = f.ctx.ticks(num('weapon_rehit_gate_s'));
-  for (const id of Object.keys(gate)) if ((gate[id] as number) <= f.now) delete gate[id];
   for (let b = 0; b < balls; b++) {
+    // The re-hit gate is a ball's own (BALANCE-weapons.md l.84, "a weapon shape that stays live (Flail ball,
+    // glaive, stone) cannot hit the same foe twice inside this time"; l.266, "one hit per ball pass"; the
+    // lead's ruling of Dec 9, 2026, 3:57 AM MT, "the gate keyed by ball and foe"): one ball's hit shuts no
+    // other ball out.
+    const gate = (f.own[gateName(b)] ??= {}) as JsonObject;
+    for (const id of Object.keys(gate)) if ((gate[id] as number) <= f.now) delete gate[id];
     const turn = (b * TURN) / balls;
     const x0 = at.x + cos(before + turn) * chain;
     const y0 = at.y + sin(before + turn) * chain;
@@ -52,7 +62,6 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
       onHit(e, result.basis, x1, y1);
     }
   }
-  f.own['gate'] = gate as Json;
 }
 
 function tick(f: Fire): void {
