@@ -139,7 +139,7 @@ describe('the four pieces of the hands, each a working picture not approved: the
     expect(ribbon.take).toBe(ribbon.record_row?.original);
     const row = parts['ribbon.card']!;
     expect(row.face?.length).toBe(['left', 'top', 'right', 'bottom'].length);
-    expect(row.face_inset?.length).toBe(['along', 'across'].length);
+    expect(row.face_inset?.length).toBe(['top', 'bottom'].length); // pipeline/art/ui_kit.mjs: px IN from the picture's top and bottom to the flat face
   });
 
   it('NO CODE LAYS ONE OF THE THREE NEW ROWS YET, its screens wait for it: the one a ride\'s screen waits for and that stays let go stands on the list and in the table of a ride\'s base as let go alone; the one taken off ahead is of a run and the table counts it; the one of the menus alone stands on no list', () => {

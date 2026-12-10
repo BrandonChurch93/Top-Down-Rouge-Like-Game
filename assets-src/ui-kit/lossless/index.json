@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12187465,
-  "bytes": 8646500,
+  "from_bytes": 12154915,
+  "bytes": 8624814,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -1173,18 +1173,6 @@
       "size": [
         238,
         238
-      ]
-    },
-    "kit/ribbon.card.png": {
-      "ships": "kit/ribbon.card.webp",
-      "file": "lossless/kit/ribbon.card.webp",
-      "from_sha256": "905b142d86e0b7726c20055efe30dd68bce84833c0a46d05c82e850c7179105c",
-      "from_bytes": 32550,
-      "sha256": "74248d859800a885f89e45b9da63ff6a381ada7682ec163761147f2a453c30bb",
-      "bytes": 21686,
-      "size": [
-        555,
-        108
       ]
     },
     "kit/ring.medallion.png": {

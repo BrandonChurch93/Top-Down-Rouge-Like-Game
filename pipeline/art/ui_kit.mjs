@@ -755,7 +755,6 @@ export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.som
  */
 export const TALL_TABLE = 'src/ui/tail-plates.json';
 const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the hold menus, your pick: rows and files stay"), and the kit builder\'s mending of 1:39 PM MT (five pictures)';
-const KIT_121_RULED = 'the rule of this list (' + A_RULED + '), kept for rows that came after it: the lead\'s word of Dec 9, 2026, 4:26 PM MT, "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET"';
 export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
@@ -775,7 +774,11 @@ export const NOT_DRAWN_YET = {
   // ONE of the three new rows: `well.lined` waits on screens of the menus alone (Settings and the save's screens), so it is let go at a
   // land's load by its own waiters and this list, which is of the pictures a RIDE's screen waits for, has no word on it. (The panel's
   // frame drawn anew is no new row: R56, under the one row panel.frame.) tests/world/kit/ui_kit.hands.test.ts.
-  'ribbon.card': { by: KIT_121_RULED, proof: 'a card of the Level up hand says its state on pill.dark.plain (the carried layouts of level_up); no row of the register names this one and no file of code under src does', until: 'the composer lays a card\'s state tag as this picture' },
+  // (KIT 127: `ribbon.card`, the state tag of a Level up card, set here by KIT 121, is taken off BEFORE the binder's piece joins: the
+  // screens app builder's ask of Dec 9, 2026, 10:18 PM MT, for level_up.131, "`ribbon.card` off NOT_DRAWN_YET, THE CHILD FIRST": his
+  // src/ui/binders/level_up.ts will name the row, and the Level up hand opens in a ride. The lead's precedent of KIT 111, 120c and 121:
+  // "YES, the child first". It is held for a run as its waiter holds it; the base of a ride grows by it, and
+  // assets-src/ui-kit/BASE-TABLE.md counts it. No row of the hands stands on this list now.)
   // (`divider.plain`, the plain rule: no row of this list from the rev that brings it. It is taken off BEFORE the composer's piece
   // joins, by the third screens helper's ask of Dec 9, 2026, 5:14 PM MT for evolve_fuse_choice.146, a screen of a ride: "Have
   // `divider.plain` off NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT: "YES, the child first". It is held for
