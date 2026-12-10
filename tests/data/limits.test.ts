@@ -4,7 +4,7 @@
 // ITS OWN [...] none stands on vitest's own 5,000"; the least is 60,000 ms where a test reads a pack, a carried
 // file or the made data, and 240,000 ms where it rides the game's own loop.
 //
-// WHY A GUARD: MEASURED Dec 10, 2026, on a1cf2b22: of the 903 tests of this folder three stood on vitest's own
+// WHY A GUARD: MEASURED Dec 10, 2026, on 2cebcc85: of the 903 tests of this folder three stood on vitest's own
 // limit, each in a file whose other tests name theirs (first-level-end-in-play, gold-runner-in-play,
 // weapon-mark-colour-in-play): a limit left off one test of a file is seen by no reading of the file's head.
 //

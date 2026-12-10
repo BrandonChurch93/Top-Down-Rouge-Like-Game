@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 12:10 PM MT: three tests of tests/data stood on vitest's own 5,000 ms; each now names its limit, and a guard asks vitest what it holds for every test of the folder. The data set does not move.
+
+**Why.** STATED (the lead's rule of Dec 4, 2026, 1:22 AM MT, as tests/ui/patience.test.ts on the tools' builder's head quotes it): "A TEST'S TIME LIMIT IS A NAMED NUMBER OF MILLISECONDS OF ITS OWN [...] none stands on vitest's own 5,000". MEASURED here on 2cebcc85 by asking vitest itself (every file loaded, no body run): of the tests of tests/data three held 5,000 ms, each in a file whose other tests name theirs: tests/data/first-level-end-in-play.test.ts l.474, tests/data/gold-runner-in-play.test.ts l.54, tests/data/weapon-mark-colour-in-play.test.ts l.61. The three are mine (my commits of Dec 7). Found while reading the keeper's rows O2630 and O2631 (the same fault in tests/app), not asked by anyone.
+
+**What.** `tests/data/limits.test.ts`: vitest is started over tests/data in a process of its own with a name pattern no test bears, and each test says the limit it would run under; none may be under 60,000 ms. The way is the screens' guard's (tests/ui/patience.test.ts, not on main), written anew here; it holds no kept list. The three tests take the named limit their own files already hold (`RUNS_THE_LOOP_MS`, `RUNS_THE_LOOP_MS`, `DECODES_PICTURES_MS`).
+
+**MEASURED.** Red first (the commit before this one), the file alone: 1 failed, 1 passed of 2; 905 tests in 145 files asked, 3 under 60,000 ms. After: 0 under. `node --test pipeline/tests/` 327 of 327; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts in one run alone: 147 files, 921 passed (the guard 34 s beside the list, 23 s alone).
+
+**PICKS.** PICK: the least is 60,000 ms for every test of the folder, the rule's figure for a test that reads a carried file or the made data; a test of this folder that rides the loop keeps its own 240,000. To undo: the guard's file out. PICK: the guard asks tests/data alone. The same asking shows 14 tests of tests/engine-math.test.ts and 2 of tests/no-clock.test.ts on 5,000 ms: not my files, named to the keeper, not touched.
+
+**NOT DONE.** `node --test pipeline/tests/` is node's own runner and names no limit: not looked at.
+
 ## Dec 10, 2026, 11:51 AM MT: A CLAIM OF MINE SET RIGHT: the list of the settings no file names held two names with no reading on a1cf2b22 (the two of the Revive ring); two rows cure it. Beside it: two pieces handed to their owners, and what the lists will ask at the laying together. The data set does not move.
 
 **Why.** MEASURED here on a1cf2b22: `node pipeline/settings-unread.mjs` printed "Names the list cannot place that have no reading (2)": `revive_prompt_ring_across_L` and `revive_prompt_ring_points`, the two settings of the piece of 10:55 AM. Seven blocks of this report say "the three unread lists exit 0", which is true of the exit codes and says nothing of the counts; my notes of the morning say "unread 0", and by them my mail to the lead of 11:21 AM named the lists clean (its words are not before me: STATED): for this list that was WRONG from the piece of 10:55 AM on. I read the count of one list (the data's offers) and the exit of the other two. The list is no gate (its own first lines), so no test was red.
