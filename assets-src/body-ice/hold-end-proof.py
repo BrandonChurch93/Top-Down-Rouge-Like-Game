@@ -16,8 +16,9 @@ telling's first tick, every tick on which the ice stands farthest to a side, the
 game lays it; `calm`: under Reduce Motion (the calm hold, the telling's first tick, the middle and the end of its
 one still change, the hold's last tick). `built`: with the pack made of assets-src as it is (the painted pieces);
 `code`: with a book without the pieces (the ice of code).
-NOT THE LEVEL: the scene's item of a held body does not say the hold's two ticks yet (asked of the lead for
-kit/REQUESTS.md on Dec 9, 2026, 8:08 PM MT): the stills are the dev page's.
+IN THE LEVEL since kit/REQUESTS.md R212 (the scene builder's head 61656132: a held living body's item says
+`heldSince` and `heldUntil`; tests/world/bodies/hold-end-scene.test.ts). These stills are still the dev page's,
+on chosen places of the floor; cuts of the level's own window in a telling are on the thaw's sheet (thaw-ride-proof.py).
 
 THE PROOF, on the stills themselves; the script STOPS and writes no sheet when one fails:
 - NO POP: the telling's first tick IS the calm hold, pixel for pixel, with motion and under Reduce Motion;
@@ -179,8 +180,8 @@ def main():
         f"from nothing on its first tick to {round(100 * hold['reach'])} in 100 of the ice's box's width on its last; the body, its shadow, its wash and its rim stand. Every second body's ice goes the other way first (by the body's id), so a pack that tells on one tick does not go one way as one. Nothing is added, tinted or flashed; no piece leaves. "
         f"UNDER REDUCE MOTION nothing moves: the ice thins once, in {hold['easeTicks']} ticks (the plan's named fade of GAME-PLAN-settings.md l.103), to {round(100 * hold['fadeFrom'])} in 100 of its held strength, the strength its plain fade begins at, and stays so to the hold's end.",
         "Under each still with motion: how far the ice stands aside of its place on that tick, in px of the window, as the game's own code says it (+ to the right; of five, the first body's from the left). Under Reduce Motion: the ice's strength.",
-        "BUILT OR NOT: the code is BUILT on this tree and tested (tests/world/bodies/hold-end.test.ts). IT IS NOT IN THE LEVEL YET: a held body's item does not say the hold's first tick and its end (asked of the lead for kit/REQUESTS.md on Dec 9, 2026); "
-        "until it does the ice of every hold stands still, as before. These stills are the bodies' dev page's; none is a cut of the level's window. The giants' and the lords' painters do not tell yet. No sound. The frame time is not measured here: the telling lays no picture more than the hold.",
+        "BUILT OR NOT: the code is BUILT on this tree and tested (tests/world/bodies/hold-end.test.ts). IT IS IN THE LEVEL: a held living body's item says the hold's first tick and its end (kit/REQUESTS.md R212, the scene builder's head 61656132, merged under this tree; tests/world/bodies/hold-end-scene.test.ts rides a hold on the scene's own items). "
+        "These stills are the bodies' dev page's; none is a cut of the level's window (those are on the thaw's sheet). The giants' painters do not say whether motion is on: their ice tells by the still change, never a shake, with the option on or off. No sound. The frame time is not measured here: the telling lays no picture more than the hold.",
         "THE PIECES are those of the hold (assets-src/body-ice, cut from the tool's second take; a generated WORKING picture, NOT APPROVED: Brandon has not seen it). No take was made for the telling.",
         f"THE FLOOR IS BUILT: land 1's painted floor as the game's own window draws it at the run's first tick (seed {said['seed']}), cut at the palest and the darkest place of each window's still. Made on {main_word}.",
         f"MEASURED before the sheet was written: NO POP: the telling's first tick is the calm hold, pixel for pixel, in every row; {pairs} pairs of stills each differ pixel for pixel (neighbours of a row; each later tick against the calm hold); "
