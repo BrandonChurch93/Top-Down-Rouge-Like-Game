@@ -39,7 +39,8 @@
 import { describe, expect, it } from 'vitest';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
-import type { Enemy, Vec } from '../../../../src/sim/contract/index';
+import { wholeOf } from '../../../../src/sim/contract/index';
+import type { Enemy, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { half, makeEliteBed, PLAYS, polar } from './bed';
 import type { EliteBed } from './bed';
 
@@ -102,6 +103,22 @@ function watchOf(bed: EliteBed): { casts: Cast[]; note: () => void } {
     was = bag.card;
   };
   return { casts, note };
+}
+
+/**
+ * How far along the ground's x a shape reaches: the test's own measure, apart from the hand's. A cone's is
+ * taken as its whole circle's (never less than the cone's own): it is asked only of what must lie INSIDE a
+ * window; a lane's and a disk's are their own.
+ */
+function farX(shape: Hazard['shape']): number {
+  const s = wholeOf(shape);
+  if (s.kind === 'circle') return s.x + s.r;
+  if (s.kind === 'capsule') return Math.max(s.x0, s.x1) + s.r;
+  if (s.kind === 'box') {
+    const len = Math.hypot(s.hx, s.hy);
+    return s.x + Math.abs(s.hx) + (len > 0 ? Math.abs(s.hy / len) * s.w : 0);
+  }
+  return s.x + s.rOuter;
 }
 
 /** The rider is put `off` from the body's own feet: where a knight who rides with him is, wherever the body steps. */
@@ -374,6 +391,60 @@ describe('a second card "after" the first: once the first has been made in this 
         bed.step(1, watch.note);
       }
       expect(watch.casts.filter((c) => c.card === first).map((c) => c.began), `${f.first} begun into the wall`).toEqual([]);
+      expect(watch.casts.filter((c) => c.card === second).length, `${f.second} begun with no ${f.first.split(',')[0]} ever made`).toBeGreaterThan(1);
+    }, LIMIT_MS);
+  }
+
+  /**
+   * THE PICK'S OTHER HALF, THE VIEW (the lead, 10:00 PM MT: "YES, with one thing owed, a test for the view"):
+   * "the first card's own When does not hold" is read as: the first may not begin where the body stands, by
+   * all the hand asks of its place, and one of those is its shape whole in view (ENEMIES-behaviours.md l.37,
+   * "A tell starts only when the full hurt shape is readable"). A knight where both ranges hold, the lane
+   * clear, the window cut across the first card's lane past the second card's shape, no card made before:
+   * the second comes. How far each card reaches is read off what it lays on the tick it begins, each in the
+   * bed's own window, the knight on the ground's x: the first with him where both ranges hold, the second
+   * with him at the feet (the first test of the four: neither the lane nor the view is asked there). The
+   * window is laid anew about the body on every tick, as the wall is.
+   */
+  for (const f of FREED) {
+    it(`${f.elite}, a knight where both ranges hold and the lane is clear, the window cut across the lane of ${f.first.split(',')[0]} past the shape of ${f.second.split(',')[0]}, no card made before, meets ${f.second.split(',')[0]}`, () => {
+      const far = Math.min(eliteNumber(f.first, 'range_L'), reach(f.second));
+      const both: Vec = { x: half(least(f.first) + far), y: 0 };
+      const feet: Vec = { x: half(least(f.first) + least(f.second)), y: 0 };
+      /** How far past the body's feet, along the ground's x, the card that begins first on a bed reaches, the knight `where`. */
+      const reachOf = (where: Vec, heading: string): number => {
+        const bed = makeEliteBed(f.elite);
+        const watch = watchOf(bed);
+        ride(bed, watch, () => beside(bed, where), () => watch.casts.length === 0, `${heading} begins`);
+        expect(bed.cards[watch.casts[0]!.card]!.heading).toBe(heading);
+        const laid = bed.hazards().filter((h) => h.phase !== 'spent');
+        expect(laid.length, `${heading} lays a shape on the tick it begins`).toBeGreaterThan(0);
+        return Math.max(...laid.map((h) => farX(h.shape))) - bed.e.pos.x;
+      };
+      const lane = reachOf(both, f.first);
+      const shape = reachOf(feet, f.second);
+      const bed = makeEliteBed(f.elite);
+      const paint = bed.data.number('mark_paint_outset_L');
+      expect(lane, 'the first card\'s lane reaches past the second card\'s shape as it is painted').toBeGreaterThan(shape + paint);
+      const first = at(bed, f.first);
+      const second = at(bed, f.second);
+      const watch = watchOf(bed);
+      // The window's right side: half way between the second card's paint and the lane's end. Its other sides
+      // stand off the body by the lane's whole length and as much again: clear of everything either lays.
+      const cut = half(shape + paint + lane);
+      const wide = lane + lane;
+      const ticks = long(bed);
+      for (let i = 0; i < ticks; i++) {
+        beside(bed, both);
+        const v = bed.state.view;
+        v.w = wide + cut;
+        v.h = wide + wide;
+        v.x = bed.e.pos.x + half(cut - wide);
+        v.y = bed.e.pos.y;
+        v.base = { w: v.w / v.zoom, h: v.h / v.zoom, hudTop: 0 };
+        bed.step(1, watch.note);
+      }
+      expect(watch.casts.filter((c) => c.card === first).map((c) => c.began), `${f.first} begun with its lane cut by the window`).toEqual([]);
       expect(watch.casts.filter((c) => c.card === second).length, `${f.second} begun with no ${f.first.split(',')[0]} ever made`).toBeGreaterThan(1);
     }, LIMIT_MS);
   }

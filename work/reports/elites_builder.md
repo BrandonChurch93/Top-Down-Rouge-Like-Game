@@ -2,6 +2,27 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 58, first half: the view's half of pick 1 held by a test (Dec 9, 2026, 10:09 PM MT, clock read)
+
+THE ORDER (the lead, 10:00 PM MT, his ld2k): "Pick 1 (for these four the second card waits on the first only
+on a step the first can begin): YES, with one thing owed, a test for the view, which you name HELD BY NO
+TEST." No src in this sha; the cure is 30a669db as it stands.
+
+THE TEST: tests/sim/enemies/elites/second-card-after-first.test.ts, four tests more (37 in all), one for each
+of the four (Bile-Belly Troll, Obsidian Scarab-Guard, Dread Champion, Huntsman of the Glade): a knight where
+BOTH cards' ranges hold and the lane is clear, the window cut across the first card's lane past the second
+card's shape, no card made before, meets the SECOND card. How far each card reaches is read off its own
+hazards on the tick it begins on a twin bed (the first with the knight where both hold, the second with the
+knight at the feet); the window (State.view) is relaid about the body on every tick with its far side half
+way between the second's shape (with the data's mark_paint_outset_L) and the first lane's end. No number of
+the game typed.
+MEASURED (10:02 PM MT, the file alone, niced): 37 passed as the cure stands; tsc --noEmit exit 0. RED FOR ITS
+OWN REASON with src/sim/enemies/elites/play.ts changed for one run to the pick's "to undo" form (the first
+card's `when` asked alone, no view, wall or lane): 8 failed, 29 passed: the four wall tests and the four
+view tests, each "begun with no <first> ever made: expected 0 to be greater than 1"; play.ts put back (git
+status: the test file alone modified).
+NOT RUN for this half: the folder, the lands, the stored rides (no src moved), the whole npm test, build.
+
 ## ELITES 57, the stored rides: none moves (Dec 9, 2026, 9:50 PM MT, clock read)
 
 Of the cure's ONE sha 30a669dbbf0c0b0bf1e671eba12b441f5fa9bdd7 (the entry below). No src in this sha.
