@@ -116,7 +116,8 @@ function isGroundLook(it: DrawItem): boolean {
   // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
   // By the look, or by the look and the kind of the shape (kinds.ts, SHAPES_ON_THE_GROUND: the Cathedral's smoke),
   // or by the look where the shape says no word (GROUND_LOOKS_WHERE_NO_WORD: the Stormward Snares' snare).
-  return it.kind === 'shape' && isGroundShape(it.look, it.shape, it.what) && it.noCap !== true;
+  // A snare that has sprung is none: it is listed over the bodies, outside the layer (kinds.ts, isSprungSnare).
+  return it.kind === 'shape' && isGroundShape(it.look, it.shape, it.what, it.state) && it.noCap !== true;
 }
 
 /** True for an item of the list that is the Censer's smoke (kinds.ts, isSmokeLook): of the ground looks. */

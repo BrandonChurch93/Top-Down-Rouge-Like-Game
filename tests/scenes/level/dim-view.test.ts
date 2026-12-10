@@ -20,7 +20,7 @@ import { shotClearL } from '../../../src/scenes/level/in-mark';
 import { GROUND_SHAPE_LOOKS, SHAPES_ON_THE_GROUND, groundAlphaMax, isGroundShape, isSmokeLook, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { lookFor, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, ofTheCap, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, groundPhase, ofTheCap, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 let viewModule: ViewModule;
@@ -66,7 +66,7 @@ const listed = (): WorldPainter => Object.assign((item: Parameters<WorldPainter>
 function shape(state: State, id: number, weapon: string, x: number, y: number): WeaponShape {
   const tick = state.clock.tick;
   const circle: AnyShape = { kind: 'circle', x, y, r: R };
-  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape: circle };
+  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: groundPhase(weapon), shape: circle };
   state.shapes.push(sh);
   return sh;
 }

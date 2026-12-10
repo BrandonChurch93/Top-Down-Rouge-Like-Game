@@ -1965,13 +1965,38 @@ export const SHAPES_ON_THE_GROUND: readonly (readonly [look: string, shape: AnyS
 export const GROUND_LOOKS_WHERE_NO_WORD: readonly string[] = ['stormward_snares'];
 
 /**
+ * THE SNARE THAT HAS SPRUNG LEAVES THE GROUND (the effects' painter's ask of Dec 9, 2026, 6:32 PM MT, sent
+ * direct by the lead's fx29 of 6:26 PM MT: "a snare springs because a body stands in it and the scene lays
+ * the snare in the ground looks' layer under the bodies, so the shut trap, its burst and the Maw's pull lie
+ * under the foe it bit"; "a shape of the look iron_snares whose state is neither `tell` nor `armed` ... listed
+ * OVER the bodies, as before your ground row; the waiting snare stays on the ground"; "The same would hold
+ * for a Stormward snare with no word once it springs"). The looks whose snare it is; the phases a snare
+ * waits in are the rules' (src/sim/weapons/iron_snares.ts: a tell until it arms, armed after; once sprung it
+ * says neither).
+ * Over the bodies it is in no capped layer: the plan's most of a ground effect (game-plan/BALANCE-weapons.md
+ * l.1211, "snares") is held by its painter itself (his word; tests/world/effects/snares.test.ts).
+ * PICK (Rule 24; his pick taken): by the state the item carries, so that a snare kept after it left the
+ * rules' list lies where it last lay. To undo: empty this list; a sprung snare lies on the ground again.
+ */
+export const SNARES_SPRUNG_OVER_THE_BODIES: readonly string[] = ['iron_snares', 'stormward_snares'];
+/** The phases a snare waits in on the ground (WeaponShape.phase). */
+export const SNARE_WAITS: readonly string[] = ['tell', 'armed'] satisfies readonly WeaponShape['phase'][];
+
+/** True for a snare of those looks, a shape that says no word, in a state that is none of its waiting ones. */
+export function isSprungSnare(look: string, what: string | undefined, state: string): boolean {
+  return what === undefined && SNARES_SPRUNG_OVER_THE_BODIES.includes(look) && !SNARE_WAITS.includes(state);
+}
+
+/**
  * True for a weapon's shape that lies on the ground: by its look alone (GROUND_SHAPE_LOOKS), by its look
  * and the kind of its shape (SHAPES_ON_THE_GROUND), or by its look where the shape says no word
  * (GROUND_LOOKS_WHERE_NO_WORD). The kind and the word are the rules' own (WeaponShape.shape.kind,
  * WeaponShape.what), as the item keeps them (DrawItem.shape, DrawItem.what); asked without a kind, by the
- * look alone, a look of the pairs and a look of the words is no ground look.
+ * look alone, a look of the pairs and a look of the words is no ground look. Asked with the state the item
+ * carries, a snare that has sprung is none (isSprungSnare); asked without, the answer is the look's.
  */
-export function isGroundShape(look: string, kind?: string, what?: string): boolean {
+export function isGroundShape(look: string, kind?: string, what?: string, state?: string): boolean {
+  if (state !== undefined && isSprungSnare(look, what, state)) return false;
   if (GROUND_SHAPE_LOOKS.includes(look)) return true;
   if (kind === undefined) return false;
   if (what === undefined && GROUND_LOOKS_WHERE_NO_WORD.includes(look)) return true;
