@@ -32,7 +32,14 @@ It writes proof/motion-bound-sheet.json.
 THE OTHER TWO WINDOWS (the iPad, the sideways phone), a second sheet of the same make: the four runs with
 `--windows ipad,phoneSideways` into folders of their own, and `MOTION_WINDOWS=ipad,phoneSideways` before the cuts and
 before this script, with a folder of cuts, a faults' file and a file of what is seen of its own. It writes
-proof/motion-bound-sheet-ipad-phoneSideways.json and leaves the first sheet's pages be."""
+proof/motion-bound-sheet-ipad-phoneSideways.json and leaves the first sheet's pages be.
+
+ANOTHER RIDE (the first sheets' own fault: "one ride straight up the screen"): the four runs with `--toward 1` (the
+knight rides aslant, up and to the right: the view moves along both axes of the screen) or `--toward 1,2` (sideways, to
+the right), and `MOTION_RIDE=aslant` or `MOTION_RIDE=sideways` before this script, with a folder of cuts, a faults' file
+and a file of what is seen of its own. The script holds the ride's word to the way the view moved in the stills' own
+facts (asserted) and writes proof/motion-bound-sheet-<ride>.json and pages that name the ride; without MOTION_RIDE it is
+as it was and holds that the view moved straight up or down."""
 import json, os, sys
 sys.dont_write_bytecode = True
 import numpy as np
@@ -54,7 +61,14 @@ MARK = 'The bounded step of sharpening while the view moves'
 # The sheet of the two windows of Dec 9 keeps its names; a sheet of other windows (MOTION_WINDOWS, read by proof_motion.py) says so.
 DEC9 = list(WINDOWS) == ['wide', 'phoneUpright']
 OTHERS = '' if DEC9 else 'the other two windows, '
-RECORD = 'motion-bound-sheet.json' if DEC9 else f"motion-bound-sheet-{'-'.join(WINDOWS)}.json"
+# THE RIDE of a sheet: straight up the screen unless MOTION_RIDE names another (the stills' run rode it: --toward).
+RIDES = {'': ('', 'straight up the screen (toward the middle of the first two pillars)', lambda dx, dy: dx == 0 and dy != 0),
+         'aslant': ('the knight riding aslant, ', 'ASLANT, up and to the right (toward the second pillar, --toward 1): the view moves along both axes of the screen at once', lambda dx, dy: dx != 0 and dy != 0),
+         'sideways': ('the knight riding sideways, ', 'SIDEWAYS, to the right (toward the middle of the second and the third pillar, --toward 1,2): the view moves along the screen\'s width alone', lambda dx, dy: dx != 0 and dy == 0)}
+RIDE = os.environ.get('MOTION_RIDE', '')
+assert RIDE in RIDES, f'MOTION_RIDE names no ride of this script: {RIDE}'
+RIDING, RIDE_SAID, RIDE_HOLDS = RIDES[RIDE]
+RECORD = 'motion-bound-sheet' + (f'-{RIDE}' if RIDE else '') + ('' if DEC9 else f"-{'-'.join(WINDOWS)}") + '.json'
 KEEPS = 0.8                        # the script's own, no number of the game: the bound's mean step is at least this share of the mild's
 FIRST = pm.SHOWN[0]                # the step shown at true size; the change shown is from it to the next
 
@@ -92,6 +106,7 @@ def main():
                 for c in r[k]['cuts']:
                     assert pm.sha_of(c['file']) == c['sha256'], (v, w, k, c['step'], 'the cut is not the file its record names')
                     pics[(v, w, k, c['step'])] = np.asarray(Image.open(os.path.join(ROOT, c['file'])).convert('RGB'))
+            assert all(RIDE_HOLDS(dx, dy) for dx, dy in r['bound']['the_view_moves_a_step_px']), (v, w, 'the view did not move as the ride of this sheet is named', RIDE or 'straight', r['bound']['the_view_moves_a_step_px'])
             steps = [c['step'] for c in r['bound']['cuts']]
             n_diff = [int((pics[(v, w, 'mild', s)] != pics[(v, w, 'bound', s)]).any(axis=2).sum()) for s in steps]
             assert min(n_diff) > 0, (v, w, 'a cut of the bound and of the mild step are equal px for px')
@@ -112,7 +127,7 @@ def main():
 
     def said(v, w):
         r = numbers['views'][v][w]; f, c, sh, sp = r['mean_step_between_neighbours'], r['mean_change_of_a_px_between_two_steps'], r['the_change_as_a_share_of_the_step'], r['spread_over_all_steps']
-        return (f"{VIEWS[v]}, {WINDOWS[w]}: {r['px_a_L']} px of the window a L, one px of the tile drawn over {r['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px; ticks {r['ticks'][0]} to {r['ticks'][-1]}, the view moves {abs(r['the_view_moves_a_step_px'][0][1])} px a step; "
+        return (f"{VIEWS[v]}, {WINDOWS[w]}: {r['px_a_L']} px of the window a L, one px of the tile drawn over {r['one_px_of_the_tile_is_drawn_over_px_of_the_window']} px; ticks {r['ticks'][0]} to {r['ticks'][-1]}, the view moves {abs(r['the_view_moves_a_step_px'][0][1])} px a step{'' if not RIDE else f" up or down and {abs(r['the_view_moves_a_step_px'][0][0])} px sideways"}; "
                 f"MEAN STEP between neighbours: the mild step {f['mild']}, the bound {f['bound']} of 255 ({f['bound_times_mild']} times); MEAN CHANGE of a px of the followed ground between two steps: the mild step {c['mild']}, the bound {c['bound']} ({c['bound_times_mild']} times), "
                 f"pair by pair the mild step {c['mild_each_pair']}, the bound {c['bound_each_pair']}; that change as a share of the step: {sh['mild']}, {sh['bound']}; the spread of a px over all the steps: {sp['mild']}, {sp['bound']}.")
 
@@ -120,6 +135,7 @@ def main():
         return [
             ('A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number), MY OWN LIST FIRST', fault),
             ('WHAT THIS IS, AND ITS WHOLE QUESTION', "THE GRASS OF LAND 1 WHILE THE VIEW MOVES, with the dark side of its step of sharpening BOUNDED (the tile in use on this tree) beside the MILD step as it was, at the Walled Courtyard (LA1.3), the knight riding, at steps of the rules one after the other, at the whole view and at the closer start. "
+             + ('' if not RIDE else f"THIS SHEET'S RIDE IS {RIDE_SAID} (held to the stills' own facts); the sheets before it rode straight up the screen, and \"one ride straight up the screen\" was their own fault. ") +
              "WHY: the mild step got this look on Dec 9 before its pack (the lead's word: \"MOTION ... if the grass shimmers as the view moves, lower the step\"); the bound (row O2763: no px darker than the darkest px the plain picture has one px round it) changes the tile again. The question: does the bounded grass shimmer (flicker, pop) more than the mild grass as the view moves. "
              "A sheet of stills cannot show motion itself: it shows the SAME PATCH OF GROUND at one step at true size, the change of that patch to the next step as a picture, and the measure. THE RIGHT PANELS ARE THE GAME'S OWN FILES on this tree; the left panels are drawn with the mild tile as it was, in a folder of out/ and in no pack of the game."),
             ('WHICH PIECE IS A TAKE AND WHICH IS BY SCRIPT', f"NO TAKE WAS MADE FOR THIS SHEET: takes made 0, kept 0. THE GRASS: the take floor_base_t9 (generated, model {pm.MODEL_BASE}, its bytes untouched; base takes made 14, in use 1, none approved), joined and cast by script (assets-src/floor-la1/make.py). "
@@ -138,7 +154,7 @@ def main():
              "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.")
     p35.OUT = os.path.join(HERE, 'proof')
     for old in os.listdir(p35.OUT):
-        if MARK in old and any(f', {SHORT[w]}, ' in old for w in WINDOWS): os.remove(os.path.join(p35.OUT, old))
+        if MARK in old and any(f', {SHORT[w]}, ' in old for w in WINDOWS) and all((word[0] in old) == (word is RIDES[RIDE]) for word in RIDES.values() if word[0]): os.remove(os.path.join(p35.OUT, old))
 
     def pair(make, label, why):
         row = [(label(k), make(k), []) for k in ORDER]
@@ -157,7 +173,7 @@ def main():
             blocks.append((f"{VIEWS[v]}: ITS CHANGE TO THE NEXT STEP, by script", pair(lambda k: Image.fromarray(chg(k)).convert('RGB'), lambda k: f"{WORD[k]}; mean change of a px over all pairs {c[k]} of 255", (v, w, 'change'))))
         width = max(2 * 28 + sum(p.width for _, p, _ in row) + 14 * (len(row) - 1) for _, rs in blocks for row in rs)
         for h_, _ in blocks: assert p25.font(23, True).getlength(h_) <= width - 2 * 28, ('a heading is wider than its page', h_)
-        title = f"Dusk Knight - Working - {MARK}, beside the mild step as it was, LA1.3, step by step, {OTHERS}page {n + 1} of {len(WINDOWS)}, {SHORT[w]}, {main_said}"
+        title = f"Dusk Knight - Working - {MARK}, beside the mild step as it was, LA1.3, step by step, {RIDING}{OTHERS}page {n + 1} of {len(WINDOWS)}, {SHORT[w]}, {main_said}"
         p35.page(title, under, legend(w), blocks, title, numbers)
     json.dump(numbers, open(os.path.join(p35.OUT, RECORD), 'w'), indent=1)
     for v in VIEWS:

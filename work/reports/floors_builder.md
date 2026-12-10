@@ -2,6 +2,21 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 3:49 PM MT: THE BOUNDED GRASS IN MOTION ON TWO MORE RIDES (ASLANT, SIDEWAYS), TWO SHEETS; THE SAMPLE'S KEEPER'S ASK ANSWERED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- TAKEN UP by the lead's fb29 and fb36 (the next open thing of my own record): every sheet of the bound in motion named its own fault, one ride straight up the screen. No row of the keeper's list under my name stands on nothing (read at main 57b00891); he was asked at 3:24 PM to name one.
+- WHAT WAS MADE: `assets-src/floor-la1/proof_motion_bound.py` reads MOTION_RIDE and asserts the stills rode as named; two sheets of two pages each (the computer, the upright phone), `proof/motion-bound-sheet-aslant.json`, `-sideways.json`, their faults' and seen files; the section on top of assets-src/floor-la1/RECIPE.md holds the commands, the pages' bytes and sha256 and every figure.
+- MEASURED (eight runs on the tree da2325a1, niced, one at a time, 3:33 to 3:45 PM MT by the logs' stamps; asserted by the script): in every pair of steps the bound's mean change of a px is no greater than the mild step's, and its spread no greater. Mild to bound (times), of 255: ASLANT whole wide 5.634 to 5.172 (0.918); whole phoneUpright 6.73 to 6.086 (0.904); closer wide 0.462 to 0.425 (0.92); closer phoneUpright 0.744 to 0.67 (0.901). SIDEWAYS whole wide 5.781 to 5.306 (0.918); whole phoneUpright 5.075 to 4.579 (0.902); closer wide 2.292 to 2.102 (0.917); closer phoneUpright 3.882 to 3.496 (0.901).
+- MY READING, not a ruling: on both rides as on the ride straight up, the bounded grass shimmers no more than the mild grass did, and a little less. A sheet of stills is not motion; Brandon's own ride stays owed.
+- SEEN BESIDES, NOT MENDED: a paving slab's dark rim ends in a short upright line of about three px at true size (the closer start, the computer, sideways); a short pale tick in both panels' picture of the change. Whether it is the slab's own cut is UNKNOWN. Open in my own record; no row asked for it yet.
+- MY FAULT: the first two aslant runs ran in a shell with GIT_NO_LAZY_FETCH=1 exported (K1's rule for a test's shell); both ended with exit 0; the later six ran without it.
+- THE SAMPLE'S KEEPER (3:39 PM) asked my recipe for land 1's floor and props for his draft of the look lock: ANSWERED in one mail at 3:44 PM MT (settings, what worked and what did not, the steps a later land repeats, this record at da2325a1; credits and hours by piece UNKNOWN, said so).
+- RUN: `npx vitest run tests/world/floors/status-line.test.ts` 1 file, 3 passed, 0 failed, 0 skipped; `python3 assets-src/floor-la1/make.py --check` exit 0. No whole npm test, no tsc, no build (no file of the game, of a test or of a pack moved; the disk stood at 1966 MB free at 3:49 PM).
+- PICK: KEEPS 0.8 (`proof_motion_bound.py`, unchanged). Takes made 0, kept 0. src/data/MANIFEST.json does not move; no stored ride moves.
+- NOT DONE: the iPad and the sideways phone on these rides; a slow glide; a turn within a ride; the slab's rim; Brandon's own eye.
+
 ## Dec 10, 2026, 3:31 PM MT: THE BOSSES' BUILDER'S QUESTION FOR ROW O2683 (form B): THE LOCKS WITH BOTH GATES BLIND, PER LEVEL, HOLD ON agent/boss-2-rows c0dbd217; THE LEAD'S fb37
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
