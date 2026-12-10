@@ -494,6 +494,24 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * TWO SHAPES OF THE SCENE'S OWN, EACH FROM A BEAT OF THE RULES (row O2500 of work/OWED.md; the lead's ruling
+   * of Dec 9, 2026, 9:20 PM MT, one row for both). The rules send the beat (weaponFired of
+   * src/sim/contract/events.ts) and lay no shape for it; the scene lists an item of the kind shape that is
+   * none of the rules' list, told from every shape of that list by `state`, which is the beat's own word
+   * and no phase, and by an `id` under 0 (the rules' count up from 1). On both: `value` the beat's slot,
+   * `form` its form, `stateSince` the rules' tick of the beat, `t` the share of its life gone (0 on the
+   * beat's tick), `facing` 1, `x2`, `y2` the knight's shown place; no `until`, `endAt` or `keptUntil`: it is
+   * never kept. Its life is the scene's own and plays out where the world stands (the gate's ticks go on).
+   * `state` 'block' on the look `unbroken_charge` (game-plan/BALANCE-weapons.md l.1100, "While couched, the
+   * shield blocks one enemy hit"; the lead's order of Dec 5, 2026, 2:05 AM MT): the shape `sector`, at the
+   * knight's shown place and following him, `angle` the way his forward weapons go, no size and no arc told
+   * (the painter's own); one item, the last block's, for the life of the scene's spark; while it is listed
+   * the rules' waiting shield of that look (a sector in the phase armed) is not.
+   * `state` 'shatter' on the look `frostfire_maelstrom` (kit/REQUESTS.md R214; game-plan/BALANCE-weapons.md
+   * l.1115, "a foe still Frozen when it is hit shatters"): the shape `circle` with `size` 0 (a place; the
+   * painter's own size), `x`, `y` the beat's place, where the foe stood, following no body; one item for
+   * each beat, for the life of the scene's burst, over the bodies and the knight; at the scene's cap of
+   * marks the oldest gives way; listed only where a painter answers the look.
    * THE LIGHT OF THE WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT): with Flashing on, the two boxes
    * of the look `mutation_holy` are not kept as every shape of one tick is: from the sweep's tick (the
    * rider's `sweepAt`) they are listed on every step before the knight's wing begins to close (the steps of

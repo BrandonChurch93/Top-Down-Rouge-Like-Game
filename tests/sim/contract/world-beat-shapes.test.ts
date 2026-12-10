@@ -92,7 +92,7 @@ describe('the seam\'s paragraph of the kind shape: two shapes of the scene\'s ow
       `state '${BLOCK}' on the look ${CHARGE} (${PLAN} l.${lineOf(PLAN, PLAN_BLOCK)}, "${PLAN_BLOCK}"`,
       'the shape sector, at the knight\'s shown place and following him, angle the way his forward weapons go',
       'no size and no arc told (the painter\'s own)',
-      'one item a slot, for the life of the scene\'s spark',
+      'one item, the last block\'s, for the life of the scene\'s spark',
       'while it is listed the rules\' waiting shield of that look (a sector in the phase armed) is not',
       `state '${SHATTER}' on the look ${MAELSTROM} (kit/REQUESTS.md R214; ${PLAN} l.${lineOf(PLAN, PLAN_SHATTER)}, "${PLAN_SHATTER}")`,
       'the shape circle with size 0 (a place; the painter\'s own size)',
