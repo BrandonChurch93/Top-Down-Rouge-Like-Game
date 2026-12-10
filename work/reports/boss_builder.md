@@ -1,5 +1,196 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 111 to J 117: THE "CAN DO" OF THE BREAKERS OF LANDS 2 TO 7 HELD ON THE REAL LOOP, ONE LAND A COMMIT. TWO FAULTS CURED (THE LIP'S REACH OF LAND 3, LATENT; THE SEAM'S CROSSING OF LAND 2, BY THE LEAD'S RULING); FOUR LANDS WITH NO FAULT
+
+WRITTEN 4:18 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over e6d27ad6d (J 117), 82a1e3e92 (J 116), b2243ce6e (J 115), c1bdbcb1d (J 114), 9c6f6cc79 (J 113), bdbe3ec9e
+(J 112), e4b33d69b (J 111), over 1ca5d23cc (J 110's report, the head of origin before this push). Never
+rebased, never forced. One push, at the end, by the lead's bb25 ("the run of the folder, the record and the
+push").
+
+### WHY THIS PIECE (rule 24, point 6)
+
+The lead's bb23 (3:00 AM): "Next by your own pick: the Breakers of lands 2 to 7 on the real loop, one land a
+commit, a fault named the minute it shows." J 110 held the first land's play; these hold the next six. Each
+card's "Can do" is the one sentence a player plays ON PURPOSE; until now each was held on the boss's fixture
+alone, where the test PLACES the rider.
+
+### WHAT THE HEAD HOLDS OVER 1ca5d23cc
+
+| Commit | Land, Breaker, signature | Files |
+|---|---|---|
+| e4b33d69b J 111 | 2, Sentinel, Crossed Graft | tests/sim/boss/crossed-graft-can-do.test.ts (new) |
+| bdbe3ec9e J 112 | 3, Colossus, Bellside Sinkhole | bellside-sinkhole-can-do.test.ts (new), can-do-ride.ts (new, the tests' ride), breaker-la3.test.ts (+1, the failing test), src/sim/boss/breaker-la3.ts (the lip's reach) |
+| 9c6f6cc79 J 113 | 4, Scorpion, Venom Spray | venom-spray-can-do.test.ts (new), can-do-ride.ts |
+| c1bdbcb1d J 114 | 5, Ettin, Two-Head Quarrel | two-head-quarrel-can-do.test.ts (new) |
+| b2243ce6e J 115 | 2, the lead's ruling of bb25 | breaker-la2.test.ts (+3, failing first), crossed-graft-can-do.test.ts, src/sim/boss/breaker-la2.ts (`beat`) |
+| 82a1e3e92 J 116 | 6, Behemoth, Cracked Step Plates | cracked-step-plates-can-do.test.ts (new) |
+| e6d27ad6d J 117 | 7, Boggart, Standing Stone | standing-stone-can-do.test.ts (new), can-do-ride.ts |
+
+Code of the game moved in two files only: breaker-la3.ts (J 112) and breaker-la2.ts (J 115), each after its
+failing test.
+
+### THE CARDS (game-plan/boss-cards/, each Breaker's "Can do")
+
+- LA2-blackwood-weald.md l.34: ride across the marked seam, turn on clear ground, cross it back.
+- LA3-blighted-mire.md l.34: dodge toward the bell side, circle the lip and close from outside; reach the
+  marked arc during the Smash's open recovery.
+- LA4-scorched-wastes.md l.43: stay outside the Drop's ring, then ride inward into a safe wedge by the
+  Scorpion's flank while Venom Spray fills and fires.
+- LA5-frostpeak-pass.md l.30: ride into the bald head's blind-side sector and hold that flank between tells.
+- LA6-ashen-citadel.md l.30: ride onto the cooled plate before the Column Crush, step clear of its ring.
+- LA7-gloaming-glade.md l.55: bait the Smash to fall between you and the Boggart, step out of the ring,
+  slip behind the stone before the Quake.
+
+### THE RIDE
+
+tests/sim/boss/can-do-ride.ts, set down once (J 112): one fight of a Breaker on every real module, the clock
+set to the fight's second, the real rider's start, body and speed. The test steers the knight; he and the
+Breaker are kept alive so the fight lasts the loops asked (six); every hit he takes is counted. Every
+Breaker's fight of the land (five) and both seeds of the bed: ten rides a knight. In each file the knights
+differ by ONE thing, so that thing is the cause. Each file prints `READING` lines (read, not held), and each
+was run twice with equal readings. No number of the game is typed in any of them.
+
+### THE RESULT, LAND BY LAND
+
+LAND 2, CROSSED GRAFT (J 111, then J 115). The knight who rides through the seam and back is said crossed
+at tick 30 and back at tick 41 of a fill of 84 (96 in the first loop), in 51 seams of 51; the Sentinel stands
+open 108 ticks a return. FAULT, RULED AND CURED (the lead's bb25, point 1): before J 115 a crossing was his
+own place passing the line, so a knight who turned on the very step had the opening (43 of 43). Now a
+crossing counts once his whole body is beyond the line; the knight who turns at the line (0.033 L past it at
+the farthest) has nothing in 37 of 37. Failing tests first: 3 red on the fixture, 10 red on the real loop.
+
+LAND 3, BELLSIDE SINKHOLE (J 112). The lip is reached in 14 of 14 rims offered, 132 ticks open against 72;
+the knight half a turn round never reaches it. FAULT, LATENT, CURED (the lead's bb24, point 1: "your cure
+stands"): the reach's bound was the bare sum of the rim and his body, and the real field's solid disk holds
+a knight at that sum to the last digit (4.4e-16 L to spare in 33 of 34 holds). Failing test first: 10 of 48
+places across the arc had not reached the lip. Never red on the real loop.
+
+LAND 4, VENOM SPRAY (J 113). NO FAULT. The Stinger-Wrench in 28 of 29 Drops by the flank, 120 ticks open
+against 72; never in 48 Drops far from the flank.
+
+LAND 5, TWO-HEAD QUARREL (J 114). NO FAULT. The hold whole in 48 of 60 loops on the blind side, 48 quarrels,
+each 108 ticks open, 0 hits inside; on the sighted side the longest hold is 14 ticks of 90.
+
+LAND 6, CRACKED STEP PLATES (J 116). NO FAULT. The knight on the plate: his body over a plate at 19 of the
+25 Crushes told with a plate cooled; 24 of the 25 rings lay over a plate and all 24 shattered it, 120 ticks
+open against 72; 0 hits of the burning cracks. Off the plates: 25 Crushes with the ring over no plate, 72
+ticks, none shattered.
+
+LAND 7, STANDING STONE (J 117). NO FAULT. The knight behind the stone: 60 Quakes, a stone of the Smash at
+all 60, the strip shown at 52; inside it as the band passed the stone at all 52; a tantrum after each, 90
+ticks, all open, then the loop's opening of 120; no hit in the ten fights. The knight who leaves by the gap:
+the strip shown at 51 of 60, outside it at all 51, no tantrum, no hit.
+
+KILLS (each thrown away, the file restored from its copy, `git diff --quiet -- src` read): in every land
+the play's reward taken away turns the playing knight's ten red, and the reward given to all turns the
+other knight's ten red. Land 7: no tantrum earned (10 red); every knight counted inside (10 red); no strip
+shown (20 red).
+
+### WHAT THE DRAFTS OF THE KNIGHTS TAUGHT (the tests' own faults, cured in the tests)
+
+- No place inside the Breaker's body or beyond the wall is a way out; a Quake is left by its gap alone.
+- A knight rides round a body in his straight way (steerRound), or he stands against it.
+- LAND 7: the props of the field stand in a Breaker's ring (a lord's ring alone clears them). A knight who
+  knew no prop stood four loops between a prop and the Boggart's body. He now rides round every solid.
+- LAND 7: a knight who chose his way out anew on every step went to and fro between two places. He now
+  keeps the place he chose while it is good.
+
+### WHAT A PLAYER MEETS
+
+Each of the six plays can be done by a rider with the real start, body and speed, and pays what its card
+says; the knight who does the other thing is not paid. In land 2 a turn on the very line no longer pays.
+
+### READ, NOT HELD (each within the words of its card unless said)
+
+1. LAND 2: no seam is drawn after 70 of 231 Quake Stomps (J 111 read 74 of 230): the two places tried lie
+   beyond the wall or in the Sentinel. The keeper's row O2623, mine.
+2. LAND 3: the rim is offered in 14 of 26 Smashes, 4 of 16 after the first of a fight. The keeper's row
+   O2624, mine.
+3. LAND 5: a hold that came whole while the Ettin stood open pays late, for the frame asks the signature
+   only in a rest or a closed recovery: 16 to 35 ticks on (22 holds), 146 to 229 (16), 356 to 535, 6 to 9 s
+   (10). It turns on LA5 l.29 "the two heads erupt" against l.31 "never shortens any tell". Mailed to the
+   lead at 3:28 AM; ruled by bb26 at 4:10 AM (see MAIL NOTED), not yet built.
+4. LAND 6: the Crush is the loop's second attack only where the rider is within its range
+   (ENEMIES-bosses.md l.253), else a second Magma Rush: told the knight on the plate in 35 of 60 loops.
+   With plates piling up the knight off them is reached all the same: 10 of his 35 Crushes with a plate
+   cooled shattered one.
+5. LAND 7: no strip at 8 of the 60 Quakes of the knight behind the stone: a prop stood in it (6), the wall
+   cut it (2) (l.53, l.56). The Boggart walks between the Smash and the Quake, so the line through the stone
+   turns after he chose his place.
+6. LAND 7: where the gap a quarter turn round is out of the rider's reach the kit turns it toward him
+   (ENEMIES-bosses.md l.280); it then lies over the strip. A knight who stands in both has the tantrum (5
+   Quakes of the first rides), as l.54 says: "inside the strip when the band passes the stone".
+7. LAND 7: where a prop leaves the stone no room the Boggart keeps it and no stone stands in that loop
+   (the source's own PICK, breaker-la7.ts, `plant`). Seen only with the knight who stood against a prop.
+
+### MEASURED (niced, one at a time; each run ended whole: its `ENDED` line read)
+
+ON THE FINAL TREE (e6d27ad6d; this report's commit adds this file alone):
+
+- `nice npx vitest run tests/sim/boss tests/tools/skips.test.ts` (/tmp/q18/folder.log): 331 files; 326
+  passed, 0 failed, 5 skipped; 5531 passed, 0 failed, 131 skipped, 10 todo; 926.16 s; ENDED 0. (J 110's
+  tree: 325 files, 5381 passed. The six new files hold 146 tests, and 4 were added to two old ones.)
+- The six files of this round, each run twice with equal `READING` lines by `diff`: crossed-graft-can-do 41,
+  bellside-sinkhole-can-do 21, venom-spray-can-do 21, two-head-quarrel-can-do 21, cracked-step-plates-can-do
+  21, standing-stone-can-do 21. After J 117 moved can-do-ride.ts (a band's hole is no way out) the five
+  older files were run again: 125 passed; the readings of lands 3 to 6 are equal to those before by
+  checksum; land 2's were not compared (the change is no change for a mark with no hole).
+- J 115 (the ruling), also run green on its tree: breaker-la2.test.ts 22; breaker-la2-ride,
+  breaker-sign-held, the contract's and the scene's fight-grounds, lands/la2/level-7-kiter, sound/acts,
+  sound/owed: 7 files, 162 tests.
+- `npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0 (dist: 1010 files, 159804536 bytes).
+  `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0, PASS, 161 rows
+  (boss_builder 16).
+- `node tools/picks.mjs --check`: exit 1, as on every branch. Of my files, new in this round: the pick of
+  breaker-la2.ts that J 115 took out of the code (the file's l.249: a crossing as his place passing the
+  line; the lead's ruling stands in its place), and the pick of breaker-la3.ts l.147 reworded by J 112
+  (the touch measured as the field holds him). As before: breaker-la8.ts 1 (l.139), index.ts 1 (l.1123).
+  work/PICKS.md is the lead's; I did not touch it.
+- Free space after the runs: 4,163 MB (`df -m /tmp`).
+- The whole `npm test` was not run (the lead's rule of Dec 6).
+
+### PICKS (rule 24: each a working pick with its undo; nothing of mine waits)
+
+1. LAND 3, the lip's reach (breaker-la3.ts): his body touches the rim where it is not clear of the disk by
+   more than the contract's own measure of the rounding (solids.ts, liesInSolid). Stands by bb24. To undo:
+   the bare sum, which the real field never lets him reach.
+2. LAND 2, inside the ruling (breaker-la2.ts, `beat`): a place one body past the line counts where it is
+   short of it by the rounding of the sums alone; a ride round an end of the seam is no crossing. To undo:
+   the `rounding` term; the `through` condition.
+3. LAND 2, no seam after 70 of 231 Quakes: stands by bb25. Its undo is the cure of O2623: more places tried
+   round the rider.
+4. LAND 3, the rim in 14 of 26 Smashes: stands by bb25. Its undo is the cure of O2624: the middle of the lip
+   sought along the bell-arm half of the rim.
+5. LAND 5, the hold that pays late: left as it is in this push; the lead's bb26 rules my undo in (the
+   frame asks the signature also on the step an open stand ends). Next.
+6. LAND 6, the Crush's aim: the kit alone chooses and aims it (the source's PICK). To undo: the ring's
+   middle on the plate.
+7. LAND 7, the test's reading of "inside the strip": his middle in the hole of the Quake's mark on the
+   first step the band's outer edge lies beyond the strip's near end. To undo: the two lines of the test.
+
+### MAIL NOTED
+
+- The lead, bb23 (3:00 AM), bb24 (3:19 AM), bb25 (3:22 AM): done as written above.
+- The keeper, 3:24 AM (rev 238): O2365 CLOSED.
+- The keeper, 4:02 AM (rev 239): O2623 and O2624 are mine, on nothing, after this push.
+- The lead, bb26 (4:10 AM): land 5 ruled (reading 3 above): a hold that comes whole while the Ettin stands
+  open pays at the step that open state ends, not at a later rest. Not built in this push; next.
+- The elites builder, 4:12 AM (by the lead's el9, as he gives it): he offers to build O2623 on a lent line,
+  one head for me to lay in. Answered yes at 4:16 AM; he stands on the head of this push. O2624 stays mine.
+- Two mails of mine of this night were stamped by guess (3:27, 3:36); said to the lead at 3:28 AM. Every
+  stamp since is a clock read.
+
+### NOT DONE
+
+- The lead's bb26 (land 5, the hold that pays late): next on this branch, red first.
+- O2624 (land 3), mine, after bb26; O2623 (land 2), built by the elites builder on a lent line and laid in
+  by me. Each with its failing test first and its new count.
+- The eighth land's Breaker is not ridden here: the lead's line named lands 2 to 7.
+- The wider list and the rides (tests/bots, tests/capture, tests/sound, tests/sim/integration) were not run
+  on this tree; the files that read breaker-la2.ts were run at J 115 (162 tests green).
+- The whole `npm test` was not run (the lead's rule of Dec 6).
+
 ## J 110: WRONG FOOT'S "CAN DO" HELD ON THE REAL LOOP (THE OGRE OF LAND 1, THE LAST BOSS OF THE FIRST LEVEL): IT CAN BE DONE, AND A WIDE RIDE DOES NOT DO IT; A TEST, NO CODE OF THE GAME. WITH IT J 109: THE GUARDED READS OF `landRuleCalled` AND `shoveWay` ARE THE CONTRACT'S OWN
 
 WRITTEN 2:58 AM, Dec 10, 2026 MT (the clock read: 02:58:09). THE HEAD: agent/boss-39, this report's commit over
