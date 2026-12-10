@@ -1,0 +1,19 @@
+{
+ "what": "The moments of the sheet of the Wild Hunt's mark (hunt_mark_sheet.py): a floor, a window, a case, the step of the ride and the foe the rules hold marked there. Chosen from a scan of each ride (still.mjs --huntmark scan:300,45000,10): a mark no fewer than 20 ticks old, so that the strike that set it is over.",
+ "mark": {"arcs": 4, "halfRad": 0.5, "firm": 0.55},
+ "rides": {"LA11-wide": "hunt-la1-1-wide-seed-20261202-none.json", "LA11-phoneUpright": "hunt-la1-1-phoneUpright-seed-20261202-none.json", "LA15-wide": "hunt-la1-5-wide-seed-20261202-none-until-27220.json", "LA15-phoneUpright": "hunt-la1-5-phoneUpright-seed-20261202-none.json"},
+ "moments": [
+  {"floor": "LA1.1", "window": "wide", "case": "alone", "tick": 22490, "foe": 2721, "folder": "LA11-wide"},
+  {"floor": "LA1.1", "window": "wide", "case": "crowd", "tick": 36550, "foe": 6075, "folder": "LA11-wide"},
+  {"floor": "LA1.1", "window": "wide", "case": "mark", "tick": 6210, "foe": 403, "folder": "LA11-wide"},
+  {"floor": "LA1.1", "window": "phoneUpright", "case": "alone", "tick": 26520, "foe": 3618, "folder": "LA11-phoneUpright"},
+  {"floor": "LA1.1", "window": "phoneUpright", "case": "crowd", "tick": 25350, "foe": 3373, "folder": "LA11-phoneUpright"},
+  {"floor": "LA1.1", "window": "phoneUpright", "case": "mark", "tick": 6320, "foe": 406, "folder": "LA11-phoneUpright"},
+  {"floor": "LA1.5", "window": "wide", "case": "alone", "tick": 10620, "foe": 927, "folder": "LA15-wide"},
+  {"floor": "LA1.5", "window": "wide", "case": "crowd", "tick": 8940, "foe": 749, "folder": "LA15-wide"},
+  {"floor": "LA1.5", "window": "wide", "case": "mark", "tick": 10160, "foe": 869, "folder": "LA15-wide"},
+  {"floor": "LA1.5", "window": "phoneUpright", "case": "alone", "tick": 11460, "foe": 1123, "folder": "LA15-phoneUpright"},
+  {"floor": "LA1.5", "window": "phoneUpright", "case": "crowd", "tick": 10700, "foe": 994, "folder": "LA15-phoneUpright"},
+  {"floor": "LA1.5", "window": "phoneUpright", "case": "mark", "tick": 10810, "foe": 929, "folder": "LA15-phoneUpright"}
+ ]
+}
