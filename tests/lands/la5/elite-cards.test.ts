@@ -99,10 +99,17 @@ interface Stay {
 }
 interface Seen { stays: Stay[]; came: { at: number; id: number; slot: number }[]; left: { at: number; id: number; body: string }[]; back: { at: number; id: number; body: string; fight: boolean }[] }
 
-/** The place in the arrivals of a body that came back: the place it took when it left. */
+/**
+ * The place in the arrivals of a body that came back: the place it took when it first arrived. A body
+ * withdrawn a second time left as the body that came back, which is in `back` and not in `came`: its place
+ * is read through that return (the veteran ride of the rider and field's builder's f3fb1df8 under this
+ * head: the Caller withdrawn at both warnings, the second time beside two others).
+ */
 function arrivalSlot(seen: Pick<Seen, 'came' | 'left' | 'back'>, b: Seen['back'][number]): number {
   const left = seen.left.filter((l) => l.body === b.body && l.at < b.at).at(-1)!;
-  return seen.came.find((c) => c.id === left.id)!.slot;
+  const first = seen.came.find((c) => c.id === left.id);
+  if (first) return first.slot;
+  return arrivalSlot(seen, seen.back.find((r) => r.id === left.id)!);
 }
 
 function ride(level: LevelId): Seen {
@@ -535,7 +542,9 @@ function caller(seen: () => Seen): void {
     // closes on her in that grace finds her walking in. Those steps are held by the test after this one.
     const held = steps.filter((s) => !s.resuming && Math.min(s.before, s.after) > band.from + stride && Math.max(s.before, s.after) < band.to - stride);
     expect([far.length > 0, near.length > 0, held.length > 0]).toEqual([true, true, true]);
-    expect(Math.max(...steps.map((s) => s.moved))).toBeLessThanOrEqual(stride + SLACK);
+    // Her own stride is held on the steps no body of the crowd may have parted her on (`Step.pressed`), as the
+    // Jarl's is; the pressed steps are held by the test "the Caller in the crowd" below.
+    expect(Math.max(...steps.filter((s) => !s.pressed).map((s) => s.moved))).toBeLessThanOrEqual(stride + SLACK);
     // Beyond the band she is the shared pursuit's (ENEMIES-behaviours.md): it may take her round a solid, a
     // step across the rider's bearing, so the clause is held over the steps together and no step is a retreat
     // (a retreat is a stride straight away; half a stride is this file's own line between the two).
@@ -544,6 +553,12 @@ function caller(seen: () => Seen): void {
     expect(far.filter((s) => s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider').toBe(0);
     expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
     expect(held.filter((s) => s.toward > SLACK).length, 'steps in the band toward the rider').toBe(0);
+  });
+
+  it('the Caller in the crowd: a step a body of her weight or more may have parted her on is no longer than a Slow stride and the parting\'s most of one step (BALANCE-feel.md l.248)', () => {
+    const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
+    const most = landData.number('enemy_sep_push_L_s') / landData.stepHz;
+    for (const s of staysOf(seen(), CALLER).flatMap((t) => t.steps).filter((t) => t.seen && t.pressed)) expect(s.moved).toBeLessThanOrEqual(stride + most + SLACK);
   });
 
   it('the Caller come back: in the fresh grace of her return (l.18) she is the shared pursuit\'s, in her band too: no step of it is longer than Slow, and a stay has no more of them than the grace has ticks', () => {
