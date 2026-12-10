@@ -433,14 +433,16 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
   });
   it('does not turn or travel after the last live step: the kept band is laid where the item lies, read from the item alone', () => {
     const kept = item({ ...LANE, state: 'live', t: 1, endAt: 211, keptUntil: 219 });
-    // the band's own outline is its widest layer; a fading band wears fewer layers, and every one of them lies on the same line from the same near end
-    const outline = (now: number) => { const l = run(band, kept, now).shapes; const w = l.reduce((m, s) => (s.sy > m.sy ? s : m)); return { w: [w.x, w.y, w.sx, w.sy, w.rot], rots: new Set(l.map((s) => s.rot)), nears: l.map((s) => [s.x - (Math.cos(s.rot) * s.sx) / 2, s.y - (Math.sin(s.rot) * s.sx) / 2]) }; };
+    // the band's own outline is its widest layer; a fading band wears fewer layers, and every one of them lies on the same line: the widest from the
+    // same near end, the lane's own, the others after it by no more than the soft band (NO RULED LINE AT HIS HOOVES, above)
+    const outline = (now: number) => { const l = run(band, kept, now).shapes; const w = l.reduce((m, s) => (s.sy > m.sy ? s : m)); return { w: [w.x, w.y, w.sx, w.sy, w.rot], rots: new Set(l.map((s) => s.rot)), wNear: ends(w).near, at: l.map((s) => ends(s)) }; };
     const first = outline(211);
     for (let now = 212; now <= 219; now++) {
       const o = outline(now);
       expect(o.w).toEqual(first.w);
       expect(o.rots).toEqual(first.rots);
-      for (const n of o.nears) { expect(n[0]).toBeCloseTo(LANE.x, 9); expect(n[1]).toBeCloseTo(LANE.y, 9); }
+      expect(o.wNear).toBeCloseTo(0, 9);
+      for (const e of o.at) { expect(e.off).toBeLessThan(1e-9); expect(e.near).toBeGreaterThanOrEqual(-1e-9); expect(e.near).toBeLessThanOrEqual(LANE.size * REACH.bandSoft + 1e-9); }
     }
   });
   it('no ruled line: thin layers, each narrower and shorter than the one before, evenly; one pale steel, the Greatsword\'s', () => {
