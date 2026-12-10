@@ -155,7 +155,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 82,
+    "planFilesRead": 84,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -366,11 +366,11 @@
     "uiFiles": 6,
     "views": {
       "proseValues": 202,
-      "views": 68
+      "views": 69
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "f3dbd17281b5dd60f9d64bd8ab0f4be0821564d4a67b261de4d546e0cb00ad98",
+  "dataSetHash": "169bf0bc7cab6a4a3e28906dc5cc8385d29d17d4fa42f11034ae673c804bef1a",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -430,7 +430,7 @@
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
     "provenance/text.json": "81346d60e27ce01b1c6745649a4ba9d4a29cf3ee693a3becf57e5922aa08ac2f",
     "provenance/ui.json": "46476ea1c679d9f740ca6e5b8141a71610f5cf7535b8b6c95d9105c09da2a006",
-    "provenance/views.json": "cdefa685ad8b81de8e871071eb0f5c16089ce101957e9071f41072beab3ad882",
+    "provenance/views.json": "e3927731536a12c251e68f10af6e3f00bb91e362092c8174413b6fdd5fcec303",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
@@ -446,7 +446,7 @@
     "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
     "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
     "ui/styles.json": "db3bd1f2695c0c558f133f08f70f2166a07fda630fdf5631be0c76072c8e907f",
-    "views.json": "fa0e07c96d451a65cf9f5dc51124230630dc067e359e3e1b878521e3faf45f88",
+    "views.json": "7edd8fc0b926d6acb92c9c84ca0fc8853f132a3d6f07fa615da725c565f70e0d",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
   "indexTsSha256": "91c13c10b38521179a9da2bb2b9dee64ad9d2d48ce8816dbc81d670a431532bd",
@@ -464,7 +464,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "e5157631bcaaee55f8ad725aa78321d4c1c2e83c970c0b86fff77602cb391552",
+  "provenanceHash": "cba9d7ece9a83cd0b94ff806b6e56665d362d8b56679f3407d6e6efd18a466d4",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -846,6 +846,11 @@
       "bytes": 142019,
       "sha256": "860c555ed79b6bd908a9e19f0473ff38c88f6f0cc1ede6a3e5d3d2b1593aab15"
     },
+    "research/round7/compose/dk/shapes.py": {
+      "atPlanCommit": true,
+      "bytes": 44371,
+      "sha256": "11d8c40e35201a38c34eba17af2c26dfd260ef1f1aa633ef177f4730a155b5b9"
+    },
     "research/round7/compose/dk/strings.py": {
       "atPlanCommit": true,
       "bytes": 105467,
@@ -865,6 +870,11 @@
       "atPlanCommit": true,
       "bytes": 198386,
       "sha256": "f707761ef27b38d16d1d3714e0b0965ee6e04bee35e8911af308747e0831ecb6"
+    },
+    "research/round7/compose/look/level_up/RULES.md": {
+      "atPlanCommit": true,
+      "bytes": 72639,
+      "sha256": "d6be27131099aac25a2a7a9a5dd2f855ad5b92ac620c6637f5fa996e53f4cd7d"
     },
     "research/round7/compose/rules.json": {
       "atPlanCommit": true,
@@ -898,7 +908,7 @@
     "tables.ts": "99ae27ed6efa78dafeecbcb279bfb9eda8884b8f00d436cc6b05c8cad6b188ab",
     "text.ts": "bd08fe326709ff8d539b6325da33c9d79c88617424e145e44e097ef936204971",
     "types.ts": "7cf87026f0e6101703e08e792cf10de3d3e95682bf515e25b4eb3a44551b319f",
-    "views.ts": "c553c6500e0be7a6a0606384d663e209407ecb9ab1aaad1ac13c065c6c6df37f",
+    "views.ts": "498960c5b7c910e68a28eb1fe15335d8348605266a2a8c2367c953cbbe0d139c",
     "weapons.ts": "25af2340f599810ff6f57c1db6767c77b75d7e4d450bce30005e6f60d6877915"
   }
 }

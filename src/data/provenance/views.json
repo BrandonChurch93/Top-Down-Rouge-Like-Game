@@ -14344,6 +14344,75 @@
     "how": "the setting's text; the length of a list is the minutes its label names",
     "line": 975
   },
+  "handNames": {
+    "file": "research/round7/compose/look/level_up/RULES.md",
+    "fixed": {
+      "file": "research/round7/compose/dk/shapes.py",
+      "line": 274
+    },
+    "how": "each part by its row of pipeline/hand-names.where.tsv: the two rungs are the roles the rule names in code marks where a line reads \"every name of that hand steps down its ladder together (<role> to <role>)\"; the step is the count in a word where a line reads \"the names go down together <count> points at a time\"; the air is the share in a word where a line reads \"stands at least a <share> of the size the name's rung has\", of the size the name's rung has at Text size 100%; the floor is the one role of the type scale whose own comment opens with \"stat lines\". A size is the cell of its role's row of the table _TYPE of research/round7/compose/dk/shapes.py in the place its shape has in the line NAMES, at Text size 100%, in the unit of that file (points; on the computer pixels); every line of the rule's file that reads a row's words reads the same (alsoLines); a role grows with the Text size unless the line FIXED names it. The ladder of a shape is its rungs, a size once, then a step at a time, the floor last.",
+    "line": 27,
+    "parts": {
+      "air": {
+        "alsoLines": [
+          175
+        ],
+        "file": "research/round7/compose/look/level_up/RULES.md",
+        "line": 27,
+        "raw": "quarter",
+        "where": 4
+      },
+      "floor": {
+        "file": "research/round7/compose/dk/shapes.py",
+        "line": 173,
+        "raw": "stat lines, helper lines",
+        "where": 5
+      },
+      "rungs": {
+        "alsoLines": [
+          175
+        ],
+        "file": "research/round7/compose/look/level_up/RULES.md",
+        "line": 27,
+        "where": 2
+      },
+      "step": {
+        "alsoLines": [
+          175
+        ],
+        "file": "research/round7/compose/look/level_up/RULES.md",
+        "line": 27,
+        "raw": "two",
+        "where": 3
+      }
+    },
+    "roles": {
+      "name": {
+        "file": "research/round7/compose/dk/shapes.py",
+        "line": 169,
+        "raw": " 'name':          (16, 16, 22, 42),       # a name, on up to two lines (LR316; G2R-13a point 4: one name size, no name is shrunk to its cell)"
+      },
+      "name_l": {
+        "file": "research/round7/compose/dk/shapes.py",
+        "line": 167,
+        "raw": " 'name_l':        (21, 21, 30, 42),   # the name on a choice card"
+      },
+      "small": {
+        "file": "research/round7/compose/dk/shapes.py",
+        "line": 173,
+        "raw": " 'small':     (14, 14, 18, 26),   # stat lines, helper lines"
+      }
+    },
+    "sha256": {
+      "research/round7/compose/dk/shapes.py": "11d8c40e35201a38c34eba17af2c26dfd260ef1f1aa633ef177f4730a155b5b9",
+      "research/round7/compose/look/level_up/RULES.md": "d6be27131099aac25a2a7a9a5dd2f855ad5b92ac620c6637f5fa996e53f4cd7d"
+    },
+    "shapes": {
+      "file": "research/round7/compose/dk/shapes.py",
+      "line": 23
+    },
+    "where": "pipeline/hand-names.where.tsv"
+  },
   "hitFlashMostPerS": {
     "file": "game-plan/BALANCE-feel.md",
     "how": "one count in a second for each word the row of the setting flashing gives in code marks: the number of the plan's words the where table names for it, or none where the plan's own words for that word say so",

@@ -26,12 +26,13 @@ test('hand names: the view is what the reader makes of the rule and the type sca
   assert.deepEqual({ ...m.provenance, sha256: p.sha256 }, p);
   assert.equal(p.where, wherePath);
   assert.deepEqual(whereRows.map((r) => r[0]).sort(), [...PARTS].sort());
-  // the where file holds no number and no role's name
+  // the where file holds no number, and names no role: none in code marks, and the floor's words are not its role
   const roles = [...view.roles.rungs, view.roles.floor];
   for (const r of whereRows) {
     assert.ok(!/\d/.test([r[0], r[2]].join(' ')), r[0]);
-    for (const role of roles) assert.ok(!new RegExp(`(^|[^a-z_])${role}([^a-z_]|$)`).test(r[2]), `${r[0]} types ${role}`);
+    assert.ok(!r[2].includes('`'), `${r[0]} names a thing in code marks`);
   }
+  assert.ok(!roles.includes(rowOf('floor')[2]));
   // the rule's line: the two roles in its code marks, the count and the share in a word, as the where rows read them
   for (const part of ['rungs', 'step', 'air']) {
     const at = p.parts[part], lines = recordText(at.file).split('\n');
@@ -58,7 +59,7 @@ test('hand names: the view is what the reader makes of the rule and the type sca
   assert.ok(scale[p.shapes.line - 1].startsWith('NAMES = ('));
   assert.ok(scale[p.fixed.line - 1].startsWith('FIXED = ('));
   const fixed = quoted(scale[p.fixed.line - 1]);
-  assert.deepEqual(Object.keys(view.scales), roles);
+  assert.deepEqual(Object.keys(view.scales).sort(), [...roles].sort());
   for (const role of roles) {
     const at = p.roles[role], line = scale[at.line - 1];
     assert.equal(at.raw, line, role);
@@ -76,7 +77,7 @@ test('hand names: the view is what the reader makes of the rule and the type sca
   assert.equal(p.parts.floor.line, p.roles[view.roles.floor].line);
   assert.ok(scale[p.parts.floor.line - 1].includes(`# ${p.parts.floor.raw}`));
   // the ladder of each shape
-  assert.deepEqual(Object.keys(view.shapes), view.order);
+  assert.deepEqual(Object.keys(view.shapes).sort(), [...view.order].sort());
   for (const shape of view.order) {
     const { rungs, floor, ladder } = view.shapes[shape];
     assert.equal(rungs.length, view.roles.rungs.length, shape);

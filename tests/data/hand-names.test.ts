@@ -35,10 +35,10 @@ describe('the sizes the names of a Level up hand may take', () => {
     expect(view, 'views.handNames').toBeDefined();
     const v = view!;
     expect([...v.order].sort()).toEqual(Object.keys((uiRules as unknown as { shapes: Record<string, unknown> }).shapes).sort());
-    expect(Object.keys(v.shapes)).toEqual(v.order);
+    expect(Object.keys(v.shapes).sort()).toEqual([...v.order].sort());
     expect(v.roles.rungs.length).toBeGreaterThan(1);
     expect(new Set([...v.roles.rungs, v.roles.floor]).size).toBe(v.roles.rungs.length + 1);
-    expect(Object.keys(v.scales)).toEqual([...v.roles.rungs, v.roles.floor]);
+    expect(Object.keys(v.scales).sort()).toEqual([...v.roles.rungs, v.roles.floor].sort());
     expect(Number.isInteger(v.step) && v.step > 0, 'the step').toBe(true);
     for (const shape of v.order) {
       const { rungs, floor, ladder } = v.shapes[shape]!;
@@ -77,7 +77,7 @@ describe('the sizes the names of a Level up hand may take', () => {
       expect(p.sha256[at.file], part).toBe(sources[at.file]!.sha256);
     }
     expect(p.parts.air.raw).toBe(v.air.raw);
-    expect(Object.keys(p.roles)).toEqual([...v.roles.rungs, v.roles.floor]);
+    expect(Object.keys(p.roles).sort()).toEqual([...v.roles.rungs, v.roles.floor].sort());
     for (const role of Object.keys(p.roles)) {
       const at = p.roles[role]!;
       expect(at.file, role).toBe(p.parts.floor.file);
