@@ -1238,6 +1238,12 @@ let raysStill = false;
 let raysNone = false;
 /** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
 const shapesMuted = new Set<string>();
+/**
+ * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` 0 on the item it is handed: "not told",
+ * src/contracts/world.ts at `shape`, T55), by the game's own line of weaponLines; the state and the scene's list are not touched. The still with the word set
+ * beside the still without tells what reading the word changed (the cure of Dec 10, 2026, stones.ts, layTrace).
+ */
+let stonesCornerOff = false;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1252,6 +1258,10 @@ function reRing(): void {
     }
   }
   for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
+  if (stonesCornerOff) {
+    const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
+    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: 0 }, sink));
+  }
   for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
   const plain = hitSpark(frameInfo, effects, paintedForL());
@@ -3114,6 +3124,8 @@ const effectsDev = {
   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
   /** The weapons' shapes of these looks painted by nothing (a control of a measure: the still with them set beside the still without). */
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
+  /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
+  stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of

@@ -181,15 +181,22 @@ function layBolt(sink: WorldSink, f: FrameFacts, x: number, y: number, way: numb
  * its way; src/contracts/world.ts l.152 to l.162): STONE_TRACE.bits short lengths of the bell's bolt against
  * the way, at the stone's own height, under the stone. It reaches no farther back than the stone has flown
  * since the scene first listed it, by the step told (a faster stone has it sooner; no speed is read here).
- * NOT KNOWN TO THIS PAINTER: the tick of the stone's last bounce. For the ticks after a corner the far
- * lengths lie on the line of the NEW way behind the stone, where it did not fly (a need of the scene, asked
- * for kit/REQUESTS.md, Dec 6, 2026). Under `flashing` reduced and off no light is added: the paint of each
+ * THE CORNER (T55, src/contracts/world.ts at `shape`: on a flown circle `arc` is how far it has flown since
+ * its way last turned, in L; the rules say it on every tick a stone is listed, src/sim/weapons/rune_stones.ts,
+ * and the scene hands it on): where `arc` is over 0 the trace reaches no farther back than that either, so no
+ * length lies on the line of the NEW way behind the stone, where it did not fly. `arc` 0 is "not told or
+ * nought": nought is the tick the stone stands on its turn, and `angle` is then still the way it came by, so
+ * the trace is laid as before the word. CURED Dec 10, 2026: the word stood in the contract since Dec 6 and
+ * this painter did not read it (seen on the strip of the stones in motion: the trace swung whole to the new
+ * way a tick after a bounce). What is NOT cured by it: the trace of the way before the corner is gone at once
+ * (this painter is told no way but the last), and comes back length by length. Under `flashing` reduced and off no light is added: the paint of each
  * length alone, at its strength (GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and
  * 7:09 PM MT, "The rule covers every knight weapon that lays an added light"; flare.ts).
  */
 function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | undefined, strength: number): void {
   if (!bolt || !(item.size2 > 0) || !(strength > 0) || item.stateSince === undefined || sink.now === undefined) return;
-  const flown = (sink.now - item.stateSince) * item.size2;
+  const listed = (sink.now - item.stateSince) * item.size2;
+  const flown = item.arc > 0 && item.arc < listed ? item.arc : listed;
   const cos = Math.cos(item.angle), sin = Math.sin(item.angle);
   const y = item.y - settingNumber('shot_flight_height_L') * STONES.low;
   const long = STONE_TRACE.bitOfHit * item.size;
