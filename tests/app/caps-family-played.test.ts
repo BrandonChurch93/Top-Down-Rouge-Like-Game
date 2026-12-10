@@ -241,9 +241,10 @@ describe('the row Button prompts of the Settings is the family the app holds, an
       const tapped = tap(twin, focused!, `${at}, the twin`);
       expect(button(core, confirm), `${at}: Confirm's button on the Title`).toEqual([tapped]);
       expect(core.screen(), `${at}: the screen is the tap's`).toEqual(twin.screen());
-      // The ride: Back's button pauses it (l.280), and on the Pause takes it up again (l.288).
-      while (core.screen().id !== TITLE) expect(button(core, back), `${at}: the way back to the Title from ${core.screen().id}`).toEqual(['screen']);
-      expect(tap(core, RIDE, at), `${at}: RIDE`).toBe('screen');
+      // The ride: the control in focus on a first Title is RIDE, so Confirm's button began it (MEASURED). Back's
+      // button pauses it (l.280), and on the Pause takes it up again (l.288).
+      expect(focused, `${at}: the control in focus on a first Title`).toBe(RIDE);
+      expect(core.state() !== null && LIVE_SCREENS.includes(core.screen().id), `${at}: Confirm's button began the ride (${core.screen().id})`).toBe(true);
       expect(stepped(core), `${at}: the ride begins unpaused`).toBe(false);
       expect(button(core, confirm).filter((t) => t !== 'none'), `${at}: Confirm's button on the ride is nothing`).toEqual([]);
       expect(stepped(core), `${at}: one step after Confirm's button, the ride is not paused`).toBe(false);
