@@ -86,6 +86,7 @@ export const TEST: string;
 export const STORE: string;
 export const FRAME: string;
 export function lineOfFirst(row: First): string;
+export function judgeFirsts(rows: readonly First[]): { before: First[]; faults: First[]; built: First[]; after: First[]; blind: boolean };
 export const ASSETS_DIR: string;
 export function packOfLevel(level: string): string;
 export function aheadFiles(pack: string, sheets: readonly { file: string; group?: string }[], own: readonly string[] | null, next: readonly string[] | null): string[];

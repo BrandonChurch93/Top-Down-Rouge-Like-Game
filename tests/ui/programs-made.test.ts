@@ -18,7 +18,7 @@ import { ASSETS } from '../../src/world/sheets/load';
 import { groupsOf, levelAfter } from '../../src/world/sheets/levels';
 import type { PackJson } from '../../src/world/sheets/pack';
 import * as guard from './programs-made.mjs';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, TEST, STORE, FRAME, lineOfFirst, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type First, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, TEST, STORE, FRAME, lineOfFirst, judgeFirsts, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type First, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -716,6 +716,22 @@ describe('the firsts of the card: a test turned on, a store built, a frame made'
     const row = (step: number, ended = false): First => ({ step, ended, screen: 'a', kind: TEST, what: 'STENCIL_TEST' });
     const rows = [row(0), row(FIRST_STEP), row(FIRST_STEP + 5), row(FIRST_STEP + 6, true)];
     expect(sortOf(rows)).toEqual({ before: [rows[0]], inside: [rows[1], rows[2]], after: [rows[3]] });
+  });
+
+  // THE CLAUSE (my pick by rule 24, measured on the page Dec 10, 2026, the first ride to its step 6000, the wide
+  // window's small copy, the software card: each of the two long pictures, 205 ms at step 1 and 255 ms at step 5770
+  // against 10 and 15.5 ms round them, holds a test turned on for the first time; the frames made and stores built
+  // beside them come at every first showing of a screen and as the hud's bars grow, in pictures of 13 to 58 ms
+  // against 10 to 19): a test first turned on inside the ride is the fault; a store built or a frame made is told.
+  it('inside the ride a test first turned on is a fault; a store built and a frame made are told as built', () => {
+    const row = (step: number, kind: string, ended = false): First => ({ step, ended, screen: 'a', kind, what: '' });
+    const rows = [row(0, TEST), row(0, FRAME), row(FIRST_STEP, TEST), row(FIRST_STEP, STORE), row(FIRST_STEP + 5, FRAME), row(FIRST_STEP + 6, TEST, true)];
+    expect(judgeFirsts(rows)).toEqual({ before: [rows[0], rows[1]], faults: [rows[2]], built: [rows[3], rows[4]], after: [rows[5]], blind: false });
+  });
+
+  it('no first kept before the ride: the recorder saw nothing of the card, and the list proves nothing', () => {
+    expect(judgeFirsts([]).blind).toBe(true);
+    expect(judgeFirsts([{ step: FIRST_STEP, ended: false, screen: 'a', kind: TEST, what: '' }]).blind).toBe(true);
   });
 
   it('a first is told by its step, its screen and what the card did', () => {

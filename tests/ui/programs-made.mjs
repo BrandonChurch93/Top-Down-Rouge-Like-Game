@@ -72,6 +72,14 @@ export function recorder(scope, keep) {
       }
     };
   }
+  // THE FIRSTS OF THE CARD: a test turned on for the first time in its context, a store built, a frame made. The
+  // names are the card's own, read from the context; the kinds' names are the judge's (the test holds that they agree).
+  const firsts = { test: 'test', store: 'store', frame: 'frame' };
+  const tests = ['BLEND', 'CULL_FACE', 'DEPTH_TEST', 'DITHER', 'POLYGON_OFFSET_FILL', 'RASTERIZER_DISCARD', 'SAMPLE_ALPHA_TO_COVERAGE', 'SAMPLE_COVERAGE', 'SCISSOR_TEST', 'STENCIL_TEST'];
+  const forms = ['DEPTH24_STENCIL8', 'DEPTH32F_STENCIL8', 'DEPTH_STENCIL', 'DEPTH_COMPONENT16', 'DEPTH_COMPONENT24', 'DEPTH_COMPONENT32F', 'STENCIL_INDEX8', 'RGBA8', 'RGBA4', 'RGB565', 'RGB5_A1', 'RGB8', 'SRGB8_ALPHA8', 'RGBA16F', 'RGBA32F'];
+  const nameIn = (gl, names, value) => names.find((n) => gl[n] === value) || String(value);
+  const keepFirst = (kind, what) => { seen.firsts.push({ step: seen.step, ended: seen.ended, screen: seen.screen, kind, what }); };
+  const turned = new WeakMap();
   const textOf = new WeakMap();
   const partsOf = new WeakMap();
   const rowOf = new WeakMap();
@@ -81,6 +89,28 @@ export function recorder(scope, keep) {
     const source = proto.shaderSource;
     const attach = proto.attachShader;
     const link = proto.linkProgram;
+    const enable = proto.enable;
+    const store = proto.renderbufferStorage;
+    const storeMany = proto.renderbufferStorageMultisample;
+    const frame = proto.createFramebuffer;
+    if (enable) proto.enable = function (cap) {
+      let on = turned.get(this);
+      if (!on) { on = new Set(); turned.set(this, on); }
+      if (!on.has(cap)) { on.add(cap); keepFirst(firsts.test, nameIn(this, tests, cap)); }
+      return enable.call(this, cap);
+    };
+    if (store) proto.renderbufferStorage = function (...a) {
+      keepFirst(firsts.store, `${nameIn(this, forms, a[1])}, ${a[2]} by ${a[3]}`);
+      return store.apply(this, a);
+    };
+    if (storeMany) proto.renderbufferStorageMultisample = function (...a) {
+      keepFirst(firsts.store, `${nameIn(this, forms, a[2])}, ${a[3]} by ${a[4]}`);
+      return storeMany.apply(this, a);
+    };
+    if (frame) proto.createFramebuffer = function (...a) {
+      keepFirst(firsts.frame, '');
+      return frame.apply(this, a);
+    };
     proto.shaderSource = function (shader, text) {
       textOf.set(shader, String(text));
       return source.call(this, shader, text);
@@ -156,9 +186,21 @@ export const TEST = 'test';
 export const STORE = 'store';
 export const FRAME = 'frame';
 
-/** One line that tells a first of the card: not yet worded. */
+/** One line that tells a first of the card: its step, its screen and what the card did. */
 export function lineOfFirst(row) {
-  return '';
+  const did = row.kind === TEST ? `the card's test ${row.what} turned on for the first time` : row.kind === STORE ? `a store of the card built (${row.what})` : 'a frame of the card made';
+  return `step ${row.step}, screen ${row.screen}: ${did}`;
+}
+
+/**
+ * The firsts the recorder kept, sorted: `before` the ride's first step (the page's start and the load: no fault),
+ * inside the ride `faults` (a test of the card turned on for the first time: the first telling mark of a page, the
+ * long picture a player meets in mid play) and `built` (a store built, a frame made: told, they come with every
+ * first showing of a screen), `after` its end (told). `blind`: nothing kept before the ride, the list proves nothing.
+ */
+export function judgeFirsts(rows) {
+  const { before, inside, after } = sortOf(rows);
+  return { before, faults: inside.filter((row) => row.kind === TEST), built: inside.filter((row) => row.kind !== TEST), after, blind: before.length === 0 };
 }
 
 /** The folder of the page that holds the packs (the world's ASSETS, src/world/sheets/load.ts, without its leading dot). */
