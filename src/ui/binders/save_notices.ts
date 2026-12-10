@@ -7,8 +7,8 @@ import type { LayoutElement } from '../layouts';
 import { saveA } from './fixtures/account';
 import { UNREADABLE, show as showResume } from './resume_panel';
 import type { ResumeView } from './resume_panel';
+import { layOwnPointedRules } from '../own-rules';
 import type { Step } from '../road';
-import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['save_notices'] as const;
 
@@ -66,9 +66,10 @@ export function shownView(): ResumeView {
 
 export const bind: Binder = (elements) => {
   show(elements, shownView());
-  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
-  // mirrored in the rule's own box), after the view.
-  layPointedRules(elements);
+  // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
+  // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
+  // as that screen's own binder leaves it (src/ui/own-rules.ts).
+  layOwnPointedRules(elements);
 };
 
 /** What a notice is: the trouble, and the view it lies on. */

@@ -4,7 +4,6 @@
 import type { Binder } from '../bind';
 import type { Step } from '../road';
 import type { CreditsRoad } from './credits';
-import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['campaign_ending'] as const;
 
@@ -14,8 +13,7 @@ export const MOMENT = 'ending';
 export const TITLE = 'menu.ending.title';
 export const CONTINUE = 'menu.common.continue';
 
-/** No value is laid; the one thing bound is the look of a rule: every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts). */
-export const bind: Binder = (elements) => { layPointedRules(elements); };
+export const bind: Binder = () => {};
 
 /** The ending shows no value of the account: its view is empty. */
 export type EndingView = Readonly<Record<string, never>>;

@@ -5,8 +5,9 @@ import { each, kids } from '../../../src/ui/bind';
 import { layLights } from '../../../src/ui/change-light';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement } from '../../../src/ui/layouts';
+import { layOwnPointedRules } from '../../../src/ui/own-rules';
 import { layPlainRule } from '../../../src/ui/plain-rule';
-import { RULE_ARM, RULE_STAR, layPointedRules, pointedParts } from '../../../src/ui/pointed-rule';
+import { RULE_ARM, RULE_STAR, pointedParts } from '../../../src/ui/pointed-rule';
 
 /** The kit's first divider, whose row says `fault`. */
 const FIRST_DIVIDER = 'divider';
@@ -62,10 +63,10 @@ export function pointedFaults(rule: LayoutElement): string[] {
   if (!(l[W]! > 0)) out.push('an arm has no length');
   return out;
 }
-/** A tree as carried, every rule by code of it laid as the kit's pointed rule: what a binder that changes nothing else leaves of a file. */
+/** A tree as carried, every rule by code of its own laid as the kit's pointed rule, a rule copied from another owner's screen left (src/ui/own-rules.ts): what a binder that changes nothing else leaves of a file. */
 export function ruled(elements: LayoutElement[]): LayoutElement[] {
   const copy = structuredClone(elements);
-  layPointedRules(copy);
+  layOwnPointedRules(copy);
   return copy;
 }
 /** A tree as carried, every hair line `rule` of a card of it laid as the kit's plain rule (src/ui/plain-rule.ts): what the binder of the choice of a change leaves of a card it tells nothing. */

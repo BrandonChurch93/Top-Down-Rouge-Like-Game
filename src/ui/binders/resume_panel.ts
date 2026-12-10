@@ -6,6 +6,7 @@ import { levels } from '../../data/index';
 import { NO_VALUE, clockText, count, each, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { layOwnPointedRules } from '../own-rules';
 import { wordWidth } from '../own-words';
 import { designBox } from '../window-rule';
 import type { Family } from '../window-rule';
@@ -14,7 +15,6 @@ import { saveA } from './fixtures/account';
 import type { Carried, SavedRun } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
-import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['resume_panel'] as const;
 
@@ -373,9 +373,10 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
  */
 export const bind: Binder = (elements, ctx) => {
   show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file);
-  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
-  // mirrored in the rule's own box), after the view.
-  layPointedRules(elements);
+  // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
+  // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
+  // as that screen's own binder leaves it (src/ui/own-rules.ts).
+  layOwnPointedRules(elements);
 };
 
 /** The controls of the panel and of its prompt, and the screens they lead to. */

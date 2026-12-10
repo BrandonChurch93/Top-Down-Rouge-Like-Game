@@ -12,7 +12,6 @@ import * as reducer from '../../../src/ui/binders/campaign_ending';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
 import { creditsMoment } from '../../../src/ui/binders/credits';
-import { ruled } from './g3-rules';
 
 const SCREEN = 'campaign_ending';
 const files = everyFile(SCREEN);
@@ -29,7 +28,7 @@ describe('the binder of the campaign\'s ending', () => {
   it('says the title once and CONTINUE, and no prose: no other key stands in any file, and the binder changes nothing', () => {
     for (const { file } of files) {
       const elements = boundBy(bind, SCREEN, file);
-      expect(elements).toEqual(ruled(file.elements));
+      expect(elements).toEqual(file.elements);
       expect(byKey(elements, TITLE).length).toBe(1);
       expect(said(byKey(elements, TITLE)[0]!)).toBe(words(TITLE));
       expect([...keysOf(elements)].filter((k) => k !== TITLE && k !== CONTINUE && k !== LEGEND)).toEqual([]);
