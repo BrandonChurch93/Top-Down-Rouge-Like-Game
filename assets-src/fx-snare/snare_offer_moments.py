@@ -8,6 +8,8 @@ trap alone, so it picks the STEP on which the trap is seen best:
 
   alone   no danger mark's shape within CLEAR of the iron's radii about its middle, under no hazard at all; the
           step on which the nearest body and the knight stand farthest from it
+  both    no thing on the ground (a gem, a coin, a pickup, a chest, a prop) within THING of the iron's radii of
+          its middle, and no sprung snare whose bite reaches within CLEAR of them (its burst is not this leaf's)
   mark    a danger mark's shape lies over a part of the iron and not over all of it where the ride holds such a
           step (the leaf then shows the offer's two halves on one trap: whole outside the mark, at the cap
           inside); where it holds none, the trap that lies in a mark with the bodies farthest
@@ -36,6 +38,7 @@ CLEAR = 4.0        # alone: no danger mark's shape within this many of the iron'
 KNIGHT = 10.0      # the knight counts as far at this many of the radii that spring a snare (his own weapons' looks lie about him)
 BODY = 5.0         # a body counts as far at this many of them
 PART = (0.3, 0.7)  # in a mark: the share of the iron's disc inside the mark's shape that counts as a part and not all of it
+THING = 2.0        # no thing on the ground within this many of the iron's radii of the trap's middle (it is drawn over the trap)
 SETTLED = 20       # a step counts from this many steps after the trap armed (it stands whole by then)
 
 
@@ -73,6 +76,10 @@ def main():
                 dx, dy = s['x'] - v['x'], s['y'] - v['y']
                 r = s['r']
                 if not (abs(dx) <= v['w'] / 2 - EDGE * r * 2 and dy >= -v['h'] / 2 + TOP * v['h'] + EDGE * r and dy <= v['h'] / 2 - EDGE * r * 2):
+                    continue
+                if any(math.hypot(t[0] - s['x'], t[1] - s['y']) <= THING * iron for t in l['things']):
+                    continue
+                if any(o['phase'] == 'live' and math.hypot(o['x'] - s['x'], o['y'] - s['y']) <= o['r'] + CLEAR * iron for o in l['shapes']):
                     continue
                 inside = np.zeros(len(ix), dtype=bool)
                 about = np.zeros(len(wx), dtype=bool)

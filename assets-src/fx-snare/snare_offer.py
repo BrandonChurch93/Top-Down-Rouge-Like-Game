@@ -16,14 +16,15 @@ and the common pack of the tree (the trap's and the jaws' own pictures).
 AS BUILT is the game's still, untouched. THE OFFER IS BUILT BY NOBODY: the scene lays the snares in the ground
 looks' one layer, shown once at the plan's most (src/scenes/level/kinds.ts, groundShownAt), so a waiting trap's
 change of the floor is its own paint at that share. The script brings that change from the share to whole,
-pixel by pixel (offer = twin + (built - twin) / share), and leaves it as built on every pixel inside the rules'
-shape of a danger mark. Only the trap that waits is shown: it lays the iron and nothing else (the burst and the
-pull stay at the cap in the offer).
+pixel by pixel (offer = twin + (built - twin) / share) where a snare's iron lies (the pack's own picture of a
+trap that waits, on the rules' place of it; the iron's own circle of one that has sprung), and leaves it as
+built on every pixel inside the rules' shape of a danger mark and wherever no iron lies: the burst of a snap
+and the Maw's pull stay at the cap in the offer. The leaf shows the trap that waits.
 
 PROVES before the leaf is written, and breaks if a proof fails: the two stills of a pair stood at the same step
 and tick of the same ride on a screen of the level, the one of the head named and clean, the other of a scratch;
 they are not equal pixel for pixel; the offer is not the built still pixel for pixel wherever a pixel of the
-iron lies outside a mark, and IS the built still on every pixel inside one. READS BACK FROM THE PICTURES
+iron lies outside a mark, and IS the built still on every pixel inside one and on every pixel where no iron lies. READS BACK FROM THE PICTURES
 THEMSELVES, never from what was laid: the iron's strength on the built still and on the offer, as the share of
 the way from the twin's pixel to the pack's own picture of the trap laid on the rules' place (least squares over
 the pixels where that picture is opaque and no body covers it); the plan's most wanted on the first, whole on
@@ -124,11 +125,15 @@ def laid(frame, picture, place, sx, sy, size, side):
 
 
 def strength(px, twin, colour, where):
-    """The share of the way from the twin's pixel to the picture's own colour that `px` stands at, least squares over `where`."""
+    """The share of the way from the twin's pixel to the picture's own colour that `px` stands at: each pixel's own share
+    (least squares over its three channels), and of those the middle one (a pixel another thing is drawn over does not pull it)."""
     d = (colour - twin)[where]
     e = (px - twin)[where]
-    den = float((d * d).sum())
-    return float((e * d).sum() / den) if den > 0 else None
+    den = (d * d).sum(axis=1)
+    ok = den > 0
+    if not ok.any():
+        return None
+    return float(np.median((e * d).sum(axis=1)[ok] / den[ok]))
 
 
 def main():
@@ -186,21 +191,40 @@ def main():
             mark |= in_shape(h['shape'], wx, wy)
         gap = np.hypot((xx + 0.5 - ex) / sx, (yy + 0.5 - ey) / sy)
         disc = gap <= n['ironL'][form]
-        # THE OFFER: the trap's change of the floor from the layer's share to whole; as built inside a mark
-        whole = np.clip(np.rint(tw + (px - tw) / share), 0, 255)
-        clipped = int((((tw + (px - tw) / share) < -4) | ((tw + (px - tw) / share) > 259)).any(axis=2).sum())
-        offer = np.where(mark[..., None], px, whole)
-        iron = (np.abs(px - tw).max(axis=2) > 0) & disc
+        # WHERE IRON LIES: every snare of the step, by the rules' place of it. One that waits: where the pack's own picture of it
+        # is laid (either way round, a pixel about it; on its way down, the whole of its way). One that has sprung: the iron's
+        # own circle, where the painter lays the iron and nothing else (its burst begins where that circle ends).
+        frame, picture = pack_picture(pack, sheets, FRAME[form])
+        region = np.zeros((H, W), dtype=bool)
+        for o in line['shapes']:
+            ox, oy = ex + (o['x'] - b['pool']['x']) * sx, ey + (o['y'] - b['pool']['y']) * sy
+            if o['phase'] == 'live':
+                region |= np.hypot((xx + 0.5 - ox) / sx, (yy + 0.5 - oy) / sy) <= n['ironL'][form]
+                continue
+            drop = int(math.ceil(n['ironL'][form] * n['dropR'] * sy)) if o['phase'] == 'tell' else 0
+            for side in (1, -1):
+                for up in range(0, drop + 1):
+                    _, alpha = laid(frame, picture, (ox, oy - up), sx, sy, (W, H), side)
+                    region |= np.asarray(Image.fromarray((alpha > 0).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
+        # THE OFFER: the iron's change of the floor from the layer's share to whole; as built inside a mark and wherever no iron lies
+        raw = tw + (px - tw) / share
+        whole = np.clip(np.rint(raw), 0, 255)
+        lift = region & ~mark
+        clipped = int((((raw < -4) | (raw > 259)).any(axis=2) & lift).sum())
+        offer = np.where(lift[..., None], whole, px)
+        other = int(((px != tw).any(axis=2) & ~region).sum())
+        iron = (np.abs(px - tw).max(axis=2) > 0) & region & disc
         iron_out, iron_in = int((iron & ~mark).sum()), int((iron & mark).sum())
         differ = int((offer != px).any(axis=2).sum())
         if (offer != px)[mark].any():
             raise SystemExit(f'snare offer: {name}: the offer is not the built still inside the mark')
+        if (offer != px)[~region].any():
+            raise SystemExit(f'snare offer: {name}: the offer is not the built still where no iron lies')
         if iron_out > 0 and not (offer != px)[iron & ~mark].any():
             raise SystemExit(f'snare offer: {name}: the offer is the built still outside the mark')
         if case == 'mark' and iron_in == 0:
             raise SystemExit(f"snare offer: {name}: named in a mark, yet no pixel of the iron lies in a danger mark's shape")
         # READ BACK FROM THE PICTURES: the iron's strength against the pack's own picture on the rules' place
-        frame, picture = pack_picture(pack, sheets, FRAME[form])
         best = None
         for side in (1, -1):
             colour, alpha = laid(frame, picture, (ex, ey), sx, sy, (W, H), side)
@@ -221,7 +245,7 @@ def main():
                     'offer': {'outside': strength(offer, tw, best['colour'], out_w) if out_w.sum() >= FEW else None, 'inside': strength(offer, tw, best['colour'], in_w) if in_w.sum() >= FEW else None}}
             for which, part, want, room in (('built', 'outside', share, OFF_BUILT), ('built', 'inside', share, OFF_BUILT), ('offer', 'outside', 1.0, OFF_WHOLE), ('offer', 'inside', share, OFF_BUILT)):
                 v = read[which][part]
-                if v is not None and abs(v - want) > room and not os.environ.get("SNARE_LOOK"):
+                if v is not None and abs(v - want) > room:
                     raise SystemExit(f"snare offer: {name}: the iron's strength read back from the picture, {which}, {part} a mark: {v:.3f}, wanted {want:.3f}")
         # HOW THE MARK READS UNDER THE IRON: the twin's own redness inside the mark's shape against outside it, in the cell
         red = tw[..., 0] - (tw[..., 1] + tw[..., 2]) / 2
@@ -233,11 +257,11 @@ def main():
         crops = {k: Image.fromarray(v[y0:y0 + ch, x0:x0 + cw].astype(np.uint8)) for k, v in (('built', px), ('offer', offer))}
         pairs.append({'file': name, 'level': level, 'window': window, 'form': form, 'case': case, 'step': b['step'], 'tick': b['tick'], 'replaySha256': b['replaySha256'], 'rank': b['rank'], 'pxPerL': sx,
                       'dangers': [[h['attack'], h['phase'], h['shape']['kind'], h['mark']] for h in line['dangers'] if in_shape(h['shape'], wx, wy).any()],
-                      'ironPx': {'outsideAMark': iron_out, 'insideAMark': iron_in}, 'offerUnlikeBuiltPx': differ, 'pastTheChannelPx': clipped, 'readBack': read, 'markRedness': mark_red, 'change': change,
+                      'ironPx': {'outsideAMark': iron_out, 'insideAMark': iron_in}, 'offerUnlikeBuiltPx': differ, 'pastTheChannelPx': clipped, 'otherPaintOfTheLookLeftAsBuiltPx': other, 'readBack': read, 'markRedness': mark_red, 'change': change,
                       'sha256': {'built': hashlib.sha256(px.astype(np.uint8).tobytes()).hexdigest(), 'twin': hashlib.sha256(tw.astype(np.uint8).tobytes()).hexdigest(), 'offer': hashlib.sha256(offer.astype(np.uint8).tobytes()).hexdigest()},
                       '_crops': crops})
         r = read
-        print(f"snare offer: {level} {window} {form} {case} step {b['step']}: iron px outside a mark {iron_out}, inside {iron_in}; read back ({r.get('seenPx', 0)} px, side {r.get('side')}, miss {r.get('meanMissOf255', 0):.1f}): built {r.get('built')}, offer {r.get('offer')}; change built {change['built']:.1f}, offer {change['offer']:.1f}; mark redness {mark_red}; past the channel {clipped}")
+        print(f"snare offer: {level} {window} {form} {case} step {b['step']}: iron px outside a mark {iron_out}, inside {iron_in}; read back ({r.get('seenPx', 0)} px, side {r.get('side')}, miss {r.get('meanMissOf255', 0):.1f}): built {r.get('built')}, offer {r.get('offer')}; change built {change['built']:.1f}, offer {change['offer']:.1f}; mark redness {mark_red}; past the channel {clipped}; other paint of the look left as built {other} px")
     if not pairs:
         raise SystemExit('snare offer: no pair')
     hashes = [p['sha256'][k] for p in pairs for k in ('built', 'offer')]
@@ -268,7 +292,7 @@ def main():
     title = f"DUSK KNIGHT  ·  THE IRON SNARES  ·  THE IRON AT THE PLAN'S CAP ({most:g}), AS BUILT, BESIDE THE OFFER: WHOLE OUTSIDE A FOE'S DANGER MARK, BACK AT THE CAP INSIDE ONE"
     lines = [
         (f"LEFT of each pair, AS BUILT: the game's own still of my head {head_sha} over main {main_sha}. The trap lies on the ground under every body, never above the plan's most opacity of a ground effect (game-plan/BALANCE-weapons.md l.1211, which names the snares: \"so a ground danger mark under them reads\").", INK),
-        ("RIGHT of each pair, THE OFFER, BUILT BY NOBODY: made by script from the game's two stills of the same step (with the trap and without it). The trap's own change of the floor is brought from the cap's share to whole, pixel by pixel; on every pixel inside the rules' shape of a foe's danger mark it is left as built. Only the trap that waits is shown; the burst of a snap and the Maw's pull stay at the cap.", WARN),
+        ("RIGHT of each pair, THE OFFER, BUILT BY NOBODY: made by script from the game's two stills of the same step (with the trap and without it). The trap's own change of the floor is brought from the cap's share to whole, pixel by pixel; on every pixel inside the rules' shape of a foe's danger mark and wherever no iron lies it is left as built: the burst of a snap and the Maw's pull stay at the cap.", WARN),
         (f"Each pair twice: the window's own pixels (true size), then the same crop with each pixel doubled. Same ride, same step, same box. THE DARKEST FLOOR is the grass of level 1 of land 1, THE PALEST PAVING level 5 of land 1.", DIM),
         (f"MEASURED on the pictures themselves, {len(pairs)} pairs, none equal pixel for pixel outside a mark (the fewest pixels that differ: alone {summary['fewestPxOfferUnlikeBuilt']['alone']}, in a mark {summary['fewestPxOfferUnlikeBuilt']['mark']}); inside a mark's shape the two are equal on every pixel. The iron's strength READ BACK as the share of the way from the bare floor to the pack's own picture of the trap: as built {fmt(summary['builtOutside'])} outside a mark and {fmt(summary['builtInside'])} inside one ({share:.2f} wanted); the offer {fmt(summary['offerOutside'])} outside (1.00 wanted) and {fmt(summary['offerInside'])} inside ({share:.2f} wanted).", INK),
         ("It is a change of the plan, so it is Brandon's alone: the lead ruled NO for now (Dec 9, 6:26 PM MT). Nothing of it is in the game. A WORKING LOOK: nothing here is called finished before the look sample is approved.", DIM),
