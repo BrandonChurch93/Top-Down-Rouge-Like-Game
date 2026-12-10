@@ -429,10 +429,10 @@ describe('the role of a control, read off the carried file', () => {
 });
 
 describe('the role of a control, read off what the page drew', () => {
-  /** Controls as the composer makes them, of what is read here: a row of the Settings a binder made, drawn dead; a tab; a stepper's two arrows; one drawn before the composer told a role. */
+  /** Controls as the composer makes them, of what is read here: a row of the Settings a binder made, drawn dead; a tab; a stepper's two arrows; one drawn before the composer told a role, and one whose role is told empty. */
   const drawn = [
     { id: 'setting:a_flag', role: 'row' }, { id: 'menu.a.tab', role: 'tab' },
-    { id: 'setting:a_choice:less', role: 'stepper' }, { id: 'setting:a_choice:more', role: 'stepper' }, { id: 'menu.old' },
+    { id: 'setting:a_choice:less', role: 'stepper' }, { id: 'setting:a_choice:more', role: 'stepper' }, { id: 'menu.old' }, { id: 'menu.blank', role: '' },
   ];
 
   it('finds the control by the id it is pressed by: one a binder made too; one not drawn, or drawn with no role told, has none', () => {
@@ -441,6 +441,7 @@ describe('the role of a control, read off what the page drew', () => {
     expect(roleAmong(drawn, 'setting:a_choice:less')).toBe('stepper');
     expect(roleAmong(drawn, 'setting:a_choice')).toBeNull();
     expect(roleAmong(drawn, 'menu.old')).toBeNull();
+    expect(roleAmong(drawn, 'menu.blank')).toBeNull();
     expect(roleAmong(drawn, 'nowhere')).toBeNull();
     expect(roleAmong([], 'menu.a.tab')).toBeNull();
   });
