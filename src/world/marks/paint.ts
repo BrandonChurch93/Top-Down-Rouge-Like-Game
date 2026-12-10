@@ -1136,27 +1136,67 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (shut) core('sector', card.x, card.y, r, r, card.dir + Math.PI, notch, 0);
   else if (notch > 0) kite(core, card.x, card.y, card.dir, notch, under);
   roundGlow(card, r, from, !shut, sink, n, w);
-  // The part of each grown side the fill has reached: a box that ends inside the fill's circle.
+  // The part of each grown side the fill has reached: a box that ends inside the fill's circle; and the two
+  // round corners a side ends with (shapes.ts, fill): at the hole, where the cone has one, and beyond the rim.
   const reach = Math.min(card.r, Math.sqrt(Math.max(0, r * r - under * under)));
   const start = build === 'band' ? card.hole : under / Math.tan(Math.PI - card.half);
-  if (under > 0 && reach > start) {
-    // Beside a closed notch the head is near the grown apex at first, and one box's end would stand bare well
-    // behind the head's line: there each side is laid in strips along it, every strip as long as the fill's
-    // circle lets it be and so broad that its bare end lies under the line (the squares of the strips' far
-    // edges rise evenly, so every end is as deep). One strip is the one box, as on every other cone.
+  if (under > 0 && card.r > start) {
+    // One box's end stands bare behind the head's line where the head is near the middle: there a side is
+    // laid in strips along it, every strip as long as the fill's circle lets it be and so broad that its
+    // bare end lies under the line (the squares of the strips' far edges rise evenly, so every end is as
+    // deep). One strip is the one box. Where a strip ends on a round corner the head has not passed whole,
+    // it ends inside the round, and the strips are so many that their steps lie under the inner half of the
+    // mark's own pale edge line (edgeLines), which is laid over them.
     const hide = line + w.surround;
     const room = r > hide ? r * r - (r - hide) * (r - hide) : r * r;
-    const strips = notch > 0 ? Math.min(END_SLICES, Math.max(1, Math.ceil((under * under) / room))) : 1;
+    const byHead = Math.min(END_SLICES, Math.max(1, Math.ceil((under * under) / room)));
+    const lap = Math.min(under, line / 2);
+    const byRound = Math.min(END_SLICES, Math.max(byHead, Math.ceil((under * under) / (under * under - (under - lap) * (under - lap)))));
+    // A box of a side: from `a` to `b` along it, from `near` to `far` off it.
+    const strip = (e: number, side: number, a: number, b: number, near: number, far: number): void => {
+      if (!(b > a)) return;
+      const mid = (a + b) / 2;
+      const off = (near + far) / 2;
+      core('box', card.x + Math.cos(e) * mid + Math.cos(e + side * HALF) * off, card.y + Math.sin(e) * mid + Math.sin(e + side * HALF) * off, b - a, far - near, e);
+    };
+    // The head has passed the hole's round corner whole; it stands on the rim's; it has passed the rim's whole.
+    const holeWhole = build === 'band' && reach > start;
+    const rimOn = r > card.r;
+    const rimWhole = r >= card.r + under;
+    // Beside a closed notch the sides begin where the head has passed the grown apex (the kite above).
+    const sides = build === 'band' || reach > start;
+    const strips = build === 'band' || notch > 0 ? byHead : 1;
     for (const side of [-1, 1] as const) {
       const e = card.dir + side * card.half;
-      for (let k = 0; k < strips; k++) {
-        const near = under * Math.sqrt(k / strips);
-        const far = under * Math.sqrt((k + 1) / strips);
-        const end = Math.min(card.r, Math.sqrt(Math.max(0, r * r - far * far)));
-        if (!(end > start)) continue;
-        const mid = (start + end) / 2;
-        const off = (near + far) / 2;
-        core('box', card.x + Math.cos(e) * mid + Math.cos(e + side * HALF) * off, card.y + Math.sin(e) * mid + Math.sin(e + side * HALF) * off, end - start, far - near, e);
+      const ux = Math.cos(e);
+      const uy = Math.sin(e);
+      // The round corner where the side ends on the hole: whole, the strike's own piece (shapes.ts, fill);
+      // while the head crosses it, strips that end inside the round and inside the fill's circle.
+      if (holeWhole) core('sector', card.x + ux * card.hole, card.y + uy * card.hole, under, under, e + side * (Math.PI - HALF / 2), HALF / 2, 0);
+      else if (build === 'band') {
+        for (let k = 0; k < byRound; k++) {
+          const near = under * Math.sqrt(k / byRound);
+          const far = under * Math.sqrt((k + 1) / byRound);
+          strip(e, side, card.hole - Math.sqrt(Math.max(0, under * under - far * far)), Math.min(card.hole, Math.sqrt(Math.max(0, r * r - far * far))), near, far);
+        }
+      }
+      // The side itself, from the hole (or the foot of the grown apex) to the card's rim.
+      if (sides) {
+        for (let k = 0; k < strips; k++) {
+          const near = under * Math.sqrt(k / strips);
+          const far = under * Math.sqrt((k + 1) / strips);
+          strip(e, side, start, Math.min(card.r, Math.sqrt(Math.max(0, r * r - far * far))), near, far);
+        }
+      }
+      // The round corner at the side's far end, beyond the card's rim: whole, the strike's own piece; while
+      // the head stands on it, strips that end inside the round and inside the fill's circle.
+      if (rimWhole) core('sector', card.x + ux * card.r, card.y + uy * card.r, under, under, e + side * (HALF / 2), HALF / 2, 0);
+      else if (rimOn) {
+        for (let k = 0; k < byRound; k++) {
+          const near = under * Math.sqrt(k / byRound);
+          const far = under * Math.sqrt((k + 1) / byRound);
+          strip(e, side, card.r, Math.min(card.r + Math.sqrt(Math.max(0, under * under - far * far)), Math.sqrt(Math.max(0, r * r - far * far))), near, far);
+        }
       }
     }
   }
@@ -1196,7 +1236,7 @@ function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: numbe
 }
 
 // How many slices a round end of a lane is cut into where the band's head stands inside it; and the most
-// strips a grown side beside a closed notch is laid in (front).
+// strips a cone's grown side, or a round corner it ends with, is laid in (front).
 const END_SLICES = 32;
 
 /**
