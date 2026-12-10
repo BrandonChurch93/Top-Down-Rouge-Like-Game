@@ -72,6 +72,11 @@
 // tests/sim/boss/quake-ticks (the lead's order bb11: the word ticks on the mark of the Quake Stomp): the measure
 // of the stored rides that hold a Quake, ridden only when asked.
 //
+// ADDED (Dec 9, 2026, the boss builder, with J 104 over the contract's 25420c13, TO ADD A SKIP): 1 place new, of
+// tests/sim/boss/giant-added-in-range (work/OWED.md row O2430: a giant's added move is told at a rider in its
+// range): the measure of every giant's fight whose added move has a range, on each seed of the bed, ridden only
+// when asked.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -92,6 +97,7 @@ export const KEPT = [
   { file: 'tests/scenes/level/ring-spot.test.ts', how: 'it.runIf', name: 'in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\\\'s own move and the glide\\\'s step, lies on the boss\\\'s shown spot on every tick, and does not step at the lock', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MEASURED, written out: the four windows at the views asked, every card, four sides, four ways of riding', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MET ON THE STORED RIDES, written out: every mark of an elite, a named elite or a boss at the step it begins to hurt, as the ride was recorded', owner: 'scene_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/giant-added-in-range.test.ts', how: 'describe.runIf', name: 'MEASURE (GIANT_RANGE_RIDES=1): every fight of the data whose added move has a range, each seed of the bed, on the real loop', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_RANGE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'it.skipIf', name: '${w.what} of ${w.level} fight ${w.fight} (${w.shape})', owner: 'boss_builder', lifts: 'none: under the measure above; a fight whose giant has no plain attack that is a lunge is not measured' },
