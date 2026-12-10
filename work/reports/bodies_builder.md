@@ -8,6 +8,61 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 10:41 AM MT, ROW O1535: THE ELITE BRIGAND CROSSBOWMAN'S HEAD ON ITS OWN LAYER. Head 8446c3c1307fd141e7cf05296cf38e4d6b3f6ec4 over 2c91d462 (540c99cd red, 83daacbd red, 8446c3c1 the cut). Working minutes 10137. Takes none (his: 7 made, 6 kept). Disk 8,200 MB free.
+
+THE ROW, MY PICK (rule 24 (6), the lead's bod174 of 8:55 AM): O1535, because it waits on no take and no one's word. game-plan/ENEMIES-animation.md l.32, l.49.
+
+BUILT:
+- assets-src/body-la1-brigand-crossbowman-elite/crest.py (the elite Ogre-Knight's, byte for byte), crest.json (31 ovals; `still` l.3, 5 keys; `stays` l.10, 7 keys), crest/ 109 frames, 6.0 MB. part.json 140 frames (31 before). marks.json by crest.py.
+- top.json: posesL 1.6251 (1.6248 before), written by BODIES_WRITE=1 with the layers packed.
+- src/world/bodies/dev/strip-shapes.ts l.10; dev.ts l.1853, l.1907 (`heads`: the painter's lay of each head, read back), l.2617 (the glint's shapes from the scene's makeStaticShapes); still.mjs l.60, l.244 (PLAY.json `headShiftL`).
+- head-proof.py, proof/head-measures.json, head-faults.txt, two sheets in proof/.
+
+RED FIRST:
+- 540c99cd: tests/world/bodies/keys.test.ts l.58 `HEAD_OWED = {}`: 1 failed, 71 passed, 19 skipped.
+- 83daacbd: tests/world/bodies/strip-shapes.test.ts: 2 failed, 1 passed. The fault: since the glint (bod166) `still.mjs --play` of a tell of a body with a sight ended 1 ("the strip draws a painted body's boxes and points alone, got "diamond""). A fault of my dev page, in no game file.
+
+PICKS (5), each mine by rule 24 (1):
+1. The head is the hood whole with the face in its opening; he wears no crest. crest.json l.2.
+2. The ovals: 24 by matching move-1's face in each key; 7 set by eye (hit-1, hit-2, idle-2, recovery-1, windup-4, strike-4, death-1), death-2 moved up by eye. crest.json l.2.
+3. `stays` on 7 keys: where the crossbow's stock or the arm under it crosses the chin inside the oval, that place stays with the body, so the bow never slides with the face. crest.json l.10.
+4. tests/world/bodies/top.test.ts l.155 to l.160: `posesL` is held only of a pack that has the part's every frame. Reason: with his layers packed 1.6251, without 1.6248, and the pack is not mine to commit. A loosening for the time between my cut and the pack.
+5. tests/world/bodies/baked.test.ts l.174 `AHEAD`, l.283, l.303: the ledger's record counts him at 31 frames; a part on AHEAD may hold its part.json's whole count in the pack, bytes not judged. Goes when the record is made anew.
+No red first was possible for 4 and 5 on the committed pack. The red MEASURED with the layers packed in a working tree: tests/world/bodies 2 failed, 1866 passed, 52 skipped, 111 files.
+
+MEASURED on 8446c3c1, tree clean, alone, niced, 10:31 to 10:40 AM MT:
+- tsc 0.
+- tests/world/bodies: 111 files, 1869 passed, 0 failed, 52 skipped.
+- quick list: 26 files, 24 passed, 2 FAILED; 341 passed, 2 failed of 343.
+- THE TWO REDS: tests/world/sheets/held.test.ts and passed.test.ts, each "expected [ …(219) ] to deeply equal []". Every one of the 219 lines names assets-src/body-la1-brigand-crossbowman-elite: part.json changed since the pack (1), a source not in pack.json (109), a frame named and not in the pack (109). The cure is `npm run art`, and public/assets/ is the sheets' builder's alone to commit. NOT CURED HERE; asked of him.
+- four scene files: 4 files, 17 passed. build 0.
+- MANIFEST and src/world/bodies/dev/rides: no file differs from 2c91d462 (git diff --name-only, 0).
+
+MEASURED, THE LEDGER WITH HIS LAYERS PACKED (10:14 to 10:23 AM MT, in a working tree, alone, all put back, 0 changes left): `npm run art` 0, levels.mjs --write, picture-memory.mjs --check PASS.
+- his group 5,711,360 B on sheet 8 (2,092,480 before), 140 frames.
+- Land 1 190,405,008 B (186,786,128 before), 2,213 frames.
+- peak 298.4 of 300 MB, unmoved; room 1.6 MB. iPad played row 254.8 of 290.
+- files that changed: public/assets/la1/la1-8.webp, la1/pack.json, pipeline/PICTURE-MEMORY.tsv, pipeline/art/LEVELS.tsv.
+STATED: these figures are of main 57b00891's lay; the sheets' builder's lay differs (abf86aae) and his are his to measure.
+
+THE SHEETS (head-measures.json, stepHz 60; made on 2c91d462 with 9 uncommitted files of this cut, as their TREE line says):
+- the head leaves its place in 15 of 18 runs of a key. Most 0.107 L: 11.4 px wide, 13.8 px upright phone, windup-1.
+- in 9 of 15 travelling runs the next key's head stands farther than the head went (wide, windup-1: 11.4 of 16.1 px).
+FAULTS a fresh eye would name (head-faults.txt), by kit/FAULTS.md:
+- empty or unfinished area: a dark blurred notch behind the hood where the head left (windup-1, ticks 11 to 14).
+- visible seam or edge: the gold line broken there; a dark band under the lifted hood, strike-1's last tick.
+- parts pass through each other: the hood over the stock and the forearm.
+- flicker or pop: at the key's change.
+- motion that stutters or floats: the head slides and does not turn; the hood rises before the body in the strike.
+- does not match the approved picture: the rim's form not compared.
+NOT LOOKED AT: iPad, sideways phone, the recovery rows, idle, arrival, hit and death in motion, a level, a crowd, ice, the fade, the darkest place but the walk, the phone at 300 percent.
+A working look, not called finished (the lead's b5).
+
+ROW O2445 (lent 8:59 AM, taken back 9:28 AM): my pick (c) to /root/pipeline_builder; his bd2a3b37 is dropped. My head holds the record anew since a27f026ca.
+
+NOT RUN: the whole npm test; make.py; bake.py --again; the app's window; any film.
+OWED, NEW: the baked record anew over the sheets' builder's pack of this cut; then AHEAD (pick 5) goes.
+
 ## Dec 10, 2026, 8:24 AM MT, THE ELITE BRIGAND CROSSBOWMAN'S GLINT IN THE FOUR WINDOWS ON MAIN 57b00891 (the NOT LOOKED AT of c3694e0d: iPad, sideways phone)
 
 Over c3694e0d (LISTED): 6e218a41, 4c637e95 (the entry below), 4d723d38, and the commit of this entry. Proof tools, sheets and the record; no file of the game moved.
