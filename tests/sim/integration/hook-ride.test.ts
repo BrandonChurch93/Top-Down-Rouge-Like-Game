@@ -49,8 +49,9 @@
 // one another rule of the enemies would keep it (the land's `WarningBudget`, BALANCE.md l.331).
 // NOT HELD HERE: "`cooldown_s` 2.10 s" (on these rides no body lives to a second Hook: the knight's
 // weapons take it first); "with clear footing"; "at most three from LA6 onward"; "subject to
-// `WarningBudget`" apart from the card's count; what the hit costs him; the knockback (l.85); (that the
-// knight who moves from its front is missed, l.87, is held in the sibling hook-miss-ride.test.ts); the tougher tier (l.88); an elite's, a giant's, a
+// `WarningBudget`" apart from the card's count; (that the knight who moves from its front is
+// missed, l.87, what the hit costs him and that it does not move him, l.85, are held in the sibling
+// hook-miss-ride.test.ts); the tougher tier (l.88); an elite's, a giant's, a
 // boss's or a lord's Hook and its mark (l.82); a summoned body's grace (l.369); other levels and lands;
 // anything painted. One Hook of one ride begins on the knight's very place (a Swarmer walks to where he
 // stands): the bearing of such a Hook has no knight to point at and is not asked.

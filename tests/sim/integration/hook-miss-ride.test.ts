@@ -31,6 +31,16 @@
 //     inside its wind-up; its strike ran its steps and he was open to a hit on each;
 //   l.87, the twin who stood: the Hook hit the knight who stands: its cone was gone on the first step of
 //     its strike and the count of hits he took rose on that step;
+//   what that hit costs him: BALANCE.md l.186, "Hook, Graze 5", and game-plan/BALANCE-build.md l.41,
+//     "`after_armour = max(raw x armour_floor_share, raw - (p_armour + Barding))`", "Use the enemy-scaled
+//     hit value": the cone the twin left unspent names the damage before armour (Hazard.raw), which is
+//     the class's of the data scaled to the level; the twin who stood lost on the strike's first step
+//     that damage through the armour's rule;
+//   and what it does not do: game-plan/BALANCE-feel.md l.252, "`rider_hit_push_L = 0.00 L` forced world
+//     displacement (locked by `LR69`: no hit moves the knight)", with l.85 here, "Ordinary knockback and
+//     no extra damage": his place moves on that step by the setting's length; and BALANCE.md l.72, "After
+//     any hit the knight cannot be hurt again for this long, from any source": every hit is turned from
+//     him until `safety_after_hit_s` after that step;
 //   l.87, "Move away from its front when it halts": on every step of the strike the knight who rode away
 //     is further from the body than the cone's reach and the radius he is hurt in;
 //   l.84, "it does not hit beyond the Cone": the cone of that strike stands, hurting and not spent, on
@@ -42,17 +52,17 @@
 // in the phase 'live' to the strike's last step hit nobody.
 // NOT HELD HERE: "or ride past the flank before it lands"; a turn later in the wind-up than its first
 // sample; a way that leads back at the body; the least ride that clears the cone; which lane of a crowd
-// is clear (the twins that met a second body are counted, not judged); what the hit costs and its knockback
-// (l.85); an elite's Hook, whose mark is the warning; other levels; a real thumb.
-// No number of the game is typed: the times and the reach are the plan's, read from the data; the radius is
-// the setting's; the card is named by its data id; the ways are sums of the steer's own grid; the seeds are
+// is clear (the twins that met a second body are counted, not judged); the flinch that is drawn (l.252);
+// an elite's Hook, whose mark is the warning; other levels; a real thumb.
+// No number of the game is typed: the times and the reach are the plan's, read from the data; the radius,
+// the damage, its steps, the armour's floor, the push and the safety are the settings'; the card is named by its data id; the ways are sums of the steer's own grid; the seeds are
 // the bed's; every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
 import { NO_TICK, STEER_GRID, ZOOM_NONE, ticksOf } from '../../../src/sim/index';
 import type { InputBody, RunStart, State } from '../../../src/sim/index';
-import { BED_SEEDS, StandRider, bedRun, level, start } from './bed';
+import { BED_SEEDS, StandRider, bedRun, data, level, start } from './bed';
 import type { BedRider } from './bed';
 import { rideLimit } from './limits';
 
@@ -74,6 +84,23 @@ const RECOVERY = ticksOf(enemyAttackNumber(HOOK, 'recovery_s'));
 const REACH = enemyAttackNumber(HOOK, 'reach_L');
 /** The radius the knight is hurt in (ENEMIES-behaviours.md l.27, "`rider_hurt_radius_L`"). */
 const HURT = settingNumber('rider_hurt_radius_L');
+/** BALANCE.md l.72: the steps every hit is turned from the knight after one. */
+const SAFETY = ticksOf(settingNumber('safety_after_hit_s'));
+/** BALANCE-feel.md l.252: how far a hit moves the knight on the ground. */
+const PUSH = settingNumber('rider_hit_push_L');
+/** BALANCE-build.md l.41: the least share of a hit that armour lets through. */
+const FLOOR = settingNumber('armour_floor_share');
+/**
+ * The damage before armour of a wave enemy's strike of a class on a level (BALANCE-build.md l.41, "Use the
+ * enemy-scaled hit value"): the class's damage, the level's step, the land's step, and the land's factor
+ * where the data writes one (BALANCE.md l.254 to l.261; the contract's waveDamageMult says the same of a
+ * level no lord fights on, as the bed's first level is).
+ */
+function scaled(cls: string, ref: { land: number; level: number }): number {
+  const base = data.number(cls.toLowerCase() as Parameters<typeof data.number>[number]) * (ONCE + data.number('level_dmg_step') * (ref.level - ONCE)) * (ONCE + data.number('land_dmg_step') * (ref.land - ONCE));
+  const cell = data.columns('wave_dmg_land_mult')[`Land ${ref.land}`];
+  return typeof cell === 'number' ? base * cell : base;
+}
 /** The steps of the scout's ride: a quarter of the level's length. A bound, not a figure of the rule. */
 const WATCH = Math.floor(ticksOf(level.lengthS) / (TWO * TWO));
 /** The calls a twin may take past the halt's first: twice the card's whole time. A bound, not a figure of the rule. */
@@ -96,8 +123,8 @@ function waysFrom(dir: Pair): Steer[] {
 const START: RunStart = { ...start, keptAlive: true, fieldZoomStart: ZOOM_NONE };
 
 type Pair = readonly [number, number];
-/** One step of a Hook: the tick, the act's state, how many shapes its body had made stood, whether each hurt, whether the knight took a hit on the step, the tick before which every hit is turned from him (State.rider.safetyUntil, as the step left it), and how far he was from the body. */
-interface Row { tick: number; st: string; laid: number; live: boolean; hit: boolean; safeUntil: number; apart: number }
+/** One step of a Hook: the tick, the act's state, how many shapes its body had made stood, whether each hurt, the damage before armour the first of them names, whether the knight took a hit on the step, the tick before which every hit is turned from him (State.rider.safetyUntil, as the step left it), his health, his armour and his place after the step, and how far he was from the body. */
+interface Row { tick: number; st: string; laid: number; live: boolean; raw: number | null; cls: string | null; hit: boolean; safeUntil: number; hp: number; armour: number; at: Pair; apart: number }
 /** One Hook: its body, the first step of its wind-up, its bearing, the knight's place on that step, the calls the rider had taken by then, and its steps. */
 interface Hook { id: number; since: number; dir: Pair; him: Pair; calls: number; rows: Row[] }
 
@@ -118,11 +145,14 @@ class HaltRider implements BedRider {
   /** The halt as this ride met it, and the world's tick of his first sample of the answer. */
   met: Hook | null = null;
   answeredAt: number = NO_TICK;
+  /** The land and the level of the ride, as the state names them. */
+  ref: { land: number; level: number } | null = null;
 
   constructor(private readonly halt: Pick<Hook, 'id' | 'since'> | null = null, private readonly way: Steer | null = null) {}
 
   private read(state: State): void {
     const tick = state.clock.tick;
+    this.ref = { land: state.meta.level.land, level: state.meta.level.level };
     const hit = state.stats.hitsTaken > this.hits;
     this.hits = state.stats.hitsTaken;
     const him: Pair = [state.rider.pos.x, state.rider.pos.y];
@@ -143,7 +173,7 @@ class HaltRider implements BedRider {
       }
       if (hook === undefined) continue;
       const laid = state.hazards.filter((h) => h.ownerId === e.id);
-      hook.rows.push({ tick, st: act.state, laid: laid.length, live: laid.every((h) => h.phase === 'live'), hit, safeUntil: state.rider.safetyUntil, apart: hypot(him[NONE] - e.pos.x, him[ONCE] - e.pos.y) });
+      hook.rows.push({ tick, st: act.state, laid: laid.length, live: laid.every((h) => h.phase === 'live'), raw: laid[NONE]?.raw ?? null, cls: laid[NONE]?.class ?? null, hit, safeUntil: state.rider.safetyUntil, hp: state.rider.hp, armour: state.build.derived.armour, at: him, apart: hypot(him[NONE] - e.pos.x, him[ONCE] - e.pos.y) });
     }
     for (const id of [...this.open.keys()]) if (!seen.has(id)) this.open.delete(id);
   }
@@ -163,6 +193,12 @@ class HaltRider implements BedRider {
 /** The steps of a Hook's strike. */
 function strikeOf(hook: Hook): Row[] {
   return hook.rows.filter((r) => r.st === 'strike');
+}
+
+/** The step before a Hook's strike and the strike's first step. */
+function hitOf(hook: Hook): { before: Row; first: Row } {
+  const tells = hook.rows.filter((r) => r.st === 'tell');
+  return { before: tells[tells.length - ONCE]!, first: strikeOf(hook)[NONE]! };
 }
 
 /**
@@ -189,6 +225,7 @@ interface Met {
   stood: Hook | null;
   rode: Hook | null;
   way: Steer | null;
+  ref: { land: number; level: number } | null;
   answeredAt: number;
   scoutSteps: number;
   scoutFaults: string[];
@@ -203,7 +240,7 @@ function ridesOf(seed: number): Met {
     const first = strikeOf(h)[NONE];
     return first !== undefined && first.laid === NONE && first.hit;
   });
-  const met: Met = { struck: scout.hooks.filter((h) => strikeOf(h).length > NONE).length, spent, tried: NONE, crowded: NONE, stood: null, rode: null, way: null, answeredAt: NO_TICK, scoutSteps: scoutRun.steps, scoutFaults: scoutRun.faults, twinFaults: [] };
+  const met: Met = { struck: scout.hooks.filter((h) => strikeOf(h).length > NONE).length, spent, tried: NONE, crowded: NONE, stood: null, rode: null, way: null, ref: scout.ref, answeredAt: NO_TICK, scoutSteps: scoutRun.steps, scoutFaults: scoutRun.faults, twinFaults: [] };
   for (const halt of spent) {
     for (const way of waysFrom(halt.dir)) {
       if (met.tried === TRIES || met.rode !== null) break;
@@ -262,6 +299,23 @@ describe.each(RIDES)('a Hook of the bed\'s first level on a knight who stands an
     expect(first.tick).toBe(met.stood!.since + TELL);
     expect(first.laid).toBe(NONE);
     expect(first.hit).toBe(true);
+  });
+
+  it('what that hit costs him: the cone the twin left unspent names the class\'s damage scaled to the level, and the twin who stood lost that damage through the armour\'s rule on the strike\'s first step', () => {
+    const cone = strikeOf(met.rode!)[NONE]!;
+    expect(cone.cls).not.toBeNull();
+    expect(cone.raw).toBe(scaled(cone.cls!, met.ref!));
+    const raw = cone.raw!;
+    const { before, first } = hitOf(met.stood!);
+    expect(raw).toBeGreaterThan(NONE);
+    expect(before.hp - first.hp).toBe(Math.max(raw * FLOOR, raw - before.armour));
+  });
+
+  it('and what it does not do: the hit moves the knight who stood by the setting\'s push and no further, and every hit is turned from him until the setting\'s safety after that step', () => {
+    const { before, first } = hitOf(met.stood!);
+    expect(hypot(first.at[NONE] - before.at[NONE], first.at[ONCE] - before.at[ONCE])).toBe(PUSH);
+    expect(first.safeUntil).toBe(first.tick + SAFETY);
+    expect(before.safeUntil).toBeLessThanOrEqual(first.tick);
   });
 
   it('l.87, "Move away from its front when it halts": on every step of the strike the knight who rode away is further from the body than the cone\'s reach and the radius he is hurt in', () => {
