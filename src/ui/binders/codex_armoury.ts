@@ -4,6 +4,7 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
@@ -32,6 +33,21 @@ export interface ArmouryView { wallet: number; revealed: readonly string[]; made
 export function shownView(): ArmouryView {
   const a = saveA();
   return { wallet: a.wallet, revealed: a.revealed, made: a.made, bought: a.bought };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse, the found weapons revealed and the weapons unlocked are the account's own; the entry chosen and
+ * the section of the view it had stay, and nothing else of that view.
+ * PICK (GAME-PLAN-exact-rules.md l.101, G5, names what a ride's end records: kills, the Bestiary, Longest
+ * survived, deed progress and grants, revealed weapons; no word of a form made, and the save's account keeps
+ * none): no form is made. A form's entry so shows its hint for good; the word is the save's to keep first.
+ */
+export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
+  return {
+    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [], bought: [...account.unlocks.weapons],
+    ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
+  };
 }
 
 /**

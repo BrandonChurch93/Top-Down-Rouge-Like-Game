@@ -58,6 +58,20 @@ describe('the binder of the storage and tab notices', () => {
     expect(onMain.length).toBeGreaterThan(0);
     for (const { file } of onMain) expect(named(file.elements, 'wallet')).not.toBeNull();
   });
+  it('the binder lays the view it is handed (the keeper\'s row O2687): the purse behind a notice is the view\'s, not Save A\'s', () => {
+    const a = shownView();
+    const view = { ...a, wallet: a.wallet + a.open.level };
+    let purses = 0;
+    for (const { moment, family, size, file } of files) {
+      const elements = structuredClone(file.elements);
+      bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view });
+      const wallet = named(elements, 'wallet');
+      if (wallet === null) continue;
+      purses += 1;
+      expect(said(wallet), `${moment} ${family}${size}`).toBe(count(view.wallet));
+    }
+    expect(purses).toBeGreaterThan(0);
+  });
 
   it('every word is a text key the data holds; it composes in the four windows, the large buttons of a save that cannot be read as controls', () => {
     for (const { file } of files) expect(wordFaults(boundBy(bind, SCREEN, file))).toEqual([]);
