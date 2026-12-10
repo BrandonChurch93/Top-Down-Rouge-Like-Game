@@ -60,6 +60,7 @@ import { FLASH, flashFrom, flashOf } from '../flash';
 import { FROZEN_ITEM, GLASS, HOLD_END, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, holdEndAt, holdEndSee, holdEndShiftL, holdEndTimes, iceLeanOf, iceTint, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { sightOf } from '../sight';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
+import { wholeSink } from './whole-sink';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as GIANT_LINES } from '../big/index';
 import { BATTLEMENT, battlementPainter } from '../battlement';
@@ -325,7 +326,8 @@ function laySprite(row: Container, t: Texture, name: string, x: number, y: numbe
   }
 }
 function flashAs(sink: WorldSink, how: FlashAs): WorldSink {
-  const { shapeOf, ...wordless } = sink;
+  // wholeSink: the scene's measuring sink holds `add` and `picture` by its kind (./whole-sink.ts)
+  const { shapeOf, ...wordless } = wholeSink(sink);
   const note = (x: number, y: number, colour: number): void => {
     const kind: FlashKind = isHit(colour) ? 'white' : colour === iceVeil().rgb ? 'wash' : 'other';
     flashLaid[kind]++;
@@ -363,7 +365,7 @@ function flashes(): { made: number; stored: number; dropped: number; white: numb
 }
 const handing = (p: WorldPainter): WorldPainter => (it, s) => {
   const { veteran, flash, ...more } = hands;
-  const given = Object.keys(more).length ? { ...s, ...more } : s;
+  const given = Object.keys(more).length ? { ...wholeSink(s), ...more } : s;
   const sink = flash === undefined ? given : flashAs(given, flash);
   // the ice held back (hold): a body's painter lays no shape but its ice (tests/world/bodies/frozen.test.ts), so its shapes are dropped
   p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, iceHeld ? noIce(sink) : sink);
