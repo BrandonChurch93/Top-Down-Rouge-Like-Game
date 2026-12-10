@@ -502,7 +502,9 @@ export function createCore(options: CoreOptions): Core {
   const store: Store = savedSettings ?? createStore();
   const sounds = options.sounds ?? new SoundSession();
   // THE SCREENS' SIGNALS TO THE SOUND (src/app/sound-signals.ts; work/OWED.md O73): the map from a press, a deed and a screen that stands to the sound's lines.
-  const heard = createAppSounds((signal) => { sounds.signal(signal); }, { back: BACK, destructive: [DELETE_ALL] });
+  // The kept ride's two confirms are destructive ones (game-plan/SOUND.md l.2213, U020: "menu.abandon.action
+  // `ABANDON`", "menu.resume.discard_btn `DISCARD`").
+  const heard = createAppSounds((signal) => { sounds.signal(signal); }, { back: BACK, destructive: [DELETE_ALL, KEPT_RIDE.abandon, KEPT_RIDE.discard] });
   const cues = createEliteCues();
   const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
@@ -1370,7 +1372,12 @@ export function createCore(options: CoreOptions): Core {
         }
         // The kept ride's two deeds that lead to a ride or to Main by their own roads (OWED O1360).
         if (step.deed.type === KEPT_RIDE.resume) return resume();
-        if (step.deed.type === KEPT_RIDE.abandon) return abandon(view);
+        if (step.deed.type === KEPT_RIDE.abandon) {
+          // The sound is told of the Abandon where it was taken, not where it was refused (SOUND.md l.2213, U020).
+          const taken = abandon(view);
+          if (taken !== 'none') heard.deed(step.deed);
+          return taken;
+        }
         if (!done(step.deed)) return 'none';
         heard.deed(step.deed);
         if (step.then === 'back') return back();
