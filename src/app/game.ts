@@ -85,6 +85,7 @@ import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, che
 import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
 import { revivePatch } from '../ui/revive-patch';
+import { reviveRing, ringRows } from '../ui/revive-ring';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
@@ -1046,6 +1047,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
     // holds for as long as the screen is laid.
     if (!plated && (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null) laid = { ...laid, elements: revivePatch(laid.elements, state.rider.pos, state.view, lay) };
+    // ROUND HIM STANDS THE RED RING, drawn by code until its painting lands (row O2727; src/ui/revive-ring.ts, floor
+    // reader 6's; SCREENS-run.md l.1129, LR499): the carried ring is laid on his ground pivot, as wide as the data
+    // says on the ground the view shows, with the data's count of points; where the data holds no ring nothing is laid.
+    if (!plated && (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null) laid = { ...laid, elements: reviveRing(laid.elements, state.rider.pos, state.view, lay, ringRows((name) => core.data.number(name))) };
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
