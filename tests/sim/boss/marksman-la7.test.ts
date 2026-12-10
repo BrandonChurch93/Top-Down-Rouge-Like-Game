@@ -624,8 +624,9 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
   });
 
   // THE MARK WITH A HOLE (the keeper's row O1979; the contract's 3C, shapes.ts: "a reader tests the hole or
-  // fills it by name"). "if any mark is live or showing there" (l.84): the floor a mark leaves unfilled is
-  // shown clear from the first frame of its tell (l.53), so no mark is live or showing in the hole. The hole
+  // fills it by name"). "if any mark is live or showing there" (l.84 of the card as it stands on main): the
+  // floor a mark leaves unfilled is shown clear from the first frame of its tell (the same card, l.56, of the
+  // Boggart's strip), so no mark is live or showing in the hole. The hole
   // is tested by the contract's own rule (touchesHoled): a footprint WHOLLY inside it meets no mark; one
   // across its edge meets the mark. The mark is the test's own: a circle the footprint's size under his
   // exit, a box cut out of it along the arches' line, a hair wider than the footprint and a hair narrower.
