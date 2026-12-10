@@ -68,7 +68,7 @@ import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
-import { settlementOf } from './settle';
+import { CLEAR, settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
@@ -934,9 +934,9 @@ export function createCore(options: CoreOptions): Core {
    * is in memory at once and the save writes it when the store answers.
    */
   function keepRide(): void {
-    if (saves === null || sim === null) return;
+    if (sim === null) return;
     ours = true;
-    void saves.beginRun(sim.state);
+    if (saves !== null) void saves.beginRun(sim.state);
   }
 
   // THE KEPT RIDE (OWED O1360, the lead's sb10 and sb11 of Dec 10, 2026; game-plan/GAME-PLAN-exact-rules.md
@@ -1421,7 +1421,13 @@ export function createCore(options: CoreOptions): Core {
       // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
       if (control === 'run.result.retry') {
         if (readsOnly()) return 'none';
-        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); }, () => startOf(false));
+        if (land === null || !toLoadout(land, level)) {
+          // OWED O2223 (floor reader 9's lines, the screens app builder's yes): the ride begun is the level and
+          // the loadout of the ride that ended (`state.meta.start`), not the first ride's.
+          const ended = state.meta.start;
+          const again: Deed = { type: DEED.ride, level: String(ended.level), starter: String(ended.loadout.starter), mount: String(ended.loadout.mount) };
+          atPress(String(ended.level), () => { store.setHasSave(true); ride(false, again); }, () => startOf(false, again));
+        }
         return 'screen';
       }
       // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
@@ -2238,8 +2244,20 @@ export function createCore(options: CoreOptions): Core {
 
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
   function settle(state: State): void {
-    if (saves === null || !ours || state.run.end === null) return;
+    if (!ours || state.run.end === null) return;
     ours = false;
+    if (saves === null) {
+      // OWED O495 (the screens app builder's pick of Dec 10, 2026: "the account in memory takes the clear at
+      // the step that ends the ride"): with no save the account is the one kept in memory, and a ride a
+      // screen began (`keepRide`) is its own; a level won is a level cleared there, once, so the level the
+      // Victory's NEXT opens is open (l.89, F6; SCREENS-menus.md l.581). NOT DONE, no line asks it of a page
+      // with no save: the wallet, the receipt, a lord's mount. A run given from outside is none of the
+      // account's, as with a save.
+      const land = landCode(state.meta.level.land), level = state.meta.level.level;
+      const done = land === null ? [] : kept.clears[land] ?? [];
+      if (state.run.end.route === CLEAR && land !== null && !done.includes(level)) kept = { ...kept, clears: { ...kept.clears, [land]: [...done, level].sort((a, b) => a - b) } };
+      return;
+    }
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
     const end = settlementOf(state, state.run.end);
