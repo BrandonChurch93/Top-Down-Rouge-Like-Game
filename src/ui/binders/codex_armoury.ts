@@ -4,6 +4,7 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
@@ -32,6 +33,14 @@ export interface ArmouryView { wallet: number; revealed: readonly string[]; made
 export function shownView(): ArmouryView {
   const a = saveA();
   return { wallet: a.wallet, revealed: a.revealed, made: a.made, bought: a.bought };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`). STAND-IN FOR THE RED HEAD:
+ * what the road gives today, the view it had or the fixture's.
+ */
+export function viewOf(_account: Kept, was?: ArmouryView): ArmouryView {
+  return was ?? shownView();
 }
 
 /**

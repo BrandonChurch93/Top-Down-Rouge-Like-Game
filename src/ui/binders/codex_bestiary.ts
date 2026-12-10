@@ -3,6 +3,7 @@
 // (game-plan/SCREENS-menus.md l.31, l.32, l.472, l.484; LR65). See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
@@ -30,6 +31,14 @@ export interface BestiaryView { wallet: number; met: readonly string[]; slain: R
 export function shownView(): BestiaryView {
   const a = saveA();
   return { wallet: a.wallet, met: a.met, slain: a.slain };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`). STAND-IN FOR THE RED HEAD:
+ * what the road gives today, the view it had or the fixture's.
+ */
+export function viewOf(_account: Kept, was?: BestiaryView): BestiaryView {
+  return was ?? shownView();
 }
 
 const LAND_GROUP = /^Bestiary \/ \w+: /;

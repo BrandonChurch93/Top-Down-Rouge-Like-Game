@@ -4,6 +4,7 @@
 import { NO_VALUE, count, each, kids, named, setText, share } from '../bind';
 import { nameOf, words } from '../words';
 import type { Binder } from '../bind';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { catalogue, settingNumber } from '../../data/index';
@@ -29,6 +30,14 @@ export interface AchievementsView { wallet: number; done: Record<string, number>
 export function shownView(): AchievementsView {
   const a = saveA();
   return { wallet: a.wallet, done: a.achievements, granted: a.granted };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`). STAND-IN FOR THE RED HEAD:
+ * what the road gives today, the view it had or the fixture's.
+ */
+export function viewOf(_account: Kept, was?: AchievementsView): AchievementsView {
+  return was ?? shownView();
 }
 
 /**
