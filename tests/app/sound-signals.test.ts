@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import screensMenus from '../../src/data/ui/screens_menus.json';
 import {
-  NOT_SENT_YET, PANELS, SCREEN_KEYS, SENT_BY_THE_CORE, createAppSounds, lineName, linesSentHere, roleOn, watchApp,
+  NOT_SENT_YET, PANELS, SCREEN_KEYS, SENT_BY_THE_CORE, createAppSounds, lineName, linesSentHere, roleAmong, roleOn, watchApp,
 } from '../../src/app/sound-signals';
 import type { AppSounds, Pressed, Stands } from '../../src/app/sound-signals';
 import { cuesOf, linesFrom, unsent } from '../../src/sound/index';
@@ -425,6 +425,39 @@ describe('the role of a control, read off the carried file', () => {
       const title = await loadLayout('title', moment, family, textScales()[0]! * PERCENT);
       expect(roleOn(title, RIDE), family).toBe('primary');
     }
+  });
+});
+
+describe('the role of a control, read off what the page drew', () => {
+  /** Controls as the composer makes them, of what is read here: a row of the Settings a binder made, drawn dead; a tab; a stepper's two arrows; one drawn before the composer told a role, and one whose role is told empty. */
+  const drawn = [
+    { id: 'setting:a_flag', role: 'row' }, { id: 'menu.a.tab', role: 'tab' },
+    { id: 'setting:a_choice:less', role: 'stepper' }, { id: 'setting:a_choice:more', role: 'stepper' }, { id: 'menu.old' }, { id: 'menu.blank', role: '' },
+  ];
+
+  it('finds the control by the id it is pressed by: one a binder made too; one not drawn, or drawn with no role told, has none', () => {
+    expect(roleAmong(drawn, 'setting:a_flag')).toBe('row');
+    expect(roleAmong(drawn, 'menu.a.tab')).toBe('tab');
+    expect(roleAmong(drawn, 'setting:a_choice:less')).toBe('stepper');
+    expect(roleAmong(drawn, 'setting:a_choice')).toBeNull();
+    expect(roleAmong(drawn, 'menu.old')).toBeNull();
+    expect(roleAmong(drawn, 'menu.blank')).toBeNull();
+    expect(roleAmong(drawn, 'nowhere')).toBeNull();
+    expect(roleAmong([], 'menu.a.tab')).toBeNull();
+  });
+
+  it('a row a binder made sounds locked where its press is refused, and a tab a binder made sounds as a tab', () => {
+    const made = make();
+    const now = at('settings');
+    const watch = watchApp(made.heard, { screen: () => now, view: () => undefined, banner: () => null, results: () => null, role: (_on, control) => roleAmong(drawn, control) });
+    watch.look();
+    made.take();
+    watch.press('setting:a_flag', () => 'none' as const);
+    expect(keep(made.take())).toEqual([sig('app.press', 'locked')]);
+    watch.press('menu.a.tab', () => 'screen' as const);
+    expect(keep(made.take())).toEqual([sig('app.press', 'tab')]);
+    watch.press('nowhere', () => 'none' as const);
+    expect(made.take()).toEqual([]);
   });
 });
 
