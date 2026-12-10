@@ -4,7 +4,7 @@
  "status": "passed by the planning's index, not approved",
  "note": "Single pictures a screen places by name, two a mutation stage (`<id>.webp` the stall's, `<id>_cue.webp` the cue's), made by pipeline/mutation-pictures.mjs from assets-src/mutations/recipe.json; never by hand. Each is a plain cut of its original, a tile of the planning's reference round 4, by the planning's own index; nothing was generated and nothing is repainted. `sheets[]` is the list of the files, each with the picture ledger's word; `frames{}` traces each to its original (tools/marks.mjs).",
  "sources": {
-  "assets-src/mutations/recipe.json": "69402b27f6fde2366e2c5eca18a268201e3a085a43a4883da0dacc5107e292c4"
+  "assets-src/mutations/recipe.json": "928a8fe815788e3783cab4568af2ec9d450b152869097e5976ba5e635a694af6"
  },
  "originals": {
   "assets-src/mutations/original/Rouge lite Game - Round 4 MU5-4 - Clean - 1448x1086.png": "6a65a669f5a7637e914bc4d866fc6d29a0533c22cca0bbb5564580d404560051",
