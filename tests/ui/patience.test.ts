@@ -86,8 +86,9 @@ const ask = (): Promise<Held> =>
  * 2026), each with how many of its tests do. They are other hands' files, or files whose owner is not known
  * to the guard's builder, and each is cured by its owner: `import './fit/limit-files';` as the file's first
  * import (or limit-loop where it rides the real loop), or a named limit that is not under the least.
- * PICK (the lead's rule of Dec 4, 2026, 1:22 AM MT names no list; work/OWED.md row O884 asks a named limit for
- * every test of the two folders; the screens app builder's yes of Dec 10, 2026, 2:09 AM MT): the list is held
+ * PICK (the lead's rule of Dec 4, 2026, 1:22 AM MT, kept in tests/ui/fit/patience.ts l.160 to l.166, names no
+ * list; work/OWED.md row O884 asks a named limit for every test of the two folders; the screens app
+ * builder's yes of Dec 10, 2026, 2:09 AM MT): the list is held
  * here by name so that the guard is green on the tree it was laid on and red on anything new. It only
  * shrinks: a file not named here that holds such a test is red, a named file that holds another count than
  * its line is red, and a named file that holds none any more is red until its line is struck. A count that
