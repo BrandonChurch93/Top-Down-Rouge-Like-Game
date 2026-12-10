@@ -8,7 +8,107 @@ Written Dec 9, 2026, 11:32 PM MT. The order: "the proof on the built page for a 
 Not now, Redraw unused, used and dimmed, and a war chest, as checks that hold the states. Its stills are
 working pictures alone, nothing called finished (the guard)."
 
-THE GUARD: no still of this piece is finished or judged. They are working pictures of the wide window.
+THE GUARD: no still of this piece is finished or judged. They are working pictures (of the wide window on Dec 9;
+of all four windows since Dec 10, below).
+
+### THE OTHER THREE WINDOWS: the five states held in each (row O1865's open part; the lead's order LD8P of 1:08 AM MT, Dec 10, 2026, my own pick of the next)
+
+Written Dec 10, 2026, 3:13 AM MT (clock read). THE GUARD: every still of this piece is a working picture; none
+is finished or judged, and I say nothing of how any window looks.
+
+What was built, all in `tests/app/chest-show/states-check.mjs`:
+
+- `--window=NAME`: one run rides one window of `config/showcase.json` (wide when none is named).
+- THE START IS THE WINDOW'S OWN in two things. Until now every ride was handed the stored start whole, so the
+  computer's play view and cap row in any window. MEASURED (1:35 to 1:42 AM MT, two rides of LA1.3 seed 4, each
+  named alone, with a line printed at each reward and chest, the lines since taken out): begun so in the upright phone, the ride
+  was the wide window's own to the third chest (tick 13,933) and another from there, because the page tells
+  the rules its own window by the input `view` at the first change of the boss's bar (`src/ui/hud-top.ts`,
+  `barOwedNow`; `src/app/core.ts`, `viewNow`): 24 by 13.5 became 12.225 by 26.503. No fault of the page: the
+  view is an input and a stored ride holds it. But a ride so begun is neither window's. Now the check reads
+  the view and the cap row the page itself lays for a ride a screen begins in that window (the tool's door
+  `rideAt` at the same level, then `meta.start.view` and `meta.capRow.name` off the state) and hands those
+  with the stored start. No number of them is typed.
+- THE RIDER MEETS A RUNNER ON ITS ROUND. MEASURED (2:33 to 2:41 AM MT, the iPad's window, LA1.3 seed 4, the
+  Runner's health read every 120 ticks, lines since taken out): riding straight at the Runner the knight
+  follows it round 6 to 9 L behind and takes 791 of its 3,656 health by tick 28,560; riding to the first point
+  of a round inside the Runner's own that it can reach as soon as the Runner, it stands near 5.5 L and takes
+  3,318 by the same tick. Tried and thrown away: taking the first weapon card instead of the first card
+  (2:20 to 2:32 AM MT, the iPad, seeds 4 to 9: the Runner got away in all six, as before it).
+- A first seed for each window (the wide one's where none is written).
+
+What each ride was handed (none HAND-SET; a kept-alive knight's ride, no player's): the start of
+`replays/la1-1-all-seed-0.json` with the level and seed below, `keptAlive: true`, `firstRun: false`,
+`purchases.chestRedraw: true`, and the window's own view and cap row, as the check printed them:
+
+| window | size | play view (L) | top strip LA1.7, LA1.3 | cap row | boss ride | war ride |
+|---|---|---|---|---|---|---|
+| wide | 1920 by 1080 | 24 by 13.5 | 3.18125, 2.59375 | computer | LA1.7 seed 4 | LA1.3 seed 4 |
+| ipad | 2048 by 1536 | 20.785 by 15.588 | 3.806, 3.207 | ipad | LA1.7 seed 4 | LA1.3 seed 6 |
+| phoneUpright | 1179 by 2556 | 12.225 by 26.503 | 6.579, 5.957 | phone | LA1.7 seed 4 | LA1.3 seed 6 |
+| phoneSideways | 2556 by 1179 | 26.503 by 12.225 | 3.562, 2.940 | phone | LA1.7 seed 4 | LA1.3 seed 4 |
+
+The stored start's view is 24 by 13.5 with a top strip of 2.59375, so the wide window's boss ride moved too
+(its strip is LA1.7's first bar's): its second chest opens at step 12,219, not 12,220. The page is `dist/` as
+built by hand at 1:11 AM MT from the tree of 1e6cfba5; no file of `src`, `public` or `config` moved since.
+
+MEASURED, each whole check alone (nothing beside it on this machine), each exit 0 and `chest-states: PASS`
+with FIVE, CHOICE, UNUSED, USED and WAR met and held and "the page threw nothing":
+
+| window | from, to (AM MT, Dec 10) | the chest of five and the choice | the war chest |
+|---|---|---|---|
+| phoneSideways | 2:54:46 to 2:59:55 | LA1.7 seed 4, chest 3, step 14,928, 2 ready | LA1.3 seed 4, chest 6, 3 places, step 30,091 |
+| wide | 3:00:02 to 3:03:55 | LA1.7 seed 4, chest 3, step 14,906, 2 ready | LA1.3 seed 4, chest 6, 3 places, step 29,783 |
+| phoneUpright | 3:04:12 to 3:07:38 | LA1.7 seed 4, chest 3, step 14,946, 2 ready | LA1.3 seed 6, chest 5, 5 places, step 29,406 |
+| ipad | 3:07:44 to 3:11:18 | LA1.7 seed 4, chest 3, step 14,980, 2 ready | LA1.3 seed 6, chest 5, 5 places, step 28,984 |
+
+Those four runs were of the file as it stands in ccf1034e; the head differs from it in that file by comment
+lines alone (MEASURED: `git diff`, no changed line that is not a comment). Every war chest showed the war
+chest's line once ("War chest: +390"), the two of five places too.
+
+MEASURED on the head's tree, alone: `npx vitest run tests/app/chest-show/ tests/tools/skips.test.ts`, 3:14:09
+to 3:14:36 AM MT, 7 files, 233 passed, none failed, no expected fail; `node tools/skips.mjs --check`, exit 0.
+NOT RUN on this head: `tests/lands/la8/` (no file it reads moved since 1e6cfba5, where it was green), tsc,
+the whole `npm test`, the first check of the show (`tests/app/chest-show-check.mjs`, not mine). No MANIFEST
+and no stored ride moves: the head changes one check and this record.
+
+Runs thrown away or red on the way, said so no figure of them is taken for the head's:
+- 1:22:18 to 1:34:47 AM MT, the upright phone, PASS, but begun with the computer's view (the ride that showed
+  the view moving). Not the head's.
+- 1:48:13 to 2:00:42 AM MT, the upright phone with its own view, the rider as before: FAIL, WAR not met in 6
+  rides (seeds 4 to 9, the Runner got away in each); 2:08:22 to 2:19:42 AM MT, the iPad, the same FAIL. In
+  both the other four states held. The cause was my rider, not the page: the cure is the meeting above.
+- With the rider as before, the Runner of LA1.3 was caught in 3 rides of 23 that I made on the page: the
+  wide window, seeds 1 to 4 (Dec 9), caught at 4; the upright phone begun with the computer's view, seeds 4
+  to 8, caught at 8; with its own view, seeds 4 to 11, caught at 11; the iPad, seeds 4 to 9, none. I did not
+  measure whether a window makes a Runner harder to catch: my rides are too few and my rider is no player.
+
+What this changes in the lines below, written on Dec 9:
+- "The other three windows" is no longer a thing the check does not hold.
+- "A war chest of five places: no ride tried met one" is no longer so: the upright phone's and the iPad's war
+  rides each met one (seed 6). The wide window's is still a war chest of three.
+- "What each ride was handed": the view is now the window's own, as above.
+- Still NOT held: how anything looks; a war chest of the stronger Runner; a chest of five that is no boss's;
+  the amount of any line of gold; the Text sizes, Reduce Motion and Quick Chests on the page; a player's ride.
+
+A thing seen in the stills and not judged (it is the chests' rule, mine, and I read it as the plan's): a war
+chest of five gave four ranks of one item at once (Iron Bulwark, rank 1 to 2, 2 to 3, 3 to 4, 4 to 5) and
+paid the fifth place in gold.
+
+Picks of this piece:
+- PICK: a window's ride takes the window's own view and cap row, not the stored ride's. No plan line names
+  which start proves a chest's states in a window. Easiest to undo: hand `ride.start.view` and `ride.capRow`
+  again (two words of the check).
+- PICK: the rider meets a Runner inside its round by twice the Runner's body (`hurtRadius`, read off the
+  state): the check's own craft, no number of the game. Easiest to undo: the one line that calls `meet`.
+- PICK: the first seeds are a pair for a window, found by riding. They are the check's own patience.
+
+FOR THE NOTES OF LAND 8, STATED by the lead (ld8r, 1:39 AM MT, set right by ld8s, 1:48 AM MT; the riders'
+builder's third measure of row O623, his record at 6c1de1b4): a test rider who seeks the door breaks 726 of
+746 squares by riding, median 1.58 s from forming to breaking, 2 of 726 after the 5.0 s the door takes to
+turn; the control (3 of 316 squares broken) was ridden by the probe's own two riders, not by riders of the
+plan, and no rider of the plan was ridden in either measure; harm is not measured, the seeker dodges nothing.
+No change is ordered. I measured none of it. It is to be weighed when the land is balanced.
 
 ### CP1 AND CP2 CURED: both marks out, one head over the cure (the lead's orders LD8P and LD8Q of 1:08 and 1:12 AM MT, Dec 10, 2026)
 

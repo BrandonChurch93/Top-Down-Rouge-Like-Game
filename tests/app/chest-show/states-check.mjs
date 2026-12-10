@@ -37,10 +37,14 @@
 // HOW IT FINDS ITS RIDES. A count is drawn at the drop and a change is ready or not by the build the ride came
 // to, so no seed is sure of a state. The rides go by seeds in order from a first one, and what one ride did not
 // meet the next may: a state not met in SEEDS_TRIED rides of its level is a FAIL that says NOT MET, never a
-// quiet pass. The first seeds are the check's own (no number of the game), each the first whose ride met its
-// states on Dec 9, 2026: the boss ride's by riding seeds 1 to 4 of its level under Node, the war ride's by this
-// check's own rides of seeds 1 to 4 on the page (at 1, 2 and 3 the Runner got away). So the check is short while
-// the data stands and still whole when it moves.
+// quiet pass. The first seeds are the check's own (no number of the game), a pair for a window (a window with
+// none takes the wide one's), each the first whose ride met its states: the boss ride's by riding seeds 1 to 4
+// of its level under Node on Dec 9, 2026 (the same seed held in all four windows on Dec 10); the war ride's by
+// this check's own rides on the page from seed 4 on Dec 10, 2026, as the rider rides now (the wide window and
+// the phone on its side caught their Runner at 4; in the upright phone and the iPad it got away at 4 and 5).
+// So the check is short while the data stands and still whole when it moves. A ride named alone (`--ride=`)
+// is not the ride the whole run makes of that seed where it meets a state the other ride would have held
+// first: it takes the Redraw then, and the ride goes another way from that chest.
 //
 // WHAT ITS RIDES FOUND (Dec 9, 2026), both cured since by the second screens' helper (5293cdbe) and held by
 // plain tests: CP1, a war chest of fewer places than the greatest count showed no line of the war chest
@@ -155,10 +159,10 @@ function doors() {
    * Where to ride to meet a boss that rides its ring round (a Runner): the first point the rider can be at as
    * soon as the boss, on a round inside the boss's own by twice its body (off its trail), by the boss's own
    * last step round the ring's middle and the rider's best step so far. The check's own craft, no number of
-   * the game. MEASURED Dec 10, 2026, the iPad's window, LA1.3 seed 4: a rider who rides at the Runner follows
-   * it round 6 to 9 L behind and harms it little (3,656 to 2,865); so met, it stands near 5.5 L and harms it
-   * all the fight (3,656 to 338), and still that Runner got away. Null where no such point is told: the boss
-   * itself then.
+   * the game. MEASURED Dec 10, 2026, the iPad's window, LA1.3 seed 4, the Runner's health read every 120
+   * ticks: a rider who rides at the Runner follows it round 6 to 9 L behind and harms it little (of 3,656,
+   * 2,865 left at tick 28,560); so met, it stands near 5.5 L and harms it all the fight (338 left at the same
+   * tick), and still that Runner got away. Null where no such point is told: the boss itself then.
    */
   const meet = (s, boss) => {
     const ring = s.boss.ring ?? null;
