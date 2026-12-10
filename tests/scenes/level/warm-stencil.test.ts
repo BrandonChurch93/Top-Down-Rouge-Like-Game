@@ -10,10 +10,11 @@
 // before the ride's first step, where it lays nothing.
 //
 // What is asked here, of the scene's tree alone (no card stands in a test): in the pictures before a ride's
-// first step a box of the scene's own stands that lays nothing (strength none) and holds, on the canvas, in the
-// order a picture holds them: every turn of the dim, a run laid twice with a part that adds, the wash's gate to
-// its cap and shut again, and the same turns in a layer of ground looks drawn into a cap's texture. From the
-// first step on nothing of it is drawn. No number of the game is typed here.
+// first step a box of the scene's own stands that lays nothing (every part of it clear of the canvas, at whole
+// strength; the cap's picture alone on the canvas, of an empty texture) and holds, in the order a picture holds
+// them: every turn of the dim, a run laid twice with a part that adds, the wash's gate to its cap and shut
+// again, and the same turns in a layer of ground looks drawn into a cap's texture. From the first step on
+// nothing of it is drawn. No number of the game is typed here.
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
@@ -59,16 +60,30 @@ const warmOf = (scene: { root: Container }): Container | undefined =>
   (scene.root.children as Container[]).find((c) => warmLabel() !== undefined && c.label === warmLabel() && c.visible);
 
 describe('the stencil\'s states, the cap\'s texture and the blend that adds are drawn before a ride\'s first step', () => {
-  it('names the warm box, and it is drawn in the pictures before the first step at strength none, on the canvas', () => {
+  it('names the warm box, and it is drawn in the pictures before the first step: whole, each part clear of the canvas, the cap\'s picture alone on it', () => {
     expect(warmLabel(), 'view.ts names the box').toBeTypeOf('string');
     const { scene, px } = fresh();
     const box = warmOf(scene);
     expect(box, 'the box is drawn before the first step').toBeDefined();
-    // It lays nothing: every part of it is drawn at the box's strength.
-    expect(box!.alpha).toBe(0);
-    // On the canvas: a cap's texture stands only where its box lies on a pixel of it (ground-cap.ts, aim).
-    const b = box!.getBounds();
-    expect(b.width > 0 && b.height > 0 && b.minX >= 0 && b.minY >= 0 && b.maxX <= px.width && b.maxY <= px.height, `the box at ${b.minX}, ${b.minY} to ${b.maxX}, ${b.maxY}`).toBe(true);
+    // The engine draws no turn in a box of strength none (Container, isRenderable): the box is whole.
+    expect(box!.alpha).toBeGreaterThan(0);
+    /** The parts that lay a colour: no turn, no box. */
+    const parts = (of: Container): Container[] => (of.children as Container[]).filter((c) => c.visible && c.children.length === 0 && !c.label.startsWith(DIM_TURN) && c.label !== WASH_TURN && c.label !== CAP_TURN);
+    const ground = (box!.children as Container[]).find((c) => c.visible && c.label === viewModule.GROUND_LAYER);
+    expect(ground, 'a layer of ground looks').toBeDefined();
+    const own = parts(box!).filter((c) => c.label !== CAP_SHOWN);
+    expect(own.length).toBeGreaterThan(0);
+    expect(parts(ground!).length).toBeGreaterThan(0);
+    // On no pixel of the canvas: wholly before its first corner.
+    for (const part of [...own, ...parts(ground!)]) {
+      const b = part.getBounds();
+      expect(b.maxX < 0 && b.maxY < 0, `a part at ${b.minX}, ${b.minY} to ${b.maxX}, ${b.maxY}`).toBe(true);
+    }
+    // The cap's picture: on the canvas (a cap's texture stands only there, ground-cap.ts, aim).
+    const shown = (box!.children as Container[]).find((c) => c.visible && c.label === CAP_SHOWN);
+    expect(shown, 'the picture of the cap').toBeDefined();
+    const b = shown!.getBounds();
+    expect(b.width > 0 && b.height > 0 && b.minX >= 0 && b.minY >= 0 && b.maxX <= px.width && b.maxY <= px.height, `the cap's picture at ${b.minX}, ${b.minY} to ${b.maxX}, ${b.maxY}`).toBe(true);
     scene.destroy();
   });
 
