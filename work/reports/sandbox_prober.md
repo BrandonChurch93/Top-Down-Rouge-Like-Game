@@ -2,6 +2,210 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 12:05 PM (clock read) MT: THE WHOLE RIDE'S HIGHEST ON THE IPAD IS 25.2 MB AND STANDS ON THE CHEST'S FUSE CHOICE (row O2098); the Banish panel's page check PASSES (O1873); the two mutation tests GREEN on main, with a trap of a thin clone (O1717, O1718); G3's disk went to 0 MB by `git write-tree`; pr40 and the second line SENT to 39 seats
+
+Every run below was ALONE on my seat (`pgrep -af "node|chrom"` empty before each), on main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c's files and its built page (dist), software drawing (SwiftShader): no stall
+and no timing here is a figure of a device. No file of the game is touched. All figures of the rows are STATED until a
+test holds them; the keeper has each row in his form (my mails of 11:44 AM and 12:04 PM).
+
+### G3'S FAULT (his mail of 11:37 AM, STATED; MEASURED by me: nothing of it) and pr40
+
+- At 11:31 AM his disk went to 0 MB free. Building a commit over trial/t64-join (932aadc7) without a checkout, `git
+  write-tree` typed WITHOUT GIT_NO_LAZY_FETCH=1 and without --missing-ok asked the remote for every blob of the join his
+  clone lacks; it died "fatal: write error: No space left on device / fetch-pack: invalid index-pack output". Before he
+  removed anything: count 3,644, size 69,005 KiB, in-pack 154,506, packs 161, size-pack 7,148,117 KiB, prune-packable
+  2,399, garbage 1, size-garbage 1,763,088 KiB; 0 MB free; the one garbage file .git/objects/pack/tmp_pack_20223v,
+  1,805,402,112 bytes. He removed that ONE file by the lead's rule (4) and nothing else: garbage 0, 1,722 MB free.
+  `git archive <commit> <paths>` dies the same way with lazy fetch off; `git checkout-index --prefix=` from a temp index
+  did his export.
+- Passed to the lead at 11:37 AM (pr37: at once) with one question. The lead's pr40 (11:56 AM): "YES: send the 39 seats
+  your low line as you wrote it (GIT_NO_LAZY_FETCH=1 before every git call that is not a fetch, a pull, a push or a
+  checkout that is meant; write-tree with --missing-ok). YES in advance to prune-packed on your five terms for screens
+  helper 3 if he asks you: he stood at 1,689 MB free by his mail of 11:36 AM and owes a whole run for the scaffold
+  builders head."
+- SENT at 11:58 AM (clock read), low, to the 39 seats (every seat but the lead, the keeper, the landing builder and
+  me), 39 of 39 delivered: "GIT_NO_LAZY_FETCH=1 goes before EVERY git call that is not a fetch, a pull, a push or a
+  checkout you mean, not only before reads of history: `git write-tree` without it (and without --missing-ok) and `git
+  archive` have each asked the remote for every blob a clone lacks, and one seat's disk went to 0 MB by it this
+  morning. A seat that builds a commit without a checkout types `git write-tree --missing-ok`. Remove nothing by hand
+  but what the lead's own rule names: mail me the figures (git count-objects -v and df -m)."
+- G3 asked (11:59 AM) for the five terms of pr36 word for word; named to him in one low mail. That mail carries the
+  stamp "12:00 PM MT", which I RECKONED and did not read: a slip of mine against the rule of stamps; it went between
+  his 11:59 AM and my next clock reading. His whole run rides (begun 11:37:24 AM at 1,689 MB free); he runs
+  prune-packed after it and mails me the two readings: NOT DONE yet.
+
+### ROW O1873 (the key caps of the Banish panel): the page's half PASSES
+
+`node tests/app/banish-panel-check.mjs`, the file of main as it lies, window wide (its default).
+
+| by | run (MEASURED) | exit | lines | log |
+|---|---|---|---|---|
+| keys (default) | 11:37:54 to 11:39:26 AM | 0 | last line "banish-panel: PASS"; 23 PASS lines, no FAIL | out/work/k1-rows/o1873-a.log, 5,012 B, sha256 24a27a7163e9a620e7408b0bfa2dc5a2dc5e9b7b6d3fe50bb79e4d95069c4b19 |
+| pad (`--by=pad`, not asked) | 11:39:47 AM to 11:42:14 AM | 0 | last line "banish-panel: PASS"; 23 PASS lines, no FAIL | out/work/k1-rows/o1873-b.log, 5,020 B, sha256 3ef104857b06ee77fc6c9fac09d4fde7516cdb676623d1b5ed588e610f3d5666 |
+
+- The lines of the caps, by keys: "with the ring on CANCEL the cap of Back stands on CANCEL alone
+  (["run.card.cancel key.wide"])"; "with the ring on BANISH the cap of the confirm stands on BANISH beside Back's on
+  CANCEL (["run.card.banish_confirm key.wide","run.card.cancel key.wide"])"; "the ring back on CANCEL, the cap of the
+  confirm is gone"; "after a press of the mouse on no control the keyboard's cap of Back stands on CANCEL alone, and
+  the prompt stands"; "after a finger's press on no control no cap stands, and the prompt stands". By pad the same
+  lines with "cap.round".
+- Its one line that is no verdict: "STALLS wide: 96 of 167 pictures of a ride were longer than the plan's stall line of
+  0.5 s (the longest 1933 ms); the page paused itself on 0": this slow card.
+- LEFT: the other three windows (`--window=`) NOT RUN.
+
+### ROWS O1717 and O1718 (the mutation pictures): both GREEN on main, and a trap of a thin clone
+
+| file | run (MEASURED) | exit | files | tests |
+|---|---|---|---|---|
+| tests/ui/mutation-art.test.ts | 11:42:40 to 11:42:55 AM | 0 | 1 passed | 6 passed, 0 failed, 0 skipped |
+| tests/data/mutation-pictures.test.ts, FIRST run, my clone as it lay | 11:42:22 to 11:42:40 AM | 1 | 1 failed | 10 passed, 5 FAILED |
+| tests/data/mutation-pictures.test.ts, the folder laid | 11:44:06 to 11:44:42 AM | 0 | 1 passed | 15 passed, 0 failed, 0 skipped |
+
+- THE TRAP: the five reds of the first run were every one of my clone and none of main: my sparse checkout left out
+  the 18 originals of assets-src/mutations/original ("... is not there (mutation_fire_ember_hooves): copy
+  references/drafts/round-4/clean/... byte for byte"; `git hash-object` "could not open ... No such file or
+  directory"). Any seat whose clone leaves that folder out sees the same five.
+- What I did: `git sparse-checkout add '/assets-src/mutations/'` in my folder (22 files, 18,144,417 B by the site's
+  tree; my folder's sparse list holds that line from now; no commit moves). MY OWN LINE ON FETCHES KEPT: df before
+  11,536 MB, after 11,502 MB (34 MB); count 542 before and after; in-pack 133,493 to 133,514; packs 31 to 32;
+  size-pack 770,034 to 787,106 KiB; prune-packable 0 before and 0 after, so nothing for prune-packed to do. MEASURED
+  once: this fetch of blobs alone, made by a checkout, copied NONE of my loose objects into its pack (the fetch of a
+  commit this morning copied 77).
+- Logs: mutation-art.log sha256 c85d0d9eb644b2e5ed6c04898721535961d01800bb8e857115ca81147ef2dc3d; the first run
+  mutation-pictures.log; the second mutation-pictures-b.log (out/work/k1-rows/).
+
+### ROW O2098, the rest: THE WHOLE RIDE, every picture
+
+`node out/work/k1-rows/o2098-probe-b.mjs --window=ipad` (86 lines, sha256
+328129973a5998f768b231f56d16d3b901bcd194c5ccc6c56194a6e7488b7a41: this morning's probe made to work out the page's own
+count at EVERY picture; its differences whole below), 11:44:53 AM to 12:04:06 PM, EXIT 0, 2,428 pictures (one every 20
+steps), the ride ended at step 48,554 of 48,554 on the screen victory, page faults 0. The log (7,862 B, sha256
+5569295e09268752727ccecd196163cb8a82a20b225871ba89cb096bd80541b6), less its lines of the hands opening and closing:
+
+```
+11:44:53 AM
+o2098-probe: drawing with software (SwiftShader); window ipad 2048 by 1536; the ride 48554 steps, seed 20261202, cap row ipad; a picture every 20 steps to step 48554
+o2098-probe: loaded: level "LA1.1", steps 48554, inputs 6106, data 13368c2d699c
+o2098-probe: step 180 (three pictures of 60, as the ride-memory check reads): step 180 (tick 180, the wave clock's minute 0, screen hud, overlay null): the page's own 8654860 B (8.7 MB), 58 textures; all held 182423704 B; 2026-12-10T18:45:04.161Z
+o2098-probe: MINUTE 1: step 3600 (tick 3540, the wave clock's minute 0, screen hud, overlay null): the page's own 14585868 B (14.6 MB), 88 textures; all held 189403288 B; 2026-12-10T18:46:14.577Z
+o2098-probe: (at step 3600, 180 pictures, 74 s; the highest so far 16224268 B at step 2800)
+o2098-probe: (at step 7200, 360 pictures, 153 s; the highest so far 17780756 B at step 6880)
+o2098-probe: (at step 10800, 540 pictures, 236 s; the highest so far 18305044 B at step 10040)
+o2098-probe: (at step 14400, 720 pictures, 320 s; the highest so far 18829332 B at step 12220)
+o2098-probe: MINUTE 5: step 18000 (tick 17840, the wave clock's minute 4, screen hud, overlay null): the page's own 16732180 B (16.7 MB), 92 textures; all held 191549600 B; 2026-12-10T18:51:43.785Z
+o2098-probe: (at step 18000, 900 pictures, 403 s; the highest so far 18829332 B at step 12220)
+o2098-probe: (at step 21600, 1080 pictures, 484 s; the highest so far 18960404 B at step 18620)
+o2098-probe: (at step 25200, 1260 pictures, 564 s; the highest so far 18960404 B at step 18620)
+o2098-probe: (the screen / overlay is chest / chest from step 26840, tick 26626: the page's own 21008420 B, 100 textures)
+o2098-probe: (at step 28800, 1440 pictures, 647 s; the highest so far 22188068 B at step 27200)
+o2098-probe: (at step 32400, 1620 pictures, 727 s; the highest so far 22188068 B at step 27200)
+o2098-probe: MINUTE 10: step 36000 (tick 35380, the wave clock's minute 7, screen hud, overlay null): the page's own 15028260 B (15.0 MB), 85 textures; all held 189845680 B; 2026-12-10T18:58:35.833Z
+o2098-probe: (at step 36000, 1800 pictures, 815 s; the highest so far 22188068 B at step 27200)
+o2098-probe: (the screen / overlay is chest / chest from step 38660, tick 38037: the page's own 18370596 B, 90 textures)
+o2098-probe: (the screen / overlay is evolve_fuse_choice / chest from step 38680, tick 38037: the page's own 25186340 B, 109 textures)
+o2098-probe: (the screen / overlay is evolution / chest from step 38700, tick 38037: the page's own 15650852 B, 69 textures)
+o2098-probe: (at step 39600, 1980 pictures, 905 s; the highest so far 25186340 B at step 38680)
+o2098-probe: (at step 43200, 2160 pictures, 1002 s; the highest so far 25186340 B at step 38680)
+o2098-probe: (the screen / overlay is chest / chest from step 44380, tick 43645: the page's own 14241828 B, 70 textures)
+o2098-probe: (the screen / overlay is evolve_fuse_choice / chest from step 44400, tick 43645: the page's own 22368292 B, 94 textures)
+o2098-probe: (the screen / overlay is evolution / chest from step 44420, tick 43645: the page's own 19484708 B, 83 textures)
+o2098-probe: (at step 46800, 2340 pictures, 1098 s; the highest so far 25186340 B at step 38680)
+o2098-probe: THE LAST PICTURE of the ride as played: step 48554 (tick 47770, the wave clock's minute 10, screen victory, overlay null): the page's own 11845664 B (11.8 MB), 72 textures; all held 186678572 B; 2026-12-10T19:04:06.423Z
+o2098-probe: THE HIGHEST of EVERY picture of the ride: 25186340 B (25.2 MB), 109 textures, at step 38680 (tick 38037, screen evolve_fuse_choice, overlay chest)
+o2098-probe: THE HIGHEST after step 36000: 25186340 B (25.2 MB), 109 textures, at step 38680 (tick 38037, screen evolve_fuse_choice, overlay chest)
+o2098-probe: 2428 pictures in 1146 s; the ride ended true at step 48554 of 48554; screen / overlay changes 44; page faults 0
+EXIT 0
+12:04:06 PM
+```
+
+| where | the page's own textures (MEASURED) |
+|---|---|
+| step 180 | 8,654,860 B, 58 textures |
+| MINUTE 1 / 5 / 10 | 14,585,868 / 16,732,180 / 15,028,260 B (to the byte as this morning) |
+| the highest on the ride's own picture (hud) | 22,188,068 B at step 27,200 (as this morning; the highest of the first 36,000 steps by every picture too) |
+| the first chest: chest, evolve_fuse_choice, evolution (steps 38,660 / 38,680 / 38,700) | 18,370,596 / 25,186,340 (109 textures) / 15,650,852 B |
+| the second chest: chest, evolve_fuse_choice, evolution (steps 44,380 / 44,400 / 44,420) | 14,241,828 / 22,368,292 (94 textures) / 19,484,708 B |
+| the last picture (step 48,554, victory) | 11,845,664 B, 72 textures |
+| THE HIGHEST OF THE WHOLE RIDE | 25,186,340 B (25.2 MB), 109 textures, at step 38,680, on evolve_fuse_choice |
+
+- Against the app's builder's figures (STATED, on ef02ba82, another ride): his level-clear bar of 19,255,328 B is not
+  the highest on this ride: a chest's fuse choice stands 5.9 MB above it and a picture of the ride itself 2.9 MB above.
+- THE OWNER of tests/app/ride-memory-check.mjs, READ from the tree: the app's builder. The file was made by commit
+  29c7942c9 ("RED O2025: the page's own textures in a ride over 9.6 MB, and the hand's file laid ahead with its sample
+  numbers"), which moves src/app/game.ts, src/app/hand-ahead.ts, src/ui/compose.ts, tests/app/hand-ahead-file.test.ts
+  and that check; its parent b8df44129 moves work/reports/screens_app_builder.md alone.
+- LEFT: the level-clear bar's own reading is NOT READ apart (my log names the first 40 changes of screen; the ride made
+  44, and the last four, after step 44,420, are not named); no picture after step 38,680 reads higher than it. One
+  ride, one window, this build. No test of main holds a whole ride's highest: the ride-memory check reads step 180 and
+  the first hand alone.
+
+`diff out/work/k1-rows/o2098-probe.mjs out/work/k1-rows/o2098-probe-b.mjs`, whole (the first is whole in my entry of 11:37 AM):
+
+```diff
+20c20
+< const TO = Number(arg('to', '36000'));
+---
+> const TO = Number(arg('to', '48554'));
+45a46,50
+> // THE WHOLE RIDE (version b): the page's own count is worked out for EVERY picture (no batch's heaviest by all held),
+> // in calls of at most BATCH steps; the highest of the whole ride, the highest from step FROM_MARK on, each change of
+> // the screen or of the overlay (the first 40), and the reading at the ride's last picture.
+> const BATCH = Number(arg('batch', '100')); const FROM_MARK = Number(arg('from', '36000'));
+> let highestAfter = null; let stood = null; let changes = 0; let last = null;
+47d51
+<   // One call to the page a batch of pictures; the page's own count is read after every picture and the heaviest kept.
+49c53
+<   const upTo = Math.min(next, TO, step + 600);
+---
+>   const upTo = Math.min(next, TO, step + BATCH);
+51c55
+<     let at = from; let best = null; let n = 0; let ended = false;
+---
+>     let at = from; const snaps = []; let ended = false;
+56d59
+<       n += 1;
+59,60c62,63
+<       const live = window.__pictureMemory.liveBytes;
+<       if (best === null || live > best.liveBytes) best = { step: at, liveBytes: live, held: { ...window.__pictureMemory.held } };
+---
+>       const c = window.showcase.clock(); const s = window.showcase.screen();
+>       snaps.push({ step: at, liveBytes: window.__pictureMemory.liveBytes, held: { ...window.__pictureMemory.held }, clock: c === null ? null : { tick: c.tick, minute: c.minute, overlay: c.overlay, screen: s?.id } });
+62,64c65
+<     const c = window.showcase.clock();
+<     const s = window.showcase.screen();
+<     return { at, best, n, ended, clock: c === null ? null : { tick: c.tick, minute: c.minute, overlay: c.overlay, screen: s?.id } };
+---
+>     return { at, snaps, ended };
+66,69c67,79
+<   pictures += out.n; step = out.at; ended = out.ended;
+<   if (out.best) { const m = madeByThePage(out.best, rows); if (highest === null || m.bytes > highest.bytes) highest = { bytes: m.bytes, textures: m.textures, step: out.best.step }; }
+<   if (marks.has(step)) said(marks.get(step), step, await snapOf(), out.clock);
+<   else if (step % 3600 === 0) console.log(`o2098-probe: (at step ${step}, ${pictures} pictures, ${Math.round((Date.now() - t0) / 1000)} s; the highest so far ${highest?.bytes} B at step ${highest?.step})`);
+---
+>   for (const snap of out.snaps) {
+>     pictures += 1;
+>     const m = madeByThePage(snap, rows);
+>     const one = { bytes: m.bytes, textures: m.textures, step: snap.step, clock: snap.clock };
+>     if (highest === null || one.bytes > highest.bytes) highest = one;
+>     if (snap.step > FROM_MARK && (highestAfter === null || one.bytes > highestAfter.bytes)) highestAfter = one;
+>     const stands = `${snap.clock?.screen} / ${snap.clock?.overlay}`;
+>     if (stands !== stood) { if (changes < 40) console.log(`o2098-probe: (the screen / overlay is ${stands} from step ${snap.step}, tick ${snap.clock?.tick}: the page's own ${m.bytes} B, ${m.textures} textures)`); changes += 1; stood = stands; }
+>     if (marks.has(snap.step)) said(marks.get(snap.step), snap.step, snap, snap.clock);
+>     last = { snap, m };
+>   }
+>   step = out.at; ended = out.ended;
+>   if (step % 3600 === 0) console.log(`o2098-probe: (at step ${step}, ${pictures} pictures, ${Math.round((Date.now() - t0) / 1000)} s; the highest so far ${highest?.bytes} B at step ${highest?.step})`);
+71c81,85
+< console.log(`o2098-probe: THE HIGHEST of every picture read (the heaviest picture of each batch of at most 600 steps by all held, then the page's own of it): ${highest?.bytes} B (${highest ? mb(highest.bytes) : '-'} MB), ${highest?.textures} textures, at step ${highest?.step}; ${pictures} pictures in ${Math.round((Date.now() - t0) / 1000)} s; ended early ${ended}; page faults ${faults.length}${faults.length ? `: ${faults.slice(0, 2).join(' | ').slice(0, 300)}` : ''}`);
+---
+> if (last) said('THE LAST PICTURE of the ride as played', last.snap.step, last.snap, last.snap.clock);
+> const tell = (h) => (h ? `${h.bytes} B (${mb(h.bytes)} MB), ${h.textures} textures, at step ${h.step} (tick ${h.clock?.tick}, screen ${h.clock?.screen}, overlay ${h.clock?.overlay})` : '-');
+> console.log(`o2098-probe: THE HIGHEST of EVERY picture of the ride: ${tell(highest)}`);
+> console.log(`o2098-probe: THE HIGHEST after step ${FROM_MARK}: ${tell(highestAfter)}`);
+> console.log(`o2098-probe: ${pictures} pictures in ${Math.round((Date.now() - t0) / 1000)} s; the ride ended ${ended} at step ${step} of ${replay.steps}; screen / overlay changes ${changes}; page faults ${faults.length}${faults.length ? `: ${faults.join(' | ').slice(0, 300)}` : ''}`);
+```
+
 ## Dec 10, 2026, 11:37 AM (clock read) MT: THE REDS OF THE CUT COME IN WITH MERGE 37 (the landing builder's search, three steps run on my seat); pr39; the line on reads of history SENT to 39 seats; THE KEEPER'S THREE ROWS PROBED (O2098 the three readings; O1931 both UNKNOWNs; O755 the five places and the cause)
 
 Every run below was ALONE on my seat (`pgrep -af "node|chrom"` empty before each), software drawing (SwiftShader, 4
