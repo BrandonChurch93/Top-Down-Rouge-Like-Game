@@ -11,7 +11,9 @@ caf5e0f39584da7758476ae93e2bed3e05424660 by ONE merge, 47e1472ed57785c531357c980
 The full sha of the hand-in is in the mail. src/data/MANIFEST.json NOT moved; no stored ride moved.
 - THE KNOT (the data's builder's pb45): src/ui/binders/abandon_confirm.ts, G3's file. By hand: main's `bind` whole
   (`walleted`, `layOwnPointedRules`) and my one lent line of O2284, `layPromptLines(elements, ctx.file, [BODY]);`,
-  laid before the rule, with both imports. Nothing else of the file.
+  with both imports. Nothing else of the file. My merge laid the call before the rule; the lead's g2s177 (4:40 PM)
+  ruled ONE TEXT, the call AFTER `layOwnPointedRules`, sent whole by floor reader 8 (4:43 PM): 4027a27d lays it, the
+  file's blob b8b999b81ac871766b908fb1d1aa61d170284b87 as his check names it.
 - MADE FILES: parts/PARTS.json, parts/SCREENS.md and public/assets/ui/pack.json took main's side in the merge and
   were made anew by the makers' own run, each commit alone: 1089895d (the pack's list alone: the row of
   kit/register.json) and 1c1ad7e9 (parts/SCREENS.md: 3639 carried files; main_menu 300, every listed piece painted;
@@ -30,8 +32,14 @@ The full sha of the hand-in is in the mail. src/data/MANIFEST.json NOT moved; no
   name changes its drawing as such a panel opens over Main. His test does not catch it (he said so); he builds the
   which-screen-behind cure after this head, red first. Said to the lead in the mail.
 - MEASURED on 467d2c67: tsc 0; tests/ui/binders whole and tests/ui/carry.test.ts: 155 files passed of 155; 1047
-  tests passed, 8 expected fail, 3 skipped, 0 failed (of 1058). The whole list and the gates: in the mail, run on
-  the tree of the hand-in.
+  tests passed, 8 expected fail, 3 skipped, 0 failed (of 1058).
+- MEASURED on b7c40bb4 (this record's first commit over 467d2c67; the call still before the rule), the whole list
+  I run before a hand-in, 2294 s: 600 files passed, 1 skipped (601); 7106 tests passed, 24 expected fail, 7 skipped,
+  1 todo, 0 failed (7138); skips --check 0.
+- MEASURED on 4027a27d (the ruled text): tsc 0; tests/ui/binders whole, tests/ui/carry.test.ts, tests/app/
+  resume-road, save/tabs, land-gate and tests/ui/seat-moments: 162 files passed of 162; 1352 tests passed, 8
+  expected fail, 3 skipped, 0 failed (1363). The whole list was NOT run again after that one move of a line: said
+  so in the mail. The gates (build, carry --check, makers' checks): in the mail.
 - THE SHEETS, made anew on the merged tree (two builds; scratch, not committed): /tmp/one/nh/twelve/
   sheet-01..12-*.jpg (each pair at true size, before over after, the script proves the two stills differ; the
   largest 1,080,771 bytes) and overview.jpg (24 stills, each unlike every other). Looked at: the twelve are as on
