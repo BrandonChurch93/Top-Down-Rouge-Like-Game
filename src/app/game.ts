@@ -19,6 +19,7 @@ import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
@@ -1709,6 +1710,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     return null;
   }
+  /**
+   * A TAP ANYWHERE ON A REVEAL IS ITS SKIP (row O512 (a); game-plan/GAME-PLAN-exact-rules.md l.59, D7: "The
+   * plated Skip button is drawn on every reveal and holds focus; a tap anywhere on the reveal also skips, as do
+   * `Space`, `Enter`, a click and controller `A`. On a choice and on the summary only the buttons act; a tap
+   * elsewhere does nothing"; LEAD-RULINGS.md l.481, LR358). The plated Skip that takes a press, where one is laid:
+   * the chest's reveal and Moments 1 to 3 of an evolution's and a fusion's lay it, and the choice, the summary and
+   * the card at rest do not (src/ui/binders/chest.ts, src/ui/binders/fusion.ts), so on those a press beside the
+   * buttons stays nobody's. No hit box is widened: the plate is drawn and focused as it was, and a pointer that
+   * only moves lights nothing it is not over.
+   */
+  function skipAnywhere(): Composed['controls'][number] | null {
+    return controlsNow().find((c) => c.id === REVEAL_SKIP && c.enabled && !c.unseen) ?? null;
+  }
   /** True where the point lies on the way back the marked screen shows while its land is asked for (`layTaken`). */
   function waitBackAt(p: { x: number; y: number }): boolean {
     refresh();
@@ -1750,9 +1764,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
-    const hit = bar ? null : controlAt(p);
+    const on = bar ? null : controlAt(p);
+    // A press that lands on no button of a reveal is its Skip's (`skipAnywhere`, row O512 (a)): it goes the Skip's
+    // own way below, is used up there (LR358) and is no start of a steer or of a stick. The bar of a list dragged
+    // by the mouse stays the bar's.
+    const hit = on ?? (bar ? null : skipAnywhere());
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
-    const along = hit !== null && hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined;
+    const along = on !== null && on.drawn.width > 0 ? (p.x - on.drawn.x) / on.drawn.width : undefined;
     // A finger on a control inside a list that scrolls does not act at the press: it may be the start of a drag
     // of the list (the lead's ruling of Dec 5, 2026, 4:14 AM MT; src/app/inputs/tap.ts). The press waits for
     // the lift; the list is the finger's once it leaves its landing. With a mouse, and on a control of no list or

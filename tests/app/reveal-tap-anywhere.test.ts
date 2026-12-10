@@ -13,20 +13,30 @@
 //     Moments 1 to 3 lands on the card at rest (Moment 4), and `CONTINUE` there leaves the reveal").
 //
 // READ ON MAIN 57b00891 before this file was written: the Skip by its button and by its key is held
-// (tests/app/skip.test.ts, tests/app/reveal.test.ts); no test and no line of src/app names a tap that lands on no
-// button. The page presses the control whose hit box holds the point and nothing else (src/app/game.ts,
-// `onPointerDown`, `controlAt`), and the Skip's hit box is its own plate's, so a tap beside it is taken by nothing.
+// (tests/app/skip.test.ts, tests/app/reveal.test.ts); no test and no line of src/app named a tap that lands on no
+// button. The page pressed the control whose hit box holds the point and nothing else (src/app/game.ts,
+// `onPointerDown`, `controlAt`), and the Skip's hit box is its own plate's, so a tap beside it was taken by nothing:
+// 12 of this file's 16 failed on main and on the app builder's 0af803f3 with this file merged in (d3b64be2).
 //
-// THE ONE SEAM (`under`, below): a finger or a click at a place is the control the page presses there, the last
-// laid whose hit box holds the point: the same reading of the page's `pointerdown` as tests/app/inputs.test.ts,
-// tests/app/store-seams.test.ts, tests/app/deaf-moment-core.test.ts and tests/app/pause-unasked-deaf.test.ts.
-// Where the owner of the cure lays the rule in the page's own line and not in a hit box, this one function is
-// his to move with it: my yes to that edit is given here (floor reader 7, Dec 10, 2026), and to no other line.
+// THE CURE (the app builder's lending of Dec 10, 2026, 1:04 PM MT: the lines of src/app/game.ts where the press is
+// read, and no other): the page's `pointerdown` gives a press that lands on no button to the plated Skip that
+// takes a press, where one is laid (`skipAnywhere`). No hit box is widened.
+//
+// THE ONE SEAM (`under`, below) IS A COPY OF THE PAGE'S LINE, MOVED WITH THE CURE, AND NOT THE PAGE: a finger or a
+// click at a place is the control the page presses there, the last laid whose hit box holds the point (the same
+// reading of the page's `pointerdown` as tests/app/inputs.test.ts, tests/app/store-seams.test.ts,
+// tests/app/deaf-moment-core.test.ts and tests/app/pause-unasked-deaf.test.ts), and, where none holds it, the plated
+// Skip that takes a press if one is laid. src/app/game.ts stands on a page and no test of this list can call it,
+// so what this file judges is the rule laid over the screens as the app composes them: that the Skip is laid and
+// live on the reveals and is no button on the choice, on the summary and on the card at rest, that a press of it
+// on a reveal does what the plan says, and that it collects nothing. That the page itself gives the press to the Skip is NOT held here: it was measured by real
+// presses on a built page (the hand-in of the cure names the run), and a line of the page that says otherwise
+// would leave this file green.
 //
 // WHAT IS HELD:
-//   RED UNTIL THE CURE, 1: while a chest's reveal stands and its plated Skip is laid, a tap at a place where no
+//   SINCE THE CURE, 1: while a chest's reveal stands and its plated Skip is laid, a tap at a place where no
 //     button stands is the Skip: it ends the reveal as the button does, one skip is logged, nothing is collected.
-//   RED UNTIL THE CURE, 2: on Moments 1 to 3 of the reveal of an evolution and of a fusion, a tap at a place where
+//   SINCE THE CURE, 2: on Moments 1 to 3 of the reveal of an evolution and of a fusion, a tap at a place where
 //     no button stands is the Skip: it lands on the card at rest and collects nothing.
 //   HELD AS IT STANDS (the other half of the same line, so that a cure cannot pass by making the whole window a
 //     button for good): on the choice, on the summary and on the card at rest a tap elsewhere presses nothing.
@@ -139,9 +149,14 @@ function chosen(window: string, recipe: Recipe, quick = false): Core {
 interface Place { x: number; y: number }
 type Laid = ReturnType<typeof composed>['controls'][number];
 const holds = (c: Laid, p: Place): boolean => p.x >= c.hit.x && p.x < c.hit.x + c.hit.width && p.y >= c.hit.y && p.y < c.hit.y + c.hit.height;
-/** THE ONE SEAM. The button a finger or a click at this place presses: the last laid whose hit box holds it (src/app/game.ts, `onPointerDown`). */
+/**
+ * THE ONE SEAM, a copy of the page's line (src/app/game.ts, `onPointerDown`: `controlAt`, then `skipAnywhere`). The
+ * button a finger or a click at this place presses: the last laid whose hit box holds it; where none does, the
+ * plated Skip that takes a press, if one is laid.
+ */
 function under(core: Core, p: Place): string | null {
-  const on = composed(core).controls.filter((c) => c.enabled && !c.unseen && holds(c, p)).pop();
+  const live = composed(core).controls.filter((c) => c.enabled && !c.unseen);
+  const on = live.filter((c) => holds(c, p)).pop() ?? live.find((c) => c.id === SKIP);
   return on === undefined ? null : on.id;
 }
 /** Every crossing of the test's grid over the window. */
@@ -161,7 +176,7 @@ const at = (p: Place): string => `(${p.x}, ${p.y})`;
 
 describe('a tap anywhere on a reveal skips it (exact rules D7, LR358)', () => {
   for (const window of WINDOWS) {
-    it(`RED UNTIL THE CURE, ${window}: while a chest's reveal stands with its plated Skip, a tap where no button stands is the Skip`, () => {
+    it(`SINCE THE CURE, ${window}: while a chest's reveal stands with its plated Skip, a tap where no button stands is the Skip`, () => {
       const core = atReveal(window);
       armed(core);
       expect(chestOf(core.state()!)!.stage, 'the reveal ended inside its guard').toBe('reveal');
@@ -186,7 +201,7 @@ describe('a tap anywhere on a reveal skips it (exact rules D7, LR358)', () => {
 
   for (const { name, recipe, screen, moments } of KINDS) {
     for (const window of WINDOWS) {
-      it(`RED UNTIL THE CURE, ${window}, ${name}: on Moments 1 to 3 a tap where no button stands is the Skip, and lands on the card at rest`, () => {
+      it(`SINCE THE CURE, ${window}, ${name}: on Moments 1 to 3 a tap where no button stands is the Skip, and lands on the card at rest`, () => {
         const rest = moments[moments.length - FIRST]!;
         const faults: string[] = [];
         let tried = NONE;
