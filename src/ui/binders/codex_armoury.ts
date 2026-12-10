@@ -223,6 +223,29 @@ export const pillHold = (el: LayoutElement): Hold | null => (el.name === MATERIA
 export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 
 /**
+ * THE LIT CHIP OF THE SECTIONS' ROW (research/round7/compose/look/codex_armoury/RULES.md l.22: "The chips jump
+ * the list and the lit chip follows the section in view"; rule 26, l.64: "the lit chip over the list names
+ * it"; found by floor reader 8, Dec 10, 2026, on the built page: the chip pressed was not the chip lit, `press`
+ * answered with the view's `section` and nothing read it). The looks of the file's lit chip and of the
+ * section's change places, as the Bestiary's land row does (src/ui/binders/codex_bestiary.ts): the row is found
+ * by its four chips, the lit chip is the one whose look no other of the row wears, and no look's name is typed.
+ * A lighting moves the look alone: no box, no size, no word. With no section named the row is the file's own.
+ */
+function lightSection(elements: LayoutElement[], section: Section | undefined): void {
+  if (section === undefined) return;
+  const keys = Object.keys(SECTION_CHIPS);
+  for (const el of each(elements)) {
+    const chips = (el.children ?? []).filter((kid) => kid.text_key !== undefined && SECTION_CHIPS[kid.text_key] !== undefined);
+    if (!keys.every((key) => chips.some((chip) => chip.text_key === key))) continue;
+    const lit = chips.find((chip) => chips.filter((other) => other.state === chip.state).length === 1);
+    const want = chips.find((chip) => SECTION_CHIPS[chip.text_key!] === section);
+    if (lit === undefined || want === undefined || lit === want) return;
+    for (const k of ['state', 'style'] as const) [lit[k], want[k]] = [want[k], lit[k]];
+    return;
+  }
+}
+
+/**
  * Lay a view over a copy of a file of the tab. With the file's `room`, the detail's boxes take the height the
  * shown entry's own words need, and the pane scrolls (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3,
  * 2026, 3:39 AM MT, point 4), and a pill takes its word's width (`pillHold`); without it the boxes stay as
@@ -232,6 +255,7 @@ export function show(elements: LayoutElement[], view: ArmouryView, room?: Room):
   const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
   const pads = room === undefined ? undefined : pillPads(elements, room, pillHold);
   setText(named(elements, 'wallet'), count(view.wallet));
+  lightSection(elements, view.section);
   const tiles = tilesOf(elements);
   const sample = chosenIn(elements);
   const chosen = view.chosen ?? sample;
@@ -420,6 +444,8 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
   if (where !== null) where.vars = { ...where.vars, land: landOf(at.land).name, level: count(at.level) };
 }
 
+/** The road's view as the binder lays it: the first section named where no chip was pressed yet (the PICK in `bindView`). */
+export const atRest = (view: ArmouryView): ArmouryView => (view.section === undefined ? { ...view, section: Object.values(SECTION_CHIPS)[0]! } : view);
 /**
  * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the detail of the
  * entry it chooses (`armouryMoment`), with the boxes of that entry's own words at the height they need. Until
@@ -432,7 +458,16 @@ const bindView: Binder = (elements, ctx) => {
   const sample = chosenIn(elements);
   const given = viewIn<ArmouryView>(ctx);
   const chosen = given?.chosen ?? sample;
-  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) { show(elements, given, ctx.file); return; }
+  // The road's view with no chip pressed yet: the first section's chip is lit, whatever chip the file wrote.
+  // PICK (RULES.md l.22, "the lit chip follows the section in view"; where a list stands is the page's and
+  // no binder is told it, src/ui/bind.ts `BindContext`; the page stands a list of rows at its top as a screen
+  // opens, and the files of a fusion's detail were composed with the list far down under another chip): the
+  // chip lit is the section last gone to by a chip, the first where none was. A list moved by the wheel, a
+  // drag or the keys moves no chip until the list's place is handed to the binder. To undo: `given` as it is.
+  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
+    show(elements, atRest(given), ctx.file);
+    return;
+  }
   const view = shownView();
   if (sample === null || isMet(view, sample)) show(elements, view, ctx.file);
 };

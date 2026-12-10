@@ -357,7 +357,8 @@ describe('every entry of the Codex on the page of its kind', () => {
       for (const id of armoury.entries().filter((entry) => armoury.armouryMoment(entry) === armoury.armouryMoment(sample))) {
         const view = { ...whole, chosen: id };
         const [byBinder, byShow] = [structuredClone(file.elements), structuredClone(file.elements)];
-        armoury.show(byShow, view, file);
+        // The road's view names no section: the binder lays it with the first section's chip lit (`atRest`; tests/ui/binders/codex_armoury_section_rest.test.ts).
+        armoury.show(byShow, armoury.atRest(view), file);
         armoury.bind(byBinder, { screen: 'codex_armoury', state: null, ui, file, view });
         // O2068: the title of a short header in the middle of its room, as the binder lays it first.
         expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(ruled(asCarried(byShow)));
