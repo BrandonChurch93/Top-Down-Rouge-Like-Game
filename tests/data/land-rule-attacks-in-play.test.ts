@@ -36,11 +36,13 @@ describe('the land rules\' own cards: what the hands read by place beside the da
 
   it('the glamour: its five measures', () => {
     const card = cardOfRule(GLAMOUR_RULE), m = glamourMeasures();
-    expect({ offset_L: m.offset, clearance_L: m.clearance, appear_s: m.appear, step_s: m.step, dissolve_s: m.dissolve }).toEqual(landRuleAttack(card).numbers);
+    // the card holds these five under these names (it may name more: a count the card writes in a word is none of the measures a hand reads by place)
+    expect(landRuleAttack(card).numbers).toMatchObject({ offset_L: m.offset, clearance_L: m.clearance, appear_s: m.appear, step_s: m.step, dissolve_s: m.dissolve });
+    expect(Object.keys(landRuleAttack(card).numbers).filter((k) => /_(L|s)$/.test(k)).sort()).toEqual(['appear_s', 'clearance_L', 'dissolve_s', 'offset_L', 'step_s']);
   }, READS_MADE_DATA_MS);
 
   it('the formation: the length at which a file lets go', () => {
     const card = cardOfRule(FORMATION_RULE);
-    expect({ release_L: fileRelease() }).toEqual(landRuleAttack(card).numbers);
+    expect(landRuleAttack(card).numbers).toMatchObject({ release_L: fileRelease() });
   }, READS_MADE_DATA_MS);
 });

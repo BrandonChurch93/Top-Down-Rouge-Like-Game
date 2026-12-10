@@ -6,13 +6,16 @@ alone, in a crowd and inside a foes danger mark; two base pools on one spot; two
 lying over one another; the Fens growth at its opening, its middle and its end; and the most pools the plan
 allows at once (l.954) in one crowd").
 
-  python3 assets-src/fx-mire/mire_sheet.py out/work/mire/cells --main 988badfc --let-go out/work/mire/let-go.json --out assets-src/fx-mire/proof
+  python3 assets-src/fx-mire/mire_sheet.py out/work/mire/cells --main 988badfc --let-go out/work/mire/let-go.json --out assets-src/fx-mire/proof [--rev 2 --head <sha>]
 
 Reads the cells cut by assets-src/fx-falcon/falcon_stills.py from TWO builds of the game's own page at the same
 steps of the same rides: <cells>/with and <cells>/with_most (the look's name off the list of looks that wait,
 the two frames of fx-mire laid in the common pack by the packer's own code, the name on the scene's list of
 ground looks) and <cells>/bare, <cells>/bare_most (THE TWIN: the same build with one line set in the painter so
-that it lays nothing: the floor, the bodies and every other paint as in the first, and no pool). --let-go names
+that it lays nothing: the floor, the bodies and every other paint as in the first, and no pool). FROM REV 2
+<cells>/with and <cells>/with_most are the head as it is committed (the name off the list, the two frames read
+from the shared pack of the tree, the scene's own listing) and the twin a scratch of that head with the same one
+line; the script breaks if the pages' own records say otherwise. --let-go names
 the file of mire_let_go.py: the pools the rules have let go, which the scene shows a short time more.
 PROVES before a leaf is written, and breaks if a proof fails:
   1. no two cells shown are equal pixel for pixel, and every cell shown differs from its twin without the look;
@@ -129,7 +132,13 @@ def main():
     src = sys.argv[1]
     main_sha = sys.argv[sys.argv.index('--main') + 1]
     out = sys.argv[sys.argv.index('--out') + 1]
-    stem = 'mire-in-game'
+    # --rev N --head <sha>: the sheet of a later rev (rev 2: the look off the list of looks that wait, the frames from the shared pack). The leaves'
+    # names say the rev and the record is mire-in-game-rev<N>.measures.json; the rev before stands untouched.
+    rev = int(sys.argv[sys.argv.index('--rev') + 1]) if '--rev' in sys.argv else 1
+    head_sha = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else None
+    if rev > 1 and not head_sha:
+        raise SystemExit('mire sheet: --rev over 1 needs --head <sha>')
+    stem = 'mire-in-game' if rev == 1 else f'mire-in-game-rev{rev}'
     os.makedirs(out, exist_ok=True)
     n = named()
     let_go = json.load(open(sys.argv[sys.argv.index('--let-go') + 1]))
@@ -143,6 +152,15 @@ def main():
             twins[(bare, t['file'])] = t
         for c in cs:
             c['_twin'] = twins.get((bare, c['file']))
+    if rev > 1:
+        for which in ('with', 'with_most'):
+            for tag, page in pages[which].items():
+                if page['dirty'] or not page['commit'].startswith(head_sha):
+                    raise SystemExit(f"mire sheet: the stills of {which}/{tag} are of {page['commit']} (dirty: {page['dirty']}), not of the head {head_sha} as it is committed")
+        for which in ('bare', 'bare_most'):
+            for tag, page in pages[which].items():
+                if not page['dirty']:
+                    raise SystemExit(f'mire sheet: the twin {which}/{tag} is not of a scratch')
     # A row that is the same pool as a row above it, and a crowd of fewer than CROWD bodies, are not shown twice: named on the leaf instead.
     dropped = {}
     lifeof = lambda c: (c['level'], c['window'], c['form'], c['dive'].get('id'))
@@ -364,7 +382,7 @@ def main():
         lights = [c['floorLight'] for c in cells]
         alone = next((c for c in lives if c['case'] == 'alone' and c['col'] == 'opens'), None)
         lines = [
-            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait, the two frames of its part (fx-mire) laid in the common pack by the packer's own code, and the name set on the scene's list of ground looks (asked of the scene builder Dec 9, 2026, 7:43 AM MT; his sha is pushed and not yet taken, and nothing here stands on it): a scratch, never pushed. The ride: the kit's rider on seed 20261202 with the Plague Mire in the first slot, kept alive by the tests' own switch. THE TWIN each cell was held against, at the same step of the same ride: the same build with the painter laying nothing.", INK),
+            ((f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait, the two frames of its part (fx-mire) laid in the common pack by the packer's own code, and the name set on the scene's list of ground looks (asked of the scene builder Dec 9, 2026, 7:43 AM MT; his sha is pushed and not yet taken, and nothing here stands on it): a scratch, never pushed. The ride: the kit's rider on seed 20261202 with the Plague Mire in the first slot, kept alive by the tests' own switch. THE TWIN each cell was held against, at the same step of the same ride: the same build with the painter laying nothing." if rev == 1 else f"REV {rev}: THE LOOK OFF THE LIST OF LOOKS THAT WAIT. The game's own built page of my head {head_sha} over main {main_sha}, as it is committed (the page's record says the commit, not dirty): the pool and the Fen's surface are read from the shared pack of the tree (public/assets/common) and the scene lists the pools among its ground looks, in the one capped layer under the bodies. The ride: the kit's rider on seed 20261202 with the Plague Mire in the first slot, kept alive by the tests' own switch. THE TWIN each cell was held against, at the same step of the same ride: a scratch of the same head with one line set in the painter so that it lays nothing. A WORKING LOOK: none is called finished before Brandon has approved the look sample."), INK),
             (f"Every cell is the window's own pixels about the place the rules list for the pool on that step (a pair's row: about the middle of the two pools), at no other scale. The leaf is a JPG for its size limit; the cells' own pixels are held by sha256 in {stem}.measures.json. The floor's light in these cells (the middle pixel of the twin, of 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
             ("A row is ONE pool at six steps of its life. Over each cell: the step and world tick, the rank, the scale; the bodies in the pool and the marks its middle lies in; the pools of the weapon the rules list on that step. " + ("THE FEN STANDS ALONE IN NO RIDE HERE: two casts of four pools stand open at once and the place rule (BALANCE-weapons.md l.953) lays a cast's pools 1.5 radius apart or on one spot, so every pool touches another; the row ALONE is the pool whose nearest neighbour lies farthest." if of == 'evolved' and (alone is None or any(q[4] is False and math.hypot(q[0] - alone['circles'][0][0], q[1] - alone['circles'][0][1]) < q[2] + alone['circles'][0][2] for q in alone['circles'][1:])) else ''), DIM),
             (f"laid = pixels that differ from the twin by more than {SEEN} of 255;  outside = laid pixels outside every circle the scene shows on that step, open, in its tell or let go (0 wanted: size and place in one count);  edge = of the open pools, read in {ARCS} arcs wherever no other circle comes into the arc and nothing covers the pool there: the farthest ring of which half is laid, as a share of the rules' radius;  middle off = of a pool read in every arc, its own middle from its edge against the rules' place (0 wanted);  cap = the most a pixel of the cell moved, as a share of what a paint at the plan's most opacity ({n['most']}) can move it (1.00 wanted or under; {SLACK} of 255 allowed for rounding);  FAINT OR COVERED = under a third of the open circles' pixels laid.", DIM),
@@ -437,7 +455,7 @@ def main():
                 dr.text((x + 6, y + 25), f"step {c['step']} · the {bw} by {bh} px about the rules' place", font=ImageFont.truetype(FONT, 15), fill=DIM)
                 im.paste(Image.fromarray(c['_rgb']).crop((bx, by, bx + bw, by + bh)).resize((bw * BIG, bh * BIG), Image.NEAREST), (x, y + strip))
                 x += bw * BIG + gap
-        what = f"Plague Mire in the game, {FORM_WORDS[of]}, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
+        what = f"Plague Mire in the game{'' if rev == 1 else f', rev {rev}'}, {FORM_WORDS[of]}, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
         tmp = os.path.join(out, '_leaf.jpg')
         q = save_under(im, tmp)
         name = f"Dusk Knight - {what} - main {main_sha} - {W}x{H}.jpg"
@@ -451,7 +469,7 @@ def main():
     for c in records:
         for k in ('_rgb', '_twin', '_dir'):
             del c[k]
-    json.dump({'main': main_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'arcs': ARCS, 'leaves': leaves,
+    json.dump({'main': main_sha, 'rev': rev, 'head': head_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'arcs': ARCS, 'leaves': leaves,
                'covered': {str(k): [sum(f), len(f)] for k, f in covered.items()}, 'edges': edges, 'outside': outside, 'cap': cap, 'join': join,
                'fewestPxUnlikeTheTwin': min(c['differPx'] for c in records), 'cells': records}, open(os.path.join(out, stem + '.measures.json'), 'w'), indent=1)
 

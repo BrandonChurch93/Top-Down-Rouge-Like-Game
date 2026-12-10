@@ -41,7 +41,7 @@
 //    down the screen, to the right.
 import { settingNumber } from '../../data/index';
 import { buildData } from '../../sim/contract/index';
-import type { EnemyForm, Hazard, HazardFigure } from '../../sim/contract/index';
+import type { BossFight, BossFigure, EnemyForm, Hazard, HazardFigure } from '../../sim/contract/index';
 import { bodyDef } from '../../sim/enemies/bodies';
 import { lookFor } from '../../world/index';
 import { ashColour, bodyLook } from './kinds';
@@ -59,13 +59,35 @@ export function rowFiguresOf(h: Hazard): readonly HazardFigure[] {
   return h.figures;
 }
 
-/** The look a figure of this body is laid in, or null where no painter answers a regular of it. */
-export function figureLook(body: string): string | null {
+/** The look a figure of this body is laid in, or null where no painter answers that form of it (a regular's unless said). */
+export function figureLook(body: string, form: EnemyForm = FIGURE_FORM): string | null {
   const look = bodyLook(body).id;
   // The body's own line, not the line of a look no one names (a painter named for every look of the kind is
   // no pack that holds this body).
-  const painter = lookFor('enemy', look, FIGURE_FORM);
-  return painter === null || painter === lookFor('enemy', '', FIGURE_FORM) ? null : look;
+  const painter = lookFor('enemy', look, form);
+  return painter === null || painter === lookFor('enemy', '', form) ? null : look;
+}
+
+const NO_FALSE: readonly BossFigure[] = [];
+
+/**
+ * THE FALSE FIGURES OF A LORD (the contract's key BossFight.figures, src/sim/contract/types.ts, B14: "a
+ * false figure of a lord. It has no collision and deals no damage ... only the scene reads it"; written by
+ * src/sim/boss/lords/queen.ts, showFigures; the plan: game-plan/ENEMIES-lords.md l.575 "one translucent
+ * copy", l.576 "No floor art, shadow decal, impact cue or sound comes from either copy", l.619 "one pale
+ * false silhouette", l.626 "no collision, targeting, sound, reward or mark"): the figures a fight shows on
+ * this tick, each laid as a figure of a row is: a body's item of its look, with the scene's word `pale`,
+ * among the bodies by its foot, no bar, no status mark, no mark on the ground.
+ * PICKS: (1) the form and the size are those of the fight's own body (model.ts), the figure being her
+ * picture; to undo: the two lines there. (2) the strength is a row's figure's (figureStrength): the plan
+ * says "translucent" and "pale" and no share; to undo: a name of its own there. (3) it is listed only where
+ * a painter answers the look in that form: the scene has no stand-in for a false figure. (4) the item says
+ * no tick and no word of the figure (`since`, `until`, `kind`): a painter reads nothing for it, as for a
+ * row's figure; its hollow crown and its bow (l.580, l.578) are pictures and a word of the contract not
+ * asked yet.
+ */
+export function lordFiguresOf(fight: BossFight | null | undefined): readonly BossFigure[] {
+  return fight?.figures ?? NO_FALSE;
 }
 
 const radii = new Map<string, number>();

@@ -28,7 +28,13 @@
 // after the count is parted at its joint toward the mouth as in the tell, so the line on the ground begins
 // at the joint before its first piece, cut straight on the line that halves the bend there, under the
 // bolt's head: nothing of it is laid behind that cut. The round closed end of bolt-told.test.ts is the
-// piece's the count names, and waits on a count that tells the first piece on the ground.
+// piece's the count names.
+// SINCE MARKS 202 (Dec 9, 2026; WorldItem.boltGround, the contract builder's 92e5f46b): the painter begins
+// the line on the ground at the piece `boltGround` names where an item says one. The scene of this tree
+// writes none yet (the scene builder builds his side over the contract's sha), so the line here begins
+// with the straight cut still. This file holds on both sides of that day: where the number the painter
+// begins at (`boltGround` where the item says one, else the count over) names the first piece that
+// stands, the line asked begins ROUND at that piece's first end (beginsRound) and no cut is asked.
 // The laws of the share, of the one outline, of the head and of the closed end are bolt-one.test.ts's and
 // bolt-told.test.ts's; this file asks that the rules' own bolt reaches them.
 //
@@ -138,7 +144,7 @@ const bared = (it: WorldItem): WorldItem => {
   return rest as WorldItem;
 };
 const listless = (it: WorldItem): WorldItem => {
-  const { boltPath: _list, boltTold: _told, boltOver: _over, ...rest } = bared(it);
+  const { boltPath: _list, boltTold: _told, boltOver: _over, boltGround: _ground, ...rest } = bared(it) as WorldItem & { boltGround?: unknown };
   return rest as WorldItem;
 };
 function paint(it: WorldItem, tick: number): Part[] {
@@ -199,11 +205,16 @@ function beginOf(bolt: Bolt): ((x: number, y: number) => number) | null {
   const m = Math.hypot(mx, my);
   return (x, y) => ((x - first.x) * mx + (y - first.y) * my) / m;
 }
+/** Whether the line on the ground begins round: the number its painter begins at (WorldItem.boltGround where the item says one, else the count over) names the first piece that stands. */
+function beginsRound(bolt: Bolt): boolean {
+  const ground: unknown = (bolt.pieces[0] as { boltGround?: unknown }).boltGround;
+  return (typeof ground === 'number' ? ground : bolt.over) === bolt.places - 1 - bolt.pieces.length;
+}
 /** Of the places of a bolt's line on the ground: how many lie inside it, and how many of them wear more than one of these layers, fewer than one, and how many outside it (or behind the cut it begins at) wear any. */
 function laid(bolt: Bolt, layers: readonly ((x: number, y: number) => number)[]): { inside: number; twice: number; bare: number; outside: number } {
   const got = { inside: 0, twice: 0, bare: 0, outside: 0 };
   const big = bolt.pieces[0]!.size + under;
-  const begin = beginOf(bolt);
+  const begin = beginsRound(bolt) ? null : beginOf(bolt);
   for (const [x, y] of field(bolt.pieces)) {
     const off = Math.min(...bolt.pieces.map((p) => offOf(p, x, y)));
     if (Math.abs(off - big) < SEAM || fromParting(bolt.pieces, x, y) < SEAM) continue;

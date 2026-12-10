@@ -8,6 +8,49 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 7:56 PM MT, THE REGULAR BATTERING RAMMER BAKED: MY FIVE REDS CURED IN ONE HEAD (the lead's bod159 of 6:56 PM MT; the giants painter's mail of 6:35 PM MT)
+
+THE HEAD: this report's commit, over 6c048ea6a8d2a89469c7d8698326b647ae0420a9, on agent/world-bodies-lord-pulse (fast-forward of 5e1bc612). It goes to the sheets builder for his pack and to the lead; his ONE sha lies over it.
+THE CHAIN over 5e1bc612:
+- ee0ad75829faea4d4540c997722702af1346b073: merge of the giants painter's b35ebd5ac899911eb556b7343c5f4e3448127d63 (67 paths; the Great Barrel's part 561ab919 under it). ASSETS.md merged by git, no clash.
+- 1fe4ea41faaa34b3227642b955906a0de25c4ef4: tests/world/bodies/rammer-line.test.ts, 11 lines added, 3 removed. Its two books say `baked` where his part.json says `"edge": "baked"`; a baked part lays no `edge-` frame and names none.
+- 6ac7b89c97d60a14cf7ef7bb3676af259305c5be: assets-src/body-common/proof/baked-ledger.json anew.
+- 6c048ea6a8d2a89469c7d8698326b647ae0420a9: assets-src/body-common/proof/outline-judge.json anew.
+No file of src/ is changed by me. No test's list is changed: outline-judge.test.ts's 11 stand.
+
+RED FIRST (MEASURED on the merge ee0ad758, 6:50 PM MT): rammer-line.test.ts 1 failed, 8 passed ("expected [ …(27) ] to deeply equal []"); baked.test.ts 1 failed ("expected [ 'body-la1-boar-raider', …(14) ] to deeply equal [ 'body-la1-battering-rammer', …(15) ]"). outline-judge.test.ts's 3: STATED by the giants painter on b35ebd5a, not run by me on the merge.
+
+THE LEDGER (MEASURED, baked-ledger.sh, unedited, on 1fe4ea41, 6:50:49 to 7:17:54 PM MT, exit 0, alone, niced):
+- 16 parts (15 before).
+- baked: land 1 186,786,128 B, peak 295.2 MB. On 72292c43: 188,139,472 B, 296.5 MB. 1,353,344 B fewer.
+- two-layered (no tree of the game): land 1 204,913,104 B, peak 311.3 MB.
+- `changedInTheWorkingTree` 2 on the baked side: pipeline/art/LEVELS.tsv and STAGES.tsv, which `npm run art` writes anew on a tree whose committed pack is older than the bake. Put back after the run; the sheets builder's to commit.
+- This is my tree's own pack, with no main c0a13e39 under it. The figure for the lead's 297 line is the sheets builder's.
+- The giants painter's 1,966,080 B fewer (STATED by him) is with the Great Barrel's six frames against his tree; mine is against 72292c43. Not the same pair of trees; I did not look for the 612,736 B between them.
+
+THE JUDGE (MEASURED, jg3.sh on 6ac7b89c, 7:18:46 to 7:43:39 PM MT, each step exit 0, alone, niced, seed 20261202):
+- 28 bodies.
+- the whole floor: 112 numbers, 0 under the gate 2, the lowest 2.18 (body-la1-camp-looter.regular, wide).
+- the cut a L smaller and a L larger: 448 numbers, the lowest 2.28 (body-la1-boar-raider.regular, upright phone).
+- against a solid: 11 (a body, a window) under the gate, the list of outline-judge.test.ts, unchanged.
+
+MEASURED on 6c048ea6 in /tmp/wt-x, alone, niced, 7:44:07 to 7:55:24 PM MT:
+- tsc 0.
+- tests/world/bodies 105 files, 1,833 passed, 0 failed, 53 skipped.
+- the quick list (tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts) 25 files: 333 passed, 3 FAILED, all in tests/world/sheets, the sheets builder's folder: baked.test.ts ("body-la1-battering-rammer: expected undefined to be 'baked'"), held.test.ts and passed.test.ts ("expected [ …(123) ] to deeply equal []", each line "run npm run art"). The committed pack of land 1 is older than the bake; public/assets/ and packs.json are his alone to commit. Whether his pack cures all three: UNKNOWN by me, his to measure.
+- the four scene files 4 files, 17 passed. npm run build 0.
+- NOT RUN: the whole npm test; any other folder; nothing on a merge of main c0a13e39 (the lead's bod159: no merge of main at my disk).
+- MANIFEST and the stored rides: not touched by my four commits; the lead's form check of b35ebd5a (6:38 PM MT) says not moved.
+
+PICKS (rule 24 (1)):
+- PICK 1: the test's books read the word from part.json (`said()`), never typed. Reason: src/world/bodies/regular.ts l.259 to 261 reads `FrameFacts.baked` from the book; tests/world/bodies/sapper.test.ts l.81 does the same.
+- PICK 2: the test's title keeps "every plain and outline frame of it". Reason: a part not baked still names outline frames; the title is quoted in the giants painter's mail and in records.
+- PICK 3: ASSETS.md l.1149 (my row "t1_windup.png ONCE MORE", cell Tool and model) is written by the sheets builder in his 9ad1c38d on my yes of 7:01 PM MT, not here. Reason: one hand writes the cell; `npm run marks` exit 1 on 72292c43 was the landing builder's find (STATED by the sheets builder, 6:58 PM MT). My fault: the cell said "as its row above".
+
+DISK, a fault of mine: `git checkout --detach` of the merge in /tmp/wt-x wrote 551 proof pictures back (marked skip-worktree, removed before); free read 988 MB at 6:48 PM MT, under my floor of 1,200, about one minute. Cleared at once, my scratch only. Since then the worktree moves by `git reset --soft` and a checkout of the changed paths, which writes no picture back. Lowest read in the runs after: 1,732 MB (the judge). Now see the mail.
+
+TAKES: 0 made, 0 kept. No picture in this head. Working minutes 9252.
+
 ## Dec 9, 2026, 6:45 PM MT, THE BAKED EDGE'S LEDGER ANEW OVER THE ONE HEAD 72292c43 (owed since my mail of 5:32 PM MT; the sheets builder's mail of 6:08 PM MT)
 
 THE HEAD: this report's commit, over 196d0ca48977cd4dbf2007d371c7ed138c0dfbb6, over the sheets builder's one head 72292c430481c17da696b68c6ecf76be6d2abef2 (fast-forward), on agent/world-bodies-lord-pulse.

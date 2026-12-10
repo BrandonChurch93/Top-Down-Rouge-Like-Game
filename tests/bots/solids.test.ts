@@ -4,6 +4,8 @@
 // those. The shapes, the list and the geometry are CONTRACT 2's (solidsOf, solidGap, pushOut, firstHit). The
 // ride below moves the knight by the contract's moveRound (a straight step at his mount's speed, slid past
 // every solid it would enter): the step the contract gives every ground body among the solids.
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { STEER_GRID, makeFixture, moveRound, pushOut, solidGap, solidsOf } from '../../src/sim/contract/index';
 import type { Solid, SolidShape, State, Vec } from '../../src/sim/contract/index';
@@ -311,5 +313,62 @@ describe('the rider among the solids', () => {
     const aside = scene();
     lay(aside, circle(0, -6 * medium, medium));
     expect(steerOf(aside, mindOf())).toEqual(want);
+  }, LOOP_MS);
+
+  // A prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md, rule 2; src/sim/contract/types.ts,
+  // Solid.clearedAt: "it blocks no body for the rest of the level"; row O247 of work/OWED.md: "every reader of
+  // solids of the riders goes through the one reader, so a cleared prop stops no rider's steer"). It stays in
+  // state.field.solids for its picture, and solidsOf(state) leaves it out.
+  for (const [name, shapeAt] of scenes) {
+    it(`steers and rides as on an open field where a lord's ring cleared ${name}, and round it while it stands`, () => {
+      const d = 12 * medium;
+      const scene = (cleared: boolean): State => {
+        const state = fresh();
+        chestAt(state, { x: d, y: 0 });
+        const prop = solid(1, shapeAt(d));
+        state.field.solids = [cleared ? { ...prop, clearedAt: state.clock.tick } : prop];
+        return state;
+      };
+      const open = fresh();
+      chestAt(open, { x: d, y: 0 });
+      const straight = steerOf(open, mindOf());
+      expect(straight).toEqual({ x: STEER_GRID, y: 0 });
+
+      const ticks = Math.ceil((4 * d) / (open.build.derived.mountSpeed / data.stepHz));
+      /** The ride of a rider who reads the one reader's list: every steering he chose, and whether he came to the chest. */
+      const steersOf = (state: State): { steers: Vec[]; reached: boolean } => {
+        const mind = mindOf();
+        const steers: Vec[] = [];
+        const went = ride(state, () => { mind.steer = steerOf(state, mind); steers.push(mind.steer); return mind.steer; }, solidsOf(state), { x: d, y: 0 }, ticks);
+        return { steers, reached: went.reached };
+      };
+      const onOpen = steersOf(open);
+      expect(onOpen.reached).toBe(true);
+
+      // Standing, it is in the one reader's list, and on some tick of the ride he leaves the straight heading for it.
+      const stands = scene(false);
+      expect(solidsOf(stands)).toHaveLength(1);
+      const round = steersOf(stands);
+      expect(round.reached).toBe(true);
+      expect(round.steers).not.toEqual(onOpen.steers);
+
+      // Cleared, it is in the state's list and not in the one reader's: on every tick of the ride he steers as on
+      // the open field, and comes to the chest over the place the prop stood on.
+      const cleared = scene(true);
+      expect(cleared.field.solids).toHaveLength(1);
+      expect(solidsOf(cleared)).toEqual([]);
+      const through = steersOf(cleared);
+      expect(through.reached).toBe(true);
+      expect(through.steers).toEqual(onOpen.steers);
+      expect(cleared.rider.pos).toEqual(open.rider.pos);
+    }, LOOP_MS);
+  }
+
+  it('reads the solids of the state in no file of bots/ but through the one reader (solidsOf)', () => {
+    const dir = resolve(__dirname, '../../bots');
+    const bare = readdirSync(dir).filter((f) => /\.(ts|mjs)$/.test(f) && /\.solids\b|\.barriers\b/.test(readFileSync(resolve(dir, f), 'utf8')));
+    expect(bare).toEqual([]);
+    const readers = readdirSync(dir).filter((f) => /\.(ts|mjs)$/.test(f) && /\bsolidsOf\(/.test(readFileSync(resolve(dir, f), 'utf8')));
+    expect(readers).toEqual(['policy.ts']);
   }, LOOP_MS);
 });

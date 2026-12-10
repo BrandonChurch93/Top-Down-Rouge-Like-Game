@@ -275,6 +275,15 @@ interface Memo {
   frozen: boolean;
   /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
   frozenSince: number | undefined;
+  /**
+   * THE THAW (kit/REQUESTS.md R211): the first tick the scene saw the word of the ice gone from a body it had
+   * seen held (Enemy.shown, STATUS_FROZEN), and the place the body was shown at as that tick began, where its
+   * ice stood (Enemy.prev at that tick). Undefined where it was never held, while it is held anew, and where
+   * the hold ended under ground (POSE_UNDER: no ice was shown, row O1217).
+   */
+  thawAt: number | undefined;
+  thawX: number;
+  thawY: number;
   /** The first tick of the hold that stands (the rules' Enemy.stunUntil past the tick: a stun, a Freeze), as the scene saw it; undefined while nothing holds it. */
   heldSince: number | undefined;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
@@ -532,7 +541,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -632,7 +641,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -671,8 +680,24 @@ export class BodyMoments {
       m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
       // laid anew after a thaw has its own first tick.
-      if (!m.frozen) m.frozenSince = undefined;
-      else if (m.frozenSince === undefined) m.frozenSince = now;
+      // THE THAW (kit/REQUESTS.md R211): it begins on the first tick the word of the ice is gone from a body
+      // seen held, at the place its ice stood; a hold laid anew ends it.
+      // PICK (src/world/bodies/ice.ts l.613, "the body's shown place AT THE THAW'S TICK (the ice falls where
+      // it stood)"; a body freed on a tick may walk on that very tick): the place it is shown at as the
+      // thaw's tick begins, Enemy.prev, where the last picture of the hold showed its ice. To undo: Enemy.pos.
+      // PICK (the row names a dead body and a body held anew; row O1217 lists no ice under ground): a hold
+      // that ends under ground has no thaw. To undo: the condition by the pose here.
+      if (!m.frozen) {
+        if (m.frozenSince !== undefined) {
+          m.thawAt = e.pose === POSE_UNDER ? undefined : now;
+          m.thawX = e.prev.x;
+          m.thawY = e.prev.y;
+        }
+        m.frozenSince = undefined;
+      } else {
+        if (m.frozenSince === undefined) m.frozenSince = now;
+        m.thawAt = undefined;
+      }
       // The same of every hold of the rules, a stun's as a Freeze's (the health mark's eased lift, model.ts).
       if (e.stunUntil <= now) m.heldSince = undefined;
       else if (m.heldSince === undefined) m.heldSince = now;
@@ -739,6 +764,23 @@ export class BodyMoments {
    */
   frozenSinceOf(id: number): number | undefined {
     return this.memo.get(id)?.frozenSince;
+  }
+
+  /**
+   * The tick the thaw of a living body began (kit/REQUESTS.md R211: the first tick the scene saw the word of
+   * its ice gone), or undefined: it was never held, it is held anew, or its hold ended under ground. It
+   * stands until the next hold; how long the thaw is shown is the reader's (model.ts).
+   */
+  thawAtOf(id: number): number | undefined {
+    return this.memo.get(id)?.thawAt;
+  }
+
+  /** The place the body's ice stood as its thaw began (thawAtOf); 0 where no thaw stands. */
+  thawXOf(id: number): number {
+    return this.memo.get(id)?.thawX ?? 0;
+  }
+  thawYOf(id: number): number {
+    return this.memo.get(id)?.thawY ?? 0;
   }
 
   /**

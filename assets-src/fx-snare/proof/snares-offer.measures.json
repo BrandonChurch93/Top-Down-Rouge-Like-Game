@@ -1,0 +1,983 @@
+{
+ "main": "988badfc",
+ "head": "9cc41419",
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "named": {
+  "most": 0.35,
+  "shut": 0.55,
+  "dropR": 0.6,
+  "ironL": {
+   "base": 0.4,
+   "evolved": 0.6
+  },
+  "solid": {
+   "base": 96472,
+   "evolved": 472001
+  },
+  "partRadiusPx": {
+   "base": 238.55,
+   "evolved": 488.97
+  }
+ },
+ "leaf": {
+  "file": "Dusk Knight - Iron Snares, the iron at the plan's cap as built beside the offer (whole outside a danger mark), both floors, computer and upright phone - main 988badfc - 3664x4384.jpg",
+  "bytes": 2937906,
+  "quality": 77,
+  "size": [
+   3664,
+   4384
+  ],
+  "pairs": 16,
+  "notOnTheLeaf": []
+ },
+ "summary": {
+  "pairs": 16,
+  "share": 0.34901960784313724,
+  "most": 0.35,
+  "builtOutside": [
+   0.3388327956199646,
+   0.3468620181083679,
+   16
+  ],
+  "builtInside": [
+   0.33171337842941284,
+   0.3475799262523651,
+   7
+  ],
+  "offerOutside": [
+   0.9698376655578613,
+   0.993678092956543,
+   16
+  ],
+  "offerInside": [
+   0.33171337842941284,
+   0.3475799262523651,
+   7
+  ],
+  "fewestPxOfferUnlikeBuilt": {
+   "alone": 2856,
+   "mark": 1579
+  },
+  "change": {
+   "the darkest floor, alone": {
+    "built": [
+     13.584813117980957,
+     18.428661346435547,
+     4
+    ],
+    "offer": [
+     38.91871643066406,
+     52.78848648071289,
+     4
+    ]
+   },
+   "the darkest floor, mark": {
+    "built": [
+     19.535545349121094,
+     23.67072105407715,
+     4
+    ],
+    "offer": [
+     37.06092071533203,
+     44.88653564453125,
+     4
+    ]
+   },
+   "the palest paving, alone": {
+    "built": [
+     19.324132919311523,
+     21.001605987548828,
+     4
+    ],
+    "offer": [
+     55.36499786376953,
+     58.9024543762207,
+     4
+    ]
+   },
+   "the palest paving, mark": {
+    "built": [
+     14.198978424072266,
+     22.545644760131836,
+     4
+    ],
+    "offer": [
+     38.9031867980957,
+     44.009010314941406,
+     4
+    ]
+   }
+  },
+  "pastTheChannelPx": 1
+ },
+ "pairs": [
+  {
+   "file": "la1-1-phoneUpright-base-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "step": 18415,
+   "tick": 18155,
+   "replaySha256": "b33d60a37aea1cf58cafb6fcd292579e56c43a2211faa6967193db2b620ba054",
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 2861,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 8515,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": 1,
+    "corePx": 1681,
+    "seenPx": 1681,
+    "meanMissOf255": 2.035691738128662,
+    "outsideAMarkPx": 1681,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.3429008424282074,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.9829787611961365,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 52.89884948730469,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 13.584813117980957,
+    "offer": 38.91871643066406
+   },
+   "sha256": {
+    "built": "19ef01440268fa04ccd627bd3c4399f7aed1b48ce53cc991d7a96f42f34d66d5",
+    "twin": "c647d65f30d463b291674fe671895c60e34c520a39d0cd61414ec758691b66f4",
+    "offer": "78b6a7e80467ddd909a9e766e6cff71e79f99c97a07441e377633a13362f742f"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-base-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "step": 22066,
+   "tick": 21786,
+   "replaySha256": "b33d60a37aea1cf58cafb6fcd292579e56c43a2211faa6967193db2b620ba054",
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "dangers": [
+    [
+     "Warcry Rally",
+     "live",
+     "ring",
+     null
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 1461,
+    "insideAMark": 1437
+   },
+   "offerUnlikeBuiltPx": 4464,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": -1,
+    "corePx": 1666,
+    "seenPx": 1666,
+    "meanMissOf255": 2.327300548553467,
+    "outsideAMarkPx": 751,
+    "insideAMarkPx": 915,
+    "built": {
+     "outside": 0.3428967297077179,
+     "inside": 0.3430589437484741
+    },
+    "offer": {
+     "outside": 0.9821551442146301,
+     "inside": 0.3430589437484741
+    }
+   },
+   "markRedness": {
+    "inside": 110.67740631103516,
+    "outside": 62.76747131347656,
+    "markPxInCell": 23432
+   },
+   "change": {
+    "built": 20.93514633178711,
+    "offer": 40.261985778808594
+   },
+   "sha256": {
+    "built": "71b56ebabe0497ce927d339f5085e84616d711b17dfb70ba7e2ff5159c904fec",
+    "twin": "80271fc4c08611117aa116904ce156723c71ca73d94847b55bd829d1d6b867a9",
+    "offer": "10157c9501f4c0432af3cbb46f660d2abdedcff0fb9591ad2c9a7c69a4af9fd2"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "step": 26207,
+   "tick": 25723,
+   "replaySha256": "b33d60a37aea1cf58cafb6fcd292579e56c43a2211faa6967193db2b620ba054",
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 6942,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 6942,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 561,
+   "readBack": {
+    "side": -1,
+    "corePx": 5739,
+    "seenPx": 5739,
+    "meanMissOf255": 2.2156312465667725,
+    "outsideAMarkPx": 5739,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.34544065594673157,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.9892700910568237,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 53.26841354370117,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 18.116167068481445,
+    "offer": 51.8980827331543
+   },
+   "sha256": {
+    "built": "aded9d16f09666bc89aa052ddb8783a8d222191b82ae1a4421cb1fecd52537d2",
+    "twin": "e5f440c4b4573baf30b8700d6c01e5b33383cfd172fba7237874f1b2176cedb4",
+    "offer": "b8f1a110cd2d6349e478d0ba2b30da323c19b54b8dff2ff7edf6d19aa4485786"
+   }
+  },
+  {
+   "file": "la1-1-phoneUpright-evolved-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "step": 42843,
+   "tick": 42094,
+   "replaySha256": "b33d60a37aea1cf58cafb6fcd292579e56c43a2211faa6967193db2b620ba054",
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "dangers": [
+    [
+     "Quake Stomp",
+     "live",
+     "sector",
+     null
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 3096,
+    "insideAMark": 3623
+   },
+   "offerUnlikeBuiltPx": 16324,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": -1,
+    "corePx": 5763,
+    "seenPx": 5578,
+    "meanMissOf255": 2.169372320175171,
+    "outsideAMarkPx": 2615,
+    "insideAMarkPx": 2963,
+    "built": {
+     "outside": 0.3439362347126007,
+     "inside": 0.3463691174983978
+    },
+    "offer": {
+     "outside": 0.9854642748832703,
+     "inside": 0.3463691174983978
+    }
+   },
+   "markRedness": {
+    "inside": 105.70042419433594,
+    "outside": 61.79801559448242,
+    "markPxInCell": 27756
+   },
+   "change": {
+    "built": 19.535545349121094,
+    "offer": 37.06092071533203
+   },
+   "sha256": {
+    "built": "fc27753cd24bd4c3a39af0cfa58ccad4f11f8c47c90df7fc8d8312f3b8c4a5fa",
+    "twin": "1e4da5435a737e37a4b4fb97ec9b0d0cc48cbe855566f64358e08f88fee87070",
+    "offer": "1ef6a2775fc5104284dfc6ec04015fe99a940673d990053744667bcc967eafbf"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "step": 18339,
+   "tick": 18099,
+   "replaySha256": "2c874b5750c4d4e03408ac8212672e9bd96ffc19c08140a6f456fba2d547d39a",
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 1284,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 3840,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": -1,
+    "corePx": 678,
+    "seenPx": 678,
+    "meanMissOf255": 5.1317830085754395,
+    "outsideAMarkPx": 678,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.3388327956199646,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.9698376655578613,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 55.48585510253906,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 13.823280334472656,
+    "offer": 39.59660720825195
+   },
+   "sha256": {
+    "built": "54aa1e48c78bf988105e4d08ff4802b85ec40c2444c9e449152a030481d2a360",
+    "twin": "4ed19c805da8ab704d59fd7fe6586318037af4df1de0916d4828f36813bb644e",
+    "offer": "384f2e57046326109a22a5d58a6a27bd0020a9eb0d09fa95328e32209f2ab5aa"
+   }
+  },
+  {
+   "file": "la1-1-wide-base-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "step": 18867,
+   "tick": 18627,
+   "replaySha256": "2c874b5750c4d4e03408ac8212672e9bd96ffc19c08140a6f456fba2d547d39a",
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "dangers": [
+    [
+     "Warcry Rally",
+     "live",
+     "ring",
+     null
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 741,
+    "insideAMark": 692
+   },
+   "offerUnlikeBuiltPx": 5114,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": 1,
+    "corePx": 662,
+    "seenPx": 662,
+    "meanMissOf255": 5.4353227615356445,
+    "outsideAMarkPx": 233,
+    "insideAMarkPx": 429,
+    "built": {
+     "outside": 0.33911651372909546,
+     "inside": 0.33393943309783936
+    },
+    "offer": {
+     "outside": 0.9721696972846985,
+     "inside": 0.33393943309783936
+    }
+   },
+   "markRedness": {
+    "inside": 103.08815002441406,
+    "outside": 56.389076232910156,
+    "markPxInCell": 17113
+   },
+   "change": {
+    "built": 21.90951919555664,
+    "offer": 41.875118255615234
+   },
+   "sha256": {
+    "built": "b720da465d855a8d78f47d613b252d07b21a20a027c0e0b941db3fbbafbaf548",
+    "twin": "1648b8756bb1c6eba86a540fa4d9f032aa2b7fe25e59b199abd593fad86a798b",
+    "offer": "df4adb9566f7e82a43d85e95a208ea6eb109708f1e588129c58f6be962c379eb"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-alone-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "step": 41653,
+   "tick": 40838,
+   "replaySha256": "2c874b5750c4d4e03408ac8212672e9bd96ffc19c08140a6f456fba2d547d39a",
+   "rank": 5,
+   "pxPerL": 65.12943082362317,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 3174,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 6358,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": 1,
+    "corePx": 2522,
+    "seenPx": 2522,
+    "meanMissOf255": 5.021795749664307,
+    "outsideAMarkPx": 2522,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.34280258417129517,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.9815824031829834,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 50.708290100097656,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 18.428661346435547,
+    "offer": 52.78848648071289
+   },
+   "sha256": {
+    "built": "77940ca10d44b9e27ace1910e9e649daa1045c311664136a80ebf2ce07736d6b",
+    "twin": "5170303ffd5b00800fcda8fb3b7bff87139e2e8cc6b804ac121dff68fdd46f81",
+    "offer": "fd99c6a50ed91935f85b7ace4c9991bca99db1ae7697f8acaf2c8024f4e8fb06"
+   }
+  },
+  {
+   "file": "la1-1-wide-evolved-mark-0-armed.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "step": 42431,
+   "tick": 41616,
+   "replaySha256": "2c874b5750c4d4e03408ac8212672e9bd96ffc19c08140a6f456fba2d547d39a",
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "dangers": [
+    [
+     "Quake Stomp",
+     "live",
+     "sector",
+     null
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 1528,
+    "insideAMark": 1761
+   },
+   "offerUnlikeBuiltPx": 11789,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 2,
+   "readBack": {
+    "side": -1,
+    "corePx": 2509,
+    "seenPx": 2501,
+    "meanMissOf255": 4.665738105773926,
+    "outsideAMarkPx": 1222,
+    "insideAMarkPx": 1279,
+    "built": {
+     "outside": 0.34055501222610474,
+     "inside": 0.3475799262523651
+    },
+    "offer": {
+     "outside": 0.9748948216438293,
+     "inside": 0.3475799262523651
+    }
+   },
+   "markRedness": {
+    "inside": 108.01765441894531,
+    "outside": 61.81126022338867,
+    "markPxInCell": 20702
+   },
+   "change": {
+    "built": 23.67072105407715,
+    "offer": 44.88653564453125
+   },
+   "sha256": {
+    "built": "8d48f7c805ea595959f07fa501ea99433df40c4c0d7001d847dc5eee0269dc59",
+    "twin": "a25922561e88784a7e5d52a34db8eee0b6ee7a03044351da860f121b4831d697",
+    "offer": "9ede842862559606eb2bb3a8661b45623c46e3087d9337bff3d486a1669b2d54"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "alone",
+   "step": 12889,
+   "tick": 12689,
+   "replaySha256": "85b0f31e5f8d15147108f46ac9f2a816c9069540cd72fcbd04d44e171723b0c7",
+   "rank": 5,
+   "pxPerL": 96.44534570968915,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 2856,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 2856,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": -1,
+    "corePx": 1674,
+    "seenPx": 1674,
+    "meanMissOf255": 2.127061605453491,
+    "outsideAMarkPx": 1674,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.34372204542160034,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.984386146068573,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 64.71858215332031,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 19.324132919311523,
+    "offer": 55.36499786376953
+   },
+   "sha256": {
+    "built": "26ce33eea2bbfd15ecdb6237d7f4bf0635e364ea728448ce9ce6c56ac596f104",
+    "twin": "20cd9aa59b88a8cde7de82b6efbe329330224e5e4e4a42692c3224345ffdaf39",
+    "offer": "55983f0b3c38da0919a9000a01d678c8980a0078b9a2a890b91bb5368075ff76"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-base-mark-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "base",
+   "case": "mark",
+   "step": 13157,
+   "tick": 12957,
+   "replaySha256": "85b0f31e5f8d15147108f46ac9f2a816c9069540cd72fcbd04d44e171723b0c7",
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "dangers": [
+    [
+     "Keg Lob",
+     "tell",
+     "circle",
+     null
+    ],
+    [
+     "Keg Lob",
+     "tell",
+     "circle",
+     null
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 1579,
+    "insideAMark": 1274
+   },
+   "offerUnlikeBuiltPx": 1579,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": 1,
+    "corePx": 1678,
+    "seenPx": 1677,
+    "meanMissOf255": 2.0623700618743896,
+    "outsideAMarkPx": 1013,
+    "insideAMarkPx": 664,
+    "built": {
+     "outside": 0.3445391356945038,
+     "inside": 0.343805193901062
+    },
+    "offer": {
+     "outside": 0.9872162342071533,
+     "inside": 0.343805193901062
+    }
+   },
+   "markRedness": {
+    "inside": 104.25882720947266,
+    "outside": 51.25576400756836,
+    "markPxInCell": 57993
+   },
+   "change": {
+    "built": 21.461406707763672,
+    "offer": 43.765235900878906
+   },
+   "sha256": {
+    "built": "b2532f1b7eaf2d2052c18496d0f17f22143b0ea13afa1b9ad47b9ce9687aeef4",
+    "twin": "499829408ca3dd283d7474dfbf4d9042bc841cfa9503bf7d027f35f7d973169d",
+    "offer": "c754c6de07916ef8c86060d0ff5bdc9cce6eafb01f2a65df70f724bb5b39b523"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "alone",
+   "step": 18489,
+   "tick": 18207,
+   "replaySha256": "85b0f31e5f8d15147108f46ac9f2a816c9069540cd72fcbd04d44e171723b0c7",
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 6988,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 6988,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": -1,
+    "corePx": 5749,
+    "seenPx": 5749,
+    "meanMissOf255": 2.0250964164733887,
+    "outsideAMarkPx": 5749,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.3462832570075989,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.9921287894248962,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 68.38204956054688,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 20.55989646911621,
+    "offer": 58.9024543762207
+   },
+   "sha256": {
+    "built": "af812549e0f603e5d242fcb4179d3d4a5e0f81bf33b56cec12ea4bb376e57803",
+    "twin": "c18eeefb4b9c1e9df830104473fe85d3357646eeaa8f10d226b0bf837990fd70",
+    "offer": "4edeed7cf7cbb4e87eb31de0a50be45892c7a604a01f65a37eedcabc4feaf2d5"
+   }
+  },
+  {
+   "file": "la1-5-phoneUpright-evolved-mark-0-armed.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "evolved",
+   "case": "mark",
+   "step": 32985,
+   "tick": 32440,
+   "replaySha256": "85b0f31e5f8d15147108f46ac9f2a816c9069540cd72fcbd04d44e171723b0c7",
+   "rank": 5,
+   "pxPerL": 96.44169222903547,
+   "dangers": [
+    [
+     "Rookery Call",
+     "live",
+     "ring",
+     null
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 3351,
+    "insideAMark": 3579
+   },
+   "offerUnlikeBuiltPx": 3351,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": -1,
+    "corePx": 5757,
+    "seenPx": 5736,
+    "meanMissOf255": 2.0225586891174316,
+    "outsideAMarkPx": 2760,
+    "insideAMarkPx": 2976,
+    "built": {
+     "outside": 0.3468620181083679,
+     "inside": 0.3437185287475586
+    },
+    "offer": {
+     "outside": 0.9934673309326172,
+     "inside": 0.3437185287475586
+    }
+   },
+   "markRedness": {
+    "inside": 93.35892486572266,
+    "outside": 69.59658813476562,
+    "markPxInCell": 30300
+   },
+   "change": {
+    "built": 22.545644760131836,
+    "offer": 42.760520935058594
+   },
+   "sha256": {
+    "built": "472dd0458aa6decbfb85af5497030e50143084adb80ed89f02ba05a8d55f8be8",
+    "twin": "52ed89e34368069c98c79c1707ba39d706b8740ebbff409181e240e944e012f2",
+    "offer": "618ea3af8f85233a9457ff4044fa0b557969ffa2cecb57abb98fb5ae0b993398"
+   }
+  },
+  {
+   "file": "la1-5-wide-base-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "alone",
+   "step": 10500,
+   "tick": 10360,
+   "replaySha256": "caef8bffc7a7df81b4507b48e43fc1285b5d13452753dd30280f8ebb7960272c",
+   "rank": 5,
+   "pxPerL": 93.10861046961715,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 3251,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 3257,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 19627,
+   "readBack": {
+    "side": -1,
+    "corePx": 1546,
+    "seenPx": 1546,
+    "meanMissOf255": 4.7299580574035645,
+    "outsideAMarkPx": 1546,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.3467233180999756,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.993678092956543,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 66.713623046875,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 21.001605987548828,
+    "offer": 58.609134674072266
+   },
+   "sha256": {
+    "built": "1fd439c31e091333383637a0dd20531a342111712c1027e270cb233e850bd644",
+    "twin": "edcdc0db89f9f017eb7262e37a6bcb8f27512a20d6e3d13e603cb1246ebaa69e",
+    "offer": "40626352d66a8e29631c5dba4becd7b5750a18e51138cb39cbe524aa9f28e3d3"
+   }
+  },
+  {
+   "file": "la1-5-wide-base-mark-0-armed.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "base",
+   "case": "mark",
+   "step": 12071,
+   "tick": 11891,
+   "replaySha256": "caef8bffc7a7df81b4507b48e43fc1285b5d13452753dd30280f8ebb7960272c",
+   "rank": 5,
+   "pxPerL": 90.4958166876175,
+   "dangers": [
+    [
+     "Single Bolt",
+     "live",
+     "capsule",
+     null
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 1651,
+    "insideAMark": 113
+   },
+   "offerUnlikeBuiltPx": 4230,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": 1,
+    "corePx": 1451,
+    "seenPx": 978,
+    "meanMissOf255": 2.4196293354034424,
+    "outsideAMarkPx": 922,
+    "insideAMarkPx": 56,
+    "built": {
+     "outside": 0.3435874283313751,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.9845312237739563,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": 64.07884979248047,
+    "outside": 62.70045852661133,
+    "markPxInCell": 539
+   },
+   "change": {
+    "built": 14.198978424072266,
+    "offer": 38.9031867980957
+   },
+   "sha256": {
+    "built": "8c26546ef8d8b255d7435137754b8cbc69c3e36f594b7f3712c75eb317283298",
+    "twin": "73eabb623fbdd7fc77bb37b9873bb2b010ec8f1dd00cadb57c8d8adeae0c459d",
+    "offer": "2a86d2f0d6894029802d102de2987a88da710a5a98e04556857f47b8fd177b70"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-alone-0-armed.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "alone",
+   "step": 13313,
+   "tick": 13051,
+   "replaySha256": "caef8bffc7a7df81b4507b48e43fc1285b5d13452753dd30280f8ebb7960272c",
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "dangers": [],
+   "ironPx": {
+    "outsideAMark": 3144,
+    "insideAMark": 0
+   },
+   "offerUnlikeBuiltPx": 12419,
+   "pastTheChannelPx": 0,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": -1,
+    "corePx": 2500,
+    "seenPx": 2500,
+    "meanMissOf255": 4.726600646972656,
+    "outsideAMarkPx": 2500,
+    "insideAMarkPx": 0,
+    "built": {
+     "outside": 0.3452310562133789,
+     "inside": null
+    },
+    "offer": {
+     "outside": 0.9896200895309448,
+     "inside": null
+    }
+   },
+   "markRedness": {
+    "inside": null,
+    "outside": 64.7839584350586,
+    "markPxInCell": 0
+   },
+   "change": {
+    "built": 19.41097640991211,
+    "offer": 55.60431671142578
+   },
+   "sha256": {
+    "built": "321e08f3a83e5cea100d1525527baa5a44c46e964a65e89c019dcc78b44e7eaa",
+    "twin": "878cab63841ef7964e025461a2726c24bcd07164d5e79bdd4738f3d5e44d7dd8",
+    "offer": "df54b37284612cde50dfe041268c15b79906a867d82f775af70c45bc31e99438"
+   }
+  },
+  {
+   "file": "la1-5-wide-evolved-mark-0-armed.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "evolved",
+   "case": "mark",
+   "step": 14264,
+   "tick": 14002,
+   "replaySha256": "caef8bffc7a7df81b4507b48e43fc1285b5d13452753dd30280f8ebb7960272c",
+   "rank": 5,
+   "pxPerL": 64.91815476190476,
+   "dangers": [
+    [
+     "Fuse Roll",
+     "tell",
+     "circle",
+     null
+    ],
+    [
+     "Fuse Roll",
+     "live",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "ironPx": {
+    "outsideAMark": 1704,
+    "insideAMark": 1454
+   },
+   "offerUnlikeBuiltPx": 10314,
+   "pastTheChannelPx": 1,
+   "otherPaintOfTheLookLeftAsBuiltPx": 0,
+   "readBack": {
+    "side": 1,
+    "corePx": 2512,
+    "seenPx": 2315,
+    "meanMissOf255": 6.374105930328369,
+    "outsideAMarkPx": 997,
+    "insideAMarkPx": 1318,
+    "built": {
+     "outside": 0.34504154324531555,
+     "inside": 0.33171337842941284
+    },
+    "offer": {
+     "outside": 0.9887778759002686,
+     "inside": 0.33171337842941284
+    }
+   },
+   "markRedness": {
+    "inside": 107.7235107421875,
+    "outside": 70.5990219116211,
+    "markPxInCell": 17433
+   },
+   "change": {
+    "built": 21.21877670288086,
+    "offer": 44.009010314941406
+   },
+   "sha256": {
+    "built": "8b904a982dc870937a0099a9262218e13807567456736e81fc9884c128f881ae",
+    "twin": "d45052b8fb591653cd01793648b433febf3f4ee565c5cbdbebd5548461cffe5f",
+    "offer": "f3ddbb6a86fe8755fb0a71714c4057e4438558c8c7982b6d1a12462d4dba8887"
+   }
+  }
+ ]
+}
