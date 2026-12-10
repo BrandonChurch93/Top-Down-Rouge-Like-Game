@@ -27,14 +27,26 @@
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
-import type { Enemy } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm } from '../../../src/sim/contract/index';
+import { bodyDef } from '../../../src/sim/enemies/bodies';
 import { bodiesOf, makeBed, RIDE_LIMIT_MS, VIEW_OF_ONE } from './driver';
 import type { Bed } from './driver';
 
 /** The state of a body in pursuit, as the module names it. */
 const MOVE = 'move';
-/** The bodies of the first Ride: its two taught roles and its elites (./driver bodiesOf). */
-const BODIES = bodiesOf(makeBed(undefined, VIEW_OF_ONE)).map((b) => ({ ...b }));
+/**
+ * The role whose chase does not head for the knight himself (ENEMIES-behaviours.md l.125, the Pack Flanker:
+ * "within 1.70 L seek the attack or continue at Run toward that side"): its goal is its side of him.
+ * PICK (the ruling names "the chase" and the fault is a body that stands in the knight): the clause is asked
+ * of the bodies that head for him; a Pack Flanker on its way to its side walks as it did. To undo: FLANKER out
+ * of CHASERS below, and `to === state.rider.pos` out of pursue (src/sim/enemies/index.ts).
+ */
+const FLANKER = 'Pack Flanker';
+/** The bodies of the first Ride whose chase heads for the knight: of its taught roles and its elites (./driver bodiesOf). */
+const BODIES = ((): { name: string; body: DataId; form: EnemyForm }[] => {
+  const bed = makeBed(undefined, VIEW_OF_ONE);
+  return bodiesOf(bed).filter((b) => bodyDef(bed.data, b.body, b.form).role !== FLANKER).map((b) => ({ name: b.name, body: b.body, form: b.form }));
+})();
 
 const gap = (bed: Bed, e: Enemy): number => hypot(e.pos.x - bed.state.rider.pos.x, e.pos.y - bed.state.rider.pos.y);
 /** The touch of l.27, as the rider himself tests it: the body's circle on his hurt circle. */
@@ -61,7 +73,7 @@ function toTouch(bed: Bed, e: Enemy): boolean {
 }
 
 describe('O969: the chase ends at touch (ENEMIES-behaviours.md l.27; the lead\'s en32)', () => {
-  it('the first Ride has bodies to chase with, a regular and an elite among them', () => {
+  it('the first Ride has bodies whose chase heads for the knight, a regular and an elite among them', () => {
     expect(BODIES.some((b) => b.form === 'regular')).toBe(true);
     expect(BODIES.some((b) => b.form !== 'regular')).toBe(true);
   }, RIDE_LIMIT_MS);

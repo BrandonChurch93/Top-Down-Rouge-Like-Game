@@ -1511,7 +1511,13 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
   const to = sent ?? goal(state, e, def);
   const d = dist(e.pos, to);
   const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
-  if (d > 0) {
+  // The chase ends at touch (the keeper's row O969; the lead's ruling of Dec 10, 2026, 8:47 AM MT): a body
+  // whose chase heads for the knight himself and whose circle is on his hurt circle (touching) takes no
+  // stride: it stands on him no more. A body sent to a place or to a post is in no chase.
+  // PICK (the ruling names "the chase"; ENEMIES-behaviours.md l.125 gives the Pack Flanker a goal that is
+  // not the knight, "toward that side"): a body that heads past him to its side walks as it did, through
+  // the touch; a way round him is not built. To undo: drop `to === state.rider.pos` below.
+  if (d > 0 && !(!sent && to === state.rider.pos && touching(state, ctx, e))) {
     const stepLen = Math.min(reach, d);
     // Straight at the goal where the way is clear; round a solid that stands in it (wayRound), sliding
     // along its edge (moveRound).
@@ -1571,6 +1577,24 @@ function eliteBack(state: State, ctx: Ctx, e: Enemy): Vec {
     if (free === undefined || (free.x === place.x && free.y === place.y)) return place;
   }
   return at;
+}
+
+/**
+ * True while a body's circle is on the knight's hurt circle: the touch of ENEMIES-behaviours.md l.27 ("Enemy
+ * touch checks its body circle against `rider_hurt_radius_L` in `BALANCE-feel.md`, not against the rider's
+ * larger terrain circle"), by the test the rider himself makes of it (src/sim/rider/index.ts, takeHits: the
+ * centres no farther apart than the two radii together). Where a chase ends (pursue; the keeper's row O969).
+ * PICK (the lead's ruling of Dec 10, 2026, 8:47 AM MT, "the chase ends at touch ... the touch itself stays
+ * as ENEMIES-behaviours.md l.27 has it", names the touch and not which of the knight's two circles a chase
+ * stops at; my own line to him had said the sum of the two body radii): the hurt circle, l.27's own. The
+ * knight's body circle (`rider_body_radius_L`, l.26) is the larger of his two, and a body that stopped at it
+ * would stand clear of the hurt circle: its touch would never land. To undo: the radius asked here.
+ */
+function touching(state: State, ctx: Ctx, e: Enemy): boolean {
+  const dx = e.pos.x - state.rider.pos.x;
+  const dy = e.pos.y - state.rider.pos.y;
+  const reach = e.radius + ctx.data.number('rider_hurt_radius_L');
+  return dx * dx + dy * dy <= reach * reach;
 }
 
 /**
