@@ -3665,10 +3665,17 @@ export class SceneModel {
     // dead: the band alone, fading, at the place the scene last drew the ring locked.
     //
     // THE WALL AS A KIND OF ITS OWN (kinds.ts, `arenaWall`; the floors' painter's ask of Dec 5, 2026, 4:39 AM
-    // and 5:00 AM MT; the lead's ruling of 6:15 AM MT): right after the `arena` item and under every body,
-    // only while the ring is locked or the fight is dead, never in the warning, carrying what `arena`
-    // carries then. Both carry the ring's gates (DrawItem.gates). The stand-in lays nothing for it.
+    // and 5:00 AM MT; the lead's ruling of 6:15 AM MT): under every body, only while the ring is locked or
+    // the fight is dead, never in the warning, carrying what `arena` carries then. Both carry the ring's
+    // gates (DrawItem.gates). The stand-in lays nothing for it.
+    // WHERE IT IS LISTED (kit/REQUESTS.md R193, l.209, the lead's ruling of Dec 6, 2026, 4:14 AM MT; his yes
+    // of Dec 9, 2026, 7:35 PM MT, sc56): the STANDING wall of a locked ring after the map's walls and gates
+    // (below), so over the danger marks, the ground looks, a revive's floor paint and the safety's ring, as
+    // the map's wall is (R99); its lying WRECK right after the `arena` item, under them.
+    // PICK (R193 names the standing pieces and the wreck, no form): the form `dead` whole is the wreck. To
+    // undo: keep the dead ring's item as `ringStands` too.
     const fight = state.boss;
+    let ringStands: DrawItem | undefined;
     if (this.ringSeen && this.ringDiedAt >= 0) {
       const it = this.item('arena', this.ringSeen.id, this.ringSeen.x, this.ringSeen.y, this.ringSeen.r);
       it.form = 'dead';
@@ -3684,7 +3691,7 @@ export class SceneModel {
       if (fight.ring.locked) {
         it.flags |= FLAG.set;
         it.t = this.wallRises > 0 ? clamp01((now + a - fight.warningUntil) / this.wallRises) : 1;
-        this.wallOf(it, state);
+        ringStands = it;
       }
     }
 
@@ -3842,6 +3849,10 @@ export class SceneModel {
         }
       }
     }
+    // The standing wall of a locked ring (R193, above). PICK (R193 names no place among the things over the
+    // floor): after the map's walls and gates, under the gems, the gold, the pickups and the chests, as the
+    // map's edge is. To undo: move this one call.
+    if (ringStands) this.wallOf(ringStands, state);
 
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
@@ -5382,7 +5393,7 @@ export class SceneModel {
     it.endAt = roar.until;
   }
 
-  /** The ring's wall, listed right after the ring's own item with all it carries (kinds.ts, `arenaWall`). */
+  /** The ring's wall with all the ring's own item carries (kinds.ts, `arenaWall`); where it is listed: list, R193. */
   private wallOf(arena: DrawItem, state: State): void {
     const it = this.item('arenaWall', arena.id, arena.x, arena.y, arena.size);
     it.form = arena.form;

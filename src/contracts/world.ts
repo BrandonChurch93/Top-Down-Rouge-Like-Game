@@ -860,8 +860,11 @@ export interface WorldItem {
    * fight is dead and its ring is gone from the state, the array the scene last saw locked.
    * THE KIND `arenaWall` (the lead's ruling of Dec 5, 2026, 4:59 AM MT, by the floors' builder's line; the
    * one line of WorldKind is the scene's to write, lent by the lead at 6:15 AM MT): the ring's wall as a
-   * thing of its own layer, listed right after the item of the kind `arena`, only while the ring is locked
-   * or the fight is dead. It carries what the `arena` item of the same picture carries (its `id`, `x`, `y`,
+   * thing of its own layer, listed only while the ring is locked or the fight is dead (kit/REQUESTS.md
+   * R193; this sentence lent by the lead, Dec 9, 2026, 7:35 PM MT): the standing wall of a locked ring
+   * after the map's walls and gates, over the danger marks and what lies on the ground, under the loose
+   * things and every body; in the form `dead`, its lying wreck, right after the item of the kind
+   * `arena`. It carries what the `arena` item of the same picture carries (its `id`, `x`, `y`,
    * `size`, `form`, `t` and the bit `set`), and `gates`. `look` ''. The item of the kind `arena` is listed
    * as before, in the warning too.
    * PICK (game-plan/ENEMIES-bosses.md l.540 names the ring's gates and no item of a picture that carries
