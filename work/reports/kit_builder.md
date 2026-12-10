@@ -5,6 +5,42 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 129, ONE HEAD FOR ROUND C: THE MIRROR (KIT 128 0e8cfd6f) JOINED INTO THE KIT LINES HEAD (07a2afab), THE PACK MADE ANEW (written 1:44 AM MT by the clock, Dec 10, 2026); measured sha e27bb97b2be0a1c237e1748187ba8b1ea22e036f, the handed sha is its one child with this block alone
+
+FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in my list and was run on the measured sha (exit 0; the table does not move by the join): no test of `npm test` holds the base table. (2) WHICH MAIN: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0, the old one. Main 817cc4b7 (B2) is NOT under it: no fetch of main by me, by the lead's word of 10:23 PM MT, Dec 9. (3) It takes the place of 0e8cfd6f AND of 07a2afab in the round's list: it holds both (MEASURED by ancestry).
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHY. The landing builder's mail of 1:11 AM MT, Dec 10 (STATED by him, a dry cut over main 817cc4b7): my two heads of round C knot in public/assets/ui/pack.json, a made file, on the sum of assets-src/ui-kit/kit.json and on the row of kit/register.json. MEASURED by me after the join was made, `git merge-tree --write-tree --name-only` of the two heads, exit 1, two knots: public/assets/ui/pack.json and this report. The output is kept: `assets-src/ui-kit/red/KIT 129 the mirror and the kit lines head knot in the pack, 07a2afab with 0e8cfd6f, written after the join.txt` (written AFTER the cure, and it says so: the red was his, not mine, first).
+
+WHAT IS IN IT, three commits over 07a2afab:
+- 202c86c2, the merge of 0e8cfd6f into 07a2afab (never a rebase). git joins assets-src/ui-kit/kit.json, assets-src/ui-kit/binds.json, pipeline/art/ui_kit.mjs and public/assets/ui/kit/register.json by lines with no knot. The pack is made by `node pipeline/art/ui_kit.mjs --take`, which moved pack.json alone (kit.json and register.json stood as git joined them), and `--check` ends "whole": 257 parts on 255 pictures, 7 by code, 0 lacking, 260 files, 29,667,816 bytes. THE PACK IS NOT A COMMIT OF ITS OWN HERE: a merge that knots in pack.json can be closed only with a pack, and I closed it with the made one rather than with one that fails `--check`. The report keeps both sides, the newer block on top.
+- e27bb97b, the red's file alone.
+- this block alone.
+- The sums on the measured sha: assets-src/ui-kit/kit.json 271,474 B sha256 a4b41cd686daa00ce50f1cfe0713c3cdae5bcb8fa8fe1984041674ccb4718cba; public/assets/ui/kit/register.json 347,427 B sha256 3dd0d56fc126930709d0b8d33172aa8434b423eb0b5935a8843f914dac917a46; public/assets/ui/pack.json 132,710 B sha256 5024eee928b60d81c868427c5495e512f454f1db2652c2f2fe40db76c21aa9b6. In the register panel.frame says `repeat` "mirror" and plate.boss_name is 1021 by 147 (read by a script of mine, STATED).
+- No other made file moves by the join, each run after it with a clean tree after: `node pipeline/art/ui_kit.base_table.mjs`, `python3 assets-src/ui-kit/owed/make.py`, `python3 tests/ui/fit/part-edges.py`, `node pipeline/art/ui_kit.trim.mjs --check`.
+
+MEASURED ALONE on e27bb97b, 1:15 AM to 1:42 AM MT, nothing beside it on my machine (I waited and read the log, no more), free space 1,109 MB before and 1,107 MB after, one test file at a time (under 1,600 MB no whole list and no build, the lead's word):
+- tsc: exit 0.
+- the checks of assets-src/ui-kit/join/checks.sh: 35 checks of exit 0 (tsc beside them, above) and one of exit 1, `node src/app/doorways/picture-memory.mjs --check`: "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again", the keeper's file, made anew at the join (the lead's word); its own figures: peak 293.5 MB of 300 MB, played 248.5 MB of the tripwire of 290 MB.
+- my own tests: 55 files (the 53 of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts), 386 passed, 0 failed, 15 expected fail, 0 skipped.
+- The tree clean after, no __pycache__.
+
+NOT RUN on this sha, by name: the whole `npm test`; `npm run build`; `npm run marks`; the 28 files of assets-src/ui-kit/join/others.txt (tests/ui, tests/app and tests/world/rider that read the kit): they are run next, one at a time, alone, and I mail only a red. KIT 122's half of this head (e13a32b7) was never measured by me with those 28 either: on it the 28 are STATED by no one. Nothing is measured over main 817cc4b7: the trial in a fresh clone is the judge.
+
+KNOWN RED: none of my own on this sha. Of others, STATED by the lead: tests/world/bodies/ice-phial.test.ts l.90 on main 817cc4b7 (the bodies builder's); and the two of tests/ui/binders/codex_bestiary.test.ts that stood on 0e8cfd6f (cured by the third screens helper's 440bf727, his word), not run here.
+
+src/data/MANIFEST.json: does not move. No stored ride's hash moves: no line of src/sim or src/data is in it.
+
+FILES OUTSIDE MY FOLDERS over 07a2afab: this report alone. Over 07a2afab the head moves 9 paths (`git diff --no-renames --name-only`): binds.json, kit.json, the two red files, pipeline/art/ui_kit.mjs, the register, the pack, tests/world/kit/ui_kit.repeat.test.ts, this report.
+
+IT LANDS WITH: the third screens helper's 22c3526a and the second helper's a16ad450 (the lead's word of 11:44 PM MT, Dec 9: all three or none). It lies over none of the helpers' or the app's heads of the round. A LINE FOR THE SEAT THAT JOINS: after every join of a head that moves assets-src/ui-kit/kit.json or public/assets/ui/kit/register.json, `node pipeline/art/ui_kit.mjs --check` must end "whole"; where git joins pack.json with no knot the sums in it can still be of neither side, and then `node pipeline/art/ui_kit.mjs --take` makes it and `--check` judges it.
+
+THE JOIN: `git merge --no-ff <the handed sha>`, the child of e27bb97b named in my mail; then `node pipeline/art/ui_kit.mjs --check`.
+
+A NOTE, STATED (nothing of it is kept to show): at 1:09 AM MT I began a trial join of my own heads in my clone (KIT 125 with the kit lines head, the mirror and KIT 127), not ordered, not pushed, and left it when the landing builder's mail came; the branch is deleted and nothing of it is in any head.
+
+
 ## KIT 128, THE WORD OF THE MIRROR: panel.frame SAYS `repeat` "mirror", BY THE KIT'S SCRIPT (written 12:18 AM MT by the clock, Dec 10, 2026); measured sha bc78a1e09f7485afad6755f3d920c430de38d140, the handed sha is its one child with this block alone
 
 FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in my list and was run on the measured sha (whole, the table does not move): no test of `npm test` holds the base table. (2) WHICH MAIN: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0, under my taken child 5600b358b22e1ba84877ed5350c84ef7f05054f0 (KIT 121), over which this lies in three commits. (3) IT IS READ ONLY WITH the third screens helper's half (agent/screens-3-rows 22c3526a, src/ui/kit-register.ts `REPEATS`): on a tree without it the word is one more word of the row that no code reads. With his half and without this, panel.frame is drawn as today ("No word = today"). (4) A WORKING LOOK UNDER THE GUARD, NOT APPROVED: the row's status does not move. No take, no model, no picture moves. (5) NO BUILD was run: 1,130 MB free, the lead's kt24 allows none under 1,600.
