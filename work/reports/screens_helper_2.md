@@ -4,6 +4,39 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THAT HEAD OVER MAIN caf5e0f3 BY ONE MERGE: THE KNOT OF abandon_confirm.ts CURED, G3'S LENT LINE (4:12 PM Dec 10, 2026 MT, clock read)
+
+The head of the section below (O2659, O2373, the names' made table) now stands over main
+caf5e0f39584da7758476ae93e2bed3e05424660 by ONE merge, 47e1472ed57785c531357c9808fee65560d01301 (no rebase, no force).
+The full sha of the hand-in is in the mail. src/data/MANIFEST.json NOT moved; no stored ride moved.
+- THE KNOT (the data's builder's pb45): src/ui/binders/abandon_confirm.ts, G3's file. By hand: main's `bind` whole
+  (`walleted`, `layOwnPointedRules`) and my one lent line of O2284, `layPromptLines(elements, ctx.file, [BODY]);`,
+  laid before the rule, with both imports. Nothing else of the file.
+- MADE FILES: parts/PARTS.json, parts/SCREENS.md and public/assets/ui/pack.json took main's side in the merge and
+  were made anew by the makers' own run, each commit alone: 1089895d (the pack's list alone: the row of
+  kit/register.json) and 1c1ad7e9 (parts/SCREENS.md: 3639 carried files; main_menu 300, every listed piece painted;
+  leave_prompt 704 of 704). parts/PARTS.json and assets-src/ui-kit/owed/ICONS-OWED.md came out as the merge left them.
+  MY SLIP, said plainly: I read an old log of the makers' run as the new one and committed the pack's list while
+  the run still stood; the table of the screens it wrote after that is 1c1ad7e9. The checks-only run on the final
+  tree is in the mail. (Lesson kept: a log is removed before the job that writes it is started.)
+- G3'S LENT LINE (his word of 4:05 PM MT Dec 10; src/ui/own-rules.ts is HIS): 467d2c67 takes the Loadout's three
+  names out of COPIED_RULES, nothing else of the file. RED FIRST, MEASURED on 1089895d:
+  tests/ui/binders/g3-pointed-rules.test.ts failed in 2 of its 5 clauses (54 stand-ins left, 27 faults, by its own
+  count: the Loadout's three rules behind the Abandon prompt stayed by code where the Loadout itself now lays the
+  kit's). With the line: 5 of 5. No expect of his test is moved.
+- LEFT TO G3 BY HIS WORD: the lettering's rule. Main lays it from the kit in this head, the Title not yet (floor
+  reader 7's b965de97 is not on main), so a copy of Main behind the Abandon prompt, the Resume panel or a save
+  notice keeps the rule by code while Main itself shows the kit's. SEEN BY A PLAYER: the rule under the game's
+  name changes its drawing as such a panel opens over Main. His test does not catch it (he said so); he builds the
+  which-screen-behind cure after this head, red first. Said to the lead in the mail.
+- MEASURED on 467d2c67: tsc 0; tests/ui/binders whole and tests/ui/carry.test.ts: 155 files passed of 155; 1047
+  tests passed, 8 expected fail, 3 skipped, 0 failed (of 1058). The whole list and the gates: in the mail, run on
+  the tree of the hand-in.
+- THE SHEETS, made anew on the merged tree (two builds; scratch, not committed): /tmp/one/nh/twelve/
+  sheet-01..12-*.jpg (each pair at true size, before over after, the script proves the two stills differ; the
+  largest 1,080,771 bytes) and overview.jpg (24 stills, each unlike every other). Looked at: the twelve are as on
+  the sheets of the head below; picks (b) and (c) are seen as written there.
+
 ## A PROMPT'S SEAL CLEAR OF THE DIMMED HEAD (O2659), THE POINTED RULE ON TWELVE MENUS (O2373), THE NAMES' MADE TABLE (O2754), OVER 05dfed5e (2:47 PM MT Dec 10, 2026, clock read)
 
 One head over 05dfed5ed3dfe9ed6c76f4173df5f85392942b9d (handed in 1:47 PM Dec 10, listed by the lead's s2ao), main
