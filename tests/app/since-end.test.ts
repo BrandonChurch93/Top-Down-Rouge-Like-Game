@@ -83,11 +83,15 @@ describe('the steps since the run\'s end', () => {
     countsOn(core, 'defeat');
   }, RIDES_LOOP_MS);
 
-  it('an end that is no death counts alike: End the run', () => {
+  // End the run goes to the Main menu (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3); exact-rules l.113):
+  // no ended ride stands for the scene to count over.
+  it('an end that leaves the ride holds no count: End the run goes to Main', () => {
     const core = riding();
     for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
-    expect(core.state()!.run.end!.route).toBe('endRun');
-    countsOn(core, 'defeat');
+    expect(core.screen().id).toBe('main_menu');
+    expect(core.sinceEnd()).toBeNull();
+    core.step();
+    expect(core.sinceEnd()).toBeNull();
   }, RIDES_LOOP_MS);
 
   it('a new ride after an end holds no count of the last', () => {

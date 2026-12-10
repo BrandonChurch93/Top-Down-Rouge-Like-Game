@@ -54,10 +54,17 @@ describe('the main a tree holds', () => {
     const other = rulesLine(gitOf(MID, MID), ['rider', 'field']);
     expect(other).not.toBe(line);
     expect(comparable(other)).toEqual(comparable(line));
-    // The gate's committed table, made before this mend with the main's first letters alone, compares the same with the whole sha in their place.
+    // The gate's committed table names main by its first letters alone where it was made before this mend, and whole where it was made anew after it (it is made anew when the data set moves).
+    // PICK (the lead's ruling RB2 of Dec 10, 2026, 12:05 AM MT, "the table stands, the test yields", names not what the clause holds of a table that names main whole): in
+    // whichever form the table names it, the table compares the same with another commit in main's place, whole and by its first letters as git shortens one. To undo: hold one form alone.
     const committed = read(tablePath(GATE_LEVEL)).split('\n').find((l) => l.includes('The tree holds main '))!;
-    const short = /The tree holds main ([0-9a-f]+);/.exec(committed)![1]!;
+    const named = /The tree holds main ([0-9a-f]+);/.exec(committed)![1]!;
+    expect(named.length).toBeLessThanOrEqual(NEW.length);
+    const short = NEW.slice(0, gitOf(OLD, NEW)('log', '-1', '--format=%h', '--', 'src/sim/rider').length);
     expect(short.length).toBeLessThan(NEW.length);
-    expect(comparable(committed.replace(short, NEW))).toEqual(comparable(committed));
+    for (const other of [NEW, short]) {
+      expect(other).not.toBe(named);
+      expect(comparable(committed.replace(named, other))).toEqual(comparable(committed));
+    }
   }, PACK_MS);
 });

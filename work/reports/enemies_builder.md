@@ -130,6 +130,94 @@ src/sim/director sends it (read by a search of src/sim, not run). The lead's mai
   upgrade chest ..., plus elite experience and `pouch` gold". MY PICK for the cure, at the lead's word: an elite
   felled by another's burst leaves no chest, no elite experience and no pouch gold. Not built.
 
+## Dec 9, 2026, 9:19 AM MT (clock read 9:17:51). en4: a body born of another body pays nothing, a ride for each way it is born; R4 and R5 named; Hazard.mark and Hazard.effect
+
+By the lead's order en4 of Dec 9, 8:42 AM MT. Code commit ffb7ecd6af9dd99dc75bdbc90f017b17894882a2, ONE
+commit over main 988badfcc1f3260a6bc346f61221a67cef699955 on the branch agent/enemies-pays, TESTS ALONE (one
+new file, no file of src moved); the commit over it holds this file alone. It stands apart from the held
+0785a1c1 (agent/enemies-coin, the coin's cure): neither holds the other. This file is added to at its top
+on both branches: at the join the two entries are laid one over the other by hand.
+
+WHAT IT HOLDS: tests/sim/enemies/child-pays-nothing.test.ts, 10 tests (5 ways, each on the two seeds of the
+bed, BED_SEEDS), on the REAL LOOP with every module the game's own (src/sim/index buildModules: the pay is
+the field's and the chests' own, no stub's), at a view of 1 by name, each with its own limit of
+RIDE_LIMIT_MS, every loop bounded by the level's own length. The ride's stream `gold.carrier` gives its
+least number at each draw, so every body of the waves carries a coin and a child would pay one if it paid.
+For each way: on the tick the child is first seen, the rider's kill of it (EnemiesModule.kill) is counted in
+stats.kills, the ground holds the gems, coins, pickups and chests it held before, and state.xp and
+state.gold stand as they stood; and the count moves: the kill of a body of the waves of the child's own
+kind, put beside it, lays one gem and one coin.
+ 1. a Summoner's summon (the Coven Hexer's Raise);
+ 2. an elite's summon, the Houndmaster's hound of Kennel Call (and there the elite's own kill lays his one
+    chest: the chests' count moves on that ride);
+ 3. a Splitter's Small Child (the Sand Wraith's brood; the Splitter itself lays its gem);
+ 4. a helper's child, a helper Summoner's summon (born of the form 'helper', and a summon);
+ 5. a helper's child, a helper Splitter's Small Child (the helper Splitter itself lays nothing).
+THE GAME DOES NOT FAIL: all 10 pass on main as it stands. No cure, no finding of a fault.
+
+RED ON A MUTANT (MEASURED 8:49 AM on ffb7ecd6, the file alone, each mutant put back): paysNothing of
+src/sim/enemies/index.ts (l.2063) without `isSummon(e)`: 4 failed, 6 passed (1 and 2, both seeds);
+without `aiOf(e).small === 1`: 4 failed, 6 passed (3 and 5, both seeds); without `e.form === 'helper'`: 10
+passed, for a helper's body is refused a second time by the field's own drop (src/sim/field/index.ts l.1017);
+without that clause AND without the field's (a probe in another owner's file, put back, not committed): 2
+failed (5, "the helper Splitter itself lays nothing"), 8 passed. So a helper's CHILD is held by its being a
+summon or a Small Child; a helper Summoner's summon is held three times over.
+
+THE TESTS THAT HOLD IT TODAY, by way (before this file):
+- a Summoner's summon: tests/sim/enemies/wiring.test.ts l.216 ("a Summoner's summon comes with no touch in
+  its grace, and pays nothing when it is killed"): no call of field.drop at its kill, on the bed's stub
+  field; no chest is asked there.
+- a Splitter's Small Child: tests/sim/enemies/wiring.test.ts l.173 ("its Small Children walk, touch as
+  Graze and pay nothing"): the same, on the stub.
+- an elite's summon: tests/sim/enemies/elites/children-loop.test.ts l.74 and l.126 (the elites' builder's:
+  the six summoning elites, the Houndmaster among them, on the levels that bring them, on the real loop with
+  the real field: "the kill of his child lays no gem, coin, pickup or chest").
+- a helper's child: NONE before this file. Written: 4 and 5.
+- on the real field and the real chests, a Summoner's summon and a Small Child: NONE before this file.
+
+A FACT read on the way, not a fault of the pay and not built on: a helper Splitter's Small Child is born of
+the form 'regular', not 'helper' (src/sim/enemies/splitter.ts l.181 hands spawnChild a parent of null, the
+Splitter being dead at the rise; childForm, index.ts l.1808, reads the parent). It pays nothing (test 5). It
+is therefore counted in no helper cap of a boss (src/sim/boss/index.ts l.2699 counts form 'helper'). l.699
+speaks of the pay alone. MY PICK: leave it; a word of the lead's if the cap should count it.
+
+O450, THE OTHER TWO (tests of main, named; nothing written):
+- Hazard.mark: tests/sim/enemies/chevrons.test.ts l.129; tests/sim/enemies/charger.test.ts l.51.
+- Hazard.effect: tests/sim/enemies/patch-word.test.ts l.42; tests/sim/enemies/wayout.test.ts l.662;
+  tests/sim/enemies/m9.test.ts l.153.
+
+R4 AND R5 OF THE TOLD-BLOWS ORDER (their words, from this file's entries of Dec 7, 9:09 PM and 10:59 PM):
+- R4: ride the boss bed's 16 rides with the boss's way-out READING EnemiesModule.toldBlows (his reader
+  merged under my head), my list and tests/sim/boss whole, and his count of the locks a guard's told blow
+  turns, card by card (his J 89: of 157 locks on those rides 75 stood beside a guard in its tell that had
+  laid no hazard).
+  NOT HOLDABLE ON MAIN, A FINDING (STATED, by rg and by read of main 988badfc): no file of src outside
+  src/sim/contract and src/sim/enemies calls toldBlows. The boss's way-out, src/sim/boss/index.ts, wayOut
+  l.1022 and wayOutOf l.1040 to l.1100, counts the boss's own mark, the solids and its own body; it reads
+  no state.hazards of a guard and no told blow (its PICK of l.1004: "no mark of the boss is live while a tell
+  is laid"; ENEMIES-bosses.md l.144 asks a path clear of "every mark live then"). So the answer the contract carries has no reader, and R4
+  needs a change in the boss builder's file: the reader, in wayOutOf.
+  WHAT IS HELD ON MAIN OF MY SIDE: tests/sim/enemies/told-blows.test.ts (47 tests): the entries are the
+  hazards the strikes then lay; the call changes no state (the same ride of the real loop with and without a
+  reader asking every step, the same checkpoints); nothing of the enemies' hurts unsaid on that ride.
+- R5: the shot's WORKING PICK in toldBlows (a shot's entry is the whole ground one ray's shot crosses from
+  its release to the end of its travel, one entry a ray; marked PICK in src/sim/enemies/skirmisher.ts l.424
+  with ENEMIES-behaviours.md l.39), to be read again after the boss builder's count. With no reader there is
+  no count to read it against: MOOT until a reader stands; it stays the lead's working pick, held by
+  told-blows.test.ts l.277 (a mutant that gave the first step's piece alone was red, 10 failed, Dec 7).
+  CLOSED as moot.
+
+MEASURED alone on ffb7ecd6, nothing beside it, niced, 8:49:29 to 9:17:44 AM MT:
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies, tests/sim/director) at 0.75: 234 files, 6360 passed, 0 failed, 1 skipped, 1 todo.
+- my list at 1.00: 234 files, 6357 passed, 0 failed, 2 skipped, 1 todo.
+- npm run build: exit 0.
+The skips and the todo are main's own; none is new.
+NOT RUN: the whole npm test (the other owners' lists); the stored rides (no file of src is moved: no ride
+can move by this sha, STATED, not measured); the mutants above were run on the one file, not the whole list.
+src/data/MANIFEST.json: not moved. No ride stored. tests/sound/owed.json: not moved (no sender added).
+PICKS: none new (216 marks in 25 files of mine, as main).
+OUTSIDE MY FOLDERS: this file alone.
 ## Dec 9, 2026, 6:46 PM MT (clock read 6:46:08). en13 to en18: four giants carry their land's rule (O2358, 4 of 7); Land 2's D3 and D4; the marks of Lands 2, 3 and 6 lifted
 
 THE ONE SHA: 2e38a8a59eec77807fd60c078df157a1c2320568 on agent/enemies-lands (pushed 5:27 PM MT), twelve

@@ -12,8 +12,10 @@
 // browser, as a host of built files says.
 // THE ROAD, each press a player's (the pointer on the control's box, on the screen that is laid):
 //   the Title stands; RIDE is pressed `read` ms later (0: in the step it stood); the ride's first step;
-//   Pause, Leave, End the run, End the run again: the Defeat screen; its way back, Main menu, pressed the
-//   moment it can be; the Main menu stands.
+//   Pause, Leave, End the run, End the run again; the Main menu stands. (Since the screens app builder's road,
+//   c21f4cb6, End the run leaves to the Main menu and its last press is the way back. On a build before it the
+//   Defeat screen stood between: there its way back, Main menu, is pressed the moment it can be. The measure
+//   takes whichever stands, so a build before a cure and the build after it are still read by one command each.)
 // WHAT IS SAID, a window:
 //   - the wait after RIDE: the press to the rules' first step, ms;
 //   - megabytes: the most the card held from the address to the Main menu, by the ledger's own count
@@ -22,7 +24,7 @@
 //     so, src/ui/paint.ts `keptIo`; a land's sheets are not, and are counted on the card alone), and where;
 //   - the files of the menus (the ledger's rows of that group): how many had come by the press, in the wait,
 //     in the ride, and from the ride's end on;
-//   - the wait on the result screen: from the ride's end (the player's last press of the leaving) to the last byte of a menus' file asked from
+//   - the wait on the way back (on a build with a result screen, the wait on it): from the ride's end (the player's last press of the leaving) to the last byte of a menus' file asked from
 //     then on (after it a press on the way back waits for no file), and from the press on the way back to the
 //     Main menu laid with its controls;
 //   - whether any painted frame of the way back showed the menu with fewer of the menus' pictures than it holds
@@ -40,8 +42,8 @@
 // the machine that draws: its own work of handing out the bytes is in the frames "with".
 // `size=<width>x<height>`: one window more, of that size (a judged window on a software card paints no frame
 // within OVER_MS, asking or none: a small one can).
-// `shot=<folder>`: two stills a window: the result screen the moment after the press on its way back, and the
-// first painted frame the Main menu is laid on.
+// `shot=<folder>`: two stills a window: the result screen the moment after the press on its way back (only on
+// a build where a result screen stood), and the first painted frame the Main menu is laid on.
 // `still=result` with it: one still more, the result screen as it stands before the press (the press then waits
 // for the still: the time "its way back pressed" holds it).
 import { createServer } from 'node:http';
@@ -50,6 +52,7 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 import { launch } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+import { END_ROAD, FALL_BACK, MENU, PAUSE } from './end-road.mjs';
 import { ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
 
@@ -138,8 +141,11 @@ const ofMenus = (path) => menus.some((r) => path.endsWith(`/${r.file}`));
 const sum = (list) => list.reduce((n, r) => n + r.bytes, 0);
 
 const LIVE = liveScreens();
-const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
-const [TITLE_RIDE, RESULT, WAY_BACK, MENU] = ['menu.title.ride', 'defeat', 'run.result.main_menu', 'main_menu'];
+// The presses of the leaving are the folder's own road (tests/doorways/end-road.mjs; end-road.test.ts walks it).
+const END = [[LIVE, PAUSE], ...END_ROAD];
+// The result screen of a build before the screens app builder's road (c21f4cb6) and its way back: Defeat stood
+// after End the run there, as it stands after a fall (tests/doorways/end-road.mjs, FALL_BACK).
+const [TITLE_RIDE, [[RESULT, WAY_BACK]]] = ['menu.title.ride', FALL_BACK];
 
 const { browser, version, drawing } = await launch({});
 console.log(`ride-first: ${TAG}: Chromium ${version}, ${drawing}; the line ${RATE} bytes a second, the answers kept by the browser; RIDE pressed ${READ_MS} ms after the Title stood; ${menus.length} files of the ${MENUS} in the ledger`);
@@ -271,11 +277,23 @@ try {
     // frame is over (MEASURED on the first measure of the cure: the first gang of the bytes was counted "in the ride").
     let endPress = null;
     for (const [i, [screens, id]] of END.entries()) { endPress = await press(screens, id, true, END.slice(i + 1).flatMap(([on]) => on)); if (endPress === null) { walked = false; break; } said(`pressed ${id}`); }
-    const result = walked ? await wait((id) => (window.game.screen().id === id && window.game.controls().some((k) => k.enabled) ? Date.now() : null), RESULT) : null;
+    // WHERE THE ROAD ENDS. Since the screens app builder's road (c21f4cb6; the plan's exact-rules l.113, l.224 J18)
+    // End the run leaves to the Main menu with no screen between: its last press is the way back. A build before
+    // it stood on the result screen first, with a way back to press. This measure reads a build before a cure and
+    // the build after it the same way (`dist=`), so whichever of the two stands first with a control is taken, and
+    // the result screen's own waits are said only where it stood.
+    const ends = walked ? await wait(([result, menu]) => {
+      const g = window.game;
+      if (!g.controls().some((k) => k.enabled)) return null;
+      const id = g.screen().id;
+      if (id === result) return { result: Date.now() };
+      return (g.laid ? g.laid().startsWith(`${menu}/`) : id === menu) ? { menu: Date.now() } : null;
+    }, [RESULT, MENU]) : null;
+    const result = ends?.result ?? null;
     if (result !== null && SHOT !== null && arg('still') === 'result') { mkdirSync(SHOT, { recursive: true }); await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--the-result-screen-before-the-press.png`) }).catch(() => undefined); }
-    const back = result === null ? null : await press(RESULT, WAY_BACK, false);
-    if (back !== null && SHOT !== null) { mkdirSync(SHOT, { recursive: true }); await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--after-the-press-on-the-way-back.png`) }).catch(() => undefined); }
-    const menu = back === null ? null : await wait((id) => ((window.game.laid ? window.game.laid().startsWith(`${id}/`) : window.game.screen().id === id) && window.game.controls().some((k) => k.enabled) ? Date.now() : null), MENU);
+    const back = ends === null ? null : result === null ? endPress : await press(RESULT, WAY_BACK, false);
+    if (back !== null && result !== null && SHOT !== null) { mkdirSync(SHOT, { recursive: true }); await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--after-the-press-on-the-way-back.png`) }).catch(() => undefined); }
+    const menu = back === null ? null : ends.menu ?? await wait((id) => ((window.game.laid ? window.game.laid().startsWith(`${id}/`) : window.game.screen().id === id) && window.game.controls().some((k) => k.enabled) ? Date.now() : null), MENU);
     if (menu !== null && SHOT !== null) await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--the-menu-laid.png`) }).catch(() => undefined);
     if (menu === null) { const stands = await page.evaluate(() => { const g = window.game; const s = g.state(); return `${g.laid ? g.laid() : g.screen().id} is laid, step ${s === null ? '-' : s.clock.tick}, the controls ${g.controls().filter((k) => k.enabled).map((k) => k.id).slice(0, 8).join(', ')}`; }).catch((e) => String(e.message ?? e).slice(0, 120)); console.log(`ride-first: ${TAG}: ${name}: the road was not walked to the ${MENU} (the ride left: ${walked}, the ${RESULT} screen: ${result !== null}, its way back pressed: ${back !== null}; ${stands}); faults ${JSON.stringify(faults)}`); await context.close(); continue; }
     await page.waitForTimeout(SETTLE_MS);
@@ -302,14 +320,14 @@ try {
       cardPeak: card.card, cardPeakAt: where(card), bitmapsPeak: bitmaps.bitmaps, bitmapsPeakAt: where(bitmaps), bothPeak: both.card + both.bitmaps, bothPeakAt: where(both),
       menusByPress: came(0, pressed).length, menusInWait: came(pressed, step).length, menusInWaitBytes: sum(came(pressed, step)), menusAskedInRide: inRide.length,
       menusFromEnd: fromEnd.length, menusFromEndBytes: sum(fromEnd), endToLastByteMs: Number.isFinite(lastByte) ? lastByte - ended : null,
-      endToResultMs: result - ended, resultToPressMs: back - result, pressToMenuMs: menu - back, endToMenuMs: menu - ended,
+      endToResultMs: result === null ? null : result - ended, resultToPressMs: result === null ? null : back - result, pressToMenuMs: menu - back, endToMenuMs: menu - ended,
       emptyMenuFrames: empty.length, menusStand: stands, framesWithMenusAndLand: together.length, frames: frames.length, faults: faults.length,
     };
     if (framesLine !== null) Object.assign(line, framesLine);
     table.push(line);
     console.log(`ride-first: ${TAG}: ${name}: the Title stood after ${line.titleMs} ms; RIDE to the first step ${line.rideMs} ms (files of the ${MENUS} come by the press ${line.menusByPress}, in the wait ${line.menusInWait}, ${line.menusInWaitBytes} B; asked in the ride ${line.menusAskedInRide})`);
     console.log(`ride-first: ${TAG}: ${name}: the card held at most ${mb(line.cardPeak)} MB (${line.cardPeakAt}); the kit's pictures unpacked at most ${mb(line.bitmapsPeak)} MB (${line.bitmapsPeakAt}); the two in one frame at most ${mb(line.bothPeak)} MB (${line.bothPeakAt}); frames holding pictures of the ${MENUS} and a land's together after the press: ${line.framesWithMenusAndLand}`);
-    console.log(`ride-first: ${TAG}: ${name}: from the ride's end: ${line.menusFromEnd} files of the ${MENUS} asked, ${line.menusFromEndBytes} B, the last byte ${line.endToLastByteMs} ms after the end; the result screen took a press ${line.endToResultMs} ms after the end; its way back pressed ${line.resultToPressMs} ms later; the ${MENU} laid with its controls ${line.pressToMenuMs} ms after that press (${line.endToMenuMs} ms after the end); frames of the way back laid on the ${MENU} with fewer of its pictures than it stands with (${line.menusStand}): ${line.emptyMenuFrames}; page faults ${line.faults}`);
+    console.log(`ride-first: ${TAG}: ${name}: from the ride's end: ${line.menusFromEnd} files of the ${MENUS} asked, ${line.menusFromEndBytes} B, the last byte ${line.endToLastByteMs} ms after the end; ${result === null ? `no result screen stood (End the run leaves to the ${MENU}: its last press is the way back); the ${MENU} laid with its controls ${line.endToMenuMs} ms after the end` : `the result screen took a press ${line.endToResultMs} ms after the end; its way back pressed ${line.resultToPressMs} ms later; the ${MENU} laid with its controls ${line.pressToMenuMs} ms after that press (${line.endToMenuMs} ms after the end)`}; frames of the way back laid on the ${MENU} with fewer of its pictures than it stands with (${line.menusStand}): ${line.emptyMenuFrames}; page faults ${line.faults}`);
     await context.close();
   }
 } finally {

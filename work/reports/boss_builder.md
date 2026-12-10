@@ -1,5 +1,568 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 103: TWO SEAMS FOR A LAND'S CARD: A QUAKE'S OWN GAP SET (O2389) AND A GIANT'S CALLED HELPERS (O2391)
+
+WRITTEN 5:54 PM, Dec 9, 2026 MT (the clock read: 17:54:56). THE HEAD: agent/boss-39, this report's commit over
+ea7b6f3fb (the last commit with code, measured), over e1fb4cc8 (J 102). The lead's bb15 (4:26 PM): "the Titans
+four gaps of the Quake (breaker.ts), then the word at the birth of a giants called helpers (index.ts); each a
+failing test first, each lands after round B." `src/data/MANIFEST.json` does NOT move. Files moved over
+e1fb4cc8: `src/sim/boss/breaker.ts`, `src/sim/boss/index.ts`, and two new tests in `tests/sim/boss/`.
+
+### WHAT THE HEAD HOLDS OVER e1fb4cc8 (four commits and this report)
+
+- 44005ce10, THE FAILING TEST FIRST (seam 1): `tests/sim/boss/quake-gaps.test.ts`, NEW. MEASURED RED on that
+  commit: `npx vitest run tests/sim/boss/quake-gaps.test.ts`, 4 failed of 4 (the seam was not asked).
+- 99104b905, THE SEAM (1): `breaker.ts` (the type `BreakerGaps` and the seam `gaps` of BreakerSeams) and
+  `index.ts` (`quakeFans`, `quakePieces`, `gapsMark`, the Quake's case of `startTell`, `layTell`'s further
+  fans, the tell's end, the strike's tick, the strike's end). The test grew to 5 clauses in this commit: its
+  bag clause was turned (the cast is kept on its hazards, the bag holds no key more) and a fifth was added
+  (a knight in a gap is not hurt, one in a fan is). MEASURED after: 5 passed of 5.
+- 18ae3fb4f, THE FAILING TEST FIRST (seam 2): `tests/sim/boss/giant-call-seam.test.ts`, NEW. MEASURED RED on
+  that commit: 2 failed | 1 passed of 3 (the third holds that the call is as it was with no such method).
+- ea7b6f3fb, THE SEAM (2): `index.ts`, `callHelpers`. MEASURED after: 3 passed of 3.
+
+### SEAM 1: `BreakerSeams.gaps` (breaker.ts l.134), FOR THE GOLD-SEAM TITAN'S FOUR GAPS
+
+- FORM: `gaps?(state, ctx, fight, boss, now): BreakerGaps | null`, with `BreakerGaps = { mids: readonly
+  number[]; width: number }`: the bearing of each gap's middle from the Breaker's middle (radians, atan2(y, x),
+  any order) and the one width of them all (radians). Asked as a Quake's tell begins, BEFORE the kit sets its
+  one gap. Null: the kit's Quake, as it was, to the bit (its code path is not touched).
+- THE WAY OUT (LR29; LA8-dawnreach-terrace.md l.52 "a place in a gap at least `boss_safe_gap_L` wide must be
+  reachable in the tell less 0.3 s ...; if none is, the kit swaps in B1"): checked on the gaps as answered, a
+  place in ANY of them, each gap read as the kit's one gap is (`gapsMark` over `gapMark`). None in reach: the
+  plain attack is told in the Quake's place, as for the kit's Quake.
+- THE BAND: ONE CAST of as many hazards as there are gaps, the fans between them (`quakeFans`), each a sector
+  about the Breaker with the card's radii from the tell's first tick, `once: false` as the kit's, card B3,
+  each with `tellAt` and its own mark `ticks` (J 102's word). All under one `Hazard.group` (the first fan's
+  id; the contract's H2). The further fans name the first in their own bag (beats.ts, PIECE_OF), so ONE tell,
+  ONE strike and ONE end are said for the cast. `locked` and `live` are told the first fan.
+- THE STRIKE: every fan carries the kit's band of the tick (the same radii on all), its own bearing and half
+  angle as the tell laid them, to the bit; its mark goes with it. All go live together and end together.
+- THE BAG: no key more (the cast is found by its hazards). `own.gapMid` is not read by such a Quake and is
+  left as it stands. So no stored ride's hash can move by the seam where no signature answers it, and none
+  answers it on this head.
+- A FAULT OF AN ANSWER THROWS: no gap, a width not above nothing, two gaps that meet.
+- NOT IN THIS HEAD: THE TITAN'S OWN ANSWER (`breaker-la8.ts`). The data holds no number for it: of
+  `breaker.quake.gaps` the views hold the word "four" alone, and "40 degrees each" stands only in the raw
+  text of the card's cell (src/data/boss-cards.json l.5477 and l.5480, read). Rule 5 forbids the 40 typed.
+  ASKED of the lead (the data is not mine): a named number for the Titan's gap width. With it the answer is
+  four lines of `breaker-la8.ts`: `mids` on the compass points, `width` the number.
+
+### SEAM 2: `landRuleCalled` (index.ts l.3088, `callHelpers` l.3100), FOR THE GIANT MARBLE ACOLYTE'S CALLED ACOLYTES
+
+- FORM: `landRuleCalled(state, ctx, body: Enemy, born: readonly Enemy[]): void`, a method of the enemies'
+  module, of the family of EnemiesModule.landRuleAim, landRuleStart, landRuleCarry and landRuleEnded (R89).
+  A giant's call (Warcry Rally, card G1) tells it ONCE a call, on the tick the helpers are born, after the
+  last of them is born: the giant's body and the helpers born of that call, in the order born, each in
+  state.enemies already. A call that bears none (the cap full) tells nothing.
+- THE FRAME WRITES NO WORD OF A RULE ITSELF and puts each helper where the card's mark lets it enter, as
+  before. What the rule writes in a helper's bag then (a file's word, formation.ts FILE_KEY) is the rule's.
+- OWED TO THE CONTRACT: `src/sim/contract/modules.ts` does not carry the method; the frame reads it guarded
+  off `ctx.modules.enemies`, as it read the rider's `shoveWay` until the contract carried it. ASKED of the
+  contract builder (his file). With no such method on the module (every module of this head) the call is as
+  it was: no stored ride can move by it.
+- NOT IN THIS HEAD: the rule's answer (the enemies' formation.ts, not mine) and the Smoke-Chain Bearer's
+  called Acolytes (a Warlord's, the second boss roles builder's role).
+
+### PICKS (2 in src/, named to the keeper)
+
+1. `src/sim/boss/index.ts` l.2749, the Quake's case of `startTell`: `shelter` (Land 7's strip) is NOT asked
+   of a Quake whose gaps were answered. LA8 l.52 names the four gaps and LA7 l.53 the strip, each of its own
+   land; no card holds both. Easiest to undo: ask `leeOf` there and lay each fan with the hole.
+2. `src/sim/boss/index.ts` l.2812, `layTell`: no fan says `Hazard.pieceOf`. That word is the picture's for a
+   bent mark laid in pieces that join end to end; LA8 l.52 words a ring "with four gaps", fans that do not
+   join. Each fan is painted as a mark of its own under `ticks`. To undo: one line beside PIECE_OF.
+
+Decided inside my piece (rule 24), with the reason: the cast is kept on its hazards (group and PIECE_OF) and
+not in the fight's bag, so that the bag's keys are the same with a cast as without (held by the test); the
+giant's seam is one telling a call and not a word written by the frame, because a file's id and bearing are
+the sender's and the rule's to make (director/file.ts, formation.ts), not the boss's.
+
+### MEASURED on ea7b6f3fb (the tree of this head less this report)
+
+- THE LIST, niced, alone: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract
+  tests/sim/enemies/told-blows.test.ts tests/capture/players-ride.test.ts tests/tools/skips.test.ts
+  tests/world/marks tests/scenes/level/quake-hole.test.ts`: 553 files, 547 passed, 1 failed, 5 skipped;
+  9221 passed, 16 failed, 98 skipped, 10 todo; 1259.20 s; it ended whole (ENDED 1). THE 16 REDS are the 16
+  stored rides of tests/capture/players-ride.test.ts that moved with the contract's 25420c13 (the enemies'
+  d4f13ee6; J 102): the same 16 files as on J 102's list, and their 16 lines of where each parts (recorded
+  and played hash at the parting checkpoint) are identical in full to J 102's list (diff of the two logs).
+  No other red.
+- STORED RIDES: 0 move by this head over e1fb4cc8 (the measure above: the 5 that were equal are equal, the 16
+  that had moved play to the same hashes as before the two seams).
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0 (dist 1008 files, 156953112 bytes).
+- `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0, PASS, 144 rows (no
+  row added: neither new test is gated). `node tools/picks.mjs --check`: exit 1, the branch's own picks
+  (normal on a branch; work/PICKS.md is the lead's).
+- NOT RUN: the whole `npm test` (the lead's rule of Dec 6); tests/scenes/level (no file of the scene or of
+  the contract moved over J 102, where it was run: 226 of 227, the base's numbers-cut l.133).
+- Free disk at the end: 4,724 MB.
+
+### NOT DONE
+
+- The Titan's own four gaps (above: waits on a number of the data).
+- O2430 (a rider in range is told a giant's added move, every giant): next.
+- The Hounds copy that ended with no step (J 101's NOT DONE; the lead's bb12): after O2430.
+- A line of `index.ts` to tidy with the next head: the constant NO_FANS stands between `layTell` and its
+  own comment (l.2817). It changes nothing that runs.
+
+### WHAT A PLAYER SEES
+
+Nothing new on this head: no land answers either seam yet. With the Titan's answer in: the Titan's Quake is
+told as four fans of ticks round it with four open lanes between them, on the compass points; he rides into
+any lane and the band passes on both sides of him; where no lane is in reach the Titan charges instead.
+With the rule's answer in: the Acolytes the Giant Marble Acolyte calls come as the rule makes them.
+
+## J 102: THE WORD ticks ON THE MARK OF THE QUAKE STOMP (the lead's bb11), OVER THE CONTRACT'S 25420c13
+
+WRITTEN 5:15 PM, Dec 9, 2026 MT (the clock read: 17:15:58). THE HEAD: agent/boss-39, this report's commit over
+caf7476c66300df8202d70975849829a9408063b (the last commit with code, measured), over 6d3646ef (the giant's death at the door, a test alone)
+and 057571cc (J 101, the lead's THING 464). Under it, by ONE merge (bfb11de96, trailer on it): the contract
+builder's 25420c13c1a546c34822640d2a5e7615770cd56f (agent/door-cover), which holds main 988badfc, the enemies'
+d4f13ee6 and e4963e9b and the marks' 78f019ec. `src/data/MANIFEST.json` does NOT move.
+
+### WHAT THE HEAD HOLDS OVER 6d3646ef, less the merge (four commits of mine)
+
+- 5fadd94b, THE FAILING TEST FIRST: `tests/sim/boss/quake-ticks.test.ts`, NEW (33 tests with every `npm test`
+  and 1 the measure, QUAKE_RIDES=1) and two clauses of `tests/sim/boss/breaker-la7.test.ts`. MEASURED RED on
+  that commit: `npx vitest run tests/sim/boss/quake-ticks.test.ts tests/sim/boss/breaker-la7.test.ts`, 35
+  failed | 38 passed | 1 skipped of 74 (32 of quake-ticks, 3 of breaker-la7; /tmp log quake-ticks-red-merged).
+- f44e04e0, THE CURE: `src/sim/boss/index.ts` (the Quake's hazard is laid with `tellAt` and a mark of the kind
+  `ticks`, `quakePrint`; `layTell` takes the band; the strike's tick writes the band of the tick), ONE line of
+  `src/sim/contract/types.ts` (WRITER of 'ticks' turned to its writer: the contract builder's yes of 3:59 PM,
+  the lead's of 4:26 PM, bb15) and the row of the measure in `tests/tools/skips.list.ts` (144 rows).
+- caf7476c, `tests/sim/boss/m9.test.ts`: its reading of what a tell shows keeps the hole of Hazard.shape
+  beside a printed footprint, as the scene does (see THE FINDING below); a line of the head of quake-ticks.
+- this report.
+
+### THE MARK, AS WRITTEN
+
+- WORD: `ticks` (DANGER_MARK_KINDS, a family of its own with no front, as `dive`), on the hazard of card B3
+  alone, of every land's Breaker (all eight lands are held by the test). No other attack of the loop says it.
+- FROM: `mark.from` and `tellAt` are the tick the hazard is laid, the tell's first tick.
+- SHAPE IN THE TELL: the band's own form, whole: a sector about the Breaker from the card's inner radius to
+  its outer (ENEMIES-bosses.md l.280 "from 1 L out to the ring wall"), its half angle a half turn less half of
+  `breaker.quake.gap_deg`, its middle opposite the gap. Written once, not moved through the tell.
+- SHAPE IN THE STRIKE (PICK, below): the band of the tick, the same sector as the whole of Hazard.shape.
+- THE HOLE (Land 7's strip): on Hazard.shape alone, as before. HazardMark.shape is a shape or a box and
+  holds no hole; the scene lists the hole from Hazard.shape beside the footprint (src/scenes/level/model.ts
+  l.5395 and l.5466, read).
+
+### PICKS (1 in src/, named to the keeper)
+
+1. `src/sim/boss/index.ts` l.818, `quakePrint`: WHAT THE MARK IS IN THE STRIKE. ENEMIES-bosses.md l.280 words
+   the tell's look, l.282 the strike ("Only the band hurts, and only where it is at that moment"); neither
+   says what a printed mark is in the strike, and the contract rules no kept mark for the word (the contract
+   builder, 3:59 PM: "its shape is yours on each tick"). TAKEN: the whole path through the tell, the band of
+   the tick through the strike. WHY: the scene lays a hazard's item from the mark's shape where there is one;
+   a whole path kept through the strike would be painted whole while only the travelling band hurts, a mark
+   that lies about where it hurts. TO UNDO: the one line of `runLoop` that writes the mark again in the strike.
+
+No pick in the tests: every radius, angle and time is read from the data.
+
+### THE FINDING OF THE LIST RUN, AND ITS CURE (a control of my own went red, rightly)
+
+`tests/sim/boss/m9.test.ts`, "a mark with a hole is held by the floor, and the proof goes red when it hurts
+outside its tell", control 2 (the band laid with its hole filled) gave 0 untold places on the cure's tree.
+CAUSE, read: the test's model of what a tell shows was `h.mark?.shape ?? h.shape`. Until this head no hazard
+carried both a mark and a hole. With the Quake's mark the model read the band whole and lost the strip, so a
+band that hurt inside the strip would have passed the floor's proof. The game was not wrong: the scene keeps
+the hole (`it.hole = holeOf(h.shape)`, with or without a footprint) and the rider is hit by Hazard.shape. The
+PROOF was blind, and its own control said so. CURED in the test's model, not by loosening anything: `toldOf`
+gives the footprint WITH the hazard's hole, as the scene lists it. MEASURED after: `npx vitest run
+tests/sim/boss/m9.test.ts tests/sim/boss/quake-ticks.test.ts tests/sim/boss/breaker-la7.test.ts`, 3 files,
+107 passed | 1 skipped; M9's line: 2 casts, 180 pieces, 179562 places held, 0 untold, 0 late.
+
+### THE STORED RIDES: WHICH HOLD A QUAKE, AND WHICH MOVE BY ITS MARK
+
+THE ANSWER: 10 of the 21 stored rides hold a Quake (24 Quakes). NONE moves by the Quake's mark. But 16 of
+the 21 move on this head by what the contract's sha holds under it (the enemies' d4f13ee6), with or without
+my cure; the contract builder MEASURED 16 that move and 5 equal on his 27c58ea8, and set his line right at
+4:55 PM (whether his 16 are these 16 by name I did not read).
+
+HOW IT IS KNOWN, three measures:
+
+(a) THE MARK ALONE, on the tree before the merge (6d3646ef with the cure, the word a scratch line, not
+    committed): `QUAKE_RIDES=1 nice npx vitest run tests/sim/boss/quake-ticks.test.ts`, 989.95 s: 21 played, 10
+    hold a Quake, 24 Quakes, 0 faults; 6 of the 10 stayed equal to their file to their last checkpoint, and 4
+    had left their file before their first Quake (4 of the 7 reds known on main 988badfc).
+(b) THE MERGE ALONE against THE HEAD: `npx vitest run tests/capture/players-ride.test.ts -t <the ride>` with
+    src/sim/boss/index.ts of bfb11de96 (no cure) for the 6 rides of (a) that had stayed equal: each leaves its
+    file at a bossDeath checkpoint, and each line (the checkpoint, the step, the tick, the recorded hash AND
+    the played hash) is the same to the letter as the line of the head's own run (6 of 6 lines equal, 0 other).
+(c) ON THE HEAD, the measure again with a count the first did not have, the checkpoints cut while a Quake
+    stands: `QUAKE_RIDES=1 nice npx vitest run
+    tests/sim/boss/quake-ticks.test.ts`, 733.44 s, 34 passed: "21 played, 2 hold a Quake, 2 Quakes in all, 0
+    with a checkpoint cut while a Quake stands, 0 faults". Two alone still reach a Quake, because a ride that
+    has left its file plays on otherwise (most end at a death the file does not hold). In no ride of the 21
+    is a checkpoint cut while a Quake stands.
+
+THE TEN (the first Quake's tick; where the ride leaves its file on this head):
+  (before the merge: measure (a). On the head: measures (b) and (c), and the head's own players-ride.)
+- replays/la1-1-all-seed-0: 1 Quake, tick 37705; was equal to its file; on the head leaves at checkpoint 64 of
+  124, a bossDeath at tick 19036, the merge alone the same line. Still plays 1 Quake after it (tick 37705).
+- replays/la1-1-none-seed-0: 2, tick 40094; was equal; leaves at 56 of 119, a bossDeath at tick 21319, the merge
+  alone the same line. Plays no Quake after it (its end is another).
+- replays/la1-5-all-seed-0: 1, tick 40149; a red known on main (measure (a): 90 of 137 equal, left at tick 28233); on the head
+  leaves at 48 of 137, a bossDeath at tick 14433. No Quake after it.
+- judged/la1-1-none-seed-20261202-ipad: 4, tick 45027; a red known on main; leaves at 58 of 115, tick 25959,
+  as on main. No Quake after it.
+- judged/la1-1-none-seed-20261202-phone-sideways: 5, tick 45233; known red; 58 of 115, tick 25945, as on main.
+- judged/la1-1-none-seed-20261202-phone-upright: 4, tick 44868; known red; 47 of 111, tick 20560, as on main.
+- judged/la1-1-none-seed-20261202-wide: 4, tick 44771; was equal; leaves at 57 of 114, a bossDeath at tick
+  26211, the merge alone the same line. No Quake after it.
+- judged/la1-1-none-seed-20261203-phone-upright: 1, tick 37918; was equal; 57 of 121, a bossDeath at tick 19211,
+  the merge alone the same line. No Quake after it.
+- judged/la1-1-none-seed-20261203-wide: 1, tick 38002; was equal; 57 of 121, a bossDeath at tick 19291, the
+  merge alone the same line. No Quake after it.
+- judged/la1-10-all-seed-20261203-ipad: 1, tick 38003; was equal; 64 of 191, a bossDeath at tick 19249, the
+  merge alone the same line. Still plays 1 Quake after it (tick 37918 in the played ride).
+  (The checkpoint's number is the first that differs, as tests/capture/players-ride says it; my measure's own
+  line counts the equal ones before it, one less.)
+THE SIX OTHER RIDES THAT MOVE ON THE HEAD hold no Quake and no line of my cure is reached in them:
+replays/la7-5-all-seed-0 (19 of 130), judged/la1-5-none-seed-20261202-ipad (44 of 61), -phone-upright (45 of
+61), -wide (48 of 107), judged/la1-8-none-seed-20261204-phone-sideways (30 of 40), -20261207-ipad (29 of 40).
+FIVE STAY EQUAL to their file: replays/la1-1-death-revive, la1-1-death, judged/la1-5-none-seed-20261202-phone-
+sideways, la1-8-none-seed-20261203-wide, la1-8-none-seed-20261206-phone-upright.
+
+A STORED RIDE WOULD MOVE BY THE MARK only where a checkpoint is cut while a Quake's hazard stands (its tell or
+its strike): the mark is state and the hash holds it. Held by a test, not stated: quake-ticks, "the mark is
+state", every land, in the tell and in the strike (the hash with the mark is not the hash without it).
+
+### MEASURED ON THE HEAD (free space read before each: 4,739 MB)
+
+- THE LIST, on f44e04e0 (the cure; over it the head moves two test files alone): `nice npx vitest run
+  tests/sim/boss tests/sound/owed.test.ts tests/sim/contract tests/sim/enemies/told-blows.test.ts
+  tests/capture/players-ride.test.ts tests/tools/skips.test.ts tests/world/marks
+  tests/scenes/level/quake-hole.test.ts`: 551 files: 544 passed, 2 failed, 5 skipped; tests 9212 passed, 17
+  failed, 98 skipped, 10 todo (9337); 1273.11 s; ended whole. THE 17: 16 of tests/capture/players-ride (the 16
+  rides that move with the contract's sha, above; 7 were red on main) and 1 of tests/sim/boss/m9 (the finding
+  above, mended in caf7476c).
+- AFTER THE MEND, on caf7476c: `nice npx vitest run tests/sim/boss/m9.test.ts tests/sim/boss/quake-ticks.test.ts
+  tests/sim/boss/breaker-la7.test.ts tests/sim/contract/writers-named.test.ts tests/sim/contract/mark-ticks.test.ts
+  tests/tools/skips.test.ts`: 6 files passed, 133 passed | 1 skipped.
+- THE SCENE, on caf7476c: `nice npx vitest run tests/scenes/level`: 227 files: 226 passed, 1 failed; tests 1217
+  passed, 1 failed, 3 skipped (1221); 480.15 s; ended whole. THE ONE: tests/scenes/level/numbers-cut.test.ts
+  l.133 "chest choice: expected 0 to be greater than 0", on the stored ride of land 1: the contract builder
+  MEASURED it red on 25420c13 and on the enemies' d4f13ee6 itself (his mail of 4:55 PM); the stored ride moved.
+- `npx tsc --noEmit`: exit 0 (caf7476c). `npm run build`: exit 0, dist/ 1008 files, 156951341 bytes.
+- `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: PASS, 144 rows.
+  `node tools/picks.mjs --check`: exit 1, the branch's own picks against the lead's file, as on every branch.
+- THE WHOLE `npm test`: NOT RUN (the lead's rule of Dec 6: no owner runs it before handing in).
+- Free space after the runs: 4,730 MB.
+
+### WHAT A PLAYER SEES (one sheet)
+
+- THE TELL OF A QUAKE STOMP, every land, from Land 1's first Breaker on: the band's whole path stands marked
+  from the first frame, from 1 L out to the ring wall, with its gap of 70 degrees clear, and the painter's
+  short arrowheads run outward on it through the tell (his MARKS 194, PICK 78: a row of ticks 24 degrees
+  apart, none in the gap). Before this head the tell was painted as way B's fill growing out from the hole.
+  The plan, l.280: "drawn as its full path ... Short ticks run outward along the band."
+- THE STRIKE: as it was. The band travels outward and only the band is marked and hurts.
+- LAND 7: the strip behind the standing stone is clear from the tell's first frame, as it was.
+- NOTHING ELSE of a fight moves: no time, no reach, no gap, no damage. No sound moves.
+- NOT SEEN BY ME: a picture. The painter's ticks are his (src/world/marks/paint.ts l.341 `ticksOf` reads the
+  word off the item, STATED by reading); I looked at no still. The scene with the mark, MEASURED: tests/scenes/level/quake-hole.test.ts
+  rides the real loop into Land 7's Breaker with the scene's model over it and is green on the head.
+
+### NOT DONE
+
+- A still of a Quake's tell with the ticks on it: the marks' painter's or the scene builder's to look at.
+- Land 8's two seams (below), next by the lead's bb15.
+- Why the Hounds copy ended with no step (J 101's NOT DONE): after those, by the lead's bb12.
+
+### MAILS OF THE OTHER TEAMS, KEPT HERE (none cured in this head)
+
+- LAND 8 (cards_chests_builder, 4:10 PM, head d2d8b606 on agent/land-8): (1) the Titan's Quake of four gaps
+  (LA8-dawnreach-terrace.md l.52, `breaker.quake.gaps`; tests/lands/la8/card-overrides-ride.test.ts): a seam of
+  breaker.ts asked as a Quake's tell begins whose answer replaces the kit's gap set. MINE, next. (2) the Giant
+  Marble Acolyte's called Acolytes carry no file's word (l.219, l.220; tests/lands/la8/helper-files-ride.test.ts):
+  a way to write a word in a helper's bag at its birth. MINE, after (1). (3) the Chariot's Rails said 200
+  steps running: his mail of 4:39 PM takes it back, the cause is in his runner-la8.ts.
+- LAND 8, 4:39 PM, and LAND 5 (lords_builder), 4:15 PM, THE GIANTS' ADDED MOVES NEVER SAID (STATED by them,
+  their probes): LA5.2's Giant Snow Stalker 5 Giant Cut-ins and no Pounce Chain, LA5.4's Giant Glacial Ram 9
+  Giant Rams and no Wall Breaker, LA8.1's Giant Brazen Eye-Wheel 12 Cut-ins and no Pounce Chain with the rider
+  1.73 to 1.90 L away at the slot (card G2, l.637: "the rider is 2 to 6 L away"), LA8.2's Giant Dawn Lancer 7
+  Rams and no Wall Breaker with the rider 2.21 to 2.29 L away (card G3, l.648: "3 L or more away"). Land 8's
+  reading: the test rider stands nearer than the move's range at every slot, so the When never holds; a ride
+  that stands in range is NOT MEASURED by anyone. A row of mine after the seams: a test that a rider in range
+  is told the added move, every giant.
+- LAND 6 (riders_builder, 3:35 PM): tests/lands/la6/giant-cinder-fall.test.ts at 1c34d419 on agent/land-6, red
+  at its last expect: the enemies builder fills Cinder Fall's two giants; my 6d3646ef holds what the door is
+  asked (one `enemies.kill` at the final feet, at a lethal hit alone).
+- LAND 3 (boss_roles_builder, 2:45 PM): the giant leech's bile, a failing test at 805406d5; the cure asked of
+  the enemies builder.
+
+## J 101: O1512's REST: R89 IN A WHOLE RIDE AND THE STORED RIDES, A WATCH OF THE DOOR HELD BY A TEST; THE LEAD'S LINE IN THE HEAD OF six-rides
+
+WRITTEN 3:01 PM, Dec 9, 2026 MT (the clock read: 15:01:23). THE HEAD: agent/boss-39, this report's commit
+over b15f997dd898a5ae2b39259de47d157535a01beb (the test, measured), over b319bc90 (J 100, taken by the lead for
+round B as thing 436, his bb9 of 2:26 PM). Main 988badfc is under it. Row taken by my own pick (rule 24 (6)),
+the lead's "O1512 next: right" (bb9).
+
+### WHAT THE HEAD HOLDS OVER b319bc90 (`git diff --stat b319bc90 b15f997d`, MEASURED: 3 files, 331 insertions)
+
+- `tests/sim/boss/land-rule-stored.test.ts`, NEW, 309 lines, 7 tests: 4 with every `npm test`, 3 the measure
+  (LAND_RULE_RIDES=1). No file of src/ moves; MANIFEST does not move; no stored ride moves.
+- `tests/tools/skips.list.ts`: a note and two rows (143 rows): the measure, and the stored rides' clause
+  (skipped by name where a stored ride is of another data set; it makes no test today).
+- `tests/sim/boss/six-rides.test.ts`: 15 comment lines in its head, by the lead's bb10 of 2:33 PM: "the giant
+  killed or not" is of the bed's riders and not of a player's ride, with his ruling, the riders' figures as
+  the Land 6 team STATED them to him (bots/out/LA1.1.md, made at 99d9c622: rider none 17 of 20, median 49 s;
+  rider all 20 of 20, median 11.3 s) and what is NOT MEASURED (why the bed's kiter no longer kills it; the
+  riders' table on today's main).
+
+### THE ROW AND MY READING OF IT
+
+O1512 stood open "for the one thing its wait names and he names not done still: a stored ride on the join,
+not recorded by him", and by the lead (Dec 8, 12:17 AM): "whether a stored ride carries a lands rule stays
+open until the rides are recorded anew". The step cut by a Rise again and the real loop with the module's own
+door were tested in J 57 (land-rule-ask.test.ts, land-rule-real.test.ts); those play a fight from one tick
+before its mark with the knight's health filled. No test rode a LEVEL to a giant that carries its land's rule.
+
+THE READING, MEASURED by the test's third clause: of the 21 stored rides (6 of replays/, 15 of judged/) NONE
+starts in a level whose giant carries a rule at the door. Twenty are Land 1's (no rule), one is LA7.5 (no
+giant in its fights). The levels that would: LA7.2 (the Giant Gloam Hound, the Fae Glamour), LA8.2 (the
+Giant Dawn Lancer) and LA8.4 (the Giant Marble Acolyte, the Geometric Formation), found by the names the
+rules' own files export (GLAMOUR_GIANTS, FORMATION_GIANTS). replays/ and judged/ are the capture builder's:
+the ride is not mine to record, and he is told direct with the measure below.
+
+### WHAT THE TEST HOLDS
+
+THE WATCH: the enemies' own four calls wrapped, answering as they answer, each ask read as it is made. Held of
+every ride it plays: WHOSE (asked while a fight stands, for that fight's body alone), ONCE (a tick's carry and
+start each asked once, the start after the carry), STEP (on a tick the rule carries the body nothing more is
+asked), ENDS (no more ends said than aims asked).
+1. The data holds such levels; each name of the rules' files is a fight of the data; each stored ride's start
+   names a level.
+2. THE WATCH BITES: asked by a hand that is no fight's, each of the four asks is named with its tick, the start
+   without its carry, the carry twice, the end with no aim; and the door is the module's own again after.
+3. A RIDE MADE HERE on LA7.2 as the capture builder would store one (the all-upgrades rider's start of
+   bots/riders.ts, the bed's view, the bed's kiter, the bed's first seed, from the level's first tick to the
+   fight's end): the giant's fight is reached, the door is asked for a step, a start and an aim in it, the watch
+   names nothing; its file is of this tree's data set and, played anew under the same watch, reads the same to
+   the last count.
+4. The stored rides that start in such a level: 0 of 21, said in the title; each that comes is played anew
+   under the watch (skipIf of another data set, as word-watch.ts has it).
+MUTANT (MEASURED, then restored, `git status` clean but the new file): src/sim/boss/index.ts asking the carry
+twice a tick: clause 3 fails, "tick 18225: the carry is asked twice on one tick" and seven more. (Ridden on the
+file before one clause of the watch was taken out, "asked in a fight whose body carries no rule": the boss asks
+the door for every giant, so it was no rule. The clause that bit stands as it was.)
+No red came first: the row's rest was a reading and a missing ride, and the watch found no fault in the rules.
+
+### THE MEASURE (MEASURED: `LAND_RULE_RIDES=1 nice npx vitest run tests/sim/boss/land-rule-stored.test.ts`, 7 passed (7), 160.42 s, on b15f997d)
+
+A made ride of each level, the all-upgrades rider's start, seed 20261202, the bed's kiter; no ride ended
+before its giant's fight was over:
+| level | steps | ticks fought | carry | start | aim | ended | steps begun | aims turned | marks for the body |
+|---|---|---|---|---|---|---|---|---|---|
+| LA7.2 | 32072 | 13872 | 10415 | 3974 | 51 | 15 | 0 | 0 | 1 |
+| LA8.2 | 23126 | 4926 | 3379 | 1346 | 8 | 8 | 0 | 1 | 0 |
+| LA8.4 | 21642 | 8862 | 6838 | 2776 | 8 | 8 | 0 | 0 | 0 |
+No wait was answered and no tick was carried in any. No fault of the watch in any. WHAT IT SAYS: the door is asked thousands of times
+in a ridden fight and breaks no clause. The Giant Gloam Hound showed one mark of the enemies' (its copy, "Once
+per life", ENEMIES-behaviours.md l.594) and began NO step in a fight of 231 s; why the copy ended without a
+step (popped by a weapon, l.597, or failed its retest, l.595) is NOT READ. The Giant Dawn Lancer's Ram was
+turned once in eight. Whether that is how often a player should meet the rule is the rules' owner's and the
+plan's, not asked by me: no line of l.592 to l.612 names a count.
+
+### MY PICKS (rule 24 (1)), each with its reason
+
+1. THE ROW'S REST IS BUILT AS A WATCH AND A CLAUSE THAT PLAYS EVERY STORED RIDE THAT COMES, not as a ride I
+   record: replays/ is not mine, and a clause that waits holds the join the day a ride is stored (the pattern
+   of runner-wall-what.test.ts, clause 5, the lead's ruling of Dec 6, 9:08 AM: "the clause must hold THAT ...
+   and not forbid the ride").
+2. THE MADE RIDE'S RIDER IS `all` of bots/riders.ts: a first ride's knight dies on LA7.2 before the giant
+   (my probe, STATED: death at tick 11762, the fight is at 300 s), and `all` is the rider of the stored rides
+   of that name.
+3. WHAT THE DOOR ANSWERS IS READ, NOT HELD: a copy is once a life and may pop; a count would be a number of
+   mine.
+4. "No more ends than aims" is held as the contract's two lines together (an end "once for each completed
+   inherited attack", an aim "where the body takes the aim of its inherited card"): no line says it in one.
+5. The carriers at the door are the names the rules' files export. The other seven giants of LR74 (Briar
+   Snags, Lingering Bile, Sand Ridges twice, Shatter Shards, Cinder Fall twice) are answered by no rule's file
+   today (`rg isGiant src/sim/enemies`: glamour.ts, formation.ts, ruleland.ts alone): row O502 names the
+   first; not built here.
+
+### MEASURED (the tree clean; on b15f997d but where said)
+
+- `nice npx tsc --noEmit`: exit 0.
+- The list, alone, niced (as J 100's): Test Files 1 failed | 311 passed | 5 skipped (317); Tests 7 failed |
+  5370 passed | 97 skipped | 10 todo (5484); 1216.00 s; LISTDONE 1, no ENOSPC. Over J 100's list (316 files,
+  5477 tests, 94 skipped): one file, 7 tests, 4 ridden and 3 the measure's. The seven that fail are the same
+  seven stored rides of tests/capture/players-ride by name (`cmp` of the two sorted lists of FAIL lines: equal);
+  they ride round B and are recorded anew there.
+- `nice npm run build`: exit 0, dist 1008 files.
+- `node tools/plan-values.mjs --check`: the 12 named settings equal, the plan commit equal. `node tools/skips.mjs --check`: PASS, 143 rows.
+- `node tools/picks.mjs --check`: red as a branch's: 14 in the code and not in the file (as J 100: index.ts 11,
+  six-rides.test.ts 3), 2 in the file and no more in the code. The new file marks no PICK.
+- The whole `npm test` was NOT run (the lead's rule of Dec 6). Free disk 4,765 MB.
+
+### WHAT A PLAYER SEES
+
+Nothing: a test and a measure. No rule, no picture, no stored ride moves.
+
+### NOT DONE, AND NEXT
+
+- A stored ride on the join: not recorded (the capture builder's; told with this hand-in).
+- Why the Giant Gloam Hound's one copy ended with no step: not read.
+- NEXT, by my pick: none of my four rows is open with me now (O954, O2097, O2005 handed; O1512 this). Row O502 (the
+  Giant Briar Thrall's snag, "is J's") was written before R89's door: the boss's half is the end it says at the
+  fan's tip (index.ts, ruleEnded; land-rule-ask.test.ts holds it), the fill is the rule's file's. SEVEN of the ten
+  giants of LR74 are answered by no rule's file (`rg -i giant` over ridges.ts, shards.ts, landrule.ts: no line):
+  told to the enemies' builder at 2:47 PM with the whole count, after Land 3's team sent me the Giant Marsh
+  Leech's (tests/lands/la3/giant-leech-bile.test.ts at 805406d5, STATED by them: 20 completed cuts, 0 pools).
+  Cinder Fall plays at a death and the door holds no word of a giant's death: the contract's, asked when the
+  enemies' builder says he needs it.
+- THEN, by the lead's bb11 of 2:55 PM: the word `ticks` on the mark of the Siege-Breaker Ogre's Quake Stomp,
+  when the contract builder names the sha that holds it; a failing test first; one sha.
+
+## J 100: O2005, THE SIX RIDES OF ADDENDUM 007, RULE 9, AS A MEASURE HELD BY A TEST; NO LINE OF THE RULES, NO STORED RIDE
+
+WRITTEN 2:18 PM, Dec 9, 2026 MT (the clock read: 14:18:07). THE HEAD: agent/boss-39, this report's commit
+over b9369180f60cc7ed87811567df2eeedbbb7385c2 (comment lines of the test alone: its three picks name the plan's
+file and line) over 952ada24e2dbeadd27222d0adc0f54f7dd61fd3e (the test and its two rows), over fac5da5b (J 99). Main 988badfc is under it. Ordered by the
+lead's bb6 of 1:08 PM ("YES to your pick: O2005 ... a measure, no line of the rules, no stored ride"); built
+and brought under his rule 24 of the same mail (my picks with their reasons below; no step mailed).
+
+### WHAT THE HEAD HOLDS OVER fac5da5b (`git diff --stat fac5da5b HEAD`, MEASURED)
+
+- tests/sim/boss/six-rides.test.ts (new, 429 lines): the measure, and what of it every `npm test` rides.
+- tests/tools/skips.list.ts (+6): the two rows of the two `describe.skipIf` of that file, and the note above
+  the list ("TO ADD A SKIP: add its row here in the same hand-in"). `node tools/skips.mjs --check`: PASS, 141 rows.
+- work/reports/boss_builder.md: this section.
+- NO file of src/ moves. src/data/MANIFEST.json DOES NOT MOVE. No ride is stored and none moves (below).
+
+### THE PLAN AND WHAT STOOD
+
+kit/addenda/007-a-ring-and-the-solids.md l.30 (rule 9): "The measures owed to the manager, one line each when
+they exist, whichever way they speak: the six rides with rule 1 alone and with rules 1 and 2 (the giant killed
+or not, the seconds shut in)". The six rides were ridden once, on Dec 3, on a scratch tree never pushed, with
+two switches written into the rules (this file, "The six rides", far below); no test held them. The other
+three measures of rule 9 are held by tests/sim/boss/ring-locks-rides.test.ts (J 95).
+
+### THE TWO LINES OF RULE 9 (MEASURED: `SIX_RIDES=1 nice npx vitest run tests/sim/boss/six-rides.test.ts`, 35 passed (35), 703.10 s)
+
+The six rides: the bed's seeds 20261202 and 20261203, each by the kiter, `far` and `straight`; the bed's own
+start (the first level of land 1, the Open Field; the giant is the Giant Boar Raider, 1760 health).
+
+- RULE 1 ALONE: the giant killed in 0 of 6 (its health last seen 354, 1573, 1548, 279, 1330, 1570); seconds
+  in a pocket in its fight 0.0 in all six; the longest still 0.0, 0.5, 0.5, 0.4, 1.6, 26.3 s; the giant's own
+  hits 1, 0, 0, 7, 0, 9; every ride ends by death (ticks 31661, 23797, 22566, 26117, 23944, 19846).
+- RULES 1 AND 2: THE SAME SIX RIDES TO THE LAST BIT (the six hashes equal: 9606b44dbca420a4, aab4d3cbbcdf3c2f,
+  7c0717797a3e777b, 1b619f0293ee1694, cae6b225695e8386, 89ae1a8998bfa22f). At the giant's lock (tick 18180 in
+  every ride) no prop makes a pocket round the knight on either seed, so rule 2 slides neither ring (0 of 6).
+
+So on this tree the six rides say nothing of rule 2. On Dec 3 they did (the slide was 0.52 L and 1.46 L): the
+bed's kiter rides another way since (he steers round a solid and out of a pocket: bed.ts, clearSteer), and he
+is elsewhere at tick 18180. That is why the measure rides six more.
+
+SIX MORE, WHERE THE TWO STATES PART (my pick, below): seeds 20261206 and 20261209, the first two on from the
+bed's first whose giant's ring rule 2 slides (0.37 L and 1.09 L), the same three riders.
+
+- RULE 1 ALONE: the giant killed in 0 of 6 (health last seen 1482, 1760, 1760, 1253, 1759, 1760); seconds in
+  a pocket 58.0, 1.9, 0.0, 0.0, 11.2, 0.0; the longest still 0.0, 1.6, 22.8, 0.7, 1.6, 22.9 s; the giant's own
+  hits 1, 0, 8, 3, 1, 8, one of them in a pocket (seed 20261209, far: 11 hits of 15 taken in a pocket, 1 the
+  giant's own); rings that slid 0 of 6.
+- RULES 1 AND 2: the giant killed in 0 of 6 (health last seen 1517, 1760, 1760, 1249, 1760, 1760); seconds in
+  a pocket 0.0 IN ALL SIX; the longest still 0.9, 0.0, 0.0, 0.0, 0.0, 0.0 s; the giant's own hits 3, 0, 1, 0,
+  0, 0, none in a pocket; rings that slid 6 of 6.
+
+READ FROM THESE (STATED, a reading and no rule):
+- Where rule 2 slides a ring, no ride spends a tick in a pocket and none is struck in one (rule 1 alone: 71.1 s
+  over three of the six rides, 11 hits in one). That is the Dec 3 reading again ("(a)+(b): 0 in all six").
+- `straight` stands 22.8 to 26.3 s and takes 8 or 9 of the giant's own hits under rule 1 alone on three of the
+  four seeds, in no pocket: he is the rider who presses on the wall by his own rule (bed.ts, AwayRider), not a
+  knight shut in. With rule 2, on the two seeds that slide, he takes 1 and 0.
+- THE GIANT IS KILLED IN NONE OF THE 24 RIDES (Dec 3: 2 of 6 with rule 1 alone, 3 of 6 with both). The kiter
+  leaves it at 279 to 1517 of 1760; three of his rides fight it 896 to 897 s to the bed's cap of 72000 steps
+  and take it down by 278 to 511 health. WHY IS UNKNOWN: not looked into. The bed's kiter seeks no gem and no
+  body; whether a player's ride of the first giant is as long is not read here. Named to the lead in the mail
+  as one line, since it is the first fight of the first level.
+
+The 24 lines of the rides, each with its ticks, hits and hash: /tmp/q14/readings-3.txt on my disk (scratch),
+and anew from the command above.
+
+### WHAT EVERY `npm test` RIDES (9 tests of the 35; MEASURED in the list below)
+
+- The measure's own reading of a pocket, on shapes laid by hand of named numbers: 8 tests (between the wall
+  and a prop that touches him: in one; the prop a way out's width farther: none; the knight the keep-inside
+  deep: none; a prop wholly outside the ring: none; a prop the wall crosses: in one; a wall, a gate and a live
+  barrier are no prop, a pillar is; no prop: none; and the data the shapes lean on).
+- ONE ride, seed 20261206, the kiter, rule 1 alone, to the giant's lock (23 s of the machine): the seam was
+  asked (181 asks answered), the ring locked round the knight, and rule 2's own spot lies 0.37 L off him, so
+  the seam bit. THE MUTANT (MEASURED, the file copied out and put back, `git diff --quiet HEAD`: clean): with
+  the seam answering nothing the test fails, "rule 1 alone, the ring locks round the knight: expected
+  0.3694078759110016 to be less than or equal to 0.000001".
+
+### MY PICKS (rule 24 (1); each in the head of the test with its reason; named to the keeper)
+
+1. RULE 1 ALONE IS RIDDEN BY A SEAM OF THE TEST, NOT BY A SECOND SWITCH IN THE RULES. The switch the slide is
+   built behind (RING_SLIDES_OFF_PROPS, index.ts) is a constant; with it off the lock takes no prop. The seam
+   answers the lock's one ask of the field (solidsNear at the knight's own place, from the boss module, before
+   a ring is locked, the lock's own reach) with no prop, and every other ask as the field does. Reason: the
+   lead's word is "no line of the rules"; it moves no file of the game; and the test holds at every lock it
+   rides that the ring is round the knight (rule 1 alone) or on ringSpot's own spot (rules 1 and 2). It stands
+   for the switch on a field with no wall and a fight with no gate, which the test holds too. To undo: delete
+   the file.
+2. "THE SECONDS SHUT IN" ARE READ TWO WAYS AND BOTH PRINTED: the seconds IN A POCKET (the knight's middle
+   between the ring's wall and a prop partly inside the ring, the two less than way_out_clear_L apart through
+   him) and THE LONGEST STILL (the longest run of ticks his place did not change). Reason: they are the two
+   readings of the Dec 3 table, so the tables lie side by side; the addendum's own "36.5 s" was the second;
+   and the first is never wider than rule 2's own pocket.
+3. SIX MORE RIDES ON THE FIRST TWO SEEDS ON WHOSE RING RULE 2 SLIDES. Reason: on this tree the bed's two seeds
+   meet no pocket at the lock, and a measure of two states that cannot part measures one. The seeds are found
+   by the file's scout (`SIX_RIDES_SCOUT=14`: 5 of 14 seeds slide: 20261206, 09, 10, 13, 15; MEASURED, 14
+   passed, 349.98 s), not by hand. To undo: take the second set out.
+4. THE KNIGHT'S HEALTH IS NOT KEPT BY THE TEST'S HAND (ring-locks-rides keeps it; that measure reads a lock,
+   this one reads a fight). Reason: "the giant killed or not" is the reading; a kept knight would kill it always.
+5. A hit is counted in a pocket when he stands in one after the step that struck him: one reading, the tick's.
+
+### THE STORED RIDES: NONE MOVES (MEASURED)
+
+No file of src/ moves, so none can. The list on 952ada24: the same seven of tests/capture/players-ride fail
+as on J 97, J 98 and J 99, and their seven blocks of the log (150 lines, each ride's fault with its checkpoint
+and hashes) are byte-equal to those of J 99's list (`cmp` of the two cut-outs differs first at line 151, the
+count of files). They ride round B and are recorded anew there (the lead's bb7).
+
+### MEASURED (the tree clean; on which sha is said at each)
+
+- `nice npx tsc --noEmit`: exit 0, on 952ada24 and again on b9369180.
+- The list, alone, niced (tests/sim/boss, tests/sound/owed, the three contract and enemies files of J 97,
+  tests/capture/players-ride, tests/tools/skips), on 952ada24: Test Files 1 failed | 310 passed | 5 skipped
+  (316); Tests 7 failed | 5366 passed | 94 skipped | 10 todo (5477); 1198.78 s; LISTDONE 1, no ENOSPC. Over
+  J 99's list (315 files, 5442 tests, 68 skipped): one file, 35 tests, 9 of them ridden and 26 the measure's.
+- On b9369180 (4 comment lines of the test moved over 952ada24, `git diff` shows no other line):
+  `nice npx vitest run tests/sim/boss/six-rides.test.ts tests/tools/skips.test.ts`: 2 passed (2), 23 passed |
+  26 skipped (49). The list was not ridden again on it.
+- `nice npm run build`, on b9369180: exit 0, dist 1008 files.
+- `node tools/plan-values.mjs --check`, on b9369180: the 12 named settings equal, the plan commit equal. `node tools/skips.mjs --check`: PASS, 141 rows (139 before).
+- `node tools/picks.mjs --check`: red as a branch's: 14 in the code and not in the file (the 11 of J 99 and the
+  3 of six-rides.test.ts), 2 in the file and no more in the code.
+- The whole `npm test` was NOT run (the lead's rule of Dec 6). Free disk 4,767 MB.
+
+### WHAT A PLAYER SEES
+
+Nothing: a measure. No rule, no picture, no stored ride moves.
+
+### THE LEAD'S bb7 (1:51 PM): HOW A LAND TEAM BUILDS BESIDE ME (answered 1:56 PM to him and to the seven teams)
+
+MY PICK, in three lines as mailed: (1) a land's files are there already and each stands alone: the six roles'
+`<role>-la<N>.ts` with their tests, and the land's lord `lords/<lord>.ts` with its tests (read by grep: no
+land's file imports another's but marksman-la7 its own lure; no shared file compares a land's number); Land
+N's team writes them and tests/lands/la<N>/, cures and all; breaker-la<N> is mine and given. (2) I carve
+nothing in src; the one rule in a carve's place is that no shared file takes a land's `if`: a seam that is not
+there is asked of the file's owner with a failing test and one line, and cut blind to the land. (3) Mine alone:
+index.ts (the giants of every land among it), kit.ts, beats.ts, lane.ts, grounds.ts, breaker.ts, helpers.ts
+and the frame's tests; the roles' shared files stay boss_roles_builder's, the lords' lords_builder's.
+
+### NOT DONE, AND NEXT
+
+- Why the bed's kiter kills the giant in none of 24 rides: UNKNOWN, not looked into (above).
+- The second fight (the Ogre) is read where a ride reaches it; none of the 24 does (no giant is killed).
+- NEXT, my pick by rule 24 (6): O1512 (J 56, not measured and not tested: a step of the land's rule that a
+  knight's fall and rising cuts; a turned Ram), a failing test first.
+
 ## J 99: ONE HEAD: O954 (BossFight.openIds, THE FRAME WRITES IT) MERGED UNDER THE LINE OF J 98; THE ONE LINE OF bombardier-la5.test.ts MOVED BY THE LEAD'S RULING; NO STORED RIDE MOVES BY EITHER
 
 WRITTEN 12:53 PM, Dec 9, 2026 MT (the clock read: 12:53:56; a first commit of this section said 12:54, set

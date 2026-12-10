@@ -128,11 +128,13 @@ function altered(from: WorldItem, now: number): WorldItem {
   // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
   // gallop of this tick where the rules have him stand. The rules are not touched. `lost`: the share of that speed
   // the item is made to have lost (a stop step by step on a sheet: the painter's own fall of the cape and the tail
-  // and its turn of the Holy line's wings between the gaits)
-  if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed * (1 - moment.lost) };
+  // and its turn of the Holy line's wings between the gaits). A POSE BY THE PAGE'S HAND TELLS NO `gaitFrom`: the
+  // scene's word of when he last set off or stood is of the rules' own speed, not of the hand's, so it is dropped and
+  // the painter lays the wings by the speed the hand tells, as it does for an item that was told none.
+  if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed * (1 - moment.lost), gaitFrom: undefined };
   // `halt`, `facing`: A SHEET'S POSE BY THE PAGE'S HAND (the lance's point on every key and side, proof.mjs --lance): his
   // item made to say no speed (the halt's key of this tick) or that facing. The rules are not touched.
-  if (moment.halt) item = { ...item, speed: 0 };
+  if (moment.halt) item = { ...item, speed: 0, gaitFrom: undefined };
   if (moment.facing !== null) item = { ...item, facing: moment.facing };
   if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
   const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
@@ -481,6 +483,14 @@ const riderLevel = {
   where(): { x: number; y: number } {
     const r = need().state.rider.pos;
     return { x: r.x, y: r.y };
+  },
+  /**
+   * THE WORDS OF THE WINGS' SWING AS THE PAINTER WAS LAST GIVEN THEM (index.ts, `wingRaised`): his item's `speed` and
+   * `gaitFrom` (null: none told) and the sink's tick of that draw. null: nothing drawn yet. Read, nothing changed.
+   */
+  gait(): { speed: number | null; gaitFrom: number | null; now: number } | null {
+    if (given === null) return null;
+    return { speed: given.item.speed ?? null, gaitFrom: given.item.gaitFrom ?? null, now: given.now };
   },
   /** One picture on the canvas; what the scene's view counted for it, and where the rider stands on it in pixels (where he is placed, if he is). */
   show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number }; lance: { x: number; y: number; side: number; key: string } | null; pose: { state: string; mane: string; tail: string; cape: string; tailRot: number; capeRot: number; slack: number } | null } {

@@ -4,6 +4,258 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
+## LAND-3 r4: a watched ride a level, and the plan's lines of the land held on it (5:08 PM MT, Dec 9, 2026)
+
+The piece I named to the lead at 3:58 PM (his ld3e: "what is left of unit land-3 that hangs neither on round
+B nor on a cure of the enemies builder"): what r2 only STATED of the land is now held by tests of
+tests/lands/la3/ on the real loop. One head over r3's 41562e71648a557fcd239d077f833e77d15a2ff2; main is not
+merged anew; no boss land file is edited, so fac5da5b is not merged; no src, bots, data, config, plan or
+MANIFEST file is touched; no stored ride moved; tests/tools/skips.list.ts is not touched (no new mark).
+
+### What it holds (all under tests/lands/la3/)
+
+- ride.ts: the bed's fighter, watched (the bed's first seed, kept alive, a view of 1 by name, the level's
+  loan laid as the app lays it). The watcher reads the state at every asking and writes down each body,
+  hazard, hand and call of entry marks as first seen; it writes nothing into the state. cells.ts: the
+  land's row of the plan's table of first meetings, from the data.
+- level.ts and level-1-ride.test.ts to level-10-ride.test.ts (a file a level, so a red names its level and
+  the rides go side by side): 14 clauses a level. The four of the first land's rides (ends by a Clear
+  before the cap; every fight began and ended by a kill or a Runner's escape; chests and recipes one for
+  one; the bed's guards find no fault), and ten of the plan:
+  1. the pool of the land's rule is the card's ring, tell, live time, a Graze once, laid by one of the
+     heading's three carriers (ENEMIES-behaviours.md l.548 to l.557);
+  2. the cap of pools at once, the level's (l.523, l.550);
+  3. no pool laid over one that waits or stands (l.519);
+  4. the site's rest (l.523);
+  5. no pool past the field's clearing of a fight's warning (l.517; ENEMIES-bosses.md l.60);
+  6. no regular role met before the level its cell names (l.701 to l.714);
+  7. no tougher body before the data's level of the tougher tier (l.703);
+  8. the Splitter's brood never over the roster's count, and a whole brood seen (l.340);
+  9. the helpers of a fight (ENEMIES-bosses.md l.105 to l.108): the cap, bodies of this land, the
+     clearance from the rider, on a told mark or through the wall;
+  10. the named elites: every hazard under a name the catalogue lists for its body, by its card's class;
+      the Troll Bile Pools by their card's ring, tell and cap, the veteran's pools from the data's level
+      (ENEMIES-elites.md l.170, l.174, l.177).
+- level-10-ride.test.ts adds three: the lord's fight order (ENEMIES-lords.md l.211), no helper of his
+  (l.213), and his first fall gives his mount and opens the next land, carried by the app's settlement
+  (l.43; GAME-PLAN-exact-rules.md l.89, l.127; src/app/settle.ts read, not written).
+- rides/levels-kept-alive-windows.md: the kept-alive test rider in the other three windows.
+
+### What the rides showed that I had read wrong, and now hold as the code and the plan have it
+
+Three clauses were red on my first writing; each was my reading, none a difference:
+- A pool of a body that fell in its strike is laid at the strike and told "after parent damage ends"
+  (l.551): the hazard stands some ticks before its tell begins and says so itself (the contract's
+  Hazard.tellAt). The tell is counted from that tick: the card's own on every pool of the ten rides.
+- From the veterans' level the Belly Belch leaves Troll Bile Pools too (l.170, Flank Bile Spill): the same
+  pool by the wake's card, under the same cap. Held so, and never before the data's level.
+- A helper whose told mark the rider stands nearer than the clearance comes through the wall, the
+  clearance from him (the frame's reading of l.108 with l.630, the lead's word of Dec 2, 7:58 PM, written
+  at entryOf of src/sim/boss/index.ts). Seen once in the ten rides (LA3.1, the Giant Bog Drowned's first
+  call: one of six). Held as that and counted apart in the ride's line. WHAT A PLAYER SEES: a dashed mark
+  near him stays empty and that helper steps out of the wall 2 L from him with no mark of its own. I do
+  not call it a difference: the ruling is the lead's and the plan's two lines hold together only so.
+
+### MEASURED (each alone on this machine: `pgrep -fa "vitest|tsc|levels.mjs|replay|bots"` counted 0 before each; stamps from the clock)
+
+On the tree of 35101cbb4f88a6acc1dbc935e5ac37816d16cc1d (the handed sha adds this entry alone to it):
+
+- `LA3_SEEN=out/work/la3-seen GIT_NO_LAZY_FETCH=1 npx vitest run tests/lands/la3 tests/tools/skips.test.ts`, niced
+  (nice -n 15), 4:56:24 to 5:04:59 PM: exit 0. 14 files: 14 passed, 0 failed. 173 tests: 169 passed, 0
+  failed, 0 skipped, 0 todo, 4 expected fail (r3's four: D1 two, D3 two; the cures the enemies builder's).
+  510.82 s by vitest's own line.
+- `node tools/skips.mjs --check`, 5:05:06 to 5:05:12 PM: exit 0; 142 places, 142 rows (as at r3).
+- `GIT_NO_LAZY_FETCH=1 npx tsc --noEmit -p .`, 5:05:12 to 5:05:33 PM: exit 0.
+- `npm run build`, 5:05:38 to 5:06:39 PM: exit 0; dist/ 1008 files (dist/ removed after; never committed).
+- Free disk after: 6,243 MB (5:07 PM).
+
+Thrown away, by rule (2): the folder's first whole run, alone, 4:43:58 to 4:55:02 PM on cd9409fc: exit 1,
+14 files (13 passed, 1 failed), 173 tests (168 passed, 1 failed, 4 expected fail), 659.43 s. Its one red
+was the helpers' clause of mine on LA3.1 (the third reading above), re-laid; it is not this head's
+figure. Every level run before 4:36 PM was beside other work of mine and is no measure. The rides in the
+windows (below) were ridden beside my own work: their counts are the tool's, their wall time is no measure.
+
+NOT RUN: the whole `npm test` (the lead's T51); any other folder's tests; a ride of the plan's riders.
+
+### The rides' own lines (MEASURED: printed by the tests of the run of 4:56:24 PM; the bed's first seed)
+
+The lord's fight, LA3.10:
+
+    LA3.10, The Drowned Baron: 47 attacks from tick 60886 to 71179 (B1 B3 B1 B1 B3 B1 B1 B3 B1 B1 B3 B1 B1 B3 B1 B1 B3 B4 B3 B2 B4 B3 B2 B4 B3 B2 B4 B3 B2 B4 B3 B2 B6 B3 B5 B6 B3 B5 B6 B3 B5 B6 B3 B5 B6 B3 B5); a phase 17, 15, 15; the plain fallback in a card's place 0 times; the order B1 B3 B1 | B4 B3 B2 | B6 B3 B5
+    LA3.10: 0 helpers first seen from tick 60886 to 71179
+    LA3.10: the lord's fall gives mount_aurochs (the data opens it by: First clear LA3 level 10, The Drowned Baron) and opens land 4
+
+The ten levels, a clause a line:
+
+    LA3.1: 18 pools of Lingering Bile (Pack Flanker 17, a body gone before its pool 1); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.1: the most pools of Lingering Bile at once 1 (on tick 4288), the level's cap 1
+    LA3.1: 18 pools; 0 laid over one that still waited or stood
+    LA3.1: 10 pairs of pools on one site, one after the other's end; the least wait 163 ticks, the site's rest 90 ticks
+    LA3.1: 0 pools seen past a fight's clearing
+    LA3.1: the regular roles met, in the order of their first bodies: Swarmer at 60, Pack Flanker at 3600
+    LA3.1: 0 tougher bodies; the tougher tier from level 6
+    LA3.1: 0 Splitters of the wave, 0 broods (); the roster's count 3
+    LA3.1: Giant Bog Drowned 12 helpers (11 on a told mark, 1 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 6 of a cap of 6; Marsh-Gas Ferryman 9 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 9 through the wall by the kit's word), the most at once 3 of a cap of 3
+    LA3.1: 1 named elites (enemy_la3_bile_belly_troll); 3 hazards of theirs (Acid Stampede, Bile-Belly Troll 2; Belly Belch, Bile-Belly Troll 1); 1 Troll Bile Pools, the most at once 1, the level's cap 1
+    LA3.2: 49 pools of Lingering Bile (Pack Flanker 5, a body gone before its pool 10, Skirmisher 34); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.2: the most pools of Lingering Bile at once 1 (on tick 9029), the level's cap 1
+    LA3.2: 49 pools; 0 laid over one that still waited or stood
+    LA3.2: 6 pairs of pools on one site, one after the other's end; the least wait 283 ticks, the site's rest 90 ticks
+    LA3.2: 0 pools seen past a fight's clearing
+    LA3.2: the regular roles met, in the order of their first bodies: Swarmer at 60, Heavy Shieldbearer at 3600, Pack Flanker at 7200, Skirmisher at 10800
+    LA3.2: 0 tougher bodies; the tougher tier from level 6
+    LA3.2: 0 Splitters of the wave, 0 broods (); the roster's count 3
+    LA3.2: Giant Marsh Leech 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0; Bloodfen Mosquito Queen 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 4
+    LA3.2: 2 named elites (enemy_la3_coven_mire_witch, enemy_la3_bile_belly_troll); 12 hazards of theirs (Drowned Toll, Coven Mire-Witch 7; Mire Grasp, Coven Mire-Witch 2; Acid Stampede, Bile-Belly Troll 2; Belly Belch, Bile-Belly Troll 1); 1 Troll Bile Pools, the most at once 1, the level's cap 1
+    LA3.3: 43 pools of Lingering Bile (Pack Flanker 8, Skirmisher 34, a body gone before its pool 1); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.3: the most pools of Lingering Bile at once 1 (on tick 7623), the level's cap 1
+    LA3.3: 43 pools; 0 laid over one that still waited or stood
+    LA3.3: 11 pairs of pools on one site, one after the other's end; the least wait 98 ticks, the site's rest 90 ticks
+    LA3.3: 0 pools seen past a fight's clearing
+    LA3.3: the regular roles met, in the order of their first bodies: Swarmer at 60, Sapper at 3600, Pack Flanker at 7200, Splitter at 10800, Skirmisher at 14400, Heavy Shieldbearer at 18000
+    LA3.3: 0 tougher bodies; the tougher tier from level 6
+    LA3.3: 463 Splitters of the wave, 176 broods (16 of 1, 39 of 2, 121 of 3); the roster's count 3
+    LA3.3: Fen Hydra-Spawn 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0; Toadback Smuggler 2 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 2 through the wall by the kit's word), the most at once 2 of a cap of 2; Drowned Colossus 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0
+    LA3.3: 2 named elites (enemy_la3_bile_belly_troll, enemy_la3_coven_mire_witch); 9 hazards of theirs (Acid Stampede, Bile-Belly Troll 2; Belly Belch, Bile-Belly Troll 1; Drowned Toll, Coven Mire-Witch 4; Mire Grasp, Coven Mire-Witch 2); 1 Troll Bile Pools, the most at once 1, the level's cap 1
+    LA3.4: 71 pools of Lingering Bile (Pack Flanker 13, Skirmisher 39, a body gone before its pool 19); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.4: the most pools of Lingering Bile at once 2 (on tick 7573), the level's cap 2
+    LA3.4: 71 pools; 0 laid over one that still waited or stood
+    LA3.4: 30 pairs of pools on one site, one after the other's end; the least wait 105 ticks, the site's rest 90 ticks
+    LA3.4: 0 pools seen past a fight's clearing
+    LA3.4: the regular roles met, in the order of their first bodies: Swarmer at 60, War Banner at 3600, Pack Flanker at 7209, Flier at 10800, Skirmisher at 14400, Heavy Shieldbearer at 18000, Splitter at 19415
+    LA3.4: 0 tougher bodies; the tougher tier from level 6
+    LA3.4: 240 Splitters of the wave, 89 broods (8 of 1, 14 of 2, 67 of 3); the roster's count 3
+    LA3.4: Giant Mire Troll 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0; Drowned Bell-Captain 12 helpers (12 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 5 of a cap of 6; Marsh-Gas Ferryman 9 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 9 through the wall by the kit's word), the most at once 3 of a cap of 3
+    LA3.4: 2 named elites (enemy_la3_bile_belly_troll, enemy_la3_coven_mire_witch); 9 hazards of theirs (Acid Stampede, Bile-Belly Troll 3; Belly Belch, Bile-Belly Troll 1; Drowned Toll, Coven Mire-Witch 5); 2 Troll Bile Pools, the most at once 2, the level's cap 2
+    LA3.5: 68 pools of Lingering Bile (Pack Flanker 15, Skirmisher 38, a body gone before its pool 15); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.5: the most pools of Lingering Bile at once 2 (on tick 7488), the level's cap 2
+    LA3.5: 68 pools; 0 laid over one that still waited or stood
+    LA3.5: 26 pairs of pools on one site, one after the other's end; the least wait 98 ticks, the site's rest 90 ticks
+    LA3.5: 0 pools seen past a fight's clearing
+    LA3.5: the regular roles met, in the order of their first bodies: Swarmer at 60, Burrower at 3600, Pack Flanker at 7200, Skirmisher at 10800, Sapper at 14400, Heavy Shieldbearer at 18000, Splitter at 19435, Flier at 21600
+    LA3.5: 0 tougher bodies; the tougher tier from level 6
+    LA3.5: 248 Splitters of the wave, 79 broods (9 of 1, 10 of 2, 60 of 3); the roster's count 3
+    LA3.5: Drowned Colossus 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0; Toadback Smuggler 2 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 2 through the wall by the kit's word), the most at once 2 of a cap of 2; Bloodfen Mosquito Queen 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 4
+    LA3.5: 2 named elites (enemy_la3_bile_belly_troll, enemy_la3_coven_mire_witch); 11 hazards of theirs (Acid Stampede, Bile-Belly Troll 3; Belly Belch, Bile-Belly Troll 1; Drowned Toll, Coven Mire-Witch 5; Mire Grasp, Coven Mire-Witch 2); 2 Troll Bile Pools, the most at once 2, the level's cap 2
+    LA3.6: 89 pools of Lingering Bile (Pack Flanker 31, Skirmisher 45, a body gone before its pool 13); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.6: the most pools of Lingering Bile at once 2 (on tick 4445), the level's cap 2
+    LA3.6: 89 pools; 0 laid over one that still waited or stood
+    LA3.6: 52 pairs of pools on one site, one after the other's end; the least wait 96 ticks, the site's rest 90 ticks
+    LA3.6: 0 pools seen past a fight's clearing
+    LA3.6: the regular roles met, in the order of their first bodies: Swarmer at 60, Pack Flanker at 3600, Plunderer at 8400, Skirmisher at 10800, Sapper at 14400, Heavy Shieldbearer at 18000, Splitter at 18176, Flier at 21600
+    LA3.6: 2630 tougher bodies, the first a Skirmisher (enemy_la3_venom_toad, regular) on the wave's tick 10800; the tougher tier from level 6
+    LA3.6: 292 Splitters of the wave, 88 broods (4 of 1, 10 of 2, 74 of 3); the roster's count 3
+    LA3.6: Fen Hydra-Spawn 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0; Drowned Bell-Captain 12 helpers (12 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 5 of a cap of 6; Marsh-Gas Ferryman 6 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 6 through the wall by the kit's word), the most at once 3 of a cap of 3
+    LA3.6: 2 named elites (enemy_la3_coven_mire_witch, enemy_la3_bile_belly_troll); 13 hazards of theirs (Drowned Toll, Coven Mire-Witch 6; Mire Grasp, Coven Mire-Witch 3; Acid Stampede, Bile-Belly Troll 3; Belly Belch, Bile-Belly Troll 1); 2 Troll Bile Pools, the most at once 2, the level's cap 2
+    LA3.7: 107 pools of Lingering Bile (Pack Flanker 44, Skirmisher 57, a body gone before its pool 6); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.7: the most pools of Lingering Bile at once 2 (on tick 3861), the level's cap 2
+    LA3.7: 107 pools; 0 laid over one that still waited or stood
+    LA3.7: 73 pairs of pools on one site, one after the other's end; the least wait 98 ticks, the site's rest 90 ticks
+    LA3.7: 0 pools seen past a fight's clearing
+    LA3.7: the regular roles met, in the order of their first bodies: Swarmer at 60, Pack Flanker at 3600, Plunderer at 8400, Skirmisher at 10800, Sapper at 14400, Heavy Shieldbearer at 18000, Splitter at 19420, Flier at 21600
+    LA3.7: 2945 tougher bodies, the first a Pack Flanker (enemy_la3_marsh_leech, regular) on the wave's tick 3600; the tougher tier from level 6
+    LA3.7: 246 Splitters of the wave, 83 broods (1 of 1, 12 of 2, 70 of 3); the roster's count 3
+    LA3.7: Bloodfen Mosquito Queen 6 helpers (6 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 3 of a cap of 4; Toadback Smuggler 2 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 2 through the wall by the kit's word), the most at once 2 of a cap of 2; Drowned Colossus 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0
+    LA3.7: 2 named elites (enemy_la3_coven_mire_witch, enemy_la3_bile_belly_troll); 6 hazards of theirs (Drowned Toll, Coven Mire-Witch 6); 0 Troll Bile Pools, the most at once 0, the level's cap 2
+    LA3.8: 88 pools of Lingering Bile (Pack Flanker 39, a body gone before its pool 10, Skirmisher 39); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.8: the most pools of Lingering Bile at once 2 (on tick 3896), the level's cap 2
+    LA3.8: 88 pools; 0 laid over one that still waited or stood
+    LA3.8: 48 pairs of pools on one site, one after the other's end; the least wait 135 ticks, the site's rest 90 ticks
+    LA3.8: 0 pools seen past a fight's clearing
+    LA3.8: the regular roles met, in the order of their first bodies: Swarmer at 60, Pack Flanker at 3600, Plunderer at 8400, Skirmisher at 10800, Sapper at 14400, Heavy Shieldbearer at 18000, Splitter at 19383, Flier at 21600
+    LA3.8: 3857 tougher bodies, the first a Pack Flanker (enemy_la3_marsh_leech, regular) on the wave's tick 3600; the tougher tier from level 6
+    LA3.8: 283 Splitters of the wave, 84 broods (4 of 1, 12 of 2, 68 of 3); the roster's count 3
+    LA3.8: Drowned Bell-Captain 12 helpers (12 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 4 of a cap of 6; Fen Hydra-Spawn 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0; Drowned Colossus 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0
+    LA3.8: 2 named elites (enemy_la3_coven_mire_witch, enemy_la3_bile_belly_troll); 16 hazards of theirs (Drowned Toll, Coven Mire-Witch 7; Mire Grasp, Coven Mire-Witch 3; Acid Stampede, Bile-Belly Troll 3; Belly Belch, Bile-Belly Troll 3); 4 Troll Bile Pools, the most at once 2, the level's cap 2
+    LA3.9: 101 pools of Lingering Bile (Pack Flanker 40, Skirmisher 52, a body gone before its pool 9); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.9: the most pools of Lingering Bile at once 2 (on tick 4144), the level's cap 2
+    LA3.9: 101 pools; 0 laid over one that still waited or stood
+    LA3.9: 94 pairs of pools on one site, one after the other's end; the least wait 95 ticks, the site's rest 90 ticks
+    LA3.9: 0 pools seen past a fight's clearing
+    LA3.9: the regular roles met, in the order of their first bodies: Swarmer at 60, Pack Flanker at 3600, Plunderer at 8400, Skirmisher at 10800, Sapper at 14400, Heavy Shieldbearer at 18000, Splitter at 19507, Flier at 21600
+    LA3.9: 6299 tougher bodies, the first a Plunderer (enemy_la3_sunken_peddler, regular) on the wave's tick 8400; the tougher tier from level 6
+    LA3.9: 297 Splitters of the wave, 89 broods (13 of 2, 76 of 3); the roster's count 3
+    LA3.9: Marsh-Gas Ferryman 9 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 9 through the wall by the kit's word), the most at once 3 of a cap of 3; Bloodfen Mosquito Queen 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 4; Fen Hydra-Spawn 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0
+    LA3.9: 2 named elites (enemy_la3_coven_mire_witch, enemy_la3_bile_belly_troll); 15 hazards of theirs (Drowned Toll, Coven Mire-Witch 7; Mire Grasp, Coven Mire-Witch 3; Acid Stampede, Bile-Belly Troll 3; Belly Belch, Bile-Belly Troll 2); 3 Troll Bile Pools, the most at once 2, the level's cap 2
+    LA3.10: 130 pools of Lingering Bile (Pack Flanker 52, a body gone before its pool 14, Skirmisher 64); a radius of 0.5 L, a tell of 36 ticks, live 150 ticks
+    LA3.10: the most pools of Lingering Bile at once 2 (on tick 3921), the level's cap 2
+    LA3.10: 130 pools; 0 laid over one that still waited or stood
+    LA3.10: 58 pairs of pools on one site, one after the other's end; the least wait 98 ticks, the site's rest 90 ticks
+    LA3.10: 0 pools seen past a fight's clearing
+    LA3.10: the regular roles met, in the order of their first bodies: Swarmer at 60, Pack Flanker at 3600, Plunderer at 10800, Skirmisher at 10800, Heavy Shieldbearer at 14400, Splitter at 19446, Flier at 21600, War Banner at 43200
+    LA3.10: 9841 tougher bodies, the first a Plunderer (enemy_la3_sunken_peddler, regular) on the wave's tick 10800; the tougher tier from level 6
+    LA3.10: 513 Splitters of the wave, 165 broods (10 of 1, 18 of 2, 137 of 3); the roster's count 3
+    LA3.10: Drowned Colossus 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0; Drowned Bell-Captain 12 helpers (12 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 4 of a cap of 6; Lord 0 helpers (0 on a told mark, 0 moved to the wall from a mark the rider stood too near, 0 through the wall by the kit's word), the most at once 0 of a cap of 0
+    LA3.10: 2 named elites (enemy_la3_bile_belly_troll, enemy_la3_coven_mire_witch); 9 hazards of theirs (Acid Stampede, Bile-Belly Troll 3; Belly Belch, Bile-Belly Troll 1; Drowned Toll, Coven Mire-Witch 5); 2 Troll Bile Pools, the most at once 2, the level's cap 2
+
+Read across the ten (the same lines, counted): 764 pools of the land's rule, every one the card's ring,
+tell and live time, none laid over another, none past a clearing, never more at once than the level's cap
+(1 on LA3.1 to LA3.3, 2 from LA3.4), the least rest of a site 95 ticks (LA3.9) against the card's 90. Helpers: the
+Drowned Bell-Captain 12 a fight, all on told marks (LA3.4, 6, 8, 10); the Giant Bog Drowned 12 (11 on told
+marks, 1 moved to the wall); the Marsh-Gas Ferryman 9 through the wall (LA3.1, 4, 9; 6 on LA3.6); the Toadback
+Smuggler 2 through the wall (LA3.3, 5, 7); the Bloodfen Mosquito Queen 6 on told marks on LA3.7 and 0 on
+LA3.2, 5, 9, where the kept-alive rider killed her before a call: her call on those three levels is NOT
+SEEN by this piece. No fight over its cap; no helper of another land; none nearer the rider than the
+clearance. The lord called none.
+
+### The rides in the other windows (rides/levels-kept-alive-windows.md)
+
+`node bots/levels.mjs --land 3 --windows ipad,phoneUpright,phoneSideways --jobs 2 --out
+tests/lands/la3/rides/levels-kept-alive-windows.md`, niced, 3:57:41 to 4:22:24 PM, exit 0 (beside my own
+work: no wall time claimed). The tool's own lines: 10 of 10 levels reach their own end in every ride; of
+30 rides 0 throw; 0 sound cues fired that the list does not name. The caps, the director's count judged by
+whether a body of an event stood alive at the step: cap_phone 150, highest 149 (LA3.10, phoneUpright),
+holds; cap_event_phone 220, highest 183 (LA3.7, phoneSideways, 9:02), holds; cap_ipad 220, highest 145,
+holds; cap_event_ipad 300, highest 172, holds; the computer's row not ridden. LA3.7's "Fights won 2 of 3"
+is the Smuggler's escape (a Runner's fight ends so by its card), as in r1. This is the kept-alive TEST
+rider: it says the levels stand in three shapes of window, nothing of balance.
+
+### What a player sees, by this piece
+
+Nothing new: no file of the game is touched. What the tests now hold of what he sees in the Blighted Mire:
+the green pools the Flankers, Skirmishers and Sappers leave are always told before they bite, never
+stacked, never more than the level allows, and gone by the time a fight's warning clears the field; no
+role and no tougher body comes earlier than the plan's table says; a boss's helpers come where the ground
+told him they would, or out of the wall where the kit says so, never on top of him; the Baron runs his
+three phases in the card's order with no helpers, and his first fall hands over the aurochs and opens the
+Ashen Wastes' gate (land 4). The four differences of r3 stand as they stood (D1, D3; the cures the enemies
+builder's); F1 and Q1 unchanged.
+
+### PICKS of r4 (7; all in tests/lands/la3/, none in src)
+
+1. level.ts: a helper counts as on its told mark within its own radius of it (ENEMIES-bosses.md l.108
+   names the mark, no tolerance).
+2. level.ts: "through the wall by the kit's word" is allowed only to the Bombardier's and the Runner's
+   helpers, where no mark was told (ENEMIES-bosses.md l.362; l.546 with l.85).
+3. level.ts: a helper on the wall beside an empty told mark that the rider stood nearer than the
+   clearance is the frame's move, not a fault (l.108 with l.630; the lead, Dec 2, 7:58 PM).
+4. level.ts: a pool's tell is counted from the hazard's own tellAt, not from its laying
+   (ENEMIES-behaviours.md l.551).
+5. elites.ts: a Troll Bile Pool is known by the card its bag names, whichever attack left it, and all
+   stand under the one cap (ENEMIES-elites.md l.170, l.177).
+6. level-10-ride.test.ts: the lord's grant is held as the app's settlement of a level won (mount, next
+   land); the armour's opening in the Store is not held here (GAME-PLAN-exact-rules.md l.89, l.127).
+7. ride.ts: what a ride saw may be written to out/work/ (git-ignored) when LA3_SEEN names a folder; never
+   committed, read by no test (a reader's help; no plan line).
+
+### Notes
+
+- ld3f (R53): this head holds no mark whose cure is the riders' 6b83ebfc (the loan was D2, never a mark
+  here); that sha is not fetched and not merged. The head comment of find.test.ts ("no ride of the bots
+  lays a loan") turns stale when B2 lands with it; a word for the round after, not a fault.
+- The seam Land 8 asked of the Bombardier is its own head on its own line (e48cc4a8, taken for B2 by the
+  lead's ld3g); its record is work/reports/boss_roles_builder.md on that line. Nothing of it is here.
+- Land 5's failing test for the place of a blow at the signature's `hit` (tests/lands/la5/
+  sign-hit-place.test.ts at e04bb4e9, EXPECTED FAIL D5, owner boss_roles_builder) is mine to cure in
+  beat.ts in a sha of its own over round B; not begun.
+
+### NOT DONE
+
+- The Mosquito Queen's call on LA3.2, 5 and 9 (not seen: killed first); a fight ridden alone would show it.
+- The armour of the land in the Store; the plan's riders (`expected`, `all`) on the watched bed.
+- The four cures (D1, D3: the enemies builder's); Q1 (the keeper's row).
+- No stored ride, no MANIFEST, no src, no config moved. work/PICKS.md not written.
+
 ## LAND-3 r3: the differences carried as expected fails, a green head for a round (3:48 PM MT, Dec 9, 2026)
 
 By the lead's mail ld3d of 3:42 PM (rule R47 for every land, ruled 3:41 PM: "a land head rides a round only

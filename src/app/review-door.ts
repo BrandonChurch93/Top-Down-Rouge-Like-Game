@@ -45,6 +45,8 @@
 //    column's whole width); where no band holds the block with its plate at all, the block is laid as
 //    it was before the order, words alone, so that no file loses the choice to the plate
 //    (tests/app/review-plate.test.ts names those files); Main's block is the Title's, plate and all.
+//    (d) THE BLOCK LIES OVER NO PICTURE (the lead's order of Dec 9, 2026, 1:35 AM MT, row O2207): where no band
+//    holds it clear of the rider's picture it is left off, plate and words (`BLOCK_OVER_PICTURES`, and its undo).
 //    (b) the choice is laid as one block under the line where that holds it, else in the first of the line's
 //    bands that does, and where none holds it it is not laid (the line stands without it); (c) a Restart from Pause is a start, and carries what the
 //    door says at that press (rule 4: "every level started in that copy carries it").
@@ -242,13 +244,14 @@ function bandsOf(file: LayoutFile, all: readonly LayoutElement[]): { x: number; 
  * next band is: the first that it holds stands.
  */
 type Make = (x: number, y: number, width: number) => LayoutElement[] | null;
-function placed(file: LayoutFile, makes: Make | readonly Make[], under?: LayoutElement): LayoutFile {
+function placed(file: LayoutFile, makes: Make | readonly Make[], under?: LayoutElement, overPictures = true): LayoutFile {
   const all = things(file.elements);
   const own = bandsOf(file, all);
   if (own === null) return file;
   // `under`: a piece the door laid before; the first band is the one under it by the kit's least gap, as wide as it.
   const bands = under === undefined ? own : [{ x: boxOf(under)[X], y: boxOf(under)[Y] + boxOf(under)[H] + shapes[file.shape]!.gap_min, width: boxOf(under)[W] }, ...own];
-  for (const overPicture of [false, true]) {
+  // `overPictures` false: the pieces are laid clear of every picture or not at all (the block, pick 5 (d)).
+  for (const overPicture of overPictures ? [false, true] : [false]) {
     for (const band of bands) {
       for (const make of typeof makes === 'function' ? [makes] : makes) {
         const pieces = make(band.x, band.y, band.width);
@@ -280,6 +283,18 @@ function withLine(file: LayoutFile): LayoutFile {
 }
 
 /**
+ * Whether the block of the choice may lie over a picture of the screen (the rider's layer) where no band holds
+ * it clear of one. PICK 5 (d) (the lead's order of Dec 9, 2026, 1:35 AM MT, sa9 (b), row O2207: "where the block
+ * is laid the plate lies over no picture, in every carried file; your pick how (another place, a narrower plate,
+ * or the block left off where no room holds it; say which and its undo)"): THE BLOCK IS LEFT OFF where no band
+ * holds it clear of every picture; the door's line stands without it, as where no band holds it at all (pick 5
+ * (b)). Before it is left off the block is tried with no plate, which is narrower and lower by the plate's
+ * edges. Another place than the five bands is NOT SEARCHED FOR. tests/app/review-plate.test.ts names the files
+ * that lose the block. TO UNDO: this one word, true.
+ */
+const BLOCK_OVER_PICTURES = false;
+
+/**
  * The Title or Main with the door's choice (pick 5): the caption, and under it by the kit's least gap the rows
  * of the list side by side, each as wide as the others and as high as a chip of the family, its words on one
  * line; under them all the kit's plate, as wide as the band, the caption and the rows in from each of its edges
@@ -287,8 +302,8 @@ function withLine(file: LayoutFile): LayoutFile {
  * with no gap (a row's words stand in the middle of its height, so the lines stay apart); where it does not
  * hold it so either (a row's words would break), the plate reaches past the band's right end by its two insets
  * and the words keep the band's whole width, first with the gap, then with none. Where no band holds
- * the block with its plate, the block alone, as wide as its band. The same file where the data holds no list,
- * or no band holds the block.
+ * the block with its plate, the block alone, as wide as its band. Never over a picture (`BLOCK_OVER_PICTURES`).
+ * The same file where the data holds no list, or no band holds the block.
  */
 function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
   if (zoom.rows.length === 0) return file;
@@ -320,8 +335,8 @@ function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
     return [plate, caption, ...rows];
   };
   const under = file.elements.find((el) => el.name === REVIEW_NAME);
-  const plated = placed(file, [block(true, gap), block(true, 0), block(true, gap, true), block(true, 0, true)], under);
-  return plated !== file ? plated : placed(file, block(false, gap), under);
+  const plated = placed(file, [block(true, gap), block(true, 0), block(true, gap, true), block(true, 0, true)], under, BLOCK_OVER_PICTURES);
+  return plated !== file ? plated : placed(file, block(false, gap), under, BLOCK_OVER_PICTURES);
 }
 
 /** The setting of addendum 034, by its name: the row the door opens at. The review copy's alone. */

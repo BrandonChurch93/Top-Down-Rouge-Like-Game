@@ -20,7 +20,7 @@
 // No number of the game is typed: the damage is the test's own digits, the damage a second the plan's longest.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { placeholders } from '../../../src/data/text';
 import rules from '../../../src/data/ui/rules.json';
@@ -30,7 +30,7 @@ import { bind as bindResults } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { panesOf, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, plain } from './g2-kit';
+import { G2_READS_FILES_MS, carried, plain } from './g2-kit';
 
 const SCREEN = 'defeat';
 /** The moment of a defeat inside a boss's or a giant's ring (src/ui/flow.ts). */
@@ -39,7 +39,6 @@ const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 /** The family whose lists the rule of the sum lays (src/ui/binders/results.ts, `sumOutside`). */
 const SIDEWAYS = 'sideways_phone';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const NEAR = 1e-6;
 const DIGITS = '0123456789';
@@ -56,12 +55,12 @@ function figure(el: LayoutElement, file: LayoutFile, digits: number): number {
   return Number(wide === DIGITS[0] ? DIGITS[1] + wide.repeat(digits - 1) : wide.repeat(digits));
 }
 
-/** A ride ended by End the run: a state with its end, for the binder. */
+/** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };
@@ -134,7 +133,10 @@ function laid(): Laid[] {
 describe('Defeat inside a ring: the two boxes at the widths of a defeat outside one, where the file composes no window about them', () => {
   let all: Laid[] = [];
   let open: Laid[] = [];
-  beforeAll(async () => { await widths(); all = laid(); open = all.filter((l) => composesNoWindow(l.file)); });
+  // The hook's own time limit, by its name (the lead's ruling of Dec 9, 2026, 3:57 AM MT: "Every beforeAll of
+  // tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument"):
+  // it binds the carried files, as the tests do.
+  beforeAll(async () => { await widths(); all = laid(); open = all.filter((l) => composesNoWindow(l.file)); }, G2_READS_FILES_MS);
 
   it('some files of the ring compose no window about a part of their two boxes, and each holds every part, as its form does', () => {
     const names = [...new Set(open.map((l) => l.name))];

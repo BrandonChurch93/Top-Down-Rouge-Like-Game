@@ -70,7 +70,8 @@ export function ranksBought(gold: number, order: readonly string[]): RanksBought
  * so far (BALANCE.md l.39), in the model's buy order (bots/plan.ts, readBuyOrder). On a new save at the first
  * level nothing is banked, so the share buys nothing and he is the no-upgrades rider (BALANCE.md l.526, l.527;
  * ruling O15: both rows are printed). The gold banked before a later level is the campaign's (`campaign`,
- * below); this does not guess it.
+ * below) or, at the start of a land past the first, the model's of the land before (bots/plan.ts,
+ * readLandArrival); this does not guess it.
  */
 export function expectedRanks(bankedBefore: number, data: SimData, order?: readonly string[]): Record<string, number> {
   const toSpend = bankedBefore * data.number('upgrade_spend_share');
@@ -133,14 +134,16 @@ export interface Campaign {
  * `maxAttempts` attempts; an attempt adds its share times the mean gold its rides banked (the model's
  * "mass * (p * gc + (1 - p) * gd)": the mean over the rides that cleared and the rides that did not).
  * `ride` plays one attempt: the rides of a level by the rider whose ranks `bankedBefore` buys; it may take its
- * time (the command plays an attempt's rides side by side).
+ * time (the command plays an attempt's rides side by side). `bankedAtStart` is the gold the first level is come
+ * to with: nothing when not given, and for a land past the first the gold of bots/plan.ts, readLandArrival.
  */
 export async function campaign(
   levels: readonly LevelId[],
   rule: CampaignRule,
   ride: (level: LevelId, attempt: number, bankedBefore: number) => readonly CampaignRide[] | Promise<readonly CampaignRide[]>,
+  bankedAtStart = 0,
 ): Promise<Campaign> {
-  let banked = 0;
+  let banked = bankedAtStart;
   const out: CampaignLevel[] = [];
   for (const level of levels) {
     const bankedOnArrival = banked;

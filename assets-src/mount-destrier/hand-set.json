@@ -1,0 +1,16 @@
+{
+ "note": "PICKS of assets-src/mount-destrier/hand-set.py (the lead, Dec 7, 2026, 9:17 AM MT: `the facts line playersRide false and HAND-SET in the first words of the stills and films that hang on wing-sweep-ride.mjs`). `words`: the first words; `said`: what they mean here, in brackets after them in a note (a title holds the first words alone: the longer line is wider than a sheet). `maker`: the script whose ride is no player's (its row: tests/sim/cards/outside-rides.list.ts). `readers`: every script of this folder that reads the ride's facts. `records`: each committed record that hangs on the ride; `says`: where in it the facts line is laid (a path of keys; none: the record itself); `sheets`: where in it a committed sheet is named; `films`: where in it films are named that are not committed (no picture of them is changed: they were mailed and their scratch is gone). `title`: of each sheet, the words its script laid, the size of their letters and where they stand (its script's own figures, read from the script), so that the title alone is laid anew. `mostLevelsOff`: how far a colour of a pixel may stand from what it was between the title and the first row under the blocks written anew (those rows hold NO STILL, only the ground and the tops of the first line of words; their colour is written again once, their light is the sheet's own; the one row under them is drawn by a reader of a JPEG with a share of their colour). MEASURED before the pick was set: 4 levels on the sheet of the sweep, 13 on the sheet of the pictures between; under that row NO pixel may differ at all (no pick: the script stops); `leastPixels`: how many pixels of the title must change.",
+ "words": "HAND-SET",
+ "said": "not a player's ride",
+ "maker": "wing-sweep-ride.mjs",
+ "readers": ["wing-sweep.mjs", "wing-sweep-proof.py", "wing-beat-film.mjs", "wing-between-film.mjs"],
+ "mostLevelsOff": 16,
+ "leastPixels": 400,
+ "records": [
+  {"file": "proof/wing-sweep.json", "says": [[]], "sheets": [["page"]], "films": [],
+   "title": {"was": "THE WING OPENING WITH THE SWEEP: a proof on a scratch page, drawn by the game, wide screen, true size", "size": 27, "left": 22, "top": 22, "step": 42}},
+  {"file": "proof/wing-beat-film.json", "says": [[]], "sheets": [], "films": [[]]},
+  {"file": "proof/wing-between.json", "says": [["films"], ["sheet"]], "sheets": [["sheet"]], "films": [["films"]],
+   "title": {"was": "THE TWO PICTURES BETWEEN HALF OPEN AND SPREAD: PROOFS, NOTHING WIRED, drawn by the game's own painter from a scratch pack", "size": 25, "left": 22, "top": 22, "step": 36}}
+ ]
+}
