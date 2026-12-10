@@ -2,6 +2,130 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## TWO MEASURES FOR THE ENEMIES' BUILDER ON MAIN (O2718, O1433), THE LEAD'S wh21, AND THE PACK FLANKER'S FAILING TEST (Dec 10, 2026, 1:32 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN. The two measures are on main
+57b00891 (the keeper's order of 12:43 PM, the enemies' builder's yes of 12:49 PM): no file, no head; the
+scratch files were never committed and are removed. One head is new, RED by intent, the last part below.
+
+### O2718: Shield Shoves at once on the first land (ENEMIES-behaviours.md l.167)
+
+STATED: the card's line is "one active, with a second allowed from LA6 onward only on a different rider
+approach angle"; main's `capOf` (src/sim/enemies/index.ts l.814 to l.821) gives the Shove the Swarmer Hook's
+cap. No test of main was found that holds one Shove at once (a search of tests/**/*.ts for "shove": the
+giants' files and tests/sim/enemies/budget.test.ts, which holds the land's places, not this count).
+
+MEASURED under Node, a scratch test never committed (tests/sim/enemies/shove.scratch.test.ts, one level a
+file by `SHOVE_LEVEL`, `timeout 2400 nice -n 5 npx vitest run` of it, two files at a time): the bed's real
+loop (createSim, buildModules, the cap row computer), the start `{ ...start, level, firstRun: false,
+keptAlive: true, fieldZoomStart: ZOOM_NONE }`, world ticks to the level's length (36,000; LA1.10 54,000),
+seeds BED_SEEDS 20261202 and 20261203, the rider that stands and the rider that steers every tick. Counted
+on every world tick: regular bodies whose role is Heavy Shieldbearer (on LA1 the Ogre-Knight) whose card in
+progress begins "Shield Shove", in tell or strike (A), and with the recovery counted too (B). 10 files, 40
+rides, 10 files passed (155 s to 283 s a file).
+
+| level | rides with two at once (A) of 4 | ticks with two at once (A), a ride | first two at once | most at once A / B | Shoves begun, 4 rides |
+| --- | --- | --- | --- | --- | --- |
+| LA1.1 | 0 | none | never | 0 / 0 | 0 (no such body) |
+| LA1.2 | 2 | 2,273; 2,155 | 78.00 s | 2 / 2 | 333 |
+| LA1.3 | 2 | 179; 462 | 373.33 s | 2 / 2 | 138 |
+| LA1.4 | 2 | 41; 24 | 400.23 s | 2 / 2 | 85 |
+| LA1.5 | 3 | 1,035; 1,039; 143 | 358.45 s | 2 / 2 | 183 |
+| LA1.6 | 3 | 337; 259; 156 | 343.67 s | 2 / 2 | 135 |
+| LA1.7 | 2 | 830; 864 | 380.48 s | 2 / 2 | 152 |
+| LA1.8 | 2 | 850; 128 | 452.65 s | 2 / 2 | 115 |
+| LA1.9 | 2 | 762; 233 | 371.27 s | 2 / 2 | 107 |
+| LA1.10 | 3 | 2,550; 1,110; 43 | 264.35 s | 2 / 2 | 290 |
+
+Never three at once in any of the 40 rides. The 19 rides with no pair (4 of them LA1.1's) are rides where 0 to 46 Shoves
+began (17 of them 0 to 2; the two others 27 and 46, with two at once under B). The other forms of the body (the Ironclad Captain, the elite's Braced Shove) were counted
+apart: with them, still never more than two at once. So on main the line of l.167 is broken on every level of
+the land that carries the body, LA1.2 to LA1.10.
+
+MEASURED the same way on the enemies' builder's head 1b7666af00ee8c8516c09d0b4ecc9336e6264958 (the cure;
+checked out detached, the scratch laid, 10 files, 40 rides, 10 files passed, 148 s to 277 s a file): NEVER
+TWO AT ONCE. Most at once 1 under A and 1 under B in all 40 rides, the other forms counted too (most 1).
+Shoves begun by regulars, 4 rides a level, main against the cure: LA1.2 333 / 201; LA1.3 138 / 84; LA1.4
+85 / 60; LA1.5 183 / 113; LA1.6 135 / 126; LA1.7 152 / 97; LA1.8 115 / 80; LA1.9 107 / 61; LA1.10 290 / 170.
+NOT RUN: any land but the first; a third seed; a rider who fights his way round.
+
+### O1433: the still of the Dead Fuse's neutral spark on main's built page
+
+STATED: ENEMIES-behaviours.md l.303 ("a neutral broken spark at the death point ... Chain links show a
+growing neutral spark during their 0.10 s delay"); src/sim/enemies/sapper.ts l.255 to l.290 writes `mark:
+{ kind: 'spark', shape, from: tick }` on a hazard that is never live; src/world/marks/paint.ts l.1867 draws
+the word as SPARK.rays (8) lozenges, numbers.ts l.975 (PICK 21); tests/sim/enemies/sapper.test.ts l.225 holds
+the kind (not run by me here).
+
+MEASURED on main's built page (`node tools/build.mjs` of 57b00891; a scratch script outside the repo,
+/tmp/flank/spark-diff.mjs, exit 0, the page threw 0): capture mode, scene game, the wide window (1920 by
+1080, device scale 1), the stored ride la1-5-all-seed-0 played by the page's own door (`showcase.loadReplay`,
+`toTick`, `gameState`, `gamePng({ interface: false })`). 48 pops were met to step 18,912 of 41,988, 2 of them
+a chain's link (`own.waits`); a first pop stands 6 ticks, a link 12 (6 of delay, 6 of its own). Four moments
+were stilled, nine steps each, and each step was pictured five times: as the state is; with the pop's `mark`
+taken off the state for that one picture; as the state is again; with the pop off the hazards' list; as the
+state is again. The pictures of the state as it is are the same in every pixel on 36 steps of 36, so taking
+the mark off and putting it back changed nothing that stayed.
+
+| what | measure |
+| --- | --- |
+| the star against the floor without the pop, a pop alone (id 147, 6.2 L and 4.0 L from the rider) | a box of 41 by 40 px at its first tick, 45 by 45, 50 by 49, 54 by 55, 60 by 60, 64 by 65 px at its sixth; 275, 359, 436, 551, 626, 675 px of paint; 7 separate pieces of 12 px or more on each of the six |
+| the tick the pop ends, and the two after | 0 px differ |
+| another pop alone (id 144, three ticks) | 42 by 45 to 56 by 47 px, 193 to 272 px, 5 pieces |
+| another (id 145, its last three ticks) | 55 by 58 to 64 by 69 px, 450 to 553 px, 6 pieces |
+| a chain's link beside its first pop (ids 184 and 183, 1.08 L apart; the two parted at the middle of their common box), six ticks | both on the floor from the tick of the death; the link 47 by 46 to 64 by 64 px (273 to 547 px), the pop 44 by 42 to 71 by 72 px (270 to 531 px) |
+| a chain's link alone, the three ticks after its delay (id 194) | 65 by 67, 67 by 70, 70 by 74 px; 362, 398, 439 px; 6 to 7 pieces |
+| the same pop with its mark taken off | the plain neutral: three separated arcs on the whole circle, a box of 216 by 215 px |
+| px a L | 80 (216 px across the 2.70 L of a 1.35 L circle, the line's breadth inside it) |
+
+What it shows: the page draws the spark, as separate lozenges about the death point that grow over the tell,
+in a box 0.5 L to 0.8 L across at the middle of the pop's disk (2.70 L across), and a link's is on the floor through its delay and
+still grows after it. Fewer than the painter's eight lozenges show: 5, 6, 6 and 7 of 8 on the four stars
+measured alone. Of the largest star's 675 px, 29 are near white (every channel 200 or more) and 310 dark
+(every channel 80 or less); those two limits are this measure's own.
+
+SEEN, by my eyes alone, on crops at full size: the dying body's puff or burst and its damage number stand
+over the upper lozenges; where the weapons' fire ring crosses the place I could not make the star out without
+the difference picture; the lozenges read as dark-edged slivers with a thin pale core. No look is called
+finished: whether a 64 px star under a death burst reads is a judgement, not mine.
+
+NOT RUN: the three other windows; any other ride, land or seed. No picture is committed (crops on my seat,
+/tmp/flank/spark-keep, 9 MB).
+
+### The lead's wh21 (1:16 PM MT) and the Pack Flanker's failing test
+
+STATED, the lead's words to me: (2a) the word of 8:47 AM (the chase ends at touch) "changes nothing of a
+flankers approach and stops no flanker short of his side point. Where a flanker built today walks on to the
+centre of a standing knight, that is against l.125 itself: a row of its own for the enemies builder, a
+failing test first." (2b) An Elite-row body through a standing knight: "in a walk or a run, NO, by l.26 ...
+a body that crosses his centre and comes out behind him is a fault. ONE exception in the same line: during
+the riders hit safety"; "In a strike whose card carries the body down a lane, YES, as the card writes it"
+(l.133, l.144). (6) The level up hand on the phone held on its side with no plate and no crest: "NOT A
+FAULT, it is as composed" (RULES.md l.56). So my reading of 11:53 AM below ("the plan allows what is
+measured") is overruled on the walk and the run, and stands on the strike.
+
+THE TEST, by the enemies' builder's lend of 11:48 AM ("the failing test alone in a NEW file under
+tests/sim/enemies/, if the plan forbids what you measure"): tests/sim/enemies/flanker-round-knight.test.ts,
+one new file, nothing of src/. Head 2d1aade598af32b48b34ce584ea51961115cd594 on agent/weapons_helper-flanker
+(main 57b00891 and the file). RED by intent, handed to the enemies' builder and not to the lead as a rev.
+
+MEASURED, the file alone (`timeout 900 nice -n 5 npx vitest run tests/sim/enemies/flanker-round-knight.test.ts`)
+on main and laid over 1b7666af, the same on both: 16 failed, 17 passed of 33; `npx tsc --noEmit -p
+tsconfig.json` 0 on both.
+
+| what is held | today |
+| --- | --- |
+| every land has a Pack Flanker, each ridden regular and elite | green, 1 of 1 |
+| set on the far half of a knight who stands, twice flank_near_L off, it comes to its own half and begins a card in the watch (arrival_grace_s and despawn_far_delay_s) | green, 16 of 16; to stay green under the cure |
+| on no tick of its walk or run, outside his hit safety, is its centre inside his body circle (rider_body_radius_L) | red, 16 of 16: the regular of lands 1 to 6 and 8 inside on 26 ticks of 177 in pursuit, nearest 0.007 L; their elite 13 of 77, nearest 0.013 L; LA7's regular 14 of 177 and elite 13 of 170, nearest 0.013 L |
+
+PICK of mine (in the file's head): the ruling says "crosses his centre" and names no measure; the crossing is
+asked as the body's CENTRE inside `rider_body_radius_L` (l.26 names his body circle for the crowd's
+collision), the least that can be asked. To undo: another radius in `through` of the file.
+NOT held: the strike, the tell, the recovery; how far round him the way goes; a knight who rides; the real
+loop. STATED, read and not run: the straight way across him comes from `goal` of src/sim/enemies/index.ts
+(l.1176 to l.1188 on 1b7666af), whose PICK heads for "its side of the rider himself" inside flank_near_L.
+
 ## THREE CLOSING READS FOR THE KEEPER ON MAIN 57b00891: O1908, O1906, O1450. EACH FILE ALONE, AND MAIN'S BUILT PAGE (Dec 10, 2026, 12:38 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing built: no src, no test, no commit but this record. The whole `npm test` was NOT RUN.
