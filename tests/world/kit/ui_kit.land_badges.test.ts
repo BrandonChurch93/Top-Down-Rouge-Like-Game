@@ -65,6 +65,12 @@ const SHIPPED = 'public/assets/ui';
 const LOSSLESS = `${SRC}/lossless/index.json`;
 /** RGBA: four bytes a px. */
 const BYTES = 4;
+/** Of a px's form: three bytes of colour before its alpha, each of a byte's whole range. */
+const COLOURS = 3;
+const FULL = 255;
+/** O2050: the least a pair of the six may differ by in the room of the marks, as a share of what the middle pair
+ * differs by. A test's measure and a PICK of the kit's builder (rule 24), not a number of the game. */
+const ALIKE = 1 / 2;
 
 const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 const read = (path: string): unknown => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
@@ -182,6 +188,41 @@ describe('the six land badges of the found weapons: snare, mire, hatchet, glaive
       seen.set(sum, name);
     }
     expect(seen.size).toBe(all.length);
+  });
+
+  // KIT 139 (Dec 10, 2026; the keeper's row O2050, the lead's line of Dec 8, 2026, 6:27 AM MT: "the hatchet and the
+  // glaive badges alike at a glance on the phones"; measured by the sample mapper's
+  // tests/lands/look/land-badges-alike.test.ts at the px a phone draws them: the two the most alike of the 15 pairs,
+  // at under half the next). Held here at the pieces' OWN px (the upright phone draws them at 74 x 75 of their 71 x 72, his figure, STATED): in
+  // the room of the marks (the px at which the six are not all the same; the coin they share is left out), how far
+  // each pair differs, a mean over the room as a share of a channel's whole range; no pair may differ by less than
+  // `ALIKE` of what the middle pair of the fifteen differs by. PICK, mine (rule 24): the measure is the sample
+  // mapper's ROOM and the share is a half; no line of the plan names either. It judges no look: two shapes may be
+  // far apart by this figure and still be poor.
+  it('holds no two of the six alike at a glance: in the room of the marks no pair differs by less than a half of what the middle pair differs by', () => {
+    const six = NAMES.map((badge) => ({ badge, img: picture(nameOf(badge)) }));
+    const first = six[0]!.img;
+    const px = first.width * first.height;
+    const room: number[] = [];
+    for (let i = 0; i < px; i++) if (six.some(({ img }) => { for (let c = 0; c < BYTES; c++) if (img.data[i * BYTES + c] !== first.data[i * BYTES + c]) return true; return false; })) room.push(i);
+    expect(room.length, 'the six part somewhere').toBeGreaterThan(0);
+    const pairs: { pair: string; far: number }[] = [];
+    six.forEach((a, i) => six.slice(i + 1).forEach((b) => {
+      let sum = 0;
+      for (const at of room) {
+        const alphaA = a.img.data[at * BYTES + COLOURS]! / FULL;
+        const alphaB = b.img.data[at * BYTES + COLOURS]! / FULL;
+        for (let c = 0; c < COLOURS; c++) sum += Math.abs(a.img.data[at * BYTES + c]! * alphaA - b.img.data[at * BYTES + c]! * alphaB) / FULL;
+      }
+      pairs.push({ pair: `${a.badge}+${b.badge}`, far: sum / (room.length * COLOURS) });
+    }));
+    pairs.sort((p, q) => p.far - q.far);
+    const middle = pairs[(pairs.length - 1) / 2]!;
+    expect(pairs.length % 2, 'an odd count of pairs has a middle one').toBe(1);
+    const pct = (share: number): string => `${(share * 100).toFixed(2)} %`;
+    console.log(`O2050, the six at their own px (${first.width} x ${first.height}), the room of the marks ${room.length} px; every pair, the most alike first: ${pairs.map((p) => `${p.pair} ${pct(p.far)}`).join('; ')}; the middle pair ${middle.pair}`);
+    const alike = pairs.filter((p) => p.far < ALIKE * middle.far).map((p) => `${p.pair}: ${pct(p.far)}, under a half of the middle pair's ${pct(middle.far)} (${middle.pair})`);
+    expect(alike, 'pairs of the six alike at a glance').toEqual([]);
   });
 
   it('is in the pack as committed, each as it is built, a lossless WebP of the piece like the two that stand', () => {
