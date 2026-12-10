@@ -12,6 +12,20 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE COUNTED PASS: THE LEVELS' AND THE STAGES' TABLES, 14 CLAUSES, NO FAULT (`tests/world/sheets/levels-table.test.ts`), Dec 10, 2026, 3:49 PM MT
+
+Seventh script of the pass, `pipeline/art/dev/levels.mjs`, by the keeper's pick of 2:02 PM MT (no open row of my unit; the pass goes on while the ONE pack waits on the lead's word).
+
+- WHAT IS HELD NOW (MEASURED, the one file alone: 14 passed, 0 failed, 0 skipped): `tableOf`, `stagesTableOf` and `shownOf` by packs, lands and readers the test makes itself, every figure worked out beside it (no number of the game typed); `heaviestOf`; and the command with no flag, run as it is typed: its print equals `pipeline/art/LEVELS.tsv`, a line a land's heaviest level, `pipeline/art/STAGES.tsv` and a line a stage, nothing on the error stream, both files left as they were (text and time), no "wrote".
+- NO FAULT FOUND. The first writing passed whole (11 of 11) before any source change.
+- ONE SOURCE CHANGE, NO CURE: the pick of a land's heaviest row stood inside `main()` where no test could hand it a tie; it is now `export function heaviestOf(rows)` (the same reduce, null where the land has no row) and `main()` asks it. PICK, mine (RULE 24, inside my piece): a rule that no clause can reach is given a door of its own rather than left unheld. The command's print is byte for byte what the two files hold, before and after (the command's clause).
+- BITES (MEASURED, `/tmp/sc/bite-levels.log`): 40 changes of the script, one at a time, each taken back (`cmp` the same after); EVERY one fails at least one clause (1 to 4). Three of the first 37 failed none and were given clauses: a land's pack of no groups whose land has a level in the data (both tables: no row, no reader asked), and the tie of the heaviest.
+- READ, not changed: a pack of no groups was passed over twice (the guard, and the land the data does not hold); the guard alone stands for a LAND's pack of no groups, which no pack on disk is today.
+- MEASURED on this tree: the file with `groups.test.ts`, `staged.test.ts` and `tests/tools`: 44 files, 835 passed, 0 failed, 0 skipped; `npx tsc --noEmit -p .` exit 0.
+- THE FIRST LOAD'S BYTES: not moved by this head (no file under `public/assets/`, none under `src/`); the last MEASURED stand in the block of the two loads below.
+- NOT RUN: the sheets folder whole, the whole `npm test`, the build, any browser, `npm run art`, `npm run marks`, `pack --check` (no byte of the pack is read anew by this head).
+- LEFT OF THE PASS: `dev/status-mark.mjs`, the flags of `pack.mjs`, the writer's half of `png.mjs`; `levels.ts` l.69 and l.123.
+
 ## THE COUNTED PASS: THE MENUS' PICTURES' RECIPE, WRITING AND CHECK, 77 CLAUSES AND THE SAME CURE (`tests/world/sheets/pictures-words.test.ts`, `pipeline/art/pictures.mjs`), Dec 10 (written 3:38 PM MT by the clock read, minute 10965)
 
 The sixth of the nine: `pipeline/art/pictures.mjs` (44 lines the pass lists). `tests/world/sheets/pictures.test.ts` holds the game's own recipe, which is whole. Here the recipe, its two pictures (one opaque, one on a clear ground), their two originals and the folder are made by the test in a scratch root, each answer worked out by hand beside it; no number of the game is typed. THE FAULT OF THE ITEMS' SCRIPT STOOD HERE TOO, and is cured the same way, a failing test first.
