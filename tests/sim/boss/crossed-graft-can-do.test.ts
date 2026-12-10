@@ -43,7 +43,12 @@
 // stands never have that pose. PRINTED, read and not held (`READING ...`): the seams by loop, the ticks to
 // each crossing and the fill's, how far past the line his place came, the Quake Stomps whose recovery ended
 // with no seam and where he stood then, the steps a mark stood through a fill, the hits in and out of the
-// fills. HELD of the one who turns at the line: his place passes the line in every fill and never by his
+// fills. HELD of every knight since the keeper's row O2623 (the lead's bb25 of Dec 10, 2026, 3:22 AM MT:
+// "the seam is tried at two places only ... a rider at the wall seldom sees it. Within the card's words; a
+// thinner game than the card means. CURE: more places tried round the rider"): a Quake Stomp's recovery
+// ends with no seam ONLY where no seam can lie round him, read by this file in the card's own words with
+// his body's width to spare (`roomRound`, below); the count of those that had the room is printed and is
+// nought. HELD of the one who turns at the line: his place passes the line in every fill and never by his
 // body, no seam says a crossing of his, and the Sentinel never stands in the graft's pose. NOT HELD here: `open_bonus_boss` on the blows landed in the hold (no blow is struck by this
 // knight's hand: the fixture's file holds it).
 //
@@ -53,7 +58,7 @@ import { levels } from '../../../src/data/index';
 import { SEAM_KIND, SEAM_STATES, crossedGraft } from '../../../src/sim/boss/breaker-la2';
 import { bossOwn } from '../../../src/sim/boss/index';
 import { laneAway, laneOfMark } from '../../../src/sim/boss/lane';
-import { STEER_GRID, ticksOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, firstHit, solidsOf, ticksOf } from '../../../src/sim/contract/index';
 import type { InputBody, LevelId, State, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim, groundsOf } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
@@ -122,8 +127,8 @@ interface Reading {
   fills: Fill[];
   /** The loops in which the Quake Stomp was told. */
   quakes: Set<number>;
-  /** The Quake Stomps whose recovery ended with no seam shown: the loop, and on that step how far he stood from the Sentinel's middle and how much floor lay between his body and the ring's wall, in L. */
-  bare: { loop: number; fromBoss: number; toWall: number }[];
+  /** The Quake Stomps whose recovery ended with no seam shown: the loop, and on that step how far he stood from the Sentinel's middle and how much floor lay between his body and the ring's wall, in L; and whether a seam could have lain round him there (`roomRound`). */
+  bare: { loop: number; fromBoss: number; toWall: number; room: boolean }[];
   /** The ticks the Sentinel stood open in the graft's pose; the times that pose began. */
   openTicks: number;
   splits: number;
@@ -134,6 +139,51 @@ interface Reading {
   /** The hits the knight took in the fight, by the kit card of the mark that hit him ('no card': a body, a helper); those of them while a seam was shown. */
   hits: Map<string, number>;
   hitsInFill: number;
+}
+
+/** How near a place comes to the straight line between two others. */
+function nearTo(p: Vec, a: Vec, b: Vec): number {
+  const ex = b.x - a.x;
+  const ey = b.y - a.y;
+  const len2 = ex * ex + ey * ey;
+  const t = len2 > 0 ? Math.min(1, Math.max(0, ((p.x - a.x) * ex + (p.y - a.y) * ey) / len2)) : 0;
+  return Math.hypot(p.x - (a.x + ex * t), p.y - (a.y + ey * t));
+}
+
+/**
+ * True where a seam could lie round the knight, read by this file in the card's own words and WITH HIS
+ * BODY'S WIDTH TO SPARE, in one of the sixteen ways round him: (l.32) a seam `sentinel.graft.seam_L` long,
+ * its middle `sentinel.graft.reach_L` from him, square across his way to it, "on clear floor": both its
+ * ends inside the ring's wall, no solid on it, clear of the Sentinel's body; (l.35) "both crossings can be
+ * reached by one clear out-and-back path at base speed": the straight ride from him through its middle to a
+ * turn one body of his beyond it lies inside the wall, meets no solid and keeps clear of the Sentinel's
+ * body, and its length out and back is ridden at knight_ride_speed_L_s in the plain fill less
+ * boss_reach_margin_s. The spare: every clearance is asked with one rider_body_radius_L more than his body
+ * needs, so that a step's drift of the two and the spacing of the ways the rule tries are no excuse.
+ * A reading of the test, of the same card as the rule's and by other words; no number of the game.
+ */
+function roomRound(state: State, ring: { x: number; y: number; r: number }, boss: { pos: Vec; radius: number }): boolean {
+  const n = data.number;
+  const body = n('rider_body_radius_L');
+  const reach = n('sentinel.graft.reach_L');
+  const half = n('sentinel.graft.seam_L') / 2;
+  const out = reach + body;
+  if (2 * out > (n('sentinel.graft.tell_s') - n('boss_reach_margin_s')) * n('knight_ride_speed_L_s')) return false;
+  const spare = body;
+  const p = state.rider.pos;
+  const solids = solidsOf(state);
+  const inRing = (q: Vec): boolean => Math.hypot(q.x - ring.x, q.y - ring.y) <= ring.r - body - spare;
+  const keep = boss.radius + body + spare;
+  return ROUND.some((w) => {
+    const mid = { x: p.x + w.x * reach, y: p.y + w.y * reach };
+    const a = { x: mid.x - w.y * half, y: mid.y + w.x * half };
+    const b = { x: mid.x + w.y * half, y: mid.y - w.x * half };
+    const turn = { x: p.x + w.x * out, y: p.y + w.y * out };
+    if (!inRing(a) || !inRing(b) || !inRing(turn)) return false;
+    if (nearTo(boss.pos, a, b) < keep || nearTo(boss.pos, p, turn) < keep) return false;
+    if (firstHit(solids, a.x, a.y, b.x, b.y, spare) !== null) return false;
+    return firstHit(solids, p.x, p.y, turn.x, turn.y, body + spare) === null;
+  });
 }
 
 function ride(where: Where, seed: number, kind: Kind): Reading {
@@ -205,6 +255,7 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
         loop: frame.loop,
         fromBoss: Math.hypot(p.x - boss.pos.x, p.y - boss.pos.y),
         toWall: ring ? ring.r - Math.hypot(p.x - ring.x, p.y - ring.y) - body : Number.NaN,
+        room: ring ? roomRound(state, ring, boss) : false,
       });
     }
     phaseBefore = frame.phase;
@@ -300,8 +351,8 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
 function say(r: Reading): string {
   const list = (m: Map<string, number>): string => [...m.entries()].sort().map(([k, n]) => `${k} ${n}`).join(', ') || 'none';
   const fills = r.fills.map((f) => `loop ${f.loop} after ${f.after || 'no attack'}, ${f.away.toFixed(2)} L off, fill ${f.ticks} ticks, crossed at ${f.crossedAt}, back at ${f.returnedAt}, ${f.farthest.toFixed(3)} L past the line at the farthest`).join('; ') || 'none';
-  const bare = r.bare.map((b) => `loop ${b.loop} (${b.fromBoss.toFixed(2)} L from the Sentinel, ${b.toWall.toFixed(2)} L of floor to the wall)`);
-  return `READING Crossed Graft's "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight who ${r.kind}: ${r.steps} steps, ended by ${r.ended}; told ${list(r.told)}, ${r.toldInFill} of them in a fill; seams ${r.fills.length}: ${fills}; Quake Stomps told in ${r.quakes.size} loops, those whose recovery ended with no seam ${r.bare.length}: ${bare.join(', ') || 'none'}; the graft's pose began ${r.splits} times, open in it ${r.openTicks} ticks; a mark stood on ${r.markedInFill} steps of the fills; rode out of a mark on ${r.dodged} steps; hits ${list(r.hits)}, ${r.hitsInFill} of them in a fill`;
+  const bare = r.bare.map((b) => `loop ${b.loop} (${b.fromBoss.toFixed(2)} L from the Sentinel, ${b.toWall.toFixed(2)} L of floor to the wall, ${b.room ? 'ROOM FOR A SEAM ROUND HIM' : 'no room round him'})`);
+  return `READING Crossed Graft's "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight who ${r.kind}: ${r.steps} steps, ended by ${r.ended}; told ${list(r.told)}, ${r.toldInFill} of them in a fill; seams ${r.fills.length}: ${fills}; Quake Stomps told in ${r.quakes.size} loops, those whose recovery ended with no seam ${r.bare.length}, ${r.bare.filter((b) => b.room).length} of them with room for a seam round him: ${bare.join(', ') || 'none'}; the graft's pose began ${r.splits} times, open in it ${r.openTicks} ticks; a mark stood on ${r.markedInFill} steps of the fills; rode out of a mark on ${r.dodged} steps; hits ${list(r.hits)}, ${r.hitsInFill} of them in a fill`;
 }
 
 /** What every knight's ride holds of the seams offered him (l.32 "Once after B3 recovery", l.36 "before any B4 tell"). */
@@ -311,6 +362,8 @@ function heldOfEvery(r: Reading): void {
   expect(new Set(r.fills.map((f) => f.loop)).size).toBe(r.fills.length);
   for (const fill of r.fills) expect(fill.after).toBe('quake');
   expect(r.toldInFill).toBe(0);
+  // The keeper's row O2623: no Quake Stomp's recovery ends bare where a seam can lie round him.
+  expect(r.bare.filter((b) => b.room).map((b) => `loop ${b.loop}: no seam, ${b.fromBoss.toFixed(2)} L from the Sentinel, ${b.toWall.toFixed(2)} L of floor to the wall, and room for a seam round him`)).toEqual([]);
 }
 
 describe('Crossed Graft\'s "can do" on the real loop (breaker-la2.ts; LA2-blackwood-weald.md l.32 to l.36)', () => {

@@ -153,15 +153,46 @@ function nearTo(p: Vec, a: Vec, b: Vec): number {
 }
 
 /**
+ * The ways round the rider a seam is tried in, each a way of length one, in the order they are tried.
+ *
+ * PICK (l.32 "Lock the seam on clear floor within `sentinel.graft.reach_L` = 1.5 L of the rider" names how
+ * far and neither where nor which way it lies; the keeper's row O2623, the lead's bb25 of Dec 10, 2026,
+ * 3:22 AM MT: "the seam is tried at two places only ... a rider at the wall seldom sees it. Within the
+ * card's words; a thinner game than the card means. CURE: more places tried round the rider"):
+ *  - first the way from the Sentinel to the rider (the seam beyond him, away from the Sentinel), then the
+ *    way back (the seam between the two): the two ways tried before the row, in their order, so that every
+ *    seam offered before it lies where it lay;
+ *  - then the ways round him, evenly, as many as stand no more than one rider_body_radius_L apart on the
+ *    round of the seam's distance, so that floor wide enough for his ride is passed over by no gap of the
+ *    ways: by their turn from the way beyond him, the smallest turn first, and of the two of one turn first
+ *    the one whose seam's middle lies nearer the ring's middle, where the more floor is.
+ * To undo: the list of the two ways alone.
+ */
+function waysRound(ux: number, uy: number, rider: Vec, ring: { x: number; y: number }, reach: number, body: number): Vec[] {
+  const ways: Vec[] = [{ x: ux, y: uy }, { x: -ux, y: -uy }];
+  const count = Math.ceil((2 * Math.PI * reach) / body);
+  const fromMiddle = (w: Vec): number => hypot(rider.x + w.x * reach - ring.x, rider.y + w.y * reach - ring.y);
+  for (let k = 1; 2 * k < count; k++) {
+    const turn = (2 * Math.PI * k) / count;
+    const c = Math.cos(turn);
+    const s = Math.sin(turn);
+    const left = { x: ux * c - uy * s, y: ux * s + uy * c };
+    const right = { x: ux * c + uy * s, y: uy * c - ux * s };
+    if (fromMiddle(right) < fromMiddle(left)) ways.push(right, left);
+    else ways.push(left, right);
+  }
+  return ways;
+}
+
+/**
  * The seam of a fill that begins now, for a fill of so many seconds; null where none can be offered (l.35
  * "Offer the seam only if both crossings can be reached by one clear out-and-back path at base speed;
  * otherwise stay with the plain loop").
  *
  * PICK (l.32 "Lock the seam on clear floor within `sentinel.graft.reach_L` = 1.5 L of the rider" names how
- * far and neither where nor which way it lies): the seam lies square across the line from the Sentinel to
- * the rider, its middle on that line, sentinel.graft.reach_L from the rider: beyond him, away from the
- * Sentinel, where the floor there is clear, and between the two where it is not. A straight ride away from
- * the Sentinel, or at it, crosses it. To undo: the list of the two ways below.
+ * far and neither where nor which way it lies): the seam lies square across a way from the rider, its
+ * middle on that way, sentinel.graft.reach_L from him: the first of the ways round him (`waysRound`) where
+ * it can be offered. A straight ride that way crosses it. To undo: `waysRound`.
  * PICK (l.35 names "one clear out-and-back path at base speed" and no measure of it): the path is the
  * straight ride from the rider through the seam's middle to a turn one rider_body_radius_L past it, and
  * back. It is clear when the seam's ends and the turn lie inside the ring wall by the rider's body, no solid
@@ -186,11 +217,14 @@ function seamFor(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, fillS: n
   const solids = solidsOf(state);
   const inRing = (p: Vec): boolean => hypot(p.x - ring.x, p.y - ring.y) <= ring.r - body;
   const keep = boss.radius + body;
-  for (const way of [1, -1]) {
-    const mid = { x: rider.x + ux * reach * way, y: rider.y + uy * reach * way };
-    const a = { x: mid.x - uy * half, y: mid.y + ux * half };
-    const b = { x: mid.x + uy * half, y: mid.y - ux * half };
-    const turn = { x: rider.x + ux * out * way, y: rider.y + uy * out * way };
+  for (const way of waysRound(ux, uy, rider, ring, reach, body)) {
+    const mid = { x: rider.x + way.x * reach, y: rider.y + way.y * reach };
+    // The seam's first end is the one to the left of the way from the Sentinel to the rider, as it was told
+    // before the row for the two first ways: the fight's ground says its side by the line's own direction.
+    const hand = way.x * ux + way.y * uy < 0 ? -half : half;
+    const a = { x: mid.x - way.y * hand, y: mid.y + way.x * hand };
+    const b = { x: mid.x + way.y * hand, y: mid.y - way.x * hand };
+    const turn = { x: rider.x + way.x * out, y: rider.y + way.y * out };
     if (!inRing(a) || !inRing(b) || !inRing(turn)) continue;
     if (nearTo(boss.pos, a, b) < keep || nearTo(boss.pos, rider, turn) < keep) continue;
     if (firstHit(solids, a.x, a.y, b.x, b.y) !== null) continue;
