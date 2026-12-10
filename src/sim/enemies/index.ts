@@ -27,7 +27,7 @@ import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
-import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
@@ -2734,9 +2734,10 @@ export const enemies: EnemiesModule = {
 
   // R89's door (src/sim/contract/modules.ts, EnemiesModule: "the four calls by which a boss's body asks its
   // land's rule at an inherited attack ... the enemies' side fills them, each rule answering for the bodies
-  // that carry it (a body that carries none is answered as if no rule stood)"; ENEMIES-behaviours.md l.159):
-  // each call hands the boss's body on to the list of the land's rules (rules.ts), with the host a hand of
-  // this module is lent, and gives the list's answer back. No state is kept here: a rule keeps its own on
+  // that carry it (a body that carries none is answered as if no rule stood)"; ENEMIES-behaviours.md l.159),
+  // and the fifth of its family (EnemiesModule.landRuleCalled, the helpers a giant calls; the row O2391):
+  // each of the five calls hands the boss's body on to the list of the land's rules (rules.ts), with the host
+  // a hand of this module is lent, and gives the list's answer back. No state is kept here: a rule keeps its own on
   // the body. Which body carries a rule, and what the rule does at a giant, is the rule's own file's.
   landRuleAim(state: State, ctx: Ctx, body: Enemy, card: string, plain: Vec): Vec | null {
     return rulesAim(state, ctx, hostOf(state, ctx), body, card, plain);
@@ -2757,5 +2758,10 @@ export const enemies: EnemiesModule = {
 
   landRuleEnded(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void {
     rulesEnded(state, ctx, hostOf(state, ctx), body, end);
+  },
+
+  // The fifth word: the helpers of one call of a giant, handed on as the boss gave them, once.
+  landRuleCalled(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void {
+    rulesCalled(state, ctx, hostOf(state, ctx), body, born);
   },
 };
