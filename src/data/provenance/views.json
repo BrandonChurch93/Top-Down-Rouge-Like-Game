@@ -7569,6 +7569,267 @@
     "how": "the one line of the plan that names `courtyard_pillar_count = <n>` and lists the two diagonal rings as \"<ring> <n> at <points> and <ring> <n> at <points>\": a ring's name is the plan's word, its points are the plan's pairs in the plan's order, its offset is the one distance every point of it stands from the centre along x and along y; the counts of the two rings are the setting's number",
     "line": 305
   },
+  "cueNumbers": {
+    "counts": {
+      "cues": 14,
+      "numbers": 15
+    },
+    "cues": {
+      "B007": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 319,
+        "names": {
+          "lastSeconds": {
+            "field": "name",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /last (\\w+) seconds/ (the count word \"five\")",
+            "line": 319,
+            "read": "name/last (\\w+) seconds/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      },
+      "B064": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 376,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 376,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 7
+            }
+          }
+        }
+      },
+      "B179": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 491,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /^(\\w+) entry pose/ (the order word \"third\")",
+            "line": 491,
+            "read": "plays_when/^(\\w+) entry pose/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 3
+            }
+          }
+        }
+      },
+      "B219": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 531,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 531,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 8
+            }
+          }
+        }
+      },
+      "B262": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 574,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 574,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 9
+            }
+          }
+        }
+      },
+      "B294": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 606,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 606,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 10
+            }
+          }
+        }
+      },
+      "B315": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 627,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 627,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 11
+            }
+          }
+        }
+      },
+      "B317": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 629,
+        "names": {
+          "lostInTheDustKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /Lost in the Dust window \\(key (\\d+)\\)/",
+            "line": 629,
+            "read": "plays_when/Lost in the Dust window \\(key (\\d+)\\)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 6
+            }
+          }
+        }
+      },
+      "B319": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 631,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /\\(Entry key (\\d+),/",
+            "line": 631,
+            "read": "plays_when/\\(Entry key (\\d+),/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 4
+            }
+          },
+          "lostInTheDustKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /Lost in the Dust key (\\d+)\\)/",
+            "line": 631,
+            "read": "plays_when/Lost in the Dust key (\\d+)\\)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 5
+            }
+          }
+        }
+      },
+      "B323": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 635,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 635,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 12
+            }
+          }
+        }
+      },
+      "B340": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 652,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 652,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 13
+            }
+          }
+        }
+      },
+      "B403": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 715,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 715,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 14
+            }
+          }
+        }
+      },
+      "B612": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 914,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 914,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 15
+            }
+          }
+        }
+      },
+      "B696": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 998,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 998,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 16
+            }
+          }
+        }
+      }
+    },
+    "file": "game-plan/sound/cues.tsv",
+    "how": "the cues of the where file: each key by its read, the plan's words of one column of the cue's row as a pattern with one group (figures, a count in a word, a place in an order in a word)",
+    "line": 319,
+    "where": "pipeline/cue-numbers.where.tsv"
+  },
   "dropChances": {
     "file": "game-plan/BALANCE-build.md",
     "how": "the sentence of the roll (pipeline/views.where.tsv); each item again in its row of the table of the pickups, where its share of the marked carriers stands",
@@ -14732,6 +14993,17 @@
               "line": 10
             }
           },
+          "lessonCap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /cap (\\w+) in lessons/ (the count word \"one\")",
+            "line": 594,
+            "read": "When/cap (\\w+) in lessons/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 15
+            }
+          },
           "offset_L": {
             "field": "When",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -14760,6 +15032,39 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 603,
         "names": {
+          "fileGap_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /bodies per file, ([\\d.]+) L apart/",
+            "line": 605,
+            "read": "When/bodies per file, ([\\d.]+) L apart/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 13
+            }
+          },
+          "fileMost": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /up to (\\w+) bodies per file/ (the count word \"three\")",
+            "line": 605,
+            "read": "When/up to (\\w+) bodies per file/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 12
+            }
+          },
+          "parallelLancers": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /at most (\\w+) parallel Lancers/ (the count word \"two\")",
+            "line": 605,
+            "read": "When/at most (\\w+) parallel Lancers/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 14
+            }
+          },
           "release_L": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -14777,11 +15082,11 @@
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 10,
+      "byPattern": 14,
       "byPlace": 0,
       "byWords": 0,
       "cards": 3,
-      "numbers": 10
+      "numbers": 14
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
@@ -16857,6 +17162,39 @@
               "file": "pipeline/lord-numbers.where.tsv",
               "line": 176
             }
+          },
+          "stepFromKey": {
+            "field": "Wind-up",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /between the (\\w+) and \\w+ keys/ (the order word \"second\")",
+            "line": 632,
+            "read": "Wind-up/between the (\\w+) and \\w+ keys/",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 220
+            }
+          },
+          "stepToKey": {
+            "field": "Wind-up",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /between the \\w+ and (\\w+) keys/ (the order word \"fourth\")",
+            "line": 632,
+            "read": "Wind-up/between the \\w+ and (\\w+) keys/",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 221
+            }
+          },
+          "windupKeys": {
+            "field": "Keys",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) wind-up keys/ (the count word \"Five\")",
+            "line": 635,
+            "read": "Keys/^(\\w+) wind-up keys/",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 219
+            }
           }
         }
       },
@@ -16997,6 +17335,28 @@
               "line": 188
             }
           },
+          "rays": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) radial/ (the count word \"Four\")",
+            "line": 676,
+            "read": "Tell/^(\\w+) radial/",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 214
+            }
+          },
+          "turnedInPhase": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /In Phase (\\w+) rotate/ (the numeral \"III\")",
+            "line": 675,
+            "read": "When/In Phase (\\w+) rotate/",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 215
+            }
+          },
           "turned_deg": {
             "field": "When",
             "file": "game-plan/ENEMIES-lords.md",
@@ -17025,6 +17385,17 @@
         "file": "game-plan/ENEMIES-lords.md",
         "line": 684,
         "names": {
+          "diagonalInPhase": {
+            "field": "What changes",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /In (\\w+) use the diagonal/ (the numeral \"II\")",
+            "line": 693,
+            "read": "What changes/In (\\w+) use the diagonal/",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 216
+            }
+          },
           "off_L": {
             "field": "When",
             "file": "game-plan/ENEMIES-lords.md",
@@ -17096,6 +17467,17 @@
               "file": "pipeline/lord-numbers.where.tsv",
               "line": 192
             }
+          },
+          "slabs": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) square/ (the count word \"Four\")",
+            "line": 698,
+            "read": "Tell/^(\\w+) square/",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 217
+            }
           }
         }
       },
@@ -17145,6 +17527,17 @@
             "where": {
               "file": "pipeline/lord-numbers.where.tsv",
               "line": 197
+            }
+          },
+          "sides": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-lords.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) / (the count word \"Three\")",
+            "line": 709,
+            "read": "Tell/^(\\w+) /",
+            "where": {
+              "file": "pipeline/lord-numbers.where.tsv",
+              "line": 218
             }
           },
           "thirdOff_s": {
@@ -17635,11 +18028,13 @@
       }
     },
     "counts": {
+      "byCard": 0,
       "byName": 0,
+      "byPattern": 8,
       "byPlace": 212,
       "byWords": 0,
       "cards": 51,
-      "numbers": 212
+      "numbers": 220
     },
     "file": "game-plan/ENEMIES-lords.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",

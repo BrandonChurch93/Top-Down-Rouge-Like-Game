@@ -4917,6 +4917,144 @@
       }
     }
   },
+  "cueNumbers": {
+    "cues": {
+      "B007": {
+        "cue": "B007",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Runner: escape bar, last five seconds, one tick",
+        "numbers": {
+          "lastSeconds": 5
+        }
+      },
+      "B064": {
+        "cue": "B064",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Boar Raider (LA1): giant_boar_snort",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B179": {
+        "cue": "B179",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Great Roc (LA4): la4_roc_entry_scream",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B219": {
+        "cue": "B219",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Avalanche Ettin (LA5): twin-voice frost roar",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B262": {
+        "cue": "B262",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Marshal of Ruin (LA6): iron banner shaft slam",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B294": {
+        "cue": "B294",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Lantern Courtier (LA7): vine_arch_wilt",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B315": {
+        "cue": "B315",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Death's-Head Moth (LA7): moth_squeak",
+        "numbers": {
+          "entryKey": 4
+        }
+      },
+      "B317": {
+        "cue": "B317",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Death's-Head Moth (LA7): moth_wings_fan",
+        "numbers": {
+          "lostInTheDustKey": 4
+        }
+      },
+      "B319": {
+        "cue": "B319",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Death's-Head Moth (LA7): moth_eyes_blink",
+        "numbers": {
+          "entryKey": 3,
+          "lostInTheDustKey": 3
+        }
+      },
+      "B323": {
+        "cue": "B323",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Hollow Herald (LA7): herald_standard_crack",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B340": {
+        "cue": "B340",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Redcap Cutthroat (LA7): sickle_whet",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B403": {
+        "cue": "B403",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Treasury Chariot (LA8): rail_clank",
+        "numbers": {
+          "entryKey": 4
+        }
+      },
+      "B612": {
+        "cue": "B612",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Blackthorn Knight (LA7): slab_shield_thud",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B696": {
+        "cue": "B696",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Snow Stalker (LA5): entry, its own sound (added row)",
+        "numbers": {
+          "entryKey": 2
+        }
+      }
+    },
+    "names": [
+      "entryKey",
+      "lastSeconds",
+      "lostInTheDustKey"
+    ],
+    "order": [
+      "B007",
+      "B179",
+      "B319",
+      "B317",
+      "B064",
+      "B219",
+      "B262",
+      "B294",
+      "B315",
+      "B323",
+      "B340",
+      "B403",
+      "B612",
+      "B696"
+    ]
+  },
   "dropChances": {
     "items": [
       {
@@ -8481,6 +8619,7 @@
           "appear_s": 0.25,
           "clearance_L": 0.1,
           "dissolve_s": 0.2,
+          "lessonCap": 1,
           "offset_L": 0.75,
           "step_s": 0.22
         },
@@ -8490,6 +8629,9 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
         "numbers": {
+          "fileGap_L": 0.8,
+          "fileMost": 3,
+          "parallelLancers": 2,
           "release_L": 2
         },
         "strikeClass": "Graze"
@@ -8500,8 +8642,12 @@
       "clearance_L",
       "diameter_L",
       "dissolve_s",
+      "fileGap_L",
+      "fileMost",
+      "lessonCap",
       "live_s",
       "offset_L",
+      "parallelLancers",
       "recovery_s",
       "release_L",
       "step_s",
@@ -9537,7 +9683,10 @@
         "heading": "G7. Silver Footfall, The Gloaming Queen",
         "numbers": {
           "aside_L": 1.65,
-          "hold_s": 1.1
+          "hold_s": 1.1,
+          "stepFromKey": 2,
+          "stepToKey": 4,
+          "windupKeys": 5
         },
         "strikeClass": "Heavy"
       },
@@ -9570,6 +9719,8 @@
         "numbers": {
           "countsFrom_L": 2.1,
           "on_s": 0.25,
+          "rays": 4,
+          "turnedInPhase": 3,
           "turned_deg": 45,
           "wide_L": 0.85
         },
@@ -9579,6 +9730,7 @@
         "file": "game-plan/ENEMIES-lords.md",
         "heading": "R3. Procession of Blades, The Dawn Archon",
         "numbers": {
+          "diagonalInPhase": 2,
           "off_L": 2,
           "open_s": 0.84,
           "wide_L": 1.25
@@ -9591,7 +9743,8 @@
         "numbers": {
           "firstOff_s": 0.65,
           "secondOn_s": 0.78,
-          "side_L": 2.25
+          "side_L": 2.25,
+          "slabs": 4
         },
         "strikeClass": "Heavy"
       },
@@ -9603,6 +9756,7 @@
           "open_s": 1,
           "secondOff_s": 0.7,
           "secondOn_s": 0.45,
+          "sides": 3,
           "thirdOff_s": 1.15,
           "thirdOn_s": 0.9,
           "wide_L": 0.85
@@ -9742,6 +9896,7 @@
       "countsFrom_L",
       "cut_s",
       "depth_L",
+      "diagonalInPhase",
       "diskOff_s",
       "diskR_L",
       "end_s",
@@ -9787,6 +9942,7 @@
       "pace_L",
       "pace_s",
       "radius_L",
+      "rays",
       "reach_L",
       "refuge_L",
       "right_deg",
@@ -9798,11 +9954,15 @@
       "secondOff_s",
       "secondOn_s",
       "side_L",
+      "sides",
+      "slabs",
       "span_L",
       "sparks_s",
       "split_L",
       "spread_deg",
       "stemLong_L",
+      "stepFromKey",
+      "stepToKey",
       "step_L",
       "strike_s",
       "sweepOn_s",
@@ -9813,9 +9973,11 @@
       "turn1_deg",
       "turn2_deg",
       "turn_deg",
+      "turnedInPhase",
       "turned_deg",
       "wedge_deg",
       "wide_L",
+      "windupKeys",
       "within_L"
     ],
     "order": [
