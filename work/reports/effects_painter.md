@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 9, 2026, 10:10 PM MT: MY ROWS THAT WAIT ON NOTHING (the keeper's OWED rev 227, 70c8016c; the lead's fx32: "O400, O401 and O690 first, only what does not depend on the look"): EACH READ AGAINST THE CODE AND ITS TESTS; WHAT IS BUILT IS SAID WITH ITS PROOF, WHAT IS LEFT IS SAID WITH MY PICK
+## Dec 9, 2026, 10:09 PM MT: MY ROWS THAT WAIT ON NOTHING (the keeper's OWED rev 227, 70c8016c; the lead's fx32: "O400, O401 and O690 first, only what does not depend on the look"): EACH READ AGAINST THE CODE AND ITS TESTS; WHAT IS BUILT IS SAID WITH ITS PROOF, WHAT IS LEFT IS SAID WITH MY PICK
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
