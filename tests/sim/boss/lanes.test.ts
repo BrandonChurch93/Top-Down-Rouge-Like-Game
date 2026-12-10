@@ -103,6 +103,18 @@ function expectInCard(s: HazardShape, card: Lane, what: string): void {
 }
 
 /**
+ * THE BOX IN THE STAND-IN'S PLACE (the keeper's rows O779 and O842; the lead's bb29 of Dec 10, 2026, 6:19 AM
+ * MT; lane.ts, laneTold: "It ends when every reader of a hazard's shape takes the contract's box"): the shape
+ * a lane is told by, and so the ground it may hurt on, IS its card's rectangle, the contract's box, its four
+ * corners with it; no capsule drawn in at the ends, and none laid across a lane shorter than it is wide.
+ */
+function expectIsCard(s: HazardShape, card: Lane, what: string): void {
+  if (s.kind !== 'box') throw new Error(`${what}: the lane's shape is a ${s.kind}, no box`);
+  const box = laneBox(card);
+  for (const k of ['x', 'y', 'hx', 'hy', 'w'] as const) expect(Math.abs(s[k] - box[k]), `${what}: the shape's ${k}`).toBeLessThanOrEqual(TINY);
+}
+
+/**
  * The hazard's mark is the card's rectangle as the contract's box, for the paint, under its word: lane for a
  * lane that is told and run, patch for the ground a run leaves burning (the lead's ruling of Dec 5, 2026,
  * 9:09 AM MT), chevrons for a lane the plan gives way A (T50).
@@ -139,6 +151,7 @@ describe('the Charge is told by its card\'s rectangle (ENEMIES-bosses.md l.153, 
         const card = cardOf(f);
         const h = hazard(f);
         expectInCard(h.shape, card, what);
+        expectIsCard(h.shape, card, what);
         expectBox(h, card, what);
         told += 1;
       }
@@ -170,6 +183,7 @@ describe('the Charge is told by its card\'s rectangle (ENEMIES-bosses.md l.153, 
       const card = cardOf(f);
       expect(own(f).lane).toBeGreaterThan(0);
       expectInCard(hazard(f).shape, card, `a short lane of ${own(f).lane}`);
+      expectIsCard(hazard(f).shape, card, `a short lane of ${own(f).lane}`);
       expectBox(hazard(f), card, 'a short lane');
       short += 1;
     }
@@ -193,6 +207,7 @@ describe('Cracked Step Plates: the crack hurts nowhere beyond the Charge\'s rect
         const h = f.state.hazards.find((x) => x.id === c.hazard)!;
         expect(h.phase).toBe('live');
         expectInCard(h.shape, card!, `crack ${c.id}`);
+        expectIsCard(h.shape, card!, `crack ${c.id}`);
         expectBox(h, card!, `crack ${c.id}`, 'patch');
         // The crack the signature keeps is the rectangle itself: its middle line and its half width.
         const box = laneBox(c);
@@ -276,6 +291,8 @@ describe('a giant\'s lunge the ring\'s wall cuts shorter than it is wide hurts n
             const to = at(feet, own(f).aim, own(f).lane);
             const card: Lane = { x0: feet.x, y0: feet.y, x1: to.x, y1: to.y, r: half };
             expectBox(h, card, `${own(f).attack} at tick ${f.state.clock.tick}`, word);
+            // The told shape is the lane's rectangle itself, long or short.
+            expectIsCard(h.shape, card, `${own(f).attack} at tick ${f.state.clock.tick}, told`);
             if (own(f).lane < half * 2) {
               watched.set(h.id, card);
               short += 1;
@@ -368,6 +385,7 @@ describe('the lane as the way-out check reads it: the rectangle grown as a true 
       const to = at(from, aim, len);
       const l: Lane = { ...lane, x1: to.x, y1: to.y };
       expectInCard(laneTold(l), l, `a lane ${len} long`);
+      expectIsCard(laneTold(l), l, `a lane ${len} long`);
     }
     // A lane of no length holds no ground.
     const none = laneTold({ ...lane, x1: lane.x0, y1: lane.y0 });
@@ -415,8 +433,15 @@ describe('the frame\'s way-out check reads a box of the contract as its rectangl
 // (boss_leading_edge_L), its width and its place at the body's front are otherwise untouched". Until then the
 // band lay its whole depth behind the front from the run's first tick, 0.870 L behind the lane's start there.
 describe('the leading edge of a run hurts nowhere behind the lane\'s start (ENEMIES-bosses.md l.153, l.155; BUILD-36, point one)', () => {
-  /** How far a place is from a capsule: nothing inside it. */
+  /** How far a place is from the band: nothing inside it. */
   function awayFrom(s: HazardShape, p: Vec): number {
+    if (s.kind === 'box') {
+      const half = Math.hypot(s.hx, s.hy);
+      if (half === 0) return Math.max(0, Math.hypot(p.x - s.x, p.y - s.y) - s.w);
+      const on = Math.abs(((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half);
+      const off = Math.abs(((p.x - s.x) * -s.hy + (p.y - s.y) * s.hx) / half);
+      return Math.hypot(Math.max(0, on - half), Math.max(0, off - s.w));
+    }
     if (s.kind !== 'capsule') throw new Error(`the leading edge is a ${s.kind}`);
     const ax = s.x1 - s.x0;
     const ay = s.y1 - s.y0;
@@ -480,6 +505,10 @@ describe('the leading edge of a run hurts nowhere behind the lane\'s start (ENEM
           expect(inside(h.shape, at(start, aim, ran - deep - NEAR)), `${what}: behind its back`).toBe(false);
           for (const turn of [Math.PI / 2, -Math.PI / 2]) {
             expect(inside(h.shape, at(at(start, aim, ran - deep / 2), aim + turn, card.r - NEAR)), `${what}: its side`).toBe(true);
+            // The band is "as wide as the lane and boss_leading_edge_L deep at its front" (l.155), a
+            // rectangle: its four corners hurt with it, at its back and at its front (O779).
+            expect(inside(h.shape, at(at(start, aim, ran - deep + NEAR), aim + turn, card.r - NEAR)), `${what}: a back corner`).toBe(true);
+            expect(inside(h.shape, at(at(start, aim, ran - NEAR), aim + turn, card.r - NEAR)), `${what}: a front corner`).toBe(true);
           }
         }
       }
