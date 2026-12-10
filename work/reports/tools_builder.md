@@ -1,5 +1,57 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O1934, THE FIRST REAL RIDE OF THE STEP AFTER A PUSH: TWO SMALL RIDES ON MAIN caf5e0f3, BOTH GREEN, RIDDEN ON THE BODIES BUILDER'S SEAT (the lead's tb188). Dec 10, 2026, 4:16 to 4:51 PM MT
+
+No rev: nothing committed but this report. I rode nothing: my disk is under the line (1,286 MB). The lead named the bodies builder's seat; I mailed him the lines at 4:16 PM; he rode both alone (ps read before each, his word) on a worktree at caf5e0f39584da7758476ae93e2bed3e05424660, detached, `git status --porcelain` empty before, between and after, and mailed the two logs at 4:49 PM (bod185). What follows is READ BY ME from his two logs (the lines led by `after-push: `), so MEASURED by him, STATED by me.
+
+(a) `nice -n 10 node tools/after-push.mjs 025a1813511dfad3ddbba6ed34c6cc0a743bec36 --ride`: exit 0, 4:27:19 to 4:30:10 PM (171 s), free 7,087 MB before, 6,912 MB after.
+
+```
+after-push: the head caf5e0f39584da7758476ae93e2bed3e05424660 against 025a1813511dfad3ddbba6ed34c6cc0a743bec36 (025a1813511dfad3ddbba6ed34c6cc0a743bec36)
+after-push: 15 paths moved: 0 of src, 12 of tests, 3 other (pipeline 2, assets-src 1)
+after-push: tests/doorways: 28 test files; moved: 0 of src, 9 of tests
+after-push: tests/tools: 41 test files; moved: 0 of src, 1 of tests; ridden by the quick check before the push but for 1 file it leaves, not again here
+after-push: tests/world/bodies: 117 test files; moved: 0 of src, 2 of tests
+after-push: TO RIDE: 2 folders, 145 test files; and 1 test file the quick check leaves (tests/tools/build-same.test.ts); and the proof build of the packs (node tools/packs.mjs), which no run of the tests builds
+after-push: the host: free disk 7086 MB at the start; nothing of the build's tools rode beside at the start
+after-push: riding tests/doorways (1 of 2), begun 4:27:19 PM MST: nice npx vitest run tests/doorways/
+after-push: riding tests/world/bodies (2 of 2), begun 4:27:30 PM MST: nice npx vitest run tests/world/bodies/
+after-push: riding the tests the quick check leaves (1 file), begun 4:29:45 PM MST: nice npx vitest run tests/tools/build-same.test.ts
+after-push: riding the proof build of the packs (the gate's M13), begun 4:29:56 PM MST: node tools/packs.mjs
+after-push: began 4:27:19 PM MST, ended 4:30:10 PM MST (171 s), on caf5e0f39584da7758476ae93e2bed3e05424660
+after-push: nice npx vitest run tests/doorways/: exit code 0; 28 files (28 passed, 0 failed); 199 tests: 199 passed, 0 failed, 0 skipped, 0 todo
+after-push: tests/doorways: every test of the report ran
+after-push: tests/doorways: rode 11 s; passed
+after-push: nice npx vitest run tests/world/bodies/: exit code 0; 117 files (117 passed, 0 failed); 2347 tests: 2285 passed, 0 failed, 62 skipped, 0 todo
+after-push: tests/world/bodies: 62 tests did not run (62 skipped, 0 todo); none of the skipped says that this host could not ride it; the gate cannot read why they did not run: the log names each
+after-push: tests/world/bodies: rode 135 s; passed
+after-push: the tests the quick check leaves: nice npx vitest run tests/tools/build-same.test.ts: exit code 0; 1 file (1 passed, 0 failed); 1 test: 1 passed, 0 failed, 0 skipped, 0 todo
+after-push: the tests the quick check leaves: every test of the report ran
+after-push: the tests the quick check leaves: rode 11 s; passed
+after-push: the proof build of the packs: rode 15 s; passed (56 tests in 9 files: 56 passed, 0 failed, 0 did not run)
+after-push: GREEN: the 2 folders the round moved passed, and the tests the quick check leaves, and the proof build of the packs
+```
+
+(b) `nice -n 10 node tools/after-push.mjs 463832ecf09467eded7d0308c7bc88fa7cc53cb4 --ride tests/sim/weapons`: exit 0, 4:30:40 to 4:48:47 PM (1,087 s), free 6,912 MB before, 6,907 MB after. The print's lines are those of my own print of 4:12 PM (9 folders, 1,094 test files); the ride's lines:
+
+```
+after-push: the host: free disk 6911 MB at the start; nothing of the build's tools rode beside at the start
+after-push: riding tests/sim/weapons (1 of 1), begun 4:30:40 PM MST: nice npx vitest run tests/sim/weapons/
+after-push: began 4:30:40 PM MST, ended 4:48:47 PM MST (1087 s), on caf5e0f39584da7758476ae93e2bed3e05424660
+after-push: nice npx vitest run tests/sim/weapons/: exit code 0; 140 files (140 passed, 0 failed); 5835 tests: 5834 passed, 0 failed, 1 skipped, 0 todo
+after-push: tests/sim/weapons: 1 test did not run (1 skipped, 0 todo); none of the skipped says that this host could not ride it; the gate cannot read why it did not run: the log names each
+after-push: tests/sim/weapons: rode 1087 s; passed
+after-push: GREEN: the 1 folder the round moved passed
+```
+
+What the two rides hold of the tool, each for the first time on a real head: the print before the ride; a folder chosen from moved files of tests (a) and from moved files of src (b: 5 paths of src/sim/weapons give tests/sim/weapons); a folder the quick check rode left out but for its one left file (tests/tools); each folder a run of its own under nice; the file the quick check leaves ridden after the folders; the proof build of the packs ridden last; `--ride <folder>` riding that folder alone with no build; the host's line; the closing GREEN and exit 0.
+
+NOT HELD by them: a RED ending on a real head (none came); a time-limit red and its second run; `--ride packs` and `--ride <file>` alone; a head whose moved src has no folder of tests; the whole ride against 57b00891 (27 folders, 2,579 test files: not ridden, the landing builder's whole list on this sha stands for it by the lead's tb187).
+
+ONE FAULT OF THE TOOL'S WORDS, named by the bodies builder, not mended: for tests/world/bodies the tool says `2347 tests: 2285 passed, 0 failed, 62 skipped`, where vitest's own summary in the same log (l.366) says `2284 passed | 1 expected fail | 62 skipped (2347)`. The tool counts a test held as expected to fail among the passed. STATED cause (read, not run): the verdict is read from vitest's json report (tools/pre-push.mjs l.108), which gives such a test the state passed; the gate's own lines are read by the same road. The verdict GREEN is not changed by it. The one test is the bodies builder's mark at tests/world/bodies/big/tops-every-part.test.ts (row O2764).
+
+Also read: the 62 skipped of tests/world/bodies and the 1 skipped of tests/sim/weapons are said by the tool as `did not run ... the gate cannot read why`; the bodies builder names the one of weapons as in blight_curse.real.test.ts.
+
 ## O2834, THE ONE LINE IN pressControl: A HEAD BUILT WITH NO CHECKOUT, PUSHED UNRUN, NOT HANDED IN. Dec 10, 2026, 4:05 to 4:07 PM MT
 
 Head 3e67f429004ecfbd92a83a0a77617e80926907bc on agent/tools-o2834 (pushed, read back by ls-remote). Three commits over the app builder's tip 46b9d95465b9755ff0abe3f645665d0babf10893, each with the trailer: floor reader 4's red 01924f43c40427edf2af33ef5fd14fdce84ddd97 (his, unrun), the merge of it 619bba441f6f76182bb208d0515aedaadfe451d6, and the line.
