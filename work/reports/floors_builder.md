@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:25 AM MT: THE KEEPER'S ROWS OF 8:25 AM BY HIS STAMP (O2639, O2657, O2659), READ, NOTHING WRITTEN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- Read on main 57b00891; four files run alone at 8:23 AM: tests/app/controller-lost-freeze.test.ts 7 passed, tests/app/card-fit.test.ts 29, tests/app/hand-lines.test.ts 4, tests/app/kept-prompt.test.ts 8: 4 files, 48 passed, 0 failed. The heads below are read by `git ls-remote` alone (8:23 AM), none fetched, their code UNKNOWN to me.
+- O2639 (the second screens' helper's: the sample Pause under the lost controller's prompt): NONE on main, IN HAND: controller-lost-freeze holds the rules standing still, the flush and the way out (l.66, l.93, l.106), not what is drawn; the red is at bd3a5309 by the keeper's row (agent/floor_reader_7-lent at 787a6756).
+- O2657 (the app's: the rank words of the Level Up hand under the card; OF THE FIRST TEN MINUTES by its owner, STATED): NONE on main, IN HAND: card-fit and hand-lines pass over the fault on main; red 72d0d2a0, green dc49fd79 by the keeper's row (agent/screens-t64-slot at 87192a57); left: the hand-in.
+- O2659 (the second screens' helper's: twelve prompts higher than the safe box with their head): NONE on main, IN HAND; a layout, not a look; agent/screens-2-chest-show at f3f5844a.
+- No test laid by me: each is held by a head of its owner (the keeper's form: a failing test alone only where no test and no head holds the fault). One line to each owner, low.
+
 ## Dec 10, 2026, 8:23 AM MT: O1374, THE EXPECTED FAIL AND ITS ROW, ON THE TOOLS BUILDER'S YES (8:20 AM) AND THE LEAD'S fb26 (8:21 AM)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
