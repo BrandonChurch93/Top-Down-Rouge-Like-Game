@@ -14,8 +14,10 @@
 // WHERE: a body laid whole is drawn at the places named below alone, by the names the carried layouts give them.
 // The same picture is named at other places that are none of the menus' (the composed files lay the ride's own
 // figure as `rider on the Destrier` on the screens over a ride, with the mount's picture): those stay as they
-// are, for over a ride no painting of the menus is laid and none is loaded (the kit's ruling; pipeline/art/
+// are, for over a ride no body of the menus is laid and none is loaded (the kit's ruling; pipeline/art/
 // ui_kit.mjs l.370: "THE BODY IS OFFERED FOR THE STABLE ALONE ... Mount won is a screen over the ride").
+// ONE PAINTING OF THE MENUS IS LAID OVER A RIDE: the land's, as the ground of Mount won, on whichever road the
+// screen is opened (`WON_GROUND`, `wonGround`; the lead's ruling of Dec 10, 2026, 10:44 AM MT, O2591).
 // The Stable's large well names its figure `mount art <id>`, as the screen of the mount won names its own; the two
 // are told apart by the screen the file says it is of (`screen_id`), which the composer hands on.
 //
@@ -83,10 +85,10 @@ const TILE = 'tile ';
  * won draws the picture of the land where the site holds one (LA1 today) ...; where the site holds none, or it
  * has not come, the stand-in stays"; the files' note: "STAND-IN: the land's painting, until the reveal painting
  * of this mount lands").
- * NOT BUILT HERE (tests/ui/mount-won-land-picture.test.ts, 2b): on the road of the first reveal the ride is
- * still on hand, and the composer leaves out a ground that bleeds and holds a picture over a ride
- * (src/ui/compose.ts, `overScene`): there the land is told on the upright phone alone, whose file lays it in a
- * panel.
+ * ON THE ROAD OF THE FIRST REVEAL the ride is still on hand, and the composer leaves out a ground that bleeds
+ * and holds a picture over a ride (src/ui/compose.ts, `overScene`): this one ground it lays there too
+ * (`wonGround` below; tests/ui/mount-won-land-picture.test.ts, 2b), for the ruling names the screen and not
+ * the road it is opened by.
  */
 const GROUND = { screen: 'land_view', name: 'backdrop (painted art)' } as const;
 const WELL = { screen: 'UI76', head: 'mount art ' } as const;
@@ -152,4 +154,15 @@ export function fitOf(el: { fit?: string }): PictureFit | null {
  */
 export function menuFilling(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS): string | null {
   return fitOf(el) === FIT_FILLS ? menuPicture(el, register, sheets, screen)?.address ?? null : null;
+}
+
+/**
+ * True where the element is the ground of Mount won and the site holds its land's picture: the one ground that
+ * bleeds and holds a picture which the composer lays OVER A RIDE as well (src/ui/compose.ts, `overScene`), so
+ * that the land is drawn on the road of the first reveal as it is from Main. Where no pack holds the land's
+ * row the answer is false and the ground is left out over a ride as every other is: what stood there stays.
+ * `screen` is the `screen_id` of the element's file.
+ */
+export function wonGround(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS): boolean {
+  return screen === WON_GROUND.screen && el.name !== undefined && el.name.startsWith(WON_GROUND.head) && menuFilling(el, screen, register, sheets) !== null;
 }

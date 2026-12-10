@@ -193,7 +193,8 @@ describe('the pictures of the menus that fill their box', () => {
       for (const one of of(screen)) {
         // The figure is told none (the mount's half of O2591 waits on its reveal painting, O2616). The one picture
         // told is the land's, at the ground `scene: land painting <land>`, where a pack holds the land's row; over
-        // a ride nothing but that is told (a ground that bleeds is left out there: src/ui/compose.ts `overScene`).
+        // a ride nothing but that is told (that one ground is laid there as well, though it bleeds: src/ui/compose.ts
+        // `overScene`, src/ui/menu-pictures.ts `wonGround`).
         const lands = laidIn(one.held.file.elements, (el) => el.name.startsWith(WON_GROUND)).flatMap((laid) => (laid.address === undefined ? [] : [laid.address]));
         expect(one.told.map((art) => art.address), `${screen}/${one.held.name}`).toEqual(lands);
         for (const art of one.over) expect(lands, `${screen}/${one.held.name}: over a ride`).toContain(art.address);

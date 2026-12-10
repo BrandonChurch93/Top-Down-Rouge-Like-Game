@@ -40,6 +40,9 @@
 // GROWN BY 2b, MEASURED (runner 4, Dec 10, 2026, 11:45 AM MT, this file alone over 54008e81): 12 tests, 9 red (1,
 // 2 and 2b in the four windows), the 3 guards green. With the same trial of one line (NOT committed): 2b told
 // the land's picture on the upright phone alone; wide, ipad and phoneSideways told none.
+// CURED on the app builder's lend (runner 4, Dec 10, 2026): 1 and 2 by the line of `laidWhole` (412e46a5); 2b by
+// `wonGround` of src/ui/menu-pictures.ts, by which src/ui/compose.ts lays this one bleeding ground over a ride
+// as well. The lines above stand as what was measured before each.
 // NOT HELD HERE, each the page's (no test of Node loads the painter's fetch): "fetched when the screen opens and
 // NOT held through the ride"; "or it has not come, the stand-in stays". A look is not held: working looks.
 // Every id is read (the files' own pictures, the pack's own rows, the data's mounts and lands); none is typed.
