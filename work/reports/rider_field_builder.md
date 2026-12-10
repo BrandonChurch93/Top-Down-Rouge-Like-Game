@@ -1,3 +1,95 @@
+## Dec 10, 2026, 8:45 AM MT: ONE CLAUSE OF ROW O1940 (THE IDLE RULE): THE LEAD POINT OF A GLIDING KNIGHT IN A PACK FLANKER'S PURSUIT, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
+
+Branch `agent/rider-field-rows`, over bf30755968326fb657194ca86566e5e45454a7ae (O2452, listed by the lead 7:54 AM),
+main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. The test: fdc17cec5c5ee47d163353d1d7a7ee2eee711501
+(tree bea79e8eaeb84ebd831130c583b18785a4732461). Paths since bf307559 (MEASURED, `git diff --cached --name-status`
+before the commit): A tests/sim/rider/flanker-glide-ride.test.ts (10 tests); this report. No rule moved, no file of
+src/ touched. WHAT A PLAYER SEES: nothing new. src/data/MANIFEST.json NOT moved; no stored ride moved (MEASURED below).
+
+### How the row was chosen (rule 24 (6); the lead's idle rule)
+
+Read in the keeper's rev 243 and left: O823 (the lords' corners end with the box as what hurts: a rule's change in
+the lords' files, not tests alone); O969 (a line the enemies' builder owes the lead); O1041, O2333, O1520 (each its
+owner's own cure or run). O1940 is the contract's builder's; its journal names "the lead point of a gliding knight"
+not held, and the glide is my code. Asked of him direct; his YES, Dec 10, 7:58 AM MT: "one test file of your own
+under tests/sim/rider/, tests alone ... The arrival order and the Cut-in's lock stay mine. A red goes to me and to
+the enemies' builder before any cure." His bed is imported read-only; no file of his or of the enemies' is touched.
+A SLIP OF MINE: my asking line to him bears 7:50 AM, a stamp written without a clock read; the read time was 7:47 AM
+(said to the keeper at 7:47 AM).
+
+### The plan
+
+`game-plan/ENEMIES-behaviours.md` l.125: "Use the rider's velocity over `flanker_lead_time_s` 0.40 s, with lead
+capped at `flanker_lead_cap_L` 1.25 L. Approach that point from a `flanker_side_offset_L` 0.85 L on the side
+assigned at spawn". `game-plan/BALANCE-feel.md` l.262: "`rider_stop_s = 0.06 s` (`4` fixed ticks) to halt".
+kit/addenda/046, rule 4: "The cost: the glide of his stop after a roll, `rider_stop_s` at most, goes the kept way."
+So in the steps between his let-go and his rest the knight has a velocity, smaller each step, and the point a Pack
+Flanker cuts for lies ahead of him by that velocity over the lead time: not the point of his full ride, and not
+the knight himself.
+
+### The test (tests/sim/rider/flanker-glide-ride.test.ts), a clause a test, and what it MEASURED
+
+The bed's first level, seed the bed's first, a view of 1 by name, the knight kept alive: a scout stands until two
+Pack Flankers are on the screen (tick 3620 by the test's print); 24 lifts from that step, 8 ways by rolls of 0, 1 and
+rider_stop_s + 1 samples of a quarter turn; one twin. A step of the world is read where a Pack Flanker stood farther
+than flank_near_L from him. MEASURED by the test's own prints in the gate's run on fdc17cec, below (and before the commit, the same file
+alone: 10 passed, 72.01 s):
+- the glide is 3 steps (rider_stop_s less the step he stands on) in all 24 rides; the point lies 1.2, 0.8, 0.4 L
+  ahead of him in them, after 1.25 L (the cap) of his full ride;
+- 16 rides not kept: 96 steps of Pack Flankers in the glides, 86 straight for a side of the point of his velocity
+  of that step, 10 elsewhere; 8 rides kept: 48 steps, 48 straight, 0 elsewhere;
+- every body in clear pursuit (straight for a side of the point on his last step before any turn; 1 or 2 a ride) is
+  straight for the point at every step of the glide: 126 steps, 0 else. The 10 elsewhere are one Gargoyle Hound in
+  four rides, turned aside before the glide began: STATED by a probe not kept, a Boar Raider 0.40 L off it;
+- 0 steps of any glide head for a side of the point of his full ride, 0 for a side of the knight himself;
+- after a roll not kept the point lies along the way he rode (86 of 86), 0 along the roll's; after a kept turn along
+  the turn's (48 of 48), 0 along the ride's;
+- THE RED CONTROL, the twin: the real enemies' move handed a knight of no velocity (his own again after it): in the
+  glide 0 steps for the point and 6 for a side of himself (the hearing ride of the same way: 3 and 0); riding, 0 and
+  38 (35 and 0). So the clauses are held by the rule and not by the reading;
+- while he rides: 582 of 596 and 291 of 298 steps straight for the point, his full speed at the cap;
+- no Pack Flanker heads for both sides in a ride; the bed's guards find no fault in the 24 rides.
+
+### MY PICKS inside the piece (rule 24 (1)); none is a gap of the plan, no mark laid
+
+1. The first form of the l.125 clause ("in every glide more steps head for the point than elsewhere") was RED by
+   itself in one ride of 24, 3 to 3. NOT A FINDING OF THE RULE, by my reading: the 3 are a body stepping round
+   another, and it did so before the glide. I did not loosen it to a sum alone: the clause now names the bodies in
+   clear pursuit and holds EVERY step of theirs, with the sum over all rides beside it. No mail was sent of it (it
+   is the test's wording, not a clause of the plan red by itself).
+2. Bodies inside flank_near_L are not read: there the code heads for the knight himself, the enemies' builder's own
+   PICK (src/sim/enemies/index.ts, goal), not this clause.
+3. The red control is made on my side of the line (a twin of the modules in the test), because the reader is the
+   enemies' file and is not mine to turn, even for a trial.
+
+### THE GATE on fdc17cec, MEASURED, alone (nothing beside it on my machine), 8:07:44 to 8:43:43 AM MT
+
+Disk 12,584 MB free at its start and end. The bar GIT_NO_LAZY_FETCH=1 stood before the git calls alone, not in the
+shell (the prober's word of 8:03 AM).
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- vitest (tests/sim/rider, tests/sim/field, tests/sim/boss/lords/ipad-lord-camera.test.ts, tests/no-clock.test.ts,
+  tests/engine-math.test.ts, tests/tools/picks.test.ts, tests/tools/picks-unnamed.test.ts): 140 files, 2,642 passed,
+  0 failed, 0 skipped, 1 expected fail, exit 0, 798.00 s.
+- `npm run build`: exit 0. `node tools/skips.mjs --check`: PASS, 149 of 149.
+- `node tools/replay.mjs`: 23 of 23 equal at every checkpoint and at the end; the 23 end hashes equal those of the
+  run on c7d2c3b9 (by `cmp` of the two sorted lists).
+- `node tools/picks.mjs --check` (read-only): 3 marks not in the lead's file, the same 3 as at bf307559; none new.
+NOT RUN: the whole `npm test` (my folders and the six files named, not the whole list); the bots; the play proof;
+any page in a browser. UNKNOWN: a tougher Pack Flanker's lead time in a glide (none came in these rides); the cap
+inside a glide (never met: his first step of it is under the cap); a real thumb.
+
+### NOT HELD by this file, left on the row
+
+A Pack Flanker inside flank_near_L; a tougher Pack Flanker; "alternating members by arrival order" and the Cut-in's
+lock (the contract's builder's); lands 2 to 8; a real thumb, which no test can hold.
+
+### Also since the last entry
+
+- The lead's word of 7:54 AM: bf307559 is listed; my pick of O2452 stands. His question of the role bosses' helpers:
+  STATED by my read of `game-plan/ENEMIES-bosses.md` (every line with the word helper; l.101 to l.111 whole): no line
+  gives them the rule of ENEMIES-lords.md l.41; no row named, said to the keeper at 7:54 AM.
+- O2013, my part, said to the keeper at 7:47 AM: no test of mine plays a stored ride against its file (MEASURED by rg).
+
 ## Dec 10, 2026, 7:42 AM MT: ROW O2452 OF THE KEEPER'S LIST (THE IDLE RULE): A LORD'S HELD HELPER AGAINST THE MOUNT: WEIGHED, LEFT AS BUILT BY MY PICK, HELD BY A TEST
 
 Branch `agent/rider-field-rows`, over 9f86f7b4b763490da99099ba95f6a913683e403e (RiderFieldSweep, taken by the lead
