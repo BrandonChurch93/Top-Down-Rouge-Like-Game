@@ -3,6 +3,74 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 27: MAIN 817cc4b7 UNDER MY LINE, AND THE JUDGED RIDER OF LAND 7 (Dec 10, 2026; written 2:26 AM MT, the clock read)
+
+No file of the game is touched by me in this section. `src/data/MANIFEST.json` is the same blob on my head and on
+main 817cc4b7: the merge brings main's data set (1a474400) and stored rides, I moved none.
+
+### 1. The merge (the lead's LD7Q, 1:08 AM MT Dec 10: "merge it under your line only where ... your next piece needs it")
+
+Commit 661d526162d5f20aab70df3d4036cd6e7749a0be (parents 804896be, 817cc4b7), pushed 1:22 AM MT, not handed in by
+itself. My next piece (SOUND 50, in work/reports/core_math_builder.md) rides today's rules, so it needs main. Two
+clashes closed by hand:
+
+- `tests/tools/skips.list.ts`: main's rows taken; six rows stay out (la2 level-4-ride D2, la3
+  first-meetings D3 twice, la6 first-meetings D2, la7 first-meetings D1, la7 queen-helpers D2); my notes kept. 154
+  rows. MEASURED: `node tools/skips.mjs --check` exit 0.
+- `work/reports/enemies_builder.md`, NOT MINE: both sides kept whole, the section of 8:18 PM of my side first, no
+  line written by me. Said to the lead in the mail of this head.
+
+MEASURED on the merge, each run alone and niced: `npx tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest run
+tests/lands/la7 tests/tools/skips.test.ts` 17 files, 718 passed, 134.39 s, exit 0; `npx vitest run tests/sound
+tests/engine-math.test.ts tests/no-clock.test.ts` 25 files, 446 passed, 315.90 s, exit 0; `npm run build` exit 0.
+Under LA7_SAY 188 of 190 printed lines are the same as on 804896be; two moved with main's rules and no test of mine
+moved with them: one ride of the Giant on LA7.2 (seed 20261202, its blows) and one place of a snare in huntsman-snap
+on LA7.6.
+
+The lead's ld7p (10:32 PM MT Dec 9), done then and written here: the boss builder's J 106 (7605e4d1) merged on a
+scratch tree, nothing pushed; the six loops of the land rode THE SAME, and only the printed list of bossOpen in
+giant-loop moved (210 events to 144). The finding of one step at the end of the Runner's escapes went to the keeper
+in one line at 10:33 PM MT Dec 9.
+
+### 2. The judged set of land-7 is red by its RIDER, not by the land's pace (the lead's ld7r, 1:40 AM MT; ruled in ld7s, 1:51 AM MT)
+
+The capture builder's trial (his mail of 1:42 AM MT, STATED): `node tools/judged.mjs --set land-7 --tries 20` on
+24315943 finds no seed; the rider `expected` dies on LA7.1 in 7 rides of 7 and on LA7.5 in 32 of 32.
+
+STATED, read at the source: `tools/lib/judged-ride.mjs` l.74 (the same file on 24315943 and on my tree, by cmp)
+starts its rider by `bots.riderStart(ask.rider, { level, view, modelWay: false, data })`: no `banked`, no
+`buyOrder`. `bots/riders.ts` l.193 to l.195 reads `banked ?? 0`, so the judged `expected` holds no rank and no
+Revive in any land: he is the rider `none` under another name. `bots/command.ts` l.399 to l.401 hands him the gold
+his land is come to with (`readLandArrival`); the judged tool does not.
+
+MEASURED, 1:43 to 2:25 AM MT, each run alone and niced, on my head 5a709bb1 (main 817cc4b7 and one test file of the
+sound), data set 1a474400, wide window, the model's seeds 0 to 9, `node bots/run.mjs --level L --seeds 10 --rider
+R`, every run exit 0 ("bots: PASS 10 of 10 rides reached an end without error"); the start of each ride read from
+its replay file:
+
+| Level | Rider | What he holds | Clears | 95% interval | The ends, in steps | The plan's band (BALANCE.md) |
+|---|---|---|---|---|---|---|
+| LA7.1 | expected | 42 ranks, the Revive (165,392 gold banked) | 10 of 10 | 72.2 to 100.0 | clear at 38,457 to 44,572 | l.45: 90% or more; reads met |
+| LA7.1 | none | no rank, no Revive | 0 of 10 | 0 to 27.8 | death at 7,298 to 23,623 | l.45: may be near 0 |
+| LA7.5 | expected (the land's gold alone) | 42 ranks, the Revive | 8 of 10 | 49.0 to 94.3 | 8 clears at 42,326 to 53,362; deaths at 10,835 and 31,551 | l.47: 55 to 85% for the land mean; reads met |
+| LA7.5 | none | no rank, no Revive | 0 of 10 | 0 to 27.8 | death at 8,683 to 25,357 | l.47: near 0 |
+
+So the land meets the plan's own rows for the rider the plan means, and the rider with nothing dies as the plan says
+he may. The model prints no cell for LA7.1 or LA7.5 (the tables say so); its campaign row of Land 7 reads L1 100 and
+L5 78 (BALANCE.md l.515). On LA7.5 the command says its `expected` is not the plan's whole rider: he holds the
+land's gold and nothing of levels 1 to 4. Chests of the expected rider: LA7.1 a median of 6 a clear (least 5, most
+6), LA7.5 6 (least 4, most 7).
+
+A CORRECTION of my first line to the lead (1:48 AM MT): I wrote 171,550 gold before Land 7, read from BALANCE.md
+l.514; the command rides the corrected copy's 165,392 (research/round8/model/balance_model_corrected_output.txt
+l.16), which buys 42 ranks, not the 43 of BALANCE.md l.515. The two tables differ; which stands is no question of
+mine and I mark nothing.
+
+RULED by the lead (ld7s): the rider's start in the judged tool, not the land's pace; no row of the land and no
+number of the plan moves; the cure is the capture builder's, in his tool. Nothing of mine changes. NOT RUN: the
+judged command itself; any window but the wide; any seed of the bed (the command rides the model's seeds); the whole
+npm test.
+
 ## LAND-7 26: THE RUNNER'S LOOP ON THE REAL LOOP (Dec 9, 2026; written 10:25 PM MT, the clock read)
 
 One new file of mine, `tests/lands/la7/runner-loop.test.ts`, and this record. No file of the game is
