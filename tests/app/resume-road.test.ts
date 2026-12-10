@@ -299,7 +299,7 @@ describe('OWED O1360, H4 l.125, I7 l.197, J23 l.229: Resume', () => {
     expect(hashState(now)).toBe(hashState(kept));
     expect(now.gold.collected).toBe(state.gold.collected);
     expect(now.clock.wave).toBe(state.clock.wave);
-    expect(now.cards).toEqual(kept.cards);
+    expect(now.charges).toEqual(kept.charges);
     expect(at.core.screen().id).toBe('pause');
     expect(at.saves.rides()).toBe(rides);
     expect(at.core.store.runsStarted()).toBe(started);

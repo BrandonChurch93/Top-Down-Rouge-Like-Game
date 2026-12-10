@@ -26,7 +26,7 @@ import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
-import { barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
+import { barKindAhead, barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
@@ -34,7 +34,7 @@ import { pctOf } from '../ui/chest-extras';
 import type { FormsState } from './forms';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
-import { buildModules, createSim, frame, frameRules } from './rules';
+import { buildModules, createSim, frame, frameRules, resumeSim } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
@@ -66,13 +66,19 @@ import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
-import type { Saves } from './save/index';
+import type { RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
+import { ABANDONED } from '../ui/binders/main_menu';
+import { UNREADABLE } from '../ui/binders/resume_panel';
+import type { SavedRun } from '../ui/binders/fixtures/account';
+import { rideDeed } from '../ui/binders/g2/ride';
+import type { Ride } from '../ui/binders/g2/ride';
+import { shownItem } from '../ui/item-art';
 import { LAND_REFUSED, PLATE_MOMENT, TRY_AGAIN } from '../ui/land-refused';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
@@ -433,6 +439,15 @@ const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
 const ASKED = 'asked';
 const PAUSED = 'pause';
+/**
+ * THE KEPT RIDE (OWED O1360). The deeds the Resume panel and the prompt of an Abandon ask (src/ui/binders/
+ * resume_panel.ts, abandon_confirm.ts: ids of the code, never shown), and Save and leave by its control
+ * (GAME-PLAN-text.md, `run.pause.leave_save_btn`).
+ */
+const KEPT_RIDE = { resume: 'resume', abandon: 'abandon', discard: 'discard_run' } as const;
+const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
+/** What holds the wave clock while a boss's fight is on hand, its warning with it (src/sim/contract/types.ts, ClockHold). */
+const BOSS_ON_HAND: readonly string[] = ['warning', 'fight'];
 /** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
 export const BACK = 'back';
 /** The gear of the Title and of Main, and the screen it opens. */
@@ -498,6 +513,18 @@ export function createCore(options: CoreOptions): Core {
   let bindings: Bindings = {};
   /** The Settings stand over the paused run: they were opened from Pause, and Back from them returns to it. */
   let aside = false;
+  /**
+   * SAVE AND LEAVE ON ITS WAY (OWED O1360; exact-rules l.103, G6: "If that write fails, stay frozen on the
+   * Leave screen"): the write the press asked of the save, and the save's answer once it has come (null
+   * until then). While it stands the ride takes no press and the rules no step; the step that finds the
+   * answer leaves for Main where the store took the checkpoint, and lets the Leave screen take presses again
+   * where it did not.
+   */
+  let parting: { saved: boolean | null } | null = null;
+  /** The ride on hand was taken up from the save (Resume): it holds no record of the inputs before, and gives no replay file. */
+  let takenUp = false;
+  /** The ride the save offers as the screens tell it, with the save's mark it was read at (`toldRun`). */
+  let toldAt: { mark: number; run: SavedRun | typeof UNREADABLE | null } | null = null;
   /** The run last settled by this page: the id of its receipt, where the save wrote one. The Victory showing is its. */
   let settledRun: string | null = null;
   /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
@@ -764,14 +791,17 @@ export function createCore(options: CoreOptions): Core {
     packThings = null;
     packs?.runEnds();
   }
-  function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
+  /** `taken`: the ride is not made new but taken up as the save kept it (`takeUp`); no ride is counted for it. */
+  function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string, taken?: Sim): void {
     endPacksRun();
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
     sinceEnd = null;
     riseSteps = null;
     chestLessonStood = false;
-    sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
+    sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
+    takenUp = taken !== undefined;
+    parting = null;
     ours = false;
     last = { start: structuredClone(start), capRow };
     ui = runUi();
@@ -789,10 +819,12 @@ export function createCore(options: CoreOptions): Core {
     relay = null;
     skipOwed = false;
     chestShow = null;
-    bar = barMemoAtStart(data.level(start.level).fights);
+    // The bar told: a new ride's first; a ride taken up, the one on hand or ahead where it stands (src/ui/hud-top.ts).
+    bar = taken === undefined ? barMemoAtStart(data.level(start.level).fights)
+      : { told: barKindAhead(data.level(start.level).fights, taken.state.boss === null ? null : taken.state.boss.fight, taken.state.fightsDone), owedSince: null };
     cues.reset();
     rowsUnder.reset();
-    store.countRun();
+    if (taken === undefined) store.countRun();
     sounds.runBegins(start);
     core.onRun?.();
   }
@@ -907,16 +939,152 @@ export function createCore(options: CoreOptions): Core {
     void saves.beginRun(sim.state);
   }
 
+  // THE KEPT RIDE (OWED O1360, the lead's sb10 and sb11 of Dec 10, 2026; game-plan/GAME-PLAN-exact-rules.md
+  // l.103, G6; l.112 to l.115; l.125, H4; l.129, H6; l.135, H9; l.197, I7; game-plan/SCREENS-menus.md l.578,
+  // l.579). The save offers the ride as the store holds it (`Saves.run`), and whether this page may take it up
+  // (`Saves.canResume`); the screens ask by three deeds and by Save and leave.
+  /** Save and leave may be pressed: the ride on hand is the profile's and this page writes it (l.129, H6). */
+  const leaveSaves = (): boolean => saves !== null && ours && sim !== null && !readsOnly();
   /**
-   * The account as the screens read it. With a save: the save's own, and no ride saved (NOT DONE: Resume is on
-   * no road yet, and exact-rules l.145, I3, forbids pointing the player at a Resume that leads nowhere).
+   * SAVE AND LEAVE (l.103, G6: "writes the current paused checkpoint and opens Main without banking or ending
+   * anything"). PICK (the same line: "If that write fails, stay frozen on the Leave screen ... and a route
+   * back to Pause; do not claim the run is saved or discard it"): the rules are told nothing, so the Leave
+   * screen stands as it stood whatever the store answers; the checkpoint written is the rules' last (the
+   * Pause's own, `sim.saved()`), by the save's own door; the page leaves for Main at the step that finds the
+   * store took it (`stepRules`), and not before.
+   */
+  function saveAndLeave(): Taken {
+    if (saves === null || sim === null || !leaveSaves()) return 'none';
+    const asked: { saved: boolean | null } = { saved: null };
+    parting = asked;
+    void saves.checkpoint(sim.saved(), PAUSED).then((answer) => { asked.saved = answer.saved; }, () => { asked.saved = false; });
+    return 'screen';
+  }
+  /**
+   * RESUME (l.197, I7: "confirm returns to the correct screen under H3 and H4"). Refused on a page that reads
+   * only and where the save offers no ride this build reads (l.129, H6; l.141, I1). The level's land is asked
+   * at the press as a Ride's is (R119): the ride's own start names its level.
+   */
+  function resume(): Taken {
+    if (saves === null || readsOnly() || !saves.canResume()) return 'none';
+    const read = saves.run();
+    if (read.kind !== 'ready') return 'none';
+    const start = read.state.meta.start;
+    atPress(String(start.level), takeUp, () => structuredClone(start));
+    return 'screen';
+  }
+  /**
+   * The saved ride is the ride on hand (l.125, H4: "Resume restores the saved wave clock, health, build,
+   * position, facing, XP and gold; no offline simulation"): the state the store holds, read anew and so this
+   * page's own, wrapped by the rules' own door (src/sim/loop/sim.ts `resumeSim`: no module's init runs and
+   * nothing is drawn). No ride is counted and none begun in the save: the ride under way there is this one, and
+   * its checkpoints are the profile's again. What the page tells first: the window as it stands, and a stick
+   * and a facing at rest (l.195, I6: "always clear stale input"). NOT DONE here, the rules' own: what H4 asks
+   * of the world at the first live step (the saved bodies at the screen's edge, a boss's warning played again).
+   */
+  function takeUp(): void {
+    if (saves === null || readsOnly()) return;
+    const read = saves.run();
+    if (read.kind !== 'ready') return;
+    let taken: Sim;
+    try { taken = resumeSim(read.state, modules(), { data }); } catch { return; }
+    const { start, seed, capRow } = read.state.meta;
+    begin(start, seed, capRow.name, undefined, taken);
+    if (packs !== null) packThings = packs.runStarts();
+    ours = true;
+    steering = { x: 0, y: 0 };
+    facing = undefined;
+    held.push(viewInput(), { type: 'steer', x: 0, y: 0 }, { type: 'face' });
+  }
+  /**
+   * The saved ride is ended and paid (l.115: "Abandon | Death share only ... | Main menu with receipt, or a
+   * fresh ride if explicitly confirmed as Abandon-and-ride"; l.127, H5: one receipt). PICK (l.103, G6: "saved
+   * Abandon uses gold in the saved checkpoint", and no line names how the end is reckoned): the rules end it
+   * themselves, by their own End the run on the state the store holds (one step of a ride taken up from it:
+   * Pause where none stands, the prompt asked and confirmed), so what is paid is what the field banks (`settleRun`)
+   * and the receipt holds the rules' own report; its route is theirs, `endRun` (the rules name no route of an
+   * Abandon). Nothing of this page's ride on hand is touched. The gold the receipt added, or null where
+   * nothing was settled: a page that reads only, no ride that reads, a state the rules did not end.
+   */
+  function settleKept(): number | null {
+    if (saves === null || readsOnly() || !saves.canResume()) return null;
+    const read = saves.run();
+    if (read.kind !== 'ready') return null;
+    let ended: Sim;
+    try { ended = resumeSim(read.state, modules(), { data }); } catch { return null; }
+    const state = ended.state;
+    ended.step([...(state.run.pause === null ? [{ type: PAUSED } as InputBody] : []), { type: 'prompt', prompt: 'endRun', answer: 'ask' }, { type: 'prompt', prompt: 'endRun', answer: 'confirm' }]);
+    if (state.run.end === null) return null;
+    void saves.settle(settlementOf(state, state.run.end));
+    return saves.account().receipts[read.runId]?.gold ?? null;
+  }
+  /**
+   * ABANDON confirmed (SCREENS-menus.md l.579: "Confirm from Resume goes to Main with the receipt; confirm
+   * from Ride starts the requested ride"). From Resume: Main stands with the receipt in the card's room, and
+   * its way back is the Title (no screen of the ride abandoned is a way back). From a Ride: the land of the
+   * ride asked is asked at this press (R119), and the saved ride is settled only when the new one begins, so
+   * a land that does not load loses nothing.
+   */
+  function abandon(view: unknown): Taken {
+    const asked = view as { road?: string; ride?: Ride } | null | undefined;
+    if (saves === null || readsOnly() || !saves.canResume() || asked === null || asked === undefined) return 'none';
+    if (asked.road === 'ride') {
+      if (asked.ride === undefined) return 'none';
+      const deed = rideDeed(asked.ride);
+      atPress(String(deed.level), () => { if (settleKept() !== null) ride(false, deed); }, () => startOf(false, deed));
+      return 'screen';
+    }
+    const amount = settleKept();
+    if (amount === null) return 'none';
+    trail = [stop('title', titleMoment())];
+    const road = roads.main_menu!;
+    stand('main_menu', road, seen('main_menu', road, { receipt: { key: ABANDONED, amount } }), null);
+    return 'screen';
+  }
+
+  /**
+   * The ride a state holds, as the menus tell a saved ride (src/ui/binders/fixtures/account.ts, SavedRun):
+   * where it stood, its wave clock, what it carries in the order of its slots, each by the item its slot is
+   * shown by under Pause (src/ui/item-art.ts), and what an Abandon keeps of it: the death share of the gold
+   * collected, rounded down once, as the rules' field pays an End the run (src/sim/field/index.ts `settleRun`;
+   * exact-rules l.103, G6: "saved Abandon uses gold in the saved checkpoint"; SCREENS-menus.md l.579).
+   * PICK (exact-rules l.125, H4: "If a boss or lord fight was in progress ... Show on Resume if a boss will
+   * restart"; "A cleared boss does not restart"): a fight is in progress while the wave clock is held by its
+   * warning or by the fight itself.
+   */
+  function shownRun(read: RunRead): SavedRun | typeof UNREADABLE | null {
+    if (read.kind === 'none') return null;
+    if (read.kind !== 'ready') return UNREADABLE;
+    const state = read.state, land = landCode(state.meta.level.land);
+    if (land === null) return UNREADABLE;
+    const carried = (slots: State['build']['weapons']): SavedRun['weapons'] => slots.map((slot) => ({ id: shownItem(slot), rank: slot.rank }));
+    return {
+      land, level: state.meta.level.level, clock: state.clock.wave, atBoss: BOSS_ON_HAND.includes(state.clock.held),
+      weapons: carried(state.build.weapons), relics: carried(state.build.relics),
+      kept: Math.floor(state.gold.collected * data.number('gold_kept_on_death')),
+    };
+  }
+  /**
+   * The saved ride the screens show (OWED O1360; exact-rules l.141, I1: "Do not show Resume if no usable run
+   * exists"; l.135, H9: a ride this build cannot read is kept, told as such, and discarded on purpose alone).
+   * The ride under way on this page is none: its Pause is its own screen. What the save offers is read where
+   * the save's mark has moved, and not at every picture (`Saves.run` reads the whole record).
+   */
+  function toldRun(): SavedRun | typeof UNREADABLE | null {
+    if (saves === null || (ours && sim !== null)) return null;
+    const mark = saves.runMark();
+    if (toldAt === null || toldAt.mark !== mark) toldAt = { mark, run: shownRun(saves.run()) };
+    return toldAt.run;
+  }
+  /**
+   * The account as the screens read it. With a save: the save's own, with the ride the save offers (`toldRun`).
    * Without: what is kept in memory, the rides begun (a returning profile has begun one at the least), no ride saved.
    */
   function account(): Kept {
     if (saves !== null) {
       // A Title shown as a returning profile's from outside (openScreen, openLive) reads as one that has ridden.
       const own = saves.account();
-      return { ...own, rides: store.hasSave() ? Math.max(own.rides, ONE_RIDE) : own.rides, run: null };
+      return { ...own, rides: store.hasSave() ? Math.max(own.rides, ONE_RIDE) : own.rides, run: toldRun() };
     }
     return { ...kept, rides: store.hasSave() ? Math.max(kept.rides, store.runsStarted(), ONE_RIDE) : emptyKept().rides, run: null };
   }
@@ -1098,6 +1266,13 @@ export function createCore(options: CoreOptions): Core {
       store.setHasSave(false);
       return true;
     }
+    if (deed.type === KEPT_RIDE.discard) {
+      // DISCARD RUN, confirmed (exact-rules l.135, H9: "a deliberate discard with no invented run value"): the
+      // ride goes from the store, and nothing is paid. A page that reads only discards nothing (l.129, H6).
+      if (saves === null || readsOnly() || !saves.hasRun() || (ours && sim !== null)) return false;
+      void saves.discardRun();
+      return true;
+    }
     if (deed.type === RESET_KEYS) {
       const { [String(deed.device) as keyof Bindings]: _gone, ...rest } = bindings;
       void _gone;
@@ -1147,6 +1322,9 @@ export function createCore(options: CoreOptions): Core {
           atPress(String(deed.level), () => ride(first, deed), () => startOf(first, deed));
           return 'screen';
         }
+        // The kept ride's two deeds that lead to a ride or to Main by their own roads (OWED O1360).
+        if (step.deed.type === KEPT_RIDE.resume) return resume();
+        if (step.deed.type === KEPT_RIDE.abandon) return abandon(view);
         if (!done(step.deed)) return 'none';
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
@@ -1217,6 +1395,8 @@ export function createCore(options: CoreOptions): Core {
   function send(body: InputBody): Taken { held.push(body); return 'input'; }
 
   function actInRun(control: string, state: State): Taken {
+    // Save and leave is on its way to the store: the Leave screen stands frozen and takes no press (l.103, G6).
+    if (parting !== null) return 'none';
     const run = state.run;
     const overlay = run.overlay;
     if (run.end !== null) {
@@ -1288,7 +1468,9 @@ export function createCore(options: CoreOptions): Core {
         }
       }
       if (stage === 'leave') {
-        // Save and leave shows dim in Phase 1 (the manager's ruling: checkpoints are in memory): it takes no press.
+        // Save and leave: live on a ride of the profile that this page writes (`saveAndLeave`); on every other
+        // ride it shows dim and takes no press (a ride with no save has nowhere to be kept).
+        if (control === SAVE_AND_LEAVE) return saveAndLeave();
         if (control === 'run.pause.leave_end_btn') return send({ type: 'prompt', prompt: 'endRun', answer: 'ask' });
         if (control === 'run.pause.leave_cancel') return send({ type: 'prompt', prompt: 'leave', answer: 'cancel' });
         return 'none';
@@ -1590,6 +1772,8 @@ export function createCore(options: CoreOptions): Core {
     const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
     if (step === null || step.kind !== 'deed') return false;
     if (step.deed.type === DEED.ride || step.deed.type === DELETE_ALL) return true;
+    // The kept ride is not taken up, abandoned or discarded by a page that reads only (l.129, H6).
+    if ((Object.values(KEPT_RIDE) as string[]).includes(step.deed.type)) return true;
     return step.deed.type !== RESET_KEYS && change(account(), step.deed) !== null;
   }
 
@@ -1690,6 +1874,15 @@ export function createCore(options: CoreOptions): Core {
     // The loop threw in a ride: the rules take no more steps on this page.
     if (halted) return false;
     if (sim === null) return false;
+    if (parting !== null) {
+      // Save and leave: frozen until the store has answered. It took the checkpoint: the ride is the store's
+      // and no longer this page's, and Main opens with nothing banked and nothing ended. It did not: the Leave
+      // screen stands and takes presses again, the ride neither claimed saved nor discarded (l.103, G6).
+      if (parting.saved === null) return false;
+      const saved = parting.saved;
+      parting = null;
+      if (saved) { ours = false; leaveRun(); return false; }
+    }
     const state = sim.state;
     // The run has ended: the results stand and the rules take no more steps. The death moment is counted by the
     // steps the loop would have taken (kit/addenda/012 rule 4): one a call, as the gate counts one a step.
@@ -2325,7 +2518,13 @@ export function createCore(options: CoreOptions): Core {
       if (told && noPause && sim !== null && sim.state.run.pause !== null && sim.state.run.end === null) ui.selfPause = { seconds: frameS, tick: stalledAt };
       return carry;
     },
-    ui: () => ui,
+    ui: () => {
+      // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
+      // stands at the asking, and no key where it may not.
+      const facts = ui as RunUiFacts & { leaveSaves?: boolean };
+      if (leaveSaves()) facts.leaveSaves = true; else delete facts.leaveSaves;
+      return ui;
+    },
     fading,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
     state: () => (sim === null ? null : sim.state),
@@ -2333,7 +2532,8 @@ export function createCore(options: CoreOptions): Core {
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
     slotsUnder: () => rowsUnder.strengths(),
     stateHash: () => (sim === null ? null : sim.hash()),
-    replay: () => (sim === null ? null : sim.replay()),
+    // A ride taken up from the save gives no replay file (src/sim/loop/sim.ts: it holds no record of the inputs before).
+    replay: () => (sim === null || takenUp ? null : sim.replay()),
     soundCounts: () => sounds.counts(),
     standInCards: () => options.modules === undefined && xpIsStandIn(buildModules()),
   };

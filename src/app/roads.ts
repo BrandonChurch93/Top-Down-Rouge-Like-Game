@@ -4,7 +4,10 @@
 // (src/app/core.ts); nothing here holds a state. A screen with no row here is not on the road: a step that
 // names it is refused. The Settings are the core's own (their view is the store's values).
 import type { Step } from '../ui/road';
+import { openLevel, rideOf } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
+import type { Ride } from '../ui/binders/g2/ride';
+import * as abandon from '../ui/binders/abandon_confirm';
 import * as buy from '../ui/binders/buy_confirm';
 import * as achievements from '../ui/binders/codex_achievements';
 import * as armoury from '../ui/binders/codex_armoury';
@@ -19,6 +22,7 @@ import * as won from '../ui/binders/mount_won';
 import * as outfitter from '../ui/binders/outfitter';
 import * as refund from '../ui/binders/refund_confirm';
 import * as remap from '../ui/binders/remap_keys';
+import * as resume from '../ui/binders/resume_panel';
 import * as stable from '../ui/binders/stable';
 import * as store from '../ui/binders/store';
 import * as title from '../ui/binders/title';
@@ -65,6 +69,14 @@ function held<V>(first: (where: Where) => V, press: (view: V, control: string, w
 }
 
 /**
+ * What the prompt of an Abandon stands on: its view, and on the road of a Ride the ride that was asked
+ * (src/ui/binders/g2/ride.ts, `rideStep`: the prompt is opened `with` its road and that ride), which the
+ * core begins once the saved one is settled (game-plan/SCREENS-menus.md l.579: "confirm from Ride starts the
+ * requested ride").
+ */
+export type AbandonAsked = abandon.AbandonView & { ride?: Ride };
+
+/**
  * The moment the Loadout stands on. STAND-IN: the Loadout's file names no moment of a view (its two composed
  * moments are one screen, with the focus on RIDE OUT in the second), so the road shows the one it showed before.
  */
@@ -85,6 +97,30 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   buy_confirm: row(buy, (view, where) => buy.momentOf(view, where.moments)),
   refund_confirm: row(refund, (view) => refund.momentOf(view)),
   mount_won: row(won, (view, where) => won.momentOf(view, where.moments)),
+  // THE KEPT RIDE (OWED O1360; game-plan/SCREENS-menus.md l.578, l.579; GAME-PLAN-exact-rules.md l.197, I7).
+  // The saved ride is the account's `run` as the core hands it (src/app/core.ts, `account`): the ride whole,
+  // or the panel's own word for a ride this build cannot read (l.135, H9). The views are read off the account
+  // at every standing, so a way back shows the ride as the save then holds it. With no ride to show there is
+  // no view, no moment and no press: the screen is not opened.
+  resume_panel: {
+    view: (account): resume.ResumeView | null => {
+      const run = rideOf(account) ?? (account.run === resume.UNREADABLE ? resume.UNREADABLE : null);
+      return run === null ? null : { wallet: account.gold, open: openLevel(account), run };
+    },
+    press: (view, control) => (view === null ? null : resume.press(view as resume.ResumeView, control)),
+    moment: (view, where) => (view === null ? null : resume.resumeMoment(view as resume.ResumeView, false, where.moments)),
+  },
+  // The prompt of an Abandon: only over a ride that can be told (its share is the ride's own gold; a ride
+  // that cannot be read has the panel's DISCARD RUN and no value, H9: "no invented run value").
+  abandon_confirm: {
+    view: (account, was): AbandonAsked | null => {
+      const run = rideOf(account), given = was as Partial<AbandonAsked> | null | undefined;
+      if (run === undefined || given === null || given === undefined || (given.road !== 'resume' && given.road !== 'ride')) return null;
+      return { road: given.road, wallet: account.gold, open: openLevel(account), run, ...(given.ride === undefined ? {} : { ride: given.ride }) };
+    },
+    press: (view, control) => (view === null ? null : abandon.press(view as AbandonAsked, control)),
+    moment: (view) => (view === null ? null : abandon.abandonMoment((view as AbandonAsked).road)),
+  },
   // The Codex (G3): its views are the lists' fixture until the save keeps what they read (the PICK is each file's own).
   // PICK (game-plan/SCREENS-menus.md l.586 names no entry the Armoury opens on; every composed file of it holds
   // a detail beside or under its list): with no entry chosen the Armoury stands on its first composed moment.
