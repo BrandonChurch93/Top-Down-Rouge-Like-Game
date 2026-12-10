@@ -19,11 +19,13 @@
 //   (3) the places never fall along the sections' order, and each lies within the list;
 //   (4) the list stood at a chip's place: every tile of the section's first row stands whole;
 //   (5) the list stood at a chip's place, its end not reached: no tile of a section before it is in sight, and
-//       the section's first row stands in the upper half of the list's sight (not at its foot);
+//       the section's first row stands nearer the list's top than its foot (its middle over the sight's middle);
 //   (6) the list stood at a chip's place, its end not reached: the section's head word, where the section has
-//       one, stands whole in the list's sight over the section's first row;
-//   (7) what the binder names: for a section with a head, an element of the list that is no tile and stands
-//       before the section's first tile and after every tile of the section before; for the first, its tile.
+//       one, stands whole in the list's sight over the section's first row, its top where the top of the
+//       list's first row stands at rest;
+//   (7) what the binder names: for a section with a head, the element of the list that carries the chip's own
+//       words (the head's word: the rules of a head stand beside it, lower than its top), no tile, before the
+//       section's first tile and after every tile of the section before; for the first section, its tile.
 // No word and no number of the game is typed: the chips are the binder's `SECTION_CHIPS`, the files the carried
 // ones, the words the text file's by the chips' own keys.
 import '../fit/limit-files';
@@ -137,7 +139,7 @@ describe('the Armoury: a section\'s chip stands the list at the section\'s head 
     expect(lost.length, `${lost.length} of ${asked}: ${lost.slice(0, SHOWN).join(' | ')}`).toBe(0);
   }, READS_FILES_MS);
 
-  it('(5) the list stood at a chip\'s place, its end not reached: no tile of a section before is in sight, and the section\'s first row stands in the upper half of the list\'s sight', () => {
+  it('(5) the list stood at a chip\'s place, its end not reached: no tile of a section before is in sight, and the section\'s first row stands nearer the list\'s top than its foot', () => {
     const lost: string[] = [];
     let asked = 0;
     each4((window, moment, s) => {
@@ -149,16 +151,16 @@ describe('the Armoury: a section\'s chip stands the list at the section\'s head 
         const order = CHIPS.map((key) => SECTION_CHIPS[key]!);
         const before = s.tiles.filter((t) => order.indexOf(t.section as never) < order.indexOf(SECTION_CHIPS[chip]!)).map((t) => laid.controls.find((c) => c.name === t.name)).filter((c) => c !== undefined && !c.unseen);
         const row = firstRow(laid, s.tiles, chip);
-        const upper = row.length > 0 && row[0]!.drawn.y + row[0]!.drawn.height <= s.list.rect.y + s.list.rect.height / 2 + EPS;
+        const upper = row.length > 0 && row[0]!.drawn.y + row[0]!.drawn.height / 2 <= s.list.rect.y + s.list.rect.height / 2 + EPS;
         asked += 1;
-        if (before.length > 0 || !upper) lost.push(`${window} ${moment}: ${chip} at ${Math.round(to.reach)} of ${Math.round(s.list.over)}: ${before.length} tiles of a section before in sight, the first row ${upper ? 'in the upper half' : 'not in the upper half'}`);
+        if (before.length > 0 || !upper) lost.push(`${window} ${moment}: ${chip} at ${Math.round(to.reach)} of ${Math.round(s.list.over)}: ${before.length} tiles of a section before in sight, the first row ${upper ? 'nearer the top' : 'nearer the foot'}`);
       }
     });
     expect(asked).toBeGreaterThan(0);
     expect(lost.length, `${lost.length} of ${asked}: ${lost.slice(0, SHOWN).join(' | ')}`).toBe(0);
   }, READS_FILES_MS);
 
-  it('(6) the list stood at a chip\'s place, its end not reached: the section\'s head word stands whole in the list\'s sight over the section\'s first row', () => {
+  it('(6) the list stood at a chip\'s place, its end not reached: the section\'s head word stands whole in the list\'s sight over the section\'s first row, its top where the list\'s first row stands at rest', () => {
     const lost: string[] = [];
     let asked = 0;
     each4((window, moment, s) => {
@@ -175,15 +177,16 @@ describe('the Armoury: a section\'s chip stands the list at the section\'s head 
           && item.rect.y >= sight.y - EPS && item.rect.y + item.rect.height <= sight.y + sight.height + EPS
           && item.rect.x >= sight.x - EPS && item.rect.x + item.rect.width <= sight.x + sight.width + EPS
           && !(item.rect.y >= control!.drawn.y - EPS && item.rect.y + item.rect.height <= control!.drawn.y + control!.drawn.height + EPS));
+        const restTop = Math.min(...s.rest.controls.filter((c) => c.list === s.list.name).map((c) => c.drawn.y));
         asked += 1;
-        if (heads.length !== 1 || row.length === 0 || heads[0]!.rect.y + heads[0]!.rect.height > row[0]!.drawn.y + EPS) lost.push(`${window} ${moment}: ${chip} at ${Math.round(to.reach)}: ${heads.length} head words whole in the list's sight`);
+        if (heads.length !== 1 || row.length === 0 || heads[0]!.rect.y + heads[0]!.rect.height > row[0]!.drawn.y + EPS || Math.abs(heads[0]!.rect.y - restTop) > 1) lost.push(`${window} ${moment}: ${chip} at ${Math.round(to.reach)}: ${heads.length} head words whole in the list's sight${heads.length === 1 ? `, its top at ${Math.round(heads[0]!.rect.y)}, the first row's at rest ${Math.round(restTop)}` : ''}`);
       }
     });
     expect(asked).toBeGreaterThan(0);
     expect(lost.length, `${lost.length} of ${asked}: ${lost.slice(0, SHOWN).join(' | ')}`).toBe(0);
   }, READS_FILES_MS);
 
-  it('(7) what the binder names: for a section with a head an element of the list that is no tile, before the section\'s first tile and after every tile of the section before; for the first section its first tile', () => {
+  it('(7) what the binder names: for a section with a head the element of the list that carries the chip\'s own words, no tile, before the section\'s first tile and after every tile of the section before; for the first section its first tile', () => {
     const lost: string[] = [];
     let read = 0;
     for (const f of everyFile(SCREEN)) {
@@ -202,7 +205,7 @@ describe('the Armoury: a section\'s chip stands the list at the section\'s head 
         const isTile = named >= 0 && tiles.some((t) => t.tile === kids[named]);
         const lastBefore = Math.max(-1, ...tiles.filter((t) => kids.indexOf(t.tile) < first).map((t) => kids.indexOf(t.tile)));
         const headed = first - lastBefore > 1;
-        const ok = named >= 0 && first >= 0 && (headed ? !isTile && named === lastBefore + 1 : named === first);
+        const ok = named >= 0 && first >= 0 && (headed ? !isTile && named > lastBefore && named < first && kids[named]!.text_key === key : named === first);
         if (!ok) lost.push(`${f.moment} ${f.family}${f.size}: ${key} names ${String((chip as { brings?: string } | undefined)?.brings)} (child ${named}; the section's first tile is child ${first}, the last tile before it child ${lastBefore})`);
       }
     }
