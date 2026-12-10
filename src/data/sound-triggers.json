@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2186,
+    "lines": 2192,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -10494,6 +10494,30 @@
       },
       {
         "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
         "trigger": "app.screen"
       }
     ],
