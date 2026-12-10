@@ -137,6 +137,57 @@ describe('freePlace where the ground between a raised solid and a wall is narrow
       }
     });
 
+    it(`level ${level} (${SHAPE_OF.get(level)}): at every wall of the level a thing that lay to one side of the solid's middle goes along the wall to that side, against the wall still: the nearest of the ways`, () => {
+      const f = fieldFixture({ level: levelId({ land: LAND, level }) }, {}, BED_SEEDS[0]);
+      const b = f.state.field.bounds as Bounds;
+      const clear = wayClear(f.ctx);
+      const ground = clear / TWO;
+      // Each wall by its face, the way out through it, and whether it runs along x (its face a y) or along y.
+      const sides = [
+        { face: b.y0, way: -1, alongX: true }, { face: b.y1, way: 1, alongX: true },
+        { face: b.x0, way: -1, alongX: false }, { face: b.x1, way: 1, alongX: false },
+      ].filter((s): s is { face: number; way: number; alongX: boolean } => s.face !== null);
+      expect(sides.length).toBeGreaterThanOrEqual(TWO);
+      let held = 0;
+      for (const side of sides) {
+        // A place by (along the wall, across it).
+        const place = (along: number, across: number): Vec => (side.alongX ? { x: along, y: across } : { x: across, y: along });
+        const across = (p: Vec): number => (side.alongX ? p.y : p.x);
+        const along = (p: Vec): number => (side.alongX ? p.x : p.y);
+        const wide = (R + WIDEST + clear) * TWO;
+        const middle = side.face - side.way * (ground + R);
+        let a = 0;
+        while (solidsNear(f.state, f.ctx, place(a, middle), wide).some((s) => !ofEdge(s))) a += wide;
+        const at = place(a, middle);
+        const id = raise(f, at);
+        for (const radius of RADII) {
+          for (const to of [-1, 1]) {
+            const word = `radius ${radius} at the wall ${side.alongX ? 'y' : 'x'} = ${side.face}, to the side ${to}`;
+            // Half the solid's radius to the side and as much toward the wall.
+            const pos = place(a + to * R / TWO, middle + side.way * R / TWO);
+            const given = freePlace(f.state, f.ctx, pos, radius);
+            expect(solidGap(circle(at), given.x, given.y, radius), `${word}: given ${given.x}, ${given.y}`).toBeGreaterThanOrEqual(clear - hair(clear));
+            inside(b, given, radius, word);
+            expect((along(given) - a) * to, `${word}: given ${given.x}, ${given.y}`).toBeGreaterThan(0);
+            // The straight way out of the solid from where it lay: where that ends inside the walls it is the
+            // place; where it ends through the wall the thing lies against the wall still, gone along it.
+            const reach = (R + radius + clear) / Math.sqrt(TWO);
+            const straight = place(a + to * reach, middle + side.way * reach);
+            if ((side.face - across(straight)) * side.way >= radius) expect(apart(given, straight), word).toBeLessThanOrEqual(hair(a));
+            else {
+              held += 1;
+              expect((side.face - across(given)) * side.way, word).toBeLessThanOrEqual(radius + hair(side.face));
+            }
+            // Nearer than the solid's far side from the wall, the way straight off it.
+            expect(apart(given, pos), word).toBeLessThan(apart(place(along(pos), middle - side.way * (R + radius + clear)), pos));
+          }
+        }
+        expect(field.lower(f.state, f.ctx, id)).toBe(true);
+      }
+      // The bed: on both sides of every wall a thing with a body is held by the wall.
+      expect(held).toBeGreaterThanOrEqual(sides.length * TWO);
+    });
+
     it(`level ${level} (${SHAPE_OF.get(level)}): a breakable that lies between the wall and a solid as it is raised is moved off the solid, whole inside the walls`, () => {
       const f = fieldFixture({ level: levelId({ land: LAND, level }) }, {}, BED_SEEDS[0]);
       const b = f.state.field.bounds as Bounds;
