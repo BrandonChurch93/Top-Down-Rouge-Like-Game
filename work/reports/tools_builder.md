@@ -1,5 +1,114 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O1934'S FIRST REAL RIDE (NARROW) GREEN; O387: A PICK OF MINE WAS WRONG, CORRECTED, AND THE APP'S HIDDEN-PAGE CHECK JOINS THE SEAM (Dec 10, 7:54 to 8:55 AM MT)
+
+Why: the lead's tb173 (7:54 AM: the narrow ride of O1934, then O387 in my own order) and the floors builder's
+asks for rows of tests/tools/skips.list.ts (7:59, 8:13, 8:31 AM). This entry lies on agent/tools-record over
+cff1bea4, the report file alone. The code of O387 is a head of its own, agent/tools-o387
+ca95c053f0bf987faa5ede2d73b62a5e0919f614, two commits over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (RED
+cfb2ca4434449bf62f1c9fe8611a3512673da574), files tests/tools/seams.test.ts and tools/store-seams.tsv alone.
+src/data/MANIFEST.json and the stored rides did not move.
+
+### 1. O1934, the first real ride of the step after a push, narrow (the lead's order, tb173)
+
+MEASURED on a clean detached checkout of main 57b00891 (git status 0 lines before and after), alone on my
+machine (the tool's own line: "free disk 1934 MB at the start; nothing of the build's tools rode beside at the
+start"): `node tools/after-push.mjs 817cc4b7e9933ebde92fd85ac76a8306f95982e7 --ride tests/world/floors
+tests/sim/director`. The tool took the two folders in one call and rode them one after the other.
+- Began 7:54:42 AM, ended 8:04:32 AM (590 s), exit 0. Its last line: "after-push: GREEN: the 2 folders the
+  round moved passed".
+- tests/world/floors: 20 files, 20 passed; 373 tests, 373 passed; rode 39 s; every test of the report ran.
+- tests/sim/director: 45 files, 45 passed; 594 tests, 594 passed; rode 552 s; every test of the report ran.
+- Free disk (`df -m /`, one read each 15 s, 40 reads): 1,935 MB before, 1,933 MB the lowest and after.
+- NOT RUN by me: the other 27 folders of the print (2,378 of its 2,443 test files), the file the quick check
+  leaves (tests/tools/build-same.test.ts), the proof build of the packs. By the lead's word the landing
+  builder's whole `npm test` on the same main is that measure.
+
+### 2. O387: A FAULT OF MINE, and what the tree holds
+
+THE FAULT. At 1:51 AM I mailed the lead and the keeper, and wrote in this record (the entry of 4a5beacb,
+section 1, its last line, and the line "O387: the pick is written" of the entry of cff1bea4): "PICK: the gate
+does not run tests/app/save/hidden-page-check.mjs; the easiest to undo". That was said from memory and it is
+WRONG against the tree and against this same record. WITHDRAWN. I had not read the ledger before I picked.
+
+MEASURED by reading main 57b00891:
+- tools/store-seams.tsv, the row of seam 12 ("When the page is hidden the game pauses and saves"): how
+  `command`, proof `node tests/app/save/hidden-page-check.mjs`. tools/gate.mjs (the block "M12: one line a
+  seam") runs every command of the ledger on the fresh dist/, and tools/seams.mjs (`npm run seams`) runs the
+  same. So the Phase 2 gate HAS RUN the save's check since Dec 3 (this record, the entries of that day: "12's
+  row, till now `none`, is the command ...", and a gate's line "M12.12 PASS ... exit code 0").
+- A SECOND check stands on main since Dec 3 (b634056e3, the app's): tests/app/hidden-page-check.mjs, the
+  game's own page of dist/ with a `red` control. `rg hidden-page-check` over the tree but work/: it was named
+  by no row of the ledger, no script of package.json, no tool. NO GATE RAN IT. It is the proof of what the
+  lead named as not proven by the prober's run ("the game's own page").
+
+MEASURED by running, alone, on main 57b00891:
+- `node tests/app/save/hidden-page-check.mjs`, 8:07:16 AM: exit 0, 11 PASS and "ALL PASS", 15.1 s.
+- `npm run build`, 8:08:04 to 8:08:53 AM: exit 0; dist/ 156 MB; 0 outside addresses that could be loaded.
+- `node tests/app/hidden-page-check.mjs`, 8:09:03 AM: exit 0, 11 PASS and "ALL PASS", 31.8 s; its STALLS
+  line: 0 of 75 pictures longer than the stall line, the longest 467 ms, the page's own code at most 372 ms.
+- `node tests/app/hidden-page-check.mjs red`, 8:09:35 AM: exit 0, "4 FAILED, as it must with the page deaf to
+  its hiding: the check sees the wiring", 36.4 s (1 of 67 pictures longer than the stall line, 517 ms).
+
+THE REV (agent/tools-o387, red first):
+- RED cfb2ca44: a test of tests/tools/seams.test.ts asks that the rows of the seam of the hidden page name both
+  commands, in the ledger's order, that each file is in the tree, and that the gate's list is the same two.
+  MEASURED red: 1 failed, 7 passed; "expected [ Array(1) ] to deeply equal [ …(2) ]".
+- GREEN ca95c053: one row of tools/store-seams.tsv for seam 12, `node tests/app/hidden-page-check.mjs`, owner
+  the screens in the app. The save's row is as it was. The control (`red`) is not a row: the gate does not run it.
+- PICK (game-plan/STORES.md l.179: "Proved by: a test that hides the page in a run, ends it and opens it
+  again", which names no command; l.164: "The build chat ticks a line only when its proof exists"): both
+  commands are the seam's proofs. Marked in the test's comment. Easy to undo: the one row and the test.
+- The test's title does not begin "M12.12:", so the gate does not take it for a proof of the seam.
+
+MEASURED on ca95c053 (tree clean), each alone:
+- `nice npx vitest run tests/tools/seams.test.ts`: 1 file, 8 passed. `... tests/tools/gate2.test.ts`: 92 passed.
+- `npm run seams` on that dist/, 8:11:55 to 8:46:46 AM, exit 0: "8 commands of tools/store-seams.tsv: 8
+  passed, 0 failed, 0 not built; 2090.6 s". Its lines: hostcheck 1.2 s; lost-context-check 83.2 s;
+  context-page-check 13.1 s; picture-memory-check 1,509.2 s; stand-in-check 453.9 s; the save's hidden-page
+  check 9.4 s; THE APP'S hidden-page check 19.8 s; touch-wordings 0.7 s. (The run was begun on the working
+  tree before the green commit; the tree of the commit is that tree, `git status` 0 lines after it.)
+- `npx tsc --noEmit`, 8:46:56 to 8:47:28 AM: exit 0.
+- `node tools/pre-push.mjs`, 8:47:58 to 8:51:01 AM (183 s), on ca95c053, the working tree clean: PASS.
+  tests/tools 40 files, 752 tests passed; tests/sim/contract 123 files, 907 passed; the guards 4 files, 47
+  passed; the data set EQUAL (13368c2d699c, 23 stored rides).
+- Free disk: 1,933 MB before the build, 1,770 MB the lowest, 1,774 MB at the push.
+
+WHAT THE ROW COSTS AND RISKS, said plainly:
+- The gate of Phase 2 and `npm run seams` grow by one command: 19.8 s and 31.8 s in my two runs.
+- The check rides by the clock. On this machine of 4 cores the page's own code ran 372 ms and 405 ms in one
+  picture, against the stall line the check reads from the plan (0.5 s). On a slower or a busier seat it may
+  turn red by a hitch and not by a fault of the hiding: such a red is run again alone before it is called one.
+- The app's builder owns the check. He was told with the hand-in; his NO takes the row out.
+
+NOT RUN: a gate of any phase (`npm run gate`); the whole `npm test`; tests/app/away.test.ts; the two checks on
+a real device or in another browser than Chrome 159.0.8154.6 of the Playwright cache; a second run of each.
+STATED, not run by me: the prober's run of 1:41 AM at 802bebfa (exit 0, 11 PASS), through the lead.
+
+### 3. The floors builder's rows of tests/tools/skips.list.ts: YES, and a standing yes
+
+He asked, by the file's own rule (l.10, "TO ADD A SKIP: add its row here in the same hand-in"), to lay rows
+for `it.fails` of his lent line (agent/floors_builder-lent). I READ his patch and his mails; I ran nothing.
+- 8:02 AM, YES: two rows (tests/scenes/level/gate-leaving-game.test.ts, owner scene_builder, lifts O1082;
+  tests/world/floors/runner-gate-under-bar.test.ts, owner screens_app_builder, lifts O2652). His sha f233a24b.
+- 8:20 AM, YES: tests/world/floors/ipad-lord-ring-plan.test.ts (owner lords_builder, lifts O1374; the lift
+  waits on Brandon's lever, so the mark has no date). His sha 1fcbc130.
+- 8:36 AM, YES: tests/world/floors/playback-weapon-revealed.test.ts (owner screens_app_builder, lifts O2690).
+  His sha d254202f. STATED by him on it: `node tools/skips.mjs --check` PASS, 153 places and 153 rows.
+- A STANDING YES (8:36 AM) for later marks of test files of his own folders, when all four hold: the row is
+  the line `node tools/skips.mjs --rows` prints, untouched; it stands in its place by file with its ADDED
+  note; `node tools/skips.mjs --check` is PASS on that head, run by him; the owner of the cure is told and the
+  row is named in his hand-in to the lead. Nothing else of the file is his to change.
+
+### 4. Open with me
+
+- The strike of the fourteen KEPT lines of tests/ui/patience.test.ts waits on the first head of the app's
+  builder that holds 62385046 (the entry below, section 3).
+- O459: the walk is the landing builder's, on his seat, after the lead's closing checks and before any trial
+  (tb173). I told him at 7:18 AM the command (`nice -n 5 node tools/walk.mjs`), the room (about 4 GB: 3,749 MB
+  in 1,119 files on 06f459f6) and what comes back. Nothing is measured yet.
+- O1932 waits on the owners of the four files. O1096: no test of main is named for it.
+
 ## THE QUICK LIST ON 3f875a44 GREEN, THE STRIKE OF THE FOURTEEN TIMED, O1934 PRINTED, THE THIRD PACK CURE STOPS (Dec 10, 5:10 to 7:20 AM MT)
 
 Why: the screens app builder's two asks of 5:29 AM (the quick list again; how the fourteen kept lines of the
