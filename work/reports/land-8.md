@@ -49,7 +49,12 @@ by the elites' own test (`tests/sim/enemies/elites/judicator-star-after-hit.test
   and `fileWord` on the seams `calls` and `called` of e48cc4a8; `src/sim/enemies/formation.ts`, A FILE A FIGHT
   CALLS; `tests/sim/boss/bombardier-la8-files.test.ts`, `tests/sim/enemies/formation.called.test.ts`).
 
-Three expected fails stand: D7 one (below), D1 one (the enemies builder's), D6 one (the giant's called
+D1 IS CURED (Dec 9, 2026) by the enemies builder's 807f9be33454ed348f599613567d8d6238c64099 on
+agent/enemies-level4 (the director; row O2359), merged under this line by its record
+28978bd8f70ebde7ad75e84954862ff7dca93d1d on the lead's order ld8i of 8:59 PM MT: the mark and the row left in
+the join's sha (R53). That merge brings the data head 4e5452e1: `src/data/MANIFEST.json` moves by it, by no
+line of this team's.
+Two expected fails stand: D7 one (below), D6 one (the giant's called
 Acolytes: the boss builder's seam `landRuleCalled` stands in his J 103, and no module answers it yet).
 D4 IS CURED (Dec 9, 2026, 7:40 PM MT) by the boss builder's J 104, 9a6d0eedbcc58f640652d32da12308e058f32c39
 on agent/boss-39, merged under this line: the seam `gaps` and its answer in `breaker-la8.ts` (his file by the
@@ -229,7 +234,7 @@ four ride tests no longer ride a whole level. The table below is as it was hande
 
 | | What the plan says | What the ride showed (MEASURED) | The test | Who cures |
 |---|---|---|---|---|
-| D1 | `ENEMIES-behaviours.md` l.714, l.703: Level 4 teaches "Flier, War Banner", the comma is order | the director teaches "War Banner, Flier" | `first-meetings.test.ts` (1 red of 3) | the enemies builder |
+| D1 | `ENEMIES-behaviours.md` l.714, l.703: Level 4 teaches "Flier, War Banner", the comma is order | the director teaches "War Banner, Flier" | `first-meetings.test.ts` (1 red of 3; CURED by the enemies builder's 807f9be3, mark out) | the enemies builder |
 | D2 | `ENEMIES-elites.md` l.521, l.525: the Halberd-Cross strikes Heavy once; the veteran adds a Star-Turn, told and struck | Level 6, twice of twice: the Cross's strike beats name marks that no longer stand; the Star-Turn's tells name marks that never stand; it is never struck. Cause UNKNOWN | `judicator-ride.test.ts` (3 red of 4) | the elites builder |
 | D3 | boss card l.198, l.201: a junction gives a single glint; the chariot drives only on the rails | Level 7: the Rails tell said 207 times, 200 of them on steps 33563 to 33762 running while the chariot stood still on the outer rail (26 on Level 5, 6 on Level 3). Cause not verified | `chariot-rails-ride.test.ts` (2 red of 3) | me (`runner-la8.ts`), after round B |
 | D4 | boss card l.52: four gaps of 40 degrees, one on each compass point | Level 8: each of 6 Quakes is one band with the kit's one gap of 70 degrees, on no compass point; no code reads `breaker.quake.gaps` | `card-overrides-ride.test.ts` (2 red; CURED by the boss builder's J 104 9a6d0eed, marks out) | the boss builder |
