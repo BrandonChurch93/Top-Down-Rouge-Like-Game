@@ -4,6 +4,22 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O2633: AN ENEMY'S ITEM SAYS THE WAY IT MOVES ON THE GROUND (the lead's sc181 and sc183; written Dec 10, 2026, 3:01 PM MT)
+
+Head 80f35959357158f8b4802008ccd282fa18b4eb12 over f3a7fc2056f263449445e743de99c5f964aae3a5, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored. Stored pictures: none moved (STATED: no painter and no stand-in reads the word; no file of src/world moved).
+
+- RED 67fc24cd4b9071802c448deb6427fd27d0618dd0: tests/scenes/level/move-way.test.ts, 18 failed of 27, each on the word; tsc 0.
+- CURE 80f35959: src/scenes/level/kinds.ts (DrawItem.moveAngle, blankItem), src/scenes/level/model.ts (the item's reset; the living body beside `speed`; one going off; one that left through a gate). src/contracts/world.ts is not mine and is not moved: the word rides on the scene's own item until the contract builder writes it.
+- THE WORD: `moveAngle`, radians as `angle` is (nought to the right, a quarter turn down the screen, not mirrored by `facing`), Math.atan2 of Enemy.vel, the same step `facing` is reckoned from (src/scenes/level/bodies.ts, `moves`). `undefined` while the body stands, on a dead body and on every other kind. It is the way the body moves, not the way it is told to face (Enemy.facing).
+- MEASURED: tests/scenes/level/move-way.test.ts 27 of 27 (7 forms of the demo scene, eight ways each; shares 0, 1/4, 1/2, 3/4; a model never ticked; a body told to face the other way; a body that stands again; a dead body; a gate leaver by 4 sides; an elite going off by 4 edges). The folder tests/scenes/level: 271 files of 271, 1571 passed, 3 skipped. The 24 test files outside it that name DrawItem, blankItem or asWorldItem: 22 passed or skipped, 2 failed with 8 tests (tests/world/floors/props.test.ts, tests/world/floors/solids.test.ts), the same 8 without the cure: assets-src is not in this narrowed seat (ENOENT), a clone's, not the head's. tsc 0.
+- STATED, for the giants painter's ask (the word must stand while an act carries the body): a charge writes Enemy.vel (src/sim/enemies/charger.ts) and a fight's body takes its velocity from its own displacement (src/sim/boss/role.ts, src/sim/boss/index.ts, src/sim/boss/lords/frame.ts), read, not run by a ride. UNKNOWN: an act of the sim that moves a body and leaves its velocity at nought; none was searched for beyond these files.
+- PICK: the name `moveAngle` (the contract's row is not written; the lead's sc183: the working name stands). To undo: rename in src/scenes/level/kinds.ts, src/scenes/level/model.ts and WORD of the test.
+- PICK: an elite going off says none while he stands for the halt and the way he goes on the steps he goes. To undo: drop the line in `layGoing` (src/scenes/level/model.ts).
+- PICK: a body that left through a gate says the way out while he is drawn on. To undo: drop the line in the gate leavers' loop (src/scenes/level/model.ts).
+- PICK: the word is read at the list, beside `speed`, from the state as it stands; it is one at every share between two steps.
+- WHAT A PLAYER SEES: nothing, until a painter reads the word.
+- NOT RUN: npm test whole, the pipeline, the packer, paint, a build of the page (a narrowed seat; no file a page's look reads moved).
+
 ## THE BURST OF A FOE'S DEATH BESIDE THE KNIGHT: HELD, NOT CURED (the lead's sc180; written Dec 10, 2026, 2:01 PM MT)
 
 One test over a5c5b345cf9f0d6e200bde2652a56bb3685e3539, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
