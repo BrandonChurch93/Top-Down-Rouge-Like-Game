@@ -190,8 +190,8 @@
       "from": "none"
     },
     "panel.frame": {
-      "of": "../ui-kit-hand/panel.frame/panel.frame.second.png",
-      "of_sha256": "1836e09f48cb9eed39e3e33e01cea783da6e0f8086323873919f71b65834fc36",
+      "of": "../ui-kit-hand/panel.frame/panel.frame.third.png",
+      "of_sha256": "e93221fc9106614c86a7ba11721e9a7d84337d3037863288bc394a5dc66270da",
       "size": [
         752,
         701
@@ -199,16 +199,16 @@
       "slice_pt": 29,
       "top": 96,
       "px": [
+        47,
         44,
-        41,
-        41,
-        43
+        47,
+        47
       ],
       "band_pt": [
+        14.2,
         13.29,
-        12.39,
-        12.39,
-        12.99
+        14.2,
+        14.2
       ],
       "from": "picture"
     },
