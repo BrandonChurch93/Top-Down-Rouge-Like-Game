@@ -8,12 +8,18 @@
 // HELD, with the data's reader of the lords' names answered by this file in the data's place for those two
 // keys (every other name and every other reader of the data is the real one):
 //  - what the data's names give for the card is what slabCard gives: the code asks the names;
+//  - they are what the lords' own reader gives by the way src/sim/boss/lords/archon.ts (marbleSentence) reads
+//    them on main 57b00891, the side by its place in the When and the count by the pattern on the Tell: the
+//    page mirrors that maker, the reads differ and the values agree. The place and the pattern are the data's
+//    own record of the two names (src/data/provenance/views.json), not typed here;
 //  - the file's code (its comments apart) holds no pattern of its own.
 // No number of the game is typed: what is answered is made of the data's own values.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { lordNumber, views } from '../../../src/data/index';
 import type { LordNumberCard, LordNumberName } from '../../../src/data/index';
+import viewsProvenance from '../../../src/data/provenance/views.json';
+import { countWord, measure, words } from '../../../src/sim/boss/lords/numbers';
 import { SLAB_CARD, slabCard } from '../../../src/world/marks/dev/slabs';
 import { READ_LIMIT_MS } from './limits';
 
@@ -33,6 +39,10 @@ vi.mock('../../../src/data/index', async (importOriginal) => {
   return { ...real, lordNumber: (card: LordNumberCard, name: LordNumberName): number => answered.get(name) ?? real.lordNumber(card, name) };
 });
 
+/** Where the data read a name of a card: the field, and the read ("Field#<unit><place>" or "Field/pattern/"). */
+type NameProv = { field: string; read: string };
+const prov = (viewsProvenance as unknown as { lordNumbers: { cards: Record<string, { names: Record<string, NameProv> }> } }).lordNumbers.cards;
+
 /** The card of the data's lords' names whose heading holds the page's card's name: one. */
 const cards = views.lordNumbers.order.filter((c) => c.includes(SLAB_CARD));
 
@@ -45,6 +55,19 @@ describe('the dev page\'s slabs by the data\'s names (dev/slabs.ts, slabCard; O2
     expect(cards[0]!.startsWith(`${card.code}. `)).toBe(true);
     expect(card.side).toBe(lordNumber(cards[0]!, SIDE));
     expect(card.slabs).toBe(lordNumber(cards[0]!, SLABS));
+  });
+
+  it('they are what the lords\' reader gives by place and by pattern, as the Archon\'s maker reads them', () => {
+    answered.clear();
+    const heading = cards[0]!, card = slabCard();
+    const side = prov[heading]!.names[SIDE]!, slabs = prov[heading]!.names[SLABS]!;
+    // "When#L0": the unit and the place among the field's measures of that unit.
+    const byPlace = /^[^#]+#([A-Za-z]+)(\d+)$/.exec(side.read);
+    expect(byPlace, side.read).not.toBeNull();
+    expect(card.side).toBe(measure(heading, side.field, byPlace![1]!, Number(byPlace![2])));
+    // "Tell/pattern/": the count's word at the pattern's group.
+    const source = slabs.read.slice(slabs.read.indexOf('/') + 1, -1);
+    expect(card.slabs).toBe(countWord(new RegExp(source).exec(words(heading, slabs.field))?.[1] ?? ''));
   });
 
   it('another side and another count answered for the names are the side and the count the page gives', () => {
