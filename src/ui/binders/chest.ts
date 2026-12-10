@@ -364,12 +364,11 @@ function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
   const faces = facesOf(row, words);
   const [x, , width] = boxOf(words) as [number, number, number, number];
   const pitch = boxOf(form.pattern)[H]! / Math.max(1, form.pattern.lines ?? 1);
-  const stem = words.name.replace(/\d+$/, '');
-  const first = Number(/\d+$/.exec(words.name)?.[0] ?? 1) + 1;
   const lay = (): { made: LayoutElement[]; end: number } => {
     let y = bottom(words);
-    const made = lines.map((line, i) => {
-      const copy = lineAs(form.pattern, line, `${stem}${first + i}`);
+    const made = lines.map((line) => {
+      // Named as a line of the list is (`layLine`): by its row and its key, no figure read off a name (O2546).
+      const copy = lineAs(form.pattern, line, `${row.name} ${line.key}`);
       const takes = linesDrawn(copy, file, said(line.key, line.vars), width, pitch);
       copy.box = [x, y, width, pitch * takes];
       if (takes > 1) copy.lines = takes;

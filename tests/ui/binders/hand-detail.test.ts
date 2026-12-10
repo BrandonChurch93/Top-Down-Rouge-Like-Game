@@ -6,6 +6,7 @@
 // your binder"; his ruling of 12:19 PM MT: "on the detail on demand of a card whose pick would bring a new
 // stage it is drawn whole (the stage word above the name, the name, the one line of that stage)";
 // game-plan/GAME-PLAN-text.md l.981, "never a health number (LR56). The stage word sits above the name").
+import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { toolTold } from '../../../src/sim/cards/told';
 import type { CardTold, ToolTold, ToolWord } from '../../../src/sim/cards/told';

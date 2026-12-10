@@ -122,6 +122,14 @@ export function stateOf(view: StoreView, item: Item): TileState {
   return 'priced';
 }
 /** The stock of the view's tab: every thing of the tab, a found weapon only once it is revealed. */
+/**
+ * Whether a thing of the Store is new: not yet seen, and on a tile (a found weapon stands on none before its
+ * reveal). One reading for the badge of a tab and for the badge over Main's entry to the Store (LR430 (2), (3)).
+ */
+export const isNew = (item: Item, seen: Pick<Kept, 'fresh' | 'revealed'>): boolean =>
+  (seen.fresh ?? []).includes(item.id) && (item.lock.kind !== 'reveal' || (seen.revealed ?? []).includes(item.id));
+/** Whether the Store holds a new thing for an account: what the gold `NEW` over Main's STORE tells. */
+export const holdsNew = (account: Pick<Kept, 'fresh' | 'revealed'>): boolean => ITEMS.some((item) => isNew(item, account));
 export const stockOf = (view: StoreView): Item[] => ITEMS.filter((i) => i.tab === view.tab && (i.lock.kind !== 'reveal' || view.revealed.includes(i.id)));
 /** The thing picked: the view's, or the first of the stock. */
 export function pickedOf(view: StoreView): Item | undefined {
@@ -274,7 +282,7 @@ export function show(elements: LayoutElement[], view: StoreView, sibling: (momen
   // The NEW badge of a tab stands while a thing of that tab is not yet seen.
   for (const t of tabs) {
     const tab = t.text_key?.slice(tabControl('').length);
-    hide(named(elements, `${t.name} NEW`), !ITEMS.some((i) => i.tab === tab && view.fresh.includes(i.id) && (i.lock.kind !== 'reveal' || view.revealed.includes(i.id))));
+    hide(named(elements, `${t.name} NEW`), !ITEMS.some((i) => i.tab === tab && isNew(i, view)));
   }
 
   // The stock: the found weapons revealed, then every tile in the state of its thing. The looks are the

@@ -7,6 +7,7 @@
 // the schedule's flash and under Reduce Motion, the highest corners of every list that stand inside the window
 // are dark: a light goes over into nothing there, or it has left the window.
 // No number of the game is typed: the window, the boxes and the lengths below are made up for the test.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { settings } from '../../src/data/index';
 import { chestShowLook } from '../../src/ui/chest-show-look';
