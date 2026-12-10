@@ -1263,10 +1263,13 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     // The bar a file draws itself under a window that pans (the sideways phone's World Map: "pan bar track", "pan
     // bar thumb"; SCHEMA.md l.156, "no bar is drawn sideways" by rule): its thumb stands where the window stands,
     // as the bar drawn by rule does (scrollBar): along the track's way by the part of the way the window has moved.
+    // From the TRACK's left end, not from the place the file drew it at: a file draws its thumb where the
+    // record's map stood when it was composed (`scroll_x`: with every land open, at its end), and the page's map
+    // stands where the page's place says (row O1566 of work/OWED.md).
     if (top && el.part === BAR_TRACK) panTrack = rect;
     if (top && el.part === BAR_THUMB && panTrack !== null) {
       const pan = scrolls.find((sc) => sc.axis === 'x' && sc.place === true);
-      if (pan !== undefined && pan.over > 0) rect = { ...rect, x: rect.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
+      if (pan !== undefined && pan.over > 0) rect = { ...rect, x: panTrack.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
     }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
