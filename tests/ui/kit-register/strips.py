@@ -13,9 +13,10 @@ a = APRON:
   the pack is max(W, S) + 2a wide and t + b + l + r + 8a high.
 A side strip lies TURNED A QUARTER WITH THE CLOCK, the turn of a row with `turned` (the file's right is the read
 picture's top): its top end at the pack's right, its outer or inner left side at the pack's top.
-Each strip carries an APRON of a px about it: the px of the whole picture that stand beside it (clear beyond the
-picture's edge), so that a crop drawn larger than painted reads its true neighbour at its edge and no seam shows
-where two strips meet. A strip of no thickness is stored as its apron alone.
+Each strip carries an APRON of a px about it: the px of the whole picture that stand beside it, and beyond the
+picture's edge the edge's own px again (what a picture drawn whole reads beyond its edge), so that a crop drawn
+larger than painted reads at its edge what the whole picture reads there: no seam shows where two strips meet
+and the outer px of the band are drawn as before. A strip of no thickness is stored as its apron alone.
 
 `src/ui/kit-register.ts` (`stripBoxes`) lays by the same boxes; tests/ui/kit-register/strips.test.ts holds the two
 to each other. The readers of the kit's pictures (tests/ui/frame-faces.py, tests/ui/fit/part-edges.py) open a
@@ -59,10 +60,19 @@ def pack(whole, strips):
         if middle.getextrema()[1] != 0:
             raise ValueError('the middle the strips leave is not clear')
     a = APRON
+    # The whole picture with its own edge px drawn out an apron wide about it: rows first, then columns (the corners with them).
+    wide = Image.new('RGBA', (w + 2 * a, h + 2 * a), (0, 0, 0, 0))
+    wide.paste(whole, (a, a))
+    for k in range(a):
+        wide.paste(whole.crop((0, 0, w, 1)), (a, k))
+        wide.paste(whole.crop((0, h - 1, w, h)), (a, h + a + k))
+    for k in range(a):
+        wide.paste(wide.crop((a, 0, a + 1, h + 2 * a)), (k, 0))
+        wide.paste(wide.crop((w + a - 1, 0, w + a, h + 2 * a)), (w + a + k, 0))
     out = Image.new('RGBA', size, (0, 0, 0, 0))
     for _name, (x, y, bw, bh), (px, py, _pw, _ph), turned in rows:
-        # The strip with its apron: a crop beyond the picture's edge is clear.
-        cut = whole.crop((x - a, y - a, x + bw + a, y + bh + a))
+        # The strip with its apron about it.
+        cut = wide.crop((x, y, x + bw + 2 * a, y + bh + 2 * a))
         if turned:
             cut = cut.transpose(Image.ROTATE_270)
         out.paste(cut, (px - a, py - a))
