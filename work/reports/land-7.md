@@ -3,6 +3,104 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 13: THE LOOP OF THE LAND'S THREE GIANTS, RIDDEN NEAR (Dec 9, 2026; written 7:38 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. Read first for what another
+holds: the Giant Gloam Hound's Fae Glamour on the real loop is held in `tests/sim/enemies/glamour.giant*`,
+and the giants' kit by the boss builder in `tests/sim/boss/giant-*.test.ts`; nothing of those is said twice.
+What no file held for this land: the loop itself (game-plan/ENEMIES-bosses.md l.614) on the real loop, with
+the inherited moves (Giant Hook, Giant Cut-in, Giant Shield Shove) told in it.
+
+### What the sha holds
+
+- NEW `tests/lands/la7/giant-loop.test.ts`: 45 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. Three giants (LA7.1 Giant Redcap Cutthroat, LA7.2 Giant Gloam Hound, LA7.4
+  Giant Blackthorn Knight; found by the data, not typed), two seeds each, four loops a ride.
+- The hand is `elite-ride.ts`'s. From the ring's lock the knight keeps NEAR of the giant on his own side of
+  it, inside the When of its inherited move. An attack is read off `attackBeat` from a tell to the recovery
+  after it; the opening off `state.boss.open`, tick by tick.
+- Held, each time read of the kit or the data by name:
+  - l.614 and addendum 010 rule 4: a loop is the inherited move twice, then the added attack or, where its
+    When fails, the inherited move in its place; the added attack is told in each ride; no tell of the
+    giant's is of another name.
+  - a tell runs the move's own time, in the first loop longer by `firstLoopExtraTellS`; the inherited
+    move's strike runs its row's time (the Cut-in's lane: no longer than it).
+  - "rest": the next move of a loop is told on the tick the recovery of the one before and the land's rest
+    (`boss_rest_by_land_s`, the kit's `restS`) are over.
+  - "opening": the fight says open once a loop, from the third move's recovery's end (from its beginning
+    where the recovery is open), until recovery and `boss_opening_s` are over, and at no other time; the
+    next loop's first move is told no sooner, and on that very tick at least once a ride.
+  - LR67 (game-plan/LEAD-RULINGS.md l.93): a rest, recovery or opening in which the giant stood under a
+    freeze of the weapons' is no shorter than its time, and longer by no more than the ticks so stood.
+- NOT held, and said in the file's head: the event `bossOpen` (below).
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-loop.test.ts` | 45 passed, 5.93 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 12 files, 301 passed, 2 expected fail (D1, D2), 96.67 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites | the rest made one tick longer in the file, the file run, the file put back (`cmp` same) | 6 failed, 39 passed |
+| red first | the first form held every opening to the tick; the file run | 1 failed, 44 passed (the freeze, below) |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`, the file's own say; ticks; the ring locked at tick 182)
+
+| Giant | NEAR | Seed | Third place of loops 1 to 4 | Tell, loop 1 / later | Recovery to next tell | Open, ticks |
+| --- | --- | --- | --- | --- | --- | --- |
+| Swarmer | 1.365 L | 20261202 | Rally, Rally, Rally, Hook | 66 / 54 | 66 | 120, 120, 120, 120 |
+| Swarmer | 1.365 L | 20261203 | Rally, Rally, Hook, Rally | 66 / 54 | 66 | 120, 120, 120, 120 |
+| Pack Flanker | 2.2 L | 20261202 | Pounce Chain x 4 | 66 / 54 | 72 | 180, 180, 180, 202 |
+| Pack Flanker | 2.2 L | 20261203 | Pounce Chain x 4 | 66 / 54 | 72 | 180, 180, 180, 180 |
+| Heavy | 1.55 L | 20261202 | Slam, Shove, Shove, Shove | 66 / 54 (Slam 72) | 78 | 180, 120, 120, 120 |
+| Heavy | 1.55 L | 20261203 | Slam, Shove, Shove, Shove | 66 / 54 (Slam 72) | 78 | 180, 120, 120, 120 |
+
+- The rest is 36 ticks (0.586 s) and the opening 120 (2 s). Recovery to next tell is the move's recovery and
+  the rest: Hook 30 + 36, Cut-in 36 + 36, Shove 42 + 36, in all 48 places of the six rides, none slid.
+- Strikes: Hook 6 ticks, Shove 10, Rally 30, Slam 48, Chain 70 to 72 from its first lunge to its recovery;
+  the Cut-in's lane 18, cut to 15 once and to 8 once (a lane ends at what it meets).
+- The open stretch of 180 is an open recovery (60 ticks: Pounce Chain, Bulwark Slam) and the opening.
+- THE FREEZE (LR67), Pack Flanker, seed 20261202, loop 4: the giant stood under a freeze at the ends of
+  ticks 2484 to 2506 (23), inside the Chain's open recovery; the fight closed at tick 2661, not 2639: 22
+  ticks later, and the next loop's first Cut-in was told on tick 2661. No other ride met a freeze.
+- THE ADDED ATTACK NOT TOLD (addendum 010 rule 4 at work; cause STATED from src/sim/boss/index.ts l.2104 and
+  l.2330, the way-out check of LR29, not measured): the Slam is told to this knight in loop 1 alone, where
+  the tell is 0.2 s longer; in loops 2 to 4 (6 places; he stood 1.48 to 1.52 L from the giant's middle and
+  1.28 to 5.58 L inside the ring's wall) the Shove stands in its place. l.658 gives the check's reach as
+  "2.8 L in 0.7 s" and the band's far edge at 4 L: from 1.5 L that edge is 2.5 L off and his own radius
+  more. The Rally gave way to the Hook once a ride, each time with the wall 0.86 and 1.23 L at his back.
+- THE EVENT `bossOpen`, NOT held: between an open recovery and the opening it is sent false and true on one
+  tick (Heavy, seed 20261203: true 655, false 715, true 715, false 835; the Flanker in every loop), while
+  `state.boss.open` stays true. Read of `src/sound/signals.ts` l.305 to l.308 (STATED): each true asks the
+  giant's open cue, so one open stretch asks it twice. Mailed to the lead as a fault a player may meet
+  early; RULED by him (ld7i): the cure is at the events, the enemies builder's, for the round after B2;
+  the sound's reading stays. Nothing is marked here.
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file)
+
+- NEAR: the middle of the ground between the giant's body (or the near end of the added attack's When,
+  where it has one) and the far end of the inherited move's When; each end is the kit's. No plan line: the
+  test's own knight. To undo: one function, `near`.
+- LOOPS 4 and SLACK (a quarter of the hurt radius): the test's own, no number of the game.
+- A beat of another name's than the giant's two (Fae Glamour's word, class `none`) is left out and counted;
+  a tell of another name fails the ride. None was met near (the probe met it on the Flanker held at 4 L).
+- The freeze is counted off `Enemy.stunUntil` at each tick's end, one tick wide of the boss's own count
+  (23 against 22 here): so the upper bound is held, not the very tick, where a freeze fell.
+
+### NOT DONE, UNKNOWN, parked
+
+- UNKNOWN: which weapon of the bed's froze the Hound; whether the way-out check is the whole cause of the
+  Slam's and the Rally's giving way (read, not measured).
+- NOT DONE: the same loop against a knight who keeps far (probe, not kept: at 2.5 and 4 L the Swarmer's
+  inherited places passed with nothing told, as the Hook's When did not hold; the Flanker told Chains).
+- Parked as before: D1 (the enemies builder's next sha), D2 (the lords' cure 915f2457, merged only once the
+  lead names it for my round), the lure and runner todos (after round B), E3 and E4, the wide window.
+
 ## LAND-7 12: THE KNIGHT WHO TURNS HARD AFTER EACH LUNGE OF THE POUNCE CHAIN (Dec 9, 2026; written 7:25 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
