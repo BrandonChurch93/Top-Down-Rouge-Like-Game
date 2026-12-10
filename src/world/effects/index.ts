@@ -48,6 +48,7 @@ import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow } from './hunt';
+import { iceRing } from './maelstrom';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART_SETTING, CATHEDRAL_TICK_SETTING, cathedralSmoke, cathedralStar } from './cathedral';
@@ -357,8 +358,14 @@ export function shapeFacts(): ShapeFacts {
  * scene's row to come: until both stand, a bolt would be drawn as a sprung snare. The trap's frame stands in
  * the shared pack since the sheets builder's f7e6cb2c. It leaves in one sha with its test and a sheet
  * (tests/world/effects/stormward.test.ts holds the wait).
+ * THE FROSTFIRE MAELSTROM HAS JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
+ * two rings are one kind of shape on the same steps and are told apart by the rules' words `ice` and `fire`
+ * alone (WeaponShape.what), which no shape says before the weapons builder's sha is main: until then its painter
+ * would lay nothing and the scene's stand-in would be gone with it. And the ice ring's two frames
+ * (`fx-horn/front-a`, `front-b`) stand in no pack before the sheets builder's next packing. It leaves in one
+ * sha with its test and a sheet of the game's own rings (tests/world/effects/maelstrom.test.ts holds the wait).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['stormward_snares'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['stormward_snares', 'frostfire_maelstrom'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
@@ -427,6 +434,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     cathedralSmoke: (s) => cathedralSmoke(book, s, cathedralPartRadiusL(), cathedralTurnTicks(), settingNumber(CATHEDRAL_MOST_SETTING)),
     cathedralStar: (s) => cathedralStar(book, s),
     huntArrow: (s) => huntArrow(book, s, settingNumber(ARROW_PART_SETTING)),
+    ice: (s) => iceRing(book, s),
   }, effects, shapeFacts());
 }
 
