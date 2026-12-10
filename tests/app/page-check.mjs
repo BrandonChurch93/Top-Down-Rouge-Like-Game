@@ -615,7 +615,12 @@ try {
     await page.keyboard.up('KeyD');
     say(again.screen === 'hud' && again.count === underPauseUp.count + 1 && again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: resumed, the key pressed again steers; the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
 
-    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down, it steers when the ride comes back.
+    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down when
+    // the ride comes back, the stick is anew where it rests and steers nothing, and slid back to where it first
+    // landed it leans that way (rows O1874, O1929: the lead's pick of Dec 6, 2026, 6:48 PM MT, "it anchors the
+    // stick anew where it rests"; src/app/inputs/touch.ts `anew`; tests/app/stick-anew-check.mjs holds it whole).
+    // Until the cure of those rows this part held the stick's middle kept through the hand (the lean of before the
+    // hand steered again at once); floor reader 10's whole run on 1bfb3ea9 met that reading red, Dec 10, 9:45 AM MT.
     const finger = (type, id, at) => run(({ type, id, at }) => {
       const canvas = document.getElementById('stage');
       const r = canvas.getBoundingClientRect();
@@ -641,12 +646,15 @@ try {
     const moved = await lastSteer();
     await run(() => { window.game.pressControl('card:0'); window.game.advance(3); });
     const resumed = await lastSteer();
-    await finger('pointerup', FIRST, LEAN);
+    await finger('pointermove', FIRST, LAND);
+    await run(() => window.game.advance(2));
+    const slidBack = await lastSteer();
+    await finger('pointerup', FIRST, LAND);
     await run(() => window.game.advance(2));
     const lifted = await lastSteer();
     say(leaning.last.x > 0 && opened.screen === 'level_up' && opened.count === leaning.count + 1 && opened.last.x === 0 && opened.last.y === 0 && moved.count === opened.count
-      && resumed.screen !== 'level_up' && resumed.count === opened.count + 1 && resumed.last.x === leaning.last.x && lifted.count === resumed.count + 1 && lifted.last.x === 0,
-      `devices: the finger on the stick through a hand: no steer off the ride, the steer again when the ride comes back: ${JSON.stringify({ leaning, opened, moved, resumed, lifted })}`);
+      && resumed.screen !== 'level_up' && resumed.count === opened.count && slidBack.count === resumed.count + 1 && slidBack.last.x < 0 && lifted.count === slidBack.count + 1 && lifted.last.x === 0 && lifted.last.y === 0,
+      `devices: the finger on the stick through a hand: no steer off the ride; the ride back, the finger at rest steers nothing (the stick anew where it rests, O1874); slid back to its first landing it leans that way; lifted, it stops: ${JSON.stringify({ leaning, opened, moved, resumed, slidBack, lifted })}`);
     // A finger that went down on a control never becomes the stick.
     await run(async () => { await window.game.draw(); });
     await finger('pointerdown', SECOND, zone.pause);
