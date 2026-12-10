@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 12:38 PM MT: the knot at src/data/MANIFEST.json between the data head and my own last-up head is cured where the two meet the sound's join, on a branch of its own. My word of 12:27 PM ("one merge of my own 942bd540 into my data head") is NOT kept, and why.
+
+**What was tried first, and left.** MEASURED: 942bd540 merged into c6048106 conflicts in src/data/MANIFEST.json alone; `node pipeline/data.mjs` makes that file anew (data set 2880c22b9bb3ce482126152e163c972134ca65e4aa684a54bca3d7dc6f66dc29), but `npx tsc --noEmit -p .` ends 1 there, in src/sound/low.ts line 24 and in tests/sound/elite.test.ts: the sound's files, where the name `lastUp.body` is not yet among his trigger names. His cure stands in his join c8f4bd5a0830ff53ec672b51d4a4e4eedb481af6, which holds 942bd540. A red head is never handed, so that merge was taken back (`git merge --abort`) and nothing of it was pushed.
+
+**What is made.** Branch `agent/pipeline_builder-meet-sound`: one merge, its parents c60481067c22dd867a7a03eac0b7eec0c1d62759 (the data head, listed) and c8f4bd5a (the sound's join, named by the lead for the round after). The merge's one conflict is src/data/MANIFEST.json; the file is the build's own (`node pipeline/data.mjs`), no line of it by hand. The listed data branch `agent/data-views-carriers` is not moved.
+
+**MEASURED on the merge.** Data set 2880c22b9bb3ce482126152e163c972134ca65e4aa684a54bca3d7dc6f66dc29 (from f3dbd172 on the data head: the stored rides are the round's to make anew, once, as the lead ruled). `--check`: src/data/ equals a fresh build, 99 files. `node --test pipeline/tests/` 328 of 328. `npx tsc --noEmit -p .` 0. tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 147 files, 921 passed. The three unread lists: 0 under each of their three failing headings. UNKNOWN: tests/sound, tests/app and the whole list on this merge (not run here: a whole list is the trial's).
+
+**PICK.** PICK: the meeting is a branch of its own and not a commit on the listed data branch, since the rule lets no other owner's branch into my pushed branch but a head the lead names for it. To undo: leave the branch unused; the same cure is `node pipeline/data.mjs` at the laying together.
+
 ## Dec 10, 2026, 12:10 PM MT: three tests of tests/data stood on vitest's own 5,000 ms; each now names its limit, and a guard asks vitest what it holds for every test of the folder. The data set does not move.
 
 **Why.** STATED (the lead's rule of Dec 4, 2026, 1:22 AM MT, as tests/ui/patience.test.ts on the tools' builder's head quotes it): "A TEST'S TIME LIMIT IS A NAMED NUMBER OF MILLISECONDS OF ITS OWN [...] none stands on vitest's own 5,000". MEASURED here on 2cebcc85 by asking vitest itself (every file loaded, no body run): of the tests of tests/data three held 5,000 ms, each in a file whose other tests name theirs: tests/data/first-level-end-in-play.test.ts l.474, tests/data/gold-runner-in-play.test.ts l.54, tests/data/weapon-mark-colour-in-play.test.ts l.61. The three are mine (my commits of Dec 7). Found while reading the keeper's rows O2630 and O2631 (the same fault in tests/app), not asked by anyone.
@@ -145,6 +155,17 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 **What.** One merge of 3e4dfc09 under this line (bda9447b, red in that one test), then the cure of the test: with the setting taken out, `sweepLimitPerBlock` throws and names `crow_sweep_limit_per_block`. No file of the director is touched over the lent line; no data is made anew; THE DATA SET DOES NOT MOVE (f1b4fb7e...).
 
 **MEASURED.** tsc 0; tests/data, tests/sim/director/reads-by-name.test.ts and the two quick: 142 files, 910 tests green; `--check` OK; the three lists of unread exit 0. NOT RUN: the whole npm test, the stored rides. NOT DONE: nothing of this piece.
+## Dec 10, 2026, 7:57 AM MT: a loop that starts as a body goes under the ground ends when the LAST body of its kind under the ground comes up (a new trigger `lastUp.body`), asked by the sound's builder. THE DATA SET MOVES: `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871` to `b82af4df728c750639d1d73b5ba5b446fe7669576eb2d392c676146e797618c6`. THIS HEAD IS RED WITHOUT THE SOUND'S SIDE and is named to its builder alone: he hands the lead the green join.
+
+**Why.** STATED (the sound's builder, 7:46 AM MT, MEASURED by him on main 57b00891): a burrower's travel loop (E032, E097, E098, E099) is one voice a kind, and the data ended it at `enemyBeat <body>|surface`, the FIRST body's coming up, so the loop was cut while others of its kind were still under the ground ("E032 38 times on one kept ride of LA2.5, E099 35 times on LA5.6").
+
+**What.** `pipeline/sound-triggers.where.tsv` l.47: a trigger `lastUp.body`, source `rules`, key `body`, no one event (it is told by the sound from two events of the rules, as `weaponLaidDown` is). `pipeline/lib/soundends.mjs`: the four loops end at `lastUp.body` by the body's key, then at `lastGone.body`, then with the run; the word row `surface` of `pipeline/sound-ends.where.tsv` is gone with its last reader. Made by the tool: `src/data/sound-ends.json`, `src/data/sound-triggers.json` and `.ts`, their provenance, the MANIFEST.
+
+**MEASURED.** Red first (the commit before): `node --test pipeline/tests/soundends.test.mjs` 6 of 7. After: `node pipeline/data.mjs` 0; `--check` 0; `node --test pipeline/tests/` 317 of 317; the three lists of unread (data, settings, words) exit 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 141 files green.
+
+**RED HERE, the sound's side to cure, as its builder foretold.** `npx tsc --noEmit -p .` exit 1 in his files alone: src/sound/low.ts l.24 and tests/sound/elite.test.ts (5 places), where his own list of trigger names holds no `lastUp.body` yet. tests/sound/ends.test.ts 2 red and tests/sound/pairing.test.ts 2 red: MEASURED, the same four tests were red on bb6ccb08 before this commit (the sound's side of O2601 and O2602, M014 and S027, lies in the weapons' helper's 1344fdf2 and not under this line); this head adds the four loops to the lines that differ in ends.test.ts (5 before, 9 now: his maker still ends the four at `surface`).
+
+**NOT DONE.** The sound's side (src/sound/signals.ts says the trigger; his maker and his list of names): his. The whole npm test and the stored rides: not run.
 
 ## Dec 10, 2026, 7:08 AM MT: the attack that may follow a lord's card is a named word of the data (views.lordWords, `followUp`), built for the builder of the lords of lands 5 to 8 (the map's rows O2543 and O2544). This line holds the list's upkeep (488c76d8) and the body that comes in files (463a1da1) under it. THE DATA SET MOVES: `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477` to `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871`.
 
