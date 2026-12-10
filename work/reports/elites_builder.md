@@ -2,6 +2,36 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 72: O2014's failing test, ruled to bind; O1035, the Captain's Rally under the strip held as built in the real module (10:20 AM MT, Dec 10, 2026)
+
+STATE: the keeper's pairing to the enemies' builder (O2704, O1035, O2014; the lead's el20: "after the keys") is worked through. O2014 has its failing test, alone, red by design, on a branch of its own. O1035 has a test of the real hand in my own folder: it holds the thing AS BUILT (not bound) and is green; my pick for the lead is in its head. No file of src is changed by either.
+
+### 1. O2014, the failing test alone (the enemies' builder's yes of 9:50 AM)
+
+- The row (the keeper's list rev 249): "a gold runner who is not ready on any last step before the last boss's clear window still does not come (not owed yet, the runner before him still alive, or no place for him)".
+- The test: tests/sim/director/gold-two-owed.test.ts, a new file and no file of src, at e81ba363b6abec07a5a18eccff94d11c2a8c8466 on agent/elites_builder-lent-d-o2014, one commit over main 57b00891.
+- THE CASE, laid by hand as tests/sim/director/gold-last-step.test.ts lays its lord's level: nothing has a place inside the walls until two gaps before the window, and TWO runners are owed, each with his named time behind him.
+- MEASURED 9:57:38 to 9:57:47 AM, niced, alone, with gold-last-step.test.ts: 2 files, 6 passed, 1 failed, 0 skipped. The red is its own: "the runners said before the window: expected 1 to be 2"; as built a stampede is said at 840, the goldRunner at 860, the window opens at 880, and 2 of 3 named runners came. The same laying with ONE owed is green (a kind on the first step, he on the last, 3 of 3). tsc 0; skips --check 0.
+- READ, not measured: on the data "not owed yet" is no case (every named time stands well before its window; STATED, my own probe: 135 and 480 of 580 on the 16 ten minute levels, 180, 510 and 675 of 880 on the 4 lord's levels). "No place" on a tick is asked again on the next tick (runEvents: the last step stays the last while the gap is over and the boss is not near). So the row's live case is the runner before him still on the field.
+- PICK, in the file's head: where more runners are owed than the last step can give, the runner goes before the kinds on as many of the last steps as runners are owed (game-plan/BALANCE.md l.328, the named times; the lead's ruling on O1946: "a runner that never comes is a named thing of the plan not given"). The test asks the outcome alone. The row is the lead's to rule; asked in el33.
+- UNKNOWN: how often a ride meets the case. No ride of mine drew it.
+- RULED by the lead, el22 of 10:13 AM (STATED): "BALANCE.md l.328 ... names the gold runners by time in the lords level (3:00, 8:30 and 11:15), so it BINDS for the second owed runner: your pick stands, the owner of runEvents builds it over your failing test e81ba363, which is seen and rides in no list as it stands". Named to the enemies' builder and told to the keeper at 10:14 AM.
+- The lead's el22 also: YES that what GAME-PLAN-settings.md l.295 names beyond the turn keys (the hold, the mouse drag, the plinth's drag, the right stick) is a row of its own for the app's builder; named to the keeper at 10:14 AM.
+- A FIRST RUN OF MINE WAS RED FOR A WRONG REASON, 9:56:51 to 9:57:00 AM: 3 failed of 3, "expected undefined to be defined": I had asked the lord's level to be `walledLevel`, which no lord's level with a gold runner is. The condition is dropped (the level is found as gold-last-step.test.ts finds it); it was never committed.
+
+### 2. O1035, the Captain's Rally begun under the top HUD strip: held as built, in the real module
+
+- The row: "The Rally begun under the strip is not bound"; the manager's BUILD-44, 1: "(a), THE RALLY UNDER THE STRIP: NOT BOUND"; "A support cast is no attack attempt. Nothing is built for it". The enemies' builder, 9:50 AM (STATED): the figure is floor reader 7's test, in his head under measure; "what the cure IS (a tell under the HUD) is felt outside my piece, so your pick with its plan line goes to the lead".
+- READ on main: tests/sim/enemies/strip-guard.test.ts holds at the Host alone that a card that lays nothing that hurts is not bound. No test of main played the Ironclad Captain there.
+- The test: tests/sim/enemies/elites/rally-under-strip.test.ts (my folder, this head). In the module's own bed (the real module and the real hand), at the view of 1 and at each closer view the data names: (1) his middle on the strip's lower line, a Boar Raider inside the Rally's reach, the rider inside his longest range: the Rally is laid and the Raider linked while a part of his box is under the strip on every tick, and the Heavy Cleave is never laid there; (2) the control, clear of the strip, all else the same: the Rally and the Cleave are both laid; (3) the ring of a Rally begun there is the neutral `aura` on a hazard that hurts nobody, and reaches below the strip's line by the Rally's reach.
+- The Captain and the Raider are held where they are put (slowMult none), the test's hand: without it he walks out from under the strip before his grace ends (STATED, my probe: the Rally then began with his box clear).
+- PICK, in the file's head: NOT BOUND stands as BUILD-44 said it, and nothing is built. game-plan/ENEMIES-behaviours.md l.37 binds an attack attempt and a hurt shape; the Rally is neither (game-plan/ENEMIES-elites.md l.43 "No red danger mark", l.45 "zero direct damage"); what it changes is read off the regulars (the links and pennants of l.45). To undo: a Rally that waits while a part of its body's box is under the strip, in src/sim/enemies/elites/play.ts where a card takes its place.
+- NOT HELD: a Captain off the screen above the top, whose whole ring is hidden; how often a ride meets the case (floor reader 7's 82 of 455 tells, STATED, the enemies' builder's to land).
+- MEASURED, the file alone, niced, 10:01:39 to 10:01:42 AM: 1 file, 13 passed. Then my two folders with tests/engine-math.test.ts (the lead's el11), niced, alone, 10:01:55 to 10:19:35 AM: 89 files passed, 3,043 tests passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check exit 0. NOT RUN: the whole npm test, the build.
+- NO MUTATION WAS RUN: that the test can fail is shown by its own control alone (clear of the strip the Cleave is laid, under it it is not).
+
+Free disk 7,336 MB at the run's end.
+
 ## ELITES 71: the turn keys found built on the app builder's head, my two tests green over it; O2704's four lists held (9:53 AM MT, Dec 10, 2026)
 
 STATE: the turn keys the lead lent me to build (his el20 and el21 of 9:50 and 9:51 AM) are BUILT ALREADY on the app builder's one head, since 2:30 AM by the commit's own time; I built nothing and changed no file of src. My two tests, red on main, are green over his head, and the one head I name carries them. One row of the enemies' builder is held by a test of mine. No file of src/sim/enemies/elites or of its tests changed in this entry.
