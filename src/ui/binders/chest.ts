@@ -1048,6 +1048,41 @@ export function layBareRibbons(elements: readonly LayoutElement[], cut: (part: s
   return laid;
 }
 
+/**
+ * THE WAR CHEST LINE'S PILL (the look sample's line chest 283, research/round7/compose/STAND-INS.md Part 2: "The
+ * war chest line's pill | `chest_war_chest`, all shapes | a dark pill drawn by code in the library's
+ * `w.gold_block` | the library lays the redrawn `pill.dark` there (1.10 landed)"; the kit's row, a plate asked
+ * by the chest and held through a run, NOT JUDGED).
+ */
+export const WAR_PILL = 'pill.dark';
+/** The composer's own mark on the pill it drew by code in place of the kit's (the carried files' `note`). */
+const PILL_BY_CODE = 'STAND-IN: pill.dark.';
+
+/**
+ * Every pill the composer drew by code in place of the kit's dark pill is given the kit's, where the kit has
+ * cut it: a plate laid in the pill's OWN box, which is not moved; its ground, its line and its corner by code
+ * go with the stand-in's note, and nothing else of the tree is read or changed (its words stand inside it where
+ * the file lays them; whether it is shown is the war chest's, as before). Where the register holds no such row
+ * the pill stays as the file lays it. Tells how many it laid.
+ * PICK (rule 24; found by the composer's mark, not by a file's name, as the name's ribbon is).
+ */
+export function layWarPills(elements: readonly LayoutElement[], cut: (part: string) => boolean): number {
+  if (!cut(WAR_PILL)) return 0;
+  let laid = 0;
+  for (const el of each(elements as LayoutElement[])) {
+    const pill = el as Noted;
+    if (pill.part !== undefined || pill.fill === undefined || pill.box === undefined || !(pill.note ?? '').startsWith(PILL_BY_CODE)) continue;
+    pill.part = WAR_PILL;
+    delete pill.fill;
+    delete pill.stroke;
+    delete pill.stroke_w;
+    delete pill.radius;
+    delete pill.note;
+    laid++;
+  }
+  return laid;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // ONE CHEST, ONE SIZE (the lead's ruling of Dec 6, 2026, 2:52 AM MT, on the sixth reader's O1496: "ONE CHEST,
 // ONE SIZE: the open chest's body is drawn at the closed chest's width in every window, its base where the
@@ -1513,6 +1548,7 @@ export const bind: Binder = (elements, ctx) => {
   bindChest(elements, ctx);
   layPointedRules(elements);
   layBareRibbons(elements, isCut);
+  layWarPills(elements, isCut);
 };
 
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
