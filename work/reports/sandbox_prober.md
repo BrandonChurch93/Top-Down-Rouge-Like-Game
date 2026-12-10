@@ -2,6 +2,129 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 12:26 PM (clock read) MT: A CORRECTION: THE 22.2 MB OF STEP 27,200 STANDS ON A CHEST, NOT ON THE RIDE; the ride once more, EACH SCREEN APART (row O2098); G3's prune-packed done (43 MB back); floor reader 3 under the line by the page check's second build; pr41 and the third line SENT to 39 seats
+
+### THE CORRECTION (of my entries of 11:37 AM and 12:05 PM, and of my mails of 11:35 AM, 11:37 AM and 12:04 PM)
+
+- WRONG, as written: "the highest on the ride's own picture (hud) | 22,188,068 B at step 27,200" and "a picture of the
+  ride itself 2.9 MB above" the app's builder's level-clear bar.
+- RIGHT, MEASURED: step 27,200 stands on the FIRST CHEST's screen (chest, open from step 26,840 to 27,220). The ride
+  holds three chests and its three highest readings all stand on them. How I found it: by reading the changes of screen
+  in my own log after the mail had gone. The keeper and the owner had the correction at 12:06 PM, the lead at 12:07 PM
+  (his pr41: "the correction is noted").
+- TWO STAMPS I RECKONED AND DID NOT READ, against the rule of stamps: "12:00 PM" on my mail to G3 (sent between his
+  11:59 AM and my reading of 12:04 PM) and "12:19 PM" on my mail to the lead on floor reader 3 (sent between his
+  12:18:32 PM and my reading of 12:21:13 PM). The clock is read before every stamp from here.
+
+### ROW O2098: the stored iPad ride once more, the highest of EACH SCREEN apart
+
+`node out/work/k1-rows/o2098-probe-c.mjs --window=ipad` (sha256
+246f43a690505354c6055054b4c14dd0faf0cec691460dbdcd49884b8bd9e12b; its differences from version b whole below), on main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c's built page, ALONE, 12:06:09 to 12:25:38 PM, EXIT 0, 2,428 pictures (one
+every 20 steps), the ride to its end at step 48,554, 44 changes of screen, page faults 0. Log 9,495 B, sha256
+bb442d8bd61ea80ca58ea8ba93bdd261a6272e9e7460a06220cdc1abccb6fbc3. Every figure the 12:04 PM run also read is the same
+to the byte. Software drawing: the bytes are the page's count of what it holds, no figure of a device's memory.
+
+| screen | pictures read on it | the highest of the page's own textures | at step |
+|---|---|---|---|
+| hud (the ride itself) | 1,799 | 20,172,836 B, 88 textures | 41,820 |
+| boss_bar (two bosses, from steps 18,360 and 45,460) | 571 | 18,976,788 B, 96 textures | 26,560 |
+| boss_warning | 18 | 18,436,116 B, 98 textures | 18,160 |
+| level_up (a hand open) | 14 | 19,353,636 B, 93 textures | 44,020 |
+| chest | 21 | 22,188,068 B, 107 textures | 27,200 |
+| evolve_fuse_choice (of a chest) | 2 | 25,186,340 B, 109 textures: THE HIGHEST OF THE RIDE | 38,680 |
+| evolution (of a chest) | 2 | 19,484,708 B, 83 textures | 44,420 |
+| victory (the last picture) | 1 | 11,845,664 B, 72 textures | 48,554 |
+
+- After a chest closes the page's own falls to about 10.6 MB (10,571,812 B at step 27,220; 10,735,652 B at 44,440).
+- THE LEVEL-CLEAR BAR: this ride shows no screen of that name: after the third chest it goes hud (44,440), boss_warning
+  (45,280), boss_bar (45,460) and victory at its last step. The app's builder's bar at "step 47,300" (STATED, his ride,
+  ef02ba82) falls here inside the second boss's bar, where nothing reads over 18,976,788 B. His 19,255,328 B is near the
+  highest of a ride's own pictures (mine 20,172,836 B) and 5.9 MB under the highest of the whole ride.
+- LEFT: one ride, one window, this build; the other three windows NOT RUN; a reading that stands for fewer than 20
+  steps between two pictures is NOT READ; no test of main holds any of it (STATED until one does).
+
+Every change of screen, as the log names it (step, screen, the page's own at that picture, textures):
+
+```
+20 hud 8,654,860 B (58); 1,120 level_up 13,242,380 B (81); 1,140 hud 13,242,380 B (81); 1,820 level_up 13,897,740 B
+(84); 1,840 hud 15,536,140 B (85); 2,780 level_up 14,553,100 B (87); 2,800 hud 16,224,268 B (89); 4,380 level_up
+14,585,868 B (88); 4,400 hud 15,175,692 B (89); 6,700 level_up 14,602,252 B (88); 6,720 hud 14,602,252 B (88); 9,220
+level_up 16,338,964 B (92); 9,240 hud 16,338,964 B (92); 11,960 level_up 16,732,180 B (92); 11,980 hud 16,732,180 B
+(92); 15,960 level_up 16,863,252 B (93); 15,980 hud 16,863,252 B (93); 18,160 boss_warning 18,436,116 B (98); 18,320
+level_up 17,387,540 B (94); 18,340 boss_warning 18,436,116 B (98); 18,360 boss_bar 17,518,612 B (94); 26,680
+level_up 17,862,676 B (96); 26,700 hud 19,042,324 B (97); 26,840 chest 21,008,420 B (100); 27,220 hud 10,571,812 B
+(61); 27,760 level_up 13,815,844 B (82); 27,780 hud 13,815,844 B (82); 34,700 level_up 15,159,332 B (86); 34,720 hud
+15,159,332 B (86); 38,660 chest 18,370,596 B (90); 38,680 evolve_fuse_choice 25,186,340 B (109); 38,700 evolution
+15,650,852 B (69); 38,720 hud 15,650,852 B (69); 41,380 level_up 17,813,540 B (86); 41,400 hud 17,813,540 B (86);
+44,020 level_up 19,353,636 B (93); 44,040 hud 10,440,740 B (62); 44,380 chest 14,241,828 B (70); 44,400
+evolve_fuse_choice 22,368,292 B (94); 44,420 evolution 19,484,708 B (83); 44,440 hud 10,735,652 B (63); 45,280
+boss_warning 14,012,452 B (73); 45,460 boss_bar 13,619,236 B (73); 48,554 victory 11,845,664 B (72)
+```
+
+The log's last lines, whole:
+
+```
+o2098-probe: THE LAST PICTURE of the ride as played: step 48554 (tick 47770, the wave clock's minute 10, screen victory, overlay null): the page's own 11845664 B (11.8 MB), 72 textures; all held 186678572 B; 2026-12-10T19:25:38.003Z
+o2098-probe: THE HIGHEST ON hud / null (1799 pictures, first at step 20): 20172836 B (20.2 MB), 88 textures, at step 41820 (tick 41118)
+o2098-probe: THE HIGHEST ON level_up / hand (14 pictures, first at step 1120): 19353636 B (19.4 MB), 93 textures, at step 44020 (tick 43302)
+o2098-probe: THE HIGHEST ON boss_warning / null (18 pictures, first at step 18160): 18436116 B (18.4 MB), 98 textures, at step 18160 (tick 18000)
+o2098-probe: THE HIGHEST ON boss_bar / null (571 pictures, first at step 18360): 18976788 B (19.0 MB), 96 textures, at step 26560 (tick 26380)
+o2098-probe: THE HIGHEST ON chest / chest (21 pictures, first at step 26840): 22188068 B (22.2 MB), 107 textures, at step 27200 (tick 26626)
+o2098-probe: THE HIGHEST ON evolve_fuse_choice / chest (2 pictures, first at step 38680): 25186340 B (25.2 MB), 109 textures, at step 38680 (tick 38037)
+o2098-probe: THE HIGHEST ON evolution / chest (2 pictures, first at step 38700): 19484708 B (19.5 MB), 83 textures, at step 44420 (tick 43645)
+o2098-probe: THE HIGHEST ON victory / null (1 pictures, first at step 48554): 11845664 B (11.8 MB), 72 textures, at step 48554 (tick 47770)
+o2098-probe: THE HIGHEST of EVERY picture of the ride: 25186340 B (25.2 MB), 109 textures, at step 38680 (tick 38037, screen evolve_fuse_choice, overlay chest)
+o2098-probe: THE HIGHEST after step 36000: 25186340 B (25.2 MB), 109 textures, at step 38680 (tick 38037, screen evolve_fuse_choice, overlay chest)
+o2098-probe: 2428 pictures in 1161 s; the ride ended true at step 48554 of 48554; screen / overlay changes 44; page faults 0
+EXIT 0
+12:25:38 PM
+```
+
+`diff out/work/k1-rows/o2098-probe-b.mjs out/work/k1-rows/o2098-probe-c.mjs`, whole:
+
+```diff
+50c50
+< let highestAfter = null; let stood = null; let changes = 0; let last = null;
+---
+> let highestAfter = null; let stood = null; let changes = 0; let last = null; const byScreen = new Map();
+74c74,76
+<     if (stands !== stood) { if (changes < 40) console.log(`o2098-probe: (the screen / overlay is ${stands} from step ${snap.step}, tick ${snap.clock?.tick}: the page's own ${m.bytes} B, ${m.textures} textures)`); changes += 1; stood = stands; }
+---
+>     // Version c: the highest of each screen apart, and its count of pictures.
+>     { const was = byScreen.get(stands); if (was === undefined) byScreen.set(stands, { ...one, pictures: 1, firstStep: snap.step }); else if (one.bytes > was.bytes) byScreen.set(stands, { ...one, pictures: was.pictures + 1, firstStep: was.firstStep }); else was.pictures += 1; }
+>     if (stands !== stood) { if (changes < 400) console.log(`o2098-probe: (the screen / overlay is ${stands} from step ${snap.step}, tick ${snap.clock?.tick}: the page's own ${m.bytes} B, ${m.textures} textures)`); changes += 1; stood = stands; }
+82a85
+> for (const [stands, h] of byScreen) console.log(`o2098-probe: THE HIGHEST ON ${stands} (${h.pictures} pictures, first at step ${h.firstStep}): ${h.bytes} B (${mb(h.bytes)} MB), ${h.textures} textures, at step ${h.step} (tick ${h.clock?.tick})`);
+```
+
+### THE DISK: two seats' words, and pr41
+
+- G3 (his mail of 12:08 PM, STATED): `git prune-packed` done on the five terms. (0) every commit pushed and read back
+  (agent/screens-3-rows 4602b6cd, agent/screens-3-wip13 ee8b458b, agent/screens-3-join-t64 80d6c636). BEFORE, 12:08:26
+  PM: count 3,664, size 69,997 KiB, in-pack 155,031, packs 164, size-pack 7,154,411 KiB, prune-packable 2,400; dry run
+  2,400 lines; 1,687 MB free. The one command, rc 0. AFTER, 12:08:30 PM: count 1,264, size 26,392 KiB, prune-packable
+  0; 1,730 MB free: 43 MB back. Passed to the lead at 12:11 PM.
+- FLOOR READER 3 (his mails of 12:10 and 12:18 PM, STATED; df MEASURED on his seat): 1,752 MB free at 11:56:11 AM,
+  1,596 MB at 12:10:25 PM, 4 MB under the lead's line of 1,600, with a whole run riding. Not git. The cause: the whole
+  `node tests/app/page-check.mjs` builds a second site of its own, out/work/dist-review (1,016 files, 157.1 MB, ignored
+  by git). READ by me in main's tree (tests/app/page-check.mjs l.2684 to 2696): `vite build --outDir
+  out/work/dist-review --emptyOutDir` at every whole run; nothing else reads the folder but
+  tests/app/review-plate-sheet.mjs. MEASURED on my clone: mine is 155 MB, dist 156 MB.
+- The lead's pr41 (12:15 PM): "YES to (a), (b) and (c). (a) a seat may remove out/work/dist-review by hand once the
+  whole page check that made it has ended, that folder alone, df before and after mailed to you; (b) dist stays where a
+  seat still owes a run on the same head and may go when the head moves; (c) the whole page check counts as a whole
+  build against my line. Floor reader 3 lets his check end, since the folder is made and nothing more grows by it, and
+  then removes it by (a). Send ONE low line to the seats with (c) and with the trap of the thin clone (the 18 originals
+  of assets-src/mutations/original)."
+- SENT at 12:16 PM (clock read), low, 39 of 39 delivered: (1) the whole page check builds out/work/dist-review, about
+  157 MB beside dist, and counts as a whole build against the lead's line; read df before starting it. (2) the trap:
+  tests/data/mutation-pictures.test.ts fails 5 of 15 in a clone that leaves out the 18 originals; with
+  assets-src/mutations laid it passes 15 of 15 on main 57b00891; such reds are a clone's, not main's.
+- Floor reader 3, by (a) (12:18 PM, STATED): his check ended by itself at 12:18:02 PM, "page-check: all passed"; df
+  before 1,603 MB; out/work/dist-review removed, that folder alone (155 MB by du); df after 1,757 MB; git status 0
+  lines. His dist stays by (b): he owes one run on 57b00891. Passed to the lead.
+
 ## Dec 10, 2026, 12:05 PM (clock read) MT: THE WHOLE RIDE'S HIGHEST ON THE IPAD IS 25.2 MB AND STANDS ON THE CHEST'S FUSE CHOICE (row O2098); the Banish panel's page check PASSES (O1873); the two mutation tests GREEN on main, with a trap of a thin clone (O1717, O1718); G3's disk went to 0 MB by `git write-tree`; pr40 and the second line SENT to 39 seats
 
 Every run below was ALONE on my seat (`pgrep -af "node|chrom"` empty before each), on main
