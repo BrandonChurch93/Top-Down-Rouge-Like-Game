@@ -1192,7 +1192,7 @@
     }
   },
   "files": {
-    "base.png": "f4cc17210bb56852687cec75edfd58fcebdf2a417551f2465b37321692faf595",
+    "base.png": "a5dc49a590ae6eeb55a339d0bcfbfed1504197bb093efab09eeece6ac2190f18",
     "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
     "flowers_violet_b.png": "f622f3d567282f338d8779ab23310c835664ea1a86ae82725c2580163832c0bd",
     "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
@@ -1261,11 +1261,11 @@
     "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
     "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
     "stones_e.png": "8903c84b6b11a6c07612d1792c00533648e8c99cf28228064432fe17b5148818",
-    "wear_a.png": "d5cb16560892010ee596f160398ea76af109bdf4fe9f46e5ebbffadaefd9de9f",
-    "wear_b.png": "119c97f738dca920297ff8d93065e0d2e38f0fd395d66abe5a821f6b25db0233",
-    "wear_c.png": "e6b702313708dded30cde0aa399ed4dede25652a691a700ad28262ec8312c657",
-    "wear_d.png": "a85652b449ebf69eb459ebe5072847292f27a3e3c65974d70730fbc7340f7c81",
-    "wear_e.png": "0442a7b3a5d7da0f0062061b2e19eaccd0b82dfaf4f74eabaf50a53973ab32ea"
+    "wear_a.png": "02be83fbd86e9b12962985d0a6a639344bc75486e0d0f42988b54fe11bf2f995",
+    "wear_b.png": "dc30bb0cfbc3a97ede84aea181108f1ec125c3f55569025b1f15de7af72270a8",
+    "wear_c.png": "f4720029a62e6f6058e1ba0a90544b9fcf767a350b7042537fa4bc34bfd9619f",
+    "wear_d.png": "041addf5214606f608784db8ab6bd042293defb287a1554e74fb05db51b4dc2a",
+    "wear_e.png": "44eb9a16750c3bfe32d20606df72c63c47d36cf2f20b2b8a857df79dbd79427c"
   },
   "originals": {
     "original/floor_base_t9.png": "5df3984a747d6e390023ae071da40cfcc741a0a9beb0e80f28029b1a6f231c2b",
@@ -8941,7 +8941,7 @@
       "base": {
         "fine_step": {
           "before": 6.062,
-          "after": 9.557
+          "after": 8.501
         },
         "mean_rgb": {
           "before": [
@@ -8950,59 +8950,67 @@
             40.67
           ],
           "after": [
-            130.44,
-            124.51,
-            40.68
+            131.22,
+            125.29,
+            41.45
           ]
         },
-        "px_that_differ": 1098568,
-        "repeats_by_itself": true
+        "px_that_differ": 1044451,
+        "repeats_by_itself": true,
+        "px_darker_than_the_plain_round_them": 0
       },
       "wear_a": {
         "fine_step": {
           "before": 5.974,
-          "after": 9.964
+          "after": 8.356
         },
         "see_through_part_equal_to_the_byte": true,
         "px_seen": 184622,
-        "px_seen_whose_colour_differs": 166044
+        "px_seen_whose_colour_differs": 152870,
+        "px_darker_than_the_plain_round_them": 0
       },
       "wear_b": {
         "fine_step": {
           "before": 5.996,
-          "after": 10.001
+          "after": 8.367
         },
         "see_through_part_equal_to_the_byte": true,
         "px_seen": 111215,
-        "px_seen_whose_colour_differs": 99760
+        "px_seen_whose_colour_differs": 91815,
+        "px_darker_than_the_plain_round_them": 0
       },
       "wear_c": {
         "fine_step": {
           "before": 6.021,
-          "after": 10.072
+          "after": 8.417
         },
         "see_through_part_equal_to_the_byte": true,
         "px_seen": 130400,
-        "px_seen_whose_colour_differs": 117121
+        "px_seen_whose_colour_differs": 107862,
+        "px_darker_than_the_plain_round_them": 0
       },
       "wear_d": {
         "fine_step": {
           "before": 5.911,
-          "after": 9.86
+          "after": 8.329
         },
         "see_through_part_equal_to_the_byte": true,
         "px_seen": 74371,
-        "px_seen_whose_colour_differs": 67053
+        "px_seen_whose_colour_differs": 61858,
+        "px_darker_than_the_plain_round_them": 0
       },
       "wear_e": {
         "fine_step": {
           "before": 5.932,
-          "after": 9.912
+          "after": 8.363
         },
         "see_through_part_equal_to_the_byte": true,
         "px_seen": 32269,
-        "px_seen_whose_colour_differs": 28982
+        "px_seen_whose_colour_differs": 26565,
+        "px_darker_than_the_plain_round_them": 0
       }
-    }
+    },
+    "dark_side": "bounded",
+    "dark_reach_px": 1
   }
 }

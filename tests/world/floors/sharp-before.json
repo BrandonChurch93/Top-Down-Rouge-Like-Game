@@ -5,7 +5,8 @@
    1094,
    1094
   ],
-  "file_sha256_before_the_step": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036"
+  "file_sha256_before_the_step": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+  "darkest_lightness_before_the_step": 31.618
  },
  "wear": {
   "wear_a": {
@@ -14,7 +15,8 @@
     335
    ],
    "see_through_sha256": "3875e2c8efd83b9da65a896148abf8d0ee71779059a93d7cafb453f7b824f27e",
-   "file_sha256_before_the_step": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d"
+   "file_sha256_before_the_step": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d",
+   "darkest_lightness_before_the_step": 54.113
   },
   "wear_b": {
    "px": [
@@ -22,7 +24,8 @@
     296
    ],
    "see_through_sha256": "66d80f1eaae12a81d86f85b033dc2884c0b9640a4e8b9a48f7b5a6b699303678",
-   "file_sha256_before_the_step": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea"
+   "file_sha256_before_the_step": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea",
+   "darkest_lightness_before_the_step": 56.795
   },
   "wear_c": {
    "px": [
@@ -30,7 +33,8 @@
     414
    ],
    "see_through_sha256": "85ede56378e687962a8792d62afdf99796322661ed451897ec81a1fa64616e2e",
-   "file_sha256_before_the_step": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127"
+   "file_sha256_before_the_step": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
+   "darkest_lightness_before_the_step": 66.628
   },
   "wear_d": {
    "px": [
@@ -38,7 +42,8 @@
     296
    ],
    "see_through_sha256": "90b09d9eefefb6270e6e8d8e19a1bf0dc1490faabd824a5cde480a9c02dea2d8",
-   "file_sha256_before_the_step": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759"
+   "file_sha256_before_the_step": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759",
+   "darkest_lightness_before_the_step": 82.271
   },
   "wear_e": {
    "px": [
@@ -46,7 +51,9 @@
     197
    ],
    "see_through_sha256": "fea2d57df481994e2d522e0699a7a44bf47680e37528dd9e027fa56cc3ef373c",
-   "file_sha256_before_the_step": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854"
+   "file_sha256_before_the_step": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854",
+   "darkest_lightness_before_the_step": 77.551
   }
- }
+ },
+ "dark_made": "by hand of a script on Dec 10, 2026 (row O2763 of work/OWED.md), from the files as they were before the step (the parent of 6dbb2287; each file's sha256 is the one named here, asserted): the darkest lightness of each picture (0.2126 red + 0.7152 green + 0.0722 blue of its bytes; of a piece of wear only the px that are not wholly see-through). tests/world/floors/sharp-dark-side.test.ts holds the pictures of today to it."
 }
