@@ -5,7 +5,9 @@
 import { dataTable, dataTableIds, fusions, relics, weapons } from '../data/index';
 import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
-import { menuPicture } from './menu-pictures';
+import { COMMITTED } from './kit-register';
+import { FIT_WHOLE, MENU_SHEETS, fitOf, menuFilling, menuPicture } from './menu-pictures';
+import type { PictureFit } from './menu-pictures';
 
 /** The folder a layout names an item's picture in (research/round7/compose/SCHEMA.md l.227: "give them as `picture`"). */
 const COMPOSED_AT = 'art/cache/';
@@ -97,15 +99,33 @@ export function mutationOf(picture: string): string | null {
  * layout cuts the cue out of it: the cue's file IS that cut, made as a file of its own, so it is shown whole.
  * A picture of the menus (the knight on the plinth and as the marker, a mount on its tile of the Stable, a head
  * on a tile that cuts it: src/ui/menu-pictures.ts) is its row's file where a pack of the site holds the row, at
- * the places that file names alone; `name` is the element's own, by which such a place is known.
+ * the places that file names alone; `name` is the element's own, by which such a place is known, and `screen`
+ * the `screen_id` of its file, by which the Stable's well is.
  */
-export function artAddress(el: { name?: string; picture?: string; crop?: unknown }): string | null {
+export function artAddress(el: { name?: string; picture?: string; crop?: unknown }, screen?: string): string | null {
   if (el.picture === undefined) return null;
   const id = el.crop === undefined ? itemOf(el.picture) : null;
   if (id !== null) return itemAddress(id);
   const stage = mutationOf(el.picture);
   if (stage !== null) return el.crop === undefined ? stallAddress(stage) : cueAddress(stage);
-  return menuPicture(el)?.address ?? null;
+  return menuPicture(el, COMMITTED, MENU_SHEETS, screen)?.address ?? null;
+}
+
+/** A single picture as the composer tells it the painter: its file's address and the fit it is laid by. */
+export interface ArtLaid { address: string; fit: PictureFit }
+
+/**
+ * The single picture an element shows, with the fit its layout asks, or null where it shows none: whole in its
+ * box (`contain`) every picture `artAddress` answers; filling its box (`cover`, the default where the element
+ * says no fit: research/round7/compose/SCHEMA.md l.95) a picture of the menus alone (src/ui/menu-pictures.ts
+ * `menuFilling`: the Land view's ground, the saved run's land, the Loadout's cut tiles). An item's picture that
+ * fills its box is told none, as before: NOT BUILT. `screen` is the `screen_id` of the element's file.
+ */
+export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string): ArtLaid | null {
+  const fit = fitOf(el);
+  if (fit === null) return null;
+  const address = fit === FIT_WHOLE ? artAddress(el, screen) : menuFilling(el, screen);
+  return address === null ? null : { address, fit };
 }
 
 /** The picture a layout names for an item. */

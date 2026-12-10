@@ -16,10 +16,15 @@
 // figure as `rider on the Destrier` on the screens over a ride, with the mount's picture): those stay as they
 // are, for over a ride no painting of the menus is laid and none is loaded (the kit's ruling; pipeline/art/
 // ui_kit.mjs l.370: "THE BODY IS OFFERED FOR THE STABLE ALONE ... Mount won is a screen over the ride").
-// NOT BUILT HERE: the Stable's large well (`mount art <id>`): Mount won names its figure the same and an element
-// does not say which screen it is on; it waits for the composer to tell the screen. A place that cuts its
-// picture is answered here, but the composer lays a picture only whole in its box (src/ui/compose.ts
-// `FIT_WHOLE`), so the Loadout's tiles stay plates until it lays one that fills its box.
+// The Stable's large well names its figure `mount art <id>`, as the screen of the mount won names its own; the two
+// are told apart by the screen the file says it is of (`screen_id`), which the composer hands on.
+//
+// A PICTURE THAT FILLS ITS BOX (rows O1503, O1598, and the Loadout's half of O1502): the Land view's ground, the
+// saved run's land on the Resume card and on its panel, the rider's tile and the mounts' tiles of the Loadout.
+// A layout lays these with the fit `cover` (research/round7/compose/SCHEMA.md l.95: "`cover` (default: fills
+// the box, keeps its shape, crops)"). `artLaid` of src/ui/item-art.ts answers the row's file with the fit the element asks, and the
+// painter lays it by `src/ui/art-fill.ts`.
+// NOT BUILT HERE: `stretch`, and an `anchor` other than the middle (no carried place of these names either).
 //
 // WORKING LOOKS: the kit's rows say `not approved` and the pack's recipe says of the knight "working pick, not
 // approved" (assets-src/pictures/recipe.json). Nothing here is a finished look.
@@ -65,7 +70,26 @@ export const MENU_SHEETS: readonly MenuSheet[] = readSheets(Object.values(found)
 const PLINTH = 'preview rider, mount and weapon';
 const MARKER = 'knight marker';
 const TILE = 'tile ';
-const laidWhole = (name: string): boolean => name === PLINTH || name.startsWith(MARKER) || name.startsWith(TILE);
+/**
+ * The places known by their screen as well as their name (READ on the files; the screen is the file's own
+ * `screen_id`): the Land view's ground (O1503: every carried file of the Land view "names as its first thing
+ * `backdrop (painted art)`"; game-plan/SCREENS-menus.md l.186: "Sunlit stream, bridge, old arches, grass and
+ * flower banks"), and the Stable's large well (pipeline/art/ui_kit.mjs `STALL`: "the large well `mount art
+ * ...`"; l.370: "THE BODY IS OFFERED FOR THE STABLE ALONE"). The screen of the mount won lays both names over
+ * its own stand-ins (its files' notes: "STAND-IN: the land's painting, until the reveal painting of this mount
+ * lands") and is told neither.
+ */
+const GROUND = { screen: 'land_view', name: 'backdrop (painted art)' } as const;
+const WELL = { screen: 'UI76', head: 'mount art ' } as const;
+/**
+ * The saved run's land on the Resume card and on the panel of the saved run (O1598; src/ui/binders/
+ * resume_panel.ts `LAND_PICTURE` puts the saved run's own land in the picture's name): by the names the carried
+ * files give it.
+ */
+const CARD = /^(?:saved run|Resume card) picture, /;
+const laidWhole = (name: string, screen: string | undefined): boolean =>
+  name === PLINTH || name.startsWith(MARKER) || name.startsWith(TILE) || CARD.test(name)
+  || (screen === GROUND.screen && name === GROUND.name) || (screen === WELL.screen && name.startsWith(WELL.head));
 
 /** The address of a row's file by the row's name: the menus' pack first, then the kit; null where neither holds it. */
 function rowAddress(row: string, register: KitRegister, sheets: readonly MenuSheet[]): string | null {
@@ -85,15 +109,36 @@ export interface MenuPicture { row: string; address: string | null }
  * A place that cuts its picture reads `portrait.<id>`, which is that cut made as a picture of its own (so it
  * is shown whole and the crop is not applied, as a mutation's cue is: src/ui/item-art.ts); such a place is
  * known by its row alone (pipeline/art/ui_kit.mjs `placedAt`: by the picture and its `crop`, not by a name), so
- * a cut picture with no such row is no place of these.
+ * a cut picture with no such row is no place of these. `screen` is the `screen_id` of the element's file, by
+ * which two places are known (`GROUND`, `WELL`); with none given they are no places.
  */
-export function menuPicture(el: { name?: string; picture?: string; crop?: unknown }, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS): MenuPicture | null {
+export function menuPicture(el: { name?: string; picture?: string; crop?: unknown }, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS, screen?: string): MenuPicture | null {
   if (el.picture === undefined || !el.picture.startsWith(COMPOSED_AT) || !el.picture.endsWith(KIND)) return null;
   const id = el.picture.slice(COMPOSED_AT.length, el.picture.length - KIND.length).replace(CUT, '');
   if (el.crop !== undefined) {
     const address = rowAddress(CUT_ROW + id, register, sheets);
     return address === null ? null : { row: CUT_ROW + id, address };
   }
-  if (el.name === undefined || !laidWhole(el.name)) return null;
+  if (el.name === undefined || !laidWhole(el.name, screen)) return null;
   return { row: WHOLE_ROW + id, address: rowAddress(WHOLE_ROW + id, register, sheets) };
+}
+
+/** The two fits a picture of these is laid by (research/round7/compose/SCHEMA.md l.95): whole in its box, or filling it. */
+export const FIT_WHOLE = 'contain';
+export const FIT_FILLS = 'cover';
+export type PictureFit = typeof FIT_WHOLE | typeof FIT_FILLS;
+/** The fit an element asks: its own word, or the default where it says none (SCHEMA.md l.95: "`cover` (default"); null for any other word. */
+export function fitOf(el: { fit?: string }): PictureFit | null {
+  const fit = el.fit ?? FIT_FILLS;
+  return fit === FIT_WHOLE || fit === FIT_FILLS ? fit : null;
+}
+
+/**
+ * The picture of the menus an element lays so that it FILLS its box, as its file's address, or null where the
+ * element is no such place, asks another fit, or no pack holds its row (it stays the plate). A place that cuts
+ * its picture is told the portrait's file, which is that cut made as a picture of its own: it fills the box in
+ * the cut's stead and the layout's `crop`, counted in the planning's own file, is not applied.
+ */
+export function menuFilling(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS): string | null {
+  return fitOf(el) === FIT_FILLS ? menuPicture(el, register, sheets, screen)?.address ?? null : null;
 }
