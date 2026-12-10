@@ -10,6 +10,10 @@
 //      circle stays on the ground (cathedral-ground.test.ts, row O2110).
 //   3. the Spiked Flail's circle: the ball, from which his painter lays the chain to the knight (spiked_flail.ts).
 //   4. the Comet Flail's circle: the ball, as the Flail's (comet_flail.ts).
+// AND ONE MORE (his mail of Dec 10, 2026, 4:27 AM MT, his pick; the lead's sc167 of 4:45 AM MT, point 2: "the
+// Fireballs own blast (fireball, circle) is listed in SHAPES_UNDER_THE_KNIGHT as the Comets is; yours to build"):
+//   5. the Fireball's circle: its blast, tell and live (fireball.ts, burst), laid by the same painters as the
+//      Comet's; where it lands on the knight it hid him.
 // The state is the scene's demo state with the shapes laid by hand as the weapons lay them
 // (src/sim/weapons/frame.ts, show and flash). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
@@ -49,6 +53,7 @@ const PAIRS: readonly { look: string; kind: Kind; what: string }[] = [
   { look: 'cathedral_of_dawn', kind: 'box', what: 'the Cathedral of Dawn\'s beams and their tells' },
   { look: 'spiked_flail', kind: 'circle', what: 'the Spiked Flail\'s ball' },
   { look: 'comet_flail', kind: 'circle', what: 'the Comet Flail\'s ball' },
+  { look: 'fireball', kind: 'circle', what: 'the Fireball\'s blast' },
 ];
 
 /** A shape of the pair as the rules lay it about the knight: a beam from his place up the screen, a ball up the screen from him. */
@@ -102,7 +107,7 @@ function held(list: DrawItem[], where: string): void {
   expect(shapeAt(list, ID.bundle), `${where}: the bundle over the knight`).toBeGreaterThan(knight);
 }
 
-describe('the effects\' painter\'s sweep: four more shapes rooted at the knight\'s place are listed under him (his mail of Dec 10, 2026, 3:40 AM MT; the lead\'s order of 2:38 AM MT)', () => {
+describe('the effects\' painter\'s sweep: four more shapes rooted at the knight\'s place, and the Fireball\'s blast that lands on him, are listed under him (his mails of Dec 10, 2026, 3:40 AM and 4:27 AM MT; the lead\'s orders of 2:38 AM and 4:45 AM MT)', () => {
   for (const { look, kind, what } of PAIRS) {
     it(`${what}: the pair of ${look} and ${kind} is of the row, and the look with no other kind by this sweep; it is listed under the knight and over every enemy and its marks, live and as a tell, and so while the scene keeps it, in every window of Phase 1`, () => {
       expect(SHAPES_UNDER_THE_KNIGHT.some(([l, s]) => l === look && s === kind)).toBe(true);
