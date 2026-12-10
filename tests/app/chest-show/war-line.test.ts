@@ -7,9 +7,13 @@
 // arises ... a war chest by one line", and why: "the player who caught a Runner sees what the catch paid";
 // l.653, LR494 (2)(d): the line "stands on a dark pill just over" the gold block. No line of the plan keeps it
 // to a chest of five, and a war chest holds three places 85 times in 100 (`war_chest_odds`).
-// THE GAME: the pill stands on the files of the chest of the most places alone (chest_war_chest), so a war
-// chest of fewer places is laid on a summary that holds none (src/ui/binders/chest.ts: "on the files that hold
-// its pill"). tests/ui/binders/chest_five.test.ts holds the line on the chest of the most places.
+// THE GAME AS FOUND: the pill stood on the files of the chest of the most places alone (chest_war_chest), so a
+// war chest of fewer places was laid on a summary that held none. It stood here as the expected fail CP1 (the
+// keeper's row O2534).
+// CURED by the second screens' helper in 5293cdbed7e9a6d037231dff05575458553f1762 (`summaryForm` of
+// src/ui/binders/chest.ts gives every chest whose source is war the file chest_war_chest; his own test is
+// tests/ui/binders/chest-war-line.test.ts). The mark and its row came out over that sha (Dec 10, 2026; the
+// lead's order of 1:08 AM MT), and this file now holds the line plainly, as the page's ride asks it.
 //
 // The chest is laid on the state by hand, as tests/ui/binders/chest_five.test.ts lays its own: no ride drops a
 // war chest under Node without the Runner's whole fight. Every expectation is read from the state, the data or
@@ -65,7 +69,7 @@ describe('the war chest\'s line on a war chest of fewer places than the most', (
     }
   }, RIDES_REAL_LOOP_MS);
 
-  it.fails('EXPECTED FAIL CP1 (game-plan/GAME-PLAN-text.md l.207, game-plan/LEAD-RULINGS.md l.479 LR356, l.653 LR494 (2)(d); the cure is in the folder of screens_helper_2, src/ui/binders/chest.ts): a war chest of fewer places than the most shows the war chest\'s line once, in every window', () => {
+  it('a war chest of fewer places than the most shows the war chest\'s line once, in every window (game-plan/GAME-PLAN-text.md l.207, game-plan/LEAD-RULINGS.md l.479 LR356, l.653 LR494 (2)(d))', () => {
     for (const window of WINDOWS) {
       for (const places of SMALLER) {
         const { core, state } = warChest(window, places);

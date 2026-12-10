@@ -1,0 +1,14 @@
+{
+  "note": "The numbers and names make.py reads; it holds none itself. Written by hand (the scaffold builder, a third hand of the kit builder; the kit builder's words of Dec 9, 2026, 3:56 PM MT: \"THE PLAIN RULE WITH NO STAR ... by script from the kits own divider.arm\"). `arm` is the kit's row the rule is made from, read by name from `kit_rows`; its left cap is read there too (his word: \"Caps [6, 6], the arm's own left cap\"). `still_share`, `clear_px`, `row_alpha_share`, `solid_alpha_share` and `gold_chroma_share` are this script's own picks, each said where make.py uses it.",
+  "part": "divider.plain",
+  "file": "divider.plain.png",
+  "record": "divider.plain.json",
+  "kit": "assets-src/ui-kit",
+  "kit_rows": "kit.json",
+  "arm": "divider.arm",
+  "still_share": 0.15,
+  "clear_px": 8,
+  "row_alpha_share": 0.1,
+  "solid_alpha_share": 0.5,
+  "gold_chroma_share": 0.5
+}

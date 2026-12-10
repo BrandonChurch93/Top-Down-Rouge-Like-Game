@@ -10,6 +10,31 @@ working pictures alone, nothing called finished (the guard)."
 
 THE GUARD: no still of this piece is finished or judged. They are working pictures of the wide window.
 
+### CP1 AND CP2 CURED: both marks out, one head over the cure (the lead's orders LD8P and LD8Q of 1:08 and 1:12 AM MT, Dec 10, 2026)
+
+Written Dec 10, 2026, 1:19 AM MT. The second screens' helper cured both in
+5293cdbed7e9a6d037231dff05575458553f1762 (taken by the lead for round C; the keeper's rows O2534 and O2535).
+That sha is MERGED under this line (it holds the old main c0a13e39; the new main 817cc4b7 is not under this
+line). Two files met by hand at the join: `tests/tools/skips.list.ts` (every comment of each side kept) and
+`work/reports/enemies_builder.md`, not mine (both sides had added at its top; every line of each side kept,
+his entry of 9:19 AM MT Dec 9 laid in its place by its hour, as his own entry asks: "at the join the two
+entries are laid one over the other by hand").
+
+- MEASURED at the join before the marks came out: both `it.fails` stopped with "Expect test to fail".
+- Done: both are plain tests now (`war-line.test.ts`, `choice-badge.test.ts`); their two rows are out of
+  `tests/tools/skips.list.ts`; `WAR_LINE_OWED` and the OWED line are out of `states-check.mjs`, which asks
+  every war chest for its line plainly (WAR 4).
+- MEASURED, each alone, on the merged tree with the page built anew by hand at 1:11 AM MT: the page check,
+  1:11:29 to 1:15:25 AM MT, exit 0, PASS, the same rides (LA1.7 seed 4, LA1.3 seed 4, handed as below); the
+  war chest of 3 places now lies on `chest_war_chest` and shows "War chest: +390" once. `npx vitest run
+  tests/app/chest-show/ tests/tools/skips.test.ts`, 1:15:32 to 1:15:54 AM MT, exit 0, 7 files, 233 passed, no
+  expected fail. `npx vitest run tests/lands/la8/`, 1:15:59 to 1:19:08 AM MT, exit 0, 8 files, 98 passed, 1
+  expected fail (D6). `node tools/skips.mjs --check` exit 0, 146 rows. tsc: 102 lines, all of `tests/world`
+  (the sparse clone).
+- NOT RUN: the whole `npm test`; the second screens' helper's own tests; `tests/app/chest-show-check.mjs`.
+
+What stands below is the piece as it was handed in on Dec 9, before the cure.
+
 ### What was built
 
 - `tests/app/chest-show/states-check.mjs` (new): rides the built page (`dist/`) in a browser and holds five

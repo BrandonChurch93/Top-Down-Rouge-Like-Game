@@ -89,7 +89,7 @@ function faceOf(img: Img): Uint8Array {
 }
 
 describe('the elite\'s edge marker\'s row, the kit\'s guide arrow in the rim\'s gold on the rim\'s dark', { timeout: READS_MS }, () => {
-  it('builds with no fault; the row is a piece of its own from the guide arrow\'s take, not inked, a working picture the screens of live play wait for, let go until a painter lays it', () => {
+  it('builds with no fault; the row is a piece of its own from the guide arrow\'s take, not inked, a working picture the screens of live play wait for, held for a ride', () => {
     expect(made.faults).toEqual([]);
     const row = parts[ROW]!;
     expect(row, ROW).toBeDefined();
@@ -102,8 +102,10 @@ describe('the elite\'s edge marker\'s row, the kit\'s guide arrow in the rim\'s 
     expect([...laid.screens].sort()).toEqual([...LIVE_SCREENS].sort());
     expect(row.asked_by ?? []).toEqual([]);
     expect([...(row.awaited_by ?? [])].sort()).toEqual([...LIVE_SCREENS].sort());
-    // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A): no code of the game draws it yet, so it is let go at a land's load (pipeline/art/ui_kit.mjs NOT_DRAWN_YET; tests/world/kit/ui_kit.let_go.test.ts) until a painter lays it.
-    expect(row.hold).toBe('menus');
+    // KIT 107 set it on the list of what no code draws yet (let go at a land's load). KIT 120c takes it off BEFORE the painter's
+    // piece joins (the screens app builder's ask of Dec 9, 2026, 3:25 PM MT: his src/ui/edge-marker.ts lays the row, by the lead's
+    // order of 3:17 PM MT on hud.160; the lead's precedent of KIT 111, "the child first"): it is held for a ride as its waiters hold it.
+    expect(row.hold).toBe('run');
     expect(typeof row.bound).toBe('string');
     // Its take is the kept take the row `icon.guide_arrow` is made from: nothing generated for it.
     expect(row.from).toBe(parts[OF]!.from);

@@ -1711,7 +1711,17 @@ export class SceneModel {
     for (const [id, c] of this.comings) {
       const e = enemyById(state, id);
       if (!e || e.gone) { this.comings.delete(id); continue; }
-      const out = this.comingFrom + e.radius * RATIO.cull;
+      // SLACK ON THE LINE (the lead's ruling of Dec 9, 2026, 10:31 AM MT, on the marks' painter's count of 23
+      // rides and the scene's read of the same ride: elite 645 of judged/la1-1-none-seed-20261202-phone-upright
+      // stood 1.977 to 2.089 L outside the right edge with his time resting (H1), on this line, and his one
+      // cue was listed in 12 pieces, two of them one step long: "A cue that shows for one step or a few and
+      // goes again reads as a flicker at the edge, and that is a fault"). A cue not listed is listed first
+      // inside the line, as before; a cue once listed stays listed until his place is the slack beyond it.
+      // So one who stands on the line has one cue, and the app's own marker waits as long (cuedBodies).
+      // PICK (the ruling: "the form is your pick"; said to the lead at 10:41 AM MT before it was built): the
+      // slack is his radius. To undo: `slack` 0.
+      const slack = c.listed ? e.radius : 0;
+      const out = this.comingFrom + e.radius * RATIO.cull + slack;
       c.listed = Math.abs(e.pos.x - v.x) <= v.w / 2 + out && Math.abs(e.pos.y - v.y) <= v.h / 2 + out;
       if (c.listed) this.cued.push(id);
     }
@@ -3227,7 +3237,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
@@ -3895,6 +3905,7 @@ export class SceneModel {
       it.speed = 0;
       it.since = d.since;
       it.hitAt = d.hitAt;
+      if (d.form === BOSS_FORM) it.flinchAt = d.flinchAt;
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
       // A body that died inside a Freeze (kit/REQUESTS.md R105; bodies.ts, DeadBody.frozen): its dead item
@@ -4221,6 +4232,9 @@ export class SceneModel {
       it.speed = Math.hypot(e.vel.x, e.vel.y);
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       it.hitAt = this.moments.hitAtOf(e.id);
+      // THE HIT THAT BEGAN THE FLINCH IN COURSE (kinds.ts, DrawItem.flinchAt; the lead's order sc42 of Dec 9,
+      // 2026, 12:24 PM MT): on a boss's and a lord's item, the form `boss` alone.
+      if (e.form === BOSS_FORM) it.flinchAt = this.moments.flinchAtOf(e.id);
       if (FORMS_WITH_HEALTH.includes(e.form)) {
         it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
         this.barBodies.set(e.id, it);
@@ -4232,6 +4246,14 @@ export class SceneModel {
       if (!e.targetable) it.flags |= FLAG.untargetable;
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
+      // THE SECOND BODIES OF A FIGHT THAT STAND OPEN (row O954; the lead's order sc43 of Dec 9, 2026, 12:29 PM MT;
+      // src/sim/contract/types.ts l.2156 to l.2165, BossFight.openIds: "The scene flags each body in it as it
+      // flags `enemyId` while `open` is true"; "a body may stand in it while `open` is false"): the same bit on
+      // each body the list names, whatever `open` says. The key is absent where none stands open.
+      // PICK (the order names the living flag; DeadBody.open is the word of a death in the stand open, read
+      // from the first body's said state, bodies.ts): the dead item of a second body says no bit, as before.
+      // To undo: the list read in bodies.ts where `m.open` is set.
+      if (fight && fight.openIds !== undefined && fight.openIds.includes(e.id)) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
       it.picture = this.pictureOf(e.tougher === true, e.id, fight);
       // WHERE A BOSS'S BODY IS (the lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask: "a

@@ -8,10 +8,13 @@
 // word asks. The game's own rule for such a plate, src/ui/own-words.ts l.294 to l.295: "a pill of one line takes
 // its word's width and its padding as composed" (it cites research/round7/compose/look/codex_armoury/RULES.md
 // l.119, a file this clone does not hold: STATED through the game's comment, not read by me).
-// THE GAME: the binder of the choice sets a card's badge word by the kind of its change and keeps the plate the
-// file laid for the sample's card of that place (src/ui/binders/evolve_fuse_choice.ts, `bindChange`: the line
-// of `run.chest.choice_badge_`), so two Evolutions wear one word on plates of two widths.
-// tests/ui/binders/evolve_fuse_choice.test.ts holds the words; no test held the plate.
+// THE GAME AS FOUND: the binder of the choice set a card's badge word by the kind of its change and kept the
+// plate the file laid for the sample's card of that place, so two Evolutions wore one word on plates of two
+// widths. It stood here as the expected fail CP2 (the keeper's row O2535).
+// CURED by the second screens' helper in 5293cdbed7e9a6d037231dff05575458553f1762 (src/ui/binders/
+// evolve_fuse_choice.ts with src/ui/binders/g2/badge-plate.ts: "A badge is as wide as the file composes the
+// badge of the word it now says"). The mark and its row came out over that sha (Dec 10, 2026; the lead's order
+// of 1:08 AM MT), and this file now holds one word on plates of one width plainly.
 //
 // The choice is laid on the state by hand (two evolved forms of the first weapons a ride may be dealt, by the
 // data); every expectation is read from the composed picture and the words; no number of the game is typed.
@@ -69,7 +72,7 @@ describe('the badge of a change on the chest\'s choice', () => {
     }
   }, RIDES_REAL_LOOP_MS);
 
-  it.fails('EXPECTED FAIL CP2 (game-plan/SCREENS-run.md l.1073, l.1074; src/ui/own-words.ts l.294; the cure is in the folder of screens_helper_2, src/ui/binders/evolve_fuse_choice.ts, named its owner for this row by the lead; a layout file of src/ui/layouts/evolve_fuse_choice he asks of the app builder if it is not his): two cards that wear one badge word wear it on plates of one width, in every window', () => {
+  it('two cards that wear one badge word wear it on plates of one width, in every window (game-plan/SCREENS-run.md l.1073, l.1074; src/ui/own-words.ts l.294)', () => {
     for (const window of WINDOWS) {
       expect(new Set(plates(choiceOfTwo(window)).map((p) => p.width)).size, window).toBe(1);
     }

@@ -17,7 +17,7 @@
 //            control dim with its reason, a second press changing nothing; and at the next chest of the ride the
 //            control dim again with the same reason;
 //   WAR      a chest of the caught Runner: its count one of war_chest_odds, its show by that count, the summary's
-//            rows; the war chest's line on a chest of the greatest count, and OWED on a smaller one (below).
+//            rows and the war chest's line, once, whatever its count.
 //
 // WHAT IT DOES NOT HOLD (named so no one reads more into a PASS): how any of it LOOKS (the stills of `--stills=`
 // are working pictures and judged by no one); the amount of a line of gold; a war chest of the stronger Runner; a
@@ -33,12 +33,11 @@
 // check's own rides of seeds 1 to 4 on the page (at 1, 2 and 3 the Runner got away). So the check is short while
 // the data stands and still whole when it moves.
 //
-// WHAT IT OWES (the lead's rule R47 in this folder: a difference is an expected fail with its row, and a mark
-// never stands beside its cure). CP1: a war chest of fewer places than the greatest count shows no line of the
-// war chest (tests/app/chest-show/war-line.test.ts, with the plan's lines). Here that line of a smaller war
-// chest is OWED: told, no failure while it is missing, and a FAIL the day it is shown and this mark still stands.
-// A war chest of the greatest count is asked for the line plainly. CP2, the badge plate of a second Evolution,
-// was seen in this check's stills and is held by tests/app/chest-show/choice-badge.test.ts, not here.
+// WHAT ITS RIDES FOUND (Dec 9, 2026), both cured since by the second screens' helper (5293cdbe) and held by
+// plain tests: CP1, a war chest of fewer places than the greatest count showed no line of the war chest
+// (tests/app/chest-show/war-line.test.ts; this check asks every war chest for the line); CP2, the badge plate
+// of a second Evolution, seen in this check's stills (tests/app/chest-show/choice-badge.test.ts, not here).
+// Nothing is owed here now: every line of this check is asked plainly.
 //
 //   node tests/app/chest-show/states-check.mjs [--stills=DIR] [--ride=boss|war] [--seed-boss=N] [--seed-war=N]
 // Last line: `chest-states: PASS` or `chest-states: FAIL`; exit code 0 only on PASS.
@@ -70,8 +69,6 @@ const COLLECT = 'run.chest.collect';
 const REDRAW = 'run.chest.redraw';
 const NOT_NOW = 'run.chest.not_now';
 const STATES = ['FIVE', 'CHOICE', 'UNUSED', 'USED', 'WAR'];
-/** The mark of the war chest's line on a war chest of fewer places than the greatest count: the name its test carries (tests/app/chest-show/war-line.test.ts). */
-const WAR_LINE_OWED = 'EXPECTED FAIL CP1';
 /** The states a ride of each level is ridden for; a chest that shows another on the way is held all the same. */
 const RIDDEN_FOR = { boss: ['FIVE', 'CHOICE', 'UNUSED', 'USED'], war: ['WAR'] };
 
@@ -116,13 +113,6 @@ const items = (facts) => facts.places.map((p) => `${p.kind}:${p.item}`).sort().j
 let failed = 0;
 const say = (ok, words) => { if (!ok) failed += 1; console.log(`${ok ? 'PASS' : 'FAIL'}  ${words}`); };
 const tell = (words) => console.log(`      ${words}`);
-/** A thing the game owes under a named expected fail: told while it is missing, a FAIL once it is there and the mark still stands. */
-const owing = [];
-const owed = (there, name, words) => {
-  if (there) { say(false, `${name} IS CURED AND ITS MARK STILL STANDS (take it out here, and its test's): ${words}`); return; }
-  if (!owing.includes(name)) owing.push(name);
-  console.log(`OWED  ${name}: ${words}`);
-};
 const held = new Set();
 const faults = [];
 let noneMet = null;
@@ -339,8 +329,7 @@ async function rideOf(kind, seed) {
         say(inOrder(show.locks, now.count) && show.peak > 0 && show.counts.length === 1 && show.counts[0] === now.count, `WAR 2. its show: the count said on every step, a lock for each place in order (${show.locks.join(' ')}) and the peak`);
         const warLines = now.texts.filter(lineOf('run.chest.war_gold'));
         say(rankRows === ranks && live(now, COLLECT), `WAR 3. its summary (${now.screen.moment}) shows a row for each of the ${ranks} places that give a rank (${rankRows} shown), Collect live`);
-        if (now.count === GREATEST) say(warLines.length === 1, `WAR 4. a war chest of ${GREATEST} places shows the war chest's line once (${warLines[0] ?? 'none'})`);
-        else owed(warLines.length === 1, WAR_LINE_OWED, `a war chest of ${now.count} places shows the war chest's line once (${warLines[0] ?? 'none shown'})`);
+        say(warLines.length === 1, `WAR 4. a war chest of ${now.count} places shows the war chest's line once (${warLines[0] ?? 'none shown'})`);
         held.add('WAR');
       } else if (now.texts.some(lineOf('run.chest.war_gold'))) say(false, `${tag}: a chest of source ${now.source} shows the war chest's line`);
       if (live(now, REDRAW) && now.charges > 0 && !held.has('UNUSED')) {
@@ -391,6 +380,5 @@ try {
   await browser.close();
   await site.close();
 }
-if (owing.length > 0) tell(`owed and not failed: ${owing.join(', ')} (each an expected fail with its test and its row in tests/tools/skips.list.ts)`);
 console.log(`chest-states: ${failed === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(failed === 0 ? 0 : 1);

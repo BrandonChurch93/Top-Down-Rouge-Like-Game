@@ -17,7 +17,7 @@ import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
 import { fusions, settingNumbers, weapons } from '../../src/data/index';
 import { FAMILIES } from '../../src/ui/window-rule';
-import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand } from './helpers';
+import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand, toDefeat } from './helpers';
 /** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
 const RIDING = ['hud', 'teach_captions'];
 
@@ -302,6 +302,8 @@ describe('Pause and its prompts', () => {
     core.step();
     core.act('run.pause.restart_btn');
     core.step();
+    // This ride held no gold, so the Restart kept nothing and no notice stands over the restarted ride (the
+    // lead's ruling of Dec 9, 2026, 8:56 AM MT; src/ui/kept-notice.ts; tests/app/kept-notice.test.ts).
     expect(RIDING).toContain(core.screen().id);
     expect(core.state()!.meta.start).toEqual({ ...before, firstRun: false });
     expect(core.state()!.clock.tick).toBeLessThanOrEqual(1);
@@ -472,11 +474,11 @@ describe('the results', () => {
     expect(a.stateHash()).toBe(b.stateHash());
     expect(a.stateHash()).toBe(hashState(a.state()!));
   }, 120_000);
-  it('Defeat by End the run: kept and lost apart, no bonus; Retry opens the Loadout, Main Menu leaves', () => {
+  it('Defeat by a death: kept and lost apart, no bonus; Retry opens the Loadout, Main Menu leaves', () => {
     const core = makeCore();
     core.act('menu.title.ride');
     core.step();
-    for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+    toDefeat(core);
     expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_standard' });
     const r = receiptOf(core.state()!)!;
     const { amountOf, text } = boundLines(core);
@@ -489,7 +491,7 @@ describe('the results', () => {
     const again = makeCore();
     again.act('menu.title.ride');
     again.step();
-    for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { again.act(id); again.step(); }
+    toDefeat(again);
     expect(again.act('run.result.retry')).toBe('screen');
     expect(again.screen().id).toBe('loadout');
     expect(again.act('menu.loadout.ride_out')).toBe('screen');

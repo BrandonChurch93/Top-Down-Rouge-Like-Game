@@ -11,7 +11,7 @@
 //     lance hit sends a shockwave."
 //   game-plan/BALANCE-weapons.md l.1099: "Keeps from the Lance: jab and couched thrust on the facing ...
 //     From the Bulwark: the shockwave and the block."; l.1100: "one wave round the knight (one per attack,
-//     not per foe)"; l.1239: "Unbroken Charge as Lance and Bulwark"; l.1206: the six fusions hold their
+//     not per foe)"; l.1239: "Unbroken Charge as Lance and Bulwark"; l.1208: the six fusions hold their
 //     light down inside a danger mark.
 //   game-plan/SOUND.md l.346 (W072): "the lance lands and the shield answers ... a deep plate-backed boom
 //     leaving on all sides with a warm ring of bronze inside it".

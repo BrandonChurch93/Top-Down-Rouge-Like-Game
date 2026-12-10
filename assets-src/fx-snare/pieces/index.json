@@ -1,0 +1,43 @@
+{
+ "made": "fx-snare/cut.py; no take",
+ "original": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+ "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+ "item": "iron_snares",
+ "box": [
+  1200,
+  293,
+  423,
+  393
+ ],
+ "join": 6,
+ "file": "pieces/open.png",
+ "fileSha256": "a756a3c3c8e940aaef8d4c848c84d50ed226fd119b1d7fc492bec37a87339847",
+ "pieces": 1,
+ "clearedPx": 0,
+ "frame": [
+  423,
+  393
+ ],
+ "paintJustOutsideTheBoxPx": 0,
+ "paintOnTheOriginalsEdgePx": {
+  "top": 0,
+  "left": 0,
+  "bottom": 0,
+  "right": 0
+ },
+ "solidAreaPx": 96472,
+ "farthestPaintPx": 229.8,
+ "middlePx": [
+  211.5,
+  204.2
+ ],
+ "farthestSolidPaintPx": 229.0,
+ "rim": 0.04,
+ "partRadiusPx": 238.55,
+ "paleIronPx": 7488,
+ "paleIron": "0xd5cfc8",
+ "paleIronSays": "solid paint lighter than 150 of 255 whose channels lie within 40 of each other",
+ "darkIronPx": 38687,
+ "darkIron": "0x3d3734",
+ "darkIronSays": "solid paint over 25 and at or under 80 of 255 whose channels lie within 40 of each other"
+}
