@@ -97,6 +97,8 @@ interface Ai {
   gap: number;
   gx: number;
   gy: number;
+  /** 1 on a ring's body that stood held inside the ring's open lane, until it is out of it (holdGap); absent on any other. */
+  thaw?: number;
   /** The ticks left of each card's cooldown when an elite withdrew; given back to the body that returns. */
   left: number[];
   /** The turn, 1 or -1, a ground body keeps round a solid that stands in its way; 0 while its way is clear. */
@@ -2221,6 +2223,16 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   // the pack's, pack.ts): of a pair the lighter body takes the whole parting, the heavier none.
   const light = oneWeight(ctx);
   const ws = rs.map((r) => weightOf(light, r));
+  // RULED (the lead, Dec 10, 2026, 1:16 PM MT, under BALANCE-build.md l.94, LR80, "When a regular or an elite
+  // freezes, its body and all its clocks stop"): the separation "moves no frozen body, the neighbour takes
+  // the whole parting under the same cap, never through a wall or prop". The cap is the one below and the
+  // solids are the move's own step after this one; a push of a weapon is taken in the body's thought
+  // (takePush) and is not this step. Two held bodies are not parted while both are held.
+  // PICK (BALANCE-build.md l.94, LR80, and the ruling name a Freeze; the one key the enemies read for a hold
+  // is Enemy.stunUntil, "a freeze, a stun", and the body's thought stands still for either): a body held by
+  // a stun is not moved by the crowd either. To undo: read the weapons' word of a Freeze here in place of
+  // `stunUntil`.
+  const stood = bodies.map((e) => tick < e.stunUntil);
   const cxs = xs.map((x) => Math.floor(x / cell));
   const cys = ys.map((y) => Math.floor(y / cell));
   const grid = new Map<number, number[]>();
@@ -2254,9 +2266,11 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
             dy = 0;
             d = 1;
           }
-          // The part of the overlap each takes: half and half for one weight, all of it for the lighter.
-          const mine = ws[i]! === ws[j]! ? half : ws[i]! < ws[j]! ? half + half : 0;
-          const its = half + half - mine;
+          // The part of the overlap each takes: half and half for one weight, all of it for the lighter;
+          // none for a held body, whatever its weight, and all of it for its neighbour that is not held.
+          const whole = half + half;
+          const mine = stood[i]! ? 0 : stood[j]! ? whole : ws[i]! === ws[j]! ? half : ws[i]! < ws[j]! ? whole : 0;
+          const its = stood[j]! ? 0 : whole - mine;
           px[i]! -= (dx / d) * mine;
           py[i]! -= (dy / d) * mine;
           px[j]! += (dx / d) * its;
@@ -2274,6 +2288,7 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
     // separation's distance and is not pressed into one spot.
     ai.wait = len > most ? 1 : 0;
     // A body in a tell, a strike or a recovery is anchored; so is a stampede body, which keeps its lane.
+    // A held body took no share above: its `len` is nought.
     if (ai.st !== 'move' || ai.lane === 1 || len === 0) continue;
     // PICK (LA8-dawnreach-terrace.md l.170 to l.173 name no crowd round a post): a guard that stands on its
     // post is anchored there, as a body in a card is, so that the square holds its shape; the bodies round
@@ -2292,24 +2307,99 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   }
 }
 
+/** The key of a hazard's own bag that a strike held with its body carries: the ticks it had been live when the hold caught it. */
+const HELD_AGE = 'heldAge';
+
+/** What the move knows of the held bodies before they think: who is held, and the end of each live hazard of theirs. */
+interface HeldStrikes { makers: Set<number>; ends: Map<number, number> }
+
+/** The bodies held on this tick (`think` reads the same) and the ends of their live hazards, before any body thinks. */
+function heldStrikes(state: State, all: readonly Enemy[], tick: number): HeldStrikes {
+  const makers = new Set<number>();
+  for (const e of all) if (tick < e.stunUntil) makers.add(e.id);
+  const ends = new Map<number, number>();
+  if (makers.size > 0) for (const h of state.hazards) if (h.owner === 'enemies' && h.phase === 'live' && makers.has(h.ownerId)) ends.set(h.id, h.endAt);
+  return { makers, ends };
+}
+
+/**
+ * A FROZEN BODY LANDS NO STRIKE. RULED (the lead, Dec 10, 2026, 1:16 PM MT, under BALANCE-build.md l.94, LR80,
+ * "At the thaw the body, clocks and marks resume from the same point"): "a frozen body lands no strike, and
+ * at the thaw the strike goes on from the same point. The touch of a frozen body stays as it is".
+ * A live hazard that stands with its held body is one whose end the body's thought slid one step with the
+ * hold (standStill, a hand's `hold`); a shot already loosed did not slide and flies on (LR80), and lands.
+ * PICK (BALANCE-build.md l.94, LR80, names no way a live strike is kept from landing; the rider's step asks
+ * the phase alone, and of the phases `tell` is the one that "cannot hurt yet", src/sim/contract/types.ts,
+ * Hazard.phase): after the bodies thought, such a hazard is written back to the phase `tell` with `liveAt`
+ * the next tick, the form of a mark held on the last tick of its tell: the time left to it neither grows
+ * nor shrinks, its shape and its mark stand, and its end goes on sliding with the hold. The loop at the
+ * head of `move` makes it live again on each tick and this pass takes it back while the body is held, so on
+ * the first tick the body is not held it is live for the rider's step; there `liveAt` is set back so that
+ * the strike is as old as when it was caught and one tick more, as if the hold had not been. A hold as a
+ * stun holds a strike too (the PICK of `separate`). To undo: the two calls in `move`, and the rider's step
+ * asks whether a live hazard's maker is held.
+ * NOT CURED HERE: a Freeze is laid in the weapons' step, after this move; a hazard that is live on that
+ * tick can land in the rider's step of the same tick (the enemies have no step between the two).
+ */
+function holdStrikes(state: State, tick: number, held: HeldStrikes): void {
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.phase === 'spent') continue;
+    const age = h.own[HELD_AGE];
+    const maker = held.makers.has(h.ownerId);
+    const end = held.ends.get(h.id);
+    if (maker && h.phase === 'live' && end !== undefined && h.endAt === end + 1) {
+      // Caught: how long it had been live (its `liveAt` slid with the hold, so this is its age a tick ago).
+      if (typeof age !== 'number') h.own[HELD_AGE] = tick - h.liveAt;
+      h.phase = 'tell';
+      h.liveAt = tick + 1;
+    } else if (typeof age === 'number') {
+      // The thaw, or a hold that holds it no more: live from where it was caught.
+      h.liveAt = tick - age - 1;
+      delete h.own[HELD_AGE];
+    }
+  }
+}
+
 /**
  * A ring's gap (BALANCE.md l.326): a lane ev_ring_gap_L wide from the rider out along the gap's bearing stays
  * free of the ring's bodies as the ring closes. A body in pursuit that stands in it is set at its nearer side.
+ * RULED (the lead, Dec 10, 2026, 1:57 PM MT, as the enemies' builder gave it, under BALANCE-build.md l.94,
+ * LR80, "its body and all its clocks stop"): a held body is left where it stands, so the lane is not open
+ * where a body is frozen in it. A hold as a stun is read as a Freeze, by the PICK of `separate`.
+ * RULED (the lead, Dec 10, 2026, as the enemies' builder gave it at 2:17 PM MT): "at the thaw a body inside
+ * the lane is not set to its side in one step: it leaves to the nearer side by its own travel, or by a
+ * shift no farther in a step than the cap of the separation; the manner is your pick".
+ * PICK (BALANCE-build.md l.94, LR80, and BALANCE.md l.326 name no speed a thawed body leaves the lane at):
+ * a body that stood held inside the lane carries the word `thaw` until it is out of it, and while it
+ * carries it its set is no farther in a step than the separation's cap (BALANCE-feel.md l.248,
+ * enemy_sep_push_L_s), toward the nearer side. A body never held in the lane is set whole in the one step,
+ * as before, so the lane stays open as the ring closes (BALANCE.md l.326, "with a 2 L gap always open").
+ * To undo: write no `thaw`, and `shift` is `owed` whole.
  */
-function holdGap(state: State, ctx: Ctx, bodies: Enemy[]): void {
+function holdGap(state: State, ctx: Ctx, bodies: Enemy[], tick: number): void {
   const half = ctx.data.number('ev_ring_gap_L') / 2;
+  const most = ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz;
   const rider = state.rider.pos;
   for (const e of bodies) {
     const ai = aiOf(e);
     if (ai.gap !== 1 || ai.st !== 'move') continue;
     const rx = e.pos.x - rider.x;
     const ry = e.pos.y - rider.y;
-    if (rx * ai.gx + ry * ai.gy <= 0) continue;
     const lat = ry * ai.gx - rx * ai.gy;
     const need = half + e.radius;
-    if (lat >= need || lat <= -need) continue;
+    if (rx * ai.gx + ry * ai.gy <= 0 || lat >= need || lat <= -need) {
+      // Out of the lane: a thawed body is as any other from here.
+      if (ai.thaw !== undefined) delete ai.thaw;
+      continue;
+    }
+    if (tick < e.stunUntil) {
+      ai.thaw = 1;
+      continue;
+    }
     // On the very middle the body's own side decides: the sign of a zero is never read.
-    const shift = (lat > 0 || (lat === 0 && ai.side > 0) ? need : -need) - lat;
+    const owed = (lat > 0 || (lat === 0 && ai.side > 0) ? need : -need) - lat;
+    const shift = ai.thaw === 1 ? Math.max(-most, Math.min(most, owed)) : owed;
+    if (shift === owed && ai.thaw !== undefined) delete ai.thaw;
     e.pos = { x: e.pos.x - ai.gy * shift, y: e.pos.y + ai.gx * shift };
   }
 }
@@ -2423,6 +2513,7 @@ export const enemies: EnemiesModule = {
       });
       const crowd = openPack(ctx, all);
       pack = crowd;
+      const strikes = heldStrikes(state, all, tick);
       all.forEach((e, i) => {
         // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
         if (e.gone) return;
@@ -2434,9 +2525,10 @@ export const enemies: EnemiesModule = {
         packMoved(crowd, i);
       });
       pack = null;
+      holdStrikes(state, tick, strikes);
       const mine = all.filter((e) => !e.gone);
       separate(state, ctx, mine, tick);
-      holdGap(state, ctx, mine);
+      holdGap(state, ctx, mine, tick);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.
       for (const e of mine) {
