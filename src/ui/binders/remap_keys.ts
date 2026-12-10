@@ -33,6 +33,8 @@ export interface Bindings { keyboard?: Keys; controller?: Keys; prompts?: string
  */
 export interface RemapView {
   device: Device;
+  /** The devices attached, as the bindings told them; not named where they told nothing. */
+  attached?: readonly Device[];
   keys: { keyboard?: Keys; controller?: Keys };
   prompts: string | null;
   listening: { action: string; slot: number } | null;
@@ -71,6 +73,13 @@ const KEY_CAPS = ['key_caps', 'swap'] as const;
  * family that has no file of it is that family's built one.
  */
 export const BUILT = '_not_approved';
+/**
+ * The ends of the moments by what is attached (GAME-PLAN-settings.md l.309: "with one of the two the view holds
+ * that one list and no tabs, with both the two tabs"), the build's own (pipeline/compose/moments/remap_keys.py):
+ * the keyboard's list with the two tabs over it, and a controller's list with none.
+ */
+const TABBED = '_tabs';
+const ALONE = '_alone';
 
 interface Row { row: LayoutElement; action: string; slots: LayoutElement[] }
 
@@ -96,14 +105,22 @@ export function keysOn(elements: LayoutElement[]): Keys {
   return keys;
 }
 const tabOf = (elements: LayoutElement[], device: Device): LayoutElement | null => [...each(elements)].find((el) => el.text_key === CONTROL.tab[device]) ?? null;
-/** The device whose list a file shows: the controller's where its tab is the chosen one, else the keyboard's. */
-export const deviceOn = (elements: LayoutElement[]): Device => (tabOf(elements, DEVICES[1])?.state === STATE.selected ? DEVICES[1] : DEVICES[0]);
 /** The family of the controller's caps a file shows; null where it shows none. */
 export function promptsOn(elements: LayoutElement[]): string | null {
   const row = named(elements, PROMPTS_ROW);
   const key = row === null ? undefined : kids(row).find((k) => k.text_key?.startsWith(CHOICE) === true)?.text_key;
   return key === undefined ? null : key.slice(CHOICE.length);
 }
+/** Whether a file lays the two tabs. */
+const tabbed = (elements: LayoutElement[]): boolean => tabOf(elements, DEVICES[0]) !== null;
+/**
+ * The device whose list a file shows: the controller's where its tab is the chosen one, or where the file lays
+ * no tabs and names the family of the controller's caps (a controller alone); else the keyboard's.
+ */
+export const deviceOn = (elements: LayoutElement[]): Device =>
+  (tabbed(elements) ? tabOf(elements, DEVICES[1])?.state === STATE.selected : promptsOn(elements) !== null) ? DEVICES[1] : DEVICES[0];
+/** Whether the view lays the two tabs: with both attached; null where nothing was told of what is attached. */
+const bothOf = (view: RemapView): boolean | null => (view.attached === undefined ? null : DEVICES.every((d) => view.attached!.includes(d)));
 /** The view a composed file shows, read off the file itself. */
 export function viewOn(elements: LayoutElement[]): RemapView {
   const device = deviceOn(elements), rows = rowsOn(elements);
@@ -125,15 +142,23 @@ function changed(was: Keys | undefined, now: Keys | undefined): string[] {
  * since the view before, those two are the swapped ones (a key set with no clash changes one action, RESET
  * TO DEFAULTS changes as many as were set). Where nothing changed the marks stay; a press takes them off.
  * PICK (GAME-PLAN-settings.md l.309: \"without it the view has no tabs\", and the list is the keyboard's): with
- * no view before, the list is the keyboard's; the app names the controller's where only a controller is attached.
+ * no view before, the list is the keyboard's.
+ * WHAT IS ATTACHED (l.309: \"with one of the two the view holds that one list and no tabs, with both the two
+ * tabs\"): where the bindings name it, the open list is a list of a device attached: the one that was open
+ * while its device stays, else the first attached in DEVICES' order (PICK, the same line: with both, the
+ * keyboard's opens first, as with no word of it). A device that leaves takes its list, its prompt and its
+ * marks with it. Where the bindings name nothing of it (or name no device), the view is as before the word.
  */
 export function viewOf(bindings: Bindings, was?: RemapView): RemapView {
-  const device = was?.device ?? DEVICES[0];
+  const attached = bindings.attached !== undefined && bindings.attached.length > 0 ? DEVICES.filter((d) => bindings.attached!.includes(d)) : undefined;
+  const open = was?.device ?? DEVICES[0];
+  const device = attached === undefined || attached.includes(open) ? open : attached[0]!;
+  const stays = was !== undefined && device === was.device;
   const keys: RemapView['keys'] = {};
   for (const d of DEVICES) { const of = bindings[d]; if (of !== undefined) keys[d] = of; }
-  const moved = was === undefined ? [] : changed(was.keys[device], keys[device]);
-  const swapped = moved.length === SLOT_WORDS.length ? moved : moved.length === 0 ? was?.swapped ?? [] : [];
-  return { device, keys, prompts: bindings.prompts ?? was?.prompts ?? null, listening: was?.listening ?? null, swapped };
+  const moved = stays ? changed(was.keys[device], keys[device]) : [];
+  const swapped = moved.length === SLOT_WORDS.length ? moved : moved.length === 0 && stays ? was.swapped : [];
+  return { device, ...(attached === undefined ? {} : { attached }), keys, prompts: bindings.prompts ?? was?.prompts ?? null, listening: stays ? was.listening : null, swapped };
 }
 
 const stay = (view: RemapView): Step<RemapView> => ({ kind: 'stay', view });
@@ -142,7 +167,8 @@ const stay = (view: RemapView): Step<RemapView> => ({ kind: 'stay', view });
  * A press. A slot starts listening (the prompt opens); while one listens only CANCEL and Back are taken,
  * and both close the prompt with nothing set (l.304, LR400; l.307: Esc always cancels key-capture). Back
  * with no prompt open is the road's: null, the view is left. RESET TO DEFAULTS asks the open list's
- * bindings reset; a tab shows the other device's list.
+ * bindings reset; a tab shows the other device's list, and is answered by nothing where one device alone is
+ * attached (the view then lays no tab: l.309).
  */
 export function press(view: RemapView, control: string): Step<RemapView> | null {
   if (view.listening !== null) return control === CONTROL.cancel || control === CONTROL.back ? stay({ ...view, listening: null }) : null;
@@ -155,7 +181,7 @@ export function press(view: RemapView, control: string): Step<RemapView> | null 
     return stay({ ...view, listening: { action, slot }, swapped: [] });
   }
   if (control === CONTROL.reset) return { kind: 'deed', view: { ...view, swapped: [] }, deed: { type: RESET, device: view.device }, then: 'stay' };
-  for (const device of DEVICES) if (control === CONTROL.tab[device]) return device === view.device ? null : stay({ ...view, device, swapped: [] });
+  for (const device of DEVICES) if (control === CONTROL.tab[device]) return device === view.device || bothOf(view) === false ? null : stay({ ...view, device, swapped: [] });
   return null;
 }
 
@@ -227,10 +253,16 @@ function promptOf(elements: LayoutElement[]): LayoutElement[] {
 
 function show(elements: LayoutElement[], view: RemapView, ctx: BindContext): void {
   const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? ctx.sibling?.(`${moment}${BUILT}`) ?? null;
-  // The list of the view's device, and of its family of caps: where the file holds another, the sibling's whole list takes its place.
-  const other = view.device !== deviceOn(elements) || (view.device === DEVICES[1] && view.prompts !== null && view.prompts !== promptsOn(elements));
+  // The list of the view's device, of its family of caps and of what is attached (the two tabs with both, none with one: l.309):
+  // where the file holds another, the sibling's whole list takes its place.
+  const both = bothOf(view);
+  const other = view.device !== deviceOn(elements) || (view.device === DEVICES[1] && view.prompts !== null && view.prompts !== promptsOn(elements)) || (both !== null && both !== tabbed(elements));
   if (other) {
-    const base = (view.device === DEVICES[1] && view.prompts !== null ? sibling(`${MOMENT.controller}_${view.prompts}`) : null) ?? sibling(MOMENT[view.device]);
+    // The moments that hold the list, the nearest first: a moment by what is attached, then the moment the planning laid.
+    const family = view.device === DEVICES[1] && view.prompts !== null ? [`${MOMENT.controller}_${view.prompts}`] : [];
+    const plain = [...family, MOMENT[view.device]];
+    const end = view.device === DEVICES[0] ? (both === true ? TABBED : null) : both === false ? ALONE : null;
+    const base = [...(end === null ? [] : plain.map((m) => `${m}${end}`)), ...plain].reduce<LayoutFile | null>((got, m) => got ?? sibling(m), null);
     if (base !== null) elements.splice(0, elements.length, ...clone(base.elements));
   }
   const shown = deviceOn(elements) === view.device;

@@ -50,7 +50,7 @@ function shown(of: Carried, view: RemapView): LayoutElement[] {
 const tabsOn = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter((el) => DEVICES.some((d) => el.text_key === CONTROL.tab[d]));
 /** The controller's lists as carried, and the state their chosen tab wears. */
 const PAD_LISTS = ALL.filter((c) => deviceOn(c.file.elements) === CONTROLLER);
-const CHOSEN = tabsOn(PAD_LISTS[NONE]!.file.elements).find((t) => t.text_key === CONTROL.tab[CONTROLLER])!.state;
+const CHOSEN = PAD_LISTS.flatMap((c) => tabsOn(c.file.elements)).find((t) => t.text_key === CONTROL.tab[CONTROLLER])!.state;
 const chosenOn = (elements: LayoutElement[]): Device[] => DEVICES.filter((d) => tabsOn(elements).some((t) => t.text_key === CONTROL.tab[d] && t.state === CHOSEN));
 const actionsOn = (elements: LayoutElement[]): string[] => rowsOn(elements).map((r) => r.action);
 /** The actions of a device's composed list at rest, in a family at a size. */

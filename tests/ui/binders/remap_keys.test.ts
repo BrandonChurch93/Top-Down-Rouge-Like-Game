@@ -22,7 +22,8 @@ vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files as carried; the files the build composed of the view on the two phones (not approved), read where they are laid, carried or not. */
 const PLANNED = carried('remap_keys').filter((c) => !c.moment.endsWith(BUILT));
-const OURS = built('remap_keys');
+/** Of the build's files, the twins of the planning's moments. The build's moments by what is attached (the keyboard's list with the two tabs, a controller's list alone) stand in four families and are held by ./remap-tabs.test.ts. */
+const OURS = built('remap_keys').filter((c) => PLANNED.some((p) => `${p.moment}${BUILT}` === c.moment));
 const [KEYBOARD, CONTROLLER] = DEVICES;
 function suite(title: string, FILES: Carried[]): void {
 const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
