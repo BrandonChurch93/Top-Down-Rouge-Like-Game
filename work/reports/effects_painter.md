@@ -1,5 +1,42 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 9:12 AM MT: THE BUILT GAME DID NOT OPEN WITH THE BIG BODIES' CALL OF THE SPRAY (a fault of the first ten minutes on a head not landed; cured in my folder, failing test first), AND THE SPRAY ON THE GAME'S OWN PAGE (one sheet, no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished or judged.
+
+READ since 8:44 AM: the weapons builder's line of 8:32 AM stands noted below; the giants painter, 9:09 AM (my finding MEASURED AGAIN by him on his c66508d5: the built page with no word of the address and the capture page both stop with the same sentence, and both open with his one import out; his red test tests/world/bodies/big/ring.test.ts at 4dfafa41 walks the roads from big/index.ts; he builds nothing on my file before my mail).
+SENT: fx57 to the lead, 8:47 AM (f1598b0d in the place of a80401d6, four leaves); a line to the giants painter and one to the keeper, 8:48 AM; fx58 to the lead and a mail to the giants painter, 9:01 AM (the fault below, at once).
+
+THE ROW I TOOK (rule 24 (6), the first of my NOT DONE list): the big spray on the game's own page. O2607's spray part is answered by the giants' call (his record l.15; the card l.165): nothing more of mine to build there.
+
+HOW THE FAULT SHOWED: the first job of stills on the trial (my head with the giants painter's src/world/bodies/big of af1ed6d9 laid over it by path) made 0 of 28 stills: the page ?mode=capture&window=wide&scene=game failed at window.showcase.ready, "Cannot read properties of undefined (reading 'BODIES')". MEASURED again with main's own src/world/effects and tests/world/effects under his folder: npm run build exit 0, the same sentence. In the built file the bodies' list `{"./big/index.ts":GA}` is made at byte 103,410 and `var GA=` is set at byte 394,292.
+THE CAUSE (read): src/world/index.ts l.28 enters ./bodies/big/index before ./bodies/index (l.29). His painter.ts l.8 read bigDeathSpray from ../../effects/index, as my own words there told a big body's painter to; my index.ts l.10 reads ../bodies/index (bodyBoxOf, on main since Dec 4). So the bodies' list was made while big/index was still open, and its eager glob (src/world/bodies/index.ts l.132) held nothing in the built file. Tests and dev pages run true modules and do not show it. The trap was my offer's.
+
+THE CURE (commits 787df1e6 red, 1fbb22af green):
+- src/world/effects/big.ts: bigDeathSpray(book?) and bigDeathSprayWith(words, book?), moved word for word from index.ts; it reads steel.ts, said.ts and the register of src/world/ alone.
+- src/world/effects/said.ts: setEffects, effects, settingsAtStart, dustKept, paintedForL, packedUpToL, STONE and PER_CENT, moved word for word from index.ts.
+- index.ts gives all of them on as before (l.71, l.72): no caller changes, no picture changes, no rule changes.
+- tests/world/effects/big-offer.test.ts, 5 clauses: the walk sees the road that broke the page (index.ts does come back to the bodies' list; the list holds big/index by its glob); the offer stands in a file of its own with both painters; that file does not come back to the bodies' list nor to index.ts; it lays what index.ts lays (blood on and off, either facing, 41 moments, and under an offer's words); no painter of the big bodies reads a file of this folder that comes back to the bodies' list. MEASURED: 3 failed / 2 passed on 787df1e6; 5 passed on 1fbb22af; on the trial with his folder as it stands 1 failed (the last clause, naming his painter.ts and the file to read instead) / 4 passed; with his one line 5 passed.
+- THE PROOF ON THE BUILT PAGE: the trial d1424f29 (1fbb22af + his folder by path + his painter.ts l.8 reading ../../effects/big): npm run build exit 0, the game's page opens, 28 of 28 and then 23 of 23 stills made.
+
+THE SPRAY ON THE GAME'S OWN PAGE (assets-src/fx-steel/big_game_sheet.py; the leaf in assets-src/fx-steel/proof, 3840x3170, 2,959,840 B; RECIPE.md holds every call): the Giant Boar Raider on LA1.1, the wide window, the giants painter's ride (rider none, seed 20261202, 47,403 steps); killed at step 26,371, tick 26,211; the spray begins at about 7:21. MEASURED on 23 stills of each page: the same ride, tick and hash step for step; NOT equal pixel for pixel on 15 steps (26,464 to 26,478), one run, the 15 ticks of boss_death_key_s; equal pixel for pixel on the 4 steps before and the 4 after; what differs lies in a box of 158 by 126 px at 921,466; most at step 26,475 (5,129 px by more than 12 of 255). Both pages are local trials, never pushed (AFTER d1424f29; BEFORE 985f7ed5, the same with the words before 020a31fe).
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): parts pass through each other (the knight and his horse stand in the wreck: the rules', not mine); one thing reads as another (the spurts read as a few dark specks under the horse; beside the Censer's curls the dust is one pale smudge more; the low dust lies over the chest the Boar leaves in its first ticks: the order of the chest and the body's painter is not mine); empty or unfinished (at the whole window's size the spray is small); motion UNKNOWN on stills. In the game the whole spray lives 15 ticks, a quarter of a second: the giants painter's rule of the last key, said to him, not moved by me.
+SEEN on the cells: BEFORE the pale dust fogs the wreck from the spray's first tick; AFTER the wreck reads until it has faded, the dark red stands beside the horse's forelegs, and the dust comes low and late. A working look.
+
+MY PICKS (rule 24 (1)):
+1. The cure is a file of my own that a body's painter may read, not a word asked of src/world/index.ts (l.28, l.29) or of the bodies' eager glob (src/world/bodies/index.ts l.132): the offer was mine (index.ts, the words over bigDeathSpray), and the giants painter's cure is then one line. The order and the glob stay their owners' rows; said to the lead as a question with this pick (fx58).
+2. The move is word for word and index.ts gives the names on (src/world/effects/index.ts l.71, l.72): no caller in any folder changes.
+3. The last clause of big-offer.test.ts reads the giants painter's folder (reads only): a fault no test showed needs one that does. It goes red on a tree whose big bodies read index.ts: that tree's built page does not open. To undo: the head of the test says when.
+4. The in-game sheet on a local trial, his folder by path (not a merge: a merge would pull the blobs of some 250 files), and BEFORE by the old words on the same trial (assets-src/fx-steel/RECIPE.md, the last section).
+5. The sheet's picks: TIMES 2, SEEN 12, EDGE 2, EVERY 2, CELL 240x220 (assets-src/fx-steel/big_game_sheet.py l.40 to l.44); no place and no size claimed but the box of what differs.
+6. The steps of the spray were read off the stills' own ticks (step less tick is 201 there); my first list of steps (26,415 to 26,442) stood on a guess of 160 and showed the Boar still falling: thrown away, none of it on the sheet.
+
+NOTED, the weapons builder, 8:32 AM: the shatter beat comes for an ordinary body that outlives the ice ring (hp_heavy 110, or a later land's health); held by his test on ecc733f9 (7 tests, not on main). Fault (iii) of fx54: STATED by him that the first land's light, medium and fodder die under the ice ring; which stored ride meets a shatter stays UNKNOWN to me (no ride of mine holds a heavy under a Maelstrom).
+
+NOT DONE, in my order: Fireball on the iPad and the sideways phone and its plain form's blast; Sunderlance and Crimson Oath on the iPad on level 3; the other windows of the Bell's picture (after the scene builder's head lands); the shatters in the other three windows; the big spray in the other three windows; after the look sample: the ice ring's even hoop, the shatter's hoop, the Stormward strike's hard rim, new dust and spurt pieces (a take wants a line to the lead).
+
 ## Dec 10, 2026, 8:44 AM MT: THE BIG BODY'S DEATH SPRAY: THE BLOOD READS FIRST, THE DUST LIES LOW AND LATE (a fault of the first ten minutes, cured in my own words; failing test first; one sheet, no take)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
