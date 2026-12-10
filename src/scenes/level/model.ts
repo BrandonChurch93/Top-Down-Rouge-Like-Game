@@ -1971,6 +1971,11 @@ export class SceneModel {
         // The end of an escape through a gate (gate-leaving.ts; O1082): he is drawn on from where he stood.
         if (e.beat === BEAT_ESCAPE) this.gateLeavers.start(e.id, e.tick, this.goingBy.speedLs);
         break;
+      case 'bossEscaped':
+        // A fight's own body got away through his ring's gate (gate-leaving.ts; game-plan/ENEMIES-bosses.md
+        // l.543, "it rides through the gate and is gone"): the event names no body, the scene kept his place.
+        this.gateLeavers.startBoss(state.clock.tick, e.pos, this.goingBy.speedLs);
+        break;
       case 'attackBeat': {
         // The burst of the Great Barrel and the blast of a keg (kegs.ts; the lead's row of Dec 5, 2026,
         // 4:11 PM MT): at the strike of its ring, as the rules say it, with the ring's id, middle and radius.
@@ -4046,6 +4051,11 @@ export class SceneModel {
       it.angle = Math.atan2(g.dy, g.dx);
       it.speed = g.speed;
       it.since = g.since >= 0 ? g.since : undefined;
+      // A fight's own body keeps the pose he left in (the Runner's `gate`) and the tick his act began.
+      if (g.state !== undefined) {
+        it.state = g.state;
+        it.stateSince = g.stateSince;
+      }
       it.flags = FLAG.leaving | (g.gold ? FLAG.carriesGold : 0) | this.veteranBit(state, g.form);
       it.picture = this.pictureOf(g.tougher, g.id, fight);
       it.t = g.far > 0 ? clamp01(lerp(g.goneBefore, g.gone, a) / g.far) : 1;
