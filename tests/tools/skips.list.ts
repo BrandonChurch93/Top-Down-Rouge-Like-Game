@@ -297,6 +297,11 @@
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
 //
+// LIFTED (Dec 10, 2026, the Land 7 team, core_math_builder, the keeper's row O2382, after round B landed, the
+// test file and this row lent by name by their owner, the boss' roles builder, 11:04 AM MT): the todo of
+// tests/sim/boss/marksman-la7-lure.test.ts (on the real loop her burst is bent bolts) is out with its row:
+// tests/lands/la7/fights-ride.test.ts holds it by a ride of her fight on LA7.5.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -333,7 +338,6 @@ export const KEPT = [
   { file: 'tests/sim/boss/lords/ride-suite.ts', how: 'it.skipIf', name: 'the helpers of the ride are the real ${helpers?.name ?? \'helpers\'} (waits for the body\'s behaviour, package D1)', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/section.test.ts', how: 'it.skipIf', name: 'land ${land}, ${section.name}: the built lord\'s helpers are the section\'s', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/marks-in-window.measure.test.ts', how: 'describe.runIf', name: 'a measure: the warning marks of the bosses of the first land in the window under the top strip', owner: 'boss_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/boss/marksman-la7-lure.test.ts', how: 'it.todo', name: 'on the real loop, in her fight of a level, her burst is bent bolts (a ride of the Courtier\\\'s fight by the riders: the lead\\\'s word of Dec 6, 2026, 12:19 PM MT; asked of the riders\\\' builder)', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/quake-ticks.test.ts', how: 'describe.runIf', name: 'MEASURE (QUAKE_RIDES=1): the stored rides that hold a Quake', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by QUAKE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/ring-locks-rides.test.ts', how: 'describe.skipIf', name: 'MEASURE: addendum 007, rule 9, the locks of real rides of land 1, every fight that is no lord\\\'s', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by RING_LOCK_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/ringshown.test.ts', how: 'it.runIf', name: 'const slides = it.runIf(RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },

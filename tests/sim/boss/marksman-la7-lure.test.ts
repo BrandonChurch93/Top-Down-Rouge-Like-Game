@@ -737,6 +737,7 @@ describe('the table of roles hands the Courtier the arc (roles.ts, rolesOn; mark
   }
 });
 
-describe('what waits for another hand', () => {
-  it.todo('on the real loop, in her fight of a level, her burst is bent bolts (a ride of the Courtier\'s fight by the riders: the lead\'s word of Dec 6, 2026, 12:19 PM MT; asked of the riders\' builder)');
-});
+// WHAT WAITED FOR ANOTHER HAND, and waits no longer (the keeper's row O2382): that on the real loop, in her
+// fight of a level, her burst is bent bolts. The Land 7 team's ride holds it: tests/lands/la7/fights-ride.test.ts,
+// "the Courtier's bursts are bent bolts: each bolt a thing of several pieces" (LA7.5). The todo that stood here
+// is out, and its row of tests/tools/skips.list.ts with it.
