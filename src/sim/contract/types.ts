@@ -1614,30 +1614,30 @@ export interface Hazard {
    */
   figures?: HazardFigure[];
   /**
-   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding
-   * of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the
-   * lists, so the fan of V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their
-   * strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than
-   * one patch overlaps the rider or the rider re-enters"); l.389 ("sweeps the marked angle at steady
-   * pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
+   * THE BEAT A MARK STRIKES ON (row O2229 of work/OWED.md; the lead's yes of Dec 9, 2026, 7:35 PM MT). The plan, game-plan/ENEMIES-lords.md: l.697 ("Opposite corners pair by beat"); l.698 ("one bar for the first opposite
+   * pair, two slotted bars for the second"); l.542 ("one notch on the first and two on the second"). On a mark of a card whose marks strike on more than one beat alone: which beat of the card's strike this mark strikes on,
+   * counted from one: 1 on the marks that go live first, 2 on those that go live second, and so on; a whole number, one or more. Written by its maker ONCE, on the tick it lays the mark, and never moved. It is for the
+   * picture alone, which lays the sign of the beat by it (so many bars or notches as it counts): no reader of the rules reads it, and a mark goes live when its maker moves its phase, as before the key. Absent: a card of
+   * one beat, and a maker that says none; a reader then lays no sign of a beat. Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is strikeBeatStrays of state.ts; the bed asks it of every ride.
+   * PICK (ENEMIES-lords.md l.698 and l.542 count the sign of a beat, one and two, and name no word of a mark): a number that counts the beat, not a word, and the name `strikeBeat`, since a beat of the events is a word of
+   * an attack's course (`attackBeat`). A maker's own key (the Dawn Archon's `own.part`) stays its own. To undo: a closed list of words here and one clause of strikeBeatStrays.
+   */
+  strikeBeat?: number;
+  /**
+   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the lists, so the fan of
+   * V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than one patch overlaps the rider or the rider
+   * re-enters"); l.389 ("sweeps the marked angle at steady pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
    * A word of HAZARD_SEENS, on a `once` hazard alone:
-   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its
-   *    strike, whether its hit lands or not. Until the hit it is a hazard as any other.
-   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on
-   *    the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase
-   *    stays what it was and goes on as its maker moves it; it keeps its id, its mark and its place in
-   *    the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt`
-   *    or when its maker ends it. The word never goes back to 'hurting'.
-   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a
-   * rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE
-   * reading; the scene and the painters read it as ground that is live still, and may show that its
-   * hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
-   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up.
-   * Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of
-   * seen.ts; the bed asks it of every ride.
-   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after
-   * it): the key says no tick of the hit; a painter that must know since when asks one key more. To
-   * undo: nothing of this key; a key beside it.
+   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its strike, whether its hit lands or not. Until the hit it is a hazard as any other.
+   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase stays what it was
+   *    and goes on as its maker moves it; it keeps its id, its mark and its place in the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt` or when its maker ends it. The word
+   *    never goes back to 'hurting'.
+   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE reading; the scene
+   * and the painters read it as ground that is live still, and may show that its hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
+   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up. Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of seen.ts; the bed asks
+   * it of every ride.
+   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after it): the key says no tick of the hit; a painter that must know since when asks one key more. To undo: nothing of this key;
+   * a key beside it.
    */
   seen?: HazardSeen;
 }

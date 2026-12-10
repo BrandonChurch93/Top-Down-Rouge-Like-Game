@@ -951,6 +951,72 @@ export interface WorldItem {
    */
   readonly boltOver?: number | undefined;
   /**
+   * Where the line still on the ground begins (the marks painter's ask of Dec 9, 2026, 6:30 PM MT, sent on
+   * by the lead; the scene builder's pick of 6:29 PM MT, a number of its own beside `boltOver`; the lead's
+   * yes and the file lent by name at 7:35 PM MT for this number). On an item that carries `boltPath`
+   * alone: the place of `boltPath` at which the first piece still listed on the ground begins: the count
+   * of the thing's pieces, from its first and with no piece skipped, that are listed on the ground no
+   * more: over, or flying as the shot; a whole number from `boltOver` to the list's places less one.
+   * Equal to `boltOver` while no piece of the thing is the shot. The same number on every item of the
+   * thing in one picture. With it a painter of the mark on the ground lays nothing under a piece that
+   * flies: the line on the ground begins at the place of `boltPath` that the number names, and the
+   * places before it are the shot's and the pieces' that are over. `boltOver` keeps its own count and
+   * its own readers (the shot's painter closes the bolt's end toward the mouth by it). Written by the
+   * scene; a reader reads it and never writes it. No rule reads it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter begins the ground line at `boltOver` as before the number.
+   */
+  readonly boltGround?: number | undefined;
+  /**
+   * kind warning, the look `entry` (an entry mark of a boss's call) alone (the marks painter's ask of Dec
+   * 9, 2026, 6:30 PM MT, row O2238 of work/OWED.md; the lead's yes and the file lent by name at 7:35 PM
+   * MT for this word): the form the land's card draws the call's marks in, as the rules say it
+   * (src/sim/contract/types.ts, EntryMarks.form): an open word the boss module gives and lists. The
+   * same word on every mark of the call, on every picture of its tell and of its strike. A field of its
+   * own and not `form`, which holds the mark's phase (tell, live). Written by the scene, as the state
+   * holds it; a reader reads it and never writes it. No rule reads it.
+   * Absent: a call that names no form (the plain mark), an item of a scene that does not write the word
+   * yet, and every other item.
+   * PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.159 names one land's form and no word of an item):
+   * a word of its own behind the bolt's numbers, not `what`, which is the rules' word of a barrier and of
+   * a weapon's shape. To undo: take the field out and say the form in `what`.
+   */
+  readonly entryForm?: string | undefined;
+  /**
+   * kinds hazard and warning (row O2228 of work/OWED.md, the lead's word of Dec 9, 2026, 3:31 AM MT: "the
+   * scene hands the boxes of one cast as one board, as the discs of a cast are handed"; his yes and the
+   * file lent by name at 7:35 PM MT for this word; the plan's case: game-plan/ENEMIES-lords.md l.697,
+   * "Lock four adjacent 2.25 L square slabs in a checkerboard"): on an item whose hazard's shape is a box
+   * (BoxShape of src/sim/contract/types.ts) and shares its Hazard.group with at least one other such
+   * hazard that the picture lists: the boxes of every one of them, in its tell and live alike, in
+   * ascending hazard id; each as the state holds it on the picture's tick: `x`, `y` its middle,
+   * (`hx`, `hy`) half its length along its way and `w` half its width, in L of the world, not grown; the
+   * SAME array on each of them and on the line of each, so a painter that keeps the array it last laid
+   * lays one outline for the board. The item's own box is among them; its own places, sizes, phase and
+   * `t` stay its own. The array is the scene's own and may be used again by its next picture. A painter
+   * reads the array and never keeps what is in it past its draw. Unlike `cast`, in the tell too: a
+   * board is told as one before any of it strikes. Written by the scene. No rule reads it.
+   * Absent: on a box alone in its group or with no group, on a hazard whose shape is no box, and on
+   * every other item.
+   * PICK (ENEMIES-lords.md l.697 names the four slabs and no word that makes them one cast): one cast is
+   * the rules' own word, Hazard.group, as `cast` reads it; a maker whose boxes are to be one board
+   * writes the group. To undo: say another sign of a cast in this sentence; the form of the list stays.
+   */
+  readonly board?: readonly { readonly x: number; readonly y: number; readonly hx: number; readonly hy: number; readonly w: number }[] | undefined;
+  /**
+   * kinds hazard and warning (row O2229 of work/OWED.md, the lead's word of Dec 9, 2026, 3:31 AM MT: "the
+   * scene hands a slabs beat"; his yes and the file lent by name at 7:35 PM MT for this number): the
+   * beat of its card's strike the mark strikes on, as the rules say it (src/sim/contract/types.ts,
+   * Hazard.strikeBeat): a whole number, one or more, 1 on the marks that go live first. The hazard's own
+   * number, unchanged, on every picture that lists the mark, from its tell to its end, and on the line
+   * of the mark. With it a painter lays the sign of the beat (game-plan/ENEMIES-lords.md l.698, "one bar
+   * for the first opposite pair, two slotted bars for the second"). Written by the scene; a reader
+   * reads it and never writes it. No rule reads it.
+   * Absent: a hazard that says none, an item of a scene that does not hand the number on yet, and every
+   * other item; a painter then lays no sign of a beat.
+   */
+  readonly strikeBeat?: number | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,

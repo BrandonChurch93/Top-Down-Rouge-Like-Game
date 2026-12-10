@@ -173,6 +173,15 @@
 // 807f9be3, merged with its record 28978bd8 under the land's line in this sha: the mark is a plain test and the
 // row is gone. One place of Land 4 stands: D4.
 //
+// ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 5 on agent/land-7; rule R47): 1 place
+// new, the fails EXPECTED FAIL D2 of tests/lands/la7/queen-helpers.test.ts (a lord's helper that is not let go
+// stands still, where the plan says it paces). The lords builder takes the mark and this row out in the sha of
+// the cure.
+// TAKEN OUT (Dec 9, 2026, the Land 7 team, core_math_builder, by the lead's word ld7n of 10:00 PM MT and rule
+// R53, over the lords builder's cure of D2, agent/land-5 d7090934, src/sim/boss/lords/frame.ts holdHelper, merged
+// under its line): the fails of tests/lands/la7/queen-helpers.test.ts is gone, a plain test since, and its row
+// is out. No place of tests/lands/la7 is left here.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -195,7 +204,6 @@ export const KEPT = [
   { file: 'tests/lands/la8/card-overrides-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\\\'s team\\\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\\\'s that is not built yet): every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', owner: 'cards_chests_builder', lifts: 'O2389 (the keeper\'s row of Land 8\'s D4, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/lands/la8/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.714; the cure is enemies_builder\\\'s): on every level the cell names, the lessons are the cell\\\'s roles in the cell\\\'s order, less the ones the level\\\'s first row teaches', owner: 'enemies_builder', lifts: 'O2359 (the keeper\'s row of Land 8\'s D1, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/lands/la8/helper-files-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\\\'s team\\\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\\\'s that is not built yet): the file\\\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', owner: 'cards_chests_builder', lifts: 'O2391 (the keeper\'s row of Land 8\'s D6, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
-  { file: 'tests/lands/la7/queen-helpers.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/ENEMIES-lords.md l.558, l.41; the cure is lords_builder\\\'s, the lords\\\' frame): the other hound paces', owner: 'lords_builder', lifts: 'O2434, the keeper\'s row of a lord\'s helper that is not the reserved one and stands still all its life (the Land 7 team\'s ROW G; the number is the keeper\'s word of Dec 9, 2026, 5:10 PM MT): the cure of src/sim/boss/lords/frame.ts, holdHelper, which holds a helper by Enemy.stunUntil' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
