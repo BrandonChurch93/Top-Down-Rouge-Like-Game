@@ -4,6 +4,97 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2520, CP1, CP2: THE GOLD'S FIRST VIEW, THE WAR CHEST'S LINE, THE BADGE OF A CHANGE (Dec 10, 2026, 12:19 AM MT, clock read)
+
+The lead's s2ab of 11:44 PM MT Dec 9: a16ad450 "TAKEN in the place of 5780f404 for the round after B2"; CP1
+"yours as he read it", CP2 "I NAME YOU its owner"; "Their place in your order is yours." The keeper's 11:19 PM
+MT: O2520, O2521, O2522 stand under me. This part holds ONE new head over a16ad450. Order picked (rule 24 (1)):
+O2520 first (begun before the s2ab), then CP1 and CP2 before O2521 and O2522, because a player meets a chest in
+the first minutes of a run and the two rows that wait are a comment's belief and a five-pixel seat.
+
+### O2520: Victory on the sideways phone at Text 150 showed the GOLD strip and one line at rest
+
+- RED, 31a48edd86: `tests/ui/binders/results-gold-first-view.test.ts` (new). Every carried file of the results
+  whose sum stands beside the list: where the first view has the room for two of the gold's lines at the lines'
+  own least gap, it holds two whole. MEASURED red: 13 files beside, 9 with the room, 1 fault
+  (victory_unopened_chests_sideways_phone_t150).
+- CURE, eef031b896: `closeGold` in `src/ui/binders/results.ts`, called in the second form of `sumOutside`: where
+  the first view does not hold two lines whole and would at the least gap, the strip and every line stand that
+  near. Every other file stays as composed. MEASURED: 20 files of results, victory and defeat tests, 62 passed,
+  2 expected fail, 0 failed.
+
+### CP1: a war chest of fewer places than the most showed no "War chest" line
+
+- What the plan says (STATED): GAME-PLAN-text.md l.207, the line is "only for a war chest"; LEAD-RULINGS.md
+  l.479 (LR356) and l.653 (LR494 (2)(d)). What stood: `summaryForm` of `src/ui/binders/chest.ts` picked the file
+  by the count of places alone, and only `chest_war_chest` lays `run.chest.war_gold`.
+- RED, fa59953dbd: `tests/ui/binders/chest-war-line.test.ts` (new): real war chests of every count of places
+  and every count of ranks given, in the four windows at every Text size, show the line once. MEASURED red: 30
+  faults a window.
+- CURE, ce10a8af0a: one line of `summaryForm`: a chest whose `source` is war is the 'five' form. MEASURED green:
+  96 chests a window, 0 faults.
+- What the trial stills then showed, and its own red and cure: a war chest that gives fewer rows than its file
+  holds left its cards at the left of their row and its list's frame as tall as the full list. RED, 5933167f47:
+  `tests/ui/binders/chest-fewer-rows.test.ts` (new): 13, 13, 4, 6 faults (wide, iPad, upright, sideways). CURE,
+  f227944bdf, in chest.ts: `centreCards` (the cards shown stand in the middle of the composed row, the step on
+  the half unit) and `closeLines` (a line not shown gives its room back to the frame through `restack`). Both
+  leave alone what `src/ui/chest-extras.ts` `withNote` already lays for the chest with a gold place. These two
+  also cure states that stood before CP1: the five-place chest that gives fewer ranks, and the overflow file.
+  MEASURED: chest tests, tests/app/chest-show, chest-extras, flow, tests/ui/fit: 34 files, 457 passed, 0 failed.
+
+### CP2: the word Evolution on the plate laid for Fusion
+
+- What stood (MEASURED by a reading of the 36 layout files): each file composes its badges one width a word;
+  with two Evolutions ready the binder wrote the word on the second card's badge and kept that card's width,
+  composed for the other word.
+- RED, 09584a325d: `tests/ui/binders/choice-badge-plate.test.ts` (new): a badge is as wide as the same file
+  composes for the word it says. MEASURED red: 9, 10, 9, 9 faults. CURE, 17af5a858f: new
+  `src/ui/binders/g2/badge-plate.ts` (`badgeFit` reads the file's widths by text key before the cards are bound
+  and hands back the fitter) and three places of `src/ui/binders/evolve_fuse_choice.ts` (the import, one line
+  before, one line after).
+- The still of the sideways phone at the first Text size then showed the wider badge standing on the name
+  beside it (the one file with a thing beside the badge). RED, 3e6bef8d8e: the test now also holds the file's
+  gap from a badge to what stands beside it on its line, and that part's end: 3 faults of 6. CURE, e77aa2b3ed:
+  the fitter moves that part by what the badge changed and leaves its end. MEASURED: 4 passed of 4, 0 faults;
+  with the evolve_fuse_choice, evolution and fusion tests: 4 files, 21 passed.
+- The third screens' helper's 22c3526a moves the same binder: a trial `git merge-file` of my three places with
+  his file came out clean (MEASURED on 17af5a858f; my last commit does not touch that file).
+
+### PICKS (rule 24 (1): inside my piece)
+
+1. CP1: every war chest takes `chest_war_chest` (GAME-PLAN-text.md l.207; LR356). Reason: it is the one file
+   with the pill and its room in every window; the pill laid on the plain summaries met Redraw on the upright
+   phone at 125 and 150, the sideways phone at 125 and 150 and the iPad at 150 (STATED, my trial). Cost, said
+   plainly: one to three cards keep the five's card width where the chest's RULES.md rule 14 gives fewer cards
+   a wider card, and that file holds no chest picture on wide and iPad at Text 100.
+2. The cards shown of a row stand centred on the composed row, the step on the half unit (chest RULES.md rule
+   13); the condition mirrors chest-extras `withNote`, so no chest is centred twice.
+3. A list's hidden lines close through `restack`, the frame centred where the file holds no chest (rules 16
+   and 37).
+4. CP2: a badge takes the width the same file composes for its word, from its leading edge; what stands beside
+   it keeps the file's gap and its own end. No width is typed or reckoned.
+
+### Sheets (scratch, not committed; STATED: my stills, no look judged)
+
+`/tmp/one/war/g2-war-chest.jpg` (16 stills), `/tmp/one/war/g2-choice-badge.jpg` (16), `/tmp/one/won/g2-victory-gold.jpg`
+(2); each made by the script that stops where two stills hold the same pixels.
+
+### FINDING, outside the rows above (STATED, from a probe since removed)
+
+With three changes ready (two evolutions and their fusion) `evolve_fuse_choice` shows two cards (`card:0`,
+`card:1`), no scroll, in the four windows: the third cannot be chosen. LR360 (LEAD-RULINGS.md l.483): "The
+choice shows every ready change and `Not now`, with no cap"; SCREENS-run Screen 21: "three or more scroll".
+Not a fault of the first ten minutes. Said to the keeper for a row; my pick: I take it after the rows that wait.
+
+### NOT MOVED
+
+`src/data/MANIFEST.json`; every stored ride; `parts/PARTS.json`; `src/ui/item-ink.json`; every lent line.
+
+### NOT DONE
+
+O2521, O2522, O2115, O2215, O2218, O2283/O2284, O2373; the three-changes finding; `piecesUnderTell` (waits for
+the app builder's door and sha).
+
 ## O2495: THE STABLE'S OWED GROUND UNDER THE STALL'S FRAME (Dec 9, 2026, 11:33 PM MT, clock read)
 
 The lead's s2z of 8:59 PM MT (the kit builder's KIT 123): "on the Stable the lilac outline of the mounts field
