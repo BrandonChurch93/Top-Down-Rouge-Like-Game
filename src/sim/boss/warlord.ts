@@ -190,6 +190,22 @@ export interface WarlordSeams extends BeatSeams {
    */
   riders?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number;
   /**
+   * Asked at the strike of a Call to Arms, on the tick its guards step in, for each entry mark of the call
+   * in the marks' order while the cap leaves room: who steps out at this mark, by the roster's word of a
+   * behaviour (LA4-scorched-wastes.md l.148 "two linked Jackal Outriders and up to two regular guards",
+   * l.157 "Each arm delivers one named Jackal Outrider ... plus one regular guard"). `mark` is the mark's
+   * place as the bag holds it (the kit's, or the land's by `marksOf`, less those left out for the rider's
+   * clearance); `nth` is its number among them, from nought. The guard so born stands in the bag under the
+   * word named (`guards`, `{ id, kind }`). Null at a mark, or no seam: the kit's own rule at that mark
+   * (ENEMIES-bosses.md l.105), which counts the guards the land named among those it has.
+   * A kind the land names is not held to the kit's even share of the cap: l.105's "two each" is the rule
+   * "where a land card does not name a boss's helpers". The cap holds (l.107): with no room it is not asked.
+   * PICK (LA4-scorched-wastes.md l.157 names who comes by each arm and no other body in his place): a kind
+   * named that cannot be born at its mark (the land has no body of it, or the frame gives none there)
+   * leaves the mark empty; the kit's rule does not fill it. To undo: fall through to the rule in callGuards.
+   */
+  guardAt?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, mark: Vec, nth: number): string | null;
+  /**
    * The tick the guards of a Call to Arms step out at its entry marks: ground the role lays beside its loop,
    * a tell and then live, if there is a way out of it.
    */
@@ -782,7 +798,20 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const own = warlordOwn(fight);
     let room = Math.min(kit.call.guards, capFor(state, ctx, fight, body) - liveHelpers(state));
     const none = new Set<string>();
-    for (const mark of own.marks) {
+    const seams = seamsFor(state);
+    for (let nth = 0; nth < own.marks.length; nth++) {
+      const mark = own.marks[nth]!;
+      // The land's signature may name who steps out at this mark (WarlordSeams.guardAt): asked only where a
+      // guard can still be born. Its word is the whole word for the mark: born or not, the rule adds none.
+      const named = room > 0 ? (seams?.guardAt?.(state, ctx, fight, body, { x: mark.x, y: mark.y }, nth) ?? null) : null;
+      if (named !== null) {
+        const guard = frame.helper(state, ctx, fight, named, mark);
+        if (guard) {
+          own.guards.push({ id: guard.id, kind: named });
+          room -= 1;
+        }
+        continue;
+      }
       while (room > 0) {
         let kind: string | null = null;
         let fewest = kit.perGuard;
