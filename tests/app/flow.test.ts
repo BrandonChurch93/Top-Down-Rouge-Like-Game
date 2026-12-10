@@ -269,7 +269,9 @@ describe('Pause and its prompts', () => {
     core.step();
     expect(core.screen().id).toBe('pause');
   });
-  it('End the run asks twice and ends the run on Defeat with the death share kept', () => {
+  // To the Main menu since the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3) (exact-rules l.113, l.224 J18;
+  // tests/app/end-run-main.test.ts): the ride is ended by the route endRun and no Defeat stands between.
+  it('End the run asks twice and ends the run by the route endRun, on the Main menu', () => {
     const core = paused();
     core.act('run.pause.leave');
     core.step();
@@ -280,8 +282,8 @@ describe('Pause and its prompts', () => {
     core.act('run.pause.leave_end_btn');
     core.step();
     expect(seen.some((e) => e.type === 'runEnded' && e.route === 'endRun')).toBe(true);
-    expect(core.state()!.run.end!.route).toBe('endRun');
-    expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_standard' });
+    expect(core.screen().id).toBe('main_menu');
+    expect(core.state()).toBeNull();
     expect(core.step(), 'the loop takes no step after the end').toBe(false);
   });
   // The lead's ruling of Dec 9, 2026, 12:32 AM MT: "a Restart ends a run and begins a later one. Its start is the

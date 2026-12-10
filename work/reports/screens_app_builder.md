@@ -1,3 +1,74 @@
+## sa8 (3): END THE RUN GOES TO THE MAIN MENU, NOT TO DEFEAT: THE ROAD, RED FIRST; THE LINE HAS ITS KEY AND ITS PLACE NOW AND IS G2'S ON MAIN; MY 15 LINES OF THE LOOK SAMPLE. (Dec 9, 2026, 2:38 PM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. No layout, kit part, style or kit picture moved. Over 7ef312ee327065903136020bae855dce98e8b510 (handed in 12:51 PM); main 988badfc under it as before; no merge of main laid.
+- 509c1e132166ae470a9ce85ca026fbd06b0dc4b9: RED, tests/app/end-run-main.test.ts alone.
+- e23d86c7ae8061b6106d4d622fe6be728ff6f0bd: GREEN, src/app/core.ts and the tests that said the old road.
+- the top, this report.
+
+### 1. THE ROAD
+YOUR ORDER (12:53 AM, sa8 (3)) and ruling (3:57 AM, (B) (iv): "a failing test first on the route, its own sha, small"). THE PLAN: game-plan/GAME-PLAN-exact-rules.md l.113 ("End the run | Death share only | G4, G5 and G7 through the pause | Main menu with terminal receipt"); l.224, J18 ("Fall banks 110 and opens Defeat; End the run banks 75 and goes Main").
+- WHAT STANDS: src/app/core.ts `afterEnd`: the route `endRun` leaves the ride as Save and leave does (`leaveRun`: the ride let go, the packs' run ended, Main opened). THE PAY STAYS: the rules end the ride, `settle` takes its receipt before the route is read, once; nothing of src/sim, of the save or of a binder moved.
+- RED 509c1e13, `npx vitest run tests/app/end-run-main.test.ts`: 1 failed, 2 passed, tsc 0 (the one: the confirm ends the ride by the route endRun and in that step Main stands, no ride kept to resume, no state, no count since the end, no step; the two that pass: the first press only asks; a death still opens Defeat).
+- GREEN e23d86c7: the same file 3 passed. With the files turned and their neighbours (tests/app: end-run-main, flow, death-moment, since-end, teach-flow, save-wiring, kept-prompt, review-plate, controller-lost-freeze, kept-notice, restart-begins; tests/ui/binders/results-time): 12 files, 128 passed; tsc 0.
+- TURNED WITH IT, each because it said End the run opens Defeat: tests/app/flow (the End-the-run test), death-moment, since-end, teach-flow, save-wiring (the ended state is heard at the ending step; its Retry test ends by a death, Retry being Defeat's, receipts death then restart), and my two browser roads: tests/app/page-check.mjs (part `save`: the end heard beside the page's own listener at the ending step; Main and no ride after it) and tests/app/pointer-ride-check.mjs (END without the step of Defeat). The capture builder's `fault` lines of page-check.mjs are not moved.
+- NOT TOUCHED, READ: tests/ui/binders/results-time.test.ts (the second helper's) names the four presses and uses the first alone; it passes as it stands. tests/app/review-plate already takes either road.
+
+### 2. IN A BROWSER, on a build of e23d86c7
+- `node tests/app/page-check.mjs only=save`: exit 0, 14 PASS, 0 FAIL. Its line: "a ride from the Title, ended by End the run, leaves for Main and is settled in the page's storage": screen main_menu, no ride, the end by route endRun, one receipt of that route in the stored account, rides 1.
+- `node tests/app/pointer-ride-check.mjs`, alone, 12:55:02 PM to 12:56:23 PM: exit 0 in 81 s; 50 lines PASS, 0 FAIL; last line "pointer-ride: PASS".
+- ONE SHEET OF WHAT A PLAYER SEES (rule 24 (3)), stills through `window.showcase.gamePng()` on the chain's dist, the confirm beside the frame after it, by a script that proves the two differ; kept on my machine, in no commit: wide 3ea6e087bb91597d732176488627b08840128803447a5ab17cfd03798f6c8d65 and 4535aca37067b489e8d6c0b7ad0753e0bdc2a0bf9171636ab67655548e73d37e (differ in 2009775 px), sheet 9fefbe4b3eec44836fc0312ee7bffc6ab7d9b73e57d44b40b41af95c367795c3; upright phone dea5414e0e2ca1a1b4d80b3f027a0ba0963771254c0d67d758facd9a0f63243c and fe216f20a2bd39c2213b5c3cde8b953b29ca00a6a7175cbdcfe3ad4afc30adef (differ in 2807795 px), sheet 797bc222b17cdb5ae03a9f608b6bb653db98ec274924e3872a78bdd324491c64. After the confirm the page reads screen main_menu, moment early_locked, no state, no page fault.
+
+### 3. THE LINE "Run ended. {amount} gold kept.": NOT BUILT YET; ITS KEY AND ITS PLACE ARE SETTLED BETWEEN THE OWNERS (rule 24 (2): asked direct)
+- THE KEY: `menu.end_run.receipt` (my offer, taken by the data builder, his mail of 1:31 PM): "Run ended. {amount} gold kept." with a no-break space before gold; his f5d0a30bc9c95038353a4b168b955aeb90ded0ac on agent/data-views, handed in to you, NOT on main. STATED by him: no check refuses it; the data set's hash moves with it, so every stored ride is stale by the hash until recorded anew; the fit at real widths is NOT MEASURED by him and is the test's of whoever lays it.
+- THE PLACE AND THE BUILDER: G2 builds the line on Main (his mail of 1:17 PM): `MainView.receipt?: Receipt`, `export interface Receipt { key: string; amount: number }` in src/ui/binders/main_menu.ts; I lay it on the view when the ride ends, as I give `trouble`; his `press` drops it on every step that opens another screen; it stands only where no Resume card stands. The place is ruled already: LEAD-RULINGS.md LR385 (l.508), "stands in the room the Resume card has just left, so nothing else moves, and stays until the player leaves Main". His sha comes after his rows of the look sample.
+- MY SIDE, NOT BUILT, WAITS ON MAIN HOLDING THE KEY AND HIS FIELD: `afterEnd` hands the banked gold to the view at the route endRun. PICK (mine, rule 24 (1)): the line is shown at any amount, 0 too: the plan's word is "terminal receipt" (exact-rules l.113) with no floor, and a line that comes and goes by the amount is harder to undo than one that always stands.
+
+### 4. THE FIVE BROWSER ROADS: MINE TURNED, THE FOUR OF OTHER OWNERS LISTED FOR YOU TO ORDER (your ruling: "you do not touch the four of other owners; you list them by owner ... and say for each which list or script runs it")
+READ, each presses Leave, End the run, its confirm, and then waits for Defeat and presses `run.result.main_menu`; after e23d86c7 that step of Defeat does not come:
+- tests/doorways/stand-in-check.mjs (the sandbox prober's): l.82 END, l.84 `BACK = [['defeat', 'run.result.main_menu']]`. Run by hand (`node tests/doorways/stand-in-check.mjs`); in no list of mine.
+- tests/doorways/ride-first-measure.mjs (the sandbox prober's): l.141 END, l.142 RESULT `defeat`, WAY_BACK `run.result.main_menu`. Run by hand.
+- tests/doorways/heavy-ride.mjs (the sandbox prober's): l.10 names `defeat` among the heavy screens, l.29 its road by End the run. A module read by his checks; which script runs it: NOT READ.
+- tests/world/sheets/bitmaps-check.mjs (the sheets builder's): l.77 END, l.78 RESULT `defeat`, WAY_BACK `run.result.main_menu`. Run by hand.
+- NOT RUN by me, any of the four, before or after: they are NOT MEASURED red, READ only.
+- tests/doorways as the chain runs it (the vitest files of that folder): see section 5.
+
+### 5. THE CHAIN on e23d86c7 (the tree clean; alone on my machine; I wrote drafts in /tmp and read single files), 12:56:41 PM to 2:33:13 PM
+- tsc 0 (12:56:53 PM). `nice -n 15 npm run build` 0 (12:57:10 PM); dist identity b28b6ac8bd533411a201fa0f42bb3172b42ce40f77ca094164ba770d81a6d63c. `npm run hostcheck -- --no-build` 0.
+- tests/doorways (vitest): exit 0 in 8 s; 23 files passed; 165 passed, 3 expected fail.
+- THE QUICK LIST: exit 0 in 3501 s (ended 1:55:41 PM); Test Files 714 passed, 1 skipped (715); Tests 7117 passed, 5 expected fail, 44 skipped, 5 todo (7171).
+- THE WHOLE PAGE CHECK: exit 0 in 2251 s (ended 2:33:12 PM); 822 PASS, 0 FAIL; last line "page-check: all passed". No hang this time.
+- The tree at the end: e23d86c7, 0 files changed.
+- FREE SPACE: 600M at the quick list's end, 450M at the page check's end; out/work/dist-review and out/work/screens deleted after it; 533M read at 2:37 PM.
+- THE TRAILER CHECK before the push: 0 lines with an empty field.
+
+### 6. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the four browser roads of other owners (section 4).
+- UNKNOWN, A RISK I NAME: a stored ride played back through the core that ends by End the run now ends on Main with no state under it, where it ended on Defeat with its state. I searched the quick list's files alone; replays/, tools/ and the capture's files NOT SEARCHED. If a tool reads `game.state().run.end` after such a ride it reads null now: the ending step's own event (`core.onStep`) still carries the end.
+- OPEN, named again: O2091 not ruled; O2183 and O2184 with no cure ordered; the three offers and the STALLS line; `begin` sets `relay = null` (NOT PROVEN); the hang of the page check's first run on 424d7141 (cause UNKNOWN; it did not come again on e23d86c7); sa17 answered at 12:51 PM, no build before your word.
+- NEXT, by sa18 and sa19 (the look sample first): section 7's rows; then O2258 on my own pick (rule 24: the door's line becomes a control that opens the block on its plate), O2251, my side of the receipt.
+
+### 7. THE LOOK SAMPLE (sa18, sa19): THE DIVISION, MY 15 LINES AS ANSWERED TO THE KEEPER AT 2:37 PM, MY PICKS
+THE DIVISION (mine, mailed to G2, G3 and the keeper at 1:54 PM; taken by all three): G2 chest, pause, leave_prompt, end_run_confirm, restart_confirm, defeat, settings and their 24 lines; G3 boss_bar, banish_confirm, evolve_fuse_choice and their 7 lines; mine hud, level_up, controller_lost, title and 15 lines.
+SEEN = stills of the built page of e23d86c7 through `window.showcase.gamePng()`, kept on my machine: wide Title 751563a4b1a630e4940abebab3909446132b4d1f78598fb545866a03bece5cd8, wide first frame 42a4ab7a1edd0c71601159d5ee8ce5c73bfd3b3d3ed320f8c325386cd6a030b6, wide Level Up 90e8f4cd39e07a93bf9f5662041ef209ab6791daefc9cab4822fbf5b276a7b65, upright Level Up 05440224580c48dc6b96a7cfa89762a9950538e0396160c836388f9a5f0fccb9, wide Controller Lost 21e9b6b6503e5bca32b5f0d9f8b48706f6599438f58e66e917c3f8e1f514e1e1. READ = the carried files and public/assets/ui/kit/register.json at this tree. NO STATE IS MOVED IN THIS HEAD: the strikes come with a test of the files in the next.
+- hud.159: GONE from the screens: the HUD lays no field, ring or gate mark over a ride (compose `overScene`); the live scene does (land_ground LA1 built; scene_stand_in level.ring, level.arena, the scene builder's). Gate marks: NOT MET on level 1 (the Runner's). To strike.
+- hud.160: STAND-IN met (elites from 1:30, the boss at 5:00): a dark square by code + icon.guide_arrow (kept by the lead) + icon.boss_skull (not judged), src/ui/edge-marker.ts. No plate is ordered; O2249 says build nothing. Yours to rule; the laying of a plate would be mine, 1 hour.
+- level_up.131: STAND-IN met, iPad and computer, every card with a state: dark pills. Needs the kit's ribbon.card (no row in the register today) and the composing library naming it. Ribbons stay owed (your rule).
+- level_up.132: STAND-IN met by its words: the strip draws `slot` (kit: passed), rank places by code. No painting owed; the choice of one slot for HUD and strip is a look for you.
+- level_up.133: STAND-IN met when a tool is spent: the .light icons are the kit's icon tinted by the loader (not judged). A look for you; nobody builds.
+- level_up.134: STAND-IN met, upright phone, every hand: two rules by code and a pips diamond. The laying of divider.arm + divider.star (not approved; `divider` is fault) is MINE (paint, my binder). After settings.170 and .173.
+- level_up.135: GONE: no file holds mutation_steel_war_barding; the mount line bears icon.horseshoe.ink. To strike.
+- level_up.136: BUILT, the register lags: no STAND-IN note in any file; card.frame.default is the redraw frame. To strike.
+- level_up.137: BUILT, the register lags: no note; the counter is pill.dark, the redraw piece. NOT SEEN (no hand queued in my stills). To strike.
+- level_up.138: STAND-IN met: panel.frame (kit: fault, joins) is the upright phone's panel and the strip's on iPad and computer. No laying owed; the kit builder's redraw (not ordered) or your judging.
+- title.99: STAND-IN met, every window: the word by code. Brandon's look (LR246 (3)); the laying of a painted lettering would be mine, 1 hour.
+- title.100: BUILT as a working picture: art.title.<family> laid by src/app/title-art.ts (tests/app/title-art.test.ts, page case `title`); the row is 'not approved'. To strike the marked box's line.
+- title.101: STAND-IN met: the rider is the lance knight of KN1-1 (art.title.rider, not approved). Art owed; the laying stands.
+- title.102: GONE from the Title: no Title file holds a Resume card; it stands on Main (G2's; art/cache/LA1.webp in well.art).
+- title.103: GONE: the composing tool's line; the game's first frame is the live scene under the HUD. To strike.
+- THE FOUR SCREENS (hud, level_up, controller_lost, title) are counted stand-ins in parts/SCREENS.md by the by-code rows alone (bar.fill.red, bar.fill.cyan, button.tool.spent): MY READING, said to the keeper: a look for you, not a painting; by code by ruling (the register's by_code), ended when the rows are judged final after the sample.
+- TAKEN FROM OTHERS, MINE NOW: settings.170 (G2's ask: `withPaintings` learns "PLACEHOLDER ART OWED: the kept menu landscape, W x H px" for art.title.<family>, the file's dim layer over it); settings.173 (compose `scrollBar` lays the kit's scroll.thumb, the track by code); the keeper's finding that `standIns().screens` of src/app/game.ts lags the build (ui.kit says every part is a face by code): made true in the head of 170.
+- PICKS (rule 24 (1)): the order of my rows: settings.170 with the true list and the strikes, settings.173, level_up.134. Reason: 170 is met before level 1 and is the largest thing a player sees of the four; the strikes cost a test of files; the divider needs a new laying of two pieces and is on one shape.
+
 ## sa8 (4), O2202 AND sa16 (3) (NO NOTICE WHERE NOTHING WAS KEPT): THREE ROWS, EACH RED FIRST AND A SHA OF ITS OWN; A RED OF MY OWN FOUND BY THE CHAIN AND CURED; ONE CHAIN TO ITS END ON THE TOP TREE. (Dec 9, 2026, 12:51 PM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. Over 9d2fb9363c1d2d2408dfe6c84264d4d99d471f91 (sa8 (2), handed in 8:37 AM); main 988badfc under it as before (60945f8e); no merge of main laid.

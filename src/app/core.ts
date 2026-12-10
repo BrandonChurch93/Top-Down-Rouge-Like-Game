@@ -2071,7 +2071,14 @@ export function createCore(options: CoreOptions): Core {
         ui.foundFrom = keptEndsAt();
       }
       keepRide();
-    } else if (route === 'leave') leaveRun();
+    } else if (route === 'leave' || route === 'endRun') {
+      // END THE RUN GOES TO THE MAIN MENU (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3);
+      // game-plan/GAME-PLAN-exact-rules.md l.113: "End the run | Death share only | ... | Main menu with terminal
+      // receipt"; l.224, J18: "End the run banks 75 and goes Main"). The pay stays: the rules ended the ride and
+      // `settle` has taken its receipt above; no Defeat stands between. The line of what was kept on Main waits
+      // for its words (no key of src/data/text.json gives it).
+      leaveRun();
+    }
   }
 
   /**

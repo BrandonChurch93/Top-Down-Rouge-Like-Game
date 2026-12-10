@@ -898,10 +898,10 @@
       "hold": "run"
     },
     {
-      "file": "kit/icon.guide_arrow.elite.webp",
-      "bytes": 6568,
-      "sha256": "0f6d0a5167d6a530e5f9bab9ca29a08fcfef491943bc8fe596c8e43b90861d1c",
-      "hold": "menus"
+      "file": "kit/icon.guide_arrow.elite.png",
+      "bytes": 10207,
+      "sha256": "4057ab00d6d5c54e2433a1dfcea2b126f8769f898deb05572e4be9289f56d6db",
+      "hold": "run"
     },
     {
       "file": "kit/icon.guide_arrow.png",
@@ -1559,8 +1559,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 335272,
-      "sha256": "54854f57a8c120d68eff939d944615038fecb4b0ef70738ebf46a7878d2bac7a"
+      "bytes": 337465,
+      "sha256": "756f14d4060097d2a0872e0efa4ea2309a6f20b2bdb9dad3a7aca9508fd15d71"
     },
     {
       "file": "kit/ring.medallion.webp",
@@ -1569,10 +1569,10 @@
       "hold": "over"
     },
     {
-      "file": "kit/scroll.thumb.webp",
-      "bytes": 5190,
-      "sha256": "5a835ac45e8626d8be1ab4b080eebdc56d6f78df5f835d656cce6a815ef4d331",
-      "hold": "menus"
+      "file": "kit/scroll.thumb.png",
+      "bytes": 6805,
+      "sha256": "d1221c03f7cb45004d0cfb9a8b5b8b98503edac468f6e739ef96a8967d356408",
+      "hold": "run"
     },
     {
       "file": "kit/scroll.track.rim.webp",

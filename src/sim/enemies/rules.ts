@@ -1,17 +1,25 @@
 // The land rules that live in files of their own (ENEMIES-behaviours.md l.502 to l.535), in the plan's own
 // order of lands (the table of l.508 to l.515), and the calls the module makes of them: an authored attack
 // ended, a body was killed, once a tick; a card's aim, a step that carries a body, a start before the body's
-// own, a march, a hazard of its own that leaves. Briar Snags (LA2) and Cinder Fall (LA6) stand in landrule.ts
-// beside what every rule shares, and Lingering Bile (LA3) with the Venom Toad's pool.
+// own, a march, a hazard of its own that leaves. Briar Snags (LA2) and Lingering Bile (LA3) are left by their
+// regulars' own hands (lands/la2.ts leaveSnag, lands/la3.ts leaveBile) and stand in the list for their
+// GIANT alone (ENEMIES-bosses.md l.612, LR74), whose attack's end the boss says through the module's door;
+// Cinder Fall (LA6, lands/la6.ts) is played at a kill by the module itself, a giant's as a regular's (the
+// boss asks the module's kill for a middle giant), and needs no place in the list.
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Host, Laid, LandRule, RuleEnd } from './frame';
 import { formation } from './formation';
 import { glamour } from './glamour';
+import { snags } from './lands/la2';
+import { bile } from './lands/la3';
 import { ridges } from './ridges';
 import { shards } from './shards';
 
-/** The rules of the list: Sand Ridges (LA4), Shatter Shards (LA5), Fae Glamour (LA7), Geometric Formation (LA8). */
-export const RULES: readonly LandRule[] = [ridges, shards, glamour, formation];
+/**
+ * The rules of the list: Briar Snags (LA2, its giant's), Lingering Bile (LA3, its giant's), Sand Ridges
+ * (LA4), Shatter Shards (LA5), Fae Glamour (LA7), Geometric Formation (LA8).
+ */
+export const RULES: readonly LandRule[] = [snags, bile, ridges, shards, glamour, formation];
 
 /**
  * What a body withdrawn at a boss's warning keeps of the rules' own (LandRule.keep): each entry of its bag

@@ -4,7 +4,7 @@
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
 import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
-import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readBuyOrder, readCardScore, readLandArrival, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
 import { readTargetsMore } from './bands';
 import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
@@ -12,7 +12,7 @@ import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
 import { RIDER_NOTE, RIDES_WITH, makeMind } from './policy';
-import { riderStart } from './riders';
+import { ownsRevive, ranksBought, riderStart } from './riders';
 import { NOT_THE_PLANS_EXPECTED, NO_CELL_NOTE, harmNotes, holdsElites, printTable, show, withoutElites } from './table';
 import type { RiderRuns, TableInput } from './table';
 
@@ -365,10 +365,15 @@ export function startWindow(_sim: unknown, io: Pick<CommandIo, 'read'>, data: Si
   return { view: viewOfKind(), share, hud, viewOfKind };
 }
 
-/** A start with the items of `--unlock` in its pool beside what it held; the start itself when none is asked. */
+/**
+ * A start with the items of `--unlock` in its pool beside what it held; the start itself when none is asked.
+ * A find the level lends is lent no more once it is among them (game-plan/GAME-PLAN-exact-rules.md l.75, E5:
+ * "Before purchase, every later Ride on this reveal level lends it again").
+ */
 export function withUnlocks(start: RunStart, unlock: readonly string[] | undefined): RunStart {
   if (!unlock || unlock.length === 0) return start;
-  return { ...start, poolUnlocks: [...start.poolUnlocks, ...unlock.filter((item) => !start.poolUnlocks.includes(item))] };
+  const poolUnlocks = [...start.poolUnlocks, ...unlock.filter((item) => !start.poolUnlocks.includes(item))];
+  return { ...start, poolUnlocks, loan: start.loan !== null && poolUnlocks.includes(start.loan) ? null : start.loan };
 }
 
 /** The line a table of `--unlock` carries in its head; '' for a table of the riders' own starts. */
@@ -389,7 +394,11 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   // Every band form of the plan's table is read (bots/bands.ts): a level whose rows the first reader refuses is ridden too.
   const targets = readTargetsMore(balanceText, level);
   // The model's reading for the riders is the corrected copy's output; the plan's own is printed beside a row that differs.
-  const model = readModelOutput(io.read(CORRECTED_OUTPUT_FILE), level);
+  const correctedText = io.read(CORRECTED_OUTPUT_FILE);
+  const model = readModelOutput(correctedText, level);
+  // The gold the expected rider comes into the level's land with (bots/plan.ts, readLandArrival, the PICK there): nothing at the first land.
+  const arrival = readLandArrival(correctedText, CORRECTED_OUTPUT_FILE, data.tables.levels.map((l) => l.number), level.land);
+  const expectedGold = arrival.after === null ? {} : { banked: arrival.banked, buyOrder: readBuyOrder(modelText).value, rodeBefore: true };
   const plan = readModelOutput(io.read(MODEL_OUTPUT_FILE), level);
   const score = readCardScore(modelText).value;
   const modelSeeds = readModelSeeds(modelText).value;
@@ -418,7 +427,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   for (const modelWay of ways) {
     for (const rider of args.riders) {
       const records: RunRecord[] = [];
-      const start = withUnlocks(riderStart(rider, { level: args.level, view, modelWay, data }), args.unlock);
+      const start = withUnlocks(riderStart(rider, { level: args.level, view, modelWay, data, ...(rider === 'expected' ? expectedGold : {}) }), args.unlock);
       const startKey = JSON.stringify(start);
       let reused = 0;
       const riderWords = `${rider}${modelWay ? '.model-way' : ''}`;
@@ -477,13 +486,22 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   const cellNote = model.cells !== null ? '' : `${NO_CELL_NOTE} (${CORRECTED_OUTPUT_FILE} l.${model.cellsLine}, the head of its table of cells): the model's column of every table below says so, the bands are the plan's (${BALANCE_FILE}) and the riders' rows are whole.`;
   // PICK (game-plan/BALANCE.md l.39 has the expected rider spend his share "of all gold earned so far", and no
   // line of the plan says what a level ridden alone has earned before it; bots/riders.ts, expectedRanks):
-  // this command starts him on a new save at every level, and from the campaign's second level on the table
-  // says that he is not the plan's rider. The campaign (bots/campaign.mjs) rides him with the gold he banked.
-  // To undo: hand `banked` to riderStart here.
-  const firstLand = data.tables.levels[0];
-  const first = firstLand?.levels[0];
-  const isFirst = firstLand !== undefined && first !== undefined && level.land === firstLand.number && level.level === first.level;
-  const expectedNote = isFirst || !args.riders.includes('expected') ? '' : `The rider expected is ${NOT_THE_PLANS_EXPECTED} on this level: the plan's has spent his share of the gold earned on the levels before it (${BALANCE_FILE} l.39), and this command starts him on a new save, with nothing banked and no rank. His rows here are the rider none's, under another name; the campaign (bots/campaign.mjs) rides him with his gold.`;
+  // this command starts him at every level of a land with the gold the land is come to with (bots/plan.ts,
+  // readLandArrival: nothing at the first land, the model's gold of the land before at a later one), and from a
+  // land's second level on the table says that he is not the plan's rider, who has the gold of that land's
+  // levels before it too. The campaign (bots/campaign.mjs) rides him with the gold he banked on them.
+  // To undo: hand no `banked` to riderStart above.
+  const landRow = data.tables.levels.find((l) => l.number === level.land);
+  const isFirst = landRow?.levels[0]?.level === level.level;
+  const ridesExpected = args.riders.includes('expected');
+  const bought = ranksBought(arrival.banked * data.number('upgrade_spend_share'), arrival.after === null ? [] : readBuyOrder(modelText).value);
+  const comesWith = arrival.after === null
+    ? ''
+    : `The rider expected comes to this land with ${show(arrival.banked)} gold banked: the gold the model's campaign has banked by the end of land ${arrival.after} (${arrival.file} l.${arrival.line}), the corrected copy, and not gold the riders banked (${BALANCE_FILE} l.39: the expected rider is the rider of the model's campaign). Its share buys him ${bought.count} ranks; the Revive is ${ownsRevive(arrival.banked, data) ? 'owned' : 'not owned'}.`;
+  const notPlans = isFirst
+    ? ''
+    : `The rider expected is ${NOT_THE_PLANS_EXPECTED} on this level: the plan's has spent his share of the gold earned on the levels before it (${BALANCE_FILE} l.39), and this command starts him ${arrival.after === null ? "on a new save, with nothing banked and no rank. His rows here are the rider none's, under another name" : "with the gold of the land's start alone, and nothing of this land's levels before this one"}; the campaign (bots/campaign.mjs) rides him with his gold.`;
+  const expectedNote = ridesExpected ? [comesWith, notPlans].filter((n) => n !== '').join(' ') : '';
   const more = [cellNote, expectedNote].filter((n) => n !== '').map((n) => `${n}\n\n`).join('');
   const note = `${unlocked ? `${unlocked}\n\n` : ''}${more}${RIDER_NOTE}\n\n${harm}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`

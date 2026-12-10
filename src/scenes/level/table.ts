@@ -949,6 +949,9 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
   }
 }
 
+/** The share of a live shape's strength the stand-in lays a shape at that does not hit: a tell, a waiting shape, a kept one. Named, not moved. */
+export const STAND_IN_NOT_LIVE = 0.5;
+
 /**
  * A weapon's shape of the rules (kit/REQUESTS.md R24), by its geometry: the place the weapon hits, in the
  * colour of its slot (the trace's own), half as strong before it is live and once it left the rules' list.
@@ -970,11 +973,13 @@ function weaponShape(it: DrawItem, s: PartSink): void {
   if (it.state === SHAPE_REACH) return;
   const n = COLOUR.weapon.length;
   const colour = COLOUR.weapon[((Math.trunc(it.value) % n) + n) % n]!;
-  const strength = it.state === 'live' && it.endAt === undefined ? 1 : 0.5;
+  const strength = it.state === 'live' && it.endAt === undefined ? 1 : STAND_IN_NOT_LIVE;
   const r = it.size;
   // The Cathedral's smoke with them, by its look and its circle (kinds.ts, SHAPES_ON_THE_GROUND; row O2110,
   // term (d): "its stand-in is the other ground looks stand-in, nothing new drawn for it").
-  if (isGroundShape(it.look, it.shape)) {
+  // The Stormward Snares' snare too, by its look and no word (kinds.ts, GROUND_LOOKS_WHERE_NO_WORD).
+  // A snare that has sprung is drawn as every shape over the bodies is (kinds.ts, isSprungSnare).
+  if (isGroundShape(it.look, it.shape, it.what, it.state)) {
     const alpha = ALPHA.tellFill * strength;
     switch (it.shape) {
       case 'circle':

@@ -101,6 +101,26 @@ export const FALLBACKS_NO_PACK: readonly string[] = [
   'level.arena',
 ];
 
+/**
+ * The stand-ins that are FALLBACKS IN ONE LAND, a land's code a line (the keeper's ask of Dec 9, 2026, 4:06 PM
+ * MT, his row O2369; the register reads this list from the file's text as it reads FALLBACKS,
+ * pipeline/parts.mjs, FALLBACKS_BY_LAND: a state by land, `scene_stand_in:<id>@<land>`): the ids a painter
+ * lays in EVERY level of that land wherever that land's pack stands. A line that left only some levels of a
+ * land is not named; a land with no committed pack has no line; an id of FALLBACKS is not named again.
+ * Held by tests/scenes/level/fallbacks-by-land.test.ts: with the painters of no land's pack named and then
+ * those of the land's own committed pack, standing whole, the ids that leave the land's list (table.ts,
+ * standInIdsLeft) by the pack are these and no other, and each has left every level of the land.
+ * THE FIRST LAND (public/assets/la1/pack.json): its bodies with their forms, their flash and the going of an
+ * elite, and the props, gems, coins, pickups and chests its pack lists. The packs la4, la5, la7 and la8 hold
+ * three bodies each and take no line off a whole land.
+ * "The word says who lays the part, not that its look is finished" (the lead's sc46 of Dec 9, 2:26 PM MT).
+ * PICK (the keeper names one id as his example, level.enemy.flash; the measure gives 9): the list is what the
+ * measure gives. To undo: an id off the line; the test is then red on it.
+ */
+export const FALLBACKS_BY_LAND: Readonly<Record<string, readonly string[]>> = {
+  LA1: ['level.prop', 'level.gem', 'level.coin', 'level.pickup', 'level.chest', 'level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'],
+};
+
 /** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */
 export function standInsMarkdown(): string {
   const lines = [
@@ -128,6 +148,13 @@ export function standInsMarkdown(): string {
     'in the game it is laid nowhere, and it is drawn only where no painter of the world is named.',
     '',
     ...FALLBACKS_NO_PACK.map((id) => `- \`${id}\``),
+    '',
+    '## Fallbacks in one land',
+    '',
+    'A stand-in a painter answers for in every level of one land wherever that land\'s pack stands (`FALLBACKS_BY_LAND` of `standins.ts`,',
+    'held by `tests/scenes/level/fallbacks-by-land.test.ts`); in every other land it is a stand-in still. For the register\'s state by land.',
+    '',
+    ...Object.entries(FALLBACKS_BY_LAND).map(([land, ids]) => `- ${land}: ${ids.map((id) => `\`${id}\``).join(', ')}`),
     '',
   ];
   return lines.join('\n');
