@@ -13,27 +13,45 @@
 //    does not hold the tools' plate is drawn without it, the lesson is not marked as shown, and it stands on
 //    the next hand that holds it (LR497)."
 //
-// WHAT STANDS TODAY (read on agent/screens-t64-slot 3f875a44, which holds main 57b00891): the rule of when the
-// lesson is due is written (src/ui/binders/teach_captions.ts, `lessonNow`, the hand's branch) and the files
-// with its plates are carried (src/ui/layouts/teach_captions/teach_first_hand_*, teach_second_hand_*), but no
-// screen answers it over a hand (src/ui/flow.ts, `lessonStands`: "OWED: the first hand's and the first chest's
-// lessons ... are not answered here"; src/app/core.ts, `lessonFacts`: "The first hand's lessons are not
-// answered by a screen"). The chest's half is built (tests/app/chest-lesson.test.ts) and is not asked here.
+//  - l.908: "On shapes with less room the caption stands on a plate in the nearest free band and covers no
+//    card or button."
+//
+// HOW IT IS BUILT (the cure of the row, in the same head as this file's narrowing): no screen answers the
+// lesson over a hand (src/ui/flow.ts, `lessonStands`); the hand's binder lays the plates of the lesson due, each
+// a copy of the lessons' own element (src/ui/layouts/teach_captions/teach_first_hand_*, teach_second_hand_*) at
+// its file's own place, and the app marks them when the hand is gone (src/ui/binders/first-hand-lesson.ts;
+// src/ui/binders/level_up.ts; src/app/core.ts, `handLessonStep`). The chest's half is tests/app/chest-lesson.test.ts.
+//
+// WHAT THIS FILE HELD WHEN IT WAS RED (1bf65932) AND HOW IT IS NARROWED (PICK H1, the yes of the row's owner,
+// Dec 10, 2026, 6:12 AM MT: "the plate at its file's own place only where it meets no card and no button of
+// the hand's file as carried; else the hand without it and the lesson NOT marked (l.907); your red narrowed in
+// the same head as you say, no list of shapes typed ... where the first card's and the tools' are one plate,
+// they are marked together or not at all"): the lessons' files were composed over a hand that the hand's own
+// files have since moved from, so in some windows at some Text sizes a plate at its own place would lie on a
+// card. Where it held "the words stand wherever the file holds the plate", it now holds "the words stand
+// exactly where the plate is laid", and what is laid is asked of the one rule that says it (`handLessonLaid`:
+// the same answer the binder draws by and the app marks by; tests/ui/binders/first-hand-lesson.test.ts holds
+// that rule against the files, box by box).
 //
 // WHAT IS HELD HERE, on the app's core at each window of the showcase and each Text size, a first ride from
 // the Title ridden to its first hand and its second:
-//  - THE WORDS STAND: the first card's words are on the page as it is composed while the first hand stands,
-//    from the step it takes a press and through it; the tools' words stand beside them where the window's file
-//    of the first hand holds both plates, and only there;
+//  - THE WORDS STAND WHERE THE PLATE IS LAID, AND ONLY THERE: the first card's words are on the page as it is
+//    composed while the first hand stands, from the step it takes a press and through it; the tools' words
+//    stand beside them, never without them, and only where the window's file of the first hand holds both;
+//  - THE PLATE COVERS NO CARD AND NO BUTTON (l.908): on the page as composed, every lesson plate that stands
+//    meets the drawn box of no control, and the words that stand are on a plate;
 //  - NOT MARKED WHILE IT STANDS, MARKED WHEN IT WAS DRAWN: no lesson is the account's while its hand stands
-//    (`lessonsSeen`); on the step the hand is gone the first card's is, and the tools' only where it was drawn;
-//  - THE SECOND HAND: the first card's words do not come again; the tools' stand there where the first hand
-//    did not hold them and this hand's file does; that hand closed, the tools' lesson is the account's;
+//    (`lessonsSeen`); on the step the hand is gone the lessons that were drawn on it are, and no other;
+//  - THE SECOND HAND: the first card's words do not come again; the tools' stand there where they were not
+//    drawn on the first hand and this hand's plate is laid; that hand closed, the lesson is the account's
+//    where it was drawn on either hand;
 //  - THE PAGE'S OWN WAY: a core that counts the Level Up moment as the page does (`handMoment: true`) shows
-//    the first card's words on the step its gate opens, and marks it when the hand is gone.
-// CONTROLS, which stand today and stand after a cure: an account that has seen both lessons and a ride played
-// back from its own record show no lesson on a hand and mark none, and the ride played back ends in the state of
-// the ride that was ridden (the rules are not told of a lesson).
+//    the first card's words on the step its gate opens, and marks it when the hand is gone;
+//  - THE CURE IS NOT EMPTY: in one window at least the first card's lesson was drawn and marked, and the
+//    tools' on one hand or the other.
+// CONTROLS, which stood before the cure and stand after it: an account that has seen both lessons and a ride
+// played back from its own record show no lesson on a hand and mark none, and the ride played back ends in the
+// state of the ride that was ridden (the rules are not told of a lesson).
 //
 // The page is asked where the player reads it: the words of the screen showing, composed (`composed(core)`),
 // whatever screen or binder lays them. What a file holds is read from the file (`holdsLesson`); no list of
@@ -46,10 +64,12 @@ import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { firstRideStart, stepHz } from '../../src/sim/index';
 import type { HandOverlay } from '../../src/sim/contract/index';
-import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, holdsLesson, screens } from '../../src/ui/binders/teach_captions';
+import { handLessonLaid } from '../../src/ui/binders/first-hand-lesson';
+import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, holdsLesson, platesOf, screens } from '../../src/ui/binders/teach_captions';
 import { pctOf } from '../../src/ui/chest-extras';
 import { hasLayout } from '../../src/ui/layouts';
-import { textScales } from '../../src/ui/window-rule';
+import { FAMILIES, textScales } from '../../src/ui/window-rule';
+import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { SEED, WINDOW_NAMES as NAMED, composed, handLimit, layoutFile, makeCore, windowOf } from './helpers';
 
@@ -102,11 +122,34 @@ function holds(core: Core, moment: string, key: string): boolean {
   return holdsLesson(layoutFile(LESSONS, moment, family, scale).elements, key);
 }
 
-/** One look at the page: the hand that stands, the lessons whose words stand, the lessons that are the account's. */
-interface Look { hand: number | null; card: boolean; tools: boolean; seenCard: boolean; seenTools: boolean }
-const look = (core: Core): Look => ({
-  hand: handOf(core)?.handNo ?? null, card: stands(core, FIRST_CARD), tools: stands(core, CARD_TOOLS), seenCard: seen(core, FIRST_CARD), seenTools: seen(core, CARD_TOOLS),
-});
+/** The kit's part a lesson plate is drawn with, read from a file of the lessons (no name of it is typed here). */
+const PLATE = platesOf(layoutFile(LESSONS, HAND_MOMENTS.first, FAMILIES[0], textScales()[0]!).elements)[0]!.plate.part!;
+/** Whether two boxes of the page share some room. */
+const laps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+/** The lesson plates the page shows now, and whether one of them meets the drawn box of a control (a card, a tool, any button). */
+function plates(core: Core): { count: number; covers: boolean } {
+  const page = composed(core);
+  const shown = page.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === PLATE && item.alpha > 0 ? [item.rect] : []));
+  return { count: shown.length, covers: shown.some((plate) => page.controls.some((control) => laps(plate, control.drawn))) };
+}
+/** The lessons whose plates the rule lays on the hand that stands (src/ui/binders/first-hand-lesson.ts): what the binder draws by and the app marks by. */
+function laidOn(core: Core): string[] {
+  const state = core.state() ?? null;
+  return state === null ? [] : handLessonLaid(state, core.ui(), core.screen(), core.layout().family, core.store.textSizePct());
+}
+
+/**
+ * One look at the page: the hand that stands, the lessons whose words stand, the lessons that are the account's,
+ * the lessons whose plates the rule lays, how many lesson plates the page shows and whether one covers a control.
+ */
+interface Look { hand: number | null; card: boolean; tools: boolean; seenCard: boolean; seenTools: boolean; laid: string[]; plates: number; covers: boolean }
+function look(core: Core): Look {
+  const { count, covers } = plates(core);
+  return {
+    hand: handOf(core)?.handNo ?? null, card: stands(core, FIRST_CARD), tools: stands(core, CARD_TOOLS), seenCard: seen(core, FIRST_CARD), seenTools: seen(core, CARD_TOOLS),
+    laid: laidOn(core), plates: count, covers,
+  };
+}
 
 /** What a ride told from its start to the step its second hand is gone. */
 interface Told {
@@ -151,63 +194,94 @@ function told(window: string, scale: number): Told {
   return rides.get(name)!;
 }
 
-describe('the first hand\'s lessons stand on the page of a first ride (Screen 15 (2), l.907)', () => {
+/** Every look of a ride, in its order. */
+const looks = (ride: Told): Look[] => [ride.open, ride.on, ride.shut, ride.next, ride.last];
+
+describe('the first hand\'s lessons stand on the page of a first ride (Screen 15 (2), l.907, l.908)', () => {
   for (const window of WINDOW_NAMES) for (const scale of textScales()) {
     describe(`${window} at ${scale}`, () => {
-      it('the first card\'s words stand on the first hand, from the step it takes a press and through it', () => {
+      it('the first card\'s words stand on the first hand where its plate is laid, from the step it takes a press and through it, and only there', () => {
         const { files, open, on } = told(window, scale);
         expect(open.hand, 'the first hand of the run').toBe(FIRST);
         expect(files.card, 'the window\'s file of the first hand holds the first card\'s plate').toBe(true);
-        expect(open.card, `"${words(FIRST_CARD)}" on the page on the step the first hand takes a press`).toBe(true);
-        expect(on.card, `"${words(FIRST_CARD)}" on the page a second later, the hand still open`).toBe(true);
+        expect(open.card, `"${words(FIRST_CARD)}" on the page on the step the first hand takes a press, where its plate is laid`).toBe(open.laid.includes(FIRST_CARD));
+        expect(on.card, `"${words(FIRST_CARD)}" on the page a second later, the hand still open`).toBe(open.card);
+        expect(on.laid, 'what is laid does not change while the hand stands').toEqual(open.laid);
       });
 
-      it('the tools\' words stand beside them where the first hand\'s file holds both plates, and only there', () => {
+      it('the tools\' words stand beside them where their plate is laid, never without them, and only where the first hand\'s file holds both plates', () => {
         const { files, open, on } = told(window, scale);
-        expect(open.tools, `"${words(CARD_TOOLS)}" on the page on the step the first hand takes a press`).toBe(files.toolsFirst);
-        expect(on.tools, `"${words(CARD_TOOLS)}" on the page a second later`).toBe(files.toolsFirst);
+        expect(open.tools, `"${words(CARD_TOOLS)}" on the page on the step the first hand takes a press, where its plate is laid`).toBe(open.laid.includes(CARD_TOOLS));
+        expect(on.tools, `"${words(CARD_TOOLS)}" on the page a second later`).toBe(open.tools);
+        if (open.tools) expect([files.toolsFirst, open.card], 'the tools\' words stand only on a file that holds both plates, beside the first card\'s').toEqual([true, true]);
       });
 
-      it('no lesson is the account\'s while the first hand stands; on the step it is gone the first card\'s is, and the tools\' only where it was drawn', () => {
-        const { files, open, on, shut } = told(window, scale);
+      it('the plate covers no card and no button: every lesson plate on the page meets the drawn box of no control, and the words that stand are on a plate (l.908)', () => {
+        for (const at of looks(told(window, scale))) {
+          expect(at.covers, `a lesson plate meets a control on hand ${at.hand}`).toBe(false);
+          expect(at.plates > 0, `a lesson plate stands on hand ${at.hand} where a lesson's words do, and nowhere else`).toBe(at.card || at.tools);
+        }
+      });
+
+      it('no lesson is the account\'s while the first hand stands; on the step it is gone the lessons drawn on it are, and no other', () => {
+        const { open, on, shut } = told(window, scale);
         expect([open.seenCard, open.seenTools, on.seenCard, on.seenTools], 'marked while the hand stands').toEqual([false, false, false, false]);
         expect(shut.hand, 'the first hand is gone').not.toBe(FIRST);
         expect(shut.card, 'the first card\'s words stay no longer than the first hand').toBe(false);
-        expect(shut.seenCard, `${FIRST_CARD} is the account's on the step the first hand is gone`).toBe(true);
-        expect(shut.seenTools, `${CARD_TOOLS} is the account's only where the first hand drew it`).toBe(files.toolsFirst);
+        expect(shut.seenCard, `${FIRST_CARD} is the account's on the step the first hand is gone where it was drawn, and only there`).toBe(open.card);
+        expect(shut.seenTools, `${CARD_TOOLS} is the account's only where the first hand drew it`).toBe(open.tools);
       });
 
-      it('the second hand: the first card\'s words do not come again; the tools\' stand where the first hand did not hold them and this hand\'s file does; that hand gone, the tools\' lesson is the account\'s', () => {
-        const { files, next, last } = told(window, scale);
+      it('the second hand: the first card\'s words do not come again; the tools\' stand where the first hand did not draw them and this hand\'s plate is laid; that hand gone, the lesson is the account\'s where it was drawn', () => {
+        const { files, open, shut, next, last } = told(window, scale);
         expect(next.hand, 'a later hand').toBeGreaterThan(FIRST);
         expect(next.card, 'the first card\'s words on a later hand').toBe(false);
         // The tools' plate is held by one of the two hands' files in every window at every Text size.
         expect(files.toolsFirst || files.toolsSecond, 'the tools\' plate is held by the first hand\'s file or the second\'s').toBe(true);
-        expect(next.tools, `"${words(CARD_TOOLS)}" on the page on the step the second hand takes a press`).toBe(!files.toolsFirst && files.toolsSecond);
-        expect(next.seenTools, `${CARD_TOOLS} is the account's by the second hand only where the first hand drew it, and is not marked while it stands`).toBe(files.toolsFirst);
+        expect(next.tools, `"${words(CARD_TOOLS)}" on the page on the step the second hand takes a press, where its plate is laid`).toBe(next.laid.includes(CARD_TOOLS));
+        if (next.tools) expect([open.tools, files.toolsSecond], 'the tools\' words stand on the second hand only where the first did not draw them and this hand\'s file holds their plate').toEqual([false, true]);
+        expect(next.seenTools, `${CARD_TOOLS} is the account's by the second hand only where the first hand drew it, and is not marked while it stands`).toBe(open.tools);
         expect(last.tools, 'the tools\' words stay no longer than their hand').toBe(false);
-        expect(last.seenCard, `${FIRST_CARD} stays the account's`).toBe(true);
-        expect(last.seenTools, `${CARD_TOOLS} is the account's on the step its hand is gone`).toBe(true);
+        expect(last.seenCard, `${FIRST_CARD} stays as the first hand left it`).toBe(shut.seenCard);
+        expect(last.seenTools, `${CARD_TOOLS} is the account's on the step its hand is gone, where it was drawn on either hand`).toBe(open.tools || next.tools);
       });
     });
   }
+
+  it('the cure is not empty: in one window at least the first card\'s lesson was drawn and marked, and the tools\' on one hand or the other', () => {
+    const all = WINDOW_NAMES.flatMap((window) => textScales().map((scale) => told(window, scale)));
+    expect(all.some((ride) => ride.open.card && ride.shut.seenCard), 'the first card\'s lesson, drawn on a first hand and the account\'s after it').toBe(true);
+    expect(all.some((ride) => (ride.open.tools || ride.next.tools) && ride.last.seenTools), 'the tools\' lesson, drawn on a hand and the account\'s after it').toBe(true);
+  });
 });
 
 describe('the page\'s own way: a core that counts the Level Up moment (src/app/core.ts, `handMoment: true`)', () => {
-  for (const window of WINDOW_NAMES) {
-    it(`${window}: the first card's words stand on the step the gate of the first hand opens, and the lesson is the account's when that hand is gone`, () => {
+  /** A first ride on such a core, to the step its first hand takes a press and to the step that hand is gone: each ridden once. */
+  const ways = new Map<string, { first: number; open: Look; shut: Look }>();
+  function way(window: string): { first: number; open: Look; shut: Look } {
+    if (!ways.has(window)) {
       const core = createCore({ window: windowOf(window), seed: SEED, handMoment: true });
       core.act(RIDE);
-      const first = toHand(core, FIRST - 1);
-      expect(first.handNo).toBe(FIRST);
+      const first = toHand(core, FIRST - 1).handNo;
       const open = look(core);
       close(core, true);
-      const shut = look(core);
-      expect(open.card, `"${words(FIRST_CARD)}" on the page on the step the first hand takes a press`).toBe(true);
+      ways.set(window, { first, open, shut: look(core) });
+    }
+    return ways.get(window)!;
+  }
+  for (const window of WINDOW_NAMES) {
+    it(`${window}: the first card's words stand on the step the gate of the first hand opens, where its plate is laid, on no card and no button, and the lesson is the account's when that hand is gone`, () => {
+      const { first, open, shut } = way(window);
+      expect(first).toBe(FIRST);
+      expect(open.card, `"${words(FIRST_CARD)}" on the page on the step the first hand takes a press, where its plate is laid`).toBe(open.laid.includes(FIRST_CARD));
+      expect(open.covers, 'a lesson plate meets a control').toBe(false);
       expect(open.seenCard, 'marked while the hand stands').toBe(false);
-      expect(shut.seenCard, `${FIRST_CARD} is the account's on the step the first hand is gone`).toBe(true);
+      expect(shut.seenCard, `${FIRST_CARD} is the account's on the step the first hand is gone where it was drawn, and only there`).toBe(open.card);
     });
   }
+  it('in one window at least the first card\'s lesson was drawn so and marked', () => {
+    expect(WINDOW_NAMES.some((window) => way(window).open.card && way(window).shut.seenCard)).toBe(true);
+  });
 });
 
 describe('CONTROLS: no lesson where none is due, and the rules are not told of one', () => {
