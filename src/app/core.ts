@@ -52,6 +52,7 @@ import { DEED } from '../ui/binders/g2/deeds';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { bound, ownKeys } from './inputs/keyboard';
+import { ownButtons } from './inputs/gamepad';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
@@ -1121,8 +1122,12 @@ export function createCore(options: CoreOptions): Core {
     if (deed.type === BIND_KEY) {
       // l.307: the key is the slot's, and a slot of the same screens that held it takes the key this one held
       // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
-      // NOT DONE: the controller's list (src/app/inputs/gamepad.ts hands no button to a slot yet, so no press
-      // reaches this with the controller's device); the keys set are in no save (O355).
+      // The controller's list the same way, from the rows' own buttons (src/app/inputs/gamepad.ts, `ownButtons`,
+      // in the family of caps the list shows). NOT DONE: the keys and the buttons set are in no save (O355).
+      if (deed.device === KEY_DEVICES[1]) {
+        bindings = { ...bindings, controller: bound(bindings.controller ?? ownButtons(bindings.prompts), String(deed.action), Number(deed.slot), String(deed.key)) };
+        return true;
+      }
       if (deed.device !== KEY_DEVICES[0]) return false;
       bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
       return true;
