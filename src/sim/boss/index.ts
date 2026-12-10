@@ -699,8 +699,9 @@ function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until:
  * end (shutSaid), where it is sent unless the boss opened again on this tick (setOpen). What may open it
  * again on the tick is asked after the phase ended: the loop's opening (afterAttack), an opening the rider
  * earned on the first tick of the rest that follows (earns: land 5's quarrel after the Overhead Smash's open
- * recovery), an opening a signature's beat of no seconds resolves to (nextPhase, 'sign'), a stun on the
- * tick a tell began (stuns: land 8's drum on the tick the loop's opening ends).
+ * recovery), an opening a signature owes as a Wall Stun or the loop's opening ends (owes: land 5's quarrel
+ * for a hold that came whole in one), an opening a signature's beat of no seconds resolves to (nextPhase,
+ * 'sign'), a stun on the tick a tell began (stuns: land 8's drum on the tick the loop's opening ends).
  * A close outside the loop's turn (the boss's death, its leaving, a Rise again) is said at once, by setOpen.
  */
 function shuts(state: State, fight: BossFight): void {
@@ -1124,8 +1125,8 @@ interface Kept {
  * sooner than the game's own movement brings him clear at the no-upgrades riding speed"): the length of the
  * way out over the no-upgrades stride of a tick, rounded up to whole ticks; that many strides are taken from
  * the reach. To undo: take the bare length.
- * OWED (CONTRACT 3, RiderModule.shoveWay, asked of the mapper on Dec 3, 2026): until the contract carries it
- * the method is read guarded; with a rider's module that has none, a knight over the body has no way out of
+ * THE CONTRACT'S OWN (src/sim/contract/modules.ts, RiderModule.shoveWay, optional: "a rider's module that
+ * has none is read guarded"): with a rider's module that has none, a knight over the body has no way out of
  * it that the check may count, and the check fails (rule 4). The lords' finding of Dec 3, 2026, 2:41 AM MT:
  * the check run from a place over the body counted him clear in one step in the open.
  */
@@ -1143,10 +1144,6 @@ export type WayOut = {
   place: { x: number; y: number };
 };
 
-/** What the rider's module answers for the shove's way (addendum 008, rule 3; B's word of Dec 3, 2026, 1:47 AM MT). */
-interface ShoveWay { x: number; y: number; at: Vec; far: number }
-type ShoveWayOf = (state: State, ctx: Ctx, body: Enemy, from?: Vec) => ShoveWay | null;
-
 function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[] = NONE_RAISED): WayOut | null {
   const boss = enemyById(state, fight.enemyId);
   const body = ctx.data.number('rider_body_radius_L');
@@ -1154,12 +1151,11 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
   let reach = reachOf(kit, tellS);
   let clear: WayOut['clear'] = null;
   let shoved = 0;
-  const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
   if (boss && !boss.gone && dist(knight, boss.pos) < boss.radius + body - EDGE) {
     // No way out of the body is known without the rider's function: the check fails. Run from his own place
     // it would count him clear of the body in one step of the slide (moveRound sets a circle that lies over a
     // round solid on its edge at once), sooner than the game moves him, which rule 3 forbids.
-    const way = shoveWay ? shoveWay(state, ctx, boss, knight) : null;
+    const way = ctx.modules.rider.shoveWay?.(state, ctx, boss, knight) ?? null;
     if (way === null) return null;
     const stride = kit.rideLs / ctx.data.stepHz;
     const ticks = Math.ceil(way.far / stride);
@@ -3130,25 +3126,17 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
 }
 
 /**
- * What the enemies' module is told of a giant's call (callHelpers): the giant's body and the helpers born
- * of that one call, in the order born. The land's rule may write its own word in a helper's bag then (a
- * file's: src/sim/enemies/formation.ts, FILE_KEY, "written at the body's birth by the side that sends the
- * file").
- * OWED (CONTRACT, src/sim/contract/modules.ts, EnemiesModule, beside landRuleAim, landRuleStart,
- * landRuleCarry and landRuleEnded of R89; asked of the contract's builder on Dec 9, 2026): until the
- * contract carries it the method is read guarded, as the rider's shoveWay was (wayOutOf).
- */
-type LandRuleCalled = (state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]) => void;
-
-/**
  * Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108).
- * The land's rule is told of them (LandRuleCalled; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, the
- * Giant Marble Acolyte's Warcry Rally: "Called Acolytes: they carry the land rule as their regular does: the
+ * The land's rule is told of them (the contract's EnemiesModule.landRuleCalled, src/sim/contract/modules.ts,
+ * optional, beside landRuleAim, landRuleStart, landRuleCarry and landRuleEnded of R89;
+ * game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, the Giant Marble Acolyte's Warcry Rally: "Called Acolytes: they carry the land rule as their regular does: the
  * six arrive in files of up to three"; l.220 "as do the files of the Acolytes it calls"; ENEMIES-bosses.md
  * l.612, LR74; the Land 8 team's ask, row O2391; the lead's bb15 of Dec 9, 2026, 4:26 PM MT): once a call,
  * on the tick the helpers are born and after the last of them is, with the giant's body and those born of
  * this call. A call that bears none tells nothing. The frame writes no word of a rule itself and puts each
- * helper where the card's mark lets it enter, as before: what a rule makes of them is the rule's.
+ * helper where the card's mark lets it enter, as before: what a rule makes of them is the rule's (a file's
+ * word in a helper's bag: src/sim/enemies/formation.ts, FILE_KEY, "written at the body's birth by the side
+ * that sends the file"). An enemies' module that has no such method is told nothing.
  */
 function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
@@ -3169,9 +3157,8 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
       room -= 1;
     }
   }
-  const enemies = ctx.modules.enemies as { landRuleCalled?: LandRuleCalled };
   const giant = enemyById(state, fight.enemyId);
-  if (enemies.landRuleCalled && giant && born.length > 0) enemies.landRuleCalled(state, ctx, giant, born);
+  if (giant && born.length > 0) ctx.modules.enemies.landRuleCalled?.(state, ctx, giant, born);
 }
 
 /**
@@ -3419,6 +3406,23 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   if (dist(rider, boss.pos) > 0) own.face = atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
   const sign = signOf(state);
   const got = sign?.seams.earned?.(state, ctx, fight, boss) ?? null;
+  if (sign === null || got === null) return false;
+  openBy(state, ctx, fight, sign, got.openS);
+  return true;
+}
+
+/**
+ * A stand in which the kit alone held a Breaker open is over on this tick, and no opening of the loop
+ * follows on it (nextPhase: a Wall Stun, the loop's opening): its land's signature is asked whether it owes
+ * the rider an opening it could not give while the Breaker stood open (breaker.ts, BreakerSeams.owing; land
+ * 5: Two-Head Quarrel, breaker-la5.ts; the lead's ruling bb26 of Dec 10, 2026). An answer opens it for the
+ * seconds given from this tick, ONE stretch of open with the stand that ended (shuts, setOpen). Its facing
+ * stays as that stand left it. Gives true when it opened on this tick.
+ */
+function owes(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  if (bossOwn(fight).kind !== 'breaker') return false;
+  const sign = signOf(state);
+  const got = sign?.seams.owing?.(state, ctx, fight, boss) ?? null;
   if (sign === null || got === null) return false;
   openBy(state, ctx, fight, sign, got.openS);
   return true;
@@ -3687,7 +3691,12 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'wallStun':
       // At the loop's last place (a stronger Breaker's Twin Charge) the stun runs into the loop's opening (opensNext).
-      if (!opensNext(own)) shuts(state, fight);
+      if (!opensNext(own)) {
+        shuts(state, fight);
+        // An opening the signature owes begins as the stun ends (owes); the next place's tell follows it, as
+        // it would have followed the stun (nextPhase, 'earned').
+        if (owes(state, ctx, fight, boss)) return;
+      }
       return afterAttack(state, ctx, fight, boss, true);
     case 'earned': {
       own.sign = '';
@@ -3730,6 +3739,12 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       shuts(state, fight);
       own.loop += 1;
       if (own.kind === 'breaker') signOf(state)?.seams.looped?.(state, ctx, fight, boss);
+      // An opening the signature owes begins as the loop's own ends (owes), in the new loop. The place
+      // before the loop's first, as after a Rise again: that opening's end begins the place after it.
+      if (owes(state, ctx, fight, boss)) {
+        own.step = FIRST_STEP - 1;
+        return;
+      }
       return beginStep(state, ctx, fight, boss, FIRST_STEP);
     case 'approach':
       // The slot closed with no move started: it is passed, and the loop goes on as after a move (addendum

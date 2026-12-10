@@ -24,7 +24,8 @@
 // What it gives the frame (breaker.ts, BreakerSeams): after the recovery of the Quake Stomp, a beat as long
 // as the graft's fill where a seam can be offered; and at the fill's end the word that the rider crossed the
 // seam and crossed it back, with how long the Sentinel is open for it. The frame holds the loop, opens the
-// Sentinel and takes the loop up again.
+// Sentinel and takes the loop up again. A crossing is his whole body beyond the seam's line, his place one
+// rider_body_radius_L past it (the lead's ruling of Dec 10, 2026, 3:22 AM MT: `beat`).
 //
 // The seam is neutral ground: it is no hazard, it hurts nobody, stops nobody and slows nobody, and nothing of
 // it is written among the fight's marks. The rule keeps it in this signature's state
@@ -35,7 +36,7 @@
 // rider's at the lock (l.32 "light the nearer side's ticks first"). No rule reads that key.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
-import { hypot } from '../../core/math';
+import { cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, FightGround, State, Tick, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
@@ -75,9 +76,12 @@ export type GraftOwn = {
   until: Tick;
   /** The crossings through the seam in this fill: 0 none, 1 the first, 2 the first and the return. */
   crossings: number;
-  /** The side of the seam's line the rider is on (1 or -1), and the side he left at the first crossing (0 before it). */
+  /** The side of the seam's line the rider's own place is on (1 or -1), and the side he left at the first crossing (0 before it). */
   side: number;
   left: number;
+  /** The side he last stood on with his whole body beyond the line; true when his place last changed sides through the seam, between its ends. */
+  stood: number;
+  through: boolean;
   /** Where the rider was on the last tick of the fill that was watched. */
   last: { x: number; y: number };
 };
@@ -117,6 +121,13 @@ function sideOf(seam: Seam, p: Vec): number {
   return Math.sign((seam.x1 - seam.x0) * (p.y - seam.y0) - (seam.y1 - seam.y0) * (p.x - seam.x0));
 }
 
+/** How far a place lies off the seam's line, on either side of it. */
+function offLine(seam: Seam, p: Vec): number {
+  const ex = seam.x1 - seam.x0;
+  const ey = seam.y1 - seam.y0;
+  return Math.abs(ex * (p.y - seam.y0) - ey * (p.x - seam.x0)) / hypot(ex, ey);
+}
+
 /** True when the straight step from a place to another passes through the seam between its two ends. */
 function through(seam: Seam, a: Vec, b: Vec): boolean {
   const ex = seam.x1 - seam.x0;
@@ -142,15 +153,46 @@ function nearTo(p: Vec, a: Vec, b: Vec): number {
 }
 
 /**
+ * The ways round the rider a seam is tried in, each a way of length one, in the order they are tried.
+ *
+ * PICK (l.32 "Lock the seam on clear floor within `sentinel.graft.reach_L` = 1.5 L of the rider" names how
+ * far and neither where nor which way it lies; the keeper's row O2623, the lead's bb25 of Dec 10, 2026,
+ * 3:22 AM MT: "the seam is tried at two places only ... a rider at the wall seldom sees it. Within the
+ * card's words; a thinner game than the card means. CURE: more places tried round the rider"):
+ *  - first the way from the Sentinel to the rider (the seam beyond him, away from the Sentinel), then the
+ *    way back (the seam between the two): the two ways tried before the row, in their order, so that every
+ *    seam offered before it lies where it lay;
+ *  - then the ways round him, evenly, as many as stand no more than one rider_body_radius_L apart on the
+ *    round of the seam's distance, so that floor wide enough for his ride is passed over by no gap of the
+ *    ways: by their turn from the way beyond him, the smallest turn first, and of the two of one turn first
+ *    the one whose seam's middle lies nearer the ring's middle, where the more floor is.
+ * To undo: the list of the two ways alone.
+ */
+function waysRound(ux: number, uy: number, rider: Vec, ring: { x: number; y: number }, reach: number, body: number): Vec[] {
+  const ways: Vec[] = [{ x: ux, y: uy }, { x: -ux, y: -uy }];
+  const count = Math.ceil((2 * Math.PI * reach) / body);
+  const fromMiddle = (w: Vec): number => hypot(rider.x + w.x * reach - ring.x, rider.y + w.y * reach - ring.y);
+  for (let k = 1; 2 * k < count; k++) {
+    const turn = (2 * Math.PI * k) / count;
+    const c = cos(turn);
+    const s = sin(turn);
+    const left = { x: ux * c - uy * s, y: ux * s + uy * c };
+    const right = { x: ux * c + uy * s, y: uy * c - ux * s };
+    if (fromMiddle(right) < fromMiddle(left)) ways.push(right, left);
+    else ways.push(left, right);
+  }
+  return ways;
+}
+
+/**
  * The seam of a fill that begins now, for a fill of so many seconds; null where none can be offered (l.35
  * "Offer the seam only if both crossings can be reached by one clear out-and-back path at base speed;
  * otherwise stay with the plain loop").
  *
  * PICK (l.32 "Lock the seam on clear floor within `sentinel.graft.reach_L` = 1.5 L of the rider" names how
- * far and neither where nor which way it lies): the seam lies square across the line from the Sentinel to
- * the rider, its middle on that line, sentinel.graft.reach_L from the rider: beyond him, away from the
- * Sentinel, where the floor there is clear, and between the two where it is not. A straight ride away from
- * the Sentinel, or at it, crosses it. To undo: the list of the two ways below.
+ * far and neither where nor which way it lies): the seam lies square across a way from the rider, its
+ * middle on that way, sentinel.graft.reach_L from him: the first of the ways round him (`waysRound`) where
+ * it can be offered. A straight ride that way crosses it. To undo: `waysRound`.
  * PICK (l.35 names "one clear out-and-back path at base speed" and no measure of it): the path is the
  * straight ride from the rider through the seam's middle to a turn one rider_body_radius_L past it, and
  * back. It is clear when the seam's ends and the turn lie inside the ring wall by the rider's body, no solid
@@ -175,11 +217,14 @@ function seamFor(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, fillS: n
   const solids = solidsOf(state);
   const inRing = (p: Vec): boolean => hypot(p.x - ring.x, p.y - ring.y) <= ring.r - body;
   const keep = boss.radius + body;
-  for (const way of [1, -1]) {
-    const mid = { x: rider.x + ux * reach * way, y: rider.y + uy * reach * way };
-    const a = { x: mid.x - uy * half, y: mid.y + ux * half };
-    const b = { x: mid.x + uy * half, y: mid.y - ux * half };
-    const turn = { x: rider.x + ux * out * way, y: rider.y + uy * out * way };
+  for (const way of waysRound(ux, uy, rider, ring, reach, body)) {
+    const mid = { x: rider.x + way.x * reach, y: rider.y + way.y * reach };
+    // The seam's first end is the one to the left of the way from the Sentinel to the rider, as it was told
+    // before the row for the two first ways: the fight's ground says its side by the line's own direction.
+    const hand = way.x * ux + way.y * uy < 0 ? -half : half;
+    const a = { x: mid.x - way.y * hand, y: mid.y + way.x * hand };
+    const b = { x: mid.x + way.y * hand, y: mid.y - way.x * hand };
+    const turn = { x: rider.x + way.x * out, y: rider.y + way.y * out };
     if (!inRing(a) || !inRing(b) || !inRing(turn)) continue;
     if (nearTo(boss.pos, a, b) < keep || nearTo(boss.pos, rider, turn) < keep) continue;
     if (firstHit(solids, a.x, a.y, b.x, b.y) !== null) continue;
@@ -194,7 +239,7 @@ const NAME = 'Crossed Graft';
 
 /** Crossed Graft, for the frame of the Breaker. */
 export function crossedGraft(): BreakerSignature {
-  const none = (): GraftOwn => ({ shown: false, seam: { x0: 0, y0: 0, x1: 0, y1: 0 }, from: 0, until: 0, crossings: 0, side: 0, left: 0, last: { x: 0, y: 0 } });
+  const none = (): GraftOwn => ({ shown: false, seam: { x0: 0, y0: 0, x1: 0, y1: 0 }, from: 0, until: 0, crossings: 0, side: 0, left: 0, stood: 0, through: false, last: { x: 0, y: 0 } });
   return {
     land: 2,
     role: 'Breaker',
@@ -229,7 +274,7 @@ export function crossedGraft(): BreakerSignature {
         const side = sideOf(seam, rider);
         laySignOwn(fight, CROSSED_GRAFT_KEY, {
           shown: true, seam, from: tick, until, crossings: 0,
-          side, left: 0, last: { x: rider.x, y: rider.y },
+          side, left: 0, stood: side, through: false, last: { x: rider.x, y: rider.y },
         });
         showGround(fight, seamGround(seam, side, tick, until));
         // What it says (game-plan/sound/cues.tsv l.934, "tell of the signature Crossed Graft ... once a loop
@@ -239,28 +284,43 @@ export function crossedGraft(): BreakerSignature {
         sayBeat(ctx, boss, NAME, 'none', 'tell', boss.pos, tick + ctx.ticks(fillS));
         return { forS: fillS };
       },
-      beat(state, _ctx, fight) {
+      beat(state, ctx, fight) {
         const own = graftOwn(fight);
         if (!own.shown) return;
         const rider = state.rider.pos;
         const side = sideOf(own.seam, rider);
-        // On the line itself he has not left the side he was on.
+        // On the line itself his place has not left the side it was on. A change of sides is through the
+        // seam, between its two ends in one tick's step, or round an end of it.
         if (side !== 0 && side !== own.side) {
-          // PICK (l.33 "At the first crossing through the seam", "crosses the same seam back"): a crossing is
-          // the rider's own place, his pivot, passing from one side of the seam's line to the other between
-          // its two ends in one tick's step; a ride round an end of the seam is no crossing. The return is
-          // the next crossing that brings him back to the side he left; a crossing after it changes nothing.
-          if (through(own.seam, own.last, rider)) {
+          own.through = through(own.seam, own.last, rider);
+          own.side = side;
+        }
+        // RULED (the lead, Dec 10, 2026, 3:22 AM MT, bb25, on l.34 "Ride across the marked seam, turn on clear
+        // ground, and cross it back" and l.33 "thin pale roots follow under the horse"): "a crossing counts
+        // only once his whole body is beyond the line (his place one rider body radius past it)"; "a turn on
+        // the very step shows a player no crossing". So a crossing is ridden on the tick he stands whole on
+        // the side he did not last stand whole on, his place come there through the seam; come there round an
+        // end of the seam he has crossed nothing (the seam is locked sentinel.graft.reach_L from him, so he
+        // stands whole on his side at the lock). The return is the next crossing that brings him back to the
+        // side he left; a crossing after it changes nothing. A place one body past the line is past it where
+        // it is short of that by no more than the rounding of the sums that put a body on an edge: the
+        // contract's own measure of that rounding (solids.ts, liesInSolid: the machine's step of a number,
+        // by the size of the numbers summed, twice over).
+        const body = ctx.data.number('rider_body_radius_L');
+        const size = Math.abs(rider.x) + Math.abs(rider.y) + body;
+        const rounding = Number.EPSILON * (1 + size) * (1 + size);
+        if (own.side !== own.stood && offLine(own.seam, rider) >= body - rounding) {
+          if (own.through) {
             if (own.crossings === 0) {
               own.crossings = 1;
-              own.left = own.side;
+              own.left = own.stood;
               seamCrossed(fight, own.crossings, state.clock.tick);
-            } else if (own.crossings === 1 && side === own.left) {
+            } else if (own.crossings === 1 && own.side === own.left) {
               own.crossings = 2;
               seamCrossed(fight, own.crossings, state.clock.tick);
             }
           }
-          own.side = side;
+          own.stood = own.side;
         }
         own.last = { x: rider.x, y: rider.y };
       },
