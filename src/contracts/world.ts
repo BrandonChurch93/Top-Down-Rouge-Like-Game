@@ -383,6 +383,14 @@ export interface WorldItem {
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
    * first is the painter's to reckon (`until` less `stateSince` beside the card's tell).
+   * ON AN ITEM OF A HAZARD (kinds warning, hazard and shot: a mark's row; row O2565 of work/OWED.md, the
+   * lead's ct44 of Dec 10, 2026, 1:08 AM MT): `card` is the code its maker wrote on the hazard
+   * (src/sim/contract/types.ts, Hazard.card: the rules' one word for it, never the maker's own bag), absent
+   * where the maker wrote none and never ''; no `state`, `stateSince` or `until` comes with it. By it a
+   * painter knows which card a mark is of: a mark that strikes on more than one beat says no `strikeBeat`
+   * and its signs are laid by its card (B5 The Toll Returns,
+   * game-plan/ENEMIES-lords.md l.264, "both visible from lock"). Written by the scene from the sha of that
+   * row on; before it no item of a hazard says one. To undo: the clause.
    * On a `burst` (the manager's BUILD-47, 2, the burst at a death; the effects' painter's line of Dec 4,
    * 2026, 6:22 AM MT, agreed with the scene): `state` is the id of the mutation line whose circle the rules
    * laid about the fallen body on the tick of its death (today 'mutation_blight', the Blightborn spread,
