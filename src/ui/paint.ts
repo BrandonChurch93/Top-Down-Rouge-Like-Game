@@ -466,12 +466,34 @@ const SHADOW_STEPS = 12;
 export type WindowTeller = () => Family | null;
 
 /**
+ * THE ROW'S WORD OF ITS LAND (R225 of kit/REQUESTS.md; the lead's mail g3p24 of Dec 10, 2026, 2:39 PM MT: "a row
+ * bearing the word land is loaded only while that land is the one the standing screen shows, and is let go at a
+ * change of land ... the eight whole land pictures ... cannot stand in the menus all at once"). The teller gives
+ * the `code` of the land the standing screen shows (src/data/levels.json), or null where it shows none. The kit
+ * reads it at boot and at EVERY telling (`Kit.hold`), as the window's family: a row of another land is not asked
+ * of the loader, so it is neither fetched nor decoded; one held from a land the screen has since left is let go
+ * at the next telling; and a row of a land that is not the one told is not taken ahead, not named among what a
+ * screen lacks and not fetched at a screen's asking (`Kit.take`, `Kit.lacks`, `Kit.ask`).
+ * PICKS (the form mailed to the kit builder and the prober, Dec 10, 2026, 3:07 PM MT): a kit given no teller of
+ * the land, and one whose teller names none, fetches NO row with the word: not as the window's word, where no
+ * teller loads all, for the reason of this word is the memory. At a change of land told at the menus the new
+ * land's rows come first and the left land's go when they have come (`hold`, as a window that turned), so the
+ * screen that stands is never drawn without its painting and for that moment two lands stand, never three. To
+ * undo: give the kit no teller and write no row with the word.
+ * NOT DONE HERE: the telling. The app says which land the standing screen shows and tells the kit again when
+ * it changes (src/app, not this file's); until it does a row with the word stays its stand-in.
+ */
+export type LandTeller = () => string | null;
+
+/**
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
+  // THE ROW'S WORD OF ITS LAND (`LandTeller`): the land the standing screen shows now; null where none is told or none is shown.
+  const land = (): string | null => (lands === null ? null : lands());
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -497,7 +519,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     return comes;
   };
   // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
-  if (io !== null && !behind) for (const address of addressesOf(register, family())) waits.push(load(io, address));
+  if (io !== null && !behind) for (const address of addressesOf(register, family(), land())) waits.push(load(io, address));
   // THE FACE OF THE WORDS, on its way from here: `faced` when it has come or failed (true where none is asked for).
   let faced = true;
   let faceComes: Promise<void> = Promise.resolve();
@@ -549,10 +571,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   /** The list of the first telling: the rows of a ride first, then every other of the window. */
   const begin = (): void => {
     const mine = family();
-    const first = heldIn(register, RIDE, mine);
+    const here = land();
+    const first = heldIn(register, RIDE, mine, here);
     const seen = new Set(first);
-    rides = new Set(heldIn(register, OVER_RIDE, mine));
-    queue = [...first, ...addressesOf(register, mine).filter((address) => !seen.has(address))];
+    rides = new Set(heldIn(register, OVER_RIDE, mine, here));
+    queue = [...first, ...addressesOf(register, mine, here).filter((address) => !seen.has(address))];
   };
   const rest = (): Promise<void> => {
     if (!behind || io === null) return ready;
@@ -598,15 +621,23 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       more();
     });
   };
+  // THE ROW'S WORD OF ITS LAND: the register's pictures that the land told now leaves the kit (a row without the
+  // word, a row of that land; by address, whatever the window: a picture another row reads too is among them).
+  const landed = (): Set<string> => new Set(addressesOf(register, null, land()));
   const take = (addresses: readonly string[]): Promise<void> => {
     if (io === null) return Promise.resolve();
+    const open = landed();
     // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
-    return Promise.all([faceComes, ...addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
+    return Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
   };
-  const lacks = (addresses: readonly string[]): string[] => (io === null ? [] : addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)));
+  const lacks = (addresses: readonly string[]): string[] => {
+    if (io === null) return [];
+    const open = landed();
+    return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address));
+  };
   const tally = (): { asked: number; come: number } => {
     // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
-    const all = addressesOf(register, family()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
+    const all = addressesOf(register, family(), land()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
     return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
   };
   let last = ready;
@@ -685,7 +716,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (io === null) { if (turned) spillAll(); return; }
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
       const mine = family();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      const here = land();
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -721,7 +753,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const list = word === RIDE && asked !== undefined ? new Set(asked) : null;
       listed = list;
       if (word === RIDE) {
-        const rides = new Set(heldIn(register, RIDE, mine));
+        const rides = new Set(heldIn(register, RIDE, mine, here));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
           const single = asked !== undefined && wanted.has(address);
@@ -749,6 +781,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let leaving = false;
   const ask = (address: string): void => {
     if (io === null || leaving || wanted.has(address)) return;
+    // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
+    if (own.has(address) && !landed().has(address)) return;
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
@@ -801,8 +835,8 @@ function browserIo(register: KitRegister): KitIo {
 
 let committed: Kit | null = null;
 /** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), `behind` (heard then alone as well) makes it in two parts (`Kit.take`), and `atHand` (heard then alone too) is the switch of the item pictures where the page says it (`ITEMS_AT_THE_HAND`; unsaid: the switch's own word). */
-export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand);
+export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand, lands);
   return committed;
 }
 

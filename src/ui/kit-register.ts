@@ -4,6 +4,7 @@
 // A part the register does not name is drawn as the stand-in of compose.ts, as before. Nothing is asked of
 // the disk at run time: the register is read when the site is built, so with no register.json the built site
 // loads nothing and every part is a stand-in. No Pixi here: this file is plain data and sums.
+import { levels } from '../data/levels';
 import styles from '../data/ui/styles.json';
 import { glyphRuns } from './icon-strokes';
 import { FAMILIES, type Family, type Rect } from './window-rule';
@@ -142,6 +143,16 @@ export interface KitPart {
    * decodes a row of another family (`addressesOf`, `heldIn`). The layout of a family names its own row, as before.
    */
   window?: Family | readonly Family[];
+  /**
+   * THE ROW'S WORD OF ITS LAND (`LAND_KEY`; R225 of kit/REQUESTS.md, the lead's mail g3p24 of Dec 10, 2026,
+   * 2:39 PM MT: "a row bearing the word land is loaded only while that land is the one the standing screen
+   * shows, and is let go at a change of land ... the eight whole land pictures ... cannot stand in the menus
+   * all at once"): ONE land's `code` as src/data/levels.json names it (the kit builder's yes of 3:09 PM MT to
+   * the form: a string beside `hold` and `window`, never a list, for a painting is one land's). A loader told
+   * the land neither fetches nor decodes a row of another land, and none with the word where no land is shown
+   * (`addressesOf`, `heldIn`).
+   */
+  land?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -291,6 +302,19 @@ const isWindowWord = (v: unknown): v is Family | readonly Family[] => isFamily(v
 /** Whether a row is a window's: every row where no family is told, a row without the word in every family, a row with the word in its own alone. */
 const inWindow = (row: KitPart, family: Family | null | undefined): boolean =>
   family === null || family === undefined || row.window === undefined || (typeof row.window === 'string' ? row.window === family : row.window.includes(family));
+
+/** The key of a row's word of its land (`KitPart.land`). */
+export const LAND_KEY = 'land';
+/** The lands' codes, the data's own (src/data/levels.json). */
+const LAND_CODES: readonly string[] = levels.map((land) => land.code).filter((code): code is string => code !== undefined);
+/** Whether a row's word of its land is a land's code of the data. */
+const isLandWord = (v: unknown): v is string => typeof v === 'string' && LAND_CODES.includes(v);
+/**
+ * Whether a row is a land's: every row where nothing is told of the land (`land` left out: the register's own
+ * list, as before the word), a row without the word under every land and under none, a row with the word under
+ * its own land alone (told `null`, no land is shown, and no row with the word is in).
+ */
+const inLand = (row: KitPart, land: string | null | undefined): boolean => land === undefined || row.land === undefined || row.land === land;
 
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
@@ -465,6 +489,11 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
     if (read[WINDOW_KEY] !== undefined && !isWindowWord(read[WINDOW_KEY])) {
       delete read[WINDOW_KEY];
       faults.push(`${name} carries a word of its window that is no family of the window rule (${FAMILIES.join(', ')})`);
+    }
+    // A word of its land that is no land's code of the data is said and left unread, as the window's.
+    if (read[LAND_KEY] !== undefined && !isLandWord(read[LAND_KEY])) {
+      delete read[LAND_KEY];
+      faults.push(`${name} carries a word of its land that is no land's code of the data (${LAND_CODES.join(', ')})`);
     }
     parts[name] = faults.length === said ? (row as KitPart) : (read as unknown as KitPart);
   }
@@ -991,9 +1020,11 @@ export function inkMatrix(ink: string): number[] {
  * Every address the register's pictures are loaded from, each once: a part's picture and, where it has them, its
  * rim and its grown shape, or else its well's shape (`filesOf`). Told a window's `family`, the rows of another
  * family are left out (`KitPart.window`); by address: a picture that a row of this window reads too is named.
+ * Told the `land` the standing screen shows, the rows of another land are left out (`KitPart.land`), and every
+ * row with the word where it is told `null` (no land is shown); left out, nothing is asked of the land.
  */
-export function addressesOf(register: KitRegister, family?: Family | null): string[] {
-  return [...new Set(Object.values(register.parts).filter((row) => inWindow(row, family)).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
+export function addressesOf(register: KitRegister, family?: Family | null, land?: string | null): string[] {
+  return [...new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && inLand(row, land)).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
 }
 
 /**
@@ -1037,11 +1068,11 @@ const LET_GO: Record<Hold, readonly string[]> = { run: ['menus', 'over'], over: 
  * time lets go read (`LET_GO`). By address: a picture a row that stays reads too stays (a copy of it, a well's
  * shape).
  */
-export function heldIn(register: KitRegister, word: Hold, family?: Family | null): string[] {
-  const all = addressesOf(register, family);
+export function heldIn(register: KitRegister, word: Hold, family?: Family | null, land?: string | null): string[] {
+  const all = addressesOf(register, family, land);
   const goes = LET_GO[word];
   if (goes.length === 0) return all;
-  const stays = new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && (row.hold === undefined || !goes.includes(row.hold))).flatMap((row) => filesOf(row).map((file) => addressOf(file))));
+  const stays = new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && inLand(row, land) && (row.hold === undefined || !goes.includes(row.hold))).flatMap((row) => filesOf(row).map((file) => addressOf(file))));
   return all.filter((address) => stays.has(address));
 }
 
