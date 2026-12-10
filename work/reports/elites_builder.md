@@ -2,6 +2,41 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 59, third: the other four of the five at the feet on the real loop, a PROBE (Dec 9, 2026, 11:41 PM MT, clock read)
+
+No src and no test in this sha. A PROBE, held by no test: every figure of this entry is STATED until a test
+holds it. The committed file knight-at-the-feet-real-loop.test.ts was copied to an untracked file with the
+elite's name taken from the environment, run once for each of the four other elites that have no card on the
+bed for a knight at the feet (knight-at-the-feet.test.ts), each alone, niced, one after the other, 11:24 to
+11:40 PM MT; the copy was removed by the script and git status is clean. Each: the first level of the data that
+sends him (found as in the file), seed 20261202, a view of 1, both riders; 4 runs, each 2 passed, exit 0, every
+ride ends clear with faults 0. With the Houndmaster of the entries below:
+
+| Elite | Level, comes at | The knight at the feet: his cards; askings at the feet, idle of them; seen for | The fighter: his cards; seen for |
+|---|---|---|---|
+| Houndmaster | LA1.2, 1:30 | 1 (Kennel Call); 1,076, 1,009 idle; 19 s | 12; 48 s |
+| Alpha Dire Wolf | LA2.1, 1:30 | 2 (Triple Briar Lunge, then Pack Snarl at 0.05 L); 1,101, 776 idle; 20 s | 2 (the same two); 23 s |
+| Elder Briar Witch | LA2.2, 1:30 | 1 (Crossed Hex-Wands); 1,297, 1,220 idle; 22 s | 12; 56 s |
+| Obsidian Scarab-Guard | LA4.1, 1:30 | 1 (Obsidian Lance-Charge); 1,436, 1,341 idle; 25 s | 2 (Lance-Charge, Horn-Toss Fissure); 1,437 at the feet, 1,424 idle; 31 s |
+| Armillary Countess | LA7.2, 1:30 | 1 (Fairy Ring Snare); 2,160, 2,071 idle; 36 s | 32; 128 s |
+
+WHAT I READ IN IT (a reading, not a rule):
+1. Four of the five play their opening card as the knight rides in and then no card of their own while he
+   stands on them: the Houndmaster, the Elder Briar Witch, the Obsidian Scarab-Guard, the Armillary Countess.
+   Each dies in 19 to 36 seconds, a third to a half of the time the fighter needs where the fighter is played at.
+2. The Alpha Dire Wolf is not one of them on the real loop: after his Lunge he plays Pack Snarl to a knight at
+   0.05 L (the card that names no least range, by the cure of 30a669db). On the bed he has no card only
+   because the bed's knight stands at his feet before any first card.
+3. THE OBSIDIAN SCARAB-GUARD GOES IDLE FOR THE BED'S PLAIN FIGHTER TOO, who does not seek his feet: two cards
+   in 31 seconds, then 1,424 askings at less than 1 L with no card of his under way. For him the question is
+   not a trick of a player who knows the ranges; any close fighter meets it.
+4. In the same rides the second named elite of each level (the Alpha Dire Wolf on LA2.2, the Huntsman of the
+   Glade on LA7.2) plays to a knight at his feet (Pack Snarl; Chain-Snare Orbit three times).
+NOT RUN: any second seed; the data's own view of 0.75; a kiter. NOT HELD: all of it but the Houndmaster's row.
+MY PICK: these four stay a probe and go into the play review beside O2499 as STATED figures; if the lead wants
+them held, the same file takes them as four more pairs of rides (about fourteen minutes more of one core for the
+folder), on his word.
+
 ## ELITES 59, second: the folder whole on 0d6dfa05 (Dec 9, 2026, 11:24 PM MT, clock read)
 
 No src and no test in this sha. MEASURED 11:20 to 11:23 PM MT, tests/sim/enemies/elites alone, niced, at the
