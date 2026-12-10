@@ -51,28 +51,36 @@ type El = { name?: string; part?: string; children?: El[] };
 const binds = (read(`${SRC}/binds.json`) as { rows: Record<string, Bind> }).rows;
 const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
 const parts = made.register.parts;
-/** The shapes of the carried layouts that hold an element of a name, and the screens. */
-function standing(name: string): { shapes: Set<string>; screens: Set<string> } {
-  const out = { shapes: new Set<string>(), screens: new Set<string>() };
+/**
+ * The carried layouts, READ ONCE for this file (O2784, the floor reader's row: `standing` and `groundOf` each read
+ * every carried file anew at every call, eight whole readings in the one test that binds the cuts, under the limit of
+ * a test that reads carried files). Nothing of what is asked changed: the same files, the same questions.
+ */
+type Carried = { screen: string; shape: string; elements: El[] };
+let carriedOnce: Carried[] | undefined;
+function carried(): Carried[] {
+  if (carriedOnce) return carriedOnce;
+  const out: Carried[] = [];
   for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
     for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json'))) {
       const layout = read(`${LAYOUTS}/${d.name}/${f}`) as { shape?: string; elements?: El[] };
-      const hit = (e: El): boolean => (e.name === name && e.part === undefined) || (e.children ?? []).some(hit);
-      if ((layout.elements ?? []).some(hit)) { out.shapes.add(String(layout.shape)); out.screens.add(d.name); }
+      out.push({ screen: d.name, shape: String(layout.shape), elements: layout.elements ?? [] });
     }
   }
+  return (carriedOnce = out);
+}
+/** The shapes of the carried layouts that hold an element of a name, and the screens. */
+function standing(name: string): { shapes: Set<string>; screens: Set<string> } {
+  const out = { shapes: new Set<string>(), screens: new Set<string>() };
+  const hit = (e: El): boolean => (e.name === name && e.part === undefined) || (e.children ?? []).some(hit);
+  for (const layout of carried()) if (layout.elements.some(hit)) { out.shapes.add(layout.shape); out.screens.add(layout.screen); }
   return out;
 }
 /** KIT 120: the screens whose carried layouts of a family hold the ground of the menu landscape, which stands for that family's painting too (tests/world/kit/ui_kit.landscape.test.ts). */
 function groundOf(family: string): string[] {
   const out = new Set<string>();
-  for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
-    for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json'))) {
-      const layout = read(`${LAYOUTS}/${d.name}/${f}`) as { shape?: string; elements?: El[] };
-      const hit = (e: El): boolean => isLandscape(e) || (e.children ?? []).some(hit);
-      if (layout.shape === family && (layout.elements ?? []).some(hit)) out.add(d.name);
-    }
-  }
+  const hit = (e: El): boolean => isLandscape(e) || (e.children ?? []).some(hit);
+  for (const layout of carried()) if (layout.shape === family && layout.elements.some(hit)) out.add(layout.screen);
   return [...out];
 }
 
