@@ -1,5 +1,129 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 106: ONE STRETCH OF OPEN SENDS ONE `bossOpen` TRUE AND ONE FALSE (THE LEAD'S en20; THE KEEPER'S O2473)
+
+WRITTEN 10:20 PM, Dec 9, 2026 MT (the clock read: 22:20:32). THE HEAD: agent/boss-39, this report's commit over the cure,
+over the failing test (d60153746), over 05e828f24 (J 105). The finding is the core math builder's (7:30 PM, his
+Land 7 head 0df87d38, LA7.2 and LA7.4); the ruling is the lead's en20 of 7:35 PM, passed to me word for word by
+the enemies' builder at 8:21 PM: "the cure is at the source, the events: one bossOpen true at the start of a
+stretch of open and one false at its end, none between while state.boss.open stays true; the reading of the
+sound stays as it is."
+
+### THE FAULT, AS THE FAILING TEST FOUND IT (wider than the finding)
+
+- THE CAUSE (src/sim/boss/index.ts, `nextPhase`): three phases in which the boss stands open closed it as they
+  ended and handed on to `afterAttack`, which at the loop's last place opens it again on the same tick: the
+  open recovery of an attack, the Wall Stun, and an opening a signature earned (`earned`). `setOpen` sends an
+  event at each change, so one tick carried `bossOpen` false and `bossOpen` true, and one stretch of open sent
+  true twice. `state.boss.open` at the end of every tick was true throughout: no rule of the fight moved.
+- WHO HAD IT (MEASURED red before the cure, `nice npx vitest run tests/sim/boss/open-stretch.test.ts`: 1 file;
+  26 failed, 24 passed of 50):
+  - every giant whose added attack has an open recovery: the Pack Flanker's (Pounce Chain), the Charger's
+    (card G3) and the Heavy's (Bulwark Slam) of all eight lands, 16 fights of the data. The Keep's
+    Giant Gargoyle Hound of land 1 (LA1.2) is among them, as the lead supposed: "tick 735 carries two bossOpen
+    (true 675, false 735, true 735, false 855, ...)". LA7.2 printed the finding's own ticks (true 655, false
+    715, true 715, false 835).
+  - NOT IN THE FINDING: the stronger Breaker whose Twin Charge (the loop's last place) ends in a Wall Stun:
+    9 fights of lands 1, 2 and 8 failed with this rider (for one: "true 2141, false 2249, true 2249").
+  - NOT IN THE FINDING: an opening a signature earned at the loop's last place (the Titan staggered in its
+    last attack; the same branch serves land 7's tantrum and land 2's Crossed Graft on the plain body, STATED from
+    the code, not run):
+    `tests/sim/boss/breaker-la8.test.ts`, 1 failed of 38 before the cure ("expected [[true, 771], [false, 879],
+    ...] to deeply equal [[true, 771]]").
+  - the eight Swarmer giants (War Cry, no open recovery) were never wrong, and are held green by the same test.
+
+### THE CURE (two files of mine; no number typed)
+
+- `src/sim/boss/index.ts`: `opensNext(own)`, new: true where what follows the attack under way is the loop's
+  opening (the very test `afterAttack` makes). The three phases close the boss as they end only where
+  `opensNext` is false. Where it is true the boss stays open, `afterAttack` moves `openUntil` to the opening's
+  end, and `setOpen` sends nothing. One guard beside it: where a Breaker's signature holds the loop for a beat
+  after an open recovery (`signBeat`), the boss closes as before.
+- `src/sim/boss/breaker.ts`: the words over the seam `closed` say what now holds (comment only).
+- WHAT DOES NOT MOVE: `state.boss.open` and `openUntil` at the end of every tick; the opening bonus; every
+  length; the order of all other events. `src/sound/` is not touched (the ruling: "the reading of the sound
+  stays as it is").
+
+### THE TESTS (the failing test first: commit d60153746, red; the cure after it)
+
+- `tests/sim/boss/open-stretch.test.ts`, NEW (169 lines, read by `grep -c ""`), 50 clauses:
+  - every giant's fight of the data (24), the rider held inside the added move's When, two loops: no tick
+    carries two `bossOpen`; they alternate, the first true; after every tick the last one sent equals
+    `state.boss.open`; and, where the added card's recovery is open, the recovery runs into the opening once a
+    loop and nothing is sent on that tick.
+  - every stronger Breaker's fight of the data (24), the rider held at the ring's wall: the same clauses, with
+    the Wall Stun in the recovery's place; and a last clause: in at least one fight a Wall Stun did run into
+    the opening (so the clause above it bites).
+- `tests/sim/boss/breaker-la8.test.ts`, one test made longer: the stagger earned in the Titan's last attack and
+  the loop's opening after it send one true (on the stagger's first tick) and nothing on the tick they meet.
+- ONE OLD TEST OF MINE HELD THE FAULT AND IS TURNED WITH THE CURE, said here in full:
+  `tests/sim/boss/twin.test.ts`, "a first run that reaches the wall ends in the Wall Stun ...", asked
+  `[true, false, true, false]` of the events from the stun to the opening's end, under the words "The stun's
+  end and the opening's start fall on one tick". It went red on the cure (the first list run, 18 failed of
+  which this one new) and now asks `[true, false]`, with the ruling quoted over it. Every other line of that
+  test (open on every tick, the bonus, the lengths) stands unchanged and passes. No other test moved.
+
+### WHAT A PLAYER MEETS
+
+- Today nothing: no sound plays yet. When it does, the giant's (or the Breaker's) "open" cue is asked ONCE
+  for each stretch in which the body stands open, at its first tick (the start of the open recovery, of the
+  Wall Stun or of the earned opening), and not again as the loop's own opening begins.
+  No picture, no damage and no timing of a fight changes.
+
+### MEASURED ON THIS TREE (niced, one at a time; each run ended whole: its `ENDED` line read)
+
+- THE LIST (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract
+  tests/sim/enemies/told-blows.test.ts tests/capture/players-ride.test.ts tests/tools/skips.test.ts
+  tests/world/marks tests/scenes/level`), run on the cure BEFORE the line of twin.test.ts was turned: 783
+  files; 775 passed, 3 failed, 5 skipped; 10565 passed, 18 failed, 134 skipped, 10 todo; 1748.92 s. The 18:
+  J 105's 17 (16 rides of tests/capture/players-ride.test.ts and tests/scenes/level/numbers-cut.test.ts,
+  equal by `diff` of the sorted FAIL lines) and the one of twin.test.ts said above.
+- THEN, ON THE FINAL TREE (the line turned): `nice npx vitest run tests/sim/boss`: 318 files; 313 passed,
+  0 failed, 5 skipped; 5284 passed, 0 failed, 131 skipped, 10 todo; 778.05 s. J2's and L1's tests of the
+  folder are in it and pass: nothing of theirs held the doubled events.
+- THE RIDES, THE SOUND AND THE BED (`nice npx vitest run tests/bots tests/capture tests/sound
+  tests/sim/integration`, on the cure): 188 files; 186 passed, 2 failed; 2578 passed, 17 failed, 37 skipped,
+  4 todo; 2601.40 s. The 17 are J 104's 17 of tests/bots and tests/capture (equal by `diff` of the sorted FAIL
+  lines: tests/bots/courtier-ride.test.ts, Land 4's known red, and the 16 rides of players-ride.test.ts);
+  every file of tests/sound and tests/sim/integration passes.
+- STORED RIDES MOVED OVER J 105: 0 (the same reds as before the cure and no new one in tests/bots,
+  tests/capture or tests/sim/integration). None recorded. `src/data/MANIFEST.json` does NOT move.
+- `npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0 (dist: 1008 files, 156953939 bytes).
+  `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0, PASS, 145 rows
+  (boss_builder 16). `node tools/picks.mjs --check`: exit 1 as before; the lines of src/sim/boss equal J 105's
+  but one line number: the last pick of index.ts reads l.3914 where it read l.3897 (lines added above it;
+  14 picks of that file before and after).
+- Free space after the runs: 4,696 MB (`df -m /tmp`).
+- ONE SLIP OF MINE, said: a run of one file (open-stretch.test.ts, verbose, to count its clauses) stood for
+  about a minute beside the list run; both ended whole.
+
+### RECEIVED IN THE HOUR, NOTED
+
+- The lead's bb18 (8:59 PM): J 105 TAKEN in J 104's place; one line to the keeper for a row for Brandon's eye
+  on the Loose Drum off the compass (sent with this head).
+- The lead's bb19 (10:00 PM): six skipped stored rides of tests/sim/boss on Land 8's head; answered 10:04 PM:
+  not mine (runner-wall-what and skylord-block-what are J2's).
+- The giants' painter (9:07 PM, no answer owed): in six rides of land 6 the Giant Hellhound's Pounce Chain
+  and the Giant Iron Juggernaut's Wallbreaker never began, the bots' riders standing nearer than the When on
+  the one tick the added attack is tried; no fault claimed. STATED by him, not measured by me. Not compared
+  with my gated measure `GIANT_RANGE_RIDES` here; no row taken from it in this head.
+
+### PICKS: none new. QUESTIONS: none.
+
+### STATED, NOT MEASURED
+
+- The guard after `signBeat` (close where a signature's beat follows an open recovery at the loop's last
+  place) is run on every such tick with its condition false: no Breaker card of today's data has an open
+  recovery at a loop's last place (kit.ts: B2 alone is open, and it is never last), so no test can take its
+  true side without a made-up card.
+- J2's `src/sim/boss/role.ts` (its `setOpen`) and L1's `src/sim/boss/lords/frame.ts` (its own) are not mine
+  and not read for this pattern beyond the enemies' builder's naming of the lines; a line went to each owner.
+
+### NOT DONE (carried)
+
+- O476's second "can do" (the push in a Charge's tell) on the real loop; `quakeGaps` to b40708ff's names
+  (O2480, waits on its landing); the guarded `landRuleCalled` (waits on the contract's 3b201c97 in a main).
+
 ## J 105: THE LOOSE DRUM'S "CAN DO" HELD ON THE REAL LOOP (O476, ITS FIRST HALF): NO FAULT; A TEST, NO CODE OF THE GAME
 
 WRITTEN 8:48 PM, Dec 9, 2026 MT (the clock read: 20:48:15). THE HEAD: agent/boss-39, this report's commit over the
