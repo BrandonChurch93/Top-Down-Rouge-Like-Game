@@ -8,6 +8,33 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 6:45 PM MT, THE BAKED EDGE'S LEDGER ANEW OVER THE ONE HEAD 72292c43 (owed since my mail of 5:32 PM MT; the sheets builder's mail of 6:08 PM MT)
+
+THE HEAD: this report's commit, over 196d0ca48977cd4dbf2007d371c7ed138c0dfbb6, over the sheets builder's one head 72292c430481c17da696b68c6ecf76be6d2abef2 (fast-forward), on agent/world-bodies-lord-pulse.
+WHAT IT HOLDS: assets-src/body-common/proof/baked-ledger.json, 13 lines changed, and this file. No code, no test, no picture.
+
+THE LEDGER (MEASURED, assets-src/body-common/baked-ledger.sh, unedited, on 72292c43, 6:09:00 to 6:33:53 PM MT, exit 0, alone, niced):
+- 15 parts.
+- baked (the game's tree): land 1 188,139,472 B, peak 296.5 MB. Before, on 573308e1: 187,278,544 B, peak 287.8 MB.
+- two-layered (no tree of the game, LET THROUGH by the script): land 1 204,513,040 B, peak 310.9 MB. Before: 202,882,448 B, peak 301.3 MB.
+- the two tougher forms at 131.379261 px a L (before 98.534446): the tougher Brigand Crossbowman 779,072 B baked, 1,504,384 B two-layered (before 448,000 and 855,680); the tougher Herald 1,200,000 B baked, 2,289,728 B two-layered (before 670,144 and 1,307,840).
+- the sheets builder's own figure of the same tree (STATED by him, 6:08 PM MT): land 1 188,139,472 B, peak 296,537,983 B, 462,017 B under the 297 line. The two land 1 figures are equal.
+
+MEASURED on 196d0ca4 in /tmp/wt-x, alone, niced:
+- 6:34:31 to 6:37:29 PM MT: tsc 0; tests/world/bodies 103 files, 1,813 passed, 0 failed, 53 skipped.
+- 6:38:46 to 6:45:00 PM MT: tests/world/sheets, tests/engine-math.test.ts, tests/no-clock.test.ts 25 files, 336 passed, 0 failed; the four scene files 4 files, 17 passed; npm run build 0.
+- NOT RUN: the whole npm test; any other folder.
+- MANIFEST and the stored rides: not touched by this head (one JSON record and this file).
+- DISK: 1,839 MB free at 6:45 PM MT; lowest read 1,685 MB (the build). Floor 1,200.
+
+THE GIANTS PAINTER'S BAKE OF THE REGULAR BATTERING RAMMER (his mails of 6:15 and 6:35 PM MT): b35ebd5ac899911eb556b7343c5f4e3448127d63 on agent/world-giants.
+- MY YES (6:19 PM MT): he takes the ONE entry `body-la1-battering-rammer` out of OWED in tests/world/bodies/baked.test.ts in his own sha.
+- STATED by him on his sha: tests/world/bodies 5 failed, 1,804 passed, 53 skipped: baked.test.ts 1 (the ledger names 15 parts, the tree 16), outline-judge.test.ts 3 (baked after the judge's run), rammer-line.test.ts 1 (27 `edge-` frames).
+- PICK 1 (rule 24 (1), my files): the cure is mine and is ONE head over the merge of b35ebd5a into this head: rammer-line.test.ts's two books answer `baked: true` where part.json says `"edge": "baked"` (as tests/world/bodies/sapper.test.ts l.81 does); baked-ledger.sh anew; the judge anew. His sha is the red first. Reason: src/world/bodies/regular.ts l.259 to 261 reads the word from the book; the test's book never said it.
+- STATED by him (his own trial of the packer): land 1 with the bake and the Great Barrel's six frames 198,007,952 B of picture memory against 199,974,032 B, 1,966,080 B fewer. My ledger measures it anew.
+
+TAKES: 0 made, 0 kept in this entry. Working minutes 9181.
+
 ## Dec 9, 2026, 5:30 PM MT, O1808 OVER THE SHEETS BUILDER'S PACK, UNDER HIS ONE HEAD (the lead's b6 of 4:37 PM and b7 of 4:55 PM MT; the sheets builder's mail of 4:43 PM MT)
 
 THE HEAD: this report's commit, over 4b76173882504e6cbb5024c9f5a302fedf0a5d1b, on agent/world-bodies-lord-pulse. It goes to the sheets builder, who lays it under his one head for the lead; it has no hand-in of its own (b7).
