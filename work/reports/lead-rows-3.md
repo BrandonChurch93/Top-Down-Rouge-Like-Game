@@ -149,3 +149,51 @@ PART 2 COUNTS (40): A main 2; A t63 27 (of them wait met 2, also C 3, half only 
 | O2553 | A main, wait met | B2 is in main (817cc4b7). What stays: the lead's word (his rb1) and then the riders' builder's own, a second ride of the giants' levels that keeps the `When`. |
 
 PART 3 COUNTS (40): A main 4 (3 wait met); A t63 26 (10 wait met, 1 also C, 1 with a B asked); B 1; C first 1 (then E); D 4; E 4 (1 then C, 1 beside an A t63).
+
+## PART 4: rows 121 to 155 (O2555 to O2627), written Dec 10, 2026, 4:33 AM MT
+
+| Id | Bin | Proof |
+|---|---|---|
+| O2555 | A t63 | 24315943 under t63, not main. At t63 `tests/capture/judged-jobs.test.ts` l.66 ("the word --jobs of a set"). The rides themselves wait on the one renewal (O2501). |
+| O2556 | A t63 | 5a375045 and 4dbcef23 under t63, not main (the row says "not yet taken": it rides the trial). At t63 `src/world/effects/mutations.ts` l.422, l.560, l.807 ("that fall-back is gone"). The three parts held for one borrowed frame each: named and not built by his pick. |
+| O2557 | E | The lead's list of the round after the third (pm173): the effects' 9e2f4c78 lies under neither main nor t63. The Maelstrom's part waits on the sheets' 95c99a0e, which is under t63. The game-page leaves of the mark, the shards and the barbs: the painter's own, then a look (C). |
+| O2559 | D, then C | Nothing of it is built before the look sample of Phase 3 (Brandon's to approve, by the guard of addendum 052); then, by its painter's pick, it is judged on a film: a mark of the Wild Hunt laid again while the old one is in its last half second jumps back to full on that tick. Nothing built before. |
+| O2560 | A t63, wait met; then C | b92e5fbb is under t63 (O2442). After that landing the marks' painter owes a look at the track under the Marksman's straight bolt and the Knife Flick's knife: his sheet, for the lead's eye. |
+| O2561 | A t63 | 5e94b57c and 5374278e under t63, not main (the row says it was not said to be handed in: it rides the trial). At t63 `tests/sim/field/schedule-held.test.ts` l.81, l.114. Tests only. |
+| O2562 | A t63 | de2c973c and f0a005e8 under t63, not main. At t63 `tools/build.mjs` l.24, l.25 (the caller's NODE_ENV, "Vite then built with import.meta.env.DEV true (tools/lib/build-env.mjs)"). Whether a landed `dist` was ever built that way: UNKNOWN still. |
+| O2563 | E | In the lead's list of the round after the third (his mail of 3:33 AM MT, Dec 10): the scaffold's 28aa4e58 lies under neither main nor t63. |
+| O2566 | A t63 | 94517b28 and 750208b7 under t63, not main (the row says "not yet taken"). At t63 `src/sim/boss/lords/frame.ts` l.663, l.672 (`cutHelper`, reading the told blows); `tests/sim/boss/lords/helper-told-cut.test.ts` l.112. |
+| O2567 | A t63 | Mine. 3979d8be (with 74c98804eb and 1514d5a341) under t63, not main. At t63 `src/sim/boss/role.ts` l.306 (`setOpen`); `tests/sim/boss/open-stretch-roles.test.ts` l.131. The real-loop hold of it, `tests/lands/la3/open-stretch-ride.test.ts`, is under c780d347 (not in t63). |
+| O2570 | E | The lead's answer to the marks' painter, who finds no cure in his files (a stand-in has no box). It ends by itself when the Marksman is painted, by the painter's line; a painted look of Lands 2 to 8 waits on the look sample (the guard of addendum 052). |
+| O2571 | A t63, wait met | b92e5fbb and 3979d8be under t63. After that landing the marks' painter takes it (the Lure Bolt's pieces as beads), a still of his own first. |
+| O2572 | A t63, wait met; then E | The same landing. By the painter's later line it needs a word of the contract first (no sign on a line's row that two lines are one cast): a change to a contract is the lead's row. I am the finder; my pick stands in the row (the halves keep their marks, the join is the paint's). |
+| O2575 | E | The lead's own row and list: the giants' 09431f21 (in the place of 88748aae, c0494413, 97bacddc) lies under neither main nor t63. |
+| O2579 | E | Mine. It waits on the main of the third round, which the lead names to me (br165d); then one head with the cue's three places and O2537. At t63 `src/sim/boss/role.ts` l.427 (`momentCount`) and l.457 (`entryKeyOf`) stand as on main. Met by no player today, by its finder. |
+| O2582 | E | The lead's own reading of cures 3 to 6 of the prober's six (`work/reports/sandbox_prober.md` at 0fc4e074, under neither main nor t63). |
+| O2583 | E | The lead's own passing on of the prober's cure (`git prune-packed`), STATED by the prober. It touches every builder's clone and the lead's rule "Never type gc or repack": his to word. |
+| O2584 | E | The contract's 50f11079 (in the place of 55453da8) is read by the lead with its form check whole (pm175); it lies under neither main nor t63. |
+| O2586 | E | The lead's own: the row of `kit/REQUESTS.md` he owes (pm172); then the capture's builder's. |
+| O2595 | E | In the lead's list of the round after the third (pm176): the scene's f3cda40c, in the place of 5fa9adb3, under neither main nor t63. A FAULT OF THE FIRST TEN MINUTES by its finder (the Blight Curse's thread through the knight, level 1 of Land 1): it is not in the trial: at t63 `src/scenes/level/kinds.ts` l.2128 (`SHAPES_UNDER_THE_KNIGHT`) stands and no line of that file holds the word curse. |
+| O2596 | E | The same head f3cda40c (cures a5560a5e, 7c27e032), under neither main nor t63. |
+| O2597 | A t63 as marked; E for the cure | 5897cf22 under t63, not main. At t63 `tests/sim/enemies/land-rule-measures-by-name.test.ts` l.93 (`it.fails`, EXPECTED FAIL O2597) and `tests/tools/skips.list.ts` l.368 to l.370, three rows, by R47. The cure is the sample's keeper's after the landing of the third round. |
+| O2599 | E | The same head f3cda40c (cure 7c27e032), under neither main nor t63. |
+| O2604 | D, and C | New keys are takes (generated pictures), and the row waits on the look sample: Brandon's, by the guard of addendum 052. C beside it: the giants' sheet under `assets-src/body-la6-giant-hellhound/proof/` (the first two leaps of the Pounce Chain go sideways to the lane). |
+| O2605 | D, and C | As O2604: the sheet under `assets-src/body-la6-giant-iron-juggernaut/proof/` (one key through the whole strike of the Wall Breaker, one through its recovery). |
+| O2606 | E | The lead's own round: the reds on the trial's head, each with its owner. 208142ca and c3e82d13 are under t63. Nothing run by me. |
+| O2608 | C, then E | It waits on the lead's look at the sheet of MARKS 207 (his pm177), behind which MARKS 207 to 210 stand; c1134246 lies under neither main nor t63. |
+| O2609 | C, then E | As O2608. |
+| O2610 | E | It waits on the landing of my head: c780d347d56539a442d51cac7709a5baee9524a9 now stands in the place of c8e9b512 (the lead's br165d) and holds it; under neither main nor t63. Then the marks' painter's wired test and look. |
+| O2611 | D | The look sample (Land 4's road, the tone of `forkTrail`): a painted look of Land 4, behind Brandon's approval of the sample. |
+| O2612 | E | As O2610; then the marks' painter's look, and the scene's cut if one is needed. |
+| O2615 | E | It waits on the landing of the third round. At t63 `src/sim/boss/bombardier-la8.ts` l.129 to l.137 (`fileOfCard`) still reads `most` and `gapL` off the card's raw words. Then the Land 8 team's, by the keeper's pick. |
+| O2625 | D | "The look sample of Land 7, or Brandon's word", by the row: a line on the strip's near end behind the Boggart's stone. |
+| O2626 | D | The same: the arrowhead of the Quake that the strip's side cuts. |
+| O2627 | D | The same: the three things the Quake's wired test says in its header it does not hold. |
+
+PART 4 COUNTS (35): A t63 10 (3 wait met, of which 1 then C and 1 then E; 1 marked as an expected fail, its cure E); C first 2 (then E); D 7 (2 with a C beside, 1 then C); E 16.
+
+## THE WHOLE OF PART 3 OF 3, written Dec 10, 2026, 4:33 AM MT
+
+155 rows, O2327 to O2627, each id of the cut once (checked against the cut's list). By the first bin of each row: A main 15; A t63 77; B 8; C 3; D 21; E 31 (MY PICK of a fifth bin, the lead's own act: a handed head under neither main nor t63, or a thing he alone owes). No ruling is made here and nothing of the game moved. RUN: the two test files of row O2508 alone; no build, no ride, no whole list.
+
+SET RIGHT in this file after its first push: row O2473 of part 2 (the head of O2567 lies under t63, not under c780d347 alone).
