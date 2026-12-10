@@ -12,12 +12,20 @@ import type { SettingsView } from '../../../src/ui/binders/settings';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { layLinedWells } from '../../../src/ui/lined-well';
 import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../../../src/ui/settings-rows';
 import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import { carried, g2Patience, laid as built, pressable, ruled, said, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+
+/**
+ * What a Settings binder that changes nothing else leaves of a file: the pointed rule laid (`ruled`) and then every
+ * lined well by code laid as the kit's row (src/ui/lined-well.ts; tests/ui/binders/g2-lined-well.test.ts holds the
+ * laying itself). The scaffold builder's lines, lent by G2 (Dec 9, 2026, 7:08 PM MT).
+ */
+const asLaid = (elements: LayoutElement[]): LayoutElement[] => { const copy = ruled(elements); layLinedWells(copy); return copy; };
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -155,7 +163,7 @@ describe('the binder of the Settings\' rows', () => {
     const held = new Set<string>();
     for (const c of FILES) {
       const view = viewOn(c.file.elements);
-      expect(uncontrolled(shown(c, view)), c.name).toEqual(ruled(c.file.elements));
+      expect(uncontrolled(shown(c, view)), c.name).toEqual(asLaid(c.file.elements));
       for (const { setting } of rowsOn(c.file.elements)) held.add(setting);
     }
     // Every row of the plan's table but the hidden one stands in a composed file.
@@ -170,8 +178,8 @@ describe('the binder of the Settings\' rows', () => {
     expect(bare.length).toBeGreaterThan([].length);
     const calm = viewOf({ [SHAKE.by]: ON }), other = viewOf({ [NEEDS.by]: NEEDS.choice });
     for (const c of bare) for (const view of [viewOf({}), calm, other, { ...viewOf({}), calm: true }]) {
-      expect(shown(c, view), c.name).toEqual(ruled(c.file.elements));
-      expect(shown(c, view, true), c.name).toEqual(ruled(c.file.elements));
+      expect(shown(c, view), c.name).toEqual(asLaid(c.file.elements));
+      expect(shown(c, view, true), c.name).toEqual(asLaid(c.file.elements));
     }
     // And the row's control is not this reducer's: a press on it is handed on by the app.
     expect(press(viewOf({}), RESTORE_ROW)).toBeNull();
@@ -189,7 +197,7 @@ describe('the binder of the Settings\' rows', () => {
       for (const setting of named) (differing[c.moment] ??= new Set()).add(setting);
       for (const r of mine) { const plan = settingRow(r.setting)!; if (plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(plan.default); }
       // Nothing but those rows is changed. (The forced moment takes the plain moment's whole list: see Reduce Motion below.)
-      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(ruled(c.file.elements), named));
+      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(asLaid(c.file.elements), named));
     }
     expect(Object.fromEntries(Object.entries(differing).map(([m, s]) => [m, [...s].sort()]))).toEqual(Object.fromEntries(Object.entries(NOT_DEFAULT).map(([m, s]) => [m, [...s].sort()])));
   });
@@ -320,7 +328,7 @@ describe('Reduce Motion and the dim row', () => {
       // The list keeps its own place of scroll, and nothing outside the list is changed.
       for (const elements of [made, back]) {
         expect((listOn(elements) as LayoutElement & { scroll?: number }).scroll, c.name).toBe((listOn(c.file.elements) as LayoutElement & { scroll?: number }).scroll);
-        expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(ruled(c.file.elements).filter((el) => el.name !== listOn(elements).name));
+        expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(asLaid(c.file.elements).filter((el) => el.name !== listOn(elements).name));
       }
       if (pair !== null) {
         const { plain, forced } = pair;
