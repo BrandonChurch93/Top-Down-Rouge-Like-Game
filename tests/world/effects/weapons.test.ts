@@ -274,8 +274,9 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     // the Plague Mire has left it, base and the Drowned Fen together (my pick by the lead's Rule 24; the part's two frames in the shared pack since f7e6cb2c; tests/world/effects/mire.test.ts)
     // the Comet Flail has left it (my pick by the lead's Rule 24; its ten frames in the shared pack since f7e6cb2c; tests/world/effects/comet.test.ts)
     // the Cathedral of Dawn has left it (my pick by the lead's Rule 24; its one frame in the shared pack since f7e6cb2c; tests/world/effects/cathedral.test.ts)
-    // the Frostfire Maelstrom has joined it: it waits on the words `ice` and `fire` of the rules reaching the scene and on its ice reaching the shared pack (tests/world/effects/maelstrom.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual(['frostfire_maelstrom']);
+    // the Frostfire Maelstrom joined it and has left it: the words `ice` and `fire` of the rules and its ice's two frames in the shared pack stand on main 57b00891 (tests/world/effects/maelstrom.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual([]);
+    expect(got0.has('shape|frostfire_maelstrom')).toBe(true);
     expect(got0.has('shape|stormward_snares')).toBe(true);
     expect(got0.has('shape|cathedral_of_dawn')).toBe(true);
     expect(got0.has('shape|comet_flail')).toBe(true);

@@ -17,8 +17,8 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber } from '../../../src/data/index';
 import { bandAt } from '../../../src/sim/weapons/pyre_nova';
-import { WAITS_ON_A_LOOK, trailBandL, weaponLines } from '../../../src/world/effects/index';
-import { ICE, MAELSTROM_FIRE, MAELSTROM_ICE, MAELSTROM_LOOK, iceRing } from '../../../src/world/effects/maelstrom';
+import { PACK, WAITS_ON_A_LOOK, installEffects, trailBandL, weaponLines } from '../../../src/world/effects/index';
+import { ICE, MAELSTROM_FIRE, MAELSTROM_ICE, MAELSTROM_LOOK, MAELSTROM_SHATTER, iceRing } from '../../../src/world/effects/maelstrom';
 import { TRAIL_PART } from '../../../src/world/effects/mutations';
 import { FIREBALL_PART, FIREBALL_PART_SETTING, HORN_PART } from '../../../src/world/effects/open';
 import { pyreRing } from '../../../src/world/effects/pyre';
@@ -128,10 +128,6 @@ describe('the Frostfire Maelstrom in the weapons\' register', () => {
     expect(lines[0]!.forms).toBeUndefined();
     expect(DIM_IN_MARK).toContain(MAELSTROM_LOOK);
     expect(line().dimInMark).toBe(true);
-  });
-
-  it('waits: its rings say which they are by the rules\' word, which no shape says before the weapons builder\'s sha is main, and its ice stands in no pack yet', () => {
-    expect(WAITS_ON_A_LOOK).toContain(MAELSTROM_LOOK);
   });
 
   it('the words are the rules\' own (src/sim/weapons/frostfire_maelstrom.ts on the weapons builder\'s head: `what: r.fire ? \'fire\' : \'ice\'`)', () => {
@@ -352,5 +348,80 @@ describe('the ice ring', () => {
     const a = lay(ice(LASTS[0]!, 14), 414);
     lay(ice(LASTS[1]!, 30), 430);
     expect(lay(ice(LASTS[0]!, 14), 414)).toEqual(a);
+  });
+});
+
+// THE FROSTFIRE MAELSTROM HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT, (1);
+// his fx55 of Dec 10, 6:46 AM MT: "NEXT stands by your own order"). It waited on two things, and both stand on
+// main 57b00891, merged under this tree: the rules' words `ice` and `fire` on its two rings
+// (src/sim/weapons/frostfire_maelstrom.ts; the scene hands the word on the item as it is) and the ice ring's two
+// frames in the common pack (public/assets/common/pack.json: `fx-horn/front-a`, `front-b`). A WORKING LOOK under
+// the guard of the lead's fx20, never a finished one.
+describe('the Frostfire Maelstrom in the game\'s register', () => {
+  const PACKED = JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> };
+  const packed: FrameBook = (name) => { const f = PACKED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+  const handedBy = (): Map<string, { pack: string; painter: WorldPainter }> => {
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    return got;
+  };
+  /** Every thing the look lays: each ring at each last radius early, in the middle and on its last step, the fire ring kept after it, and the shatter young and old. */
+  const EVERY: [string, WorldItem, number][] = [];
+  for (const what of [MAELSTROM_ICE, MAELSTROM_FIRE]) {
+    for (const last of LASTS) {
+      for (const into of [1, Math.floor(SPAN / 2), SPAN - 1]) EVERY.push([`${what} ring to ${last} L, step ${into}`, item(ringAt(what, last, into)), 400 + into]);
+      const end = ringAt(what, last, SPAN - 1);
+      EVERY.push([`${what} ring to ${last} L, kept`, item({ ...end, endAt: end.until!, keptUntil: end.until! + 6 }), end.until! + 3]);
+    }
+  }
+  for (const t of [0, 0.5]) EVERY.push([`the shatter at ${t} of its life`, item({ shape: 'circle', state: MAELSTROM_SHATTER, size: 0, size2: 0, t, id: -1024 }), 500]);
+  const isIce = (f: string): boolean => HALVES.includes(f);
+  const isFire = (f: string): boolean => f.startsWith(`${TRAIL_PART}/`) || f.startsWith(`${FIREBALL_PART}/`);
+
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT (RED before the build: the list held it and the register was handed no line): the game\'s register is handed the look\'s one painter for every form, for the common pack, with the word of a look held down inside a danger mark (l.1208), and it lays for each ring and for the shatter what the look\'s own line lays', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(MAELSTROM_LOOK);
+    const got = handedBy();
+    const handed = got.get(`shape|${MAELSTROM_LOOK}|*`);
+    expect(handed).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${MAELSTROM_LOOK}|`))).toEqual([`shape|${MAELSTROM_LOOK}|*`]);
+    expect(handed!.pack).toBe(PACK);
+    expect((handed!.painter as { dimInMark?: boolean }).dimInMark).toBe(true);
+    const own = weaponLines(packed).find((l) => l.look === MAELSTROM_LOOK)!;
+    for (const [what, it, now] of EVERY) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      const b = sink(now); own.painter(it, b.sink);
+      expect(a.laid.length, what).toBeGreaterThan(0);
+      expect(a.laid, what).toEqual(b.laid);
+    }
+  });
+
+  it('THE TWO THINGS IT WAITED ON STAND ON THIS TREE: the rules write the two words this painter reads on the two rings, and the two halves of the ice stand in the common pack', () => {
+    const rules = readFileSync(join(ROOT, 'src/sim/weapons/frostfire_maelstrom.ts'), 'utf8');
+    expect(rules).toContain(`what: r.fire ? '${MAELSTROM_FIRE}' : '${MAELSTROM_ICE}'`);
+    for (const half of HALVES) expect(PACKED.frames[half], half).toBeDefined();
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the ice of the Horn\'s two halves alone, the fire of the Pyre\'s parts alone; the halves as the pack\'s own script cuts them from the part', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    const handed = handedBy().get(`shape|${MAELSTROM_LOOK}|*`) ?? { painter: weaponLines(packed).find((l) => l.look === MAELSTROM_LOOK)!.painter };
+    const seen = new Map<string, Set<string>>();
+    for (const [what, it, now] of EVERY) {
+      const a = sink(now); handed.painter(it, a.sink);
+      expect(a.laid.length, what).toBeGreaterThan(0);
+      for (const pic of a.laid) {
+        const s = seen.get(what) ?? new Set<string>(); s.add(pic.frame); seen.set(what, s);
+        expect(PACKED.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(PACKED.sheets[PACKED.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    for (const [what, frames] of seen) {
+      if (what.startsWith(MAELSTROM_FIRE)) expect([...frames].every(isFire), what).toBe(true);
+      else expect([...frames].sort(), what).toEqual([...HALVES].sort());
+    }
+    for (const half of HALVES) {
+      const f = PACKED.frames[half]!, cut = HORN_FRAMES.get(half)!;
+      for (const [v, w] of [[f.wL, cut.wL], [f.hL, cut.hL], [f.ax, cut.ax], [f.ay, cut.ay]] as [number, number][]) expect(Math.abs(v - w), half).toBeLessThan(1e-6);
+    }
   });
 });
