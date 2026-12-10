@@ -1,3 +1,5 @@
+# Reports of the mapper (/root/phase1_mapper), newest on top
+
 ## 11:59 PM MT, Dec 9: REV 232 handed in: 61268fdff73c220596dd25ee77792a8c4206b963
 
 - REV 232 on `agent/phase2-map`, one commit over rev 231 d18a9281, `work/OWED.md` alone; pushed 11:58 PM MT, handed in 11:58 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` before the push (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
@@ -23,8 +25,6 @@
 - OWNER MAILS, once each, sent 11:59 PM MT, Dec 9, after the hand-in: the lords' builder (O2526, O2527, O2528, his numbers), the contract's builder (O2529), the app's builder (O2530, O2531, and O2408, O2409 waiting on his rows), the weapons' builder (O2532), the effects' painter (O2533), the elites' builder (O2519, no mark by the data, his to turn). None to the scaffold's builder, his head being taken.
 - KEPT FOR REV 233, each a file, come after 11:22 PM MT: the weapons' helper (11:24 PM), the rider and field's builder (11:28 PM), the second screens' helper (11:33 PM), the Land 8 team (11:34 PM, two new rows asked, the numbers owed to him), the data's builder (11:35 PM, eleven rows asked, and 11:37 PM, a correction of the owner of three), the scene's builder (11:39 PM), the third screens' helper (11:40 PM), the elites' builder (11:41 PM), the contract's builder (11:42 PM), the riders' builder (11:44 PM), the knight's painter (11:45 PM, one row asked, a look of LA1.1's first hit, to be checked against the lead's order on the matter that is never laid), the boss roles' builder (11:47 PM, the rest of it), the giants' painter (11:49 PM, one row asked), the capture's builder (11:52 PM), the effects' painter (11:53 PM, FX37 rev 1 handed in).
 - NOT DONE: rev 233 with the mails kept; the 45 rows of the cut of O2010 without a reading; the count anew of the first ten minutes by a read of every open row.
-
-# Reports of the mapper (/root/phase1_mapper), newest on top
 
 ## 11:20 PM MT, Dec 9: REV 231 handed in: d18a9281eb17993deed360b51e6985c35d019aa5
 
