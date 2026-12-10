@@ -14,7 +14,7 @@ Changed against main and named to the sheets' builder (rule 12): assets-src/ui-k
 - fd829b53: ASSETS.md, the row that stood twice (sa51 (1)); `node pipeline/assets-rows.mjs --check`: 1142 rows, 0 stand more than once.
 - f1f36a17: the elites builder's 074028e9, tests/app/elite-arrow-page-check.mjs (sa51 (3)).
 - 5dc266fd: tests/ui/menu-pictures-fill.test.ts, the lacking land's row made by the test (the kit builder's word of 9:02 AM: KIT 134 would turn l.133 red).
-- Under it already: the contract's 296899ab, O2448, O2425 (09cd9dee), O2657 (red 72d0d2a0, cure dc49fd79), 62385046.
+- Under it already: the contract's 296899ab, O2448, O2425 (09cd9dee), O2657 (red 72d0d2a0, cure dc49fd79). CORRECTED 9:33 AM MT: 62385046 (the second helper's fourteen limit imports) is NOT under this head; I wrote that it was from my notes and never measured it; the tools builder measured it by the host's compare (diverged, 17 ahead) and lays no strike; the guard stands with 17 kept.
 
 ### 2. MEASURED by me
 - On fa0567d3, alone, niced, 7:43 to 9:08 AM MT: the quick list with tests/tools/skips.test.ts: 920 files passed, 1 skipped; 9,043 tests passed, 8 expected fail, 44 skipped, 6 todo; exit 0. `node tools/skips.mjs --check` PASS.
@@ -37,6 +37,8 @@ Changed against main and named to the sheets' builder (rule 12): assets-src/ui-k
 - c4b4bfb5 broke the sheets' text test, which stands outside my quick list; cured at fa0567d3, not run here.
 - I told the scaffold builder that a1875b79 lay under 649185a9; it did not.
 - The patience guard was not run on floor reader 6's 825ffef4 before I merged it; it went red on marker-aside.test.ts l.147 and was mended with his YES.
+- I told the tools builder that this head holds 62385046; it does not (above).
+- O2682 (the gauntlet behind the seal on the upright phone's Defeat) was my wrong seeing: it is the lead's ruling of Dec 6, in results.ts l.1303 to l.1314; said to the keeper at 9:34 AM.
 
 ### 7. THE HANDS, what each holds after this head
 - floor reader 6: O2423 (hud-top.ts `barKindOf`, red 46672ffb) and O1562 (world.ts `enter`, red e30db02c). floor reader 7: O1381 (new src/ui/revive-patch.ts, red 876330c2). floor reader 8: O65 with O2663 (b), O2662; his `pressedAt` waits on my page lines. floor reader 4: reds for O1494, O1664. The scaffold builder: his next head over this one by ONE merge.
