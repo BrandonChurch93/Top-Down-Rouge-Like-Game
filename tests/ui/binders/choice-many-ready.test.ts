@@ -13,16 +13,22 @@
 //      where the composing says (`Control.reach`), and then it says the name of its change;
 //   3. where the cards scroll, a card is cut at rest, so that there is seen to be more;
 //   4. NOT NOW stands outside every list and where it stood, wherever the cards stand;
-//   5. one and two changes scroll nothing.
+//   5. one and two changes scroll nothing;
+//   6. a card laid past the file's own (src/ui/binders/g2/card-run.ts) stands in the lane of the file's cards, the
+//      file's gap after the card before it, and no card of the file stands elsewhere on the window than its file
+//      lays it.
 // No number of the game and no word of it is typed: the changes are the data's, the counts are read from the
 // carried two-changes file and from the settings, the windows from the capture's own table.
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { fusions, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import type { DataId } from '../../../src/sim/contract/index';
+import { bound } from '../../../src/ui/bound';
 import { changeName, changeOf } from '../../../src/ui/binders/evolve_fuse_choice';
+import { runOf } from '../../../src/ui/binders/g2/card-run';
 import { pctOf } from '../../../src/ui/chest-extras';
 import type { Composed, Control } from '../../../src/ui/compose';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { textScales } from '../../../src/ui/window-rule';
 import type { Rect } from '../../../src/ui/window-rule';
 import { composed, layoutFile, makeCore } from '../../app/helpers';
@@ -119,6 +125,44 @@ describe('every ready change of a chest can be chosen', () => {
       if (rest.scrolls.length > 0) faults.push(`${where}: ${rest.scrolls.map((s) => s.name).join()} scrolls`);
       for (let place = 0; place < count; place++) if (!cardsOf(rest, place).some(whole)) faults.push(`${where}: the card of the change ${place + 1} is not whole`);
     }
+    expect(faults.length, faults.slice(0, 12).join('\n')).toBe(0);
+  }, G2_READS_FILES_MS);
+
+  it.each(WINDOWS)('%s: the cards laid past the file\'s own keep its lane and its gap, and the file\'s cards their place', (window) => {
+    const faults: string[] = [];
+    let grown = 0;
+    const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
+    /** The cards of the run with their place on the window: a window's own corner added to its cards'. */
+    const placed = (elements: LayoutElement[]): number[][] => {
+      const run = runOf(elements, isCard);
+      if (run === null) return [];
+      const [x, y] = run.window?.box ?? [0, 0];
+      return run.cards.map((card) => [card.box![0]! + x!, card.box![1]! + y!, card.box![2]!, card.box![3]!]);
+    };
+    for (const scale of textScales()) for (const count of MANY) {
+      const core = choiceOf(window, scale, CHANGES.slice(0, count));
+      const screen = core.screen();
+      const family = core.layout().family;
+      const file = layoutFile(screen.id, screen.moment!, family, scale);
+      const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, family, scale); } catch { return null; } };
+      const laid = bound(screen.id, file, core.state(), core.ui(), true, sibling, core.view());
+      const was = placed(file.elements);
+      const now = placed(laid.elements);
+      const where = `${window} Text ${pctOf(scale)}, ${count} changes ready, on ${screen.moment}`;
+      if (now.length !== count) { faults.push(`${where}: the run holds ${now.length} cards`); continue; }
+      was.forEach((box, i) => { if (box.some((n, k) => n !== now[i]![k])) faults.push(`${where}: the file's card ${i + 1} stands at ${now[i]!.join()}, not at the file's ${box.join()}`); });
+      const down = was[1]![1]! >= was[0]![1]! + was[0]![3]!;
+      const [at, size, across, breadth] = down ? [1, 3, 0, 2] : [0, 2, 1, 3];
+      const gap = was[was.length - 1]![at]! - (was[was.length - 2]![at]! + was[was.length - 2]![size]!);
+      for (let i = was.length; i < now.length; i++) {
+        grown += 1;
+        const has = now[i]![at]! - (now[i - 1]![at]! + now[i - 1]![size]!);
+        if (has !== gap) faults.push(`${where}: the card ${i + 1} stands ${has} after the card before it; the file keeps ${gap}`);
+        if (!was.some((box) => box[across] === now[i]![across] && box[breadth] === now[i]![breadth] && box[size] === now[i]![size])) faults.push(`${where}: the card ${i + 1} (${now[i]!.join()}) is of no card of the file`);
+      }
+    }
+    console.log(`the cards past the file's own, ${window}: ${grown} cards, ${faults.length} faults`);
+    expect(grown).toBeGreaterThan(0);
     expect(faults.length, faults.slice(0, 12).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
 });

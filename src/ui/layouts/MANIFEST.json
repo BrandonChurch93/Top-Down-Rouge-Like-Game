@@ -2799,6 +2799,54 @@
    "sha256": "e5951e3e59acb386c002755b3d007d8e78c4712ef03d9db9c686d67cc0f1e9be",
    "bytes": 13165
   },
+  "evolve_fuse_choice/choice_many_scrolling_computer.json": {
+   "sha256": "dfde90f1952eb7bd6fdf417bed54fed558e6230e447ca638eb7db169d1032eb0",
+   "bytes": 31140
+  },
+  "evolve_fuse_choice/choice_many_scrolling_computer_t125.json": {
+   "sha256": "4959fc67c13714037122e84ce0201dd78300d6b0b6a3bb16be6ba4d03bee3175",
+   "bytes": 31952
+  },
+  "evolve_fuse_choice/choice_many_scrolling_computer_t150.json": {
+   "sha256": "f87b417bd286ebdd7ed6f27fc210194c5fba41aeb531d58690854fe107253442",
+   "bytes": 32188
+  },
+  "evolve_fuse_choice/choice_many_scrolling_ipad.json": {
+   "sha256": "7b1a3fa606e285482cb161e60ef7e2f96476dfd20785e40764d4acff0defb387",
+   "bytes": 32489
+  },
+  "evolve_fuse_choice/choice_many_scrolling_ipad_t125.json": {
+   "sha256": "72b841d77f7fae878e325049b259c5731e5b243c711990409c5c5ea5494783bb",
+   "bytes": 32741
+  },
+  "evolve_fuse_choice/choice_many_scrolling_ipad_t150.json": {
+   "sha256": "f16650cd1ebf27c8067a390b3fdb403a0ee35eb97b0e32ed0ee76709ee58cf4d",
+   "bytes": 30016
+  },
+  "evolve_fuse_choice/choice_many_scrolling_upright_phone.json": {
+   "sha256": "804a73ad092b83808b19f60104a444c0128163746151edc0c8b0eef3102de112",
+   "bytes": 20910
+  },
+  "evolve_fuse_choice/choice_many_scrolling_upright_phone_t125.json": {
+   "sha256": "c0fdee36751d2c32a45e228d216c3c7f708a4b2eb6fc62d975424664aa22d1ec",
+   "bytes": 17085
+  },
+  "evolve_fuse_choice/choice_many_scrolling_upright_phone_t150.json": {
+   "sha256": "a598ce79c5a826c57f8093b94195ec9c57c538a36e42e745a7a70e8202616edd",
+   "bytes": 17918
+  },
+  "evolve_fuse_choice/choice_many_scrolling_sideways_phone.json": {
+   "sha256": "0ffeac2d0ae7fb3206af1ddc5163cca0a8ac98b81ffc1112d6adcbf26872f1bf",
+   "bytes": 19734
+  },
+  "evolve_fuse_choice/choice_many_scrolling_sideways_phone_t125.json": {
+   "sha256": "9f204f0a1ab834b07c3aae7f4e479a9191e0388df79f8e76ee3b28cb67043e5e",
+   "bytes": 15463
+  },
+  "evolve_fuse_choice/choice_many_scrolling_sideways_phone_t150.json": {
+   "sha256": "6bcf03ee62e4d75c6e47cc2c2d8d3d2d725d3765da61f2f86f4ee356e06ae587",
+   "bytes": 15463
+  },
   "evolution/evolution_m1_computer.json": {
    "sha256": "b9a143084a8945026a0a7ce2bba5b205b6c4d0c4ab77b6221cac616a154279a3",
    "bytes": 22601
