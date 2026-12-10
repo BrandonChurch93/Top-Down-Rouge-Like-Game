@@ -5,7 +5,10 @@
 // / Page up | `[` | `LT`" and "Turn plinth right / Page down | `]` | `RT`"; l.295, the row "Store, Outfitter,
 // Loadout, Stable | Turn the plinth": "tap the two curved gold arrows (45 deg per tap)", "`[` and `]` ... step 45
 // deg left/right", "`LT` and `RT` step 45 deg left/right (single-press ...)"; l.303: Turn Knight Left and Turn
-// Knight Right are remappable actions.
+// Knight Right are remappable actions. THE SECOND KEYS (the screens app builder's word of Dec 10, 2026, 2:31 AM MT:
+// "J and L are IN ... the plan's rule stands as written; the composed Remap list shows them"): l.295's cell of
+// the keyboard reads "`[` and `]` (or `J` and `L`) step 45 deg left/right", and the composed Remap keys list
+// bears `J` and `L` on the second slots of Turn Knight Left and Turn Knight Right.
 //
 // WHAT STOOD: a tap on an arrow steps the view's turn on the four screens (src/ui/binders/g2/turn.ts, each
 // screen's `press`); no key and no trigger did. Here a fresh press of the plan's key, and of the plan's
@@ -27,7 +30,10 @@ import { planTable } from '../../src/data/index';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { TURN, turnOf, turnStepDeg } from '../../src/ui/binders/g2/turn';
 import { EARNED } from '../../src/ui/binders/main_menu';
+import { keysOn } from '../../src/ui/binders/remap_keys';
 import type { Bindings } from '../../src/ui/binders/remap_keys';
+import type { LayoutElement } from '../../src/ui/layouts';
+import remapList from '../../src/ui/layouts/remap_keys/list_computer.json';
 import { READS_FILES_MS } from '../ui/fit/patience';
 import { WINDOW_NAMES, composed, makeCore } from './helpers';
 
@@ -45,16 +51,28 @@ const column = (head: string): number => table?.header.findIndex((h) => h.starts
 /** The words a cell writes in the plan's marks of a key. */
 const capsIn = (cell: string | undefined): string[] => [...(cell ?? '').matchAll(/`([^`]+)`/g)].map((m) => m[1]!);
 const rowOf = (way: Way): string[] | undefined => table?.rows.find((r) => r[0]?.startsWith(`Turn plinth ${way}`) === true);
-/** The plan's keys of a turn, and its controller's buttons by the Xbox labels (l.269: they "stand for the logical controller buttons"). */
-const planned = (way: Way): { keys: string[]; buttons: string[] } => ({ keys: capsIn(rowOf(way)?.[column('Keyboard default')]), buttons: capsIn(rowOf(way)?.[column('Xbox')]) });
+/** The plan's first key of a turn (the table of l.256: one key a way). */
+const firstKeys = (way: Way): string[] => capsIn(rowOf(way)?.[column('Keyboard default')]);
+// The plan's table of the default map (l.276 to l.295) and its row of the turn: the keyboard's cell names the keys
+// pair after pair, each pair in the order of its own words, "left/right".
+const map = planTable('GAME-PLAN-settings').tables.find((t) => t.header.includes('Action') && t.header.includes('Keyboard and Mouse'));
+const mapCaps = capsIn(map?.rows.find((r) => r[map.header.indexOf('Action')] === 'Turn the plinth')?.[map.header.indexOf('Keyboard and Mouse')]);
+/** The plan's second keys of a turn: what l.295's cell names after its first pair, the same way of each pair. */
+const secondKeys = (way: Way): string[] => mapCaps.filter((_, i) => i >= WAYS.length && i % WAYS.length === WAYS.indexOf(way));
+/** The plan's keys of a turn, the first and the second, and its controller's buttons by the Xbox labels (l.269: they "stand for the logical controller buttons"). */
+const planned = (way: Way): { keys: string[]; buttons: string[] } => ({ keys: [...firstKeys(way), ...secondKeys(way)], buttons: capsIn(rowOf(way)?.[column('Xbox')]) });
+/** Every key a keyboard's cell of the plan's two tables names. */
+const NAMED_BY_THE_PLAN = new Set([...(table?.rows ?? []).map((r) => r[column('Keyboard default')]), ...(map?.rows ?? []).map((r) => r[map!.header.indexOf('Keyboard and Mouse')])].flatMap((cell) => capsIn(cell)).map((cap) => cap.toUpperCase()));
+/** Two letters the plan gives no action: the keys a player binds in these cases. Found, not typed. */
+const FREE = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter((letter) => !NAMED_BY_THE_PLAN.has(letter)).slice(0, WAYS.length);
 
 /** The `code` of the key that bears a cap (W3C UI Events, KeyboardEvent.code): the keyboard's names, not the game's. */
-const CODE: Readonly<Record<string, string>> = { '[': 'BracketLeft', ']': 'BracketRight', J: 'KeyJ', L: 'KeyL' };
+const CODE: Readonly<Record<string, string>> = { '[': 'BracketLeft', ']': 'BracketRight' };
 /** The places of the buttons a cap names (W3C Gamepad, "Standard Gamepad": buttons[6] the left trigger, buttons[7] the right; [4], [5] the shoulders). */
 const PLACE: Readonly<Record<string, number>> = { LT: 6, RT: 7, L2: 6, R2: 7, ZL: 6, ZR: 7, LB: 4 };
 /** A whole turn, in degrees: a unit of angle, not a number of the game. */
 const WHOLE_TURN_DEG = 360;
-const codeOf = (cap: string): string => { const code = CODE[cap]; if (code === undefined) throw new Error(`the plan's key "${cap}" has no code named in this test`); return code; };
+const codeOf = (cap: string): string => { const code = /^[A-Z]$/.test(cap) ? `Key${cap}` : CODE[cap]; if (code === undefined) throw new Error(`the plan's key "${cap}" has no code named in this test`); return code; };
 const placeOf = (cap: string): number => { const place = PLACE[cap]; if (place === undefined) throw new Error(`the plan's button "${cap}" has no place named in this test`); return place; };
 
 /** A controller with these buttons down and its sticks at rest. */
@@ -125,6 +143,18 @@ describe('the plan names the keys and the triggers of the turn (GAME-PLAN-settin
       for (const cap of planned(way).buttons) expect(Object.values(PAD), `the reader names the place of ${cap}`).toContain(placeOf(cap));
     }
     expect(turnStepDeg()).toBeGreaterThan(0);
+  }, TURN_KEYS_MS);
+
+  it('l.295 names a second key of each way after the first pair, and they are the keys the composed Remap list bears on the two rows', () => {
+    // The row opens with the table's own two keys, left then right: the order the pairs are read in.
+    expect(mapCaps.slice(0, WAYS.length)).toEqual(WAYS.flatMap((way) => firstKeys(way)));
+    expect(mapCaps.length % WAYS.length, 'whole pairs').toBe(0);
+    const shown = keysOn((remapList as unknown as { elements: LayoutElement[] }).elements);
+    for (const way of WAYS) {
+      expect(secondKeys(way).length, `${way}: a second key`).toBeGreaterThan(0);
+      expect(shown[`turn_plinth_${way}`], `${way}: the row of the composed list`).toEqual(planned(way).keys);
+    }
+    expect(FREE).toHaveLength(WAYS.length);
   }, TURN_KEYS_MS);
 });
 
@@ -222,25 +252,29 @@ describe('a remapped binding is read: the keys the app holds of the two actions 
   const untouched = (): unknown => { const core = reach(window, pathToArrows(window, screen)); return left(core, 'none'); };
 
   it('the keyboard: a key bound to a way turns that way, and the plan\'s key bound away turns nothing', () => {
-    const bound: Bindings = { keyboard: { [ACTION.left]: ['J', null], [ACTION.right]: ['L', null] } };
-    expect(keyOn('J', bound), 'J, bound to the left').toEqual(tapOf('left'));
-    expect(keyOn('L', bound), 'L, bound to the right').toEqual(tapOf('right'));
+    const [one, another] = FREE as [string, string];
+    const bound: Bindings = { keyboard: { [ACTION.left]: [one, null], [ACTION.right]: [another, null] } };
+    expect(keyOn(one, bound), `${one}, bound to the left`).toEqual(tapOf('left'));
+    expect(keyOn(another, bound), `${another}, bound to the right`).toEqual(tapOf('right'));
     for (const way of WAYS) for (const cap of planned(way).keys) expect(keyOn(cap, bound), `${cap}, bound away`).toEqual(untouched());
     // The two ways exchanged: the plan's own keys, each turning the other way.
     const exchanged: Bindings = { keyboard: { [ACTION.left]: planned('right').keys, [ACTION.right]: planned('left').keys } };
     for (const way of WAYS) for (const cap of planned(way).keys) expect(keyOn(cap, exchanged), `${cap}, exchanged`).toEqual(tapOf(other(way)));
     // Both slots of a row turn.
-    const two: Bindings = { keyboard: { [ACTION.left]: [planned('left').keys[0]!, 'J'] } };
-    expect(keyOn('J', two), 'the second slot').toEqual(tapOf('left'));
+    const two: Bindings = { keyboard: { [ACTION.left]: [planned('left').keys[0]!, one] } };
+    expect(keyOn(one, two), 'the second slot').toEqual(tapOf('left'));
     expect(keyOn(planned('left').keys[0]!, two), 'the first slot').toEqual(tapOf('left'));
+    // A second slot emptied: the plan's second key of that way turns nothing (the row is the player's now).
+    const emptied: Bindings = { keyboard: { [ACTION.left]: [planned('left').keys[0]!, null] } };
+    for (const cap of secondKeys('left')) expect(keyOn(cap, emptied), `${cap}, its slot emptied`).toEqual(untouched());
   }, TURN_KEYS_MS);
 
   it('the keyboard: an action the bindings do not name keeps the plan\'s key, and with no bindings every key is the plan\'s', () => {
-    const half: Bindings = { keyboard: { [ACTION.left]: ['J', null] } };
+    const half: Bindings = { keyboard: { [ACTION.left]: [FREE[0]!, null] } };
     for (const cap of planned('right').keys) expect(keyOn(cap, half), `${cap}: the right is not named`).toEqual(tapOf('right'));
     for (const bindings of [{}, { controller: { [ACTION.left]: ['RT'] } }] as Bindings[]) {
       for (const way of WAYS) for (const cap of planned(way).keys) expect(keyOn(cap, bindings), cap).toEqual(tapOf(way));
-      expect(keyOn('J', bindings), 'J with nothing bound to it').toEqual(untouched());
+      expect(keyOn(FREE[0]!, bindings), `${FREE[0]} with nothing bound to it`).toEqual(untouched());
     }
   }, TURN_KEYS_MS);
 
