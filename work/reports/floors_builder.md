@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 9:55 AM MT: THE TURN ALSO CARRIES THE SCENE'S BYTES OF gate-leaving-game.test.ts (the lead's fb28 of 9:50 AM), SO THAT THE TWO LINES MERGE CLEAN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE LEAD, fb28 (STATED): ec7444b8 is in the round that began 9:37 AM; the scene's 927a63be was left out of it for an add/add clash on tests/scenes/level/gate-leaving-game.test.ts. For the round after, three go together and never one without the others: the scene's 13f722a8, my turn, and on the turn also the lifting of l.130 with its row out of the kept list. The bound is ruled, a working PICK of the lead: the touch waits (ENEMIES-bosses.md l.230); the rules hold it, the rider field builder builds it; my beds a and b say the new rule when his head comes.
+- THE BYTES AGREED (the scene builder's mail of 9:50 AM, STATED: his file is blob 31400c035cce11b4211a8fc09f36471bb776a259 at 13f722a8 and he moves it no more; his line does not touch the kept list). IN THIS COMMIT: tests/scenes/level/gate-leaving-game.test.ts is his file whole, byte for byte (MEASURED: `git hash-object` prints 31400c03...; mine before was ad64833f...), no `it.fails` left in it; tests/tools/skips.list.ts: my one row for that file (it.fails, O1082, owner scene_builder) is out with a LIFTED note (the file's own rule, TO LIFT ONE; the tools builder's standing yes of 8:36 AM). The row of tests/world/floors/runner-gate-under-bar.test.ts (O2652) is untouched: the lead named only l.130.
+- MEASURED, 9:50 to 9:55 AM, each job alone, niced. (1) OVER THE CURE (the 11 files of src/scenes/level/ that differ between main 57b00891 and 13f722a8 laid on scratch, then taken out; the tree read clean of them after): tests/world/floors/giant-chest-after-fall.test.ts, tests/scenes/level/gate-leaving-game.test.ts and tests/world/floors/runner-gate-under-bar.test.ts: 3 files, 9 tests, 8 passed, 1 expected fail (the O2652 row that stays), 0 failed; the giant's chest is in 0 of the 74 steps before the fade; `npx tsc --noEmit -p .` exit 0. (2) ALONE, on this commit's tree without the cure: `npx tsc --noEmit -p .` exit 0; tests/scenes/level/gate-leaving-game.test.ts: 3 tests, 1 passed, 2 failed (the two the cure turns), and ROW A of the giant's chest is red as before: THIS HEAD IS RED ALONE BY THOSE THREE TESTS AND GOES ONLY WITH 13f722a8. `node tools/skips.mjs --check` PASS, 152 places, 152 rows; `nice -n 15 node tools/pre-push.mjs tests/tools tests/sim/contract` PASS (tests/tools 40 files, 751 passed, 0 failed, 0 skipped; tests/sim/contract 123 files, 907 passed, 0 failed, 0 skipped; the data set EQUAL 13368c2d699c, 23 stored rides).
+- NOT MEASURED by me: the scene builder's whole head and his other tests; a whole npm test (none ridden: this head is red alone by rule); the build.
+- The lent line agent/floors_builder-lent stays at ec7444b8, untouched (it is in the trial); this block stands on the second name only until the two are one.
+- src/data/MANIFEST.json does not move; no stored ride moves. Disk 2,605 MB free.
+
 ## Dec 10, 2026, 9:40 AM MT: O2702, THE TURN OF THE MARK IS READY ON A SECOND NAME, ONE COMMIT OVER THIS LINE; THIS LINE STAYS GREEN ALONE
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
