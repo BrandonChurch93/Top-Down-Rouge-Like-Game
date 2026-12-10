@@ -39,7 +39,11 @@ const mine = lists as unknown as {
   sliderOf?: (items: readonly Item[], control: Control) => Rect | null;
   slides?: (dx: number, dy: number) => boolean;
   alongOf?: (groove: Rect, x: number) => number;
+  carriedFrom?: (items: readonly Item[], control: Control, finger: boolean) => Rect | null;
 };
+/** The pointer that pressed: a finger, or the mouse. */
+const FINGER = true;
+const MOUSE = false;
 const GEAR = 'settings';
 const TAB = 'menu.settings.group_';
 
@@ -107,6 +111,47 @@ describe('a finger drags a slider that lies in a list (O1523)', () => {
     expect(mine.alongOf!(groove, groove.x + groove.width + far)).toBe(1);
     // A groove of no width (a slider out of sight) sets nothing new: the none end.
     expect(mine.alongOf!({ ...groove, width: 0 }, groove.x)).toBe(0);
+  });
+
+  // A SLIDER IN A LIST THAT IS WHOLE IN ITS WINDOW (the walk above counts them). A finger's press on it does not
+  // wait: it acts at the press, as on any control of no list that scrolls (the lead's ruling of Dec 5, 2026, 4:14
+  // AM MT: "Outside a scrolling list and with a mouse nothing changes"). So the finger carries the slider from
+  // the press on (`carriedFrom`: its groove), and the mouse carries nothing (GAME-PLAN-settings.md l.297 names
+  // the drag in the touch column alone). The screens app builder's YES of 3:00 AM MT Dec 10, 2026, for the one
+  // line of the general press in src/app/game.ts.
+  it('in every carried file: a finger that pressed a slider in sight in a list whole in its window carries it from the press on, by its groove; the mouse carries nothing, and no finger carries a control that is no slider', { timeout: SLIDER_FILES_MS }, () => {
+    expect(mine.carriedFrom, 'src/app/inputs/lists.ts gives no `carriedFrom`').toBeTypeOf('function');
+    const off: string[] = [];
+    let whole = 0, others = 0;
+    const held: string[] = [];
+    for (const screen of screenFolders()) for (const file of layoutsOf(screen)) {
+      const names = new Set(everyElement(file.file).filter(({ el }) => el.role === SLIDER).map(({ el }) => el.name));
+      if (names.size === 0) continue;
+      const out: Composed = composedOf(file.file);
+      for (const c of out.controls) {
+        if (c.unseen) continue;
+        const at = `${screen}/${file.name}: "${c.name}"`;
+        if (mine.carriedFrom!(out.items, c, MOUSE) !== null) off.push(`${at}: the mouse is given a slider to carry`);
+        const groove = mine.carriedFrom!(out.items, c, FINGER);
+        if (!names.has(c.name)) {
+          others += 1;
+          if (groove !== null) off.push(`${at} is no slider and a finger is given it to carry`);
+          continue;
+        }
+        if (c.list !== undefined && out.scrolls.some((sc) => sc.name === c.list && sc.over > 0)) continue;
+        whole += 1;
+        if (held.length === 0) held.push(at);
+        if (groove === null) { off.push(`${at}: a finger that pressed it carries nothing`); continue; }
+        if (Math.abs(groove.x - c.drawn.x) > 1 / HALF || Math.abs(groove.width - c.drawn.width) > 1 / HALF) off.push(`${at}: the groove carried is not as wide as it`);
+        // Carried past each end it stands at the end; under the finger where it pressed, as the press set it.
+        if (mine.alongOf!(groove, groove.x - groove.height) !== 0 || mine.alongOf!(groove, groove.x + groove.width + groove.height) !== 1) off.push(`${at}: carried past an end it does not stand at the end`);
+        const mid = c.drawn.x + c.drawn.width / HALF;
+        if (mine.alongOf!(groove, mid) !== (mid - c.drawn.x) / c.drawn.width) off.push(`${at}: carried to where it was pressed it is not where the press set it`);
+      }
+    }
+    console.log(`slider-drag: ${whole} sliders stand in sight in a list that is whole in its window (the first: ${held[0] ?? 'none'}): a finger that pressed one carries it; ${others} other controls are carried by no finger; ${off.length} lines off`);
+    expect(whole, 'sliders in a list whole in its window').toBeGreaterThan(0);
+    expect(off.slice(0, 40), `${off.length} lines off`).toEqual([]);
   });
 
   for (const window of WINDOWS) {
