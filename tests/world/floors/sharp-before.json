@@ -1,0 +1,52 @@
+{
+ "made": "by hand of a script on the tree a2890accfcf8a845855fa63955690f4fa2f0a064, BEFORE the step of sharpening was cut into make.py: of each piece of wear the sha256 of its see-through part (the alpha plane, row by row, one byte a px) and of its file as it then was; of the base its file as it then was. tests/world/floors/sharp.test.ts holds the pieces of today to it.",
+ "base": {
+  "px": [
+   1094,
+   1094
+  ],
+  "file_sha256_before_the_step": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036"
+ },
+ "wear": {
+  "wear_a": {
+   "px": [
+    985,
+    335
+   ],
+   "see_through_sha256": "3875e2c8efd83b9da65a896148abf8d0ee71779059a93d7cafb453f7b824f27e",
+   "file_sha256_before_the_step": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d"
+  },
+  "wear_b": {
+   "px": [
+    690,
+    296
+   ],
+   "see_through_sha256": "66d80f1eaae12a81d86f85b033dc2884c0b9640a4e8b9a48f7b5a6b699303678",
+   "file_sha256_before_the_step": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea"
+  },
+  "wear_c": {
+   "px": [
+    591,
+    414
+   ],
+   "see_through_sha256": "85ede56378e687962a8792d62afdf99796322661ed451897ec81a1fa64616e2e",
+   "file_sha256_before_the_step": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127"
+  },
+  "wear_d": {
+   "px": [
+    394,
+    296
+   ],
+   "see_through_sha256": "90b09d9eefefb6270e6e8d8e19a1bf0dc1490faabd824a5cde480a9c02dea2d8",
+   "file_sha256_before_the_step": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759"
+  },
+  "wear_e": {
+   "px": [
+    256,
+    197
+   ],
+   "see_through_sha256": "fea2d57df481994e2d522e0699a7a44bf47680e37528dd9e027fa56cc3ef373c",
+   "file_sha256_before_the_step": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854"
+  }
+ }
+}

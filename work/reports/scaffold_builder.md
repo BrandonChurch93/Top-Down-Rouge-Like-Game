@@ -1,5 +1,340 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 12:15 AM MT: sb10, O1360 THE KEPT RIDE, THE SAVE'S HALF BUILT (8707d525, red first); THE RULING ON O1131 LAID IN CODE (THE STORED WALLET SHOWS)
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** 8707d525c53f14360857548a5a89584c0eb31179 on `agent/signs-b-b319`, six commits over my last (89d0086a). `git diff --numstat 89d0086a 8707d525`: `src/app/save/saves.ts` 95 added, 20 removed; `tests/app/save/saves.test.ts` 205 added, 0 removed; `tests/app/save/tabs.test.ts` 90 added, 12 removed. All three paths are mine. No skip, no todo, no expect of another agent's test moved. Main c0a13e39 is still not merged under (the lead's disk word of 6:26 PM, Dec 9).
+
+### 1. The ruling on O1131: it asked a change of my head, and I made it
+
+- THE LEAD'S WORD (11:44 PM MT, Dec 9, STATED): "YOUR UNKNOWN, ruled from the plan (...H6 l.129, H7 l.131): the stored wallet shows, no change."
+- WHAT THE HEAD DID (MEASURED on 67a96c66, my own tests): a page that could not save and lost its claim kept its memory, so `account()` gave the wallet the store never took (2 where the store held 1). The stored wallet did not show. I read "no change" as "the plan is not changed", not as "the code is right": the code was not what the ruling says. If the lead meant the other, 64c90f55 and 5c57626f are the two commits to turn back.
+- RED (64c90f55, tsc 0): three tests of mine now ask the stored wallet of `account()`; 3 failed, each "expected 2 to be 1".
+- THE CURE (5c57626f): `lose()` and `handOver()` keep memory as an export code before the store is read over it, only on a page that stood under the banner (or whose Retry save was writing); the store is then read as on every page that reads only. A new door, `temporaryExport()`, hands that code; it is null on every other page, null where the code says no more than the store, and gone when the page opens the store again or takes over (H7: "or return to the existing saved profile").
+- EXPECTS OF MY OWN TESTS MOVED, by the ruling: in three tests `account().gold` of that page is asked to be the store's, and the progress the store lacks is asked of `temporaryExport()` where it was asked of `exportCode()`. Each test still asks that progress whole; none asks less.
+- TEETH, each put back byte for byte: every page that loses made to keep a code: the bound "a page that could save has none" red. The code not compared with the store: the bound "nothing beyond the store, no code" red. The code not dropped at `open()`: the first test red.
+- NOT DONE, not my path: no control of the app reaches `temporaryExport()` yet (the row I named to the keeper at 11:13 PM).
+
+### 2. O1360, THE KEPT RIDE, the first half: the body of the run in the save
+
+- WHAT STOOD ALREADY (READ and by the tests that were there): the save keeps the ride from `beginRun` on, takes every checkpoint the rules make (`checkpoint`, `leave`), and a page opened again is offered it (M11, M12.12). The rules' contract names each moment of H2 as a reason (src/sim/contract/types.ts, `CheckpointWhy`: rideStart, beforeHand, beforeChest, afterPick, afterCollect, afterTool, afterRecipe, discovery, bossWarning, bossDeath, runnerExit, revivePrompt, reviveChoice, pause, background, livePlay, end; READ, not run by me one by one). The app hands them over today (src/app/core.ts l.897, l.1765; READ).
+- THE HOLE, MEASURED on 5c57626f by a scratch test and then by the red tests:
+  - in the page that rides, `run()` answered none from `beginRun` on, also after the checkpoint of Pause was in the store. So after Save and leave nothing could show Resume on Title or Main without a reload (G6 l.103).
+  - in a page opened again, `run()` handed the one object `open()` gave. The rules' `resumeSim` steps the state it is given, so that object was the live ride with the reason of an old checkpoint: not what the store held.
+- RED (913ee347, tsc 0): twelve tests, 11 failed, 1 passed (a bound). 6ddbc8b4: one more, 1 failed.
+- THE CURE (7cca4c70, 8707d525), what the save offers now:
+  - `run()`: the ride as a page opened again would read it. What `open()` read, and from then on the last checkpoint the store took from this page; read anew from the record at each call, so the state handed is the caller's own. A checkpoint the store did not take is not offered (G6: "do not claim the run is saved"). A record of another ride than the one under way is not offered as it.
+  - `canResume()`: I1's answer (l.141) for every frame, from one reading for each record. PICK, written at the door: false on a page that reads only and on a page whose loop has thrown (H6 l.129: "starting, resuming ... is disabled there"); `run()` there still says what the store holds.
+  - Save and leave itself needs no new door: `checkpoint(state, why)` with the rules' state of Pause answers `saved`; true, and `run()` is that checkpoint; false, and the last one the store took still stands, the ride still saved (`hasRun()`).
+- THE TESTS, one clause each (tests/app/save/saves.test.ts, the last describe; two in tabs.test.ts):
+  - H2 "Checkpoint at Ride start": the ride just begun is offered at once, as a page opened again reads it.
+  - G6 "Save and leave writes the current paused checkpoint ... without banking or ending anything": offered in the same page, paused, to the hash; wallet and receipts stand.
+  - H4 "Resume restores ...; no offline simulation": taken up from the offer in the same page and resumed, it rides on to the hash of a ride that paused, resumed and never left.
+  - G6 and H4: a ride taken up, ridden on and saved at a later Pause is offered at that later checkpoint.
+  - G6 "If that write fails ... do not claim the run is saved or discard it".
+  - I1 "Do not show Resume if no usable run exists": new profile, settled, discarded, a ride the store never took; and a ride this build may not read (H9).
+  - I1 at every frame: 50 asks cost at most one reading of a record.
+  - H4, the state offered is its taker's own, in the page that saved and in a page opened again.
+  - A new ride begun over a saved one never offers the old ride's checkpoint under the new ride.
+  - H6: a page that reads only is shown the ride and may not resume it; after its Take over it may. A Take over that asks nobody answers with the ride as the store holds it.
+- ONE EXPECT OF MY OWN TEST MOVED, by the order, to a stricter one: tabs.test.ts, J20, asked `run()` of the page that rides to be none; it now asks the rules' last checkpoint, to the hash.
+- TEETH, each put back byte for byte: a record of another ride offered: 1 red. A page that reads only may resume: 1 red. No memo: 1 red. The kind not asked: 2 red.
+
+**MEASURED on 8707d525, niced 15, one at a time, nothing else running beside each, tree clean:**
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app/save`: 9 files passed, 235 tests passed, 0 failed (220 before: 2 for the ruling's bounds, 13 for O1360).
+- `tests/app` without the save folder: 112 files passed, 1,679 passed, 1 todo, exit 0.
+- The quick list (tests/page, tests/core, tests/engine-math, tests/no-clock, tests/scenes/level/standins, tests/tools, tests/doorways, tests/packs/save-ids, tests/packs/rules, tests/data/worked-settings-equal): 69 files passed, 1,028 passed, 3 expected fail, exit 0.
+- In a real browser: `page-check.mjs`, `frozen-tab-check.mjs`, `hidden-page-check.mjs`: each ALL PASS, exit 0.
+- `node tools/skips.mjs --check` PASS.
+- One reading of a ride's record: 0.21 ms for a record of 33,213 letters (three stretches into the first ride, 28 enemies), on this machine. UNKNOWN on a phone, and late in a ride.
+- NOT RUN: the whole `npm test`, the build, `npm run replay`, the gate, old-build-check.mjs.
+
+**NOT DONE in this half, and whose it is:**
+- A NEW RIDE OVER A SAVED ONE IS NOT REFUSED BY THE SAVE. MEASURED (scratch, 5c57626f): `beginRun` over a ride that was saved and not settled writes the new ride over it: rides 2, receipts 0, the old ride gone with no word. G6 asks Abandon-and-ride with its confirmation there. I laid no guard: the app as it stands has no Resume, so every Ride after a reload takes this path, and a save that refused it would leave the new ride unsaved or under the old ride's id. The second half (the app builder's road) closes it: `settle` from the saved checkpoint's gold, or `discardRun`, before `beginRun`.
+- "saved Abandon uses gold in the saved checkpoint" (G6): the gold is in `run().state`; the reckoning of the retained gold is the rules' and the app's. `settle` with no ride stepping in the page is held by a test that was there (saves.test.ts, "a ride is saved from its start until it is settled or discarded").
+- H4's world on Resume (enemies at the edge, the boss's warning again, the Runner's budget) is the rules' `resumeSim`: I measured one ride of half a stretch, with no boss in it, to the hash, and nothing more.
+- The second half: Title, Main, the Resume panel, Pause's Save and leave (src/app/core.ts and the binders). I asked nothing of core.ts.
+
+Free disk 3,620 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; the lined well (d80a2107) waits on the painter's line; no gate until the lead names a head.
+
+## Dec 9, 2026, 11:13 PM MT: sb9, O1131 TAKEN AS MY OWN PICK AND CURED (67a96c66, red first): A PAGE THAT COULD NOT SAVE KEEPS ITS TEMPORARY PROGRESS WHEN ITS CLAIM GOES
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** 67a96c66fba7930606aed8ffb4fa001aec0bf70e on `agent/signs-b-b319`, two commits over my last (cd06a242): 3bfa4d0a (red), 67a96c66 (the cure). `git diff --numstat cd06a242 67a96c66`: `src/app/save/saves.ts` 29 added, 4 removed; `tests/app/save/tabs.test.ts` 60 added, 0 removed. Both paths are mine. No expect of another agent's test moved, no skip and no todo added. Main c0a13e39 is still not merged under (the lead's disk word of 6:26 PM).
+
+**Why this row.** The keeper's rev 230 (8489affb, read with no pack) lists two rows of mine that wait on nothing, O1110 and O1968, and both were dealt with before that rev was read (cd06a242, taken by the lead at 10:32 PM). Of my other 20 rows one named nobody to wait on: O1131, "UNKNOWN: whether it is owed: V1 names it not ruled and asks nobody". Under rule 24 I took it as a question inside my own piece and answered it by a measure.
+
+- THE CASE: a page holds the claim, its store stops taking writes in the middle of its session (banner, memory ahead of the store), and another page takes the profile by Take over.
+- WHAT I MEASURED on cd06a242 (the two tests of 3bfa4d0a, red): the page went to "elsewhere" and wrote nothing, which holds; and it read the store over its memory, so the wallet it held beyond the store was gone (expected 2, got 1), and its export code was the stored profile's. Both tests failed at that line and at no line before it.
+- THE PLAN (exact-rules l.131, H7, READ): "If shared progress changed while blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing saved profile." So the row is owed: nothing was overwritten, but the temporary progress was thrown away with no export left to offer.
+- A NEIGHBOUR ALREADY DECIDED THE SAME WAY: `handOver` (the page that hears the asking and cannot save) lets the claim go and keeps its memory for the export; tabs.test.ts holds it. The page that did not hear got the other treatment only because it slept.
+- THE PICK (written at `lose()` in saves.ts): a page that stood under the banner when its claim went is not read again from the store. It reads only and writes nothing, as every page that lost the claim; its memory and its export stay; `open()` or a Take over is the return to the saved profile. A page that could save is read again, as before.
+- THE TENSION I DID NOT RESOLVE BY RULE, ONLY BY PICK: H6 (l.129) gives a page that reads only "the last saved menu and settings" and disables "exporting new progress" there; it names no page that could not save. I held H7 for that page, as `handOver` does.
+
+**The chain:**
+- 3bfa4d0a, red, tsc 0: two tests, 2 failed. (1) the claim taken from a page that sleeps under the banner; (2) the same found at a write: the page hears neither the asking nor the browser's word, its store answers again, and Retry save finds the claim gone (answer `saved false, why held`).
+- 67a96c66, the cure: `lose()` notes whether the page could not save (status "cannotSave", or Retry save writing memory after the store answered again); where it could not, the store is not read over memory. Both tests green.
+- TEETH, each put back byte for byte: every page made to keep its memory: 2 older tests red (addendum 012 rule 6 beside J20; the suspended old tab), so the bound "a page that could save is read again" is held by tests that were there. The Retry half taken out: test (2) red, test (1) green.
+
+**MEASURED on 67a96c66, niced 15, one at a time, nothing else running beside each:**
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app/save`: 9 files passed, 220 tests passed, 0 failed (218 before, plus the two).
+- `tests/app` without the save folder: 112 files passed, 1,679 passed, 1 todo, exit 0.
+- The quick list (tests/page, tests/core, tests/engine-math, tests/no-clock, tests/scenes/level/standins, tests/tools, tests/doorways, tests/packs/save-ids, tests/packs/rules, tests/data/worked-settings-equal): 69 files passed, 1,028 passed, 3 expected fail, exit 0.
+- In a real browser: `node tests/app/save/page-check.mjs` ALL PASS, exit 0; `frozen-tab-check.mjs` ALL PASS, exit 0; `hidden-page-check.mjs` ALL PASS, exit 0. The last two were not run for cd06a242; they are run here because the cure stands on the path of a lost claim.
+- `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole `npm test`, the build, `npm run replay`, the gate, old-build-check.mjs.
+
+**NOT DONE, and whose it is:**
+- The app does not offer the export on such a page. READ on my head: `src/app/trouble.ts` gives status "elsewhere" the banner `other_tab` (Take over), and `src/app/core.ts` l.1598 refuses the Settings export where the page reads only. So the save now keeps the temporary progress and its code, and no control of the page reaches it. That is not my path; one line to the keeper names it as a row.
+- UNKNOWN: whether Brandon wants that page to show its own unsaved wallet or the stored one while it reads only. The pick shows its own, as the neighbour does.
+- A Take over from that page returns it to the stored profile with no question asked: the temporary progress is then gone. H7 names that return as one of the two offers; nothing asks the player which.
+
+Free disk 3,625 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 with the lead; the lined well (d80a2107) waits on the painter's line; no gate until the lead names a head.
+
+## Dec 9, 2026, 10:23 PM MT: sb7, THE TWO ROWS THAT WAIT ON NOTHING: O1110 CURED (08a91835, red first), O1968 DONE AND RIDING B2
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** 08a9183545140af56507cc83b74ce2f49cfdf5db on `agent/signs-b-b319`, three commits over my last (98c359f0): a60b0637 (red), 1c4105a7 (the cure), 08a91835 (the bound of the cure, a test). `git diff --numstat 98c359f0 08a91835`: `src/app/save/saves.ts` +22 -2, `tests/app/save/hiding.test.ts` +93 -0; both mine. Main c0a13e39 is NOT merged under (the lead's disk word of 6:26 PM); the two files equalled main c0a13e39's before my cut (by blob hash), so a merge meets no line of mine.
+
+### 1. O1110 (OWED rev 227, mine by rule 24): my pick of Dec 4 had a hole, and I changed it
+
+- WHAT I FOUND TODAY, by a scratch test on 98c359f0 (not committed). A store as a page between pages left it (token, the account under the token's name, the plain name's record that is no account), opened by a page with one writer (a browser that gives no locks or no line):
+  - it read "invalid", wrote nothing, and a page between pages after it found the profile whole (wallet and ride). That half of the pick held.
+  - THE HOLE: the player's explicit reset (H9) wrote a new profile under the plain name; the next page between pages showed the profile from before the reset and wrote the record that is no account over the new one. Everything earned since the reset was gone, with no word. Delete save and a confirmed import go the same way (READ from the code, not run). My report of 3:43 PM said "the reset is the player's" and "to leave it and say so loses nothing": the second was wrong.
+- THE NEW PICK (written at the head of saves.ts and at `readStore`): where the store's token names a holder whose own name holds an account, whole or torn, the one writer goes on as that holder: it reads and writes under that holder's names and writes no token. Ground: addendum 021, rule 1, "No page reads an account under any name but the one that the store's token names"; its rule 10 asks nothing new of one writer and has no line on a store that names a holder. Where the token is of a build older than the addenda, or its holder kept no account under its name, the one writer stands on the plain name as it did.
+- WHY THIS AND NOT A REMOVAL AT THE RESET: nothing is removed, nothing is shown as unreadable that can be read, and what the one writer saves is what the next page between pages brings.
+- RED FIRST (a60b0637, tsc 0): two tests of a new describe in tests/app/save/hiding.test.ts, 2 failed: the first on `local: 'invalid'` where 'loaded' is asked, the second on the account's names left after a Delete.
+- THE CURE (1c4105a7): both green. THE BOUND (08a91835): a third test, green at its birth since it holds what did not move; its control, the cure made to follow any token that names a page: that test red (1 failed, 2 passed), put back byte for byte.
+- A page between pages runs the line it ran before: the new lines stand under `tabs === undefined` (READ from the diff).
+
+**MEASURED, niced 15, one at a time:**
+- On 08a91835: `npx tsc --noEmit -p .` exit 0; `tests/app/save` 9 files passed, 218 tests passed, 0 failed; `node tools/skips.mjs --check` PASS (no skip or todo added).
+- On 1c4105a7's tree (the same src; 08a91835 adds one test alone): `tests/app/save` 9 files, 217 passed; `tests/app` without the save folder 112 files passed, 1,679 tests passed, 1 todo, exit 0; the quick list (tests/page, tests/core, tests/engine-math, tests/no-clock, tests/scenes/level/standins, tests/tools, tests/doorways, tests/packs/save-ids, tests/packs/rules, tests/data/worked-settings-equal) 69 files passed, 1,028 passed, 3 expected fail, exit 0; `node tests/app/save/page-check.mjs` (real tabs, the browser's own storage) ALL PASS, exit 0, its 500 takings among them.
+- NOT RUN: the whole `npm test`, the build, `npm run replay`, the gate, old-build-check.mjs, hidden-page-check.mjs, frozen-tab-check.mjs.
+- STILL UNKNOWN: whether any browser a player has gives locks and a line at one launch and none at a later one on the same store. Not measurable here.
+- NOT CURED, and said: a store that could not be read at launch and answers later; Retry save there reads the plain name and answers "moved" (nothing written), as before; opening the stored profile again then follows the new pick.
+
+### 2. O1968 (OWED rev 227): done on my side, nothing more to cut
+
+- The cure is 27bc4931 (red 2f8e550f), reported at 3:43 PM; it rides B2 in the tools builder's 8d0ac5e0 (the lead's word of 6:26 PM, STATED). It is not on main c0a13e39: `src/sim/boss/bombardier-la6.ts` there is another blob than mine.
+- The one file's run the row names: J2's `tests/sim/boss/bombardier-ring-wall.test.ts` holds no `continue` and no todo any more (read on my head; the same blob at 27bc4931), and it passed in the whole of tests/sim/boss on 27bc4931 (302 files, 0 failed, 3:42 PM). The row closes when B2 lands.
+
+Free disk 3,645 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 with the lead; no gate until the lead names a head.
+
+## Dec 9, 2026, 7:34 PM MT: THE LINED WELL ON SETTINGS (settings.172) HANDED TO G2; IT DOES NOT RIDE HIS HEAD YET, FOR A FAULT OF THE LOOK I MEASURED
+
+MANIFEST not moved (equals main c0a13e39's). Stored rides not moved (replays/, judged/).
+
+**The sha:** d80a210782259f7968a73c575c156d3b51378e15 on `agent/signs-b-b319-well` (pushed), over G2's 2f66ce1ec8a26e0f7349ca94ae99a14acc110026 (which holds KIT 121 b5ff7055 and main c0a13e39). `git diff 2f66ce1e d80a2107` is five files: `src/ui/lined-well.ts` (new), `tests/ui/binders/g2-lined-well.test.ts` (new), `src/ui/binders/settings.ts` (+3: import, call, one comment sentence), and the lines G2 lent at 7:08 PM in `tests/ui/binders/settings.test.ts` (import, helper `asLaid`, l.158, 173, 174, 192, 323) and `tests/ui/binders/settings-packs.test.ts` (import, helper, l.64). No rebase, no force; merges with `-X no-renames`.
+
+**The chain:** 2f2e73c1 red first (the module lays nothing: clause A red, "210 wells of 210 files; 840 faults") -> 6a89cd57 the cure -> a83d8ba0 merge of the kit's b5ff7055 -> 14d7edf7 the stand-in row out, clause A on the committed register -> 376c08ff the lent lines (G2's 5 tests red on 14d7edf7, green here) -> d80a2107 merge of G2's head.
+
+**THE FAULT, said first to G2 (MEASURED on the stills of d80a2107, computer window 1920 x 1080, 1 px per unit, software drawing):** the top line of the well's rim is all but lost. File `src/ui/layouts/settings/group_display_computer.json`, element `display well`, box [610.0, 234.5, 1042.0, 701.0]. Column x 1131: y 234 before (100,78,35), after (34,29,26); y 235 before (23,18,15), after (36,27,13). Bottom y 935 after (105,81,32); left x 610 after (119,91,35); right x 1651 after (119,92,36): those three stand. iPad and sideways phone: all four sides stand. The piece's bright ink is 2 px of its 3 px per pt (rows (128,98,34), (147,112,39), then (64,48,17)): 0.93 px on the computer. Of the 62 computer wells of Settings, 41 have the top alone on a half unit, 18 top and bottom, 3 neither; every left and right is whole. READ, not measured: the slices are drawn at 1.4/3 with linear sampling and nothing lays the frame on whole px; the px centre 234.5 lies on the frame's edge and is not filled.
+
+**G2's call, 7:20 PM MT (STATED by him):** the well does not ride this head; it rides his next one with the painter's line (a nine-slice frame laid with its four edges on whole px, `src/ui/paint.ts`, the screens app builder's, his reckoning about 11:30 PM MT). My sha stays as it is; the lent lines stay lent; nothing of the piece is cut again. The figures went to the screens app builder direct at 7:34 PM.
+
+**MEASURED on d80a2107 (niced 15, one at a time):**
+- `npx tsc --noEmit -p .`: exit 0.
+- vitest of 6 files (g2-lined-well, settings, settings-packs, g2-pointed-rule, world/kit ui_kit.let_go, ui_kit.hands): 6 passed; 39 tests passed, 0 failed.
+- `node src/ui/carry-layouts.mjs --check`: exit 0 (1104 layouts, 0 copies differ).
+- `node tools/skips.mjs --check`: exit 0, PASS.
+- `npm run build`: exit 0 (1013 files, 150.72 MiB).
+- The named run (`tests/ui/binders tests/ui/fit tests/world/kit tests/tools/parts-screens.test.ts`; beside it only two short reads of files): Test Files 1 failed | 177 passed (178); Tests 2 failed | 1316 passed | 20 expected fail | 1 skipped (1339). The two reds are the kit's known two of `tests/ui/binders/codex_bestiary.test.ts` (l.356, l.540), G3's cure, not touched.
+- Teeth: the one call out of the binder, clause A red again (840 faults); taken back, tree clean.
+- Clause A on COMMITTED: 284 files of Settings, 210 wells (computer 56, ipad 74, upright_phone 0, sideways_phone 80), 0 faults.
+- NOT RUN: the whole `npm test` (the rule of the hand-in).
+
+**The sheet (not committed, 905,619 bytes, 2000 x 1608):** Title -> settings -> `.group_display`, before | after in wide, ipad, phoneUpright, phoneSideways. The script proves the pairs: wide 579,808 px differ (box 1043 x 702), ipad 1,115,795 (1362 x 1040), phoneSideways 990,970 (2091 x 557), phoneUpright 0 px differ (no well there).
+
+**Picks:** (i) no colour typed in src: a well by code is known by its form (box, fill, stroke; no part, picture, kids or words) and its name's last word; the test knows it by the ink of the piece's record. (ii) the box is kept, so the rim lies inside it. (iii) the computer's radius 5.5 units is the same 4 pt. (iv) rows over a well are siblings, untouched. (v) the packs' Settings files go through the same binder; my test reads `carried` alone. (vi) the register's row has its middle its own and no floor, so the painter lays no floor.
+
+**A word of mine put right:** I wrote to G2 that the rim grows to 1 pt; MEASURED, its bright ink is 2/3 pt.
+
+**Disk (MEASURED):** 4,053 MB -> 3,550 MB over the merge of the kit's head; 3,515 -> 3,425 over the merge of G2's head; 3,665 MB at this writing. Never under 1,500 MB.
+
+**Owed still:** warlord-la8.ts back after J2's child; O1360 with the lead; no gate until the lead names a head.
+
+## Dec 9, 2026, 5:58 PM MT: A RED OF MINE ON 8644a272 CURED BY THE TOOLS BUILDER, MERGED UNDER; THE LINED WELL PREPARED
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/).
+
+**1. The red (the landing builder's mail of 5:51 PM MT, on a dry join for B2).** MEASURED by him on 8644a272 and by me
+on the tree of 2fbcdad8 (8644a272 + one report commit): `node tools/skips.mjs --check` exit 1, 137 places, 138 rows,
+"1 listed and gone": the it.todo of tests/sim/boss/runner-la7.test.ts "by the plan's own number:
+horsethief.shadow_head_L ...". THE FAULT IS MINE: 2f25c016 (O264) took the dead todo out of the test and I did not run
+skips --check before the hand, so its row stood on in tests/tools/skips.list.ts (the tools builder's file).
+**The cure is the tools builder's hand** (his mail of 5:53 and 5:57 PM MT): 8d0ac5e07f6a06956acfe8a584a42439e3f5d1fd
+(agent/tools-skips-b319), one child of 8644a272, that one row out and nothing else. I cut none.
+**Merged under this branch** (git merge, no rebase): e11a6024ec3b9727edac1cacb156b64781f0ff35 = 2fbcdad8 + 8d0ac5e0.
+MEASURED on e11a6024: skips --check exit 0 ("PASS: the kept list holds every one", 137 places); tsc --noEmit 0;
+vitest tests/tools/skips.test.ts tests/sim/boss/runner-la7.test.ts 2 files, 45 passed, 1 todo, 0 failed.
+NOT RUN on e11a6024: the whole npm test (no owner runs it before a hand).
+WHAT I HOLD FROM IT: skips --check is run before every hand of mine that adds or lifts a skip or a todo.
+
+**2. The lined well on Settings (R55, lent to G2; his word of 4:44 PM MT).** PREPARED, NOT YET HANDED: it waits for the
+kit builder's first sha of KIT 121 that holds `well.lined` in the committed register (asked 4:47 PM MT, not answered).
+Side branch agent/signs-b-b319-well (pushed; this report is not on it): 31c61354 (G2's ee0d10a9 merged under aee6f02c)
+-> 2f2e73c1 RED -> 6a89cd574460c9b877e39aa661fec15f4ca2ea98 the cure.
+- Paths: NEW src/ui/lined-well.ts, NEW tests/ui/binders/g2-lined-well.test.ts, and two lines + one comment sentence
+  lent in src/ui/binders/settings.ts. No carried json, no kit file, no other file of src/ui.
+- MEASURED on 2f2e73c1: clause A red ("210 wells of 210 files; 840 faults"), 1 failed, 2 passed; tsc 0.
+- MEASURED on 6a89cd57 (niced 15, nothing beside): tsc --noEmit 0; vitest tests/ui/binders tests/ui/fit tests/world/kit
+  tests/tools/parts-screens.test.ts 169 files passed, 1279 passed, 20 expected fail, 1 skipped, 0 failed (819 s);
+  node src/ui/carry-layouts.mjs --check exit 0 (1104 layouts, 0 copies differ); npm run build exit 0 (1008 files).
+- Counts, read by the test from the files: 284 carried files of Settings hold 210 wells by code (computer 56, ipad 74,
+  upright_phone 0, sideways_phone 80).
+- A STAND-IN stands in the test until the kit's sha: `vi.mock` of src/ui/kit-register = COMMITTED plus the row read
+  from the piece's record. Until the committed register holds the row the page lays nothing new (clause B).
+- PICKS: (i) src types no colour: a well by code is known by its form and by its name's last word being the row's first
+  word; the test knows it by the ink of the piece's record. (ii) the box is kept, so the rim lies inside it. (iii)
+  MEASURED from src/data/ui/rules.json: the computer's radius 5.5 is the same 4 pt (1.4 units per pt); its rim grows from
+  1 unit to the kit's 1 pt = 1.4 units. (iv) rows over a well are siblings and are not touched. (v) the packs' Settings
+  files (src/packs/layouts) are NOT COVERED by the test.
+- The sheet's script (outside the repo, not committed) is written and tried: the Title, Settings, Display, four windows,
+  ten draws 500 ms apart; it lays no sheet where a pair with a well does not differ. STILLS OWED after the kit's sha.
+- OWED: merge the kit's sha under, the stand-in out (A on COMMITTED), measure again, the sheet, ONE sha to G2.
+
+## 4:21 PM MT, Dec 9: `divider.plain` TAKEN TO BIND by the kit builder; the folder alone on a side branch for his merge: 5d69eb42 on agent/signs-b-b319-rule over aee6f02c
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved.
+
+- THE KIT BUILDER'S WORD of 4:20 PM MT (STATED): divider.plain at 4d9fc696 is "TAKEN TO BIND as it is (the spindle, cut at 920, rows 54 to 97, caps [6, 6])"; my two warnings (a spindle, not an even line that fades; its gold lit far brighter than #8b6a25) and my read of the heights go with the row to the screens helpers and the lead. The piece stays a working picture, not approved.
+- HIS ONE ASK: he takes the hands' pieces by merge, and 4d9fc696 stands over the Citadel's Slam (2f8e550f, 27bc4931, 7cb4f983), which rides B2 by itself; so one commit that holds the folder alone over aee6f02c.
+- DONE: 5d69eb422d4022d17dd10a9e152f8a625bf9cf15, pushed as the new branch agent/signs-b-b319-rule (a new name; no branch deleted, none forced); its one parent aee6f02cab3cb55f26c7aae4286dc075ac94d695. It adds the 8 files of assets-src/ui-kit-hand/divider.plain/ and nothing else (`git diff-tree`: 8 added, no other line; GitHub's compare: ahead 1, behind 0, 8 files). The folder's tree is bd348423 there and at 4d9fc696: byte for byte the same. divider.plain.png read back by gh api at 5d69eb42: sha256 c2afc1c7...d5e7b9, as handed in.
+- HOW: by git's tree tools (mktree, commit-tree), no checkout; agent/signs-b-b319 did not move by it. That branch holds no report change: this file's one history stays on agent/signs-b-b319.
+- NOT RUN on 5d69eb42: nothing. The piece's measures stood on 4d9fc696; between aee6f02c and 4d9fc696 the only other paths that differ are bombardier-la6.ts, its test and this report, none read by make.py or look.py.
+- Free disk 4,093 MB.
+
+## 4:06 PM MT, Dec 9: O264 (the Horse-Thief's shadow on the data's own number): 2f25c016 on agent/signs-b-b319 over main 988badfc; O705 read: all four of it are on main
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. O264 (OWED rev 219: "the `it.todo` at l.479 of tests/sim/boss/runner-la7.test.ts still stands")
+
+- THE HEAD MEASURED: 2f25c016728a6c5e13dae4a78d4a30f5a84927ea = 74cde1e6 (divider.plain and its report, over main 988badfc) + one commit, tests/sim/boss/runner-la7.test.ts alone. The commit after it holds this report alone. Main read by ls-remote at 4:05 PM MT: 988badfc.
+- WHAT STOOD: the data names `horsethief.shadow_head_L` since DV16 (src/data/settings.json l.3454), so (1) the stand-in of l.36 (`herald.stilt_gap_L`) never stood (the helper stands in only for a name the data lacks); (2) the block under `if (unnamed(HEAD))` at l.477 was never declared: its `it.todo` doubled the named test of the value (l.160, which runs), and its one test, what the signature does on a data set with no such name, never ran.
+- WHAT I DID, in the one test file: the stand-in out (every test reads the data itself); the todo out; the block's test made LIVE on the data with that one name taken away (a stage of the test: asked for the name, it throws), under "Pin the Shadow, on a data set that names no length of the head". NO EXPECT MOVED: the three expects of that test are word for word as they were; the named test of the value is as it was but for reading the same data by default.
+- COUNTS of the file: before (7cb4f983's file) 30 passed, 1 todo of 31; after 31 passed, 1 todo of 32. The one todo left is another matter (l.465: the hounds' copies cannot be pinned, the hounds' land rule). Nothing loosened: one test more runs.
+- THE NEW LIVE TEST HAS TEETH (MEASURED, on a change never committed and put back): with the line of src/sim/boss/runner-la7.ts that returns when the data holds no name for the head taken out, that test fails (1 failed, 30 passed, 1 todo). src/ is not moved by this rev.
+- ON 2f25c016, niced 15, one at a time, nothing beside: `npx tsc --noEmit` exit 0; tests/sim/boss/runner-la7.test.ts 31 passed, 1 todo; with runner-la8 and skylord-la7: 3 files, 129 passed, 2 todo, 0 failed.
+- NOT RUN: tests/sim/boss whole on this sha (last whole on 27bc4931: 4,994 passed, 0 failed; since then one test file moved), the whole `npm test`, replay, the build, the gate. STORED RIDES: no source of the game moved, so none can.
+
+### 2. O705 (OWED rev 219: "V1's own: the row's NOT DONE"): read, nothing left to build
+
+- The row's four things, each ON MAIN 988badfc (by ancestry, `git merge-base --is-ancestor` exit 0, and by the file on this tree):
+  - B333, the tell of Pin the Shadow with no hazard: src/sim/boss/runner-la7.ts l.161; its test tests/sim/boss/runner-la7.test.ts l.510. In c9ed4e23, under main.
+  - B404, the tell of Rails with no hazard: src/sim/boss/runner-la8.ts l.378; its tests tests/sim/boss/runner-la8.test.ts l.872 and l.895. In c9ed4e23, under main.
+  - B314 and its end `cloudGone`: src/sim/boss/skylord-la7.ts l.147 and l.162; tests/sim/boss/skylord-la7.test.ts from l.587. 7ac8b716, under main.
+  - B319, the stronger Moth's eyes at key 3: src/sim/boss/skylord.ts l.69 and skylord-la7.ts l.129; tests from l.487. 8d7daac5 and 5ac77007, under main.
+- tests/sound/owed.json on this tree names none of B333, B404, B314, B319. The three test files run green here (above).
+- NOT MINE AND NOT READ: the acted rides of the sound's agent for these senders (row O821, S1's).
+
+Free disk 4,104 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 waits on the lead; no gate before the lead names a head. Of the keeper's rows of mine that wait on nothing, none is left unread: O264 (this rev), O705 (read), O1110 (written), O1389 (read), O1968 (taken for B2).
+
+## 4:01 PM MT, Dec 9: `divider.plain`, THE PLAIN RULE WITH NO STAR, for the kit builder (KIT 121): 4d9fc696 on agent/signs-b-b319 over main 988badfc; O1389 read
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. The piece (the kit builder's order of 3:56 PM MT; the look sample's lines defeat.98, victory.103, evolve_fuse_choice.146)
+
+- THE HEAD MEASURED: 4d9fc696159be9f90c26bd2b460090b9b64261e1 = 7cb4f983 (O1968, over main 988badfc) + one commit, the folder assets-src/ui-kit-hand/divider.plain/ alone. The commit after it holds this report alone. Main read by ls-remote at 4:01 PM MT: 988badfc.
+- WHAT IT IS: part `divider.plain`, file divider.plain.png, PNG, RGBA, 1840 x 44 px, a PLATE, caps [6, 6] (the arm's own left cap, read from the kit's row), status "not approved". A WORKING PICTURE: not called finished before Brandon approves the look sample.
+- HOW (his pick (3), kept): the kit's divider.arm (assets-src/ui-kit/pieces/divider.arm.png, 961 x 155, sha256 8d7a4165...17306f, held in the record) cut at COLUMN 920 and the columns 0 to 919 mirrored left to right and joined. Nothing scaled; px for px the arm's but for the cut. Each column equals its mirror, so the join has no step of its own (the step across the join is 0 by construction).
+- WHY 920: the largest column-to-column step of the arm is at column 945 (21.54, the mean change of a px between two columns: the notch). Read leftward from it, the first column whose step is no more than 0.15 of that is 927, so the notched end begins at 928; the cut lies 8 columns before it. The step at the cut is 1.46; the largest step among the kept columns is 2.57. His read was "near column 950" for the outline; the facet of the notch begins about 20 columns earlier.
+- ROWS (his (4)): rows 54 to 97 of the arm, 44 rows, one run: the rows in which a kept px has an alpha of at least 0.1 of the whole. His read was drawn rows 45 to 154 at any alpha above nil; the rows cut away hold the arm's soft shadow alone.
+- THE MIDDLE, for the composer (in px from the picture's top edge, at the rule's middle column): the whole body (alpha at least 0.5: the gold and the dark line round it) rows 0 to 42, its middle at 21.5; the lit gold (colour at least 0.5 of the column's strongest) rows 5 to 33, its middle at 19.5, 29 of 44 px = 0.6591 of a box's height. The picture's own middle is 22. At the cap (column 6) the body and the gold are rows 19 to 26, middle 23.0. So a box centred on the hairline puts the body within 0.5 px of 44 of it, and the lit gold 2.5 of 44 above (0.06 of the box's height).
+- MY PICKS, each said in make.py and held in make.json: (a) the cut by the largest step and `still_share` 0.15, `clear_px` 8; (b) `row_alpha_share` 0.1; (c) the body at `solid_alpha_share` 0.5, the gold at `gold_chroma_share` 0.5; (d) --check compares the px and the record as written, not the PNG's bytes (the px sha256 is in the record: 276f3714...1bc004).
+- THE SCRIPT reads no clock and no random number; it holds its numbers in make.json. `python3 assets-src/ui-kit-hand/divider.plain/make.py --check`: PASS on 4d9fc696. make.py and look.py run again on the commit: `git status` empty (the PNG, the record and both sheets byte for byte).
+
+### 2. The look (his (6)); two sheets under proof/, looked at by me whole and in parts: no word clipped, none over another
+
+- WHAT IS LAID: the layout's own element, by name, of defeat_boss_ring, victory_weapon_revealed and choice_two_changes in each shape, at the shape's px per pt (src/data/ui/rules.json), on the kit's floor.iron at that scale. Widths: computer 596.5, 800.5, 369 pt = 596, 800, 369 px; ipad 352, 415.5, 278.5 pt = 704, 831, 557 px; sideways phone 263.5, 309, 330 pt = 790, 927, 990 px; upright phone 295, 295, 207 pt = 885, 885, 621 px. BY CODE: the element's own fill, 1 pt high. THE PIECE: a plate as src/ui/kit-register.ts `lay` lays one, in a box 2, 3 and 4 pt high, the box's middle on the hairline's to the whole px.
+- THE CLOSE SHEET: the left tip and the middle of the Defeat rule in each shape at 300 percent; on the computer a second way too (a linear sampler with no smaller copies), the other bound of what the engine can draw.
+- WHAT I SEE (a look, mine): at 2 pt it reads as a rule in all four shapes; at 3 pt as a rule with weight; at 4 pt the middle reads as a bar (12 px on the phones). The piece is a spindle: thickest in the middle and thin at both tips over its whole length, not an even line that fades at its ends; and its gold is lit far brighter than the hairline's #8b6a25. On the computer a box 2 pt high is 2 px for 44 rows of picture.
+- NOT MEASURED: how the engine reduces a 44 px picture to 2 to 12 px (the sheet reduces by whole areas; the linear sampler at 4 px on the computer shows the tip dark and broken, so a reduction with no smaller copies would not do); no screen of the game was opened; the Evolve or Fuse card's own face (the look stands on floor.iron throughout).
+
+### 3. Measured on 4d9fc696, niced 15, one at a time, nothing beside
+
+- `npm run -s marks`: PASS, exit 0: 1163 pictures read (1138 named by a row, 25 with no row), the same counts as on aee6f02c before this folder: marks does not read assets-src/ui-kit-hand/.
+- `npm run -s art -- --check`: exit 0. `npx vitest run tests/tools/marks.test.ts tests/tools/after-push.test.ts`: 2 files, 83 passed, 0 failed.
+- NOT RUN: tsc (no .ts moved), tests/sim, the whole `npm test`, replay, the build, the gate. NOT TOUCHED: kit.json, binds.json, pipeline/art/ui_kit.*, public/assets/ui, src/, ASSETS.md (no row from me: the lead's pen).
+
+### 4. O1389 (OWED rev 219)
+
+- 4d30ea5fd4f390d489583c65d2785d503664d20b IS under main 988badfc: `git merge-base --is-ancestor` exit 0. Nothing more is owed by me on that row; one line goes to the mapper.
+
+Free disk 4,104 MB. STILL OWED BY ME: O264 and O705 next; warlord-la8.ts back after J2's child; O1360 waits on the lead; no gate before the lead names a head.
+
+## 3:43 PM MT, Dec 9: O1968, THE CITADEL'S SLAM THAT ENDS IN THE KEG LOB: 27bc4931 on agent/signs-b-b319 over main 988badfc; the kit builder took `well.lined`; my pick of O1110 written
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. O1968 (the mapper's row, OWED rev 219; my own word of Dec 7: taken up when a main holds J2's seam)
+
+- THE HEAD MEASURED: 27bc4931c44dfc7fef60e8152ea7110eeda00cce = aee6f02c (sb1, over main 988badfc) + two commits: 2f8e550f (red) and 27bc4931 (the cure). The commit after it holds this report alone. Main read by ls-remote at 3:42 PM MT: 988badfc.
+- WHAT IT DOES, in my two files only: src/sim/boss/bombardier-la6.ts, the one answer of `before` where the Hammer Warden's walk in has used its ticks and he still stands too far out for the plus: `{ plain: true }` where `{ skip: true }` stood, and the words above it. The role's seam (J2's, bombardier.ts `before`, on main since T58) then throws the Keg Lob in the Slam's place (ENEMIES-bosses.md l.144, l.145), as the role's own walk before a Powder Ring ends (O1807). No path of the roles' builder is touched.
+- RED FIRST, one clause, one test (2f8e550f): "a walk in that does not arrive ends in the Keg Lob": the first loop against a Hammer Warden held at the wall locks lob, roll, lob and the second lob, roll, ring. Red before the cure: 1 failed, 43 passed of 44 (the first loop locked lob, roll alone). With the cure 44 passed.
+- NO EXPECT MOVED: the titles of two tests of mine now say what follows the wait (the plain attack in the Slam's place); their expects stand as they were and pass.
+- ON 27bc4931, niced 15, one at a time, nothing beside (3:25:47 to 3:42:25 PM MT): `npx tsc --noEmit` exit 0; tests/sim/boss whole: 302 files (297 passed, 5 skipped), 5,044 tests: 4,994 passed, 0 failed, 40 skipped, 10 todo, exit 0, 755 s; the quick list (tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 76 files passed, 1,249 tests: 1,246 passed, 3 expected fail, exit 0, 144 s.
+- NOT RUN: the whole `npm test`, `npm run replay`, the build, any play, the gate. STORED RIDES: no file of replays/ or judged/ is named for land 6 (6 files of replays/ and 15 of judged/ read by name, 0 with `la6`), and this signature is the Citadel's alone; so none can reach the line. STATED from the names, not played.
+
+### 2. sb1 closed on my side
+
+- The kit builder's word of 3:27 PM MT (STATED): `well.lined` at aee6f02c is "TAKEN TO BIND as it is, no change asked"; my picks (a) to (g) stand; no row of ASSETS.md from me ("the lead's pen"); he binds it in KIT 121 with the sha256 held by a test. The piece stays a working picture, not approved.
+
+### 3. O1110 (OWED rev 219: mine by rule 24, "his pick standing, and he builds on it and writes it in his record")
+
+- THE PICK, as I wrote it on Dec 4 and keep it: a page with one writer on a store whose plain name holds a record that is no account reads it as invalid, writes nothing over it, and the reset is the player's (H9). NOTHING IS BUILT FOR IT.
+- THE REASON: no shipped page meets it (every shipped page claims between pages), and no tool opens such a store (MEASURED by search on Dec 4, agent/signs-b 1d904b13; not searched anew today). To write over a record the page cannot read would lose a player's save on a guess; to leave it and say so loses nothing.
+- LEFT UNKNOWN, and not measurable on this machine: a browser profile that gave the locks and the channel at one launch and gives none at a later one. If a tool or a page ever keeps a profile between runs, the row opens again.
+
+### 4. Said to others today
+
+- The capture builder (3:22 PM MT): I know no reason against `--disable-accelerated-2d-canvas` beside SOFTWARE_ARGS of tools/browser.mjs alone; three things I know, none a no (stored sha of stills may move once since the game's words are a 2D canvas; tests/app/hidden-page-check.mjs holds its own copy of the launch words; the first whole gate after it is its first measure across the phases).
+- STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 waits on the lead's word; no gate before the lead names a head. Free disk 4,116 MB.
+
+## 3:21 PM MT, Dec 9: sb1, THE LINED WELL OF SETTINGS AS A KIT PIECE: `well.lined`, f7488ac8 on agent/signs-b-b319 over main 988badfc; a working picture, NOT APPROVED; and what was left of Dec 7
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main 988badfc's, by `git diff --quiet`).
+
+### 1. The piece (the lead's order sb1 of 3:02 PM MT, under rule 24 as a hand of the kit builder; his words of 3:07 PM MT)
+
+- THE HEAD: f7488ac8a80214cd9ee12422dc9732490614e899 = 3dea7cf0 + main 988badfcc1f3260a6bc346f61221a67cef699955 (T61, fetched by its full sha at 5,204 MB free; `git merge --no-ff`, a428e03a, no conflict, its tree equal to main's) + ONE commit: the folder assets-src/ui-kit-hand/well.lined/ (8 files, nothing else of the tree). The commit after it holds this report alone.
+- WHAT IT IS: part `well.lined`, a FRAME of nine parts, `well.lined.png` (PNG, RGBA, 100 x 100 px = 2 x 18 + a run of 64 each way), slice 18 px on the four sides, painted at 3 px per pt, so `slice_pt` 6. The middle its own, one flat field. The record `well.lined.json` is written by the script and says what the binder needs (part, file, kind, size, slice, slice_pt, middle) and what the piece was read from.
+- BY SCRIPT, NO GENERATED TAKE: `make.py` reads no clock and no random number; its numbers are in `make.json` beside it or read from the repo by name. `--check` writes nothing, makes the picture and the record again and compares (the picture by its px: size, mode and every px; the record as written).
+- READ FROM: the element `display well` of src/ui/layouts/settings/focus_group_tab_sideways_phone.json (`fill` rgba(12,9,6,.55), `stroke` rgba(181,138,46,.45), `stroke_w` 1, `radius` 4); the kit's well `well.art.field` (its original, sha256 held to kit.json's) for the inner shade, px for px; the kit's plate `plate.lesson` (the same) for the rim's relief, toned to the layout's stroke (its mean tone kept, no hue taken).
+- WHAT THE PICTURE HOLDS, from the outside in: a rim of 3 px (1 pt) of the stroke's colour at alpha 192 of 255 over the face, its three rows at 1.14, 1.32 and 0.54 of the stroke's tone (a lit bead with a dark inner edge); a dark line of 2 px (the face's colour at alpha 220 and 235); then the face rising to its own alpha 140 by the slice's inner edge. Corner radius 12 px (4 pt).
+- THE SCRIPT PROVES ON ITS OWN PICTURE and fails by name otherwise: every column of the top and bottom runs alike, every row of the side runs alike, the middle one colour, the four sides the same; and that EVERY lined well of the game says the same `fill`, `stroke` and `stroke_w`: 429 elements whose name ends in ` well`, drawn by code with a stroke, in 5 screens (delete_save, import_save, remap_keys, save_notices, settings) under src/ui/layouts and src/packs/layouts. Their radius: 5.5 pt on the computer, 4 pt on the iPad and the sideways phone; the upright phone draws none.
+
+### 2. My picks inside the piece (each in make.py's head, to undo by the line named)
+
+- (a) THE RIM LIES INSIDE THE BOX. By code the stroke stands on the box's edge, half of it outside (src/ui/paint.ts `shape`); a picture cannot paint outside its box. The binder lays the piece half a `stroke_w` larger each way if the rim is to stand where the stroke stood. REASON: the piece must be whole inside its own px.
+- (b) ONE RADIUS, the phone's and the iPad's 4 pt; the computer's wells say 5.5 pt. REASON: a frame holds one corner, and two of the three shapes say 4.
+- (c) THE TOP RUN ALONE of both kit pictures is read and laid round all four sides. REASON: the kit builder's rule that no stretch shows a seam, and a 1 pt rim reads as one bead; the kit's well is lit from above and its four sides differ.
+- (d) The kit's px one for one for the shade (no scale). (e) Where the rim is on the plate and the dark line on the well: found by two shares of make.json (`rim_chroma_share` 0.25, `line_share` 0.5), each must give one run of rows. (f) Luminance by the weights of Rec. 709. (g) `--check` by px, not by the file's bytes (a PNG's bytes turn with the library that packs it).
+
+### 3. Measured, and not
+
+- ON f7488ac8: `make.py` then `make.py --check`: PASS, exit 0, px sha256 9ebea85de7cb40145b070a5c0bef41a3c1ade0567c4e6be7887903f806dc4133; `make.py` and `look.py` run again leave `git status` empty (the picture, the record and both sheets come out byte for byte on this machine).
+- ON f7488ac8, niced 15, one at a time: `npm run marks` PASS, 0 faults (1163 pictures read; the piece carries no block and is none of them); `npm run art -- --check` exit 0, with the note "assets-src/ui-kit-hand: the folder holds no part.json, so the pack takes nothing from it"; tests/tools/marks.test.ts and tests/tools/after-push.test.ts: 2 files, 83 tests passed.
+- NOT RUN: tsc, the rest of vitest, the build, any play (no file of src/, tests/, tools/, pipeline/ or public/ is touched). No row of ASSETS.md is written by me: the piece is made by script from two kit pictures that have their rows; the binder's to say.
+- NOT MEASURED: how the engine's sampler reduces the piece on the computer (3 px to 1) and the iPad (3 to 2). The corner sheet shows the two bounds (by whole areas; by a linear sampler). On the computer the 1 pt rim is one px either way and its relief is not seen there; the dark line reads as a faint second line.
+- THE LOOK (rule (e), by `look.py`, numbers in `look.json`; sheets in proof/): the piece laid as nine parts beside the same box by code on the kit's floor.iron, the largest and the smallest lined well of each of the three shapes at its px per pt (computer 1384 x 594 and 1384 x 404 pt; iPad 924 x 407 and 924 x 283 pt; sideways phone 696 x 184.5 and 696 x 85 pt), and the top left corner at 300 percent three ways (by code, the piece by whole areas, the piece by a linear sampler), the computer's once more at 900 percent. I looked at both: the piece reads as a dim gold bead, a dark inner line and the same face; against the stroke by code it sits half a pt inside and is a little brighter on its outer row.
+- sha256 of each file: make.py 6dfc71450169f8d9269c9bc3bb38f87800f8f8c8c7051240baddb12f3d054f5d; make.json be3e4790af1b0937e89afedeaec1837d3bcc3d9ef147c475cdb8759aa1c90cd1; well.lined.png fe11ee662164d86483075349be0b6341d1214827fa41b6f9d68b14d60483ccb3; well.lined.json c3e26d2e21071b93cf1e271883935e28f9f066c9346a6a5621c2908d69eda5cb; look.py e4749dc4312d90e4b6d5511ceb65c7720847207483bc7aa61c4b207b15aa68e7; look.json 0298a59456b9139733d636bafe9b9a766f30c59f3489b761d9f3eeb4812c6f7b; the corner sheet (2044x1748) 68587877ae3c7bfa540903898ae8857d3e8b265d1e1edfaab6ad13c526575585; the sizes sheet (4392x5707) 908f4de3deb02d2db7bcfec3c58051c030b994debbc8f458738ea646bd5a3b77.
+- Free disk 4,181 MB.
+
+### 4. Left of Dec 7, written here for the first time (MEASURED then, read from /tmp/g/measure/)
+
+- `npm run replay` on the code of 6597d102 (head 3dea7cf0 at its end, the report alone more) ended 9:02:00 AM MT Dec 7, exit 0: "replay: PASS  17 of 17 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second" (7:35:43 to 9:02:00 AM, niced 15, alone). So no stored ride of replays/ or judged/ moved with O1851: MEASURED for all 17.
+- J2's `continue` (tests/sim/boss/bombardier-ring-wall.test.ts l.204) taken out, never committed, the file put back byte for byte: 13 passed, 1 todo, exit 0 at 9:02 AM on 3dea7cf0. Told to J2 9:03 AM Dec 7.
+- out/work/replay (the replay's own record) was removed by me after its end; the log stands in /tmp/g/measure/replay.log.
+- STILL OWED BY ME after sb1: O1968 (the Slam's end `{ skip: true }` to J2's `{ plain: true }`, red first); a word to the capture builder on tools/browser.mjs; row O1110 of OWED rev 219. No gate before the lead names a head.
+
 ## 8:07 AM MT, Dec 7: ONE SHA FOR THE ROUND AFTER T56: 6597d102 on agent/signs-b-b319 (main c1274b26 merged; O1851, the Slag-Vent Slam's plus inside a locked ring); the whole gate on 6315bbcc, FAIL (3 red of 40)
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main c1274b26's, by `git diff --quiet`).

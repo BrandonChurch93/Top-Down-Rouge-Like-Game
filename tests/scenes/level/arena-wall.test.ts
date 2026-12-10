@@ -2,9 +2,10 @@
 // 2026, 4:39 AM and 5:00 AM MT; the lead's ruling of 6:15 AM MT, which lends the one line of WorldKind for
 // the member `arenaWall`; kinds.ts, ITEM_KINDS and DrawItem.gates; src/sim/contract/types.ts, BossRing.gates).
 // WHAT IS HELD:
-//  - `arenaWall` is listed right after the `arena` item and before every body, only while the ring is
-//    locked or the fight is dead, never in the warning, carrying what `arena` carries then: its id, place,
-//    radius, form, flags and `t`.
+//  - `arenaWall` is listed after the `arena` item and before every body, only while the ring is locked or
+//    the fight is dead, never in the warning, carrying what `arena` carries then: its id, place, radius,
+//    form, flags and `t`. Right after `arena` in the dead form alone; where the standing wall of a locked
+//    ring is listed is held by ring-wall-over.test.ts (kit/REQUESTS.md R193).
 //  - Both carry `gates`: the ring's gates as the state holds them at this tick, in the warning too (on
 //    `arena`); after the boss's death the gates as they stood at the last tick the ring was seen locked;
 //    undefined where the rules tell none.
@@ -72,7 +73,7 @@ describe('the ring\'s wall as a kind of its own, and the ring\'s gates (arenaWal
     expect(rec.pictures).toEqual([]);
   }, TEST_MS);
 
-  it('is listed right after the ring, before every body, while the ring is locked and while the dead fight\'s band fades, never in the warning, and carries what the ring carries', () => {
+  it('is listed after the ring, before every body, while the ring is locked and while the dead fight\'s band fades, never in the warning, and carries what the ring carries', () => {
     const m = made();
     const fight = m.state.boss!;
     const ring = fight.ring!;
@@ -89,7 +90,7 @@ describe('the ring\'s wall as a kind of its own, and the ring\'s gates (arenaWal
     let r = read();
     expect(r.arena).toMatchObject({ form: 'warning', flags: 0 });
     expect(r.wall).toBeUndefined();
-    // Locked: the wall, right after the ring, through the rise and after it.
+    // Locked: the wall, after the ring, through the rise and after it.
     m.state.clock.tick = fight.warningUntil;
     fight.stage = 'fight';
     ring.locked = true;
@@ -99,7 +100,7 @@ describe('the ring\'s wall as a kind of its own, and the ring\'s gates (arenaWal
       r = read();
       expect(r.arena).toBeDefined();
       expect(r.wall).toBeDefined();
-      expect(r.wallAt).toBe(r.at + 1);
+      expect(r.wallAt).toBeGreaterThan(r.at);
       carries(r.wall!, r.arena!);
       expect(r.wall!.form).toBe('fight');
       expect(r.wall!.flags & FLAG.set).toBe(FLAG.set);
@@ -111,7 +112,7 @@ describe('the ring\'s wall as a kind of its own, and the ring\'s gates (arenaWal
       fight.stage = stage;
       m.model.tick(m.state, []);
       r = read();
-      expect(r.wallAt).toBe(r.at + 1);
+      expect(r.wallAt).toBeGreaterThan(r.at);
       carries(r.wall!, r.arena!);
     }
     fight.stage = 'fight';

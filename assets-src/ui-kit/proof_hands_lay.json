@@ -1,0 +1,8 @@
+{
+ "note": "Written by hand; read by proof_hands_lay.py. KIT 121: which elements of which moments the look draws as the hands' new rows. A LOOK, the tool's trial, NOT a moment of the game and NOT a layout: the swap on a screen is the screens team's (the lead, Dec 9, 2026, 4:26 PM MT). `named`: an element whose name is the word, or ends with it after a space. `drop`: the fields by which the element draws itself by code today, left out. `least_h`: the least height of the element's box in the layout's own units, about the box's own middle; the scaffold builder's look found that the plain rule reads as a rule from this height on (assets-src/ui-kit-hand/divider.plain/, his sheets and his mail), and the boxes of today are lower. A PICK of this look alone; the binder's number is the third screens helper's.",
+ "layouts": "src/ui/layouts",
+ "looks": [
+  {"part": "well.lined", "moments": ["settings/focus_group_tab"], "named": "well", "drop": ["fill", "stroke", "stroke_w", "radius"]},
+  {"part": "divider.plain", "moments": ["defeat/defeat_boss_ring", "victory/victory_first_clear"], "named": "rule above the gold block", "drop": ["fill"], "least_h": 2}
+ ]
+}

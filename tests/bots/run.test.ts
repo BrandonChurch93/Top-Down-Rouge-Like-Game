@@ -302,13 +302,13 @@ describe('the table', () => {
     }
     expect(attacks.join('\n')).toContain(`l.${model.dodge.line}`);
     const levels = section('### Rider level by minute');
-    expect(levels.find((l) => l.startsWith('| Model'))).toContain(model.levelByMinute.value.map((v) => show(v)).join(' | '));
+    expect(levels.find((l) => l.startsWith('| Model'))).toContain(model.levelByMinute!.value.map((v) => show(v)).join(' | '));
     expect(levels.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length);
     const ground = section('### Gems lying, the XP in them and the share');
     expect(ground.join('\n')).toContain('`gem_merge_over`');
     expect(ground.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length * 4);
     const kills = section('### Kills by minute');
-    expect(kills.find((l) => l.startsWith('| Model'))).toContain(model.killsByMinute.value.map((v) => show(v)).join(' | '));
+    expect(kills.find((l) => l.startsWith('| Model'))).toContain(model.killsByMinute!.value.map((v) => show(v)).join(' | '));
     const opening = section('### Bodies alive in the opening minute');
     const o = model.opening!.value;
     expect(opening.find((l) => l.startsWith('| Model'))).toContain(o.alive.map((a) => `${a.least} / ${a.median} / ${a.most}`).join(' | '));

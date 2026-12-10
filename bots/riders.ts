@@ -2,6 +2,7 @@
 // expected upgrades, all upgrades. All three ride with the same skill; only their permanent ranks differ.
 import { dataTableIds, dataTableNumber, pricePerRankWeights, settings } from '../src/data/index';
 import type { DataTableId } from '../src/data/index';
+import { loanAt } from '../src/sim/cards/index';
 import { firstRideStart } from '../src/sim/contract/index';
 import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
 import type { CampaignRule, RiderName } from './plan';
@@ -69,7 +70,8 @@ export function ranksBought(gold: number, order: readonly string[]): RanksBought
  * so far (BALANCE.md l.39), in the model's buy order (bots/plan.ts, readBuyOrder). On a new save at the first
  * level nothing is banked, so the share buys nothing and he is the no-upgrades rider (BALANCE.md l.526, l.527;
  * ruling O15: both rows are printed). The gold banked before a later level is the campaign's (`campaign`,
- * below); this does not guess it.
+ * below) or, at the start of a land past the first, the model's of the land before (bots/plan.ts,
+ * readLandArrival); this does not guess it.
  */
 export function expectedRanks(bankedBefore: number, data: SimData, order?: readonly string[]): Record<string, number> {
   const toSpend = bankedBefore * data.number('upgrade_spend_share');
@@ -132,14 +134,16 @@ export interface Campaign {
  * `maxAttempts` attempts; an attempt adds its share times the mean gold its rides banked (the model's
  * "mass * (p * gc + (1 - p) * gd)": the mean over the rides that cleared and the rides that did not).
  * `ride` plays one attempt: the rides of a level by the rider whose ranks `bankedBefore` buys; it may take its
- * time (the command plays an attempt's rides side by side).
+ * time (the command plays an attempt's rides side by side). `bankedAtStart` is the gold the first level is come
+ * to with: nothing when not given, and for a land past the first the gold of bots/plan.ts, readLandArrival.
  */
 export async function campaign(
   levels: readonly LevelId[],
   rule: CampaignRule,
   ride: (level: LevelId, attempt: number, bankedBefore: number) => readonly CampaignRide[] | Promise<readonly CampaignRide[]>,
+  bankedAtStart = 0,
 ): Promise<Campaign> {
-  let banked = 0;
+  let banked = bankedAtStart;
   const out: CampaignLevel[] = [];
   for (const level of levels) {
     const bankedOnArrival = banked;
@@ -172,9 +176,19 @@ export interface RiderStartOptions {
   rodeBefore?: boolean;
 }
 
-/** The start of a rider on a level. Everything but the ranks, the Revive, the first run and the model's way is a new save's first Ride. */
+/**
+ * The start of a rider on a level. Everything but the ranks, the Revive, the first run, the model's way and the
+ * find the level lends is a new save's first Ride.
+ * PICK (game-plan/GAME-PLAN-exact-rules.md l.67, E1, "If not bought at Ride, add only that level's loan", and
+ * l.75, E5, "Before purchase, every later Ride on this reveal level lends it again", speak of a Ride of the
+ * game; no line says a rider of the tables is lent it): the rider starts the level as a player of the app does,
+ * the loan laid by the rules' own function as the app lays it (src/app/core.ts, start.loan = loanAt(start.level,
+ * start.poolUnlocks)). No rider has bought a find, so every level of the reveal schedule lends its own. To undo:
+ * drop `loan` from `base`.
+ */
 export function riderStart(rider: RiderName, options: RiderStartOptions): RunStart {
-  const base: RunStart = { ...firstRideStart(options.data), level: options.level, view: { ...options.view }, modelWay: options.modelWay };
+  const first = firstRideStart(options.data);
+  const base: RunStart = { ...first, level: options.level, view: { ...options.view }, modelWay: options.modelWay, loan: loanAt(options.level, first.poolUnlocks) };
   if (rider === 'none') return base;
   if (rider === 'expected') {
     const banked = options.banked ?? 0;

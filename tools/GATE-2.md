@@ -33,7 +33,7 @@ of the remote or of the host is asked before the build, and said in notes that o
 
 | Note | What is done | Which line reads it |
 |---|---|---|
-| the copy of the plan's check of record | the blobs of the five named paths and of the plan's kept report are listed from the commit's trees; those the clone lacks are fetched by name in one call (`git fetch origin --stdin`); the copy is laid under `out/work/gate/m7/` | M7 lays the copy anew from what the clone holds and runs the check; it asks nothing of the remote. A fault of the first minutes is M7's fault, word for word |
+| the copy of the plan's check of record | the blobs of the five named paths and of the plan's kept report are listed from the commit's trees; those the clone lacks are fetched by name in one call (`git fetch origin --stdin`), asked again for what is still missing where the remote cut it (`tools/lib/git-hold.mjs`, `fetchByName`: the count of tries is `HOST_TRIES` of `tools/lib/host-listing.mjs`); the copy is laid under `out/work/gate/m7/` | M7 lays the copy anew from what the clone holds and runs the check; it asks nothing of the remote. A fault of the first minutes is M7's fault, word for word |
 | what `npm run marks` reads from the commit | the blobs of the files of `ASSETS.md`, `assets-src/`, `references/working/`, `public/` and `src/` that are tracked and not checked out are fetched by name | MARKS (`npm run marks` reads them from the commit) |
 | what M3 reads from the plan's commit by name | the sources of the data that are of the plan's commit (`sources` of `src/data/MANIFEST.json`, which the build itself writes) and that this clone did not check out: their blobs at `plan.commit` are fetched by name | M3 (`npm run data`: `pipeline/lib/build.mjs` and `pipeline/tests/helpers.mjs` read them by `git show <plan.commit>:<file>`) |
 | what M2 reads from HEAD by name | the four files `pipeline/parts.mjs` names itself (`METHOD_FILE`, `KIT_PARTS_FILE`, `STAND_INS_FILE`, `SCENE_STAND_INS_FILE`), those not checked out | M2 (`npm run parts -- --check` reads them by `git show HEAD:<file>`) |
@@ -41,7 +41,7 @@ of the remote or of the host is asked before the build, and said in notes that o
 | what M1 reads from the commit by name | what three readers of `npm test` read from the commit where their clone did not write it out: the planning's index of the items, by the path the items' recipe names (`index.path` of the recipe `ITEMS.recipe` of `pipeline/art/items.mjs` names); the compose tool's text, by the blob each ramp's row of the kit names (`gloss_from.blob` of `kit.json` under `SRC` of `pipeline/art/ui_kit.mjs`); the planning's layouts, the folder `SOURCE` of `src/ui/carry-screen.mjs` | M1 (`npm test`: `tests/world/sheets/items.test.ts`, `tests/world/kit/ui_kit.ramp.test.ts`, `tests/ui/carry-screen.test.ts` and `tests/ui/carry.test.ts`) |
 | what the code names by a whole path | every file of the commit that a file of code under `tests/`, `src/`, `pipeline/`, `tools/` or `bots/` names by its whole path in a quoted word: those this clone has NOT WRITTEN OUT are said by name, with who names them. Nothing is fetched and nothing is written: a gate writes no tracked file into its launcher's tree | no line: a note. A test that reads such a file from the working tree is red by the clone; M1 then names that red `OF THE CLONE` (below) |
 | the host's listing of the tree | `gh api` of the commit's tree, walked down where a listing is cut short; with `--no-remote`, or when every tracked file is checked out, it is not asked | M15 |
-| the text files not checked out | the tracked files this clone did not check out are sorted by the two rules the checked-out files are searched under (not binary by name; no larger than 8 MiB, by the host's listing), and the blobs of the text files are fetched by name in one call (`tools/lib/gate-keys.mjs`, its tests `tests/tools/gate-keys.test.ts`). With `--no-remote`, or where the listing gave no size, nothing is fetched. MEASURED Dec 6, 2026 on the tree of 09b5b484: 37,433 of 53,928 files, 24,183 blobs, 596.9 MiB; the 20,182 blobs the clone lacked came in 5.3 s and took 96 MB of the clone | M15 (its search for a key or a password) |
+| the text files not checked out | the tracked files this clone did not check out are sorted by the two rules the checked-out files are searched under (not binary by name; no larger than 8 MiB, by the host's listing), and the blobs of the text files are fetched by name in one call, asked again where the remote cut it (`tools/lib/gate-keys.mjs`, its tests `tests/tools/gate-keys.test.ts` and `tests/tools/fetch-again.test.ts`). With `--no-remote`, or where the listing gave no size, nothing is fetched. MEASURED Dec 6, 2026 on the tree of 09b5b484: 37,433 of 53,928 files, 24,183 blobs, 596.9 MiB; the 20,182 blobs the clone lacked came in 5.3 s and took 96 MB of the clone | M15 (its search for a key or a password) |
 
 No call of these fetches anything by the way (`GIT_NO_LAZY_FETCH=1`; `tools/lib/git-hold.mjs`, its tests
 `tests/tools/git-hold.test.ts`). `git archive` is not used: in such a clone it asks the remote for every blob
@@ -95,7 +95,15 @@ clone that wrote the file out. So the code itself is read, by a test of `npm tes
 A builder who adds such a call asks the gate's builder (T1) for the row, with what is read and when: the row
 takes its paths from the file the reader takes them from, as every row does.
 
-What the walk does not see, said as it is: a path the code joins from parts or reads out of a file is on the
+A quoted `show` or `cat-file` in a file that names git is taken for a call, but for one proof (O1994, Dec 9,
+2026): where it is the first word given to a name that stands alone (`say('show', 0)`) and the file itself
+proves that name no hand of git (set in ONE line by `const`, `let` or `var`; no word of git or of a process
+in that line and no call of a name; standing nowhere else but where it is called), the word is passed over.
+Every case that is not so proven stands as a call, as before.
+
+What the walk does not see, said as it is: a word passed over by that proof is given to an object's own call
+inside the proven line (`page.evaluate(...)`), and the walk does not follow it;
+a path the code joins from parts or reads out of a file is on the
 list only by the row its reader was given; whether a file "is started by no test and no step" is the reading
 of the day the row was written (STATED in the row), and git's trace of every gate, and now of every record's
 maker (`gate-record: git reads: ...`, the trace `out/work/gate/record-<kind>-git-trace.jsonl`), names the

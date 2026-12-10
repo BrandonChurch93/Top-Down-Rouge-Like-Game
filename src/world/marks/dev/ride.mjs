@@ -23,7 +23,7 @@ try {
   const levels = await ts.load('bots/levels-ride.ts');
   const sim = await ts.load('src/sim/index.ts');
   const { playRun } = await ts.load('bots/play.ts');
-  const { makeMind } = await ts.load('bots/policy.ts');
+  const { makeMind, RIDES_WITH } = await ts.load('bots/policy.ts');
   const { riderStart } = await ts.load('bots/riders.ts');
   const { levelFactsOf } = await ts.load('bots/command.ts');
   const hudTop = await ts.load('src/ui/hud-top.ts');
@@ -51,7 +51,9 @@ try {
   const facts = levelFactsOf(a.level, data);
   const start = { ...riderStart(levels.TEST_RIDER_AS, { level: a.level, view: window.view, modelWay: false, data }), keptAlive: true };
   const made = sim.createSim(structuredClone(start), seed, window.capRow, sim.buildModules(), { data, buildCommit: commit });
-  const mind = makeMind({ data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: facts.lord });
+  // The rider the tables are made by (bots/policy.ts, RIDES_WITH: "every maker still spreads this object,
+  // whatever it holds"; the riders' builder's ask of Dec 7, 2026, 5:56 AM MT).
+  const mind = makeMind({ ...RIDES_WITH, data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord: facts.lord });
   const record = playRun(made, mind, { data, aliveAtS: [] });
   fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
   fs.writeFileSync(at(a.out), `${JSON.stringify(record.replay)}\n`);
