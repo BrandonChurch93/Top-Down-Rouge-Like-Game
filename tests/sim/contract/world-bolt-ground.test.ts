@@ -84,6 +84,7 @@ describe('WorldItem.boltGround: the place of boltPath at which the line still on
       'a whole number from boltOver to the list\'s places less one',
       'Equal to boltOver while no piece of the thing is the shot',
       'The same number on every item of the thing in one picture',
+      'a painter of the mark on the ground lays nothing under a piece that flies',
       'the line on the ground begins at the place of boltPath that the number names',
       'boltOver keeps its own count',
       'Written by the scene; a reader reads it and never writes it',

@@ -951,6 +951,23 @@ export interface WorldItem {
    */
   readonly boltOver?: number | undefined;
   /**
+   * Where the line still on the ground begins (the marks painter's ask of Dec 9, 2026, 6:30 PM MT, sent on
+   * by the lead; the scene builder's pick of 6:29 PM MT, a number of its own beside `boltOver`; the lead's
+   * yes and the file lent by name at 7:35 PM MT for this number). On an item that carries `boltPath`
+   * alone: the place of `boltPath` at which the first piece still listed on the ground begins: the count
+   * of the thing's pieces, from its first and with no piece skipped, that are listed on the ground no
+   * more: over, or flying as the shot; a whole number from `boltOver` to the list's places less one.
+   * Equal to `boltOver` while no piece of the thing is the shot. The same number on every item of the
+   * thing in one picture. With it a painter of the mark on the ground lays nothing under a piece that
+   * flies: the line on the ground begins at the place of `boltPath` that the number names, and the
+   * places before it are the shot's and the pieces' that are over. `boltOver` keeps its own count and
+   * its own readers (the shot's painter closes the bolt's end toward the mouth by it). Written by the
+   * scene; a reader reads it and never writes it. No rule reads it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter begins the ground line at `boltOver` as before the number.
+   */
+  readonly boltGround?: number | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,

@@ -2677,3 +2677,18 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list, `tests/tools/picks.test.ts` and `tests/sim/integration/stub-beside-real.test.ts`: 117 files, 1,020 passed, exit 0 (6:52:52 to 6:53:09 PM MT); the filtered tsc: no error.
 - RED BY THROWAWAY: the clause of `entryMarksStray` taken out: 1 failed of 11; put back.
 - NOT HELD here: that a boss module says the word (none does; the hash of every ride stands until one does); that the scene carries it to the item of the look `entry` (a word of `src/contracts/world.ts`, the lead's to lend, asked at 6:48 PM MT); the painted ring.
+
+### Where the ground line of a bolt of several pieces begins (`WorldItem.boltGround`; `tests/sim/contract/world-bolt-ground.test.ts`; Dec 9, 2026, 7:42 PM MT; the marks painter's ask of 6:30 PM MT by the lead's mp36; the lead's yes and lend of `src/contracts/world.ts` in his ct38 of 7:35 PM MT)
+
+- THE ASK: `WorldItem.boltOver` counts the pieces that are over and out of the state. A piece that flies as the shot is not over and is listed on the ground no more, so a painter of the ground mark that begins its line at `boltOver` lays ground under the flying piece. The marks' painter asked either a number of its own or `boltOver` counting the shot too; the scene's builder picked the number of its own (6:29 PM MT), and so do I: `boltOver` is read by the shot's painter (`src/world/effects/shots.ts`) for the bolt's own end, and one number with two meanings would move that reader.
+- WHAT IS WRITTEN: `boltGround?: number`, right behind `boltOver`, with its sentence: the place of `boltPath` at which the first piece still listed on the ground begins; a whole number from `boltOver` to the list's places less one; equal to `boltOver` while no piece is the shot; absent, the ground line begins at `boltOver` as before. One bullet of the README beside the bolt's two numbers. Lines are added alone; no other line of `world.ts` is touched (the scene's builder holds the lead's loan of one sentence over `gates` at the same time; our pens agreed by my mail of 7:40 PM MT).
+- THE TEST: 5 tests. RED FIRST on `cac08908`: 2 failed of 5, tsc red on 6 lines. One bound more was added to the sentence's list with the cut (the painter lays nothing under a piece that flies).
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 117 files, 891 passed (7:41:23 to 7:41:40 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: "nothing" turned to "something" in the sentence: 1 failed of 5; put back.
+- NOT HELD here: that the scene writes the number (`src/scenes/level/bolt-paths.ts`, `model.ts`, the scene's builder's, red first over this sha); that the marks' painter reads it; no picture.
+
+### The kiter's sweep, second seed, the first and the last level of lands 2 to 8 (row O1991; throwaway rides, no file in the tree)
+
+- WHAT WAS RIDDEN (MEASURED by a probe on `f3ebe472`, dk-pair, niced, alone, Dec 9, 2026, 7:29:35 to 7:39:47 PM MT; STATED until a test holds it): the bed's guards with the kiter (`EveryTickRider`), kept alive, at a view of 1, to 40 s past the first fight, seed 20261203, levels 1 and 10 of lands 2 to 8: 14 rides, each to its cap of 20,400 steps, 0 faults of the bed's guards.
+- With the section of the middle levels above: the kiter has ridden levels 1 to 10 of lands 2 to 8 on both seeds, 140 rides, 0 faults; the first seed's and the middle levels' rides stood on `c24d3336`, before the enemies' cures now under the head.
+- NOT HELD: past 40 s after the first fight; the first seed and the middle levels on the present head; the lands' units not yet under this head.
