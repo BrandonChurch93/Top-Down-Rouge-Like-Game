@@ -2,6 +2,60 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 6: `src/sim/boss/breaker-la8.ts`
+
+Written Dec 10, 2026, 9:09 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 5.
+112 mutants, 96 killed, 16 live.
+
+- A FAULT OF THE TEST FILE, FOUND AND MENDED: 16 lines of `tests/sim/boss/breaker-la8.test.ts` said
+  `toBeCloseTo(want, NEAR)` with NEAR the boss helpers' length of a thousandth of an L. The second word of
+  `toBeCloseTo` is a count of digits, not a length: read so, two lengths half an L apart pass (MEASURED by a
+  scratch test since removed: 0.49 passes against 0, 0.51 does not). So where the drum lies, how long and
+  how wide it is and how far it rolls were held to half an L. The 16 now say `near(got, want)`, no farther
+  apart than NEAR, and all 39 tests of the file pass so (MEASURED). The source was right.
+  THE SAME FAULT stands in 9 lines of `tests/sim/boss/breaker-la7.test.ts`, not mine: named to the keeper.
+  Every other file of tests/ that hands a NEAR to `toBeCloseTo` names a count of digits of its own (STATED,
+  each definition read: 4, 6, 9 or 12).
+- THE FIRST SWEEP (MEASURED, alone, 8:51:56 to 8:58:11 AM MT) against the file's two test files without the
+  one ride on the real loop of `breaker-la8-gaps.test.ts` (24 s a run): 58 killed, 54 lived.
+- TESTS ADDED, one new file, `tests/sim/boss/breaker-la8-places.test.ts` (11 tests, limit 60,000 ms by name).
+  The old file's fights stand on the middle of a ring on the floor's origin, the Titan looking along a
+  compass axis, and the only drum ever pushed rolled east and west. The new file's ring stands off the
+  origin, its Titan off the ring's middle, its line between the compass points:
+  - where the drum lies, free and drawn in from the wall (l.289, l.306 to l.309);
+  - a drum of either axis is pushed from either side and rolls its own axis (l.111, l.183, l.245: no test
+    had pushed one that rolls north and south, and `drum.y -= stride` lived);
+  - the push is measured by the knight's ride speed, not the stick's lean (l.243);
+  - the ring of light is met by the farther of its two ends (l.206), a pillar by either end alone (l.199
+    to l.202), and a body that is gone breaks nothing (l.191);
+  - the guards of the seams, asked by hand and said HAND-SET: a Landing ring on the Titan's own middle
+    (l.284, l.293), a mark that is no ring (l.280), a field that lays no barrier (l.326), the fight's end
+    with a drum whose time ends on that tick and with one that rolls (l.366).
+- THE RERUN of the 54 (MEASURED, alone, 9:05:17 to 9:08:05 AM MT) against the mended file and the new one:
+  38 more killed, 16 live. After each sweep `git status` named no source file.
+- THE 16 THAT LIVE (STATED, each read):
+  - 6 are the same program or the same answer: a `*` by a way made `/` (l.181, l.241; a way is 1 or -1),
+    l.198 (the drum is always a capsule), l.240 (a roll of nought has returned the line before), l.239's
+    `>` (no steering gives no way along, which returns on l.242), l.307 (a drum just at the wall is drawn
+    to where it lies).
+  - 3 are NOT HELD: l.239's `||`, l.242 twice. They differ only for a knight who stands in a lying drum he
+    is not passing. UNKNOWN whether the contract's solids ever leave him there.
+  - 7 are NOT HELD, the edge of a rounding (a gap or a length of nought to the last bit): l.186, l.192,
+    l.207, l.227, l.229, l.245, l.318.
+- A NOTE ON l.318 AND ITS PICK (l.314 to l.317), MEASURED by a probe since removed: the PICK says a line
+  that lies evenly between two compass axes rolls east and west. No line ties in the reckoning: on the four
+  lines that are even to the last bit, the two that look east roll east and west (|cos| the larger by one
+  bit) and the two that look west roll north and south (|sin| the larger by one bit). So the PICK's word
+  holds on two of the four. No ride meets it but by a line even to the last bit. I change no source in a
+  sweep of tests; the cure, if wanted, is one line of mine (the two parts of the line compared before the
+  turn is taken). Named to the lead.
+- NOT RUN AGAINST THE MUTANTS: the one ride of `breaker-la8-gaps.test.ts`.
+- MEASURED at the end, alone: `npx tsc --noEmit` 9:08:26 to 9:08:46 AM MT, exit 1, 105 lines, none outside
+  tests/world/effects (not mine); the three breaker files (the ride with them) and the scanners, 9 files,
+  150 passed, 9:08:46 to 9:09:15 AM MT; `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole `npm test`, the build, any stored ride. `src/data/MANIFEST.json` does not move; no
+  stored ride moves. Free disk 5,018 MB.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 5: `src/sim/boss/runner-la8.ts`
 
 Written Dec 10, 2026, 8:49 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 4.
