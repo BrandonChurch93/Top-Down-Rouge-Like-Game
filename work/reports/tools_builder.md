@@ -1,5 +1,21 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE FIVE RULED SAVE FAULTS ON THE JOIN fe1bf6a5 (the lead's tb181): 1a AND 2a CURED; 1b AND 3a STAND; 2b STANDS BUT FOR SETTINGS FROM MAIN. Dec 10, 2026, 3:09 to 3:19 PM MT
+
+No rev: nothing committed but this report. The join named by the scaffold builder at 3:07 PM, agent/signs-b-b319 = fe1bf6a51bba99648a55d2f8df9f0b6a85ce4ec4, fetched by its full sha (free 1,777 MB before, said to the lead before the fetch), checked out detached, `npm run build` alone 3:10:04 to 3:10:40 PM exit 0 (free 1,768 MB before, 1,611 after), then the scratch save-states.mjs (sha256 d7a2bfae0bb90d1d..., unchanged since head (b)), eight states one after another, alone, 3:10:40 to 3:18:37 PM, every state exit 0, pages threw 0 in every state. dist/ and the stills removed; back on agent/tools-keys-laid 25dae110, tree clean; free 1,753 MB. Sheet: `out/work/sheets/save-states-join/save-states-join-fe1bf6a5.png` (sha256 c64298d7..., six stills).
+
+All MEASURED on the built page, headless chromium 1255, `?mode=live&window=wide`, mouse only. Press for press the join reads as head (a) 0d591608 in the entry below, with head (b)'s names of Main's moments.
+
+- 1a CURED: Settings on the reading tab (`settings/save_read_only`): `Save status / Dusk Knight is open in another tab`, the notice and `Take over` in Settings (offered, not pressed in this run); Export, Import, Delete dead.
+- 2a CURED: Settings with the store refused and with the store changed (`settings/save_cannot_save`): `Save status / Progress cannot be saved`, `Retry save` and `Export code` there; Retry pressed while refused stays; after a Retry that wrote (full, freed): `Saved on this device`. From Pause: `Progress cannot be saved`, no Retry.
+- 1b STANDS: the old tab after the take over: pause/pause_build, `saveStands()` elsewhere, no notice, no offer at +300, +700, +1,500 ms. RESUME rides on: tick 40 to 77 (`tab`), 36 to 114 (`tab3`); in `tab2` the press left it paused. Victory `+350`, `Already in your purse`; the store letter for letter as after the take over.
+- 2b STANDS IN PART: banner on Title, Main and Settings from Main; none on Pause, Victory, the world map, the Store.
+- 3a STANDS: Retry on the changed store leaves it as the other tab wrote it; the same banner, 700 and Level 3; `menu.save.take_over` not on the page; the code of the temporary progress 2,007 letters; loaded again 350, Level 2.
+
+Seen, not pressed: the RESUME card on the taker's Main after Take over (still kept, /tmp/g/save/kept/j-taker-main-resume-card.png).
+
+NOT RUN on the join: `npm test`, the whole page check, tests/app/save/*, other browsers, windows, touch, keyboard but Esc, a frozen old tab.
+
 ## THE FIVE RULED SAVE FAULTS ON THE TWO HEADS BEFORE THEIR JOIN (the lead's tb182): 0d591608 CURES 1a AND 2a, AND 2b IN ONE PLACE; 46a38c5b CURES NONE OF THE FIVE. Dec 10, 2026, 2:43 to 3:07 PM MT
 
 No rev: nothing committed but this report, no file of the repo changed. Each head fetched by its full sha, checked out detached, built alone by `npm run build`, ridden alone by the scratch `/tmp/g/save/save-states.mjs` (504 lines, sha256 d7a2bfae0bb90d1d..., NOT in the repo; it judges nothing and ends 0), then dist/ and the stills removed; back on agent/tools-keys-laid 25dae110, tree clean (MEASURED: `git status --porcelain | wc -l` 0). One build at a time; free disk 1,830 MB before the first fetch, lowest 1,493 MB read during a ride (stills), 1,778 MB at the end. No build was begun under 1,600 MB (1,825 and 1,795 before the two).
