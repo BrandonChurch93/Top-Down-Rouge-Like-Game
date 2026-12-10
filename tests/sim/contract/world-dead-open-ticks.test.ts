@@ -18,7 +18,8 @@
 // `diedIn` 'opening'.
 // Held here: the clause, piece by piece in its order, behind the sentence of the bit `open`, ending the
 // comment; that the sentence of every body and the sentence of 'aloft' name what the key brings; that the
-// sentence of `angle` says the one case and the sentence of `spin` still says none; that the key stands once,
+// sentence of `angle` names the key (from the lead's ct48 of 2:57 AM MT every dead body keeps its `angle`:
+// tests/sim/contract/world-dead-angle.test.ts) and the sentence of `spin` still says none; that the key stands once,
 // behind `card` and under the same comment; that the words beside it are keys of an item (by tsc); the plan's
 // line of the freeze they are read for. What the scene lays
 // (src/scenes/level/bodies.ts, DeadBody; model.ts, layDead) is its builder's, under his own test over this
@@ -110,7 +111,7 @@ describe('WorldItem.state, a dead body: the dead item of a fight\'s body says wh
       'WHAT A FIGHT\'S BODY DID AS IT DIED (the lead\'s ct46 and ct47 of Dec 10, 2026, 2:02 and 2:38 AM MT)',
       `the dead item of a body of a fight (its enemyId or one of its enemyIds) says ${KEY}, the word of state its living item said at the last tick the scene saw it alive`,
       `and with it ${since}, ${until} and ${CARD} as that item said them: the first tick of the state it stood in, the tick that state was to end, the code of the card it played`,
-      `and its ${AIM} is that item's, the aim it had at the blow, where every other dead body's is 0`,
+      `and its ${AIM}, as every dead body's (see ${AIM}), is that item's: the aim it had at the blow`,
       `With ${dead} a painter reckons the picture the body showed at the blow, ${until} less ${dead} as ${until} less the picture's tick of a living body`,
       `(${PLAN} l.${freeze}, "${FREEZE}", which holds the picture of the blow)`,
       `${KEY} is absent where the living item said no state, and on every other dead body; the three are absent without it, and each where the living item said none`,
@@ -137,8 +138,8 @@ describe('WorldItem.state, a dead body: the dead item of a fight\'s body says wh
     expect(ofDeadBody(), aloft).toContain(aloft);
   });
 
-  it('the sentence of a body\'s aim says the one case of a dead body, and the sentence of the crank\'s count still says none', () => {
-    const aim = `an aim straight to the right and no aim read the same. On a dead body that says ${KEY} (see state): the aim its living item last said.`;
+  it('the sentence of a body\'s aim names the key where it speaks of a dead body (world-dead-angle.test.ts holds it whole), and the sentence of the crank\'s count still says none', () => {
+    const aim = `and one that says ${KEY} (see state) keeps the aim it had at the blow`;
     expect(over(AIM_LINE), aim).toContain(aim);
     const count = 'Absent where the crank does not spin, on a body of every other fight, on a dead body and on every other kind.';
     expect(over(COUNT_LINE), count).toContain(count);
