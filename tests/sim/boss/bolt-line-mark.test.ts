@@ -27,7 +27,18 @@
 //   2. a piece of a bent bolt carries no mark: its picture is the scene's path of the pieces (types.ts,
 //      Hazard.pieceOf: "the picture's seam carries the path"; the marks' painter's word of 6:58 PM MT, "my
 //      paint rounds a lane that names no footprint and carries a boltPath only"), and a bent bolt flew;
-//   3. the Runner: every knife of a Knife Flick, the same as 1.
+//   3. the Runner: every knife of a Knife Flick, the same as 1;
+//   4. IN ITS FLIGHT A LINE HURTS NOWHERE OUTSIDE ITS MARK (read in 1 and in 3 on every tick a line is live:
+//      the shape that hurts lies within the mark's capsule, beyond neither end and beside it nowhere, to
+//      the machine's own sums). Asked by floor reader 7's sheet fr7a of Dec 10, 2026, 12:28 AM MT, fault 1
+//      ("the knife's point is 14 px beyond its mark's end"): what hurts does not pass the mark; the painted
+//      missile's own length is the painter's;
+//   5. THE SUN-MIRROR'S BENT SHOT IS TWO BOLT LINES, NOT PIECES (src/sim/boss/marksman-la4.ts, `lines`:
+//      game-plan/boss-cards/LA4-scorched-wastes.md l.70 "a Bolt line ... connects bow to mirror face and
+//      immediately continues as a reflected Bolt line"): each half is a line of its own with its own mark,
+//      the second's mark begins where the first's ends (tip to tip at the mirror's face), and the two are one cast
+//      (Hazard.group, the signature's own word). So two round ends meet at the mirror: the reader's fault 4
+//      of the same sheet, and the word a painter may join them by.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { TAU } from '../../../src/core/math';
@@ -37,6 +48,7 @@ import type { Hazard, HazardMark, HazardShape } from '../../../src/sim/contract/
 import type { RoleName } from '../../../src/sim/boss/role';
 import { rolesOn } from '../../../src/sim/boss/roles';
 import { marksmanOwn } from '../../../src/sim/boss/marksman';
+import { sunMirrorFlank } from '../../../src/sim/boss/marksman-la4';
 import type { MarksmanKit } from '../../../src/sim/boss/marksman';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
@@ -55,6 +67,8 @@ vi.setConfig({ testTimeout: FILE_MS });
 const LOOPS = 3;
 const FLICKS = 3;
 const ROUNDS = 61;
+/** How far a sum of the machine may stand off, in L: the test's own, no number of the game. */
+const SUMS = 1e-9;
 
 /** A kind in the plan's words: `boltLine` reads "bolt line" (as the marks' painter reads it, src/world/marks/paint.ts, wordsOf). */
 const wordsOf = (kind: string): string => kind.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`);
@@ -70,7 +84,7 @@ const landsOf = (role: RoleName, strong: boolean): number[] =>
 const FORMS = [false, true];
 
 /** A line as the watch keeps it: its hazard's id, and its mark and the shape that hurt as they stood on the tick it was first seen. */
-interface Seen { id: number; at: number; mark: HazardMark | undefined; told: HazardShape; flew: boolean; moved: boolean; spent: boolean }
+interface Seen { id: number; at: number; mark: HazardMark | undefined; told: HazardShape; flew: boolean; moved: boolean; spent: boolean; group: number | undefined }
 
 const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
@@ -81,9 +95,42 @@ function readLine(h: Hazard, tickNow: number, seen: Map<number, Seen>, what: str
   expect(h.mark, `${what}: the mark stands as it locked, tick ${tickNow - s.at} after`).toEqual(s.mark);
   if (h.phase === 'live') {
     s.flew = true;
+    // 4. What hurts lies within the mark.
+    expect(beyond(h.shape, s.mark!.shape), `${what}: how far the shape that hurts lies outside its mark, tick ${tickNow - s.at} after`).toBeLessThanOrEqual(SUMS);
     if (JSON.stringify(h.shape) !== JSON.stringify(s.told)) s.moved = true;
   }
   if (h.phase === 'spent') s.spent = true;
+  if (h.group !== undefined) s.group = h.group;
+}
+
+/**
+ * How far a capsule that hurts reaches outside a mark's capsule, in L: the most of what it reaches beyond the
+ * mark's far end, behind its near end and beside it (each with its own radius); nothing or less where it
+ * lies within.
+ */
+function beyond(hurts: HazardShape, mark: HazardShape): number {
+  if (hurts.kind !== 'capsule' || mark.kind !== 'capsule') return Infinity;
+  const long = Math.sqrt((mark.x1 - mark.x0) ** 2 + (mark.y1 - mark.y0) ** 2);
+  if (!(long > 0)) return Infinity;
+  const ux = (mark.x1 - mark.x0) / long;
+  const uy = (mark.y1 - mark.y0) / long;
+  let most = -Infinity;
+  for (const p of [{ x: hurts.x0, y: hurts.y0 }, { x: hurts.x1, y: hurts.y1 }]) {
+    const along = (p.x - mark.x0) * ux + (p.y - mark.y0) * uy;
+    const across = Math.abs((p.x - mark.x0) * uy - (p.y - mark.y0) * ux);
+    most = Math.max(most, along + hurts.r - (long + mark.r), hurts.r - mark.r - along, across + hurts.r - mark.r);
+  }
+  return most;
+}
+
+/** The tip of a mark's capsule on its own line: of its far end, or of its first. */
+function tipOf(mark: HazardShape, far: boolean): { x: number; y: number } | null {
+  if (mark.kind !== 'capsule') return null;
+  const long = Math.sqrt((mark.x1 - mark.x0) ** 2 + (mark.y1 - mark.y0) ** 2);
+  if (!(long > 0)) return null;
+  const ux = (mark.x1 - mark.x0) / long;
+  const uy = (mark.y1 - mark.y0) / long;
+  return far ? { x: mark.x1 + ux * mark.r, y: mark.y1 + uy * mark.r } : { x: mark.x0 - ux * mark.r, y: mark.y0 - uy * mark.r };
 }
 
 /** A line on the first tick it is seen: what its mark must be, and the keeping of it. */
@@ -101,7 +148,7 @@ function firstSeen(h: Hazard, tickNow: number, seen: Map<number, Seen>, what: st
   expect(mark!.preview).toBeUndefined();
   expect(mark!.from).toBeLessThanOrEqual(tickNow);
   expect(h.tellAt === undefined || mark!.from === h.tellAt, `${what}: it shows from the tick its tell began`).toBe(true);
-  const s: Seen = { id: h.id, at: tickNow, mark: copy(mark), told: copy(h.shape), flew: false, moved: false, spent: false };
+  const s: Seen = { id: h.id, at: tickNow, mark: copy(mark), told: copy(h.shape), flew: false, moved: false, spent: false, group: undefined };
   seen.set(h.id, s);
   return s;
 }
@@ -174,6 +221,28 @@ describe('a Bolt line of a role names its printed footprint (Hazard.mark; LR490 
         bent += pieces;
       }
       expect(bent, `the pieces of bent bolts seen${strong ? ', the stronger form' : ''}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('5. the Sun-Mirror\'s bent shot is two Bolt lines of one cast, each with its own mark, the second\'s begun where the first\'s ends', () => {
+    const land = sunMirrorFlank().land;
+    for (const strong of FORMS) {
+      if (!landsOf('Marksman', strong).includes(land)) continue;
+      const what = `LA${land}${strong ? ', the stronger form' : ''}`;
+      const { lines } = rideMarksman(marksmanIn(strong, land), what);
+      // The halves: two lines of one cast, the one's far end the other's first.
+      const halves = lines.flatMap((a) => lines.filter((b) => {
+        const far = tipOf(a.mark!.shape, true);
+        const first = tipOf(b.mark!.shape, false);
+        return b.id !== a.id && a.group !== undefined && a.group === b.group && far !== null && first !== null
+          && Math.abs(far.x - first.x) <= SUMS && Math.abs(far.y - first.y) <= SUMS;
+      }).map((b) => [a, b] as const));
+      expect(halves.length, `${what}: bent shots seen as two lines`).toBeGreaterThan(0);
+      for (const [a, b] of halves) {
+        expect(a.mark!.kind).toBe(b.mark!.kind);
+        expect(a.mark!.from, `${what}: both halves show from one tick`).toBe(b.mark!.from);
+        expect(a.flew && b.flew, `${what}: both halves flew`).toBe(true);
+      }
     }
   });
 
