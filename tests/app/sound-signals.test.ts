@@ -14,6 +14,7 @@ import {
 } from '../../src/app/sound-signals';
 import type { AppSounds, Pressed, Stands } from '../../src/app/sound-signals';
 import { cuesOf, linesFrom, unsent } from '../../src/sound/index';
+import { ANY } from '../../src/sound/triggers';
 import type { Signal } from '../../src/sound/triggers';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
 import { DEED, INTO } from '../../src/ui/binders/g2/deeds';
@@ -474,6 +475,16 @@ describe('the lines the sound asks of the app', () => {
       expect(here.includes(line) || SENT_BY_THE_CORE.includes(line), line).toBe(false);
       expect(NOT_SENT_YET[line]!.length, line).toBeGreaterThan(0);
     }
+  });
+
+  // work/OWED.md O2601, by the lead's ruling of Dec 10, 2026 (his pm179): the mount of the start is won from no
+  // lord, so the pairing gives it no line of a mount won; the two lines for any mount (the stinger, the view
+  // that opens) stay.
+  it('name, for a mount won, the mounts a lord gives and no other', () => {
+    const named = linesFrom('app').filter((line) => line.trigger === 'app.mountWon' && line.key !== ANY).map((line) => line.key);
+    expect(named.length).toBeGreaterThan(0);
+    for (const mount of named) expect(WON, mount).toContain(mount);
+    for (const mount of WON) expect(named, mount).toContain(mount);
   });
 
   it('every line named as sent here was sent by a test of this file', () => {
