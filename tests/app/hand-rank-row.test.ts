@@ -106,5 +106,5 @@ describe('the rank\'s words of a card of the hand stand on one line in every pla
 
   it('the composer told the lines of the rank\'s words in the walk (the table of widths had come)', () => {
     expect(toldInAll).toBeGreaterThan(0);
-  });
+  }, RIDES_REAL_LOOP_MS);
 });

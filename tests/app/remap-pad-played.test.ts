@@ -279,11 +279,8 @@ describe('a button set on a row of the controller\'s list of Remap keys is the b
     }, PAD_PLAYED_MS);
   }
 
-  // l.309: "with one of the two the view holds that one list and no tabs". READ on b3eaf5ef: the road makes the
-  // view with no word of what is attached (src/app/roads.ts, `remap_keys.view`: `viewOf(where.bindings, was)`),
-  // so with a controller alone the list that opens is the keyboard's (src/ui/binders/remap_keys.ts, `viewOf`:
-  // "the app names the controller's where only a controller is attached"). Another hand's file: named, not cured here.
-  it.todo('with a controller alone attached the view opens on the controller\'s list (l.309): src/app/roads.ts names no device to the view');
+  // l.309: "with one of the two the view holds that one list and no tabs": with a controller alone the list
+  // that opens is held by tests/app/remap-pad-alone.test.ts (the todo that stood here is lifted into it).
 });
 
 /** Whether an intent is the deed of a row of the list, in the readers' own words (src/app/inputs/intents.ts). A step is a way, left or right; a quick pick's place is the row's own figure. */
