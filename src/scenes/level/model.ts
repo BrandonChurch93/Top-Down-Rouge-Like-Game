@@ -3582,7 +3582,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
@@ -4214,6 +4214,9 @@ export class SceneModel {
       it.form = g.form;
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
+      // PICK (O2633 names the living body): one going off says the way he goes on the steps he goes, and
+      // none while he stands for the halt. To undo: drop this line.
+      if (g.x !== g.px || g.y !== g.py) it.moveAngle = it.angle;
       it.flags = FLAG.leaving | this.veteranBit(state, g.form);
       // An elite takes no word of the tougher form (Enemy.tougher: "no elite"), and the record of his going keeps none.
       it.picture = this.pictureOf(false, g.id, fight);
@@ -4250,6 +4253,9 @@ export class SceneModel {
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
       it.speed = g.speed;
+      // PICK (O2633 names the living body): one that left through a gate says the way out, as he said it
+      // the step before the beat. To undo: drop this line.
+      if (g.speed > 0) it.moveAngle = it.angle;
       it.since = g.since >= 0 ? g.since : undefined;
       // A fight's own body keeps the pose he left in (the Runner's `gate`) and the tick his act began.
       if (g.state !== undefined) {
@@ -4683,6 +4689,9 @@ export class SceneModel {
       const side = this.moments.facingOf(e.id, now);
       it.facing = side !== 0 ? side : facingAtFirst(e, rx, x);
       it.speed = Math.hypot(e.vel.x, e.vel.y);
+      // The way it moves in this step, from the velocity `facing` is reckoned from (bodies.ts, `moves`); none
+      // while it stands (DrawItem.moveAngle; O2633).
+      it.moveAngle = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       it.hitAt = this.moments.hitAtOf(e.id);
       // THE HIT THAT BEGAN THE FLINCH IN COURSE (kinds.ts, DrawItem.flinchAt; the lead's order sc42 of Dec 9,
