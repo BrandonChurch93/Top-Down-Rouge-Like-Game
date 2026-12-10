@@ -1,0 +1,202 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891",
+ "before": "a4438742",
+ "after": "86f28164",
+ "page": "before, this line's a4438742 (main 57b00891 under it); after, the local trial 86f28164 (the same with the scene builder's 07e3e3e0, his cure of O2656, merged in; handed in nowhere); between the two nothing moved but his files of src/scenes/level (10) and his tests",
+ "over": "MEASURED on the trial's tree by the scene's own list (assets-src/fx-curse/over_him.mjs, SceneModel.list) at the steps 684, 768 and 2,068 of this ride: the items listed over the knight at the strike's place are the hit's spark (kind spark) and the struck foe's death burst (kind burst), both painted by the effects' painter and laid where the foe stood, 0.81 to 0.88 of a length up the screen from his place; one step before, that foe's body was listed under him. Named to the lead with a pick; no cure of it is in these pages.",
+ "window": "ipad",
+ "box": [
+  0.55,
+  1.25,
+  0.05
+ ],
+ "blue": [
+  40,
+  120
+ ],
+ "pairs": [
+  {
+   "strike": "strike1",
+   "step": 600,
+   "tick": 580,
+   "rank": 1,
+   "pxPerL": 131.379,
+   "differing": 8887,
+   "differingBox": [
+    141,
+    41,
+    267,
+    157
+   ],
+   "knightInCell": [
+    160.2,
+    212.6
+   ],
+   "strikeInCell": [
+    204.3,
+    98.3
+   ],
+   "boxAboutHim": [
+    87,
+    48,
+    232,
+    219
+   ],
+   "bluePxInBoxBefore": 4044,
+   "bluePxInBoxAfter": 1011
+  },
+  {
+   "strike": "strike2",
+   "step": 684,
+   "tick": 664,
+   "rank": 1,
+   "pxPerL": 131.379,
+   "differing": 7081,
+   "differingBox": [
+    73,
+    35,
+    196,
+    163
+   ],
+   "knightInCell": [
+    160.3,
+    213.0
+   ],
+   "strikeInCell": [
+    133.2,
+    97.9
+   ],
+   "boxAboutHim": [
+    88,
+    48,
+    232,
+    219
+   ],
+   "bluePxInBoxBefore": 4111,
+   "bluePxInBoxAfter": 1216
+  },
+  {
+   "strike": "strike3",
+   "step": 768,
+   "tick": 748,
+   "rank": 1,
+   "pxPerL": 131.379,
+   "differing": 6969,
+   "differingBox": [
+    129,
+    35,
+    283,
+    175
+   ],
+   "knightInCell": [
+    160.2,
+    213.0
+   ],
+   "strikeInCell": [
+    186.8,
+    105.5
+   ],
+   "boxAboutHim": [
+    87,
+    48,
+    232,
+    219
+   ],
+   "bluePxInBoxBefore": 8143,
+   "bluePxInBoxAfter": 7010
+  },
+  {
+   "strike": "strike4",
+   "step": 2068,
+   "tick": 2008,
+   "rank": 1,
+   "pxPerL": 131.179,
+   "differing": 6524,
+   "differingBox": [
+    136,
+    39,
+    254,
+    167
+   ],
+   "knightInCell": [
+    160.5,
+    212.7
+   ],
+   "strikeInCell": [
+    194.5,
+    106.4
+   ],
+   "boxAboutHim": [
+    88,
+    48,
+    232,
+    219
+   ],
+   "bluePxInBoxBefore": 3961,
+   "bluePxInBoxAfter": 1149
+  },
+  {
+   "strike": "strike5",
+   "step": 4916,
+   "tick": 4816,
+   "rank": 2,
+   "pxPerL": 127.837,
+   "differing": 7742,
+   "differingBox": [
+    158,
+    50,
+    278,
+    164
+   ],
+   "knightInCell": [
+    159.6,
+    211.5
+   ],
+   "strikeInCell": [
+    220.3,
+    110.1
+   ],
+   "boxAboutHim": [
+    89,
+    51,
+    229,
+    217
+   ],
+   "bluePxInBoxBefore": 2194,
+   "bluePxInBoxAfter": 238
+  },
+  {
+   "strike": "strike6",
+   "step": 5320,
+   "tick": 5200,
+   "rank": 3,
+   "pxPerL": 127.13,
+   "differing": 14628,
+   "differingBox": [
+    52,
+    39,
+    208,
+    243
+   ],
+   "knightInCell": [
+    160.0,
+    210.8
+   ],
+   "strikeInCell": [
+    130.4,
+    87.3
+   ],
+   "boxAboutHim": [
+    90,
+    51,
+    229,
+    217
+   ],
+   "bluePxInBoxBefore": 5503,
+   "bluePxInBoxAfter": 1227
+  }
+ ],
+ "leaf": "Dusk Knight - The Thunder Bells strike under the knight, before a4438742 and after 86f28164, the iPad - main 57b00891 - 2566x1005.jpg"
+}

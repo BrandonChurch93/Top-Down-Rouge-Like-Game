@@ -187,8 +187,13 @@ describe('the light behind the new weapon on the choice of a change', () => {
         const page = inWindow(bind, SCREEN, moment, window, state);
         if (page === null) continue;
         const shown = cardsOf(boundBy(bind, SCREEN, fileOf(SCREEN, moment, familyOf(window)), state)).flatMap((card) => pictures(card));
-        const drawn = page.items.filter((item) => item.kind !== 'text' && item.art !== undefined && RECIPES.some((r) => item.art!.address.includes(`/${r.into}.`)));
-        expect(drawn.length, `${window} ${moment}: pictures drawn of ${shown.length} on show`).toBe(shown.length);
+        // A card past a window that scrolls is made when the player comes to it (LEAD-RULINGS.md LR360): the made
+        // pictures are counted at rest and with each of the page's windows at its end, as a set of addresses,
+        // against the set of the shown pictures' own.
+        const made = (items: typeof page.items): string[] => items.flatMap((item) => (item.kind !== 'text' && item.art !== undefined && RECIPES.some((r) => item.art!.address.includes(`/${r.into}.`)) ? [item.art.address] : []));
+        const far = inWindow(bind, SCREEN, moment, window, state, Object.fromEntries(page.scrolls.map((list) => [list.name, list.over])));
+        const drawn = new Set([...made(page.items), ...made(far?.items ?? [])]);
+        expect(drawn.size, `${window} ${moment}: pictures drawn of ${shown.length} on show`).toBe(new Set(shown.map(({ picture }) => picture.picture)).size);
         for (const { picture } of shown) expect(picture.crop, `${window} ${moment}: ${picture.name} is not cut`).toBeUndefined();
         seen += shown.length;
       }

@@ -1,0 +1,3193 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "817cc4b7",
+ "head": "c7493e5c",
+ "seed": 20261202,
+ "underTheKnightAtThisHead": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ]
+ ],
+ "list": [
+  {
+   "id": "blight_curse",
+   "form": "base",
+   "shown": "Blight Curse",
+   "kinds": [
+    "capsule 71/262"
+   ],
+   "what": "ROOTED AT HIM: line",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES; the palest paving: YES",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "capsule",
+    "jump"
+   ]
+  },
+  {
+   "id": "blight_curse",
+   "form": "evolved",
+   "shown": "Pestilence",
+   "kinds": [
+    "capsule 80/294"
+   ],
+   "what": "ROOTED AT HIM: line",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES",
+   "set": true,
+   "steps": 6000,
+   "cells": [
+    "capsule"
+   ]
+  },
+  {
+   "id": "censer",
+   "form": "base",
+   "shown": "Censer",
+   "kinds": [
+    "circle 6000/6000"
+   ],
+   "what": "a circle or a ring about him: counted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "censer",
+   "form": "evolved",
+   "shown": "Thurible of Judgement",
+   "kinds": [
+    "circle 6000/6000"
+   ],
+   "what": "a circle or a ring about him: counted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "cinder_hatchets",
+   "form": "base",
+   "shown": "Cinder Hatchets",
+   "kinds": [
+    "capsule 1119/10955"
+   ],
+   "what": "a shot that leaves his place and flies on: not rooted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "cinder_hatchets",
+   "form": "evolved",
+   "shown": "Wildfire Volley",
+   "kinds": [
+    "capsule 2858/26904",
+    "circle 0/85"
+   ],
+   "what": "a shot that leaves his place and flies on: not rooted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "fireball",
+   "form": "base",
+   "shown": "Fireball",
+   "kinds": [
+    "circle 0/784"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "fireball",
+   "form": "evolved",
+   "shown": "Hellfire Barrage",
+   "kinds": [
+    "circle 12/4760"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "frost_horn",
+   "form": "base",
+   "shown": "Frost Horn",
+   "kinds": [
+    "sector 750/750"
+   ],
+   "what": "ROOTED AT HIM: cone",
+   "swept": true,
+   "verdict": "through him: the darkest floor: NO",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "sector"
+   ]
+  },
+  {
+   "id": "frost_horn",
+   "form": "evolved",
+   "shown": "Horn of the Long Winter",
+   "kinds": [
+    "sector 1254/1254"
+   ],
+   "what": "ROOTED AT HIM: cone",
+   "swept": true,
+   "verdict": "NOT SEEN on the page: no ride reached this form",
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "greatsword",
+   "form": "base",
+   "shown": "Greatsword",
+   "kinds": [
+    "sector 1640/1640"
+   ],
+   "what": "ROOTED AT HIM: cone",
+   "swept": true,
+   "verdict": "through him: the darkest floor: NO",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "sector"
+   ]
+  },
+  {
+   "id": "greatsword",
+   "form": "evolved",
+   "shown": "Crimson Oath",
+   "kinds": [
+    "sector 2872/2872"
+   ],
+   "what": "ROOTED AT HIM: cone",
+   "swept": true,
+   "verdict": "NOT SEEN on the page: no ride reached this form",
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "iron_bulwark",
+   "form": "base",
+   "shown": "Iron Bulwark",
+   "kinds": [
+    "circle 744/744"
+   ],
+   "what": "a circle or a ring about him: counted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "iron_bulwark",
+   "form": "evolved",
+   "shown": "Aegis of the Last Keep",
+   "kinds": [
+    "circle 888/888"
+   ],
+   "what": "a circle or a ring about him: counted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "iron_snares",
+   "form": "base",
+   "shown": "Iron Snares",
+   "kinds": [
+    "circle 0/5594"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "iron_snares",
+   "form": "evolved",
+   "shown": "Maw of the Pit",
+   "kinds": [
+    "circle 135/19388"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "knight_lance",
+   "form": "base",
+   "shown": "Knight's Lance",
+   "kinds": [
+    "capsule 537/537"
+   ],
+   "what": "ROOTED AT HIM: line",
+   "swept": true,
+   "verdict": "through him: the darkest floor: NO",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "capsule"
+   ]
+  },
+  {
+   "id": "knight_lance",
+   "form": "evolved",
+   "shown": "Sunderlance",
+   "kinds": [
+    "capsule 677/677",
+    "circle 0/5"
+   ],
+   "what": "ROOTED AT HIM: line",
+   "swept": true,
+   "verdict": "NOT SEEN on the page: no ride reached this form",
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "longbow",
+   "form": "base",
+   "shown": "Longbow",
+   "kinds": [
+    "capsule 268/3576"
+   ],
+   "what": "a shot that leaves his place and flies on: not rooted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "longbow",
+   "form": "evolved",
+   "shown": "Bow of the Long Winter",
+   "kinds": [
+    "capsule 654/9712"
+   ],
+   "what": "a shot that leaves his place and flies on: not rooted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "plague_mire",
+   "form": "base",
+   "shown": "Plague Mire",
+   "kinds": [
+    "circle 26/9446"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "plague_mire",
+   "form": "evolved",
+   "shown": "Drowned Fen",
+   "kinds": [
+    "circle 144/31384"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "pyre_nova",
+   "form": "base",
+   "shown": "Pyre Nova",
+   "kinds": [
+    "ring 1156/1156"
+   ],
+   "what": "a circle or a ring about him: counted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "pyre_nova",
+   "form": "evolved",
+   "shown": "Pyre of Kings",
+   "kinds": [
+    "ring 2732/2732"
+   ],
+   "what": "a circle or a ring about him: counted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "rime_glaive",
+   "form": "base",
+   "shown": "Rime Glaive",
+   "kinds": [
+    "circle 311/4018"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "rime_glaive",
+   "form": "evolved",
+   "shown": "Winter's Crescent",
+   "kinds": [
+    "circle 700/7524"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "rune_stones",
+   "form": "base",
+   "shown": "Rune Stones",
+   "kinds": [
+    "circle 350/10972"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "rune_stones",
+   "form": "evolved",
+   "shown": "Wyrd Stones",
+   "kinds": [
+    "circle 711/26416"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "saints_ray",
+   "form": "base",
+   "shown": "Saint's Ray",
+   "kinds": [
+    "box 3420/3420"
+   ],
+   "what": "ROOTED AT HIM: beam",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "box"
+   ]
+  },
+  {
+   "id": "saints_ray",
+   "form": "evolved",
+   "shown": "Eye of Dawn",
+   "kinds": [
+    "box 6542/6542"
+   ],
+   "what": "ROOTED AT HIM: beam",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES",
+   "set": true,
+   "steps": 6000,
+   "cells": [
+    "box"
+   ]
+  },
+  {
+   "id": "spiked_flail",
+   "form": "base",
+   "shown": "Spiked Flail",
+   "kinds": [
+    "circle 0/6000"
+   ],
+   "what": "ROOTED AT HIM: chain",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "chain"
+   ]
+  },
+  {
+   "id": "spiked_flail",
+   "form": "evolved",
+   "shown": "Morning Star of Ruin",
+   "kinds": [
+    "circle 0/12000"
+   ],
+   "what": "ROOTED AT HIM: chain",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES",
+   "set": true,
+   "steps": 6000,
+   "cells": [
+    "chain"
+   ]
+  },
+  {
+   "id": "storm_falcons",
+   "form": "base",
+   "shown": "Storm Falcons",
+   "kinds": [
+    "circle 21/1714"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "storm_falcons",
+   "form": "evolved",
+   "shown": "Storm Eagles",
+   "kinds": [
+    "circle 89/4958"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "thunder_bell",
+   "form": "base",
+   "shown": "Thunder Bell",
+   "kinds": [
+    "circle 0/1136"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "thunder_bell",
+   "form": "evolved",
+   "shown": "Doom Bell",
+   "kinds": [
+    "circle 0/2220"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": true,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "cathedral_of_dawn",
+   "form": "base",
+   "shown": "Cathedral of Dawn",
+   "kinds": [
+    "box 708/708",
+    "circle 6000/6000"
+   ],
+   "what": "ROOTED AT HIM: beam",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "box"
+   ]
+  },
+  {
+   "id": "comet_flail",
+   "form": "base",
+   "shown": "Comet Flail",
+   "kinds": [
+    "circle 12/7232"
+   ],
+   "what": "ROOTED AT HIM: chain",
+   "swept": true,
+   "verdict": "through him: the darkest floor: YES",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "chain"
+   ]
+  },
+  {
+   "id": "frostfire_maelstrom",
+   "form": "base",
+   "shown": "Frostfire Maelstrom",
+   "kinds": [
+    "ring 3052/3052"
+   ],
+   "what": "a circle or a ring about him: counted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "stormward_snares",
+   "form": "base",
+   "shown": "Stormward Snares",
+   "kinds": [
+    "circle 232/19223"
+   ],
+   "what": "laid away from him: not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "the_wild_hunt",
+   "form": "base",
+   "shown": "The Wild Hunt",
+   "kinds": [
+    "capsule 584/8642",
+    "circle 65/3744"
+   ],
+   "what": "a shot that leaves his place and flies on: not rooted, not swept",
+   "swept": false,
+   "verdict": null,
+   "set": false,
+   "steps": 6000,
+   "cells": []
+  },
+  {
+   "id": "unbroken_charge",
+   "form": "base",
+   "shown": "Unbroken Charge",
+   "kinds": [
+    "capsule 893/893",
+    "circle 18/18"
+   ],
+   "what": "ROOTED AT HIM: line",
+   "swept": true,
+   "verdict": "through him: the darkest floor: NO",
+   "set": false,
+   "steps": 6000,
+   "cells": [
+    "capsule"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "row": "blight_curse|LA1.1|base|capsule",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: up the screen the thread is drawn over the horse and the rider, on the computer and on the upright phone; right it crosses the legs a little; down and left it leaves from the hooves and is not through him. The pair ['blight_curse','capsule'] is the scene builder's cure 3a37bc22, not under this head."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "blight_curse-la1-1-phoneUpright-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 1.5,
+      "show": 1375,
+      "tick": 1332,
+      "rank": 2,
+      "listed": 1,
+      "cut": [
+       428,
+       984,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.35946570838087,
+       211.88025652273654
+      ],
+      "sha256": "1fb8898bce5da3c9254fc97c6b63ea350f224308abf28e22f2dcf8a9ffe95adf"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 12.6,
+      "show": 372,
+      "tick": 369,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       425,
+       992,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.94923680981594,
+       211.34257469575846
+      ],
+      "sha256": "d24ca8e8a6929f2924eabc1ed655536b1f24bcf3d9c3445e5a69562f1f95c620"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 8.5,
+      "show": 75,
+      "tick": 72,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.20852515337424,
+       211.31987141110721
+      ],
+      "sha256": "4f5376795623b4c3eae87888d947df4df197a900c64ad37dcae324545fbca490"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 8.1,
+      "show": 3520,
+      "tick": 3417,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       432,
+       985,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6037536167155,
+       210.72465044621663
+      ],
+      "sha256": "f6cd848e3b26b3179b8c11a4e720d6914a0cca1ac1be061c143e4953130ba833"
+     }
+    ],
+    "wide": [
+     {
+      "file": "blight_curse-la1-1-wide-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 1.9,
+      "show": 1570,
+      "tick": 1527,
+      "rank": 2,
+      "listed": 1,
+      "cut": [
+       803,
+       385,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.74595576922866,
+       202.6676652560028
+      ],
+      "sha256": "3334afcbe739173fbaa7450407cc013b262ef26e32474b7694248dabdde4051b"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 6.5,
+      "show": 75,
+      "tick": 72,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       800,
+       380,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.61226666666664
+      ],
+      "sha256": "40999a8f18d42a243f1108f5bdad03f83afb9f6b4bd0d919daddeb4be727b427"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 4.3,
+      "show": 2262,
+      "tick": 2199,
+      "rank": 3,
+      "listed": 1,
+      "cut": [
+       800,
+       384,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.35969404722312,
+       202.84108101290542
+      ],
+      "sha256": "41327d7700c51c9e4e56be7f3c30682332dd4bd56a2ad5fcb581210b36917e0d"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 3.4,
+      "show": 1878,
+      "tick": 1815,
+      "rank": 3,
+      "listed": 1,
+      "cut": [
+       802,
+       378,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6752931668682,
+       203.09266733108973
+      ],
+      "sha256": "383b334d125229017de747644773d3cfff763c2c54e9834cfc688c883a1218d9"
+     }
+    ]
+   }
+  },
+  {
+   "row": "blight_curse|LA1.1|base|jump",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: a jump from foe to foe is drawn over the foe it leaves (ruled: over every enemy); where a jump passes the knight (the first cell of each window) the thread is drawn over the horse and the rider. The same pair as the first link."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "blight_curse-la1-1-phoneUpright-base-capsule-jump-up-s1092.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 7.1,
+      "show": 1092,
+      "tick": 1049,
+      "rank": 2,
+      "listed": 1,
+      "cut": [
+       544,
+       927,
+       480,
+       480
+      ],
+      "knightAt": [
+       51.41123435582824,
+       274.28772418789276
+      ],
+      "sha256": "1cc43e6d7aba8b0b2f827dec62642f23bc36440fb5dbdbda7a4e748ba7d5d65d"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-base-capsule-jump-up-s3060.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 8.3,
+      "show": 3060,
+      "tick": 2977,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       699,
+       704,
+       480,
+       480
+      ],
+      "knightAt": [
+       -108.66373923872436,
+       491.21655978097715
+      ],
+      "sha256": "2881ab182a8eb4b294e943e0786849f30c60a8a664c6e24c1ad6c4ddc2925e23"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-base-capsule-jump-past-s5890.png",
+      "asked": "jump-past",
+      "also": [],
+      "off": null,
+      "show": 5890,
+      "tick": 5747,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       377,
+       883,
+       480,
+       480
+      ],
+      "knightAt": [
+       220.32748110293585,
+       318.1661274698845
+      ],
+      "sha256": "91ffe58e1bcad3f7a81287bbdbeb01e03e2600b30e14d77c8b19bc27a1ffc6f2"
+     }
+    ],
+    "wide": [
+     {
+      "file": "blight_curse-la1-1-wide-base-capsule-jump-up-s2171.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 24.6,
+      "show": 2171,
+      "tick": 2108,
+      "rank": 3,
+      "listed": 1,
+      "cut": [
+       939,
+       453,
+       480,
+       480
+      ],
+      "knightAt": [
+       26.636027619888864,
+       131.8827601706921
+      ],
+      "sha256": "1a33c1d6917df88cd2a0646e3a6987ea1f27f0b45ee25cb7fa091355ca315ba4"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-base-capsule-jump-up-s3004.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 17.5,
+      "show": 3004,
+      "tick": 2921,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       685,
+       168,
+       480,
+       480
+      ],
+      "knightAt": [
+       270.3359663291451,
+       418.5597984546621
+      ],
+      "sha256": "28d4488696e77afb5cac510a2706d8050529cca53526fc32ab3bdfd5af551eb4"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-base-capsule-jump-past-s3924.png",
+      "asked": "jump-past",
+      "also": [],
+      "off": null,
+      "show": 3924,
+      "tick": 3821,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       772,
+       309,
+       480,
+       480
+      ],
+      "knightAt": [
+       190.58490050770922,
+       270.45231388917273
+      ],
+      "sha256": "28a9fbffa72eb853e29bc54b935457a5a8f54b8514fd4496f4f60f2e96784d6a"
+     }
+    ]
+   }
+  },
+  {
+   "row": "blight_curse|LA1.1|evolved|capsule",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: Pestilence, one look: up the screen the thread over the horse and the rider in both windows; the other ways not through him."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 11.4,
+      "show": 21628,
+      "tick": 21181,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       431,
+       985,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6621226993865,
+       198.72149329171793
+      ],
+      "sha256": "5ed5e0fe0a16ef4dc2bab5c08105878808cfa8a62189346b20107dfaabfb7f57"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 6.5,
+      "show": 21119,
+      "tick": 20733,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       447,
+       991,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.45455460122707,
+       198.5378918509789
+      ],
+      "sha256": "f93e3c0e3fceb35dfe1ba8a61dc34b048a93249d15126de097c3235b4fb4ff28"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 1.7,
+      "show": 21796,
+      "tick": 21349,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       444,
+       983,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.78784049079752,
+       198.5525195958503
+      ],
+      "sha256": "bf81e8e6bea8f66a11009844f91f957408217a61d45f2d96afa8a7e6788d3fe1"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 2.7,
+      "show": 21684,
+      "tick": 21237,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       403,
+       993,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6043337423314,
+       198.14943255608955
+      ],
+      "sha256": "3de98bb67c9eeda071619d44f56ef58da9f6bf208e2fa85160692682b80071a6"
+     }
+    ],
+    "wide": [
+     {
+      "file": "blight_curse-la1-1-wide-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 6.5,
+      "show": 21384,
+      "tick": 20957,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       777,
+       397,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01760000000013,
+       191.74079999999992
+      ],
+      "sha256": "2e48645411d39040b8e52d03b8680515a2163f68336ba9d0edc64b70bba9156a"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 6.7,
+      "show": 20839,
+      "tick": 20473,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       802,
+       394,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.38428342701184,
+       192.12569218598946
+      ],
+      "sha256": "853a9c5ac82c9ae4b6df9a3e8d6dd8dc96c7f02e992998c0f6558ed17effb94c"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.8,
+      "show": 21720,
+      "tick": 21293,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       784,
+       407,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.84719999999993,
+       192.44559999999967
+      ],
+      "sha256": "565947bc3359085f03828dc4b1f0abacd2c794cc402e574b53fe1808d84a427e"
+     },
+     {
+      "file": "blight_curse-la1-1-wide-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 13.0,
+      "show": 21169,
+      "tick": 20783,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       806,
+       377,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.11040000000003,
+       191.91039999999975
+      ],
+      "sha256": "67292be8d132e165738e64d234419bb37223b60b2c173766a5ef311933c21726"
+     }
+    ]
+   }
+  },
+  {
+   "row": "blight_curse|LA1.5|base|capsule",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: on the palest paving up the screen the thread over the horse and the rider. The thread itself is easy to find on the pale stone; nothing else faulted."
+   },
+   "pairStands": false,
+   "cells": {
+    "wide": [
+     {
+      "file": "blight_curse-la1-5-wide-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 11.0,
+      "show": 2280,
+      "tick": 2217,
+      "rank": 3,
+      "listed": 1,
+      "cut": [
+       803,
+       383,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.96882533876465,
+       202.94336453036465
+      ],
+      "sha256": "aac97f5c3b61532acd10085a212a30c7fcf7c83a2f5846bd955e4815ac830c29"
+     },
+     {
+      "file": "blight_curse-la1-5-wide-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 5.0,
+      "show": 966,
+      "tick": 963,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       795,
+       383,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.81066666666663,
+       202.86666666666667
+      ],
+      "sha256": "839e072cfaa8a257f36e8d15bf9bc0e51ea5c49cbee06f4276a129e6eaee4e6c"
+     },
+     {
+      "file": "blight_curse-la1-5-wide-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 3.9,
+      "show": 471,
+      "tick": 468,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       796,
+       385,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.4906666666667,
+       202.82933333333335
+      ],
+      "sha256": "825fa379209962f7ab81a81ec429232019f8a98f2ba06c29e224e4b76fe1eb29"
+     },
+     {
+      "file": "blight_curse-la1-5-wide-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 9.2,
+      "show": 75,
+      "tick": 72,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "04b22bf2a6acbe5810fb78af666d686ad055abaa9f90784151ce29a0fec7ae18"
+     }
+    ]
+   }
+  },
+  {
+   "row": "blight_curse|LA1.5|base|jump",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: on the palest paving a jump that passes him is drawn over the horse's forehand (the first cell); foe to foe it lies over the foe it leaves, as ruled."
+   },
+   "pairStands": false,
+   "cells": {
+    "wide": [
+     {
+      "file": "blight_curse-la1-5-wide-base-capsule-jump-up-s288.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 5.0,
+      "show": 288,
+      "tick": 285,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       552,
+       139,
+       480,
+       480
+      ],
+      "knightAt": [
+       406.46720000000005,
+       440.3813333333334
+      ],
+      "sha256": "494b0279f5fe362922b0e8d2fea1b1eafc78d8a61267dd16eb173d604706b879"
+     },
+     {
+      "file": "blight_curse-la1-5-wide-base-capsule-jump-up-s3523.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 5.6,
+      "show": 3523,
+      "tick": 3440,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       814,
+       336,
+       480,
+       480
+      ],
+      "knightAt": [
+       142.17617294246793,
+       249.41758843885248
+      ],
+      "sha256": "527f8ea105ed6ecd0dfb09a2c318c8d3956ba2cdef1017112f1db57abd7b406b"
+     },
+     {
+      "file": "blight_curse-la1-5-wide-base-capsule-jump-past-s3528.png",
+      "asked": "jump-past",
+      "also": [],
+      "off": null,
+      "show": 3528,
+      "tick": 3445,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       722,
+       348,
+       480,
+       480
+      ],
+      "knightAt": [
+       233.2586784686955,
+       235.80684681587513
+      ],
+      "sha256": "09b656ad88cff99f7ca920207131563570b40761f45e4cfe5228f0b747e034fc"
+     }
+    ]
+   }
+  },
+  {
+   "row": "knight_lance|LA1.1|base|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "Nothing through him: up the screen the beam is seen above his head only and lies behind him. The pair stands. The evolved form was not seen on the page."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "knight_lance-la1-1-phoneUpright-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "58e48392d089e75586845c3ddd718254600dd6fae869a085d8d78a7c6f872ab8"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneUpright-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 3701,
+      "tick": 3701,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       425,
+       992,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.20897073805918,
+       206.42405905625765
+      ],
+      "sha256": "c8c2b6bf1b50f99ef00753cf5c88adffe5235bc8909ac34a97864b27727ff9c1"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneUpright-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 101,
+      "tick": 101,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       434,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.24493251533738,
+       211.31987141110721
+      ],
+      "sha256": "3eee3e5093b6bf2a73c3d29c5eb971035445853add8b139c52a7344d436a47f6"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneUpright-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 281,
+      "tick": 281,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       428,
+       995,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.41342331288342,
+       211.06094389076998
+      ],
+      "sha256": "a22b324319f56a4efd6723f435394cf2935084627572487854c39ebf87e357ee"
+     }
+    ],
+    "wide": [
+     {
+      "file": "knight_lance-la1-1-wide-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "2f48c69cf48c7313b018f904ec422702e1f8ff9ac0cb424772569929219b1a9e"
+     },
+     {
+      "file": "knight_lance-la1-1-wide-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 101,
+      "tick": 101,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       800,
+       375,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.93706666666662
+      ],
+      "sha256": "8e1c623a2cbffa516cff32cf9d1ecf9f8579756e18b3abddd1c8a7df9daa3179"
+     },
+     {
+      "file": "knight_lance-la1-1-wide-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 1181,
+      "tick": 1181,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       802,
+       378,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0634502972672,
+       202.53678452333145
+      ],
+      "sha256": "be6380c679e211385a6498b488a6683489ede167a632545ee9444e35e93ae5e0"
+     },
+     {
+      "file": "knight_lance-la1-1-wide-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 2621,
+      "tick": 2621,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       803,
+       383,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6331840126337,
+       200.00339146662066
+      ],
+      "sha256": "36b55575d123d393b531a6a8bdbe0d1dedb538efa26b11b28cbd794990d6195e"
+     }
+    ]
+   }
+  },
+  {
+   "row": "frost_horn|LA1.1|base|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "Nothing through him: up the screen the cone lies behind him, its point seen between the horse's legs on the phone. The pair stands. The evolved form was not seen on the page."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "frost_horn-la1-1-phoneUpright-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 20,
+      "tick": 20,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "401f6092c131ddfade6337c9acb262a0433a2d722a6c765085830ec7d6e688cf"
+     },
+     {
+      "file": "frost_horn-la1-1-phoneUpright-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 2420,
+      "tick": 2420,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       424,
+       987,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.46737112421,
+       209.439294882897
+      ],
+      "sha256": "038f6c3ffcf443ec2378ca73f6ac8007c362f90cbfa316ebee69cfc76b228405"
+     },
+     {
+      "file": "frost_horn-la1-1-phoneUpright-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 4220,
+      "tick": 4220,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       438,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.33955976514846,
+       207.37977673969135
+      ],
+      "sha256": "d98c203e1d4dda2fe3bdff233ffb787fa8a6f52b2ddb41d8a6612a031117e155"
+     },
+     {
+      "file": "frost_horn-la1-1-phoneUpright-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 500,
+      "tick": 500,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       426,
+       992,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.85064539877294,
+       211.81449593254615
+      ],
+      "sha256": "bb78973af42c837da7d88f766012844313ac2a426043a482f73516163f784924"
+     }
+    ],
+    "wide": [
+     {
+      "file": "frost_horn-la1-1-wide-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 20,
+      "tick": 20,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "16a5e242333368d4f21deeeafb8952a11469dadf21386a67963c31325f2f6bf6"
+     },
+     {
+      "file": "frost_horn-la1-1-wide-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 5060,
+      "tick": 5060,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       794,
+       376,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.36801231035565,
+       197.40599291983597
+      ],
+      "sha256": "6b842f66f5bb88aed786e7d3e334f6259d0b69b4bee6f9b9e1e9299030607558"
+     },
+     {
+      "file": "frost_horn-la1-1-wide-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 3500,
+      "tick": 3500,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       804,
+       391,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.47347020231007,
+       198.57600667703196
+      ],
+      "sha256": "af146774adbce2b7b87d8dfff61845244f00fd5d3ca53165414e71b5a752ca7a"
+     },
+     {
+      "file": "frost_horn-la1-1-wide-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 1820,
+      "tick": 1820,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       798,
+       385,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6326689583192,
+       201.8876598881451
+      ],
+      "sha256": "7b978103d799d5d196595767c2a98287e31bf2b9bd3dd74570870f485f6832b5"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.1|base|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "Nothing through him: the arc lies beyond him and his plume is in front of it; the pale fan of the reach lies on the ground. Not in the list and none wanted. The evolved form was not seen on the page."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-1-phoneUpright-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 227,
+      "tick": 227,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       428,
+       985,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.82705766871163,
+       210.97828880179895
+      ],
+      "sha256": "80c0a506ce12d182ab77427c4372e57cfdd3b85dd2577cf0855929ade3def229"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 359,
+      "tick": 359,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       426,
+       988,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0743901840491,
+       211.85010036574386
+      ],
+      "sha256": "fde29b4c79feb1daf8b9605199a8bfa802c8956a7de77b44785a0b2ed14896df"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 557,
+      "tick": 557,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       434,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.50426012269952,
+       211.81365275968074
+      ],
+      "sha256": "68b550b8365aa25d55b96162ecee45b9942356a8000f6aae3d98de30a978bf09"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 689,
+      "tick": 689,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       433,
+       988,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.30623312883415,
+       211.22644423538418
+      ],
+      "sha256": "53db6a33c6e9cd310dcb5fbabc607ea752357dc5435fa6c898824e1da8b09a65"
+     }
+    ],
+    "wide": [
+     {
+      "file": "greatsword-la1-1-wide-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 1303,
+      "tick": 1283,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       797,
+       380,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.79152014133092,
+       202.5966181308561
+      ],
+      "sha256": "bbd9b9678135a85adea017a91544d09fa5e4ebbf9d44467896d2f6c7bf4dc5ce"
+     },
+     {
+      "file": "greatsword-la1-1-wide-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 557,
+      "tick": 557,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       797,
+       375,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.47733333333338,
+       203.0928
+      ],
+      "sha256": "28f199b1eccd9c591be53f8b4f085734e98f7e957f8800881d4dd84560b6978e"
+     },
+     {
+      "file": "greatsword-la1-1-wide-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 211,
+      "tick": 211,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       800,
+       384,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.27413333333334,
+       203.00800000000004
+      ],
+      "sha256": "8ada817321b494c0a0746189ce8359aa1b980311588c6b292a9817693443f988"
+     },
+     {
+      "file": "greatsword-la1-1-wide-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 277,
+      "tick": 277,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       799,
+       377,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.65386666666666,
+       202.4133333333333
+      ],
+      "sha256": "5bc03b1aab2f4e073b26be07377b1b47c7a5364acf5a673d8c5db615b754f971"
+     }
+    ]
+   }
+  },
+  {
+   "row": "saints_ray|LA1.1|base|box",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: up the screen the white beam is drawn over the horse and the rider in both windows; right, left and down it starts at the hooves and crosses the legs a little. Pair ['saints_ray','box']."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "saints_ray-la1-1-phoneUpright-base-box-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 3.8,
+      "show": 2994,
+      "tick": 2914,
+      "rank": 2,
+      "listed": 96,
+      "cut": [
+       435,
+       995,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.2060439768794,
+       211.06197975388022
+      ],
+      "sha256": "989a20dc24215e0ae85c92f7cdc1a36ff206798d570c565c4e5d0f840591e636"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneUpright-base-box-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 3.8,
+      "show": 1442,
+      "tick": 1402,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       425,
+       985,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.37527113902922,
+       211.87985802266985
+      ],
+      "sha256": "7d1cac88349368d7981bbbc594d4e2e114acf24d7221d43ffb41d43d8f970633"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneUpright-base-box-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 3.8,
+      "show": 58,
+      "tick": 58,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "4d916604e3c1936965a24e6ef22022256d6ed81ccb3120d21477b8b9425f6030"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneUpright-base-box-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 3.8,
+      "show": 5910,
+      "tick": 5770,
+      "rank": 2,
+      "listed": 96,
+      "cut": [
+       434,
+       983,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.66835683884278,
+       209.78294014479502
+      ],
+      "sha256": "96162d41dcf246ca72b8f189af775445d021ad4a55c3394840edf45fbc5c1729"
+     }
+    ],
+    "wide": [
+     {
+      "file": "saints_ray-la1-1-wide-base-box-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 3.8,
+      "show": 938,
+      "tick": 898,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       801,
+       384,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.9194666666665,
+       202.3424
+      ],
+      "sha256": "78673de2d242363505fd14e94d1917dc63365c1b0e44f26e2d21b8e2353e1895"
+     },
+     {
+      "file": "saints_ray-la1-1-wide-base-box-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 3.8,
+      "show": 394,
+      "tick": 394,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       796,
+       383,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.63946666666664,
+       202.1669333333333
+      ],
+      "sha256": "6c27478a09c18f0517b4cead91f44448c75e6f2c1d4852f8625e736ee35f8f82"
+     },
+     {
+      "file": "saints_ray-la1-1-wide-base-box-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 3.8,
+      "show": 58,
+      "tick": 58,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "996ac91d17de655348ce3d97bf966bfeaeb0ee7271c7fbb69ccaf0c715b2fa19"
+     },
+     {
+      "file": "saints_ray-la1-1-wide-base-box-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 3.8,
+      "show": 2490,
+      "tick": 2410,
+      "rank": 2,
+      "listed": 96,
+      "cut": [
+       803,
+       384,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.79801249334196,
+       202.20867173727095
+      ],
+      "sha256": "853782daabb66eed5696a1decbe6527c57bc4832c89a00c1739bd43cfcff598e"
+     }
+    ]
+   }
+  },
+  {
+   "row": "saints_ray|LA1.1|evolved|box",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: Eye of Dawn, two beams opposite at once: the upright beam over the horse and the rider, the level one across the horse's legs, in both windows. One look, the same pair."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "saints_ray-la1-1-phoneUpright-evolved-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 5.0,
+      "show": 21644,
+      "tick": 21118,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       447,
+       1023,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.11604417177898,
+       198.678050760931
+      ],
+      "sha256": "8cd2ca35bccdcd6d238e9602847360084276122678c4a2543c3637d85b450f68"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneUpright-evolved-box-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 5.0,
+      "show": 20324,
+      "tick": 19798,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       449,
+       992,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.06995337423302,
+       198.29978123280853
+      ],
+      "sha256": "ff5b1de76cc50a322ac88b1b20a145c205afa8bf0fe7e29876d8979bfc781577"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneUpright-evolved-box-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 12.5,
+      "show": 20199,
+      "tick": 19673,
+      "rank": 5,
+      "listed": 34,
+      "cut": [
+       451,
+       1103,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.23217668711652,
+       198.11900286231094
+      ],
+      "sha256": "c09311407f889b4282326fec0096131dd74381f88f4ef0e2000873bd14a92e24"
+     }
+    ],
+    "wide": [
+     {
+      "file": "saints_ray-la1-1-wide-evolved-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 5.0,
+      "show": 26840,
+      "tick": 26194,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       824,
+       393,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5616,
+       192.336
+      ],
+      "sha256": "0f7b139a2a0868c4ec6f8595679b7928e2d8c3e3e9495648dffb7cf94a5061a2"
+     },
+     {
+      "file": "saints_ray-la1-1-wide-evolved-box-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 5.0,
+      "show": 28630,
+      "tick": 27944,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       786,
+       395,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8184,
+       192.2023999999999
+      ],
+      "sha256": "8407ceb5f8904b317b4996e2d6c3d0d41af695cd6b8793635fbeba82e75d9dd5"
+     }
+    ]
+   }
+  },
+  {
+   "row": "spiked_flail|LA1.1|base|chain",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: up the screen the chain runs from his place on the ground over the horse and the rider to the ball, in both windows; left it crosses the front legs a little; right and down nothing through him. Pair ['spiked_flail','circle'] (the chain is laid with the ball's item)."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 96,
+      "tick": 96,
+      "rank": 1,
+      "listed": 20918,
+      "cut": [
+       433,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8510282208589,
+       211.31987141110721
+      ],
+      "sha256": "11be214a04b02a382f6c858f5c654e71ca4cd14843d4af52508501b718853a93"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 24,
+      "tick": 24,
+      "rank": 1,
+      "listed": 20918,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "b252d625497254ee1c1151bce75f3dbc4d25451f54e37cef7078910035256543"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 48,
+      "tick": 48,
+      "rank": 1,
+      "listed": 20918,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "34ca1b08d88d41d9bdff93dfe60e89b534bdb340d2d184a2e39b8d9571bf54c1"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 72,
+      "tick": 72,
+      "rank": 1,
+      "listed": 20918,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "95e648a2df759f5ae769f9b1bc62d36f29f87794d9d4d423829380e76abe4e4a"
+     }
+    ],
+    "wide": [
+     {
+      "file": "spiked_flail-la1-1-wide-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 96,
+      "tick": 96,
+      "rank": 1,
+      "listed": 21369,
+      "cut": [
+       800,
+       376,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.32213333333334
+      ],
+      "sha256": "ab79c5e64b8467f24ed7b15816ccf29922ca35fe580f5a983c4c6bb960ffac0c"
+     },
+     {
+      "file": "spiked_flail-la1-1-wide-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 24,
+      "tick": 24,
+      "rank": 1,
+      "listed": 21369,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "f9c7a3cfa6ca4891fe2d144c5a81c90d15b6dbeb171a121e22525e95378c6715"
+     },
+     {
+      "file": "spiked_flail-la1-1-wide-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 48,
+      "tick": 48,
+      "rank": 1,
+      "listed": 21369,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "26cf85c2494b5807f246d794fa01aa18b6c3a906da51c162776812b7d8d7afb1"
+     },
+     {
+      "file": "spiked_flail-la1-1-wide-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 72,
+      "tick": 72,
+      "rank": 1,
+      "listed": 21369,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "f5dcc12a3e2168e2cbfac3717d7c1f0ae3d1a73793de6a1c5fdae3c712865398"
+     }
+    ]
+   }
+  },
+  {
+   "row": "spiked_flail|LA1.1|evolved|chain",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: Morning Star of Ruin, two balls opposite: the chain of the ball up the screen over the horse and the rider in both windows. One look, the same pair."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 0.8,
+      "show": 20953,
+      "tick": 20611,
+      "rank": 5,
+      "listed": 20400,
+      "cut": [
+       415,
+       978,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.49666257668719,
+       198.9561084644563
+      ],
+      "sha256": "0a0122ca6e39a9006056e9019432f4d0d91e7a3f400482be02f7d8fd8acc4910"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 0.5,
+      "show": 20970,
+      "tick": 20628,
+      "rank": 5,
+      "listed": 20400,
+      "cut": [
+       414,
+       979,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6170134969325,
+       198.3900960870178
+      ],
+      "sha256": "380f1d87b03ebe0e18cce02ab9b8f4680c1be36d8e03092277166a7cdb3e0b43"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-left.png",
+      "asked": "left",
+      "also": [
+       "right"
+      ],
+      "off": 1.8,
+      "show": 20987,
+      "tick": 20645,
+      "rank": 5,
+      "listed": 20400,
+      "cut": [
+       413,
+       979,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.35758527607345,
+       198.39202492089566
+      ],
+      "sha256": "233d0ca1677377d4b7af468da45eb6033848222d5105cca8969f2884ed7b72f3"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-up.png",
+      "asked": "up",
+      "also": [
+       "down"
+      ],
+      "off": 2.1,
+      "show": 20936,
+      "tick": 20594,
+      "rank": 5,
+      "listed": 20400,
+      "cut": [
+       424,
+       977,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.59198036809812,
+       198.44583153794292
+      ],
+      "sha256": "4c7ac1886da08898fd4e2df376dc182c2d77d486338a702aa66a858dfb05394c"
+     }
+    ],
+    "wide": [
+     {
+      "file": "spiked_flail-la1-1-wide-evolved-chain-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 1.6,
+      "show": 21376,
+      "tick": 21033,
+      "rank": 5,
+      "listed": 20299,
+      "cut": [
+       788,
+       476,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8807678177061,
+       188.39762625357218
+      ],
+      "sha256": "ed91a085d35671b373633ec693644fc78c34abd69e245296949f59ac54889e81"
+     },
+     {
+      "file": "spiked_flail-la1-1-wide-evolved-chain-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 0.3,
+      "show": 21393,
+      "tick": 21050,
+      "rank": 5,
+      "listed": 20299,
+      "cut": [
+       795,
+       458,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.96336294558375,
+       189.94023944464936
+      ],
+      "sha256": "bc4146e6c4921aec18a6fdc8d194bb9fe4a83606390faeb6045dcfbda8a0f285"
+     },
+     {
+      "file": "spiked_flail-la1-1-wide-evolved-chain-left.png",
+      "asked": "left",
+      "also": [
+       "right"
+      ],
+      "off": 1.0,
+      "show": 21410,
+      "tick": 21067,
+      "rank": 5,
+      "listed": 20299,
+      "cut": [
+       796,
+       402,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.47591093541985,
+       191.45433090036784
+      ],
+      "sha256": "57c0da611a25f21b196a9d9ddd708b82a5acece60d1c7cc1f553dd748864423b"
+     },
+     {
+      "file": "spiked_flail-la1-1-wide-evolved-chain-up.png",
+      "asked": "up",
+      "also": [
+       "down"
+      ],
+      "off": 2.3,
+      "show": 21427,
+      "tick": 21084,
+      "rank": 5,
+      "listed": 20299,
+      "cut": [
+       795,
+       375,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.80640000000005,
+       191.64879999999994
+      ],
+      "sha256": "1fbfdb8cddd41121e906a86606237603cfbd591463f94de96db589a248d3643e"
+     }
+    ]
+   }
+  },
+  {
+   "row": "cathedral_of_dawn|LA1.1|base|box",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: the star of six beams and its glow lie over the horse and the rider in both windows; he reads pale under it. Pair ['cathedral_of_dawn','box']."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "cathedral_of_dawn-la1-1-phoneUpright-base-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 0.0,
+      "show": 1,
+      "tick": 1,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "5b7c3a08f5683fc94a267c676dfe126245c9feb0f11748ae60233bf89e786644"
+     },
+     {
+      "file": "cathedral_of_dawn-la1-1-phoneUpright-base-box-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 0.0,
+      "show": 181,
+      "tick": 181,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       432,
+       992,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.3250993865031,
+       211.48016481111608
+      ],
+      "sha256": "72ec34166ff584c1a6eb73bb1e926c4795d1673497ae529abee7807befdbf0f7"
+     }
+    ],
+    "wide": [
+     {
+      "file": "cathedral_of_dawn-la1-1-wide-base-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 0.0,
+      "show": 1,
+      "tick": 1,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "8baed236a7e64d1b1ddb92966479a0704158cd2a5834c49bf3dc73a09e448174"
+     },
+     {
+      "file": "cathedral_of_dawn-la1-1-wide-base-box-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 15.0,
+      "show": 121,
+      "tick": 121,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       803,
+       376,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.45600000000002,
+       202.81280000000004
+      ],
+      "sha256": "44b1905717754dd4d695160f2db218502d201c85318a492a74eb20cff6cea983"
+     }
+    ]
+   }
+  },
+  {
+   "row": "unbroken_charge|LA1.1|base|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "Nothing through him in either window. The pair stands."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "unbroken_charge-la1-1-phoneUpright-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "dee3b1845a748a4dbaa0a50a683cc5fb9a0325992dcda0bd53686a6feca78a25"
+     },
+     {
+      "file": "unbroken_charge-la1-1-phoneUpright-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 143,
+      "tick": 143,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       429,
+       986,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.78761717791417,
+       211.16130661608963
+      ],
+      "sha256": "47b417d0836a515a56147b60d82c4d6e1033953add11635b565baa0ab3275663"
+     },
+     {
+      "file": "unbroken_charge-la1-1-phoneUpright-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 4565,
+      "tick": 4565,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       431,
+       1001,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0590855561752,
+       204.29473825220566
+      ],
+      "sha256": "a862bd71b0df4b18e294985d6283b5b4161951f5da72fc1475280d388cc458f5"
+     },
+     {
+      "file": "unbroken_charge-la1-1-phoneUpright-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 473,
+      "tick": 473,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       425,
+       993,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.45201963190186,
+       211.44072384076298
+      ],
+      "sha256": "303d0e96c3646c8b82cf5d7ae474d18876fe169805def1b67f4ff860220df2a0"
+     }
+    ],
+    "wide": [
+     {
+      "file": "unbroken_charge-la1-1-wide-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "71b8dd16ba33e48225b7383c8f17d61b7cf379640b8c038d0d8ba8493991eb42"
+     },
+     {
+      "file": "unbroken_charge-la1-1-wide-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 77,
+      "tick": 77,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       800,
+       380,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.89813333333336
+      ],
+      "sha256": "89fa08d95acbb9e77051560212f5ae850de600d71153fa9d0812efa9d0b3a389"
+     },
+     {
+      "file": "unbroken_charge-la1-1-wide-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 1001,
+      "tick": 1001,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       802,
+       383,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.46079999999995,
+       202.99466666666672
+      ],
+      "sha256": "d38c3876fdda37097b60ec8032720e7fc8aa970ffc89d9f09b00b6103ed49261"
+     },
+     {
+      "file": "unbroken_charge-la1-1-wide-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 473,
+      "tick": 473,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       797,
+       383,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01760000000002,
+       202.54880000000003
+      ],
+      "sha256": "a5aca24465659f6884cbdd332bc83f6c5e1f8a09d7ad412c2eecb96a4ad4128d"
+     }
+    ]
+   }
+  },
+  {
+   "row": "comet_flail|LA1.1|base|chain",
+   "verdict": {
+    "through": "yes",
+    "faults": "parts pass through each other: up the screen the chain over the horse and the rider to the burning ball, in both windows; left, right and down nothing through him. Pair ['comet_flail','circle']."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "comet_flail-la1-1-phoneUpright-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 60,
+      "tick": 60,
+      "rank": 1,
+      "listed": 9000,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "0f113fd1204fc8eb32dd7d0d9a86e6bc036d2e53891f5e2f85002a3767eb16de"
+     },
+     {
+      "file": "comet_flail-la1-1-phoneUpright-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 15,
+      "tick": 15,
+      "rank": 1,
+      "listed": 9000,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "ad145486f909f5e79b03737621551cc7fb34231ca13c368a7064c1ae08ce12a3"
+     },
+     {
+      "file": "comet_flail-la1-1-phoneUpright-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 30,
+      "tick": 30,
+      "rank": 1,
+      "listed": 9000,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "08324672b6b7e40416ac97a1234ffd1ea66aec89e46416ab8931b6f9a3790fb2"
+     },
+     {
+      "file": "comet_flail-la1-1-phoneUpright-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 45,
+      "tick": 45,
+      "rank": 1,
+      "listed": 9000,
+      "cut": [
+       430,
+       990,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5,
+       211.31987141110721
+      ],
+      "sha256": "af35d3572805e1860649fd40feeed00651a9333eb5b9c2da82c87f5738f17b60"
+     }
+    ],
+    "wide": [
+     {
+      "file": "comet_flail-la1-1-wide-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 60,
+      "tick": 60,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "603a0b6eef1b0665e6e4496d8afcd1a00c57a6037ad0c455b8cd90a87410c12b"
+     },
+     {
+      "file": "comet_flail-la1-1-wide-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 15,
+      "tick": 15,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "970213f92aca099821e1066c1d9551ffea96a5025bd781c4e53392df30265b33"
+     },
+     {
+      "file": "comet_flail-la1-1-wide-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 30,
+      "tick": 30,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "a082884c6b3b5b56f3cdc9a12d228bb8f5b700e0499e0d2e0f770ab1a2f88d6e"
+     },
+     {
+      "file": "comet_flail-la1-1-wide-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 45,
+      "tick": 45,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       800,
+       381,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       202.20000000000005
+      ],
+      "sha256": "ce5631d5443ece20caeb8074cedfbe6e48119fb2243ff9933d21109e9230e64a"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": {
+  "blight_curse|LA1.1|phoneUpright": {
+   "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:13 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "blight_curse|LA1.1|wide": {
+   "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:12 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "blight_curse|LA1.5|wide": {
+   "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:12 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "cathedral_of_dawn|LA1.1|phoneUpright": {
+   "commit": "cd1f61cc0978312bb057a34d7f55425826141f03",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:15 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "cathedral_of_dawn|LA1.1|wide": {
+   "commit": "cd1f61cc0978312bb057a34d7f55425826141f03",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:15 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "comet_flail|LA1.1|phoneUpright": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:06 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "comet_flail|LA1.1|wide": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:05 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "frost_horn|LA1.1|phoneUpright": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:08 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "frost_horn|LA1.1|wide": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:07 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.1|phoneUpright": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:06 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.1|wide": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:06 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.1|phoneUpright": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:07 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.1|wide": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:07 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "saints_ray|LA1.1|phoneUpright": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:11 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "saints_ray|LA1.1|wide": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:11 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "spiked_flail|LA1.1|phoneUpright": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:10 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "spiked_flail|LA1.1|wide": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:10 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "unbroken_charge|LA1.1|phoneUpright": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:07 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "unbroken_charge|LA1.1|wide": {
+   "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+   "dirty": false,
+   "made": "Dec 10, 2026, 3:07 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "proved": {
+  "cellsShown": 102,
+  "noTwoEqual": true,
+  "everyCellOfTheHeadClean": true,
+  "everyCellAsLargeAsItsCut": true,
+  "throughHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight, the list of every weapon - main 817cc4b7 - 3242x1447.jpg",
+   "bytes": 1176746,
+   "quality": 95
+  },
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, Blight Curse - main 817cc4b7 - 3242x2483.jpg",
+   "bytes": 2948908,
+   "quality": 92
+  },
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, Blight Curse, Knights Lance, Frost Horn, Greatsword, Saints Ray - main 817cc4b7 - 3242x2713.jpg",
+   "bytes": 2822949,
+   "quality": 87
+  },
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, Spiked Flail, Cathedral of Dawn, Unbroken Charge, Comet Flail - main 817cc4b7 - 3242x2175.jpg",
+   "bytes": 2866847,
+   "quality": 91
+  }
+ ]
+}

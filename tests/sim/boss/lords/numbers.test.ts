@@ -1,11 +1,11 @@
 // The lords' numbers against the plan's own lines: every measure src/sim/boss/lords/ reads from the data, by
-// name or by its place in a field (THE SEAM OF THE DATA, numbers.ts), is read again here off its line of
+// its name in a field or by its card's key (numbers.ts, `named` and `keyed`), is read again here off its line of
 // game-plan/ENEMIES-lords.md by its own words. No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { attackCard, attackCardsOf, levels, lordFightOfLand } from '../../../../src/data/index';
 import { gateHealth, lordHealth, lordKit, lordOf, lordSection } from '../../../../src/sim/boss/lords/index';
 import { classOf, timesOf } from '../../../../src/sim/boss/lords/cards';
-import { countWord, measure, measureCount, named, PLACE } from '../../../../src/sim/boss/lords/numbers';
+import { countWord, keyed, measureCount, named } from '../../../../src/sim/boss/lords/numbers';
 import { lordFixture } from './helpers';
 import { SHARED_PHASES, SHARED_SPACE, loopSeconds, planCard, take, takeLine, takeWords, tempoRow } from './plan-lords';
 
@@ -181,7 +181,7 @@ describe("Castellan Vane's cards, against the plan", () => {
   });
 
   it('V3 Pike Wall', () => {
-    expect(measure(h['V3']!, 'When', 'L', PLACE.FIRST)).toBe(take(h['V3']!, 'When', 'leaving a NUM L gap at the center')[0]);
+    expect(keyed(h['V3']!, 'gap_L')).toBe(take(h['V3']!, 'When', 'leaving a NUM L gap at the center')[0]);
     expect(measureCount(h['V3']!, 'When', 'L')).toBe(1);
     expect(timesOf(h['V3']!).tellS).toBe(take(h['V3']!, 'Tell', 'in two segments, NUM s')[0]);
     const [strikeS, stampS, wide] = take(h['V3']!, 'Strike', '^NUM s, Heavy once at NUM s when the pike tips breach inside the two NUM L wide segments');
@@ -199,8 +199,8 @@ describe("Castellan Vane's cards, against the plan", () => {
     expect(timesOf(h['V4']!).tellS).toBe(take(h['V4']!, 'Tell', '^Charge lane, NUM s')[0]);
     const [most, wide, paceL, paceS] = take(h['V4']!, 'Strike', '^Up to NUM s, Crushing\\. He bursts down the NUM L wide lane at a fixed attack pace of NUM L per NUM s');
     expect(named(h['V4']!, 'Strike', 'wide_L')).toBe(wide);
-    expect(measure(h['V4']!, 'Strike', 'L', PLACE.SECOND)).toBe(paceL);
-    expect(measure(h['V4']!, 'Strike', 's', PLACE.SECOND)).toBe(paceS);
+    expect(keyed(h['V4']!, 'pace_L')).toBe(paceL);
+    expect(keyed(h['V4']!, 'pace_s')).toBe(paceS);
     // The longest strike is the card's reach at its pace.
     expect(named(h['V4']!, 'When', 'to_L') / (paceL! / paceS!)).toBeCloseTo(most!);
     expect(classOf(h['V4']!)).toBe('Crushing');
@@ -222,7 +222,7 @@ describe("Castellan Vane's cards, against the plan", () => {
   });
 
   it('V6 To the Gate', () => {
-    expect(measure(h['V6']!, 'When', 'L', PLACE.FIRST)).toBe(take(h['V6']!, 'When', 'the two arena points NUM L left and right')[0]);
+    expect(keyed(h['V6']!, 'aside_L')).toBe(take(h['V6']!, 'When', 'the two arena points NUM L left and right')[0]);
     expect(measureCount(h['V6']!, 'When', 'L')).toBe(1);
     const [radius, tellS] = take(h['V6']!, 'Tell', '^Two neutral spawn marks of radius NUM L \\(.*\\), NUM s\\.');
     expect(named(h['V6']!, 'Tell', 'radius_L')).toBe(radius);
