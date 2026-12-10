@@ -288,6 +288,19 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(a.saves.canResume()).toBe(false);
   }, LONG);
 
+  it('OWED O1360, Take over pressed by the page that writes and rides: it asks nobody and answers with the ride as the store holds it', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const a = await openPage(store.door(), web.tab());
+    await a.begin();
+    await a.ride(2);
+    const answer = await within(a.saves.takeOver());
+    expect(answer.status).toBe('saved');
+    expect(answer.run).toEqual(a.saves.run());
+    expect(answer.run.kind).toBe('ready');
+    expect(web.asked()).toBe(1);
+  }, LONG);
+
   it('an old tab that runs and does not hear the line learns at once that its claim was taken: paused, the store\'s account shown, nothing written', async () => {
     const store = lastingStore();
     const web = browser();
