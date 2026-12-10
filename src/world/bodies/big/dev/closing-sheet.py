@@ -114,7 +114,7 @@ def main():
             laid.append({'row': way, 'cell': i, 'label': lab})
     differ = [i for i in range(count) if keys['before'][i] != keys['now'][i]]
     lines = (
-        f"the blow falls with {b['left']} of the {b['tail']} ticks left in which the body's keys of coming up stand as the opening closes; {lead} ticks alive before it, then the death tick by tick ({count - lead} ticks, hitstop {b['hitstop']}, the fall {b['fallTicks']})",
+        f"the blow falls with {b['left']} of the {b['tail']} ticks left in which the body's keys of coming up stand as the opening closes; ticks alive before it: {lead}; then the death tick by tick ({count - lead} ticks, hitstop {b['hitstop']}, the fall {b['fallTicks']})",
         f"laid: the ticks alive and each tick either row's painter names another key (the last key then pales to nothing, not laid): {len(picks)} of {count} cells a row; the key's name is marked where the two rows name another key on that tick",
         f"the two rows name another key in {len(differ)} of the {count - lead} ticks of the death" + (f", ticks {differ[0] - lead} to {differ[-1] - lead}" if differ else ''),
         "an ease the body's clips name out of the opening's key (the row BEFORE alone) is drawn in the cells it falls in and not laid tick by tick here",
