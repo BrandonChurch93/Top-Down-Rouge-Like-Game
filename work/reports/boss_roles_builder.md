@@ -14,7 +14,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard` (may answer `lieL?` since the wall, O1810: the lying pole's far end from the standard's place, in L; none named: the wall is not asked), `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill` (may answer `what?`, the contract's word of the wall, since T50's child 97ef27f6; none named: `bramble`), `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2); the answer of `lines` may hold `pieceOf?: number[]` (THE LURE BOLTS' ARC, below: the bolt each answered line is a piece of; consecutive lines of one number are ONE bolt; the role writes the contract's `Hazard.pieceOf`, the first piece's id, on every further piece it lays: FOR T54, below) |
-| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below; `{ skip: true }`; `{ plain: true }` since THE PLAIN ANSWER, below, f2973803: the Keg Lob takes the attack's place at once, l.144, l.145, the attack not asked again), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
+| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below; `{ skip: true }`; `{ plain: true }` since THE PLAIN ANSWER, below, f2973803: the Keg Lob takes the attack's place at once, l.144, l.145, the attack not asked again), `rings`, `locked`, `calls` and `called` (THE CALL'S TWO SEAMS, below: asked at a call of helpers for the marks; told each helper born), `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, A1 BY THE CARD'S READING below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where the marks alone leave a counted way out and the solids would take it) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
 solids that stand less the map's own walls and gates, AFTER THE WALLS below; the map's walls of
@@ -99,6 +99,55 @@ so by name. On a role without `entryPoints` (the Bombardier, the Runner, the Mar
 the beat names its places in `at`, or the beat throws on its first tick. The signature writes the one word
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
+
+## J2: THE CALL'S TWO SEAMS: a signature may move the marks of a call of helpers and is told each helper born (asked by the team of Land 8, 4:10 PM MT, Dec 9, 2026; written 4:41 PM MT)
+
+Branch `agent/boss-2-helper-seam`, over the boss builder's round-B head
+fac5da5b155386e23b836b4d04047dfb832df95d (the lead's guard of 2:01 PM: his head under mine before an edit of
+a boss file; no rebase). Two files: src/sim/boss/bombardier.ts and tests/sim/boss/bombardier-calls.test.ts,
+and this report.
+
+WHY. Land 8's card (game-plan/boss-cards/LA8-dawnreach-terrace.md l.117) sets the Smoke-Chain Bearer's
+called Acolytes on a file; his failing test is tests/lands/la8/helper-files-ride.test.ts on his head
+d2d8b6068b78089a37175ae148a73376645eb3e6. The role's call (callHelpers) asked nobody: the marks were the
+kit's points of the ring wall and a helper born had no word in its bag. No `if` of a land is taken here:
+only the seam.
+
+THE SEAM (BombardierSeams, both optional):
+- `calls(state, ctx, fight, body, behaviour, marks, room): Vec[] | null`: asked at each call of helpers (the
+  loop's own, ENEMIES-bosses.md l.362, and a beat's own at its places), before any is born and only where
+  the cap leaves room (l.107). The answer's marks stand in the place of the kit's, in their order; one
+  helper a mark; never more born than the room; null leaves the kit's. The frame still moves a mark the
+  rider stands too near (l.108; role.ts, Frame.helper): no new door of Frame.
+- `called(state, ctx, fight, body, helper, nth): void`: told each helper born of the call, on the tick of
+  its birth, `nth` from 0 among those born of that call (a mark the frame gave no body for takes none). The
+  signature may write in the helper's own bag there.
+
+THE TEST, red first (8051ccca30, then 1aedfb2d04 where its third and fifth cases were laid again: the third
+had named places of its own that a blast of the loop could empty before the count). Red before the cure,
+MEASURED beside other work: 7 of 8 failed, 1 passed (the eighth: the kit alone). The eight: asked before
+any is born with the kit's behaviour, marks and room; the answer's marks stand in their order; never more
+born than the room, and with the cap full nobody is asked; null leaves the kit's; told each born on its
+tick with its number, and the bag written there stands; a mark with no body takes no number; a beat's call
+is asked and told the same way; a signature that answers neither rides as the kit alone (the same helpers,
+marks, ticks and bag of the fight).
+
+MEASURED, alone (`pgrep` 0 before; niced), 4:36:26 to 4:40:07 PM MT, on the tree of this sha less this
+report:
+- `npx vitest run` of the 43 files of tests/sim/boss that name the Bombardier: exit 0; 42 files passed, 1
+  skipped; 885 tests: 877 passed, 0 failed, 6 skipped, 2 todo; 182.28 s.
+- `npx tsc --noEmit -p .`: exit 0, 0 lines.
+- `npm run build`: exit 0, "dist/ holds 1008 files, 156943199 bytes".
+- `node tools/skips.mjs --check`, 4:40 PM: exit 0 (139 rows; none added, none taken).
+- NOT RUN: the whole `npm test` (T51); the other 172 files of tests/sim/boss alone (a run of the whole
+  folder beside two other runs of mine was stopped at 20 files with no red and is thrown away); any ride.
+- STATED, not measured: no stored ride and no MANIFEST moves (no signature of the tree answers either seam,
+  and the eighth case holds that such a fight rides as before; no data file is touched).
+- Free disk: 6109 MB at 4:40 PM.
+
+PICKS: (1) the branch's name is mine (no line names one). (2) `calls` is asked only where the cap leaves
+room (l.107): a call that can bear nobody is nothing to a signature. (3) `nth` counts the helpers born, not
+the marks (l.108: a mark may bear nobody). To undo each: the one line of callHelpers.
 
 ## J2b: THE OPEN ROWS OF ROWS 2 AND 3 (kept by name; the lead's word of Dec 6, 2026, 2:12 AM MT; written 2:13 AM MT)
 
