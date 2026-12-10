@@ -3,6 +3,25 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## D7: the Antler Rush's lane says 'lane' where the plan words chevrons (the keeper's row O2439) (5:59 PM MT Dec 9, clock read)
+
+THE DIFFERENCE: game-plan/ENEMIES-lords.md l.142 (W1 Antler Rush, the Horned Warden, the lord of LA2.10):
+"Charge lane, 1.30 s. Paired fork-shaped chevrons run inside a 1.8 L strip ...". The lead's ruling (STATED by
+the keeper's row O2260): the lanes that carry the contract's word 'chevrons' grow by this lane and by Land
+5's Low Diamonds, each at its land's turn. Land 5's half is cured by its team; this is the other half.
+MEASURED on the lords' own fixture (5:58 PM MT, as a plain test): the three marks of the tell (the strip and
+the two tips of the fork) say ['lane', 'lane', 'lane'].
+THE TEST: tests/lands/la2/antler-rush-chevrons.test.ts, one test, the mirror of Land 5's; an EXPECTED FAIL D7
+with its row (owner lords_builder: the cure is in his folder, src/sim/boss/lords/warden.ts `antlerRush`, and
+his tests/sim/boss/lords/lane-marks.test.ts holds 'lane' for W1). Asked of him in one line: he cures, or he
+lends the two files by name and the Land 2 team cures in a sha of its own.
+PICK, marked in the file (l.142; ENEMIES-behaviours.md l.48, the chevrons "reach the far rim at release"):
+all three marks carry the word, the strip and the two tips, since the fork is the lane's far end and a lane
+cut to its fork alone is still the card's lane.
+MEASURED: the file as committed 1 expected fail; node tools/skips.mjs --check exit 0 (158 rows).
+NOT RUN: the other 17 files of tests/lands/la2 over this commit (none of their files moved), the whole npm
+test, build.
+
 ## Bramble Cutoff held on the fighter's rides of LA2.3, LA2.5 and LA2.7; a finding: the wall is three rings of five (5:25 PM MT Dec 9, clock read)
 
 ONE COMMIT over 70f5576e, tests/lands/la2/ and this file only.
