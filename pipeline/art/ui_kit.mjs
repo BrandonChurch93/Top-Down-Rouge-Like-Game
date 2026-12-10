@@ -44,7 +44,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -131,6 +131,42 @@ const DEFEAT_STOOD_FOR = {
  * says `window`, a family of the window rule, and the row of the record and of the register say it after it.
  */
 export const WINDOW_KEY = 'window';
+/**
+ * KIT 122, THE RECORD OF A HAND (`HAND_KEY`; the lead's kt16 and kt17 of Dec 9, 2026, 7:58 and 8:04 PM MT: "bind his
+ * file as it stands, as a working picture not approved"). The Title's rider is the knight painter's picture, bound
+ * from his folder as it lies there (assets-src/rider/title/rider.png, of his take assets-src/rider/original/
+ * t11_title.png), no copy in the kit's folder. A bind that names the hand's record (`hand`, his rider.json) takes
+ * from it, and types none of it:
+ *   - `bleed`, four sides in px of the picture: what of it lies outside the box it is laid in (src/ui/kit-register.ts
+ *     `lay`; the ground under his feet);
+ *   - `on_painting`, by each family of the window rule, where he stands in that family's painting, in shares of the
+ *     painting (`ON_PAINTING`). THE PAINTER'S OWN WORDS (the record's `on_painting_what`): "`foot_line` (of its
+ *     height, from its top): the lower edge of his inner box, under which the kit lays the bleed; `foot_middle` (of
+ *     its width, from its left): the middle of his picture; `height`, `width`: his inner box; `bleed`: the picture's
+ *     rows under the foot's line (of the painting's height); `hooves`: the lowest row of his paint (of the painting's
+ *     height), inside the bleed." So foot_line, height, bleed and hooves are shares of the painting's HEIGHT, counted
+ *     from its TOP; foot_middle and width are shares of its WIDTH, counted from its LEFT. The screens app builder
+ *     lays him by it (his mail of Dec 9, 2026, 7:56 PM MT: "the rider's box is made from `on_painting` on the
+ *     painting AS LAID (covering the window), and `lay` puts the picture in that box with your `bleed`").
+ * The record is held to the files: its sha256 is the piece's, its take's the take's, its size the picture's; the
+ * painting it read each family's shares on is the piece the kit binds as that family's painting, byte for byte.
+ */
+export const HAND_KEY = 'hand';
+export const ON_PAINTING = ['foot_line', 'foot_middle', 'height', 'width', 'bleed', 'hooves'];
+const SIDES = ['left', 'top', 'right', 'bottom'];
+/**
+ * KIT 122, THE LEAST HEIGHT OF A RULE (`least_pt`; the lead's kt16: "PICK 5: YES, least_pt as a field of
+ * divider.plain in KIT 122", the third screens helper's ask). A bind that names the hand's look (`look`, the file his
+ * look's script reads its heights from, `heights_pt`) says on its row the least of those heights: the least height
+ * in pt the hand looked at his piece at, and found it to read. No number of it is typed here.
+ */
+export const LOOK_KEY = 'look';
+export const LEAST_PT = 'least_pt';
+/**
+ * The path of a take from the repo's root. A take of the kit lies under the kit's folder; a hand's take lies in the
+ * hand's folder (`../rider/original/...`) and is named by its own path, as its row of ASSETS.md names it.
+ */
+export const takeAt = (take) => posix.normalize(`${SRC}/${take}`);
 const RULES = 'src/data/ui/rules.json';
 /** The families of the window rule, as the data names them. */
 export function familiesOf(root = ROOT) {
@@ -365,8 +401,11 @@ export const OFFERED = {
  * mount_<stem> ... (the Stable's well and tiles, Mount won, whole)": READ on the layouts, the well is the element
  * `mount art ...`, a tile `tile ...`; the ride's own figure, `rider on the Destrier`, is none of them);
  * `portrait.<id>` where an element lays it with a `crop`. The ids are the planning's (research/round7/compose/
- * art/art_index.json; the layouts' `mount_ninth` is the White Hart). THE RIDER'S BODY has no row here: it is
- * the kit's `art.title.rider`, the approved KN1-1 alone on clear, which the Loadout's plinth can lay as it is.
+ * art/art_index.json; the layouts' `mount_ninth` is the White Hart). THE RIDER'S BODY has no row here. (Until
+ * KIT 122 it was offered as the kit's `art.title.rider`, the approved KN1-1 alone on clear, "which the Loadout's
+ * plinth can lay as it is"; no code laid it there. From KIT 122 that row is the Title's painted rider, the knight
+ * painter's picture, and the cut of KN1-1 ships in no row: it stays in the kit's folder as the body the rider's
+ * head portrait is cut from. A row `picture.knight` is not built: nobody asked it.)
  * THE BODY IS OFFERED FOR THE STABLE ALONE (`on`), not for Mount won, MY PICK: the ruling is of the places a
  * player meets before his first ride; Mount won is a screen over the ride, so a body offered there would be
  * held through the ride (the hold `over`) where the screens' builder asked the hold of the menus; and its well
@@ -1173,7 +1212,7 @@ export function overSide(files, side = SIDE_MOST) {
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
 /** The word of a bound row whose picture is painted in a style's colour (KIT 42): the name of a treatment of STYLES, whose `color` the face is. */
 export const FILL_OF = 'fill_of';
-const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
+const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', LEAST_PT, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -1674,6 +1713,36 @@ export function take(root = ROOT, rev = 'origin/main') {
       if (boundKind !== 'plate' || !whole(b.run) || row.caps[0] + b.run + row.caps[1] !== row.size[0] || !Array.isArray(b.clear_from) || b.clear_from.length !== row.caps.length || !b.clear_from.every((n, i) => whole(n) && n <= row.caps[i])) throw new Error(`${BINDS}: ${bound} says ends of its own that are not its picture's: a plate whose caps and run are its ${row.size[0]} px, and where its face begins inside each cap`);
     }
     row.sha256 = sha256(bytes);
+    // KIT 122. What the hand's record says of the picture (HAND_KEY): its bleed and where it stands in each family's painting.
+    if (b[HAND_KEY] !== undefined) {
+      const at = typeof b[HAND_KEY] === 'string' ? join(dir0, b[HAND_KEY]) : null;
+      if (boundKind !== 'piece' || at === null || !existsSync(at) || typeof b.piece !== 'string' || b[WINDOW_KEY] !== undefined) throw new Error(`${BINDS}: ${bound} names a hand's record that is not there, or is no piece of every window`);
+      const hand = readJson(at);
+      const whole = (n) => Number.isInteger(n) && n >= 0;
+      if (hand.sha256 !== row.sha256 || hand.take_sha256 !== row.take_sha256 || !Array.isArray(hand.size) || hand.size[0] !== row.size[0] || hand.size[1] !== row.size[1]) throw new Error(`${BINDS}: ${bound}: the hand's record ${b[HAND_KEY]} is not of this piece and this take (sha256, size): the hand makes his picture and his record together`);
+      const bleed = hand.bleed;
+      if (bleed === null || typeof bleed !== 'object' || Object.keys(bleed).sort().join() !== [...SIDES].sort().join() || !SIDES.every((k) => whole(bleed[k])) || bleed.left + bleed.right >= row.size[0] || bleed.top + bleed.bottom >= row.size[1]) throw new Error(`${BINDS}: ${bound}: the hand's record says a bleed that is not four sides of whole px inside its picture`);
+      row.bleed = Object.fromEntries(SIDES.map((k) => [k, bleed[k]]));
+      const families = familiesOf(root), stands = hand.on_painting;
+      if (stands === null || typeof stands !== 'object' || Object.keys(stands).sort().join() !== [...families].sort().join()) throw new Error(`${BINDS}: ${bound}: the hand's record says where it stands (on_painting) for other families than those of the window rule (${families.join(', ')})`);
+      row.on_painting = {};
+      for (const family of families) {
+        const says = stands[family], painting = binds[TITLE_ROW(family)];
+        if (!ON_PAINTING.every((k) => typeof says[k] === 'number' && says[k] > 0 && says[k] < 1)) throw new Error(`${BINDS}: ${bound}: the hand's record gives the family ${family} a share that is none (${ON_PAINTING.join(', ')}: each over 0 and under 1)`);
+        // The painting the shares were read on is the one the kit binds for that family, byte for byte.
+        if (typeof painting?.piece !== 'string' || `${SRC}/${painting.piece}` !== says.painting || sha256(readFileSync(join(dir0, painting.piece))) !== says.painting_sha256) throw new Error(`${BINDS}: ${bound}: the hand read where it stands in the family ${family} on ${says.painting}, which is not the painting the kit binds as ${TITLE_ROW(family)} (the painting was made again under the rider: the hand reads his shares anew)`);
+        row.on_painting[family] = Object.fromEntries(ON_PAINTING.map((k) => [k, says[k]]));
+      }
+      row[HAND_KEY] = b[HAND_KEY];
+    }
+    // KIT 122. The least height the hand looked at his piece at (LOOK_KEY), on the row as `least_pt`.
+    if (b[LOOK_KEY] !== undefined) {
+      const at = typeof b[LOOK_KEY] === 'string' ? join(dir0, b[LOOK_KEY]) : null;
+      const heights = at !== null && existsSync(at) ? readJson(at).heights_pt : null;
+      if (!Array.isArray(heights) || heights.length === 0 || !heights.every((n) => typeof n === 'number' && n > 0)) throw new Error(`${BINDS}: ${bound} names a look that is not there or gives no heights (heights_pt)`);
+      row[LEAST_PT] = Math.min(...heights);
+      row[LOOK_KEY] = b[LOOK_KEY];
+    }
     rows[bound] = row;
   }
   // The icons the record has no row for and no bind holds: the compose tool's own glyph of that name, by code.
@@ -2069,15 +2138,15 @@ export function build(root = ROOT, given = {}) {
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
         const takePath = join(root, SRC, row.take);
-        if (!existsSync(takePath)) faults.push(`${name}: its take ${SRC}/${row.take} is not there`);
-        else if (sha256(readFileSync(takePath)) !== row.take_sha256) faults.push(`${name}: ${SRC}/${row.take} is not the file kit.json holds (sha256)`);
-        originals[`${SRC}/${row.take}`] = row.take_sha256;
+        if (!existsSync(takePath)) faults.push(`${name}: its take ${takeAt(row.take)} is not there`);
+        else if (sha256(readFileSync(takePath)) !== row.take_sha256) faults.push(`${name}: ${takeAt(row.take)} is not the file kit.json holds (sha256)`);
+        originals[takeAt(row.take)] = row.take_sha256;
       } else originals[from] = row.sha256;
     }
     // (A redrawn picture is traced to its take, the tool's file as it came; the record's file stays held beside it.)
     const again = redrawn[out];
     if (again && !row.take) originals[`${SRC}/${again.take}`] = again.take_sha256;
-    return { file: out, from: row.take ? `${SRC}/${row.take}` : again ? `${SRC}/${again.take}` : from, ...(owner !== name ? { owner } : {}) };
+    return { file: out, from: row.take ? takeAt(row.take) : again ? `${SRC}/${again.take}` : from, ...(owner !== name ? { owner } : {}) };
   };
 
   /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
@@ -2478,7 +2547,7 @@ export function build(root = ROOT, given = {}) {
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = sizeOut(name);
-    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? takeAt(kit.rows[name].take) : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,
