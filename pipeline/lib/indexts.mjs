@@ -380,6 +380,12 @@ export interface MinuteRow {
 export type ComposeDefaultKey =${union([...views.composeDefaults.order])};
 /** What the key stands at when an element does not give it: the number, the cell of the schema's row and the other line that says it. */
 export interface ComposeDefault { value: number; raw: string; alsoRaw: string }
+/** A shape of the composer's type scale (a layout names its shape by one of these). */
+export type HandNameShape =${union([...views.handNames.order])};
+/** A role of the type scale that the names of a Level up hand stand in or stop at. */
+export type HandNameRole =${union([...views.handNames.roles.rungs, views.handNames.roles.floor])};
+/** The sizes a name of a Level up hand may take in one shape, at Text size 100%, in the layout's unit: the rungs of its ladder, the larger first; the floor, the size of the card's own words; the whole ladder, the rungs and then a step at a time, the floor last. */
+export interface HandNameSizes { rungs: number[]; floor: number; ladder: number[] }
 /** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
 /** What a summoning card of an elite raises, by its Strike line: the caster and the child (bodies of the rosters of one land, by the land's code), the two counts of the batch, the child's health class and gait as the line's own words (null where the line names none) and the words of the brackets. */
@@ -458,6 +464,8 @@ export interface Views {
   eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
   /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
   lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
+  /** The sizes the names of a Level up hand may take (the rule of research/round7/compose/look/level_up/RULES.md, point 13 (a); the composer's type scale): roles, the rungs' and the floor's roles; scales, whether a role grows with the Text size; step, what the names go down by where no rung is left; air, the share of its rung's size at Text size 100% that a name keeps under its tags; shapes, the sizes by shape (see handNameSizes). */
+  handNames: { order: HandNameShape[]; roles: { rungs: HandNameRole[]; floor: HandNameRole }; scales: Record<HandNameRole, boolean>; step: number; air: { parts: number; share: number; raw: string }; shapes: Record<HandNameShape, HandNameSizes> };
   /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
   minutePattern: {
     columns: MinuteColumn[];
@@ -961,6 +969,12 @@ export function composeDefault(key: ComposeDefaultKey): number {
   const d = views.composeDefaults.defaults[key];
   if (!d) throw new Error('the schema of the composed lists gives no default for the key ' + key);
   return d.value;
+}
+/** The sizes a name of a Level up hand may take in a shape: its rungs, its floor and the whole ladder (views.handNames). */
+export function handNameSizes(shape: HandNameShape): HandNameSizes {
+  const sizes = Object.hasOwn(views.handNames.shapes, shape) ? views.handNames.shapes[shape] : undefined;
+  if (!sizes) throw new Error('the type scale holds no shape ' + shape);
+  return sizes;
 }
 /** The unit of the field's number sizes for a window family, as the type table gives it. */
 export function fieldNumberUnit(family: FieldNumberFamily): string {

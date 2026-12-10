@@ -61,6 +61,7 @@ import { readLawful, checkLawful } from './lawful.mjs';
 import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
+import { readHandNames, HandNameError } from './handnames.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings, holdLandsOfProseSettings, ProseSettingError } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
@@ -403,6 +404,15 @@ export function buildData(root, opt = {}) {
       views.provenance.lineBreakRules = { ...b.provenance, sha256: Object.fromEntries(b.files.map((f) => [f, sources[f].sha256])) };
       views.counts.views++;
     } catch (e) { if (e instanceof LineBreakRuleError) throw new BuildError(e.message); throw e; }
+    // The sizes the names of a Level up hand may take: the rule's ladder and step, the composer's type scale.
+    const handNamesWhere = 'pipeline/hand-names.where.tsv';
+    try {
+      const h = readHandNames((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); },
+        { path: handNamesWhere, text: fs.readFileSync(path.join(root, handNamesWhere), 'utf8') });
+      views.values.handNames = h.value;
+      views.provenance.handNames = { ...h.provenance, sha256: Object.fromEntries(h.files.map((f) => [f, sources[f].sha256])) };
+      views.counts.views++;
+    } catch (e) { if (e instanceof HandNameError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 

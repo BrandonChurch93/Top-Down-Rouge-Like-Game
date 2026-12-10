@@ -8289,6 +8289,89 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "handNames": {
+    "air": {
+      "parts": 4,
+      "raw": "quarter",
+      "share": 0.25
+    },
+    "order": [
+      "upright_phone",
+      "sideways_phone",
+      "ipad",
+      "computer"
+    ],
+    "roles": {
+      "floor": "small",
+      "rungs": [
+        "name_l",
+        "name"
+      ]
+    },
+    "scales": {
+      "name": true,
+      "name_l": true,
+      "small": true
+    },
+    "shapes": {
+      "computer": {
+        "floor": 26,
+        "ladder": [
+          42,
+          40,
+          38,
+          36,
+          34,
+          32,
+          30,
+          28,
+          26
+        ],
+        "rungs": [
+          42,
+          42
+        ]
+      },
+      "ipad": {
+        "floor": 18,
+        "ladder": [
+          30,
+          22,
+          20,
+          18
+        ],
+        "rungs": [
+          30,
+          22
+        ]
+      },
+      "sideways_phone": {
+        "floor": 14,
+        "ladder": [
+          21,
+          16,
+          14
+        ],
+        "rungs": [
+          21,
+          16
+        ]
+      },
+      "upright_phone": {
+        "floor": 14,
+        "ladder": [
+          21,
+          16,
+          14
+        ],
+        "rungs": [
+          21,
+          16
+        ]
+      }
+    },
+    "step": 2
+  },
   "hitFlashMostPerS": {
     "ofSetting": "flashing",
     "order": [

@@ -17,6 +17,7 @@ Other flags of `data.mjs`: `--out <folder>`, `--overrides <file>`, `--root <fold
 - `first-run.where.tsv`: where each need of the first playable run stands in the plan (a file and the start of a heading). It holds no value of the game. The build fails on a heading that is gone.
 - `field-numbers.where.tsv`: the two sizes of a number in the field, each named for the field and bound to a type role of the layout library's table (a file, the table's first column, the role, the column that says whether a role grows with Text size, and the word that column must hold). It holds no size.
 - `compose-defaults.where.tsv`: the keys of a composed element whose default the data holds (`views.composeDefaults`). Columns: `key` (the schema's own name of the key), `plan_file` (the schema), `column` (the column of the key's row that says the default), `cell_reads` (the words of that cell, `<n>` where the number stands) and `also_said` (the words of the one other line of the file that says the same). It holds no number: a number in a row stops the build.
+- `hand-names.where.tsv`: the parts of the rule by which the names of a Level up hand step down together (`views.handNames`). Columns: `part` (`rungs`, `step`, `air` or `floor`), `plan_file` (the rule's file, or the composer's type scale for the floor), `reads` (the words of the rule's line, with `<role>`, `<count>` and `<share>` where the line gives a role in code marks, a count in words and a share in words; for the floor, how the comment of the floor's row of the type scale opens), `why`. No number and no role's name is typed in it.
 
 ## src/data/ (made files only)
 
@@ -242,6 +243,19 @@ The view `landRuleCarriers` holds, for each land rule of the plan's table of cap
 The view `composeDefaults` holds what a key of a composed element stands at when the element does not give it, under the schema's own name of the key. Today it holds one: `line_height`, a word's line height as a multiple of its size, read by `composeDefault('line_height')`. The number is the cell under `meaning` of the key's row in the table of keys of `research/round7/compose/SCHEMA.md` ("default <n>"), held against the one other line of that file that says it ("`line-height` <n> unless given"); the view keeps both lines whole (`raw`, `alsoRaw`) and the provenance names the file and both line numbers. A row that is gone or stands twice, a cell that reads otherwise, a second line that is gone, stands twice or gives another number stop the build by name; there is no number to fall back to.
 
 Another key's default is one more row of `compose-defaults.where.tsv`, where the schema says it in two places as it does this one. The file is read as the type roles' file is: from the tree when it is there, else from the plan commit, with its sha256 under `sources` of `MANIFEST.json`. The composed rules (`ui/rules.json`) stay carried whole: the default is not added to them.
+
+## The sizes of the names of a Level up hand
+
+The view `handNames` holds the sizes a card's name of a Level up hand may take, so that every name of one hand steps down together (`pipeline/lib/handnames.mjs`, `pipeline/hand-names.where.tsv`). The rule is point 13 (a) of `research/round7/compose/look/level_up/RULES.md`; where the rule says the same words in more than one line (its list of known items repeats them), the lines must read the same, and the first is the one named. The sizes are the cells of the composer's type scale, `_TYPE` of `research/round7/compose/dk/shapes.py`, in the order of its `NAMES`.
+
+- `roles`: `rungs`, the two roles the rule gives in code marks, the larger first; `floor`, the role of the row of the type scale whose comment opens as the where file says (a PICK, written there with how to undo it: the rule says "the size of the card's own words" and names no role).
+- `scales`: for each of those roles, whether it grows with the Text size (it is not in the type scale's `FIXED`).
+- `step`: the count the rule gives in words, in the layout's unit, the same in every shape.
+- `air`: the share of its rung's size at Text size 100% that a name's first line keeps under its tags (`parts`, `share`, and the rule's word in `raw`); under it the names step down.
+- `shapes`: for each shape, `rungs` (the two sizes, the larger first), `floor`, and `ladder`: the rungs with a repeat left out, then a step at a time, the floor last and never passed. `handNameSizes(shape)` gives one shape's, and stops by name for a shape the type scale does not hold.
+- `order`: the shapes as the type scale orders them.
+
+The build stops by name when a rule's line is missing or said in two ways, a role is not a row of the type scale, a row has not one size for each shape, a rung is smaller than the one after it or than the floor, or the step is not a whole count above nothing. Both files are read as the type roles' file is: from the tree when they are there, else from the plan commit, with their sha256 under `sources` of `MANIFEST.json`.
 
 ## The children of the roster bodies
 

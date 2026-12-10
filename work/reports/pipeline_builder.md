@@ -2,6 +2,69 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 3:17 PM MT: ONE data head. The data's three listed lines are joined, and my own knot in this report is cured here. THE DATA SET MOVES by the join alone.
+
+**Why.** MEASURED in the knots read early (the block below): my 4a22a71d (the hand's names) and my 0d571a98 (the meeting with the sound) knot with each other in this report and in src/data/MANIFEST.json. STATED (the lead's pb43, 2:55 PM): "cure your own pipeline_builder.md in your next data head."
+
+**What.** Branch `agent/pipeline_builder-data-joined`, two merges over 4cf9513e8ad928d4699a5152d7039e913ae514e4 (the mutation places; it holds a70a2123 and 1abffd0d): first 0d571a9866beeb09225cccd1ab690b23620de868 (it holds c6048106, 942bd540 and the sound's join c8f4bd5a, a head the lead named), which git joined with no knot (dc050367); then 4a22a71d5099a1979d6a33c35c12b4ff6fcee314, which knots in two files. This report: both blocks kept whole, newest on top. src/data/MANIFEST.json: made anew by `node pipeline/data.mjs`, no line by hand. No other file is touched by the join.
+
+**MEASURED on the joined tree.** Data set 238dabafa6efb9ba0be6dcd4be429724041811e9e55ae4d2d7e9158db5dc224b (169bf0bc... on 4a22a71d, 2880c22b... on 0d571a98: the join holds the views of both). `--check`: src/data/ equals a fresh build, 99 files. `node --test pipeline/tests/`: 330 of 330. `npx tsc --noEmit -p .`: 0. Vitest, each file alone, 23 files, 374 tests, all passed: tests/data hand-names, mutation-pictures, views, views4, views5, limits, elite-names, elite-planters, elite-summons, elite-bodies, land-rule-carriers, land-rule-words, lord-words; tests/ui/mutation-art; tests/sim/boss/giant-death-land-rules; tests/sound deaf, ends, owed, elite; tests/app sound-door, sound-signals; tests/engine-math; tests/no-clock. tests/sound/deaf.test.ts takes 332 s here: my first run of it was cut by my own 280 s wrapper, not by a limit of the test; run again alone it passed 36 of 36.
+
+**Stored rides.** Not played here. STATED: the data set moves, so the round makes them anew, once, as the lead ruled.
+
+**PICK.** PICK: one branch that joins my own heads, in place of four listed lines (c6048106, 0d571a98, 4a22a71d, 4cf9513e). Why: the lay then meets no knot between the data's own heads, and the manifest is made anew once. To undo: lay the four as listed; this branch adds nothing they lack but this block and the three below.
+
+**NOT DONE.** No whole test list and no whole build. The lay of this head over the round's other heads is not measured again. The mend of the unread lists waits for the landed main, as ruled.
+
+## Dec 10, 2026, 2:51 PM MT: the knots of the round after, read early (the lead's pb41 and pb42). Nothing cured, nothing pushed.
+
+**How.** A second clone, bare and without blobs, never pushed (39 MB; free disk 5,187 MB before it, 5,148 after). Head of the line the app's 6a90f24b, then 36 heads in the landing builder's order of 2:42 PM (STATED by him), each by `git merge-tree --write-tree`, chained by `git commit-tree`. Laid three times: git's default renames; `-X no-renames`; and with `.gitattributes` read from the tree as a real merge reads it. The first two give the same knots and trees; the third differs in ASSETS.md alone, which merges by union and lays clean.
+
+**MEASURED.** 21 heads lay clean, 14 knot, 1 is held already (942bd540). 25 knots in 17 files. An owner must cure 9 files: src/ui/binders/abandon_confirm.ts (the second screens helper's 05dfed5e with the app's 6a90f24b); tests/scenes/level/gate-leaving-game.test.ts (the floors' 56612ec5 with the scene's f3a7fc20); src/sim/boss/lords/archon.ts, queen.ts, sovereign.ts (the lords' c1248b72 with the sample's 460cc2bd); tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts (the elites' 229bcb38 with their 6a4a5de7); the reports of the floors, the weapons helper and this one. Made by a script and not on the landing builder's list: assets-src/ui-kit/BASE-TABLE.md, assets-src/ui-kit/owed/ICONS-OWED.md, parts/PARTS.json. Made anew by his rule: src/data/MANIFEST.json, tests/tools/skips.list.ts, public/assets/ui/pack.json, parts/SCREENS.md, pipeline/PICTURE-MEMORY.tsv.
+
+**STATED since.** The lead's pb43: the three script-made files are the landing builder's to say. Cures named by their owners: the floors' cfa9d764 in place of 066c3f64 and 56612ec5; the elites' 7b3cc648 in place of 229bcb38 and 6a4a5de7; the weapons helper's report taken whole from his lent line. None of the three is laid again by me yet.
+
+**UNKNOWN.** A knot that shows only after another is cured. The enemies', the bodies' and the prober's heads were not named and not laid.
+
+## Dec 10, 2026, 2:28 PM MT: the mutation pictures' recipe wrote a count of places (the lead's pb40). The data set does not move.
+
+- The second screens helper's head 05dfed5e was red in tests/data/mutation-pictures.test.ts, 2 of 15, "98 places against 131". MEASURED: a70a2123 passes 15 of 15; his carried layouts (3,641 files, read from GitHub) hold 131 places of a cue against 98, 33 more in evolve_fuse_choice.
+- Cause: pipeline/mutation-pictures.mjs wrote the count of places into two words of the made recipe.
+- Head 4cf9513e8ad928d4699a5152d7039e913ae514e4 on agent/pipeline_builder-mutation-places (red 2e3f1ee6069fa563d210bf64c74bf613ce1f99df first: 1 failed, 15 passed of 16). The script says "the places"; assets-src/mutations/recipe.json and public/assets/mutations/pack.json made anew; none of the 36 pictures moved.
+- MEASURED, each alone: the file 16 of 16; tests/ui/mutation-art.test.ts 6 of 6; engine-math and no-clock passed; `--check` PASS; tsc 0; his layouts laid over the tree make the same recipe.
+- Stored rides: not moved.
+
+## Dec 10, 2026, 1:52 PM MT: rows O2796 and O2805, giants killed inside their land's rule. The data set does not move.
+
+- O2796 (the keeper's row, a probe; the bosses' builder's yes for the file): head 1abffd0d023be85661dd810f54824400cebfa85e on agent/pipeline_builder-o2796, one new file tests/sim/boss/giant-death-land-rules.test.ts over main 57b00891. MEASURED alone: 2 failed, 6 passed of 8; tsc 0.
+- The lead's ruling pb38, 1:39 PM MT: ENEMIES-behaviours.md l.517 reaches a giant's death; a told ridge and a raised crest are both dropped on that tick.
+- O2805: head a70a212342c18bc072ebabc8fe698f78a65ece54 on agent/pipeline_builder-o2805 (red 9860cedb61b1005c73bfc0838d633140ad2c43ac first: 4 failed, 8 passed of 12). The cure: src/sim/enemies/ridges.ts, a `died` on the rule, on the enemies' builder's yes and place (1:41 PM MT).
+- MEASURED, each file alone: the file 12 of 12; 20 other files near the ridge, tests/engine-math.test.ts and tests/no-clock.test.ts, all passed; tsc 0. No whole list was run.
+- PICK (the enemies' builder's, in ridges.ts): a raised crest is gone at once; every ridge of the arena goes. To undo: the method.
+- Stored rides: replays/la7-5-all-seed-0.json played equal (129 of 129 checkpoints, the end); the other fourteen are of Land 1 (STATED not moved, not played).
+- Said plainly: the file's killing hit now pierces; the file's first stamp (typed 1:36 PM) is mended to 1:32 PM.
+
+## Dec 10, 2026, 1:09 PM MT: the sizes the names of a Level up hand may take are a made view of the data, `views.handNames` (row O2754, the lead's pb35). THE DATA SET MOVES.
+
+**Why.** STATED (the lead's pb35, 12:51 PM; the sound's builder's measure of 12:45 PM): the rungs by which the names of a hand step down together stood in no made table of the build, and the step of two points in no table at all. MEASURED here: `research/round7/compose/look/level_up/RULES.md` l.27 (and l.175, the same words in its list of known items) and `_TYPE` of `research/round7/compose/dk/shapes.py` (l.167 `name_l`, l.169 `name`, l.173 `small`) were read by no reader of the data.
+
+**What.** `pipeline/lib/handnames.mjs` reads the rule's lines and the type scale by the four rows of `pipeline/hand-names.where.tsv` (no number and no role's name typed there). The view, in `src/data/views.json`:
+- `roles` {rungs: [name_l, name], floor: small}, `scales` (each true), `order` (the four shapes);
+- `step` 2 (the rule's "two points at a time"), `air` {parts 4, share 0.25, raw "quarter"};
+- `shapes`, by the layout's shape name, at Text size 100%, in the layout's unit: upright_phone and sideways_phone rungs [21, 16], floor 14, ladder [21, 16, 14]; ipad [30, 22], 18, [30, 22, 20, 18]; computer [42, 42], 26, [42, 40, ... 26].
+- `handNameSizes(shape)` of `src/data/index` gives one shape's and stops by name for an unknown shape. Provenance: file and line of each part and each role, both files under `sources` of MANIFEST.json.
+I asked the two readers first (12:51 PM): the sound's builder reads `rungs` as [name_l, name] with `floor`, `roles`, `scales` and asked the step as a named number; the second screens helper asked the whole way down, the floor last. Both are held: `rungs` keeps the shape of his stand-in (e6f61c5f, `src/ui/binders/g2/hand-names.json`), `ladder` is the whole way.
+
+**MEASURED.** Red first (ae1310a3): `pipeline/tests/handnames.test.mjs` failed (no reader), `tests/data/hand-names.test.ts` 4 failed of 4, tsc 0. After: `node pipeline/data.mjs` OK, `--check` equals a fresh build (99 files); `node --test pipeline/tests/` 329 of 329; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts 148 files, 925 passed (run before the one-line mend of pipeline/tests/views.test.mjs, a node test that vitest and tsc do not read); the three unread lists 0 under every failing heading (the view has its row, kind `unbuilt`, until a file of the game reads it). The data set: `f3dbd172...` on c6048106, now `169bf0bc7cab6a4a3e28906dc5cc8385d29d17d4fa42f11034ae673c804bef1a`. The stored rides are not moved by me (the round's, by the lead's pb27). The two files' blobs at the plan commit 540d55cd equal main's (c50735c8, 91bc01a7).
+
+**Changed after the red commit, said plainly.** Both tests compared the order of the keys of `scales`, `shapes` and the roles' provenance with the order of the lists; the made JSON sorts its keys, so the tests now compare the sets. The node test's line "the where file types no role" met the English word `name` in the rule's own words; it now asks that no cell holds a code mark and that the floor's words are not its role.
+
+**PICKS.** PICK: the floor's role is the row of the type scale whose comment opens "stat lines" (`small`): the rule says "the size of the card's own words" and names no role; the stand-in of the second screens helper and the sound's builder read the same role. To undo: another opening in the `floor` row of the where file. PICK: the step is two of the layout's unit in every shape (pt on the phones and the iPad, px on the computer), as the rule gives one count for all. To undo: a row a shape. PICK: a rung that repeats the one before it (the computer's 42, 42) stands once in `ladder`. PICK: the air's share is added though not asked, since the same line of the rule gives it and the cure of the names must measure it. PICK: the table lives in the data (`views.handNames`), not under src/ui, so the screens read it by the door of the data.
+
+**Measured earlier, not yet written here.** On the meeting commit 0d571a98 (12:40 PM): tests/sound deaf, ends, owed, elite and tests/app sound-door, sound-signals: 6 files, 232 passed.
+
+**NOT DONE.** No file of the game reads the view yet: the swap is the sound's builder's cure and the second screens helper's read (his maker `pipeline/compose/hand_names.py` and his file go out with it). No look is judged. This head stands over c6048106, not over the meeting commit 0d571a98: `src/data/MANIFEST.json` will be made anew by `node pipeline/data.mjs` where they are laid together.
+
 ## Dec 10, 2026, 12:38 PM MT: the knot at src/data/MANIFEST.json between the data head and my own last-up head is cured where the two meet the sound's join, on a branch of its own. My word of 12:27 PM ("one merge of my own 942bd540 into my data head") is NOT kept, and why.
 
 **What was tried first, and left.** MEASURED: 942bd540 merged into c6048106 conflicts in src/data/MANIFEST.json alone; `node pipeline/data.mjs` makes that file anew (data set 2880c22b9bb3ce482126152e163c972134ca65e4aa684a54bca3d7dc6f66dc29), but `npx tsc --noEmit -p .` ends 1 there, in src/sound/low.ts line 24 and in tests/sound/elite.test.ts: the sound's files, where the name `lastUp.body` is not yet among his trigger names. His cure stands in his join c8f4bd5a0830ff53ec672b51d4a4e4eedb481af6, which holds 942bd540. A red head is never handed, so that merge was taken back (`git merge --abort`) and nothing of it was pushed.
