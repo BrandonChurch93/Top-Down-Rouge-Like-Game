@@ -5,7 +5,8 @@
 // these names on under their old place.
 import { addHazard } from '../../contract/index';
 import type { Ctx, Enemy, Hazard, State, Vec } from '../../contract/index';
-import { enemyCardNumber } from '../../../data/index';
+import { enemyCardNumber, landRuleAttackWord, landRuleCarriersOf } from '../../../data/index';
+import type { LandRuleCarrierRule } from '../../../data/index';
 import { measure } from '../bodies';
 import type { Host, LandRule, RuleEnd } from '../frame';
 import { NEUTRAL_CLASS, cardOf, classOf } from '../reads';
@@ -18,11 +19,15 @@ export const BILE_RULE = BILE.split(',')[0]!.trim();
 /** The words a deposit of the Leech or the Corpse, and the claim before it, carry in Hazard.own.hand. */
 export const BILE_POOL = 'landrule.bile';
 export const BILE_CLAIM = 'landrule.bile.claim';
+/** The rule's bodies and giants as the data reads them of the plan (views.landRuleCarriers); an unknown rule throws by name. */
+const BILE_CARRIED = landRuleCarriersOf(BILE_RULE as LandRuleCarrierRule);
+/** The body of the rule's three that reserves in its own hand (l.550, "at its glob's first legal impact"), by the data's word of the card's When. */
+const BILE_OWN_HAND = landRuleAttackWord(BILE, 'ownHandBody');
 /**
  * The bodies that claim a deposit at the start of their own attack (l.509, the land rule table; l.550,
  * "others claim on starting their authored parent attack"). The Venom Toad reserves in its own hand.
  */
-export const BILE_CARRIERS: readonly string[] = ['Marsh Leech', 'Bloat Corpse'];
+export const BILE_CARRIERS: readonly string[] = BILE_CARRIED.bodies.filter((name) => name !== BILE_OWN_HAND);
 
 /** True for a body that claims a deposit of Lingering Bile at the start of its own attack. */
 export const carriesBile = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, BILE_CARRIERS);
@@ -108,7 +113,11 @@ function layPool(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, after: n
  * The giant that carries Lingering Bile (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant
  * Marsh Leech (Lingering Bile) ... The others carry none"), by the name the plan shows for it.
  */
-export const BILE_GIANT = 'Giant Marsh Leech';
+export const BILE_GIANT = bileGiant();
+function bileGiant(): string {
+  if (BILE_CARRIED.giants.length !== 1) throw new Error(`The plan names ${BILE_CARRIED.giants.length} giants that carry ${BILE_RULE}; this file is written for one`);
+  return BILE_CARRIED.giants[0]!.name;
+}
 
 /**
  * Lingering Bile as a rule of the module's list (rules.ts), for THE GIANT alone (game-plan/boss-cards/

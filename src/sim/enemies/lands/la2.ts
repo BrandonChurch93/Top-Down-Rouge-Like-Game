@@ -4,7 +4,8 @@
 // shares is ./shared.ts; ../landrule.ts hands these names on under their old place.
 import { clipWalls, firstHit, solidGap } from '../../contract/index';
 import type { Ctx, Enemy, Hazard, State, Vec } from '../../contract/index';
-import { landRuleAttackNumber } from '../../../data/index';
+import { landRuleAttackNumber, landRuleCarriersOf } from '../../../data/index';
+import type { LandRuleCarrierRule } from '../../../data/index';
 import type { Host, LandRule, RuleEnd } from '../frame';
 import { NEUTRAL_CLASS } from '../reads';
 import { giantName, isGiant } from '../ruleland';
@@ -16,17 +17,21 @@ export const SNAG_RULE = SNAGS.split(',')[0]!.trim();
 /** The words a snag and the rest of its site carry in Hazard.own.hand. */
 export const SNAG = 'landrule.snag';
 
+/** The rule's bodies and giants as the data reads them of the plan (views.landRuleCarriers); an unknown rule throws by name. */
+const SNAG_CARRIED = landRuleCarriersOf(SNAG_RULE as LandRuleCarrierRule);
 /**
  * The bodies that carry Briar Snags (l.509, the land rule table: "Briar Thrall | Thorn Archer | Bramble
- * Pod"; l.539; l.517: "Other regular bodies of that role and arena helpers keep the plain attack").
+ * Pod"; l.539; l.517: "Other regular bodies of that role and arena helpers keep the plain attack"), asked
+ * of the data in the table's own order.
  */
-export const SNAG_CARRIERS: readonly string[] = ['Briar Thrall', 'Thorn Archer', 'Bramble Pod'];
+export const SNAG_CARRIERS: readonly string[] = SNAG_CARRIED.bodies;
 
+if (SNAG_CARRIED.giants.length !== 1) throw new Error(`The plan names ${SNAG_CARRIED.giants.length} giants that carry ${SNAG_RULE}; this file is written for one`);
 /**
  * The giant that carries Briar Snags (ENEMIES-bosses.md l.612, LR74: "These giants carry it: Giant Briar
- * Thrall (Briar Snags) ... The others carry none"), by the name the plan shows for it.
+ * Thrall (Briar Snags) ... The others carry none"), by the name the plan shows for it, asked of the data.
  */
-export const SNAG_GIANT = 'Giant Briar Thrall';
+export const SNAG_GIANT = SNAG_CARRIED.giants[0]!.name;
 
 /** True for a body that leaves snags (l.539). */
 export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNAG_CARRIERS);

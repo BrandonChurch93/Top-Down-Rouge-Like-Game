@@ -22,7 +22,8 @@ describe('the words of the land rules\' own cards', () => {
   it('gives every word by its key: the words of the pattern on the card\'s own field, a body of the rosters', () => {
     expect(words.order.length).toBeGreaterThan(0);
     for (const card of words.order) {
-      expect(views.landRuleAttacks.order).toContain(card);
+      // a land rule's own card: named "<rule>, ..." by a rule of the land rule table (views.landRuleCarriers)
+      expect(views.landRuleCarriers.order.some((rule) => card.startsWith(`${rule}, `)), card).toBe(true);
       const own = enemyCards.filter((c) => c.heading === card && c.file === prov.file);
       expect(own.length, card).toBe(1);
       const keys = Object.keys(words.cards[card].words) as LandRuleWordName[];

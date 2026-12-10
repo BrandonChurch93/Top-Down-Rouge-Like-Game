@@ -1,2 +1,3 @@
 card	key	read
 Geometric Formation, LA8 Swarmer, Skirmisher and Charger	fileBody	When/^(.+?) may use the waves' rostered column budget/
+Lingering Bile, LA3 Flanker, Skirmisher and Sapper	ownHandBody	When/; ([^;]+?) at its glob's first legal/

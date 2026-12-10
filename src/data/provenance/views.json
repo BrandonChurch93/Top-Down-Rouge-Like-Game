@@ -12460,6 +12460,35 @@
     "where": "pipeline/elite-move-sounds.where.tsv",
     "words": "a playback rate of 0.89, about"
   },
+  "eliteNames": {
+    "cards": {
+      "Pack Snarl, Alpha Dire Wolf": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 117,
+        "names": {
+          "rallyBodies": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /regular \\(([^()]+)\\)/, whole in their brackets, parted by \", \": each the name of a body of the caster's land or the child of one",
+            "line": 119,
+            "read": "When/regular \\(([^()]+)\\)/",
+            "where": {
+              "file": "pipeline/elite-names.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "cards": 1,
+      "lists": 1
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the list of bodies at its one group (whole in its brackets, parted by \", \"), each a body of the caster's land or the child of one",
+    "line": 117,
+    "where": "pipeline/elite-names.where.tsv"
+  },
   "eliteSummons": {
     "cards": {
       "Briar Ring Call, Elder Briar Witch": {
@@ -15093,6 +15122,44 @@
     "line": 537,
     "where": "pipeline/landrule-numbers.where.tsv"
   },
+  "landRuleCarriers": {
+    "counts": {
+      "bodies": 21,
+      "giants": 10,
+      "rules": 7
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "giants": {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 612
+    },
+    "how": "the bodies: the cells of the lessons' columns (\"Level <n> lesson\") of the rule's row \"<land>: <rule>\" of the table landLessons, each the name of one body of the land; the giants: the one sentence \"These giants carry it: <giants> (<rule>), .... The others carry none.\", each the name of one giant of the rule's land and one of the rule's bodies made large",
+    "line": 509,
+    "rules": {
+      "Briar Snags": {
+        "line": 509
+      },
+      "Cinder Fall": {
+        "line": 513
+      },
+      "Fae Glamour": {
+        "line": 514
+      },
+      "Geometric Formation": {
+        "line": 515
+      },
+      "Lingering Bile": {
+        "line": 510
+      },
+      "Sand Ridges": {
+        "line": 511
+      },
+      "Shatter Shards": {
+        "line": 512
+      }
+    },
+    "table": "landLessons"
+  },
   "landRuleDamageShare": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
@@ -15191,11 +15258,28 @@
             }
           }
         }
+      },
+      "Lingering Bile, LA3 Flanker, Skirmisher and Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 548,
+        "names": {
+          "ownHandBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /; ([^;]+?) at its glob's first legal/, the name of a body of the rosters",
+            "line": 550,
+            "read": "When/; ([^;]+?) at its glob's first legal/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 3
+            }
+          }
+        }
       }
     },
     "counts": {
-      "cards": 1,
-      "words": 1
+      "cards": 2,
+      "words": 2
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the name of a body of the rosters at its one group",
