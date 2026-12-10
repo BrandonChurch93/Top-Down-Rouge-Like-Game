@@ -435,6 +435,50 @@
       "file": "trim/cap.round.webp",
       "sha256": "3d2013f61e9efdda64baf5bf191695822f30f4f2a15ea8d377bf776da68d5755"
     },
+    "kit/cap.small.webp": {
+      "of": "assets-src/ui-kit/original/cap.small.cap.webp",
+      "of_sha256": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582",
+      "from": [
+        386,
+        208
+      ],
+      "scale": 0.49038461538461536,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "remap_keys/controller_caps_nintendo_computer_t150",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          386,
+          190
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          208,
+          103
+        ]
+      ],
+      "size": [
+        190,
+        103
+      ],
+      "rows": {
+        "cap.small": {}
+      },
+      "file": "trim/cap.small.webp",
+      "sha256": "4038446bc7f42ac3b76c489a81050ab7fd47aa1d3a8821adb80628dd7e58c3c7"
+    },
     "kit/cap.stick.webp": {
       "of": "assets-src/ui-kit/original/cap.stick.cap.webp",
       "of_sha256": "92023fe79dbf0891d1785747f0f56d2de8e3abb8566c111ca76ec2af041ad17e",
@@ -478,6 +522,64 @@
       },
       "file": "trim/cap.stick.webp",
       "sha256": "dfee5e309adb3ab31d8d00bce2e9c87fb63b515b02f2d1c960e7b874d61a9440"
+    },
+    "kit/cap.trigger.wide.png": {
+      "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+      "of_sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
+      "from": [
+        1405,
+        462
+      ],
+      "scale": 0.22077922077922077,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "loadout/focus_ride_out_computer_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          232,
+          52
+        ],
+        [
+          1173,
+          260
+        ],
+        [
+          1405,
+          312
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          462,
+          102
+        ]
+      ],
+      "size": [
+        312,
+        102
+      ],
+      "rows": {
+        "cap.trigger.wide": {
+          "caps": [
+            52,
+            52
+          ],
+          "run": 208
+        }
+      },
+      "file": "trim/cap.trigger.wide.png",
+      "sha256": "3bf831cddf5f123b1aec47437e048cdca9ec55f8cba726aff0e6217c20c82aea"
     },
     "kit/card.frame.dark.png": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
@@ -1167,6 +1269,63 @@
       },
       "file": "trim/divider.webp",
       "sha256": "edc8f37ba42ef4cd9ed685d99db523f3c62f8091d4601f06a511a4d815d049b0"
+    },
+    "kit/flourish.rule.png": {
+      "of": "assets-src/ui-kit/original/redraw/flourish.rule.png",
+      "of_sha256": "9f37b7acd7b304aef25de678b865581228f6e035f63884c22c47d21b67036178",
+      "from": [
+        1185,
+        72
+      ],
+      "scale": 0.6666666666666666,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "credits/first_viewing_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          420,
+          280
+        ],
+        [
+          764,
+          510
+        ],
+        [
+          1185,
+          791
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          48
+        ]
+      ],
+      "size": [
+        791,
+        48
+      ],
+      "rows": {
+        "flourish.rule": {
+          "middle": [
+            280,
+            510
+          ]
+        }
+      },
+      "file": "trim/flourish.rule.png",
+      "sha256": "0b224d88a2bd212ee58a38cb093f6324284d39e1d17aad997ba05b7c0a750221"
     },
     "kit/frame.ready.webp": {
       "of": "assets-src/ui-kit/original/frame.ready.frame.webp",
@@ -1969,6 +2128,94 @@
       },
       "file": "trim/pips.diamond.filled.png",
       "sha256": "1aab5812bbac42c94edb93a7261ee9bd2b5fe7287c66c40c9f05a988f8de8683"
+    },
+    "kit/pips.square.empty.webp": {
+      "of": "assets-src/ui-kit/original/pips.square_empty.webp",
+      "of_sha256": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
+      "from": [
+        236,
+        239
+      ],
+      "scale": 0.16736401673640167,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "buy_confirm/single_purchase_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          236,
+          40
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          239,
+          40
+        ]
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "rows": {
+        "pips.square.empty": {}
+      },
+      "file": "trim/pips.square.empty.webp",
+      "sha256": "529a39355134e79dd539147d76aeb71141595da28fb3632d5d5a0539f2676bb0"
+    },
+    "kit/pips.square.filled.webp": {
+      "of": "assets-src/ui-kit/original/pips.square_filled.webp",
+      "of_sha256": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
+      "from": [
+        236,
+        238
+      ],
+      "scale": 0.16806722689075632,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "buy_confirm/upgrade_rank_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          236,
+          40
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          238,
+          40
+        ]
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "rows": {
+        "pips.square.filled": {}
+      },
+      "file": "trim/pips.square.filled.webp",
+      "sha256": "a0ec8280b4deb7751fbdeeb46d84d853d4cbccf79a25095b6429ea44e38ac6db"
     },
     "kit/pips.star.filled.png": {
       "of": "assets-src/ui-kit/original/pips.star_filled.png",

@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 13264441,
-  "bytes": 9422316,
+  "from_bytes": 12521257,
+  "bytes": 8923328,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -122,13 +122,13 @@
     "kit/cap.trigger.wide.png": {
       "ships": "kit/cap.trigger.wide.webp",
       "file": "lossless/kit/cap.trigger.wide.webp",
-      "from_sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
-      "from_bytes": 761897,
-      "sha256": "c4b56f2918f548508cdb3ba847a5d718fdac75ba6e5b49f6ca0f6db7ede27c1a",
-      "bytes": 509968,
+      "from_sha256": "3bf831cddf5f123b1aec47437e048cdca9ec55f8cba726aff0e6217c20c82aea",
+      "from_bytes": 40379,
+      "sha256": "514d3542678abb0eb53a8c98b4ce37ee39ea41ede5c0fb437d86470e021005c3",
+      "bytes": 27856,
       "size": [
-        1405,
-        462
+        312,
+        102
       ]
     },
     "kit/chip.selected.png": {
@@ -170,13 +170,13 @@
     "kit/flourish.rule.png": {
       "ships": "kit/flourish.rule.webp",
       "file": "lossless/kit/flourish.rule.webp",
-      "from_sha256": "9f37b7acd7b304aef25de678b865581228f6e035f63884c22c47d21b67036178",
-      "from_bytes": 48038,
-      "sha256": "5d5956dde8041c23af2558d584752ea8a695e884f7912c925db928e912afc9e5",
-      "bytes": 39288,
+      "from_sha256": "0b224d88a2bd212ee58a38cb093f6324284d39e1d17aad997ba05b7c0a750221",
+      "from_bytes": 26372,
+      "sha256": "97eac516f427450ac8999779da405b75cd5c1dfd37e32b476d9380ebe29cc870",
+      "bytes": 22412,
       "size": [
-        1185,
-        72
+        791,
+        48
       ]
     },
     "kit/frame.page.corners.t2.png": {
