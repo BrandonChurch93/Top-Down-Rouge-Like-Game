@@ -10,7 +10,7 @@ builder's and stands until the lead says no.
 
 - The mapper's list `parts/ICONS.json`: 78 icons, 32 of them with no row of the register.
 - The register as shipped, `public/assets/ui/kit/register.json`: 257 parts, 7 drawn by code, 0 lacking.
-- The carried layouts, `src/ui/layouts`: 3471 files, 384270 elements, 177 names asked as a part or an icon, 0 of them with no row of the register (held at none: so whatever its name, no carried layout asks a picture the kit does not draw).
+- The carried layouts, `src/ui/layouts`: 3483 files, 385225 elements, 177 names asked as a part or an icon, 0 of them with no row of the register (held at none: so whatever its name, no carried layout asks a picture the kit does not draw).
 - The layouts of the packs, `src/packs/layouts`: 384 files, 17164 elements, 63 names asked.
 - The code under `src`: 14 words in quotes that begin `icon.`.
 
@@ -41,7 +41,7 @@ of its names, which may be asked and named: the kit has the row and the list doe
 | `marks.cross` | cross | `icon.cross` | 0 | 0 | 0 | a glyph by strokes `cross`, asked by no layout | the one X of the screens is the Close button's (162 elements on 4 screens) | **drawn by another row** | No carried layout lays a cross that is not Close. |
 | `marks.found_mark` | found mark | `icon.found`, `icon.found_mark` | 0 | 0 | 0 | a glyph by strokes `found`, asked by no layout | the banner of a found weapon is a plate and words (12 elements on 1 screen) | **not laid** | No carried layout lays a found mark. |
 | `marks.chain_link` | chain link | `icon.chain`, `icon.chain_link` | 0 | 0 | 0 | a glyph by strokes `chain`, asked by no layout | nothing | **not laid** | No carried layout lays a chain link. |
-| `marks.star` | star | `icon.star` | 0 | 0 | 0 | a glyph by strokes `star`, asked by no layout | the stars of the screens are the seal's (4401 elements on 44 screens); and the level's star of the stats (72 elements on 2 screens) | **drawn by another row** | No carried layout lays a star that is not one of these. |
+| `marks.star` | star | `icon.star` | 0 | 0 | 0 | a glyph by strokes `star`, asked by no layout | the stars of the screens are the seal's (4413 elements on 44 screens); and the level's star of the stats (72 elements on 2 screens) | **drawn by another row** | No carried layout lays a star that is not one of these. |
 | `marks.chest_mark` | chest mark (a small closed chest) | `icon.chest_mark`, `icon.chest` | 0 | 0 | 0 | none | the HUD's chest mark is a picture of the art cache on the plate marker.chest (12 elements on 1 screen) | **drawn by another row** | As carried. |
 | `menu_icons.sound` | Sound | `icon.sound` | 0 | 0 | 0 | none | the tab is worded, no icon (416 elements on 4 screens) | **not laid** | KIT-PARTS.md l.286: a menu icon is "Used on a tab only where word and icon both fit (LR244 (2))"; the carried Settings lay every tab as a word alone. |
 | `menu_icons.display` | Display | `icon.display` | 0 | 0 | 0 | none | the tab is worded, no icon (416 elements on 4 screens) | **not laid** | KIT-PARTS.md l.286: a menu icon is "Used on a tab only where word and icon both fit (LR244 (2))"; the carried Settings lay every tab as a word alone. |
