@@ -1,7 +1,7 @@
 {
- "tree": "TREE: fd7405bcb22cc7ef52eba5378c15e2b390d554b1, no uncommitted file of src/ or assets-src/",
- "runTree": "2d6fdaa025dc7ca7f5c853a93a8c4f3e0840dd1a, no uncommitted file of src/ or assets-src/",
- "main": "main 817cc4b7",
+ "tree": "TREE: 4d723d38c7e4bb0966a819e22e8ca970ddbe3429, no uncommitted file of src/ or assets-src/",
+ "runTree": "4c637e9507e32f4a81e2349337cd1771bff96d3b, no uncommitted file of src/ or assets-src/",
+ "main": "main 57b00891",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -178,6 +178,187 @@
      "key": 4,
      "step": 55,
      "tick": 20374,
+     "laid": "windup-4",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    }
+   ],
+   "facing": [
+    1
+   ]
+  },
+  "ipad": {
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "capRow": "ipad",
+   "seed": 20261202,
+   "rider": "round",
+   "level": "LA1.6",
+   "body": "body-la1-brigand-crossbowman-elite",
+   "id": 551,
+   "form": "elite",
+   "card": "Fan Shot, elite Skirmisher",
+   "tell": {
+    "since": 20240,
+    "until": 20296,
+    "steps": 56
+   },
+   "keyStarts": [
+    0,
+    14.933333333333335,
+    29.86666666666667,
+    44.800000000000004
+   ],
+   "pxPerL": 98.53444594169613,
+   "steps": [
+    {
+     "what": "w1",
+     "key": 1,
+     "step": 0,
+     "tick": 20240,
+     "laid": "windup-1",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w2",
+     "key": 2,
+     "step": 15,
+     "tick": 20255,
+     "laid": "windup-2",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w3-first",
+     "key": 3,
+     "step": 30,
+     "tick": 20270,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 13,
+     "glintMiddlePx": [
+      334.15,
+      196.54
+     ],
+     "glintBoxPx": 4,
+     "headRedMiddlePx": [
+      333.41,
+      196.35
+     ],
+     "headRedPx": 17,
+     "glintFromHeadPx": [
+      0.74,
+      0.19
+     ]
+    },
+    {
+     "what": "w3-2",
+     "key": 3,
+     "step": 31,
+     "tick": 20271,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 23,
+     "glintMiddlePx": [
+      333.39,
+      195.91
+     ],
+     "glintBoxPx": 8,
+     "headRedMiddlePx": [
+      333.12,
+      195.53
+     ],
+     "headRedPx": 17,
+     "glintFromHeadPx": [
+      0.27,
+      0.38
+     ]
+    },
+    {
+     "what": "w3-6",
+     "key": 3,
+     "step": 35,
+     "tick": 20275,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 191,
+     "glintMiddlePx": [
+      331.66,
+      195.36
+     ],
+     "glintBoxPx": 33,
+     "headRedMiddlePx": [
+      331.0,
+      195.19
+     ],
+     "headRedPx": 16,
+     "glintFromHeadPx": [
+      0.66,
+      0.17
+     ]
+    },
+    {
+     "what": "w3-11",
+     "key": 3,
+     "step": 40,
+     "tick": 20280,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 194,
+     "glintMiddlePx": [
+      330.53,
+      195.45
+     ],
+     "glintBoxPx": 30,
+     "headRedMiddlePx": [
+      329.68,
+      195.26
+     ],
+     "headRedPx": 19,
+     "glintFromHeadPx": [
+      0.84,
+      0.19
+     ]
+    },
+    {
+     "what": "w3-15",
+     "key": 3,
+     "step": 44,
+     "tick": 20284,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 193,
+     "glintMiddlePx": [
+      330.69,
+      194.97
+     ],
+     "glintBoxPx": 36,
+     "headRedMiddlePx": [
+      330.25,
+      194.88
+     ],
+     "headRedPx": 16,
+     "glintFromHeadPx": [
+      0.44,
+      0.09
+     ]
+    },
+    {
+     "what": "w4-first",
+     "key": 4,
+     "step": 45,
+     "tick": 20285,
+     "laid": "windup-4",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w4-last",
+     "key": 4,
+     "step": 55,
+     "tick": 20295,
      "laid": "windup-4",
      "glintShapes": 0,
      "beforeAndAfterDifferPx": 0
@@ -367,18 +548,207 @@
    "facing": [
     -1
    ]
+  },
+  "phoneSideways": {
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "capRow": "phone",
+   "seed": 20261202,
+   "rider": "round",
+   "level": "LA1.6",
+   "body": "body-la1-brigand-crossbowman-elite",
+   "id": 451,
+   "form": "elite",
+   "card": "Fan Shot, elite Skirmisher",
+   "tell": {
+    "since": 21072,
+    "until": 21128,
+    "steps": 56
+   },
+   "keyStarts": [
+    0,
+    14.933333333333335,
+    29.86666666666667,
+    44.800000000000004
+   ],
+   "pxPerL": 96.44169222903547,
+   "steps": [
+    {
+     "what": "w1",
+     "key": 1,
+     "step": 0,
+     "tick": 21072,
+     "laid": "windup-1",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w2",
+     "key": 2,
+     "step": 15,
+     "tick": 21087,
+     "laid": "windup-2",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w3-first",
+     "key": 3,
+     "step": 30,
+     "tick": 21102,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 13,
+     "glintMiddlePx": [
+      218.62,
+      195.62
+     ],
+     "glintBoxPx": 4,
+     "headRedMiddlePx": [
+      217.67,
+      195.67
+     ],
+     "headRedPx": 9,
+     "glintFromHeadPx": [
+      0.95,
+      -0.05
+     ]
+    },
+    {
+     "what": "w3-2",
+     "key": 3,
+     "step": 31,
+     "tick": 21103,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 23,
+     "glintMiddlePx": [
+      219.39,
+      195.48
+     ],
+     "glintBoxPx": 6,
+     "headRedMiddlePx": [
+      220.0,
+      195.31
+     ],
+     "headRedPx": 16,
+     "glintFromHeadPx": [
+      -0.61,
+      0.17
+     ]
+    },
+    {
+     "what": "w3-6",
+     "key": 3,
+     "step": 35,
+     "tick": 21107,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 183,
+     "glintMiddlePx": [
+      220.62,
+      195.01
+     ],
+     "glintBoxPx": 35,
+     "headRedMiddlePx": [
+      220.93,
+      194.93
+     ],
+     "headRedPx": 15,
+     "glintFromHeadPx": [
+      -0.31,
+      0.08
+     ]
+    },
+    {
+     "what": "w3-11",
+     "key": 3,
+     "step": 40,
+     "tick": 21112,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 187,
+     "glintMiddlePx": [
+      221.04,
+      195.0
+     ],
+     "glintBoxPx": 35,
+     "headRedMiddlePx": [
+      221.57,
+      194.71
+     ],
+     "headRedPx": 14,
+     "glintFromHeadPx": [
+      -0.53,
+      0.29
+     ]
+    },
+    {
+     "what": "w3-15",
+     "key": 3,
+     "step": 44,
+     "tick": 21116,
+     "laid": "windup-3",
+     "glintShapes": 6,
+     "beforeAndAfterDifferPx": 184,
+     "glintMiddlePx": [
+      221.17,
+      194.76
+     ],
+     "glintBoxPx": 34,
+     "headRedMiddlePx": [
+      221.75,
+      194.62
+     ],
+     "headRedPx": 16,
+     "glintFromHeadPx": [
+      -0.58,
+      0.14
+     ]
+    },
+    {
+     "what": "w4-first",
+     "key": 4,
+     "step": 45,
+     "tick": 21117,
+     "laid": "windup-4",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    },
+    {
+     "what": "w4-last",
+     "key": 4,
+     "step": 55,
+     "tick": 21127,
+     "laid": "windup-4",
+     "glintShapes": 0,
+     "beforeAndAfterDifferPx": 0
+    }
+   ],
+   "facing": [
+    -1
+   ]
   }
  },
- "pairsThatDiffer": 10,
- "pairsThatAreOnePicture": 8,
+ "pairsThatDiffer": 20,
+ "pairsThatAreOnePicture": 16,
  "sheets": [
   {
-   "file": "Dusk Knight - Elite Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged, wide, main 817cc4b7 - 2344x2111.jpg",
-   "bytes": 1919693
+   "file": "Dusk Knight - Elite Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged, wide, main 57b00891 - 2344x2167.jpg",
+   "bytes": 2061979
   },
   {
-   "file": "Dusk Knight - Elite Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged, upright phone, main 817cc4b7 - 2350x2347.jpg",
-   "bytes": 2648415
+   "file": "Dusk Knight - Elite Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged, iPad, main 57b00891 - 2393x2431.jpg",
+   "bytes": 2406697
+  },
+  {
+   "file": "Dusk Knight - Elite Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged, upright phone, main 57b00891 - 2368x2403.jpg",
+   "bytes": 2750389
+  },
+  {
+   "file": "Dusk Knight - Elite Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged, sideways phone, main 57b00891 - 2383x2403.jpg",
+   "bytes": 2700283
   }
  ]
 }

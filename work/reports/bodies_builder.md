@@ -8,6 +8,20 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 8:24 AM MT, THE ELITE BRIGAND CROSSBOWMAN'S GLINT IN THE FOUR WINDOWS ON MAIN 57b00891 (the NOT LOOKED AT of c3694e0d: iPad, sideways phone)
+
+Over c3694e0d (LISTED): 6e218a41, 4c637e95 (the entry below), 4d723d38, and the commit of this entry. Proof tools, sheets and the record; no file of the game moved.
+MEASURED on 4c637e95, clean, alone, niced, 8:06 to 8:14 AM MT: tsc 0; tests/world/bodies 110 files passed, 1864 passed, 53 skipped; quick list 26 files passed, 343 of 343; four scene files 17 of 17; build 0. Free 8,549 MB.
+- 4d723d38: assets-src/body-common/sight-glint-proof.py names the windows a run did not ride (`not_run`); assets-src/body-la1-brigand-crossbowman-elite/sight-glint-faults.txt for the two new windows.
+- Stills 8:16 to 8:20 AM MT on tree 4c637e95, clean, alone: LA1.6, seed 20261202, card 'Fan Shot, elite Skirmisher', the pack of 7:56 AM (`--nopack`).
+  - wide: body 583, tell at steps 20319 to 20375. iPad: body 551, 20240 to 20296. Upright phone: body 457, 20443 to 20499. Sideways phone: body 451, 21072 to 21128.
+  - MEASURED by the script: 20 pairs of stills differ (W3), 16 pairs are one picture (W1, W2, W4). Shapes of the glint step by step, each window: 0 0 6 6 6 6 6 0 0.
+- Four sheets, one a window, names say main 57b00891 (assets-src/body-la1-brigand-crossbowman-elite/proof/): wide 2344x2167 (2,061,979 B), iPad 2393x2431 (2,406,697 B), upright phone 2368x2403 (2,750,389 B), sideways phone 2383x2403 (2,700,283 B). The two of main 817cc4b7 are removed. Looked at each at full size.
+- A fresh eye would fault, new with the two windows: one thing reads as another (sideways phone: he stands in a crowd of Boar-Raiders and Brigand Crossbowmen and the glint is lost among them, the fan's lines and the pickups); parts pass through each other (iPad: a hit's burst lies over his bow on W2 and on W3's first step; the knight rides before him at the release). The other faults as in the entry of 7:53 AM.
+- NOT MINE, SEEN: on the sideways phone the pale pennant of the War Banner's rally (src/world/effects/status.ts, the effects' painter's) stands on the Ogre-Knight beside him and is brighter than the glint.
+- NOT DONE: the regular's sheet stays of two windows (wide, upright phone; 2,555,444 B; four windows on one sheet pass 3,000,000 B). NOT LOOKED AT: in motion; over another body's danger mark.
+- The floors' builder, 8:20 AM MT, on O1222 (read by him on main 57b00891): the thaw is on main; the telling of a long hold's end is not. It is on c3694e0d (ice.ts HOLD_END; tests/world/bodies/hold-end-scene.test.ts).
+
 ## Dec 10, 2026, 8:06 AM MT, AFTER THE HAND-IN c3694e0d (LISTED, bod173): the regular Brigand Crossbowman's glint sheet on main 57b00891; O2504 answered
 
 - NOT RUN of the entry below, now RUN: assets-src/body-common/sight-glint-proof.py in its regular mode after the edits. Stills 7:56 to 8:00 AM MT on tree c3694e0d, clean, alone.
