@@ -5,7 +5,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { NOT_HELD_WHYS, addHazard, carryBack, carryOf, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround, wayForward } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, SimData, State, Vec } from '../contract/index';
-import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, landBodyOfRole, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, roleOfBody, taughtBodies } from './plan-of-level';
+import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, landBodyOfRole, liveShares, minutePlan, mixOf, optionalSends, owedCounts, owedSlot, quietAt, roleOfBody, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
 import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlace } from './file';
 import { FILE_CAP, askFile, fileBudgeted, filePlaceEveryS, newFileBook, openFilePlaces, readFileAnswers } from './file-budget';
@@ -1805,7 +1805,24 @@ export const director: DirectorModule = {
     runEvents(state, ctx, level);
     // The shares of this tick (./plan-of-level.ts, liveShares), and the counts anew when the mix changes
     // (l.647, "Reset counts at a minute change or when the eligible mix changes").
-    const shares = liveShares(plan, liveNow(state, ctx, level));
+    const live = liveNow(state, ctx, level);
+    let shares = liveShares(plan, live);
+    // The safe of an optional slot (l.645, "An optional slot with no safe eligible body stays empty"; the
+    // lead's ruling of Dec 10, 2026, 8:47 AM MT, row O827: "SAFE there is the plans own Keep a way out (l.39
+    // ...) as built, asked when an optional slot is resolved; no new rule and no new number"): the rider's
+    // own way out, asked through the contract's door and measured nowhere else, and only on a tick whose
+    // optional slot would send. With none the slot is at nought and the rest are scaled anew
+    // (./plan-of-level.ts, liveShares). A rider with no such door is not asked and the slot sends.
+    // PICK (the contract's `wayOut` takes "the shapes this attack is about to lay"; an arrival lays no
+    // damage shape, and its place is not drawn yet): nothing is laid, as the enemies' own askers of a body
+    // ask (src/sim/enemies, `rider.wayOut(state, ctx, [])`). To undo: lay the arrival's body here.
+    // PICK (the contract's `tellWayOut` is told "of an attack's start"; an arrival starts no attack): the
+    // director tells nothing, so the rider's bag is as it was. To undo: tell it here.
+    // PICK (the contract answers null "while the knight is carried"): a carried knight has no way out and
+    // the slot is empty for the carry; no second rule of the director's. To undo: skip the ask in a carry.
+    if (optionalSends(plan, shares) && ctx.modules.rider.wayOut?.(state, ctx, []) === null) {
+      shares = liveShares(plan, { ...live, noWayOut: true });
+    }
     // The bag holds the word only while a slot is at nought: where every slot sends it holds none, so a
     // ride no clause of the rows touches keeps the state it had before these clauses were built.
     const mix = shares.every((w) => w > 0) ? undefined : mixOf(shares);
