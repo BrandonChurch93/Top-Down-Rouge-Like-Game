@@ -2760,3 +2760,12 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - WHAT WAS RIDDEN (MEASURED by a probe on `8e47081d`, dk-pair, niced, two runs side by side and nothing else, Dec 9, 2026; STATED until a test holds it): the bed's guards with the kiter (`EveryTickRider`), kept alive, at a view of 1, to 40 s past the first fight. Seed 20261202: levels 1 to 10 of lands 2 to 8, 70 rides (8:31:26 to 9:14:58 PM MT). Seed 20261203: levels 2 to 9 of lands 2 to 8, 56 rides (8:31:26 to 9:05:17 PM MT). Every ride to its cap; faults of the bed's guards: 0 in all 126.
 - With the section of the second seed's first and last levels above (on `f3ebe472`): levels 1 to 10 of lands 2 to 8 on both seeds, 140 rides, 0 faults, all on heads that hold the enemies' cures of main `988badfc`.
 - NOT HELD: past 40 s after the first fight; a ride that is not kept alive; the lands' units not yet under this head; main `c0a13e39` (not merged, the lead's word).
+
+### A fourth word of `WeaponShape.what`: the Wild Hunt's `mark` (`src/sim/contract/types.ts`, the bullet of `what`; `src/sim/contract/README.md`; `tests/sim/contract/shape-what.test.ts`; Dec 9, 2026, 9:23 PM MT; the weapons' builder's mail of 9:03 PM MT)
+
+- THE PLAN: `game-plan/BALANCE-weapons.md` l.1122, "A falcon dive marks its target".
+- WHY: the sentence lists the words the weapons say (the Maelstrom's `ice` and `fire`, the Snares' `bolt`); the weapons' builder's `14e03ea5` (agent/weapons-hunt-mark, not under this head; read at that sha: `src/sim/weapons/the_wild_hunt.ts` l.195 to l.215, `src/sim/weapons/shape_hits.ts` MARK; STATED) says `mark` on the circle of a mark, a picture that hits nothing, by the lead's fx26 and fx29 to him as he told it.
+- WHAT IS WRITTEN: one clause of the bullet of `what` in `types.ts` (no line more: 2,398 lines kept, the cited lines read unmoved) and the same in the README. No list of words in the contract, as before: the guard asks a word of one letter or more.
+- THE TEST: two tests more (15 in the file). RED FIRST on `11a1c4d8`: 2 failed of 15.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 123 files, 926 passed (9:22:56 to 9:23:15 PM MT); the filtered tsc: no error.
+- NOT HELD here: that the weapon says the word (his `tests/sim/weapons/the_wild_hunt_mark.test.ts`, his head); the carrying (the scene's); the painted circle.
