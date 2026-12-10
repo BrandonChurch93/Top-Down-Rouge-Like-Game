@@ -779,8 +779,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // Wind-up keys, 4 Strike keys, Hit once), followed by a 0.65 s Recovery" (l.92).
     // PICK (l.92 names no strike time and no head for the second lane): the card's own strike time and the
     // card's own head depth. To undo: the two reads of `n` in the trim's act.
-    // PICK (l.92 "toward the rider's side"; a rider who stands on the first lane's own line has no side): the
-    // lane turns to the body's left then. To undo: `side`.
+    // PICK (l.92 "toward the rider's side"): the lane turns to the side of the sign of the cross (`side`); for a
+    // rider on the first lane's own line that sign is a rounding remainder, either side, the same on every machine.
     const t = trimOf(h);
     const snap: Act[] = t ? [{
       tell: ticks(t.n('trimTell_s')), strike: ticks(n('strike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),

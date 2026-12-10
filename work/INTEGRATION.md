@@ -2462,3 +2462,218 @@ The boss tests ride `tests/sim/boss/helpers.ts` `bossFixture`: the contract's st
 - IN A LIST (MEASURED, dk-pair, alone, niced, 1:42:42 to 1:42:59 PM MT, exit 0): 112 files, 851 tests: `tests/sim/contract` whole, `tests/tools/picks.test.ts`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`.
 - NO CODE OF THE RULES AND NO HASH MOVES: a type's optional field and a comment.
 - NOT HELD: that the scene writes it as the sentence says; what a painter draws by it.
+
+### What a body that pays nothing leaves at a field clearing (row O2307; `tests/sim/integration/hounds-cleared-ride.test.ts`, `summons-cleared-ride.test.ts`, `children-cleared-ride.test.ts`; the lead's ruling of Dec 9, 2026, 12:24 PM MT)
+
+- THE PLAN: `game-plan/ENEMIES-elites.md` l.69 (a Houndmaster's hounds), `game-plan/ENEMIES-behaviours.md` l.369 with `game-plan/BALANCE-build.md` l.126 and l.130 (a Summoner's raised bodies), `game-plan/ENEMIES-behaviours.md` l.343 and l.59 (Small Children); `game-plan/ENEMIES-bosses.md` l.67, the clearing in a boss's warning. THE LEAD'S RULING: a body that pays nothing at its own end leaves nothing at a field clearing.
+- THE FINDING, MINE, BY A FAILING TEST FIRST IN EACH OF THREE DOORS (MEASURED, dk-pair on `c24d3336`, each file alone, niced, 12:23:56 to 12:28:43 PM MT Dec 9, each exit 1): hounds 3 of 12 failing (LA1.2, both bed seeds: 2 of 5 and 1 of 3 cleared hounds left a gem, one a coin beside it); summons 3 of 10 (LA6.6: 27 of 27 a gem, 1 a coin; LA8.6: 18 of 18); children 2 of 10 (LA2.3: 5 of 5; LA3.3: 3 of 3). Where (STATED, read): the clearing line of `src/sim/enemies/index.ts` handed every body but a part to `field.drop` and did not ask its own `paysNothing`.
+- THE CURE, THE ENEMIES' BUILDER'S (the lead's en8), under this head by a merge of his `d4f13ee6`: his `e1a0654e`, one question more at that line.
+- THE TESTS: each rides a level's real loop on the bed with the kiter (`EveryTickRider`) to halfway between the first fight and the second, and holds by TWO WATCHES that no such body left a gem, a coin or a chest: (a) what `state.field` gained at the place of the body's Departure on the Departure's own step; (b) a listener laid over `Modules.field.drop`, which calls the real function and counts what the field gained at each call for such a body. A clause of each file first holds that the ride HAS such bodies alive at the warning and that the clearing took them on the screen, so no clause passes on an empty field.
+- My reading, where the plan gives no word: a Small Child is told in a test as a body with a parent, no part of a boss, whose parent stood before with the same body word and is gone. To undo: read the roster's own word for a child where a later rev lays one.
+- GREEN OVER THE CURE (MEASURED, dk-pair on the merge, the three files and the coin's file in one run, niced, alone, 2:17:25 to 2:21:46 PM MT Dec 9, exit 0): 4 files, 38 of 38.
+- RED BY A THROWAWAY (MEASURED, 2:22:56 to 2:27:06 PM MT, exit 1; the question taken out of the clearing line and the coin's line of the birth taken out, both restored at once): 10 failed of 38: children 2, hounds 3, summons 3, the coin's file 2.
+- THE FIRST WATCH WAS WRONG AND IS SAID: my first probe compared a gem's place with the body's place of the step before and saw none; the Departure's own place and the listener are the right watches.
+- NOT HELD: an elite's summons at a clearing; a lord's clearing; "by the arena boundary"; LA2.4 to LA2.10, LA4.4 and LA7.5 hold no raised body alive at a first warning with this rider and these seeds.
+
+### A summoned body shows no coin (row O2270; `tests/sim/integration/summon-coin-ride.test.ts`; my finding of Dec 9, 2026, the lead's order en1 to the enemies' builder)
+
+- THE PLAN: `game-plan/ENEMIES-behaviours.md` l.369; `game-plan/BALANCE-build.md` l.130. THE FINDING: on the real loop a summoned body kept `carriesGold` and so showed a coin it never paid.
+- THE CURE, THE ENEMIES' BUILDER'S, under this head by the same merge: his `57deb8fa`, the flag cleared after the birth, the birth's draw on the coins' stream left as it was.
+- THE TEST: the level where the plain Summoner is first met, the bed's seeds and its fighter, the level's whole length: summoned bodies arrived, bodies of the waves that carry a coin too, and no summoned body carries one. GREEN and RED BY A THROWAWAY: in the two runs of the section above (6 of 6; 2 failed of 6).
+- NOT HELD: the field's marks of a carrier of food or of a tactical item on a summoned body; an elite's summons.
+
+### The half second of a held elite's return (row O1940, waiting on O2306; one clause more in `tests/sim/integration/houndmaster-withdrawal-ride.test.ts`; the lead's ruling of Dec 9, 2026, 8:58 AM MT)
+
+- THE PLAN: `game-plan/ENEMIES-elites.md` l.69, "Returns 0.50 s after a middle boss" (`elite_return_gap_s`). THE FINDING, MINE (the probe of 8:19 to 8:22 AM MT, LA1.6, seed 20261203): he was born one step after the fight was over.
+- THE CURE, THE ENEMIES' BUILDER'S, under this head by the same merge: his `3ad9e850` (`src/sim/director/index.ts`, resume).
+- THE CLAUSE: he is born the return's gap, in steps by the setting, after the step the fight is over on (the first step the watcher sees no fight). GREEN (MEASURED, dk-pair, alone, niced, 2:27:32 to 2:28:36 PM MT, exit 0): 20 of 20. RED BY A THROWAWAY (MEASURED, 2:28:51 to 2:29:56 PM MT, exit 1; the gap taken out of resume, restored at once): 1 failed of 20, this clause.
+- NOT HELD: the order and the gap of two elites held at once (the director's own test holds it on a fixture).
+
+### The kiter's sweep of the middle levels (row O1991; throwaway rides, no file in the tree)
+
+- WHAT WAS RIDDEN (MEASURED by a probe on `c24d3336`, dk-pair, niced, alone, Dec 9, 2026; STATED until a test holds it): the bed's guards with the kiter (`EveryTickRider`) to 40 s past the first fight. First seed: levels 1 and 10 of lands 2 to 8 and five more (14 rides, before 12:22 PM MT); levels 2 to 9 of lands 2 to 8 (56 rides, 12:30:50 to 1:05:16 PM MT). Second seed: levels 2 to 9 of lands 2 to 8 (56 rides, 1:05:48 to 1:40:14 PM MT). Faults of the bed's guards: 0 in all 126 rides.
+- NOT HELD: past 40 s after the first fight; land 1's middle levels beyond the files that ride them.
+
+### The words on `BossFight.openIds` and on the maker of `dive` set right (the lead's ct25 of Dec 9, 2026, 12:29 PM MT, and his ct28 of 12:37 PM MT; comments alone)
+
+- `BossFight.openIds` (`src/sim/contract/types.ts`; `src/sim/contract/README.md`): written by the boss module since the boss builder's `29f34c81` (`src/sim/boss/index.ts`, tellOpen; held for the rules round and NOT under this head: these words land with or after it). THE BOSS BUILDER'S PICK, WITH THE LEAD'S YES: the list names every second body on which a hit takes the bonus of an opening, whichever opened it: its own stagger, or the loop's opening with the first (the Hammer Warden). The plan names the struck warden alone (`game-plan/boss-cards/LA6-ashen-citadel.md` l.81, l.82). The first body is never in it. The contract's words said "in their own stagger" and "written by no module yet"; both now say what is so.
+- `dive`: the line of who writes it was written by the enemies' builder by the lead's lend (his `63039533`; `kind: 'dive'` in `src/sim/enemies/flier.ts`, startDive); the two older phrases above it ("its maker will be", "no maker writes it yet") now say what is so. Lent to him in the same way, by my yes of 2:01 PM MT: the one line of who writes `patch`, when his lands' files stand.
+- NO CODE AND NO HASH MOVES by these words; the number of lines of `types.ts` stands (2,398).
+
+### Rule 24 (the lead, Dec 9, 2026, 1:08 PM MT): where my record is
+
+- My reading: this journal stays my record; `work/reports/contract_builder.md` points here and lists the picks made under the rule, each with its reason.
+
+### The bed's one ride that ends by a Clear, read again over the three cures (Dec 9, 2026, 3:23 PM MT; `tests/sim/integration/run-clear.test.ts`; the lead's order of Dec 6, 2026, 3:04 AM MT)
+
+- WHAT WAS SEEN (MEASURED in dk-t47 on `6493c5ca`, the whole list of 185 entries, alone, 2:32:24 to 3:05:38 PM MT): ONE file red of 594, `tests/sim/integration/run-clear.test.ts`, 3 tests of its 19 (the ride ends by a Clear; every boss of the level killed; the knight alive at the Clear). The gatherer's ride of seed 20261204 ended in the second fight at tick 56464 with 1 boss of 2 down (fights begun at 18180 and 48366, the first ended at 30186); bed faults 0. On `074740b1`, without the three cures, the same seed cleared at tick 57557 (fights ended at 30186 and 57485).
+- WHAT MOVED IT, as read (STATED: no test holds the cause): the three cures of the enemies' builder that came under this head with `d4f13ee6` (rows O2307, O2270, O2306: a body sent off the field pays nothing; a summoned body carries no coin; the director's half second after an elite's return). The ride had 7 hands where it had 8 and took 19 hits where it took 15.
+- THE ORDER'S OWN WAY (the lead, Dec 6, 3:04 AM MT: "find it by seed ...; the rules and the data are not touched to get it"; "if none of twenty seeds clears, stop and mail me the table"): the same twenty seeds read again, the gatherer on the wide window under the composed block at the data's own start, by a probe that is not committed (two processes side by side, 3:05:59 to 3:22:18 PM MT, dk-pair on `6493c5ca`; bed faults 0 in every ride):
+
+| seed | the gatherer on Dec 6 | the gatherer over the three cures |
+|---|---|---|
+| 20261202 | death at 40067 calls, 1 boss | death at 33636 calls, 1 boss |
+| 20261203 | death at 44132 calls, 1 boss | death at 43111 calls, 1 boss |
+| 20261204 | CLEAR at 50713 calls, 2 bosses | death at 56645 calls, 1 boss |
+| 20261205 | death at 42572 calls, 1 boss | death at 31605 calls, 1 boss |
+| 20261206 | capped at 72000 calls, 0 bosses | death at 55048 calls, 0 bosses |
+| 20261207 | death at 38974 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261208 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261209 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261210 | CLEAR at 58508 calls, 2 bosses | death at 53166 calls, 1 boss |
+| 20261211 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261212 | death at 47535 calls, 1 boss | death at 49897 calls, 1 boss |
+| 20261213 | death at 53882 calls, 1 boss | death at 54508 calls, 1 boss |
+| 20261214 | death at 52370 calls, 1 boss | death at 44529 calls, 1 boss |
+| 20261215 | capped at 72000 calls, 0 bosses | death at 67220 calls, 0 bosses |
+| 20261216 | death at 62441 calls, 1 boss | CLEAR at 71710 calls, 2 bosses |
+| 20261217 | capped at 72000 calls, 1 boss | death at 44531 calls, 0 bosses |
+| 20261218 | death at 60518 calls, 1 boss | death at 54061 calls, 1 boss |
+| 20261219 | capped at 72000 calls, 0 bosses | death at 32411 calls, 0 bosses |
+| 20261220 | capped at 72000 calls, 0 bosses | capped at 72000 calls, 0 bosses |
+| 20261221 | death at 42408 calls, 1 boss | death at 48914 calls, 1 boss |
+| in all | CLEAR 2, death 10, capped 8 | CLEAR 1, death 14, capped 5 |
+
+- My pick (rule 24, inside my piece): the test names seed 20261216, the one of the twenty that ends by a Clear (fights begun at 18180 and 59601, ended at 41421 and 71478; lowest health 12.75; no revive). The rules and the data are not touched. To undo: the seed's line.
+- THE RIDE IS NARROW, said to the lead: it ends 290 calls short of the bed's cap of 72,000 and at a low of 12.75 health; the Dec 6 columns are of other heads (many rounds lie between), so the two columns are not a measure of the three cures alone. My reading stands as in the round T60 (above): the ride is a guard of the bed, not a measure of balance.
+- GREEN (MEASURED in dk-pair, niced): `tests/sim/integration/run-clear.test.ts` and `tests/sim/integration/bed-gather.test.ts` with the two guards of the quick list: 4 files, 39 passed, 4 skipped, exit 0 (3:23:03 to 3:26:25 PM MT); the ride ended by a Clear at tick 71550, 71,710 calls. RED BEFORE the seed's line: the 3 tests named above, in the whole list.
+- NOT HELD: why a seed clears or not; any figure of balance.
+
+## `WeaponShape.what` and the word `ticks` (`agent/door-cover`; Dec 9, 2026, 4:13 PM MT; the lead's orders ct31, ct32 and ct33)
+
+Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks` ahead of the contract's word). One sha for both words, as the lead allowed (ct33: "in the same sha as WeaponShape.what if it adds minutes and no more").
+
+### `WeaponShape.what`
+
+- THE PLAN: `game-plan/BALANCE-weapons.md` l.1115, "Each cooldown sends an ice ring, then a fire ring". The order (ct31): "an optional string said by the weapon (the Maelstrom says ice and fire), absent on every other shape, read by no rule, carried by the scene as it is to the item".
+- THE CUT: `types.ts`, `what?: string` on `WeaponShape` behind `sinceTurn`, with its sentence (the file keeps 2,398 lines; l.659 holds what it held). `shapes.ts`, `shapeWhatStrays(shapes)`. `tests/sim/integration/bed.ts` asks it of every state of every ride. `src/contracts/world.ts`, ONE clause in the sentence of the item's `what` (lent, ct32). `kit/REQUESTS.md`, row R208 with the painter's line word for word (lent, ct31).
+- THE TEST: `tests/sim/contract/shape-what.test.ts`, 11 tests. Red first (the commit before the cut): 9 failed of 11 on `a099957e`.
+- My pick: no list of words in the contract; the words are the weapon's. The guard asks only that a held key is a string of one letter or more. To undo: a list beside `BARRIER_WHATS`, and the guard asks it.
+- THE LEAD'S GUARD (ct32), read before the clause was written (STATED, by `rg` over `src/`): no painter of `src/world/` outside `dev/` reads the item's `what`. The scene writes it at `src/scenes/level/model.ts` l.2823 and l.3437 (reset at l.3079); `src/scenes/level/gone-barriers.ts` reads `Barrier.what`, the rules' own. None takes the key's presence alone for the mark of a barrier.
+- THE STORED RIDES AND THE MAELSTROM'S SHAPES (MEASURED by a probe on `074740b1`, 3:12:32 to 3:29:59 PM MT, niced; the probe is not kept): of the 21 stored rides (`replays/` 6, `judged/` 15) 0 hold a step with a shape of `frostfire_maelstrom`, in 0 of them is the weapon carried on any step, and every checkpoint of each replayed equal. So no stored ride moves by this key, nor by the weapon's two words when they are said.
+- GREEN (MEASURED): `tests/sim/contract`, `tests/sim/loop`, the two guards of the quick list, `tests/tools/picks.test.ts`, `tests/world/marks/footprints.test.ts`, `tests/world/marks/shock-ticks.test.ts`, `tests/sim/integration/bed-gather.test.ts` and `run-clear.test.ts`: 130 files, 1,051 passed, 4 skipped, exit 0 (dk-pair, niced, 4:06:59 to 4:10:24 PM MT, a replay of the stored rides beside it in the other clone); the filtered tsc: no error. The two new files again after the one change of `mark-ticks.test.ts` named below: 17 of 17.
+- RED BY THROWAWAYS: the two tests green before the cut. The keys `what` and `kind` left out of the hash (`hash.ts`): the hash test red, 1 failed of 17. `what?: number` in `types.ts`: tsc red in `shape-what.test.ts` (l.66, l.67, l.68 and three lines more), the test of the key's type.
+- NOT HELD: that the weapon says the two words (the weapons' builder's), that the scene carries them (the scene's builder's), any look.
+
+### The word `ticks`
+
+- THE PLAN: `game-plan/ENEMIES-behaviours.md` l.52, "Boss or lord Shockwave ring", "**A/B**: tick or radial fill, FX6-8/9, as the fight card specifies". `game-plan/ENEMIES-bosses.md` l.280, the Quake Stomp's Tell: "Short ticks run outward along the band."
+- THE CUT: `types.ts`, `'ticks'` in `DANGER_MARK_KINDS` right behind `'dive'`, its sentence, and the line of who writes it (none yet).
+- THE TEST: `tests/sim/contract/mark-ticks.test.ts`, 6 tests. Red first: 3 failed of 6 on `a099957e`.
+- My pick: right behind `dive`; a family of its own with no front, as `dive` is. To undo: take the word out, and its maker's line with it.
+- RED BY THROWAWAYS (the three tests green before the cut): a row of `ticks` in `FRONTS` (`marks.ts`): 2 failed of 17, the family's test and the band's. The word hashed as `ring` (`hash.ts`): 1 failed of 17, the hash's test. That test first stayed green under a hash with no `kind`: its two states differed by the attack's name too. Mended in the test (one name, `ATTACK`, under either word), then red as said.
+- The painter's key came first: with the word in the list and no key in `tests/world/marks/footprints.test.ts` (its `KINDS` types every word) tsc is red there; the marks' painter laid the key in `78f019ec`.
+- NOT HELD: a hazard that says the word (the boss' builder writes it on the Ogre's Quake Stomp, and the line of who writes it with it); the paint (the marks' painter's `0b9bcb70`).
+
+### The tick a swing of the rider's wings to his gait would have begun, on the picture's seam (`WorldItem.gaitFrom`; `tests/sim/contract/world-gait-from.test.ts`; the lead's R54 and his ct36 of Dec 9, 2026, 4:55 PM MT; the scene builder's ask and words of 4:40 PM MT)
+
+- WHAT IS WRITTEN, in `src/contracts/world.ts` (the lead's file, lent for this ONE field and its sentence): `readonly gaitFrom?: number | undefined;` right behind `turnFrom`, with the scene builder's words: kind rider; he stands where his item's `speed` is 0, else he rides; on a step where that differs from the step before, `p` is `N` where none was told before, else the lesser of `N` and `now - gaitFrom`, then `gaitFrom = now - (N - p)`, as `turnFrom` counts a flip; absent until he first sets off; earlier by the gate's ticks the world has stood since, as `sweepAt` is; the same under every word of Flashing and of Reduce Motion; no rule reads it.
+- My reading: the sentence names no key of the rig for the swing's seconds. The key stands in no file under this head (MEASURED by `rg` for `swingS` over `src/`, `kit/`, `game-plan/`, `config/`, `tests/`: none; the knight's painter brings it in a sha of his own, STATED by the scene builder at 4:43 PM MT). The sentence says "read by the scene from the rider's rig". To undo: name the key when it stands.
+- THE TEST: 5 tests. Red first on `7cb0b5e7`: 2 failed of 5 (the line's place, the sentence), and tsc red in the file on six lines (the word is no field of `WorldItem`), which holds the two tests of the word's form.
+- GREEN (MEASURED, dk-pair, niced, a probe of seeds beside it): the file 5 of 5; `tests/sim/contract` with the two guards of the quick list: 114 files, 849 passed, exit 0; the filtered tsc: no error (4:57 PM MT).
+- RED BY THROWAWAY (the one test green before the cut and not held by tsc): "the lesser" turned to "the greater" in the sentence of `turnFrom`: 1 failed of 5.
+- WHO WRITES IT: the scene (`src/scenes/level/model.ts`, the scene builder's, a failing test of his first). WHO READS IT: the knight's painter. No stored ride moves; `src/data/MANIFEST.json` does not move.
+- NOT HELD: that the scene writes it and counts it so; the wings' look.
+
+### The bed's named Clear, seated with room (Dec 9, 2026, 5:32 PM MT; `tests/sim/integration/run-clear.test.ts`; the lead's ruling R50 in his ct35 of 4:26 PM MT; row O2413 of work/OWED.md)
+
+- THE ORDER (ct35 (c)): "The NARROW ride is not left: 290 calls under the cap ... Seat the Clear with room, by more seeds or by the riders build (my order of Dec 6 names both), rules and data untouched, the room named in the test and in the table of work/INTEGRATION.md".
+- THE WAY TAKEN: more seeds. Forty more were read, 20261222 to 20261261, the same ride as the twenty above (the gatherer on the wide window under the composed block at the data's own start), by a probe that is not committed (two processes side by side, dk-pair, niced, 4:54:09 to 5:25:33 and to 5:27:03 PM MT, on `3bffeddb`; bed faults 0 in every ride). The rules and the data are not touched.
+
+| seed | the end | calls | bosses killed | the fights began at | the kills at | lowest health |
+|---|---|---|---|---|---|---|
+| 20261222 | capped | 72,000 | 0 | 18180 | none | 60 |
+| 20261223 | capped | 72,000 | 0 | 18180 | none | 60.75 |
+| 20261224 | death | 49,717 | 1 | 18180, 46614 | 28434 | 0 |
+| 20261225 | death | 29,516 | 0 | 18180 | none | 0 |
+| 20261226 | death | 61,057 | 0 | 18180 | none | 0 |
+| 20261227 | death | 35,078 | 0 | 18180 | none | 0 |
+| 20261228 | capped | 72,000 | 0 | 18180 | none | 80 |
+| 20261229 | CLEAR | 52,731 | 2 | 18180, 45920 | 27740, 52458 | 15 |
+| 20261230 | death | 58,579 | 1 | 18180, 48834 | 30654 | 0 |
+| 20261231 | death | 48,169 | 1 | 18180, 41833 | 23653 | 0 |
+| 20261232 | death | 61,667 | 0 | 18180 | none | 0 |
+| 20261233 | capped | 72,000 | 0 | 18180 | none | 30 |
+| 20261234 | death | 42,015 | 1 | 18180, 41687 | 23507 | 0 |
+| 20261235 | death | 68,268 | 1 | 18180, 60976 | 42796 | 0 |
+| 20261236 | death | 48,491 | 0 | 18180 | none | 0 |
+| 20261237 | CLEAR | 55,025 | 2 | 18180, 44531 | 26351, 54833 | 42.23 |
+| 20261238 | capped | 72,000 | 0 | 18180 | none | 38 |
+| 20261239 | death | 50,829 | 1 | 18180, 46480 | 28300 | 0 |
+| 20261240 | death | 62,753 | 1 | 18180, 57261 | 39081 | 0 |
+| 20261241 | death | 30,643 | 1 | 18180 | 25476 | 0 |
+| 20261242 | death | 48,359 | 1 | 18180, 46150 | 27970 | 0 |
+| 20261243 | death | 36,801 | 1 | 18180 | 28547 | 0 |
+| 20261244 | death | 47,130 | 1 | 18180 | 29859 | 0 |
+| 20261245 | death | 42,391 | 1 | 18180 | 27529 | 0 |
+| 20261246 | death | 52,072 | 1 | 18180, 43817 | 25637 | 0 |
+| 20261247 | death | 39,411 | 1 | 18180 | 25134 | 0 |
+| 20261248 | death | 51,116 | 1 | 18180, 42501 | 24321 | 0 |
+| 20261249 | capped | 72,000 | 0 | 18180 | none | 30 |
+| 20261250 | death | 57,295 | 0 | 18180 | none | 0 |
+| 20261251 | death | 54,670 | 0 | 18180 | none | 0 |
+| 20261252 | death | 53,197 | 1 | 18180, 47651 | 29471 | 0 |
+| 20261253 | death | 48,029 | 0 | 18180 | none | 0 |
+| 20261254 | death | 39,310 | 1 | 18180 | 37912 | 0 |
+| 20261255 | death | 45,859 | 1 | 18180 | 30271 | 0 |
+| 20261256 | capped | 72,000 | 0 | 18180 | none | 43.25 |
+| 20261257 | death | 60,594 | 1 | 18180, 48443 | 30263 | 0 |
+| 20261258 | death | 47,155 | 1 | 18180, 43683 | 25503 | 0 |
+| 20261259 | death | 47,884 | 1 | 18180, 46325 | 28145 | 0 |
+| 20261260 | death | 50,942 | 1 | 18180, 49815 | 31635 | 0 |
+| 20261261 | capped | 72,000 | 0 | 18180 | none | 8 |
+
+- THE SIXTY IN ALL (MEASURED): Clear 3, death 44, capped 13. The three Clears, with THE ROOM of each under the bed's cap of 72,000 calls:
+
+| seed | calls | unspent under the cap | the fights began at | the kills at | the rider's lowest health of 120 |
+|---|---|---|---|---|---|
+| 20261216 | 71,710 | 290 | 18180, 59601 | 41421, 71478 | 12.75 |
+| 20261229 | 52,731 | 19,269 | 18180, 45920 | 27740, 52458 | 15 |
+| 20261237 | 55,025 | 16,975 | 18180, 44531 | 26351, 54833 | 42.23 |
+
+- My pick (rule 24, inside my piece): the test names seed 20261237. Reason: both it and 20261229 leave more than twice the room asked under the cap; of the two, 20261237 keeps the rider at 42.23 health at his lowest where 20261229 keeps him at 15, so a rule that costs the gatherer a hit or two does not end the named ride by a death. To undo: the seed's line (`CLEAR_SEED`).
+- My pick: THE ROOM asked is a tenth of the bed's cap (`ROOM_PARTS`, `ROOM = CAP_STEPS / ROOM_PARTS`: 7,200 calls as the cap stands), a count of the bed and no number of the game. Reason: the named ride leaves more than twice that, so the test goes red while the seat still holds, not at the cap. The rider's lowest health is printed in the ride's log and not asserted: no order names a floor for it. To undo: the two lines.
+- THE TEST: one test more in the file, `THE CLEAR HAS ROOM: it ends with a tenth of the bed's cap or more unspent`. RED FIRST on `4a5a35a4` with seed 20261216 (MEASURED, dk-pair, niced, 5:14:05 to 5:17:41 PM MT): 1 failed of 20, 15 passed, 4 skipped ("expected 290 to be greater than or equal to 7200").
+- GREEN (MEASURED, dk-pair, niced, 5:27:37 to 5:31:29 PM MT): the file and `tests/sim/integration/bed-gather.test.ts` with the two guards of the quick list: 4 files, 40 passed, 4 skipped, exit 0; the ride of seed 20261237 ended by a Clear at tick 54905, 55,025 calls, 16,975 unspent, the rider's lowest health 42.23 of 120.
+- NOT HELD: room against a death (no seed can give it; the gatherer is the bed's rider and no measure of balance, R50 (b)); why a seed clears or not; any figure of balance; the rider's build as a second way to the seat (not taken: the seeds gave it).
+
+### One name more in the sentence of `WeaponShape.what`: the Stormward Snares' `bolt` (Dec 9, 2026, 6:08 PM MT; `tests/sim/contract/shape-what.test.ts`; the weapons' builder's ask of 5:17 PM MT, with the lead's yes wb28 of 3:52 PM MT to him, STATED by him)
+
+- THE PLAN: `game-plan/BALANCE-weapons.md` l.1107, "Each snap calls a bolt on the snared spot". The bolt's circle was listed as its snares' circles are, so the scene drew it on the ground as a snare (the weapons' builder's words in his test file).
+- WHAT IS WRITTEN: the bullet of `what` over `WeaponShape` (`src/sim/contract/types.ts`, its four lines, the file still 2,398 lines) and the section of the word in `src/sim/contract/README.md` name it: the Stormward Snares say `bolt` on a bolt's circle and nothing on a snare's. Words alone: no key, no guard and no hash moves; the contract still holds no list of words.
+- My reading: the weapon's file that says the word (`src/sim/weapons/stormward_snares.ts` l.152 on the weapons' builder's `1a524e02`, read there by `gh api`, MEASURED as read; the Maelstrom's two at `frostfire_maelstrom.ts` l.61) is NOT under this head, and his head is not merged here: it holds 44 commits of his own that are his to hand in. The sentence names the lead's yes, as it named the order ct31 for the Maelstrom's words before any weapon said them. To undo: the clause of the Snares in the two files and the two tests.
+- THE TEST: 2 tests more (13 in the file). RED FIRST on `813caa87`: 2 failed of 13 (the sentence; the README).
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract` with the two guards of the quick list and `tests/tools/picks.test.ts`: 115 files, 875 passed, exit 0 (6:08:31 to 6:08:48 PM MT); the filtered tsc: no error.
+- NOT HELD here: that the weapons say the words (the weapons' own `tests/sim/weapons/shape_what.test.ts`, 54 tests on his head, STATED); the paint.
+
+### The helpers a giant calls, told to the land's rule (`EnemiesModule.landRuleCalled`; `tests/sim/contract/land-rule-called.test.ts`; Dec 9, 2026, 6:13 PM MT; the boss' builder's ask of 5:55 PM MT by the lead's bb15 of 4:26 PM MT, STATED by him; the keeper's row O2391)
+
+- THE PLAN: `game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219, "Called Acolytes: they carry the land rule as their regular does"; l.220, "as do the files of the Acolytes it calls". Nothing told the land's rule who was born of a giant's call; the boss imports nothing of `src/sim/enemies` (R89).
+- WHAT IS WRITTEN, in `src/sim/contract/modules.ts` right behind `landRuleEnded`: `landRuleCalled?(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void`, the boss' builder's name and form as he asked them. Said by the boss once a call, on the tick the helpers are born and after the last of them is born; `body` the giant, `born` the helpers of that call in the order born; a call that bears none tells nothing. Optional; the stub holds none. A section of `src/sim/contract/README.md`.
+- A PICK, marked in `modules.ts` (l.219 names that the called carry the rule and no moment at which the rule learns of them): one telling for a call, after its last birth. It is the boss' builder's pick, carried by the sentence. To undo: drop the call; no state is kept by it.
+- THE TEST: 5 tests. RED FIRST on `f5077ed7`: 3 failed of 5 (the sentence, its pick, the README) and tsc red in the file on 11 lines (the call is no member of `EnemiesModule`), which holds the two tests of the call's form.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract` with the two guards of the quick list, `tests/tools/picks.test.ts` and `tests/sim/integration/stub-beside-real.test.ts`: 117 files, 1,014 passed, exit 0 (6:12:38 to 6:12:55 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: `born: readonly Enemy[]` turned to `born: Enemy[]`: tsc red on the file's one `@ts-expect-error` and 2 failed of 5.
+- WHO SAYS IT: the boss (`src/sim/boss/index.ts`, `callHelpers`; the boss' builder's `742e171d` on `agent/boss-39` reads it guarded, not under this head). WHO FILLS IT: the enemies' side (the Land 8 team). No stored ride moves by this cut; `src/data/MANIFEST.json` does not move.
+- NOT HELD here: that a giant tells it (the boss' builder's `tests/sim/boss/giant-call-seam.test.ts`, STATED); what a rule makes of the helpers.
+
+### The two forms a lord writes `harmlessUntil` and `pausedUntil` in, in the sentences (Dec 9, 2026, 6:50 PM MT; `tests/sim/contract/enemy-sent-paused.test.ts`; the lords' builder's ask of 6:28 PM MT by the lead's ld5g, row O2434, STATED by him)
+
+- THE PLAN: `game-plan/ENEMIES-lords.md` l.41, "Outside that window helpers never attack, deal contact damage or block the rider's escape"; "keep pacing and recheck while time remains".
+- THE ASK: a lord's frame, in boss.move, writes on its own helpers `harmlessUntil` ONCE, to the end of the helper's life (and the present tick on a helper it lets go), and `pausedUntil` as the tick and two more on each tick a card paces a helper. The sentences said "a tick ahead for as long as" and "once".
+- My reading, said to him at 6:30 PM MT (my mail's stamp of 6:33 PM was not read from the clock: a fault of mine): "its boss" is the boss module's body that owns the helper, so a lord's frame is that for its own helpers; both forms are whole ticks, never NO_TICK, and the one reading of each (`harmlessAt`, `pausedAt`) reads them as it reads the first form. No key, no guard and no reading moves.
+- WHAT IS WRITTEN: the two sentences of `src/sim/contract/types.ts` hold both forms and the lords' line; the file keeps 2,398 lines, and `holdAttackUntil`, `harmlessUntil` and `pausedUntil` stand on l.864, l.959 and l.975 as before.
+- THE TEST: 1 test more (12 in the file). RED FIRST on `9ed20992`: 1 failed of 12.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract` with the two guards of the quick list and `tests/tools/picks.test.ts`: 116 files, 881 passed, exit 0 (6:49:32 to 6:49:48 PM MT); the filtered tsc: no error.
+- NOT HELD here: that a lord writes them so (the lords' builder's `915f2457`, local with him, STATED); what a player meets of a pacing helper.
+
+### The form of a call's entry marks (`EntryMarks.form`; `tests/sim/contract/entry-marks.test.ts`; Dec 9, 2026, 6:53 PM MT; the marks' painter's ask of 6:30 PM MT, his A5 of row O2238, sent on by the lead's mp36)
+
+- THE PLAN: `game-plan/boss-cards/LA7-gloaming-glade.md` l.159, "Entry marks drawn as dashed grey rings of tiny toadstools", and l.214, "six dashed grey entry marks, drawn as tiny toadstool rings".
+- THE ASK: a word naming the form a call's entry marks are drawn in; no word of `EntryMarks` said it.
+- WHAT IS WRITTEN: `form?: string` on `EntryMarks` (`src/sim/contract/types.ts`), with its sentence; one clause of `entryMarksStray` (`src/sim/contract/state.ts`): a form that is no word of one letter or more strays; a section of the README. `types.ts` keeps 2,398 lines: two short lines of the comment over `FightGround` are joined to the lines before them, so `BossFight` and the key `entryMarks` stand on l.2068 and l.2122 as before, and l.659, l.864, l.959, l.975, l.1133 and l.1265 are unmoved (MEASURED by reading each).
+- My pick: an open word, as `FightGround.kind` is; absent is the plain mark; no rule reads it. Reason: the plan names one land's form and no list of forms, and a closed list would be a list of one. To undo: a closed list in `types.ts` and one clause of `entryMarksStray`.
+- THE TEST: 5 tests more (11 in the file). RED FIRST on `de50333c`: 3 failed of 11, and tsc red on 2 lines.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list, `tests/tools/picks.test.ts` and `tests/sim/integration/stub-beside-real.test.ts`: 117 files, 1,020 passed, exit 0 (6:52:52 to 6:53:09 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: the clause of `entryMarksStray` taken out: 1 failed of 11; put back.
+- NOT HELD here: that a boss module says the word (none does; the hash of every ride stands until one does); that the scene carries it to the item of the look `entry` (a word of `src/contracts/world.ts`, the lead's to lend, asked at 6:48 PM MT); the painted ring.

@@ -89,6 +89,357 @@ src/data/MANIFEST.json: not moved. No ride stored. tests/sound/owed.json: not mo
 PICKS: none new (216 marks in 25 files of mine, as main).
 OUTSIDE MY FOLDERS: this file alone.
 
+## Dec 9, 2026, 3:17 PM MT (clock read 3:17:49). en10 / en11: the land rules carved into a file a land (lands/shared.ts, la2.ts, la3.ts, la6.ts); the contract's one line of `patch`
+
+By the lead's en10 (1:51 PM MT) and en11 (2:01 PM MT) of Dec 9. Branch agent/enemies-lands, made from the
+taken d4f13ee69adcaf1d307ac6242bd388e359c9fffc (agent/enemies-cleared, not moved). Two commits over it, then
+this file alone. Nothing merged, nothing rebased, nothing forced.
+
+WHAT IT HOLDS, a commit a row
+1. e69365ebfce55c84e1713864c8db102682234724: src/sim/contract/types.ts l.1112, that ONE line, by the owner's yes
+   (the contract builder, 2:01 PM) and the lead's lend (en11): "WRITER of 'patch': `kind: 'patch'` in
+   src/sim/enemies/skirmisher.ts, src/sim/enemies/lands/la2.ts, src/sim/enemies/lands/la3.ts."
+   tests/sim/contract/writers-named.test.ts with the carve and the old line: 1 failed of 6 (MEASURED
+   2:03 PM); with the line: 6 of 6.
+2. 05df06ca333930800b597b2aaad3de5d8271adf5, THE CARVE, a move of code, no rule changed:
+   - src/sim/enemies/lands/shared.ts (251 lines): what every rule shares: ruleCap, ruleInPlay, siteFree,
+     onFloor, inView, carries, restSite, layRule, layEffect, the card of the shared measures and its PICK.
+   - src/sim/enemies/lands/la2.ts (106): Briar Snags. la3.ts (99): Lingering Bile. la6.ts (50): Cinder Fall.
+   - src/sim/enemies/landrule.ts (28): the old place; `export *` of the four, and effectsCleared, which
+     reads two lands at once. Every one of the 32 names it exported is exported still: no import of
+     anyone moved (57 files of src and tests import it, MEASURED by `git grep -l "landrule'" -- src tests`
+     after the first writing of this entry said 40 with no count behind it: mended; none touched).
+   - A land's file imports ./shared alone of the folder; shared imports no land's file (no ring of
+     imports).
+   - TWO LINES OF CODE ARE NEW, the rest is moved word for word (MEASURED by a count of lines, old file
+     against the five): layEffect is exported; and siteRestSeconds() of shared.ts reads the site's rest
+     (`snagSiteRest_s` of the SHARED card) where restSite and snagTimes read it by the card's name before.
+   - tests/sim/enemies/lands-carve.test.ts, 3 tests: the 32 old names handed on; each the very thing of
+     exactly one new file (one function, not a copy); a land's file imports ./shared alone. Without the
+     carve the file does not load ("Cannot find module '../../../src/sim/enemies/lands/la2'": MEASURED).
+
+MY PICKS OF THE CARVE (rule 24 (1)), each with its reason
+- landrule.ts stays as the old place, not removed: 57 files of several owners import it; a carve that moves
+  no import needs no lend and no clash at the join. To undo: point the imports at ./lands/* and delete it.
+- effectsCleared stays in landrule.ts: it spends the hands of two lands (Bile, Cinder) at once; in a
+  land's file it would make one land's file read another's.
+- The file's name is the land's code (la2.ts), as tests/lands/la<N>/ of the teams.
+- Land-only cards inside a role's hand (LA3 Venom Toad's glob and pool and LA8 Cantor's ray in
+  skirmisher.ts, LA7 Fairy-ring Raise in summoner.ts) are NOT cut out now: each moves on that land's first
+  failing test, so nothing moves that no one works on.
+- No PICK of the game is new. The count stands at 216; they lie in 28 files now (25 before): 13 of
+  landrule.ts moved to shared.ts 8, la2.ts 2, la3.ts 2, la6.ts 1.
+
+MEASURED alone on 05df06ca333930800b597b2aaad3de5d8271adf5 (one script, niced, nothing beside it: 2:04:59 PM
+to 3:17:06 PM MT)
+- tsc: 0.
+- own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 238 files, 6378 passed,
+  0 failed, 1 skipped, 1 todo. At 1.00: 238 files, 6375 passed, 0 failed, 2 skipped, 1 todo. (One file
+  and 3 tests more than 56822755: lands-carve.)
+- build: 0 ("built in 24.04s").
+- stored rides (tools/replay.mjs over replays/ and judged/): 5 equal, 16 move, and the record of the 21 is
+  THE SAME AS d4f13ee6's code (56822755), result for result, hash for hash, word for word (compared by
+  python over the two records): THE CARVE MOVES NO RIDE.
+- others' readers of landrule: 7 files, 91 passed (tests/data/land-rule-attacks-in-play, tests/scenes/
+  level/snag-fade, tests/sim/boss/warlord-la6, tests/sim/integration/box-readers, tests/sound/glamour,
+  tests/tools/after-push, tests/world/marks/fade-keys).
+- the marks group (tests/sim/contract whole, tests/world/marks and the rest as before): 238 files, 3913
+  passed, 0 failed. The 7 others' files of before: 204 passed. The clearing's readers: 33 files, 425
+  passed, 1 skipped.
+- the ride-reading tests, 48 files: 43 passed, 4 failed, 1 skipped; 19 tests failed: the SAME four files as
+  on 56822755 (tests/capture/players-ride 16, tests/ui/ride-list 1, tests/ui/words-made 1,
+  tests/scenes/level/numbers-cut 1), each over a stored ride that moves by the rounds before, not by this.
+NOT RUN: the whole `npm test` of the tree; the page; any film. src/data/MANIFEST.json: not moved. No stored
+ride made. tests/sound/owed.json: not touched (no sender lies in the moved code: no emit in lands/).
+
+SLIPS OF MINE, said
+- The three lines of en10 to the lead and the teams bore "near 2:01 PM MT"; no clock was read for it; the
+  clock read just after it said 1:58:11 PM. Corrected to the lead at 2:00 PM.
+- During the whole run two of my waiting cells polled the one waiting command at once (no command of the
+  machine ran beside the run; the cells only waited). Said so it is not hidden.
+
+WHAT A PLAYER SEES: nothing new. No rule, no number, no picture and no sound moved.
+
+## Dec 9, 2026, 1:56 PM MT (clock read 1:56:30). en8 / en9 (rows O2346, O2307, O2333): a body that pays nothing at its own end leaves nothing at a field clearing; the contract's one line of `dive`; the sentence of the Cross-Snap's side
+
+By the lead's orders en8 (12:24 PM MT) and en9 (12:37 PM MT) of Dec 9. Branch agent/enemies-cleared, made from
+the held 4372cf0b21e483c14bccca98216d49d5edcf5c88 (agent/enemies-dive, not moved). Three commits of code and
+words over it, in the order asked, then this file alone. Nothing merged, nothing rebased, nothing forced.
+
+WHAT IT HOLDS, a commit a row
+1. 63039533c7f6eb16a9ac4a83a63c74abf30b4cc1: src/sim/contract/types.ts l.1265, that ONE line, by the owner's
+   yes (the contract builder, 12:37 PM) and the lead's lend (en9 (2)): "WRITER of 'dive': `kind: 'dive'` in
+   src/sim/enemies/flier.ts." tests/sim/contract/writers-named.test.ts was red without it over the writer
+   of 84d5878a (MEASURED 12:38 PM: 1 failed of 6) and is green with it.
+2. e1a0654e7a69892e635e8709d518d1efdb358a34, THE CURE of O2307: src/sim/enemies/index.ts, enemies.remove:
+   at 'clearedOnScreen' the field's drop is asked only of a body that pays at its own end
+   (`!paysNothing(e)`, the one question enemies.kill and the fall already ask). A Summoner's summon, an
+   elite's summon (the Houndmaster's hounds), a Splitter's Small Child, a fight's helper and a body the boss
+   owns leave nothing. With it tests/sim/enemies/pays-nothing-cleared.test.ts, 13 tests, WRITTEN FIRST,
+   9 of 13 RED without the cure (MEASURED 12:36 PM): on the real loop, both bed seeds, a Summoner's summon
+   ("expected [ 1, +0, +0, +0 ] to deeply equal [ +0, +0, +0, +0 ]": a gem), the Houndmaster's hound (a
+   gem), a Small Child (a gem), a helper Splitter's Small Child (a gem); on the module's bed a body the
+   boss owns ("expected [ { id: 1, credit: false } ] to deeply equal []"). 4 stood green before the cure and
+   stand: the helper itself and a helper Summoner's summon, both seeds (the field's own drop already
+   refuses them: STATED by that outcome, the field's code not read). Each ride also holds that the count
+   moves: a body of the waves of the same kind, cleared the same way, lays a gem and a coin (l.67).
+3. 568227553c3aa7a10128804ed8cd334863153d5e: src/sim/enemies/elites/cards.ts l.782, l.783, the two comment
+   lines of the PICK of the Cross-Snap's side, by the lead's lend (en9 (4); the elites' builder's file): it
+   now says what l.790 does: the lane turns to the side of the sign of the cross; for a rider on the first
+   lane's own line that sign is a rounding remainder, either side, the same on every machine. No code line.
+
+THE CONTRACT BUILDER'S THREE RIDES TO A WARNING (his drafts, attached to his mail of 12:37 PM; copied to
+tests/sim/integration as throwaways, run, removed, NONE COMMITTED: they go in by his sha)
+- over the cure (the tree of 56822755): hounds-cleared-ride 12, summons-cleared-ride 10, children-cleared-ride
+  10: 32 passed, 0 failed (MEASURED 12:40 to 12:42 PM, 121.89 s).
+- without the cure (index.ts of 4372cf0b under the same tree): 6 failed of 32, two a file (MEASURED 12:42 to
+  12:44 PM): "5 of the 5 children cleared ...", "3 of the 3 children ...", "2 of the 5 called hounds ...",
+  "1 of the 3 called hounds ...", "27 of the 27 raised bodies ...", "18 of the 18 raised bodies ...".
+
+MEASURED, alone on 56822755 (nothing beside it on my machine; 12:45:01 PM to 1:55:29 PM MT)
+- tsc: 0.
+- my own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 237 files passed, 6375 tests
+  passed, 1 skipped, 1 todo, 0 failed (761.67 s). At 1.00: 237 files passed, 6372 passed, 2 skipped, 1 todo,
+  0 failed (830.50 s).
+- npm run build: 0.
+- seven files of others that read my rules: 7 files, 204 passed.
+- the clearing's readers of others (tests/sim/boss/warning, tests/sim/boss/lords/vane-entrance,
+  tests/sim/weapons/blight_curse.real, tests/sim/field whole): 33 files, 425 passed, 1 skipped, 0 failed.
+- the marks' group of the dive (tests/sim/contract whole, tests/world/marks whole and the others of the
+  entry below): 238 files, 3913 passed, 0 failed. The red of 4372cf0b is gone.
+- the stored rides by tools/replay.mjs: 5 of 21 equal, 16 move. ONE STORED RIDE MORE MOVES BY THE CURE:
+  judged/la1-8-none-seed-20261207-ipad.json, equal on 4372cf0b (40 of 40 checkpoints): now "checkpoint 29
+  of 40: recorded beforeHand at step 12828 (world tick 12748) hash 98a719918ea6b594, played beforeHand at
+  step 12834 (world tick 12754) hash 3ffb9fef1b52ccda; the end differs": played death at tick 13,556, gold
+  46, run level 6, 184 kills, against the recorded death at tick 17,353, gold 47, run level 7, 219 kills.
+  The other 15 that move are those of the held line, each with the end hash and the first differing
+  checkpoint it has on 4372cf0b; the 5 equal: replays/la1-1-death-revive, replays/la1-1-death,
+  judged/la1-5-none-seed-20261202-phone-sideways, judged/la1-8-none-seed-20261203-wide,
+  judged/la1-8-none-seed-20261206-phone-upright. It must be recorded anew with the others, once, by the
+  capture builder; I store none.
+- the 48 files that read a stored ride: 43 passed, 4 failed, 1 skipped; the same four files as on the held
+  line; tests/capture/players-ride now 16 tests (the ride above is the one more), tests/ui/ride-list,
+  tests/ui/words-made, tests/scenes/level/numbers-cut one each.
+
+WHAT A PLAYER SEES: at a boss's warning the bodies on screen crumple as before and the ordinary ones leave
+their gems and coins; the hounds a Houndmaster called, the bodies a Summoner raised and the small children
+of a Splitter leave nothing there, as they leave nothing when he kills them. He gains a little less
+experience at a warning than before (on the one stored ride that moves: level 6 at his death, where it was
+7). Nothing is painted differently.
+
+NOT MOVED: src/data/MANIFEST.json, any stored ride, tests/sound/owed.json. No new skip, todo or expected fail.
+PICKS: none new (216 in 25 files of mine; the elites' PICK reworded, not added).
+OUTSIDE MY FOLDERS: src/sim/contract/types.ts l.1265 (the owner's yes and the lead's lend);
+src/sim/enemies/elites/cards.ts l.782, l.783 (the lead's lend); this file.
+NOT RUN: the whole `npm test`; the three rides of the contract's builder on the final sha as committed files
+(they are his to commit).
+
+## Dec 9, 2026, 12:33 PM MT (clock read 12:33:41). en6 (4) / en7 (4) (row O2312): the word `dive` on a Dive's Landing ring and on the two rings of an Echo Dive
+
+By the lead's order en6 (4) of Dec 9, 10:08 AM MT and en7 (4) of 11:14 AM MT. Branch agent/enemies-dive, made
+from the held 432fa6b306a54df392e767d75f376ce068d58a26: first a MERGE of the contract builder's
+c24d3336ea4b43893b392d9758f69ca84b806fd3 (the word in the contract; fetched by its full sha, automatic, no
+clash, nothing of mine in it): 9cbc8dfa0f332881cefc12ec63ac5ed97884d720; then ONE code commit,
+84d5878a3cb5f763da21f635e00a8f411dfb9d9e; the commit over it holds this file alone. Nothing rebased, nothing
+forced.
+
+WHAT IT HOLDS (two paths, both mine)
+- src/sim/enemies/flier.ts, `startDive`: the hazard it lays carries `mark: { kind: 'dive', shape: the ring's
+  own circle, from: the tick its tell began }`, as my other makers write their marks. Both the one ring of a
+  regular's Dive and each of the two of an elite's Echo Dive are laid by `startDive`, so all three wear it.
+  ENEMIES-behaviours.md l.50, l.441, l.452; the contract's DANGER_MARK_KINDS, 'dive'.
+- tests/sim/enemies/dive-mark.test.ts, 3 tests, WRITTEN FIRST, 3 of 3 red without the writer (MEASURED about
+  11:20 AM and again after the last edit of the test: "the ring's mark: expected undefined to deeply equal
+  { kind: 'dive', shape: {...}, ... }"), on the hand's bed at a view of 1 by name (the rule reads no view):
+  1. a regular's Dive: the word on the ring's own circle from the first tick of its tell, unmoved on every
+     tick the ring stands, before its touchdown and from it on (the rider steps off the locked disk so the
+     ring, a thing of one touch, stands its whole strike);
+  2. a tougher regular's Dive: the mark's circle is the tougher ring's;
+  3. an elite's Echo Dive: each of the two rings, on its own circle, from the first tick of its own tell.
+  On every tick read, the ring breaks no rule of the contract's marks (neutralMarkStrays, frontStrays,
+  sweepStrays).
+
+MEASURED, alone on 84d5878a (nothing beside it on my machine; 11:21:46 AM to 12:32:22 PM MT)
+- tsc: 0.
+- my own list (tests/sim/enemies, tests/sim/director, the elites' and the other owners' files under them
+  included) at field_zoom_start 0.75: 236 files passed, 6362 tests passed, 1 skipped, 1 todo, 0 failed
+  (804.57 s). At 1.00: 236 files passed, 6359 passed, 2 skipped, 1 todo, 0 failed (803.84 s).
+- npm run build: 0.
+- seven files of others that read my rules (the list of en5): 7 files, 204 passed.
+- the marks' group: tests/sim/contract (whole), tests/world/marks (whole), tests/world/bodies/flier and
+  rookery, tests/sim/integration/marks, tests/scenes/level/hazard-mark, mark-fronts, hidden-mark,
+  tests/sim/weapons/shape_hits and dive_tell: 238 files, 3912 passed, 1 FAILED (below).
+- the stored rides by tools/replay.mjs: 6 of 21 equal, 15 move, and they are the SAME 15 of the held line:
+  for every one of the 21 the end hash is the one played on 432fa6b3 and the first differing checkpoint is
+  word for word the same (/tmp/zz126/replay-r.json against replay-d.json). NO STORED RIDE MOVES BY THIS REV.
+  Why none (no Dive's ring stands at a checkpoint or an end of those rides, or no Flier is in them): UNKNOWN,
+  not read.
+- the 48 files that read a stored ride: 43 passed, 4 failed, 1 skipped; the four are the four known reds of
+  the held line (tests/capture/players-ride 15 tests, tests/ui/ride-list, tests/ui/words-made,
+  tests/scenes/level/numbers-cut), the same rows as on 432fa6b3.
+
+ONE RED IT MAKES, NOT MINE TO CURE (the contract's folder), to land together
+- tests/sim/contract/writers-named.test.ts > "a word with no writer yet has none: no file of the rules
+  outside the contract holds the text in its code": "expected [ Array(1) ] to deeply equal []". The
+  contract's line src/sim/contract/types.ts l.1265 reads "WRITER of 'dive': none yet (`kind: 'dive'`)." and
+  the writer now stands. PROBED (not committed, the file restored): with that one line as
+  "WRITER of 'dive': `kind: 'dive'` in src/sim/enemies/flier.ts." the whole of tests/sim/contract is green,
+  108 files, 806 tests. It is the contract builder's line to write.
+
+NOT MOVED: src/data/MANIFEST.json, any stored ride, tests/sound/owed.json (no sender added or moved).
+PICKS: none new (216 in 25 files of mine, as on the held line).
+NOT RUN: the whole `npm test`; the scene's picture of the ring with the word (the marks' painter's).
+
+en7 (5), READ ONLY, no cure: the sentence is not in a file of mine: src/sim/enemies/elites/cards.ts l.782
+(the elites' builder's folder), the code l.790: `side = was.ux * (l.ay - l.oy) - was.uy * (l.ax - l.ox) > 0
+? 1 : -1`. With the body and the rider standing, that cross is (dx/d)*dy - (dy/d)*dx, zero on paper and a
+rounding remainder in the machine. STATED by a probe of my own (100,000 made pairs, not a test): 68,633
+exactly zero, 15,706 above, 15,661 below; so about one second lane in six beside a standing rider turns to
+the side the sentence does not name, which fits the contract builder's 2 of 9. It is the same on every
+machine (no sign of a zero is read; the remainder is IEEE's). My pick: the SENTENCE changes ("the side is the
+sign of the cross as the machine gives it; a cross of exactly zero turns to the -1 side"): a rider on the
+line has no side by the plan, either turn is as just to him, no ride moves, and a code cure would need a
+width for "on the line" that the plan does not give.
+
+## Dec 9, 2026, 10:41 AM MT (clock read 10:41:12). en5 (row O2306): the first held elite returns elite_return_gap_s after a middle boss ends
+
+By the lead's order en5 of Dec 9, 8:58 AM MT (ruled a fault of the code against the plan; found by the
+contract builder's probe on LA1.6, seed 20261203: the fight over at step 14,789, the held Houndmaster on the
+field at step 14,790). Code commit 3ad9e850a5128050dcadee454ff8f043fdc7f553, ONE commit over the held
+0785a1c1d5feeedec475746bc433b6086a2fd970 on the branch agent/enemies-return; the commit over it holds this
+file alone. Nothing merged, nothing rebased. HELD for the rules' round: stored rides move.
+
+WHAT IT HOLDS (three paths, all mine)
+- src/sim/director/index.ts, `resume`: the bar of the returns (`returnAt`) is the tick of the call plus the
+  ticks of `elite_return_gap_s`, read from the data; it was the tick of the call, so the first held elite
+  stood on the field on the director's next tick. The later ones a gap apart each, as before (l.1796, not
+  touched). ENEMIES-elites.md l.69 ("Returns 0.50 s after a middle boss"), l.19; ENEMIES-bosses.md l.71.
+- tests/sim/director/elite-return-gap.test.ts, 4 tests, WRITTEN FIRST, all 4 red without the cure (MEASURED
+  9:28 AM: "expected [ 1 ] to deeply equal [ 30 ]", "expected [ 1, 31 ] to deeply equal [ 30, 60 ]", and
+  "no return before the gap is over"):
+  1. the director's bed, one held: nobody returns before the gap is over; it stands on the field from the
+     gap's ticks after the call;
+  2. the director's bed, two held: the first the gap after the call, the second a gap after it, in the
+     order they left;
+  3. the REAL LOOP (every module the game's own), a middle boss SLAIN with an elite held (LA1.1): the
+     elite's first tick on the field is the gap's ticks after the tick the boss's module called `resume`;
+  4. the real loop, a RUNNER WHO GOT AWAY with an elite held (LA1.7, the event bossEscaped, no bossKilled):
+     the same.
+- tests/sim/director/run.test.ts, one expect of mine moved: the first return is asked a gap after the boss's
+  death, where it asked the director's next tick (red without the cure, MEASURED 9:31 AM: "expected 1 to be
+  30").
+THE RUNNER WHO GOT AWAY IS COVERED AS THE SLAIN BOSS IS: the boss's module calls the one word `resume` for
+both (src/sim/boss/index.ts l.3544 in `leave`, l.3689 at the kill), and test 4 rides the escape.
+
+MEASURED alone on 3ad9e850, nothing beside it but one clock read and one df (10:13 AM, for a line owed to
+the lead), niced, 9:33:52 to 10:39:27 AM MT:
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies, tests/sim/director) at 0.75: 235 files, 6359 passed, 0 failed, 1 skipped, 1 todo.
+- my list at 1.00: 235 files, 6356 passed, 0 failed, 2 skipped, 1 todo.
+- npm run build: exit 0.
+- the other owners' tests that name an elite's return, a held elite or `resume` (7 files: tests/app/
+  elite-cue, tests/data/first-level-end-in-play, tests/data/three-fight-level-in-play, tests/sim/boss/death,
+  tests/sim/boss/elites-t0, tests/sim/boss/lords/elites-t0, tests/sim/integration/stub-beside-real): 7
+  passed, 203 tests passed, 0 failed. (tests/sim/enemies/elites/field-cleared is in my list's run: green.)
+- the stored rides by tools/replay.mjs: 6 of 21 equal, 15 MOVE. This sha holds the coin's cure too (it
+  stands over 0785a1c1), which alone moved three.
+  The 15 (first moved checkpoint):
+  - replays/la1-1-all-seed-0.json: 64 of 124, bossDeath, step 19499;
+  - replays/la1-1-none-seed-0.json: 56 of 119, bossDeath, step 21559;
+  - replays/la1-5-all-seed-0.json: 48 of 137, bossDeath, step 14754 (on 0785a1c1: 84, step 25516);
+  - replays/la7-5-all-seed-0.json: 19 of 130, beforeHand, step 5822 (the coin's, as on 0785a1c1; its end
+    hash now moves too: 5609524843be985a);
+  - judged/la1-1-none-seed-20261202-ipad.json: 59 of 115, bossDeath, step 26670;
+  - judged/la1-1-none-seed-20261202-phone-sideways.json: 59 of 115, bossDeath, step 26644;
+  - judged/la1-1-none-seed-20261202-phone-upright.json: 57 of 111, bossDeath, step 26357;
+  - judged/la1-1-none-seed-20261202-wide.json: 57 of 114, bossDeath, step 26371;
+  - judged/la1-1-none-seed-20261203-phone-upright.json: 57 of 121, bossDeath, step 19871;
+  - judged/la1-1-none-seed-20261203-wide.json: 57 of 121, bossDeath, step 19951;
+  - judged/la1-10-all-seed-20261203-ipad.json: 64 of 191, bossDeath, step 19758;
+  - judged/la1-5-none-seed-20261202-ipad.json: 44 of 61, bossDeath, step 20437;
+  - judged/la1-5-none-seed-20261202-phone-upright.json: 45 of 61, bossDeath, step 20325;
+  - judged/la1-5-none-seed-20261202-wide.json: 48 of 107, bossDeath, step 20058;
+  - judged/la1-8-none-seed-20261204-phone-sideways.json: 30 of 40, livePlay, step 11136 (the coin's, as on
+    0785a1c1; its end hash 91592a2dd497c1e1 is still main's).
+  The 6 equal: replays/la1-1-death-revive.json, replays/la1-1-death.json,
+  judged/la1-5-none-seed-20261202-phone-sideways.json, judged/la1-8-none-seed-20261203-wide.json,
+  judged/la1-8-none-seed-20261206-phone-upright.json, judged/la1-8-none-seed-20261207-ipad.json.
+  Twelve first move AT the checkpoint bossDeath itself: the director's own bar is part of the state hashed
+  there (STATED, a reading of the list, held by no test).
+- the 48 test files that read a stored ride: 43 passed, 4 FAILED (18 tests), 1 skipped (tests/sim/boss/
+  marks-in-window.measure.test.ts, which runs only when asked). KNOWN REDS, all on a stored ride that moves,
+  word for word:
+  - tests/capture/players-ride.test.ts, 15 tests "<ride> passes the guard, played whole", the 15 rides above
+    ("expected [ Array(1) ] to deeply equal []" 11 times, "expected [ …(2) ] to deeply equal []" 4 times);
+  - tests/ui/ride-list.test.ts "la1-1-none-seed-0.json in the window ipad > is of this tree's data and is
+    played whole": "expected 38126 to be 42146";
+  - tests/ui/words-made.test.ts "la1-1-none-seed-0.json in the window ipad: the words new on the stage, a
+    picture": "expected 38126 to be 42146";
+  - tests/scenes/level/numbers-cut.test.ts "on the stored ride of land 1: no number is listed at any step
+    under the Level Up hand or a chest, and both opened over numbers": "chest choice: expected 0 to be
+    greater than 0".
+  That each is green once the rides are made anew is UNKNOWN until they are.
+NOT RUN: the whole npm test (the other owners' lists, but for the 7 files and the 48 above).
+src/data/MANIFEST.json: not moved. No ride stored: the 15 are the capture builder's to make anew, once,
+after the movers are joined. tests/sound/owed.json: not moved (no sender added or moved).
+New skip, todo or expected fail: none. PICKS: none new (216 marks in 25 files of mine).
+MUST LAND TOGETHER WITH: the recording anew of the 15 rides; the contract builder's one red clause of
+LA1.6 that he keeps outside the tree. It carries 0785a1c1 under it.
+OUTSIDE MY FOLDERS: this file alone.
+
+## Dec 9, 2026, 7:41 AM MT (clock read 7:40:37). en1 (row O2270): a body born of another body carries no coin
+
+By the lead's order en1 of Dec 9, 6:18 AM MT (found by the contract builder on LA2.4). Code commit
+57deb8fa73ebc90c088721be6bb173304d855ab0, ONE commit over main 988badfcc1f3260a6bc346f61221a67cef699955 on the
+branch agent/enemies-coin; the commit over it holds this file alone. Nothing merged, nothing rebased.
+
+WHAT IT HOLDS (two paths, both mine)
+- src/sim/enemies/index.ts, Host.spawnChild: the child's `carriesGold` is cleared after the birth, for every
+  child (a Summoner's summon, an elite's summon, a Small Child, whose own line of the same is now this one).
+  The lead's lean is taken, not overruled: the birth's draw on `gold.carrier` stands (enemies.spawn is not
+  touched), so no later draw of a run moves. src/sim/enemies/elites/play.ts is not touched.
+- tests/sim/enemies/child-coin.test.ts, 5 tests, written first, in the real module on a bed whose coins'
+  stream gives its least number at each draw (every body of the waves a carrier):
+  1. the bed: a regular and an event body carry a coin there for certain (a guard of the test itself);
+  2. a Summoner's summon, borne by the Coven Hexer's Raise, carries none (RED without the cure);
+  3. the birth of a child still takes its one draw (a guard of the lean; RED on a mutant that skips the draw);
+  4. an elite's summon, borne by the Houndmaster's Kennel Call through his own hand, carries none (RED
+     without the cure): my side reaches it, no test is owed of the elites' builder for it;
+  5. a child of a class the caller names, born with no parent alive, carries none (RED without the cure).
+  Red first, MEASURED 6:20 AM: 3 failed, 2 passed ("the summon 2: expected true to be false").
+
+MEASURED alone on 57deb8fa, nothing beside it, niced, 6:22:37 to 7:07:01 AM MT:
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies, tests/sim/director) at 0.75: 234 files, 6355 passed, 0 failed, 1 skipped, 1 todo.
+- my list at 1.00: 234 files, 6352 passed, 0 failed, 2 skipped, 1 todo.
+- npm run build: exit 0.
+- the stored rides by tools/replay.mjs, file by file: 18 of 21 equal. THREE MOVE, each in its checkpoints
+  alone (the end hash of each is the one main plays):
+  - replays/la1-5-all-seed-0.json: first at checkpoint 84 of 137, step 25516 (end hash 492c96462ffddd10);
+  - replays/la7-5-all-seed-0.json: first at checkpoint 19 of 130, step 5822 (end hash 7289396250eb7452);
+  - judged/la1-8-none-seed-20261204-phone-sideways.json: first at checkpoint 30 of 40, step 11136 (end hash
+    91592a2dd497c1e1).
+  The other 18 (the four of replays/la1-1-*, the six judged la1-1, la1-10, the four judged la1-5, the judged
+  la1-8 of the seeds 20261203, 20261206, 20261207) PASS.
+MEASURED alone, 7:07:30 to 7:40:16 AM MT:
+- the same three rides with main's own src/sim/enemies/index.ts in the tree: PASS 3 of 3, the same end hashes.
+  So the three move by this cure and by nothing else.
+- the 48 test files of tests/ that read a stored ride (every *.test.ts that names replays/ or judged/), on
+  57deb8fa at the view as stored: 46 files passed, 1 failed, 1 skipped; 1012 tests passed, 3 failed, 4 skipped.
+  THE ONE THAT FAILS: tests/capture/players-ride.test.ts, 3 of its 33, exactly the three rides above
+  ("<ride> passes the guard, played whole", l.185, "expected [ Array(1) ] to deeply equal []"). The file
+  skipped is tests/sim/boss/marks-in-window.measure.test.ts (skipped on main as well by its own word, not read
+  by me further). tests/sim/integration/stored-rides.test.ts, tests/bots/replays.test.ts,
+  tests/sim/director/walls-ride.test.ts and the scene's, the ui's, the world's, the tools' passed.
+
+NOT RUN: tests/sim/boss whole, tests/sim/weapons, rider, sound, the whole npm test; the 48 files at a view
+of 1.00; the contract builder's ride test (his, over this sha after).
+src/data/MANIFEST.json: NOT MOVED. No ride stored. No new skip, todo or expected fail. PICKS: 216 lines in 25
+files of mine, none new. Files outside my folders: this report alone.
+MUST LAND WITH: the three rides above made anew by the capture builder (the round that stores the rides).
+SEEN, STATED by read: a ride moves only while a child that drew a coin lives or lies in the state; the plan's
+levels with a Summoner or a summoning elite are the ones that can.
+
 ## Dec 8, 2026, 4:44 AM MT (clock read). D ROWS: the Splitter's count is the data's; no cue asks a beat no card of mine says; my older rows read to their cause
 
 By the lead's yes of 3:48 AM MT ("your older rows of work/OWED.md that wait on nothing, each read against
