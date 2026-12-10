@@ -6,12 +6,17 @@
 //   --all-rates      the same at every picture rate game-plan/STORES.md, section 4, names
 //   --twice          play each file twice and compare the two plays (what `determinism` does)
 //   --json <file>    another place for the record (default out/work/replay/replay.json)
+//   --part k/n       play the k-th of n parts of the list and no other ride (tools/lib/replay-run.mjs, partsOf):
+//                    for a machine that plays a part; its record lies beside the whole's, named by its part
+//   --jobs n         play the list in n processes of this command at once, each a part, and gather their
+//                    records into the whole's: the lines and the record are the plain run's
 // A replay of another data set or another file format is refused by name and counts as a failure, not a play.
 // The exit code is 0 only when every file passed and at least one was played.
 import { relative } from 'node:path';
 import { args, at, mt, writeJson } from './lib.mjs';
 import {
-  checkFile, committedReplays, comparePlay, differenceWords, isRefusal, knownWords, openRules, pictureRates, playFile, readReplay,
+  checkFile, committedReplays, comparePlay, differenceWords, gatherParts, isRefusal, jobsAsked, knownWords, openRules, partAsked, partRecord, partsOf,
+  pictureRates, playFile, playParts, readReplay, ridesWithSteps, shownName,
 } from './lib/replay-run.mjs';
 
 const a = args();
@@ -84,25 +89,69 @@ export function proveFile(rules, replay, options = {}) {
  * The command's words: the ones that take a value, and the ones that are said alone (a file named right
  * after one of those is a file to play: the lines above). Every bare word is a file to play.
  */
-export const WORDS = { fps: 'value', json: 'value', twice: 'alone', 'all-rates': 'alone' };
+export const WORDS = { fps: 'value', json: 'value', twice: 'alone', 'all-rates': 'alone', part: 'value', jobs: 'value' };
+
+/**
+ * The lines the command says of one ride, from its result as the record keeps it: so a run in parts says of
+ * each ride what the part that played it would have said, word for word.
+ * @param {any} result
+ * @returns {string[]}
+ */
+export function resultLines(result) {
+  if (result.error !== undefined) return [`replay: FAIL  ${result.file}: ${result.refused ? `REFUSED (${result.refused})` : 'not played'}: ${result.error}`];
+  const end = result.end ? `${result.end.route} at tick ${result.end.tick}` : 'no end recorded';
+  return [
+    `replay: ${result.pass ? 'PASS' : 'FAIL'}  ${result.file}: ${result.steps} steps, ${result.checkpoints} checkpoints, ${end}, end hash ${result.hash}`,
+    ...result.lines.map((line) => `replay:   ${line.pass ? 'pass' : 'FAIL'}  ${line.proof}: ${line.words}`),
+  ];
+}
 
 async function main() {
   // Here and not where the words are read above: tools/rates.mjs and the tests load this file for its
   // exports, with words of their own. Before anything is played: a word that is not the command's is refused.
   knownWords(a, WORDS, { tool: 'npm run replay', bare: Infinity, head: 'tools/replay.mjs' });
+  const part = partAsked(a.part);
+  const jobs = jobsAsked(a.jobs, part);
   const { rates, from } = ratesAsked();
-  const files = a._.length ? a._ : committedReplays();
+  const named = a._.length ? a._ : committedReplays();
   // PICK (kit/05-ARCHITECTURE.md l.63 gives the command and not what it says with nothing to play): it fails,
   // since nothing was proven; tools/determinism.mjs, which proves more than replays, does not.
-  if (files.length === 0) {
+  if (named.length === 0) {
     console.error('replay: FAIL  no replay file was named and replays/ and judged/ hold none: nothing was played, so nothing is proven.');
     return 1;
+  }
+  const ratesSaid = from && rates.length ? `replay: the picture rates ${rates.join(', ')} are from ${from}` : null;
+  const ended = (results, failed, record, of) => {
+    console.log(`replay: ${failed ? 'FAIL' : 'PASS'}  ${of}${results.length - failed} of ${results.length} replays equal at every checkpoint and at the end${rates.length ? `, and at ${rates.join(', ')} pictures a second` : ''}; record: ${record}`);
+    return failed ? 1 : 0;
+  };
+  // In parts, at once: this command started once a part (never more parts than rides), their records gathered.
+  const parts = Math.min(jobs, named.length);
+  if (parts > 1) {
+    const words = [...named, ...(a.twice ? ['--twice'] : []), ...(a['all-rates'] ? ['--all-rates'] : a.fps !== undefined ? ['--fps', String(a.fps)] : []), '--json', out];
+    const records = await playParts({ tool: 'tools/replay.mjs', words, of: parts, whole: out, say: (line) => console.error(`replay: ${line}`) });
+    const results = gatherParts(named.map(shownName), records.map((r) => r.results));
+    const hashes = [...new Set(records.filter((r) => r.results.length).map((r) => r.dataHash))];
+    if (hashes.length !== 1) throw new Error(`The parts played on ${hashes.length} data sets (${hashes.join(', ')}): they are not parts of one run.`);
+    if (ratesSaid) console.log(ratesSaid);
+    for (const result of results) for (const line of resultLines(result)) console.log(line);
+    writeJson(out, { made: mt(), dataHash: hashes[0], rates, ratesFrom: from, jobs: parts, results });
+    return ended(results, results.filter((r) => !r.pass).length, out, '');
+  }
+  const files = part === null ? named : partsOf(ridesWithSteps(named), part.of)[part.part - 1];
+  const record = part === null ? out : partRecord(out, part);
+  const of = part === null ? '' : `part ${part.part} of ${part.of}: `;
+  // A part that holds no ride (fewer rides than parts) proves nothing and fails nothing: the whole is the parts together.
+  if (part !== null && files.length === 0) {
+    console.log(`replay: NONE  part ${part.part} of ${part.of} holds no replay: this part played nothing; record: ${record}`);
+    writeJson(record, { made: mt(), part, dataHash: null, rates, ratesFrom: from, results: [] });
+    return 0;
   }
   const rules = await openRules();
   const results = [];
   let failed = 0;
   try {
-    if (from && rates.length) console.log(`replay: the picture rates ${rates.join(', ')} are from ${from}`);
+    if (ratesSaid) console.log(ratesSaid);
     for (const name of files) {
       let shown = name;
       try {
@@ -111,22 +160,18 @@ async function main() {
         const result = proveFile(rules, replay, { rates, twice: Boolean(a.twice) });
         if (!result.pass) failed++;
         results.push({ file: shown, ...result });
-        const end = result.end ? `${result.end.route} at tick ${result.end.tick}` : 'no end recorded';
-        console.log(`replay: ${result.pass ? 'PASS' : 'FAIL'}  ${shown}: ${result.steps} steps, ${result.checkpoints} checkpoints, ${end}, end hash ${result.hash}`);
-        for (const line of result.lines) console.log(`replay:   ${line.pass ? 'pass' : 'FAIL'}  ${line.proof}: ${line.words}`);
       } catch (e) {
         failed++;
         const refused = isRefusal(e);
         results.push({ file: shown, pass: false, refused: refused ? e.name : null, error: e.message });
-        console.log(`replay: FAIL  ${shown}: ${refused ? `REFUSED (${e.name})` : 'not played'}: ${e.message}`);
       }
+      for (const line of resultLines(results.at(-1))) console.log(line);
     }
   } finally {
     await rules.close();
   }
-  writeJson(out, { made: mt(), dataHash: rules.data.hash, rates, ratesFrom: from, results });
-  console.log(`replay: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} replays equal at every checkpoint and at the end${rates.length ? `, and at ${rates.join(', ')} pictures a second` : ''}; record: ${out}`);
-  return failed ? 1 : 0;
+  writeJson(record, { made: mt(), ...(part === null ? {} : { part }), dataHash: rules.data.hash, rates, ratesFrom: from, results });
+  return ended(results, failed, record, of);
 }
 
 if (process.argv[1] && at(process.argv[1]) === at('tools/replay.mjs')) {

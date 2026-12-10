@@ -9,7 +9,7 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
 import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
-import { answerable, blocks, followedBy, hold, laid, lay, layLane, moment, printLane, ridesOn, sinkProps, spend, wayOut } from './frame';
+import { FIRST_BEAT, SECOND_BEAT, answerable, blocks, followedBy, hold, laid, lay, layLane, moment, printLane, ridesOn, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, dist, gateAngle, head, lane, laneBox, rad, unitOf } from './geometry';
 import { PLACE, measure, named, words } from './numbers';
@@ -330,8 +330,14 @@ function crossedHorizons(code: string, heading: string): LordCard {
       // the other" (l.343): the first is the one to his left.
       const first = chord(c, at, c.own.aim - apart / 2, wide);
       const second = chord(c, at, c.own.aim + apart / 2, wide);
-      if (first) layBeam(c, this, first, strikeAt, of).own['part'] = 'first';
-      if (second) layBeam(c, this, second, strikeAt, of).own['part'] = 'second';
+      // "the first has a single traveling stripe and the second has twin dashes" (l.342): the beat each
+      // strikes on, for the picture (the contract's Hazard.strikeBeat), written once, here.
+      for (const [name, mark, beat] of [['first', first, FIRST_BEAT], ['second', second, SECOND_BEAT]] as const) {
+        if (!mark) continue;
+        const h = layBeam(c, this, mark, strikeAt, of);
+        h.own['part'] = name;
+        h.strikeBeat = beat;
+      }
       return of;
     },
     // "A wedge counts as the way out only from 2.2 L from the crossing outward (LR471 (11) point 13)."
@@ -429,11 +435,16 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
   const secondAtS = measure(heading, 'Keys', 's', PLACE.THIRD);
   /** Lay the set about a point, its first corridor along `dir`. */
   const set = (c: CardCtx, card: LordCard, at: Vec, dir: number, strikeAt: number, of: number): void => {
-    for (const [name, way] of [['first', dir], ['second', dir + turn]] as const) {
+    // "One moving tile stripe identifies the first pair and two stripes the second" (l.364): the beat each
+    // pair strikes on, for the picture (the contract's Hazard.strikeBeat), written once, as the line is laid.
+    for (const [name, way, beat] of [['first', dir, FIRST_BEAT], ['second', dir + turn, SECOND_BEAT]] as const) {
       for (const side of [-1, 1]) {
         // "Clip lines at the rim."
         const mark = chord(c, along(at, way + TURN / 4, side * (corridor / 2 + wide / 2)), way, wide);
-        if (mark) layBeam(c, card, mark, strikeAt, of).own['part'] = name;
+        if (!mark) continue;
+        const h = layBeam(c, card, mark, strikeAt, of);
+        h.own['part'] = name;
+        h.strikeBeat = beat;
       }
     }
   };

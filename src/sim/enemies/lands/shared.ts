@@ -10,7 +10,7 @@
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
 import { addHazard, wholeOf } from '../../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../../contract/index';
-import { eliteAttackNumber } from '../../../data/index';
+import { proseNumber, views } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { rosterBody } from '../bodies';
 import type { Host } from '../frame';
@@ -21,19 +21,13 @@ import { NEUTRAL_CLASS } from '../reads';
 const REST = 'landrule.rest';
 
 /**
- * The card that names the measures every land rule shares. PICK (ENEMIES-behaviours.md l.523, "Levels 1 to 3
- * use a cap of one across the land ... `LandRule.SiteRest` 1.50 s"; ENEMIES-elites.md l.26, LR52, "the exact
- * ... caps ... of the carrier card"): the data names the cap of the first levels, the level the later cap
- * holds from, the site's rest and the snag's width on no card of the behaviours and in no setting; it names
- * them on the Alpha Dire Wolf's card, which uses the rule as the regulars do, and they are read there (the
- * lead's word of Dec 3, 2026, 8:46 AM MT: until the data names them on the rule's own card). To undo: the
- * four reads of this constant.
+ * The rest of a rule's site in seconds (ENEMIES-behaviours.md l.523, "use `LandRule.SiteRest` 1.50 s from the
+ * end of the live phase before the same footprint may host another instance"): the data's own value of the
+ * plan's prose by that name (the keeper's row O2450). Until the data named it, it was read on the Alpha Dire
+ * Wolf's card, a pick that is retired with this read.
  */
-const SHARED = 'Triple Briar Lunge, Alpha Dire Wolf';
-
-/** The rest of a rule's site in seconds (l.523, `LandRule.SiteRest`), read where the shared measures are named (SHARED). */
 export function siteRestSeconds(): number {
-  return eliteAttackNumber(SHARED, 'snagSiteRest_s');
+  return proseNumber('LandRule.SiteRest');
 }
 
 /**
@@ -42,7 +36,11 @@ export function siteRestSeconds(): number {
  * rule's own setting from level 4 on).
  */
 export function ruleCap(state: State, ctx: Ctx, setting: SettingName): number {
-  return state.meta.level.level < eliteAttackNumber(SHARED, 'snagCapLaterFromLevel') ? eliteAttackNumber(SHARED, 'snagCap') : ctx.data.number(setting);
+  // The table's own levels and the cap of the levels under them, by the data's view of the plan's table of
+  // the land rules (views.landRuleTargets: "The table gives starting settings for levels 4 to 10", "Levels 1
+  // to 3 use a cap of one across the land"; row O2450), no card of an elite.
+  const table = views.landRuleTargets;
+  return state.meta.level.level < table.levels.from ? table.lowLevels.cap : ctx.data.number(setting);
 }
 
 /** True for a rule's effect that is pending or live (no rest of a site, nothing spent). */
@@ -99,7 +97,8 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
  *    rule that stands meets it (a claim that waits for its place, `own.claim`, has no footprint yet);
  *  - "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host
  *    another instance (any intersection of shapes counts as the same site)": no site at rest meets it;
- *  - "or obscure another mark": no mark of an attack in its tell meets it;
+ *  - "or obscure another mark": no mark of an attack in its tell meets it, and no slowing patch of no
+ *    rule that waits or stands;
  *  - the lead's ruling of Dec 3, 2026, 11:34 AM MT: a hazard with effect 'solid' (contract 3B: ground that
  *    will stand, or stands, as a solid), in its tell or live, bars the site whether or not it carries a
  *    rule's name, and whoever laid it.
@@ -149,8 +148,16 @@ export function siteFree(state: State, footprint: HazardShape): boolean {
       } else if (h.own['claim'] !== true && meets(h.shape)) return false;
       continue;
     }
-    // A mark of an attack in its tell: one that hurts. Of the marks with an effect, 'solid' is barred above;
-    // 'none' and 'slow' of no rule are no attack's mark and bar nothing.
+    // A slowing patch of no rule that waits or stands (an elite's own, ENEMIES-elites.md l.143, the Hex-Cross
+    // Root Glyph: "no overlap ... 1.16 L to a solid or another patch"): a mark on the ground, and an effect
+    // laid over it obscures it (l.519; Land 2's team, Dec 9, 2026, MEASURED by a ride of LA2.6: a Thorn
+    // Archer's snag laid over the Witch's glyph while it stood).
+    // PICK (l.519, "or obscure another mark", names no phase of the mark; a patch is a mark for as long as
+    // it is on the ground, its live time as its tell): it bars while it waits and while it stands, and where
+    // the two shapes meet, as the marks below. To undo: this one line.
+    if (h.effect === 'slow' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;
+    // A mark of an attack in its tell: one that hurts. Of the marks with an effect, 'solid' is barred above
+    // and 'slow' in the line before; 'none' of no rule is no attack's mark and bars nothing.
     if (h.phase === 'tell' && h.effect === undefined && meets(h.shape)) return false;
   }
   return true;

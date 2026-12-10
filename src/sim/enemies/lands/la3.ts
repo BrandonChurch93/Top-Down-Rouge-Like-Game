@@ -7,8 +7,9 @@ import { addHazard } from '../../contract/index';
 import type { Ctx, Enemy, Hazard, State, Vec } from '../../contract/index';
 import { enemyCardNumber } from '../../../data/index';
 import { measure } from '../bodies';
-import type { Host } from '../frame';
+import type { Host, LandRule, RuleEnd } from '../frame';
 import { NEUTRAL_CLASS, cardOf, classOf } from '../reads';
+import { giantName, isGiant } from '../ruleland';
 import { carries, layEffect, ruleCap, ruleInPlay } from './shared';
 
 const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
@@ -82,6 +83,11 @@ export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec,
   if (!claim) return null;
   claim.phase = 'spent';
   if (blocked) return null;
+  return layPool(state, ctx, host, e, at, after);
+}
+
+/** The pool of leaveBile, for a body whose deposit is already asked: a carrier that held its claim, or the giant. */
+function layPool(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, after: number): Hazard | null {
   const m = bileMeasures();
   const cls = classOf(BILE);
   const tellAt = state.clock.tick + after;
@@ -97,3 +103,34 @@ export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec,
     own: { hand: BILE_POOL, stays: true },
   });
 }
+
+/**
+ * The giant that carries Lingering Bile (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant
+ * Marsh Leech (Lingering Bile) ... The others carry none"), by the name the plan shows for it.
+ */
+export const BILE_GIANT = 'Giant Marsh Leech';
+
+/**
+ * Lingering Bile as a rule of the module's list (rules.ts), for THE GIANT alone (game-plan/boss-cards/
+ * LA3-blighted-mire.md l.200: "Lingering Bile (LR74): A completed Giant Cut-in can leave the regular's pool
+ * at its actual landing point. Use the unscaled rule ... including its separate full Landing ring, timing
+ * and `LandRule.LingeringBileCap` ... No pool from Pounce Chain or an interrupted Cut-in"). The boss says
+ * the end of its giant's inherited attack once, completed, with the stopped feet (the contract's door,
+ * EnemiesModule.landRuleEnded; a Pounce Chain is never said); a rush a solid or a root stopped short was
+ * interrupted (`blocked`, the PICK of leaveBile) and leaves none. The pool is the regular's own in every
+ * measure (layPool): one count with the regulars' under the cap, the same site, place and way out.
+ * PICK (ENEMIES-behaviours.md l.550, "others claim on starting their authored parent attack": a regular
+ * holds a claim from its attack's start, and the cap counts it from then; LA3-blighted-mire.md l.200 names
+ * the pool and the cap and no claim): the giant holds no claim through its Cut-in; its deposit is asked of
+ * the cap when the Cut-in ends. In a fight the field holds no other carrier (the warning cleared it, and
+ * "arena helpers keep the plain attack", l.517), so no other deposit can take the cap between the two
+ * ticks. To undo: a claim laid in an answer to the door's start (LandRule.start) and let go here.
+ * A regular's pool is left where its own hand ends its attack (leaveBile), not here.
+ */
+export const bile: LandRule = {
+  rule: BILE_RULE,
+
+  ended(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void {
+    if (isGiant(e) && giantName(ctx, e) === BILE_GIANT && !end.blocked) layPool(state, ctx, host, e, end.at, 0);
+  },
+};

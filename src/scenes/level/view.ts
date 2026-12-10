@@ -116,7 +116,8 @@ function isGroundLook(it: DrawItem): boolean {
   // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
   // By the look, or by the look and the kind of the shape (kinds.ts, SHAPES_ON_THE_GROUND: the Cathedral's smoke),
   // or by the look where the shape says no word (GROUND_LOOKS_WHERE_NO_WORD: the Stormward Snares' snare).
-  return it.kind === 'shape' && isGroundShape(it.look, it.shape, it.what) && it.noCap !== true;
+  // A snare that has sprung is none: it is listed over the bodies, outside the layer (kinds.ts, isSprungSnare).
+  return it.kind === 'shape' && isGroundShape(it.look, it.shape, it.what, it.state) && it.noCap !== true;
 }
 
 /** True for an item of the list that is the Censer's smoke (kinds.ts, isSmokeLook): of the ground looks. */
@@ -1564,9 +1565,13 @@ export class LevelView implements LevelScene {
     // over the smoke's most shows there at the most: so the share is taken of the lesser of the two, and
     // it is the smoke's own (kinds.ts, smokeInMarkShare: R88's, brought down to a whole step of a channel).
     // Inside a mark no part of the smoke stands over the share of its setting, whatever its painter asks.
+    // A part of the ground looks' layer shows outside a mark at the layer's most where it asks over it (part,
+    // picture and piece lay it over the most, the whole of the layer at most), so its share too is taken of
+    // the lesser of the two: a true dim of what is seen outside (BALANCE-weapons.md l.1208 to l.1210).
+    // PICK: the lesser of the asked and the layer's most, as the smoke's. To undo: `most` 1 where no smoke.
     const smoke = this.runWhere === 2;
     const share = smoke ? this.smokeShare : this.dimShare;
-    const most = smoke ? this.smokeMost : 1;
+    const most = smoke ? this.smokeMost : groundCapped && this.into.most > 0 ? this.into.most : 1;
     // Each part is laid again as the one who laid it first: a painter's coded shape is no stand-in the
     // second time either, and wears no flag in the `standins` view (row O2188).
     const painting = this.painting;

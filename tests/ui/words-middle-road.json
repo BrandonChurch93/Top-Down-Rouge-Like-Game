@@ -1,0 +1,17 @@
+{
+ "note": "WHERE A WORD THAT IS OFF IS MET (tests/ui/words-middle.mjs `metWhere`; the command tests/ui/words-middle-page-check.mjs says it of each off row). The lead's ruling and order of Dec 9, 2026, 10:17 AM MT: \"NOTHING IS LAID ANEW. No player meets a fixed look\"; \"your page check says of each off row whether it is off as the road shows it or in the fixed look only\"; \"for Defeat, Victory and Pause your door opens the screen with no ride, so it reads the file: no door for a ride is ordered now; the second helpers readings of the live screens stand for those three, and your check says so of them in plain words\". A fixed look is the composed file drawn unbound (src/ui/bound.ts, `live` false), shown by the door from outside alone (`openScreen`); a look as the road shows it is the file with its binder's content (`openLive`). `no_ride` names each screen that the door `openLive` opens with no ride on hand, so that its binder writes nothing and the look is the file again: of such a screen this check reads no look of the road, and `stands` says whose reading stands for it. No tolerance moves by this table and no row of it takes a word out of the off: a word that is off stays listed off, with where it is met.",
+ "no_ride": [
+  {
+   "screen": "defeat",
+   "stands": "the second screens helper's readings of the live screen on a ride (his sha 4a74cc2f, taken by the lead on Dec 9, 2026)"
+  },
+  {
+   "screen": "victory",
+   "stands": "the second screens helper's readings of the live screen on a ride (his sha 4a74cc2f, taken by the lead on Dec 9, 2026)"
+  },
+  {
+   "screen": "pause",
+   "stands": "the second screens helper's readings of the live screen on a ride (his sha 4a74cc2f, taken by the lead on Dec 9, 2026)"
+  }
+ ]
+}

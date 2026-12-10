@@ -1,0 +1,18 @@
+{
+  "note": "The numbers and names look.py reads; it holds none itself. Written by hand. A sheet is a look, not a piece: nothing here reaches the picture well.lined.png.",
+  "folder": "proof",
+  "sheet": "Dusk Knight - the lined well of Settings, the piece well.lined beside the box by code at the sizes drawn, not approved, a look by script - {w}x{h}.webp",
+  "corners": "Dusk Knight - the lined well of Settings, the corner of the piece well.lined beside the corner by code at 300 percent, not approved, a look by script - {w}x{h}.webp",
+  "ground": { "row": "floor.iron" },
+  "face": "fonts/Vollkorn-wght.ttf",
+  "letter_px": 30,
+  "small_px": 24,
+  "ink": [236, 224, 200, 255],
+  "paper": [24, 22, 20, 255],
+  "gap_px": 40,
+  "edge_pt": 8,
+  "corner_pt": 28,
+  "zoom": 3,
+  "zoom_small": 9,
+  "quality": 92
+}

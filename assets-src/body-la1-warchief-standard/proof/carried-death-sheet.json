@@ -1,0 +1,45 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief killed with the standard in his hands, key by key, the game's two painters on the dev page, NOT AT PLAY, 100 and 200 percent, main 988badfc - 2498x2772.jpg",
+ "bytes": 888186,
+ "sha256": "16d68808fe67cfe42965882548d9c9222c05bdc37615f457ff0dec27b6e38a5e",
+ "main": "main 988badfc",
+ "tree": "855b73c9443efd4aaa53c4b603dbf450ff94a47b",
+ "dirty": true,
+ "madeWith": {
+  "src/world/bodies/big/dev/carried-death-sheet.py": "b4508c4ad244ecc032519f9d6b7dbe626115050bd4ba60640914a184cbe6d160",
+  "src/world/bodies/big/dev/carried-death.mjs": "8922a07c3af39e492605072cde2a30d564e3b8bf1bbd3de9efd33d4e55e7f2e0",
+  "src/world/bodies/big/dev/dev.ts": "dd270a42c81e8365df17909b8caaf4936a9563100e82577f0672dc5df5e9fa6f"
+ },
+ "notAtPlay": true,
+ "card": "W2",
+ "window": "wide",
+ "pxPerL": 64.91666666666667,
+ "hitstop": 8,
+ "rows": [
+  "W2, tell 1  (his key alive: roar-tell-1)",
+  "W2, tell 2  (his key alive: roar-tell-2)",
+  "W2, tell 3  (his key alive: roar-tell-3)",
+  "W2, strike 1  (his key alive: roar-strike-1)"
+ ],
+ "cells": [
+  "ALIVE, the tick before",
+  "the tick he dies, the hit told",
+  "the hitstop's last tick",
+  "death 1",
+  "death 2",
+  "death 3",
+  "death, fading"
+ ],
+ "rowsAt200": [
+  2,
+  3
+ ],
+ "cutL": {
+  "left": 1.7,
+  "right": 2.0
+ },
+ "stripSha256": "8cd3dedfdc3b6d210aca5ce842cd462313e5d808a913d44d3456aee9b89d9375",
+ "factsSha256": "9b0aa91001f98da78cf514f18135cdebf070810af10b17e6face24b3811be045",
+ "browser": "159.0.8154.6",
+ "seen": "alive he holds it (over his head in tell 3 and strike 1); on the tick he dies it stands planted on the ground at his side, laid behind his body, through the hitstop and death 1; it tilts with death 2, lies with death 3 and fades with him. One standard in every cell, none over his head once he is dead."
+}

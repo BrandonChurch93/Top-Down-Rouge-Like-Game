@@ -44,13 +44,6 @@ function gitWord(...words) {
   }
 }
 
-/** Which main this tree holds and the last commit of each module of the rules: '' when git does not say. */
-function rulesOf(names) {
-  const main = gitWord('merge-base', 'HEAD', 'origin/main').slice(0, 8);
-  if (main === '') return '';
-  return `The tree holds main ${main}; the last commit of each module: ${names.map((name) => `${name} ${gitWord('log', '-1', '--format=%h', '--', `src/sim/${name}`)}`).join(', ')}.`;
-}
-
 /** The line of a file that begins with these words, from 1; '?' when none does. */
 function lineOf(file, words) {
   const at = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n').findIndex((l) => l.startsWith(words));
@@ -159,7 +152,7 @@ try {
   };
   // The commit and the tree are read once, before the first ride: the table's head and the record name the same one.
   const made = { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), srcTree: gitWord('rev-parse', 'HEAD:src') };
-  const options = { buildCommit: gitWord('rev-parse', '--short', 'HEAD'), rules: rulesOf(sim.MODULE_NAMES), windowRule, cues: await cueMap(ts) };
+  const options = { buildCommit: gitWord('rev-parse', '--short', 'HEAD'), rules: (await ts.load('bots/main-held.ts')).rulesLine(gitWord, sim.MODULE_NAMES), windowRule, cues: await cueMap(ts) };
   const plan = second ? held.heldPlan(args, sim, io, options) : levels.levelsPlan(args, sim, io, options);
   if (args.part !== null) {
     // One share, for the command that started this one: its rides to a file, and no table.

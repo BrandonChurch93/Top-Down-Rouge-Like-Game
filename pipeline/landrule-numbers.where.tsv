@@ -9,3 +9,7 @@ Fae Glamour, LA7 Flanker, Skirmisher and Splitter	appear_s	Tell/`GlamourAppear` 
 Fae Glamour, LA7 Flanker, Skirmisher and Splitter	step_s	Tell/`GlamourStep` ([\d.]+) s/
 Fae Glamour, LA7 Flanker, Skirmisher and Splitter	dissolve_s	Recovery/`GlamourDissolve` ([\d.]+) s/
 Geometric Formation, LA8 Swarmer, Skirmisher and Charger	release_L	Strike/release each member to its usual chase within ([\d.]+) L of rider/
+Geometric Formation, LA8 Swarmer, Skirmisher and Charger	fileMost	When/up to (\w+) bodies per file/
+Geometric Formation, LA8 Swarmer, Skirmisher and Charger	fileGap_L	When/bodies per file, ([\d.]+) L apart/
+Geometric Formation, LA8 Swarmer, Skirmisher and Charger	parallelLancers	When/at most (\w+) parallel Lancers/
+Fae Glamour, LA7 Flanker, Skirmisher and Splitter	lessonCap	When/cap (\w+) in lessons/

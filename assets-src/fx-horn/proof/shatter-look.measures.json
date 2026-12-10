@@ -1,0 +1,135 @@
+{
+ "sheet": [
+  2739,
+  1133
+ ],
+ "iconL": 0.4,
+ "steps": [
+  {
+   "pxl": 64.9,
+   "t": 0,
+   "laid": 24,
+   "acrossPx": 64,
+   "acrossL": 0.986,
+   "middleOffPx": 0.29,
+   "strongest": 255
+  },
+  {
+   "pxl": 64.9,
+   "t": 0.1,
+   "laid": 24,
+   "acrossPx": 72,
+   "acrossL": 1.109,
+   "middleOffPx": 0.35,
+   "strongest": 255
+  },
+  {
+   "pxl": 64.9,
+   "t": 0.2,
+   "laid": 24,
+   "acrossPx": 80,
+   "acrossL": 1.233,
+   "middleOffPx": 0.41,
+   "strongest": 255
+  },
+  {
+   "pxl": 64.9,
+   "t": 0.35,
+   "laid": 24,
+   "acrossPx": 90,
+   "acrossL": 1.387,
+   "middleOffPx": 0.47,
+   "strongest": 248
+  },
+  {
+   "pxl": 64.9,
+   "t": 0.5,
+   "laid": 12,
+   "acrossPx": 98,
+   "acrossL": 1.51,
+   "middleOffPx": 0.47,
+   "strongest": 223
+  },
+  {
+   "pxl": 64.9,
+   "t": 0.7,
+   "laid": 12,
+   "acrossPx": 104,
+   "acrossL": 1.602,
+   "middleOffPx": 0.49,
+   "strongest": 158
+  },
+  {
+   "pxl": 64.9,
+   "t": 0.9,
+   "laid": 12,
+   "acrossPx": 107,
+   "acrossL": 1.649,
+   "middleOffPx": 0.51,
+   "strongest": 61
+  },
+  {
+   "pxl": 128.6,
+   "t": 0,
+   "laid": 24,
+   "acrossPx": 128,
+   "acrossL": 0.995,
+   "middleOffPx": 0.29,
+   "strongest": 255
+  },
+  {
+   "pxl": 128.6,
+   "t": 0.1,
+   "laid": 24,
+   "acrossPx": 145,
+   "acrossL": 1.128,
+   "middleOffPx": 0.63,
+   "strongest": 255
+  },
+  {
+   "pxl": 128.6,
+   "t": 0.2,
+   "laid": 24,
+   "acrossPx": 160,
+   "acrossL": 1.244,
+   "middleOffPx": 0.76,
+   "strongest": 255
+  },
+  {
+   "pxl": 128.6,
+   "t": 0.35,
+   "laid": 24,
+   "acrossPx": 180,
+   "acrossL": 1.4,
+   "middleOffPx": 0.95,
+   "strongest": 248
+  },
+  {
+   "pxl": 128.6,
+   "t": 0.5,
+   "laid": 12,
+   "acrossPx": 193,
+   "acrossL": 1.501,
+   "middleOffPx": 0.93,
+   "strongest": 223
+  },
+  {
+   "pxl": 128.6,
+   "t": 0.7,
+   "laid": 12,
+   "acrossPx": 207,
+   "acrossL": 1.61,
+   "middleOffPx": 0.88,
+   "strongest": 158
+  },
+  {
+   "pxl": 128.6,
+   "t": 0.9,
+   "laid": 12,
+   "acrossPx": 211,
+   "acrossL": 1.641,
+   "middleOffPx": 0.84,
+   "strongest": 62
+  }
+ ]
+}

@@ -16,6 +16,14 @@
 // The three are laid here by hand in the director's own form (markEvent: the hazard's words, the lane's
 // mark by the contract's shapeBox, the ring's gap), and the test says of the list that each is the row it
 // means. No number of the game is typed: the lane's width, the share, the outset and the gap are read by name.
+//
+// ROW O2149 (the lead's row of Dec 8, 2026, 7:46 PM MT: "whether a mutations look thins inside an events
+// warning is UNKNOWN; owner the scene builder"; taken by my own pick under Rule 24 (6)). ANSWERED HERE, the
+// last block: each mutation line's look (kinds.ts, shapeCases, the lines of the data) is laid as a shape of
+// the rules on the paint of each of the three warnings, once with no painter named (the scene's stand-in,
+// view.ts, STAND_INS_THIN) and once with a painter that says the listed word, as the effects' painters of
+// every mutation line do (tests/world/effects/weapons.test.ts l.240 holds that word on each of them): in both
+// it is laid twice about the dim's bit, at its own strength outside and at the share inside.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import { settingNumber } from '../../../src/data/index';
@@ -27,7 +35,7 @@ import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { DIM_MODES, DIM_TURN } from '../../../src/scenes/level/dim';
 import { EVENT_WARNINGS_THINNING, hazardsOf, inMark, isEventMark, isThinningMark, markOutsetL, markOver } from '../../../src/scenes/level/in-mark';
-import { WARNING_DANGER_LOOKS, WARNING_NEUTRAL, riderRadius } from '../../../src/scenes/level/kinds';
+import { WARNING_DANGER_LOOKS, WARNING_NEUTRAL, groundAlphaMax, isMutationLine, riderRadius, shapeCases } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
@@ -58,6 +66,8 @@ const ASKED = [1 / 2, 1 / 4] as const;
 const LISTED = 'a listed test look';
 /** The count of places a side of the test's grid has: the test's own. */
 const GRID = 29;
+/** How near two strengths must lie to be the same strength (a product of two shares): the test's own. */
+const PRECISE = 9;
 
 const lines: [string, string][] = [];
 function paint(look: string, painter: WorldPainter): void {
@@ -76,10 +86,10 @@ const listed = (): WorldPainter => Object.assign((item: Parameters<WorldPainter>
   sink.add('disc', item.x, item.y, R / 2, R / 2, 0, 0xffffff, ASKED[1]);
 }, { dimInMark: true as const });
 
-function shape(state: State, id: number, x: number, y: number): WeaponShape {
+function shape(state: State, id: number, x: number, y: number, weapon: string = LISTED): WeaponShape {
   const tick = state.clock.tick;
   const circle: AnyShape = { kind: 'circle', x, y, r: R };
-  const sh: WeaponShape = { id, slot: 0, weapon: LISTED, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape: circle };
+  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape: circle };
   state.shapes.push(sh);
   return sh;
 }
@@ -381,5 +391,97 @@ describe('O2126: nothing else changes', () => {
     rowOf(list, h);
     expect(hazardsOf(list, []).length).toBe(0);
     expect(markOver(list, on[0] - R, on[1] - R, on[0] + R, on[1] + R)).toBe(false);
+  }, TEST_MS);
+});
+
+/**
+ * The boxes of a picture the dim can turn in: the picture's own, and each box inside it that holds a turn of
+ * its own (the ground looks' layer, view.ts: a ground look's fill is laid twice there, in the layer where it lay).
+ */
+function dimBoxes(box: Container): Container[] {
+  return [box, ...orderOf(box).filter((c) => ((c.children ?? []) as Container[]).some(isDim))];
+}
+/** The runs of the dim in a box's order: the parts of each turn of each run, a run from its `write` to the next. */
+function runsIn(box: Container): Record<string, Container[]>[] {
+  const runs: Record<string, Container[]>[] = [];
+  let mode = '';
+  for (const c of orderOf(box)) {
+    if (isDim(c)) {
+      mode = modeOf(c);
+      if (mode === DIM_MODES[0]) runs.push({});
+    } else if (mode !== '' && runs.length > 0) (runs[runs.length - 1]![mode] ??= []).push(c);
+  }
+  return runs;
+}
+
+describe('O2149: a mutation line\'s look thins inside an event\'s warning, as its stand-in and with a listed painter', () => {
+  /** The looks of the mutation lines, as the rules name their shapes: the lines of the data, none typed. */
+  const LINES = shapeCases().filter(([look]) => isMutationLine(look)).map(([look]) => look);
+  /**
+   * A painter that says the listed word and asks no part over the most of a ground look (kinds.ts,
+   * groundAlphaMax), as the effects' painters of the ground looks are handed that most to hold to
+   * (src/world/effects/index.ts, mutationLines: trailFire and sporePuff take `weapon_ground_alpha_max`): so
+   * one sentence holds in the picture's own layer and in the ground looks' (a part of that layer is laid at
+   * its strength over the most, view.ts). NOT HELD HERE: a part of a ground look that asks over that most.
+   */
+  const held = (): WorldPainter => Object.assign((item: Parameters<WorldPainter>[0], sink: Parameters<WorldPainter>[1]) => {
+    sink.add('disc', item.x, item.y, R, R, 0, 0xffffff, ASKED[0] * groundAlphaMax());
+    sink.add('disc', item.x, item.y, R / 2, R / 2, 0, 0xffffff, ASKED[1] * groundAlphaMax());
+  }, { dimInMark: true as const });
+  /** The ways a line's shape is drawn: by the scene's stand-in (no painter named), and by a painter that says the listed word. */
+  const WAYS: [string, (look: string) => void][] = [
+    ['the stand-in', () => undefined],
+    ['a listed painter', (look) => paint(look, held())],
+  ];
+
+  it('the data names mutation lines, each a look of its own', () => {
+    expect(LINES.length).toBeGreaterThan(0);
+    expect(new Set(LINES).size).toBe(LINES.length);
+  });
+
+  it.each(NAMES)('%s: each line\'s shape on its paint is laid whole outside and at the share inside, in every run of the dim', (name) => {
+    for (const look of LINES) {
+      for (const [way, name2] of WAYS) {
+        const said = `${look}, ${way}`;
+        name2(look);
+        const fill = (state: State, x: number, y: number): void => {
+          const laid = KINDS[name]!(state, x, y);
+          shape(state, 1, laid.at[0], laid.at[1], look);
+        };
+        const { scene } = bed(fill);
+        const box = boxOf(scene);
+        const boxes = dimBoxes(box);
+        const runs = boxes.flatMap(runsIn);
+        // The dim turns, whole runs of it and no loose turn.
+        expect(runs.length, said).toBeGreaterThan(0);
+        expect(boxes.flatMap(turnsOf), said).toEqual(runs.flatMap(() => [...DIM_MODES]));
+        expect(viewModule.dimFacts.runs, said).toBe(runs.length);
+        for (const run of runs) {
+          // The warning laid for the bit, whole.
+          const bit = run['write'] ?? [];
+          expect(bit.length, said).toBeGreaterThan(0);
+          for (const g of bit) expect(g.alpha, said).toBe(1);
+          // The line's shape twice: as asked outside, at the share inside, part by part.
+          const out = (run['out'] ?? []).map((g) => g.alpha);
+          const inside = (run['in'] ?? []).map((g) => g.alpha);
+          expect(out.length, said).toBeGreaterThan(0);
+          expect(inside.length, said).toBe(out.length);
+          for (let k = 0; k < out.length; k++) {
+            expect(out[k]!, said).toBeGreaterThan(0);
+            expect(inside[k]!, said).toBeCloseTo(out[k]! * SHARE, PRECISE);
+          }
+        }
+        // RED CONTROL: with the dim off the same picture has no turn of it.
+        viewModule.setInMarkDim(false);
+        expect(dimBoxes(boxOf(bed(fill).scene)).flatMap(turnsOf), said).toEqual([]);
+        viewModule.setInMarkDim(true);
+        // RED CONTROL: the same shape with no warning laid has no turn of it: the turn is the warning's.
+        expect(dimBoxes(boxOf(bed((state, x, y) => { shape(state, 1, x, y, look); }).scene)).flatMap(turnsOf), said).toEqual([]);
+        for (const [l, form] of lines.splice(0)) unregister('shape', l, form);
+      }
+    }
+    // The share is a true dim.
+    expect(SHARE).toBeLessThan(1);
+    expect(SHARE).toBeGreaterThan(0);
   }, TEST_MS);
 });

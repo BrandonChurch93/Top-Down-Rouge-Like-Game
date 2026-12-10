@@ -19,6 +19,17 @@
 // fetches and holds the one painting of the window's family, at the menus' time alone (src/ui/paint.ts
 // `WindowTeller`; the page tells it the family, src/app/game.ts; src/app/world.ts `holds` tells the menus again
 // when the family changes), so the page lays the two outside a ride alone (src/app/game.ts).
+//
+// THE MENU LANDSCAPE (the look sample's line settings.170; game-plan/rulings/LR508.md (2)(a): "Opened from a menu
+// it stands on the menu landscape under black 60%"). The carried files of Settings, Remap keys and the save's
+// screens hold it as a placeholder at their top, under their own dim layer: "PLACEHOLDER ART OWED: the kept menu
+// landscape", with the px of the family's window or plainly. It stands for the same row as the Title's painting
+// (the kit's builder's word of Dec 9, 2026, 2:40 PM MT: "the same row, art.title.<family>"; his `LANDSCAPE_AT`
+// and `LANDSCAPE_STOOD_FOR`, pipeline/art/ui_kit.mjs), so the same line of the page lays it, outside a ride.
+// OVER A RIDE NO PAINTING IS LAID AND NONE IS LOADED (the hold of the four paintings stays the menus'; the same
+// ruling and GAME-PLAN-exact-rules.md l.131, H7: the screen stands on the stopped run): there the landscape's
+// placeholder, a violet field with no words that the composer does not know for a ground it leaves out
+// (src/ui/compose.ts `overScene` leaves out a ground that holds words or a picture), is left out here (`overRide`).
 import rules from '../data/ui/rules.json';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { FAMILIES } from '../ui/window-rule';
@@ -45,6 +56,24 @@ export const TITLE_ART_OF: Readonly<Record<string, string>> = {
   [RIDER_AT]: RIDER_ROW,
 };
 
+/** The landscape's placeholder as the files name it plainly (Remap keys), and with the px of a family's window (the kit's `LANDSCAPE_AT`). */
+export const LANDSCAPE_AT = 'PLACEHOLDER ART OWED: the kept menu landscape';
+export const landscapeAt = (family: string): string => {
+  const [width, height] = shapes[family]!.pt;
+  const px = shapes[family]!.px_per_pt;
+  return `${LANDSCAPE_AT}, ${width * px} x ${height * px} px`;
+};
+/** The landscape's placeholders that name a size, each for the row of its family's painting (the kit's `LANDSCAPE_STOOD_FOR`; tests/app/menu-landscape.test.ts holds the two equal where the kit's script holds its list). */
+export const LANDSCAPE_ART_OF: Readonly<Record<string, string>> = Object.fromEntries(FAMILIES.map((family) => [landscapeAt(family), paintingOf(family)]));
+/** True for the landscape's placeholder, by either name. */
+const isLandscape = (el: LayoutElement): boolean => el.name === LANDSCAPE_AT || Object.hasOwn(LANDSCAPE_ART_OF, el.name);
+/** The row a top element of a file stands for, or null: the Title's two by their names, the landscape by its name, and by the file's own family where it names no size. */
+function rowOf(el: LayoutElement, family: string): string | null {
+  if (Object.hasOwn(TITLE_ART_OF, el.name)) return TITLE_ART_OF[el.name]!;
+  if (Object.hasOwn(LANDSCAPE_ART_OF, el.name)) return LANDSCAPE_ART_OF[el.name]!;
+  return el.name === LANDSCAPE_AT ? paintingOf(family) : null;
+}
+
 /**
  * A file with the Title's painting and its rider where the register holds them (`has`: a part of that name is
  * in the register). The file given is not changed: the answer is a copy where anything was laid, the same file
@@ -53,7 +82,7 @@ export const TITLE_ART_OF: Readonly<Record<string, string>> = {
 export function withPaintings(file: LayoutFile, has: (part: string) => boolean): LayoutFile {
   let laid = false;
   const elements = file.elements.map((el): LayoutElement => {
-    const part = Object.hasOwn(TITLE_ART_OF, el.name) ? TITLE_ART_OF[el.name]! : null;
+    const part = rowOf(el, file.shape);
     if (part === null || el.part !== undefined || !has(part)) return el;
     laid = true;
     // The placeholder's look (its fill, its edge) and its words go; its box, its bleed and its strength stay.
@@ -63,4 +92,12 @@ export function withPaintings(file: LayoutFile, has: (part: string) => boolean):
     return { ...rest, part };
   });
   return laid ? { ...file, elements } : file;
+}
+
+/**
+ * A file as it stands over a ride: the landscape's placeholder left out, nothing else moved. The file given is
+ * not changed: the answer is a copy where the place stood, the same file where none did.
+ */
+export function overRide(file: LayoutFile): LayoutFile {
+  return file.elements.some(isLandscape) ? { ...file, elements: file.elements.filter((el) => !isLandscape(el)) } : file;
 }
