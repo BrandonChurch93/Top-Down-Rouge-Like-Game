@@ -1102,13 +1102,21 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const plated = noticePlates(named, (el) => {
     const of = wideOf(el);
     if (of === null) return null;
-    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width, told as many lines as the sentence has words
-    // (the most it can take broken at its spaces, never fewer than two, so the words wrap): the plate follows its words, so the breaker may take the line more
-    // that keeps a hyphened name whole (game-plan/rulings/LR496.md l.13: "the plate grows by that line"; research/round7/compose/look/boss_bar/RULES.md l.167:
-    // "the name breaks at its space and the plate grows by one line of its words"; src/ui/line-break.ts `broken`; the keepers' row O1844).
-    const most = Math.max(WRAPPED, of.said.split(' ').length);
-    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * most], lines: most, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
-    return { ...of, linesIn };
+    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width. The plate follows its words, so the breaker
+    // may take the line more that keeps a hyphened name whole (game-plan/rulings/LR496.md l.13: "the plate grows by that line"; research/round7/compose/look/
+    // boss_bar/RULES.md l.167: "the name breaks at its space and the plate grows by one line of its words"; src/ui/line-break.ts `broken`; the keepers' row O1844):
+    // the box is told as many lines as the sentence has words, the most it can take broken at its spaces.
+    // PICK (game-plan/rulings/LR496.md l.13 asks the line for a hyphened name and for nothing else): that larger count is told only for a sentence that holds a
+    // hyphen, the breaker's own first mark of such a word (src/ui/line-break.ts `broken`: `t.includes('-')`); every other sentence is told two lines as before,
+    // so the words wrap. MEASURED Dec 10, 2026: without this bound 5 of 96 (the 8 notices of the data of more than one sentence, on the 12 got-away plates)
+    // would take a line the plan does not ask (tests/ui/line-break-hyphen-name.test.ts, "the bound"). The screens app builder's word of Dec 10, 2026, 2:23 AM MT.
+    // To undo: tell `most` for every sentence.
+    const most = of.said.includes('-') ? Math.max(WRAPPED, of.said.split(' ').length) : WRAPPED;
+    const toldIn = (room: number): string[] => linesTold({ ...el, box: [0, 0, room, of.line * most], lines: most, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said];
+    const linesIn = (room: number): number => (of.wide <= room ? 1 : toldIn(room).length);
+    // Whether the sentence in that room has a line that ends after a hyphen: a word parted there (LR496.md l.13: "no hyphened name parted", "The air goes first").
+    const partsIn = (room: number): boolean => of.wide > room && toldIn(room).slice(0, -1).some((line) => line.endsWith('-'));
+    return { ...of, linesIn, partsIn };
   });
   const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
   // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
