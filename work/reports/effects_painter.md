@@ -1,5 +1,43 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 8:44 AM MT: THE BIG BODY'S DEATH SPRAY: THE BLOOD READS FIRST, THE DUST LIES LOW AND LATE (a fault of the first ten minutes, cured in my own words; failing test first; one sheet, no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished or judged.
+
+READ since 8:20 AM: the giants painter (7:56 AM, weighed here); the prober (8:03 AM: tests without GIT_NO_LAZY_FETCH exported; no `git log -S/-G/-p`, no blame: kept); the scene builder (8:24 AM: his head 927a63be on agent/scene-dead over main 57b00891 holds fx57 (a) and (b), sparks and death bursts listed with their body, `underKnight` of SceneModel.sparksLie, and the Maelstrom's rings in SHAPES_UNDER_THE_MARKS; no answer owed; nothing of it is in my tree, so my Bell and Maelstrom leaves show the page before his head); the weapons builder (8:32 AM: the Maelstrom's shatter beat comes for an ordinary body that outlives the ice ring, one beat a body on the tick of its fire hit at the body's place; held by his test on ecc733f9, not on main; the word `shatter` and its place did not change: my leaf of 8:20 AM stands as it is).
+SENT: fx56 to the lead, 8:24 AM, low, one line: the fault below is a fault of the first ten minutes; my pick, cure it now and bring it in the one head.
+
+THE FAULT (the giants painter's, 7:56 AM): "over a big body the dust reads before the blood does, and by the middle of the fade the dust hides most of the wreck." SEEN on my own strips of the Boar's last key before a line moved: from share 0.2 of the fade a pale blurred cloud over the wreck's lower half; at 0.5 to 0.65 the wreck a ghost under it; the blood two thin spurts. WHY FIRST: the Giant Boar Raider is the first boss of level 1 of land 1 (src/data/levels.json), and his painter calls my spray on the giants' head af1ed6d9 (not on main yet): every player meets it in the first ten minutes once that head lands.
+
+MY PICKS (rule 24 (1); each with its reason; the plan's words: game-plan/boss-cards/LA1-borderland-keep.md l.27 "it crumbles into a short dark-red spray and dust that fades", l.15 "by element, a short fading spray, no pools, no dismemberment"):
+1. CURE IT NOW, not after the look sample: a fault of the first ten minutes outranks the other rows, and it lies in my own words (src/world/effects/steel.ts, BIG); no piece moves, no take.
+2. THE DUST STAYS: the card says "and dust that fades"; the offer without dust is dropped.
+3. THE DUST AT THE BODY'S FOOT: `puffDrop` 0.15 to 0.6 of the radius under the place the body's painter gives (the middle of the last key's box). At 0.8 it lay under the body as a strip apart from it (seen on the offer `low`); at 0.6 it lies over the lower edge and the foot of the Boar (foot 0.53 L under his middle) and of the Fox (0.67 L).
+4. THE BLOOD FIRST, NO POP: new words `puffAfter` 0.35 (a puff begins that share of its spurt's own life after the spurt) and `puffRise` 0.25 (it comes in from nothing over that share of its own life). The card's order of words: the spray, then the dust.
+5. SMALLER AND THINNER: `puff` 1 to 0.6 of the largest the pack holds (no puff wider than the body), new `puffAlpha` 0.8 of a regular death's dust.
+6. MORE BLOOD: `each` 1.35 to 2 spurts a painted radius, `most` 5 to 6, `spurt` 0.9 to 1.1: on a boss the blood was two or three thin spurts under the late dust (the offer `late`). No pool: every piece is gone at the end of the fade (the clause "all are gone at the end" stands).
+7. `bigDeathSprayWith(words, ...)` is exported for a sheet's offer alone (the dev page's `effectsDev.bigAs`, `still.mjs --bigwords`); the game calls `bigDeathSpray`, which is it under BIG; a clause holds the two equal. The giants' test compares his painter with `bigDeathSpray` as it lays, so no word of his moves (read on af1ed6d9 by the API, STATED).
+8. THE SHEET IS OF THE DEV PAGE: the call of the spray by the big bodies' painter is not on main and not in my tree, and nobody builds on another's unlanded head; the same on the game's own page is NOT DONE until af1ed6d9 lands.
+
+BUILT:
+- 5688f29c: the failing clauses and nothing of the look (the painter under words given, three new words at the values that change nothing, the dev page's offer). MEASURED: tests/world/effects/big-spray.test.ts 3 failed, 10 passed: "the blood reads first" (a puff stood at the first moment), "a puff comes in from nothing" (its first moment was 0.55 of 0.55), "the dust lies low" (0.09 L under the place, half the radius 0.3 L wanted).
+- 020a31fe: the cure, BIG's words alone. MEASURED: the same file 13 passed, 0 failed.
+- assets-src/fx-steel/big_dust_sheet.py, the leaf and its measures, the RECIPE's section "The big body's dust".
+
+THE SHEET (one, of what a player sees; made by a script that proves before it writes): `assets-src/fx-steel/proof/Dusk Knight - The dust of a big bodys death before and after, the Giant Boar Raider and the Fox Plunder-Rider, on the dev page, the page of 020a31fe - main 57b00891 - 4096x3487.png` (2,621,657 B). MEASURED on the drawn strips (106.67 px a L):
+- in every cell BEFORE and AFTER are not equal pixel for pixel; AFTER (the game's own painter) is equal pixel for pixel with the strip of the offer picked; BEFORE with the strip made on the page of the words before;
+- of the wreck's pixels the dust moves, the Boar: 52% then, 0% now at share 0.35; 61% then, 7% now at 0.5; 68% then, 19% now at 0.65; 64% then, 26% now at 0.8. The Fox: 48% then, 0% now; 57% then, 14% now; 62% then, 27% now; 59% then, 36% now;
+- the dust's first cell: share 0 then, 0.5 now; the blood's: 0. Blood pixels at 0.5 on the Boar: 535 then, 1,386 now;
+- the place: the middle of the dust's box lies 36.5 px under the middle of the Boar's wreck, 38.4 px by the word: offset -1.9 px (0 wanted); the Fox's -2.4 px. The dust's box 211 px wide then, 166 px now (the Boar's wreck 173 px).
+
+WHAT A FRESH EYE WOULD STILL FAULT (kit/FAULTS.md; no number): blurry where it should be sharp (the dust is soft blur beside crisp pixels); one thing reads as another (the spurts read as lines of specks more than as a spray); empty or unfinished area (with blood off the spurts are thin grey grit). Flicker or pop, stutter or float: UNKNOWN on stills. MY PICK: no new piece before the look sample (a new dust or spurt piece is a take, and a take wants a line to the lead).
+
+TAKES: 0 new; 41 in all since Dec 3, 2026, 2:32 AM MT. node tools/marks.mjs is not named: ASSETS.md and assets-src/*/original do not move.
+
+NOT DONE, in my order: the big spray on the game's own page (after the giants' head lands); the Fox's short spray (O2607); Fireball on the iPad and the sideways phone and its plain form's blast; Sunderlance and Crimson Oath on the iPad on level 3; the other windows of the Bell picture (after the scene builder's head lands); the shatters in the other three windows; after the look sample: the ice ring's even hoop, the shatter's hoop, the Stormward strike's hard rim, the dust's and the spurts' pieces.
+
 ## Dec 10, 2026, 8:20 AM MT: THE RALLY PENNANT'S TAIL POINTS AND THE MAELSTROM'S SHATTERS, EACH ON THE GAME'S OWN PAGE BESIDE A PAGE WITHOUT THE THING (two sheets, no code of the game); which ride meets a shatter (the lead's fx58, fault (iii)); the lead's fx58, the giants painter's and the prober's mails read
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
