@@ -1,0 +1,3216 @@
+{
+ "made": "python3 assets-src/walls-la1/proof52.py",
+ "tree": "d9aec0edf26a75a56ae35ca46618743153cd06cb",
+ "main": "817cc4b7e9933ebde92fd85ac76a8306f95982e7",
+ "the_looks_clear_way_L": 2.7,
+ "rides": {
+  "A": {
+   "what": "the knight waits at the ring's middle",
+   "windows": {
+    "wide": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "upper",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14789,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": {
+      "x": 0,
+      "y": 0
+     },
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+148",
+      "his_middle_from_the_gates_point_L": 0.604,
+      "his_middle_inside_the_rings_line_L": 0.604,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -1.006,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         28.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 28.4,
+        "the_point_from_the_windows_lower_edge_px": 1051.6,
+        "rows_of_its_box_in_the_window": 150,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 2538,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1180.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1180.4,
+        "the_point_from_the_windows_lower_edge_px": -100.4,
+        "rows_of_its_box_in_the_window": 21,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 244,
+        "clear_between_what_is_drawn_L": 3.812,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+0": {
+       "tick": 14640,
+       "view": {
+        "x": 0,
+        "y": -1.006,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         28.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 28.4,
+        "the_point_from_the_windows_lower_edge_px": 1051.6,
+        "rows_of_its_box_in_the_window": 150,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 1356,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NOT READ"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1180.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1180.4,
+        "the_point_from_the_windows_lower_edge_px": -100.4,
+        "rows_of_its_box_in_the_window": 21,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 244,
+        "clear_between_what_is_drawn_L": 3.812,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+132": {
+       "tick": 14772,
+       "view": {
+        "x": 0,
+        "y": -1.006,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         28.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 28.4,
+        "the_point_from_the_windows_lower_edge_px": 1051.6,
+        "rows_of_its_box_in_the_window": 150,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 1348,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NOT READ"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1180.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1180.4,
+        "the_point_from_the_windows_lower_edge_px": -100.4,
+        "rows_of_its_box_in_the_window": 21,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 244,
+        "clear_between_what_is_drawn_L": 3.812,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 5375,
+        "of_px": 8230,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+144": {
+       "tick": 14784,
+       "view": {
+        "x": 0,
+        "y": -1.006,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         28.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 28.4,
+        "the_point_from_the_windows_lower_edge_px": 1051.6,
+        "rows_of_its_box_in_the_window": 150,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 1356,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NOT READ"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1180.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1180.4,
+        "the_point_from_the_windows_lower_edge_px": -100.4,
+        "rows_of_its_box_in_the_window": 21,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 244,
+        "clear_between_what_is_drawn_L": 3.812,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 5666,
+        "of_px": 8236,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+148": {
+       "tick": 14788,
+       "view": {
+        "x": 0,
+        "y": -1.006,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         28.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 28.4,
+        "the_point_from_the_windows_lower_edge_px": 1051.6,
+        "rows_of_its_box_in_the_window": 150,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 1356,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NOT READ"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1180.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1180.4,
+        "the_point_from_the_windows_lower_edge_px": -100.4,
+        "rows_of_its_box_in_the_window": 21,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 244,
+        "clear_between_what_is_drawn_L": 3.812,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 5533,
+        "of_px": 8232,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gone+1": {
+       "tick": 14790,
+       "view": {
+        "x": 0,
+        "y": -1.006,
+        "w": 29.998,
+        "h": 16.874
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         28.3
+        ],
+        "px_per_L": 64.005,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 28.3,
+        "the_point_from_the_windows_lower_edge_px": 1051.7,
+        "rows_of_its_box_in_the_window": 150,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 1391,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1180.4
+        ],
+        "px_per_L": 64.005,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1180.4,
+        "the_point_from_the_windows_lower_edge_px": -100.4,
+        "rows_of_its_box_in_the_window": 21,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 244,
+        "clear_between_what_is_drawn_L": 3.812,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gone+12": {
+       "tick": 14801,
+       "view": {
+        "x": 0,
+        "y": -0.983,
+        "w": 29.708,
+        "h": 16.711
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         21.9
+        ],
+        "px_per_L": 64.628,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 21.9,
+        "the_point_from_the_windows_lower_edge_px": 1058.1,
+        "rows_of_its_box_in_the_window": 145,
+        "rows_of_its_box": 246,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 941,
+        "clear_columns_about_its_middle_px": 168,
+        "clear_between_what_is_drawn_L": 2.599,
+        "the_looks_clear_way_px": 174.5,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1185.2
+        ],
+        "px_per_L": 64.628,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1185.2,
+        "the_point_from_the_windows_lower_edge_px": -105.2,
+        "rows_of_its_box_in_the_window": 18,
+        "rows_of_its_box": 246,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 246,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 174.5,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gone+30": {
+       "tick": 14819,
+       "view": {
+        "x": 0,
+        "y": -0.884,
+        "w": 28.444,
+        "h": 16
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -7.8
+        ],
+        "px_per_L": 67.5,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -7.8,
+        "the_point_from_the_windows_lower_edge_px": 1087.8,
+        "rows_of_its_box_in_the_window": 120,
+        "rows_of_its_box": 256,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 256,
+        "clear_between_what_is_drawn_L": 3.793,
+        "the_looks_clear_way_px": 182.2,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1207.2
+        ],
+        "px_per_L": 67.5,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1207.2,
+        "the_point_from_the_windows_lower_edge_px": -127.2,
+        "rows_of_its_box_in_the_window": 1,
+        "rows_of_its_box": 256,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 256,
+        "clear_between_what_is_drawn_L": 3.793,
+        "the_looks_clear_way_px": 182.2,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      }
+     }
+    },
+    "ipad": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "upper",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14789,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": {
+      "x": 0,
+      "y": 0
+     },
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+148",
+      "his_middle_from_the_gates_point_L": 0.604,
+      "his_middle_inside_the_rings_line_L": 0.604,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -1.208,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         153.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 153.8,
+        "the_point_from_the_windows_lower_edge_px": 1382.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 18701,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1572.7
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1572.7,
+        "the_point_from_the_windows_lower_edge_px": -36.7,
+        "rows_of_its_box_in_the_window": 113,
+        "rows_of_its_box": 299,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+0": {
+       "tick": 14640,
+       "view": {
+        "x": 0,
+        "y": -1.208,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         153.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 153.8,
+        "the_point_from_the_windows_lower_edge_px": 1382.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 9074,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1572.7
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1572.7,
+        "the_point_from_the_windows_lower_edge_px": -36.7,
+        "rows_of_its_box_in_the_window": 113,
+        "rows_of_its_box": 299,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+132": {
+       "tick": 14772,
+       "view": {
+        "x": 0,
+        "y": -1.208,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         153.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 153.8,
+        "the_point_from_the_windows_lower_edge_px": 1382.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 9057,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1572.7
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1572.7,
+        "the_point_from_the_windows_lower_edge_px": -36.7,
+        "rows_of_its_box_in_the_window": 113,
+        "rows_of_its_box": 299,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 7822,
+        "of_px": 12496,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+144": {
+       "tick": 14784,
+       "view": {
+        "x": 0,
+        "y": -1.208,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         153.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 153.8,
+        "the_point_from_the_windows_lower_edge_px": 1382.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 9074,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1572.7
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1572.7,
+        "the_point_from_the_windows_lower_edge_px": -36.7,
+        "rows_of_its_box_in_the_window": 113,
+        "rows_of_its_box": 299,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 8170,
+        "of_px": 12502,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+148": {
+       "tick": 14788,
+       "view": {
+        "x": 0,
+        "y": -1.208,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         153.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 153.8,
+        "the_point_from_the_windows_lower_edge_px": 1382.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 9074,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1572.7
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1572.7,
+        "the_point_from_the_windows_lower_edge_px": -36.7,
+        "rows_of_its_box_in_the_window": 113,
+        "rows_of_its_box": 299,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 8333,
+        "of_px": 12503,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gone+1": {
+       "tick": 14790,
+       "view": {
+        "x": 0,
+        "y": -1.208,
+        "w": 25.979,
+        "h": 19.484
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         153.7
+        ],
+        "px_per_L": 78.833,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 153.7,
+        "the_point_from_the_windows_lower_edge_px": 1382.3,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 9157,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.9,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1572.7
+        ],
+        "px_per_L": 78.833,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1572.7,
+        "the_point_from_the_windows_lower_edge_px": -36.7,
+        "rows_of_its_box_in_the_window": 113,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.805,
+        "the_looks_clear_way_px": 212.9,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gone+12": {
+       "tick": 14801,
+       "view": {
+        "x": 0,
+        "y": -1.179,
+        "w": 25.728,
+        "h": 19.296
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         145.5
+        ],
+        "px_per_L": 79.601,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 145.5,
+        "the_point_from_the_windows_lower_edge_px": 1390.5,
+        "rows_of_its_box_in_the_window": 297,
+        "rows_of_its_box": 303,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 9384,
+        "clear_columns_about_its_middle_px": 202,
+        "clear_between_what_is_drawn_L": 2.538,
+        "the_looks_clear_way_px": 214.9,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1578.3
+        ],
+        "px_per_L": 79.601,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1578.3,
+        "the_point_from_the_windows_lower_edge_px": -42.3,
+        "rows_of_its_box_in_the_window": 109,
+        "rows_of_its_box": 303,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 302,
+        "clear_between_what_is_drawn_L": 3.794,
+        "the_looks_clear_way_px": 214.9,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gone+30": {
+       "tick": 14819,
+       "view": {
+        "x": 0,
+        "y": -1.053,
+        "w": 24.634,
+        "h": 18.475
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         107.3
+        ],
+        "px_per_L": 83.138,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 107.3,
+        "the_point_from_the_windows_lower_edge_px": 1428.7,
+        "rows_of_its_box_in_the_window": 265,
+        "rows_of_its_box": 316,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 9421,
+        "clear_columns_about_its_middle_px": 211,
+        "clear_between_what_is_drawn_L": 2.538,
+        "the_looks_clear_way_px": 224.5,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1603.8
+        ],
+        "px_per_L": 83.138,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1603.8,
+        "the_point_from_the_windows_lower_edge_px": -67.8,
+        "rows_of_its_box_in_the_window": 90,
+        "rows_of_its_box": 316,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 316,
+        "clear_between_what_is_drawn_L": 3.801,
+        "the_looks_clear_way_px": 224.5,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      }
+     }
+    },
+    "phoneUpright": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "upper",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14789,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": {
+      "x": 0,
+      "y": 0
+     },
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+148",
+      "his_middle_from_the_gates_point_L": 0.604,
+      "his_middle_inside_the_rings_line_L": 0.604,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 28208,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27210,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       }
+      },
+      "gate+0": {
+       "tick": 14640,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13643,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27213,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       }
+      },
+      "gate+132": {
+       "tick": 14772,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13620,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27213,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 12616,
+        "of_px": 18701,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+144": {
+       "tick": 14784,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13643,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27213,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 11987,
+        "of_px": 18697,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+148": {
+       "tick": 14788,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13643,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27213,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 11792,
+        "of_px": 18699,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gone+1": {
+       "tick": 14790,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13711,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27213,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+12": {
+       "tick": 14801,
+       "view": {
+        "x": 0,
+        "y": -2.06,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         608.7
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 608.7,
+        "the_point_from_the_windows_lower_edge_px": 1947.3,
+        "rows_of_its_box_in_the_window": 367,
+        "rows_of_its_box": 367,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13952,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2344.6
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 2344.6,
+        "the_point_from_the_windows_lower_edge_px": 211.4,
+        "rows_of_its_box_in_the_window": 367,
+        "rows_of_its_box": 367,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27391,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+30": {
+       "tick": 14819,
+       "view": {
+        "x": 0,
+        "y": -1.68,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         572.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 572.0,
+        "the_point_from_the_windows_lower_edge_px": 1984.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13803,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2308.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 2308.0,
+        "the_point_from_the_windows_lower_edge_px": 248.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 26824,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      }
+     }
+    },
+    "phoneSideways": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "upper",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14789,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": {
+      "x": 0,
+      "y": 0
+     },
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+148",
+      "his_middle_from_the_gates_point_L": 0.604,
+      "his_middle_inside_the_rings_line_L": 0.604,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -1.04,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -24.6
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -24.6,
+        "the_point_from_the_windows_lower_edge_px": 1203.6,
+        "rows_of_its_box_in_the_window": 122,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 294,
+        "clear_between_what_is_drawn_L": 3.811,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1364.1
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1364.1,
+        "the_point_from_the_windows_lower_edge_px": -185.1,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+0": {
+       "tick": 14640,
+       "view": {
+        "x": 0,
+        "y": -1.04,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -24.6
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": -24.6,
+        "the_point_from_the_windows_lower_edge_px": 1203.6,
+        "rows_of_its_box_in_the_window": 122,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 294,
+        "clear_between_what_is_drawn_L": 3.811,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1364.1
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1364.1,
+        "the_point_from_the_windows_lower_edge_px": -185.1,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+132": {
+       "tick": 14772,
+       "view": {
+        "x": 0,
+        "y": -1.04,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -24.6
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": -24.6,
+        "the_point_from_the_windows_lower_edge_px": 1203.6,
+        "rows_of_its_box_in_the_window": 122,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 294,
+        "clear_between_what_is_drawn_L": 3.811,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1364.1
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1364.1,
+        "the_point_from_the_windows_lower_edge_px": -185.1,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 7872,
+        "of_px": 11876,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+144": {
+       "tick": 14784,
+       "view": {
+        "x": 0,
+        "y": -1.04,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -24.6
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": -24.6,
+        "the_point_from_the_windows_lower_edge_px": 1203.6,
+        "rows_of_its_box_in_the_window": 122,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 294,
+        "clear_between_what_is_drawn_L": 3.811,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1364.1
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1364.1,
+        "the_point_from_the_windows_lower_edge_px": -185.1,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 5809,
+        "of_px": 9693,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+148": {
+       "tick": 14788,
+       "view": {
+        "x": 0,
+        "y": -1.04,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -24.6
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": -24.6,
+        "the_point_from_the_windows_lower_edge_px": 1203.6,
+        "rows_of_its_box_in_the_window": 122,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 294,
+        "clear_between_what_is_drawn_L": 3.811,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1364.1
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1364.1,
+        "the_point_from_the_windows_lower_edge_px": -185.1,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 5027,
+        "of_px": 8700,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gone+1": {
+       "tick": 14790,
+       "view": {
+        "x": 0,
+        "y": -1.04,
+        "w": 33.126,
+        "h": 15.28
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -24.7
+        ],
+        "px_per_L": 77.159,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -24.7,
+        "the_point_from_the_windows_lower_edge_px": 1203.7,
+        "rows_of_its_box_in_the_window": 122,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 294,
+        "clear_between_what_is_drawn_L": 3.81,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1364.2
+        ],
+        "px_per_L": 77.159,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1364.2,
+        "the_point_from_the_windows_lower_edge_px": -185.2,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gone+12": {
+       "tick": 14801,
+       "view": {
+        "x": 0,
+        "y": -1.012,
+        "w": 32.807,
+        "h": 15.133
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -32.8
+        ],
+        "px_per_L": 77.911,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -32.8,
+        "the_point_from_the_windows_lower_edge_px": 1211.8,
+        "rows_of_its_box_in_the_window": 115,
+        "rows_of_its_box": 296,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 296,
+        "clear_between_what_is_drawn_L": 3.799,
+        "the_looks_clear_way_px": 210.4,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1369.6
+        ],
+        "px_per_L": 77.911,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1369.6,
+        "the_point_from_the_windows_lower_edge_px": -190.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 296,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gone+30": {
+       "tick": 14819,
+       "view": {
+        "x": 0,
+        "y": -0.891,
+        "w": 31.411,
+        "h": 14.489
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -70.3
+        ],
+        "px_per_L": 81.373,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -70.3,
+        "the_point_from_the_windows_lower_edge_px": 1249.3,
+        "rows_of_its_box_in_the_window": 84,
+        "rows_of_its_box": 309,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 310,
+        "clear_between_what_is_drawn_L": 3.81,
+        "the_looks_clear_way_px": 219.7,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1394.4
+        ],
+        "px_per_L": 81.373,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1394.4,
+        "the_point_from_the_windows_lower_edge_px": -215.4,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 309,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      }
+     }
+    }
+   }
+  },
+  "B": {
+   "what": "the knight waits a little above the ring's middle",
+   "windows": {
+    "phoneUpright": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "lower",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14882,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": {
+      "x": 0,
+      "y": -0.11
+     },
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+241",
+      "his_middle_from_the_gates_point_L": 0.611,
+      "his_middle_inside_the_rings_line_L": 0.611,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 28208,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27210,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       }
+      },
+      "gate+0": {
+       "tick": 14640,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 28207,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13212,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       }
+      },
+      "gate+216": {
+       "tick": 14856,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 28207,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13212,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 12818,
+        "of_px": 18701,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+237": {
+       "tick": 14877,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 28207,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13212,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 11730,
+        "of_px": 18694,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gate+241": {
+       "tick": 14881,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 28207,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13212,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 12306,
+        "of_px": 18700,
+        "against_the_still": "gate+0"
+       }
+      },
+      "gone+1": {
+       "tick": 14883,
+       "view": {
+        "x": 0,
+        "y": -2.105,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         613.1
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 613.1,
+        "the_point_from_the_windows_lower_edge_px": 1942.9,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27852,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2349.0
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 2349.0,
+        "the_point_from_the_windows_lower_edge_px": 207.0,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13205,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+12": {
+       "tick": 14894,
+       "view": {
+        "x": 0,
+        "y": -2.062,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         608.9
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 608.9,
+        "the_point_from_the_windows_lower_edge_px": 1947.1,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 27757,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2344.8
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 2344.8,
+        "the_point_from_the_windows_lower_edge_px": 211.2,
+        "rows_of_its_box_in_the_window": 366,
+        "rows_of_its_box": 366,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13170,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+30": {
+       "tick": 14912,
+       "view": {
+        "x": 0,
+        "y": -1.696,
+        "w": 12.225,
+        "h": 26.503
+       },
+       "upper": {
+        "the_gates_point_px": [
+         589.5,
+         573.6
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 573.6,
+        "the_point_from_the_windows_lower_edge_px": 1982.4,
+        "rows_of_its_box_in_the_window": 367,
+        "rows_of_its_box": 367,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 26972,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         589.5,
+         2309.5
+        ],
+        "px_per_L": 96.442,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 2309.5,
+        "the_point_from_the_windows_lower_edge_px": 246.5,
+        "rows_of_its_box_in_the_window": 367,
+        "rows_of_its_box": 367,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 13110,
+        "clear_columns_about_its_middle_px": 245,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 260.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      }
+     }
+    }
+   }
+  },
+  "C": {
+   "what": "the knight waits above the ring's middle and, once a gate is open, rides at a place just inside it",
+   "windows": {
+    "wide": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "lower",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14906,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": null,
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+265",
+      "his_middle_from_the_gates_point_L": 0.64,
+      "his_middle_inside_the_rings_line_L": 0.64,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -1.504,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         60.3
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 60.3,
+        "the_point_from_the_windows_lower_edge_px": 1019.7,
+        "rows_of_its_box_in_the_window": 182,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 8795,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         1212.3
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1212.3,
+        "the_point_from_the_windows_lower_edge_px": -132.3,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+150": {
+       "tick": 14790,
+       "view": {
+        "x": 0,
+        "y": 2.63,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -204.3
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -204.3,
+        "the_point_from_the_windows_lower_edge_px": 1284.3,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         947.7
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 947.7,
+        "the_point_from_the_windows_lower_edge_px": 132.3,
+        "rows_of_its_box_in_the_window": 243,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5823,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "UNBARRED"
+       }
+      },
+      "gate+216": {
+       "tick": 14856,
+       "view": {
+        "x": 0,
+        "y": 2.634,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -204.6
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -204.6,
+        "the_point_from_the_windows_lower_edge_px": 1284.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         947.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 947.4,
+        "the_point_from_the_windows_lower_edge_px": 132.6,
+        "rows_of_its_box_in_the_window": 243,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5834,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "UNBARRED"
+       }
+      },
+      "gate+252": {
+       "tick": 14892,
+       "view": {
+        "x": 0,
+        "y": 2.634,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -204.6
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -204.6,
+        "the_point_from_the_windows_lower_edge_px": 1284.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         947.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 947.4,
+        "the_point_from_the_windows_lower_edge_px": 132.6,
+        "rows_of_its_box_in_the_window": 243,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5834,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "UNBARRED"
+       }
+      },
+      "gate+262": {
+       "tick": 14902,
+       "view": {
+        "x": 0,
+        "y": 2.634,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -204.6
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -204.6,
+        "the_point_from_the_windows_lower_edge_px": 1284.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         947.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 947.4,
+        "the_point_from_the_windows_lower_edge_px": 132.6,
+        "rows_of_its_box_in_the_window": 243,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5834,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 5359,
+        "of_px": 8237,
+        "against_the_still": "gate+216"
+       }
+      },
+      "gate+265": {
+       "tick": 14905,
+       "view": {
+        "x": 0,
+        "y": 2.634,
+        "w": 30,
+        "h": 16.875
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -204.6
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -204.6,
+        "the_point_from_the_windows_lower_edge_px": 1284.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         947.4
+        ],
+        "px_per_L": 64,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 947.4,
+        "the_point_from_the_windows_lower_edge_px": 132.6,
+        "rows_of_its_box_in_the_window": 243,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5834,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 5429,
+        "of_px": 8237,
+        "against_the_still": "gate+216"
+       }
+      },
+      "gone+1": {
+       "tick": 14907,
+       "view": {
+        "x": 0,
+        "y": 2.635,
+        "w": 29.998,
+        "h": 16.874
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -204.7
+        ],
+        "px_per_L": 64.005,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -204.7,
+        "the_point_from_the_windows_lower_edge_px": 1284.7,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         947.4
+        ],
+        "px_per_L": 64.005,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 947.4,
+        "the_point_from_the_windows_lower_edge_px": 132.6,
+        "rows_of_its_box_in_the_window": 243,
+        "rows_of_its_box": 243,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5830,
+        "clear_columns_about_its_middle_px": 163,
+        "clear_between_what_is_drawn_L": 2.547,
+        "the_looks_clear_way_px": 172.8,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+12": {
+       "tick": 14918,
+       "view": {
+        "x": 0,
+        "y": 2.752,
+        "w": 29.708,
+        "h": 16.711
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -219.5
+        ],
+        "px_per_L": 64.628,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -219.5,
+        "the_point_from_the_windows_lower_edge_px": 1299.5,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 245,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         943.8
+        ],
+        "px_per_L": 64.628,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 943.8,
+        "the_point_from_the_windows_lower_edge_px": 136.2,
+        "rows_of_its_box_in_the_window": 246,
+        "rows_of_its_box": 246,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5902,
+        "clear_columns_about_its_middle_px": 164,
+        "clear_between_what_is_drawn_L": 2.538,
+        "the_looks_clear_way_px": 174.5,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+30": {
+       "tick": 14936,
+       "view": {
+        "x": 0,
+        "y": 3.264,
+        "w": 28.444,
+        "h": 16
+       },
+       "upper": {
+        "the_gates_point_px": [
+         960.0,
+         -287.8
+        ],
+        "px_per_L": 67.5,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -287.8,
+        "the_point_from_the_windows_lower_edge_px": 1367.8,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 256,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         960.0,
+         927.2
+        ],
+        "px_per_L": 67.5,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 927.2,
+        "the_point_from_the_windows_lower_edge_px": 152.8,
+        "rows_of_its_box_in_the_window": 256,
+        "rows_of_its_box": 256,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 5537,
+        "clear_columns_about_its_middle_px": 171,
+        "clear_between_what_is_drawn_L": 2.533,
+        "the_looks_clear_way_px": 182.2,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      }
+     }
+    },
+    "ipad": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "lower",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14882,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": null,
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+241",
+      "his_middle_from_the_gates_point_L": 0.611,
+      "his_middle_inside_the_rings_line_L": 0.611,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -1.706,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         193.1
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 193.1,
+        "the_point_from_the_windows_lower_edge_px": 1342.9,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 18824,
+        "clear_columns_about_its_middle_px": 0,
+        "clear_between_what_is_drawn_L": 0.0,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "BARRED"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1612.0
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1612.0,
+        "the_point_from_the_windows_lower_edge_px": -76.0,
+        "rows_of_its_box_in_the_window": 74,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+150": {
+       "tick": 14790,
+       "view": {
+        "x": 0,
+        "y": 2.428,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         -132.9
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -132.9,
+        "the_point_from_the_windows_lower_edge_px": 1668.9,
+        "rows_of_its_box_in_the_window": 17,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1286.0
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1286.0,
+        "the_point_from_the_windows_lower_edge_px": 250.0,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 8812,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       }
+      },
+      "gate+216": {
+       "tick": 14856,
+       "view": {
+        "x": 0,
+        "y": 2.432,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         -133.1
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -133.1,
+        "the_point_from_the_windows_lower_edge_px": 1669.1,
+        "rows_of_its_box_in_the_window": 17,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1285.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1285.8,
+        "the_point_from_the_windows_lower_edge_px": 250.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 8825,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       }
+      },
+      "gate+237": {
+       "tick": 14877,
+       "view": {
+        "x": 0,
+        "y": 2.432,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         -133.1
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -133.1,
+        "the_point_from_the_windows_lower_edge_px": 1669.1,
+        "rows_of_its_box_in_the_window": 17,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1285.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1285.8,
+        "the_point_from_the_windows_lower_edge_px": 250.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 8825,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 8557,
+        "of_px": 12496,
+        "against_the_still": "gate+216"
+       }
+      },
+      "gate+241": {
+       "tick": 14881,
+       "view": {
+        "x": 0,
+        "y": 2.432,
+        "w": 25.981,
+        "h": 19.486
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         -133.1
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -133.1,
+        "the_point_from_the_windows_lower_edge_px": 1669.1,
+        "rows_of_its_box_in_the_window": 17,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.806,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1285.8
+        ],
+        "px_per_L": 78.828,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1285.8,
+        "the_point_from_the_windows_lower_edge_px": 250.2,
+        "rows_of_its_box_in_the_window": 300,
+        "rows_of_its_box": 300,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 8825,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.8,
+        "read_from_the_picture": "UNBARRED"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 8608,
+        "of_px": 12503,
+        "against_the_still": "gate+216"
+       }
+      },
+      "gone+1": {
+       "tick": 14883,
+       "view": {
+        "x": 0,
+        "y": 2.433,
+        "w": 25.979,
+        "h": 19.484
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         -133.3
+        ],
+        "px_per_L": 78.833,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -133.3,
+        "the_point_from_the_windows_lower_edge_px": 1669.3,
+        "rows_of_its_box_in_the_window": 16,
+        "rows_of_its_box": 299,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "clear_columns_about_its_middle_px": 300,
+        "clear_between_what_is_drawn_L": 3.805,
+        "the_looks_clear_way_px": 212.9,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1285.7
+        ],
+        "px_per_L": 78.833,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1285.7,
+        "the_point_from_the_windows_lower_edge_px": 250.3,
+        "rows_of_its_box_in_the_window": 299,
+        "rows_of_its_box": 299,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 8831,
+        "clear_columns_about_its_middle_px": 200,
+        "clear_between_what_is_drawn_L": 2.537,
+        "the_looks_clear_way_px": 212.9,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+12": {
+       "tick": 14894,
+       "view": {
+        "x": 0,
+        "y": 2.556,
+        "w": 25.728,
+        "h": 19.296
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         -151.9
+        ],
+        "px_per_L": 79.601,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -151.9,
+        "the_point_from_the_windows_lower_edge_px": 1687.9,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 302,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1280.9
+        ],
+        "px_per_L": 79.601,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1280.9,
+        "the_point_from_the_windows_lower_edge_px": 255.1,
+        "rows_of_its_box_in_the_window": 302,
+        "rows_of_its_box": 302,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 8895,
+        "clear_columns_about_its_middle_px": 202,
+        "clear_between_what_is_drawn_L": 2.538,
+        "the_looks_clear_way_px": 214.9,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+30": {
+       "tick": 14912,
+       "view": {
+        "x": 0,
+        "y": 3.095,
+        "w": 24.634,
+        "h": 18.475
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1024.0,
+         -237.6
+        ],
+        "px_per_L": 83.138,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -237.6,
+        "the_point_from_the_windows_lower_edge_px": 1773.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 316,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1024.0,
+         1258.9
+        ],
+        "px_per_L": 83.138,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1258.9,
+        "the_point_from_the_windows_lower_edge_px": 277.1,
+        "rows_of_its_box_in_the_window": 316,
+        "rows_of_its_box": 316,
+        "whole_in_the_window": true,
+        "px_of_the_wall_in_its_box": 9694,
+        "clear_columns_about_its_middle_px": 211,
+        "clear_between_what_is_drawn_L": 2.538,
+        "the_looks_clear_way_px": 224.5,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      }
+     }
+    },
+    "phoneSideways": {
+     "level": "LA1.6",
+     "the_fight": "Fox Plunder-Rider fight",
+     "the_ring_as_the_rules_held_it": {
+      "x": 0,
+      "y": 0,
+      "r": 9
+     },
+     "the_gate_that_unbarred_by_the_rules": "lower",
+     "a_gate_read_open_at_tick": 14640,
+     "the_fight_ended_at_tick": 14882,
+     "how_it_ended_by_the_rules_own_list": "got away",
+     "the_knight_at_the_opening": null,
+     "STATED_the_last_tick_before_the_runner_was_gone": {
+      "still": "gate+241",
+      "his_middle_from_the_gates_point_L": 0.611,
+      "his_middle_inside_the_rings_line_L": 0.611,
+      "the_radius_of_his_body_L": 0.8
+     },
+     "stills": {
+      "rise+120": {
+       "tick": 12900,
+       "view": {
+        "x": 0,
+        "y": -1.539,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         13.8
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 13.8,
+        "the_point_from_the_windows_lower_edge_px": 1165.2,
+        "rows_of_its_box_in_the_window": 160,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 226,
+        "clear_columns_about_its_middle_px": 276,
+        "clear_between_what_is_drawn_L": 3.577,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NOT READ"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1402.6
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": 1402.6,
+        "the_point_from_the_windows_lower_edge_px": -223.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       }
+      },
+      "gate+150": {
+       "tick": 14790,
+       "view": {
+        "x": 0,
+        "y": 2.596,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -305.2
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -305.2,
+        "the_point_from_the_windows_lower_edge_px": 1484.2,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1083.6
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1083.6,
+        "the_point_from_the_windows_lower_edge_px": 95.4,
+        "rows_of_its_box_in_the_window": 242,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 7543,
+        "clear_columns_about_its_middle_px": 196,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NOT READ"
+       }
+      },
+      "gate+216": {
+       "tick": 14856,
+       "view": {
+        "x": 0,
+        "y": 2.6,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -305.5
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -305.5,
+        "the_point_from_the_windows_lower_edge_px": 1484.5,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1083.3
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1083.3,
+        "the_point_from_the_windows_lower_edge_px": 95.7,
+        "rows_of_its_box_in_the_window": 242,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 7565,
+        "clear_columns_about_its_middle_px": 196,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NOT READ"
+       }
+      },
+      "gate+237": {
+       "tick": 14877,
+       "view": {
+        "x": 0,
+        "y": 2.6,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -305.5
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -305.5,
+        "the_point_from_the_windows_lower_edge_px": 1484.5,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1083.3
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1083.3,
+        "the_point_from_the_windows_lower_edge_px": 95.7,
+        "rows_of_its_box_in_the_window": 242,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 7565,
+        "clear_columns_about_its_middle_px": 196,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NOT READ"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 8502,
+        "of_px": 11981,
+        "against_the_still": "gate+216"
+       }
+      },
+      "gate+241": {
+       "tick": 14881,
+       "view": {
+        "x": 0,
+        "y": 2.6,
+        "w": 33.129,
+        "h": 15.281
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -305.5
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "BARRED",
+        "the_point_from_the_windows_upper_edge_px": -305.5,
+        "the_point_from_the_windows_lower_edge_px": 1484.5,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1083.3
+        ],
+        "px_per_L": 77.153,
+        "by_the_rules": "UNBARRED",
+        "the_point_from_the_windows_upper_edge_px": 1083.3,
+        "the_point_from_the_windows_lower_edge_px": 95.7,
+        "rows_of_its_box_in_the_window": 242,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 7565,
+        "clear_columns_about_its_middle_px": 196,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "NOT READ"
+       },
+       "the_runner": {
+        "px_inside_the_circle_of_his_body_that_differ": 8015,
+        "of_px": 11966,
+        "against_the_still": "gate+216"
+       }
+      },
+      "gone+1": {
+       "tick": 14883,
+       "view": {
+        "x": 0,
+        "y": 2.601,
+        "w": 33.126,
+        "h": 15.28
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -305.6
+        ],
+        "px_per_L": 77.159,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -305.6,
+        "the_point_from_the_windows_lower_edge_px": 1484.6,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1083.3
+        ],
+        "px_per_L": 77.159,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1083.3,
+        "the_point_from_the_windows_lower_edge_px": 95.7,
+        "rows_of_its_box_in_the_window": 242,
+        "rows_of_its_box": 293,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 7561,
+        "clear_columns_about_its_middle_px": 196,
+        "clear_between_what_is_drawn_L": 2.54,
+        "the_looks_clear_way_px": 208.3,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+12": {
+       "tick": 14894,
+       "view": {
+        "x": 0,
+        "y": 2.723,
+        "w": 32.807,
+        "h": 15.133
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -323.8
+        ],
+        "px_per_L": 77.911,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -323.8,
+        "the_point_from_the_windows_lower_edge_px": 1502.8,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 296,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1078.5
+        ],
+        "px_per_L": 77.911,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1078.5,
+        "the_point_from_the_windows_lower_edge_px": 100.5,
+        "rows_of_its_box_in_the_window": 248,
+        "rows_of_its_box": 296,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 7975,
+        "clear_columns_about_its_middle_px": 198,
+        "clear_between_what_is_drawn_L": 2.541,
+        "the_looks_clear_way_px": 210.4,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      },
+      "gone+30": {
+       "tick": 14912,
+       "view": {
+        "x": 0,
+        "y": 3.257,
+        "w": 31.411,
+        "h": 14.489
+       },
+       "upper": {
+        "the_gates_point_px": [
+         1278.0,
+         -407.9
+        ],
+        "px_per_L": 81.373,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": -407.9,
+        "the_point_from_the_windows_lower_edge_px": 1586.9,
+        "rows_of_its_box_in_the_window": 0,
+        "rows_of_its_box": 309,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 0,
+        "read_from_the_picture": "NO PX OF THE WALL IN THE WINDOW"
+       },
+       "lower": {
+        "the_gates_point_px": [
+         1278.0,
+         1056.8
+        ],
+        "px_per_L": 81.373,
+        "by_the_rules": "NO RING (the fight is over)",
+        "the_point_from_the_windows_upper_edge_px": 1056.8,
+        "the_point_from_the_windows_lower_edge_px": 122.2,
+        "rows_of_its_box_in_the_window": 277,
+        "rows_of_its_box": 309,
+        "whole_in_the_window": false,
+        "px_of_the_wall_in_its_box": 7446,
+        "clear_columns_about_its_middle_px": 207,
+        "clear_between_what_is_drawn_L": 2.544,
+        "the_looks_clear_way_px": 219.7,
+        "read_from_the_picture": "THE WALL AFTER THE END (it breaks and fades)"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The two gates of a Runner's ring in the game's own picture, barred and unbarred, main 817cc4b7 - fifty-second sheet, page 1 of 5 - 2102x3693.jpg",
+   "bytes": 2833616,
+   "quality": 92,
+   "size": [
+    2102,
+    3693
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of a Runner's ring in the game's own picture, barred and unbarred, main 817cc4b7 - fifty-second sheet, page 2 of 5 - 2102x2813.jpg",
+   "bytes": 1832925,
+   "quality": 92,
+   "size": [
+    2102,
+    2813
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of a Runner's ring in the game's own picture, barred and unbarred, main 817cc4b7 - fifty-second sheet, page 3 of 5 - 1882x2715.jpg",
+   "bytes": 1830594,
+   "quality": 92,
+   "size": [
+    1882,
+    2715
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of a Runner's ring in the game's own picture, barred and unbarred, main 817cc4b7 - fifty-second sheet, page 4 of 5 - 1596x2132.jpg",
+   "bytes": 1287457,
+   "quality": 92,
+   "size": [
+    1596,
+    2132
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of a Runner's ring in the game's own picture, barred and unbarred, main 817cc4b7 - fifty-second sheet, page 5 of 5 - 2166x2482.jpg",
+   "bytes": 1686145,
+   "quality": 92,
+   "size": [
+    2166,
+    2482
+   ]
+  }
+ ],
+ "fault": "(1) EMPTY OR UNFINISHED AREA, THE VIEW (the scene's, not the walls'): with the knight at the ring's middle only the upright phone holds the two gates (and it does not hold the ring's sides). The wide window cuts the upper gate at its upper edge and holds no px of the lower; the iPad holds the upper gate and no px of the lower; the sideways phone holds no px of either gate while the wall stands. The plan unbars the gate FARTHEST from the knight: the gate a player is told to reach is the one his window is least likely to hold (pages 3 and 4; each gate's point from the window's edges is in the proof). With the knight riding at the open lower gate the wide window and the iPad hold it whole, the sideways phone cuts it at its lower edge (page 5).\n(2) FLICKER OR POP, and PARTS PASS THROUGH EACH OTHER: the Runner is gone before he is through the gate. At the upper gate he stands whole between the posts at one tick and is not drawn at the next; at the lower gate he stands whole ABOVE the wall's band, short of the posts, and is not drawn at the next tick (pages 1, 2 and 5). STATED from the rules' state: his middle is then still inside the ring's line, more than half his body's radius short of the gate's point.\n(3) ONE THING READS AS ANOTHER: the Runner rides UP through the upper gate with the boar's head turned down toward the ring's inside: he reads as riding in, not out (the bodies', not the walls'; page 1).\n(4) PARTS PASS THROUGH EACH OTHER, the unbarred posts: the iron hinges of the two posts reach into the clear way; the way between what is DRAWN is narrower than the look's clear way (measured on page 1; held by a test as drawn). The Runner's body is narrower than what is left.\n(5) VISIBLE SEAM OR EDGE: unbarred, the grey band with its pale line (the game's line of the ring) ends square and hard at each post, and the posts' feet stand on it without a shadow.\n(6) ONE THING READS AS ANOTHER: unbarred, the gate is two posts with their bars leaning outward; the wall's stakes stand close on both sides, and at the wide window's size the opening reads as a gap in the stakes more than as a gate swung open. Barred, the lashed cross reads as a gate.\n(7) ONE THING READS AS ANOTHER, NOT THE WALLS': after the fight's end a red-brown band with pale edges and a fuller red head at the window's top runs from the window's top to its foot through the knight's place, and so through the gate: it reads as a road laid through the gate (pages 1 and 5). STATED: it is the game's own (by its look a danger's warning lane); the page names level.weapon.trace as the only stand-in at those stills; I did not measure what lays it. In the wide window of ride C the Runner is drawn pale under a hit at his last tick.\n(8) FLICKER OR POP: at the fight's end the gems appear on the ring's line at once, one in the open gate, and the wall begins to break (the forty-first sheet's fault, the same here).\n(9) NOT SHOWN, so not judged: the interface (the escape bar, the edge marker that points at the open gate), a device, the motion itself (stills only), a Runner killed at the gate, land 2.",
+ "seen": "Looked at by me at page px, every panel of the five pages, and the stills behind the whole windows at their own size.\n(1) BARRED, the upright phone: both gates stand as a timber gate between two capped posts, two rails and a lashed cross, the stakes close on both sides, the grey band with its pale line running under the upper gate and over the lower gate's posts; no seam at a post.\n(2) UNBARRED: the cross and the rails are gone at one tick; two posts stand, each with its bars leaning outward against it, iron hinges on its inner face; the band ends at each post and the grass lies open between them. The upper and the lower gate read as one make.\n(3) THE RUNNER AT THE UPPER GATE (page 1): a fox on a boar with a pack of loot, sharp, his shadow under him; he stands whole between the posts, his pack as wide as the way looks, and at the next tick he is not drawn. AT THE LOWER GATE (pages 2 and 5) he is last drawn whole ABOVE the band, short of the posts.\n(4) AFTER THE END: purple gems stand on the ring's line at the first tick, one in the open gate; the wall then breaks by pieces (stakes thin out, the band fades); the posts of the gate still stand at the thirtieth tick while the stakes beside them are going.\n(5) THE WHOLE WINDOWS (page 3), the knight at the ring's middle, the wall whole, the last tick before the Runner was gone: the wide window shows the upper gate cut at its upper edge and no lower gate; the sideways phone shows the ring's two sides and neither gate (the Runner half out of the window's top); the iPad shows the upper gate whole and no lower gate; the upright phone shows both gates and not the ring's sides.\n(6) THE EDGES (page 4): what the script says of each is what the panel shows; the hatched part is outside the window.\n(7) RIDE C (page 5): with the knight riding at the open lower gate the wide window and the iPad hold it whole, a few rows over the window's foot in the wide window; the sideways phone cuts the posts at their feet.\nA WORKING look under the guard: no painted look is called finished here.",
+ "the_stills_trees": [
+  "7e91bcea21e1c3e371aa8b795bf5b1498c7f28fc",
+  "d9aec0edf26a75a56ae35ca46618743153cd06cb"
+ ]
+}
