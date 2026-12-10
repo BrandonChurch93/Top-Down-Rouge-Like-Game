@@ -31,6 +31,9 @@
 //   window.showcase.setFlashing(word)            the setting Flashing set (the app tells the scene at the next drawing)
 //   window.showcase.flashing()                   its choices, and the word the scene was last told; both there only
 //                                                where the app's Game has the calls
+//   window.showcase.setScreenShake(pct)          the setting Screen shake set (the app tells the scene at the next drawing)
+//   window.showcase.screenShake()                the row's two ends, the share the scene was last told and the share
+//                                                the Settings hold; both there only where the app's Game has the call
 //   window.showcase.renderGame(options?)         draws one picture of the game, the interface on or off
 //   window.showcase.gamePng(options?)            the same, and resolves to the picture as a PNG data address
 //   window.showcase.info()                       Phase 0's, with `game`: the screen, the layout, the run, the
@@ -160,6 +163,17 @@ export interface GameCalls {
    */
   setFlashing?(word: string): void;
   flashing?(): { choices: string[]; told: string | null };
+  /**
+   * The setting Screen shake (game-plan/GAME-PLAN-settings.md, the row `screen_shake_pct`), set as a player's row
+   * sets it: the app tells the scene its share at the next drawing, by its display doors (src/app/display-doors.ts).
+   * For a maker of stills that draws a ride with the scene's shake off (the floors builder's want, kit/REQUESTS.md;
+   * the lead's cap46 of Dec 10, 2026, 1:53 AM MT). A share that is no number, or lies outside the row's two ends
+   * where the Game reports them, is refused by name. `screenShake()` gives the row's ends, the share the scene was
+   * last told (null before the first telling) and the share the Settings hold; no ends and two nulls where the
+   * Game reports no door of the shake. Both calls are on the interface only where the app's Game has the call.
+   */
+  setScreenShake?(pct: number): void;
+  screenShake?(): { ends: number[]; told: number | null; stored: number | null };
   queueInputs(inputs: readonly InputEvent[]): void;
   seedNextRun(seed: number): void;
   advance(steps: number): RunNow | null;
@@ -333,6 +347,30 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
     const g = game as Game & Partial<FlashingGame>;
     return typeof g.flashings === 'function' && typeof g.setFlashing === 'function' ? (g as Game & FlashingGame) : null;
   })();
+
+  /**
+   * The Game's call for the setting Screen shake, or null where it has none.
+   * PICK (src/contracts/game.ts names no call for a setting of the picture; the app's own Game has the call,
+   * src/app/game.ts `setScreenShake`, and reports its display doors, `displayDoors`, each with the scene's
+   * member that takes it, what the scene took last, what the Settings hold and the values its row can take):
+   * asked where the Game has the call, as setFlashing is; the report is read where the Game has it. The door is
+   * found by the member's name, the contract's (LevelScene.setScreenShake): no name of a setting is typed here.
+   */
+  type ShakeDoor = { member: string; told: unknown; stored: unknown; values: readonly unknown[] };
+  type ShakeGame = { setScreenShake(pct: number): void; displayDoors?(): readonly ShakeDoor[] };
+  const SHAKE_MEMBER: keyof ShakeGame = 'setScreenShake';
+  const shakeGame = ((): ShakeGame | null => {
+    const g = game as Game & Partial<ShakeGame>;
+    return typeof g.setScreenShake === 'function' ? (g as Game & ShakeGame) : null;
+  })();
+  const shareOf = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+  /** What the Game reports of the shake's door: the row's ends in their order, the share told, the share stored. */
+  function shakeNow(of: ShakeGame): { ends: number[]; told: number | null; stored: number | null } {
+    const door = of.displayDoors?.().find((d) => d.member === SHAKE_MEMBER);
+    if (door === undefined) return { ends: [], told: null, stored: null };
+    const ends = door.values.map(shareOf).filter((v): v is number => v !== null);
+    return { ends, told: shareOf(door.told), stored: shareOf(door.stored) };
+  }
 
   /**
    * The Game's door to the painted world, or null where it has none.
@@ -515,6 +553,20 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
       },
       flashing() {
         return { choices: [...flashingGame.flashings()], told: flashingGame.world?.().flashing ?? null };
+      },
+    }),
+
+    ...(shakeGame === null ? {} : {
+      setScreenShake(pct: number) {
+        const { ends } = shakeNow(shakeGame);
+        const least = ends.length === 0 ? null : Math.min(...ends);
+        const most = ends.length === 0 ? null : Math.max(...ends);
+        if (shareOf(pct) === null) throw new Error(`Screen shake takes a share as a number${least === null ? '' : `, ${least} to ${most}`}, and was given ${String(pct)}.`);
+        if (least !== null && most !== null && (pct < least || pct > most)) throw new Error(`Screen shake has no share ${pct}. The row goes from ${least} to ${most}.`);
+        shakeGame.setScreenShake(pct);
+      },
+      screenShake() {
+        return shakeNow(shakeGame);
       },
     }),
 

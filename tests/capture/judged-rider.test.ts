@@ -109,6 +109,32 @@ describe('the judged rider `expected`, as the recorder starts him', () => {
     }
   });
 
+  it('holds in every land the ranks the model\'s campaign arrives with (the corrected output\'s row of the land, "Ranks on arrival")', async () => {
+    for (const land of lands) {
+      const d = doubled();
+      await recordRide(d.rules, io, askOf(firstLevelOf(land), 'expected'));
+      const model = bots.readModelCampaign(io.read(bots.CORRECTED_OUTPUT_FILE), bots.CORRECTED_OUTPUT_FILE, land);
+      expect(ranksOf(d.starts[0]!), `land ${land} (${model.file} l.${model.line})`).toBe(model.value.ranksOnArrival);
+    }
+  });
+
+  it('refuses to mark as a save\'s first run a ride whose rider rode before: the mark would undo his start', async () => {
+    // The riders builder's finding of Dec 10, 2026, 2:09 AM MT: the recorder set `firstRun` over the start the
+    // riders made, so a later land's `expected` asked with it would ride as a new save holding ranks.
+    for (const land of lands.slice(1)) {
+      const d = doubled();
+      await expect(recordRide(d.rules, io, { ...askOf(firstLevelOf(land), 'expected'), firstRun: true }), `land ${land}`).rejects.toThrow(/rode before/);
+      expect(d.starts, `land ${land}`).toEqual([]);
+    }
+    // Where the riders' start is a first run or says nothing of it, the mark stands as it did.
+    for (const rider of bots.RIDER_NAMES) {
+      const level = firstLevelOf(lands[0]!);
+      const d = doubled();
+      await recordRide(d.rules, io, { ...askOf(level, rider), firstRun: true });
+      expect(d.starts, rider).toEqual([{ ...bots.riderStart(rider, { level, view: madeStart, modelWay: false, data }), firstRun: true }]);
+    }
+  });
+
   it('hands the other riders no gold: their starts are as they were, so no stored ride of theirs moves', async () => {
     for (const rider of bots.RIDER_NAMES.filter((name) => name !== 'expected')) {
       for (const land of lands) {

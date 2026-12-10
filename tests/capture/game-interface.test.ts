@@ -274,6 +274,46 @@ describe('the run by hand', () => {
     expect(blind.flashing!()).toEqual({ choices, told: null });
   });
 
+  it('hands the share of Screen shake on to the Game where the Game has the call, refuses a share outside the row\'s ends, and has no call where it has none', () => {
+    // The floors builder's want (kit/REQUESTS.md; the lead's cap46 of Dec 10, 2026, 1:53 AM MT): a maker of
+    // stills draws a ride with the scene's shake off, by setScreenShake as setFlashing is.
+    expect('setScreenShake' in gameCalls(fake())).toBe(false);
+    expect('screenShake' in gameCalls(fake())).toBe(false);
+    // The row's ends are the settings table's own (game-plan/GAME-PLAN-settings.md, `screen_shake_pct`), read, not typed.
+    const row = settingRow('screen_shake_pct');
+    if (row === null || row.kind !== 'range') throw new Error('The settings table holds no range for screen_shake_pct.');
+    const ends = [row.least, row.most];
+    const set: number[] = [];
+    let told: number | null = null;
+    let stored = row.most;
+    // The app's report of its display doors (src/app/game.ts, displayDoors): the row is found by the scene's member that takes it.
+    const doors = () => [
+      { setting: 'vfx_brightness_pct', member: 'setBrightness', told: row.least - row.step, stored: row.least - row.step, values: [row.least - row.step] },
+      { setting: 'screen_shake_pct', member: 'setScreenShake', told, stored, values: [...ends] },
+    ];
+    const calls = gameCalls(Object.assign(fake(), { setScreenShake: (pct: number) => { set.push(pct); stored = pct; }, displayDoors: doors }));
+    expect(calls.screenShake!()).toEqual({ ends, told: null, stored: row.most });
+    for (const pct of [row.least, row.least + row.step, row.most]) calls.setScreenShake!(pct);
+    expect(set).toEqual([row.least, row.least + row.step, row.most]);
+    // What the scene was told is read from the app's report, not from what was asked.
+    told = row.least;
+    stored = row.least;
+    expect(calls.screenShake!()).toEqual({ ends, told: row.least, stored: row.least });
+    for (const bad of [row.least - row.step, row.most + row.step, Number.NaN]) expect(() => calls.setScreenShake!(bad), String(bad)).toThrow(new RegExp(`Screen shake.*${row.least} to ${row.most}`));
+    expect(() => (calls.setScreenShake as (pct: unknown) => void)('off')).toThrow(/Screen shake/);
+    expect(set).toEqual([row.least, row.least + row.step, row.most]);
+    // A Game that has the call and no report of its doors: the share is handed on, and what was told is not known, and says so.
+    const blindSet: number[] = [];
+    const blind = gameCalls(Object.assign(fake(), { setScreenShake: (pct: number) => { blindSet.push(pct); } }));
+    blind.setScreenShake!(row.least);
+    expect(blindSet).toEqual([row.least]);
+    expect(blind.screenShake!()).toEqual({ ends: [], told: null, stored: null });
+    expect(() => blind.setScreenShake!(Number.NaN)).toThrow(/Screen shake/);
+    // A report that holds no door of the shake says nothing of it either.
+    const doorless = gameCalls(Object.assign(fake(), { setScreenShake: () => undefined, displayDoors: () => doors().slice(0, 1) }));
+    expect(doorless.screenShake!()).toEqual({ ends: [], told: null, stored: null });
+  });
+
   it('turns the app\'s autopilot on for a file and off for a live run, where the Game has the call', async () => {
     const said: string[] = [];
     const base = fake();
