@@ -75,10 +75,23 @@ function painted(line: Line): { asked: string[]; laid: string[] } {
   asked.clear();
   const laid = new Set<string>();
   const sink = { add: (): void => undefined, picture: (f: string): void => { laid.add(f); }, shapeOf: (f: string): void => { laid.add(f); } };
+  // a shape says no word and lives, or says a word of the rules (`what`), of the scene (`state`), or one of each:
+  // every word the weapons' own file exports, so that a look told by a word is seen as its painter lays it
+  // PICK (the mapper's, on the effects' painter's ask of Dec 10, 2026, 7:06 AM MT; the rule's third leg above, "it lays
+  // a picture of the pack"): every pair of a word and a state is said, since a look may tell a shape by both, and a
+  // told shape is laid at three moments, not six, the pictures a word picks not being a matter of the clock.
+  const whats: (string | undefined)[] = [undefined, ...WORDS];
+  const states = ['live', ...WORDS];
   for (const form of ['base', 'evolved', 'fusion']) {
     for (const shape of ['circle', 'capsule', 'sector', 'ring', 'box']) {
-      for (const now of [0, 2, 4, 8, 15, 30]) {
-        line.painter(item({ kind: line.kind as never, look: line.look === ANY ? '' : line.look, form, shape, x2: 3, size: 1, arc: 1, state: 'live', stateSince: 0, until: 9 } as never), { now, ...sink } as never);
+      for (const what of whats) {
+        for (const state of states) {
+          // every moment where the shape says no word and lives, as before; three moments of each telling
+          for (const now of what === undefined && state === 'live' ? [0, 2, 4, 8, 15, 30] : [0, 4, 15]) {
+            const said = what === undefined ? {} : { what };
+            line.painter(item({ kind: line.kind as never, look: line.look === ANY ? '' : line.look, form, shape, x2: 3, size: 1, arc: 1, state, stateSince: 0, until: 9, ...said } as never), { now, ...sink } as never);
+          }
+        }
       }
     }
   }
@@ -216,9 +229,10 @@ describe('the parts register and the one rule', () => {
     expect(WORDS.length, 'src/world/effects/weapons.ts exports the words its shapes are told by').toBeGreaterThan(0);
     const told: WorldPainter = (it, sink) => {
       const said = it as unknown as { what?: string; state?: string };
-      if (said.what !== undefined) sink.picture(`what/${said.what}` as never, 0 as never, 0 as never);
-      if (said.state !== undefined) sink.picture(`state/${said.state}` as never, 0 as never, 0 as never);
-      if (said.what !== undefined && said.state !== undefined) sink.picture(`both/${said.what}/${said.state}` as never, 0 as never, 0 as never);
+      const put = (sink as unknown as { picture: (frame: string) => void }).picture;
+      if (said.what !== undefined) put(`what/${said.what}`);
+      if (said.state !== undefined) put(`state/${said.state}`);
+      if (said.what !== undefined && said.state !== undefined) put(`both/${said.what}/${said.state}`);
     };
     const { laid } = painted({ pack: SHARED, kind: 'shape', look: 'the probe\'s own', form: ANY, painter: told });
     const lacking = WORDS.flatMap((w) => [`what/${w}`, `state/${w}`, ...WORDS.map((s) => `both/${w}/${s}`)]).filter((f) => !laid.includes(f));
