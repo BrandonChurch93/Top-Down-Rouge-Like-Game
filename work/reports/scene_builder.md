@@ -4,6 +4,19 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE BURST OF A FOE'S DEATH BESIDE THE KNIGHT: HELD, NOT CURED (the lead's sc180; written Dec 10, 2026, 2:01 PM MT)
+
+One test over a5c5b345cf9f0d6e200bde2652a56bb3685e3539, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+- The row (the lead, 1:57 PM MT): "the spray of a foes fall is drawn OVER the knight today when the body falls beside him ... RULED: it goes UNDER the knight, as the ball of a flail does by fx50; its order against the other bodies stays as it is."
+- MEASURED: the order is built in this line since c8e1154aaf0849943c62b7c3aca6ee089a93a62b (fx57 b: the spark and the burst lie with their body); that commit is under a5c5b345 and not under main 57b00891 (git merge-base --is-ancestor), so main shows the burst over the knight and this line under him. The spray is the picture of the list's item of kind burst (src/world/effects/index.ts l.652).
+- NO FAILING TEST COULD BE WRITTEN: tests/scenes/level/burst-under-knight.test.ts, new, is green on a5c5b345: 85 of 85. Every form the demo scene holds (7), the death at the knight's own height on his left and on his right, down the screen from him, and down the screen beside him: the burst is listed under the knight; over the living body up the screen from the death and under the one down the screen. RED CONTROL, 28 cases: under the word SPARKS_LIE.onTop (the order of main) the same burst is listed over the knight. tsc 0.
+- PICK: "its order against the other bodies stays as it is" is read on this line, where fx57 (b) stands: with the body, by the place of the death. On main the burst lies over every body. If the order of main is meant, it is the word SPARKS_LIE.underKnight at src/scenes/level/model.ts l.888 (built, held by tests/scenes/level/spark-with-body.test.ts l.211-217). Undo of the pick: that word.
+- The upright phone after the cure of O2716, MEASURED on a5c5b345's build, 4 runs, step 5770 over the middle of steps 5762 to 5780: 92.7, 34.6, 93.9, 114.5 ms (step 5770 712.4 to 799.9, step 5771 720.5 to 768.1). Before the cure, one run: 939.6 against 582.6. The steps after 5770 stand higher than those before it while the dim stands, so the middle is low for it.
+- The ground cap's texture and store made anew in a ride (floor reader 10's find), MEASURED on a5c5b345's build, software card, wide, la1-1-all-seed-0, steps 5781 to 6500, the middle 330.9 ms: a store was asked anew at 12 steps; the 10 of them with no dim standing took 289.9 to 397.3 ms. No fault by time, no cure. A real card: UNKNOWN.
+- WHAT A PLAYER SEES: nothing new on this line. Against main: the spray of a foe that falls beside the knight lies under him and his horse.
+- NOT RUN: npm test whole, the pipeline, the packer, paint (a narrowed seat). The effects' painter's spray d55c1dd2693c00eb91e7a3b68d25f683223a9eda is not under this head; no picture was made.
+
 ## O2716: A RIDE'S FIRST MARK NO LONGER WAITS ON THE SOFTWARE CARD (written Dec 10, 2026, 1:18 PM MT)
 
 Head 21d6ade7c84223ef04e22968094322b4dc328ba0 over 86ac8eb55fce80efa4c07e0142aa7eef971b4616, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
