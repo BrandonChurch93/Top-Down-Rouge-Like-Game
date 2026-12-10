@@ -4,6 +4,98 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE NOTICE'S PLACE ON MAIN (O206), O1822, O2687, SETTINGS' HUD OVER A PAUSED RIDE, OVER MAIN 57b00891 (10:41 AM MT Dec 10, 2026, clock read)
+
+One head over ff40b055bb653d0d3466f9673e872ddc4a6cf3ae (handed in 9:37 AM Dec 10), with main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c under it (main had not moved; no new join of main). The full sha is in the
+mail: this file is in the head it names. src/data/MANIFEST.json NOT moved; no stored ride moved; no carry moved
+(no file of src/ui/layouts, src/ui/carry, parts/ or the kit's made files in this head's own commits).
+
+### Joined under this head (each named to me by its owner, by full sha, ONE merge each)
+- 6d6179e7: floor reader 8's 397692f0a376b85670ed057a500f05f0afb5818f (O2215's test under my line).
+- dbed0061: the elites builder's 4ac6c8628bfd143c916c62949d764fcb1dd2e695 (O2603).
+- a6e135cf: floor reader 2's 9359c1b4ed114a3cdb491d8ddfc1b36cced71642 (O1822's red, tests/ui/binders/results-gold-apart.test.ts).
+
+### O2687 (G3's ask, 8:02 AM): `bestiary?` on `Kept.records` (cf790d70)
+src/ui/binders/g2/account.ts: the type alone grows by one optional field; no binder reads it yet. G3 lays on it.
+
+### O1822: two lines of gold in sight stand half a line apart at most (4c9b32e2 RED, 105b5f27 GREEN)
+CAUSE: where the things over Results' cut grow, the room left was shared so that two lines of gold in sight stood
+two thirds of a line apart or more (3 rooms: 0.97, 0.92, 0.75 of the upper line: the iPad at Text 125 and 150, the
+sideways phone at Text 125). CURE (src/ui/binders/results.ts, `sharedRooms`, called by `restWhole`; `growThings`
+takes a `lead`, the room over the first thing): the room left is shared alike among the room over the first thing
+and the room under each thing in sight; a room between two lines of gold takes up to half the upper line and no
+more, the others share what those leave. PICK (rule 24 (1); inside my file; no line of the plan rules how far two
+lines of words may stand apart): half the upper line.
+MEASURED on 105b5f27: my tests/ui/binders/results-near-fold.test.ts 2 of 2; floor reader 2's
+tests/ui/binders/results-gold-apart.test.ts 2 of 2 (0 rooms of two thirds of a line or more; before 3); the 132
+test files that name the results, Victory or Defeat: 132 passed, 1639 tests passed, 3 expected fail, 26 skipped;
+tsc 0. Sheet /tmp/one/nh/o1822-sheet.jpg (4 stills, each unlike the others; in the mail, not committed).
+
+### O206: where the packs' notice stands on Main (a371475d RED, 400e3620 GREEN; the lead's s2aj)
+THE NOTICE AS READ BEFORE WAS MISREAD BY ME, said plainly: the "5 kinds of file over the lettering, 16 over the
+rider" of my last mail was read with the rider's box in the FILE's measure against a notice in the PAGE's measure.
+The two are one measure on the computer alone. The test now reads the rider in the page's own measure (`onPage`:
+the unit is the page's width over the painting's box width).
+BEFORE (the binder of 105b5f27, the new judge), MEASURED: of 1080 notices on 180 bound files, 378 stood on the
+rider's picture (70 of them where a room stood free) in 34 kinds of file, 25 over the title's lettering in 7 kinds.
+CURE (src/ui/binders/main_menu.ts, `layNotice`; `MainView` and `Door` are as they were, so the scaffold builder's
+imports hold). The things of the page are the painting's own kids and every top-level element (lettering by its
+text key, pictures, the rest); the margins are the page's own (top = the highest thing's top, floor = the lowest
+control's foot or the same margin, ends = the ends of the things). The notice stands, in this order:
+ (a) at the first NAMED place that covers nothing;
+ (b) else in the free room nearest the column, a step from every thing;
+ (c) else at the named place that covers LEAST (the rider before the lettering, never a control, never a word).
+Named places: the upright phone: over the column's top by the tip's gap (tip's width, column's width, the widest
+the page leaves), then the middle of the room between the column and the thing next over it; the other windows:
+under the column (tip's width, column's width), over its top, beside the column's foot, beside its top.
+PICKS (rule 24 (1); all inside my file; plan line LR515 the window rule, SCREENS-menus.md Main):
+ 1. the order (a) (b) (c) above; 2. the rider is covered before the lettering where no room is free;
+ 3. the gap is the tip's own step, read from the file; 4. the stand-in "ART OWED" words count as things of the page
+ (they are taken out after the bind by src/app/title-art.ts, so a notice never leans on their being there).
+AFTER, MEASURED (400e3620, same judge): 237 on the rider in 28 kinds (computer 2, iPad 27, sideways phone 89,
+upright phone 119), 15 over the lettering in 3 kinds (upright phone: cannot_save_saved_not_approved, saved,
+second_tab), EACH where the judge finds no room free. tests/ui/binders/main-pack-notice.test.ts 2 of 2 (RED on
+a371475d: 1 failed of 2).
+NOT CURED, said plainly: on the phones the Resume card, VIEW VICTORY and the banner fill the page; the notice has no
+free room there in 252 of 1080 cases. A full cure needs the composing to give Main's phone files a room for the
+notice (pipeline/compose/moments, a carry): beyond this head. My pick until then: the least-covering place.
+Sheet /tmp/one/nh/notice-sheet.jpg (13 stills, each unlike every other; before and after; in the mail, not
+committed). STATED/scratch: the stills were made over a forced sample ride by one scratch line in src/app/core.ts,
+reverted at once; no file of src/app is in this head.
+
+### SETTINGS OVER A PAUSED RIDE: THE HUD UNDER THE DIM (the sample keeper's measure, 10:32 AM; dcc2f022 RED, 6c130e9e GREEN)
+A fault a player meets in the first ten minutes: Pause, Settings, the Save tab: the page showed the file's sample
+readings ("Level 21" and the rest) over the ride's own. CAUSE: src/ui/binders/settings.ts called no bindHud.
+CURE: `bindRows` calls `bindHud` where the page holds a ride (as src/ui/binders/credits.ts and pause.ts do); a file
+that holds no HUD is not touched. PICK (rule 24 (1)): the HUD stays under the dim with the ride's readings, as
+under Pause, rather than no HUD there (the carried files hold it; taking it out is a carry).
+MEASURED: tests/ui/binders/settings-hud.test.ts RED on dcc2f022 (1 failed of 1; 9 of 9 carried files said the
+sample's); GREEN on 6c130e9e (1 of 1; 0 of 9); the 23 test files naming Settings: 23 passed, 298 tests; tsc 0.
+THE SAMPLE KEEPER'S MARK is not in this head: his 88ee2759914c69ceb7fc5305e10bde0b1ae8454f stands 46 commits over
+main (54 files, src/data/MANIFEST.json among them), so I did not join it under mine. At the join his clause
+`it.fails` of tests/lands/look/pause-icons-are-the-kits.test.ts turns red BY PASSING: the mark and its row of
+tests/tools/skips.list.ts come out there (named to him and to the lead).
+THE LENT FILE: settings.ts is lent to the scaffold builder until his 649185a9 is under my line (it is not: 275
+commits over main). His lines there are the import of lined-well and one call in `bind`; mine are the import of
+`bindHud` on the line of '../bind' and four lines at the head of `bindRows`: no line of his is touched (read from the
+compare of his head against main).
+
+### LENT AND READ BY OTHERS (no file of theirs is in this head)
+- O2617 lent to floor reader 7 (the lead's yes, s2aj): his head b965de97e1ee8efd38d1acc3856a53f22b2ee27c moves my
+  title.ts, title's 12 carried files, CARRY.json, MANIFEST.json (layouts), title tests. My rule (a) at 10:23: the
+  storage-banner moment holds no rider on the upright phone at the widest text, the test's turn (the yes for
+  tests/app/title-art.test.ts came from the screens app builder). He names it to the lead.
+- O2618: floor reader 3's red cf4085f492dd1d1ca533346dbc29477c47547da1 (tests/ui/binders/main-dark-card.test.ts,
+  4 of 5 failed); the dark card is carried already in resume_panel's files, so the cure may lie in my binder alone. NEXT.
+- O2284 (his red, STATED by him on a trial tree: 39 gold words unbound: abandon_confirm 21 of 36, leave_prompt 6 of
+  12, end_run_confirm 5 of 12, restart_confirm 7 of 12) and O2659 (12 of 58 carried prompts): NEXT, once he names the sha.
+- His reads: O2115, O2218, O2283 (bindHud of bind.ts, not mine), O2373: no test of main holds them. O1821 MET (the
+  keeper closed it, rev 251); O2295 MET.
+- K1's measure of O2215: WORLD MAP's head word 3.0 px (iPad) / 3.2 px (sideways) left in the FIXED look only; STATED by him.
+- SIGHTS owed a cure: the hand-detail name's room (the app builder, 5:30 AM); Defeat's mount rows carry no picture
+  (G3, 6:51 AM); defeat_weapon_revealed ipad_t125 "Censer" one line in a two-line box (floor reader 3).
+
 ## O2418 (NEW OVER MAIN'S STORE) AND O206 (THE PACKS' NOTICE ON MAIN), OVER MAIN 57b00891 (9:36 AM MT Dec 10, 2026, clock read)
 
 One head over f3f5844a49fa0f92e01596f9d26f2787290c2133 (listed by the lead's s2ai as Screens2Remap); no join of
