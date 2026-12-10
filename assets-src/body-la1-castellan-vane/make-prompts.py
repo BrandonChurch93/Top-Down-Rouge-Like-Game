@@ -979,6 +979,24 @@ TAKES['t2_p2bannerside.png'] = 'passed-in/p2-strike-turned.png'
 WHOLE['t2_p2bannerside.png'] = P2_STRIKE_TURNED
 
 
+# THE OPEN RECOVERY'S GASP (row O1650 (1) of the list; the lead's kp21 of Dec 10, 2026, 4:45 AM MT; head-row.py, `p3-recopen-gasp`): the key's own raised head
+# with the open mouth, as it was painted before the retake of Dec 5, laid back smaller BY CODE on the key as it lies, twice in one take (0.81 and 0.79). The
+# words are those that mended this key's head on Dec 5, but for what the paste is and what the head does; each swap is checked to have found its line.
+RECOPEN_GASP = swapped(RECOPEN_MEND_2, [
+    ("FIGURES 2 AND 3 ARE A ROUGH PASTE-UP: the head of figure 1 has been cut out and laid on the body of figure 2 and on the body of figure 3.",
+     "FIGURES 2 AND 3 ARE A ROUGH PASTE-UP: in each the figure's own head, raised, with the mouth open in a gasp for breath, has been cut out and laid back on "
+     "the body at its right size."),
+    ("do not turn his face toward the viewer: it stays in side view facing right.",
+     "do not turn his face toward the viewer: it stays in side view facing right. HIS HEAD IS RAISED AND HIS MOUTH IS OPEN, exactly as pasted: the chin lifted, "
+     "the lips parted in a gasp for breath with the teeth showing, the brow drawn; do not close his mouth and do not bow his head."),
+    ("and paint a short neck that sits naturally inside the mail collar.",
+     "paint a short neck that sits naturally inside the mail collar, and where the paste left a hole or a black patch in the collar or on the far shoulder "
+     "beside the beard, paint the collar and the shoulder plate whole again."),
+])
+TAKES['t1_p3gasp.png'] = 'passed-in/p3-recopen-gasp.png'
+WHOLE['t1_p3gasp.png'] = RECOPEN_GASP
+
+
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
     have = json.load(open(path)) if os.path.exists(path) else {}
