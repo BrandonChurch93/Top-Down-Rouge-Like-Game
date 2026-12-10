@@ -4,6 +4,45 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SCENE HANDS entryForm AND strikeBeat ON THE ITEM, ROWS O2238 AND O2229 (the lead's sc58, sc59, sc60; written Dec 9, 9:21 PM MT by my clock)
+
+The words are the contract builder's, read by git show and not under this branch: src/contracts/world.ts l.984
+(entryForm) at e8842b39c2de7869da5f0c42f8ae70897e277d30 and l.1018 (strikeBeat) at
+8e47081d215cc9b95c3385c205e1af86dd51e500. Main under this branch 988badfcc1f3260a6bc346f61221a67cef699955; no merge.
+
+entryForm (O2238): RED d3de6bf349886ac7c3e1396fd40732c7d704f0d1 (2 of 2 fail; tsc 0), the cure
+1a04d008e03ac0b5953b059792dc47b759a2fc1a.
+- src/scenes/level/kinds.ts l.503, DrawItem.entryForm; src/scenes/level/model.ts l.5184 to l.5190 (wallMarks).
+- tests/scenes/level/entry-form.test.ts, 2 cases, 2 pass. MEASURED with it: 30 files, 273 passed.
+
+strikeBeat (O2229): RED 40d8cf0d93c863f64225ad9881153c0487fb1fc8 (2 of 2 fail; tsc 0), the cure
+d851211f409d121424a985d59f73053e4c12245c.
+- src/scenes/level/kinds.ts l.511, DrawItem.strikeBeat; src/scenes/level/model.ts l.5640 to l.5649 (hazard);
+  the line and the edges carry it by lineOf (model.ts l.3157).
+- tests/scenes/level/strike-beat.test.ts, 2 cases, 2 pass. MEASURED with it: 51 files, 397 passed.
+
+For both: tsc 0 (MEASURED). `npm run parts -- --check` PASS (MEASURED). src/data/MANIFEST.json does not move
+(MEASURED: 4 paths over 3d5c50d3, kinds.ts, model.ts and the two tests). No ride is stored. The whole list, the
+build, the stills and the stored rides: NOT RUN (disk 1,255 MB, under the lead's 1,600).
+
+PICKS (rule 24, inside my files):
+1. The two rules' fields (EntryMarks.form, Hazard.strikeBeat; src/sim/contract/types.ts at 8e47081d l.2027 and
+   l.1625) are not under this branch: the scene reads each off its owner by name, a string or nothing, a number
+   or nothing (model.ts l.5188, l.5647). To undo once the fields are under this branch: the two casts.
+2. A call read from a module's bag (model.ts wallMarks, the two readings below the contract's word) says no
+   entryForm: the bags hold no form. To undo: nothing to undo; the readings go the day every module writes the word.
+3. A shot's item says no strikeBeat (world.ts l.1018: "kinds hazard and warning"). To undo: the `!shot` at
+   model.ts l.5646.
+4. A boss's spawn mark (a hazard listed with the look `entry`, model.ts hazard) says no entryForm: it is no
+   call's mark and the word is written with a call's marks (types.ts at 8e47081d l.2019). To undo: one line there.
+
+WHAT A PLAYER SEES: nothing new yet. No maker writes either number or word yet (STATED by the contract
+builder), and no painter reads them yet. With a maker and the marks' painter: a call's entry marks in the form
+of its land's card, and the sign of the beat on a slab that strikes second.
+
+A FAULT OF MINE, NAMED AND CURED (9:17 PM): a probe by `npx vite-node` drew 116 MB into ~/.npm (free 1,141 MB,
+under 1,200); ~/.npm/_npx/f2342a4b64a2bc92 and ~/.npm/_cacache removed, free 1,257 MB. No tracked file touched.
+
 ## THE SHATTER OF THE FROSTFIRE MAELSTROM HAS AN ITEM (the effects' painter's ask of Dec 9, 8:37 PM MT; the lead's sc58, sc59; written Dec 9, 9:12 PM MT by my clock)
 
 The lead's sc58: "The effects painters ask on the shatter is yours to answer to him"; sc59: he writes its row, R214.
