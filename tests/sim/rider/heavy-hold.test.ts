@@ -15,9 +15,21 @@
 // builder's mail of Dec 5, 2026, 6:49 AM MT). The Golem is put by the enemies' own spawn:
 //   LAID    on the knight's very place, and the stick is held from the next tick;
 //   WALKED  three halves of an EscapeGap off, with a crowd of the land's small carriers in a ring between;
-//           the knight stands until the Golem's body circle holds his place and its walk brings it no
-//           nearer, and the stick is held from then (a Golem his own weapons knock off his place again is
-//           waited for until it walks back: the stick is never held with its circle clear of his place).
+//           the knight stands until the Golem's walk has brought it onto him and brings it no nearer, and
+//           the stick is held from then (a Golem his own weapons knock off him again is waited for until
+//           it walks back: the stick is never held with its circle clear of him).
+// WHERE A WALK ENDS (the keeper's row O969; the lead's ruling of Dec 10, 2026, 8:47 AM MT, "the chase ends at
+// touch ... the touch itself stays as ENEMIES-behaviours.md l.27 has it"; the enemies' builder's mail to me of
+// 3:35 PM MT that day): a chasing body takes no stride while its circle is on the knight's hurt circle, so
+// the Golem that walks no longer comes to stand on his very place: it stands at the touch, its circle over
+// the rim of his body circle (`rider_hurt_radius_L` is the smaller of his two, l.27). The WALKED case waits
+// for that touch, by the measure the enemies' own `touching` makes (the centres no farther apart than the
+// Golem's radius and `rider_hurt_radius_L` together, compared by their squares), and the LAID case keeps
+// the Golem's circle over his very place. On the rules before that ruling the Golem walks on through the
+// touch to his place, and the wait goes on till its walk brings it no nearer: the test reads either.
+// PICK (the lead's order of Dec 5 says "he walks there through a crowd" and names no distance at which the
+// walk is over; rule 24, my file): the touch of l.27, since the walk of the rules ends there. To undo: `hold`
+// below is the Golem's radius in both cases.
 // His health is filled before each tick (no ride ends in his death); an overlay is answered as the bed's
 // rider answers it and is no tick of the ride. The stick: eight ways, an eighth of a turn apart.
 //
@@ -42,6 +54,7 @@ vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 const TWO = 1 + 1;
 const BODY = data.number('rider_body_radius_L');
 const HELD = data.number('rider_heavy_block_mult');
+const HURT = data.number('rider_hurt_radius_L');
 const FROM_DAMAGE = data.number('EscapeGap') / TWO;
 /** The ways of the stick: an eighth of a turn apart. */
 const EIGHT = TWO * TWO * TWO;
@@ -63,7 +76,7 @@ function whereOf(): { code: string; level: ReturnType<typeof levelId> } {
 interface Rode {
   /** How the Golem stands against the mount (stand.ts). */
   stand: string;
-  /** The tick the stick was first held, the Golem's circle holding his place, or -1; how far its centre lay from his place then. */
+  /** The tick the stick was first held, the Golem's circle holding his place (LAID) or standing at his touch (WALKED), or -1; how far its centre lay from his place then. */
   heldAt: number;
   heldOff: number;
   /** The ticks of the stick until his circle was clear of the Golem's, or -1 where it never was. */
@@ -96,6 +109,14 @@ function ride(seed: number, way: number, walked: boolean): Rode {
   } else golem = spawn(HEAVY, o.x, o.y);
   const reach = BODY + golem.radius;
   const off = (): number => Math.hypot(state.rider.pos.x - golem.pos.x, state.rider.pos.y - golem.pos.y);
+  /** How near the Golem's centre must lie for the stick to be held: over his very place (LAID), at his touch (WALKED). */
+  const hold = walked ? golem.radius + HURT : golem.radius;
+  /** The Golem's centre within `hold` of his place, by the squares, as the enemies' `touching` compares them. */
+  const holds = (): boolean => {
+    const dx = golem.pos.x - state.rider.pos.x;
+    const dy = golem.pos.y - state.rider.pos.y;
+    return dx * dx + dy * dy <= hold * hold;
+  };
   const rode: Rode = {
     stand: standOf(state, golem), heldAt: -1, heldOff: Infinity, outTicks: -1, stillTicks: 0, leastShare: Infinity,
     limit: TWO * Math.ceil(reach / (stride * HELD)),
@@ -106,11 +127,11 @@ function ride(seed: number, way: number, walked: boolean): Rode {
     sim.step(state.run.overlay !== null ? bed.inputs(state) : inputs);
     return state.clock.tick > tick && state.run.overlay === null;
   };
-  // The wait: he stands until the Golem's circle holds his place.
+  // The wait: he stands until the Golem's circle holds his place (LAID) or stands at his touch (WALKED).
   const patience = ctx.ticks(PATIENCE_S);
   for (let i = 0; i < patience && state.run.end === null && !golem.gone; i++) {
     const was = off();
-    if (was <= golem.radius) {
+    if (holds()) {
       rode.heldAt = state.clock.tick;
       rode.heldOff = was;
     }
@@ -119,7 +140,7 @@ function ride(seed: number, way: number, walked: boolean): Rode {
     if (!step([{ type: 'steer', x: 0, y: 0 }])) continue;
     if (rode.heldAt >= 0 && !(off() < was)) {
       // A hit of his own weapons may knock the Golem off his place again: the wait goes on until it walks back.
-      if (off() > golem.radius) {
+      if (!holds()) {
         rode.heldAt = -1;
         continue;
       }
@@ -128,7 +149,7 @@ function ride(seed: number, way: number, walked: boolean): Rode {
       break;
     }
   }
-  if (!(rode.heldOff <= golem.radius)) rode.heldAt = -1;
+  if (!holds()) rode.heldAt = -1;
   if (rode.heldAt < 0) return rode;
   // The stick, held one way.
   const stick: InputBody[] = [{ type: 'steer', x: Math.round(Math.cos(way) * STEER_GRID) + 0, y: Math.round(Math.sin(way) * STEER_GRID) + 0 }];
@@ -146,7 +167,7 @@ function ride(seed: number, way: number, walked: boolean): Rode {
 }
 
 for (const walked of [false, true]) {
-  describe(`a Heavy whose body circle holds the knight's place, ${walked ? 'WALKED there through a crowd' : 'LAID there'}: the knight rides out, on the real step`, () => {
+  describe(`a Heavy whose body circle ${walked ? 'stands on the knight, WALKED there through a crowd' : 'holds the knight\'s place, LAID there'}: the knight rides out, on the real step`, () => {
     for (const seed of BED_SEEDS) {
       it(`seed ${seed}: by each of the eight ways of the stick he is clear of its circle within the named ticks, and moves on every tick of them`, () => {
         const say: string[] = [];
