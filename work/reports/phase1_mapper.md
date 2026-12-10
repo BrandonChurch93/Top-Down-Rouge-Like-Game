@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 7:14 PM MT, Dec 9: REV 223 handed in; the eighteenth cut of LAND1 and the addenda lines of kit/PROGRESS.md handed in: a62b592836147b8b3adfebe61f1bef829d073651
+
+- REV 223, the landing rev of round A and round B1 of T62 together: 931ea0b36d95787fbc16febf851b584b5b4df105 on `agent/phase2-map`, handed in 7:04 PM MT. Its counts are on its page (MEASURED by the script that wrote it). My own list NOT RUN on it; no whole run.
+- A FAULT OF MINE in rev 223, found by me after the push of 7:03 PM MT and mended by a second commit before the hand-in: the page said my own list was run on the rev's commit; it was not. Five asserted replacements; said in the hand-in.
+- THE EIGHTEENTH CUT, 157386585e20b86a39996cfbba205b43fdfa7b87, `work/LAND1.md` alone, on main c0a13e39 (pushed 7:10 PM MT). MEASURED by its script: the eleven bodies of Land 1 stand painted in the pack `la1`, out of the list that waits and `built` in the register, as on main 988badfc; the pack 45 looks, frame for frame as before; the register built 266, fallback 11, stand-in 2033.
+- THE ADDENDA LINES, a62b5928, `kit/PROGRESS.md` alone (pushed 7:12 PM MT): 046 to 052 each by the landing that brought it (MEASURED by `git log --first-parent --diff-filter=A`, the names alone); rule 2 of addendum 051 by three clauses of `tests/sim/rider/let-go.test.ts`, read on main c0a13e39 and NOT RUN by me.
+- PICK 1, with its reason: one fetch of 27 named blobs of main c0a13e39 (2,993,421 bytes), since the cut reads the pack's file and the files of `src/world` and `src/scenes` and my clone held none of the 27; `.git` 15,452 MB before and after by `du`; free disk 1,321 MB after. Nothing deleted, no new tree.
+- PICK 2, with its reason: `parts/PARTS.json` of main 29327d4d read from the host by `gh api`, its hash by `git hash-object` equal to the tree's blob: a second fetch of that one blob by its sha failed ("did not send all necessary objects"), and a failed fetch is no reading.
+- PICK 3, with its reason: the cut says NOT RUN of my own list on this main and names the floor readers' whole test as STATED by the two landing commits' messages; my one tree is of `agent/parts`, which does not hold this main.
+- PICK 4, with its reason: `kit/PROGRESS.md` is brought up in the addenda alone and says so in its first new line; the other sections were the scribe's and stand as update 37 left them after T55. To write them from mails I did not get would be a guess.
+- NOT DONE: rev 224, the mails of 5:17 PM MT on (rows O2440 to O2468 given or reserved); the page of it is next.
+
 ## 6:56 PM MT, Dec 9: THE PARTS' TEST BESIDE AN OWNER'S TABLE OF STRUCK LINES, cured and handed in: 5d23f2cfd2aa82572275bfac1b939f24ac163bdb; rev 223's page in the making
 
 - THE FAULT, mine, found by the second screens' helper and not by me (his word through the look sample's keeper, 6:39 PM MT, STATED): the first `parts/struck/<owner>.tsv` that any owner writes turned `tests/tools/parts.test.ts` red at "never moves a state", which asked that every part of a fresh register be a stand-in; a line a table says built comes built by the script.
