@@ -59,11 +59,13 @@ import * as windowRule from '../../src/ui/window-rule';
 /**
  * The time one ride of this file may take, in milliseconds, and the rides of its road: numbers of this file's
  * own and no numbers of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for a test that
- * rides the real loop). The road is ridden once, before the tests, and each test reads what it left.
+ * rides the real loop). The road is ridden once, before the tests, and each test reads what it left: its
+ * limit is one ride's for each of its rides, written as a plain whole number, as the folder's own rule reads
+ * a limit (tests/capture/time-limits.test.ts), and held to that product by a test below.
  */
 const RIDE_LIMIT_MS = 240_000;
 const RIDES = 3;
-const ROAD_LIMIT_MS = RIDE_LIMIT_MS * RIDES;
+const ROAD_LIMIT_MS = 720_000;
 vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: ROAD_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -312,6 +314,7 @@ describe('a player\'s road from a first launch: a ride won, what its gold buys, 
     expect(SECOND).toBeDefined();
     expect(SECOND).not.toBe(FIRST);
     expect(road.rides.length).toBe(RIDES);
+    expect(ROAD_LIMIT_MS).toBe(RIDE_LIMIT_MS * RIDES);
   });
 
   it('a save that holds nothing opens on the Title of a first ride, and RIDE begins the first ride\'s level on the config\'s seed with nothing bought', () => {
