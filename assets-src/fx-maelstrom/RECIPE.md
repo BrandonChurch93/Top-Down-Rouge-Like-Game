@@ -30,3 +30,18 @@ MEASURED by the sheet's script before a leaf was written (it breaks otherwise; `
 ## What a fresh eye would fault (no number until the comparison sets exist)
 
 In the record: work/reports/effects_painter.md, the entry of Dec 9, 2026 (FX35).
+
+## The two rings on the game's own page, before and after the look left the list of looks that wait (Dec 10, 2026; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+- `rings_moments.mjs`, `rings_cells.py`, `rings_sheet.py` (their heads say what each picks and proves). `proof/`: four leaves "Dusk Knight - The Frostfire Maelstroms two rings on the games page, before cf3bde65 and after 8bbbfb42, <window> - main 57b00891 - <W>x<H>.jpg", `maelstrom-rings.measures.json`, and the moments of each window (`maelstrom-rings.<window>.moments.json`).
+1. A ride a window: `node assets-src/fx-curse/rooted_ride.mjs --weapon frostfire_maelstrom --level LA1.1 --window <wide|ipad|phoneUpright|phoneSideways> --until 3000 --out out/work/rooted/mael`.
+2. Its moments: `node assets-src/fx-maelstrom/rings_moments.mjs --level LA1.1 --window <w> --until 3000 --scan out/work/rooted/mael/frostfire_maelstrom-la1-1-<w>.scan.json --out out/work/rooted/mael/<w>.moments.json`.
+3. The cells, once on the tree before (checked out and clean; the page is rebuilt from the tree checked out) and once on the tree after: `python3 assets-src/fx-maelstrom/rings_cells.py out/work/rooted/mael/<w>.moments.json --replay out/work/rooted/mael/frostfire_maelstrom-la1-1-<w>.json --out out/work/rooted/mael/<before|after>`, one window a call, one page job at a time.
+4. `python3 assets-src/fx-maelstrom/rings_sheet.py --before <dir> --after <dir> --before-head <sha> --after-head <sha> --main <sha> --page "<the two pages>" --out assets-src/fx-maelstrom/proof`.
+
+PICKS: rings_moments.mjs l.22 to 23 (INTO, SHATTERS, APART, SHATTER_AFTER); rings_cells.py l.27 to 28 (PAST, SHATTER_CELL); rings_sheet.py l.38 to 40 (LABEL, GAP, WITHIN).
+
+What a fresh eye would fault (by the kinds of kit/FAULTS.md; no number): a young ring is drawn over the knight and hides his horse and legs (parts pass through each other; the scene's order, asked); the ice ring is one even bright hoop (flat or plastic material); the shatter is not seen on the game's page (the rules sent no beat of it on land 1 level 1 in 3,000 steps, nor on level 5 in 9,000).
+

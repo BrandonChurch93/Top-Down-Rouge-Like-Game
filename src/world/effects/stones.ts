@@ -78,7 +78,7 @@ export const STONE_LIGHT_FRAMES = { bolt: `${BELL_PART}/bolt`, strike: `${BELL_P
  * that Area scales them with the hit and no length in L is typed.
  */
 export const STONE_TRACE = {
-  /** l.32: the lengths the trace is broken into. PICK, not the draft's: each is the bell's WHOLE bolt drawn small, not a third of it (a sink cuts a picture from its foot alone, src/contracts/world.ts l.775). */
+  /** l.32: the lengths the trace is broken into. PICK, not the draft's: each is the bell's WHOLE bolt drawn small, not a third of it (a sink cuts a picture from its foot alone, src/contracts/world.ts, the word `cutFoot` of WorldSink.picture). */
   bits: 3,
   /** l.33 (0.2 L at the data's radius): one length, as a share of the hit radius. */
   bitOfHit: 0.8,
