@@ -1073,7 +1073,7 @@ export function createCore(options: CoreOptions): Core {
 
   /**
    * The ride a state holds, as the menus tell a saved ride (src/ui/binders/fixtures/account.ts, SavedRun):
-   * where it stood, its wave clock, what it carries in the order of its slots, each by the item its slot is
+   * where it stood, its wave clock, what it carries in the order of its slots, each by the item it is
    * shown by under Pause (src/ui/item-art.ts), and what an Abandon keeps of it: the death share of the gold
    * collected, rounded down once, as the rules' field pays an End the run (src/sim/field/index.ts `settleRun`;
    * exact-rules l.103, G6: "saved Abandon uses gold in the saved checkpoint"; SCREENS-menus.md l.579).
