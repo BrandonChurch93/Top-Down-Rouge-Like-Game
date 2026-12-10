@@ -3,6 +3,73 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 19: THE HOLD OF A FROZEN GIANT IS HELD TO THE FREEZE THAT LAID IT (Dec 9, 2026; written 8:35 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. A small piece: it closes the
+line pieces 13 to 18 carried as UNKNOWN, "which weapon of the bed's freezes", and ties LR67's hold to its
+cause. Heard since piece 18 (the keeper, 8:29 PM): row Q (the Slam's gap from where it is told) is O2484.
+
+### What the sha holds
+
+- `tests/lands/la7/giant-loop.test.ts`, 130 tests as before, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. No test added: two that stood ask one thing more.
+- The ride now keeps each freeze laid on the giant (the event `statusLaid`, status freeze, the giant's
+  id): its tick and the weapon that laid it.
+- Held on all 18 rides (three giants, NEAR, FAR and ROUND, two seeds), in the test of each ride that holds
+  LR67 (LEAD-RULINGS.md l.93): the stretches the giant stood held (Enemy.stunUntil, the weapons' clock)
+  begin each on the tick a freeze was laid on it, one for one and in order. So a rest, a recovery or an
+  opening is let run long only where a weapon's freeze is the cause, and a freeze laid that held nothing
+  fails too.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-loop.test.ts` | 130 passed, 14.83 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 12 files, 400 passed, 2 expected fail (D1, D2), 98.26 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites, 1 | the Frost Horn's freeze left out of the ride's list in the file, the file run, the file put back | 1 failed, 129 passed |
+| the test bites, 2 | a stretch broken at a gap of two ticks in the file, the file run, the file put back (`cmp` same) | 5 failed, 125 passed |
+
+The two bites were run before the three PICK lines of the file's head (a comment, no code) went in;
+every other row was run again after them, on the file as handed.
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`)
+
+| Giant | Way | Seed | Held, ticks (first to last) | Laid by |
+| --- | --- | --- | --- | --- |
+| Pack Flanker | NEAR | 20261202 | 2484 to 2506 | longbow |
+| Swarmer | FAR | 20261202 | 242 to 264 | longbow |
+| Pack Flanker | FAR | 20261202 | 241 to 263; 1352 to 1374 | longbow; longbow |
+| Heavy | FAR | 20261202 | 244 to 266; 2054 to 2076 | longbow; frost_horn |
+| Pack Flanker | ROUND | 20261202 | 419 to 441 | longbow |
+
+- Seven freezes on five rides, each a stretch of 23 ticks, six laid by the longbow and one by the Frost
+  Horn. The other 13 rides laid none and held none: all six of NEAR's and ROUND's but one each, and every
+  ride of seed 20261203.
+- So the hold is met on one seed only. On the other the test asks that nothing held the giant, and that
+  is all it can ask there.
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file's head)
+
+- The cause is read of the event `statusLaid`, not of the weapons' own state: the event is what a screen
+  and the sound are given, so the test holds what a player is shown.
+- The length of a freeze is not asked here (its number is the weapons' owner's to hold); only that each
+  hold begins at one.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: a ride of seed 20261203 that freezes a giant; a knight who turns while riding; a better rider
+  round the Slam (O2484).
+- NOT MEASURED on a ride: the Pounce Chain's far slot (186 ticks).
+- Parked as before: D1 (O2359; the cure is 807f9be3, not named for my round yet), D2 (the lords'
+  915f2457, not taken yet), the lure and runner todos, O1380 step 3, E3 and E4, the wide window, the open
+  cue (O2473), O2435, O2476, O2484, the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 18: THE SLAM COME ROUND FROM THE FRONT, CARD AFTER CARD (Dec 9, 2026; written 8:25 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`

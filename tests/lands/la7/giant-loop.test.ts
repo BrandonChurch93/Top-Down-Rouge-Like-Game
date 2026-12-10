@@ -17,7 +17,10 @@
 //     hold"; "During a tell or a strike ... the attack's timing does not change". The knight of these rides
 //     bears the bed's weapons, and one of them freezes: a rest, a recovery or an opening in which the giant
 //     stood under a freeze (Enemy.stunUntil, the weapons' clock) is held to be no shorter than its time and
-//     longer by no more than the ticks so stood; every other one is held to the tick.
+//     longer by no more than the ticks so stood; every other one is held to the tick. Each stretch so
+//     stood is held to begin on the tick a weapon laid a freeze on the giant (the event statusLaid). PICK
+//     (LEAD-RULINGS.md l.93 names the Freeze, not where a test reads it): the cause is read of the event,
+//     which is what a screen and the sound are given; the freeze's length is the weapons' owner's to hold.
 //
 // THE FIGHTS are asked of the data: the land's first level whose list of fights holds a giant made of each of
 // the three behaviours.
@@ -195,6 +198,8 @@ interface Ride {
   other: Record<string, number>;
   /** The ticks at whose end the giant stood under a freeze or a stun of the weapons' (Enemy.stunUntil). */
   held: number[];
+  /** The freezes laid on the giant (the event statusLaid): the tick and the weapon that laid it. */
+  froze: { tick: number; weapon: string }[];
   /** A weapon's plain amounts: of its blows on the giant while nothing was open, cut by no guard (critical ones under their own name). */
   plain: Record<string, number[]>;
   /** The knight's blows on the giant while the fight said open before the step and after it. */
@@ -227,7 +232,7 @@ function away(state: State, giant: Vec): Vec {
 function ride(g: Giant, where: Where, seed: number, keepL: number | 'round'): Ride {
   const { sim, bed, cap } = begin({ level: where.level, atS: where.atS }, seed);
   const state: State = sim.state;
-  const out: Ride = { kind: g.kind, keptL: keepL, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], strange: [], other: {}, held: [], plain: {}, blows: [], apart: [], said: [], ended: 'cap' };
+  const out: Ride = { kind: g.kind, keptL: keepL, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], strange: [], other: {}, held: [], froze: [], plain: {}, blows: [], apart: [], said: [], ended: 'cap' };
   let id = -1;
   while (state.run.end === null && out.steps < cap) {
     hands(state, id);
@@ -260,6 +265,7 @@ function ride(g: Giant, where: Where, seed: number, keepL: number | 'round'): Ri
       if ((e.type === 'bossKilled' || e.type === 'bossEscaped') && id >= 0) over = true;
       if (id < 0) continue;
       if (e.type === 'bossOpen' && e.fight === where.fight) out.said.push({ tick, open: e.open });
+      if (e.type === 'statusLaid' && e.id === id && e.status === 'freeze') out.froze.push({ tick, weapon: e.weapon });
       if (e.type === 'enemyHit' && e.id === id && e.source !== 'enemy') {
         const key = `${e.weapon ?? '(no weapon)'}${e.kind === undefined ? '' : ` ${e.kind}`}${e.crit ? ' critical' : ''}`;
         if (!openWas && !openIs && e.guarded !== true) {
@@ -318,6 +324,9 @@ function ride(g: Giant, where: Where, seed: number, keepL: number | 'round'): Ri
 }
 
 const RIDES = new Map<string, Ride>();
+
+/** The first tick of each stretch the giant stood held. */
+const heldFrom = (r: Ride): number[] => r.held.filter((t, i) => i === 0 || r.held[i - 1] !== t - 1);
 
 /**
  * l.142 and `open_bonus_giant`, asked of a ride: each blow of the knight's in the opening's own time, of a
@@ -381,6 +390,8 @@ describe.each(GIANTS.map((g) => ({ g, where: whereOf(g.kind) })).map((x) => ({ .
       expect(r.ended).toBe('loops');
       expect(r.strange).toEqual([]);
       expect(r.attacks[0]?.told ?? -1, 'LR108: the first tell, no sooner than the entry\'s end').toBeGreaterThanOrEqual(r.fought + ENTRY);
+      // LR67's hold is a weapon's freeze: each stretch the giant stood held begins on the tick one was laid on it.
+      expect(heldFrom(r), 'the stretches held, against the freezes laid').toEqual(r.froze.map((f) => f.tick));
       expect(r.attacks.length).toBeGreaterThanOrEqual(LOOPS * PLACES);
       for (const a of r.attacks.slice(0, LOOPS * PLACES)) {
         expect(a.struck, `the ${a.name} told at tick ${a.told}: its strike`).toBeGreaterThan(a.told);
@@ -582,6 +593,8 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
       expect(r.ended).toBe('loops');
       expect(r.strange).toEqual([]);
       expect(r.attacks[0]?.told ?? -1, 'LR108: the first tell, no sooner than the entry\'s end').toBeGreaterThanOrEqual(r.fought + ENTRY);
+      // LR67's hold is a weapon's freeze: each stretch the giant stood held begins on the tick one was laid on it.
+      expect(heldFrom(r), 'the stretches held, against the freezes laid').toEqual(r.froze.map((f) => f.tick));
       const loops = loopsOf(r);
       expect(loops).toHaveLength(LOOPS);
       for (const [i, loop] of loops.entries()) {
