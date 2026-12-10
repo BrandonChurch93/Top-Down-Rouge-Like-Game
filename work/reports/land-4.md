@@ -36,7 +36,7 @@ ride stands still, so the giant ends its attack on the same ground again and aga
 rest of its site, is what the next one meets. UNKNOWN: which solid refused the Golem's six (the crest of its own
 ridge before, or the ring's wall): not asked. UNKNOWN: the same counts under a knight who moves (no bot ride made).
 
-NOT RUN: the whole `npm test`; the wide run of this morning's list on this tree (the file adds a test and moves
+NOT RUN: the whole `npm test`; the wide run of 6:20 PM's list on this tree again (the file adds a test and moves
 no code); any bot ride. NOT HANDED IN: the head still holds the Courtier's red that comes with fac5da5b (the
 section below); it goes with D5 over the main that holds round B.
 
