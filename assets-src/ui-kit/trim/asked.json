@@ -212,6 +212,50 @@
         }
       }
     },
+    "kit/icon.banish.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.banish.png",
+      "of_sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+      "from": [
+        72,
+        72
+      ],
+      "scale": 1.0833333333333333,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "level_up/hand_fallback_only_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          78
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          78
+        ]
+      ],
+      "size": [
+        78,
+        78
+      ],
+      "rows": {
+        "icon.banish": {},
+        "icon.banish.light": {}
+      }
+    },
     "kit/icon.castle.png": {
       "take": "original/takes/icon_castle_t2.png",
       "take_sha256": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
@@ -342,6 +386,94 @@
       ],
       "rows": {
         "icon.crossed_swords": {}
+      }
+    },
+    "kit/icon.hold.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
+      "of_sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+      "from": [
+        61,
+        75
+      ],
+      "scale": 1.04,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "banish_confirm/banish_carried_not_approved_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          61,
+          64
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          75,
+          78
+        ]
+      ],
+      "size": [
+        64,
+        78
+      ],
+      "rows": {
+        "icon.hold": {},
+        "icon.hold.light": {}
+      }
+    },
+    "kit/icon.reroll.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+      "of_sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+      "from": [
+        69,
+        65
+      ],
+      "scale": 1.2923076923076922,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "chest/chest_summary_one_upright_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          69,
+          90
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          65,
+          84
+        ]
+      ],
+      "size": [
+        90,
+        84
+      ],
+      "rows": {
+        "icon.reroll": {},
+        "icon.reroll.light": {}
       }
     }
   },

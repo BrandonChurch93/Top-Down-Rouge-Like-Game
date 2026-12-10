@@ -85,7 +85,8 @@ describe('the five pictures a judged window draws larger than they were cut, pai
   it('have a plan, written from the measure: the five the lead names and no other, each with its kept take', () => {
     expect(Object.keys(REDRAW).sort()).toEqual(FIVE);
     expect(asked?.redrawn, `${SRC}/${ASKED} holds no plan of them (run pipeline/art/ui_kit.trim.mjs)`).toBeDefined();
-    expect(Object.keys(asked!.redrawn!).sort()).toEqual(FIVE.map(fileOf).sort());
+    // (KIT 136: and the three made again larger by code of the record's own picture, with no take; their clauses stand below.)
+    expect(Object.keys(asked!.redrawn!).sort()).toEqual([...FIVE, ...THREE].map(fileOf).sort());
     for (const name of FIVE) {
       const a = asked!.redrawn![fileOf(name)]!;
       expect(Object.keys(a.rows), `${name}: the one row that draws its file`).toEqual([name]);
@@ -166,6 +167,7 @@ describe('the five pictures a judged window draws larger than they were cut, pai
     for (const [name, row] of Object.entries(parts)) {
       const before = bare.register.parts[name]!;
       // A row whose picture is not painted again is the row it was, whole, and ships the file it shipped.
+      if (ROWS_OF_THREE.includes(name)) continue; // (held by their own clause, below)
       if (!FIVE.includes(name)) {
         // (but for the words of its rim: the build without the five holds no rims, a rim being made of the track as shipped;
         // and but for the shape of today, which a row with a rim ships no more: `asRimmed`)
@@ -379,7 +381,9 @@ describe('the three tools of the hand a judged window draws larger than they wer
       expect(row.take, `${name}: no take`).toBeUndefined();
       expect(row.from, name).toBe(a!.of);
       expect(made.register.originals[a!.of], name).toBe(a!.of_sha256);
-      const frame = pack.frames[`${name}/whole`]!;
+      // (A light copy lays its icon's file and has no frame of its own in the pack.)
+      expect(pack.frames[`${name}/whole`] === undefined, `${name}: a frame of its own in the pack`).toBe(name !== icon);
+      const frame = pack.frames[`${icon}/whole`]!;
       expect(frame.from, `${name}: the pack's frame`).toEqual([a!.of]);
       expect([frame.w, frame.h], name).toEqual(a!.size);
       expect(pack.originals[a!.of], name).toBe(a!.of_sha256);

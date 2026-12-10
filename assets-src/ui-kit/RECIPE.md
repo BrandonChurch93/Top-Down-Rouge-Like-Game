@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 136, THE HAND'S THREE TOOL ICONS MADE AGAIN LARGER BY CODE, OF THE RECORD'S OWN PICTURE (written 11:29 AM MT by the clock, Dec 10, 2026); nothing generated, no take, no model called
+
+The keeper's row O1401 and the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT ("take the next open row of the kit ... among them the light icons of the spent tools under O1401"). Three of the eleven pictures of that row: `icon.reroll`, `icon.hold`, `icon.banish`, each with its light copy on a spent tool (one file for the two). The other eight wait for Phase 3 by the lead's ruling of Dec 5, 2026, 5:03 AM MT, (c); `card.frame.default` wants a larger painting of its corners and is NOT made here.
+
+MEASURED before, by `node pipeline/art/ui_kit.trim.mjs --where` (the game's own composer, the four judged windows at the page's own Text size): reroll 69 x 65 drawn at up to 1.2923 times its cut (1179 x 2556, chest/chest_summary_one_upright_phone), hold 61 x 75 at 1.04 (2556 x 1179, banish_confirm/banish_carried_not_approved_sideways_phone), banish 72 x 72 at 1.0833 (2556 x 1179, level_up/hand_fallback_only_sideways_phone). The red's output: `red/KIT 136 the hand's three tool icons drawn larger than cut in the judged windows, on 2760dd4e, before the cure.txt`.
+
+MADE BY CODE, A PICK OF MINE (the order of Dec 5, 5:03 AM MT, (a): "The same design: silhouette, colours, light from the same side; a player must not tell the new from the old but by its sharpness"): each is a flat shape of one ink, and its whole design is its edge. A take of a line icon is told from the old by the width of its stroke; the record's picture enlarged is not. `pipeline/art/ui_kit.trim.mjs` `ENLARGE` names the three; their rows of `trim/asked.json` `redrawn` say `by_code` and name no take; `redrawn/make.py` (its head, BY CODE) enlarges the record's whole canvas once with Lanczos to the plan's size and steepens the alpha about its half by the least gain at which the made picture holds no more soft px (neither clear nor whole) than the record's times the scale of its height. No colour is touched after the enlarging.
+
+MEASURED after, the script's own lines: reroll 90 x 84, gain 1.364014, 459 soft px in the record's and 589 in the made picture, laid on the record's: shape 0.9951, colour 1.52 of 255; hold 64 x 78, gain 1.299072, 371 and 357, shape 0.998, colour 0.98; banish 78 x 78, gain 1.205078, 607 and 657, shape 0.9974, colour 1.88. `node pipeline/art/ui_kit.trim.mjs --check`: "8 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 115908 places the page gives a picture of the kit compared with them and with the record's: no box moved, whole".
+
+THE PLAN WAS WRITTEN FOR THE THREE ALONE: `node pipeline/art/ui_kit.trim.mjs --only kit/icon.banish.png kit/icon.hold.png kit/icon.reroll.png` (`--only` takes a row of `redrawn` too since this rev); no other row of the plan moved. A whole making of the plan on this main would move two rows of others (kit/plate.boss_name.png, kit/panel.frame.webp), which `--check` names and holds as no fault.
+
+NOT APPROVED: the three are working pictures; Brandon has not seen them. Each row's status is `not approved` (the record's rows said `not judged`).
+
 ## KIT 134, THE SAVED RUN'S LAND ON ITS CARD: SEVEN COPIES OF THE APPROVED KEY PICTURES OF THE LANDS, REDUCED TO THE CARD'S SIZE (written 9:36 AM MT by the clock, Dec 10, 2026); nothing generated, no take, no model called by this build
 
 The keeper's row O2616 and the lead's yes of Dec 10, 2026, 7:54 AM MT (kt38). The paintings at their own size do not fit beside the menus' pictures (seven of 1672 x 941 are 44.1 MB loaded; the ledger of picture memory counts the menus' pictures together), so what is built is my pick of 8:09 AM, not answered when this was written: card-size copies for the one place whose code names a land past the first, the saved run's land on the Resume card and on its panel (src/ui/binders/resume_panel.ts `showLand`).

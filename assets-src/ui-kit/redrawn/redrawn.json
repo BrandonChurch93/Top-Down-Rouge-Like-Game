@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool's file, untouched) for the record's picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take's width over its height against the record's. `tone`: where the made picture's colours were set to the record's, the one rule laid on every pixel (`rule`: for each channel of the record, the weights of the made picture's red, green and blue and a constant), the mean of the shape before and after and the record's, and the mean difference from the record before and after, of 255. `same`: how near the made picture stands to the record's, laid on it at the record's size: `shape`, the px both draw over the px either draws; `colour`, the mean difference of a channel where both are whole, of 255. `mask`: the well of a track, read on the made picture by the record's measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the made file's px. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
+  "note": "Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool's file, untouched) for the record's picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take's width over its height against the record's. `tone`: where the made picture's colours were set to the record's, the one rule laid on every pixel (`rule`: for each channel of the record, the weights of the made picture's red, green and blue and a constant), the mean of the shape before and after and the record's, and the mean difference from the record before and after, of 255. `same`: how near the made picture stands to the record's, laid on it at the record's size: `shape`, the px both draw over the px either draws; `colour`, the mean difference of a channel where both are whole, of 255. `mask`: the well of a track, read on the made picture by the record's measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the made file's px. A row with no `take` (`by_code`) is made of the record's own picture by code and of nothing else: `gain`, how far its enlarged edge was steepened about its half; `soft`, the px neither clear nor whole of the record's and of the made picture. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
   "rows": {
     "kit/bar.escape.track.png": {
       "take": "original/takes/bar_escape_track_t1.png",
@@ -309,6 +309,68 @@
         "cut_px": 16
       }
     },
+    "kit/icon.banish.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.banish.png",
+      "of_sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+      "from": [
+        72,
+        72
+      ],
+      "scale": 1.0833333333333333,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "level_up/hand_fallback_only_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          78
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          78
+        ]
+      ],
+      "size": [
+        78,
+        78
+      ],
+      "rows": {
+        "icon.banish": {},
+        "icon.banish.light": {}
+      },
+      "box": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "stretch": 1,
+      "gain": 1.205078,
+      "soft": {
+        "record": 607,
+        "made": 657
+      },
+      "same": {
+        "shape": 0.9974,
+        "colour": 1.88
+      },
+      "file": "redrawn/icon.banish.png",
+      "sha256": "49ec1328a695f1a9a7ac5ce9c76667bd3d72a8805ce5e07d626c824388f3a9c8"
+    },
     "kit/icon.castle.png": {
       "take": "original/takes/icon_castle_t2.png",
       "take_sha256": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
@@ -479,6 +541,130 @@
       },
       "file": "redrawn/icon.crossed_swords.png",
       "sha256": "44352afd2dacaa0a2ec18e9b67669c5440bd777e378726df33ce96085288ad20"
+    },
+    "kit/icon.hold.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
+      "of_sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+      "from": [
+        61,
+        75
+      ],
+      "scale": 1.04,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "banish_confirm/banish_carried_not_approved_sideways_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          61,
+          64
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          75,
+          78
+        ]
+      ],
+      "size": [
+        64,
+        78
+      ],
+      "rows": {
+        "icon.hold": {},
+        "icon.hold.light": {}
+      },
+      "box": [
+        0,
+        0,
+        61,
+        75
+      ],
+      "stretch": 1,
+      "gain": 1.299072,
+      "soft": {
+        "record": 371,
+        "made": 357
+      },
+      "same": {
+        "shape": 0.998,
+        "colour": 0.98
+      },
+      "file": "redrawn/icon.hold.png",
+      "sha256": "364062df63f2e11fcc76a05785029bee5a44c16b0545dc9d8e565566e2a2ed66"
+    },
+    "kit/icon.reroll.png": {
+      "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
+      "of": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+      "of_sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+      "from": [
+        69,
+        65
+      ],
+      "scale": 1.2923076923076922,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "chest/chest_summary_one_upright_phone",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          69,
+          90
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          65,
+          84
+        ]
+      ],
+      "size": [
+        90,
+        84
+      ],
+      "rows": {
+        "icon.reroll": {},
+        "icon.reroll.light": {}
+      },
+      "box": [
+        0,
+        0,
+        69,
+        65
+      ],
+      "stretch": 1,
+      "gain": 1.364014,
+      "soft": {
+        "record": 459,
+        "made": 589
+      },
+      "same": {
+        "shape": 0.9951,
+        "colour": 1.52
+      },
+      "file": "redrawn/icon.reroll.png",
+      "sha256": "4acd48e2457d73388cc148d0b4842c168b8972f8110caa185e55bd174a3b70ca"
     }
   }
 }
