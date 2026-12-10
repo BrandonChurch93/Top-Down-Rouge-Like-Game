@@ -2,6 +2,20 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 57, the stored rides: none moves (Dec 9, 2026, 9:50 PM MT, clock read)
+
+Of the cure's ONE sha 30a669dbbf0c0b0bf1e671eba12b441f5fa9bdd7 (the entry below). No src in this sha.
+MEASURED (9:16 to 9:28 PM MT, on the tree of 30a669db, before the merge of the enemies builder's head): the
+22 stored rides (replays/*.json 6, judged/*.json 15, src/world/bodies/dev/rides/*.json 1), each played by
+`node tools/replay.mjs <file> --json <out>`, one after the other, niced. The lines of all 22 are the same as
+on bcedab0e before either cure (7:39 to 7:52 PM MT), and the 22 outputs are equal to those, the time made
+aside. So no stored ride moves by this sha either, where it is compared; the 17 that already differed from
+their record on bcedab0e are UNKNOWN past their first difference. NONE RECORDED by me.
+NOT RUN: the stored rides on the merged tree (a3b7bec2, where the data moves by the enemies builder's head).
+AFTER THE MERGE (a3b7bec2; work/reports/land-2.md has the land's part), MEASURED 9:47 to 9:49 PM MT:
+tests/sim/enemies/elites, tests/sim/director/lesson-order.test.ts and tests/lands/la3, la6, la7 together: 71
+files, 2844 passed, 1 skipped, 0 failed. tsc exit 0 (9:29 PM). node tools/skips.mjs --check exit 0.
+
 ## ELITES 57: four second cards come in the first card's stead where it was never made and may not begin (Dec 9, 2026, 9:16 PM MT, clock read)
 
 THE ORDER: the lead's third ruling (ld2j, 8:59 PM MT), whole in the entry below. ONE sha: this one.
