@@ -39,7 +39,7 @@ import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -1967,10 +1967,12 @@ export class ScreenPainter {
       // A ground that fades round a middle: its own picture, made of bytes.
       if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
       if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
-      // A fill under its track's rim is painted whole in its grown box; the rim goes into its holder with it.
-      const rim = item.kind === 'rect' ? this.rimOver(item) : null;
-      const painted = item.kind === 'rect' ? this.painted(rim !== null ? { ...item, rect: rim.rect, alpha: 1 } : item) : null;
-      if (painted !== null) { add(item, painted, rim); continue; }
+      // A fill lies in its track as the track is drawn (`inTrack`), and under its track's rim it is painted whole
+      // in its grown box; the rim goes into its holder with it.
+      const fill = item.kind === 'rect' ? this.inTrack(item) : item;
+      const rim = fill.kind === 'rect' ? this.rimOver(fill) : null;
+      const painted = fill.kind === 'rect' ? this.painted(rim !== null ? { ...fill, rect: rim.rect, alpha: 1 } : fill) : null;
+      if (painted !== null) { add(fill, painted, rim); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
       if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
@@ -2249,6 +2251,29 @@ export class ScreenPainter {
       crop.destroy(false);
       this.crops.delete(key);
     }
+  }
+
+  /**
+   * A FILL LIES IN ITS TRACK AS THE TRACK IS DRAWN (tests/ui/fill-whole-px.test.ts; the kit builder's finding of
+   * Dec 10, 2026: one dark row of the track's floor under a full slider's fill, since the tracks stand on whole
+   * pixels). The composer gives a fill the well of its track's box as the box came (./compose.ts); the track,
+   * the shape of its well and its rim are drawn on the box of whole pixels (`boxDrawn`). So the fill is laid
+   * from the one well into the other, side for side: a side on the well's wall stands on the wall as drawn (and
+   * is grown under the rim there, `fillUnder`), and a bar's own end stands at its own share of the run. The
+   * item itself where it names no track, or its track is drawn on its box as it came.
+   */
+  private inTrack<T extends Exclude<Item, { kind: 'text' }>>(item: T): T {
+    const track = trackOf(item);
+    if (track === undefined) return item;
+    const on = boxDrawn(this.kit.register, track.piece, track.rect);
+    if (on === track.rect) return item;
+    const from = wellOf(this.kit.register, track.piece, track.rect);
+    const to = wellOf(this.kit.register, track.piece, on);
+    if (!(from.width > 0) || !(from.height > 0)) return item;
+    const across = (x: number): number => to.x + ((x - from.x) / from.width) * to.width;
+    const down = (y: number): number => to.y + ((y - from.y) / from.height) * to.height;
+    const [x, y] = [across(item.rect.x), down(item.rect.y)];
+    return { ...item, rect: { x, y, width: across(item.rect.x + item.rect.width) - x, height: down(item.rect.y + item.rect.height) - y } };
   }
 
   /**
