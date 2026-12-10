@@ -1,0 +1,25 @@
+{
+ "note": "PICKS of the sheet `whose picture stands by the knight` (whose.mjs, whose.py; the mapper's row O2552, the lead's KP14 of Dec 10, 2026, 1:08 AM MT): a sheet's picks, no number of the game, NOTHING READ BY THE GAME. The pictures of the driver are scratch and are never committed. `window`: the sheet's window, by its name in config/showcase.json. `replay`: the stored ride played. `boxL`: the cut round him, in L from his place on the ground (the cut of hit-colour.json, where the thing was seen). `reachL`: how far from him the rules are asked who stands there. `limit`: the most steps the driver rides for his first hit. `off`: the stills with layers turned off: `tag` the still's name, `names` the pictures left out of the render, by the names the packs give their frames (a name ending in `*`: every frame that begins so), `blade` true: the scene's item of the way he rides laid `farL` L off to the side by the page's hand, `says` the still's line on the sheet. `big`: how many times the second row of the sheet is enlarged, pixel for pixel. `quality`: the sheet's JPEG quality. `most`: the most bytes of the sheet. The rest: the sheet's paper, ink, type and gaps in pixels of the sheet.",
+ "window": "wide",
+ "replay": "replays/la1-1-none-seed-0.json",
+ "boxL": [-1.3, -1.8, 1.3, 0.5],
+ "reachL": 3,
+ "limit": 8000,
+ "farL": 40,
+ "off": [
+  {"tag": "blade-away", "blade": true, "says": "THE FACING BLADE LAID FAR OFF"},
+  {"tag": "no-status", "names": ["status-mark/*"], "says": "THE STATUS MARKS LEFT OUT"},
+  {"tag": "no-knight", "names": ["mount-destrier/*", "rider/*"], "says": "THE KNIGHT AND HORSE LEFT OUT"}
+ ],
+ "big": 2,
+ "quality": 92,
+ "paper": "18161C",
+ "ink": "E8E2D4",
+ "title": 30,
+ "type": 20,
+ "small": 15,
+ "line": 28,
+ "pad": 12,
+ "gap": 6,
+ "most": 3000000
+}

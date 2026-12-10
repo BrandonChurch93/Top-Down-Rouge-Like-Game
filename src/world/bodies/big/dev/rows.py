@@ -16,7 +16,7 @@ name = os.path.basename(folder)
 plan = json.load(open(os.path.join(folder, 'prepared.json'), encoding='utf8'))
 path = os.path.join(ROOT, 'ASSETS.md')
 text = open(path, encoding='utf8').read()
-if not text.rstrip('\n').split('\n')[-1].startswith('| `assets-src/'):
+if not text.rstrip('\n').split('\n')[-1].startswith('| `'):   # a row of the table, whichever folder its file is in
     sys.exit('rows: ASSETS.md does not end with a row of table Pictures')
 sheet_key = plan['parent']['key'].split('-')[0]
 built = os.path.exists(os.path.join(folder, 'part.json'))

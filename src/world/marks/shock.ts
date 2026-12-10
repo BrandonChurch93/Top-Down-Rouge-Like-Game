@@ -9,9 +9,11 @@
 // game-plan/GAME-PLAN-settings.md l.136, l.137).
 //
 // WHAT IT LAYS: pale arrowheads (the game's tick, the Dive's own: dive.ts), each in its round dark surround,
-// on ONE circle about the mark's middle, a step of the fixture's apart, each pointing outward; none where the
-// card has no ground (a gap). The circle grows with the share of the run that is handed in. The footprint,
-// its wash and its two edge lines are not touched.
+// IN THREES (PICK 82, MARKS 197): on three circles about the mark's middle, one behind another, the same ways
+// from the middle on each, a step apart on a circle, each pointing outward; none where the card has no ground
+// (a gap). The circles grow as one with the share of the run that is handed in: no circle comes in or goes
+// out during the tell. A ring too short for three wears two, or one. The footprint, its wash and its two edge
+// lines are not touched.
 // It reads no clock and no item: the run's share is handed in (paint.ts, ticksOf). It never throws.
 import { headSurround } from './dive';
 import { SHOCK_TICKS } from './numbers';
@@ -25,10 +27,11 @@ const RAD = Math.PI / 180;
 interface Lines { readonly dark: number; readonly pale: number; readonly surround: number }
 
 /**
- * How a ring holds the ticks: `angles`, the way of each from the mark's middle; `from` and `to`, the radius
- * of the circle their middles stand on at the run's first step and at its last.
+ * How a ring holds the ticks: `angles`, the way of each from the mark's middle; `rows`, how many circles of
+ * them, one behind another, `gap` apart; `from` and `to`, the radius of the FIRST circle (the farthest out;
+ * their middles stand on it) at the run's first step and at its last.
  */
-export interface TicksRoom { readonly angles: readonly number[]; readonly from: number; readonly to: number }
+export interface TicksRoom { readonly angles: readonly number[]; readonly from: number; readonly to: number; readonly rows: number; readonly gap: number }
 
 /**
  * Whether a mark can wear the ticks, and how: a round mark, a ring with a gap or an arc of a ring (a wedge
@@ -67,14 +70,20 @@ export function ticksRoom(card: Card, outsetL: number, w: Lines): TicksRoom | nu
   // or, farther out, where the two corners of its base with their surround stand inside its own share of the
   // band's angle: clear of its neighbours and of the band's two sides.
   const apart = lean < HALF ? long / 2 + (across / 2 + w.surround) / Math.sin(lean) : 0;
-  const from = Math.max(lines + w.surround + long / 2, apart);
+  const base = Math.max(lines + w.surround + long / 2, apart);
+  // In threes, where the ring is long enough: the LAST circle stands at `base` at the run's first step, the
+  // others a gap apart before it, and the first still has its run to the card's edge. Else two, else one.
+  const gap = SHOCK_TICKS.rowGapL;
+  let rows = gap > 0 && SHOCK_TICKS.rows >= 1 ? Math.floor(SHOCK_TICKS.rows) : 1;
+  while (rows > 1 && !(to - (base + (rows - 1) * gap) >= long * SHOCK_TICKS.leastRunHeads)) rows--;
+  const from = base + (rows - 1) * gap;
   if (!(to - from >= long * SHOCK_TICKS.leastRunHeads)) return null;
-  return { angles, from, to };
+  return { angles, from, to, rows, gap };
 }
 
 /**
- * The ticks at the share `run` of their run (0: where they first stand whole; 1: at the card's edge): every surround
- * through `dark`, then every arrowhead through `pale`.
+ * The ticks at the share `run` of their run (0: the last circle where its ticks first stand whole; 1: the
+ * first at the card's edge): every surround through `dark`, then every arrowhead through `pale`.
  */
 export function shockTicks(card: Card, run: number, room: TicksRoom, dark: Lay, pale: Lay, surround: number): void {
   if (card.kind === 'lane') return;
@@ -82,7 +91,11 @@ export function shockTicks(card: Card, run: number, room: TicksRoom, dark: Lay, 
   const r = room.from + (room.to - room.from) * p;
   const long = SHOCK_TICKS.headLongL;
   const across = SHOCK_TICKS.headAcrossL;
-  const at = room.angles.map((a) => ({ x: card.x + Math.cos(a) * r, y: card.y + Math.sin(a) * r, a }));
+  const at: { x: number; y: number; a: number }[] = [];
+  for (let row = 0; row < room.rows; row++) {
+    const rr = r - row * room.gap;
+    for (const a of room.angles) at.push({ x: card.x + Math.cos(a) * rr, y: card.y + Math.sin(a) * rr, a });
+  }
   for (const k of at) headSurround(dark, k.x, k.y, k.a, long, across, surround);
   for (const k of at) pale('tri', k.x, k.y, long, across, k.a);
 }

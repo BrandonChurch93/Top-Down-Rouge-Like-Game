@@ -34,13 +34,6 @@ function gitWord(...words) {
   }
 }
 
-/** Which main this tree holds and the last commit of each module of the rules: '' when git does not say. */
-function rulesOf(names) {
-  const main = gitWord('merge-base', 'HEAD', 'origin/main').slice(0, 8);
-  if (main === '') return '';
-  return `The tree holds main ${main}; the last commit of each module: ${names.map((name) => `${name} ${gitWord('log', '-1', '--format=%h', '--', `src/sim/${name}`)}`).join(', ')}.`;
-}
-
 /** Start one command for a share of an attempt's rides; resolves with its exit code. */
 function startShare(words, part) {
   return new Promise((resolve) => {
@@ -117,7 +110,7 @@ try {
     };
     process.stderr.write(`${setup.levels.length} levels, ${args.seeds} rides an attempt, ${jobs} commands side by side.\n`);
     const result = await bots.rideCampaign(setup, rideAttempt);
-    const text = bots.campaignText(setup, result, rulesOf(sim.MODULE_NAMES));
+    const text = bots.campaignText(setup, result, (await ts.load('bots/main-held.ts')).rulesLine(gitWord, sim.MODULE_NAMES));
     process.stdout.write(text);
     if (args.out !== null) io.write(args.out, text);
     const record = bots.campaignRecordOf(setup, result, { ...made, table: args.out });

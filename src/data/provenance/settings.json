@@ -804,11 +804,50 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "bolt_lit_surround": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 156,
+    "nameIsThePlans": "the plan's own name: whether the lit stretch of a Bolt's track carries its dark surround, with its value in the same code marks; a paint setting of a mark, one of the list of game-plan/GAME-PLAN-settings.md \"Each has its value once, where its rule stands below\"; the data did not carry it and the marks painter held the plan's numbers in its own file (src/world/marks/numbers.ts, TRACK: \"until the data names them\"); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 169
+    },
+    "wordInCodeMarks": true,
+    "words": "`bolt_lit_surround = on`"
+  },
   "bolt_lit_surround_L": {
     "file": "game-plan/LEAD-RULINGS.md",
     "line": 600,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "bolt_tie_paint": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 159,
+    "nameIsThePlans": "the plan's own name: how Bolt tracks whose shots leave on the same frame are painted, with its value in the same code marks; a paint setting of a mark, one of the list of game-plan/GAME-PLAN-settings.md \"Each has its value once, where its rule stands below\"; the data did not carry it and the marks painter held the plan's numbers in its own file (src/world/marks/numbers.ts, TRACK: \"until the data names them\"); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 170
+    },
+    "wordInCodeMarks": true,
+    "words": "`bolt_tie_paint = grouped`"
+  },
+  "bolt_track_ghost_strength": {
+    "aValueALand": true,
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 155,
+    "nameIsThePlans": "the plan's own name: the strength of the faint stretch of a Bolt's track, a value a land; a paint setting of a mark, one of the list of game-plan/GAME-PLAN-settings.md \"Each has its value once, where its rule stands below\"; the data did not carry it and the marks painter held the plan's numbers in its own file (src/world/marks/numbers.ts, TRACK: \"until the data names them\"); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 171
+    },
+    "words": "Its strength is `bolt_track_ghost_strength`, a start value for each land: 0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5 (LR"
   },
   "bombardier.barrel.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
@@ -1735,6 +1774,18 @@
       "line": 2
     },
     "words": "The total size is tracked and stays under 200 MB"
+  },
+  "burrower_dig_cooldown_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 462,
+    "nameIsThePlans": "the plan's own name: how long after its recovery a Burrower may dig again, in code marks in the words under the Burrower's heading (game-plan/ENEMIES-behaviours.md), the number beside it: the regular's, as those words give it (the tougher tier's own number stands in the card's Changes and is not this row's); it stands in no setting table. The card's view says the same number under a working name (views.behaviourAttacks, digCooldown_s); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 177
+    },
+    "words": "and the `burrower_dig_cooldown_s` 4.30 s has run since the end of recovery"
   },
   "burrower_soil_travel_s": {
     "file": "game-plan/ENEMIES-behaviours.md",
@@ -2827,6 +2878,19 @@
     "source": "table",
     "tableLine": 55
   },
+  "crow_sweep_limit_per_block": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 114,
+    "nameIsThePlans": "the plan's own name: how many Crow Sweeps a wave block may start, in code marks in the When of the Crow Sweep (game-plan/ENEMIES-behaviours.md), the count beside it in a word; it stands in no setting table. The director's code asks the settings for this name first and read the card's sentence by a typed pattern until the data held it (src/sim/director/sweep.ts, sweepLimitPerBlock); the card's view says the same count (views.behaviourAttacks, limitPerBlock); the data builder's own row, Dec 9, 2026",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 172
+    },
+    "words": "One sweep per wave block (`crow_sweep_limit_per_block`)"
+  },
   "crow_sweep_pose_rate_per_s": {
     "file": "game-plan/ENEMIES-behaviours.md",
     "line": 117,
@@ -3147,6 +3211,30 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "dive_lead_cap_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 440,
+    "nameIsThePlans": "the plan's own name: the most that lead of a Flier's Dive may be, in code marks in the When of Dive (game-plan/ENEMIES-behaviours.md), the number beside it; it stands in no setting table. The card's view says the same number under a working name (views.behaviourAttacks, leadCap_L); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 175
+    },
+    "words": "with the lead capped at `dive_lead_cap_L` 0.60 L"
+  },
+  "dive_lead_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 440,
+    "nameIsThePlans": "the plan's own name: how far ahead of the rider, in seconds of his last velocity, a Flier's Dive picks its ground point, in code marks in the When of Dive (game-plan/ENEMIES-behaviours.md), the number beside it; it stands in no setting table. The card's view says the same number under a working name (views.behaviourAttacks, lead_s); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 174
+    },
+    "words": "plus `dive_lead_s` 0.20 s of its last velocity"
   },
   "dodge_boss": {
     "columns": {
@@ -11083,6 +11171,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "rally_duration_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 417,
+    "nameIsThePlans": "the plan's own name: how long the link of a War Banner's Rally holds, in code marks in the Strike of Rally (game-plan/ENEMIES-behaviours.md), the number beside it; it stands in no setting table. The card's view says the same number under a working name (views.behaviourAttacks, linkDuration_s); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 173
+    },
+    "words": "Keep the link until `rally_duration_s` 3.00 s"
+  },
   "rally_speed_classes_up": {
     "columns": {
       "What it changes": "War Banner's Rally (LR43): one speed class up, the next Graze strike becomes Hit; contact never changes. Radius, targets, cooldown and duration are the behaviours file's card."
@@ -11168,6 +11268,18 @@
     "line": 40,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "regular_mark_min_travel_L": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 111,
+    "nameIsThePlans": "the plan's own name: how far along the ground a regular enemy's attack must travel to keep a ground mark, in code marks in the section of the ground marks (game-plan/GAME-PLAN-settings.md), the number before it; it stands in no setting table and the data did not carry it; the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 178
+    },
+    "words": "it travels 2.0 L or more along the ground (`regular_mark_min_travel_L`)"
   },
   "relic_barding": {
     "also": [
@@ -13224,6 +13336,18 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "split_child_offset_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 340,
+    "nameIsThePlans": "the plan's own name: how far from the corpse a Splitter's children are placed, in code marks in the When of Split (game-plan/ENEMIES-behaviours.md), the number beside it; it stands in no setting table. The card's view says the same number under a working name (views.behaviourAttacks, childOffset_L); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 176
+    },
+    "words": "Choose positions at `split_child_offset_L` 0.85 L from the corpse"
   },
   "splitter_children": {
     "columns": {

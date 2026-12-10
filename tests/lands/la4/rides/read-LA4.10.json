@@ -1,0 +1,2349 @@
+{
+ "made": {
+  "commit": "1f4da33ff58b8cf60e882bdca6587e08346ac0e4",
+  "dataHash": "0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef",
+  "level": "LA4.10",
+  "window": "wide",
+  "capRow": "computer",
+  "seed": 0,
+  "rider": "kept-alive",
+  "loan": null,
+  "wallS": 218
+ },
+ "ride": {
+  "end": {
+   "route": "clear",
+   "steps": 67946,
+   "kills": 8652,
+   "runLevel": 41,
+   "fightsWon": 3
+  },
+  "thrown": null,
+  "waveS": 900,
+  "ticks": 66792,
+  "fights": {
+   "warned": [
+    0,
+    1,
+    2
+   ],
+   "met": [
+    0,
+    1,
+    2
+   ],
+   "killed": [
+    0,
+    1,
+    2
+   ]
+  },
+  "eliteSlots": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "ruleMetS": 63.916666666666664,
+  "mostAlive": 175,
+  "mostDirector": {
+   "ordinary": 148,
+   "event": 175
+  },
+  "events": {
+   "mutationStage": 15,
+   "checkpoint": 191,
+   "weaponFired": 9636,
+   "enemySpawned": 9314,
+   "riderMoved": 439,
+   "riderTurned": 2310,
+   "enemyHit": 71931,
+   "statusLaid": 12069,
+   "enemyKilled": 8652,
+   "xpGained": 6827,
+   "pickupCollected": 7053,
+   "attackBeat": 2561,
+   "levelEarned": 40,
+   "handOpened": 37,
+   "handPicked": 37,
+   "itemDropped": 27,
+   "propBroken": 31,
+   "landRuleMet": 1,
+   "barrierEnded": 63,
+   "riderBumped": 23,
+   "riderHit": 13,
+   "riderHealed": 102,
+   "eliteArrived": 5,
+   "eventStarted": 19,
+   "hazardEnded": 299,
+   "quarterReached": 3,
+   "freezeEnded": 9,
+   "bossWarning": 3,
+   "eliteWithdrawn": 2,
+   "fieldCleared": 3,
+   "ringLocked": 3,
+   "bossOpen": 40,
+   "bossBeat": 23,
+   "chestDropped": 7,
+   "bossKilled": 3,
+   "ringFell": 3,
+   "eliteReturned": 2,
+   "chestOpened": 7,
+   "chestChoice": 6,
+   "evolved": 6,
+   "chestCollected": 7,
+   "enemyBeat": 172,
+   "lordPhase": 2,
+   "lordKilled": 1,
+   "runEnded": 1
+  }
+ },
+ "read": {
+  "bodies": {
+   "enemy_la4_sand_skitterer": {
+    "regular": {
+     "count": 4945,
+     "tougher": 4296,
+     "firstS": 1,
+     "lastS": 899.0333333333333,
+     "role": "Swarmer",
+     "owner": "enemies",
+     "firstTougherS": 240
+    },
+    "event": {
+     "count": 287,
+     "tougher": 267,
+     "firstS": 211.5,
+     "lastS": 862,
+     "role": "Swarmer",
+     "owner": "enemies",
+     "firstTougherS": 242
+    },
+    "helper": {
+     "count": 12,
+     "tougher": 0,
+     "firstS": 300,
+     "lastS": 300,
+     "role": "Swarmer",
+     "owner": "enemies"
+    },
+    "elite": {
+     "count": 1,
+     "tougher": 0,
+     "firstS": 450,
+     "lastS": 450,
+     "role": "Swarmer",
+     "owner": "enemies"
+    }
+   },
+   "enemy_la4_jackal_raider": {
+    "regular": {
+     "count": 843,
+     "tougher": 584,
+     "firstS": 60,
+     "lastS": 896.3333333333334,
+     "role": "Pack Flanker",
+     "owner": "enemies",
+     "firstTougherS": 540
+    },
+    "event": {
+     "count": 71,
+     "tougher": 6,
+     "firstS": 121.5,
+     "lastS": 751.5,
+     "role": "Pack Flanker",
+     "owner": "enemies",
+     "firstTougherS": 561
+    },
+    "elite": {
+     "count": 1,
+     "tougher": 0,
+     "firstS": 810,
+     "lastS": 810,
+     "role": "Pack Flanker",
+     "owner": "enemies"
+    }
+   },
+   "enemy_la4_sandstone_golem": {
+    "elite": {
+     "count": 2,
+     "tougher": 0,
+     "firstS": 120,
+     "lastS": 300.01666666666665,
+     "role": "Heavy Shieldbearer",
+     "owner": "enemies"
+    },
+    "regular": {
+     "count": 296,
+     "tougher": 237,
+     "firstS": 240.05,
+     "lastS": 659.7666666666667,
+     "role": "Heavy Shieldbearer",
+     "owner": "enemies",
+     "firstTougherS": 301
+    }
+   },
+   "enemy_la4_sun_cult_archer": {
+    "regular": {
+     "count": 670,
+     "tougher": 670,
+     "firstS": 180,
+     "lastS": 839.0833333333334,
+     "role": "Skirmisher",
+     "owner": "enemies",
+     "firstTougherS": 180
+    }
+   },
+   "enemy_la4_obsidian_scarab_guard": {
+    "namedElite": {
+     "count": 2,
+     "tougher": 0,
+     "firstS": 240,
+     "lastS": 300.51666666666665,
+     "role": "Heavy + Charger",
+     "owner": "enemies"
+    }
+   },
+   "enemy_la4_cinder_dung_roller": {
+    "boss": {
+     "count": 1,
+     "tougher": 0,
+     "firstS": 300,
+     "lastS": 300,
+     "role": "Bombardier",
+     "owner": "boss"
+    }
+   },
+   "enemy_la4_dune_scorpion": {
+    "regular": {
+     "count": 372,
+     "tougher": 372,
+     "firstS": 360,
+     "lastS": 896.8833333333333,
+     "role": "Telegraphed Charger",
+     "owner": "enemies",
+     "firstTougherS": 360
+    },
+    "event": {
+     "count": 16,
+     "tougher": 0,
+     "firstS": 431,
+     "lastS": 781,
+     "role": "Telegraphed Charger",
+     "owner": "enemies"
+    }
+   },
+   "enemy_la4_sand_wraith": {
+    "regular": {
+     "count": 494,
+     "tougher": 466,
+     "firstS": 420,
+     "lastS": 854.6333333333333,
+     "role": "Splitter",
+     "owner": "enemies",
+     "firstTougherS": 420
+    }
+   },
+   "enemy_la4_desert_roc_chick": {
+    "regular": {
+     "count": 739,
+     "tougher": 669,
+     "firstS": 540,
+     "lastS": 719.6333333333333,
+     "role": "Flier",
+     "owner": "enemies",
+     "firstTougherS": 558
+    }
+   },
+   "enemy_la4_giant_dune_scorpion": {
+    "boss": {
+     "count": 1,
+     "tougher": 0,
+     "firstS": 600,
+     "lastS": 600,
+     "role": "Breaker",
+     "owner": "boss"
+    }
+   },
+   "enemy_la4_sun_priestess": {
+    "namedElite": {
+     "count": 1,
+     "tougher": 0,
+     "firstS": 720,
+     "lastS": 720,
+     "role": "War Banner + Skirmisher",
+     "owner": "enemies"
+    }
+   },
+   "enemy_la4_mirage_priest": {
+    "regular": {
+     "count": 559,
+     "tougher": 559,
+     "firstS": 720,
+     "lastS": 896.5166666666667,
+     "role": "Summoner",
+     "owner": "enemies",
+     "firstTougherS": 720
+    }
+   },
+   "enemy_la4_pharaoh_of_dust": {
+    "boss": {
+     "count": 1,
+     "tougher": 0,
+     "firstS": 900,
+     "lastS": 900,
+     "role": "Lord",
+     "owner": "boss"
+    }
+   }
+  },
+  "killed": {
+   "enemy_la4_sand_skitterer": 4956,
+   "enemy_la4_jackal_raider": 847,
+   "enemy_la4_sun_cult_archer": 642,
+   "enemy_la4_sandstone_golem": 102,
+   "enemy_la4_cinder_dung_roller": 1,
+   "enemy_la4_dune_scorpion": 368,
+   "enemy_la4_obsidian_scarab_guard": 1,
+   "enemy_la4_sand_wraith": 475,
+   "enemy_la4_desert_roc_chick": 727,
+   "enemy_la4_giant_dune_scorpion": 1,
+   "enemy_la4_mirage_priest": 530,
+   "enemy_la4_sun_priestess": 1,
+   "enemy_la4_pharaoh_of_dust": 1
+  },
+  "attacks": {
+   "enemy_la4_sand_skitterer": {
+    "Hook": {
+     "beats": {
+      "tell": 34,
+      "strike": 10,
+      "recovery": 9
+     },
+     "cls": {
+      "Graze": 53
+     }
+    }
+   },
+   "enemy_la4_jackal_raider": {
+    "Cut-in": {
+     "beats": {
+      "tell": 228,
+      "strike": 131,
+      "recovery": 124
+     },
+     "cls": {
+      "Hit": 483
+     }
+    },
+    "Crossing Pair": {
+     "beats": {
+      "tell": 1,
+      "strike": 1,
+      "recovery": 1
+     },
+     "cls": {
+      "Hit": 3
+     }
+    }
+   },
+   "enemy_la4_sun_cult_archer": {
+    "Single Bolt": {
+     "beats": {
+      "tell": 282,
+      "strike": 211,
+      "recovery": 201
+     },
+     "cls": {
+      "Hit": 694
+     }
+    }
+   },
+   "enemy_la4_sandstone_golem": {
+    "Braced Shove": {
+     "beats": {
+      "tell": 7,
+      "strike": 7,
+      "recovery": 7
+     },
+     "cls": {
+      "Hit": 21
+     }
+    },
+    "Shield Shove": {
+     "beats": {
+      "tell": 27,
+      "strike": 26,
+      "recovery": 26
+     },
+     "cls": {
+      "Hit": 79
+     }
+    }
+   },
+   "enemy_la4_obsidian_scarab_guard": {
+    "Obsidian Lance-Charge": {
+     "beats": {
+      "tell": 11,
+      "strike": 11,
+      "recovery": 11
+     },
+     "cls": {
+      "Heavy": 22,
+      "none": 11
+     }
+    },
+    "Sand Ridges": {
+     "beats": {
+      "tell": 14,
+      "strike": 6
+     },
+     "cls": {
+      "none": 20
+     }
+    },
+    "Horn-Toss Fissure": {
+     "beats": {
+      "tell": 4,
+      "strike": 4,
+      "recovery": 4
+     },
+     "cls": {
+      "Heavy": 8,
+      "none": 4
+     }
+    }
+   },
+   "enemy_la4_cinder_dung_roller": {
+    "Keg Lob": {
+     "beats": {
+      "tell": 12,
+      "strike": 11,
+      "recovery": 2
+     },
+     "cls": {
+      "Heavy": 25
+     }
+    },
+    "Chain Blast": {
+     "beats": {
+      "tell": 1,
+      "strike": 1
+     },
+     "cls": {
+      "Hit": 2
+     }
+    },
+    "Fuse Roll": {
+     "beats": {
+      "tell": 6,
+      "strike": 6,
+      "end": 3,
+      "recovery": 3
+     },
+     "cls": {
+      "Heavy": 9,
+      "Hit": 9
+     }
+    },
+    "Powder Ring": {
+     "beats": {
+      "tell": 12,
+      "strike": 12,
+      "recovery": 3
+     },
+     "cls": {
+      "Heavy": 27
+     }
+    },
+    "Great Barrel": {
+     "beats": {
+      "tell": 3,
+      "strike": 3
+     },
+     "cls": {
+      "Heavy": 6
+     }
+    }
+   },
+   "enemy_la4_dune_scorpion": {
+    "Ram": {
+     "beats": {
+      "tell": 100,
+      "strike": 59,
+      "recovery": 47
+     },
+     "cls": {
+      "Heavy": 206
+     }
+    }
+   },
+   "enemy_la4_sand_wraith": {
+    "Shell Snap": {
+     "beats": {
+      "tell": 9,
+      "strike": 2,
+      "recovery": 2
+     },
+     "cls": {
+      "Graze": 13
+     }
+    }
+   },
+   "enemy_la4_desert_roc_chick": {
+    "Dive": {
+     "beats": {
+      "tell": 314,
+      "strike": 58,
+      "recovery": 44
+     },
+     "cls": {
+      "Hit": 416
+     }
+    }
+   },
+   "enemy_la4_giant_dune_scorpion": {
+    "Breaker Charge": {
+     "beats": {
+      "tell": 1,
+      "strike": 1,
+      "recovery": 1
+     },
+     "cls": {
+      "Heavy": 3
+     }
+    },
+    "Overhead Smash": {
+     "beats": {
+      "tell": 2,
+      "strike": 2,
+      "recovery": 2
+     },
+     "cls": {
+      "Heavy": 4,
+      "none": 2
+     }
+    },
+    "Venom Spray": {
+     "beats": {
+      "tell": 16,
+      "strike": 16
+     },
+     "cls": {
+      "Hit": 32
+     }
+    },
+    "Quake Stomp": {
+     "beats": {
+      "tell": 2,
+      "strike": 2,
+      "recovery": 2
+     },
+     "cls": {
+      "Hit": 6
+     }
+    },
+    "Twin Charge": {
+     "beats": {
+      "tell": 1,
+      "strike": 1,
+      "recovery": 1
+     },
+     "cls": {
+      "Heavy": 3
+     }
+    }
+   },
+   "enemy_la4_sun_priestess": {
+    "Solar Standard": {
+     "beats": {
+      "tell": 5,
+      "strike": 5,
+      "recovery": 5
+     },
+     "cls": {
+      "none": 15
+     }
+    },
+    "Rally": {
+     "beats": {
+      "strike": 5
+     },
+     "cls": {
+      "none": 5
+     }
+    },
+    "Sunburst Split-Orb": {
+     "beats": {
+      "tell": 18,
+      "strike": 14,
+      "recovery": 6
+     },
+     "cls": {
+      "Hit": 32,
+      "none": 6
+     }
+    }
+   },
+   "enemy_la4_mirage_priest": {
+    "Raise": {
+     "beats": {
+      "tell": 87,
+      "strike": 55,
+      "recovery": 52
+     },
+     "cls": {
+      "none": 194
+     }
+    }
+   },
+   "enemy_la4_pharaoh_of_dust": {
+    "Twin Pillar Sight": {
+     "beats": {
+      "tell": 14,
+      "strike": 14,
+      "recovery": 7
+     },
+     "cls": {
+      "Heavy": 35
+     }
+    },
+    "Sarcophagus Mouth": {
+     "beats": {
+      "tell": 10,
+      "strike": 10,
+      "recovery": 10
+     },
+     "cls": {
+      "Hit": 30
+     }
+    },
+    "Sandstorm Wall": {
+     "beats": {
+      "tell": 4,
+      "strike": 4,
+      "recovery": 3
+     },
+     "cls": {
+      "Heavy": 11
+     }
+    },
+    "Beneath the Crown": {
+     "beats": {
+      "tell": 3,
+      "strike": 3,
+      "recovery": 3
+     },
+     "cls": {
+      "Heavy": 9
+     }
+    },
+    "The Two Sand Glasses": {
+     "beats": {
+      "tell": 12,
+      "strike": 12,
+      "recovery": 6
+     },
+     "cls": {
+      "Heavy": 30
+     }
+    },
+    "Crossed Horizons": {
+     "beats": {
+      "tell": 6,
+      "strike": 6,
+      "recovery": 3
+     },
+     "cls": {
+      "Crushing": 15
+     }
+    },
+    "Pillars of the Last Door": {
+     "beats": {
+      "tell": 8,
+      "strike": 8,
+      "recovery": 2
+     },
+     "cls": {
+      "Crushing": 18
+     }
+    }
+   }
+  },
+  "riderHits": {
+   "enemy_la4_jackal_raider | contact": {
+    "hits": 3,
+    "taken": 15.203024999999998,
+    "classes": {
+     "Graze": 3
+    },
+    "firstS": 110.7,
+    "inFight": 0
+   },
+   "enemy_la4_sun_cult_archer | Single Bolt": {
+    "hits": 1,
+    "taken": 13.135349999999999,
+    "classes": {
+     "Hit": 1
+    },
+    "firstS": 202.48333333333332,
+    "inFight": 0
+   },
+   "enemy_la4_sandstone_golem | contact": {
+    "hits": 2,
+    "taken": 26.270699999999998,
+    "classes": {
+     "Hit": 2
+    },
+    "firstS": 294.26666666666665,
+    "inFight": 0
+   },
+   "enemy_la4_dune_scorpion | contact": {
+    "hits": 4,
+    "taken": 20.270699999999998,
+    "classes": {
+     "Graze": 4
+    },
+    "firstS": 411.6333333333333,
+    "inFight": 0
+   },
+   "enemy_la4_sand_wraith | contact": {
+    "hits": 3,
+    "taken": 15.203024999999998,
+    "classes": {
+     "Graze": 3
+    },
+    "firstS": 437.85,
+    "inFight": 0
+   }
+  },
+  "fights": [
+   {
+    "fight": 0,
+    "card": "Cinder Dung-Roller",
+    "role": "boss",
+    "dread": true,
+    "warnedS": 300,
+    "warnedTick": 18000,
+    "lockedTick": 18180,
+    "endTick": 21542,
+    "end": "bossKilled",
+    "beats": {
+     "Keg Lob": {
+      "tell": 12,
+      "strike": 11,
+      "recovery": 2
+     },
+     "Chain Blast": {
+      "tell": 1,
+      "strike": 1
+     },
+     "Fuse Roll": {
+      "tell": 6,
+      "strike": 6,
+      "end": 3,
+      "recovery": 3
+     },
+     "Powder Ring": {
+      "tell": 12,
+      "strike": 12,
+      "recovery": 3
+     },
+     "Great Barrel": {
+      "tell": 3,
+      "strike": 3
+     }
+    },
+    "moments": {
+     "B652": 1
+    },
+    "opens": 7,
+    "phases": [],
+    "hits": 0,
+    "taken": 0,
+    "marks": {
+     "Keg Lob": 12,
+     "Chain Blast": 1,
+     "Fuse Roll": 6,
+     "Powder Ring": 12,
+     "Great Barrel": 3
+    },
+    "bodies": {
+     "enemy_la4_cinder_dung_roller (boss)": true,
+     "enemy_la4_sand_skitterer (helper)": true
+    },
+    "came": {
+     "enemy_la4_cinder_dung_roller (boss)": 1,
+     "enemy_la4_sand_skitterer (helper)": 12
+    },
+    "order": [
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 18276
+     },
+     {
+      "attack": "Chain Blast",
+      "phase": 1,
+      "tick": 18381
+     },
+     {
+      "attack": "Fuse Roll",
+      "phase": 1,
+      "tick": 18486
+     },
+     {
+      "attack": "Powder Ring",
+      "phase": 1,
+      "tick": 18830
+     },
+     {
+      "attack": "Great Barrel",
+      "phase": 1,
+      "tick": 19013
+     },
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 19337
+     },
+     {
+      "attack": "Fuse Roll",
+      "phase": 1,
+      "tick": 19532
+     },
+     {
+      "attack": "Powder Ring",
+      "phase": 1,
+      "tick": 19788
+     },
+     {
+      "attack": "Great Barrel",
+      "phase": 1,
+      "tick": 19959
+     },
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 20349
+     },
+     {
+      "attack": "Fuse Roll",
+      "phase": 1,
+      "tick": 20544
+     },
+     {
+      "attack": "Powder Ring",
+      "phase": 1,
+      "tick": 20835
+     },
+     {
+      "attack": "Great Barrel",
+      "phase": 1,
+      "tick": 21006
+     },
+     {
+      "attack": "Keg Lob",
+      "phase": 1,
+      "tick": 21396
+     }
+    ]
+   },
+   {
+    "fight": 1,
+    "card": "Giant Dune Scorpion",
+    "role": "boss",
+    "dread": true,
+    "warnedS": 600,
+    "warnedTick": 39542,
+    "lockedTick": 39722,
+    "endTick": 41173,
+    "end": "bossKilled",
+    "beats": {
+     "Breaker Charge": {
+      "tell": 1,
+      "strike": 1,
+      "recovery": 1
+     },
+     "Overhead Smash": {
+      "tell": 2,
+      "strike": 2,
+      "recovery": 2
+     },
+     "Venom Spray": {
+      "tell": 16,
+      "strike": 16
+     },
+     "Quake Stomp": {
+      "tell": 2,
+      "strike": 2,
+      "recovery": 2
+     },
+     "Twin Charge": {
+      "tell": 1,
+      "strike": 1,
+      "recovery": 1
+     }
+    },
+    "moments": {
+     "B454": 2,
+     "B166": 2
+    },
+    "opens": 5,
+    "phases": [],
+    "hits": 0,
+    "taken": 0,
+    "marks": {
+     "Breaker Charge": 1,
+     "Overhead Smash": 2,
+     "Venom Spray": 16,
+     "Quake Stomp": 2,
+     "Twin Charge": 1
+    },
+    "bodies": {
+     "enemy_la4_giant_dune_scorpion (boss)": true
+    },
+    "came": {
+     "enemy_la4_giant_dune_scorpion (boss)": 1
+    },
+    "order": [
+     {
+      "attack": "Breaker Charge",
+      "phase": 1,
+      "tick": 39782
+     },
+     {
+      "attack": "Overhead Smash",
+      "phase": 1,
+      "tick": 40006
+     },
+     {
+      "attack": "Venom Spray",
+      "phase": 1,
+      "tick": 40087
+     },
+     {
+      "attack": "Quake Stomp",
+      "phase": 1,
+      "tick": 40201
+     },
+     {
+      "attack": "Twin Charge",
+      "phase": 1,
+      "tick": 40423
+     },
+     {
+      "attack": "Overhead Smash",
+      "phase": 1,
+      "tick": 40857
+     },
+     {
+      "attack": "Venom Spray",
+      "phase": 1,
+      "tick": 40926
+     },
+     {
+      "attack": "Quake Stomp",
+      "phase": 1,
+      "tick": 41040
+     }
+    ]
+   },
+   {
+    "fight": 2,
+    "card": "Pharaoh of Dust",
+    "role": "lord",
+    "dread": null,
+    "warnedS": 900,
+    "warnedTick": 59173,
+    "lockedTick": 59353,
+    "endTick": 66720,
+    "end": "bossKilled",
+    "beats": {
+     "Twin Pillar Sight": {
+      "tell": 14,
+      "strike": 14,
+      "recovery": 7
+     },
+     "Sarcophagus Mouth": {
+      "tell": 10,
+      "strike": 10,
+      "recovery": 10
+     },
+     "Sandstorm Wall": {
+      "tell": 4,
+      "strike": 4,
+      "recovery": 3
+     },
+     "Beneath the Crown": {
+      "tell": 3,
+      "strike": 3,
+      "recovery": 3
+     },
+     "The Two Sand Glasses": {
+      "tell": 12,
+      "strike": 12,
+      "recovery": 6
+     },
+     "Crossed Horizons": {
+      "tell": 6,
+      "strike": 6,
+      "recovery": 3
+     },
+     "Pillars of the Last Door": {
+      "tell": 8,
+      "strike": 8,
+      "recovery": 2
+     }
+    },
+    "moments": {
+     "lordEnters": 1,
+     "step": 3,
+     "gateReached": 2,
+     "breakEnds": 2,
+     "bodySinks": 3,
+     "bodyRises": 3,
+     "pivot": 2,
+     "victoryLocked": 1,
+     "ringBreaks": 1
+    },
+    "opens": 8,
+    "phases": [
+     {
+      "phase": 2,
+      "tick": 61700
+     },
+     {
+      "phase": 3,
+      "tick": 64040
+     }
+    ],
+    "hits": 0,
+    "taken": 0,
+    "marks": {
+     "Twin Pillar Sight": 14,
+     "Sarcophagus Mouth": 10,
+     "Sandstorm Wall": 4,
+     "Beneath the Crown": 3,
+     "The Two Sand Glasses": 12,
+     "Crossed Horizons": 6,
+     "Pillars of the Last Door": 8
+    },
+    "bodies": {
+     "enemy_la4_pharaoh_of_dust (boss)": true
+    },
+    "came": {},
+    "order": [
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 59353
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 59547
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 59719
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 59991
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 60173
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 60333
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 60593
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 60775
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 60935
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 1,
+      "tick": 61195
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 1,
+      "tick": 61377
+     },
+     {
+      "attack": "Sandstorm Wall",
+      "phase": 1,
+      "tick": 61537
+     },
+     {
+      "attack": "Beneath the Crown",
+      "phase": 2,
+      "tick": 61820
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 2,
+      "tick": 62003
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 2,
+      "tick": 62200
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 2,
+      "tick": 62360
+     },
+     {
+      "attack": "Beneath the Crown",
+      "phase": 2,
+      "tick": 62564
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 2,
+      "tick": 62769
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 2,
+      "tick": 62966
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 2,
+      "tick": 63126
+     },
+     {
+      "attack": "Beneath the Crown",
+      "phase": 2,
+      "tick": 63352
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 2,
+      "tick": 63535
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 2,
+      "tick": 63732
+     },
+     {
+      "attack": "Twin Pillar Sight",
+      "phase": 2,
+      "tick": 63914
+     },
+     {
+      "attack": "Crossed Horizons",
+      "phase": 3,
+      "tick": 64160
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 3,
+      "tick": 64379
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 3,
+      "tick": 64539
+     },
+     {
+      "attack": "Pillars of the Last Door",
+      "phase": 3,
+      "tick": 64736
+     },
+     {
+      "attack": "Crossed Horizons",
+      "phase": 3,
+      "tick": 65038
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 3,
+      "tick": 65257
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 3,
+      "tick": 65439
+     },
+     {
+      "attack": "Pillars of the Last Door",
+      "phase": 3,
+      "tick": 65636
+     },
+     {
+      "attack": "Crossed Horizons",
+      "phase": 3,
+      "tick": 65960
+     },
+     {
+      "attack": "Sarcophagus Mouth",
+      "phase": 3,
+      "tick": 66179
+     },
+     {
+      "attack": "The Two Sand Glasses",
+      "phase": 3,
+      "tick": 66339
+     }
+    ]
+   }
+  ],
+  "elites": [
+   {
+    "body": "enemy_la4_sandstone_golem",
+    "slot": 0,
+    "veteran": null,
+    "waveS": 120
+   },
+   {
+    "body": "enemy_la4_obsidian_scarab_guard",
+    "slot": 1,
+    "veteran": true,
+    "waveS": 240
+   },
+   {
+    "body": "enemy_la4_sandstone_golem",
+    "eliteWithdrawn": true,
+    "hp": 556.7776666666755,
+    "waveS": 300
+   },
+   {
+    "body": "enemy_la4_obsidian_scarab_guard",
+    "eliteWithdrawn": true,
+    "hp": 1714.657133333336,
+    "waveS": 300
+   },
+   {
+    "body": "enemy_la4_sandstone_golem",
+    "eliteReturned": true,
+    "hp": 556.7776666666755,
+    "waveS": 300.01666666666665
+   },
+   {
+    "body": "enemy_la4_obsidian_scarab_guard",
+    "eliteReturned": true,
+    "hp": 1714.657133333336,
+    "waveS": 300.51666666666665
+   },
+   {
+    "body": "enemy_la4_sand_skitterer",
+    "slot": 2,
+    "veteran": null,
+    "waveS": 450
+   },
+   {
+    "body": "enemy_la4_sun_priestess",
+    "slot": 3,
+    "veteran": true,
+    "waveS": 720
+   },
+   {
+    "body": "enemy_la4_jackal_raider",
+    "slot": 4,
+    "veteran": null,
+    "waveS": 810
+   }
+  ],
+  "events": [
+   {
+    "kind": "stampede",
+    "waveS": 120
+   },
+   {
+    "kind": "stampede",
+    "waveS": 210
+   },
+   {
+    "kind": "ring",
+    "waveS": 240
+   },
+   {
+    "kind": "stampede",
+    "waveS": 300.01666666666665
+   },
+   {
+    "kind": "ambush",
+    "waveS": 320.01666666666665
+   },
+   {
+    "kind": "stampede",
+    "waveS": 390
+   },
+   {
+    "kind": "ring",
+    "waveS": 410
+   },
+   {
+    "kind": "ambush",
+    "waveS": 430
+   },
+   {
+    "kind": "stampede",
+    "waveS": 480
+   },
+   {
+    "kind": "ring",
+    "waveS": 540
+   },
+   {
+    "kind": "ambush",
+    "waveS": 560
+   },
+   {
+    "kind": "stampede",
+    "waveS": 600.0166666666667
+   },
+   {
+    "kind": "stampede",
+    "waveS": 660
+   },
+   {
+    "kind": "ambush",
+    "waveS": 680
+   },
+   {
+    "kind": "ring",
+    "waveS": 700
+   },
+   {
+    "kind": "stampede",
+    "waveS": 750
+   },
+   {
+    "kind": "ambush",
+    "waveS": 780
+   },
+   {
+    "kind": "stampede",
+    "waveS": 840
+   },
+   {
+    "kind": "ring",
+    "waveS": 860
+   }
+  ],
+  "rule": {
+   "metS": 63.916666666666664,
+   "told": 155,
+   "stood": 63,
+   "crumbled": 92,
+   "inFights": 0,
+   "byCarrier": {
+    "enemy_la4_jackal_raider (regular)": 92,
+    "enemy_la4_sandstone_golem (elite)": 3,
+    "enemy_la4_obsidian_scarab_guard (namedElite), an elite's own": 14,
+    "enemy_la4_sandstone_golem (regular)": 14,
+    "enemy_la4_dune_scorpion (regular)": 31,
+    "enemy_la4_jackal_raider (elite)": 1
+   },
+   "mostInPlay": 2,
+   "byMinute": {
+    "1": 37,
+    "2": 37,
+    "3": 4,
+    "4": 24,
+    "5": 12,
+    "6": 20,
+    "7": 9,
+    "8": 1,
+    "10": 5,
+    "13": 1,
+    "14": 5
+   }
+  },
+  "hazards": {
+   "enemies | enemy_la4_sand_skitterer | Hook": {
+    "count": 10,
+    "classes": {
+     "Graze": 10
+    },
+    "shapes": {
+     "sector": 10
+    },
+    "live": 10,
+    "own": {
+     "": 10
+    }
+   },
+   "enemies | enemy_la4_jackal_raider | Cut-in": {
+    "count": 130,
+    "classes": {
+     "Hit": 130
+    },
+    "shapes": {
+     "capsule": 130
+    },
+    "live": 130,
+    "own": {
+     "": 130
+    }
+   },
+   "enemies | enemy_la4_jackal_raider | Sand Ridges": {
+    "count": 184,
+    "classes": {
+     "Graze": 184
+    },
+    "shapes": {
+     "capsule": 92,
+     "circle": 92
+    },
+    "live": 30,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 92,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 92
+    }
+   },
+   "enemies | - | Stampede lane": {
+    "count": 9,
+    "classes": {
+     "Graze": 9
+    },
+    "shapes": {
+     "capsule": 9
+    },
+    "live": 0,
+    "own": {
+     "": 9
+    }
+   },
+   "enemies | enemy_la4_sun_cult_archer | Single Bolt": {
+    "count": 210,
+    "classes": {
+     "Hit": 210
+    },
+    "shapes": {
+     "capsule": 210
+    },
+    "live": 210,
+    "own": {
+     "hand=skirmisher.shot": 210
+    }
+   },
+   "enemies | enemy_la4_sandstone_golem (elite) | Braced Shove": {
+    "count": 7,
+    "classes": {
+     "Hit": 7
+    },
+    "shapes": {
+     "sector": 7
+    },
+    "live": 7,
+    "own": {
+     "": 7
+    }
+   },
+   "enemies | enemy_la4_sandstone_golem (elite) | Sand Ridges": {
+    "count": 6,
+    "classes": {
+     "Graze": 6
+    },
+    "shapes": {
+     "capsule": 3,
+     "circle": 3
+    },
+    "live": 0,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 3,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 3
+    }
+   },
+   "enemies | - | Ring": {
+    "count": 5,
+    "classes": {
+     "Graze": 5
+    },
+    "shapes": {
+     "ring": 5
+    },
+    "live": 0,
+    "own": {
+     "": 5
+    }
+   },
+   "enemies | enemy_la4_obsidian_scarab_guard (namedElite) | Obsidian Lance-Charge": {
+    "count": 22,
+    "classes": {
+     "Heavy": 11,
+     "Graze": 11
+    },
+    "shapes": {
+     "box": 11,
+     "capsule": 11
+    },
+    "live": 17,
+    "own": {
+     "elite=true form=rush": 11,
+     "elite=true form=ridge rule=Sand Ridges": 11
+    }
+   },
+   "enemies | enemy_la4_obsidian_scarab_guard (namedElite) | Sand Ridges": {
+    "count": 14,
+    "classes": {
+     "Graze": 14
+    },
+    "shapes": {
+     "circle": 14
+    },
+    "live": 0,
+    "own": {
+     "hand=landrule.rest rule=Sand Ridges rest=true": 14
+    }
+   },
+   "enemies | enemy_la4_sandstone_golem | Shield Shove": {
+    "count": 26,
+    "classes": {
+     "Hit": 26
+    },
+    "shapes": {
+     "sector": 26
+    },
+    "live": 26,
+    "own": {
+     "": 26
+    }
+   },
+   "enemies | enemy_la4_sandstone_golem | Sand Ridges": {
+    "count": 28,
+    "classes": {
+     "Graze": 28
+    },
+    "shapes": {
+     "capsule": 14,
+     "circle": 14
+    },
+    "live": 6,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 14,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 14
+    }
+   },
+   "enemies | enemy_la4_obsidian_scarab_guard (namedElite) | Horn-Toss Fissure": {
+    "count": 7,
+    "classes": {
+     "Heavy": 4,
+     "Graze": 3
+    },
+    "shapes": {
+     "box": 4,
+     "capsule": 3
+    },
+    "live": 4,
+    "own": {
+     "elite=true form=strip": 4,
+     "elite=true form=ridge rule=Sand Ridges": 3
+    }
+   },
+   "boss | enemy_la4_cinder_dung_roller (boss) | Keg Lob": {
+    "count": 12,
+    "classes": {
+     "Heavy": 12
+    },
+    "shapes": {
+     "circle": 12
+    },
+    "live": 11,
+    "own": {
+     "": 12
+    }
+   },
+   "boss | enemy_la4_cinder_dung_roller (boss) | Chain Blast": {
+    "count": 1,
+    "classes": {
+     "Hit": 1
+    },
+    "shapes": {
+     "circle": 1
+    },
+    "live": 1,
+    "own": {
+     "": 1
+    }
+   },
+   "boss | enemy_la4_cinder_dung_roller (boss) | Fuse Roll": {
+    "count": 6,
+    "classes": {
+     "Heavy": 3,
+     "Hit": 3
+    },
+    "shapes": {
+     "circle": 3,
+     "capsule": 3
+    },
+    "live": 6,
+    "own": {
+     "": 6
+    }
+   },
+   "boss | enemy_la4_cinder_dung_roller (boss) | Powder Ring": {
+    "count": 12,
+    "classes": {
+     "Heavy": 12
+    },
+    "shapes": {
+     "circle": 12
+    },
+    "live": 12,
+    "own": {
+     "": 12
+    }
+   },
+   "boss | enemy_la4_cinder_dung_roller (boss) | Great Barrel": {
+    "count": 3,
+    "classes": {
+     "Heavy": 3
+    },
+    "shapes": {
+     "circle": 3
+    },
+    "live": 3,
+    "own": {
+     "": 3
+    }
+   },
+   "enemies | - | Landing ring": {
+    "count": 36,
+    "classes": {
+     "Graze": 36
+    },
+    "shapes": {
+     "circle": 36
+    },
+    "live": 0,
+    "own": {
+     "": 36
+    }
+   },
+   "enemies | enemy_la4_dune_scorpion | Ram": {
+    "count": 92,
+    "classes": {
+     "Heavy": 92
+    },
+    "shapes": {
+     "capsule": 92
+    },
+    "live": 54,
+    "own": {
+     "hand=charger.lane": 92
+    }
+   },
+   "enemies | enemy_la4_dune_scorpion | Sand Ridges": {
+    "count": 62,
+    "classes": {
+     "Graze": 62
+    },
+    "shapes": {
+     "capsule": 31,
+     "circle": 31
+    },
+    "live": 20,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 31,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 31
+    }
+   },
+   "enemies | enemy_la4_sand_wraith | Split": {
+    "count": 142,
+    "classes": {
+     "Graze": 142
+    },
+    "shapes": {
+     "circle": 142
+    },
+    "live": 0,
+    "own": {
+     "hand=splitter.birth": 142
+    }
+   },
+   "enemies | enemy_la4_dune_scorpion (event) | Ram": {
+    "count": 7,
+    "classes": {
+     "Heavy": 7
+    },
+    "shapes": {
+     "capsule": 7
+    },
+    "live": 5,
+    "own": {
+     "hand=charger.lane": 7
+    }
+   },
+   "enemies | enemy_la4_sand_wraith | Shell Snap": {
+    "count": 2,
+    "classes": {
+     "Graze": 2
+    },
+    "shapes": {
+     "capsule": 2
+    },
+    "live": 2,
+    "own": {
+     "": 2
+    }
+   },
+   "enemies | enemy_la4_desert_roc_chick | Dive": {
+    "count": 304,
+    "classes": {
+     "Hit": 304
+    },
+    "shapes": {
+     "circle": 304
+    },
+    "live": 49,
+    "own": {
+     "hand=flier.ring": 304
+    }
+   },
+   "boss | enemy_la4_giant_dune_scorpion (boss) | Breaker Charge": {
+    "count": 1,
+    "classes": {
+     "Heavy": 1
+    },
+    "shapes": {
+     "capsule": 1
+    },
+    "live": 1,
+    "own": {
+     "": 1
+    }
+   },
+   "boss | enemy_la4_giant_dune_scorpion (boss) | Overhead Smash": {
+    "count": 2,
+    "classes": {
+     "Heavy": 2
+    },
+    "shapes": {
+     "circle": 2
+    },
+    "live": 2,
+    "own": {
+     "": 2
+    }
+   },
+   "boss | enemy_la4_giant_dune_scorpion (boss) | Venom Spray": {
+    "count": 16,
+    "classes": {
+     "Hit": 16
+    },
+    "shapes": {
+     "capsule": 16
+    },
+    "live": 16,
+    "own": {
+     "": 16
+    }
+   },
+   "boss | enemy_la4_giant_dune_scorpion (boss) | Quake Stomp": {
+    "count": 2,
+    "classes": {
+     "Hit": 2
+    },
+    "shapes": {
+     "sector": 2
+    },
+    "live": 2,
+    "own": {
+     "": 2
+    }
+   },
+   "boss | enemy_la4_giant_dune_scorpion (boss) | Twin Charge": {
+    "count": 1,
+    "classes": {
+     "Heavy": 1
+    },
+    "shapes": {
+     "capsule": 1
+    },
+    "live": 1,
+    "own": {
+     "": 1
+    }
+   },
+   "enemies | enemy_la4_sun_priestess (namedElite) | Solar Standard": {
+    "count": 10,
+    "classes": {
+     "Graze": 10
+    },
+    "shapes": {
+     "circle": 10
+    },
+    "live": 10,
+    "own": {
+     "elite=true form=mark": 5,
+     "elite=true form=zone": 5
+    }
+   },
+   "enemies | enemy_la4_mirage_priest | Raise": {
+    "count": 254,
+    "classes": {
+     "Graze": 254
+    },
+    "shapes": {
+     "circle": 254
+    },
+    "live": 0,
+    "own": {
+     "hand=summoner.cue": 254
+    }
+   },
+   "enemies | enemy_la4_sun_priestess (namedElite) | Sunburst Split-Orb": {
+    "count": 18,
+    "classes": {
+     "Hit": 18
+    },
+    "shapes": {
+     "capsule": 18
+    },
+    "live": 14,
+    "own": {
+     "elite=true form=shot": 18
+    }
+   },
+   "enemies | enemy_la4_jackal_raider (elite) | Crossing Pair": {
+    "count": 1,
+    "classes": {
+     "Hit": 1
+    },
+    "shapes": {
+     "capsule": 1
+    },
+    "live": 1,
+    "own": {
+     "": 1
+    }
+   },
+   "enemies | enemy_la4_jackal_raider (elite) | Sand Ridges": {
+    "count": 2,
+    "classes": {
+     "Graze": 2
+    },
+    "shapes": {
+     "capsule": 1,
+     "circle": 1
+    },
+    "live": 1,
+    "own": {
+     "hand=ridges.ridge rule=Sand Ridges": 1,
+     "hand=landrule.rest rule=Sand Ridges rest=true": 1
+    }
+   },
+   "boss | enemy_la4_pharaoh_of_dust (boss) | Twin Pillar Sight": {
+    "count": 14,
+    "classes": {
+     "Heavy": 14
+    },
+    "shapes": {
+     "capsule": 14
+    },
+    "live": 14,
+    "own": {
+     "": 14
+    }
+   },
+   "boss | enemy_la4_pharaoh_of_dust (boss) | Sarcophagus Mouth": {
+    "count": 10,
+    "classes": {
+     "Hit": 10
+    },
+    "shapes": {
+     "circle": 10
+    },
+    "live": 10,
+    "own": {
+     "": 10
+    }
+   },
+   "boss | enemy_la4_pharaoh_of_dust (boss) | Sandstorm Wall": {
+    "count": 4,
+    "classes": {
+     "Heavy": 4
+    },
+    "shapes": {
+     "capsule": 4
+    },
+    "live": 4,
+    "own": {
+     "": 4
+    }
+   },
+   "boss | enemy_la4_pharaoh_of_dust (boss) | Beneath the Crown": {
+    "count": 3,
+    "classes": {
+     "Heavy": 3
+    },
+    "shapes": {
+     "circle": 3
+    },
+    "live": 3,
+    "own": {
+     "": 3
+    }
+   },
+   "boss | enemy_la4_pharaoh_of_dust (boss) | The Two Sand Glasses": {
+    "count": 12,
+    "classes": {
+     "Heavy": 12
+    },
+    "shapes": {
+     "circle": 12
+    },
+    "live": 12,
+    "own": {
+     "part=near": 6,
+     "part=far": 6
+    }
+   },
+   "boss | enemy_la4_pharaoh_of_dust (boss) | Crossed Horizons": {
+    "count": 6,
+    "classes": {
+     "Crushing": 6
+    },
+    "shapes": {
+     "capsule": 6
+    },
+    "live": 6,
+    "own": {
+     "part=first": 3,
+     "part=second": 3
+    }
+   },
+   "boss | enemy_la4_pharaoh_of_dust (boss) | Pillars of the Last Door": {
+    "count": 8,
+    "classes": {
+     "Crushing": 8
+    },
+    "shapes": {
+     "capsule": 8
+    },
+    "live": 8,
+    "own": {
+     "part=first": 4,
+     "part=second": 4
+    }
+   }
+  },
+  "minutes": [
+   {
+    "waveS": 0,
+    "alive": 0,
+    "level": 1,
+    "kills": 0,
+    "weapons": [
+     "greatsword:1"
+    ]
+   },
+   {
+    "waveS": 60,
+    "alive": 24,
+    "level": 6,
+    "kills": 147,
+    "weapons": [
+     "greatsword:2",
+     "longbow:2",
+     "censer:1"
+    ]
+   },
+   {
+    "waveS": 120,
+    "alive": 35,
+    "level": 9,
+    "kills": 341,
+    "weapons": [
+     "greatsword:3",
+     "longbow:2",
+     "censer:1",
+     "knight_lance:1"
+    ]
+   },
+   {
+    "waveS": 180,
+    "alive": 45,
+    "level": 11,
+    "kills": 543,
+    "weapons": [
+     "greatsword:3",
+     "longbow:2",
+     "censer:1",
+     "knight_lance:2"
+    ]
+   },
+   {
+    "waveS": 240,
+    "alive": 59,
+    "level": 14,
+    "kills": 790,
+    "weapons": [
+     "greatsword:4",
+     "longbow:2",
+     "censer:2",
+     "knight_lance:3"
+    ]
+   },
+   {
+    "waveS": 300,
+    "alive": 0,
+    "level": 19,
+    "kills": 1023,
+    "weapons": [
+     "greatsword:5",
+     "longbow:3",
+     "censer:3",
+     "knight_lance:3"
+    ]
+   },
+   {
+    "waveS": 360,
+    "alive": 72,
+    "level": 19,
+    "kills": 1218,
+    "weapons": [
+     "greatsword:5",
+     "longbow:3",
+     "censer:4",
+     "knight_lance:5"
+    ]
+   },
+   {
+    "waveS": 420,
+    "alive": 87,
+    "level": 21,
+    "kills": 1543,
+    "weapons": [
+     "greatsword:5",
+     "longbow:3",
+     "censer:5",
+     "knight_lance:5"
+    ]
+   },
+   {
+    "waveS": 480,
+    "alive": 99,
+    "level": 23,
+    "kills": 1915,
+    "weapons": [
+     "greatsword:5",
+     "longbow:4",
+     "censer:5",
+     "knight_lance:5",
+     "spiked_flail:1"
+    ]
+   },
+   {
+    "waveS": 540,
+    "alive": 82,
+    "level": 25,
+    "kills": 2469,
+    "weapons": [
+     "greatsword:5",
+     "longbow:5",
+     "censer:5",
+     "knight_lance:5",
+     "spiked_flail:1",
+     "fireball:1"
+    ]
+   },
+   {
+    "waveS": 600,
+    "alive": 0,
+    "level": 29,
+    "kills": 3502,
+    "weapons": [
+     "greatsword:5",
+     "longbow:5",
+     "censer:5",
+     "knight_lance:5",
+     "spiked_flail:3",
+     "fireball:2"
+    ]
+   },
+   {
+    "waveS": 660,
+    "alive": 100,
+    "level": 31,
+    "kills": 3902,
+    "weapons": [
+     "greatsword:5",
+     "longbow:5",
+     "censer:5",
+     "knight_lance:5",
+     "spiked_flail:4",
+     "fireball:3"
+    ]
+   },
+   {
+    "waveS": 720,
+    "alive": 110,
+    "level": 32,
+    "kills": 5052,
+    "weapons": [
+     "greatsword:5",
+     "longbow:5",
+     "censer:5",
+     "knight_lance:5",
+     "spiked_flail:4",
+     "fireball:3"
+    ]
+   },
+   {
+    "waveS": 780,
+    "alive": 128,
+    "level": 34,
+    "kills": 6001,
+    "weapons": [
+     "greatsword:5",
+     "longbow:5",
+     "censer:5",
+     "knight_lance:5",
+     "spiked_flail:5",
+     "fireball:4"
+    ]
+   },
+   {
+    "waveS": 840,
+    "alive": 118,
+    "level": 36,
+    "kills": 7277,
+    "weapons": [
+     "greatsword:5",
+     "longbow:5",
+     "censer:5",
+     "knight_lance:5",
+     "spiked_flail:5",
+     "fireball:5"
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "waveS": 18,
+    "card": "weapon:longbow:1"
+   },
+   {
+    "waveS": 23,
+    "card": "weapon:censer:1"
+   },
+   {
+    "waveS": 30,
+    "card": "relic:relic_whetstone:1"
+   },
+   {
+    "waveS": 42,
+    "card": "weapon:longbow:2"
+   },
+   {
+    "waveS": 55,
+    "card": "weapon:greatsword:2"
+   },
+   {
+    "waveS": 73,
+    "card": "weapon:knight_lance:1"
+   },
+   {
+    "waveS": 90,
+    "card": "weapon:greatsword:3"
+   },
+   {
+    "waveS": 108,
+    "card": "relic:relic_trolls_heart:1"
+   },
+   {
+    "waveS": 128,
+    "card": "relic:relic_gilded_spurs:1"
+   },
+   {
+    "waveS": 152,
+    "card": "weapon:knight_lance:2"
+   },
+   {
+    "waveS": 182,
+    "card": "weapon:knight_lance:3"
+   },
+   {
+    "waveS": 204,
+    "card": "weapon:censer:2"
+   },
+   {
+    "waveS": 233,
+    "card": "weapon:greatsword:4"
+   },
+   {
+    "waveS": 262,
+    "card": "weapon:longbow:3"
+   },
+   {
+    "waveS": 300,
+    "card": "weapon:greatsword:5"
+   },
+   {
+    "waveS": 300,
+    "card": "weapon:censer:3"
+   },
+   {
+    "waveS": 300,
+    "card": "weapon:knight_lance:4"
+   },
+   {
+    "waveS": 300,
+    "card": "weapon:knight_lance:5"
+   },
+   {
+    "waveS": 366,
+    "card": "relic:relic_fletching:1"
+   },
+   {
+    "waveS": 405,
+    "card": "weapon:censer:5"
+   },
+   {
+    "waveS": 425,
+    "card": "weapon:spiked_flail:1"
+   },
+   {
+    "waveS": 458,
+    "card": "weapon:longbow:4"
+   },
+   {
+    "waveS": 490,
+    "card": "weapon:longbow:5"
+   },
+   {
+    "waveS": 518,
+    "card": "weapon:fireball:1"
+   },
+   {
+    "waveS": 548,
+    "card": "weapon:spiked_flail:2"
+   },
+   {
+    "waveS": 579,
+    "card": "weapon:spiked_flail:3"
+   },
+   {
+    "waveS": 600,
+    "card": "weapon:fireball:2"
+   },
+   {
+    "waveS": 600,
+    "card": "relic:relic_grimoire:1"
+   },
+   {
+    "waveS": 610,
+    "card": "weapon:spiked_flail:4"
+   },
+   {
+    "waveS": 658,
+    "card": "weapon:fireball:3"
+   },
+   {
+    "waveS": 692,
+    "card": "relic:relic_gilded_spurs:5"
+   },
+   {
+    "waveS": 728,
+    "card": "weapon:fireball:4"
+   },
+   {
+    "waveS": 769,
+    "card": "weapon:spiked_flail:5"
+   },
+   {
+    "waveS": 785,
+    "card": "weapon:fireball:5"
+   },
+   {
+    "waveS": 811,
+    "card": "relic:relic_trolls_heart:3"
+   },
+   {
+    "waveS": 844,
+    "card": "relic:relic_grimoire:3"
+   },
+   {
+    "waveS": 888,
+    "card": "relic:relic_trolls_heart:4"
+   }
+  ],
+  "hands": [
+   {
+    "handNo": 1,
+    "waveS": 18,
+    "cards": [
+     "weapon:longbow:1 new GUARANTEED",
+     "weapon:greatsword:2",
+     "relic:relic_fletching:1 new"
+    ]
+   }
+  ],
+  "chests": 7,
+  "weapons": [
+   {
+    "item": "greatsword",
+    "rank": 5,
+    "form": "evolved"
+   },
+   {
+    "item": "longbow",
+    "rank": 5,
+    "form": "evolved"
+   },
+   {
+    "item": "censer",
+    "rank": 5,
+    "form": "evolved"
+   },
+   {
+    "item": "knight_lance",
+    "rank": 5,
+    "form": "evolved"
+   },
+   {
+    "item": "spiked_flail",
+    "rank": 5,
+    "form": "evolved"
+   },
+   {
+    "item": "fireball",
+    "rank": 5,
+    "form": "evolved"
+   }
+  ],
+  "relics": [
+   "relic_whetstone",
+   "relic_trolls_heart",
+   "relic_gilded_spurs",
+   "relic_fletching",
+   "relic_grimoire"
+  ],
+  "end": {
+   "route": "clear",
+   "tick": 66792,
+   "waveS": 900,
+   "kills": 8652,
+   "level": 41
+  }
+ }
+}

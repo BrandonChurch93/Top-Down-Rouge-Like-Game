@@ -9,15 +9,15 @@ import { CLOCKWISE, leftOf, rightOf, shapeBox, ticksOf } from '../../../src/sim/
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import type { WorldItem } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_SHAPE_LOOKS, SHAPE_KEPT_S, WEAPON_SHAPES, WEAPON_SHAPE_PHASES, isGroundShape, isKnight } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, SHAPE_KEPT_S, SHAPE_LIVE, WEAPON_SHAPES, WEAPON_SHAPE_PHASES, isGroundShape, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { DRAW_TABLE, layItem, rowOf } from '../../../src/scenes/level/table';
+import { DRAW_TABLE, STAND_IN_NOT_LIVE, layItem, rowOf } from '../../../src/scenes/level/table';
 import { censer } from '../../../src/sim/weapons/censer';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { ALPHA, COLOUR, LINE_SHARE, RATIO } from '../../../src/scenes/level/standin-style';
-import { PHASE_1_WINDOWS, aspectOf, copy, firsts, recorder, rideLevel } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts, groundPhase, recorder, rideLevel } from './run';
 import type { Part } from './run';
 
 let painted: string | null = null;
@@ -108,7 +108,9 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     // The blight's puff with them (kit/REQUESTS.md R84; the lead's mail of Dec 4, 2026, 3:40 AM MT, the effects'
     // painter's ask: "mutation_blight is listed with the ground looks ... so that the blight puff lies in your
     // one capped layer"; BALANCE-weapons.md l.1211, "never draw above this opacity anywhere").
-    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id].sort());
+    // The Iron Snares' snare and the Plague Mire's pool with them (the effects' painter's ask of Dec 9, 2026,
+    // 7:43 AM MT; BALANCE-weapons.md l.1211 names both; ground-snares-pools.test.ts reads the rules' own shapes).
+    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id, 'iron_snares', 'plague_mire'].sort());
     // A solid that stands lies among the bodies (R93; solid-anchor.test.ts): over a shape of the ground.
     const UNDER = ['ground', 'prop', 'arena', 'warning', 'hazard'];
     const OVER = ['gem', 'coin', 'pickup', 'chest', 'solid', 'enemy', 'health', 'rider', 'shot'];
@@ -409,7 +411,8 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
         { kind: 'ring', x: at.x, y: at.y, rInner: r, rOuter: r * 2 },
         shapeBox(at.x, at.y, at.x + r * 4 * Math.cos(turn), at.y + r * 4 * Math.sin(turn), r / 2),
       ];
-      for (const [i, shape] of shapes.entries()) laid(state, i + 1, shape, { weapon });
+      // Each in the phase it is laid on the ground in (run.ts, groundPhase: a snare's while it waits).
+      for (const [i, shape] of shapes.entries()) laid(state, i + 1, shape, { weapon, phase: groundPhase(weapon) });
       const model = new SceneModel();
       model.tick(state, []);
       const items = shapesOf(model, state, 0);
@@ -465,7 +468,9 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     for (const look of GROUND_SHAPE_LOOKS) {
       const ground = made(look);
       expect(ground.parts.map((parts) => parts.map((p) => p.shape))).toEqual([['discBig'], ['box', 'half', 'half'], ['sector'], ['sector'], ['annulus'], ['box']]);
-      for (const parts of ground.parts) for (const p of parts) expect(p.alpha).toBe(ALPHA.tellFill);
+      // A look laid while it waits (a snare) at the stand-in's share of a shape that does not hit (table.ts).
+      const share = ground.items[0]!.state === SHAPE_LIVE ? 1 : STAND_IN_NOT_LIVE;
+      for (const parts of ground.parts) for (const p of parts) expect(p.alpha).toBe(ALPHA.tellFill * share);
       expect(ground.parts[2]![0]).toMatchObject({ x: at.x, y: at.y, sx: r * 2, sy: r * 2, rot: turn, p0: 1, p1: r / (r * 2) });
       expect(ground.parts[4]![0]).toMatchObject({ sx: r * 2, p0: r / (r * 2) });
       const b = ground.shapes[5] as Extract<AnyShape, { kind: 'box' }>;

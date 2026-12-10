@@ -24,6 +24,10 @@ const INSIDE = [-2, 0.5, 3] as const;
 const ACROSS = [0, 1] as const;
 
 const EDGES = ['left', 'right', 'up', 'down'] as const;
+/** How wide a narrow field is, in shares of the sum of its two holds (under 1: they cross). The test's own. */
+const NARROW = [0.25, 0.5, 0.9] as const;
+/** The decimal places two lengths in L are held alike to. The test's own. */
+const NEAR = 9;
 
 /** The field of a picture: the view, less the top strip the rules hold. */
 function fieldOf(state: State): ComingField {
@@ -106,5 +110,46 @@ describe('the hold of the gold cue is one function of the scene, and the list as
     expect(made).toEqual(out);
     expect(out.x).toBeGreaterThan(f.left);
     expect(out.y).toBe(ask.y);
+  });
+
+  // ROW O2331 (b), the marks' painter's point through the lead's mail of Dec 9, 2026, 11:14 AM MT: "in a field
+  // narrower than its two holds the painter's old lines gave the far hold where the scene's function gives the
+  // middle, which no test holds". Held here, as the function's own comment says it. The two holds are read off
+  // the function on a whole field (how far inside an edge it holds one who stands far outside it), so no
+  // inset is typed; the narrow field is a share of their sum.
+  it('a field narrower than its two holds gives the place midway between them, across and down, wherever he stands', () => {
+    for (const w of WINDOWS) {
+      const state = demoScene(aspectOf(w)).state;
+      const whole = fieldOf(state);
+      const r = state.enemies.find((o) => o.form === ELITE_FORMS[0])!.radius;
+      const far = whole.right - whole.left + whole.bottom - whole.top;
+      const mid = { x: (whole.left + whole.right) / 2, y: (whole.top + whole.bottom) / 2 };
+      for (const upright of [false, true]) {
+        const ask = (x: number, y: number, field: ComingField) => ({ x, y, upright, radius: r, field, pointL: 0 });
+        const leftIn = comingHold(ask(whole.left - far, mid.y, whole)).x - whole.left;
+        const rightIn = whole.right - comingHold(ask(whole.right + far, mid.y, whole)).x;
+        const topIn = comingHold(ask(mid.x, whole.top - far, whole)).y - whole.top;
+        const footIn = whole.bottom - comingHold(ask(mid.x, whole.bottom + far, whole)).y;
+        for (const hold of [leftIn, rightIn, topIn, footIn]) expect(hold, `${w} upright ${upright}`).toBeGreaterThan(0);
+        for (const share of NARROW) {
+          // Narrow across: the two side holds cross.
+          const slim: ComingField = { left: whole.left, right: whole.left + (leftIn + rightIn) * share, top: whole.top, bottom: whole.bottom };
+          const midway = (slim.left + leftIn + slim.right - rightIn) / 2;
+          for (const x of [slim.left - far, slim.left, midway, slim.right, slim.right + far]) {
+            const got = comingHold(ask(x, mid.y, slim));
+            expect(got.x, `${w} upright ${upright} share ${share} x ${x}`).toBeCloseTo(midway, NEAR);
+            expect(got.y).toBe(mid.y);
+          }
+          // Narrow down: the hold under the top and the hold over the foot cross.
+          const low: ComingField = { left: whole.left, right: whole.right, top: whole.top, bottom: whole.top + (topIn + footIn) * share };
+          const between = (low.top + topIn + low.bottom - footIn) / 2;
+          for (const y of [low.top - far, low.top, between, low.bottom, low.bottom + far]) {
+            const got = comingHold(ask(mid.x, y, low));
+            expect(got.y, `${w} upright ${upright} share ${share} y ${y}`).toBeCloseTo(between, NEAR);
+            expect(got.x).toBe(mid.x);
+          }
+        }
+      }
+    }
   });
 });

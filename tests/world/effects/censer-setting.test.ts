@@ -10,8 +10,8 @@
 // list every shape under its weapon's id (src/sim/weapons/frame.ts, show: `weapon: f.id`), the scene lists it under
 // that id as the look (kit/REQUESTS.md R24), and this folder names a painter for a shape by its look alone
 // (src/world/effects/index.ts: `paint(PACK, 'shape', l.look, any, l.painter)`). The Censer, base and evolved, is
-// `censer`; the Cathedral of Dawn is a weapon of its own id, and this folder names no line for it yet
-// (src/world/effects/weapons.ts, DIM_IN_MARK's note), so nothing here hands its smoke anything.
+// `censer`; the Cathedral of Dawn is a weapon of its own id, and since Dec 9, 2026 this folder names ONE line for
+// it (src/world/effects/cathedral.ts), whose smoke is handed the plan's most by name and never the Censer's setting.
 //
 // (2) The lead, Dec 8, 2026, 11:41 AM MT, on the sheet of the puff with today's line and with the line at a third:
 // "The puff keeps todays line: with the line at a third it is a smudge of no colour and no longer reads as the
@@ -31,6 +31,7 @@ import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { CENSER_MOST_SETTING, censerPainter, mutationLines, weaponLines } from '../../../src/world/effects/index';
 import { cathedralOfDawn } from '../../../src/sim/weapons/cathedral_of_dawn';
 import { censer as censerOfTheRules } from '../../../src/sim/weapons/censer';
+import { CATHEDRAL_LOOK, CATHEDRAL_MOST_SETTING } from '../../../src/world/effects/cathedral';
 import { MUTATION_BLIGHT, PUFF_FRAME } from '../../../src/world/effects/mutations';
 import { CENSER, CENSER_FRAME, CENSER_PART, CENSER_PART_SETTING } from '../../../src/world/effects/open';
 import type { FrameBook, FrameFacts } from '../../../src/world/effects/steel';
@@ -102,11 +103,18 @@ describe("the Censer's smoke is handed its own setting outside a mark (kit/adden
     expect(others.length).toBe(3);
     for (const l of others) { expect(l).toContain("settingNumber('weapon_ground_alpha_max')"); expect(l).not.toContain('CENSER_MOST_SETTING'); }
   });
-  it('the Cathedral of Dawn\'s smoke is not the Censer\'s look: its shapes are listed under the id of a weapon of its own, no line of this folder is named for it, and so nothing here hands it the Censer\'s setting', () => {
+  it('the Cathedral of Dawn\'s smoke is not the Censer\'s look: its shapes are listed under the id of a weapon of its own, ONE line of this folder is named for that id (since Dec 9, 2026, cathedral.ts), and its smoke is handed the plan\'s most of a ground effect by name, never the Censer\'s setting (rule 3)', () => {
     expect(cathedralOfDawn.id).not.toBe(censerOfTheRules.id);
     const named = [...weaponLines(book), ...mutationLines(book)].filter((l) => l.look === cathedralOfDawn.id);
-    // the day a painter is named for it, this line turns red and that painter's test says what it is handed (rule 3: the plan's most)
-    expect(named).toEqual([]);
+    expect(named.map((l) => l.look)).toEqual([CATHEDRAL_LOOK]);
+    expect(CATHEDRAL_MOST_SETTING).toBe('weapon_ground_alpha_max');
+    expect(CATHEDRAL_MOST_SETTING).not.toBe(CENSER_MOST_SETTING);
+    const src = readFileSync(join(ROOT, 'src/world/effects/index.ts'), 'utf8').split('\n');
+    const calls = src.filter((l) => /\bcathedralSmoke\(book/.test(l));
+    expect(calls.length).toBe(1);
+    expect(calls[0]).toContain('settingNumber(CATHEDRAL_MOST_SETTING)');
+    expect(calls[0]).not.toContain('CENSER_MOST_SETTING');
+    // what it lays of it, on every tick and at every Area: tests/world/effects/cathedral.test.ts, NEVER OVER THE CAP OF A GROUND EFFECT
   });
   it('rule 3: the blight line\'s puff, which lays the same take\'s curls, keeps the plan\'s most of a ground effect', () => {
     const puff = mutationLines(book).find((l) => l.look === MUTATION_BLIGHT)!.painter;

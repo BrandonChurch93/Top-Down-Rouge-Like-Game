@@ -5,9 +5,11 @@ import type { BindContext, Binder } from '../../../src/ui/bind';
 import { freshRunUi } from '../../../src/ui/flow';
 import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
+import { layStack } from '../../../src/ui/binders/g2/row-ink';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
+import { layPointedRules } from '../../../src/ui/pointed-rule';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { compose } from '../../../src/ui/compose';
 import type { Composed } from '../../../src/ui/compose';
@@ -67,6 +69,17 @@ export const said = (el: LayoutElement | null): string => (el === null ? '' : el
 export const plain = (text: string): number => Number(text.replace(/,/g, ''));
 /** The elements without the controls a binder names (no composed file names one). */
 export const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); for (const el of each(copy)) delete el.control; return copy; };
+/**
+ * A carried file's elements with their boxes as a binder that shows the forge leaves them: every box the
+ * composer's but that of a word under its row's pips, which stands in the middle of the room the pips leave it
+ * (src/ui/binders/g2/row-ink.ts `layStack`; tests/ui/binders/upgrades-stack.test.ts holds where). A copy; the file stays.
+ */
+/**
+ * A tree as carried, with every stand-in of the pointed rule laid as the kit's three parts (src/ui/pointed-rule.ts):
+ * what a binder that changes nothing else leaves of a file (tests/ui/binders/g2-pointed-rule.test.ts holds the rule itself).
+ */
+export const ruled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); layPointedRules(copy); return copy; };
+export const stackLaid = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); layStack(copy); return copy; };
 const MEASURES = new Set(['box', 'scroll', 'content_h', 'size', 'focus']);
 /** A tree without the composer's own measures and the app's ring: what is left is what a binder says. */
 export const sayings = (elements: LayoutElement[]): unknown => JSON.parse(JSON.stringify(elements, (k, v: unknown) => (MEASURES.has(k) ? undefined : v)));

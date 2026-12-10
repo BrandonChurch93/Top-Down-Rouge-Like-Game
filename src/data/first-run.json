@@ -271,11 +271,15 @@
       "blood_effects",
       "boss_safe_gap_L",
       "boss_slot_mult",
+      "burrower_dig_cooldown_s",
       "burrower_soil_travel_s",
       "contact_damage_interval_s",
+      "crow_sweep_limit_per_block",
       "crow_sweep_pose_rate_per_s",
       "despawn_far_delay_s",
       "despawn_far_margin_L",
+      "dive_lead_cap_L",
+      "dive_lead_s",
       "elite_version_hp_by_class",
       "enemy_fodder_body_radius_L",
       "enemy_light_body_radius_L",
@@ -298,12 +302,15 @@
       "offscreen_arrows",
       "plunderer_burst_rest_s",
       "plunderer_burst_s",
+      "rally_duration_s",
+      "regular_mark_min_travel_L",
       "rider_body_radius_L",
       "rider_hurt_radius_L",
       "route_probe_directions",
       "route_probe_step_s",
       "safety_after_hit_s",
       "spawn_ring_margin_L",
+      "split_child_offset_L",
       "splitter_children",
       "steel_blood_fade_s",
       "strong_boss_mult",
@@ -5427,7 +5434,9 @@
             "When": {
               "measures": [],
               "raw": "In Borderland Keep once the event is unlocked, when its wave calls for a sweep and a safe crossing is available. One sweep per wave block (`crow_sweep_limit_per_block`); one event in play. The group forms outside one screen edge, not in the middle of a crowd. No Hook, no independent crow contacts.",
-              "settings": []
+              "settings": [
+                "crow_sweep_limit_per_block"
+              ]
             },
             "Wind-up": {
               "measures": [],

@@ -85,7 +85,10 @@ export type SettingName =
   | "boggart.stone_across_L"
   | "boggart.stone_min_from_L"
   | "boggart.tantrum_open_s"
+  | "bolt_lit_surround"
   | "bolt_lit_surround_L"
+  | "bolt_tie_paint"
+  | "bolt_track_ghost_strength"
   | "bombardier.barrel.tell_s"
   | "bombardier.flee_within_L"
   | "bombardier.keep_from_L"
@@ -149,6 +152,7 @@ export type SettingName =
   | "bridge_escape_gate_spacing_L"
   | "bridge_width_L"
   | "build_total_size_under_MB"
+  | "burrower_dig_cooldown_s"
   | "burrower_soil_travel_s"
   | "camera_catchup_rate"
   | "camera_lead_max_L"
@@ -219,6 +223,7 @@ export type SettingName =
   | "crit_base_chance"
   | "crit_chance_cap"
   | "crit_damage_mult"
+  | "crow_sweep_limit_per_block"
   | "crow_sweep_pose_rate_per_s"
   | "crow_sweep_recovery_keys"
   | "crow_sweep_strike_keys"
@@ -239,6 +244,8 @@ export type SettingName =
   | "density_per_enemy"
   | "despawn_far_delay_s"
   | "despawn_far_margin_L"
+  | "dive_lead_cap_L"
+  | "dive_lead_s"
   | "dodge_boss"
   | "dodge_contact"
   | "dodge_lord"
@@ -784,12 +791,14 @@ export type SettingName =
   | "quick_chests"
   | "quiver_extra_hit_share"
   | "quiver_extra_same_target_cap"
+  | "rally_duration_s"
   | "rally_speed_classes_up"
   | "rally_strike_class"
   | "rank_cap"
   | "reach_share_per_s"
   | "reduce_motion"
   | "regen_cap_per_s"
+  | "regular_mark_min_travel_L"
   | "relic_barding"
   | "relic_fletching"
   | "relic_gamblers_bones"
@@ -925,6 +934,7 @@ export type SettingName =
   | "speed_slow"
   | "speed_sprint"
   | "speed_walk"
+  | "split_child_offset_L"
   | "splitter_children"
   | "sporemother.backdraft_open_s"
   | "sporemother.cloud_life_s"
@@ -1425,6 +1435,16 @@ export function settingWord(name: SettingName): string {
   const s = settings[name];
   if (!s || (s.kind !== 'word' && s.kind !== 'words' && s.kind !== 'colour') || typeof s.value !== 'string') fail(name, 'a word');
   return s.value as string;
+}
+
+/** A setting that is a value a land (the plan writes one number for some lands and another for others): the number of the land of this code, as the rosters write a land's code. A setting that is no such map, and a land it holds no number for, is a fault by name and never a number. */
+export function settingOfLand(name: SettingName, land: string): number {
+  const s = settings[name];
+  if (!s || s.kind !== 'map' || typeof s.value !== 'object' || s.value === null) fail(name, 'a value a land');
+  const byLand = s.value as Record<string, unknown>;
+  const n = Object.hasOwn(byLand, land) ? byLand[land] : undefined;
+  if (typeof n !== 'number') fail(name, 'a number of the land ' + land);
+  return n as number;
 }
 
 /** A setting of a table with several value columns (Rank 1 to Rank 5, Land 4 to Land 8). */
