@@ -13090,6 +13090,36 @@
       "unit": "",
       "value": 6
     },
+    "GlamourAppear": {
+      "raw": "A thin teal-white outline threads in over `GlamourAppear` 0.25 s, then matches the carrier's approach gait",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.25
+    },
+    "GlamourClearance": {
+      "raw": "twice the carrier's body radius plus `GlamourClearance` 0.10 L.",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.1
+    },
+    "GlamourDissolve": {
+      "raw": "release its cap place immediately. For `GlamourDissolve` 0.20 s,",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.2
+    },
+    "GlamourOffset": {
+      "raw": "Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.75
+    },
+    "GlamourStep": {
+      "raw": "lock the copy's current ground point for a separate `GlamourStep` 0.22 s.",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.22
+    },
     "GuardMultiplier": {
       "raw": "reduces eligible direct frontal damage to half (`GuardMultiplier`)",
       "readFromProse": true,

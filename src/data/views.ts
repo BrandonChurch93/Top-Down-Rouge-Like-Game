@@ -14,6 +14,11 @@ export interface ProseValue { unit: string; raw: string; readFromProse: boolean;
 export type ProseValueName =
   | "CaptainBraceKnockback"
   | "CaptainRallyTargets"
+  | "GlamourAppear"
+  | "GlamourClearance"
+  | "GlamourDissolve"
+  | "GlamourOffset"
+  | "GlamourStep"
   | "GuardMultiplier"
   | "HitFlash_lasts_s"
   | "HitFlash_s"

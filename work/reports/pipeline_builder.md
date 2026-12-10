@@ -2,6 +2,34 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 5:16 PM MT: the five measures of the Glade's copy under the plan's own names (`GlamourOffset`, `GlamourClearance`, `GlamourAppear`, `GlamourStep`, `GlamourDissolve`), values of the prose. THE DATA SET MOVES: `32b2b4b78cd5bf26c64592d823ca5c45fa2c77d6793aaa39f53c8d555dffe631` to `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b`. And a second stale place, and a sweep that is my next row.
+
+**Why.** Found by a third search of the game, for "To undo: ... data / view / setting" (MEASURED 5:04 PM MT: 19 files). `src/sim/enemies/glamour.ts`, `glamourMeasures`, a marked pick: "`GlamourOffset`, `GlamourClearance`, `GlamourAppear` and `GlamourStep` are no settings and no named measures: the four are read by place ... To undo: the four places below, when the data names them". The plan names each in code marks with its value: `game-plan/ENEMIES-behaviours.md` l.594 ("Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius plus `GlamourClearance` 0.10 L"), l.595 ("threads in over `GlamourAppear` 0.25 s", "a separate `GlamourStep` 0.22 s"), l.598 ("For `GlamourDissolve` 0.20 s").
+
+**What it holds.**
+- Five rows at the end of `pipeline/views.where.tsv` (l.143 to l.147), each the plan's words about the name with `<n>` for the number. The made data: five new names under `views.prose` (198 values of the prose; 193 before), each `{ raw, readFromProse, unit, value }` as its like; `ProseValueName` of `src/data/views.ts` grows by the five. The game reads one by `proseNumber('GlamourOffset')`.
+- `tests/data/names-with-values.test.ts` (3 tests): each name is one value of the prose read from its own line with the plan's unit; wherever a file of `game-plan/` writes the name with a number, the number and the unit are the data's; the five stand on lines of one card of the data, each once in the card's words with the same number.
+- One paragraph of `pipeline/README.md` (after the giant's near ends).
+- NO SETTING: 1,362 before and after, 0 differ, `src/data/settings.json` did not move.
+
+**MEASURED.**
+- RED FIRST 5:06:46 to 5:06:49 PM MT: 3 of 3 failed, each on `GlamourOffset` (no such value). The test then held a sixth name, `column_release_L`; the build stopped me by name ("column_release_L is a setting of the data; a view of the prose may not take its name"), and I took the sixth out of the test and the row out of the where-file. Green 5:08:33 PM MT after ONE FAULT OF MY TEST was mended (a line's number was looked for among the cards of every file; a card of the elites' file has a field on a line of the same number).
+- THE GAME'S OWN READS AGREE: `glamourMeasures()` of `src/sim/enemies/glamour.ts` gives 0.75, 0.1, 0.25, 0.22, 0.2, the data's five, on 5 of 5 (a scratch test, 5:08:46 PM MT, removed). A move changes no play.
+- PERTURBED: the test, 18 changes, 18 red.
+- `npm run data` 5:08:09 PM MT: 0 settings differ, 306 of 306, data set `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b`.
+- OWN LIST, alone on this machine: 5:10:24 to 5:16:07 PM MT. `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0, `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 134 files, 883 passed, 0 failed, 0 skipped (5:10:41 to 5:15:32 PM MT), `npm run build` 0.
+
+**PICKS.**
+- Values of the prose and not settings. Why: that is where their like stand (MEASURED in the made data: `StartGap`, `WarningBudget`, `LandRule.SiteRest`, `CaptainBraceKnockback`, `CaptainRallyTargets`, `GuardMultiplier` are values of the prose; the capital names that are settings, `EscapeGap`, `ClearancePad`, `BriarSpeedShare` and the seven `LandRule.<rule>Cap`, the plan writes with "="). The count of settings stands, which the head for B2 was taken on.
+- `GlamourDissolve` is laid too, though the game reads it today as the card's Recovery (`time_s`): the plan names five and a reader would look for five. The two are the same number by measure.
+
+**A SECOND STALE PLACE** (the enemies builder's to tidy; nothing owed by the data): `src/sim/enemies/formation.ts` l.89 to l.92, "the data holds that name in the plan's table alone, as prose ... To undo: this place, when the data names it". `column_release_L` IS a setting (2 L; `pipeline/settings.prose.tsv` l.150, the plan's l.734), and its own record says `tests/data/role-names.test.ts` holds it equal to the card's Strike.
+
+**NOT DONE, and my next row.**
+- The enemies builder is not moved onto the five names or `column_release_L` (his folder); one line to him.
+- A SWEEP, MEASURED 5:05 PM MT: of 1,016 places where a file of `game-plan/` writes a name in code marks with a number after it, 69 names are neither a setting nor a value of the prose under that name. Most of the 69 are no names of the game (words of `LEAD-RULINGS.md`, a file's name) or a card's own measure the views hold under the card (`Cooldown`, `cooldown_s`). These wait to be read one by one, UNKNOWN for each whether a view holds it under another name: `regular_mark_min_travel_L`, `split_child_offset_L`, `ChildGrace`, `rally_duration_s`, `dive_lead_s`, `dive_lead_cap_L`, `burrower_dig_cooldown_s`, `final_wave_quiet_s`, `GuardArc`, `RitualBand`, `TellFloor`, `HeavyTellFloor`, `CaptainRallyDuration`, `LiveAdds`, `SnarlTargets`, `SnarlDuration`, `TollDuration`, `SolarStandardDuration`, `SolarStandardTargets`, `SeraphRallyTargets`, `SeraphRallyDuration`. No data move for them rides this head.
+- The whole `npm test` was not run. No ride was touched.
+
 ## Dec 9, 2026, 5:03 PM MT: a second search of the game for words that say the data does not name a thing; one place whose words are stale, none that wants a new view. No file but this record moved.
 
 **Why.** The search of 4:14 PM MT was for the words "the data does not hold". The elites' place (`src/sim/enemies/elites/words.ts`, the block below) says it another way ("no view of the data names"), so I searched again for nine other wordings (MEASURED 5:00 PM MT by rg in `src` outside `src/data`: 59 files hold one of them; most are faults by name, "The data holds no card ..."). Read by hand:

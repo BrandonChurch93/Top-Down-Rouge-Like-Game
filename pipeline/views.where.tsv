@@ -140,3 +140,8 @@ sound_skipped_fade_ms	SOUND.md	the sounds of the Moments skipped fade out in abo
 touch_ring_line_pt, touch_ring_line_pct, touch_ring_outer_line_pt, touch_ring_outer_line_pct, touch_ring_inside_pct, touch_ring_diameter_small_pt, touch_ring_diameter_medium_pt, touch_ring_diameter_large_pt	BALANCE-feel.md	A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`	
 touch_knob_disc_pct, touch_knob_rim_pt, touch_knob_of_ring_pct, touch_knob_diameter_small_pt, touch_knob_diameter_medium_pt, touch_knob_diameter_large_pt	BALANCE-feel.md	a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)	
 flanker_tougher_tier_lead_time_s	ENEMIES-behaviours.md	Tougher tier Light to Medium, lead time <n> s with the same cap	
+GlamourOffset	ENEMIES-behaviours.md	Offset is the greater of `GlamourOffset` <n> L or twice the carrier's body radius	
+GlamourClearance	ENEMIES-behaviours.md	twice the carrier's body radius plus `GlamourClearance` <n> L.	
+GlamourAppear	ENEMIES-behaviours.md	A thin teal-white outline threads in over `GlamourAppear` <n> s, then matches the carrier's approach gait	
+GlamourStep	ENEMIES-behaviours.md	lock the copy's current ground point for a separate `GlamourStep` <n> s.	
+GlamourDissolve	ENEMIES-behaviours.md	release its cap place immediately. For `GlamourDissolve` <n> s,	
