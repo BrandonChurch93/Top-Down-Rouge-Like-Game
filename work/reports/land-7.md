@@ -3,6 +3,81 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 33: THE HORSE-THIEF'S HOUNDS' COPIES CANNOT BE PINNED, HELD ON THE REAL LOOP; THE LAST TODO OF THE LAND'S BOSS FILES LIFTED (Dec 10, 2026; written 11:32 AM MT, the clock read)
+
+A piece of the land's own order (tests of tests/lands/la7), picked by me while no order waits (addendum 052, rule 24).
+The plan's clause: game-plan/boss-cards/LA7-gloaming-glade.md l.196, "The Horse-Thief's own shadow is never a Fae
+Glamour copy, and its hounds' copies cannot be pinned" (with l.193 and l.194). It stood as a todo of
+tests/sim/boss/runner-la7.test.ts, whose made fight holds no hound and no copy.
+
+### What is held
+
+- NEW, tests/lands/la7/runner-copies.test.ts (commit 657759c65493da614221a7f510becc56e42618fa, and one word of its
+  head in ea274cc882a59daa97866d4da132a179b035a07c): on the Runner's plain fight of the land (LA7.3 by the data), each
+  of the bed's two seeds, 6 tests. The ride is runner-loop.test.ts's (elite-ride.ts's hand), the knight at the tail.
+  On the first tick a hound's copy stands beside the stretched shadow and off its head, the test's own hand PUTS the
+  knight on the middle of the copy: the copy pops on that tick (the pop's word said), nothing is pinned, the fight is
+  not open, the shadow stays stretched. On the next tick he is PUT on the middle of the head of the Horse-Thief's own
+  shadow: pinned, and the fight open.
+- MEASURED (LA7_SAY, both seeds alike in ticks): the ring locked at tick 182; the copy met before tick 1216, its
+  middle 13.64 L and 13.40 L from the middle of the shadow's head; popped at tick 1216; pinned and open at tick 1217.
+- LIFTED with it, in commit ea274cc8: the todo of tests/sim/boss/runner-la7.test.ts (l.465) and its row of
+  tests/tools/skips.list.ts (148 rows to 147), both lent by name by their owner, the scaffold builder (his mail of
+  11:28 AM MT: "YES ... a comment in its place that names tests/lands/la7/runner-copies.test.ts AND says in your own
+  words what it does not hold"). No test and no expect of his file is touched. No todo of the land's boss files is
+  left in the list.
+
+### What it does not hold, MEASURED
+
+- A MUTANT of my own src/sim/boss/runner-la7.ts (the seam `shies` made to pin when the knight's footprint covers the
+  middle of a STANDING copy; put back by `git checkout`, the tree clean): the new test exit 0, 6 passed: NOT CAUGHT.
+  The copy's pop comes first on the tick (the enemies' look, before the Horse-Thief's seam is asked), so no copy
+  stands under the knight when a pin is asked. The test holds what the loop does to a knight on a copy by the plan's
+  two rules (ENEMIES-behaviours.md l.594, "a rider or weapon touch pops it"; LA7 l.194, the pin), not that line of
+  code. The scaffold builder's reading, STATED: "the bend it misses reaches no state the tick allows".
+- The stronger form: not held. A PROBE (a scratch test of my folder, removed; 8 rides: plain and stronger, two seeds,
+  the knight at the tail or ridden at the nearest copy; exit 0, 10.11 s): ticks a copy stood beside a stretched
+  shadow: plain, at the tail 153 and 143, ridden at the copy 64 and 52; stronger 0, 0, 18, 0. In no ride did the
+  knight's footprint cover a copy's middle under a stretched shadow (the nearest 2.03 L): his weapons pop the copy
+  first (the keeper's row O2381). Hence the knight is put, not ridden.
+
+### PICKS (2, both in the head of tests/lands/la7/runner-copies.test.ts)
+
+- l.196 names no way a knight would try to pin a copy: the one way l.194 names, his footprint over a middle, here the
+  copy's. To undo: another place of the copy.
+- The knight is put, not ridden (the probe above). To undo: a ride of a knight who reaches a copy, when the bed holds
+  such a rider.
+
+### MEASURED on the tree of ea274cc8, each run alone and niced, 11:29 to 11:32 AM MT (the logs' own times)
+
+`node tools/skips.mjs --check` exit 0 (147 places, 147 rows); `npx tsc --noEmit` exit 0; `npx vitest run
+tests/sim/boss/runner-la7.test.ts tests/tools/skips.test.ts` exit 0, 2 files, 45 passed, 0 failed, 2.76 s; `LA7_SAY=1
+npx vitest run tests/lands/la7 tests/tools/skips.test.ts tests/no-clock.test.ts` exit 0, 19 files, 727 passed, 0
+failed, 112.67 s; `npm run build` exit 0. NOT RUN: the whole npm test (the lead's rule); the sound's lists (no file of
+the sound moved since c8f4bd5a). NOT MOVED: every file of src/, every stored ride, src/data/MANIFEST.json.
+
+### Notes of the line since LAND-7 32
+
+- The lead's cm172 (11:09 AM MT): 832e410f takes the place of c8f4bd5a in the list of the round after; named by me to
+  the landing builder at 11:14 AM. FOR THE JOIN: over the boss' roles builder's 3ba694ef the skips' list counts one
+  fewer than this head's 147 (STATED by him for his cut, not merged by me).
+- O2712 (nine lines of tests/sim/boss/breaker-la7.test.ts hand the length NEAR to `toBeCloseTo`): I asked the boss
+  builder for the row; his NO (11:20 AM): done by floor reader 3 with his yes,
+  6d49d1f2ee36c56d985deb61b4142bf52f7475ab (READ by me, not run: one commit over main, his file alone, the nine lines
+  through `sameLength`). MEASURED by me on a scratch copy in my folder (removed) and said to him: the nine held to
+  NEAR pass, 40 of 40; with the stone of my src/sim/boss/breaker-la7.ts laid 3/10 L short of the wall (put back) the
+  file as it stands on main still passes 40 of 40 and the nine held to NEAR give 1 failed, 39 passed. Nothing of mine
+  is handed for it.
+- O2720 (a block is heard once; the sound's row): floor reader 3 named his head at 11:14 AM,
+  26f6e2197ea122e14bf8d9eaa22062ba07325190, one commit over main: tests/sound/block-heard-once.test.ts (the file I
+  lent him, new) and one row of the skips' list. READ by me, not run. By the lead's ruling pm191 the cure is the rider
+  and field's builder's; nothing of it is in src/sound. Not under this head.
+- A FAULT OF MINE: my ask to the boss builder bore the stamp "11:22 AM MT", typed and not read; the clock read 11:18
+  AM just after. Said to him at 11:20 AM. And a chain of measures started at 11:29 AM over a script of mine that had
+  stopped on its own check (nothing written): stopped by me at once, its logs not used.
+- NOT TAKEN: O2516 (the stretch's state ends one tick after the ride for the gate begins): its cure is in src/, and no
+  stored ride may move by the land's order.
+
 ## LAND-7 32: THE TODO OF THE COURTIER'S BENT BOLTS ON THE REAL LOOP IS LIFTED, WITH ITS ROW (the keeper's row O2382) (Dec 10, 2026; written 11:08 AM MT, the clock read)
 
 A small piece, taken by the lead's cm168 (idle with no order: one row of the keeper's list that waits on nothing, with
