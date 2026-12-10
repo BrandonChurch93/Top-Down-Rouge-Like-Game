@@ -86,3 +86,14 @@ Each piece glows against the black and its light falls off softly to pure black.
 
 - WEAPONS 12 27f3970b lists the Lance's lane and the Bulwark's circle as shapes whose `state` is `tell` before the blow. PICK, ordered to be one of two by the lead (2:35 PM MT: "drawn as a tell or not at all"): NOT AT ALL (`src/world/effects/weapons.ts`, `notTell`, on the lines of `knight_lance` and `iron_bulwark`). The plan gives the wind-up a time and no picture (`game-plan/BALANCE-weapons.md` l.125, l.133); a shape on the floor before a blow is danger's language (`game-plan/LEAD-RULINGS.md` l.377, LR290 (1)). To undo: take the wrapper off the two lines.
 - No take, no new piece. THE SHEET (`assets-src/fx-rings/pair_proof.py`): `proof/Dusk Knight - The tells of the Lance and the Bulwark are not painted the thrust begins with the blow wide 100 and 400 percent - 2400x1534.jpg` (the Lance on the page's own ride; the Bulwark by `tests/world/effects/weapons.test.ts` alone: no ride of the page carries one).
+
+## The band's near end at the hooves, before and after, Dec 10, 2026 (a seam's cure, no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The cells BEFORE: the tree of the page before the cure checked out and clean; `assets-src/fx-curse/rooted_stills.py <moments of the Lance, land 1 level 1, a window> --replay <its ride> --out <before>` for the four windows. Read the page's name in the job's last line: the page is rebuilt from the tree checked out when the job runs.
+2. The cells AFTER: the tree with the cure checked out and clean; the same moments and rides, `--out <after>`.
+3. `python3 assets-src/fx-lance/band_near_sheet.py --before <before>[,<before>] --after <after> --before-head <sha> --after-head <sha> --main <sha> --page "<what the two pages are>" --out assets-src/fx-lance/proof`. It breaks where a pair is equal, is not of the same step, tick and cut, is not of the pages named clean, or where a pixel differs outside the rules' lane or further along it than the soft band from its near end (REACH.bandSoft, read by name from src/world/effects/reach.ts).
+
+PICKS: NEAR 104, TIMES 3, SLACK 2.0, LABEL 600, GAP 6 (band_near_sheet.py l.40 to 44).
+
