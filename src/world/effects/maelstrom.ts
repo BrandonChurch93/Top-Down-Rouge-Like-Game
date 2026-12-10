@@ -40,6 +40,12 @@
  *  7. THE GLINT is the same chords laid again as added light, at the side's own length; under `flashing`
  *     reduced or off it is not laid and the paint stays (flare.ts).
  *
+ *  8. THE SHATTER (l.1115: "a foe still Frozen when it is hit shatters"; the lead's fx31 of Dec 9, 2026, 8:59 PM
+ *     MT: "Your shatter pick YES"): a small burst of the same frost at the foe, on the item the scene lists for
+ *     the rules' beat (iceShatter, below). The same two halves, twelve narrow chords round the foe's place with their
+ *     shards outward, flying apart and going out with the item's `t`: the ice the foe stood in, broken. No new
+ *     picture and no take.
+ *
  * Reads the item and the sink's step; changes nothing; no clock of the wall, no dice.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
@@ -47,11 +53,11 @@ import { flareLaid } from './flare';
 import { HORN_PART } from './open';
 import { ringLeft } from './pyre';
 import type { FrameBook, SettingsOf } from './steel';
-import { FROSTFIRE_MAELSTROM, MAELSTROM_FIRE, MAELSTROM_ICE } from './weapons';
+import { FROSTFIRE_MAELSTROM, MAELSTROM_FIRE, MAELSTROM_ICE, MAELSTROM_SHATTER } from './weapons';
 
 /** The fusion's id of the data (src/data, fusions), and the rules' words for which of the look's rings a ring is: weapons.ts holds them, where the look's line reads them. */
 export const MAELSTROM_LOOK = FROSTFIRE_MAELSTROM;
-export { MAELSTROM_FIRE, MAELSTROM_ICE };
+export { MAELSTROM_FIRE, MAELSTROM_ICE, MAELSTROM_SHATTER };
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -139,6 +145,75 @@ export function iceRing(book: FrameBook, settings: SettingsOf): WorldPainter {
         // (not laid under `flashing` reduced or off: flare.ts; the paint above closes the ring by itself)
         if (lit) sink.picture(name, x, y, flip * Math.min(Math.max(side * whole, shortest), long), tall, th + Math.PI / 2, WHITE, alpha * ICE.glow, fr.ax, fr.ay, true);
       }
+    }
+  };
+}
+
+/**
+ * PICKS of the shatter's burst: counts and shares, none a size or a time of the game. Its lengths are shares of
+ * the overhead status mark's size, read by name by whoever names the painter (`status_icon_L`,
+ * game-plan/BALANCE-feel.md, the row "Overhead enemy status icon"): the Freeze that breaks is shown by that mark,
+ * and a burst a little over twice its size stays the foe's own and is no ring of the weapon.
+ */
+export const SHATTER = {
+  /** The chords round the foe at equal turns: the two halves in turn, every second pair end for end. Many and narrow: fewer and wider stood as a cog of blocks round the foe (my own look of Dec 9, 2026, 10:10 PM MT). */
+  chords: 12,
+  /** A chord is laid this share of its own shape's length: spikes, and never wider than its own shape (the lowest chord stands at `narrow / low` of it). */
+  narrow: 0.7,
+  /** The feet of the chords stand this many status marks from the foe's place at the first picture ... */
+  from: 0.1,
+  /** ... and fly out toward this many, fast at first and slowing (never reached: the burst is gone at its end). */
+  to: 1,
+  /** The highest chord's height, in status marks ... */
+  tall: 1.25,
+  /** ... and the lowest's share of it: each chord's height stands between the two by the golden share of its place, so the burst's edge is ragged and repeats on no side (three heights in turn stood as a square). */
+  low: 0.72,
+  /** No shard's tip stands further from the foe than this many status marks (`to` and `tall` together, and the hair the pack's anchor lies under the picture's foot). */
+  most: 2.3,
+  /** Whole until this share of the item's life, then going out evenly to nothing at its end. */
+  fadeFrom: 0.3,
+  /** The added light goes out evenly from the first picture and is gone at this share of the life: a glint as the ice breaks, the shards after it are paint. */
+  glintGone: 0.5,
+} as const;
+/** What turns one burst against the next (the golden share of a turn for each next id): two shatters side by side are not one pattern. */
+const APART = 0.6180339887498949;
+
+/**
+ * The painter of the shatter: the scene's item (src/scenes/level/kinds.ts, MAELSTROM_SHATTER: a circle of no
+ * size at the beat's place, `t` the share of its life gone by the scene's own clock, an id of its own).
+ * `iconL` is the status mark's size in L, by name from the data.
+ */
+export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number): WorldPainter {
+  const NAMES = ICE.frames.map((n) => `${HORN_PART}/${n}`);
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (item.shape !== 'circle' || item.state !== MAELSTROM_SHATTER) return;
+    const frames = NAMES.map((n) => book(n));
+    const f = frames[0];
+    if (!f || frames.some((x) => !x)) return;
+    const t = Math.max(0, item.t ?? 0);
+    if (!(t < 1)) return;
+    const bright = clamp01(settings(sink).brightness);
+    if (bright <= 0) return;
+    const left = 1 - clamp01((t - SHATTER.fadeFrom) / (1 - SHATTER.fadeFrom));
+    if (!(left > 0)) return;
+    // flying apart: fast at first, slowing
+    const out = 1 - (1 - t) * (1 - t);
+    const r = (SHATTER.from + (SHATTER.to - SHATTER.from) * out) * iconL;
+    // never larger than the pack holds the halves
+    const high = Math.min(SHATTER.tall * iconL, f.hL);
+    const long = (f.wL / f.hL) * high * SHATTER.narrow;
+    const turn = (((item.id * APART) % 1) + 1) % 1 * TURN;
+    const glint = flareLaid(sink) ? ICE.glow * (1 - clamp01(t / SHATTER.glintGone)) * bright : 0;
+    for (let i = 0; i < SHATTER.chords; i++) {
+      const th = turn + (i * TURN) / SHATTER.chords;
+      const x = item.x + Math.cos(th) * r, y = item.y + Math.sin(th) * r;
+      const name = NAMES[i % NAMES.length]!, fr = frames[i % NAMES.length]!;
+      const flip = Math.floor(i / NAMES.length) % 2 === 0 ? 1 : -1;
+      const tall = high * (SHATTER.low + (1 - SHATTER.low) * ((i * APART) % 1));
+      // the picture's foot toward the foe, its upper side (the shards) away from it: as the ring's chords stand to the knight
+      sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, left * bright * ICE.body, fr.ax, fr.ay, false);
+      // (not laid under `flashing` reduced or off: flare.ts; the paint above stays as it is)
+      if (glint > 0) sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, glint, fr.ax, fr.ay, true);
     }
   };
 }

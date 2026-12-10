@@ -89,6 +89,8 @@ export interface ShapePainters {
   huntArrow(settings: SettingsOf): WorldPainter;
   /** The Frostfire Maelstrom's ice ring (maelstrom.ts): it reads what is left of its shape's light itself. */
   ice(settings: SettingsOf): WorldPainter;
+  /** The Frostfire Maelstrom's shatter (maelstrom.ts, iceShatter): the Horn's shards bursting at a Frozen foe that was hit, on the scene's item. */
+  shatter(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -170,10 +172,18 @@ function stormwardOf(snare: WorldPainter, bolt: WorldPainter): WorldPainter {
  * The Frostfire Maelstrom's two rings, one kind of shape on the same steps (src/sim/weapons/frostfire_maelstrom.ts),
  * each to its own painter BY THE RULES' WORD ALONE (WorldItem.what, as the Stormward Snares' above): a ring that
  * says MAELSTROM_ICE is the ice ring, one that says MAELSTROM_FIRE the fire ring. A ring that says no word, or a
- * word the look does not know, lays nothing: by no guess from a size or a time. No other shape is drawn.
+ * word the look does not know, lays nothing: by no guess from a size or a time. And the scene's item of a shatter,
+ * to the shards' painter. No other shape is drawn.
  */
-function maelstromOf(ice: WorldPainter, fire: WorldPainter): WorldPainter {
+function maelstromOf(ice: WorldPainter, fire: WorldPainter, shatter: WorldPainter): WorldPainter {
   return (item, sink): void => {
+    // THE SHATTER (game-plan/BALANCE-weapons.md l.1115): no shape of the rules; the scene lists one item a beat, a
+    // circle of no size whose `state` is MAELSTROM_SHATTER (src/scenes/level/kinds.ts, MAELSTROM_SHATTER). A circle
+    // that says another state, or none, lays nothing: the tell's rim is the scene's.
+    if (item.shape === 'circle') {
+      if (item.state === MAELSTROM_SHATTER) shatter(item, sink);
+      return;
+    }
     if (item.shape !== 'ring') return;
     if (item.what === MAELSTROM_ICE) ice(item, sink);
     else if (item.what === MAELSTROM_FIRE) fire(item, sink);
@@ -358,6 +368,8 @@ export const FROSTFIRE_MAELSTROM = 'frostfire_maelstrom';
 /** The words the fusion's rings say for which of its rings they are (frostfire_maelstrom.ts, `what`; the weapons builder's, Dec 9, 2026). */
 export const MAELSTROM_ICE = 'ice';
 export const MAELSTROM_FIRE = 'fire';
+/** The scene's word (`state`) on the item it lists for a shatter (src/scenes/level/kinds.ts, MAELSTROM_SHATTER; the scene builder's mail of Dec 9, 2026, 9:13 PM MT). */
+export const MAELSTROM_SHATTER = 'shatter';
 /** The fusion of the Storm Falcons and the Longbow (src/sim/weapons/the_wild_hunt.ts): its id of the data. */
 export const THE_WILD_HUNT = 'the_wild_hunt';
 
@@ -477,8 +489,9 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // ring, the ice ring the Horn's own frost laid round the knight (maelstrom.ts); each grows with the rules'
     // band and then goes out where it ended. The circle the rules lay before the ice ring, in the phase `tell`,
     // is not drawn by these (notTell): its rim is the scene's (reach.ts, ROUND_ABOUT_HIM). The shatter of a
-    // Frozen foe (l.1116) has no shape of the rules and is laid by nothing here.
-    { look: FROSTFIRE_MAELSTROM, painter: notTell(maelstromOf(of.ice(settings), of.pyre(settings))) },
+    // Frozen foe (l.1115) has no shape of the rules: the scene lists an item for the rules' beat and the Horn's
+    // own shards burst at the foe (maelstrom.ts, iceShatter).
+    { look: FROSTFIRE_MAELSTROM, painter: notTell(maelstromOf(of.ice(settings), of.pyre(settings), of.shatter(settings))) },
   ];
   return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

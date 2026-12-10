@@ -7,7 +7,7 @@
 // place, x2, y2 the knight's shown place, stateSince the beat's tick, `t` the share of its life gone by the
 // scene's own clock (its burst), value the slot, form the slot's form, facing 1, an id of its own.
 // What the painter lays for it: the Horn's own frost (the two halves of assets-src/fx-horn, front-a and
-// front-b, as the ice ring lays them) in a few chords round the foe's place, shards outward, flying apart and
+// front-b, as the ice ring lays them) in narrow chords round the foe's place, shards outward, flying apart and
 // going out with the item's `t`. Its size is a share of the status mark's size read by name (the Freeze the
 // foe stood under is that mark). Nothing by a clock of the wall or by dice; nothing read from the sink's step.
 import { join } from 'node:path';
@@ -106,6 +106,24 @@ describe('the shatter of the Frostfire Maelstrom: a small burst of the Horn\'s o
     }
   });
 
+  it('spikes with a ragged edge: every chord narrower than its own shape and none squeezed under SHATTER.narrow of it; the heights between SHATTER.low and the whole, the highest near SHATTER.tall status marks, no two neighbours alike', () => {
+    const half = HORN_FRAMES.get(HALVES[0]!)!;
+    const own = half.wL / half.hL;
+    const p = paint(lay(shatter(0.2)));
+    const tallest = Math.max(...p.map((c) => c.sy));
+    // the golden shares of twelve places never stand on the whole itself: the highest within a twentieth of it
+    expect(tallest).toBeLessThanOrEqual(SHATTER.tall * ICON + 1e-9);
+    expect(tallest).toBeGreaterThan(0.95 * SHATTER.tall * ICON);
+    p.forEach((c, i) => {
+      expect(Math.abs(c.sx) / c.sy, String(i)).toBeGreaterThanOrEqual(SHATTER.narrow * own - 1e-9);
+      expect(Math.abs(c.sx) / c.sy, String(i)).toBeLessThan(own);
+      expect(c.sy, String(i)).toBeGreaterThanOrEqual(SHATTER.low * tallest - 1e-9);
+      expect(Math.abs(c.sy - p[(i + 1) % p.length]!.sy), String(i)).toBeGreaterThan(0.02 * tallest);
+    });
+    // every second pair end for end
+    expect(p.map((c) => Math.sign(c.sx)).slice(0, 4)).toEqual([1, 1, -1, -1]);
+  });
+
   it('it flies apart with the item\'s `t`: the feet stand further from the foe at every later share, from SHATTER.from to SHATTER.to of the status mark\'s size read by name', () => {
     const radii = STEPS.filter((t) => t < 1).map((t) => far(paint(lay(shatter(t)))[0]!));
     expect(radii[0]).toBeCloseTo(SHATTER.from * ICON, 9);
@@ -119,7 +137,8 @@ describe('the shatter of the Frostfire Maelstrom: a small burst of the Horn\'s o
     const half = HORN_FRAMES.get(HALVES[0]!)!;
     for (const t of STEPS) {
       for (const c of lay(shatter(t))) {
-        expect(far(c) + c.sy * ICE.bodyTop, String(t)).toBeLessThanOrEqual(SHATTER.most * ICON + 1e-9);
+        // the whole of the picture's height, its transparent top too, from its foot (the anchor of the pack, at its lower edge)
+        expect(far(c) + c.sy * (c.ay ?? 1), String(t)).toBeLessThanOrEqual(SHATTER.most * ICON + 1e-9);
         expect(c.sy, String(t)).toBeLessThanOrEqual(half.hL + 1e-9);
         expect(Math.abs(c.sx), String(t)).toBeLessThanOrEqual(half.wL + 1e-9);
       }

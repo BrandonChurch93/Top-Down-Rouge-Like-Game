@@ -48,7 +48,7 @@ import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow } from './hunt';
-import { iceRing } from './maelstrom';
+import { iceRing, iceShatter } from './maelstrom';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART_SETTING, CATHEDRAL_TICK_SETTING, cathedralSmoke, cathedralStar } from './cathedral';
@@ -435,6 +435,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     cathedralStar: (s) => cathedralStar(book, s),
     huntArrow: (s) => huntArrow(book, s, settingNumber(ARROW_PART_SETTING)),
     ice: (s) => iceRing(book, s),
+    shatter: (s) => iceShatter(book, s, proseNumber('status_icon_L')),
   }, effects, shapeFacts());
 }
 
