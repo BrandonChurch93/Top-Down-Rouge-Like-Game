@@ -2,6 +2,50 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:49 AM (clock read) MT: THE LOOSE OBJECTS, PUT RIGHT BY A PAINTER'S FIGURE: 1,315 MB loose on the effects painter's clone, 6,479 of 7,909 held by a pack too; the cure is git's own `git prune-packed`, proven in the scratch; the scene builder's sum after his narrowing by folder
+
+THE ENTRY UNDER THIS said from my clone (13 MB) and floor reader 6's (82 MB) that no cure of the loose objects is
+worth building, and left a painter's clone open. THE PAINTERS' FIGURES (STATED by their mails of 6:48 AM, `git
+count-objects -v`, read only):
+- the effects painter: count 7,909, size 1,315,280 KB; in packs 185,254 objects, 150 packs, 10,317,732 KB;
+  PRUNE-PACKABLE 6,479; 1,765 MB free. Taken right after a fetch of main 57b00891 by its sha and one merge of it
+  (238 MB and 294 MB drawn).
+- the knight painter (tree /tmp/wr of the clone /home/user/workspace/dusk-knight on his machine): count 1,720, size
+  160,763 KB; in packs 312,785 objects, 580 packs, 12,550,770 KB; prune-packable 0, garbage 3 of 9 KB. He RAN `git
+  prune-packed` himself at about 6:15 AM after counting 364 with -n: about 41 MB freed.
+WHAT IT MEANS (my reading): prune-packable is the count of loose objects that a pack of the clone holds too. A
+painter adds his pictures (loose), pushes them, and when he fetches the main they landed in they come again in a
+pack. The loose copy is then pure weight, and a picture is large. On the effects painter's clone that is 6,479 of
+7,909 loose objects; how many MB of the 1,315 they hold is NOT MEASURED yet (asked of him at 6:48 AM by the dry
+line `git prune-packed -n | sed 's/^rm -f //' | xargs -r stat -c %s | awk ...`, which removes nothing).
+SO THE RULING OF THE ENTRY UNDER THIS STANDS IN ONE HALF ONLY: nothing is BUILT, for the cure is there already,
+git's own `git prune-packed` (it removes a loose object only where a pack holds the same object); it is worth
+nothing on a seat like mine (2 files, 48 KB) and may be worth hundreds of MB on a painter's.
+
+THE SCRATCH TEST (MEASURED, 6:47:52 to 6:48:28 AM, a copy of the base of /tmp/k1-s3, removed after):
+- made: 60 blobs that a pack holds written loose as well (574 KB, the largest files of src/), and one commit of my
+  own with a new file, loose only (4 objects). `git count-objects -v`: count 64, prune-packable 60. The dry run: 60
+  lines, 574 KB.
+- `git prune-packed`: exit 0; count 4, prune-packable 0; no fetch in the trace; all 60 still readable with
+  GIT_NO_LAZY_FETCH=1; my own commit and its file still there; status 0 lines; fsck 0 faults.
+- THEN THE THIRD MAKING on it (room for all): WIN 92 MB, 7 packs to 1, PROVEN; after the rm: the 60 readable, my
+  commit there, status 0 lines, fsck 0 faults, count 4.
+THE ORDER, by reasoning and the half of it measured: `git prune-packed` BEFORE a round of the pack cure. After a
+round a loose copy whose packed twin went (a picture not checked out any more) is no longer prune-packable and
+stays as weight; before it, the copy goes and the round then deals with the pack. NOT MEASURED: prune-packed on a
+seat by my hand; a pack that is itself broken (prune-packed trusts the pack's index; the packs of a seat came by
+fetch, which checks them, and my cure's new pack is proven by verify-pack before it is laid).
+TERMS I PUT TO THE LEAD (his to rule; his rule to some seats bars typing gc or repack, this is neither word but
+it is a git command that removes files): the machine quiet, no other git in the clone; first `git count-objects
+-v` (prune-packable) and the dry line; then `git prune-packed`; then `git count-objects -v` and df again, to me.
+Not in the minutes between PROVEN and the rm of a round. Nothing needs to be pushed for it: it removes no last copy.
+
+THE SCENE BUILDER'S SUM AFTER HIS NARROWING BY FOLDER (STATED by his mail of 6:47 AM; pr35 (1) met): main
+57b00891 itself, detached, status clean, in his narrowed tree: `npm run build` exit 0; dist-sum 1,013 files,
+160,878,186 bytes, sha256 6b68bbf843a8281d5c25665c67ebd0828a2095c80bc2f5bc23f246560cf5ea7c. THE SAME as the four
+before (the landing builder whole, the capture builder whole and narrowed, mine narrowed). dist removed, his branch
+back at 07e3e3e0; 3,731 MB free.
+
 ## Dec 10, 2026, 6:47 AM (clock read) MT: pr35; the scene builder narrowed BY FOLDER (889 to 3,751 MB); THE LOOSE OBJECTS MEASURED on my clone: 13 MB, a cure would win about 10 MB: NOT WORTH BUILDING by this measure
 
 THE LEAD'S pr35 of 6:44 AM (STATED): 6c80bc87 is noted as my record over the listed bc93ae19 ("the listed head
