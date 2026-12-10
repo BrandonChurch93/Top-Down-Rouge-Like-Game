@@ -8,19 +8,19 @@
 // second card comes when the rest of its own When holds and its Cooldown is over; where the first card's When
 // holds, the first goes first."
 //
-// THE RIDES: ONE OF THE FOUR, the Bile-Belly Troll: two whole rides of the first level of his land (LA3:
-// the plan's heading l.164 names him its first named elite), on the real modules, under the bed's guards at
+// THE RIDES: ONE OF THE FOUR, the Bile-Belly Troll: whole rides of two levels of his land (LA3: the plan's
+// heading l.164 names him its first named elite; which levels, THE PIN SET ANEW below), on the real modules, under the bed's guards at
 // every tick, kept alive, on the bed's first seed, at a view of 1 BY NAME (ZOOM_NONE: the view's own half
 // of the ruling is held on the bed). Two riders:
-// - THE KNIGHT AT HIS FEET: the bed's fighter (../../integration/bed FightRider, who rides AT the nearest
+// - THE KNIGHT AT HIS FEET (on the level of the pick below): the bed's fighter (../../integration/bed FightRider, who rides AT the nearest
 //   body and answers a hand, a chest and the prompt), but from the first asking a named elite is on the
 //   field he rides at THAT body, through its arrival and to its end. He is the knight of the ruling: inside
 //   the first card's least range when the arrival ends. Held: the Troll's first card is the Belly Belch.
-// - THE FIGHTER as he is: he meets the Troll where the level's bodies let him: the ruling's other half
+// - THE FIGHTER as he is (on the first level): he meets the Troll where the level's bodies let him: the ruling's other half
 //   ("where the first card's When holds, the first goes first").
 // Held of both: no Acid Stampede begins with the rider inside its least range, and a Belch begun before any
 // Stampede begins with the rider inside the Belch's own reach.
-// WHY THE TROLL ALONE (a pick of the test, no rule of the game): the knight at his feet was ridden once on
+// WHY THE TROLL ALONE (a pick of the test, no rule of the game; the record of Dec 9, before the pin moved): the knight at his feet was ridden once on
 // each of the four first levels (LA3.1, LA4.1, LA6.1, LA7.1, Dec 9, 2026, 10:13 to 10:23 PM MT; the record
 // is work/reports/elites_builder.md, ELITES 58). On LA3.1 alone he was at the feet before the arrival
 // ended; on the other three the elite's first card began with him still outside its least range, so the
@@ -28,7 +28,30 @@
 // A watcher reads, on every asking, what each named elite's hand says its body does (the contract's
 // Enemy.act: the card's heading, written by the hand from the tell's first tick), and writes nothing.
 // No number of the game is typed: the lands and levels are the data's rows, the cards' ranges are read by
-// their keys, the seed and the cap are the bed's.
+// their keys, the seeds and the cap are the bed's.
+//
+// THE PIN SET ANEW (Dec 10, 2026; the landing builder's trial t64, his word of 11:07 AM MT). The knight's
+// test stood on ONE seeded ride of LA3.1, and a ride moves with every change of what the rider kills with.
+// MEASURED on the join 932aadc7 (the weapons' head ecc733f9 in it), 11:17 to 11:40 AM MT: the Troll comes on
+// screen 11.09 L of the knight (a view of 1), his arrival is over long before the knight is there, and on
+// tick 5480, the rider 3.35 L of him, the Acid Stampede's own When holds (l.174) and the Stampede goes first,
+// AS RULED, on both of the bed's seeds: the game was right and the test red. READ (../../../../src/sim/
+// enemies/elites/play.ts, where a card is chosen): a knight who rides at a Troll crosses the Stampede's band
+// on his way in, so the stead is shown on the real loop only where something else holds the Troll's first
+// card until the knight is at his feet (a place of the land's count, his lane, his sight). That is a
+// happenstance of the level, not a rule; UNKNOWN which of them held on any ride (not measured).
+// So the knight's ride is A PICK OF THE TEST (no rule of the game; ENEMIES-elites.md l.185): the level of the
+// Troll's land on which, measured on that join, his first card is the Belly Belch with the knight at his feet
+// on BOTH of the bed's seeds (LA3.5: tick 10137 and tick 10157, the rider 0.06 L of him), and the knight
+// rides THE BED'S SEEDS IN THEIR ORDER there (a walk bound by the bed's own list). Each ride is held for the
+// half of the ruling it shows:
+// - the first of the two cards is the first card: THE FIRST WENT FIRST, and it is held that its own When's
+//   range held (the rider no nearer than its least range, no farther than its range); the walk goes on;
+// - else THE STEAD, held whole as before (the second card, no first made, the rider inside the second's reach
+//   and inside the first's least range); the walk ends.
+// Held of the walk: one ride of it or more shows the stead. A ride that shows neither half is red at once, and
+// so is a walk with no stead in it: then the pin has moved again, and it is set anew by a measure, the
+// expect not loosened. The fighter rides the first level on the bed's first seed, as before.
 import { describe, expect, it } from 'vitest';
 import { STEER_GRID, ZOOM_NONE, levelId, ticksOf } from '../../../../src/sim/index';
 import type { InputBody, LevelData, RunStart, State } from '../../../../src/sim/index';
@@ -37,18 +60,20 @@ import { eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index'
 import { BED_SEEDS, FightRider, bedRun, data, start } from '../../integration/bed';
 import type { BedRider, BedRun } from '../../integration/bed';
 
-/** The time limit of one test of this file, in the machine's milliseconds: it rides the real loop (the lead's rule of Dec 4, 2026: "at least 240,000 for a test that rides the real loop"). No number of the game. */
+/** The time limit of one ride of this file, in the machine's milliseconds: it rides the real loop (the lead's rule of Dec 4, 2026: "at least 240,000 for a test that rides the real loop"). No number of the game. */
 const LIMIT_MS = 480_000;
 /** Counts of the test, no number of the game. */
 const NONE = 0;
 /** The cap of a ride in the level's lengths, as the bed's own CAP_STEPS: a bound, not a figure of a rule. */
 const CAP_LENGTHS = 2;
-/** The bed's first seed. */
+/** The bed's first seed: the fighter's ride. */
 const SEED = BED_SEEDS[NONE];
+/** The time limit of the knight's test: a ride's, for each seed of the walk. */
+const WALK_LIMIT_MS = LIMIT_MS * BED_SEEDS.length;
 
-/** The one of the four that is ridden: the elite, its two cards by their headings, the plan line of the second, and the land the plan's heading gives the elite (l.164: "LA3"). */
-interface Ridden { elite: string; first: string; second: string; line: number; land: number }
-const TROLL: Ridden = { elite: 'Bile-Belly Troll', first: 'Acid Stampede, Bile-Belly Troll', second: 'Belly Belch, Bile-Belly Troll', line: 185, land: 3 };
+/** The one of the four that is ridden: the elite, its two cards by their headings, the plan line of the second, the land the plan's heading gives the elite (l.164: "LA3"), and the level of that land the knight rides (a pick of the test, the header: the name of a row of the data, no number of a rule). */
+interface Ridden { elite: string; first: string; second: string; line: number; land: number; knightLevel: number }
+const TROLL: Ridden = { elite: 'Bile-Belly Troll', first: 'Acid Stampede, Bile-Belly Troll', second: 'Belly Belch, Bile-Belly Troll', line: 185, land: 3, knightLevel: 5 };
 /** A card's name: its heading up to the comma. */
 const name = (heading: string): string => heading.slice(NONE, heading.indexOf(','));
 
@@ -114,22 +139,27 @@ function firstLevelOf(land: number): LevelData {
   return data.level(levelId({ land: row.number, level: row.levels[NONE]!.level }));
 }
 
+/** The level of that number of the land of that number, by the data's rows. */
+function levelOf(land: number, level: number): LevelData {
+  const row = data.tables.levels.find((l) => l.number === land)!;
+  return data.level(levelId({ land: row.number, level: row.levels.find((l) => l.level === level)!.level }));
+}
+
 /** The start of the ride: the bed's, with the level's id, kept alive, at a view of 1, with the level's loan as the app lays it at Ride. */
 function startOf(level: LevelData): RunStart {
   return { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
 }
 
 /** One ride and what the watcher read of the elite's two cards. */
-function rideOf(f: Ridden, who: Who): { run: BedRun; level: LevelData; mine: Cast[]; stead: Cast[]; bodies: number[]; watcher: CardWatcher } {
-  const level = firstLevelOf(f.land);
+function rideOf(f: Ridden, who: Who, seed: number, level: LevelData): { run: BedRun; level: LevelData; mine: Cast[]; stead: Cast[]; bodies: number[]; watcher: CardWatcher } {
   const cap = CAP_LENGTHS * ticksOf(level.lengthS);
   const watcher = new CardWatcher(who);
-  const run = bedRun(`${who} on ${level.id}, seed ${SEED}, a view of 1, the elites' cards watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
+  const run = bedRun(`${who} on ${level.id}, seed ${seed}, a view of 1, the elites' cards watched`, seed, watcher, { start: startOf(level), capSteps: cap });
   const mine = watcher.casts.filter((c) => c.card === f.first || c.card === f.second);
   const bodies = [...new Set(mine.map((c) => c.id))];
   // The second cards a body began before any first card of that body.
   const stead = mine.filter((c) => c.card === f.second && !mine.some((o) => o.id === c.id && o.card === f.first && o.since <= c.since));
-  console.log(`MEASURE, ${f.elite} on ${level.id}, ${who}, seed ${SEED}: ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'}; ${watcher.bodies.size} named elites seen, ${bodies.length} of them ${f.elite}s that began a card; ${watcher.atFeet} askings steered at a named elite; in the order seen: ${mine.map((c) => `${name(c.card)} on tick ${c.since} (the rider ${c.away.toFixed(2)} L of him)`).join(', ')}; ${stead.length} ${name(f.second)} before any ${name(f.first)} of the same body, ${stead.filter((c) => c.away < least(f.first)).length} of them with the rider inside the least range of ${name(f.first)}; faults ${run.faultCount}`);
+  console.log(`MEASURE, ${f.elite} on ${level.id}, ${who}, seed ${seed}: ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'}; ${watcher.bodies.size} named elites seen, ${bodies.length} of them ${f.elite}s that began a card; ${watcher.atFeet} askings steered at a named elite; in the order seen: ${mine.map((c) => `${name(c.card)} on tick ${c.since} (the rider ${c.away.toFixed(2)} L of him)`).join(', ')}; ${stead.length} ${name(f.second)} before any ${name(f.first)} of the same body, ${stead.filter((c) => c.away < least(f.first)).length} of them with the rider inside the least range of ${name(f.first)}; faults ${run.faultCount}`);
   return { run, level, mine, stead, bodies, watcher };
 }
 
@@ -151,24 +181,40 @@ function whole(f: Ridden, r: ReturnType<typeof rideOf>): void {
   for (const c of r.stead) expect(c.away, `${f.second} of body ${c.id} begun on tick ${c.since}, seen on ${c.seen}: the rider inside its reach`).toBeLessThanOrEqual(reach(f.second) + slack(c));
 }
 
-describe(`the second card in the first card's stead, on the real loop: whole rides of the first level of the ${TROLL.elite}'s land (ENEMIES-elites.md l.${TROLL.line})`, () => {
+describe(`the second card in the first card's stead, on the real loop: whole rides of two levels of the ${TROLL.elite}'s land (ENEMIES-elites.md l.${TROLL.line})`, () => {
   const f = TROLL;
 
-  it(`${f.elite} (LA${f.land}), the knight at his feet from his arrival: the ride ends by a Clear under the bed's guards with no fault; his first card of the two is the ${name(f.second)}, begun with no ${name(f.first)} made, the rider inside its own reach and inside the least range of the ${name(f.first)}`, () => {
-    const r = rideOf(f, 'the knight at his feet');
-    whole(f, r);
-    // He was ridden at: the rider of this test is the knight of the ruling.
-    expect(r.watcher.atFeet, 'askings steered at a named elite').toBeGreaterThan(NONE);
-    // The second card came in the first card's stead: it is the first of the two that body began, and the
-    // rider stood inside the first card's least range, where the first card's own When does not hold.
-    const first = r.mine[NONE]!;
-    expect(first.card, `the first of his two cards, begun on tick ${first.since}`).toBe(f.second);
-    expect(r.stead.length, `${f.second} begun before any ${f.first}`).toBeGreaterThan(NONE);
-    expect(first.away, `inside the least range of ${f.first}`).toBeLessThan(least(f.first));
-  }, LIMIT_MS);
+  it(`${f.elite} (LA${f.land}.${f.knightLevel}), the knight at his feet from his arrival, on the bed's seeds in their order: every ride ends by a Clear under the bed's guards with no fault; where his first card of the two is the ${name(f.first)} its own range held, and on one ride or more it is the ${name(f.second)}, begun with no ${name(f.first)} made, the rider inside its own reach and inside the least range of the ${name(f.first)}`, () => {
+    const stride = data.number('knight_ride_speed_L_s') / data.stepHz;
+    const walked: string[] = [];
+    let steads = NONE;
+    // A walk bound by the bed's own seeds; it ends on the first ride that shows the stead.
+    for (const seed of BED_SEEDS) {
+      const r = rideOf(f, 'the knight at his feet', seed, levelOf(f.land, f.knightLevel));
+      whole(f, r);
+      // He was ridden at: the rider of this test is the knight of the ruling.
+      expect(r.watcher.atFeet, `seed ${seed}: askings steered at a named elite`).toBeGreaterThan(NONE);
+      const first = r.mine[NONE]!;
+      const slack = stride * (first.seen - first.since + 1);
+      if (first.card === f.first) {
+        // THE FIRST WENT FIRST: its own When's range held (the least range is held of every first card in `whole`).
+        expect(first.away, `seed ${seed}: ${f.first} begun on tick ${first.since} as the first of his two cards: the rider no farther than its range`).toBeLessThanOrEqual(eliteNumber(f.first, 'range_L') + slack);
+        walked.push(`seed ${seed}: ${name(f.first)} first on tick ${first.since}, the rider ${first.away.toFixed(2)} L of him`);
+        continue;
+      }
+      // THE STEAD: the second card is the first of the two that body began, and the rider stood inside the
+      // first card's least range, where the first card's own When does not hold.
+      expect(first.card, `seed ${seed}: the first of his two cards, begun on tick ${first.since}`).toBe(f.second);
+      expect(r.stead.length, `seed ${seed}: ${f.second} begun before any ${f.first}`).toBeGreaterThan(NONE);
+      expect(first.away, `seed ${seed}: inside the least range of ${f.first}`).toBeLessThan(least(f.first));
+      steads += 1;
+      break;
+    }
+    expect(steads, `rides of the bed's ${BED_SEEDS.length} seeds on which the ${name(f.second)} came in the ${name(f.first)}'s stead; walked past: ${walked.join('; ') || 'none'}`).toBeGreaterThan(NONE);
+  }, WALK_LIMIT_MS);
 
   it(`${f.elite} (LA${f.land}), the fighter as he is: the ride ends by a Clear under the bed's guards with no fault; no ${name(f.first)} begins with the rider inside its least range, and every ${name(f.second)} begun before any ${name(f.first)} of his begins with the rider inside its own reach`, () => {
-    const r = rideOf(f, 'the fighter');
+    const r = rideOf(f, 'the fighter', SEED, firstLevelOf(f.land));
     whole(f, r);
     expect(r.watcher.atFeet, 'the fighter steers at no elite by name').toBe(NONE);
   }, LIMIT_MS);
