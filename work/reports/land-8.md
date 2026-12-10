@@ -73,8 +73,12 @@ Neither is a fault of a new player's first ten minutes by my reading: a war ches
 (first at Level 3 of Land 1) and two Evolutions need two weapons at the rank cap with their relics.
 
 OWNERS: CP1's row names `screens_helper_2` (READ from `work/reports/screens_helper_2.md`, which works in
-`src/ui/binders/chest.ts`; not confirmed by him). CP2's row names `UNKNOWN`: who owns the choice's binder and
-its files I do not know; asked of the lead in the hand-in.
+`src/ui/binders/chest.ts`; not confirmed by him; the lead, 11:44 PM MT: "the second screens helper, as you
+read it; he says so if it is not his"). CP2's row named `UNKNOWN` at 9a699c7e; the lead NAMED its owner (his
+mail ld8n of 11:44 PM MT, Dec 9, STATED): "I NAME the second screens helper the owner of
+src/ui/binders/evolve_fuse_choice.ts for this row ...; the layout file he asks of the app builder if it is not
+his. Write him into the row." Written into the row and the mark's name in the next commit. 9a699c7e was
+TAKEN by the lead in the place of 26e86115 for the round after B2, and the picks below stand (rule 24).
 
 ### Picks of this piece
 

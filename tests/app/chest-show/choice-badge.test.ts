@@ -69,7 +69,7 @@ describe('the badge of a change on the chest\'s choice', () => {
     }
   }, RIDES_REAL_LOOP_MS);
 
-  it.fails('EXPECTED FAIL CP2 (game-plan/SCREENS-run.md l.1073, l.1074; src/ui/own-words.ts l.294; the cure is in src/ui/binders/evolve_fuse_choice.ts or the files of src/ui/layouts/evolve_fuse_choice, whose owner the team of Land 8 does not know: asked of the lead): two cards that wear one badge word wear it on plates of one width, in every window', () => {
+  it.fails('EXPECTED FAIL CP2 (game-plan/SCREENS-run.md l.1073, l.1074; src/ui/own-words.ts l.294; the cure is in the folder of screens_helper_2, src/ui/binders/evolve_fuse_choice.ts, named its owner for this row by the lead; a layout file of src/ui/layouts/evolve_fuse_choice he asks of the app builder if it is not his): two cards that wear one badge word wear it on plates of one width, in every window', () => {
     for (const window of WINDOWS) {
       expect(new Set(plates(choiceOfTwo(window)).map((p) => p.width)).size, window).toBe(1);
     }
