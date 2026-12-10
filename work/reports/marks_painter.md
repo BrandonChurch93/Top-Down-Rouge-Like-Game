@@ -42,6 +42,77 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 221: THE FIVE SUMS OF numbers.ts HELD BY A TEST: numbers-sums.test.ts (22 TESTS). THE SWEEP'S SLICE JUDGED. A FAULT OF MY SWEEP FOUND AND MENDED (THE LAST SEVEN COPIES OF chevrons.ts). NO FILE OF src CHANGES, NO STORED FILE MOVES.
+
+Dec 10, 2026. The lead's mp183 (the seven sums: my call) and mp184 (2:39 PM MT: MARKS 220 fc246a15 is listed in fb8afd70's place; "Your call on the seven sums stands as a working pick"). The keeper's rows O2686 and O2699.
+Clock reads (`TZ=America/Boise date`): 2:27:35, 2:31:03, 2:33:41, 2:34:28, 2:34:40 (the kill check started), 2:37:31, 2:38:58, 2:46:13 (the kill check read), 2:47:08 (the chain started), 2:56:23 PM (the chain read), 2:56 PM (the sweep started again).
+
+### 1. THE FIVE SUMS, EACH ASKED ON THE PAINTER'S OWN PARTS
+
+THE NEW FILE tests/world/marks/numbers-sums.test.ts, 22 tests. The tests that stood read the same constant the painter reads, so a changed sum changed both alike. This file types the approved picture's figures once, as the words of numbers.ts give them, and asks what each number MEANS:
+- the glow of a lane (l.122): eight steps that rise evenly, the whole of them 0.22 of the approved lane's 3.20 L long, on four lanes at two views;
+- a patch's stripe (l.526, two sums): it runs the way of the fixture's line from its first end to its second (up the screen as it goes right); it is 5 wide where the dark edge's plain width is 6, at a far view and a near one; seen from so near that this would be over half the pitch it is half the pitch;
+- a neutral cue's dash (l.998): on a lane with the plate's own long side each dash is 0.75 less 0.43 L long, in the middle of its half; on three other lanes the same share; on three wedges each side's dash is the same share of the side;
+- an arena tick (l.1227): 4 wide where the dark edge is 6, on the warning band and the locked one, at two views.
+MEASURED (out/work/marks/a20/kill-numbers-3.log; results/numbers.ts.kill.jsonl; the file of MARKS 219 kept beside it as numbers.ts.kill.219.jsonl): the five copies that change one of the five sums each fail a test of this file. Of the 117 copies of numbers.ts that passed every fast test, 102 now fail one of my three files (97 before); 15 live: the 13 judged in MARKS 219, and the two below.
+NOT ASKED: a wedge's two rim arcs wear the same share of its angle; their pieces are the arc's own and I did not read them. The same constant is read once more there; a copy that changed the constant fails by the dashes.
+
+### 2. THE TWO SUMS NOT HELD, AND WHY
+
+- The broad entry line's left share (l.973): not owed while `ENTRY_BROAD.inGame` is false (MARKS 220's call; the lead's mp184 lets it stand as a working pick).
+- THE SWEEP'S SLICE (l.1521), JUDGED NOW. READ in sweep.ts: a cone's angle is filled in slices no wider than the least of three bounds: this number, and two that say how much of a line's breadth may hide a seam. STATED by my own sum at a far view, not measured on a picture: for one of its two callers (sweep.ts l.443; the other's bound I did not sum) and a cone of less than about 4.6 L the look's own bound is the least of the three (0.0654 against 0.0698), so the changed copy lays one slice fewer in some cones (18 for 19 at an angle of 1.2); the seam hiding bounds still hold, so nothing a Runner sees changes. MY CALL: a test is owed, small ("no slice wider than the look's"), and it goes with sweep.ts's own turn in the sweep, where the slices are read anyway; not in this file. A plain cone's tell wears no slices (MEASURED: the parts of one, out/work/marks/a27/probe2.json), so the test must ask a sweep's own mark.
+
+### 3. A FAULT OF MY SWEEP, FOUND AND MENDED: THE LAST SEVEN COPIES OF chevrons.ts
+
+WHAT HAPPENED: at 2:15 PM I stopped the sweep for the chain while it stood in the middle of a copy; the changed file stayed in a shadow tree. At 2:24:58 PM the sweep began again there: its ground run (the true file, every test) ran on the changed file, two tests failed (chevron-near, chevron-sharp), and by the tool's rule they were left out. The last seven copies (558 to 564) were then asked of six tests, not eight.
+HOW FOUND: a copy that lays the second chevron's dark surround ahead of the lead one stood among the survivors; I laid it by hand in a clean shadow and chevron-sharp.test.ts failed 16 tests on it (out/work/marks/a27/n558.log). sweep.log l.37 names the two tests left out.
+MENDED: the seven rows taken out (kept as results/chevrons.ts.tainted-558-564.jsonl) and asked again in a clean shadow with all tests.
+MEASURED (out/work/marks/a27/chevrons-last7.log): chevrons.ts, 565 copies: 431 failed a fast test, 119 passed every one, 15 on lines no test reaches. The figure 123 that stood in sweep.log for some minutes was wrong by four and was mailed to nobody.
+WHETHER AN EARLIER FILE WAS SO HARMED: READ in sweep.log, all 22 ground lines: no other names a test left out but screens.test.ts (a shadow has no .git; known since MARKS 216). So no.
+THE RULE I KEEP FROM NOW: after the sweep is stopped, the true src is laid into every shadow before anything is started again.
+
+### 4. chevrons.ts, bolt-one.ts
+
+chevrons.ts: the fast pass is done (above); its 119 and 15 are NOT judged yet. bolt-one.ts: 327 of 603 copies asked when I stopped it for the chain; started again after it.
+
+### THE CHAIN
+
+MEASURED on the tree of this commit but for this block (out/work/marks/a27/chk/; the sweep and the kill check stopped first, no other job of mine beside it):
+- `npx tsc --noEmit -p .`: exit 0.
+- THE LIST (out/work/marks/a27/list-files.txt, 279 files: the 278 of MARKS 220 and the new one): 279 files passed, 4,693 tests passed, exit 0, 494.46 s. (4,670 before; 22 in the new file and one row more of limits.test.ts, which holds a row a file.)
+- `node tools/skips.mjs --check`: PASS, 149 rows.
+- `npm run build`: exit 0; dist/ removed after.
+Before the chain: `tsc` exit 0 on the new file; limits.test.ts green with it (READ_LIMIT_MS by name; no `it` closes with a typed number).
+NOT RUN: the whole `npm test` (the rule).
+
+### PICKS (rule 24)
+
+- 166: the picture's figures are typed in the test (0.22, 3.20, the stripe's two ends, 5 and 6, 0.43 and 0.75, 4) and not read from numbers.ts. Reason: a test that reads the constant holds nothing of the sum; the words of numbers.ts give each figure with its source.
+- 167: the test sets the look `approved` for its own run and puts back what stood. Reason: the glow is of that look alone; the look at the start is a setting's.
+- 168: the sweep's slice goes with sweep.ts's turn (above).
+- 169: the seven tainted rows were asked again and the old ones kept in a file of their own, not thrown away.
+
+### MY FAULTS
+
+- The sweep's fault above: mine. I stopped a job that had a changed file in its tree and did not put the tree back.
+- numbers-sums.test.ts was red at its first run by the test's own fault: three wedge tests took a rim arc's boxes for a side's dash.
+- I left a probe test in tests/ for the length of two runs (zz-probe.test.ts, made and removed by me inside one command each time); it is in no commit.
+
+### LOOKED AT / NOT
+
+LOOKED AT: the parts the painter lays for a lane's tell, a patch, a neutral lane, a neutral wedge, the arena's band, a plain cone's tell (two probes, out/work/marks/a27/probe.json and probe2.json); the kill log; sweep.log's ground lines; the chain's four logs.
+NOT: no picture made or looked at; no ride run; a wedge's rim arcs; the sweep's slice on a picture; chevrons.ts's survivors; floor reader 2's 144 places; the whole `npm test`.
+
+### OWED, named to the keeper
+
+- O2686, O2699 (the sweep): numbers.ts, fissure.ts, trail.ts done in tests; chevrons.ts asked, to be judged next; bolt-one.ts running; nine files after it.
+- The row of the seven sums: five held by this head; l.973 not owed while its flag is false; l.1521 owed with sweep.ts's turn.
+- Floor reader 2's 144 places: not judged yet. The Fissure's triangles of no breadth: said in MARKS 220. O2707: after the sweep. O2572: the lead's word.
+
+### MAILS READ
+
+The lead: mp184 (2:39 PM).
+
 ## MARKS 220: THE SWEEP OF fissure.ts AND trail.ts, TESTS ALONE: fissure-room.test.ts (32 TESTS) AND trail-room.test.ts (37 TESTS). MY CALL ON THE SEVEN SUMS OF numbers.ts THAT NO TEST HOLDS. NO FILE OF src CHANGES, NO STORED FILE MOVES.
 
 Dec 10, 2026. The lead's mp183 (1:20 PM MT): "the sweep where it stands (trail.ts next, then your eleven files), then the cure of O2707 ... On the seven sums of numbers.ts that no test holds: whether a test is owed for each is your call; say it in your next finished piece." The keeper's rows O2686 and O2699.
