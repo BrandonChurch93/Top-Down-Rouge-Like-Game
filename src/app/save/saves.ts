@@ -1424,7 +1424,7 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     takeOver() {
-      const asIs = (): Promise<Opened> => queued(async () => ({ status, local, run }));
+      const asIs = (): Promise<Opened> => queued(async () => ({ status, local, run: offered() }));
       if (tabs === undefined || !readsOnly()) return asIs();
       tabs.line.say(ASK);
       return tabs.claim.wait(rules.takeOverReplyS).then((got) => (got ? queued(() => load(true)) : asIs()));
