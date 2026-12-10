@@ -18,11 +18,11 @@
 // inside those minutes at all, MEASURED Dec 9, 2026: this file asks the order as a player meets it.)
 // No number of the game is typed: the land is found by its code, the levels and their entries are the plan's
 // table as the data carries it, the roles of a body are the state's, and the rows are the data's.
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
-// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
-// what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the plan asks and fails
-// FOR ITS OWN REASON; no expect is loosened. THE OWNER OF THE CURE takes the mark and the row out in the sha of
-// the cure: write `it` for `it.fails`; vitest reds the expected fail once the cure has made the clause hold.
+// CURED (Dec 9, 2026, by the enemies builder's 807f9be3, in the director, merged under the land's line in the
+// sha that holds this word; the lead's rules R47 and R53: "The join never holds a mark beside its cure ...
+// merge it under your line and take mark and row out in the same sha"). Carried till then as an expected fail
+// with its row in tests/tools/skips.list.ts; the mark is a plain test now and the row is gone. No expect was
+// moved: the clause asserts what it asserted, and holds.
 import { describe, expect, it, vi } from 'vitest';
 import { minuteRows } from '../../../src/data/index';
 import { planTable } from '../../../src/data/plan-tables';
@@ -123,6 +123,6 @@ describe(`${LAND}: the two lessons of a level come in the order of its first-mee
   it.each(plain)('level $level: the first $first comes before the first $second', held);
 
   for (const p of owed) {
-    it.fails('EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.646, l.703, l.709; the cure is of the enemies builder, in the director): on the level whose entry is "Flier, Summoner" the first Flier comes before the first Summoner', () => held(p));
+    it('D1, cured (game-plan/ENEMIES-behaviours.md l.646, l.703, l.709): on the level whose entry is "Flier, Summoner" the first Flier comes before the first Summoner', () => held(p));
   }
 });

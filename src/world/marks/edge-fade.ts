@@ -26,20 +26,29 @@
 // its numbers) and straight boxes for what is left to either side; a stretch that holds no step of the
 // ladder is straight boxes alone. At full strength a part may lie over its neighbour: a straight stretch
 // reaches the part beside it on its whole breadth and the lap more, so no hairline stands open.
-// A WHOLE STRETCH OF A CUT STRAIGHT PIECE LIES INSIDE THE BARE PART OF ITS LINE AS IT CAME, by the lap on
-// either side across (`inside`; the bare part: what no later stroke covers, as a fade's breadth is): the
-// same lines lie whole on the ground under it (the scene lays a mark's lines once on the ground and once
-// more above the weapons), and a shorter box about another middle is another shape to the drawer, whose
-// side falls on a pixel the whole line's side does not: single pixels along the side that change with
-// every step of the body that cuts the line. Drawn in by the lap, every side of a stretch lies clear inside
-// the ground's line of its own colour: no stroke is laid under a later one there (a later stroke drawn in
-// would bare it), and the rims, and the side the two lines share, are the ground's alone. Over a weapon's
-// look each line is so a quarter of a device pixel narrower, and between two lines a quarter of a device
-// pixel shows that look over the ground's line. With no device pixel said the lap is nothing and a stretch
-// is as broad as its piece, under the later strokes too. A FADE OF A STRAIGHT PIECE, and each flat step of
-// one, is drawn in the same way: so the dark fade and the pale one beside it share their side but for a
-// quarter of a device pixel (said to the lead: his word was "one shared straight side"; his ruling of
-// Dec 7, 2026, 3:58 PM MT: KEEP). The shapes of a join are not drawn in.
+// A WHOLE STRETCH OF A CUT STRAIGHT PIECE IS LAID AS BROAD AS ITS PIECE CAME (the lead's ruling of Dec 9,
+// 2026, 12:32 AM MT, "CURE B"; tests/world/marks/edge-fade-pixels.test.ts, laws 1 and 1b): the dark stretch
+// under the pale one as the whole lines lie, the side the two share and the two outer borders where the
+// piece has them. THE RULE BEFORE, undone for the whole stretches (Dec 7 to Dec 9, 2026): each lay inside
+// the bare part of its line by the lap on either side, so that no side of a shorter box could fall on a
+// pixel the ground's line does not paint. It left a quarter of a device pixel open between the dark and the
+// pale line and at each outer border: over a weapon's look, pin holes and notches all along the rest of a
+// cut line (MEASURED, MARKS 178, the scene builder's rides of Castellan Vane's sweep, farther than 60 px
+// from the lord's box, summed over the warning steps: 22,413 holes on the iPad, 17,641 on the computer,
+// 18,002 on the upright phone; 296, 160 and 386 since).
+// THE PRICE, TAKEN KNOWINGLY BY THE LEAD: the same lines lie whole on the ground under the listing (the scene
+// lays a mark's lines once on the ground and once more above the weapons), and a shorter box about another
+// middle is another shape to the drawer, whose side may fall on a pixel the whole line's side does not. So
+// a pixel may be painted that the ground's line does not paint, or left, at an outer border, and the pale
+// and the dark may change places by a pixel at the side they share, at places that change with every step
+// of the body that cuts the line (MEASURED, the same rides and steps, a software GPU: of each kind from
+// half a pixel a step on the computer to two on the upright phone; the counts stand in the test's head). To undo: `stretch` as `within` below.
+// With no device pixel said the lap is nothing and a stretch is as broad as its piece too.
+// A FADE OF A STRAIGHT PIECE, and each flat step of one, STAYS drawn in by the lap on either side of the
+// bare part of its line (`inside`; the bare part: what no later stroke covers): so the dark fade and the
+// pale one beside it share their side but for a quarter of a device pixel (said to the lead: his word was
+// "one shared straight side"; his ruling of Dec 7, 2026, 3:58 PM MT: KEEP; kept again Dec 9). The shapes
+// of a join are not drawn in.
 // A CUT RING'S PART LIES ON THE RING'S OWN CORNERS (law 3; tests/world/marks/edge-fade-ring-pixels.test.ts).
 // The scene makes a ring and a sector as outlines of straight steps (numbers.ts, RING_MADE; `roundOf` says
 // the corners of a laid shape), and the ground's line is that outline. So a whole stretch is laid as
@@ -47,7 +56,7 @@
 // steps (said a hair short only where the numbers would give a step more), never one step left alone: the
 // ring's own outline there, side for side. What is left beside a cut, and every fade, is a straight box ON
 // THE RING'S OWN SIDE of the step it lies in (`sideRun`), a box a step, drawn in by the lap across as a
-// straight piece's (above): so on a cut ring too the dark and the pale share their side but for a quarter
+// straight piece's fade (above; not touched by the ruling of Dec 9, 2026): so on a cut ring too the dark and the pale share their side but for a quarter
 // of a device pixel there. Two runs that meet on a corner lie over one another by a sliver beside their
 // ends, each line's no broader than its own breadth asks (KNOWN, counted in edge-fade-pixels.test.ts);
 // two fades that meet in the midst of one step lie side by side. THE PRICE, SAID: a fade is a run a step, and a run whose weaker end is not
@@ -577,20 +586,22 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       const far0 = joinWhole && joins(i, 0) ? beyond[k]![i]![0] : 0;
       const far1 = joinWhole && joins(i, 1) ? beyond[k]![i]![1] : 0;
       const left = leftOf(ends[i]!.cut, len, closed);
-      // A straight stretch of a cut piece: inside the bare part of the line as it came (the file's head);
-      // nothing of a stroke that the later ones cover whole.
+      // A whole stretch of a cut STRAIGHT piece: as broad as its piece came (`stretch`; the file's head, A
+      // WHOLE STRETCH OF A CUT STRAIGHT PIECE). A straight box on a ring's own side: inside the bare part
+      // of the line as it came, by the lap (`within`). Nothing of a stroke that the later ones cover whole.
       const bare = faded[k]![i];
       const within = ask.lap > 0 ? (bare ? inside(bare, ask.lap) : null) : over;
-      if (p.kind === 'bar' && within) {
-        if (far0 > 0 && !(left.length > 0 && left[0]![0] <= 0)) boxOn(sink, 'box', barRun(p, 0, len), -far0, 0, within, s.colour, 1);
-        if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) boxOn(sink, 'box', barRun(p, 0, len), len, len + far1, within, s.colour, 1);
+      const stretch = ask.lap > 0 && !bare ? null : over;
+      if (p.kind === 'bar' && stretch) {
+        if (far0 > 0 && !(left.length > 0 && left[0]![0] <= 0)) boxOn(sink, 'box', barRun(p, 0, len), -far0, 0, stretch, s.colour, 1);
+        if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) boxOn(sink, 'box', barRun(p, 0, len), len, len + far1, stretch, s.colour, 1);
       }
       for (const [a, b] of left) {
         // An end of the stretch that is no end of the piece lies at a fade's strong end.
         const out0 = a > 0 || closed;
         const out1 = b < len || closed;
         if (p.kind === 'bar') {
-          if (within) boxOn(sink, 'box', barRun(p, a, b), a - (out0 ? ask.lap : a <= 0 ? far0 : 0), b + (out1 ? ask.lap : b >= len ? far1 : 0), within, s.colour, 1);
+          if (stretch) boxOn(sink, 'box', barRun(p, a, b), a - (out0 ? ask.lap : a <= 0 ? far0 : 0), b + (out1 ? ask.lap : b >= len ? far1 : 0), stretch, s.colour, 1);
           continue;
         }
         const mid = (p.outer + p.inner) / 2;

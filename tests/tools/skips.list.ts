@@ -63,6 +63,34 @@
 // TAKEN OUT (Dec 9, 2026, the team of Land 4): the place of D3 (tests/lands/la4/giants-ridges.test.ts), cured in
 // src/sim/enemies/ridges.ts by the lords builder's loan: the mark is a plain test and the row is gone in the sha
 // of the cure (R47). Three places of Land 4 stand: D1, D4, D5.
+// ADDED (Dec 9, 2026, the team of Land 3, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
+// green ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
+// lifts: the row of the keeper)"): 4 places new, the expected fails of Land 3's differences D1 (the Giant Marsh
+// Leech lays no Lingering Bile; tests/lands/la3/giant-leech-bile.test.ts, 2) and D3 (level 4's two lessons in
+// the roster's order; tests/lands/la3/first-meetings.test.ts, 2). The owner of the cure takes mark and row out
+// in the sha of the cure.
+// ADDED (Dec 9, 2026, the team of Land 2, by the lead's rule R47 of 3:41 PM MT: "each place has its row in
+// tests/tools/skips.list.ts in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"):
+// 13 places new, all `it.fails` of tests/lands/la2, each a difference of the plan and the game that the
+// land's rides found (D1 to D5, work/reports/land-2.md): D1 one, D2 one, D3 two, D4 eight, D5 one. The owner
+// is the owner of the cure, who takes the mark and the row out in the sha of the cure.
+// ADDED (Dec 9, 2026, the Land 6 team, by the lead's rule R47 of 3:41 PM MT: "each place has its row in
+// tests/tools/skips.list.ts in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"): 2
+// places new, both of tests/lands/la6/: the expected fails D1 (the giants of the land tell no Cinder Fall) and
+// D2 (level 4 meets its two new roles in the roster's order). The owner of the cure takes each row out in the
+// sha of the cure.
+// ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 2 on agent/land-7; the lead's rule R47
+// of 3:41 PM MT: a difference of a land is an expected fail with its row here, the owner the owner of the cure):
+// 1 place new, the fails EXPECTED FAIL D1 of tests/lands/la7/first-meetings.test.ts (the order of level 4's two
+// lessons). The enemies builder takes the mark and this row out in the sha of the cure.
+// THE KEEPER'S ROWS (phase1_mapper, by mail, 4:03 PM MT, STATED): D1 is O2358, D2 is O2359, D3 is O2384, D4 is
+// O2385, D5 is O2386. The rows of D1 to D4 below still say "its O number UNKNOWN": they are left as they
+// were handed to the owner of their cure, who takes them out, so that his sha and this list do not clash.
+// TAKEN OUT (Dec 9, 2026, the team of Land 4, by the lead's rule R53: "The join never holds a mark beside its
+// cure ... merge it under your line and take mark and row out in the same sha"): the place of D1
+// (tests/lands/la4/lessons-order.test.ts), cured by the enemies builder's 807f9be3 in the director (his word of
+// 8:21 PM MT: the test of Land 4 was not under his sha), merged under the land's line in this sha: the mark is a
+// plain test and the row is gone. Two places of Land 4 stand: D4, D5.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -78,7 +106,7 @@ export const KEPT = [
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
-  { file: 'tests/lands/la4/lessons-order.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.646, l.703, l.709; the cure is of the enemies builder, in the director): on the level whose entry is "Flier, Summoner" the first Flier comes before the first Summoner', owner: 'enemies_builder', lifts: 'O2359 of the mappers\' list (Land 4, D1)' },
+  { file: 'tests/lands/la2/level-1-kiter.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA2-blackwood-weald.md l.59, l.60, and the contract\\\'s T49, src/sim/contract/types.ts l.1848 to l.1859; the cure is the land\\\'s team\\\'s, in src/sim/boss/marksman-la2.ts, after the boss builder\\\'s round B head is merged under its line): Thorn Stakes: every stake says what it is, the contract\\\'s word for it', owner: 'elites_builder', lifts: 'O2386, the keeper\'s row of Land 2\'s D5 (sent to phase1_mapper as R10, Dec 9, 2026)' },
   { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
   { file: 'tests/lands/la4/sunarcher-mirrors.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (src/sim/contract/types.ts T49, l.1848 to l.1859; game-plan/boss-cards/LA4-scorched-wastes.md l.70; the cure is of the Land 4 team, src/sim/boss/marksman-la4.ts): every mirror of the Sun-Mirror Flank says to the field what it is, the word mirror', owner: 'sandbox_prober', lifts: 'O2431 of the mappers\' list (Land 4, D5)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },

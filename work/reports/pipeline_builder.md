@@ -2,6 +2,602 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 5:28 PM MT: the floors of a tell under the plan's own names (`TellFloor`, `HeavyTellFloor`), values of the prose, and a test that holds every tell of the data's cards at or above its floor. THE DATA SET MOVES: `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b` to `1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7`. This is the head I hand in for B2.
+
+**Why.** The first names read of the sweep of the block below. `game-plan/ENEMIES-behaviours.md` l.723: "`TellFloor` is at least 0.60 s regular and 0.70 s elite; `HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards. Boss and lord cards own their own floors." The elites' file says them again (l.23, l.24) and the rosters write the heavy one beside six tells. MEASURED 5:18 PM MT by rg: no file of `src`, `tests`, `bots` or `pipeline` named either, and no name of the data held them. So a line of `pipeline/OVERRIDES.tsv`, or a change of a card, could set a tell under the plan's own floor and nothing would say so.
+
+**What it holds.**
+- Two rows at the end of `pipeline/views.where.tsv` (l.148, l.149). `views.prose.TellFloor` holds two numbers in the order of the plan's words (`values`: a regular's, an elite's; read by `proseNumbers('TellFloor')`), `views.prose.HeavyTellFloor` one (`proseNumber('HeavyTellFloor')`). 200 values of the prose.
+- `tests/data/tell-floors.test.ts` (3 tests): the two are read from the one line, each number by this file's own reading of it; wherever a file of `game-plan/` writes a name with a number it is the data's; every card of the five views of the attacks (`eliteAttacks`, `behaviourAttacks`, `enemyAttacks`, `inheritedAttacks`, `landRuleAttacks`) that holds `tell_s` holds its floor.
+- One paragraph of `pipeline/README.md`. NO SETTING: 1,362 before and after, 0 differ.
+
+**MEASURED.**
+- RED FIRST 5:19:24 to 5:19:28 PM MT: 3 of 3 failed (no such value). Green 5:20:45 PM MT after ONE FAULT OF MY TEST was mended: I had held every card outside the elites' own view to stand in the behaviours' file, and `enemyAttacks` holds cards of the elites' file too ("Heavy Cleave, Ironclad Captain"); an elite's card is now one of the elites' file or one of the behaviours' file headed "..., elite ...".
+- NO TELL STANDS UNDER ITS FLOOR (5:20 PM MT, in the made data): 57 tells asked; 15 a regular's, the lowest 0.6 s, the floor itself; 42 an elite's (10 of them forms of the behaviours' file), the lowest 0.76 s; 17 of a Heavy strike, the lowest 0.84 s. A card that stands in two views is counted in each.
+- PERTURBED: the test, 23 changes, 23 red.
+- `npm run data` 5:20:13 PM MT: 0 settings differ, 306 of 306, data set `1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7`.
+- OWN LIST, alone on this machine: 5:22:25 to 5:28:04 PM MT. `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0, `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 135 files, 886 passed, 0 failed, 0 skipped (5:22:41 to 5:27:32 PM), `npm run build` 0.
+
+**PICKS.**
+- `TellFloor` is ONE name with two numbers, not two names of my making: the plan gives one name and two words after its numbers, and the reader of the prose keeps several numbers in the order of the words.
+- Which card is an elite's: one of the elites' file, or one of the behaviours' file whose heading reads "..., elite ...". Why: the plan's sentence says "regular" and "elite" and no more. To undo: `ELITE_FORM` and the file's test in `tests/data/tell-floors.test.ts`.
+- The heavy floor is asked of a card whose strike is of the class Heavy (`strikeClass`), over the floor of its kind.
+- Only `tell_s` is asked. NOT ASKED: a card's other tells (`poolTell_s` 0.6 of the Acid Glob, `secondTell_s` 0.75 of the Backlog Brood, the pools of the elites) and the seven cards of these views that hold no `tell_s`; the plan's sentence does not say whether a second tell of a card is "a tell" of the floor.
+
+**NOT DONE.** No file of the game reads the two (none needs to: they are a promise of the plan, held by a test). The other names of the sweep are not read through: for `dive_lead_s`, `dive_lead_cap_L`, `split_child_offset_L`, `ChildGrace`, `LiveAdds`, `CaptainRallyDuration` and `GuardArc` the data holds the value as a measure of its card (MEASURED 5:17 PM MT by a search of the made views), and no marked pick of the game waits for them; the rest are UNKNOWN. The whole `npm test` was not run. No ride was touched.
+
+## Dec 9, 2026, 5:16 PM MT: the five measures of the Glade's copy under the plan's own names (`GlamourOffset`, `GlamourClearance`, `GlamourAppear`, `GlamourStep`, `GlamourDissolve`), values of the prose. THE DATA SET MOVES: `32b2b4b78cd5bf26c64592d823ca5c45fa2c77d6793aaa39f53c8d555dffe631` to `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b`. And a second stale place, and a sweep that is my next row.
+
+**Why.** Found by a third search of the game, for "To undo: ... data / view / setting" (MEASURED 5:04 PM MT: 19 files). `src/sim/enemies/glamour.ts`, `glamourMeasures`, a marked pick: "`GlamourOffset`, `GlamourClearance`, `GlamourAppear` and `GlamourStep` are no settings and no named measures: the four are read by place ... To undo: the four places below, when the data names them". The plan names each in code marks with its value: `game-plan/ENEMIES-behaviours.md` l.594 ("Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius plus `GlamourClearance` 0.10 L"), l.595 ("threads in over `GlamourAppear` 0.25 s", "a separate `GlamourStep` 0.22 s"), l.598 ("For `GlamourDissolve` 0.20 s").
+
+**What it holds.**
+- Five rows at the end of `pipeline/views.where.tsv` (l.143 to l.147), each the plan's words about the name with `<n>` for the number. The made data: five new names under `views.prose` (198 values of the prose; 193 before), each `{ raw, readFromProse, unit, value }` as its like; `ProseValueName` of `src/data/views.ts` grows by the five. The game reads one by `proseNumber('GlamourOffset')`.
+- `tests/data/names-with-values.test.ts` (3 tests): each name is one value of the prose read from its own line with the plan's unit; wherever a file of `game-plan/` writes the name with a number, the number and the unit are the data's; the five stand on lines of one card of the data, each once in the card's words with the same number.
+- One paragraph of `pipeline/README.md` (after the giant's near ends).
+- NO SETTING: 1,362 before and after, 0 differ, `src/data/settings.json` did not move.
+
+**MEASURED.**
+- RED FIRST 5:06:46 to 5:06:49 PM MT: 3 of 3 failed, each on `GlamourOffset` (no such value). The test then held a sixth name, `column_release_L`; the build stopped me by name ("column_release_L is a setting of the data; a view of the prose may not take its name"), and I took the sixth out of the test and the row out of the where-file. Green 5:08:33 PM MT after ONE FAULT OF MY TEST was mended (a line's number was looked for among the cards of every file; a card of the elites' file has a field on a line of the same number).
+- THE GAME'S OWN READS AGREE: `glamourMeasures()` of `src/sim/enemies/glamour.ts` gives 0.75, 0.1, 0.25, 0.22, 0.2, the data's five, on 5 of 5 (a scratch test, 5:08:46 PM MT, removed). A move changes no play.
+- PERTURBED: the test, 18 changes, 18 red.
+- `npm run data` 5:08:09 PM MT: 0 settings differ, 306 of 306, data set `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b`.
+- OWN LIST, alone on this machine: 5:10:24 to 5:16:07 PM MT. `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0, `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 134 files, 883 passed, 0 failed, 0 skipped (5:10:41 to 5:15:32 PM MT), `npm run build` 0.
+
+**PICKS.**
+- Values of the prose and not settings. Why: that is where their like stand (MEASURED in the made data: `StartGap`, `WarningBudget`, `LandRule.SiteRest`, `CaptainBraceKnockback`, `CaptainRallyTargets`, `GuardMultiplier` are values of the prose; the capital names that are settings, `EscapeGap`, `ClearancePad`, `BriarSpeedShare` and the seven `LandRule.<rule>Cap`, the plan writes with "="). The count of settings stands, which the head for B2 was taken on.
+- `GlamourDissolve` is laid too, though the game reads it today as the card's Recovery (`time_s`): the plan names five and a reader would look for five. The two are the same number by measure.
+
+**A SECOND STALE PLACE** (the enemies builder's to tidy; nothing owed by the data): `src/sim/enemies/formation.ts` l.89 to l.92, "the data holds that name in the plan's table alone, as prose ... To undo: this place, when the data names it". `column_release_L` IS a setting (2 L; `pipeline/settings.prose.tsv` l.150, the plan's l.734), and its own record says `tests/data/role-names.test.ts` holds it equal to the card's Strike.
+
+**NOT DONE, and my next row.**
+- The enemies builder is not moved onto the five names or `column_release_L` (his folder); one line to him.
+- A SWEEP, MEASURED 5:05 PM MT: of 1,016 places where a file of `game-plan/` writes a name in code marks with a number after it, 69 names are neither a setting nor a value of the prose under that name. Most of the 69 are no names of the game (words of `LEAD-RULINGS.md`, a file's name) or a card's own measure the views hold under the card (`Cooldown`, `cooldown_s`). These wait to be read one by one, UNKNOWN for each whether a view holds it under another name: `regular_mark_min_travel_L`, `split_child_offset_L`, `ChildGrace`, `rally_duration_s`, `dive_lead_s`, `dive_lead_cap_L`, `burrower_dig_cooldown_s`, `final_wave_quiet_s`, `GuardArc`, `RitualBand`, `TellFloor`, `HeavyTellFloor`, `CaptainRallyDuration`, `LiveAdds`, `SnarlTargets`, `SnarlDuration`, `TollDuration`, `SolarStandardDuration`, `SolarStandardTargets`, `SeraphRallyTargets`, `SeraphRallyDuration`. No data move for them rides this head.
+- The whole `npm test` was not run. No ride was touched.
+
+## Dec 9, 2026, 5:03 PM MT: a second search of the game for words that say the data does not name a thing; one place whose words are stale, none that wants a new view. No file but this record moved.
+
+**Why.** The search of 4:14 PM MT was for the words "the data does not hold". The elites' place (`src/sim/enemies/elites/words.ts`, the block below) says it another way ("no view of the data names"), so I searched again for nine other wordings (MEASURED 5:00 PM MT by rg in `src` outside `src/data`: 59 files hold one of them; most are faults by name, "The data holds no card ..."). Read by hand:
+
+1. **STALE WORDS, the data holds all three** (the enemies builder's to tidy; nothing owed by the data): `src/sim/enemies/landrule.ts` l.53 to l.62, the marked pick `SHARED`: "the data names the cap of the first levels, the level the later cap holds from, the site's rest ... on no card of the behaviours and in no setting; it names them on the Alpha Dire Wolf's card" (four reads, on l.70, l.228 and l.288). The data holds them by the plan's own line, `game-plan/ENEMIES-behaviours.md` l.523: `views.landRuleTargets.lowLevels` (cap 1, levels 1 to 3; since 48488ac67, Dec 3), `views.landRuleTargets.levels.from` (4) and `proseNumber('LandRule.SiteRest')` (1.5; `pipeline/views.where.tsv` l.118). MEASURED 5:03 PM MT in the made data: the card's `snagCap` 1, `snagCapLaterFromLevel` 4, `snagSiteRest_s` 1.5 are the same three numbers, so a move changes no play. I came near to laying `LandRule.SiteRest` as a new setting and did not: the value stands in `views.prose` already, and one value under two names is a fault.
+2. **READ AND LEFT, each a marked pick that reads the data already:** `src/sim/enemies/elites/way.ts` l.35 (a lane's FX code is found among the words of the card's own field in the data; no name is typed); `src/sim/boss/lords/monarch.ts` l.12 and `sovereign.ts` l.11 (the lords read each measure by its place in the plan's words through their own `numbers.ts`); `src/app/doorways/picture-memory.mjs` l.13 (reads the plan's sentence by its words).
+3. **NOT THE PLAN'S:** `src/sim/boss/runner.ts` l.56 and `src/sim/boss/marksman.ts` l.24 (the weapon point "the body card names": a point of a picture's card, the bodies' side, and no line of `game-plan/`); `src/sim/boss/warlord.ts` l.1390 (a width of the lying pole that no ruling and no line of the plan gives).
+
+**NOT DONE.** The enemies builder is not moved off his pick (his folder); he gets one line. UNKNOWN: whether a wording I did not search for hides another such place. The nine, with no care for case: "no view of the data", "the data holds no", "the data names no", "until the data", "the data has no", "data gives no", "no key of the data", "the data carries no", "not in the data".
+
+## Dec 9, 2026, 4:59 PM MT: what a summoning card of an elite raises, a view (`views.eliteSummons`) and its reader `eliteSummon`. THE DATA SET MOVES: `b5a3eee472226b521233fa78e714a934b5c36a62e0e19ffc77afe0acbd36b7e0` to `32b2b4b78cd5bf26c64592d823ca5c45fa2c77d6793aaa39f53c8d555dffe631`.
+
+**Why.** The fourth of the places the block of 4:15 PM MT names: `src/sim/enemies/elites/words.ts` (l.3 "no view of the data names these words, so they stand here, alone, until one does"; `eliteChildClass` l.20 and `eliteChildGait` l.41, each a marked pick with "To undo: a key of the data's view"). The plan says the word on the card's own Strike line (`game-plan/ENEMIES-elites.md` l.77 "as the clamped batch (1 to 3 Gargoyle Hounds) bursts out", "Kennel Call raises Fodder Gargoyle Hounds at Run speed"; l.21 "Raise rules (Fodder, Walk, 0.60 s `ChildGrace` ..."). The child's NAME and the two counts of the batch stand in no view either: the six names stand typed in `src/sim/enemies/elites/cards.ts` (l.773, l.894, l.962, l.1188, l.1259, l.1306, MEASURED by reading at 4:59 PM MT).
+
+**What it holds.**
+- `pipeline/lib/elitesummons.mjs` (`readEliteSummons`, `EliteSummonsError`, `LABEL`, `SAYS`), wired in `pipeline/lib/build.mjs` before `oneBarBosses`. For each card whose Strike line says "the clamped batch (": `caster`, `land`, `child`, `batchFrom`, `batchTo`, `childClass`, `childGait`, `words` (the brackets as written), with `order` (the plan's order). Its record: the file, the Strike line and the heading's line of each card, how it was read.
+- Six cards (MEASURED): Kennel Call, Houndmaster (LA1, Gargoyle Hound, 1 to 3, Fodder, Run); Briar Ring Call, Elder Briar Witch (LA2, Briar Thrall, 1 to 3, Fodder, Walk); Drowned Toll, Coven Mire-Witch (LA3, Bog Drowned, 0 to 3, Fodder, Walk); Drift Summon, Blizzard Caller (LA5, Frost Draugr, 1 to 3, Fodder, Walk); Cinder Muster, Brimstone Warlock (LA6, Ash Thrall, 1 to 3, Fodder, Walk); Fairy Ring Snare, Armillary Countess (LA7, Redcap Cutthroat, 1 to 3, Fodder, Walk).
+- The reader `eliteSummon(heading)` of `src/data/views.ts` (type `EliteSummon`), null for a card that raises nothing. Made by `pipeline/lib/indexts.mjs`.
+- `tests/data/elite-summons.test.ts` (4 tests), `pipeline/tests/elitesummons.test.mjs` (2 tests), the view's name in the list of `pipeline/tests/views.test.mjs`, one row at the end of `pipeline/data-unread.read.tsv`, one section of `pipeline/README.md`.
+
+**MEASURED.**
+- RED FIRST: `tests/data/elite-summons.test.ts` 4:47:20 to 4:47:23 PM MT, the whole file failed (the view absent); green 4:49:22 PM MT. These three times are from my working record of the hour; the output of that red run was not kept. The pipeline test was written after the reader and was NOT red first.
+- THE ELITES' OWN READS AGREE: `eliteChildClass` and `eliteChildGait` of `src/sim/enemies/elites/words.ts` give the same class and the same gait as the view on 6 of 6 cards (a scratch test, run again at 4:59 PM MT, removed).
+- PERTURBED: the reader, 24 changes: 23 red at first; the one green (the longest of two names taken, turned to the shortest) got a case of its own and is red now, 24 of 24. The test of the game's side, 22 changes: 21 red; the one green is no fault of the test (the cards are found by the word "batch" in the place of "the clamped batch (": the Strike lines that hold the one are the six that hold the other, 6 and 6 by count).
+- `npm run data` 4:52:52 PM MT: 0 settings differ, 306 of 306 of the pipeline's tests, data set `32b2b4b78cd5bf26c64592d823ca5c45fa2c77d6793aaa39f53c8d555dffe631`. Settings 1,362, `src/data/settings.json` did not move.
+- OWN LIST, alone on this machine: 4:53:25 to 4:59:02 PM MT. `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0, `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 133 files, 880 passed, 0 failed, 0 skipped (4:53:42 to 4:58:31 PM MT), `npm run build` 0.
+
+**PICKS.**
+- A view and not settings: the plan gives these as a card's words, and a word no line of the plan gives as a setting stays out of `settings.json`.
+- The child is the longest body of the rosters whose name opens the words after the two counts, a plural "s" allowed after it. Why: the plan writes "Gargoyle Hounds" and "Bog Drowned"; the name is held to the rosters and never typed.
+- The class and the gait are read as the elites read them (the one capitalised word the settings hold a health for; the word of a speed said with " speed" after it, else the one word of a speed), so the move changes no card. To undo: change the reader, the two tests hold it.
+- The card's word stands over the roster's class: the Gargoyle Hound is Light in the roster of LA1 and Fodder as the Houndmaster's child (l.77, "Deliberate named-elite exception").
+- The caster and the child are held to ONE land. No card of the plan breaks it; a card that did would stop the build by name, and the rule is then the lead's to lift.
+
+**NOT DONE.**
+- The elites are not moved onto `eliteSummon` (their folder, their sha): `src/sim/enemies/elites/words.ts` reads the line itself and `cards.ts` types the six names. Nothing breaks while they wait: the two reads agree.
+- The whole `npm test` was not run (the rule: no owner runs it before handing in). No ride was touched; the stored rides name an older data set, as before.
+- STATED, not mine to renew: the texts that name an older data set (the two READMEs, `bots/out`, `work/OWED.md`).
+
+## Dec 9, 2026, 4:45 PM MT: what a stat tag of a relic's card is filled with, a view (`views.relicTagFills`) and its reader `relicTagStep`. THE DATA SET MOVES: `f90d2ed4b4abe9fe4bba9b27c0ba2c2f39fd445cbbcc1399e9a09ec8912c0415` to `b5a3eee472226b521233fa78e714a934b5c36a62e0e19ffc77afe0acbd36b7e0`. And why "which bodies fly" is NOT built.
+
+**Why.** The third of the places the block of 4:15 PM MT names: `src/ui/card-lines.ts` `relicTags` ("names the setting of each tag, the data holds no column for it": where a setting holds several values a rank, the cards take for a blank `{pct}` the first value whose unit is a percentage, for any other blank the first left). The plan's own column says more than that pick uses: `game-plan/GAME-PLAN-text.md` "13. Relic cards", the column "Fills" (header l.948), for example l.967 "`relic_fletching` step, n = 1 at ranks 1, 3 and 5 at start values" and l.957 "`quiver_extra_hit_share` change from the rank before (new / old - 1): pct = 10 at rank 2, 9 at rank 4".
+
+**What it holds.**
+- `pipeline/lib/relictagfills.mjs` (`readRelicTagFills`, `RelicTagFillsError`, `COLUMN`, `HOW`), wired in `pipeline/lib/build.mjs` right after `relicCardLines`. For each of the 16 tag lines of the 12 relics: `relic`, `setting`, `how` (`step` 14, `change` 1, `named` 1), `blank`, `part`, `steps` (the figure of each of the 5 ranks, 0 where the tag is left off that card; null for the tag with no blank), `raw` (the cell as written). Its record: the file, the header's line, the column, the line of each tag, how it was read.
+- THE PART IS FOUND, NOT PICKED: where a setting holds several values a rank (`relic_fletching` "12 / 1", `relic_trolls_heart` "10 / 0.10", `relic_gamblers_bones` "2 / 3 / 1"), a tag takes the one part whose steps from rank to rank are the cell's own figure at the ranks the cell names (every rank where it names none) and nothing at the others. No part or two parts that fit stop the build by name. So the plan's figure of every one of the 15 filled tags is now held against the settings at each build: a relic's table and the text's column cannot drift apart unseen.
+- The reader `relicTagStep(key, rank)` in `src/data/views.ts` (template `pipeline/lib/indexts.mjs`), the type `RelicTagFill`.
+- `tests/data/relic-tag-fills.test.ts` (5 tests, each reckoned anew from the plan's line and the settings by another road than the reader's), `pipeline/tests/relictagfills.test.mjs` (2 tests, 33 stops asked by name), the list of `pipeline/tests/views.test.mjs` l.31, one row at the END of `pipeline/data-unread.read.tsv`, a section of `pipeline/README.md`.
+- Additive: no entry already in `src/data` changed its shape or kind, no export renamed; `settings.json` did not move (1,362 settings, 0 differ).
+
+**MEASURED.**
+- RED FIRST: `tests/data/relic-tag-fills.test.ts` failed whole (1 file failed, no test ran: the view was not there), 4:31:49 to 4:31:52 PM MT, before a line of the reader stood. With the reader built, 2 of 5 red by two faults of MY TEST (the header's line one off; a pattern of my own that read "rank 2, 9" as two ranks), mended in the test, green 4:34:26 PM MT. The reader was not changed to pass.
+- THE CARDS AND THE VIEW AGREE TODAY (a scratch test, removed, 4:34 PM MT): `relicTags(item, rank)` of `src/ui/card-lines.ts` and the view give the same lines with the same figures on 60 of 60 cards (12 relics, 5 ranks; 73 lines). So the cards' pick shows the player the right figures today, and the move onto the reader changes no card.
+- The test bites: 24 of 24 changed copies of it went red. The reader's tests bite: 30 of 30 changed copies of the reader went red (26 of 30 at first; four passed, I added four cases, all four red now).
+- `npm run data`: 0 settings differ, 304 of 304 pipeline tests pass.
+- My own list ALONE (nothing beside it on my machine), 4:39:10 to 4:44:50 PM MT, on the tree of this commit less this block: `npm run data:check` 0, `tools/plan-values.mjs --check` 0, `tsc --noEmit` 0, `vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 132 files, 876 passed, 0 failed, 0 skipped, `npm run build` 0.
+
+**PICKS.** PICK: a view and no setting (the column fills a blank, it names no value of its own). PICK: a share "in whole hundredths" is rounded to the nearest whole, as the cell's own figures are whole ("9 at rank 4" of 60 / 55 - 1); the build stops if the rounded change is not the cell's figure. PICK: the trailing sentence of a cell after "at start values." (l.970, the no-break space) is kept in `raw` and not read. All three in `pipeline/lib/relictagfills.mjs`, its head.
+
+**NOT BUILT, and why: which bodies fly** (`src/sim/enemies/bodies.ts` l.287). The plan's line (`game-plan/BALANCE-feel.md` l.332) reads "**Flyers** (Crows, Bats, Skylord)". MEASURED against the made data: of the 96 roster bodies none bears "Bat" in its name; one bears "Crow" (Carrion Crow-Swarm, behaviour "Swarmer (event)"); "Skylord" is a role of the boss cards and no body. The eight bodies of the behaviour Flier (one a land) are named by none of the three words. So the line is a loose word of kinds and no list a build could hold a body to; a view of it would be my reading in the place of the enemies builder's, with no line of the plan under it. His pick (the behaviour Flier and the Crow-Swarm's event) stays his, and it agrees with `game-plan/ENEMIES-behaviours.md` l.25 ("Fliers pass above them") and l.436. No row for the data.
+
+**NOT DONE.** The cards are not moved onto the reader (the screens builder's; told with the hand-in). The whole `npm test` was not run. No ride was touched.
+
+## Dec 9, 2026, 4:28 PM MT: the bosses that share one bar, a view (`views.oneBarBosses`) and its reader `sharesOneBar`. THE DATA SET MOVES: `06ee6cdb4c950a2dd513791613e28ccbce4e8917e96655de16c85b82c13375b1` to `f90d2ed4b4abe9fe4bba9b27c0ba2c2f39fd445cbbcc1399e9a09ec8912c0415`.
+
+**Why.** The first of the three places the block below names where the plan says a thing in words and the game finds it by a marked pick: `src/ui/hud-top.ts` `twinCard` ("the data holds no word for \"shares one bar\" on a card or a level's row ... To undo: read it from the data when a card or a row says it"). The plan's line: `game-plan/ENEMIES-bosses.md` l.98, under "What the HUD shows" (l.88): "Twin bosses (the Twin Forge-Wardens) share one bar with a small divider showing each one's share."
+
+**What it holds.**
+- `pipeline/lib/onebarbosses.mjs` (`readOneBarBosses`, `OneBarBossesError`, `HEADING`), wired in `pipeline/lib/build.mjs` after the tougher start. The view: `{words: 'Twin bosses (the Twin Forge-Wardens) share one bar', heading: 'What the HUD shows', kind: 'Twin bosses', names: ['Twin Forge-Wardens'], cards: [{land: 'LA6', name: 'Twin Forge-Wardens'}]}`, each name held equal to the name of one boss card of the data and of one alone. Its record: file, line 98, heading line 88, how it was read.
+- The reader `sharesOneBar(card)` in `src/data/views.ts` (template `pipeline/lib/indexts.mjs`).
+- `tests/data/one-bar-bosses.test.ts` (3 tests), `pipeline/tests/onebarbosses.test.mjs` (2 tests, 11 named stops), the list of `pipeline/tests/views.test.mjs` l.31, one row at the END of `pipeline/data-unread.read.tsv`, a section of `pipeline/README.md`.
+- Additive: no entry already in `src/data` changed its shape or kind, no export renamed; `settings.json` did not move (1,362 settings, 0 differ).
+
+**MEASURED.**
+- RED FIRST: `tests/data/one-bar-bosses.test.ts` 3 failed of 3, 4:16:42 to 4:16:46 PM MT, before a line of the reader stood; green 4:19:17 to 4:19:20 PM MT.
+- The test bites: 15 of 15 changed copies of it went red. The reader's tests bite: 14 of 14 changed copies of the reader went red (12 of 14 at first; two faults of the heading's bounds passed, I added the two cases, both red now).
+- The HUD's pick and the view agree today (a scratch test, removed, 4:21 PM MT): `twinCard()` gives `Twin Forge-Wardens`, the view's one name; `sharesOneBar` says yes for 1 of the 72 boss cards.
+- `npm run data`: 0 settings differ, 302 of 302 pipeline tests pass.
+- My own list ALONE (nothing beside it on my machine), 4:22:22 to 4:28:11 PM MT: `npm run data:check` 0, `tools/plan-values.mjs --check` 0, `tsc --noEmit` 0, `vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 131 files, 871 passed, 0 failed, 0 skipped, `npm run build` 0.
+
+**PICKS.** PICK: a view and no setting, since the line gives no name in code marks. PICK: the names are read from the round brackets and held to the boss cards by name; the stronger form (`Dread` before the name) bears the same card, so it needs no row of its own. Both in `pipeline/lib/onebarbosses.mjs`, its head.
+
+**NOT DONE.** The HUD is not moved onto the reader (the screens builder's; told). The whole `npm test` was not run. No ride was touched: all 22 stored rides name an older data set, and this rev rides a round only when the lead names it. The two other places of the block below (which bodies fly; the setting of each stat tag of a relic) are not built.
+
+## Dec 9, 2026, 4:15 PM MT: two things MEASURED after the two blocks below, and what I read of the other places where the game says the data does not hold a thing. No file but this record moved.
+
+1. **The director's own read and the data's new number agree on every level** (MEASURED 3:49 PM MT, a scratch test in `tests/data`, removed; the director as it stands on main 988badfc): `firstPastPursuit(data, level)` of `src/sim/director/tier.ts` gives minute 3 on all 40 levels from `tier2_from_level` up (levels 6 to 10 of all 8 lands), and `views.tougherTierStart.fromMinute` is 3. So the enemies builder's move onto `tougherTierFromS()` would change no arrival today; it would put the plan's own number in the place of his marked pick. This answers the line "I did NOT measure" of the block of 3:46 PM MT.
+2. **The other places** (MEASURED by reading the lines and the made data):
+   - STALE WORDS, the data holds the thing now (their owners' to tidy; nothing owed by the data): `src/world/rider/index.ts` l.259 (`revive_aura_across_L` = "3 L" and `rider_picture_reach_up_L` = "1.40 L" are settings); `src/app/review-door.ts` l.63 (the text holds `menu.review.open_levels`); `src/ui/compose.ts` l.613 (`views.composeDefaults` holds `line_height`; the typed 1.2 of `src/ui/own-words.ts` l.52 is row O654, listed in `pipeline/data-unread.read.tsv`).
+   - NO LINE OF THE PLAN GIVES THE NUMBER, so no setting of mine: `src/world/marks/paint.ts` l.1827 and `src/world/floors/look.ts` l.355 (`runner_ring_gate_width_L`, the floors builder's pick of a name and a width; it wants a line of the kit's addenda, the lead's); `src/ui/compose.ts` l.1372 (the share of a cell an arrow is high: a line of the record's compose tool, `research/round7/compose/compose.py` l.1324, and no line of its schema).
+   - THE PLAN SAYS IT IN WORDS AND THE DATA COULD CARRY A VIEW (each a marked pick of its owner today, each with a way to undo; none built, my next rows by my own pick): `src/ui/hud-top.ts` l.134 (which bosses share one bar: `game-plan/ENEMIES-bosses.md` l.98, "Twin bosses (the Twin Forge-Wardens) share one bar"); `src/sim/enemies/bodies.ts` l.287 (which bodies fly: `game-plan/BALANCE-feel.md` l.332); `src/ui/card-lines.ts` l.34 (the setting of each stat tag of a relic: `game-plan/GAME-PLAN-text.md` l.951 to l.977).
+
+## Dec 9, 2026, 4:14 PM MT: three paint settings of a mark that the plan names and the data did not carry (`bolt_track_ghost_strength`, a value a land; `bolt_lit_surround`; `bolt_tie_paint`), with the reader `settingOfLand(name, land)`. THE DATA SET MOVES; `src/data/MANIFEST.json` MOVED. One rev with the block below (`views.tougherTierStart`): one move of the data set for the two.
+
+**WHY** (MEASURED, read in the tree): `src/world/marks/numbers.ts` l.1238 to l.1243, the marks painter's own words above `TRACK`: "THE DATA DOES NOT HOLD THE NAME (src/data/settings.json has `bolt_lit_surround_L` and no `bolt_track_ghost_strength`): the plan's two numbers stand here once, by the plan's line, until the data names them"; l.1252 and l.1253 hold them typed (`ghost`, `ghostOf`). The plan: `game-plan/GAME-PLAN-settings.md` l.113, "The paint settings of this section are the painter's and the build's ... Each has its value once, where its rule stands below:" and thirteen names in code marks; ten were settings of the data and three were not. The lead's order of 1:51 PM MT: "cures in the data are yours". Found by my own search of the game's code for the words "the data does not hold" (51 files hold such words; this is the one that holds numbers of the plan typed for want of a setting; the others I read are faults by name, marked picks of their owners or stand-ins, listed under NOT DONE).
+
+**THE DATA SET** (MEASURED, `npm run data`): before this block and the one below `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569` (c473bb70, taken for B2); with the block below alone `ca2f7eb2ca2101cde177b7e9cb914b52f8169db4925fa8c000007cd2b0b5d854` (bc71b91c, pushed, never handed in); with this block `06ee6cdb4c950a2dd513791613e28ccbce4e8917e96655de16c85b82c13375b1`. Settings 1,359 to 1,362; 0 differ. ADDITIVE (MEASURED by `git diff` of `src/data/settings.json` over bc71b91c: 27 lines added, none removed or changed): three new entries, no entry reshaped, no export renamed; one new export, `settingOfLand`.
+
+**WHAT**
+
+1. `bolt_track_ghost_strength` (l.155: "Its strength is `bolt_track_ghost_strength`, a start value for each land: 0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5"): kind `map`, a number under each land's code, `raw` the plan's own words of it. Read by a new mark of `pipeline/settings.prose.tsv`, `<lands>` ("<n> on <land>, <land> and <land>, and <n> on <land>"), in `pipeline/lib/prosesettings.mjs`. The game reads a land's number by `settingOfLand(name, land)` (the land's code as the rosters write it); a setting that is no such map and a land it holds no number for are faults by name, never a number.
+2. `bolt_lit_surround` (l.156, `bolt_lit_surround = on`) and `bolt_tie_paint` (l.159, `bolt_tie_paint = grouped`): kind `word`, each by a row with `<v>`, the way `mark_draw_order` and `mark_overlap_paint` are read. `settingFlag('bolt_lit_surround')` is true.
+3. Named faults: the reader stops when the words give a land a value twice, when the words no longer stand once, when the row gives no PICK and the line does not hold the name in code marks; the build stops (`holdLandsOfProseSettings`, where the rosters are read) when a land of the rosters has no value or a code is no land. The check of `npm run data` (`pipeline/lib/verify.mjs`) reads each land's number anew from the words and says DIFFERS by the setting's name.
+4. Tests: `tests/data/mark-paint-settings.test.ts` (3 tests: every name of the plan's list is a setting; the strength land by land against the plan's line and inside the plan's "an opacity from 0 to 1"; the two words against their code marks). `pipeline/tests/landsvalue.test.mjs` (2 tests: the reader and its stops; the check's teeth on a copy of the made data). `pipeline/tests/owntables.test.mjs` knows the new mark (its line now says "1 values a land").
+5. The hand-reading lists: three rows at the end of `pipeline/settings-unread.read.tsv` (the strength: typed in the painter's `TRACK`; the surround: built as a rule, no switch; the tie: not built; 138 of 138 read, 138 stand) and one at the end of `pipeline/data-unread.read.tsv` (`settingOfLand`; 25 of 25). `pipeline/README.md`: a paragraph on `<lands>` after the one on `<w>`.
+
+**RED FIRST** (MEASURED): `tests/data/mark-paint-settings.test.ts` 3 of 3 failed at 3:51:05 to 3:51:08 PM MT ("named by game-plan/GAME-PLAN-settings.md and no setting of the data: bolt_track_ghost_strength, bolt_lit_surround, bolt_tie_paint"); green 3 of 3 at 3:54:40 PM MT. MY OWN REDS ON THE WAY (MEASURED): `npm run data` said DIFFERS for the strength until the check learned a value a land; `pipeline/tests/owntables.test.mjs` failed on the new mark until it knew it. NOT RED FIRST: `pipeline/tests/landsvalue.test.mjs`, written with the reader.
+
+**PERTURBED** (MEASURED, by scratch copies, all removed): 15 of 15 changed askings of `mark-paint-settings.test.ts` red. The reader: 8 changes, 7 red at once; the 8th (two clauses joined by a comma alone or by "and" alone no longer read) passed, so the test gained the two cases and it is red: 8 of 8. The check: 4 changes, 3 red at once; the 4th (the words no longer held against the text) passed, so the test gained the case of a text and numbers that agree with each other and are not the plan's words: 4 of 4.
+
+**PICKS**
+
+- PICK: the strength is one setting of kind `map` (a kind the data has already: `chest_odds`), keyed by the land's code, and no view. The plan names it as one setting in code marks. To undo: a view in its place and the row of `pipeline/settings.prose.tsv` dropped.
+- PICK: `bolt_lit_surround` is kept as the word the plan writes (`on`), as the other switches of the plan's words are; `settingFlag` reads it as a yes. To undo: nothing; both readers stand.
+- PICK: two clauses may be joined by ", and ", by ", " or by " and "; lands in a clause by ", " or " and ". The plan writes ", and " today; the two other joints are read so that a small rewording does not stop the build, and the test holds that they give the same map.
+
+**MEASURED, the own list alone** (nothing beside it on this machine): 4:08:18 to 4:14:06 PM MT, on the tree of this commit: `npm run data:check` 0; the plan-values check 0; `tsc` 0; `tests/data` whole with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: 130 files, 868 passed, 0 failed, 0 skipped; `npm run build` 0. `npm run data` (4:01 PM MT): 300 of 300 tests of the pipeline, 1,362 settings, 0 differ. THE RUN BEFORE IT WAS RED (4:01:56 to 4:07:39 PM MT: 1 failed of 868): my own `tests/data/tables.test.ts` walks every setting of the plan's words and asked the new map for one number; it now knows a value a land, and the list was run again whole.
+
+**NOT DONE**
+
+- The marks painter's `TRACK` still holds the two numbers typed (his to move onto `settingOfLand('bolt_track_ghost_strength', <code>)`; told in one line). The track is not wired into the game (`inGame: false`), so no ride reads it.
+- The whole `npm test` NOT run (the lead's rule). No stored ride made or touched. The texts that name an older data set are their owners' and untouched.
+- OTHER PLACES of the game's code that say the data does not hold a thing, READ and NOT cured in this rev (each its owner's marked pick or stand-in; rows for the keeper's list): `src/sim/enemies/bodies.ts` l.287 (no word that says a body flies); `src/ui/card-lines.ts` l.34 (no column for the setting of a tag); `src/ui/hud-top.ts` l.134 (no word for "shares one bar"); `src/ui/compose.ts` l.613 and l.1372 (a typed default "until the data lays a row"); `src/app/review-door.ts` l.63 (a stand-in "until the data holds `REVIEW_LINE`"); `src/world/marks/paint.ts` l.1827 and `src/world/rider/index.ts` l.259 ("the data holds none yet"). UNKNOWN which of them the plan gives a line for: not read yet; my next.
+
+## Dec 9, 2026, 3:46 PM MT: from which minute of a level the tougher forms are shown (`views.tougherTierStart`, reader `tougherTierFromS()`), and the warning ceiling of a land held equal in the plan's two places. THE DATA SET MOVES; `src/data/MANIFEST.json` MOVED.
+
+**WHY** (STATED): the lead's order of 1:51 PM MT, "NEXT by your own rows; if you hold none, ask the keeper"; the keeper's answer of 3:12 PM MT (no open row waits on the data alone); the lead's "do not stand idle". The director holds a marked pick for this number (`src/sim/director/tier.ts`, the pick 1 above `firstPastPursuit`, l.55 to l.60: "a number the data holds nowhere ... To undo: a number of the data in the place of this read"; the lead's word of Dec 7, 2026, 9:44 AM MT there: "YOUR PICK YES, a working pick ..., no number typed"). The lead's ruling of 2:33 PM MT lets a new view that nothing reads today run side by side.
+
+**UNDER IT** (MEASURED): c473bb70978182b03dea5358b4860b4fb4519e80 (data set `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569`), handed in at 3:30 PM MT. Main is not merged in.
+
+**THE DATA SET** (MEASURED, `npm run data`): before `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569`, after `ca2f7eb2ca2101cde177b7e9cb914b52f8169db4925fa8c000007cd2b0b5d854`. 1,359 settings, 0 differ; no setting, no word of text.json and no other view changed: `git diff` of `src/data` holds `views.json`, `provenance/views.json`, `views.ts` and `MANIFEST.json` alone. All 22 stored rides name an older set already; this rev rides a round only when the lead names it.
+
+**WHAT**
+
+1. `views.tougherTierStart` = `{ ofSetting: 'tier2_from_level', level, fromMinute, clock, fromS, words, beatSetting }`, read by `pipeline/lib/tougherstart.mjs` from one sentence of `game-plan/ENEMIES-behaviours.md` l.717, the bullet "- **Level 6**" under "First meetings in the ten levels of each land" (l.701): "From minute 3, show the tougher version of one previously learned role at a time. `tier_first_beat_s` 18 s prevents two recolours from being introduced together." MEASURED made value: level 6, minute 3, clock "3:00", `fromS` 180, beat setting `tier_first_beat_s`. The second is not reckoned: it is the `startS` of the minute pattern's own row of that clock (l.656, "180 s (3:00)"). Reader for the game: `tougherTierFromS()` (exported by `src/data/index.ts`; additive, no export renamed, no entry reshaped).
+2. Named faults of the build (each made from the plan's own text in `pipeline/tests/tougherstart.test.mjs`, 2 tests, 12 stops): the heading not there once; no sentence or two that say "From minute <n>, ..."; the sentence on a line that is no bullet of a level; the bullet's level other than `tier2_from_level`; that setting gone; the beat's words gone; the beat's setting unknown; the beat's number other than the setting's; no row of the minute pattern at that clock; two rows at that clock.
+3. `tests/data/tougher-tier-start.test.ts` (3 tests): the made view against the plan's file, the minute pattern and the two settings.
+4. `tests/data/warning-budget-two-places.test.ts` (1 test; moves no data): the plan writes the warning ceiling of a land twice, `game-plan/BALANCE.md` l.331 (the sentence the data reads, `views.prose.WarningBudget`) and the column of whole numbers of the table of the lands in `game-plan/ENEMIES-behaviours.md` l.725 to l.734. The build reads the first alone. MEASURED: the two agree on all 8 lands (2, 2, 2, 3, 3, 3, 3, 4). The table is found by its rows (the rosters' lands by code and name) and the column by its cells; nothing typed but the plan's name `WarningBudget`.
+5. `pipeline/README.md`: the section "From which minute the tougher forms are shown". `pipeline/data-unread.read.tsv`: one row at the end (the director reads the minute by its own pick; the move onto the reader is the enemies builder's). `pipeline/tests/views.test.mjs`: the new view named among those left to their own tests.
+
+**RED FIRST** (MEASURED): `tests/data/tougher-tier-start.test.ts` 3 of 3 failed at 3:33:43 to 3:33:47 PM MT, before the reader stood ("Cannot read properties of undefined"); green 3 of 3 at 3:35:28 PM MT. NOT RED FIRST: `tests/data/warning-budget-two-places.test.ts` is a guard of two places that agree today; its first run was red by a fault of my own in the test (a file of the tables' provenance that the typed tables do not carry; now `planTableNames`), then green at 3:37:13 PM MT. NOT RED FIRST: `pipeline/tests/tougherstart.test.mjs`, written with the reader.
+
+**PERTURBED** (MEASURED, by scratch copies, all removed): 15 of 15 changed askings of `tougher-tier-start.test.ts` red; 9 of 9 of `warning-budget-two-places.test.ts` red; 14 changes of the reader: 13 red at once, the 14th (the search not stopped at the next heading) passed, so the test gained the case (the same bullet once more under a later heading changes nothing) and the 14th is red: 14 of 14.
+
+**A FINDING FOR THE ENEMIES BUILDER** (MEASURED by reading, not by a run): `firstPastPursuit` finds the minute by the rows of each level (the first row that writes a role other than a lesson's name, the Swarmer or the Pack Flanker), and `tests/sim/director/tier-plan.test.ts` holds that read against the plan's minute on level 6 of the first land alone. `tougherTierFromS()` is the plan's own number for every level of the tougher tier. Whether the two differ on any level of any land I did NOT measure (the director is not mine to run against a change). The move is his.
+
+**PICKS**
+
+- PICK: the minute is a view and no setting, because the plan gives it no name in code marks ("a word no line of the plan gives stays out of settings.json"). To undo: a row of the kit's addenda that names it, and the view reads that setting.
+- PICK: `clock` is written as the minute pattern's table writes a whole minute ("<n>:00", `clockOf` of the reader), and the row is found by it. To undo: nothing to undo while the table writes its clocks so; a table that writes them otherwise stops the build by name (no row at that clock).
+- PICK: the level of the bullet must equal `tier2_from_level`, or the build stops. The other reading (the bullet's level is its own number) would let the two drift. To undo: drop the stop in `readTougherStart`.
+
+**MEASURED, the own list alone** (nothing beside it on this machine): 3:40:25 to 3:46:15 PM MT, on the tree of this commit: `npm run data:check` 0; the plan-values check 0; `tsc` 0; `tests/data` whole with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: 129 files, 865 passed, 0 failed, 0 skipped; `npm run build` 0. `npm run data` (3:39 PM MT): 298 of 298 tests of the pipeline, 1,359 settings, 0 differ.
+
+**NOT DONE**: the director still reads the minute by its pick (the enemies builder's). The whole `npm test` NOT run (the lead's rule: no owner runs it before handing in). No stored ride made or touched. The texts that name an older data set (`replays/README.md`, `judged/README.md`, `bots/out/LA1.1.md`, `work/OWED.md`) are their owners' and untouched.
+
+**ALSO** (STATED, the sheets builder's mail of 3:38 PM MT on O1254): "NO FILE OF MINE HOLDS THE NUMBER AS A CONSTANT ... The row can close for me" (his head f7e6cb2c; `pipeline/art/pack.mjs` reads `shipped_picture_side_max_px` by name). Passed to the keeper.
+
+## Dec 9, 2026, 3:28 PM MT: the settings a file of the game names and no test names, as a list of its own (`node pipeline/settings-untested.mjs`; row O1950, the keeper's pick). No data moved.
+
+**WHY** (STATED): the lead's order of 1:51 PM MT, "if you hold none, ask the keeper for the rows of the data". The keeper's answer of 3:12 PM MT: no open row waits on the data alone; "MY PICK for your next, yours to take or leave (rule 24, 6): O1950, in your own folder alone: a test of the data that lists every setting named under src and in no file of tests/ or bots/, so the list is held and each owner sees his own; then one mail to the owners of O1254 and O1448 asking each for his date."
+
+**UNDER IT** (MEASURED): a1cc16110021a0e7a8569c35e9f915354421794e (the lords' measures by name and the first meetings; data set `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569`), HANDED IN to the lead at 3:27 PM MT by his word of 3:23 PM MT ("send its coming-in now"), before the hour of my own rule (3:31 PM) was out: his order.
+
+**WHAT** (three new files of `pipeline/` and a paragraph of its README; nothing of `src/data/` moved, the data set hash is the same, `src/data/MANIFEST.json` NOT moved by this commit):
+
+- `pipeline/lib/settingsuntested.mjs`: by the same reader as the three other lists (`howNamed` of `pipeline/lib/wordsunread.mjs`; a comment is no reader), for every setting a file of the game outside `src/data/` names whole, how the files of the tests name it: whole, only by a way with a hole (two parts, a template, three pieces), or by no way.
+- `pipeline/settings-untested.mjs`: the list in Markdown, folder by folder of the game, with the plan's file and line, the value as the plan writes it and the files that name it (`--write`, `--root`, `--at`, as the other lists).
+- `pipeline/tests/settingsuntested.test.mjs`: 2 tests on made-up files and names (no line of another owner is read, so no change of the game turns it red).
+
+**PICK: a list and no gate, not a test that holds the list.** Why: a test that fails when a setting is named in the game and in no test would turn another owner's merge red for a test missing in his own folder; the lead ruled the three other lists "a list and no gate" (Dec 6), and I keep to that. The list is in this report, so each owner sees his own. To undo: the lead says he wants a ceiling, and a test of `tests/data` holds the count from that rev on.
+
+**MEASURED on this tree (the head a1cc1611 with these files; 3:20 PM MT):** 1,359 settings; 977 named whole in a file of the game; 940 of them named whole in a test; 18 reached in a test only by a template with a hole; **19 named by no test**. (The scratch scan of Dec 7 said 76 of 1,357: it read the tests' letters whole and the game's quoted names alone, so the two counts are not one measure; what moved between them was not measured name by name.)
+
+| The folder of the game | Named by no test |
+|---|---|
+| src/ui/layouts (5) | `audio_mute_background` (GAME-PLAN-settings.md l.31), `gamepad_prompts` (BALANCE-feel.md l.531), `gamepad_vibration` (BALANCE-feel.md l.530), `single_chest_redraw` (BALANCE.md l.1020), `single_extra_reroll` (BALANCE.md l.1020) |
+| src/world/bodies (3) | `edge_dark_outside_max_L` (BALANCE-feel.md l.214), `hold_shift_min_px` (ENEMIES-animation.md l.70), `veteran_ring_dark_rgb` (LEAD-RULINGS.md l.259) |
+| src/sim/boss (2) | `breaker.charge.range_min_L` (ENEMIES-bosses.md l.259), `marksman.fan.angle_deg` (ENEMIES-bosses.md l.315) |
+| src/world/effects (2) | `shot_rim_bright_L` (BALANCE-feel.md l.477), `shot_settle_L` (BALANCE-feel.md l.482) |
+| src/app/stick-look.ts (1) | `touch_stick_rest_strength` (addenda/038-level-up-keeps-one-margin.md l.11) |
+| src/scenes/level (1) | `camera_shake_max_deg` (BALANCE-feel.md l.464) |
+| src/sim/contract (1) | `quarter_bonus_marks` (BALANCE.md l.1009) |
+| src/sim/weapons (1) | `w_flail_rot_stacks_per_hit` (BALANCE-weapons.md l.1280) |
+| src/ui/binders (1) | `found_weapon_banner_fade_s` (SCREENS-run.md l.927) |
+| src/world/marks (1) | `cone_front_inset_L` (LEAD-RULINGS.md l.588) |
+| src/world/rider (1) | `revive_aura_across_L` (LEAD-RULINGS.md l.658) |
+
+| The folder of the game | Reached in a test only by a template with a hole |
+|---|---|
+| src/sim/weapons (7) | `w_curse_anim_s`, `w_falcons_anim_s`, `w_fireball_anim_s`, `w_glaive_anim_s`, `w_hatchets_anim_s`, `w_runestones_anim_s`, `w_snares_anim_s` |
+| src/world/effects (6) | `w_bulwark_radius_L_evolved`, `w_fireball_radius_L_evolved`, `w_flail_chain_L_evolved`, `w_lance_couch_length_L_evolved`, `w_ray_beams_evolved`, `w_ray_length_L_evolved` |
+| src/sim/boss (1) | `enemy_lord_hurt_radius_L` |
+| src/sound/stages.json, src/ui/layouts (1) | `mutation_blight_blight_veins` |
+| src/ui/layouts (1) | `up_pickup` |
+| src/world/bodies (1) | `enemy_contact_shadow_w_L` |
+| src/world/marks (1) | `enemy_fodder_hurt_radius_L` |
+
+**WHAT THE LIST CANNOT SEE** (said in the lib and at the head of the list): a test that reaches a setting through a table, a view or a ride without its name (the setting is listed though a test would see it move: UNKNOWN for each of the 19 whether that is so), and a test that names a setting and asks nothing of it.
+
+**NOT RED FIRST, said:** the lib stood before its test. SHOWN ABLE TO FAIL on a scratch copy of the lib (removed): 6 changes of the lib, 4 red at first; the test was widened by two made-up files (a setting the game reaches by a template alone; a file of the game that names a setting in a comment alone) and then 6 of 6 red (3:21 PM MT).
+
+**MEASURED, alone on this machine:** `npm run data` 3:21:52 to 3:22:32 PM: exit 0, 1,359 settings, 0 differ, the pipeline's own tests 296 of 296, data set `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569` (the same). The own list 3:22:32 to 3:28:26 PM: `data:check` 0, plan-values 0, `tsc` 0, 127 files, 861 passed, 0 failed, 0 skipped, build 0. The whole `npm test` NOT run.
+
+**NOT DONE:** no test asks any of the 19 (each is its folder's owner's; the three of `src/sim/contract`, `src/app` and `src/ui/binders` are named to their owners with the others); the second half of the keeper's pick (a line to the owners of O1254 and O1448 for their dates) is sent after this commit, not in it.
+
+## Dec 9, 2026, 3:05 PM MT: the first meetings of a level in their written order (`views.firstMeetings`), asked by the Land 2 team
+
+**The ask** (the elites' builder for the Land 2 team, Dec 9, 2:45 PM MT, STATED): "the data carries no first-meeting entry of a level in its written order ... so the director takes the roster's order and LA2.4 teaches the Summoner at 60 s before the Flier at 180 s." No answer owed but a sha when the table is in src/data.
+
+**The plan** (MEASURED, read on this branch): `game-plan/ENEMIES-behaviours.md` l.701 the heading "First meetings in the ten levels of each land"; l.703 "In each two-item cell the comma is order, not simultaneity"; l.705 the table's header (six levels, "L1, pursuit" to "L6, roster complete and tougher tier"); l.707 to l.714 a row a land (LA1 to LA8); l.646 the minute pattern's clause "Lesson slots": "`Lesson A` means the first new regular role in that level's first-meeting entry ...; `Lesson B` means the second."
+
+**What is in the data now** (additive; no entry already there changed its shape or kind, no export renamed):
+
+- `views.firstMeetings = { heading, orderWords, columns: [{ name, level, words }], order, lands: { <code>: { land, levels: [{ level, raw, roles, event }] } } }`. `roles` is the cell's regular roles in the order the words give them; `event` is null, or `{ name, role }` for a cell that reads "<name> local event (<role>)" (then `roles` is empty: l.646 "An event-only lesson does not fill a regular slot").
+- Readers of `src/data/index.ts`: `firstMeeting(land, level)` (null for a level the table has no column for; it stops for a land of no row) and `firstMeetingRoles(land, level)` (the roles in written order; empty for an event alone or a level of no column). Types `FirstMeetingLand`, `FirstMeeting`.
+- Provenance: the file, the heading's line, the table's line, the line of the sentence of the order, a line for each land's row, and how it was read.
+- The reader `pipeline/lib/firstmeetings.mjs` holds every entry against the rosters and stops by name (MEASURED: 17 stops in the reader; 14 of them are made, 16 ways, in `pipeline/tests/firstmeetings.test.mjs`; NOT made: no table or two under the heading, a table of one column, a table with no row). The 14 made: the heading gone; the sentence of the order gone; a column that is no "L<n>, <words>"; a column out of its place; a land of no roster; a land twice; a land of the rosters with no row; a row a cell short; a word that is no role of the file's headings; a role twice; an event of a role that is none; an entry whose roles are not the roles the land's roster first meets on that level (two ways: the cell moved, the roster moved); an event that is not the roster's (two ways); a regular role first met past the table's last column.
+
+**A finding wider than the ask** (MEASURED by a script from `src/data/views.json` and `src/data/rosters.json`, 2:55 PM MT): the table's order and the roster's order differ on 8 of the 48 entries, and they are level 4 of each of the 8 lands, not Land 2's alone:
+
+| Entry | The table (the plan's order) | The roster's order |
+|---|---|---|
+| LA1.4, LA3.4, LA5.4, LA6.4, LA7.4, LA8.4 | Flier, War Banner | War Banner, Flier |
+| LA2.4, LA4.4 | Flier, Summoner | Summoner, Flier |
+
+On the other 40 entries the two orders are the same. The director's side (`src/sim/director/plan-of-level.ts` l.102 `newRoles`, "in roster order") is not mine; said to the enemies' builder and to the Land 2 team in one line each.
+
+**RED FIRST** (MEASURED, times read from the clock):
+
+- 2:50:02 to 2:50:07 PM: `tests/data/first-meetings.test.ts` with no view: 3 of 3 failed.
+- 2:52:06 PM: `pipeline/tests/firstmeetings.test.mjs` with the reader and no view in the data: the file failed (0 passed).
+- 2:52:19 to 2:52:58 PM: `npm run data` exit 1: 293 of 294, the one red a fault of my own test (it compared two texts whose keys stand in another order); mended in the test, not in the reader.
+- 2:53:10 to 2:53:15 PM: both green (2 of 2; 3 of 3). 2:53:21 to 2:53:59 PM: `npm run data` exit 0: 1,359 settings, 0 differ; 294 of 294.
+- Perturbed 19 ways through the test's own asking, 19 red (2:57:07 to 2:57:55 PM).
+- A red of my own: the first own-list run (2:58:03 PM) had `tsc` 1 (TS7053 in my new test: a land's code, a plain word, used as a key of the typed view); the run was stopped, the test mended (it reads the view through a plain record), `tsc` 0 and 3 of 3 at 2:58:52 to 2:59:14 PM, and the whole own list run again alone from 2:59:20 PM.
+
+**MEASURED, the own list, alone on this machine** (2:59:20 to 3:05:20 PM): `npm run data:check` 0; `tools/plan-values.mjs --check` 0; `tsc --noEmit` 0; `tests/data` whole with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: **127 files, 861 passed, 0 failed, 0 skipped**; `npm run build` 0. The three hand-reading lists (settings, words, data): exit 0, each "None." under "no reading" and "no longer stand".
+
+**DATA SET** (MEASURED): `8e601355deefbd0a480b25aa8244a9eec3355d58570042a7158c0cd47ff10569` (before, with lordNumbers: `fac95f40d533a16ab9b7a9b41735480a9beab653950a1225d328f97e1840eb8f`; e16d85b0's: `4ba0414776a984853099541ff6b71fe2fd1e9f82e96baeb9a5521665f5d3f92b`; main's: `0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef`). `src/data/MANIFEST.json` moved. The settings did not move: 1,359, 0 differ.
+
+**PICKS** (mine, marked here):
+
+- PICK: the view gives the entry's order and names no lesson. Why: l.646 makes Lesson A "the first new regular role" of the entry, "Pack Flanker on level 1, because minute zero teaches Swarmer"; which role minute zero has taught is read from the minute pattern's first row, and the director does that already (`lessonRoles`, src/sim/director/plan-of-level.ts l.233). A WORD OF MY OWN MENDED: the first push of this piece (d53f04d1, 3:06 PM MT, not handed in) said in two comments of `src/data/views.ts` and in the README that the first role is Lesson A and the second Lesson B; that is not so on level 1. The comments and the README say it rightly from the next commit; no value of the view moved and the data set hash is the same (MEASURED, `npm run data` 3:08:02 to 3:08:41 PM: exit 0, 294 of 294, 0 differ); `src/data/MANIFEST.json` moved with `views.ts`. The own list was run again alone over the mended words, 3:08:50 to 3:14:51 PM: `data:check` 0, plan-values 0, `tsc` 0, 127 files, 861 passed, 0 failed, 0 skipped, build 0.
+- PICK: one view of its own beside `minutePattern`, not a new key inside it: the hard rule keeps the shape of an entry already there.
+- PICK: the land is named by its code as the table writes it (`LA2`), not by its number: the rule of the plan's own name.
+- PICK: an event's cell gives `roles: []` and `event: { name, role }`. Why: l.646 says an event-only lesson fills no regular slot, so a reader that takes its lessons from `roles` gets none on LA1.5, as the plan has it.
+- PICK: the form "<name> local event (<role>)" is read by a pattern in the reader; the words "local event" stay in `raw` and are no key.
+- PICK: `firstMeeting` gives null past the last column (levels 7 to 10 meet no new regular role) and stops for a land of no row.
+- PICK: the reader stops the build where the table and the rosters name different roles for a level. Today they agree on all 48 entries.
+
+**NOT DONE**: the director still takes the roster's order (not my folder); no whole `npm test`; no ride stored (all 22 stored rides name main's data set, and each data rev moves it: the lead names the rev for a round); the test of the Land 2 team (`tests/lands/la2/level-4-ride.test.ts` on agent/land-2 ffa751f2) was not run by me.
+
+**Texts that name the old data set, untouched, their owners' to renew at the cut**: replays/README.md, judged/README.md, bots/out/LA1.1.md, work/OWED.md.
+
+## Dec 9, 2026, 2:46 PM MT: the lords' measures by name (`views.lordNumbers`, `lordNumber(card, key)`): the mapper's rows O375 and O397, the data's half
+
+**The ask.** The lead's mail of 1:51 PM MT Dec 9 (pb1): "NEXT by your own rows". After O1380 my open rows are O375 and O397 (work/OWED.md rev 218, agent/phase2-map 47c32272, l.2657 and l.2634, read through the API): "The seam of the data: calls of `measure(card, field, unit, nth)`, a measure read by its place and not by a name"; "Each waits for its measure's name". The lead's ruling of Dec 5, 2:38 AM MT (STATED, as I mailed it to the keeper then): they "STAY through the closing gate; names by card are a row of Phase 3 (one sha of the data, one of the lords)". MY PICK, asked of the lead in the hand-in of e16d85b0 (2:31 PM): the phase has come for this row; the view is new and nothing read today moves; he may say no and it waits.
+
+**The base.** e16d85b027a8f0d66de9315ccbc759580e351998 (handed in 2:31 PM, not taken at the time of writing; f5d0a30b and main 988badfc under it). No merge of main into a handed-in sha: one new commit over it.
+
+**What the lords' code reads today (MEASURED, by a throwaway script over src/sim/boss/lords/*.ts at e16d85b0, nothing of it in the tree).** 187 calls of `measure(` and 1 of `measureCount(` outside numbers.ts (archon 27, baron 14, cards 3 and the count, monarch 46, pharaoh 17, queen 24, sovereign 40, vane 2, warden 14) and 5 in numbers.ts. 183 of them name one card (the card's code is in the call or in the one call of the function that holds it); 1 more is archon.ts l.319's seventh time of R5's Strike (`SEVENTH`, a place of the file's own); cards.ts `runCard` l.227 (2 calls) is called for V4 alone (vane.ts l.105); cards.ts `timesOf` l.40 and l.44 reads the second time of a Recovery that says "open" on every card that has one (23 cards of the 55); numbers.ts `lordKit` l.140 to l.155 reads 5 measures of the two shared cards. Each of the 183 was looked up in the made view: 0 missing, 0 with another number than the place gives.
+
+**What is built.**
+- `pipeline/lord-numbers.where.tsv` (`card`, `key`, `read`): 212 rows on 51 cards of game-plan/ENEMIES-lords.md (49 of the lords' 55 attack cards and the two shared cards "Fight, space and warnings" and "Phases, loops, helpers and the wall"). Every read is by place (`Tell#L0`), the place the code reads. Two calls that read one place hold one key (R8's `When#L1` is `inner_L`; archon.ts l.584 calls it `inlayR`).
+- `views.lordNumbers = { order, names, cards: { [heading]: { heading, file, numbers, strikeClass } } }`, laid by the elites' reader (`readEliteNumbers`) in pipeline/lib/build.mjs; the class is the attack cards' for a lord's card and null for a shared card. Provenance: `views.lordNumbers.cards[heading].names[key] = { field, file, line, how, read, where: { file, line } }`.
+- Readers and types (pipeline/lib/indexts.mjs → src/data/views.ts): `lordNumber(card, key)` (throws when the card holds none), `lordNumberHas(card, key)`, `lordNumbers(card)`; `LordNumberCard`, `LordNumberName`, `LordNumbers`.
+- `pipeline/tests/lordnumbers.test.mjs` (2 tests: the view is what the reader makes, each number on the plan line its provenance names; 7 faults stop the build by name). `tests/data/lord-numbers.test.ts` (3 tests, below). `pipeline/tests/addresses.test.mjs`: a sixth test, and `pipeline/lib/indexts.mjs`: quoted strings are no use of a type (see the red of my own below). `pipeline/tests/views.test.mjs` l.31: the new view joins the list of views that test leaves to their own tests. `pipeline/data.mjs`: one line of the run's print. `pipeline/data-unread.read.tsv`: one row at the end (the lords' code reads the same lines by a way of its own, numbers.ts l.53). `pipeline/README.md`: one paragraph.
+
+**PICK (game-plan/ENEMIES-lords.md, the cards from l.24 on: the plan names none of these measures).** The keys are the names the lords' code gives them where it has one, spelled as the other cards' views spell theirs: `_L`, `_s`, `_deg`. Where the code has no name or a poor one I chose: R5's five times `firstOff_s`, `secondOn_s`, `secondOff_s`, `thirdOn_s`, `thirdOff_s` (archon.ts l.317 to l.319, an unnamed list); B4's `laneWide_L` (the code's `wide`; the data's own `When.wide_L` of that card is another number, 2.1 against 1.15); V6's `aside_L` (the code passes it unnamed); `radius_L` for the code's `r` (A5, F2); a pair divided into a pace is `pace_L` and `pace_s`; B4's two turns `turn1_deg`, `turn2_deg`; `open_s` for the open Recovery; the shared cards' `clearAt_s`, `inside_L`, `ring_L`, `firstLoopExtra_s`, `approach_s`. Sent to L1 and L2 for a no.
+
+**A finding for L2 and L1 (MEASURED, not acted on).** 52 of the 212 keys hold a number the data already names in the same field with the same unit (`enemyCardNumber`: `duration_s`, `to_L`, `radius_L`, `angle_deg`, `deep_L` ...): 25 on the Monarch's cards, 19 on the Sovereign's, 4 on the Archon's, 3 on the Queen's, 1 on the Baron's. An equal number is not proof of the same measure, so the where file reads all 212 by place, as the code does; a row can be changed to the named read later without a change of the view.
+
+**RED FIRST (MEASURED, each time read from the clock).** 2:18:46 to 2:18:52 PM: the test with no where file: the file failed (ENOENT), no test ran. 2:18:59 to 2:19:02 PM: the where file laid, no view: 3 of 3 failed. 2:19:48 to 2:19:53 PM: the wiring laid, no data: `npm run data:check` exit 1 naming MANIFEST.json, provenance/views.json, views.json, views.ts. 2:20:00 to 2:20:39 PM: `npm run data` exit 1: 2 of 289 tests of pipeline/tests red, both in views.test.mjs (its list of views left to their own tests did not know the new one: my own test, mended in l.31). 2:20:59 to 2:21:40 PM: `npm run data` exit 0: 1,359 settings, 0 differ; 814 strings; 289 of 289. 2:21:45 to 2:21:50 PM: 3 of 3. NOT red first: pipeline/tests/lordnumbers.test.mjs (written after the wiring; 2 of 2 at 2:22:24 PM).
+
+**The test's teeth (MEASURED 2:22:49 to 2:23:51 PM).** tests/data/lord-numbers.test.ts perturbed 23 ways through its own asking (a copy, never the source): 23 of 23 red.
+
+**What tests/data/lord-numbers.test.ts asks.** (1) every row of the where file is a key of the view under its card, in the file's order, and nothing else is there; the readers give it; a key the card has not throws. (2) every key is the number the plan's own line holds at the row's place: the line the provenance names opens with the field's name, the nearest heading above it is the card's, and the measures of the unit are counted in the test from the plan's words (figures, then L, s, degree or °), not from the made data. (3) a key ends as its unit; no card names one place twice; a key that is also a name the data gives that field holds that name's number.
+
+**MEASURED ALONE (nothing beside it on this machine).** 2:40:20 to 2:46:28 PM: `npm run data:check` 0; `node tools/plan-values.mjs --check` 0; `npx tsc --noEmit` 0; `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 126 files, 858 passed, 0 failed, 0 skipped (2:40:42 to 2:45:45 PM); `npm run build` 0. Inside `npm run data` at 2:39:33 to 2:40:13 PM: node --test pipeline/tests 292 of 292. The hand-reading lists after the wiring: settings exit 0, words exit 0, data exit 0 with 0 offers without a reading.
+
+**A RED OF MY OWN ON THE WAY (MEASURED), and its cure.** The first run of the own list (2:31:52 to 2:37:47 PM; 126 files, 858 passed) had tsc 1 and build 1: `src/data/views.ts(5,15): error TS6196: 'Fight' is declared but never used`. The maker of the typed modules (pipeline/lib/indexts.mjs) lays `import type` for every type of another module whose name stands in a module's text; the new union of card names holds "Fight, space and warnings", and the levels' module gives a type `Fight`. Cure: the quoted strings are left out of the text the names are looked for in. Red first by a new test of pipeline/tests/addresses.test.mjs ("a module imports no type whose name it holds only inside a quoted string"): 2:39:27 PM 1 of 6 failed, naming views.ts and Fight; after `npm run data` (2:39:33 to 2:40:13 PM) 6 of 6. The one line of src/data that moved by the cure is that import of views.ts (MEASURED by diff); no other module of src/data moved.
+
+**The data set.** NEW fac95f40d533a16ab9b7a9b41735480a9beab653950a1225d328f97e1840eb8f; e16d85b0's 4ba0414776a984853099541ff6b71fe2fd1e9f82e96baeb9a5521665f5d3f92b; f5d0a30b's 11965d537c13389d60116dd5ee89ff09b535d023510e8d4e6d6a0cace863fedb; main 988badfc's 0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef. src/data/MANIFEST.json MOVED. Additive: no entry, shape or export that was there changed (views.json, views.ts and provenance/views.json grow; the three hand-reading lists end with nothing unread, each exit 0 and "None."; the data's list holds one row more, the new view's).
+
+**NOT DONE, and whose.** The lords' half: the calls of `measure(...)` in src/sim/boss/lords/ stand as they were (L1: warden.ts, baron.ts, pharaoh.ts, vane.ts, cards.ts, numbers.ts; L2: sovereign.ts, monarch.ts, queen.ts, archon.ts). The list below says which key each call takes. The whole npm test (the rule). No ride stored. pipeline/MEASURE-PLACES.tsv, the guard of the places, stands until the lords read by name.
+
+**The code's calls and their keys (MEASURED; file:line, the card's code, the place, the key).**
+
+```
+archon.ts:132 R2 When#degree0 -> turned_deg
+archon.ts:134 R2 When#L0 -> countsFrom_L
+archon.ts:136 R2 Tell#L0 -> wide_L
+archon.ts:138 R2 Strike#s1 -> on_s
+archon.ts:167 R3 When#L0 -> wide_L
+archon.ts:168 R3 When#L1 -> off_L
+archon.ts:225 R4 When#L0 -> side_L
+archon.ts:230 R4 Keys#s1 -> firstOff_s
+archon.ts:231 R4 Keys#s2 -> secondOn_s
+archon.ts:312 R5 Tell#L0 -> wide_L
+archon.ts:317 R5 Strike#s1 -> firstOff_s
+archon.ts:318 R5 Strike#s2 -> secondOn_s
+archon.ts:318 R5 Strike#s4 -> secondOff_s
+archon.ts:319 R5 Strike#s3 -> thirdOn_s
+archon.ts:371 R6 When#degree0 -> full_deg
+archon.ts:375 R6 Strike#s2 -> firstOff_s
+archon.ts:376 R6 Strike#s3 -> secondOn_s
+archon.ts:377 R6 Strike#s5 -> handover_s
+archon.ts:470 R7 When#L0 -> wide_L
+archon.ts:471 R7 When#L1 -> long_L
+archon.ts:475 R7 Strike#L1 -> pace_L
+archon.ts:476 R7 Strike#s2 -> pace_s
+archon.ts:537 R8 When#degree0 -> full_deg
+archon.ts:539 R8 When#L1 -> inner_L
+archon.ts:541 R8 Strike#s3 -> hold_s
+archon.ts:584 R8 When#L1 -> inner_L
+baron.ts:103 B3 When#L0 -> far_L
+baron.ts:109 B3 Strike#s1 -> nearEnd_s
+baron.ts:167 B4 When#L0 -> laneWide_L
+baron.ts:168 B4 When#L1 -> over_L
+baron.ts:169 B4 When#degree0 -> turn1_deg
+baron.ts:169 B4 When#degree1 -> turn2_deg
+baron.ts:173 B4 Strike#L1 -> pace_L
+baron.ts:173 B4 Strike#s2 -> pace_s
+baron.ts:324 B5 Strike#s2 -> outEnd_s
+baron.ts:325 B5 Strike#s3 -> backAt_s
+baron.ts:381 B6 When#L1 -> stemLong_L
+baron.ts:382 B6 When#L2 -> barWide_L
+baron.ts:383 B6 When#L3 -> span_L
+baron.ts:435 B1 When#L1 -> ahead_L
+monarch.ts:40 A1 When#L0 -> far_L
+monarch.ts:41 A1 When#degree0 -> cone_deg
+monarch.ts:42 A1 When#L1 -> coneR_L
+monarch.ts:43 A1 Strike#L0 -> wide_L
+monarch.ts:46 A1 Strike#L2 -> pace_L
+monarch.ts:47 A1 Strike#s2 -> pace_s
+monarch.ts:48 A1 Strike#s3 -> sparks_s
+monarch.ts:102 A2 When#L0 -> within_L
+monarch.ts:103 A2 Tell#degree0 -> full_deg
+monarch.ts:104 A2 Tell#L0 -> reach_L
+monarch.ts:105 A2 Strike#s0 -> strike_s
+monarch.ts:106 A2 Strike#L0 -> ball_L
+monarch.ts:154 A3 Tell#L0 -> outerFrom_L
+monarch.ts:155 A3 Tell#L1 -> outerTo_L
+monarch.ts:156 A3 Tell#L2 -> innerFrom_L
+monarch.ts:157 A3 Tell#L3 -> innerTo_L
+monarch.ts:158 A3 Strike#s0 -> strike_s
+monarch.ts:159 A3 Strike#L0 -> front_L
+monarch.ts:162 A3 Strike#s2 -> outerOff_s
+monarch.ts:163 A3 Strike#s3 -> innerOn_s
+monarch.ts:211 A4 When#L0 -> long_L
+monarch.ts:212 A4 When#L1 -> wide_L
+monarch.ts:213 A4 Strike#s0 -> strike_s
+monarch.ts:214 A4 Strike#L0 -> depth_L
+monarch.ts:260 A5 When#L0 -> radius_L
+monarch.ts:261 A5 When#L1 -> step_L
+monarch.ts:262 A5 Strike#s0 -> strike_s
+monarch.ts:264 A5 Strike#s2 -> firstOff_s
+monarch.ts:265 A5 Strike#s3 -> secondOn_s
+monarch.ts:266 A5 Recovery#s1 -> hold_s
+monarch.ts:316 A6 When#L0 -> diskR_L
+monarch.ts:317 A6 When#degree0 -> full_deg
+monarch.ts:318 A6 When#L1 -> reach_L
+monarch.ts:319 A6 Strike#s0 -> strike_s
+monarch.ts:321 A6 Keys#s1 -> diskOff_s
+monarch.ts:322 A6 Keys#s2 -> sweepOn_s
+monarch.ts:323 A6 Strike#degree0 -> wedge_deg
+monarch.ts:374 A7 When#degree0 -> apart_deg
+monarch.ts:375 A7 When#L0 -> rim_L
+monarch.ts:376 A7 When#L1 -> mouth_L
+monarch.ts:377 A7 When#L2 -> throat_L
+monarch.ts:378 A7 When#L3 -> hub_L
+monarch.ts:379 A7 Strike#s0 -> strike_s
+monarch.ts:380 A7 Strike#L0 -> depth_L
+monarch.ts:382 A7 Keys#s1 -> firstOff_s
+monarch.ts:383 A7 Keys#s2 -> secondOn_s
+pharaoh.ts:94 D1 Tell#L0 -> wide_L
+pharaoh.ts:95 D1 Tell#L1 -> seam_L
+pharaoh.ts:182 D3 When#L0 -> ahead_L
+pharaoh.ts:183 D3 When#L1 -> most_L
+pharaoh.ts:279 D4 Strike#s1 -> cut_s
+pharaoh.ts:307 D5 When#L0 -> ahead_L
+pharaoh.ts:308 D5 When#L1 -> wide_L
+pharaoh.ts:309 D5 When#degree0 -> apart_deg
+pharaoh.ts:316 D5 Strike#s2 -> firstEnd_s
+pharaoh.ts:356 D6 When#L1 -> away_L
+pharaoh.ts:361 D6 Strike#s1 -> nearEnd_s
+pharaoh.ts:365 D6 Recovery#s1 -> linger_s
+pharaoh.ts:422 D7 When#L0 -> wide_L
+pharaoh.ts:423 D7 When#L1 -> corridor_L
+pharaoh.ts:424 D7 When#degree0 -> turn_deg
+pharaoh.ts:428 D7 Keys#s1 -> firstEnd_s
+pharaoh.ts:429 D7 Keys#s2 -> secondAt_s
+queen.ts:127 G1 When#L0 -> within_L
+queen.ts:131 G1 Strike#L1 -> reach_L
+queen.ts:183 G2 When#degree0 -> beside_deg
+queen.ts:188 G2 Strike#L0 -> pace_L
+queen.ts:189 G2 Strike#s0 -> pace_s
+queen.ts:190 G2 Strike#s2 -> linger_s
+queen.ts:244 G3 When#degree0 -> gap_deg
+queen.ts:246 G3 Tell#L1 -> band_L
+queen.ts:248 G3 Strike#s1 -> on_s
+queen.ts:249 G3 Strike#s2 -> off_s
+queen.ts:282 G5 When#L0 -> aside_L
+queen.ts:285 G5 Strike#s1 -> on_s
+queen.ts:286 G5 Strike#s2 -> off_s
+queen.ts:328 G6 When#L0 -> wide_L
+queen.ts:330 G6 When#L2 -> aside_L
+queen.ts:372 G7 When#L2 -> aside_L
+queen.ts:374 G7 Strike#s2 -> hold_s
+queen.ts:496 G8 When#degree0 -> full_deg
+queen.ts:497 G8 When#L0 -> reach_L
+queen.ts:498 G8 When#degree1 -> apart_deg
+queen.ts:499 G8 When#L1 -> refuge_L
+queen.ts:500 G8 When#L2 -> seamFrom_L
+queen.ts:505 G8 Keys#s1 -> firstOff_s
+queen.ts:506 G8 Keys#s2 -> secondOn_s
+sovereign.ts:34 F1 When#degree0 -> left_deg
+sovereign.ts:35 F1 When#degree1 -> right_deg
+sovereign.ts:36 F1 Tell#degree0 -> full_deg
+sovereign.ts:37 F1 Tell#L0 -> reach_L
+sovereign.ts:38 F1 Strike#L0 -> wide_L
+sovereign.ts:39 F1 Strike#s0 -> strike_s
+sovereign.ts:108 F2 Tell#L0 -> radius_L
+sovereign.ts:109 F2 When#L0 -> aside_L
+sovereign.ts:110 F2 Strike#s0 -> strike_s
+sovereign.ts:111 F2 Strike#s1 -> hit_s
+sovereign.ts:112 F2 Strike#s2 -> end_s
+sovereign.ts:172 F3 Tell#L0 -> rim_L
+sovereign.ts:173 F3 Strike#s0 -> strike_s
+sovereign.ts:231 F4 When#L0 -> wide_L
+sovereign.ts:232 F4 When#L1 -> long_L
+sovereign.ts:233 F4 When#degree0 -> spread_deg
+sovereign.ts:234 F4 When#L2 -> apart_L
+sovereign.ts:235 F4 Strike#L0 -> depth_L
+sovereign.ts:238 F4 Strike#L1 -> pace_L
+sovereign.ts:238 F4 Strike#s2 -> pace_s
+sovereign.ts:305 F5 What changes#s0 -> hold_s
+sovereign.ts:306 F5 When#L0 -> wide_L
+sovereign.ts:307 F5 When#L1 -> long_L
+sovereign.ts:308 F5 Strike#s0 -> strike_s
+sovereign.ts:309 F5 Strike#s1 -> live_s
+sovereign.ts:369 F6 When#degree0 -> arc_deg
+sovereign.ts:370 F6 When#L0 -> outer_L
+sovereign.ts:371 F6 When#L1 -> inner_L
+sovereign.ts:372 F6 When#degree1 -> gap_deg
+sovereign.ts:373 F6 Strike#L0 -> depth_L
+sovereign.ts:374 F6 Strike#s0 -> strike_s
+sovereign.ts:436 F7 When#L0 -> refuge_L
+sovereign.ts:437 F7 When#degree0 -> wedge_deg
+sovereign.ts:438 F7 When#L1 -> split_L
+sovereign.ts:439 F7 Strike#s0 -> strike_s
+sovereign.ts:441 F7 Keys#s0 -> outerOn_s
+sovereign.ts:442 F7 Keys#s1 -> outerOff_s
+sovereign.ts:443 F7 Keys#s2 -> innerOn_s
+sovereign.ts:444 F7 Keys#s3 -> innerOff_s
+sovereign.ts:512 F3 Tell#L0 -> rim_L
+vane.ts:22 V3 When#L0 -> gap_L
+vane.ts:109 V6 When#L0 -> aside_L
+warden.ts:43 W1 Tell#L0 -> wide_L
+warden.ts:44 W1 Tell#L1 -> fork_L
+warden.ts:45 W1 Tell#L3 -> tip_L
+warden.ts:46 W1 Tell#L4 -> notch_L
+warden.ts:50 W1 Strike#L1 -> pace_L
+warden.ts:50 W1 Strike#s1 -> pace_s
+warden.ts:132 W6 When#L0 -> wide_L
+warden.ts:133 W6 When#degree0 -> apart_deg
+warden.ts:139 W6 Strike#L1 -> pace_L
+warden.ts:139 W6 Strike#s2 -> pace_s
+warden.ts:229 W5 Strike#L0 -> pace_L
+warden.ts:229 W5 Strike#s1 -> pace_s
+warden.ts:250 W2 When#L0 -> within_L
+warden.ts:252 W2 Tell#L0 -> inner_L
+cards.ts:227 V4 Strike#L1 -> pace_L ; Strike#s1 -> pace_s (runCard, called for V4 alone)
+cards.ts:44 every card whose Recovery says "open" and holds a second time: Recovery#s1 -> open_s (23 cards; l.40 counts the times)
+archon.ts:319 R5 Strike#s6 -> thirdOff_s (the file's own SEVENTH)
+numbers.ts:140 "Fight, space and warnings" Arrival#s2 -> clearAt_s
+numbers.ts:142 "Fight, space and warnings" Arena#L0 -> inside_L
+numbers.ts:143 "Fight, space and warnings" Arena#L1 -> ring_L
+numbers.ts:149 "Fight, space and warnings" Tell floors#s2 -> firstLoopExtra_s
+numbers.ts:155 "Phases, loops, helpers and the wall" Loops#s1 -> approach_s
+```
+
+## Dec 9, 2026, 2:10 PM MT: the data's line on the second cue of Backlog Brood (`views.eliteMoveSounds.onDeath.cards[card].second`, `eliteMoveSecondLines(cue)`): the mapper's row O1380, its second step; ONE commit over f5d0a30b
+
+**The ask.** The lead's mail of 1:51 PM MT Dec 9 (pb1): "f5d0a30b TAKEN for round B"; "NEXT by your own rows". My own open row is O1380 (work/OWED.md, rev 218 on agent/phase2-map 47c32272, l.2044, read through the API): "pipeline_builder: the data's line on the second cue in the view of the elites' move sounds, the rules' signal being on main (`tests/sim/enemies/brood-second-cue.test.ts`); then the sound's play". The order of work is the lead's of Dec 5, 1:31 AM MT: "(1) enemies: the signal at that tick; (2) data: a line on it in views.eliteMoveSounds.onDeath; (3) sound: plays it".
+
+**The base.** f5d0a30bc9c95038353a4b168b955aeb90ded0ac (taken by the lead at 1:51 PM; main 988badfc under it). No merge of main into the handed-in sha: one new commit over it. Origin main read by ls-remote before the work began and again before the push: 988badfc still.
+
+**The plan.** game-plan/ENEMIES-behaviours.md, the card "Backlog Brood, elite Splitter on death": l.351, "Start the second cue 0.55 s after the first strike ends"; l.352, "Two separate split or chitter cues, the second quieter from beneath the crust." game-plan/SOUND.md holds no row for the second cue (MEASURED Dec 5 and unchanged: the view's own cues of the card are E076 and E077, the regular's Split).
+
+**The signal** (the enemies' builder's, on main since T58; read, and run in my test): one `attackBeat` on the tick the second group's birth circles are laid; `attack` the card's name up to its comma, `beat` tell, `body` the dead elite's, class none.
+
+**What is built** (additive only; no field that stood is changed, `soundTriggers.cues` is not touched):
+- Three rows at the end of pipeline/elite-move-sounds.where.tsv: `secondCue` (the plan's words that give a second cue, once in the card's block), `secondSound` (the plan's words of the second's sound, a part of the row `deathSound`, on the same line), `secondBeat` (the beat the rules send). The `why` of the row `deathSound` no longer says that no signal names the second cue.
+- pipeline/lib/elitemovesounds.mjs: for a card played at a death whose block gives a second cue, `second = { trigger, beat, cues, words }`: under each cue of the card's first cue one line a body, keyed body, the card's attack, the beat, joined as the sound's list joins a key (today 6 lines under E076, 1 under E077). Provenance: `onDeath[card].second = { line, words }` (l.351). It stops by name when the words that give the second cue stand twice in the card, when the second's words do not stand once on the line of the card's sound or are no part of the row `deathSound`, when the beat is no beat of the trigger's lines, when a line of the sound's list or of an elite form's move holds the same key already, and when no card played at a death gives a second cue.
+- pipeline/lib/indexts.mjs: the type `EliteMoveSecondCue`, the optional field `second` of `EliteMoveDeathSound`, the reader `eliteMoveSecondLines(cue)` (an empty list for a cue of no such card).
+- src/data: views.json (+39 lines), views.ts, provenance/views.json, MANIFEST.json. **THE DATA SET MOVES: 4ba0414776a984853099541ff6b71fe2fd1e9f82e96baeb9a5521665f5d3f92b** (f5d0a30b: 11965d537c13389d60116dd5ee89ff09b535d023510e8d4e6d6a0cace863fedb; main 988badfc: 0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef). npm run data: 1,359 settings, 0 differ; 814 strings.
+- tests/data/brood-second-cue-line.test.ts (3 tests): the lines against the first cue's and the plan's two lines; the reader, and that no line of `second` starts a cue by another list; IN PLAY, the Splitter of every land's roster (7 bodies) killed as an elite in the enemies' own bed of hands, and the one beat the rules send keyed by a line of `second` under the cues its own first cue starts. No name of a card, no cue and no number typed.
+- pipeline/tests/elitemovesounds.test.mjs: a fifth test (the view against the reader's rule, and ten faults that stop it by name).
+- pipeline/README.md: one paragraph.
+
+**WHAT IT DOES NOT HOLD, by MY PICK:** a level for "quieter". No line of the plan gives one, and the rule keeps a number no line of the plan gives out of the data; the view carries the plan's words (`second.words`). How much quieter the second plays is the sound's builder's pick or the lead's ruling. Said to the sound's builder at 1:54 PM MT before a line was laid (the rule S1), with the shape.
+
+**RED FIRST, MEASURED.** 1:55:11 to 1:55:14 PM MT: the test on the tree without the rows, 3 of 3 failed. 1:56:07 to 1:56:12 PM: the rows and the reader and no data: data:check exit 1 (MANIFEST.json, provenance/views.json, views.json, views.ts differ) and 3 of 3 failed. (A try at 1:55:52 PM failed by a fault of my own, a code mark inside the template of indexts.mjs; it is no red of the rule and is not counted.) npm run data 1:56:19 to 1:56:56 PM; then 3 of 3. The test first asked the reader of the index by its name, so that a tree without it was red in the test and not at the import; once the reader stood, the import was made plain. NOT red first: the fifth test of pipeline/tests, written after the reader.
+
+**Perturbed** through the test's asking (a copy of the test with one line changed, never a file of src): 16 ways, 16 of 16 red (1:59:51 to 2:00:34 PM): the trigger, the attack in the key, the key's order, the cues, the words either way, the two plan lines by one line, the block, the reader's empty answer, the other lists, the count of beats, the ticks stepped, the key in play, the form, the bodies met, the beat.
+
+**MEASURED ALONE on this tree, nothing beside it on my machine:** data:check 0; plan-values 0; tsc 0; tests/data whole with tests/engine-math.test.ts and tests/no-clock.test.ts: **125 files, 855 passed, 0 failed, 0 skipped** (2:01:13 to 2:06:19 PM); build 0 (2:07:20 PM). After it, alone: node --test pipeline/tests 289 of 289, 0 failed, 0 skipped; the four tests of other owners that read this view or hold the signal (tests/sound/elite.test.ts, tests/sound/moved.test.ts, tests/sound/count.test.ts, tests/sim/enemies/brood-second-cue.test.ts): 4 files, 37 passed (2:07:31 to 2:08:53 PM). The three hand-reading lists: 135 of 135, 126 of 126, 21 of 21 stand; the new reader is listed under a view the sound takes by other names, no reading owed.
+
+**Stale rides, by the hash alone:** all 22 (6 of replays/, 15 of judged/, 1 of src/world/bodies/dev/rides) name 0147251e; they were stale on f5d0a30b already and stay so. The lead's word of 1:51 PM: "recorded anew once, on the cut head of round B, by the capture builder. Nothing more is owed by you for it." Texts naming 0147251e, their owners', untouched: replays/README.md, judged/README.md, bots/out/LA1.1.md, work/OWED.md.
+
+**NOT DONE.** The whole npm test (the lead's rule). No ride played or stored. The sound's play (step 3 of the row: the sound's builder's). Other owners' tests that pin the data set's hash: not measured on this set. The mapper's line of 1:57 PM asked whether f5d0a30b moved src/data/MANIFEST.json: it did (MEASURED, git diff --name-only 988badfc f5d0a30b), answered with this hand-in.
+
+**My rows after it.** O375 and O397 (the lords' measures read by place, the names asked of the data): ruled by the lead on Dec 5, 2:38 AM MT to stay through the closing gate, "names by card are a row of Phase 3 (one sha of the data, one of the lords)". MY PICK: I start on the names now, as a view beside what stands (additive), unless the lead says the phase is not yet come.
+
+## Dec 9, 2026, 1:31 PM MT: the receipt on Main after End the run: the pick `menu.end_run.receipt` in text.json; O2032; ONE sha over main 988badfc (round T61)
+
+**The asks.** (a) The screens and app builder's ask of 1:14 PM MT Dec 9 on src/data/text.json, by the lead's rule 24 (ask the owner direct): "THE LEAD'S ORDER sa8 (3) and his PICK: End the run goes to Main (built, my e23d86c7, not yet landed), and on Main stands the plain line 'Run ended. {amount} gold kept.' at the place of `menu.abandon.receipt` (LR385)"; "MY ASK: a key for the new words in src/data/text.json, the name yours (my offer: `menu.end_run.receipt`, the same room and the same no-break space as l.370)". The lead's order itself is STATED by that mail; I did not read it. (b) The mapper's row O2032 (8:37 PM Dec 8): the header of tests/data/splitter-children-every-land.test.ts is stale. (c) The lead's notice of 7:14 PM Dec 8: take the landed main under the work before the next piece.
+
+**The base.** Origin main 988badfcc1f3260a6bc346f61221a67cef699955 (round T61; read by ls-remote). It holds my 038d371f (the API's compare: 0 ahead), so no merge: fetched by its full sha after a df line to the lead (1:15 PM, 2,319 MB), fast-forward, one commit over it. Never rebased, never forced. Disk after the checkout 1,933 MB.
+
+**MY PICK, said to the lead at 1:15 PM, built unless he says no:** no check refuses a key the plan does not give, since the data has a way for it: a row of pipeline/words.picks.tsv (the lead's rulings of Dec 4, 2026: the words no line of the plan gives, laid as marked picks). Row 13: key `menu.end_run.receipt` (the builder's offer), words "Run ended. {amount} gold kept." with the plan's no-break space before gold (the tail from the blank on is copied by a script from the data's `menu.abandon.receipt`, not typed), the cell fills naming the place and the blank, the source opening "PICK: " with the ask quoted. Why a pick and not a new key of the plan: game-plan/ is never changed; game-plan/GAME-PLAN-exact-rules.md line 113 lands End the run on the "Main menu with terminal receipt" and game-plan/GAME-PLAN-text.md gives the words of the abandoned run's receipt alone (line 370). A pick's record carries NO ROOM (said to the builder): the room is the plan's row's, 312/16/2, read under `menu.abandon.receipt`.
+
+**MANIFEST MOVED.** DATA SET HASH 11965d537c13389d60116dd5ee89ff09b535d023510e8d4e6d6a0cace863fedb (main 988badfc: 0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef). Additive only (MEASURED by git diff): src/data/text.json one line more, src/data/text.ts one key more, src/data/provenance/text.json 19 lines more (file the table, line 13, source pick, status PICK, the blank with the plan's longest, file and line), src/data/MANIFEST.json. Strings 814 (792 of the text file, 7 of other plan files, 12 picks). K1: node src/app/doorways/touch-wordings.mjs --check: "is current", exit 0.
+
+**RED FIRST (MEASURED, times read from the clock):** tests/data/receipt-at-a-place.test.ts, 4 tests. 1:17:44 PM, no row: 4 of 4 failed ("a row whose cell fills says \"at the place of\" a key: expected 0 to be greater than 0"). 1:18:04 PM, the row laid and the data not built: npm run data:check exit 1 (4 files differ: MANIFEST.json, provenance/text.json, text.json, text.ts) and 2 of 4 failed ("menu.end_run.receipt: expected undefined to be ..."); the other two read the row and the plan's line alone and passed. After npm run data (1:18:15 to 1:18:51 PM): 4 of 4 passed, with tests/data/word-picks.test.ts and first-minute-words.test.ts 10 of 10.
+- What it asks, of every row whose cell fills says "at the place of" a key, no key and no word typed: a string of the data and a pick; the plan's line from the first blank on letter for letter, the plan's first word, another sentence before the blank, no more letters than the plan's line; the plan's blanks; a row of the exact rules, named by the words of a key the cell names, that lands where the word the key ends with stands.
+- Perturbed 11 ways through the test's own asking: 11 of 11 red. NOT perturbed: the row itself (it would move the data).
+- NOT asked and NOT MEASURED: the fit at real widths (fewer letters than the plan's line in the same room is all that is held); that the game shows the line (the builder's, over this data).
+
+**O2032, words alone.** tests/data/splitter-children-every-land.test.ts: the two paragraphs of the header that said the other lands' Splitters were killed in no test and that the game read the roster by itself now say what stands since round T60 (the enemies' builder's f5536d9f, MEASURED an ancestor of main 8c47a60e and not of c367cc51: tests/sim/enemies/splitter-count.test.ts; src/sim/enemies/splitter.ts l.49 reads `rosterChild`). No line of the test's code moved; it ran green in the list below.
+
+**The stored rides: ALL 22 STALE AGAIN by the MANIFEST's move alone** (MEASURED 1:22 PM: the dataHash of each file on main 988badfc is 0147251e; src/sim/loop/replay.ts refuses another set): all 6 of replays/, all 15 of judged/, and the bodies builder's src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json. One line of words that no rule reads moves the hash, so a recording anew should move the hash alone: NOT MEASURED, no ride played or stored here. Texts that name the set 0147251e, their owners', touched in nothing: replays/README.md, judged/README.md, bots/out/LA1.1.md, work/OWED.md.
+
+**Addendum 051** (new on main since my last sha): read for a setting: "None new, and none read anew" (its line 9). No row.
+
+**The hand readings set right on main 988badfc (lines moved with rounds T60 and T61; each line found by its words, 1:31 PM MT):** settings-unread.read.tsv: 16 rows a line number and a dated note; `splitter_children` written anew (the stand-in's line is gone; l.49 reads the lesser count); 2 rows gone, their names now read by code (`censer_smoke_alpha_max_outside_mark` src/scenes/level/kinds.ts, `status_icon_plain_min_px` src/world/marks/status-item.ts): 135 of 135 stand. words-unread.read.tsv: 82 rows a line number and a note (src/ui/binders/codex_bestiary.ts 78, land_view.ts 4), 3 rows gone (`menu.common.close`, `menu.codex.hint_evolve`, `menu.land.found_named`, each now named by code), one row more for the new key (unbuilt): 126 of 126. data-unread.read.tsv: one row a line number: 21 of 21. pipeline/README.md: one paragraph on the pick.
+
+**MEASURED ALONE on this tree (nothing beside it on my machine):**
+- npm run data: 1,359 settings, 0 differ, 0 between two places; data:check 0; plan-values 0; tsc 0; my own list (tests/data whole, tests/engine-math.test.ts, tests/no-clock.test.ts) 124 files, 852 passed, 0 failed, 0 skipped (1:23:07 to 1:28:51 PM, 337 s); build 0 (1:29:40 PM); node --test pipeline/tests/ 288 of 288, 0 failed, 0 skipped.
+- NOT DONE: the whole npm test (the lead's rule); no stored ride played; tests of other owners that pin the data set's hash or count the strings are NOT MEASURED on this set. No file of src/ outside src/data.
+- Disk: 1927M free at the writing.
+
 ## Dec 8, 2026, 1:16 PM MT: addendum 050, the plain size of a status mark: `status_icon_plain_min_px` in the data, ONE sha over e71b5045
 
 **The order.** The lead's mail of 1:04 PM MT Dec 8: "ADDENDUM 050, THE PLAIN SIZE OF A STATUS MARK: YOUR ROW, ONE sha ... over your e71b5045a22d1bb8d1c063a68f016f314910a646"; two files rode with it. One line back at 1:05 PM (forecast about 1:50 PM, 2,321 MB free). No fetch and no merge: my tree stood on e71b5045, clean; this piece is one commit over it. Never rebased, never forced.

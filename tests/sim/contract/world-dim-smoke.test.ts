@@ -39,6 +39,22 @@ const ADDENDUM = 'kit/addenda/049';
 const ADDENDA = path.dirname(ADDENDUM);
 /** How the sentence opens. */
 const OPENING = "On the painter of the Censer's look";
+/**
+ * What the comment says of a stand-in. First it said that a stand-in "is never listed", which read as a rule
+ * on the scene: that it may not thin its own stand-in of a listed weapon. The plan lists WEAPONS, not
+ * painters, so that is the scene's to say (the lead's ruling of Dec 8, 2026, 9:43 PM MT, on the builder's
+ * reading of 9:18 PM MT), and the comment left it to the scene's rule without saying the rule. Now the scene
+ * has one, and the comment says it and where it stands (the lead's order of Dec 9, 2026, 1:06 AM MT, the
+ * sentence the scene's builder gave in his mail of 12:58 AM MT; work/OWED.md O2162, O2191).
+ */
+const STAND_IN = "A stand-in (no painter) says no word: the scene thins every stand-in of a weapon's shape inside a danger mark and round a drawn missile by its own rule (src/scenes/level/view.ts, STAND_INS_THIN).";
+/** What the comment said of a stand-in before, each a part of a sentence that stands no more. */
+const STAND_IN_BEFORE = ['A stand-in (no painter) is never listed', "whether the scene thins its own stand-in of a listed weapon is the scene's rule"] as const;
+/** The file of the scene the sentence names for the rule, as the contract writes it. */
+const SCENE_FILE = 'src/scenes/level/view.ts';
+/** The plan's file the comment names, and how the comment names two lines of it with the words it quotes of each. */
+const PLAN = 'game-plan/BALANCE-weapons.md';
+const NAMED = new RegExp(`${PLAN.replace(/[.\/]/g, '\\$&')} l\\.(\\d+), the weapons that "([^"]+)", and l\\.(\\d+), "([^"]+?) \\.\\.\\.; ([^"]+)"`);
 
 /** The comment over `dimInMark` as one run of plain words: the stars and the backticks taken out. */
 function overDimInMark(): string {
@@ -67,13 +83,35 @@ describe('WorldPainter.dimInMark, the Censer\'s smoke outside a mark', () => {
       'True on the painter of a look that is dimmed inside an enemy danger mark',
       'the scene reads it off the answer of lookFor.',
       'Absent: the look is not listed and is drawn as it is.',
-      'A stand-in (no painter) is never listed.',
+      STAND_IN,
       'It is never false: a look that is not listed says nothing.',
     ]) {
       const at = words.indexOf(old);
       expect(at, old).toBeGreaterThan(NOT_FOUND);
       expect(at, old).toBeLessThan(sentence);
     }
+  });
+
+  it('the contract says a stand-in says no word and that the scene thins every stand-in of a weapon\'s shape by its own rule; it says no more that a stand-in is never listed, nor leaves the rule unsaid', () => {
+    const words = overDimInMark();
+    expect(words).toContain(STAND_IN);
+    for (const before of STAND_IN_BEFORE) expect(words, before).not.toContain(before);
+  });
+
+  it('the file the sentence names for the scene\'s rule is a file of the tree', () => {
+    expect(STAND_IN).toContain(SCENE_FILE);
+    expect(fs.statSync(path.join(ROOT, SCENE_FILE)).isFile()).toBe(true);
+  });
+
+  it('the two lines of the plan the comment names hold the words it quotes of them', () => {
+    const named = NAMED.exec(overDimInMark());
+    expect(named, `the comment names two lines of ${PLAN} with their words`).not.toBeNull();
+    const [, listAt, listWords, shareAt, shareOpens, shareCloses] = named!;
+    // A line's number counts from one: the file's lines laid after one empty place.
+    const lines = ['', ...fs.readFileSync(path.join(ROOT, PLAN), 'utf8').split('\n')];
+    expect(lines[Number(listAt)], `${PLAN} l.${listAt}`).toContain(listWords);
+    expect(lines[Number(shareAt)], `${PLAN} l.${shareAt}`).toContain(shareOpens);
+    expect(lines[Number(shareAt)], `${PLAN} l.${shareAt}`).toContain(shareCloses);
   });
 
   it('the cap of every other listed ground look is a setting of the data, a number', () => {
