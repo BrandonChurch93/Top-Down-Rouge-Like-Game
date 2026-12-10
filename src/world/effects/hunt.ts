@@ -170,7 +170,8 @@ export function huntMark(settings: SettingsOf, most: number): WorldPainter {
     let left = 1;
     const from = item.stateSince, until = item.until, now = sink.now;
     if (from !== undefined && until !== undefined && now !== undefined) {
-      if (now > until) return;
+      // the sink's tick carries the share of the step past it (the scene: clock.tick + shareOf): the mark's last tick is over at until + 1, not before
+      if (now >= until + 1) return;
       const fade = Math.round((until - from + 1) * MARK.fadeLast);
       if (fade > 0) left = clamp01((until - now + 1) / fade);
     }

@@ -1004,8 +1004,12 @@ let huntMarkWay: HuntMarkWay | null = null;
  * listed as before, in the Pyre Nova's ring's layer, with the mark's own ticks and the foe's own body radius, and THE GAME'S OWN PAINTER is handed it with the
  * rules' word, at the plan's cap. `huntMarkLeft`: for a sheet of the fade, the ticks the mark has left on the tick drawn (this one counted), laid by hand on
  * every marked foe; null: the rules' own time left. Nothing of it in the game.
+ * THE MOMENT DRAWN: the page draws a tick at the END of its step (scene.draw(state, 1): the sink's tick is the state's and the share past it), so the painter
+ * sees less time left than the ticks laid, by that share; `huntMarkDrawn` holds what the game's painter was last handed (the sink's tick less the state's), for
+ * the sheet to say the moment it shows and not the one it was laid for (found Dec 9, 2026, 10:50 PM MT: the mark laid with one tick left was on no still).
  */
 let huntMarkLeft: number | null = null;
+let huntMarkDrawn: number | null = null;
 const huntMarkLife = (): number => ticksOf(settingNumber('f_wildhunt_mark_s'));
 const gameHuntMark = huntMark(effects, settingNumber('weapon_ground_alpha_max'));
 let huntMarkBefore: { painter: WorldPainter | null } | null = null;
@@ -1906,6 +1910,10 @@ const effectsDev = {
     const life = huntMarkLife();
     return { life, fade: Math.round(life * MARK_LOOK.fadeLast) };
   },
+  /** The share of a step past the state's tick at which the game's painter of the mark was last handed its sink (see `huntMarkDrawn`); null where it was handed none. */
+  huntMarkDrawn(): number | null {
+    return huntMarkDrawn;
+  },
   huntMarks(way: HuntMarkWay | null, left: number | null = null): void {
     huntMarkWay = way;
     huntMarkLeft = way === 'game' ? left : null;
@@ -1915,7 +1923,7 @@ const effectsDev = {
       if (!isHuntMark(item.id)) { before?.(item, sink); return; }
       if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
       else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
-      else if (huntMarkWay === 'game') gameHuntMark({ ...item, what: HUNT_MARK_WORD }, sink);
+      else if (huntMarkWay === 'game') { huntMarkDrawn = sink.now === undefined ? null : sink.now - need().state.clock.tick; gameHuntMark({ ...item, what: HUNT_MARK_WORD }, sink); }
     }, { dimInMark: true as const }));
   },
   /**

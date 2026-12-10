@@ -1030,7 +1030,8 @@ try {
   //   --huntfade <tick>,<tick> [--shares 0.75,0.5,0.25]   at each tick whole pictures of the same step: -whole (the mark with its whole time left), -fade (the first
   //                                         tick of its fade's stretch: still whole), -f<share> (that share of the fade's ticks left), -last (its last tick), -cap
   //                                         (the sheet's stand-in of Dec 9 at the cap, the page's own paint) and -twin (the twin listed, nothing painted). The time
-  //                                         left is laid by hand on every marked foe; the painter is the game's.
+  //                                         left is laid by hand on every marked foe; the painter is the game's. -over: the last tick with its step over
+  //                                         (nothing of the mark). `lefts` are the ticks LAID; the painter sees them less `drawn`, the share of a step the page draws at.
   if (typeof a.huntfade === 'string') {
     const put = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
     const near = typeof a.near === 'string' ? Number(a.near) : 3;
@@ -1045,10 +1046,14 @@ try {
         const shot = await w.page.evaluate(([n, sh]) => {
           const d = window.effectsDev;
           const times = d.huntMarkTimes();
-          const cells = [['whole', times.life], ['fade', times.fade], ...sh.map((s) => [`f${s}`, Math.max(1, Math.round(times.fade * s))]), ['last', 1]];
           d.huntMarks('game', times.life);
           const counts = d.show(1);
           const seen = d.huntMarksSeen(n);
+          // the page draws a tick at the END of its step: the painter sees the ticks laid less that share (dev.ts, huntMarkDrawn). The ticks laid are those the cell
+          // is to SHOW and that share more; -over is the mark's last tick with its step over: nothing of it is to be on the still
+          const drawn = d.huntMarkDrawn();
+          if (!Number.isInteger(drawn)) throw new Error(`--huntfade: the page drew the mark at the share ${drawn} of a step: the ticks to lay cannot be told`);
+          const cells = [['whole', times.life], ['fade', times.fade + drawn], ...sh.map((s) => [`f${s}`, Math.max(1, Math.round(times.fade * s)) + drawn]), ['last', 1 + drawn], ...(drawn > 0 ? [['over', drawn]] : [])];
           const urls = {};
           for (const [key, left] of cells) { d.huntMarks('game', left); urls[key] = d.png(1); }
           d.huntMarks('cap');
@@ -1056,10 +1061,10 @@ try {
           d.huntMarks('twin');
           urls.twin = d.png(1);
           d.huntMarks(null);
-          return { seen, urls, times, lefts: Object.fromEntries(cells), unpainted: counts.unpainted, knight: d.riderNow() };
+          return { seen, urls, times, drawn, lefts: Object.fromEntries(cells), unpainted: counts.unpainted, knight: d.riderNow() };
         }, [near, shares]);
         const files = Object.fromEntries(Object.entries(shot.urls).map(([key, url]) => [key, put(`huntfade-${name}-t${got.tick}-${key}.png`, url)]));
-        facts.push({ window: name, width: w.width, height: w.height, seed, tick: got.tick, pxPerL: got.pxPerL, files, times: shot.times, lefts: shot.lefts, seen: shot.seen, unpainted: shot.unpainted, knight: shot.knight });
+        facts.push({ window: name, width: w.width, height: w.height, seed, tick: got.tick, pxPerL: got.pxPerL, files, times: shot.times, drawn: shot.drawn, lefts: shot.lefts, seen: shot.seen, unpainted: shot.unpainted, knight: shot.knight });
         console.log(`effects still: huntfade-${name}-t${got.tick}: ${Object.keys(files).join(' ')}`);
       }
       writeFileSync(`${OUT}/huntfade-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, near, shares, stills: facts }));
