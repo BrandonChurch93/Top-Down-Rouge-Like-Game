@@ -1,5 +1,31 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 9:00 AM MT: O354, THE LORD'S BEST OF A LOST FIGHT (G7 l.105), settled with the receipt; one file of src and one test file of mine, ONE head over 2d66d7d8
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The code head:** fded997ff4bf73e3b7946ee7772c06b3eb018b39 on `agent/signs-b-b319`; this report is one commit over it and moves no code. Over 2d66d7d8c153ce8579862bfc32c299e03401715f (my last; main 57b00891 under it, no new merge of main; the app builder's f42ff3a7 still under it). First parents:
+- 0edb21a0f RED: `tests/app/lord-best-kept.test.ts` (mine, new; it imports `../ui/fit/limit-loop` first). On it: 6 failed, 5 passed of 11, each red at `records.lord_best`, which no line wrote; the five green are the bed and the clauses that ask for nothing written.
+- fded997ff GREEN: `src/app/settle.ts` alone. 11 of 11.
+
+**What the cure is.** `lordLost(state)` reads the fight of the loss from the rules' own receipt (`receiptOf(state).fight`, src/sim/field/index.ts: a loss inside a formed ring, never a Clear, never the warning; tests/sim/field/settle-held.test.ts holds that) and asks the level's row whether that fight is the lord's (`data.level(start.level).fights[i].row.lord`). The settlement's `also` writes `records.lord_best[land]` where the share left is LESS than the saved one, or none is saved; a tie keeps. It rides in the receipt's commit (H5), on a death, on End the run, and on a saved ride abandoned from the panel (G6: the abandon ends the stored state by the rules, so the receipt holds the fight the ride was saved in: G7's "paused checkpoint"). Nothing is paid for it. core.ts, the save and game.ts are NOT touched.
+- PICK, mine, THE UNIT: the record is the SHARE of the lord's health left, from 0 to 1 (`hp / maxHp`), as the Defeat's own bar reads the receipt (src/ui/binders/results.ts). The plan says "remaining health share" and names no unit. No screen reads `records.lord_best` yet (READ: no use outside src/app/save and settle.ts), so nothing shown moved. To undo: one line of settle.ts.
+- The record is by LAND, as the save has held the key since it was made (`known.lands`): a land has one lord, on one level. The plan says "the level's lord record"; the map's detail of that level reads it by the level's land.
+
+**The tests' bed, said:** no boss of the rules is ridden to. The fight is laid by hand in a quiet field (no enemy, no wave, no boss module), as tests/sim/field/settle-held.test.ts lays a lord: a body out of every weapon's reach with a share of a health read from the data, a locked ring about the knight, the level's own row and fight index. What is held is the page's and the save's half: the settlement, its commit, the store read again, the second and third ride of one page, the abandon of a page loaded again. That a REAL lord's fight ends so in a ride played is NOT measured here.
+
+**TEETH (settle.ts bent, the file run, put back; tree clean after):** 5 bit: the greater taking the record (2 red), every loss taking it (1), a boss's ring counted (1), health in place of the share (6), the line never run (6). 1 did NOT and cannot: `<=` for `<` (a tie that writes writes the same number; the tie's test holds only that nothing else of the records moves).
+
+**MEASURED, niced 15, one at a time, nothing else running beside each, on fded997ff, tree clean:** `npx tsc --noEmit -p .` no line of output; tests/app WHOLE 182 files passed; 2,582 passed, 2 todo; 446 s. The quick list 79 files, 1,116 passed; 95 s. `tests/lands/la2/finds-app-save.test.ts` and `tests/lands/la3/level-10-ride.test.ts` (the two files outside tests/app that read settle.ts; the second rides a lord's level) 20 of 20; 294 s. `tests/ui/patience.test.ts` 5 of 5 (on the RED head, with the new file). `node tools/skips.mjs --check` PASS (150 rows); `node pipeline/parts.mjs --check` PASS; `node src/app/doorways/picture-memory.mjs --check` PASS; `node tools/build.mjs` exit 0; no `slot ` in core.ts (core.ts not moved).
+`tests/ui/paint-hold-ride.test.ts` (the one file of tests/ui that makes a core on a save, READ by rg) 18 of 18; 106 s.
+- NOT RUN: tests/ui WHOLE (core.ts and every file of src/ui are as on e4175351, where it ran green; no file of tests/ui names settle.ts or the record, READ by rg); the whole `npm test`, the gate, replay, the stored rides' check, hostcheck, the seams, tests/sim, tests/world, the rest of tests/lands, the pipeline's tests, any browser.
+
+**STILL OWED of O354, said:** the Runner's escape record (G4: "a Runner escape increments its separate escape record"): the account has NO key for it, the export's list (GAME-PLAN-settings.md l.340) names none and no screen or text key shows one (READ); the rules tell the escape (`bossEscaped`). Not built: a plan's gap, named to the keeper. The deeds' progress and grants (G5), `fresh` of a mount won, lifetime kills (no key).
+
+**THE SIX ROWS READ FOR THE KEEPER (8:35 AM MT, on fc6f0084, READ, not run):** O351 mostly built (H9's Title under a refused store NOT READ; Take over in a real browser NOT RUN); O352 wired in game.ts (browser check NOT RUN); O353 bought reaches the ride; O355 OPEN (Import goes through no save: no call of `previewCode` or `confirmImport` outside src/app/save, and no code can be put in the box; the keys remapped are in no save); O671 not read beyond one line; O2531 OPEN (no call of `temporaryExport` or `readableExport` outside src/app/save).
+
+**HELD, NOT LAID (unchanged):** the app builder's cured head (sb18, sb19: ONE merge, ONE head); then O1054, G2's `where()` line, O206, G3's three Codex rows with the weapons helper's red a561f27d.
+
 ## Dec 10, 2026, 8:32 AM MT: O354's TALLIES (Longest survived and the Bestiary's slain counts, settled with the receipt; the page's count of kills rides in the ride's record), floor reader 4's red and two files of mine green; floor reader 6's ending-asides laid under. ONE HEAD OVER 9c24b662
 
 MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
