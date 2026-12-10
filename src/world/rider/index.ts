@@ -13,7 +13,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { proseNumber, settingNumber, settings } from '../../data/index';
 import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
-import { lineColour, lineNumber, regularClipTable } from '../bodies/plan';
+import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies/plan';
 import rigJson from './rig.json';
 
 /** A frame's size in L and its anchor as shares of it (the sheets' `frameInfo`). */
@@ -263,6 +263,8 @@ export interface RiderPlan {
   deathTicks: number;
   /** The hit's flash in the rules' ticks: `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96), for the fall alone. */
   flashTicks: number;
+  /** The colour the shape of a hit is laid in; see `riderPlan`. */
+  flashRgb: number;
   /** The golden aura after a rise; see `riderPlan`. */
   aura: AuraPlan;
   /** The hurt's outline (kit/addenda/012-sizes-and-lengths.md, rule 7); see `riderPlan`. */
@@ -337,6 +339,15 @@ export function riderPlan(): RiderPlan {
     },
     deathTicks: settingNumber('death_moment_s') * hz,
     flashTicks: proseNumber('flash_hit_pulse_s') * hz,
+    // A WORKING PICK, BRANDON'S TO REFUSE (the mapper's row O1889, its painter's by rule 24; kit/addenda/
+    // 047-a-hits-pulse-is-warm-white.md, rule 4: `The knight is not ruled here. His own flash at a hit stays as it is
+    // built until a sheet of his shows it in this colour`; the sheet: assets-src/rider/flash-colour-look.py, Dec 7,
+    // 2026, its two questions picked YES and answered by no `no`): the shape of a hit on him, and of the hit that
+    // felled him, is laid in the data's `HitFlash_rgb`, the colour every foe's pulse is laid in, read by the bodies'
+    // one reader and typed nowhere (rule 2). Whole with Flashing on, at `look.flashCap` with reduced, none with off:
+    // as before. The hurt's outline keeps the plan's two colours (`hurt.pale`, `hurt.dark`). To undo: `WHITE` here.
+    // If Brandon refuses the warm white for every body, the data's value changes (rule 8) and he follows it.
+    flashRgb: hitPulseRgb(),
     aura: { gold: lineColour('elite_rim_gold_rgb'), acrossL: named('revive_aura_across_L'), riseL: named('rider_picture_reach_up_L') },
   };
   return plan;
@@ -1204,10 +1215,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       ring(h.fromL + pose.hurt + h.rimL, h.dark, 1);
       ring(h.fromL + pose.hurt, h.pale, 1);
     }
-    // what is laid over a layer: the hit's white shape at its share
+    // what is laid over a layer: the hit's shape at its share, in the plan's `flashRgb` (the data's HitFlash_rgb)
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       if (lit > 0) {
-        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, WHITE, lit, undefined, key !== frost && key !== wing);
+        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, p.flashRgb, lit, undefined, key !== frost && key !== wing);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };
