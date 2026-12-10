@@ -3,6 +3,93 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 18: THE SLAM COME ROUND FROM THE FRONT, CARD AFTER CARD (Dec 9, 2026; written 8:25 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. It takes up the line pieces 11
+to 17 named NOT DONE: a second Slam ridden round behind. Heard since piece 17 (the enemies builder, 8:21
+PM, STATED by him): level 4's order (O2359) is cured in his 807f9be3 on agent/enemies-level4, which lifts
+this land's D1 mark and row itself; nothing of mine moves for it before the lead names it for my round.
+
+### What the sha holds
+
+- `tests/lands/la7/giant-rings.test.ts` grows from 74 tests to 88, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The tests of piece 11 are as they were.
+- A fourth way for the Bulwark Slam (card G4, ENEMIES-bosses.md l.656 to l.664), BEHIND, two seeds, three
+  cards a ride: between cards the knight keeps where the knight who stands does (the middle of the struck
+  ground, in front), so the Slam is told loop after loop; from the tell he rides in and round, as ROUND
+  does, to the line behind the giant, and stays there to the recovery's end.
+- Held on BEHIND:
+  - the file's five holds of every way (the mark told, the tell, the strike, the growing band, each hurt
+    of the card's class, in its strike and where the band reaches him), and l.658 (told within 4 L);
+  - l.659 and l.663: where his middle kept in the gap through the strike he is not hurt; the first card,
+    told with the first loop's longer tell, is such a one;
+  - l.662: at each of the three cards, each blow of the recovery from the half behind takes the giant's
+    bonus over a plain amount of its weapon, and such blows are met at each card.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-rings.test.ts` | 88 passed, 7.99 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 12 files, 400 passed, 2 expected fail (D1, D2), 99.90 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites, 1 | "in the gap" widened by a radian in the file, the file run, the file put back | 2 failed, 86 passed |
+| the test bites, 2 | the bonus doubled in the file, the file run, the file put back (`cmp` same) | 6 failed, 82 passed (2 of them BEHIND's) |
+| red first | ROUND itself ridden from the standing knight's place to three cards (a trial, not kept) | 2 failed, 12 passed, 60 not run (below) |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`)
+
+| Seed | Card | Tell, ticks | Knight off at the tell | His middle past the gap's edge, least in the strike | Ticks hurt | Blows from behind judged |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20261202 | 1 | 72 | 2.35 L | 29.2 degrees inside | 0 | 22 |
+| 20261202 | 2 | 60 | 2.40 L | 48.0 degrees outside | 20 | 21 |
+| 20261202 | 3 | 60 | 2.35 L | 1.5 degrees outside | 4 | 22 |
+| 20261203 | 1 | 72 | 2.35 L | 31.3 degrees inside | 0 | 20 |
+| 20261203 | 2 | 60 | 2.36 L | 1.4 degrees outside | 4 | 25 |
+| 20261203 | 3 | 60 | 2.38 L | 1.7 degrees outside | 4 | 24 |
+
+- From this place the giant plays the plan's whole loop every time: Shove, Shove, Slam (nine tells a ride,
+  l.614), which the knight kept at 1.6 L (ROUND) does not get (piece 11).
+- THE OPEN BACK holds at all six cards: 134 blows of the recoveries, every one from the half behind (he is
+  on the line behind by the recovery even where the band caught him), every one the bonus over a plain
+  amount.
+- THE GAP: with the first loop's longer tell (72 ticks) he is round with 29 and 31 degrees to spare. With
+  the card's own tell (60 ticks) this knight, at the riding speed of no upgrades, from 2.35 to 2.40 L in
+  front, comes 1.4 to 1.7 degrees short of the gap's edge as the band reaches him, and is hurt (4 ticks
+  with the safety after a hit put out: one hurt in play); once he took the longer way round (48 degrees
+  short). A trial from 1.9 L (not kept), three cards of the card's own tell: round with 11 and 13
+  degrees to spare twice, once the wrong way round (17 ticks hurt); and so near the Slam is seldom told
+  (2 in 36,000 steps on one seed). The card says "ride round behind it before the slam"
+  (l.663) and names riding out past 4 L as the way out the check finds (l.659). Whether a rider at plain
+  speed is meant to reach the back from where the Slam is told is the plan's question, and this knight is
+  not the best a hand can ride: a row for the keeper with these measures, marked nowhere in code.
+- RED FIRST was that trial: ROUND itself moved to the standing knight's place and ridden to three cards
+  failed "is not hurt" on both seeds (the second card: 48.0 and 1.4 degrees outside). So BEHIND holds
+  "not hurt" only where his middle kept in the gap, and ROUND stays as piece 11 made it.
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file)
+
+- BEHIND steers as ROUND does (the same function, at ROUND's distance) from the standing knight's place:
+  no new rider, one more place to start from.
+- "Not hurt" is asked where his middle kept in the gap, and of the first card outright; the later cards'
+  hurts are counted, each still held to the band's place and time by the file's hold of every way.
+- A blow of the recovery from the front half (none met) is left to the STAND way's hold.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: a knight who turns while riding (the Pounce Chain's "turn hard after each lunge" is held in
+  `giant-pounce.test.ts`); a better rider round the Slam (a hand's path, not a test's).
+- NOT MEASURED on a ride: the Pounce Chain's far slot (186 ticks).
+- UNKNOWN: which weapon of the bed's freezes.
+- Parked as before: D1 (O2359; the cure is 807f9be3, not named for my round yet), D2 (the lords'
+  915f2457, not taken yet), the lure and runner todos, O1380 step 3, E3 and E4, the wide window, the open
+  cue (O2473), O2435, O2476, the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 17: THE FIRST LOOP TO THE TICK, THE BONUS ON EVERY WAY, AND A MEND (Dec 9, 2026; written 8:17 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
