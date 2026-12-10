@@ -64,7 +64,7 @@ const WINDOW = 'wide';
  * the greatest odds of a chest of five outside a war chest. WAR: the first level of the first land with a Runner.
  */
 const LEVELS = { boss: 'LA1.7', war: 'LA1.3' };
-const FIRST_SEED = { boss: 4, war: 4 };
+const FIRST_SEED = { wide: { boss: 4, war: 4 }, phoneUpright: { boss: 4, war: 6 }, ipad: { boss: 4, war: 6 } };
 /** The check's own patience (no number of the game): the rides of a level, the steps of a ride, of a show, of a wait for a press to be taken, and the steps after a Runner's fight in which its chest may still drop. */
 const SEEDS_TRIED = 6;
 const FAR = 44000;
@@ -149,6 +149,32 @@ function doors() {
   const said = () => { const w = g.core.ui().chestShow ?? null; return w === null ? null : { part: w.part, place: w.place ?? null, count: w.count ?? null, rays: w.rays === true, step: w.step ?? null }; };
   let lastBoss = null;
   let since = 0;
+  let pace = 0;
+  let stoodAt = null;
+  /**
+   * Where to ride to meet a boss that rides its ring round (a Runner): the first point the rider can be at as
+   * soon as the boss, on a round inside the boss's own by twice its body (off its trail), by the boss's own
+   * last step round the ring's middle and the rider's best step so far. The check's own craft, no number of
+   * the game. MEASURED Dec 10, 2026, the iPad's window, LA1.3 seed 4: a rider who rides at the Runner follows
+   * it round 6 to 9 L behind and harms it little (3,656 to 2,865); so met, it stands near 5.5 L and harms it
+   * all the fight (3,656 to 338), and still that Runner got away. Null where no such point is told: the boss
+   * itself then.
+   */
+  const meet = (s, boss) => {
+    const ring = s.boss.ring ?? null;
+    if (ring === null || boss.prev === undefined || pace === 0) return null;
+    const bx = boss.pos.x - ring.x, by = boss.pos.y - ring.y, px = boss.prev.x - ring.x, py = boss.prev.y - ring.y;
+    const round = Math.hypot(bx, by), turn = Math.atan2(px * by - py * bx, px * bx + py * by);
+    const reach = round - 2 * (boss.hurtRadius ?? boss.radius);
+    if (reach <= 0 || turn === 0) return null;
+    // No point of a round is farther than the round is wide: that many of the rider's steps are enough.
+    const from = Math.atan2(by, bx), enough = Math.ceil(2 * round / pace);
+    for (let n = 1; n <= enough; n++) {
+      const x = ring.x + reach * Math.cos(from + turn * n), y = ring.y + reach * Math.sin(from + turn * n);
+      if (Math.hypot(x - s.rider.pos.x, y - s.rider.pos.y) <= pace * n) return { pos: { x, y } };
+    }
+    return null;
+  };
   window.chest = {
     /** Rides on to the next chest that opens: steers to a chest that lies, else at the boss, and takes the first card of a reward. */
     async toChest(far, runnerCard, grace) {
@@ -171,7 +197,10 @@ function doors() {
           if (runnerCard !== null && lastBoss === runnerCard && s.boss === null && since > grace && !s.field.chests.some((c) => c.source === 'war')) return { escaped: true, step: s.run.gateTick, tick: s.clock.tick };
           const lying = s.field.chests.find((c) => !c.opened);
           const boss = s.boss === null ? undefined : s.enemies.find((e) => e.id === s.boss.enemyId);
-          const to = lying ?? boss;
+          const runs = boss !== undefined && s.boss.card === runnerCard;
+          if (stoodAt !== null) pace = Math.max(pace, Math.hypot(s.rider.pos.x - stoodAt.x, s.rider.pos.y - stoodAt.y));
+          stoodAt = { x: s.rider.pos.x, y: s.rider.pos.y };
+          const to = lying ?? (boss === undefined ? undefined : (runs ? meet(s, boss) : null) ?? boss);
           if (to === undefined) g.core.press({ type: 'steer', x: 0, y: 0 });
           else { const dx = to.pos.x - s.rider.pos.x, dy = to.pos.y - s.rider.pos.y, d = Math.hypot(dx, dy) || 1; g.core.press({ type: 'steer', x: dx / d, y: dy / d }); }
         }
@@ -389,7 +418,7 @@ async function rideOf(kind, seed) {
 
 try {
   for (const kind of kinds) {
-    const from = arg(`seed-${kind}`) === null ? FIRST_SEED[kind] : Number(arg(`seed-${kind}`));
+    const from = arg(`seed-${kind}`) === null ? (FIRST_SEED[shown] ?? FIRST_SEED[WINDOW])[kind] : Number(arg(`seed-${kind}`));
     for (let n = 0; n < SEEDS_TRIED && RIDDEN_FOR[kind].some((state) => !held.has(state)); n++) await rideOf(kind, from + n);
   }
   for (const state of STATES.filter((name) => kinds.some((kind) => RIDDEN_FOR[kind].includes(name)))) say(held.has(state), `${state}: ${held.has(state) ? 'met and held' : `NOT MET in ${SEEDS_TRIED} rides`}`);
