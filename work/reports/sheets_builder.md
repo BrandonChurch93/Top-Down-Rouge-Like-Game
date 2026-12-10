@@ -12,6 +12,56 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE ONE HEAD OF Dec 9, EVENING: LAND 1 PACKED ANEW (the Ogre-Knight's three keys, the two tougher forms at the closer cut) OVER SIX SHAS OF FOUR OWNERS (the lead's words of 3:42, 3:52 and 5:14 PM MT Dec 9; written 6:06 PM MT, clock read)
+
+THE ORDERS: the lead, 3:42 PM: the pack head "rides a round as ONE green sha: over the cure of the effects painter"; 3:52 PM (R49): "NOT TAKEN until its red test is cured and the knight rows 5db164c4 ride in it as ONE sha"; 5:14 PM: the prober's pr7 "rides under your head ... The rows of page.json are written once at the join (R49), not by you". The bodies builder, 3:28 PM: "one commit of yours over 1d3678d2 with public/assets/, packs.json and your tsv files made on it". The knight painter, 3:44 and 3:52 PM: his two words under my next pack of land 1 (b6e80638 in place of 5db164c4: the same code and test without his record's entry).
+
+WHAT LIES UNDER THE HEAD, in the line's order over pk13's 6efd99e6 (each a plain merge, no conflict, no rebase):
+- e06c0ea6: the effects painter's f16b492814db195e86d182bf0a8505e31ac1b4f3 (parts/PARTS.json for Pyre Nova, the Storm Falcons and the Wild Hunt; his whole head, 15 commits). PICK: the whole head, as with 14e0bc4c: his cure stands on his other commits.
+- b1b29f4b: the bodies builder's 1d3678d2a233de39dca96896e547f5b1fdc1c611 (the Ogre-Knight's three ruled wind-up keys).
+- b509e1b8: the knight painter's b6e80638d4553f5a951572b625761131e5f3fe90 (the two tougher forms say `"closer": "field_zoom_start"`).
+- 0478efeffacf6cc2c9bd1196907eaa7c8c50c8a1: THE PACK, mine: public/assets/la1 (three sheets and pack.json), pipeline/art/LEVELS.tsv, pipeline/art/STAGES.tsv, pipeline/PICTURE-MEMORY.tsv.
+- 0dbcadd2: the effects painter's ffab264573d06cd81b72702c74e4ef4f2f6facc0 (tests/world/effects/stormward.test.ts turned to a tree whose shared pack holds the Snare's frame; a dev page). ASKED BY ME at 4:25 PM: his f16b4928 held a test that the frame is absent, red at the join with my pack.
+- 6259a2ae: the prober's pr7 2ab69ed7306e9d0c29966d47409276ef9eddf4ff (the three doorway scripts cured; the heavy ride comes to Defeat by a fall).
+- 0eadead8: the bodies builder's b39e578565f65931b07ae2c0d4b3c4c9627ceb49 (assets-src/body-common/proof/outline-judge.json anew over 0dbcadd2, the judge's test). ASKED BY ME at 4:43 PM: the two tougher forms at the closer cut turned his record red.
+- 72bfa8875ebdc016b6168ce2508a8fe20fc9ec48: the proof sheet, mine. THE MEASURED SHA. Over it this record alone.
+
+RED FIRST, MEASURED on b509e1b8 (the three merges, the old pack), 4:16 to 4:24 PM: `pack.mjs --check` 9 faults; six folders and tests/tools/parts-rule.test.ts, 251 files, 246 passed, 5 failed (3,920 tests passed, 5 failed, 5 expected fail, 53 skipped): tests/world/sheets/close.test.ts, held.test.ts, passed.test.ts (the two tougher parts changed since the pack), tests/world/bodies/baked.test.ts (the Ogre-Knight's record against the old pack), tests/world/effects/stormward.test.ts (above).
+
+THE PACK, MEASURED (`npm run art`'s steps, 4:24 to 4:34 PM; `pack.mjs --check` after: "84 parts, 6 packs, 48 sheets, 3266 frames, 62614470 bytes: whole"):
+- la1-24.webp, the Ogre-Knight: 840x704 to 692x856 px, 2,365,440 to 2,369,408 B loaded (the bodies builder's figure to the byte); windup-1 136x134 to 122x140, windup-2 131x135 to 144x132, windup-3 132x128 to 121x121; the part's 24 other frames moved on the sheet, the same pixels.
+- la1-9.webp, the tougher Crossbowman: 140x800 to 188x1036 px, 448,000 to 779,072 B; its 23 frames at 131.379261 px a L, before 98.534446.
+- la1-33.webp, the tougher Warhorn Herald: 148x1132 to 200x1500 px, 670,144 to 1,200,000 B; its 23 frames likewise.
+- All frames of the six packs: 3,266; 3,217 the same pixels at the same place, 24 moved, 49 of another size, none missing, none new. The five other packs: byte for byte as before (the shared pack 329 frames, 23,586,688 B loaded).
+- Land 1 loaded whole: 187,274,576 to 188,139,472 B (+864,896: 3,968 the keys, 860,928 the two tougher forms). Its heaviest level LA1.10: 128,014,416 to 128,879,312 B.
+- THE LEDGER: peak 295,673,087 to 296,537,983 B of 300 MB: 462,017 B UNDER THE 297 LINE. `picture-memory.mjs --check` PASS. The forecast rows (they judge nothing): LA1 with every planned body 303.1 to 304.0 MB as sheets, 297.9 to 298.8 MB with the flash made at the draw.
+- packs.json, src/data/MANIFEST.json: not moved. ASSETS.md: no row of mine moved (pipeline/assets-rows.mjs exit 0, no change).
+
+MEASURED ON 72bfa887 (5:46 to 6:06 PM; Chromium 156.0.8078.48, software (SwiftShader), for every check that rode a browser):
+- pack --check whole; ledger --check PASS; tsc exit 0; build exit 0 (/dev/shm/after).
+- ten folders (tests/world/sheets, effects, floors, rider, bodies; tests/doorways, page, tools, data, packs): 433 files, 433 passed, 0 failed; 5,717 tests, 5,656 passed, 0 failed, 8 expected fail, 53 skipped (735.94 s).
+- the boot's check exit 0, 58 PASS. THE FIRST LOAD, 60 files: wide 10,528,042 B, iPad 10,472,221, upright 10,357,924, sideways 10,431,514 (each 2,173 B over pk13's; which file grew NOT READ). READ in the check's own marks (/dev/shm/bootout/marks.json): the build's list, first and beyond, names no file under assets/la1 nor assets/common; assets/la1/pack.json (1,001,616 to 1,001,851 B) is asked of the line as the Title comes to stand and is not answered before it, in all four windows.
+- tests/world/sheets/bitmaps-check.mjs, four windows: exit 0, 16 PASS, `bitmaps: PASS`.
+- No stored ride moved; none recorded.
+
+THE PLAYED CHECK, MEASURED ON 6259a2ae (5:16 to 5:45 PM; the tree under the bodies' last merge and the proof sheet: `git diff --name-only 6259a2ae 72bfa887 -- src public pipeline tests/doorways` names no file): 115 PASS, 5 FAIL: the four `played` rows and the closing line. THE GAPS, and why they are NOT the packs' bytes to the byte (the lead's R49 (2) asks it said):
+- wide 117,210,420 B measured at pause/pause_build, 110,025,520 in the row at end_run_confirm: 7,184,900 apart; iPad 124,923,180 at chest/chest_open, 118,946,600 in the row: 5,976,580; upright 124,738,864 at chest/chest_lands, 123,820,844 in the row at leave_prompt: 918,020; sideways 125,832,488 at pause/pause_build, 120,904,484 in the row: 4,928,004.
+- TWO CAUSES IN EACH GAP: (1) the shared pack's growth since the rows were played, 7,234,048 B (16,352,640 to 23,586,688 loaded; MEASURED on f7e6cb2c, where the old road gave that gap in all four windows to the byte); (2) the prober's new road (pr7): the heavy ride no longer stands on end_run_confirm or leave_prompt, its heaviest moments are others and LIGHTER than the rows' by 49,148 B (wide), 1,257,468 (iPad), 6,316,028 (upright), 2,306,044 (sideways): each is 7,234,048 less the gap. That second part is ARITHMETIC of mine from the two measures, not a measure of pr7 alone; it agrees with the prober's word (pr7 alone: the check exit 0, 120 PASS, STATED by him). Land 1's growth is in no gap: the rows count what is held BESIDE the land.
+- The rows are written once at the join (R49), not by me nor the prober. The iPad's heavy ride held 189.9 MB in all, the ride of LA1.10 244.5 MB at its peak; with the ledger's heaviest level 124,923,180 + 128,879,312 = 253,802,492 B of the tripwire of 290 MB.
+
+A FAULT OF MINE, the third of its kind: my measure of 4:43 to 4:57 PM on 0dbcadd2 said 31 files failed, 82 tests. FALSE REDS: I had merged ffab2645 after writing the proofs out, and a merge clears the written-out proofs from a sparse tree; I did not write them out again. Run again with them, 4:58 to 5:15 PM: 432 files, 431 passed, 1 failed (the outline judge's, then the bodies builder's to cure). No figure of the false run was mailed. CURE: the measure's script writes the proofs out itself as its first step and says "missing 0" in its log (/tmp/sc/proofs.sh; used for every run after). ALSO SAID: three merges and one push went with the proofs written out, against my own rule to clear them first; nothing was lost by it.
+
+PICKS (rule 24 (1)):
+1. The effects painter's heads merged WHOLE (f16b4928, ffab2645), not by path: his cures stand on his other commits; his rows of ASSETS.md ride along.
+2. ONE pack for both asks (the bodies builder's keys and the knight painter's words): one `npm run art`, one commit; had the peak not held the two tougher forms, the pack would have gone without the knight painter's sha (said to him at 3:49 PM). It held.
+3. The played check run on the tree before the last merge, not again on the head: the merge and the proof sheet move no file of src, public, pipeline or tests/doorways (named above), and the run is about 25 minutes.
+4. The proof sheet shows the frame before STRETCHED to the closer cut's size beside the frame now: that is what the closer cut changes for a player (the same body at the same size on the field, sharper). It is made from the sheets, no capture of the game, and says so on itself. A working picture: no look is judged by it (the guard).
+
+ROOM: 462,017 B are left under the 297 line. NOTHING MORE FITS LAND 1 OR THE SHARED PACK until my pick (2) of pk14 is built (the weapon pictures in groups held from the weapon's taking; ruled mine at 3:42 PM, "all groups stay held at load as today until the load in mid-run is measured").
+
+NOT RUN: the whole `npm test` (tests/app, tests/ui, tests/scenes and the rest outside the ten folders); the played check on the head itself (pick 3); the bodies builder's baked-ledger.sh (his sums of land 1 at 188,139,472 B: his, after the cut); the outline judge (his, run by him over 0dbcadd2: 28 bodies, 0 under the gate, STATED by him); the checker's tool on the two tougher forms at the closer cut (the knight painter named it NOT RUN; not mine).
+OWED BY ME NEXT: R52 (the bitmaps at Defeat by replays/la1-1-death.json ridden on the page; the capture builder's door of 4:46 PM), in the sha after this; R57 (the floors builder's one sha merged into my line, the pack cut, about 8:30 PM); the weapon groups.
+
 ## pk13 OF Dec 9: THE BITMAPS' CHECK WALKS THE ROAD AS IT IS NOW, END THE RUN TO THE MAIN MENU (the lead's pk13 of 2:55 PM MT Dec 9; written 4:08 PM MT, clock read)
 
 THE ORDER: "the screens app builders road c21f4cb6 ... breaks tests/world/sheets/bitmaps-check.mjs, which still walks Defeat after End the run ... ONE sha over your head with c21f4cb6 merged under it, the script run to its exit on that head".
