@@ -23,6 +23,13 @@ import { PICTURES, checkPictures } from '../../../pipeline/art/pictures.mjs';
 /** The time limit of every test of this file, a named number of its own (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). A limit of the machine's time, not an expect of the game. */
 const FILE_LIMIT_MS = 120_000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+/**
+ * The time a typed command is given, a limit of the machine's and no expect of the game. It is also THE GUARD
+ * of the game's folder: the command writes only after the whole pack is built in memory, and the game's whole
+ * pack takes many times this; a command that a broken script sent at the game's own folder is stopped long
+ * before it writes. The test part packs in a few seconds.
+ */
+const TYPED_LIMIT_MS = 30_000;
 
 const SCRIPT = 'pipeline/art/pack.mjs';
 const TEST_PART = 'pipeline/art/test-part';
@@ -35,7 +42,7 @@ afterAll(() => { for (const dir of made) rmSync(dir, { recursive: true, force: t
 /** A folder of the test's own, away from the game's tree. */
 const scratch = (): string => { const dir = realpathSync(mkdtempSync(join(tmpdir(), 'pack-command-'))); made.push(dir); return dir; };
 const run = (...words: string[]): { status: number | null; out: string; err: string } => {
-  const ran = spawnSync(process.execPath, [SCRIPT, ...words], { cwd: ROOT, encoding: 'utf8', timeout: FILE_LIMIT_MS / 2, maxBuffer: 16_000_000 });
+  const ran = spawnSync(process.execPath, [SCRIPT, ...words], { cwd: ROOT, encoding: 'utf8', timeout: TYPED_LIMIT_MS, maxBuffer: 16_000_000 });
   return { status: ran.status, out: ran.stdout, err: ran.stderr };
 };
 /** The game's own folders and list as they stand: nothing of the game's may move by a clause of this file. */
@@ -54,7 +61,7 @@ const said = (out: string, name: string): string[] => {
 };
 
 const USE = 'the flags are --check, --src <dir>, --out <dir> and --format webp|png';
-type Flags = { src: string; out: string; format: string; check: boolean; fault: string | null };
+type Flags = { src: string | null; out: string | null; format: string | null; check: boolean; fault: string | null };
 const flags = (...words: string[]): Flags => flagsOf(words) as Flags;
 
 describe('the words of the command, read before anything is done', () => {
@@ -75,7 +82,7 @@ describe('the words of the command, read before anything is done', () => {
   });
 
   it('refuses a word that is no flag of the pack, by the word, and says the flags', () => {
-    for (const word of ['--help', '-h', '--chek', '--Check', '--write', '--src=a', '--', 'check', 'assets-src', '']) {
+    for (const word of ['--help', '-h', '-check', '-src', '--chek', '--Check', '--write', '--src=a', '--toString', '--constructor', '--', 'check', 'src', 'assets-src', '']) {
       expect(flags(word).fault, word).toBe(`"${word}" is no flag of the pack: ${USE}`);
       expect(flags('--check', word).fault, word).toBe(`"${word}" is no flag of the pack: ${USE}`);
       expect(flags('--src', 'a', word, '--out', 'b').fault, word).toBe(`"${word}" is no flag of the pack: ${USE}`);
@@ -111,7 +118,17 @@ describe('the words of the command, read before anything is done', () => {
   it('says the first fault alone, in the order typed', () => {
     expect(flags('--help', '--src').fault).toBe(`"--help" is no flag of the pack: ${USE}`);
     expect(flags('--src', '--help').fault).toBe('--src wants a folder after it');
-    expect(flags('--format', 'jpg', '--help').fault).toBe(`"--help" is no flag of the pack: ${USE}`);
+    expect(flags('--format', 'jpg', '--help').fault).toBe('--format is webp or png, not jpg');
+    expect(flags('--help', '--format', 'jpg').fault).toBe(`"--help" is no flag of the pack: ${USE}`);
+    expect(flags('--check', '--format', 'jpg', '--check').fault).toBe('--format is webp or png, not jpg');
+  });
+
+  it('a fault carries no folder and no check: whoever went on past it has nothing to pack into', () => {
+    for (const words of [['--src', 'a', '--out', 'b', '--check', '--help'], ['--out', 'b', '--src'], ['--check', '--check'], ['--src', 'a', '--format', 'jpg']]) {
+      const got = flags(...words);
+      expect(got.fault, words.join(' ')).not.toBeNull();
+      expect({ ...got, fault: null }, words.join(' ')).toEqual({ src: null, out: null, format: null, check: false, fault: null });
+    }
   });
 });
 

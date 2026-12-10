@@ -4,7 +4,7 @@
 //   npm run art -- --check           writes nothing; exit 0 only when what lies in public/assets/ is whole and
 //                                     was made from the sources as they are now
 //   --src <dir> --out <dir>           other folders (the test part: pipeline/art/test-part into out/work/)
-//   --format webp|png                 the sheets' file format (webp: lossless; PACK.md, the measure)
+//   --format webp|png                 the sheets' file format (webp: lossless; PACK.md, the measure); any other word is REFUSED, exit 2 (flagsOf)
 // The pack reads only the files a part.json names. It never reads a clock and no random number: the same
 // sources give the same bytes.
 import { createHash } from 'node:crypto';
@@ -726,16 +726,48 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes, read };
 }
 
+/** The flags of the command that take a word after them, each with what the word is. */
+const FLAG_WORDS = { src: 'a folder', out: 'a folder', format: 'webp or png' };
+
+/**
+ * The words typed after the command, read BEFORE anything is done: the folders, the format and whether it is
+ * the check. `fault` is null, or the first word that cannot be read, by name: a word that is no flag of the
+ * pack (the command took `--help` for nothing and PACKED: the sheets builder's slip of Dec 10, 2026; a
+ * mistyped `--check` wrote where a check was meant), a flag with no word after it (it fell back to the game's
+ * own folder), a flag twice, a format that is neither of the two. tests/world/sheets/pack-command.test.ts.
+ * @param {string[]} argv
+ * @returns {{ src: string | null, out: string | null, format: string | null, check: boolean, fault: string | null }}
+ */
+export function flagsOf(argv) {
+  const got = { src: 'assets-src', out: 'public/assets', format: 'webp', check: false, fault: null };
+  // a fault carries no folder: a caller that went on past it has nothing to pack into
+  const stop = (fault) => ({ src: null, out: null, format: null, check: false, fault });
+  const seen = new Set();
+  for (let i = 0; i < argv.length; i++) {
+    const word = argv[i];
+    const key = word.startsWith('--') ? word.slice(2) : '';
+    if (key !== 'check' && !Object.hasOwn(FLAG_WORDS, key)) return stop(`"${word}" is no flag of the pack: the flags are --check, --src <dir>, --out <dir> and --format webp|png`);
+    if (seen.has(key)) return stop(`--${key} stands twice`);
+    seen.add(key);
+    if (key === 'check') { got.check = true; continue; }
+    const value = argv[i + 1];
+    if (!value || value.startsWith('--')) return stop(`--${key} wants ${FLAG_WORDS[key]} after it`);
+    if (key === 'format' && value !== 'webp' && value !== 'png') return stop(`--format is webp or png, not ${value}`);
+    got[key] = value;
+    i += 1;
+  }
+  return got;
+}
+
 function main() {
-  const argv = process.argv.slice(2);
-  const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
-  const src = resolve(ROOT, opt('src', 'assets-src'));
-  const out = resolve(ROOT, opt('out', 'public/assets'));
-  const format = opt('format', 'webp');
+  const flags = flagsOf(process.argv.slice(2));
+  if (flags.fault !== null) { console.error(`pack: ${flags.fault}`); process.exit(2); }
+  const src = resolve(ROOT, flags.src);
+  const out = resolve(ROOT, flags.out);
+  const format = flags.format;
   // the list of the packs is the game's: written and held only for the game's own folder
   const list = out === resolve(ROOT, 'public/assets') && src === resolve(ROOT, 'assets-src') ? resolve(ROOT, LIST) : null;
-  if (format !== 'webp' && format !== 'png') { console.error(`pack: --format is webp or png, not ${format}`); process.exit(2); }
-  if (argv.includes('--check')) {
+  if (flags.check) {
     const r = checkAll({ src, out, list });
     for (const n of r.notes) console.warn(`pack --check: NOTE ${n}`);
     for (const f of r.faults) console.error(`pack --check: ${f}`);

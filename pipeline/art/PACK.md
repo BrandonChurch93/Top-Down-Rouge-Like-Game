@@ -21,7 +21,7 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | `python3 pipeline/art/items_proof.py` | the proof sheet of the item icons as they ship, under `assets-src/items/proof/` (no part of the game) |
 | `node pipeline/art/pictures.mjs --report` | writes nothing; a line a picture of the menus: its name, its size, its bytes in the file and once loaded |
 | `npm run art -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
-| `npm run art -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
+| `npm run art -- --format png` | sheets as PNG by Node alone (no Python); the game loads either. ANY OTHER WORD (`--help`, a flag typed wrong, a flag with no word after it, a flag twice) is REFUSED by name, exit 2, before anything is read or written: no flag is guessed (`flagsOf`; tests/world/sheets/pack-command.test.ts) |
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
 | `node src/world/sheets/dev/still.mjs` | packs the test part and stills it at the four windows into `pipeline/art/proof/`: on the sheets' own page and in the real level (`--seed`, `--at` seconds) |
 | `node pipeline/art/measure.mjs` | the measure of the texture format, below |
