@@ -684,6 +684,11 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     until(f, () => own(f).phase !== 'earned', 'the stagger ends');
     expect(f.state.clock.tick).toBe(end);
     expect(own(f).phase).toBe('opening');
+    // The stagger's opening runs into the loop's own: ONE stretch of open (the lead's en20 of Dec 9, 2026:
+    // "one bossOpen true at the start of a stretch of open and one false at its end, none between while
+    // state.boss.open stays true"): one true, on the stagger's first tick, and nothing on this tick.
+    expect(f.state.boss!.open).toBe(true);
+    expect(events(f, 'bossOpen').flatMap((e) => (e.type === 'bossOpen' && e.tick >= mark.endAt ? [[e.open, e.tick]] : []))).toEqual([[true, mark.endAt]]);
   });
 
   it('a mark that goes live on the hit\'s tick is live: its strike is played out, and the stagger begins on the tick after its last', () => {
