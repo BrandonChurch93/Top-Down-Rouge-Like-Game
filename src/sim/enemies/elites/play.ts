@@ -2165,9 +2165,12 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     };
     for (let at = 0; at < cards.length; at++) {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
-      // A card that comes after another waits until that one has been made once in this fight (`Card.after`).
+      // A card that comes after another waits until that one has been made once in this fight (`Card.after`);
+      // or, for a card that comes in its stead (`Card.instead`, the lead's ruling of Dec 9, 2026, 8:59 PM MT),
+      // until that one, never made, may not begin where the body stands: "where the first card's own When
+      // does not hold". Where it may, it has begun above: the cards are tried in the plan's order.
       const after = cards[at]!.after;
-      if (after !== null && !made(bag, cards, after)) continue;
+      if (after !== null && !made(bag, cards, after) && !(cards[at]!.instead && lockFor(after) === null)) continue;
       // The land's Fae Glamour before the card's own start (ENEMIES-elites.md l.438: "when Glamour Spear-Vault
       // comes due while his copy is fully formed, Huntsman reserves the attack place, validates a clear swept
       // body path, visible origin and legal Spear-Vault plus `EscapeGap` ... from the copy's spot ..., and

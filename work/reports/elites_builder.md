@@ -2,6 +2,52 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 57: four second cards come in the first card's stead where it was never made and may not begin (Dec 9, 2026, 9:16 PM MT, clock read)
+
+THE ORDER: the lead's third ruling (ld2j, 8:59 PM MT), whole in the entry below. ONE sha: this one.
+WHAT: src/sim/enemies/elites/cards.ts, `Card.instead`, true on four cards and no other: Belly Belch (l.185),
+Horn-Toss Fissure (l.251), X-Cleave Finish (l.383), Chain-Snare Orbit (l.450). src/sim/enemies/elites/play.ts,
+one line where a card is chosen: a card that waits on the first (`after`) and bears `instead` is let by where
+the first, never made, may not begin where the body stands. Nothing else: no number typed, no When changed
+("the rest of its own When" is the When as it stood: the Belch's wider ring counts from a Stampede's Recovery,
+and with none made the nearer ring is what is left). The Jarl's Drag (l.317), the Judicator's Cross (l.518,
+his arrival is the March) and Pack Snarl (l.119, as built: the lead's yes) do not bear it.
+
+PICK 1 (the ruling's "the first card's own When does not hold"; the first cards' When lines l.174, l.240,
+l.372, l.439 name the range, the "clear straight lane" and the "safe route"): the first card's When holds
+where the hand would let it begin by its place on that tick, all the hand asks of a card's place before the
+land's count of warnings (`lockFor`: range, lane, sight, clear ground, the shape whole in view of
+ENEMIES-behaviours.md l.37). So a first card that cannot begin for its lane or for the view does not hold the
+second back. It is the read `after` was built with for "where both cards hold, the first goes first": the hand
+tries the cards in the plan's order. To undo: ask the first card's `when` alone in `think`. Held for the lane
+by the test (the wall); for the view it is HELD BY NO TEST.
+WHAT FOLLOWS FROM IT, said plainly: for these four the gate lets the second card through on every tick the
+first has not begun on, made or not. `after` on them now says which card goes first and no more.
+PICK 2 (the lead: "yours"): the test's time limit, 60,000 ms, as before.
+
+MEASURED, each run alone and niced, on this sha's tree (Dec 9):
+- RED FIRST (9:05 PM): the test file as committed on the src of c1a20a16: 14 failed, 19 passed of 33 (the
+  entry below names the 14). On the cure (9:05 PM): 33 passed.
+- tsc exit 0 (9:05 PM). node tools/skips.mjs --check exit 0.
+- tests/sim/enemies/elites whole (9:05 to 9:06 PM): 60 files, 2782 passed, 1 skipped, 0 failed.
+- tests/lands/la3, la6, la7 and 13 other readers of the elites, the list of ELITES 56 (9:06 to 9:10 PM): 68
+  files, 1321 passed, 4 expected fail, 20 skipped, 0 failed.
+- tests/sim/enemies outside elites/ (9:10 to 9:15 PM): 140 files, 3071 passed, 1 todo, 0 failed.
+WHAT THE TEST SHOWS (the bed of one elite, the knight put tick by tick; ticks of the ride in brackets):
+- the knight at the feet from the first tick, no card made before, plain: Troll 6 Belches (2,160), Scarab-Guard
+  6 Fissures (1,920), Champion 6 X-Cleaves (1,824), Huntsman 6 Orbits (2,016); veteran: 6, 6, 6 and 5 (the
+  Huntsman's Inward Chain Snap lengthens his cast). Each first one on the ride's first tick, each next on the
+  tick its own cooldown is over. Before this sha: no card at all in each.
+- where both hold, no card made: the first card goes first, each of the four; and on a ride in from twice the
+  first card's range.
+- a wall across the first card's lane where both ranges hold: the second comes, each of the four.
+- the Alpha Dire Wolf, NOT CURED ("no cure now"): the knight 0.55 L of him from the first tick: no card in
+  2,568 ticks; riding in: 1 Lunge, 1 Snarl, then none.
+NOT RUN: a real loop or a bot's ride with one of the four elites; tests/lands/la2 (Land 2's elites bear none
+of these cards); the view at 1.00 for the bed (it is the bed's own, by name); tests/scenes, tests/capture
+beyond the two files of the list; the bots; the whole npm test; build. The stored rides: the entry above
+this one when they are played.
+
 ## ELITES 57, first half: the third ruling read, its failing test measured red (Dec 9, 2026, 9:12 PM MT, clock read)
 
 A record alone: no src and no test in this sha (the test and the cure come together in ONE sha, the entry

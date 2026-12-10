@@ -465,10 +465,31 @@ export interface Card {
    * the open stance of its Recovery; an elite with no card teaches nothing." Measured before it: a knight who
    * came in between two axes and kept at his feet met no card at all (./second-card-after-first.test.ts in
    * tests/sim/enemies/elites/). The end of the arrival is the host's word (`mayStart`: the grace is over), which
-   * the hand asks before any card begins. True on no other card: the six others built with `after` wait on the
-   * lead's word.
+   * the hand asks before any card begins. True on no other card: four of the others built with `after` come
+   * in the first card's stead (`instead`, his ruling of 8:59 PM MT).
    */
   arrives: boolean;
+  /**
+   * This card comes in the stead of the card it comes `after`, where that one was never made in this fight and
+   * may not begin where the body stands. THE LEAD'S RULING of Dec 9, 2026, 8:59 PM MT, "for the four second
+   * cards whose When names the rider (X-Cleave Finish l.383, Chain-Snare Orbit l.450, Belly Belch l.185,
+   * Horn-Toss Fissure l.251 of game-plan/ENEMIES-elites.md): from the end of the arrival, where the first card
+   * has never been made in this fight and the first card's own When does not hold, the second card comes when
+   * the rest of its own When holds and its Cooldown is over; where the first card's When holds, the first goes
+   * first. No number invented." Measured before it: a knight already nearer than the first card's least range
+   * when the arrival ended met no card at all of these four elites (./second-card-after-first.test.ts in
+   * tests/sim/enemies/elites/). True on those four and no other: the Jarl's Drag (l.317) has "no such knight"
+   * (his Cleave names no least range), the Judicator's Cross has his arrival (`arrives`), and Pack Snarl
+   * (l.119) is as built, "no cure now".
+   * PICK (the ruling's "the first card's own When does not hold"; the first cards' When lines, l.174, l.240,
+   * l.372, l.439, name the range, the "clear straight lane" and the "safe route"): the first card's When holds
+   * where the hand would let it begin by its place on this tick, all it asks of a card's place before the
+   * land's count of warnings (./play.ts, `lockFor`: its range, its lane, its sight, its clear ground, its shape
+   * whole in view, ENEMIES-behaviours.md l.37), as "where both cards hold, the first goes first" was built for
+   * `after`: the hand tries the cards in the plan's order. So a first card that could not begin for its lane
+   * or the view does not hold the second back. To undo: ask the first card's `when` alone in `think`.
+   */
+  instead: boolean;
   /** The check before a next act; null ends the chain. */
   again(look: Look): Lock | null;
   /** A link into the body's other card when the strike ends and the rider is within `within` L. */
@@ -632,6 +653,7 @@ interface CardInit {
   when(look: Look): Lock | null;
   after?: number;
   arrives?: boolean;
+  instead?: boolean;
   again?(look: Look): Lock | null;
   chain?: { to: number; rest: number; within: number };
   summon?: Summon;
@@ -662,7 +684,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? c.acts.some((a) => a.marks.some((m) => m.cls !== null)), glamour: c.glamour ?? false,
-      when: c.when, after: c.after ?? null, arrives: c.arrives ?? false, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
+      when: c.when, after: c.after ?? null, arrives: c.arrives ?? false, instead: c.instead ?? false, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
       ...(c.clear ? { clear: c.clear } : {}),
     });
   };
@@ -997,8 +1019,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         marks: [mark({ form: 'disk', cls: cls(b), clip: WALLS, tell: ticks(n('tell_s')), live: IMPACT, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       // l.185: within range_L as the Stampede's Recovery ends, or inside near_L once the Stampede has been made
-      // ("while Stampede is on cooldown" as the lead ruled the word, `Card.after`: after the first card).
-      after: 0,
+      // ("while Stampede is on cooldown" as the lead ruled the word, `Card.after`: after the first card). With no
+      // Stampede ever made and none that may begin, "the rest of its own When" is the nearer ring (`Card.instead`):
+      // the wider one counts from a Stampede's Recovery (`fresh`), and there was none.
+      after: 0, instead: true,
       when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || look.d <= n('near_L') ? look.lock() : null),
     });
   }
@@ -1110,8 +1134,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'strip', cls: cls(f), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => strip(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')) })],
       }],
-      // l.251, "while Lance-Charge is on cooldown": once the Lance-Charge has been made (`Card.after`).
-      after: 0,
+      // l.251, "while Lance-Charge is on cooldown": once the Lance-Charge has been made (`Card.after`), or in
+      // its stead where it was never made and may not begin (`Card.instead`).
+      after: 0, instead: true,
       when: (look) => (inRange(f, look) ? look.lock() : null),
     });
   }
@@ -1268,8 +1293,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       waits: t ? ['the ring\'s skip on an arena clear (l.390)'] : [],
       acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
       // l.383, "fires standalone when rider is inside 2.20 L while Rush is on cooldown": once the Rush has been
-      // made (`Card.after`). The chain from the Rush's stop is the Rush's own (`chain`) and asks nothing here.
-      after: 0,
+      // made (`Card.after`), or in its stead where it was never made and may not begin (`Card.instead`). The
+      // chain from the Rush's stop is the Rush's own (`chain`) and asks nothing here.
+      after: 0, instead: true,
       when: (look) => (look.d <= m('range_L') ? look.lock() : null),
     });
   }
@@ -1347,8 +1373,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         marks: [mark({ form: 'donut', cls: cls(o), clip: WALLS, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: { kind: 'ring', x: l.ox, y: l.oy, rInner: n('inner_L'), rOuter: n('reach_L') }, motion: STAND }) })],
       }, ...inward],
       // l.450, "after Glamour Spear-Vault or while Spear-Vault is on cooldown": once the Spear-Vault has been
-      // made (`Card.after`, the lead's ruling).
-      after: 0,
+      // made (`Card.after`, the lead's ruling), or in its stead where it was never made and may not begin
+      // (`Card.instead`).
+      after: 0, instead: true,
       when: (look) => (look.d <= n('range_L') ? look.lock() : null),
     });
   }

@@ -25,6 +25,15 @@
 // arrival." Of the six other cards: "the same measure ...: one line each to me, no cure before my word".
 // On this bed the body may begin a card from the first tick (its host says so: `may`): the arrival is over.
 //
+// HIS THIRD RULING (Dec 9, 2026, 8:59 PM MT), on the measure this file made of the others (a knight at the feet
+// before the first card was made: no card at all), "for the four second cards whose When names the rider
+// (X-Cleave Finish l.383, Chain-Snare Orbit l.450, Belly Belch l.185, Horn-Toss Fissure l.251 of
+// game-plan/ENEMIES-elites.md): from the end of the arrival, where the first card has never been made in this
+// fight and the first card's own When does not hold, the second card comes when the rest of its own When holds
+// and its Cooldown is over; where the first card's When holds, the first goes first. No number invented." And:
+// "Frost Giant Jarl: nothing (no such knight). Alpha Dire Wolf: a knight inside the Lunge's least range (1.10 L,
+// l.108) meets no card; no cure now; a row to the keeper with your measure ... for a play review."
+//
 // Every place and time below is made of the cards' own numbers, read by their keys; the rides are hand set on
 // the bed of one elite (./bed.ts), the rider put where the test says tick by tick.
 import { describe, expect, it } from 'vitest';
@@ -61,6 +70,11 @@ const FOLLOWERS: readonly { elite: string; first: string; second: string; line: 
   { elite: 'Judicator of the Gate', first: 'Cardinal Bastion March, Judicator of the Gate', second: 'Judgement Halberd-Cross, Judicator of the Gate', line: 518 },
 ];
 const JUDICATOR = FOLLOWERS.find((f) => f.elite === 'Judicator of the Gate')!;
+/** The four of the third ruling, by their plan lines: the second card comes in the first's stead where the first was never made and its own When does not hold. */
+const FREED_LINES: readonly number[] = [185, 251, 383, 450];
+const FREED = FOLLOWERS.filter((f) => FREED_LINES.includes(f.line));
+/** How far a card's own When reaches with no word of the first card in it: the Belch's nearer ring (l.185, "closes inside"), else its range. */
+const reach = (heading: string): number => eliteNumber(heading, eliteHas(heading, 'near_L') ? 'near_L' : 'range_L');
 
 /** The least range a card names ("Rider within 1.20 to 3.40 L": `rangeFrom_L`), or none: it reaches his feet. */
 const least = (heading: string): number => (eliteHas(heading, 'rangeFrom_L') ? eliteNumber(heading, 'rangeFrom_L') : 0);
@@ -275,17 +289,117 @@ describe('a second card "after" the first: once the first has been made in this 
   }, LIMIT_MS);
 
   /**
-   * THE SAME MEASURE FOR THE OTHER CARDS BUILT WITH THE WORD (the lead, 7:58 PM: "one line each to me, no cure
-   * before my word"). Twice for each elite whose first card names a least range its second reaches inside of:
-   * (a) the knight at the body's feet from the first tick, no card made before (the body arrived on him);
-   * (b) the knight comes in at his own speed along the ground's x from twice the first card's range to the
-   * feet and keeps there. Held of each ride, as the first ruling stands for these six: no second card begins
-   * before the first was made. What each ride showed is said in the log.
+   * THE THIRD RULING, the four: a knight at the body's feet from the end of the arrival (nearer than the first
+   * card's least range, no nearer than the second's), no card made before. There the first card's own When
+   * does not hold, so the second comes, and again each time its own cooldown is over; no first card begins.
+   * Before the ruling this knight met no card at all (the measure of 8:14 PM MT: 1,824 to 2,160 ticks).
    */
-  it('MEASURE, the other cards built with the word: a knight at the feet before the first card was made; no second card begins before the first was made', () => {
+  for (const f of FREED) {
+    for (const veteran of [false, true]) {
+      it(`${f.elite}${veteran ? ', a veteran' : ''}, a knight inside the least range of ${f.first.split(',')[0]} from the end of the arrival, no card made before, meets ${f.second.split(',')[0]} (l.${f.line}), and again when its own cooldown is over`, () => {
+        const bed = makeEliteBed(f.elite, false, veteran);
+        const first = at(bed, f.first);
+        const second = at(bed, f.second);
+        expect(least(f.first), `${f.first} names a least range the second card reaches inside of`).toBeGreaterThan(least(f.second));
+        const watch = watchOf(bed);
+        const feet: Vec = { x: half(least(f.first) + least(f.second)), y: 0 };
+        const ticks = long(bed);
+        for (let i = 0; i < ticks; i++) {
+          beside(bed, feet);
+          bed.step(1, watch.note);
+        }
+        const seconds = watch.casts.filter((c) => c.card === second);
+        console.log(`MEASURE, ${f.elite}${veteran ? ' (veteran)' : ''}, the knight ${feet.x} L of him from the first tick: ${seconds.length} ${f.second.split(',')[0]}, ${watch.casts.length} cards in all in ${ticks} ticks; begun on ticks ${seconds.map((c) => c.began).join(', ')}`);
+        expect(watch.casts.filter((c) => c.card === first).map((c) => c.began), `${f.first} begun inside its least range`).toEqual([]);
+        expect(seconds.length, `${f.second} begun with no ${f.first.split(',')[0]} ever made`).toBeGreaterThan(1);
+        expect(watch.casts.map((c) => c.card), 'every card of the ride is the second').toEqual(watch.casts.map(() => second));
+        // "Its Cooldown is over": each next one begins on the tick the cooldown of the one before it is over, and
+        // not a tick later: nothing else holds it.
+        const cooldown = bed.cards[second]!.cooldown;
+        const gaps = seconds.slice(1).map((c, i) => c.began - seconds[i]!.ended);
+        expect(gaps, `the ticks from one ${f.second.split(',')[0]}'s end to the next`).toEqual(gaps.map(() => cooldown));
+        // From the end of the arrival: the first begins on the ride's first tick.
+        expect(seconds[0]!.began, 'the tick the first one begins, after the ride\'s first step').toBe(bed.state.clock.tick - ticks + 1);
+      }, LIMIT_MS);
+    }
+
+    it(`${f.elite}, "where the first card's When holds, the first goes first": a knight where both hold, no card made before, meets ${f.first.split(',')[0]} first; and so does one who rides in through its range to the feet`, () => {
+      // Where both hold, on the ground's x.
+      {
+        const bed = makeEliteBed(f.elite);
+        const watch = watchOf(bed);
+        const far = Math.min(eliteNumber(f.first, 'range_L'), reach(f.second));
+        expect(far, 'the second card reaches inside the first card\'s range').toBeGreaterThan(least(f.first));
+        const both: Vec = { x: half(least(f.first) + far), y: 0 };
+        ride(bed, watch, () => beside(bed, both), () => watch.casts.length === 0, 'a card begins');
+        expect(bed.cards[watch.casts[0]!.card]!.heading, 'the card that begins where both hold').toBe(f.first);
+      }
+      // Riding in at the knight's own speed from twice the first card's range to the feet, and keeping there.
+      {
+        const bed = makeEliteBed(f.elite);
+        const second = at(bed, f.second);
+        const watch = watchOf(bed);
+        const feet = half(least(f.first) + least(f.second));
+        const stride = bed.data.number('knight_ride_speed_L_s') / bed.data.stepHz;
+        let d = eliteNumber(f.first, 'range_L') + eliteNumber(f.first, 'range_L');
+        const ticks = long(bed);
+        for (let i = 0; i < ticks; i++) {
+          d = Math.max(feet, d - stride);
+          beside(bed, { x: d, y: 0 });
+          bed.step(1, watch.note);
+        }
+        expect(bed.cards[watch.casts[0]!.card]!.heading, 'the first card he meets on the way in').toBe(f.first);
+        expect(watch.casts.filter((c) => c.card === second).length, `${f.second} at the feet after it`).toBeGreaterThan(1);
+      }
+    }, LIMIT_MS);
+
+    /**
+     * "The first card's own When does not hold" for its lane as for its range (its When line names both: "with
+     * clear straight lane", l.174, l.240, l.372, l.439): a knight where both ranges hold with a wall across
+     * the first card's lane, no card made before, meets the second.
+     */
+    it(`${f.elite}, a knight where both ranges hold with a wall across the lane of ${f.first.split(',')[0]}, no card made before, meets ${f.second.split(',')[0]}`, () => {
+      const bed = makeEliteBed(f.elite);
+      const first = at(bed, f.first);
+      const second = at(bed, f.second);
+      const watch = watchOf(bed);
+      const far = Math.min(eliteNumber(f.first, 'range_L'), reach(f.second));
+      const both: Vec = { x: half(least(f.first) + far), y: 0 };
+      expect(bed.cards[first]!.acts[0]!.rush, 'the first card rushes farther than half the way to this knight').toBeGreaterThan(half(both.x));
+      // The wall: half way between the body and the knight on the ground's x, kept there as the body steps.
+      const ticks = long(bed);
+      for (let i = 0; i < ticks; i++) {
+        beside(bed, both);
+        bed.wall = bed.e.pos.x + half(both.x);
+        bed.step(1, watch.note);
+      }
+      expect(watch.casts.filter((c) => c.card === first).map((c) => c.began), `${f.first} begun into the wall`).toEqual([]);
+      expect(watch.casts.filter((c) => c.card === second).length, `${f.second} begun with no ${f.first.split(',')[0]} ever made`).toBeGreaterThan(1);
+    }, LIMIT_MS);
+  }
+
+  it('the second card comes in the first card\'s stead for those four alone: not for the Jarl\'s Drag (l.317, no such knight), nor the Judicator\'s Cross (his arrival is the March), nor Pack Snarl (l.119)', () => {
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(JUDICATOR.elite, false, veteran);
+      const all = eliteCards(bed.ctx.ticks, bed.data.stepHz, veteran);
+      expect(all.filter((c) => c.instead).map((c) => c.heading).sort()).toEqual(FREED.map((f) => f.second).sort());
+      for (const c of all.filter((o) => o.instead)) expect(c.after, `${c.heading} names the card it comes in the stead of`).not.toBeNull();
+    }
+  }, LIMIT_MS);
+
+  /**
+   * THE ALPHA DIRE WOLF, MEASURED AND NOT CURED (the lead, 8:59 PM MT: "a knight inside the Lunge's least range
+   * (1.10 L, l.108) meets no card; no cure now; a row to the keeper with your measure ... for a play review").
+   * (a) the knight at the body's feet from the first tick, a regular beside the Alpha to link; (b) the knight
+   * comes in at his own speed along the ground's x from twice the Lunge's range to the feet and keeps there.
+   * Held of each ride, as the Snarl stands as built: no Snarl begins before a Lunge was made. What each ride
+   * showed is said in the log.
+   */
+  it('MEASURE, the Alpha Dire Wolf (l.108, l.119): a knight at the feet before the Lunge was made; no Pack Snarl begins before a Lunge was made', () => {
     const early: string[] = [];
     const said: string[] = [];
-    for (const f of [SNARL, ...FOLLOWERS].filter((o) => o !== JUDICATOR && least(o.first) > least(o.second))) {
+    for (const f of [SNARL]) {
+      expect(least(f.first), 'the Lunge names a least range').toBeGreaterThan(least(f.second));
       for (const comes of [false, true]) {
         const bed = makeEliteBed(f.elite);
         const first = at(bed, f.first);
@@ -310,7 +424,7 @@ describe('a second card "after" the first: once the first has been made in this 
         for (const c of seconds) if (c.began < made && !firsts.some((m) => m.began < c.began)) early.push(`${f.second}: begun on tick ${c.began}, no ${f.first} made`);
       }
     }
-    console.log(`MEASURE, the other cards built with the word:\n  ${said.join('\n  ')}`);
+    console.log(`MEASURE, the Alpha Dire Wolf:\n  ${said.join('\n  ')}`);
     expect(early).toEqual([]);
   }, LIMIT_MS);
 
@@ -365,15 +479,17 @@ describe('a second card "after" the first: once the first has been made in this 
   /**
    * "Health and attack cooldown remainder are preserved" (l.19): a body that leaves at a boss's warning and
    * comes back. A first card made before it left is still made when it is back, its cooldown over or not; one
-   * never made is still never made: "in this fight" is the elite's whole time on the field. Held on the Dread
-   * Champion (l.383), whose arrival is no card; and on the Judicator, whose arrival is the March once made, so
-   * his Cross comes after the return with no March ever made.
+   * never made is still never made: "in this fight" is the elite's whole time on the field (the hand's note of
+   * its cooldown stays unset). Held on the Dread Champion (l.383), whose arrival is no card: at his feet the
+   * Rush's own When does not hold, so by the third ruling his X-Cleave comes there all the same; and on the
+   * Judicator, whose arrival is the March once made, so his Cross comes after the return with no March ever made.
    */
   const CHAMPION = FOLLOWERS.find((f) => f.elite === 'Dread Champion')!;
   for (const f of [CHAMPION, JUDICATOR]) {
-    it(`${f.elite} leaves and returns, the knight then at his feet: the first card made before he left frees ${f.second.split(',')[0]} after; never made, ${f === JUDICATOR ? 'his arrival still frees it' : 'it frees nothing'}`, () => {
+    it(`${f.elite} leaves and returns, the knight then at his feet: ${f.second.split(',')[0]} comes after the return, the first card made before he left or never made (${f === JUDICATOR ? 'his arrival is the March once made' : 'at his feet the first card\'s own When does not hold'}); a first card never made is still never made when he is back`, () => {
       for (const madeBefore of [true, false]) {
         const bed = makeEliteBed(f.elite);
+        const first = at(bed, f.first);
         const second = at(bed, f.second);
         const n = (key: string): number => eliteNumber(f.first, key);
         const watch = watchOf(bed);
@@ -398,12 +514,10 @@ describe('a second card "after" the first: once the first has been made in this 
           bed.step(1, watch.note);
         }
         const after = watch.casts.slice(before);
-        if (madeBefore || f === JUDICATOR) {
-          expect(after.filter((c) => c.card === second).length, `${f.second} after the return, the first card ${madeBefore ? 'made before' : 'never made'}`).toBeGreaterThan(1);
-          expect(after.filter((c) => c.card !== second).map((c) => c.began), 'and no other card at his feet').toEqual([]);
-        } else {
-          expect(after.map((c) => c.card), 'cards after the return, the first card never made').toEqual([]);
-        }
+        // The hand's note of the first card's cooldown: unset (the clock's first tick) for one never made.
+        if (!madeBefore) expect(bed.bag().cds[first], 'the first card\'s cooldown after the return, never made').toBe(0);
+        expect(after.filter((c) => c.card === second).length, `${f.second} after the return, the first card ${madeBefore ? 'made before' : 'never made'}`).toBeGreaterThan(1);
+        expect(after.filter((c) => c.card !== second).map((c) => c.began), 'and no other card at his feet').toEqual([]);
       }
     }, LIMIT_MS);
   }
