@@ -39,8 +39,9 @@
 // knight is in the picture on every step a banner is; AND NO STEP OF A WARNING HAS THE KNIGHT OR A DANGER MARK
 // UNDER THE BANNER.
 // SAID AND NOT HELD (measures for the hand-in, printed): the steps of a warning with a danger mark in the picture at
-// all (so that a zero is known to be of a ride with marks or of one without); the least room between the banner and
-// the knight's box, in px.
+// all, and the steps of a warning and of the whole ride on which the rules hold a hazard that is not spent (so that
+// a zero is known to be of a ride with marks or of one without); the least room between the banner and the
+// knight's box, in px.
 // NOT READ HERE: the picture's shake (the drawing's own, laid about the same camera); the red edge of the warning
 // (no part of the banner); the border's marks, which the app lays and not the scene (src/ui/border-danger.ts);
 // the HUD's top left and the Pause button, the two other things of l.955, which are the screens' own.
@@ -53,7 +54,7 @@ import { drawnHeightL } from '../../../src/scenes/level/bodies';
 import { boxInPaintedMark, isEventMark, isThinningMark } from '../../../src/scenes/level/in-mark';
 import { SceneModel, STANDS_AT } from '../../../src/scenes/level/model';
 import { firstRideStart } from '../../../src/sim/contract/index';
-import type { BossStage, InputEvent, RunStart } from '../../../src/sim/contract/index';
+import type { BossStage, Hazard, InputEvent, RunStart } from '../../../src/sim/contract/index';
 import { LIVE_SCREENS } from '../../../src/ui/flow';
 import { REGISTER_FILE, readRegister } from '../../../src/ui/kit-register';
 import type { Rect } from '../../../src/ui/window-rule';
@@ -66,6 +67,8 @@ import { READS_FILES_MS, ridePatience } from '../../ui/fit/patience';
 const BANNER = 'banner.danger';
 /** The stage of a fight that is its warning, by the contract's word (src/sim/contract/types.ts, BossStage; src/ui/flow.ts reads the same). */
 const WARNING: BossStage = 'warning';
+/** The phase of a hazard that is over, by the contract's word (src/sim/contract/types.ts, Hazard.phase). */
+const SPENT: Hazard['phase'] = 'spent';
 const { register: kit } = readRegister(JSON.parse(readFileSync(REGISTER_FILE, 'utf8')));
 /** The plates a warning is laid on: the banner, and the taller one its own row of the register names for one line more. */
 const PLATES: readonly string[] = [BANNER, ...(kit.parts[BANNER]?.words?.taller !== undefined ? [kit.parts[BANNER].words.taller] : [])];
@@ -101,6 +104,8 @@ interface Told {
   warningSteps: number; warnings: { from: number; steps: number; screen: string }[]; bannerSteps: number; liveSteps: number; plates: Record<string, number>; screens: Record<string, number>;
   /** The warning's steps with the knight in the picture's list; with a danger mark in it at all; the marks seen on them (mark-steps), by sort. */
   knightSteps: number; withMark: number; hazardsSeen: number; eventsSeen: number;
+  /** Said: the steps on which the rules hold a hazard that is not spent (State.hazards), over the whole ride and over the warnings. */
+  rideHazardSteps: number; warningHazardSteps: number;
   /** THE COUNT: the warning's steps the knight lies under the banner; a hazard's mark does; an event's mark does. And the first of them. */
   knightUnder: number; hazardUnder: number; eventUnder: number; first: Under[];
   /** Said: the least room between the banner and the knight's box over the warnings, in px of the window (null: no banner met a knight's step). */
@@ -115,7 +120,7 @@ function played(window: string, ride: Stored): Told {
   const model = new SceneModel();
   model.setScreen(lay.widthPx, lay.heightPx);
   core.onStep = (state, events) => { model.tick(state, events); };
-  const told: Told = { steps: 0, sameData: core.replay()?.dataHash === ride.dataHash, ended: '', warningSteps: 0, warnings: [], bannerSteps: 0, liveSteps: 0, plates: {}, screens: {}, knightSteps: 0, withMark: 0, hazardsSeen: 0, eventsSeen: 0, knightUnder: 0, hazardUnder: 0, eventUnder: 0, first: [], leastRoomPx: null };
+  const told: Told = { steps: 0, sameData: core.replay()?.dataHash === ride.dataHash, ended: '', warningSteps: 0, warnings: [], bannerSteps: 0, liveSteps: 0, plates: {}, screens: {}, knightSteps: 0, withMark: 0, hazardsSeen: 0, eventsSeen: 0, rideHazardSteps: 0, warningHazardSteps: 0, knightUnder: 0, hazardUnder: 0, eventUnder: 0, first: [], leastRoomPx: null };
   const fault = (u: Under): void => { if (told.first.length < PRINTED) told.first.push(u); };
   let last = -1;
   for (let n = 0; n < ride.steps; n++) {
@@ -123,7 +128,10 @@ function played(window: string, ride: Stored): Told {
     told.steps++;
     const state = core.state();
     if (state === null) break;
+    const held = state.hazards.some((h) => h.phase !== SPENT);
+    if (held) told.rideHazardSteps++;
     if (state.boss === null || state.boss.stage !== WARNING) continue;
+    if (held) told.warningHazardSteps++;
     const shown = core.screen().id;
     told.warningSteps++;
     told.screens[shown] = (told.screens[shown] ?? 0) + 1;
