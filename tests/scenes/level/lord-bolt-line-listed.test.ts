@@ -20,13 +20,23 @@
 // capsule, a mark of GROUND_AND_SHOT; no word of whether it moves): an item of the kind `shot` at the
 // capsule's first end, on every live tick, beside the ground. NOT SEEN on a page by me: what the painter
 // makes of that item is not looked at here.
-// A line whose shape moves in its live window (a moving front) is printed and not judged: its shot is listed
-// and where it should lie is its owner's.
+// A line whose shape moves in its live window (a moving front) is printed, and where its shot should lie is
+// its owner's.
+//
+// THE CURE (footprint.ts, isWholeLine; lent with the row by the scene's builder, Dec 10, 2026, 8:59 AM MT)
+// reads the two shapes of the tick alone: a hazard whose shape that hurts is its whole told line (the lane
+// of its mark, end to end) is ground alone. HELD here beside it, on the same rides, with the test's own
+// arithmetic of the two shapes:
+//  - a line that stands still is the whole told line on every live tick (so the cure's reading names every
+//    line the pick names);
+//  - a line that moves keeps its shot on every tick its shape is NOT the whole told line, and has none on a
+//    tick it is (the Queen's Mirror Court, game-plan/ENEMIES-lords.md l.578: "stays live until 0.45 s after
+//    the strike ends", the ribbon's run over), so the cure takes no shot from a front that travels.
 // No number of the game is typed: the rides' length, distance and turn are the test's own, as in
 // tests/sim/boss/lords/lane-marks.test.ts, whose rides these are.
 import { describe, expect, it, vi } from 'vitest';
 import type { Hazard } from '../../../src/sim/contract/index';
-import { GROUND_AND_SHOT } from '../../../src/scenes/level/footprint';
+import { GROUND_AND_SHOT, laneOf } from '../../../src/scenes/level/footprint';
 import { enter, kit, lordFixture, rideRound, tick, toPhase } from '../../sim/boss/lords/helpers';
 import { modelLessEdges } from './less-edges';
 import { copy } from './run';
@@ -54,11 +64,27 @@ interface Line {
   groundOff: number;
   /** The ticks on which a shot of it was listed. */
   shots: number;
+  /** The ticks on which its shape that hurts was the whole told line, and of those the ticks with a shot. */
+  whole: number;
+  wholeShots: number;
   once: boolean;
   mark: string;
 }
 
 const placeOf = (h: Hazard): string => JSON.stringify(h.shape);
+
+/** How near two places lie to be one in this test's own reading of two shapes, in L: of the arithmetic alone. */
+const HAIR = 1e-6;
+/** Whether the shape that hurts is the lane of the mark's shape end to end, either end first: the test's own reading. */
+function wholeLine(h: Hazard): boolean {
+  const lane = laneOf(h.mark!.shape);
+  const s = h.shape;
+  if (lane === null || s.kind !== 'capsule') return false;
+  const far = (ax: number, ay: number, bx: number, by: number): number => Math.hypot(ax - bx, ay - by);
+  const asLaid = far(lane.x0, lane.y0, s.x0, s.y0) + far(lane.x1, lane.y1, s.x1, s.y1);
+  const turned = far(lane.x0, lane.y0, s.x1, s.y1) + far(lane.x1, lane.y1, s.x0, s.y0);
+  return Math.abs(lane.r - s.r) <= HAIR && Math.min(asLaid, turned) <= HAIR;
+}
 
 const rides = new Map<number, Line[]>();
 /** The ride of a land, played once: every live line of the lord with what the scene listed of it. */
@@ -82,13 +108,17 @@ function rideOf(land: number): Line[] {
       if (live.length === 0) continue;
       const list = copy(model.list(f.state, 0));
       for (const h of live) {
-        const line = lines.get(h.id) ?? { card: h.attack, live: 0, places: new Set<string>(), groundOff: 0, shots: 0, once: h.once, mark: h.mark!.shape.kind };
+        const line = lines.get(h.id) ?? { card: h.attack, live: 0, places: new Set<string>(), groundOff: 0, shots: 0, whole: 0, wholeShots: 0, once: h.once, mark: h.mark!.shape.kind };
         lines.set(h.id, line);
         line.live += 1;
         line.places.add(placeOf(h));
         const ground = list.filter((it) => it.id === h.id && it.kind === 'hazard');
         if (ground.length !== 1 || ground[0]!.mark !== h.mark!.kind || ground[0]!.form !== 'live') line.groundOff += 1;
-        if (list.some((it) => it.id === h.id && it.kind === 'shot')) line.shots += 1;
+        const shot = list.some((it) => it.id === h.id && it.kind === 'shot');
+        const whole = wholeLine(h);
+        if (shot) line.shots += 1;
+        if (whole) line.whole += 1;
+        if (whole && shot) line.wholeShots += 1;
       }
     }
   }
@@ -106,7 +136,7 @@ function byCard(lines: Line[]): string[] {
   for (const l of lines) cards.set(l.card, [...(cards.get(l.card) ?? []), l]);
   return [...cards].map(([card, ls]) => {
     const sum = (of: (l: Line) => number): number => ls.reduce((n, l) => n + of(l), 0);
-    return `${card}: ${ls.length} lines (${ls.filter(stands).length} that stand still), live on ${sum((l) => l.live)} ticks, a shot listed on ${sum((l) => l.shots)} of them`;
+    return `${card}: ${ls.length} lines (${ls.filter(stands).length} that stand still), live on ${sum((l) => l.live)} ticks, the whole told line on ${sum((l) => l.whole)} of them, a shot listed on ${sum((l) => l.shots)} of them`;
   });
 }
 
@@ -128,5 +158,20 @@ describe('a lord\'s live bolt line in the scene\'s list (the row O825; footprint
   it.each(LANDS)('land %i: a bolt line whose shape that hurts stands still for its whole live window is no shot (no disk flies: nothing of it is listed over the bodies)', (land) => {
     const still = rideOf(land).filter(stands);
     expect(byCard(still.filter((l) => l.shots > 0))).toEqual([]);
+  });
+
+  it.each(LANDS)('land %i: a line that stands still is the whole told line on every live tick (what the cure reads names every line the pick names)', (land) => {
+    expect(byCard(rideOf(land).filter((l) => stands(l) && l.whole !== l.live))).toEqual([]);
+  });
+
+  it.each(LANDS)('land %i: a line that moves keeps its shot on every tick its shape is not the whole told line, and has none on a tick it is', (land) => {
+    const moving = rideOf(land).filter((l) => l.live > 1 && !stands(l));
+    expect(byCard(moving.filter((l) => l.wholeShots > 0 || l.shots !== l.live - l.whole))).toEqual([]);
+  });
+
+  it('the rides hold a line that moves and is not the whole told line, with its shot: the hold above is no empty one', () => {
+    const moving = LANDS.flatMap((land) => rideOf(land)).filter((l) => l.live > 1 && !stands(l));
+    expect(moving.filter((l) => l.shots > 0 && l.whole < l.live).length).toBeGreaterThan(0);
+    expect(moving.filter((l) => l.whole > 0).length).toBeGreaterThan(0);
   });
 });
