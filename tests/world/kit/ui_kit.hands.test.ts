@@ -25,7 +25,7 @@
 // its waiter holds it, and the table of a ride's base counts it and names it on no list.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
@@ -181,11 +181,42 @@ describe('the four pieces of the hands, each a working picture not approved: the
     expect(NAMES.filter((n) => list[n] !== undefined)).toEqual(['ribbon.card']);
   });
 
+  // THE HANDS' OWN SCRIPTS. Two of the four read an APPROVED PICTURE to make their piece again, and a sparse tree
+  // holds it only where it was told to (the lead's rule: no clone checks out references/ whole): there the script
+  // stops for the lack of the file, which is no fault of the piece. So the two stand in a test of their own, not
+  // ridden where the tree does not hold what they read (the second screens helper's finding of Dec 9, 2026, 7:07 PM
+  // MT: RED in his clone; its output in assets-src/ui-kit/red/); the two that read the kit's own files always run.
   const pillow = spawnSync('python3', ['-c', 'import PIL, numpy, scipy'], { encoding: 'utf8' }).status === 0;
-  it.skipIf(!pillow)('each hand\'s own script finds his picture what it makes now, where python3 with Pillow answers', { timeout: MAKES_MS }, () => {
-    for (const name of NAMES) for (const [script, ...words] of HANDS[name].checks) {
+  /** The folders a hand's script looks in for an approved picture his record names by its name alone (assets-src/ui-ribbon-card/make.py, `APPROVED`). */
+  const APPROVED_IN = ['references/approved', 'out/work/approved'];
+  /** The approved pictures a hand's script reads, by the hand's own record of them: each picture as the places it may lie in. A hand not named here reads the kit's own files alone. */
+  const READS: Partial<Record<Name, () => string[][]>> = {
+    'panel.frame': () => [[(JSON.parse(readFileSync(join(ROOT, HANDS['panel.frame'].folder, 'make.json'), 'utf8')) as { source: { file: string } }).source.file]],
+    'ribbon.card': () => Object.values((JSON.parse(readFileSync(join(ROOT, HANDS['ribbon.card'].folder, HANDS['ribbon.card'].record), 'utf8')) as { approved: Record<string, { file: string }> }).approved).map((row) => APPROVED_IN.map((folder) => `${folder}/${row.file}`)),
+  };
+  const ofApproved = NAMES.filter((n) => READS[n] !== undefined);
+  const inTree = ofApproved.every((n) => READS[n]!().every((places) => places.some((place) => existsSync(join(ROOT, place)))));
+  const finds = (names: Name[]): void => {
+    for (const name of names) for (const [script, ...words] of HANDS[name].checks) {
       const ran = spawnSync('python3', [join(ROOT, HANDS[name].folder, script), ...words], { encoding: 'utf8', cwd: ROOT, env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
       expect(ran.status, `${name}: ${ran.stdout}${ran.stderr}`).toBe(0);
     }
+  };
+
+  it('the records of the hands whose scripts read an approved picture name it, each by a path of its own', () => {
+    expect(ofApproved.length).toBeGreaterThan(0);
+    for (const name of ofApproved) {
+      const pictures = READS[name]!();
+      expect(pictures.length, name).toBeGreaterThan(0);
+      for (const places of pictures) for (const place of places) expect(place, name).toMatch(/\.png$/);
+    }
+  });
+
+  it.skipIf(!pillow)('each hand\'s own script that reads the kit\'s files alone finds his picture what it makes now, where python3 with Pillow answers', { timeout: MAKES_MS }, () => {
+    finds(NAMES.filter((n) => READS[n] === undefined));
+  });
+
+  it.skipIf(!pillow || !inTree)('each hand\'s own script that reads an approved picture finds his picture what it makes now, where python3 with Pillow answers and the tree holds that picture', { timeout: MAKES_MS }, () => {
+    finds(ofApproved);
   });
 });
