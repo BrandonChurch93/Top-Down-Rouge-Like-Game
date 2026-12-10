@@ -21,6 +21,8 @@
 // length as a way (hx, hy) and its half width (w) as well. A ride whose starter is a FUSION dies where a chest
 // draws the fusion a rank (src/sim/cards/pool.ts: a fusion is no base weapon of the catalogue): the script says
 // the step it died on, and the ride is made again with --until one step before it.
+// A shape that says a word of what it is (WeaponShape.what: the Stormward Snares' bolt says `bolt`, its snares say none:
+// assets-src/fx-snare/stormward_moments.py) is written with the word; a shape that says none is written as it ever was.
 // No number of the game is typed here: every size is read from the state.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { args, at, config } from '../../tools/lib.mjs';
@@ -128,7 +130,7 @@ try {
         if (h.phase === 'spent' || h.effect !== undefined || (h.mark && NOT_A_DANGER.has(h.mark.kind))) continue;
         if (inShape(h.shape, c.x, c.y)) marks.push({ id: h.id, attack: h.attack, phase: h.phase, kind: h.shape.kind, mark: h.mark ? h.mark.kind : null });
       }
-      return { id: s.id, phase: s.phase, from: s.from, until: s.until, flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, ...(c.kind === 'capsule' ? { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 } : {}), ...(c.kind === 'box' ? { hx: c.hx, hy: c.hy, w: c.w } : {}), gaps, marks, under };
+      return { id: s.id, phase: s.phase, from: s.from, until: s.until, ...(s.what !== undefined ? { what: s.what } : {}), flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, ...(c.kind === 'capsule' ? { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 } : {}), ...(c.kind === 'box' ? { hx: c.hx, hy: c.hy, w: c.w } : {}), gaps, marks, under };
     });
     lines.push({
       step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, form: slot ? slot.form : null, rank: slot ? slot.rank : null,
