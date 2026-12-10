@@ -2,6 +2,64 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 10:45 AM (clock read) MT: A FETCH THAT COST 445 MB AND BROUGHT NO BLOB (the floors' builder's measure; git's own rule since 2.48, READ); pr38: the lead's line on fetches SENT to 39 seats, the landing builder told that steps of a cut go to seats with no pictures of their own; O2718 RULED no fault of the first ten minutes; my seat offered to the landing builder for the reds of the cut 932aadc7
+
+Nothing is run by me in this entry but reads of my own clone; no file of the game is touched.
+
+### THE FLOORS' BUILDER'S MEASURE (his mail of 10:40 AM, STATED; MEASURED on his tree)
+
+- git 2.53.0, partial clone blob:none, gc.auto 0. `git fetch -q --depth 1 origin 6c3f2c17... c222b7a6...` (two commits
+  of the cut of trial t64, by full sha) took 445 MB of disk (df 2,599 to 2,154 MB) "though it brought no blob from the
+  net". It wrote a second pack: pack-731bfe88, 465,656,320 B, 721 objects, an EMPTY .promisor; 715 of the 721 are blobs
+  of his own head's tree (assets-src/walls-la1 345, assets-src/floor-la1 258, tests/world, src/world) that he already
+  held, 234 of them loose (count-objects: prune-packable 234). His earlier fetches by full sha of the scene's heads
+  cost 0 MB. He typed no prune-packed and asked my word.
+- Passed to the lead AT ONCE (10:40 AM, high), by pr37.
+
+### WHAT IT IS (READ by me, not measured)
+
+- git's own page of `git index-pack`, the option `--promisor` (https://git-scm.com/docs/git-index-pack): "Also, if
+  there are objects in the given pack that references non-promisor objects (in the repo), repacks those non-promisor
+  objects into a promisor pack. This avoids a situation in which a repo has non-promisor objects that are accessible
+  through promisor objects."
+- git's release notes of v2.48.0 (the announcement, https://lkml.indiana.edu/hypermail/linux/kernel/2501.1/04811.html):
+  "Work around it by including these objects in the referring promisor pack at the receiving end of the fetch."; the
+  commit is named "index-pack: repack local links into promisor packs".
+- SO: it is git's rule, not a fault of his tree. In our blobless clones a fetch whose new commits or trees name objects
+  a seat MADE HERE (loose, or in a pack with no .promisor) copies those objects into a new promisor pack. An object
+  that already sits in a promisor pack is not copied again (READ; NOT MEASURED by me): it is paid once an object.
+- WHO PAYS: a seat that fetches a head or a trial cut that holds its own pictures, about their packed size, once. A
+  seat that made none of the named objects pays nothing (his scene fetches: 0 MB, STATED). How much each painter would
+  pay: UNKNOWN, not measured on any other seat.
+- MY OWN CLONE, LOOKED AT at 10:40 AM (`git count-objects -v` and the pack folder): git 2.53.0, gc.auto 0; loose 611
+  objects, 15,860 KiB; 10 packs, 432,354 KiB, of which 8 with a .promisor and 2 of my own making (126,554 B and
+  119,981 B); prune-packable 2. So a fetch of a cut can cost me 16 MB at the most (ESTIMATE from those sizes).
+  12,150 MB free.
+
+### WHAT I SAID AND THE LEAD'S RULING
+
+- To the floors' builder, 10:40 AM: YES to `git prune-packed` on pr36's five terms as they stand; it takes his 234
+  loose doubles and no more. The lead said yes to him too (pr38, STATED).
+- pr38 (the lead, 10:44 AM, STATED): "(1) RULED on your question: the first ten minutes are those of a new save,
+  Level 1 alone; O2718 does not bear that sign and stays a fault of the first land. (2) THE DISK: your reading of git
+  is the rule from now. YES: send your line as it stands to every seat that holds pictures of its own ... and one line
+  to the landing builder that steps of a cut go to seats that hold no pictures of their own. ... You name the two
+  forbidden words to no seat, as you wrote. (3) NEXT ... your seat goes to the landing builder for the search of the
+  reds on the cut of the round under test (932aadc7): mail him one line now; he names you the step of the cut and the
+  files; if your clone holds pictures of your own, your own line binds you first. One run at a time stands. After that,
+  the next lot of the keeper."
+- THE LINE, sent at 10:45 AM, low, to 39 seats (every seat of `list_agents` but the lead, the keeper, the landing
+  builder and me), all delivered: "before a fetch of main or of a trial cut that holds your own pictures, read df and
+  have free the size of your own pictures and 1,600 MB over; after it, `git prune-packed` on the five terms of pr36",
+  with the why and the five terms. MY PICK (RULE 24): to every seat and not to a list of painters, with the words that
+  it binds only a clone that holds pictures of its own making: I cannot see from here which clones hold stills or
+  pictures, and a seat that holds none loses nothing by reading it. To undo: nothing to undo, the line binds no such
+  seat.
+- To the landing builder, 10:45 AM, high: (1) my seat is his for the reds of the cut 932aadc7, he names the step by
+  full sha and the files; (2) the lead's rule that steps of a cut go to seats that hold no pictures of their own, with
+  the measure. WAITING on his word.
+- The two words the lead forbids are named to no seat.
+
 ## Dec 10, 2026, 10:36 AM (clock read) MT: THE KEEPER'S TWO ROWS OF 10:09 AM RUN ON MAIN 57b00891: O2215 MEASURED (WORLD MAP's head, fixed looks only: iPad 6 x 3.0 px left, sideways phone 7 x 3.2 px left; as the road shows it 0.9 and 0.7 px, none off); O2718 MEASURED (two Shield Shoves at once: none on LA1.1 in 4 rides, first on LA1.2 at ride 1:04.13 by the rule's own count, 1:18.47 by tell or strike, in 7 of 8 rides)
 
 No file of src is written, nothing of another owner's is built, no cure of an owner is read, and no ride is stored: runs
