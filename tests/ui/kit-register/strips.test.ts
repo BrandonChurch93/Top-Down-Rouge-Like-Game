@@ -13,7 +13,7 @@ import '../fit/limit-files';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { COMMITTED, REPEATS, STRETCH, STRIP_APRON, framePieces, lay, readRegister, stripBoxes, type FramePiece, type KitRegister, type Piece, type Sides } from '../../../src/ui/kit-register';
+import { COMMITTED, COMMITTED_FAULTS, REPEATS, STRETCH, STRIP_APRON, framePieces, lay, readRegister, stripBoxes, type FramePiece, type KitRegister, type Piece, type Sides } from '../../../src/ui/kit-register';
 import type { Rect } from '../../../src/ui/window-rule';
 
 /** Whether python3 with Pillow answers here (the script that writes and reads a pack needs both). */
@@ -73,7 +73,21 @@ const ILL: Record<string, Record<string, unknown>> = {
   'ill.floor': whole({ px_per_pt: 2, strips: REACH }),
   'ill.ink': whole({ ink: true, ink_colour: '#FFFFFF', strips: REACH }),
 };
-const READ = readRegister({ version: 1, fonts: {}, parts: { ...GOOD, ...ILL } });
+/** Each row with a file of its own, by its name: a file is a pack for every row that names it or for none (the rows of SHARED). */
+const apart = (rows: Record<string, Record<string, unknown>>): Record<string, Record<string, unknown>> =>
+  Object.fromEntries(Object.entries(rows).map(([name, row]) => [name, { ...row, file: `kit/${name}.png` }]));
+const READ = readRegister({ version: 1, fonts: {}, parts: apart({ ...GOOD, ...ILL }) });
+/** Rows that name one file between them: the same strips on both (read), strips on one and none on the other, other strips on each (left out). */
+const SHARED = {
+  same: { 'same.piece': whole({ file: 'kit/same.png', strips: SLICE }), 'same.frame': frame({ file: 'kit/same.png', strips: SLICE }) },
+  mixed: {
+    'half.strips': whole({ file: 'kit/half.png', strips: REACH }),
+    'half.whole': whole({ file: 'kit/half.png' }),
+    'other.reach': whole({ file: 'kit/other.png', strips: REACH }),
+    'other.slice': frame({ file: 'kit/other.png', strips: SLICE }),
+  },
+};
+const READ_SHARED = readRegister({ version: 1, fonts: {}, parts: { ...SHARED.same, ...SHARED.mixed } });
 const MADE: KitRegister = READ.register;
 const piece = (part: string, more: Partial<Piece> = {}): Piece => ({ part, pt: 1, ...more });
 const box = (width: number, height: number): Rect => ({ x: 11, y: 13, width, height });
@@ -295,6 +309,22 @@ describe('a picture written as the strips of its band (R210)', () => {
       }
     }
     expect(framePieces(laid('rails.strips', BOXES[0]!), SIZE).some((p) => p.turned === true)).toBe(false);
+  });
+
+  it('A FILE IS A PACK FOR EVERY ROW THAT NAMES IT OR FOR NONE: two rows that name one file with the same strips are both read; where one tells strips and the other none, or each tells others, every row of the file is left out and said (a whole picture is never read as a pack, nor a pack as whole)', () => {
+    for (const name of Object.keys(SHARED.same)) {
+      expect(READ_SHARED.register.parts[name], name).toBeDefined();
+      expect(READ_SHARED.faults.filter((f) => f.startsWith(`${name} `)), name).toEqual([]);
+    }
+    for (const name of Object.keys(SHARED.mixed)) {
+      expect(READ_SHARED.register.parts[name], name).toBeUndefined();
+      const said = READ_SHARED.faults.filter((f) => f.startsWith(`${name} `));
+      expect(said.length, name).toBe(1);
+      expect(said[0], name).toContain('strips');
+      expect(lay(READ_SHARED.register, piece(name), BOXES[0]!).kind, name).toBe('stand_in');
+    }
+    // The kit on hand: no file of it is told two ways.
+    expect(COMMITTED_FAULTS.filter((f) => f.includes('strips'))).toEqual([]);
   });
 
   it('A FRAME WITH THE WORD IS LAID WHERE THE SAME FRAME WITH NONE IS, by the same slices at the same scale, and each run that names no `repeat` in one length, as before', () => {
