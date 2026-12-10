@@ -23,7 +23,7 @@ ride ends clear with faults 0. With the Houndmaster of the entries below:
 WHAT I READ IN IT (a reading, not a rule):
 1. Four of the five play their opening card as the knight rides in and then no card of their own while he
    stands on them: the Houndmaster, the Elder Briar Witch, the Obsidian Scarab-Guard, the Armillary Countess.
-   Each dies in 19 to 36 seconds, a third to a half of the time the fighter needs where the fighter is played at.
+   Each dies in 19 to 36 seconds: against the fighter's 48, 56, 31 and 128 seconds, in that order.
 2. The Alpha Dire Wolf is not one of them on the real loop: after his Lunge he plays Pack Snarl to a knight at
    0.05 L (the card that names no least range, by the cure of 30a669db). On the bed he has no card only
    because the bed's knight stands at his feet before any first card.
