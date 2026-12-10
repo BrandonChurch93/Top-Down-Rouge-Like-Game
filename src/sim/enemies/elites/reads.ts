@@ -8,20 +8,56 @@
 //   - a card's second class: `strikeClasses` of the data's attack card;
 //   - an elite's own numbers (the band he keeps between his cards): `views.eliteBodies`;
 //   - an elite's gait: the roster's class word.
+//   - what a summoning card raises (the child's name, its health class and its gait, three words and no
+//     number): `views.eliteSummons`, by `eliteSummon` (the data agent's view of the cards' Strike lines; the
+//     keeper's row O2449). Until that view stood the names were typed in ./cards.ts and the two words were
+//     read from the line by a pick of this folder (./words.ts, gone).
+//   - the bodies a rallying card lists in its brackets (names, no number): `views.eliteNames`, by
+//     `eliteNameList` with the key `rallyBodies` (the data agent's view of the card's When line; the keeper's
+//     row O2449, its remainder). Until that view stood the Pack Snarl's three names were typed in ./cards.ts.
 // No read by place, none by the card's words and no stand-in is left. The plan line of every card is in
-// ELITE_CARDS of ./cards.ts. (Two things of a card that no view names are no numbers and are read
-// elsewhere: the FX code of its lane in ./way.ts, the health class and the gait of a summoning card's child
-// in ./words.ts.)
-import { attackCard, eliteBodyHas, eliteBodyNumber, eliteTrimClass, eliteTrimNumber, eliteTrimOfCard, rosters, views } from '../../../data/index';
+// ELITE_CARDS of ./cards.ts. (One thing of a card that no view names is no number and is read elsewhere: the
+// FX code of its lane in ./way.ts.)
+import { attackCard, eliteBodyHas, eliteBodyNumber, eliteNameList, eliteNameListHas, eliteSummon, eliteTrimClass, eliteTrimNumber, eliteTrimOfCard, rosters, views } from '../../../data/index';
+import type { EliteNameKey } from '../../../data/index';
 import type { DamageClass } from '../../contract/index';
 
 const CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
+/** The key of the data's lists of bodies that names whom a rally links (pipeline/elite-names.where.tsv). */
+const RALLY_BODIES: EliteNameKey = 'rallyBodies';
 
 type ViewCards = Record<string, { numbers: Record<string, number | undefined>; strikeClass: string | null } | undefined>;
 
 /** The card in the one of the two views that holds it. */
 function viewCard(heading: string): ViewCards[string] {
   return (views.enemyAttacks.cards as ViewCards)[heading] ?? (views.eliteAttacks.cards as ViewCards)[heading];
+}
+
+/**
+ * What a summoning card raises, by the card's heading (game-plan/ENEMIES-elites.md l.21: "Summoned adds called
+ * by an elite follow ... Raise rules (Fodder, Walk, ...; Houndmaster's Kennel Call is the sole deliberate
+ * exception, spelled out on its card)", and each card's Strike line, "the clamped batch (1 to 3 ...)"): the
+ * child's name in its land's roster, and the health class and the gait the line names of it (null where the
+ * line names none). The data's view gives all three (views.eliteSummons). Throws for a card the view does not
+ * hold: a summoning card of the hand with no line of the plan behind it.
+ */
+export function eliteChild(heading: string): { child: string; childClass: string | null; childGait: string | null } {
+  const row = eliteSummon(heading);
+  if (row === null) throw new Error(`The data's view of the elites' summons holds no card "${heading}"`);
+  return { child: row.child, childClass: row.childClass, childGait: row.childGait };
+}
+
+/**
+ * The bodies a rallying card lists in its brackets, by the card's heading, in the card's order
+ * (game-plan/ENEMIES-elites.md l.119: "walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)").
+ * The data's view gives them (views.eliteNames, the key `rallyBodies`). Throws for a card the view does not
+ * hold or that lists none: a card of the hand that links by a list with no line of the plan behind it, which
+ * would otherwise link every body of its land.
+ */
+export function eliteListed(heading: string): readonly string[] {
+  const card = views.eliteNames.order.find((h) => h === heading);
+  if (card === undefined || !eliteNameListHas(card, RALLY_BODIES)) throw new Error(`The data's view of the elites' lists holds no bodies for the card "${heading}"`);
+  return eliteNameList(card, RALLY_BODIES);
 }
 
 /** True when the card names the key. */

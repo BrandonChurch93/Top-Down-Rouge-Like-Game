@@ -2,6 +2,383 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 68: the lords' box run, the Store's turn keys (a failing test for the app's builder), the boss's head read and run (9:19 AM MT, Dec 10, 2026)
+
+STATE: the lead's el19 of 8:47 AM done in both parts; the app's builder holds a failing test of the Store's turn keys; the boss's builder's head read and run for my folder's file. No file of src/sim/enemies/elites or of its tests changed in this entry.
+
+### 1. The lords' box, run for its owner (the lead's el19)
+
+Head 66f714d0886547142bf54c65c98d57ec9ce7d002 (agent/lords-box), fetched by its full name, checked out detached, no file of his changed, tree clean before and after.
+
+MEASURED, alone, niced, GIT_NO_LAZY_FETCH=1, 8:56:29 to 8:57:01 AM: 40 files, 40 passed; 314 tests passed, 0 failed, 0 skipped.
+
+- 40 files and not 20: the head holds 32 tests/world/marks/status-*.test.ts (228 tests passed), not twelve, and his report names not which twelve; all 32 were run.
+- The eight: tests/world/bodies baked 27, dead-spent-others 5, lord-level 7, outline-judge 25; tests/world/floors/solids 10; tests/world/rider bodies-pale-line 4, closer-regulars 3, vane-singles 5.
+- Two runs before it do not count, both my clone's lack and not his head's: 8:53:01 to 8:53:26 AM, 5 files red on ENOENT (36 tests); 8:55:43 to 8:56:19 AM, 1 file red, 2 tests (assets-src/body-*/derive.py not laid out). For the run that counts I added sparse patterns of assets-src (about 240 MB) and put my sparse list back (cmp: the same).
+- NOT RUN on his head: any other file, tsc, the whole npm test, the build.
+- Mailed to the lords' builder 8:57 AM, to the lead in el27 at 9:04 AM.
+
+### 2. O2603, the keys: none held it, and it fails (the lead's el19)
+
+The lead ruled the row NOT OWED for the layout (LR506 (1)) and asked "one test that the keys still turn the Store there; if none holds it, write it (failing first if it fails) and name it to the keeper".
+
+- None held it: no file of tests or of src names BracketLeft or BracketRight (rg); src/app/inputs/keyboard.ts `keyIntent` has no case for `[`, `]`, J or L; src/app/inputs/gamepad.ts `PAD` names no trigger; the `Intent` of intents.ts has no turn.
+- The test: tests/app/store-turn-keys.test.ts, a new file and no file of src, at 1e34fd632dac18a0c7b73c315a93680e8402eb31 on agent/elites_builder-lent-g-o2603-keys, one commit over main 57b00891. RED BY DESIGN: for no list.
+- MEASURED, alone, niced, 9:02:03 to 9:02:09 AM: 37 tests, 13 passed, 24 failed; tsc 0; skips --check 0.
+- GREEN, the bed (12 tests and the one of the places): on every tab whose thing stands on the plinth (the Store's `previewPlaces`: armour, dyes, banners, card frames, horse cloth), in four windows by three Text sizes, with a keyboard and with a controller attached, the two arrows are live controls and a press on each turns the figure one step.
+- RED in all 12 places alike: `[`, `]`, J and L are no intent of the keyboard's reader on a page (12 tests); LT and RT are no intent of the controller's reader off the ride (12 tests). The plan: game-plan/GAME-PLAN-settings.md l.264, l.265, l.295.
+- That it fails for its own reason, MEASURED: with a wiring in my checkout for one run (an Intent of a turn, two lines of keyIntent, two of PadReader, one case of takeIntent; three files of src/app/inputs, committed nowhere and put back by `git checkout --`), 37 of 37 passed, 9:02:22 to 9:02:30 AM.
+- NOT HELD by the test: the hold of 90 deg/s, the drag, the right stick; the Outfitter, the Loadout and the Stable of the same row of the plan; that the focus reaches an arrow by a controller (STATED nowhere, measured nowhere).
+
+SLIPS OF MINE, owned:
+- The test's first form opened the Store and pressed the keys on the weapons' tab, where the medallion stands, no arrow is composed and a turn takes no press (src/ui/binders/store.ts, `press`). It was red 24 of 25 there for a reason not its own: my control wiring left it red, which is how I saw it. That form was never committed. The form at 1e34fd63 walks to each tab of the plinth and holds the bed first.
+- I had written in my notes that a controller's player on the sideways phone at the largest Text size "has no way to turn at all". Not so by what I then measured: the arrows are live controls there with a controller attached. Taken back in el27.
+- The first one line to the app's builder at 9:00 AM carried a time I had not yet read from the clock (the clock read 9:00:05 AM after it).
+
+Told: the lead el27 (9:04 AM, high) with the question whose the build is (my pick: the app's builder's); the app's builder (the sha, 9:04 AM); the keeper (9:04 AM: the row does not close on a red test).
+
+### 3. The names' branch told to the lead
+
+el28, 9:05 AM (low): 177505c9 on agent/elites-o2449-names, its first line that src/data/MANIFEST.json moves there by the merge of the data's head alone. As ELITES 67 has it; nothing new measured.
+
+### 4. The boss's builder's head, for my folder's file (my yes of 8:32 AM)
+
+Head 0fbaa7767536c2e7239ac8889242047f4563bfd1 on agent/boss-39 (J 121), named to me at 9:00 AM; fetched by its full name, checked out detached, no file changed.
+
+- READ: against main 57b00891 the head changes one file of my folders, tests/lands/la2/level-1-kiter.test.ts (32 lines put in, 12 taken out), and none of src/sim/enemies/elites or its tests. The change stands within my four bounds: the Pounce Chain test alone reads a lane through `runOf`, a capsule or the contract's box (`BoxShape` of src/sim/contract/types.ts: x, y, hx, hy, w) and nothing else; a box by its own length (twice the length of its half vector), its own width (twice w) and the middles of its two short sides; the sums against the card's rectangle stand as they stood; the Fan Volley's test and signs.ts are untouched.
+- MEASURED, alone, niced, GIT_NO_LAZY_FETCH=1, 9:04:03 to 9:19:20 AM: tests/lands/la2, 22 files, 22 passed; 178 tests passed, 0 failed, 0 skipped. level-1-kiter 13 of 13, level-6-kiter 7 of 7, level-7-kiter 11 of 11, as he says.
+- NOT RUN on his head: my folder tests/sim/enemies/elites, any other file, tsc, the whole npm test, the build.
+
+## ELITES 67: the Pack Snarl's three names asked of the data (O2449, its remainder), on a branch of its own (Dec 10, 2026, 8:52 AM MT, clock read)
+
+BRANCH: agent/elites-o2449-names, NOT my line. It stands over my line's f433a67a and, by one merge (c53c753c),
+over the data's builder's head ca08c4da099cac36029a3fb4bd047bfdd70ce2bf (views.eliteNames, the key
+rallyBodies; his mail of 8:43 AM), which is not on main and stands over his data line 2ab376fe (the enemies'
+lent line O2540/O2542 among it). MY PICK of the place: a branch of its own, so that my line (listed by the
+lead's el19 at 3655b810) lands without waiting on the data's line; it is a fast-forward of my line the hour
+the data's head lands. src/data/MANIFEST.json is moved on this branch by the merge alone (the data's move to
+acad2469..., STATED by its builder), by no hand of mine.
+
+RED FIRST, b4b47896: tests/sim/enemies/elites/names-of-the-data.test.ts (3 tests; each with its own limit of
+60,000 ms by name; the bed laid at the window itself by name, only to read the cards). MEASURED 8:45:10 to
+8:45:14 AM: 2 passed, 1 failed for its own reason ("the names of the view's lists typed in the file of the
+cards": 'Briar Thrall', 'Dire Wolf', 'Briarling', once each).
+GREEN, 177505c9: src/sim/enemies/elites/reads.ts `eliteListed(heading)` asks eliteNameList(card,
+'rallyBodies') and throws for a card the view holds no list for (a null there would link every body of the
+land); cards.ts `snarlPack(heading)` in place of the typed SNARL_PACK; summon-of-the-data.test.ts made
+tighter: its one exception for the Pack Snarl's list is gone. No rule of play moves: the same three bodies.
+
+MEASURED on the tree of 177505c9: tests/sim/enemies/elites with tests/data/elite-summons.test.ts,
+tests/engine-math.test.ts and tests/no-clock.test.ts, alone, niced, 8:46:23 to 8:50:39 AM: 69 files, 2,859
+passed, 0 failed, 1 skipped (names-of-the-data 3, summon-of-the-data 4, rallies 61, engine-math 14, no-clock
+2, elite-summons 4); tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; node pipeline/data-unread.mjs
+--check exit 0, and its list now says the reading of views.eliteNames (l.31 of pipeline/data-unread.read.tsv)
+"may go": the data's builder's to take out, as he said.
+NOT RUN: the whole npm test, the build, the pipeline's tests, the stored rides, any test outside the lines above.
+PICKS: 1, the branch of its own (above). The key's name rallyBodies is the data's builder's pick; I take it.
+
+## ELITES 66: my own folder's old rows read and tried on main for the keeper (Dec 10, 2026, 8:24 AM MT, clock read)
+
+The keeper's word (stamped 8:25 AM, received 8:21 AM by the machine's clock): "take your own folder's rows ...
+and tell me each by its number when it is built." Each row read whole in rev 245 (121eac1e, work/OWED.md).
+No file of src and no test written: every row below is held by a test that main already carries.
+MEASURED on a checkout of main 57b00891 itself, the seven files together alone, niced, 8:23:36 to 8:23:53 AM:
+tests/sim/enemies/elites/walls-clip.test.ts 17, walls.test.ts 27, lanes.test.ts 24, ridge-crest.test.ts 47,
+trims-marks.test.ts 34, cleave-window.test.ts 41, cards-window.test.ts 1,579: 7 files, 1,769 passed, 0 failed.
+The beds lay their view by name (bed.ts l.205, l.249); cards-window.test.ts holds the window itself, the data's
+start and every row a ride may give (l.275). NOT RUN: the whole npm test, the build, the folder's other files.
+
+| row | found | the test of main and its line | left |
+|---|---|---|---|
+| O777 the marks "clipped at walls" | MET | walls-clip.test.ts l.108 to l.154 (the six marks carry the contract's key), l.167 (the hit on an open floor and behind a pillar, none behind a wall), l.255 (no other mark of the 32 cards carries it); the code cards.ts l.1021, l.1292, l.1375, l.1410, l.1519, l.1539; O807 closed since rev 42 (2d892090 under main by ancestry) | nothing of mine |
+| O924 Heavy Cleave under the HUD's parts | MET | cards-window.test.ts l.253, l.520, l.571; cleave-window.test.ts l.97 to l.133; the read play.ts l.1230 (hudOverGround, R82) | nothing of mine |
+| O925 a card begins with its whole painted shape in the window | MET for the hand's cards | cards-window.test.ts l.274, l.364, l.487, l.532 | the crowd's cards (the enemies' builder's) and the stick (the contract's), as the row's wait names; the nine cards without a shape at their start unbound by the lead's ruling (O1100) |
+| O999 the fill before the flip of Hazard.shape | MET | 549b4cf9 under main by ancestry; src/sim/contract/types.ts l.1444 (shape: HazardShape); lanes, trims-marks, walls-clip, walls green | nothing |
+| O1078 one bare read of the field's barriers | MET, the read is gone | rg on main: no file under src/sim/enemies/elites names `barriers` or reads `state.field.`; left with bf1d654d (under main by ancestry); ridge-crest.test.ts l.308, l.337 | nothing |
+
+STATED, not measured here: tsc on main (last exit 0 on 8db81e13, which holds main 57b00891).
+NOT MOVED by me, each waits on another as written: O520 (the staff's picture, the bodies' builder's O1022),
+O1336 (a reader of an elite shot's end), O681, O683, O740, O942, O971 (the lead's or Brandon's), O2449, O2499,
+O2519, O2550 (the lead's: a landing or the play review).
+
+THREE MORE whose wait names me, and the remainder of O2449 (written 8:26:11 AM MT, clock read). MEASURED on a
+checkout of main 57b00891, way-out.test.ts and ridge-way-out.test.ts together alone, niced, 8:25:35 to
+8:25:40 AM: 2 files, 95 passed, 0 failed.
+
+| row | found | the test of main and its line | left |
+|---|---|---|---|
+| O644 a warning that outlives its body | MET for the elites' half | way-out.test.ts l.281 to l.383 (Ashen Finality, BUILD-31, 7d: l.306, l.319, l.347, l.363, l.383), 83 passed | the frame's side, the enemies' builder's |
+| O1586 the ride of T48 | MET for my half | 5da759ce and fbc8af8b under main by ancestry | the rider's own join and whole run, not mine, NOT RUN by me |
+| O970 the three mends | MET for my mend | O1085 landed, bf1d654d under main; ridge-crest.test.ts l.143 to l.208 | the lords', the weapons' helper's, D's own entry |
+| O2449's remainder, the Pack Snarl's three names | NONE of mine as it stands | no view gives a list of them; typed in cards.ts l.226, held to the card's When line by rallies.test.ts l.177 to l.189 (NOT RUN in this entry) | asked of the data's builder in one line, not waited on |
+
+A SLIP, owned: my two mails to the keeper are headed 8:24 AM and 8:26 AM with the clock read at 8:23:53 and
+8:25:40; each names its reading beside the stamp, but the minute was rounded ahead. From here the stamp is
+the minute read, not the next.
+
+A YES of the folder's owner (written 8:32:09 AM MT, clock read): the bosses' builder asked at 8:31 AM to change
+tests/lands/la2/level-1-kiter.test.ts in his own head (J 121, agent/boss-39, rows O779/O842: a giant's lunge
+lane hurts by the card's rectangle, the contract's box, in place of the stand-in capsule; his measure, STATED:
+1 failed of 13 at l.127, level-7-kiter 11 passed). Answered YES at 8:32 AM (clock read 8:31:39) on four bounds:
+a capsule or the box and nothing else; a box read by its own length and width, so the sums of l.141 to l.157
+hold the card's rectangle; the Fan Volley's l.179 untouched; level-6-kiter.test.ts l.64 run on his head and
+asked again if it reds. signs.ts and level-3-ride.test.ts stay mine. NOT RUN by me: his head, which is not
+named yet; I run the folder's files on it alone when he names the sha.
+
+Said to the keeper in one mail at 8:24 AM (clock read at 8:23:53).
+
+## ELITES 65: three old rows of the app's builder read on main for the keeper (Dec 10, 2026, 8:20 AM MT, clock read)
+
+The keeper's next three (his mail stamped 8:22 AM, received 8:18 AM by the machine's clock), old rows of the
+app's builder on nothing or UNKNOWN, each read whole in rev 245 (121eac1e, work/OWED.md) and on main
+57b00891. No file written: none names a fault of the game that the plan does not ask and no test holds.
+MEASURED, the eight files below together alone, niced, 8:19:43 to 8:19:52 AM: 8 files, 97 passed, 0 failed.
+
+| row | found | the test of main and its line | left |
+|---|---|---|---|
+| O1790 a page crashed once at T52 | NONE: a watch, no fault a test can hold (once of the packs checker's first whole page check, cause UNKNOWN, not come again by the row's own lines; no file named) | none | the app's builder's watch at his next whole page check, as the lead ruled: a LOOK |
+| O1870 the sheets' bitmaps closed | MET for the app's lines (src/app/game.ts l.1919, world.card(..., !driven)) | tests/app/world-back.test.ts l.62 to l.143 (8 passed); the door's closing: tests/world/sheets/unpacked.test.ts l.134, l.148, l.215 (12 passed); tests/world/sheets/staged.test.ts (38 passed); tests/world/sheets/bitmaps-road.test.ts (6 passed) | the count in a browser (tests/world/sheets/bitmaps-check.mjs, by hand, in no list): the sheets' builder's measure, STATED; NOT RUN by me |
+| O2530 the stall guard's Pause | NONE as a fault: the plan's line as built (game-plan/BALANCE-feel.md l.412: "Any single frame stall longer than 0.50 s (or tab/app backgrounding) triggers pause_on_focus_loss = on"; l.536; src/app/core.ts l.2307 to l.2325) | tests/app/self-pause.test.ts l.44 (8 passed); tests/app/stall-under-pause.test.ts l.60 (4 passed); tests/app/stall-under-hand.test.ts l.63 (4 passed); tests/sim/loop/accumulator.test.ts l.121 (17 passed) | whether a slow DEVICE meets it: a measure on a device, a LOOK; whether the plan's half second suits such a device is Brandon's line |
+
+Said to the keeper in three lines and to the app's builder in one at 8:20 AM (clock read at 8:20:03).
+
+## ELITES 64: row O2333's test taken into the folder; three rows of the keeper's on main (Dec 10, 2026, 8:18 AM MT, clock read)
+
+ROW O2333 (the Houndmaster's Cross-Snap beside a knight on the first lane's own line): floor reader 8 asked
+YES or NO to one new file in my tests, tests/sim/enemies/elites/cross-snap-on-line.test.ts, green on main,
+his sha f4d18e9af928e96543ecc4a9e92104d83c6eb8dc (agent/floor_reader_8-o2333, one commit over main 57b00891).
+YES: merged into this line (8db81e13), the file as handed (cmp). It rides this folder's bed
+(makeEliteBed, a veteran), which lays the view of 1 by name (bed.ts l.205 WINDOW_ITSELF, l.249), and names
+its own limit. No line of cards.ts and no file of src moved.
+MEASURED on 8db81e13, niced: his file with trims.test.ts, tests/sim/integration/cross-snap-ride.test.ts,
+tests/engine-math.test.ts and tests/no-clock.test.ts, 8:05:01 to 8:06:36 AM: 5 files, 131 passed, 0 failed
+(his 37 of 37). The folder (tests/sim/enemies/elites, tests/data/elite-summons.test.ts,
+tests/engine-math.test.ts), 8:06:53 to 8:11:29 AM: 67 files, 2,854 passed, 0 failed, 1 skipped. tsc exit 0;
+node tools/skips.mjs --check exit 0. NOT RUN: his control (the sign of `side` turned about; his measure,
+STATED: 12 red, 25 passed), the whole npm test, a build.
+
+THREE ROWS THE KEEPER NAMED AT 8:00 AM (in no reader's hand), each read on main 57b00891, each owner asked
+in one line and not waited on (the lead's el16), each answered to the keeper in one line between 8:17:12 AM
+and 8:18 AM (the two readings of the clock about the mails). A SLIP OF MINE: the mails to the three owners
+bear "8:18 AM" and the one to the keeper "8:19 AM", stamps written with no reading of the clock; no measure
+rests on them, every time of a run here is read from the machine.
+
+| row | owner | found | head, file | measured |
+|---|---|---|---|---|
+| O1771 the HUD status chip | third screens' helper | MET, with two limits: `hud_status_chip_pt` is named by src/ui/status-row.ts l.26 and src/world/marks/status.ts l.617; the row is bound under the boss's bar by src/ui/binders/boss_bar.ts l.13 | no head; tests/ui/status-row.test.ts l.64 to l.67, tests/ui/status-row-bar.test.ts l.200 | 8:12:06 to 8:12:33 AM: 23 and 24 passed, 0 failed (with three more files, 5 files 99 passed) |
+| O2423 the bosses of one bar from the data's reader | app's builder | NOT: hud-top.ts names neither sharesOneBar nor oneBarBosses; barKindOf asks twinCard(), which reads the layout boss_bar/bar_twin | 46672ffbf87eaa1884229c0233eac3263d45786e, agent/elites_builder-lent-g-o2423, tests/ui/hud-top-one-bar-reader.test.ts | 8:14:55 to 8:15:01 AM: 3 passed, 2 failed for their own reason; control with a cure of three lines, put back: 5 of 5, and bar-kinds and bar-paths-once hold (3 files, 23 passed, 8:13:50 to 8:14:15 AM) |
+| O2603 the Store's LT and RT on the sideways phone at Text 150 | second screens' helper | THE FINDING PROVED, THE WHY FOUND | 4ac6c8628bfd143c916c62949d764fcb1dd2e695, agent/elites_builder-lent-g2-o2603, tests/ui/store-turn-caps.test.ts | 8:16:09 to 8:16:12 AM: 5 of 5; two controls red (a cap laid in one legend: 3 of 5 red; the sentence struck: 1 of 5 red), both put back (cmp) |
+
+O1771, the two limits: the built page was not opened by me; and the plan's line says "status / buff chip"
+(game-plan/BALANCE-feel.md, the line the code cites as l.162): a chip of a buff of the knight is drawn by no
+file I read. UNKNOWN whether one is owed; said to the keeper as a row of its own for the lead to rule.
+O2603, what the carried files say (src/ui/layouts/store, 362 files, read by the test and counted by a probe
+of mine): 21 bear a controller's legend (the two bumper caps); 19 of them hold LT and RT as
+`cap.trigger.wide` (in the legend on the iPad and the sideways phone, outside it on the computer and the
+upright phone); the two that hold none are focus_tab_stock_buy_sideways_phone_t150 and
+preview_turned_sideways_phone_t150, which draw no turn arrow and name no turn either. The why stands in
+those two files' own `proposals`: "CURE, sideways_phone at Text size 1.5: the key legend does not name the
+two turns (its second row left the preview no room)", beside "Where the legend's second row leaves the
+preview no room (a controller, the largest Text size), the legend keeps the tabs' keys and Back and does not
+name the turns." So: the composer's give-way and no fault of a binder; the kit builder's "0 of 30 files" is
+not main's count. Whether a controller's player on that page is owed the two turns is the lead's to say; the
+test is a measure and says so in its head.
+NOT RUN for any of the three: the whole npm test, a build, the built page.
+
+## ELITES 63: the probe of row O2550 held as a measure on the real loop (Dec 10, 2026, 8:03 AM MT, clock read)
+
+WHY: the keeper's row O2550 stood on a probe of mine, STATED ("three more named elites play one opening card
+and then none to a knight who stands on them, on the real loop"); the lead's rule: a figure of a builder's
+own probe is STATED until a test holds it. No rule moves; the lead's word of Dec 9, 10:52 PM stands ("No
+cure: the game does what the plans lines say"), and the row stays under him for the play review.
+WHAT: tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts, a second describe, three tests: the
+Elder Briar Witch, the Obsidian Scarab-Guard and the Armillary Countess, each on the first level of the data
+that sends him (found by the director's own reading: LA2.2, LA4.1, LA7.2), the real modules, kept alive,
+the bed's first seed, a view of 1 by name, the knight at the feet, to the tick the elite is gone or a
+minute after he came. The Houndmaster's two tests are as they were (`levelOfHis` now asks `levelOf`).
+HELD: he comes; the knight comes nearer than every least range of his cards; no card that names a least
+range begins with the rider nearer than it. SAID IN THE LOG, held by no expect: what he played.
+WHAT A PLAYER SEES of this head: nothing; it is a measure.
+MEASURED 7:58:14 to 7:58:50 AM, the three alone (`-t O2550`): 3 passed, 2 skipped by the filter. The log:
+| elite, level | on the field | his cards | askings at his feet | of them with no card under way |
+|---|---|---|---|---|
+| Elder Briar Witch, LA2.2 | 1:30 to 1:52 (tick 5400 to 6755), then gone | 1: Crossed Hex-Wands at tick 5478, the rider 3.34 L of him | 1297 | 1220 |
+| Obsidian Scarab-Guard, LA4.1 | 1:30 to 1:55 (tick 5400 to 6905), then gone | 1: Obsidian Lance-Charge at tick 5471, the rider 2.24 L | 1436 | 1341 |
+| Armillary Countess, LA7.2 | 1:30 to 2:06 (tick 5400 to 7602), then gone | 1: Fairy Ring Snare at tick 5457, the rider 4.91 L | 2160 | 2071 |
+So each of the three plays ONE card, begun before the knight reached him, and none after it to his end, 22
+to 36 seconds later, with the knight on him: the probe's line, now MEASURED. An asking is a step of the
+ride, a step under a hand among them.
+MEASURED 7:59:01 to 8:03:17 AM, alone, niced: tests/sim/enemies/elites with tests/data/elite-summons.test.ts
+and tests/engine-math.test.ts: 66 files passed, 2,817 tests passed, 0 failed, 1 skipped (glamour-pair, its
+rows in the list). tsc --noEmit exit 0; node tools/skips.mjs --check exit 0.
+NOT RUN: the whole npm test, npm run build. PICKS: 0 new (the watch of a minute is a length of the test).
+
+## ELITES 62: nine rows lent to me by other owners, tests and readings alone (Dec 10, 2026, 7:55 AM MT, clock read)
+
+Nothing of src/ and nothing of my own folders moved in these rows; this head adds this entry alone over
+15e1e262. Each row stands on a branch of its own over the owner's base, one new file a row, by the owner's
+yes. WHAT A PLAYER SEES of any of them: nothing; they are tests. The cures named are the owners'.
+NOT RUN for any of them: the whole npm test, npm run build. Beside each head: tsc --noEmit exit 0,
+node tools/skips.mjs --check exit 0, tests/engine-math.test.ts.
+
+ROWS OF THE ENEMIES' BUILDER (D), base main 57b00891:
+- O780 (his yes of 6:27 AM, tests alone): 28f3b4ba31b327be1896fa29890675fe82df93f5,
+  agent/elites_builder-lent-d-o780, tests/sim/enemies/box-readers-held.test.ts, RED ON PURPOSE and unmarked.
+  MEASURED 6:29:22 to 6:29:26 AM (view 0.75) and 6:29:39 to 6:29:43 AM (view 1.00): 11 passed, 2 failed.
+  STATED (a probe of mine, 6:23 AM, 200,000 pairs a pairing, 9 pairings): the reader missed 38 of 9,699
+  meeting pairs of two boxes shorter than wide, 0 elsewhere. The cure is his.
+- O34: NO (his own, in hand). O35: NO (the planner's O1772, the lead's word). MEASURED beside, on 15e1e262,
+  6:21:22 to 6:22:08 AM: tier-clock, tier-body, tier-two-numbers, 54 passed.
+- O1433 (his yes of 7:33 AM): FOUND HELD, no head. src/sim/enemies/sapper.ts l.280 writes the mark kind
+  `spark` on the Dead Fuse's pop; tests/sim/enemies/sapper.test.ts l.225 holds it. MEASURED 7:38:04 to
+  7:38:09 AM: 1 file, 14 passed. Only the still is left, and it is neither his nor mine.
+- O969: efc4c42f3ef6291110cd941d42ebe1816ef8ecf4, agent/elites_builder-lent-d-o969,
+  tests/sim/enemies/elite-boar-reach.test.ts, a measure, counts held, figures printed. MEASURED 7:45:28 to
+  7:46:47 AM: 1 file, 5 passed. LA1.1 on the real loop, the level's own elite slot, a view of 1 by name, the
+  integration bed's two riders on its two seeds, one elite Boar Raider a ride:
+  | rider, seed | pursuit ticks | held by the crowd | pushed back | nearest L | in range | inside the knight | tells |
+  |---|---|---|---|---|---|---|---|
+  | steers 20261202 | 7200 | 3 | 1 | 4.800 | 0 | 0 | 0 |
+  | steers 20261203 | 7200 | 0 | 0 | 2.175 | 0 | 0 | 0 |
+  | stands 20261202 | 481 | 0 | 0 | 0.000 | 481 | 381 | 3 |
+  | stands 20261203 | 621 | 0 | 1 | 0.000 | 805 | 793 | 6 |
+  So beside the chase nothing measured keeps his larger body off the knight; with the chase taken away he
+  walks to the knight's centre and stands on it. Whether that is a fault is D's line to the lead.
+  CAVEAT: the bed's kiter gathers nothing (run level 1 at tick 18000); the stander reached run level 12.
+  PICK (the row names "the chase" and no rider): the bed's kiter and its stander, the two ends.
+- O645: fa8190342f593b791414e88c4176ffdf49cf46d8, agent/elites_builder-lent-d-o645,
+  tests/sim/enemies/elite-boar-la1.test.ts, GREEN: it holds the card as written (ENEMIES-behaviours.md l.92)
+  on the level, where the tests of main hold it on the driver bed alone. MEASURED 7:51:47 to 7:52:38 AM with
+  engine-math and no-clock: 3 files, 19 passed. Two controls, overlays of the test's own file, put back,
+  7:50:46 to 7:51:16 AM, each 1 failed for its own reason. Held: every tell begun within the card's range
+  and with its mark; a standing knight is told (3 and 6 tells); a ride never within range sees none.
+  READ ANEW on four stored rides by tests/sim/enemies/elites/measure/elite-boar.mjs, 7:28 to 7:34 AM: 10
+  elite Boar Raiders, 1 tell, the others never within the card's range. D's pick on the row stands.
+  STATED (a throwaway probe, no test): on seed 20261203 he stood in range 34 ticks before his first tell,
+  waiting for a place (l.38). PICK: the kiter on the first seed alone, the stander on both.
+
+ROWS OF THE APP BUILDER (G), base his 3f875a44:
+- O2375: read, does not stand as written (STATED by him: built). The seam's page check:
+  074028e93aef0d2c43d094ec890290f4b05b4c90, agent/elites_builder-lent-g-o2375,
+  tests/app/elite-arrow-page-check.mjs, GREEN, 7 lines, wide: view 0.75 7:20:59 to 7:23:15 AM, view 1.00 (an
+  overlay of src/data/settings.json, put back) 7:17:08 to 7:18:46 AM. Controls: `--refuse`, line 6 alone red
+  (7:23:15 to 7:24:30 AM); the register's row cut (an overlay of public/assets/ui/kit/register.json, put
+  back; within my leave by the lead's word of 7:54 AM), lines 1, 5, 6 red (7:18:53 to 7:20:49 AM). STATED by
+  him at 7:44 AM: it rides in his next head.
+- O609 (1): 137f07d30efd2d88f649c2114493d77e639928fe, agent/elites_builder-lent-g-o609,
+  tests/ui/health-figures-clear.test.ts, RED ON PURPOSE: 5 passed, 1 failed. The lead's ruling of 6:59 AM:
+  8 pt stands, the cure is his and keeps the centring of Dec 5.
+- O65: as written, overtaken. A narrower red: 96d7fafb238229352ebbd2e7c7914498a4ef4f26,
+  agent/elites_builder-lent-g-o65, tests/app/text-size-row-page-check.mjs: 5 PASS, 1 FAIL ("STAYS, THE FIRST
+  STEP": after the click both arrows of the row take a press at 5 of 9 places; the row left its list's sight
+  at 4), three runs alike, the last 7:08:36 to 7:09:32 AM. A page check and not his named vitest file. The
+  cure is his (STATED by him at 7:44 AM: in his next head).
+
+MAILS: el13 (6:31 AM) to el19 (7:53 AM) to the lead; the figures of O969 and O645 to D; a line a row to the
+keeper.
+
+## ELITES 61: the new main laid under O2449 by one merge; the loan to the boss builder for O2623 (Dec 10, 2026, 5:55 AM MT, clock read)
+
+THE MERGE (the lead's el12 of 5:43 AM: main is 57b00891ece29f0883179de1aeb3f2093a1a3a6c, the third round
+landed at 5:10 AM): one merge of that main into agent/elites-o2449 over 0668bc48, `-X no-renames`, never a
+rebase. One conflict, tests/lands/la2/level-3-ride.test.ts (work/reports/land-2.md, the entry of this time);
+tests/tools/skips.list.ts is the landed list as it stands. src/sim/enemies/elites/words.ts stays gone.
+WHAT A PLAYER SEES of this head over the main: nothing. No rule of play moves; src/data/MANIFEST.json and no
+stored ride move.
+MEASURED on the merged tree, each run alone, niced, GIT_NO_LAZY_FETCH=1:
+- tests/sim/enemies/elites with tests/data/elite-summons.test.ts and tests/engine-math.test.ts, 5:50:13 to
+  5:53:50 AM: 66 files passed, 2,814 tests passed, 0 failed, 1 skipped (glamour-pair.test.ts; its rows are in
+  the list).
+- tsc --noEmit: exit 0 (5:54:16 AM). node tools/skips.mjs --check: exit 0, 149 places, 149 rows.
+NOT RUN: the whole npm test, npm run build, the stored rides of other folders, the page.
+
+THE LOAN TO THE BOSS BUILDER, O2623 (the lead's el9 of 4:10 AM: a loan by my own pick; his yes of 4:16 AM and
+his sha of 4:18 AM). The row: the seam of Crossed Graft was tried at two places only, so a rider at the wall
+seldom saw it. Branch agent/elites_builder-lent-j over his 199381963f0b9a59b35f0bbf8f8399b159268afb
+(agent/boss-39), three commits, three paths by his yes (src/sim/boss/breaker-la2.ts,
+tests/sim/boss/breaker-la2.test.ts, tests/sim/boss/crossed-graft-can-do.test.ts): c71db614 (red first),
+0f538151 (red first again: a fixture case of mine asked a seam where none can lie; mended), 3da46733 (cure).
+- THE CURE: `waysRound` in breaker-la2.ts. seamFor tries the two old ways first, in their order, so every
+  seam offered before lies where it lay; then the ways round the rider, evenly, no more than one
+  rider_body_radius_L apart at sentinel.graft.reach_L, the smallest turn from the way beyond him first, the
+  side nearer the ring's middle first. One PICK, marked with LA2-blackwood-weald.md l.32, O2623 and its undo.
+- WHAT A PLAYER SEES: after the Hollow Sentinel's Quake Stomp the dashed seam is offered wherever there is
+  room for it round the rider, at the wall too, where before the Sentinel often went on with the plain loop.
+- MEASURED BEFORE on 199381963, 4:20:03 to 4:20:28 AM: crossed-graft-can-do 41 passed; 161 seams over 231
+  Quake Stomps, 70 bare recoveries.
+- RED, 4:22:21 to 4:22:45 AM: 22 failed, 43 passed of 65 (30 of the 70 bare recoveries had room).
+- AFTER, 4:25:43 to 4:27:24 AM: 232 seams over 232 Quake Stomps, none bare; the knight who returns comes back
+  through all 57. Ten boss files in one run: 10 passed, 121 tests passed, 54 skipped, 0 failed. tsc 0.
+  Nine Land 2 ride files that meet the Sentinel, 4:27:42 to 4:36:17 AM: 9 passed, 88 tests passed.
+- A FAULT OF MINE, found and mended by the boss builder (his df20fef8b over his merge c7c739c2a; STATED by
+  him): waysRound called Math.cos and Math.sin, which the engine's rules bar (tests/engine-math.test.ts,
+  outside the folder I ran: 1 failed, 13 passed at his merge). His mend: cos and sin of src/core/math. By his
+  asking I laid the same two changes on 3da46733, uncommitted, and put them back. MEASURED 4:48:23 to
+  4:57:13 AM: engine-math 14 passed, breaker-la2 24, crossed-graft-can-do 41; the nine ride files 9 passed,
+  88 tests passed, and the 191 lines the rides print (times taken out, sorted) equal line for line to the run
+  before the mend. From now tests/engine-math.test.ts is run with the folder for every head (the lead's el11).
+- NOT RUN on the lent line: the whole npm test, the build, the other boss files, skips.mjs, the stored rides
+  of others. The lent line stands at 3da46733 and is ended; the boss builder names the head it stands in.
+
+## ELITES 60: O2449, what a summoning card raises is read from the data's view; and the record of the lent work (Dec 10, 2026, 3:56 AM MT, clock read)
+
+The lead's el8 of 3:47 AM: O2449 on a new line of my own, agent/elites-o2449, over 1ccebdf8 (my head of the
+third round, which stays where it is until the round is landed). Two commits: red first, then the cure with
+this record.
+
+WHAT A PLAYER SEES: nothing new. The same six elites raise the same children, of the same health class, at
+the same gait. No rule of play moves; src/data/MANIFEST.json and no stored ride move.
+
+O2449, THE ROW: six children's names of the elites' cards were typed in src/sim/enemies/elites/cards.ts, and
+the child's class and gait were read from the card's Strike line by a pick of this folder (words.ts), where
+the data now gives all three by name (src/data/views.ts, eliteSummon; views.eliteSummons; game-plan/
+ENEMIES-elites.md l.21 and each card's Strike line, l.77 for the Houndmaster).
+RED FIRST, 2ceb3cdd: tests/sim/enemies/elites/summon-of-the-data.test.ts, 4 cases, each with its own limit of
+60,000 ms (it reads the made data and two files of the code). MEASURED on 1ccebdf8, 3:49 AM, alone, niced:
+exit 1, 2 passed (the hand's summoning cards are the view's, one for one; each carries the view's child,
+class and gait: so the typed names and the read words already said what the view says), 2 failed, each for
+its own reason: "the children's names typed in the file of the cards: expected [ ...(6) ] to deeply equal []"
+and "src/sim/enemies/elites/words.ts stands: expected true to be false".
+THE CURE (this sha):
+- reads.ts: eliteChild(heading), NEW: the child's name, its class and its gait from the data's eliteSummon;
+  throws for a card the view does not hold.
+- cards.ts: summonOf and summonCard take no child; the five calls and the Armillary Countess's own Summon
+  read eliteChild(h); the import of ./words is out; the Summon's comments name ./reads.ts.
+- words.ts: GONE, with its two picks (eliteChildClass, eliteChildGait; their undo was this view).
+- The Pack Snarl's list (cards.ts, SNARL_PACK; ENEMIES-elites.md l.119) still names three bodies: another
+  card's list, which no view of the data holds. NOT DONE, and no row asks it; the test leaves it out by name.
+PICKS: none new. PICK lines in src/sim/enemies/elites: 89 on 1ccebdf8, 87 now (MEASURED by a count of the
+word in the folder's .ts files; the two of words.ts are gone).
+MEASURED on the cure's tree, each alone, niced, GIT_NO_LAZY_FETCH=1:
+- tests/sim/enemies/elites (64 files) with tests/data/elite-summons.test.ts, 3:50:16 to 3:53:56 AM: 65 files
+  passed, 2,800 tests passed, 0 failed, 1 skipped (glamour-pair.test.ts, as before; its row is in the list).
+  The new file: 4 passed.
+- tsc --noEmit: exit 0. node tools/skips.mjs --check: exit 0 (140 rows on this tree's own list).
+NOT RUN: the whole npm test, npm run build (the lead's order: no owner runs the whole list), the stored
+rides of other folders, the page.
+A STALE COMMENT, not mine to edit: tests/data/elite-summons.test.ts l.6 names
+src/sim/enemies/elites/words.ts as where the hand reads today; told to the data's builder by a low mail.
+
+THE LENT WORK, RECORDED (the loan to the screens app builder, begun and ended by the lead; ended 3:43 AM):
+- O441, a measure only: tests/app/flashing-word.test.ts on main 817cc4b7: 3 passed.
+- O920, the page check of the two edge cues of an elite out of view (the scene's gold marker and the app's
+  arrow): one path, tests/app/cued-page-check.mjs, on agent/elites_builder-lent: f59fc44f (red first) and
+  9a5224ea07e7fb3c8ab8e653d613c16723e13a77 (mended), over main 817cc4b7. He laid it in his head b3eaf5ef
+  (agent/screens-t62-hands) and STATED there: PASS, 8 of 8.
+  MEASURED by me: red on main, which has no door window.game.edgeCues (2:06 to 2:07 AM); on his 0a3b4bd9 with
+  the file, 2:45:45 to 2:48:23 AM: 8 PASS, 158 s; the elite 374 stands from step 5520; 279 watched steps; the
+  scene's cue on 61 of them, the app's arrow on 0. With a watch of 1,800 steps the run took 456 s of its
+  480,000 ms, so the watch is 300. Red against a scene without setGuideArrows and cuedBodies (an overlay,
+  committed nowhere and put back): lines 3 and 7 FAIL; his page-check only=live on the same overlay: 84 PASS,
+  4 FAIL (his strict line, in four windows). tsc 0.
+  PICKS of the check, marked in the file: one window, `wide` (GAME-PLAN-settings.md l.39); the stored start
+  la1-1-all-seed-0 with seed 1 (ENEMIES-behaviours.md l.676 to 684).
+  A FINDING, weighed by him, no cure ordered: the first drawing after a change of Guide arrows is laid before
+  the scene is told (src/app/game.ts, draw: the refresh, then the telling), so for one drawing the scene's
+  marker of the old setting stands. Line 7 of the check holds the second drawing and SAYS the first.
+- The merge of his 8fe02343 under my red was begun and aborted: it conflicted in parts/PARTS.json and
+  pipeline/PICTURE-MEMORY.tsv, neither mine; he gave 0a3b4bd9 in its place.
+
 ## ELITES 59, third: the other four of the five at the feet on the real loop, a PROBE (Dec 9, 2026, 11:41 PM MT, clock read)
 
 No src and no test in this sha. A PROBE, held by no test: every figure of this entry is STATED until a test

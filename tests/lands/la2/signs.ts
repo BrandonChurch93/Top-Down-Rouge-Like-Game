@@ -1,8 +1,10 @@
 // What the tests of the signatures the kiter's rides draw share (level-3-kiter, level-6-kiter and
 // level-7-kiter .test.ts; level-1-kiter.test.ts was written before this file and keeps its own): the fight
 // of a role on a level's ride, its marks, the sets marks are laid in, the two tells a set may be told by.
-// And one signature whole, since three levels' rides draw it alike: the Reliquary Hart's Bramble Cutoff on the
-// fighter's rides of the third, the fifth and the seventh level (`brambleCutoff`, at the foot of this file).
+// And one signature whole, since the Reliquary Hart is fought on three levels' rides, the fighter's of the
+// third, the fifth and the seventh level: its Bramble Cutoff (`brambleCutoff`, at the foot of this file),
+// held on each R1 the Hart plays there, the linked wall where a ride draws one and the plain spill where it
+// draws none; the log of each ride says which it drew.
 // No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import { NO_TICK, ticksOf } from '../../../src/sim/index';
