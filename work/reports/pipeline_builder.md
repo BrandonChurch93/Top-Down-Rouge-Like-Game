@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 3:44 PM MT: row O969 turns two tests of tests/data: the knight who stands steps to a chest. The data set does not move.
+
+**Why.** STATED (the enemies' builder, 3:35 PM; the lead's en32 and en44 as he quotes them): O969 is ruled yes, "it stands, as the plan has the chase end at touch": a chasing body halts where its circle touches the knight's hurt circle, so a felled elite's chest lies a body's radius off a knight who stands. MEASURED on a join of his 1b7666af00ee8c8516c09d0b4ecc9336e6264958 with this line (a local branch, never pushed), the tests as they stood, each alone: tests/data/first-level-beats-in-play.test.ts 2 failed, 9 passed of 11; tests/data/first-level-end-in-play.test.ts 2 failed, 16 passed of 18, "0 chests opened of 6 dropped". This is the failing test first.
+
+**What.** Tests only, three files. New tests/data/step-to-chest.ts: the knight stands as before; while a chest he wants lies closed on the ground he rides straight at the nearest, at the whole of the contract's steer grid, and stands again when none is left. first-level-beats-in-play.test.ts (the ride, l.78) and first-level-end-in-play.test.ts (the whole ride, l.184; the later run's ride, l.307) take their steer from it. No clause of either test is loosened or removed.
+
+**MEASURED, each file alone.**
+- Over the enemies' 1b7666af (the local join): beats 11 of 11 (seed 1: first chest dropped 124.6 s, opened 124.7 s with 3; seed 2: 125.0 s and 125.2 s); end 18 of 18 (5 chests opened of 6, 1 left closed paid 60; a clear at 669.8 s, 1,065 gold).
+- On this line without his movers: beats 11 of 11 (seed 1: dropped and opened at 126.4 s with 3; seed 2: 117.1 s); end 18 of 18 (5 opened of 6, 1 left closed paid 60; a clear at 669.5 s, 1,060 gold).
+- `npx tsc --noEmit -p .`: 0. tests/engine-math.test.ts 14 of 14; tests/no-clock.test.ts 2 of 2.
+
+**PICK.** PICK: in the whole ride he rides at an elite's chest and leaves a fight's chest where it fell. Why: the clause of a chest left closed at the clear (exact rules D9) keeps a chest to ask; a knight who rode at every chest would leave it none. To undo: the `wanted` of the ride, tests/data/first-level-end-in-play.test.ts l.184.
+
+**Data set and stored rides.** The data set does not move (no file of src/data, config or pipeline is touched). Stored rides: not moved by this head; no file of src is touched.
+
+**What a player sees.** Nothing from this head. From O969 itself (STATED, the enemies' builder's): an elite killed at touch drops its chest a step from the knight, and he must step onto it to open it.
+
+**NOT DONE.** No whole test list, no whole build. The other in-play tests of tests/data were not run over 1b7666af by me; STATED by the enemies' builder: these two files alone were red rows there. His later movers are not measured here.
+
+## Dec 10, 2026, 3:34 PM MT: the list of the round after laid anew over the head on trial caf5e0f3 (the lead's pb45). Nothing cured, nothing pushed.
+
+- MEASURED in the scratch clone: 39 heads over caf5e0f39584da7758476ae93e2bed3e05424660; 25 lay clean, 13 knot, the tools' ca95c053 is held already. 33 knots in 19 files.
+- An owner's to cure, 10 knots in 9 files: the lords' archon.ts, queen.ts, sovereign.ts (89fbdf36 with the trial head, which holds the sample's lines); the elites' tests/lands/la2 burst-sign.test.ts, ride.ts, signs.ts (bcced742 with the trial's 9e1989fb); src/ui/binders/abandon_confirm.ts (the second screens helper's 05dfed5e with the trial); tests/scenes/level/gate-leaving-game.test.ts (a knot of order: the floors' cfa9d764 laid before the scene's f0f09717 lays clean); work/reports/weapons_helper.md.
+- Script-made and not on the landing builder's list, 6 knots in 3 files: BASE-TABLE.md, ICONS-OWED.md, parts/PARTS.json. Made anew by rule, 17 knots in 7 files, of which the mutations' recipe.json and pack.json are mine, made anew at my merge of main.
+- Not laid: the enemies' head, the rider field's bf290bc3, the app's head, the third screens helper's bf1c550a. Each owner, the landing builder and the lead were mailed.
+
 ## Dec 10, 2026, 3:17 PM MT: ONE data head. The data's three listed lines are joined, and my own knot in this report is cured here. THE DATA SET MOVES by the join alone.
 
 **Why.** MEASURED in the knots read early (the block below): my 4a22a71d (the hand's names) and my 0d571a98 (the meeting with the sound) knot with each other in this report and in src/data/MANIFEST.json. STATED (the lead's pb43, 2:55 PM): "cure your own pipeline_builder.md in your next data head."
