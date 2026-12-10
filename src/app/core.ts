@@ -81,7 +81,7 @@ import { CLEAR, settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
-import { NO_RUN_MOMENT, STATUS_MOMENT } from '../ui/save-status-row';
+import { STATUS_MOMENT } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { ABANDONED } from '../ui/binders/main_menu';
 import { UNREADABLE } from '../ui/binders/resume_panel';
@@ -842,7 +842,7 @@ export function createCore(options: CoreOptions): Core {
     // trouble's alone: its line stays over a save that is kept.
     if (menu.id === SETTINGS && saves !== null && fixed === null && !aside) {
       const now = settingsMoment(SETTINGS_SAVE), copied = `${SETTINGS_SAVE.slice(GROUP.length)}${EXPORT_DONE}`;
-      const forms: readonly string[] = [SETTINGS_SAVE, NO_RUN_MOMENT, ...Object.values(STATUS_MOMENT), ...(troubleNow() === undefined ? [] : [copied])];
+      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(STATUS_MOMENT), ...(troubleNow() === undefined ? [] : [copied])];
       if (now !== null && menu.moment !== null && now !== menu.moment && forms.includes(menu.moment)) menu = at(SETTINGS, now);
     }
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
@@ -1511,17 +1511,17 @@ export function createCore(options: CoreOptions): Core {
   }
 
   /**
-   * The form of the Save group composed for how the save stands (the lead's row sa62 (b)): its trouble's
-   * (game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`, or `Dusk Knight is open
-   * in another tab` read-only notice"), else a profile's with no ride kept (game-plan/SCREENS-menus.md l.544:
-   * "`No saved run.` in Settings only"). Null for the plain group, and on a page with no save.
-   * PICK (game-plan/GAME-PLAN-settings.md l.67; game-plan/SCREENS-menus.md l.544: no composed form holds both a
-   * banner and the no-ride line): the trouble's form stands before the no-ride form.
+   * The form of the Save group composed for the save's trouble (the lead's row sa62 (b);
+   * game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`, or `Dusk Knight is open
+   * in another tab` read-only notice"). Null for the plain group: a save that is kept, and a page with no save.
+   * NOT OPENED (the app's builder's word, Dec 10, 2026, 1:57 PM MT): the form composed for a profile with no ride
+   * kept (`save_no_run`; game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"). The "copied" form
+   * holds no such line, so the rows under it would step up under a press of Export; it waits for a composed form
+   * that holds both.
    */
   function saveForm(): string | null {
     const trouble = troubleNow();
-    if (trouble !== undefined) return STATUS_MOMENT[trouble];
-    return saves !== null && !saves.hasRun() ? NO_RUN_MOMENT : null;
+    return trouble === undefined ? null : STATUS_MOMENT[trouble];
   }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
   function settingsMoment(group: string): string | null {

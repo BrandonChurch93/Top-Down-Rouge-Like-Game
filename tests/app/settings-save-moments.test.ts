@@ -4,24 +4,21 @@
 // WHAT A PLAYER SEES WHERE THIS FILE FAILS. On a page whose storage refuses, the Settings name the trouble and
 // offer nothing against it: no `Retry save`, no `Export code`; the player must go back to the Title to try again.
 // On a page beside the one that writes, the Settings offer no `Take over`, and Export, Import and Delete stand
-// lit and take no press. And a profile with no ride kept reads no `No saved run.` anywhere.
+// lit and take no press.
 //
 // THE PLAN. game-plan/GAME-PLAN-settings.md l.67, the row `Save status`: "Read-only status showing storage scope
 // (`Saved on this device`, `Saved in this browser` ..., `Progress cannot be saved` with `Retry save`, or `Dusk
 // Knight is open in another tab` read-only notice)". game-plan/GAME-PLAN-exact-rules.md l.131 (H7): "Settings
 // says what is available and can export the in-memory account snapshot"; l.129 (H6): "Other tabs show `Dusk
 // Knight is open in another tab` and can view the last saved menu and settings read-only", with Take over.
-// game-plan/SCREENS-menus.md l.544, Empty and unavailable states: "`No saved run.` in Settings only, not a
-// disabled Resume on Title or Main" (the words are a PROPOSAL of game-plan/GAME-PLAN-text.md l.682).
 //
 // WHAT MAIN DOES (READ in src/app/core.ts of 57b00891, and MEASURED by this file on the head it was written on,
 // 4b3ce0af): the carried files hold a moment of Settings composed for each of these (`save_cannot_save`: the
 // banner with Retry save and Export code; `save_read_only`: the banner with Take over, Export, Import and Delete
-// dimmed; `save_no_run`: one more line under the status), and no line of src opens any of them. The Save group
-// is the plain `group_save` however the save stands.
+// dimmed), and no line of src opens either of them. The Save group is the plain `group_save` however the save
+// stands.
 //
-// A RED, written before its cure: of the nine clauses of each window eight fail on 4b3ce0af; the ninth holds
-// what the cure must keep (a profile with a ride kept, under way or saved and left, is not told it has none).
+// A RED, written before its cure: the seven clauses of each window fail on 4b3ce0af.
 // EVERY CLAUSE ASKS WHAT A PLAYER MEETS: the controls composed on the Settings
 // with the Save group open, whether each takes a press, what the press does to the save, and the words. No
 // moment is named here, so the cure is free in how it reaches the composed look.
@@ -30,6 +27,11 @@
 // NOT ASKED HERE: whether the group's own Export takes a press on a page that reads only. That is the scaffold
 // builder's row O2531 (a page that reads only hands the temporary code), asked by its own file
 // (tests/app/trouble-temporary.test.ts on his line), so this file holds over either answer.
+// NOT ASKED HERE, AND NOT OPENED (the app's builder's word, Dec 10, 2026, 1:57 PM MT): `No saved run.`
+// (game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"; the carried moment `save_no_run`). The
+// form with "Save code copied." holds no such line, so on a profile with no ride kept the rows would step up
+// under a press of Export (22 to 60 of the files' units, MEASURED in the 12 carried files): a row for the keeper
+// and the sheets builder, whose cure is a composed form that holds both.
 // NOT ASKED HERE: `Saved in this browser` (the fourth composed moment, `save_browser_scope`): no fact of the
 // core or of the save says whether the page is a browser's or an app's (READ: src/app/save/doorway.ts,
 // src/app/save/saves.ts), and none is made up for a test.
@@ -37,23 +39,20 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { BACK, createCore, PAUSE_SETTINGS, SETTINGS, SETTINGS_TAB } from '../../src/app/core';
+import { createCore, SETTINGS, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import type { Saves } from '../../src/app/save/index';
 import { NOTICE_DEED } from '../../src/app/trouble';
 import { OFFERS, SAYS, press as pressNotice } from '../../src/ui/binders/save_notices';
 import type { Trouble } from '../../src/ui/binders/save_notices';
-import { RIDE } from '../../src/ui/binders/title';
 import { words } from '../../src/ui/words';
-import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, quietField, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { READS_FILES_MS } from '../ui/fit/patience';
+import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
 import { faultyDoor, lastingStore } from './save/kit';
 import { browser, openPage, until, within } from './save/web';
 
 /** The limit of a test of this file that reads carried files and rides no loop (the tools' own least for such a test). */
 const TEST_MS = READS_FILES_MS;
-/** The limit of the one test that rides the real loop (a ride begun, paused, saved and left). */
-const RIDE_MS = RIDES_LOOP_MS;
 /** The windows of the showcase: the rows that hold a size (the file also holds a note). */
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 /** The Save group's own rows that take a press on a page that saves (src/app/core.ts: SETTINGS_EXPORT, SETTINGS_OPENS, NOT_IN_RUN). */
@@ -62,8 +61,6 @@ const IMPORT = 'menu.settings.import';
 const DELETE = 'menu.settings.delete';
 /** The words of a save that is kept: the two storage scopes of l.67. */
 const SAVED = ['menu.settings.save_ok', 'menu.settings.save_browser'].map((key) => words(key));
-/** The words of SCREENS-menus.md l.544. */
-const NO_RUN = words('menu.settings.no_saved_run');
 /** The offer of a trouble's banner that asks a deed of the save, as the notices' own reducer answers it on the Settings. */
 function offerOf(trouble: Trouble, deed: string): string {
   const found = OFFERS[trouble].filter((id) => {
@@ -79,9 +76,6 @@ const TAKE_OVER = offerOf('other_tab', NOTICE_DEED.takeOver);
 /** The made wallets, the test's own (tests/app/save/tabs.test.ts has the same). */
 const STORED = 1;
 const BEYOND = 2;
-/** Pause's road to a ride saved and left (tests/app/resume-road.test.ts walks the same). */
-const LEAVE = 'run.pause.leave';
-const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
 
 type Door = ReturnType<typeof faultyDoor>;
 interface At { core: Core; saves: Saves; door: Door; store: ReturnType<typeof lastingStore>; web: ReturnType<typeof browser>; other: Saves | null }
@@ -93,7 +87,7 @@ async function page(window: string): Promise<At> {
   const a = await openPage(door, web.tab());
   await a.saves.changeAccount((draft) => { draft.gold = STORED; });
   expect(a.saves.status()).toBe('saved');
-  return { core: createCore({ window: windowOf(window), seed: SEED, saves: a.saves, modules: quietField }), saves: a.saves, door, store, web, other: null };
+  return { core: createCore({ window: windowOf(window), seed: SEED, saves: a.saves }), saves: a.saves, door, store, web, other: null };
 }
 /** The storage refuses from now on, and a change of the account is held in the page alone. */
 async function refuse(at: At): Promise<void> {
@@ -111,9 +105,9 @@ async function taken(at: At): Promise<void> {
 /** Everything asked of the store so far has been answered: the save answers its asks in their order (tests/app/trouble.test.ts). */
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
 
-/** The Settings with the Save group open, reached from the gear of the Title or of Main, or from Pause's own row. */
-function openSave(core: Core, by: string = SETTINGS): void {
-  expect(core.act(by)).not.toBe('none');
+/** The Settings with the Save group open, reached from the gear of the screen that stands. */
+function openSave(core: Core): void {
+  expect(core.act(SETTINGS)).toBe('screen');
   expect(core.screen().id).toBe(SETTINGS);
   for (const tab of composed(core).controls.map((c) => c.id).filter((id) => SETTINGS_TAB.test(id))) {
     if (composed(core).controls.some((c) => c.id === EXPORT)) break;
@@ -225,45 +219,5 @@ describe("a page that reads only: the Settings' Save group offers Take over, and
       expect(texts(at.core)).toContain(words(SAYS.other_tab!));
       expect(among(live(at.core), [IMPORT, DELETE])).toEqual([]);
     }, TEST_MS);
-  }
-});
-
-describe(`a profile with no ride kept reads "${NO_RUN}" in the Settings' Save group, and one with a ride kept does not (SCREENS-menus.md l.544)`, () => {
-  for (const window of WINDOWS) {
-    it(`${window}: no ride kept: the Save group says "${NO_RUN}" under where it is saved`, async () => {
-      const at = await page(window);
-      expect(at.saves.hasRun()).toBe(false);
-      openSave(at.core);
-      expect(texts(at.core)).toContain(NO_RUN);
-      expect(among(texts(at.core), SAVED).length).toBeGreaterThan(0);
-    }, TEST_MS);
-
-    it(`${window}: a ride saved and left: the Save group does not say "${NO_RUN}"; and it is not said over the paused ride`, async () => {
-      const at = await page(window);
-      const { core, saves } = at;
-      expect(core.act(RIDE)).toBe('screen');
-      core.step();
-      expect(core.act('pause')).toBe('input');
-      core.step();
-      expect(core.screen().id).toBe('pause');
-      await settled(saves);
-      // Over the paused ride (the Settings of Pause): a ride is under way.
-      expect(saves.hasRun()).toBe(true);
-      openSave(core, PAUSE_SETTINGS);
-      expect(texts(core)).not.toContain(NO_RUN);
-      expect(core.act(BACK)).not.toBe('none');
-      expect(core.screen().id).toBe('pause');
-      // Saved and left: Main stands, and the store holds the ride.
-      expect(core.act(LEAVE)).toBe('input');
-      core.step();
-      expect(core.act(SAVE_AND_LEAVE), 'Save and leave takes the press').not.toBe('none');
-      await settled(saves);
-      core.step();
-      expect(core.screen().id).toBe('main_menu');
-      expect(saves.hasRun()).toBe(true);
-      openSave(core);
-      expect(texts(core)).not.toContain(NO_RUN);
-      expect(among(texts(core), SAVED).length).toBeGreaterThan(0);
-    }, RIDE_MS);
   }
 });
