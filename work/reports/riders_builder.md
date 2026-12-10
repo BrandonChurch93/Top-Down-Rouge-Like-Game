@@ -3,6 +3,115 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BO: (c) THE TABLE OF R50 AND O1888 ON MAIN 57b00891 (LA1.1 AND LA1.10, 20 SEEDS, THREE RIDERS); (b) O2416, THE CODE OF THE RIDERS' OWN CAMPAIGN FROM LAND TO LAND, AND LAND 1 OF IT RIDDEN ON THE MAIN BEFORE (Dec 10, 2026, 8:29 AM MT)
+
+By the lead's rb8 (4:10 AM): (a) the ride to a Runner's flight was sent to the floors builder at 4:23 AM
+(LA1.6, rider `all`, seed 20261202, wide, step 13144, world tick 12944; MEASURED on main 817cc4b7); the keeper's
+row of the deaths on level 5 was sent at 4:14 AM. This section is (c) whole and (b) in part.
+
+### (c) The table, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c
+
+Main 57b00891 is merged under the riders' line by ONE merge (a986615222edcf8fcfb56b3456fa4199605fcbef); every
+figure of (c) is MEASURED on that tree, each command alone on this machine. Data set 13368c2d699c (it moved
+with the third round; B2's was 1a4744002388).
+
+`node bots/run.mjs --level LA1.1 --seeds 20` (6:35:23 to 7:12:26 AM, 2,220.4 s, exit 0, "PASS 60 of 60 rides
+reached an end without error") and `node bots/run.mjs --level LA1.10 --seeds 20` (7:12:48 to 8:27:03 AM,
+4,451.9 s, exit 0, "PASS 60 of 60"). Seeds 0 to 19, the wide window, cap row computer.
+
+| Level, row of game-plan/BALANCE.md | Rider | Band | Riders, 20 seeds (95% interval) | The model, corrected copy | Word (LR93) |
+|---|---|---|---|---|---|
+| LA1.1, clear rate of level 1 (l.45) | none | 85% or more | 85% (17 of 20; 64.0 to 94.8) | 97% | met |
+| LA1.1, l.45 | expected | 90% or more | 85% (17 of 20; 64.0 to 94.8) | 97% | at the edge |
+| LA1.1, l.45 | all | 95% or more | 100% (20 of 20; 83.9 to 100) | 100% | met |
+| LA1.10, clear rate of the lord (l.48) | none | 20% or less | 15% (3 of 20; 5.2 to 36.0) | 7% | met |
+| LA1.10, l.48 | all | 85% or more | 100% (20 of 20; 83.9 to 100) | 100% | met |
+
+**LA1.1 against its band (the lead's R50).** The plan's expected rider holds no rank on the first level of the
+game, so his runs are the rider none's: 17 clears of 20, under the band's 90% by the share and inside it by the
+interval: AT THE EDGE, not "not met". The three defeats (seeds not named by the table) all fall before 5:00,
+one each in the minutes 2:00 to 3:00, 3:00 to 4:00 and 4:00 to 5:00, before the first boss; what takes the
+health there is the touch of the Gargoyle Hound first (121 of the 149 hits that took health in those three
+minutes over the 20 runs), then the Boar Raider's touch. The gold banked on a defeat is 57 (median of the three). The table is, row for row, the one main
+holds as bots/out/LA1.1.md (made on the joined tree of the round, commit f7bb40c13): MEASURED by diff, the two
+differ in the names of commits in their heads and in nothing else. The test rider is blind to a wind-up with no
+mark, so a player who reads the Hound's cut-in loses less than he does; twenty rides do not move a lever.
+
+**LA1.10 (O1888).** `node bots/run.mjs` starts the rider expected on a new save at every level of Land 1, so his
+rows on LA1.10 are the rider none's and the table says so in its head; the plan's expected rider on LA1.10 is
+the campaign's (below). Rider none: 3 clears of 20; of his 17 defeats 15 fall in the first boss's warning and
+fight at 5:00 (the Ogre Knights' touch and Shield Shove, the Skull-Banner Warchief's Scimitar Reave), 1 before
+it and 1 in the minute 6:00 to 7:00. The lord (Castellan Vane) killed no one: no defeat falls in his fight, and
+the 3 runs of none that won it took 165.1 s (median of 3); every run of `all` won (74.3 s, median of 20). So on this main
+too the wall of LA1.10 for a rider with few ranks is the first boss's crowd, not the lord.
+
+### (b) O2416: the code (30261114faaf73d42974e100d8090615b336e513), test first
+
+`node bots/campaign.mjs --land N --after RECORD`: the land is come to with the gold the riders' own campaign of
+the land before banked by its last level, read from that campaign's record, on a save that rode before. The head
+of the table says the riders' gold and the model's of the same arrival side by side; the record now holds
+`arrival` (where the land came from), which the land after it reads.
+
+- bots/campaign-ride.ts: `CampaignArgs.after`, `CampaignArrival` (a LandArrival with `own`: the record's seeds,
+  commit and tree, or null), `ownArrivalOf(recordText, file, data, land)`, `arrivalWords(arrival, model)`,
+  `campaignRecordOf` writes `arrival`. bots/campaign.mjs, bots/README.md: the word and what it does.
+- A record is REFUSED when it is not the land before's, not of this data set, not ridden to its land's end, or,
+  when it is of a land past the first, itself come to with the model's gold: the chain is the riders' own from the first land on.
+- Without `--after` a land is come to as before (the model's gold); the tables of a level (bots/run.mjs,
+  bots/levels.mjs), the stored rides and the judged list still start `expected` with the model's gold
+  (RIDERS-BM). Whether they should take the riders' gold instead is the lead's to say once the five lands are
+  ridden; nothing is moved for it.
+- ONE NEW PICK (bots/campaign-ride.ts, at `ownArrivalOf`): no line of the plan says how the riders' campaign
+  goes from land to land (game-plan/BALANCE.md l.39 has one campaign of 80 levels in order); the lands are
+  ridden a command each, each reading the record of the one before it; the trees the lands were ridden on are
+  not held equal by the code, the head names the record's commit. To undo: ride without `--after`.
+- tests/bots/own-campaign.test.ts (new, 6 tests, every ride made up, every number read from the data, the model's
+  files or the record the test makes). RED FIRST: 6 of 6 failed before the cure (MEASURED, 4:25 AM).
+
+MEASURED on 30261114 (over main 817cc4b7): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/bots` 42 files,
+472 of 472 passed, exit 0 (4:26:55 to 4:32:06 AM); `node tools/skips.mjs --check` exit 0.
+MEASURED on a9866152 (the merge of main 57b00891): tsc exit 0; `npx vitest run tests/bots` 42 files, 472 of 472
+passed, exit 0 (6:29:45 to 6:35:03 AM); `node tools/skips.mjs --check` exit 0.
+
+### (b) Land 1 of the campaign, ridden on the main BEFORE the third round
+
+`node bots/campaign.mjs --land 1 --seeds 8 --jobs 4 --keep 2026-12-10` on 30261114 (main 817cc4b7, B2's main; data
+1a4744002388), alone, 4:33:23 to 6:28:45 AM, 6,918.9 s, exit 0: 33 attempts of 8 rides (seeds from 0). The record
+is kept as bots/records/campaign-la1-1a474400-2026-12-10.json (a record, not a fixture). PICK of the ride, not of
+the code: 8 rides an attempt and not the gate's 20 (20 was 12,145 s for this land on Dec 7 and would be about
+17 hours for five lands); the head says the count and every share carries its interval.
+
+| Level | Gold on arrival | Ranks bought | First attempt, clears (95%) | The model | The plan's band | Attempts ridden |
+|---|---|---|---|---|---|---|
+| LA1.1 | 0 | 0 | 75% (6 of 8; 40.9 to 92.9) | 100% | 90% or more (l.45): at the edge | 2 |
+| LA1.2 | 1,184 | 4 | 100% (8 of 8) | 100% | 80 to 100% (l.46): met | 1 |
+| LA1.3 | 2,345 | 7 | 87.5% (7 of 8) | 100% | l.46: met | 2 |
+| LA1.4 | 3,797 | 10 | 87.5% (7 of 8) | 100% | l.46: met | 2 |
+| LA1.5 | 5,197 | 10 | 87.5% (7 of 8) | 88% | land mean (l.47) | 2 |
+| LA1.6 | 6,689 | 10 | 37.5% (3 of 8; 13.7 to 69.4) | 82% | land mean | 3 |
+| LA1.7 | 7,965 | 11 | 87.5% (7 of 8) | 92% | land mean | 2 |
+| LA1.8 | 9,185 | 11 | 25% (2 of 8; 7.1 to 59.1) | 75% | land mean | 9 |
+| LA1.9 | 11,127 | 12 | 12.5% (1 of 8; 2.2 to 47.1) | 80% | land mean | 6 |
+| LA1.10 | 12,732 | 13 | 50% (4 of 8; 21.5 to 78.5) | 42% | 25 to 50% (l.48): met | 4 |
+
+Levels 5 to 9, first attempts together: 50% (20 of 40 rides; 35.2 to 64.8) against "55 to 85% for the land mean"
+(l.47): at the edge. Gold banked after LA1.10: 14,766 (the model's corrected copy: 15,584; the plan's file:
+16,029). The model's first attempts on LA1.8 and LA1.9 (75% and 80%) lie over the riders' intervals: on eight
+rides those two levels are harder for the riders than the model holds; LA1.10 is not. These are rides of B2's
+main: THE DATA SET MOVED with the third round, so this record cannot start land 2 on main 57b00891 (the code
+refuses it) and the levels are not judged by it on this main.
+
+### What is not done, and what runs
+
+- (b) The five lands on main 57b00891: land 1 is being ridden now on a9866152 (began 8:27:28 AM, 8 rides an
+  attempt), lands 2 to 5 after it, each `--after` the record before; about two hours a land by land 1's time.
+  The table of each land (the plan's expected rider on LA1.2 to LA1.9 and on the lord, l.46 to l.48) comes with it.
+- (d) O2553 after it. O211 (bots/out/levels.md of Dec 8, `node bots/run.mjs --check`): floor reader 1 rides both
+  on main 57b00891 at my yes and tells me; a new levels.md is mine to commit.
+- NOT RUN: the whole `npm test`, a build, tests/lands, tests/tools, `node bots/levels.mjs`, `node bots/run.mjs
+  --check`, the table of any level but LA1.1 and LA1.10 on this main, any ride of Lands 2 to 8.
+- No stored ride, no MANIFEST and no file of replays/ moves; RIDES_WITH is empty; no lever is pulled.
+
 ## RIDERS-BN: LENT TO THE CAPTURE BUILDER (rb6, order 2): HIS CURE OF THE JUDGED RIDER'S START READ, AND HIS SEVEN TRIALS OF LANDS 2 TO 8 RIDDEN, 7 OF 7 PASS (Dec 10, 2026, 3:57 AM MT)
 
 The record alone: no file of the game, of bots/ or of a test moves in this commit. The lead took RIDERS-BM
