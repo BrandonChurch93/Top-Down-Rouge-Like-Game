@@ -1,5 +1,7 @@
 // The keyboard: which key steers and which key is which intent (game-plan/GAME-PLAN-settings.md l.276 to
-// l.295, the default map). Steering with two opposite keys down follows keyboard_socd_mode.
+// l.295, the default map), read from what the app holds of the keys the player set (Remap keys, l.303) and,
+// for a row it holds nothing of, from the row's own keys. Steering with two opposite keys down follows
+// keyboard_socd_mode.
 import { planTable, settingWord } from '../../data/index';
 import { STEER_GRID } from '../../sim/contract/index';
 import type { Bindings, Keys } from '../../ui/binders/remap_keys';
@@ -7,10 +9,14 @@ import type { Intent } from './intents';
 
 type Dir = 'up' | 'down' | 'left' | 'right';
 
-const STEER: Record<string, Dir> = {
-  KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
-};
-const QUICK = ['Digit1', 'Digit2', 'Digit3'];
+/** The four rows of the list that steer (l.278, l.303: Move Up, Move Down, Move Left, Move Right), and the way of each. */
+const MOVES: readonly { action: string; dir: Dir }[] = [
+  { action: 'move_up', dir: 'up' }, { action: 'move_down', dir: 'down' }, { action: 'move_left', dir: 'left' }, { action: 'move_right', dir: 'right' },
+];
+/** The three rows of the quick pick (l.281, l.303), in the order of the hand's places. */
+const QUICKS = ['quick_pick_1', 'quick_pick_2', 'quick_pick_3'] as const;
+/** The rows of the list the reader of the intents plays beside them, by the names the Remap view's rows bear (`menu.remap.<action>`). */
+const ROW = { pause: 'pause', reroll: 'reroll', banish: 'banish', hold: 'hold', skip: 'skip', previousTab: 'previous_tab', nextTab: 'next_tab', openSettings: 'open_settings' } as const;
 
 /**
  * The two ways of the turn of the figure on its plinth (game-plan/GAME-PLAN-settings.md l.264, l.265; l.295, the
@@ -83,22 +89,115 @@ export function capCode(cap: string): string | null {
   if (/^[0-9]$/.test(cap)) return `Digit${cap}`;
   return NAMED_KEYS[cap] ?? null;
 }
+/** The word of the cap a key bears, by its `code`: what `capCode` reads, read back; null for a key whose cap this file knows no word of. */
+export function codeCap(code: string): string | null {
+  const letter = /^Key([A-Z])$/.exec(code)?.[1] ?? /^Digit([0-9])$/.exec(code)?.[1];
+  if (letter !== undefined) return letter;
+  return Object.entries(NAMED_KEYS).find(([, named]) => named === code)?.[0] ?? null;
+}
+
+/**
+ * THE ROWS' OWN KEYS: the keys each row of the keyboard's list has with nothing set (l.303, the seventeen
+ * remappable actions "with primary and secondary key slots"; the default map, l.278 to l.291), slot by slot,
+ * as the caps of the composed list bear them (src/ui/binders/remap_keys.ts: "an action or a device it does not
+ * name shows the keys of the composed file (the plan's defaults)"). The turn's two rows are read from the
+ * plan's tables (`ownKeys`, under).
+ * PICK (no carried data names the default of each row: the plan's two tables write most of them inside
+ * sentences, and the composed list is a layout the app loads late): the words are typed here, where the codes
+ * of the same keys were typed before, and tests/app/remap-key-played.test.ts holds every row and every slot of
+ * `ownKeys` to the caps of the composed list of every family that holds one.
+ */
+const OWN_KEYS: Keys = {
+  move_up: ['W', '\u2191'], move_down: ['S', '\u2193'], move_left: ['A', '\u2190'], move_right: ['D', '\u2192'],
+  [ROW.pause]: ['Esc', 'P'], [ROW.reroll]: ['R', null], [ROW.banish]: ['B', null], [ROW.hold]: ['H', null], [ROW.skip]: ['S', null],
+  quick_pick_1: ['1', null], quick_pick_2: ['2', null], quick_pick_3: ['3', null],
+  [ROW.previousTab]: ['Q', null], [ROW.nextTab]: ['E', null], [ROW.openSettings]: ['G', null],
+};
+/** The keyboard's rows with their own keys: what the list shows, and what a first key set starts from. */
+export function ownKeys(): Keys {
+  const keys: Record<string, readonly (string | null)[]> = { ...OWN_KEYS };
+  for (const way of TURN_WAYS) keys[way.action] = turnCaps(way, undefined, PLAN_KEYS.keyboard);
+  return keys;
+}
+/** The keys that play a row: the ones the app holds of it (a slot may hold none), else the row's own. */
+function rowCaps(action: string, held: Keys | undefined): string[] {
+  return (held?.[action] ?? ownKeys()[action] ?? []).filter((cap): cap is string => cap !== null);
+}
+/** True where a key, by its `code`, is one of a row's. */
+const plays = (action: string, code: string, bindings: Bindings | undefined): boolean => rowCaps(action, bindings?.keyboard).some((cap) => capCode(cap) === code);
+
+/** Where the keys are read: live play steers; a hand, a chest and a menu take intents; a slot of Remap keys that listens takes the key itself. */
+export type KeyGround = 'ride' | 'hand' | 'page' | 'listen';
+type Played = Exclude<KeyGround, 'listen'>;
+/**
+ * The grounds each row is read on, by this file and by ./gamepad: the screens two rows share.
+ * PICK (l.307, "a key already used in the same screen context"; the plan lists no contexts): a context is a
+ * ground of the readers. The Move rows are the ride's; the hand's tools and its quick picks the hand's; the
+ * tabs, the turn and Open Settings the pages'; Pause is read on all three (the ride pauses, the Pause resumes,
+ * a page goes back: `keyIntent`).
+ */
+function readOn(action: string): readonly Played[] {
+  if (action === ROW.pause) return ['ride', 'hand', 'page'];
+  if (MOVES.some((m) => m.action === action)) return ['ride'];
+  if (QUICKS.some((q) => q === action) || action === ROW.reroll || action === ROW.banish || action === ROW.hold || action === ROW.skip) return ['hand'];
+  return ['page'];
+}
+const shareGround = (a: string, b: string): boolean => a === b || readOn(a).some((g) => readOn(b).includes(g));
+/**
+ * The keys of a device after a key is set on a slot of a row (the Remap view's deed `bind`,
+ * src/ui/binders/remap_keys.ts, `heard`: "the swap on a clash is the save's"). l.307: "Assigning a key already
+ * used in the same screen context swaps the two bindings": a slot that held the key, on the row itself or on a
+ * row read on a screen this row is read on, takes the key the slot set held; a row of other screens keeps its
+ * key (the plan's own `S`: Move Down on the ride, Skip on a hand). The keys as they were where the row has no
+ * such slot.
+ * PICK (l.307, "rather than leaving an action unbound"; it does not say what the other row takes where the
+ * slot set held nothing): the two slots change what they hold, so the other slot is then empty; its row is
+ * set again in the same view.
+ */
+export function bound(keys: Keys, action: string, slot: number, key: string): Keys {
+  const was = keys[action]?.[slot];
+  if (was === undefined) return keys;
+  const after: Record<string, (string | null)[]> = {};
+  for (const [row, caps] of Object.entries(keys)) after[row] = caps.map((cap, i) => (row === action && i === slot ? key : cap === key && shareGround(row, action) ? was : cap));
+  return after;
+}
+
 /** The way a key turns the figure, -1 to the left and 1 to the right; 0 where it is no key of the turn. */
 export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
   for (const way of TURN_WAYS) if (turnCaps(way, bindings?.keyboard, PLAN_KEYS.keyboard).some((cap) => capCode(cap) === code)) return way.step;
   return 0;
 }
 
-/** Where the keys are read: live play steers; a hand, a chest and a menu take intents. */
-export type KeyGround = 'ride' | 'hand' | 'page';
-
 /**
  * The intent of a fresh press of a key (never of a key held down: a new hand needs a fresh press), or null.
- * `bindings`: what the app holds of the keys the player set (Remap keys); absent, or an action it does not
- * name: the plan's own key. Read for the turn alone: the other keys here are the plan's defaults as they were.
+ * `bindings`: what the app holds of the keys the player set (Remap keys); absent, or a row it does not name:
+ * the row's own keys (`ownKeys`).
+ *
+ * WHILE A SLOT LISTENS (`listen`; l.306, "Press any key, or Esc to cancel"): the key is the slot's, handed by
+ * the word of its cap. l.309: "`Esc` always cancels key-capture mode", "`Enter` always confirms inside the
+ * Remap view": Esc is the way back (the prompt closes with nothing set) and Enter the Confirm, never a slot's.
+ * PICK (l.309 names Esc and Enter; l.256, Confirm is "`Enter` / `Space`", and l.281, `Tab` moves the focus,
+ * neither of them a row of l.303): Space and Tab stay the Confirm and the focus there too, so no row is given
+ * a key that every screen but the ride takes before it. A key whose cap this file knows no word of (`codeCap`)
+ * is handed to no slot: the prompt stays.
+ *
+ * ELSEWHERE: Pause's keys first, on every ground; then Esc, which is Back whoever holds Pause (l.257; l.309,
+ * it "backs out"); Confirm, the focus; then the rows of the ground.
+ * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter, Space, Tab
+ * and the arrows stay theirs off the ride whatever row holds them (an arrow set on a row plays it on the ride
+ * alone, where the Move rows and Pause are read); on a hand its own rows are asked before the tabs, on a page
+ * the turn before them, so a key the player gave a row plays it where the row is read.
  */
 export function keyIntent(code: string, ground: KeyGround, shift = false, bindings?: Bindings): Intent | null {
-  if (code === 'Escape' || code === 'KeyP') return { kind: 'pause' };
+  if (ground === 'listen') {
+    if (code === 'Escape') return { kind: 'back' };
+    if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
+    if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
+    const cap = codeCap(code);
+    return cap === null ? null : { kind: 'heard', key: cap };
+  }
+  if (plays(ROW.pause, code, bindings)) return { kind: 'pause' };
+  if (code === 'Escape') return { kind: 'back' };
   if (ground === 'ride') return null;
   if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
@@ -108,23 +207,20 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (code === 'ArrowUp') return { kind: 'focus', step: -1 };
   if (ground === 'page') {
     // l.264, l.265, l.295: "`[` and `]` ... step 45 deg left/right" on the screens with a plinth; which screen
-    // shows one is the taker's (./intents). PICK (GAME-PLAN-settings.md l.305, the lender's word of Dec 10,
-    // 2026, 2:03 AM MT, "a remapped binding IS read"): the turn is asked before the keys under it, which read
-    // no binding yet, so a key the player gave the turn turns (l.305: a key already used "swaps the two
-    // bindings", so none is left twice); the keys above it (Esc, P, Enter, Space, Tab, the arrows) stay theirs.
+    // shows one is the taker's (./intents).
     const turn = keyTurn(code, bindings);
     if (turn !== 0) return { kind: 'turn', step: turn };
   }
-  if (code === 'KeyQ') return { kind: 'tab', step: -1 };
-  if (code === 'KeyE') return { kind: 'tab', step: 1 };
   if (ground === 'hand') {
-    const quick = QUICK.indexOf(code);
+    const quick = QUICKS.findIndex((row) => plays(row, code, bindings));
     if (quick >= 0) return { kind: 'quick', position: quick };
-    if (code === 'KeyR') return { kind: 'reroll' };
-    if (code === 'KeyB') return { kind: 'banish' };
-    if (code === 'KeyH') return { kind: 'hold' };
-    if (code === 'KeyS') return { kind: 'skip' };
+    if (plays(ROW.reroll, code, bindings)) return { kind: 'reroll' };
+    if (plays(ROW.banish, code, bindings)) return { kind: 'banish' };
+    if (plays(ROW.hold, code, bindings)) return { kind: 'hold' };
+    if (plays(ROW.skip, code, bindings)) return { kind: 'skip' };
   }
+  if (plays(ROW.previousTab, code, bindings)) return { kind: 'tab', step: -1 };
+  if (plays(ROW.nextTab, code, bindings)) return { kind: 'tab', step: 1 };
   return null;
 }
 
@@ -147,8 +243,9 @@ export const steerOn = (ground: KeyGround, steer: { x: number; y: number }): { x
  */
 export class KeySteer {
   private readonly down: { code: string; dir: Dir }[] = [];
-  press(code: string): boolean {
-    const dir = STEER[code];
+  /** `bindings`: what the app holds of the keys the player set (Remap keys); absent, or a Move row it does not name: the row's own keys. */
+  press(code: string, bindings?: Bindings): boolean {
+    const dir = MOVES.find((move) => plays(move.action, code, bindings))?.dir;
     if (dir === undefined) return false;
     if (!this.down.some((k) => k.code === code)) this.down.push({ code, dir });
     return true;

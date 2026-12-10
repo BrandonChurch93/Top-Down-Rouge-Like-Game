@@ -22,6 +22,7 @@ import { READS_FILES_MS } from '../fit/patience';
 import { runState, warn } from './boss_helpers';
 import { laid } from './g2-kit';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, wordFaults } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 const SCREEN = screens[0];
 /**
@@ -321,7 +322,7 @@ describe('the binder of the lessons', () => {
     }
   }, CARRIED_FILES_LIMIT_MS);
   it('leaves a moment opened with no run as its file has it', () => {
-    for (const { file } of files) expect(boundBy(bind, SCREEN, file, null)).toEqual(file.elements);
+    for (const { file } of files) expect(boundBy(bind, SCREEN, file, null)).toEqual(ruled(file.elements));
   }, CARRIED_FILES_LIMIT_MS);
   it('is laid in every window whose family holds its moment, with its lesson among the items', () => {
     for (const moment of momentsOf(SCREEN)) {

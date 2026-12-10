@@ -15,6 +15,7 @@ import { nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 import { bindChange, changeName, changeOf } from './evolve_fuse_choice';
 import type { Change } from './evolve_fuse_choice';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['evolution'] as const;
 
@@ -61,6 +62,10 @@ export function bannerKey(change: Change): string {
 const withPicture = (el: { picture?: string }, id: DataId): void => { if (el.picture !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.\w+$)/, id); };
 
 export const bind: Binder = (elements, { state }) => {
+  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
+  // mirrored in the rule's own box), before all else, so that a file shown with no
+  // run on hand wears it too.
+  layPointedRules(elements);
   if (state === null) return;
   bindHud(elements, state);
   const change = madeChange(state);

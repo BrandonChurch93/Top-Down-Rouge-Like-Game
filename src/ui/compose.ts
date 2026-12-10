@@ -7,7 +7,7 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
-import { artAddress } from './item-art';
+import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
@@ -81,7 +81,7 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art { address: string; fit: 'contain'; darken: number }
+export interface Art { address: string; fit: 'contain' | 'cover'; darken: number }
 
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
@@ -139,6 +139,8 @@ export interface Control {
   over: Item[];
   /** The control is of the header's own (an icon box or an icon: Back, the gear, a panel's X): pressed, never where the focus first lands. */
   aside: boolean;
+  /** The role its element has in the file laid (one of CONTROL_ROLES): what kind of control was pressed (src/app/sound-signals.ts, roleAmong). */
+  role?: string;
   /**
    * More than half of the control is outside its list's window (IN_SIGHT): no pointer reaches it and it has no
    * hit box of its own (`hit` is `drawn`, its place under the window's edge). The keys and the pad reach it:
@@ -609,11 +611,13 @@ function highlit(el: LayoutElement, plain: boolean): Highlit | null {
 
 /**
  * The height of a line, in the word's size, where the file names none: the record's own rule of its compose tool
- * (research/round7/compose/SCHEMA.md l.134: "`line_height` | default 1.2"; l.270: "`line-height` 1.2 unless
- * given. This will not change."). Its one home is src/ui/own-words.ts (G3's, typed there for the fit, dk/measure.py
- * l.1497; the lead's ruling of Dec 3, 2026, 12:29 PM MT: it stands typed until the data lays a row). It sets where
- * a word at its room's top or foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM
- * MT: at 1 a word at the top stood a tenth of its size high).
+ * (research/round7/compose/SCHEMA.md l.134 and l.270: the schema's default of `line_height`, "This will not
+ * change."). Its one home is src/ui/own-words.ts (G3's), which reads it from the data by name:
+ * `composeDefault('line_height')` of src/data, the view `composeDefaults` (work/OWED.md O654; held by
+ * tests/ui/line-height-by-name.test.ts). The lead's ruling of Dec 3, 2026, 12:29 PM MT let it stand typed there
+ * until the data laid a row; the row is laid and nothing types it now. It sets where a word at its room's top or
+ * foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM MT: at 1 a word at the top
+ * stood a tenth of its size high).
  */
 export { LINE_HEIGHT };
 
@@ -1350,8 +1354,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
         // A stage of the mount's mutations (src/ui/item-art.ts): whole, its stall's file; cut by a `crop`, the
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
-        const address = el.fit === FIT_WHOLE ? artAddress(el) : null;
-        if (address !== null) art = { address, fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        const laid = artLaid(el, carried.screen_id);
+        if (laid !== null) art = { ...laid, darken: el.darken ?? 0 };
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
@@ -1677,7 +1681,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return { x: left, y: top, width: right - left, height: bottom - top };
   };
   const controls = found.map((f, i): Control => ({
-    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
+    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), role: f.el.role ?? '', unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit

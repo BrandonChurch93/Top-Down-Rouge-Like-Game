@@ -21,7 +21,7 @@ import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binder
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
-import { hasLayout, layoutMoments } from '../ui/layouts';
+import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
@@ -37,6 +37,7 @@ import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
+import { GOLD_LOST, createAppSounds, roleOn, watchApp } from './sound-signals';
 import { createEliteCues } from './elite-cue';
 import { createSlotsUnder } from './slots-under';
 import type { Leaving } from '../ui/edge-marker';
@@ -48,8 +49,9 @@ import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
-import { BUILT, RESET as RESET_KEYS } from '../ui/binders/remap_keys';
-import type { Bindings } from '../ui/binders/remap_keys';
+import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
+import type { Bindings, RemapView } from '../ui/binders/remap_keys';
+import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
@@ -62,7 +64,7 @@ import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
-import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
+import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
@@ -135,6 +137,10 @@ export interface CoreOptions {
    * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
    */
   resultsRise?: boolean;
+  /** The count of the sitting's sound, where the page brings its own (src/app/sound-door.ts, HeardSession: the one its engine hears). Absent: one that counts and is not heard. */
+  sounds?: SoundSession;
+  /** The role of a control among those the page drew last, by the id it is pressed by (src/app/sound-signals.ts, roleAmong). Absent: read off the carried file, where it is held. */
+  roleOf?: (control: string) => string | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -242,6 +248,18 @@ export interface Core {
   act(control: string, along?: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
+  /**
+   * What the app holds of the keys the player set (Remap keys, game-plan/GAME-PLAN-settings.md l.303): the
+   * readers of the keys and of the controller read every row they play from it (src/app/inputs/keyboard.ts,
+   * gamepad.ts); a device it does not name plays its rows' own keys.
+   */
+  bindings(): Bindings;
+  /**
+   * A key pressed while a slot of Remap keys listens (l.306), by the word of its cap: the view's own answer to
+   * it (src/ui/binders/remap_keys.ts, `heard`: the prompt closes and the deed `bind` asks the key for the slot),
+   * walked as a press is. Nothing where no slot listens.
+   */
+  heard(key: string): Taken;
   /**
    * True for a control of the menu showing whose press this page refuses as its save stands: a page that reads
    * only (another page writes the profile) starts no ride and changes nothing of the profile, and the Settings'
@@ -465,7 +483,9 @@ export function createCore(options: CoreOptions): Core {
   const roads: Readonly<Record<string, RoadScreen>> = review === null ? ROADS : { ...ROADS, ...review.roads };
   const savedSettings = saves !== null ? savedStore(saves) : null;
   const store: Store = savedSettings ?? createStore();
-  const sounds = new SoundSession();
+  const sounds = options.sounds ?? new SoundSession();
+  // THE SCREENS' SIGNALS TO THE SOUND (src/app/sound-signals.ts; work/OWED.md O73): the map from a press, a deed and a screen that stands to the sound's lines.
+  const heard = createAppSounds((signal) => { sounds.signal(signal); }, { back: BACK, destructive: [DELETE_ALL] });
   const cues = createEliteCues();
   const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
@@ -1098,6 +1118,15 @@ export function createCore(options: CoreOptions): Core {
       store.setHasSave(false);
       return true;
     }
+    if (deed.type === BIND_KEY) {
+      // l.307: the key is the slot's, and a slot of the same screens that held it takes the key this one held
+      // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
+      // NOT DONE: the controller's list (src/app/inputs/gamepad.ts hands no button to a slot yet, so no press
+      // reaches this with the controller's device); the keys set are in no save (O355).
+      if (deed.device !== KEY_DEVICES[0]) return false;
+      bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
+      return true;
+    }
     if (deed.type === RESET_KEYS) {
       const { [String(deed.device) as keyof Bindings]: _gone, ...rest } = bindings;
       void _gone;
@@ -1148,6 +1177,7 @@ export function createCore(options: CoreOptions): Core {
           return 'screen';
         }
         if (!done(step.deed)) return 'none';
+        heard.deed(step.deed);
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
           const again = seen(id, road, step.view);
@@ -1684,6 +1714,7 @@ export function createCore(options: CoreOptions): Core {
     // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
     // after the moment's own count, so it ends on the very step the hand stops taking presses.
     restStep();
+    watch.look();
     return took;
   }
   function stepRules(): boolean {
@@ -2248,6 +2279,16 @@ export function createCore(options: CoreOptions): Core {
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
+    bindings: () => bindings,
+    heard(key) {
+      if (halted || fixed !== null || landAsked || wanted !== null || (sim !== null && !aside)) return 'none';
+      const road = roads[menu.id];
+      if (road === undefined || !REMAP_SCREENS.some((id) => id === menu.id)) return 'none';
+      sync();
+      const view = menuView ?? seen(menu.id, road, undefined);
+      const step = keyHeard(view as RemapView, key);
+      return step === null ? 'none' : take(road, step, view);
+    },
     act(control, along) {
       // The plate of a loop that threw: its one action, by its own control and by the way back, and nothing under it.
       if (halted) {
@@ -2337,5 +2378,15 @@ export function createCore(options: CoreOptions): Core {
     soundCounts: () => sounds.counts(),
     standInCards: () => options.modules === undefined && xpIsStandIn(buildModules()),
   };
+  // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
+  const watch = watchApp(heard, {
+    screen: () => core.screen(), view: () => core.view(), banner: () => troubleNow() ?? null,
+    role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
+    // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
+    // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.
+    results: () => (sim === null || sim.state.run.end === null ? null : { run: sim, lost: goldLines(sim.state)?.[GOLD_LOST] ?? 0, won: 0 }),
+  });
+  const walk = core.act;
+  core.act = (control, along) => watch.press(control, () => walk(control, along));
   return core;
 }

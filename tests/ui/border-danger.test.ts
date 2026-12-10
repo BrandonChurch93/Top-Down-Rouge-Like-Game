@@ -24,6 +24,7 @@ import { stampedeLaneWidthL } from '../../src/sim/director/index';
 import { dangerOnBorder } from '../../src/ui/border-danger';
 import { bossMarker, bossMarkerForm, CHEVRON, entryChevrons, markerSource } from '../../src/ui/edge-marker';
 import { GATE_MARKER, gateMarks } from '../../src/ui/gate-marks';
+import { proseNumber } from '../../src/data/index';
 import { hudRowShare } from '../../src/ui/hud-top';
 import { bossLaneChevrons } from '../../src/ui/lane-entry';
 import { textScales } from '../../src/ui/window-rule';
@@ -110,6 +111,38 @@ describe('the danger marks of the border as the app lays them', () => {
       state.boss = null;
       state.hazards.length = 0;
       expect(dangerOnBorder(form, state, lay, true, row)).toEqual([]);
+    }, READS_CARRIED_MS);
+
+    it(`${window}: a gate's mark that would lie over the boss's marker stands beside it on the same border, the plan's inset between the two; the boss's marker stays where it was`, () => {
+      // The Runner out past the top gate, as he rides for it (tests/app/gate-marks-meet.test.ts, the ridden finding):
+      // his marker and the top gate's mark are pinned toward one point of the top border.
+      const made = fight(window);
+      const { form, state, lay } = made;
+      const v = state.view;
+      state.enemies.find((e) => e.id === state.boss!.enemyId)!.pos = { x: v.x, y: v.y - v.h };
+      const row = hudRowShare(lay, BASE);
+      const marker = bossMarker(form, state, lay)!;
+      const alone = gateMarks(form, state, lay);
+      const top = `${GATE_MARKER}, top`;
+      type Box = [number, number, number, number];
+      const shares = (a: Box, b: Box): boolean => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+      // As each reader lays its own, the two lie on each other: the fault.
+      expect(shares(alone.find((g) => g.name === top)!.box as Box, marker.box as Box), 'laid each alone, the two share ground').toBe(true);
+      const laid = dangerOnBorder(form, state, lay, true, row);
+      expect(laid.map((el) => el.name)).toEqual([...alone.map((g) => g.name), marker.name]);
+      // The boss's marker is the one that holds its place.
+      expect(laid.at(-1)).toEqual(marker);
+      const gate = laid.find((el) => el.name === top)!;
+      const g = gate.box as Box;
+      const m = marker.box as Box;
+      expect(shares(g, m), 'laid together, the two share no ground').toBe(false);
+      // Still on the top border (it moved along it and not off it), with the room the plan keeps by a marker.
+      expect(g[1]).toBe((alone.find((el) => el.name === top)!.box as Box)[1]);
+      const room = ((proseNumber('edge_marker_inset_below_top_hud_L') / v.h) * lay.heightPx) / lay.pxPerUnit;
+      expect(Math.min(Math.abs(g[0] - (m[0] + m[2])), Math.abs(m[0] - (g[0] + g[2])))).toBeCloseTo(room);
+      // Every other part of the mark is as its own reader laid it; the far gate's mark is not moved.
+      expect({ ...gate, box: null }).toEqual({ ...alone.find((el) => el.name === top)!, box: null });
+      expect(laid.find((el) => el.name === `${GATE_MARKER}, bottom`)).toEqual(alone.find((el) => el.name === `${GATE_MARKER}, bottom`));
     }, READS_CARRIED_MS);
   }
 });

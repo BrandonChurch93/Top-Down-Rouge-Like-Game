@@ -1,0 +1,77 @@
+{
+  "what": "The numbers of look.py --of look-third.json: the look of panel.frame laid at the sizes of banish_confirm, the kept picture above, the second take under it and the third take under that, each with its eight joins at 300 percent. A look, not the game's painter.",
+  "kept": "public/assets/ui/kit/panel.frame.webp",
+  "new": "panel.frame.second.png",
+  "new_label": "second take (not approved)",
+  "more": [
+    [
+      "third take (not approved)",
+      "panel.frame.third.png"
+    ]
+  ],
+  "register": {
+    "file": "public/assets/ui/kit/register.json",
+    "id": "panel.frame"
+  },
+  "windows": {
+    "file": "config/showcase.json",
+    "of": {
+      "computer": "wide",
+      "ipad": "ipad",
+      "upright_phone": "phoneUpright",
+      "sideways_phone": "phoneSideways"
+    }
+  },
+  "layouts": [
+    "src/ui/layouts/banish_confirm/banish_carried_computer.json",
+    "src/ui/layouts/banish_confirm/banish_carried_ipad.json",
+    "src/ui/layouts/banish_confirm/banish_carried_sideways_phone.json",
+    "src/ui/layouts/banish_confirm/banish_carried_upright_phone.json"
+  ],
+  "main": "988badfc",
+  "out": "Dusk Knight - panel.frame drawn anew, second and third take, at the sizes of banish_confirm, joins at 300 percent, not approved",
+  "join": 56,
+  "zoom": 3,
+  "whole": [
+    250,
+    176
+  ],
+  "ground_px": 8,
+  "gap": 10,
+  "label": 22,
+  "title": 34,
+  "tick": 6,
+  "colours": {
+    "sheet": [
+      14,
+      12,
+      12
+    ],
+    "ground": [
+      25,
+      20,
+      20
+    ],
+    "floor": [
+      58,
+      54,
+      52
+    ],
+    "ink": [
+      226,
+      222,
+      214
+    ],
+    "faint": [
+      150,
+      146,
+      140
+    ],
+    "tick": [
+      0,
+      220,
+      220
+    ]
+  },
+  "why": "join: the side of each join's crop in the window's own px, the slice line in its middle; zoom 3 is 300 percent. whole: the box the whole frame is fitted into. ground_px: the ground kept round the laid frame. The floor is a plain fill laid in by the register's floor_inset_pt, so a band that does not cover the floor's edge shows."
+}

@@ -2,11 +2,15 @@
 // and `divider.star`, laid arm, star, arm mirrored in the rule's own box): how the carried files hold its
 // stand-in, and what the three parts must be. No number of the game: the star's shape is the register's own.
 import { each, kids } from '../../../src/ui/bind';
+import { layLights } from '../../../src/ui/change-light';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement } from '../../../src/ui/layouts';
+import { layOwnPointedRules } from '../../../src/ui/own-rules';
 import { layPlainRule } from '../../../src/ui/plain-rule';
-import { RULE_ARM, RULE_STAR, layPointedRules } from '../../../src/ui/pointed-rule';
+import { RULE_ARM, RULE_STAR, pointedParts } from '../../../src/ui/pointed-rule';
 
+/** The kit's first divider, whose row says `fault`. */
+const FIRST_DIVIDER = 'divider';
 /** The kit's piece of the diamond a rule by code holds, and the word of its state. */
 const PIPS = 'pips';
 const DIAMOND = /diamond/;
@@ -27,6 +31,12 @@ export function isByCode(el: LayoutElement): boolean {
   return diamonds.length === ONE && rest.length === ONE + ONE && rest.every(isLine);
 }
 export const isPointed = (el: LayoutElement): boolean => kids(el).some((k) => k.part === RULE_ARM || k.part === RULE_STAR);
+/** An element of the kit's first `divider` (its row says `fault`): the pointed rule's other stand-in in the carried files. */
+export const isFirst = (el: LayoutElement): boolean => el.part === FIRST_DIVIDER && kids(el).length === 0;
+/** Every stand-in of the pointed rule in a tree, of both forms, in the file's order. */
+export const standIns = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter((el) => isByCode(el) || isFirst(el));
+/** Whether a rule's box is wide enough for its star and two arms: a narrower one stays as the file lays it (src/ui/pointed-rule.ts). */
+export const fits = (el: LayoutElement): boolean => el.box !== undefined && pointedParts(el.name, el.box[W]!, el.box[H]!) !== null;
 /** Every rule by code of a tree, in the file's order. */
 export const byCode = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter(isByCode);
 /** Every pointed rule of the kit in a tree, in the file's order. */
@@ -53,15 +63,29 @@ export function pointedFaults(rule: LayoutElement): string[] {
   if (!(l[W]! > 0)) out.push('an arm has no length');
   return out;
 }
-/** A tree as carried, every rule by code of it laid as the kit's pointed rule: what a binder that changes nothing else leaves of a file. */
+/** A tree as carried, every rule by code of its own laid as the kit's pointed rule, a rule copied from another owner's screen left (src/ui/own-rules.ts): what a binder that changes nothing else leaves of a file. */
 export function ruled(elements: LayoutElement[]): LayoutElement[] {
   const copy = structuredClone(elements);
-  layPointedRules(copy);
+  layOwnPointedRules(copy);
   return copy;
 }
 /** A tree as carried, every hair line `rule` of a card of it laid as the kit's plain rule (src/ui/plain-rule.ts): what the binder of the choice of a change leaves of a card it tells nothing. */
 export function plainRuled(elements: LayoutElement[]): LayoutElement[] {
   const copy = structuredClone(elements);
   for (const card of [...each(copy)].filter((el) => el.name.startsWith('card '))) for (const el of each([card])) if (el.name === 'rule') layPlainRule(el);
+  return copy;
+}
+/**
+ * A tree as carried, every sample card of it drawn as a ride draws a card: the cut taken off every picture but
+ * the mount's cue, and a light behind each such picture (src/ui/binders/evolve_fuse_choice.ts `dressSample`):
+ * what the binder of the choice of a change leaves of a card it tells nothing.
+ */
+export function sampleDressed(elements: LayoutElement[]): LayoutElement[] {
+  const copy = structuredClone(elements);
+  const isCue = (el: LayoutElement): boolean => el.name.startsWith('mount cue');
+  for (const card of [...each(copy)].filter((el) => el.name.startsWith('card '))) {
+    for (const el of each([card])) if (el.picture !== undefined && !isCue(el)) delete el.crop;
+    layLights(card, (picture) => !isCue(picture));
+  }
   return copy;
 }

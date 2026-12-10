@@ -2,6 +2,234 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## A CONTROL'S ROLE READ OFF WHAT THE PAGE DREW (O73, O202), LENT TO THE SCREENS APP BUILDER (Dec 10, 2026, 2:59 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moved, none stored by me. Line
+agent/weapons_helper-lent, over my head 6121c6af95f03db5773f1b6fa52265ecfed271f0. Nothing played, no credit spent.
+
+WHY: the carried file holds no control a binder makes (the Settings' rows `setting:*`, the remap's `slot:*`), so
+`roleOn` answers null for them and their press sounds iron whatever they are. What the page composed holds every
+control it drew.
+
+WHAT IS MINE AND COMMITTED (src/app/sound-signals.ts, tests/app/sound-signals.test.ts alone):
+- `export interface Drawn { id: string; role?: string }` and
+  `export function roleAmong(controls: readonly Drawn[], control: string): string | null`: the role of the control
+  of that id among those drawn; null where none has the id, where it has no role, where its role is ''.
+- `roleOn(file, control)` stays: the reader of a core no page stands over.
+- The failing tests first, each a commit of its own: bb5dc19e48 ("roleAmong is not a function", 2 failed) and
+  222d0f204e (a role told '' answered '', 1 failed). Green: e26037ce9b, 485fea45e5.
+
+THE LINES THAT ARE NOT MINE TO LAY (the patch is by mail, role-lines.patch: it holds the core's lines of the
+section below AND these):
+- src/ui/compose.ts, 2 lines. In `interface Control`, after `aside: boolean;`:
+  `role?: string;` with its doc. In `compose`, in the `found.map` that makes the controls, after
+  `aside: ASIDE_ROLES.includes(f.el.role ?? ''),`: `role: f.el.role ?? '',`.
+  It is OPTIONAL by need: a required `role` breaks the fixture of tests/ui/cross-fade.test.ts l.26 (MEASURED: tsc
+  red with it required, 0 with it optional).
+- src/app/core.ts, 2 lines over the lines of the section below. In `CoreOptions`, after `sounds?: SoundSession;`:
+  `roleOf?: (control: string) => string | null;`. The watch's reader of the role becomes
+  `role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),`
+- src/app/game.ts, 2 lines: `import { roleAmong } from './sound-signals';` and, inside `createCore({ ... })` (l.277
+  on main), `roleOf: (id) => roleAmong(composed?.controls ?? [], id),`. STATED, not run: `let composed` is
+  declared at l.388, under the call; the arrow reads it at a press alone, and no press comes before the page is
+  made. If a press can be taken before l.388 has run it is a fault of the kind the door had (7c9df968): move the
+  declaration over the call rather than guard it.
+
+MEASURED on my head 485fea45e5 with nothing laid (core.ts and compose.ts byte for byte main's, `cmp`), each file alone:
+- `npx tsc --noEmit -p tsconfig.json` exit 0.
+- tests/app/sound-signals.test.ts 25 passed; tests/app/sound-door.test.ts 12 passed; tests/no-clock.test.ts 2 passed.
+
+MEASURED with the lines of compose.ts and core.ts laid on my machine, NOT COMMITTED, each file alone:
+- tsc exit 0, with the test below in the tree.
+- tests/app/sound-lines.test.ts, the variant by mail (sound-lines-role.test.ts): 7 passed, 77.4 s (the one taken
+  before: 36.8 s; it composes the page at every press where the other read a file held). Its core is made with
+  `roleOf: (control) => roleAmong(composed(core).controls, control)` and its `press()` loads no layout. The same
+  places and presses (63 and 1,819; 45 and 1,368); 26,113 signals where there were 25,905: the 208 more are STATED
+  to be the controls the binders make, now told by their role, NOT counted one by one. The same 9 lines unsent.
+  Its longest road 35.1 s under a limit of 240,000 ms.
+- tests/app/core.test.ts 7, tests/app/no-dead-control.test.ts 6, tests/ui/cross-fade.test.ts 5: all passed.
+
+NOT RUN: the whole npm test, the whole build, tests/app/page-check.mjs, any ride list, anything in a browser, the
+game.ts lines (not compiled this time: the page's file is not mine and was not touched), the other nine files of
+the core's list of the section below with the role lines laid.
+UNKNOWN: what the 77 s of the variant cost on the machine that makes the whole runs.
+
+## THE SCREENS' SIGNALS TO THE SOUND (O73, O202), LENT TO THE SCREENS APP BUILDER: TWO MODULES AND THE LINES OF THE CORE (Dec 10, 2026, 2:47 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moved, none stored by me. On main
+817cc4b7e9933ebde92fd85ac76a8306f95982e7, line agent/weapons_helper-lent. Nothing played, no credit spent.
+
+WHAT IS MINE AND COMMITTED: src/app/sound-signals.ts, src/app/sound-door.ts, tests/app/sound-signals.test.ts,
+tests/app/sound-door.test.ts. The modules have NO call site yet: the lines below are the screens app builder's
+and the scaffold builder's to lay (src/app/core.ts, src/app/game.ts are not mine).
+The failing tests first, each a commit of its own: c92604a1 (the two files, "Cannot find module") and 7c9df968
+(the door read a setting as it was made).
+
+MEASURED on my head, each file alone (`npx vitest run <file>`), core.ts as main has it:
+- tests/app/sound-signals.test.ts 23 passed; tests/app/sound-door.test.ts 12 passed.
+- `npx tsc --noEmit -p tsconfig.json` exit 0.
+- tests/no-clock.test.ts 2 passed; tests/tools/picks-unnamed.test.ts 24 passed.
+
+MEASURED with the core's lines below laid on my machine, NOT COMMITTED (core.ts is not mine), each file alone:
+- tsc exit 0, with tests/app/sound-lines.test.ts in the tree.
+- tests/app/sound-lines.test.ts 7 passed, 36.8 s (written, not committed: without `CoreOptions.sounds` it does
+  not compile, so it comes on the head that holds the lines). Its roads: the menus walked on a rich profile (63
+  places, 1,819 presses) and on one that owns (45 places, 1,368 presses), a ride to its Defeat, a first level
+  won from a lord once for each of the 8 mounts a lord gives, an evolution in a chest, a page whose storage
+  refuses and one that reads only. 25,905 signals. Unsent and named with why, 9 lines: app.bestiaryReveal,
+  app.focusMove (the page's), app.mountWon mount_destrier, app.newMark, app.purchase pack, app.readyMark,
+  app.resultsLine won, app.screen ending, app.weaponRevealed. The chest's show's cues are not asked of it
+  (tests/app/chest-show/wiring.test.ts holds them).
+- core.test.ts 7, ride-fault.test.ts 22, chest-show/wiring.test.ts 18, reveal.test.ts 8, mount-road.test.ts 6,
+  results-rise.test.ts 11, trouble.test.ts 13, no-dead-control.test.ts 6, results.test.ts 9, flow.test.ts 25:
+  all passed.
+- The step's cost: 20,000 steps on the Title 0.0005 to 0.0009 ms a step with the lines, 0.0001 without; a whole
+  first level on a quiet field (36,072 steps) and its two presses 1.7 s.
+- The page's lines compile: a scratch file with the game.ts lines below, tsc exit 0 (deleted, not committed).
+
+NOT RUN: the whole npm test, the whole build, tests/app/page-check.mjs, any ride list, anything in a browser.
+STATED, not run: on the page the layout of the screen that stands is held (src/app/forms.ts), so `loadedLayout`
+answers; in a test of the core alone it is not, and a press there sounds iron (role unknown).
+
+THE LINES OF src/app/core.ts (a patch on main 817cc4b7's file; 20 added, 3 changed):
+
+```diff
+diff --git a/src/app/core.ts b/src/app/core.ts
+index 5b21a048e4..adf1aea208 100644
+--- a/src/app/core.ts
++++ b/src/app/core.ts
+@@ -21,7 +21,7 @@ import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binder
+ import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
+ import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
+ import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
+-import { hasLayout, layoutMoments } from '../ui/layouts';
++import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
+ import type { ScreenNow } from '../ui/flow';
+ import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
+ import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
+@@ -37,6 +37,7 @@ import { windowRestS, windowSideChangeShare } from './open';
+ import { buildModules, createSim, frame, frameRules } from './rules';
+ import type { FrameRules, Sim } from './rules';
+ import { SoundSession } from '../sound/session';
++import { GOLD_LOST, createAppSounds, roleOn, watchApp } from './sound-signals';
+ import { createEliteCues } from './elite-cue';
+ import { createSlotsUnder } from './slots-under';
+ import type { Leaving } from '../ui/edge-marker';
+@@ -62,7 +63,7 @@ import { seenOf } from './hand-moment/seen';
+ import { stageOf } from './hand-moment/stage';
+ import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
+ import type { PackPages } from './doorways/pack-pages';
+-import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
++import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
+ import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
+ import { OPENS } from '../ui/binders/g2/deeds';
+ import { landCode } from './save/index';
+@@ -135,6 +136,8 @@ export interface CoreOptions {
+    * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
+    */
+   resultsRise?: boolean;
++  /** The count of the sitting's sound, where the page brings its own (src/app/sound-door.ts, HeardSession: the one its engine hears). Absent: one that counts and is not heard. */
++  sounds?: SoundSession;
+ }
+ 
+ /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
+@@ -465,7 +468,9 @@ export function createCore(options: CoreOptions): Core {
+   const roads: Readonly<Record<string, RoadScreen>> = review === null ? ROADS : { ...ROADS, ...review.roads };
+   const savedSettings = saves !== null ? savedStore(saves) : null;
+   const store: Store = savedSettings ?? createStore();
+-  const sounds = new SoundSession();
++  const sounds = options.sounds ?? new SoundSession();
++  // THE SCREENS' SIGNALS TO THE SOUND (src/app/sound-signals.ts; work/OWED.md O73): the map from a press, a deed and a screen that stands to the sound's lines.
++  const heard = createAppSounds((signal) => { sounds.signal(signal); }, { back: BACK, destructive: [DELETE_ALL] });
+   const cues = createEliteCues();
+   const rowsUnder = createSlotsUnder();
+   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
+@@ -1148,6 +1153,7 @@ export function createCore(options: CoreOptions): Core {
+           return 'screen';
+         }
+         if (!done(step.deed)) return 'none';
++        heard.deed(step.deed);
+         if (step.then === 'back') return back();
+         if (step.then === 'stay') {
+           const again = seen(id, road, step.view);
+@@ -1684,6 +1690,7 @@ export function createCore(options: CoreOptions): Core {
+     // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
+     // after the moment's own count, so it ends on the very step the hand stops taking presses.
+     restStep();
++    watch.look();
+     return took;
+   }
+   function stepRules(): boolean {
+@@ -2337,5 +2344,15 @@ export function createCore(options: CoreOptions): Core {
+     soundCounts: () => sounds.counts(),
+     standInCards: () => options.modules === undefined && xpIsStandIn(buildModules()),
+   };
++  // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
++  const watch = watchApp(heard, {
++    screen: () => core.screen(), view: () => core.view(), banner: () => troubleNow() ?? null,
++    role: (on, control) => (on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
++    // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
++    // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.
++    results: () => (sim === null || sim.state.run.end === null ? null : { run: sim, lost: goldLines(sim.state)?.[GOLD_LOST] ?? 0, won: 0 }),
++  });
++  const walk = core.act;
++  core.act = (control, along) => watch.press(control, () => walk(control, along));
+   return core;
+ }
+```
+
+THE LINES OF src/app/game.ts (the screens app builder's):
+- imports: `import { HeardSession, createSoundDoor } from './sound-door';`
+- before `const core = createCore({`:
+  `const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });`
+  `const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });`
+  (the door reads no setting before the first press, so it may stand before the core)
+- in `createCore({ ... })`: `sounds: soundSession,`
+- first line of onKeyDown and of onPointerDown: `soundDoor.tap();`
+- in onHide (visibilitychange): `soundDoor.hidden(document.hidden);`
+- once a frame of the page's loop, or after each press taken on Settings: `soundDoor.settingsMoved();`
+  (three reads of the store and the engine's three volumes set: cheap enough for a frame)
+- where the ring's control changes to another control of the same screen (l.1273, `focus.on(...)`):
+  `soundSession.app('focusMove');`
+- only where a store's full-screen ad shows and ends: `soundDoor.covered(true)` / `soundDoor.covered(false)`.
+
+THE DOOR soundSent: no change of src/sound and no door of the core. With `CoreOptions.sounds` a test hands in
+its own count, a SoundSession that keeps what it is sent (tests/app/sound-lines.test.ts, `Kept`): `app()` and
+`scene()` go through `signal()`. A list kept by the session itself would grow for as long as the page stands.
+
+PICKS (each marked PICK in a comment with the plan's file and line):
+1. src/app/sound-signals.ts l.94, game-plan/SOUND.md l.2202 to l.2204, l.2207: a press sounds by the role of
+   its control in the carried file: primary gold, tab tab, slider slider, any other iron.
+2. l.194, SOUND.md l.2214, l.2215: a buy into the ranks or the single purchases is `purchase upgrade`, any
+   other `purchase buy`.
+3. l.207, SOUND.md l.2212: the keys set back to their defaults are a small task done.
+4. l.231, SOUND.md l.1618, l.2209: a panel sends `panelOpens` and no screen, so the bed under it plays on.
+5. l.250, SOUND.md l.2251, l.2252: the beam at the second moment of an evolution, the card once from the third
+   moment of an evolution or a fusion.
+6. l.289, SOUND.md l.2223: a view that changed on the same screen of the Codex is an entry.
+7. l.301, SOUND.md l.2194 on: a press the rules take sends nothing here, so no press sounds twice.
+8. l.306, SOUND.md l.2210: a control of the file that took no press sounds locked; a press on nothing, nothing.
+9. l.317, SOUND.md l.1548 to l.1550: the results' lines stand together on one picture, so each kind sounds
+   once a run: the stats, the things won where there is one, the gold lost where some was.
+10. src/app/sound-door.ts l.89, SOUND.md l.217: the sound is covered while the page is hidden AND the flag is
+    on, and comes back when either ends.
+
+NOT DONE, each a gap a player could hear:
+- The plain buttons of a run that the rules take (CONTINUE of a change, FALL, the tool plates, the Pause's
+  RESTART and LEAVE) have no press sound: pick 7 keeps them silent rather than doubled.
+- A control a binder makes is not in the carried file (a row of the Settings, a slot of the keys): it has no
+  role, so it sounds iron where taken and nothing where refused. The exact cure is the composer's: the role on
+  each control it composes (src/ui/compose.ts, `Control`), and the core told it.
+- `app.resultsLine won` is never sent: the core has no count of the things won.
+- `app.taskDone` is sent at the keys set back alone: not at an export done, a key bound, a save retried.
+- `app.newMark`, `app.bestiaryReveal`, `app.weaponRevealed`, `app.readyMark`, `app.purchase pack`: nothing
+  tells the core (src/app/sound-signals.ts, NOT_SENT_YET, each with why).
+- `app.screen ending`: no road of the core opens the campaign's ending.
+- The screens the sound names no key for send their own id (`app.screen hud`, `pause`, `settings`): they fit
+  the line of any screen alone, which ends the beds A063 to A065. So after the World Map (S028) the Upgrades,
+  the Stable and the others keep S028 until Title or Main stands again, though SOUND.md l.2319 names them for
+  S027: the pairing's, not the map's.
+
 ## THE HAND'S BUILD STRIP LAID AS THE HUD LAYS A SLOT (level_up.132), AS THE SCREENS AND APP BUILDER'S HAND (Dec 9, 2026, 3:54 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moves. Handed in to the screens and app builder
