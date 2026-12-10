@@ -1,0 +1,117 @@
+// THE SIGHT'S GLINT ON THE BRIGAND CROSSBOWMAN'S W3, LAID IN THE GAME (the lead's order bod166 of Dec 10, 2026,
+// 1:40 AM MT, a fault of the first ten minutes found by the knight's painter: "at W3 of the Brigand Crossbowman your
+// painter calls sightGlint with the sights place from assets-src/body-la1-brigand-crossbowman/release.json ... and the
+// share of W3 gone. A failing test first, then the cure"). The plan: game-plan/ENEMIES-behaviours.md l.246, "W3 holds
+// the straight aiming silhouette, sight glint at the origin"; l.244, "No ground mark for a regular before release ...
+// The wind-up is the warning"; first met in Level 2 (game-plan/ENEMIES-rosters.md l.67).
+// What is held, on the painter itself, a step of the rules at a time: on every step of the key his painter's file
+// names for the sight (release.json, `sight_key`) the shapes laid are the effects' painter's glint
+// (src/world/effects/shots.ts, sightGlint), at the sight's place laid as the key is laid (mirrored by his facing,
+// the up scaled by the pose's squash, turned by the pose's lean about his ground point: regular.ts), with the share of
+// that key's own time that is gone and the radius of his shot's disk by the card; and on no other step a shape at all.
+// No number of the game is typed here.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { behaviourAttackNumber } from '../../../src/data/index';
+import { FLAG } from '../../../src/world/index';
+import { frameOf, poseAt } from '../../../src/world/bodies/clip';
+import type { FrameBook, RegularBody } from '../../../src/world/bodies/regular';
+import { SHADOW_FRAME, momentOf, regularBody, regularPainter } from '../../../src/world/bodies/regular';
+import { sightGlint } from '../../../src/world/effects/shots';
+import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
+
+const BOWMAN = { id: 'enemy_la1_brigand_crossbowman', part: 'body-la1-brigand-crossbowman', card: 'Single Bolt, Skirmisher' } as const;
+const HERALD = { id: 'enemy_la1_warhorn_herald', part: 'body-la1-warhorn-herald', card: 'Rally, War Banner' } as const;
+
+interface Release { sight_key: string; sight_forward_L: number; sight_up_L: number }
+const RELEASE = JSON.parse(readFileSync(`assets-src/${BOWMAN.part}/release.json`, 'utf8')) as Release;
+
+/** The shapes the glint is made of (src/world/effects/shots.ts, sightGlint): the ice of code lays none of them. */
+const GLINT_SHAPES: readonly string[] = ['diamond', 'disc'];
+type Shape = readonly [string, number, number, number, number, number, number, number];
+const near = (n: number): number => Math.round(n * 1e6) / 1e6;
+/** A sink that writes down the shapes laid on it and nothing of the pictures. */
+function shapesOf(now: number): { sink: WorldSink; shapes: Shape[] } {
+  const shapes: Shape[] = [];
+  const sink = withWord({ now, add: (shape, x, y, sx, sy, rot, colour, alpha) => { shapes.push([shape, near(x), near(y), near(sx), near(sy), near(rot), colour, near(alpha)]); }, picture: () => {} } as WorldSink);
+  return { sink, shapes };
+}
+const book = (part: string): FrameBook => (name) => (name === SHADOW_FRAME ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 / 2 } : name.startsWith(`${part}/`) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1, baked: true } : null);
+const item = (look: string, over: Record<string, unknown> = {}): WorldItem =>
+  ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form: 'regular', t: 0, value: 1, flags: 0, ...over }) as unknown as WorldItem;
+
+/** The glint as the effects' painter lays it for this item at this tick, by this test's own sum of the place: null where the key laid is not the sight's. */
+function glintAt(body: RegularBody, it: WorldItem, now: number, scale: number): Shape[] | null {
+  const pose = poseAt(body.clips, momentOf(it), now);
+  if (frameOf(pose) !== RELEASE.sight_key) return null;
+  const c = body.clips.attacks.get(BOWMAN.card)!.windup;
+  const from = c.starts[pose.key]!, to = c.starts[pose.key + 1] ?? c.ticks;
+  const share = (pose.t - from) / (to - from);
+  const rot = pose.tilt * it.facing, tall = 1 + pose.squash;
+  const lx = it.facing * RELEASE.sight_forward_L * scale, ly = -RELEASE.sight_up_L * tall * scale;
+  const { sink, shapes } = shapesOf(now);
+  sightGlint(sink, it.x + lx * Math.cos(rot) - ly * Math.sin(rot), it.y + lx * Math.sin(rot) + ly * Math.cos(rot), share, (behaviourAttackNumber(BOWMAN.card, 'shotDiameter_L') / 2) * scale);
+  return shapes;
+}
+
+describe('THE SIGHT\'S GLINT ON THE BRIGAND CROSSBOWMAN\'S W3 (game-plan/ENEMIES-behaviours.md l.246)', () => {
+  const body = regularBody(BOWMAN.id, BOWMAN.part);
+  const a = body.clips.attacks.get(BOWMAN.card)!;
+
+  for (const [name, over, radiusL, scale] of [
+    ['facing right, at his keys\' own size', { x: 3, y: -2 }, 0, 1],
+    ['facing left: the place mirrored about his ground point', { x: -1, y: 4, facing: -1 }, 0, 1],
+    ['drawn at twice his keys\' size: the place and the glint twice as far and as large', { x: 0, y: 0, size: 2 }, 1, 2],
+  ] as const) {
+    it(`is laid on every step of the sight's key and on no other step of the tell, at the sight's place as the key is laid (${name})`, () => {
+      const paint = regularPainter(body, book(BOWMAN.part), radiusL);
+      let lit = 0, keyed = 0;
+      for (let now = 0; now < a.times.tell; now++) {
+        const it = item(BOWMAN.id, { state: 'tell', until: a.times.tell, card: BOWMAN.card, ...over });
+        const { sink, shapes } = shapesOf(now);
+        paint(it, sink);
+        const want = glintAt(body, it, now, scale);
+        expect(`step ${now}: ${JSON.stringify(shapes)}`).toBe(`step ${now}: ${JSON.stringify(want ?? [])}`);
+        if (want !== null) keyed++;
+        if (shapes.length > 0) lit++;
+      }
+      // the key is held for some steps, and on all but the first of them (the share 0: it opens from nothing) the glint is seen
+      expect(keyed).toBeGreaterThan(1);
+      expect(lit).toBe(keyed - 1);
+    });
+  }
+
+  it('is not laid in his strike, his recovery, his walk, his death, nor while the ice holds him in his tell', () => {
+    const paint = regularPainter(body, book(BOWMAN.part));
+    // the glint is made of the shapes this test tells it by, and the ice of none of them
+    { const { sink, shapes } = shapesOf(0); sightGlint(sink, 0, 0, 1, 1); expect([...new Set(shapes.map((s) => s[0]))].sort()).toEqual([...GLINT_SHAPES].sort()); }
+    const none = (over: Record<string, unknown>, ticks: number): void => {
+      for (let now = 0; now < ticks; now++) {
+        const { sink, shapes } = shapesOf(now);
+        paint(item(BOWMAN.id, over), sink);
+        expect(`step ${now}: ${shapes.filter((s) => GLINT_SHAPES.includes(s[0])).length}`).toBe(`step ${now}: 0`);
+      }
+    };
+    none({ state: 'strike', until: a.times.strike, card: BOWMAN.card }, a.times.strike);
+    none({ state: 'recover', until: a.times.recovery, card: BOWMAN.card }, a.times.recovery);
+    none({}, Math.ceil(body.clips.move.ticks));
+    none({ deadAt: 0 }, body.clips.death.ticks);
+    // held: the ice of code lays shapes of its own (ice.ts: boxes and triangles); the glint's are diamonds and a disc
+    none({ state: 'tell', until: a.times.tell, card: BOWMAN.card, flags: FLAG.stunned }, a.times.tell);
+  });
+
+  it('the Warhorn Herald, whose part names no sight, lays no shape through his tell', () => {
+    const herald = regularBody(HERALD.id, HERALD.part);
+    const h = herald.clips.attacks.get(HERALD.card)!;
+    const paint = regularPainter(herald, book(HERALD.part));
+    for (let now = 0; now < h.times.tell; now++) {
+      const { sink, shapes } = shapesOf(now);
+      paint(item(HERALD.id, { state: 'tell', until: h.times.tell, card: HERALD.card }), sink);
+      expect(shapes).toEqual([]);
+    }
+  });
+});
