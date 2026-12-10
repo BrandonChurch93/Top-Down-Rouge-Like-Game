@@ -284,6 +284,11 @@
 // under its line): the fails of tests/lands/la7/queen-helpers.test.ts is gone, a plain test since, and its row
 // is out. No place of tests/lands/la7 is left here.
 //
+// ADDED (Dec 9, 2026, the team of Land 3, by the same rule R47): 1 place new, the expected fail of Land 3's
+// difference D4 (the Mosquito Queen's called Plague Mosquitoes attack in her Feeding Reach;
+// tests/lands/la3/queen-call-ride.test.ts, 1; the keeper's row O2447). The owner of the cure takes mark and row
+// out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -295,11 +300,9 @@ export const KEPT = [
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'leaves no half clip when the encoder refuses the pictures, and says so with the encoder\\\'s words', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'refuses a clip of no picture before the encoder is started', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-held.test.ts', how: 'it.skipIf', name: 'holds as many pictures as the source gave before its end, the held ones with them, and plays as long', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
-  { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
-  { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
   { file: 'tests/lands/la2/relic-stag-purse.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (game-plan/BALANCE.md l.197, l.398, BALANCE-build.md l.127, ENEMIES-behaviours.md l.488; the cure is in the folder of rider_field_builder, src/sim/field/index.ts drop): killed by a hit, the Stag leaves one coin of the line purse on the ground, holding the purse of the data', owner: 'rider_field_builder', lifts: 'O2465 (the keeper\'s row of Land 2\'s D8, phase1_mapper rev 224, Dec 9, 2026)' },
+  { file: 'tests/lands/la3/queen-call-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA3-blighted-mire.md l.96, l.116; the cure is boss_roles_builder\'s, the Skylord\'s role): no attack of a called helper is told or stands on a tick of a Feeding Reach', owner: 'boss_roles_builder', lifts: 'the keeper\'s row O2447: the cure of the Skylord\'s role, which holds its helpers back from no attack in a beat of its signature (src/sim/boss/skylord.ts with src/sim/boss/skylord-la3.ts; game-plan/boss-cards/LA3-blighted-mire.md l.96, l.116): Land 3\'s difference D4, work/reports/land-3.md' },
   { file: 'tests/lands/la5/sign-hit-place.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.107, l.133; the cure is boss_roles_builder\\\'s): the seam hit of the signature of the %s is told the hit with its place', owner: 'boss_roles_builder', lifts: 'O2432' },
   { file: 'tests/lands/la8/helper-files-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\\\'s team\\\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\\\'s that is not built yet): the file\\\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', owner: 'cards_chests_builder', lifts: 'O2391 (the keeper\'s row of Land 8\'s D6, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
