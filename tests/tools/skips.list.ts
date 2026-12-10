@@ -322,6 +322,12 @@
 // lists the file as drawn over its cut in a judged window, and the kit's row O1401 is that list. The cure is
 // the kit's builder's, not ordered; its owner takes mark and row out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the keeper of the look sample, on the same word of the lead): 1 place new, the expected
+// fail of tests/lands/look/level-up-spent-tool-icons.test.ts (the look sample's line level_up.133: the light
+// icons of the hand's spent tools are drawn larger than the tools' pictures are cut on both phones). No new
+// finding: the kit's own table lists the three files, and the kit's row O1401 is that list. The cure is the
+// kit's builder's, not ordered; its owner takes mark and row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -339,6 +345,7 @@ export const KEPT = [
   { file: 'tests/lands/la8/helper-files-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\\\'s team\\\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\\\'s that is not built yet): the file\\\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', owner: 'cards_chests_builder', lifts: 'O2391 (the keeper\'s row of Land 8\'s D6, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'kit_builder', lifts: 'O2051' },
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'kit_builder', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
+  { file: 'tests/lands/look/level-up-spent-tool-icons.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.133 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no light icon of the hand is drawn larger than it is cut in a judged window', owner: 'kit_builder', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: kit/icon.reroll.png, kit/icon.banish.png and kit/icon.hold.png stand in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over their cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
   { file: 'tests/lands/look/pause-icons-are-the-kits.test.ts', how: 'it.fails', name: 'EXPECTED FAIL settings.174 (game-plan/LEAD-RULINGS.md LR398, the Settings opened from Pause lie over the frozen run; the cure is screens_helper_2\\\'s, src/ui/binders/settings.ts, not ordered): where the Settings opened from Pause lay the HUD under the dim, its readings are the run\\\'s own', owner: 'screens_helper_2', lifts: 'O2729' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
