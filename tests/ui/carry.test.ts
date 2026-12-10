@@ -11,6 +11,10 @@
 // his ruling of Dec 3, 7:12 AM MT): each copy of it is named not approved in its ledger, by file; the
 // planning's file is the one carried where both sources hold a name; the carry writes nothing but its own
 // copies and ledgers.
+// One exception to "the planning's where both hold a name", named by CARRY.json's `inPlace` (the keeper's row
+// O2659; the lead's ruling s2ao of Dec 10, 2026): a moment of the build's that stands IN PLACE of a planning's,
+// in the windows the build's source holds and no other. The copy keeps the planning's name; its ledger names it
+// not approved and names the build's file; the planning's file stands in its source as it was.
 import './fit/limit-files';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -28,7 +32,7 @@ import { patience } from './fit/patience';
 const here = (path: string): URL => new URL(`../../${path}`, import.meta.url);
 const COPIES = 'src/ui/layouts';
 const sha = (path: string): string => createHash('sha256').update(readFileSync(here(path))).digest('hex');
-type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true; filled?: true }>;
+type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true; filled?: true; inPlaceOf?: string }>;
 /** The sha256 of what the carry lays for a name from the planning's file: the file itself, or with the values CARRY.json's `fills` name laid (tests/ui/carried-blanks.test.ts holds what a fill may change). */
 const laidSha = (name: string): string => createHash('sha256').update((filled as (name: string, bytes: Buffer) => Buffer)(name, readFileSync(here(`${SOURCE}/${name}`)))).digest('hex');
 const lists: { screen: string; moments: string[]; build?: { source: string; moments: string[] }; files: Sums }[] = screenLists();
@@ -118,6 +122,50 @@ describe('the carried layouts', () => {
     for (const name of offered.filter((n) => existsSync(here(`${SOURCE}/${n}`)) && names.includes(n))) {
       expect(sums[name]!.notApproved, name).toBeUndefined();
       expect(sha(`${COPIES}/${name}`), name).toBe(laidSha(name));
+    }
+  }, patience('carryBothSources'));
+  /** CARRY.json's `inPlace` as a list: a screen, the planning's moment, the build's moment that stands in its place. */
+  const pairs = Object.entries((carry as unknown as { inPlace?: Record<string, Record<string, string>> }).inPlace ?? {})
+    .flatMap(([screen, of]) => Object.entries(of).map(([moment, own]) => ({ screen, moment, own })));
+  /** The copies of a screen's moment, as "screen/file". */
+  const copiesOf = (screen: string, moment: string): string[] => names.filter((name) => name.startsWith(`${screen}/`) && partsOf(name.slice(screen.length + 1))?.moment === moment);
+  it('a moment CARRY.json pairs under `inPlace` stands under the planning\'s name with the build\'s bytes in the windows the build\'s source holds, named not approved and by the build\'s file; in every other window the copy is not the build\'s; the build\'s moment is carried under no name of its own', () => {
+    expect(pairs.length).toBeGreaterThan(0);
+    let placed = 0;
+    for (const { screen, moment, own } of pairs) {
+      expect(own, `${screen}/${own}`).toContain(NOT_APPROVED);
+      // pipeline/ is in every clone: the build's files of the moment are read where they stand.
+      const held = existsSync(here(`${BUILD}/${screen}`)) ? readdirSync(here(`${BUILD}/${screen}`)).filter((file) => partsOf(file)?.moment === own) : [];
+      expect(held.length, `${BUILD}/${screen} holds files of ${own}`).toBeGreaterThan(0);
+      const stood = copiesOf(screen, moment);
+      // For those windows alone: the planning's moment keeps windows the build composed nothing for.
+      expect(stood.length, `${screen}/${moment}`).toBeGreaterThan(held.length);
+      for (const from of held) expect(stood, `${screen}/${from}`).toContain(`${screen}/${moment}${from.slice(own.length)}`);
+      for (const name of stood) {
+        const from = `${own}${name.slice(screen.length + 1 + moment.length)}`;
+        if (held.includes(from)) {
+          expect(sums[name]!.notApproved, name).toBe(true);
+          expect(sums[name]!.inPlaceOf, name).toBe(from);
+          expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${BUILD}/${screen}/${from}`));
+          placed += 1;
+        } else {
+          expect(sums[name]!.notApproved, name).toBeUndefined();
+          expect(sums[name]!.inPlaceOf, name).toBeUndefined();
+        }
+      }
+      expect(copiesOf(screen, own), `${screen}/${own}`).toEqual([]);
+      for (const l of lists.filter((l) => l.screen === screen)) expect(listMoments(l), `${screen}/${own}`).not.toContain(own);
+      expect((buildMoments() as Record<string, string[]>)[screen] ?? [], `${screen}/${own}`).not.toContain(own);
+    }
+    // No copy names a file it stands in place of but those.
+    expect(names.filter((name) => sums[name]!.inPlaceOf !== undefined).length).toBe(placed);
+  }, patience('carryNotApproved'));
+  (source ? it : it.skip)('under a copy that stands in place the planning\'s file is in its source, and its bytes are not the copy\'s: the carry lays the copy and changes no file of the planning (skipped where research/ is not checked out)', () => {
+    const stood = names.filter((name) => sums[name]!.inPlaceOf !== undefined);
+    expect(stood.length).toBeGreaterThan(0);
+    for (const name of stood) {
+      expect(existsSync(here(`${SOURCE}/${name}`)), `${name} is in ${SOURCE}`).toBe(true);
+      expect(laidSha(name), name).not.toBe(sums[name]!.sha256);
     }
   }, patience('carryBothSources'));
   const git = existsSync(here('.git'));

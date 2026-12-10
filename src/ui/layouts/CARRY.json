@@ -156,6 +156,18 @@
       "level_cleared_found_not_approved"
     ]
   },
+  "_in_place_note": "Moments of the build's own composed files (pipeline/compose/layouts/) that stand IN PLACE of a planning's moment, by screen: the planning's moment, then the build's. In each window (family and text size) for which the build's source holds a file of the build's moment, the copy under the planning's name is that file's bytes, and its ledger names it `notApproved` and, under `inPlaceOf`, the build's file; in every other window the copy is the planning's, byte for byte. The build's moment is carried under no name of its own and is no moment of a list. No file of the planning is changed. The day the planning composes those windows anew the line is taken out and the screen carried again. (The keeper's row O2659; the lead's ruling s2ao of Dec 10, 2026, 1:57 PM MT, a working pick: none of these is approved.)",
+  "inPlace": {
+    "leave_prompt": { "leave_prompt": "leave_prompt_seal_clear_not_approved" },
+    "buy_confirm": {
+      "focus_trap": "focus_trap_seal_clear_not_approved",
+      "found_weapon_over_loadout": "found_weapon_over_loadout_seal_clear_not_approved",
+      "found_weapon_over_store": "found_weapon_over_store_seal_clear_not_approved",
+      "single_purchase": "single_purchase_seal_clear_not_approved",
+      "upgrade_rank": "upgrade_rank_seal_clear_not_approved"
+    },
+    "refund_confirm": { "refund_with_saved_run": "refund_with_saved_run_seal_clear_not_approved" }
+  },
   "_held_back_note": "Moments of a screen carried by its folder (src/ui/carry-screen.mjs, src/ui/carry/<screen>.json) that are not carried yet, each with why. The day the reason is gone the line is taken out and the screen carried again.",
   "heldBack": {
     "teach_captions": {
