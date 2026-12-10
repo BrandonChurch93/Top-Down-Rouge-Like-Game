@@ -235,4 +235,26 @@ describe('the file a tab opens on lays the account, whoever it has met (O2687)',
     expect(wrong).toEqual([]);
     expect(files).toBeGreaterThan(0);
   }, READS_FILES_MS);
+  it('the Armoury, WHEREVER THE ROAD STANDS: nothing revealed or every found weapon; no entry chosen or any entry the account has met: the file of the view\'s moment lays the view\'s purse', () => {
+    const files = everyFile('codex_armoury');
+    const wrong = new Set<string>();
+    let laid = 0;
+    for (const account of [poor(), { ...poor(), revealed: armoury.foundWeapons() }]) {
+      const base = armoury.viewOf(account);
+      for (const chosen of [undefined, ...armoury.entries().filter((id) => armoury.isMet(base, id))]) {
+        const view: armoury.ArmouryView = { ...base, ...(chosen === undefined ? {} : { chosen }) };
+        // The road's own line (src/app/roads.ts): with no entry chosen the Armoury stands on its first composed moment.
+        const moment = chosen === undefined ? armoury.SHAPES.evolve : armoury.armouryMoment(chosen);
+        for (const of of files.filter((f) => f.moment === moment)) {
+          const elements = structuredClone(of.file.elements);
+          const at = `${moment} ${of.family}${of.size}, ${base.revealed.length === 0 ? 'nothing' : 'all'} revealed, ${chosen === undefined ? 'no entry chosen' : 'an entry chosen'}`;
+          try { armoury.bind(elements, { screen: 'codex_armoury', state: null, ui: freshRunUi(), file: of.file, view }); } catch (e) { wrong.add(`${at}: ${String(e).slice(0, 60)}`); continue; }
+          laid += 1;
+          if (said(named(elements, 'wallet')!) !== count(GOLD)) wrong.add(`${at}: the purse says ${said(named(elements, 'wallet')!)}`);
+        }
+      }
+    }
+    expect([...wrong]).toEqual([]);
+    expect(laid).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
 });
