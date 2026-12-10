@@ -786,7 +786,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function tendForms(): void {
     forms.picture();
     if (barsLeft > 0) barsLeft -= 1;
-    if (core.state() === null) { formsOwed = false; keptFor = null; return; }
+    // THE PLATE'S FORM IS HELD BEFORE A PRESS CAN BE MADE (row O1494 (A); floor reader 4's page check
+    // tests/app/net-gone-press-check.mjs): R119 (b) lays the plate over the screen when a land does not come at
+    // the press of a ride, and the plate's own form is a file of the site like every layout. Asked for at that
+    // press alone, with the net gone, it did not come either: the Title's picture stayed with its loading line,
+    // no control took a press, and a finger had no way back. While no ride stands it is asked for through the
+    // forms' door (given at once where held; a file that did not come waits on its slowing clock), for the
+    // window's family and the player's Text size, so it stands held by the time a press can refuse a land.
+    if (core.state() === null) { formsOwed = false; keptFor = null; plateForm(); return; }
     const lay = core.layout();
     if (formsOwed) {
       if (forms.state(lay.family, textPct()) === 'held') formsOwed = false;
