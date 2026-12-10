@@ -108,7 +108,9 @@ describe('the attack cards as machines', () => {
       const start = startOf(bed, s);
       // The tell lasts the card's tell: the hazard is live that many ticks after the tell began.
       expect(s.liveAt - start, `${s.attack}: tell`).toBe(tell);
-      expect(s.live, `${s.attack}: first live tick`).toBe(start + tell);
+      // A mark laid so late that its live tick lies past the watch's end has no live tick to read (O969: a body
+      // that stops at touch stays on the field and plays its card to the watch's last tick).
+      if (start + tell <= bed.state.clock.tick) expect(s.live, `${s.attack}: first live tick`).toBe(start + tell);
       // The strike lasts the card's strike.
       expect(s.endAt - s.liveAt, `${s.attack}: strike`).toBe(strike);
       if (s.over >= 0) expect(s.over, `${s.attack}: first tick past the strike`).toBe(start + tell + strike);
