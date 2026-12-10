@@ -264,9 +264,9 @@ export function loopOf(f: RoleFixture): LoopOwn {
 /**
  * The card's lane of a hazard, as a line with its half width: its two ends are the card's two ends. From the
  * box in its mark where it carries one (a lane's card: the card's rectangle for the paint, BUILD-36 1 (e));
- * else from the STAND-IN that is told (role.ts, bandOn: a capsule drawn in at both ends by its radius, so
- * its two rims are the line's two ends; a Bolt's track carries no box, rulings/LR490.md l.45).
- * A test that asks where a card's lane starts and ends reads it here, not off the told capsule's middles.
+ * else from the capsule that is told of a Bolt line (role.ts, boltOn: drawn in at both ends by its radius,
+ * so its two rims are the line's two ends; a Bolt's track carries no box, rulings/LR490.md l.45).
+ * A test that asks where a card's lane starts and ends reads it here, not off the told shape's middles.
  */
 export function cardLane(h: Hazard): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
   const m = h.mark?.shape;
@@ -289,8 +289,20 @@ export function boxOfLane(lane: LaneOf) {
   return { kind: 'box' as const, x: near(box.x), y: near(box.y), hx: near(box.hx), hy: near(box.hy), w: near(box.w) };
 }
 /**
- * The STAND-IN that is told of a whole lane (the lead's ruling of the box readers' table): a capsule as wide
- * as the lane, drawn in at both ends by its radius so it reaches past neither end of the card.
+ * Whether a shape is the box a whole lane is told as: the card's rectangle, corners square, the box the mark
+ * carries (role.ts, laneTold; the keeper's row O783), to nine places.
+ */
+export function sameLaneBox(shape: HazardShape, lane: LaneOf): boolean {
+  const a = wholeOf(shape);
+  if (a.kind !== 'box') return false;
+  const b = shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, lane.r);
+  const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
+  return near(a.x, b.x) && near(a.y, b.y) && near(a.hx, b.hx) && near(a.hy, b.hy) && near(a.w, b.w);
+}
+/**
+ * What is told of a whole Bolt line (role.ts, boltTold; the lead's ruling of the box readers' table): a
+ * capsule as wide as the line, drawn in at both ends by its radius so it reaches past neither end of the
+ * card. A lane is told as its box (`sameLaneBox`).
  */
 export function toldOfLane(lane: LaneOf): LaneOf {
   const length = Math.sqrt((lane.x1 - lane.x0) * (lane.x1 - lane.x0) + (lane.y1 - lane.y0) * (lane.y1 - lane.y0));
@@ -306,14 +318,29 @@ export function sameCapsule(shape: HazardShape, b: LaneOf): boolean {
   const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
   return near(a.x0, b.x0) && near(a.y0, b.y0) && near(a.x1, b.x1) && near(a.y1, b.y1) && near(a.r, b.r);
 }
-/** How far along a lane's way, from its start, a shape reaches: its back and its front (a capsule, either way it lies). */
+/** How far along a lane's way, from its start, a shape reaches: its back and its front (a lane's box; a Bolt line's capsule, either way it lies). */
 export function reachAlong(lane: LaneOf, shape: HazardShape): { back: number; front: number; aside: number } {
   // A reach: a holed shape is read whole (wholeOf).
   const s = wholeOf(shape);
-  if (s.kind !== 'capsule') throw new Error(`reachAlong: a ${s.kind}`);
   const length = Math.sqrt((lane.x1 - lane.x0) * (lane.x1 - lane.x0) + (lane.y1 - lane.y0) * (lane.y1 - lane.y0));
   const ux = (lane.x1 - lane.x0) / length;
   const uy = (lane.y1 - lane.y0) / length;
+  if (s.kind === 'box') {
+    // A box: its four corners along the lane's way and aside of it (BoxShape: the half-length vector and the half width).
+    const long = Math.sqrt(s.hx * s.hx + s.hy * s.hy);
+    const nx = long > 0 ? -s.hy / long : 0;
+    const ny = long > 0 ? s.hx / long : 0;
+    const along: number[] = [];
+    const aside: number[] = [];
+    for (const i of [-1, 1]) for (const j of [-1, 1]) {
+      const x = s.x + i * s.hx + j * nx * s.w - lane.x0;
+      const y = s.y + i * s.hy + j * ny * s.w - lane.y0;
+      along.push(x * ux + y * uy);
+      aside.push(Math.abs(-x * uy + y * ux));
+    }
+    return { back: Math.min(...along), front: Math.max(...along), aside: Math.max(...aside) };
+  }
+  if (s.kind !== 'capsule') throw new Error(`reachAlong: a ${s.kind}`);
   const a0 = (s.x0 - lane.x0) * ux + (s.y0 - lane.y0) * uy;
   const a1 = (s.x1 - lane.x0) * ux + (s.y1 - lane.y0) * uy;
   const b0 = -(s.x0 - lane.x0) * uy + (s.y0 - lane.y0) * ux;

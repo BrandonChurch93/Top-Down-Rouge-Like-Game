@@ -18,7 +18,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { bossAttackCards, kitCard, kitCardNumber, soundCues } from '../../../src/data/index';
 import { isHoled, touchesHoled } from '../../../src/sim/contract/index';
-import type { Hazard, HazardShape, Shape, SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, HazardShape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
 import { SNAG_KEY, chainOf, snagOwn, snagTheChain } from '../../../src/sim/boss/bombardier-la8';
@@ -38,7 +38,7 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<BombardierKit>;
-type Capsule = Extract<Shape, { kind: 'capsule' }>;
+type Box = Extract<AnyShape, { kind: 'box' }>;
 
 /** The land of the card, as the signature says it. */
 const LAND = 8;
@@ -89,10 +89,13 @@ const openTicks = (f: F) => f.ctx.ticks(n(f, 'chainbearer.snag_open_s'));
 const riderTouched = (shape: HazardShape, p: Vec, rider: number): boolean =>
   isHoled(shape) ? touchesHoled(shape, p.x, p.y, rider, (whole) => shapeTouchesRider(whole, p, p, rider)) : shapeTouchesRider(shape, p, p, rider);
 const hauls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === NAME);
-/** The Censer Bowl's lanes of the body (its capsules), in the order they were laid. */
-const bowls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === ROLL && h.shape.kind === 'capsule');
-const capsuleOf = (h: Hazard): Capsule => {
-  if (h.shape.kind !== 'capsule') throw new Error(`hazard ${h.id} (${h.attack}) is a ${h.shape.kind}; a capsule was read`);
+/**
+ * The Censer Bowl's lanes of the body, in the order they were laid: its boxes, the card's rectangle (role.ts,
+ * laneTold and leadingBand; the keeper's row O783). Its end ring is a circle under the same name.
+ */
+const bowls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === ROLL && h.shape.kind === 'box');
+const boxOf = (h: Hazard): Box => {
+  if (h.shape.kind !== 'box') throw new Error(`hazard ${h.id} (${h.attack}) is a ${h.shape.kind}; a box was read`);
   return h.shape;
 };
 /** The lane the censer bowled, as the role keeps it: from the front of his body to the lane's end. */
@@ -187,22 +190,24 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
     expect(burst).toBeLessThan(now(f));
   });
 
-  it('Sees: the haul-back\'s mark is the Censer Bowl\'s own lane, the same capsule, said from its far end toward him', () => {
+  it('Sees: the haul-back\'s mark is the Censer Bowl\'s own lane, the same box, said from its far end toward him', () => {
     const f = bearer();
-    let bowled: Capsule | null = null;
+    let bowled: Box | null = null;
     bowl(f, () => {
       const last = bowls(f)[bowls(f).length - [f].length];
       // The bowl's lane as it stood whole, in its tell: while it rolls the role cuts it to the leading part.
-      if (last && last.phase === 'tell') bowled = { ...capsuleOf(last) };
+      if (last && last.phase === 'tell') bowled = { ...boxOf(last) };
     });
     expect(bowled).not.toBeNull();
-    const was = bowled!;
-    const mark = capsuleOf(haul(f));
-    expect(mark.r).toBeCloseTo(was.r);
-    expect(mark.r).toBeCloseTo(WIDE / [f, f].length);
-    // From the far end (the bowl's second end) toward him (its first).
-    expect([mark.x0, mark.y0]).toEqual([expect.closeTo(was.x1), expect.closeTo(was.y1)]);
-    expect([mark.x1, mark.y1]).toEqual([expect.closeTo(was.x0), expect.closeTo(was.y0)]);
+    const was = bowled as unknown as Box;
+    const mark = boxOf(haul(f));
+    expect(mark.w).toBeCloseTo(was.w);
+    expect(mark.w).toBeCloseTo(WIDE / [f, f].length);
+    // The same rectangle: one middle, one half length.
+    expect([mark.x, mark.y]).toEqual([expect.closeTo(was.x), expect.closeTo(was.y)]);
+    // From the far end (the bowl's second end) toward him (its first): the half-length vector turned round.
+    expect([mark.hx, mark.hy]).toEqual([expect.closeTo(-was.hx), expect.closeTo(-was.hy)]);
+    expect(Math.abs(was.hx) + Math.abs(was.hy)).toBeGreaterThan([].length);
   });
 
   it('Sees: the lane refills for chainbearer.haul_tell_s, and longer by the first loop\'s extra tell in the first loop', () => {
@@ -265,7 +270,7 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
     // The seam itself, asked again of the same burst.
     const again = snagTheChain().seams.burst!(f.state, f.ctx, f.fight, f.body, { attack: 'roll', nth: [].length, x: l.x1, y: l.y1, r: END, hit: false, self: false, fell: [] });
     expect(again).toMatchObject({ name: NAME, travels: { from: { x: l.x1, y: l.y1 }, to: { x: l.x0, y: l.y0 }, wideL: WIDE } });
-    expect(again!.marks).toEqual([capsuleOf(haul(f))]);
+    expect(again!.marks).toEqual([boxOf(haul(f))]);
   });
   // "the censer is hauled back along the lane at Run and its leading edge hurts (Hit)" (l.113); the leading
   // edge of a travelling body is `boss_leading_edge_L` deep (ENEMIES-bosses.md l.155).
@@ -626,8 +631,8 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
   it('a haul-back with no way out is not laid: no chain, no wait, the plain kit\'s loop', () => {
     const f = bearer();
     const p = plain();
-    // The haul-back is checked as one mark, a capsule alone (the bowl is checked with its end ring).
-    f.answer = (marks) => (marks.length === [f].length && marks[0]!.kind === 'capsule' ? false : undefined);
+    // The haul-back is checked as one mark, a box alone (the bowl is checked with its end ring).
+    f.answer = (marks) => (marks.length === [f].length && marks[0]!.kind === 'box' ? false : undefined);
     const burst = bowl(f);
     expect(bowl(p)).toBe(burst);
     expect(f.calls.wayOut[f.calls.wayOut.length - [f].length]).toMatchObject({ answer: false });
@@ -710,7 +715,7 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
     expect(signs.map((h) => h.attack)).toEqual([NAME, NAME]);
     expect(bowls(f)).toHaveLength(signs.length);
     for (const h of signs) {
-      expect(h.shape.kind).toBe('capsule');
+      expect(h.shape.kind).toBe('box');
       expect(first.get(h.id)!.phase).toBe('tell');
       expect(h.liveAt - first.get(h.id)!.at).toBeGreaterThanOrEqual(f.ctx.ticks(n(f, TELL)));
     }
@@ -719,23 +724,29 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
 });
 
 describe('the haul-back\'s shape, one for the rider and for the picture (the lead\'s rule of Dec 3, 9:02 PM MT)', () => {
-  it('is a capsule, the kind the Censer Bowl\'s own lane is laid as', () => {
+  it('is a box, the kind the Censer Bowl\'s own lane is laid as', () => {
     const f = bearer();
     let kind = '';
     bowl(f, () => {
       const last = bowls(f)[bowls(f).length - [f].length];
       if (last) kind = last.shape.kind;
     });
-    expect(kind).toBe('capsule');
+    expect(kind).toBe('box');
     expect(haul(f).shape.kind).toBe(kind);
     expect(haul(f).mark).toBeUndefined();
   });
 
-  it('the rider\'s reader and the marks\' painter take the same shape from it: the painter\'s lane has the capsule\'s two ends and its half width, and the rider is touched just inside that lane\'s rim and not just outside it', () => {
+  it('the rider\'s reader and the marks\' painter take the same shape from it: the scene says the box\'s rectangle whole, the painter\'s lane is the lane that lies in it with its half width, and the rider is touched just inside the rectangle\'s rim, its four corners with it, and not just outside it', () => {
     const f = bearer();
     bowl(f);
     const h = haul(f);
-    const s = capsuleOf(h);
+    const s = boxOf(h);
+    // The box as a lane: its half length and its way, and the lane that lies in it (src/scenes/level/footprint.ts, laneOf).
+    const half = Math.hypot(s.hx, s.hy);
+    expect(half).toBeGreaterThan(s.w);
+    const way = { x: s.hx / half, y: s.hy / half };
+    const inner = half - s.w;
+    const lies = { x: expect.closeTo(s.x - way.x * inner), y: expect.closeTo(s.y - way.y * inner), x2: expect.closeTo(s.x + way.x * inner), y2: expect.closeTo(s.y + way.y * inner), r: s.w };
     // The picture: the scene's one item of the hazard, as the marks' painter reads it.
     const model = new SceneModel();
     model.tick(f.state, []);
@@ -745,9 +756,13 @@ describe('the haul-back\'s shape, one for the rider and for the picture (the lea
     // lead's rulings of Dec 6, 2026, 11:22 PM MT and Dec 7, 2026, 11:24 AM MT): that listing is held below.
     const items = listed.filter((it) => it.edges !== true);
     expect(items.map((it) => it.kind)).toEqual(['hazard']);
+    // The row says the rectangle whole: half its length from flat end to flat end, and the way of that length
+    // (src/scenes/level/model.ts, a lane's row).
+    expect(items[0]!.size2).toBeCloseTo(half);
+    expect(items[0]!.angle).toBeCloseTo(Math.atan2(s.hy, s.hx));
     const card = cardOf(asWorldItem(items[0]!));
     if (card.kind !== 'lane') throw new Error(`the painter reads a ${card.kind}; a lane was read`);
-    expect(card).toMatchObject({ x: s.x0, y: s.y0, x2: s.x1, y2: s.y1, r: s.r });
+    expect(card).toMatchObject(lies);
     // Every other listing of the hazard (none where the scene lists no edges, one where it does): at most
     // one, a hazard, and the painter's card of it a lane with the same two ends and half width as the first,
     // so that the one shape of the rider's reader and the marks' painter is held on both listings.
@@ -757,23 +772,31 @@ describe('the haul-back\'s shape, one for the rider and for the picture (the lea
       expect(it.kind).toBe('hazard');
       const again = cardOf(asWorldItem(it));
       if (again.kind !== 'lane') throw new Error(`the painter reads a ${again.kind} of the listing with edges; a lane was read`);
-      expect(again).toMatchObject({ x: s.x0, y: s.y0, x2: s.x1, y2: s.y1, r: s.r });
+      expect(again).toMatchObject(lies);
       expect(again).toMatchObject({ x: card.x, y: card.y, x2: card.x2, y2: card.y2, r: card.r });
     }
-    // The rider: his hurt circle against the same hazard, at places read from the painter's lane.
-    const long = Math.hypot(card.x2 - card.x, card.y2 - card.y);
-    expect(long).toBeGreaterThan([].length);
-    const across = { x: -(card.y2 - card.y) / long, y: (card.x2 - card.x) / long };
+    // The rider: his hurt circle against the same hazard, at places read from the rectangle the scene says:
+    // its middle (between the painter's two ends), its half length and its half width.
+    const mid = { x: (card.x + card.x2) / [f, f].length, y: (card.y + card.y2) / [f, f].length };
+    const across = { x: -way.y, y: way.x };
     const rider = n(f, 'rider_hurt_radius_L');
     const touched = (p: Vec) => riderTouched(h.shape, p, rider);
-    for (const share of [[].length, HALF, [f].length]) {
+    const place = (along: number, aside: number): Vec => ({ x: mid.x + way.x * along + across.x * aside, y: mid.y + way.y * along + across.y * aside });
+    // Beside its two long sides: at its two flat ends (the corners' own sides) and at its middle.
+    for (const share of [-[f].length, [].length, [f].length]) {
       for (const side of [[f].length, -[f].length]) {
-        const off = (d: number): Vec => ({
-          x: card.x + (card.x2 - card.x) * share + across.x * side * (card.r + rider + d),
-          y: card.y + (card.y2 - card.y) * share + across.y * side * (card.r + rider + d),
-        });
+        const off = (d: number): Vec => place(share * half, side * (card.r + rider + d));
         expect(touched(off(-NEAR)), `share ${share}, side ${side}: just inside`).toBe(true);
         expect(touched(off(NEAR)), `share ${share}, side ${side}: just outside`).toBe(false);
+      }
+    }
+    // Past its two flat ends: on its middle line and on the lines of its two long sides, where the nearest
+    // point of it is a corner. A lane hurts to its corners (the keeper's row O783).
+    for (const end of [[f].length, -[f].length]) {
+      for (const side of [-[f].length, [].length, [f].length]) {
+        const off = (d: number): Vec => place(end * (half + rider + d), side * card.r);
+        expect(touched(off(-NEAR)), `end ${end}, side ${side}: just inside`).toBe(true);
+        expect(touched(off(NEAR)), `end ${end}, side ${side}: just outside`).toBe(false);
       }
     }
   });

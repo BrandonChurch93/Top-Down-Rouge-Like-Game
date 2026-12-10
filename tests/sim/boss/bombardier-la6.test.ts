@@ -97,8 +97,8 @@ const cannon = (f: F): Enemy => f.body;
 /** How near the Hammer Warden comes to the knight: their two bodies touching. */
 const touch = (f: F) => hammer(f).radius + n(f, 'rider_body_radius_L');
 /** The length within which a ring of the kit's Lob reaches the Hammer Warden: its radius and his hurt circle. */
-/** The Ingot Bowl's lanes (its capsules; its end ring is laid under the same name), in the order they were laid. */
-const lanes = (f: F): Hazard[] => laid(f, ROLL).filter((h) => h.shape.kind === 'capsule');
+/** The Ingot Bowl's lanes (its boxes, role.ts laneTold and leadingBand; its end ring is laid under the same name), in the order they were laid. */
+const lanes = (f: F): Hazard[] => laid(f, ROLL).filter((h) => h.shape.kind === 'box');
 const lobReach = (f: F) => kitCardNumber('Bo1', 'Tell', 'radius_L') + hammer(f).hurtRadius;
 /** Is the Hammer Warden open (the frame's word on a part that shares the bar)? */
 const hammerOpen = (f: F) => hammer(f).ai['open'] === true;

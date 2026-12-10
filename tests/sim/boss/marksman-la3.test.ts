@@ -62,7 +62,7 @@ const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const radius = (f: F) => n(f, 'hydra.acid.radius_L');
 const pools = (f: F): Hazard[] => f.state.hazards.filter((h) => h.attack === ACID_BACKWASH);
 // A shot's line is the role's own (bow to wall, what the seam `lines` is handed). The hazard's told shape is
-// the lane as told (role.ts, laneTold: past neither end of the card), so it is not where the line ends.
+// the lane as told (role.ts, boltTold: past neither end of the card), so it is not where the line ends.
 const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => ({ shot: s, hazard: hazardById(f, s.id), shape: { ...(hazardById(f, s.id).shape as Capsule), x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1 } }));
 /** The moment the data keys to the Hydra whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
 const COUGH = /only when the retreat wake crossed the live acid pool/;

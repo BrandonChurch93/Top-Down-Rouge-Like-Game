@@ -232,7 +232,7 @@ describe('Keep the Head, Sees: the watch hand (LA8 l.141)', () => {
     rideTo(f, offLanes(f));
     untilPhase(f, 'flight');
     // The kit plays its plain attack, the drop, in the place of a dive with no way out.
-    f.answer = (marks) => (marks.some((m) => m.kind === 'capsule') ? false : undefined);
+    f.answer = (marks) => (marks.some((m) => m.kind === 'box') ? false : undefined);
     until(f, () => own(f).step === 1 && own(f).phase === 'tell', 'the attack at the first dive\'s place');
     expect(own(f).attack).toBe('drop');
     expect(keep(f).turn).toBe(0);
@@ -491,7 +491,7 @@ describe('Keep the Head, one head (LA8 l.142)', () => {
     const head = dropped(f);
     rideTo(f, beside(f, head, n(f, 'seraph.guard_range_L') / 2));
     until(f, () => f.fight.open, 'the reach');
-    f.answer = (marks) => (marks.some((m) => m.kind === 'capsule') ? false : undefined);
+    f.answer = (marks) => (marks.some((m) => m.kind === 'box') ? false : undefined);
     until(f, () => own(f).phase === 'tell', 'the attack at the dive\'s place');
     expect(own(f).attack).toBe('drop');
     f.answer = () => undefined;

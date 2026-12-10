@@ -13,7 +13,7 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, lev
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import { interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
-import { NEAR, at, boxOfLane, cardLane, cuesNamed, events, hazardById, inside, momentNamed, momentsNamed, momentsSince, phaseLog, rawOfClass, rideTo, reachAlong, roleFixture, sameCapsule, standing, tick, tickSaid, ticks, timesSaid, toldOfLane, until, untilPhase } from './role-helpers';
+import { NEAR, at, boxOfLane, cardLane, cuesNamed, events, hazardById, inside, momentNamed, momentsNamed, momentsSince, phaseLog, rawOfClass, rideTo, reachAlong, roleFixture, sameLaneBox, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -147,10 +147,10 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
     expect(h.class).toBe('Heavy');
     expect(h.raw).toBe(rawOfClass(f, 'Heavy'));
     expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.swoop.tell_s') + extra(f)));
-    // The card's lane, end to end (the box in the mark); what is told is the STAND-IN inside its two ends.
+    // The card's lane, end to end (the box in the mark); what is told is the same rectangle, a box (role.ts, laneTold).
     const s = cardLane(h);
     expect(h.mark!.shape.kind).toBe('box');
-    expect(sameCapsule(h.shape, toldOfLane(s))).toBe(true);
+    expect(sameLaneBox(h.shape, s)).toBe(true);
     expect(s.r * 2).toBe(kitCardNumber('S1', 'Tell', 'wide_L'));
     // Both ends stand on the ring wall.
     expect(Math.hypot(s.x0 - ring.x, s.y0 - ring.y)).toBeCloseTo(ring.r, 9);
@@ -236,11 +236,14 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
       // The leading part's piece on the card: cut at the lane's start while the front has gone less than
       // its depth (the lead's ruling of BUILD-36, 1), so nothing hurts behind the card's near end.
       const part = Math.min(front, kitNumber('S1', 'Strike', 'leading_L'));
-      // Its two sides hurt at the piece's widest place: half a width behind the front where the piece is
-      // at least as long as the lane is wide, else at the piece's middle (the STAND-IN lies across the lane).
+      // Its two sides hurt the piece's whole depth, its corners with them (role.ts, leadingBand: the card's
+      // rectangle, the keeper's row O783): at the piece's middle, just behind its front and just ahead of its back.
       const nearFront = at(start, aim, front - (part >= wide ? wide / 2 : part / 2));
-      expect(inside(h.shape, at(nearFront, aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
-      expect(inside(h.shape, at(nearFront, aim - Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      for (const along of [front - (part >= wide ? wide / 2 : part / 2), front - NEAR, front - part + NEAR]) {
+        const here = at(start, aim, along);
+        expect(inside(h.shape, at(here, aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+        expect(inside(h.shape, at(here, aim - Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      }
       expect(inside(h.shape, at(start, aim, -NEAR))).toBe(false);
       // Ahead of the front, behind the leading part, and beside the lane: not hurt.
       expect(inside(h.shape, at(start, aim, front + NEAR))).toBe(false);
@@ -260,9 +263,9 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
     const lane = cardLane(h);
     const told = structuredClone(h.shape);
     const began = f.state.clock.tick;
-    // On the tell the hazard's shape is the lane's STAND-IN, inside the lane's two ends; the footprint is the
-    // card's whole rectangle, a box for the paint (BUILD-36 1 (e)).
-    expect(sameCapsule(told, toldOfLane(lane))).toBe(true);
+    // On the tell the hazard's shape is the lane's whole rectangle, a box (role.ts, laneTold); the footprint
+    // is the same rectangle, a box of its own for the paint (BUILD-36 1 (e)).
+    expect(sameLaneBox(told, lane)).toBe(true);
     expect(h.mark).toEqual({ kind: 'stampede', shape: boxOfLane(lane), from: began });
     expect(h.mark!.shape).not.toBe(h.shape);
     untilPhase(f, 'strike', 'swoop');
@@ -276,13 +279,13 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
       expect(h.mark).toEqual({ kind: 'stampede', shape: boxOfLane(lane), from: began });
       expect(h.shape).not.toEqual(told);
       // What the scene reads: the lane and its way off the footprint, what hurts off the hazard's shape, and
-      // the herd's back as that shape's middle along the way less its radius.
-      const hurt = h.shape as Extract<typeof h.shape, { kind: 'capsule' }>;
-      const mid = { x: (hurt.x0 + hurt.x1) / 2, y: (hurt.y0 + hurt.y1) / 2 };
+      // the herd's back as that shape's middle along the way less its half length.
+      const hurt = h.shape as Extract<typeof h.shape, { kind: 'box' }>;
+      expect(hurt.kind).toBe('box');
+      const mid = { x: hurt.x, y: hurt.y };
       // It is on the lane's middle line.
       expect(-(mid.x - lane.x0) * way.y + (mid.y - lane.y0) * way.x).toBeCloseTo(0, 9);
-      // The herd's back: the least reach of what hurts along the way (it lies along the lane, or across it
-      // where the part on the card is shorter than the lane is wide).
+      // The herd's back: the least reach of what hurts along the way (the box's back corners).
       const reach = reachAlong(lane, hurt);
       const back = reach.back;
       // The back is the front less the card's leading part, never behind the lane's start (the lead's ruling
@@ -325,7 +328,7 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
   it('with no way out of its lane, the plain attack is played in its place, with its own full tell (l.144)', () => {
     const f = fixture();
     untilPhase(f, 'flight');
-    f.answer = (marks) => marks[0]!.kind !== 'capsule';
+    f.answer = (marks) => marks[0]!.kind !== 'box';
     until(f, () => own(f).phase !== 'flight', 'the flight ends');
     expect(own(f).attack).toBe('drop');
     const h = hazardById(f, own(f).hazard);
@@ -416,7 +419,7 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     const second = hazardById(f, own(f).preview);
     return { first, second, rider: { ...f.state.rider.pos }, ring };
   }
-  // The card's lane of a dive, end to end (the box in its mark), not the told STAND-IN's middles.
+  // The card's lane of a dive, end to end (the box in its mark).
   const angleOf = (h: Parameters<typeof cardLane>[0]) => {
     const s = cardLane(h);
     return Math.atan2(s.y1 - s.y0, s.x1 - s.x0);
@@ -443,7 +446,7 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     for (const h of [first, second]) {
       const s = cardLane(h);
       expect(h.mark!.shape.kind).toBe('box');
-      expect(sameCapsule(h.shape, toldOfLane(s))).toBe(true);
+      expect(sameLaneBox(h.shape, s)).toBe(true);
       expect(s.r * 2).toBe(wide);
       expect(Math.hypot(s.x0 - ring.x, s.y0 - ring.y)).toBeCloseTo(ring.r, 9);
       expect(Math.hypot(s.x1 - ring.x, s.y1 - ring.y)).toBeCloseTo(ring.r, 9);
@@ -477,7 +480,7 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
   it('dives twice, one after the other and never at once; the second fills only after the first dive ends; a perch follows the second', () => {
     const f = fixture(true);
     const { first, second } = cross(f);
-    // Each card's lane, end to end, and what is told of it (the STAND-IN) as it locked.
+    // Each card's lane, end to end, and what is told of it (its box) as it locked.
     const secondLane = cardLane(second);
     const firstLane = cardLane(first);
     const firstTold = structuredClone(first.shape);

@@ -18,11 +18,10 @@ import type { AnyShape, Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../.
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
-import { at, boxOfLane, cueTicksNamed, fightOf, hazardById, HEALTH, inside, momentNamed, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
+import { at, boxOfLane, cueTicksNamed, fightOf, hazardById, HEALTH, inside, momentNamed, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, sameLaneBox, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<BombardierKit>;
-type Capsule = Shape & { kind: 'capsule' };
 type Circle = Shape & { kind: 'circle' };
 
 /** The test's own seconds and lengths: stand-ins, no number of the game. */
@@ -473,17 +472,21 @@ describe('Bo2 Fuse Roll (l.383 to l.392)', () => {
     const travel = Math.max(1, t(long / run(f)));
     // The lane: from the front edge of its body (l.153), the card's length, the card's width.
     const lane = hazardById(f, own(f).roll.id);
-    const mark = lane.shape as Capsule;
-    expect(mark.kind).toBe('capsule');
-    expect(mark.r).toBe(wide / 2);
-    near({ x: mark.x0, y: mark.y0 }, at(s.from, s.aim, wide / 2));
-    near({ x: mark.x1, y: mark.y1 }, at(s.end, s.aim, -wide / 2));
+    // What is told is the card's rectangle, the contract's box (role.ts, laneTold; the keeper's row O783).
+    const mark = lane.shape;
+    expect(mark.kind).toBe('box');
+    expect(sameLaneBox(mark, { kind: 'capsule', x0: s.from.x, y0: s.from.y, x1: s.end.x, y1: s.end.y, r: wide / 2 })).toBe(true);
+    // Its four corners are in it, each a hair inside: a lane hurts to its corners.
+    for (const [from, along] of [[s.from, NEAR], [s.end, -NEAR]] as const) for (const side of [-1, 1]) {
+      expect(inside(mark, at(at(from, s.aim, along), s.aim + (side * Math.PI) / 2, wide / 2 - NEAR))).toBe(true);
+      expect(inside(mark, at(at(from, s.aim, along), s.aim + (side * Math.PI) / 2, wide / 2 + NEAR))).toBe(false);
+    }
     expect(inside(mark, at(s.from, s.aim, NEAR))).toBe(true);
     expect(inside(mark, at(s.from, s.aim, -NEAR))).toBe(false);
     expect(inside(mark, at(s.end, s.aim, -NEAR))).toBe(true);
     expect(inside(mark, at(s.end, s.aim, NEAR))).toBe(false);
-    // The card's rectangle rides in the hazard's mark as a box for the paint (BUILD-36 1 (e)): from the
-    // lane's start to its end, the card's width; what is told above is the STAND-IN inside it.
+    // The card's rectangle rides in the hazard's mark as a box of its own for the paint (BUILD-36 1 (e)):
+    // from the lane's start to its end, the card's width; what is told above is the same rectangle.
     expect(lane.mark).toEqual({ kind: 'lane', shape: boxOfLane({ kind: 'capsule', x0: s.from.x, y0: s.from.y, x1: s.end.x, y1: s.end.y, r: wide / 2 }), from: f.state.clock.tick });
     expect(lane).toMatchObject({ attack: kitCard('Bo2').name, class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
     expect(lane.liveAt - f.state.clock.tick).toBe(tell);
@@ -565,7 +568,7 @@ describe('Bo2 Fuse Roll (l.383 to l.392)', () => {
   it('with no way out it throws its Keg Lob in the Fuse Roll\'s place (l.144, l.145)', () => {
     const f = fixture();
     before(f, 1);
-    f.answer = (marks) => (marks.some((m) => m.kind === 'capsule') ? false : undefined);
+    f.answer = (marks) => (marks.some((m) => m.kind === 'box') ? false : undefined);
     tick(f);
     expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 1 });
     expect(standing(f)).toHaveLength(0);
@@ -2060,9 +2063,7 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
       const end = at(start, aim, long);
       expect(far(end, middle(f))).toBeLessThan(f.fight.ring!.r);
       const lane = hazardById(f, own(f).roll.id);
-      const mark = lane.shape as Capsule;
-      near({ x: mark.x0, y: mark.y0 }, at(start, aim, wide / 2));
-      near({ x: mark.x1, y: mark.y1 }, at(end, aim, -wide / 2));
+      expect(sameLaneBox(lane.shape, { kind: 'capsule', x0: start.x, y0: start.y, x1: end.x, y1: end.y, r: wide / 2 })).toBe(true);
       near({ x: own(f).roll.x0, y: own(f).roll.y0 }, start);
       near({ x: own(f).roll.x1, y: own(f).roll.y1 }, end);
       const rings = ringsOf(f, 'roll');

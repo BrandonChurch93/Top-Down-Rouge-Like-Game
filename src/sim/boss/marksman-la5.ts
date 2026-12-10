@@ -44,7 +44,7 @@ import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { rad } from './kit';
 import type { MarksmanSeams } from './marksman';
-import { laneTold, laySignOwn, signOwn, toFirstWall, unitOf } from './role';
+import { boltTold, laySignOwn, signOwn, toFirstWall, unitOf } from './role';
 import type { LaneLine, Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -94,9 +94,9 @@ function laneOf(s: Shard): LaneLine {
   return { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, length: s.length };
 }
 
-/** A shard's whole line as it is told and as the way-out check asks it (role.ts, laneTold: a Bolt line, no box). */
+/** A shard's whole line as it is told and as the way-out check asks it (role.ts, boltTold: a Bolt line, no box). */
 function toldOf(s: Shard, wide: number): Shape {
-  return laneTold(laneOf(s), wide);
+  return boltTold(laneOf(s), wide);
 }
 
 /** How far a place lies from the part of a line between two lengths along it. */
