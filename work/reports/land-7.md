@@ -3,6 +3,112 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 7: THE ECHO'S GATE ON THE WIDE WINDOW, BOTH BRANCHES RIDDEN; THE 26 ABSENT ECHOES OF THE STORED TABLES ARE ALL THE WINDOW'S (Dec 9, 2026; written 6:06 PM MT, the clock read)
+
+Without the lead's word (rule 24), as said in the mail of LAND-7 6: "the wide-window ride of the gate (which
+absent rings the window hid)". It closes what LAND-7 6 left UNKNOWN.
+
+### What the sha holds
+
+- `tests/lands/la7/countess-echo.test.ts`: 25 tests now (the 16 of piece 6 and 9 new), all pass, no expected
+  fail, no new row in `tests/tools/skips.list.ts`.
+- NEW, the block THE GATE'S TWO BRANCHES: the veteran Countess of LA7.6, both seeds of the bed, on the judged
+  window `wide` of config/showcase.json. Its view and its cap row are the app's own (bots/levels-ride.ts,
+  `rideWindows`, with the app's window rule of tests/bots/doubles.ts): no number of it is typed. Two ways:
+  OVER, the knight rides to the rim straight over the disk's middle; UNDER, straight under it. The UNDER ride
+  is ridden as many steps as the OVER ride of its seed.
+- Read on each seed: the gate holds both ways (a ring is told where it lies whole in the window, read on the
+  due tick and on the one before, and only there); OVER the ring is whole, is told, and hurts the knight on
+  the rim once a ring, a Graze; UNDER the window hides a part of the ring, it is not told, and the knight on
+  the rim is not hurt by the card.
+- CHANGED in the rides of piece 6, with its reason MEASURED: the rim's place. It was the middle of the whole
+  band (1.40 to 2.10 L); a knight who stopped at 1.72 L from the middle was reached by the disk's pulse as
+  well (seed 20261202, the first OVER ride: disk 1, ring 1), because the rules hurt him where a shape reaches
+  the circle of `rider_hurt_radius_L` (the disk's reach and his radius, by the data, come to 1.72 L). The
+  place is now the middle of the part of the band where his hurt circle is clear of the disk, and each test
+  of a place asks it by that radius. Nothing else of piece 6 changed but two fields of the record (the
+  window's reading one tick earlier; her tells counted by card and class).
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the one test file and this report.
+
+### MEASURED (Dec 9, 2026, between 6:02 PM and 6:05 PM MT, niced, one at a time, nothing beside)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/lands/la7/countess-echo.test.ts`: exit 0, 25 passed, 28.59 s.
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: exit 0, 8 files, 114 passed and 2
+  expected fails (D1, D2, as handed), 62.13 s.
+- `node tools/skips.mjs --check`: exit 0, 140 rows.
+- `nice -n 15 npm run build`: exit 0.
+- NOT RUN: the whole `npm test` (the lead's rule).
+
+### The readings on the wide window (MEASURED, LA7.6, both seeds)
+
+| Way | Snares in the ride | Ring whole, the two ticks | Ring told | He stands, L | By the ring | By the disk |
+| --- | --- | --- | --- | --- | --- | --- |
+| OVER, seed 20261202 | 2 | yes, yes | 2 of 2 (12, 51, 9 ticks) | 1.91 to 1.94 | 2 | 0 |
+| OVER, seed 20261203 | 2 | yes, yes | 2 of 2 (12, 51, 9 ticks) | 1.91 to 1.92 | 2 | 0 |
+| UNDER, seed 20261202 | 1 in the same 1,513 steps | no, no | 0 of 1 | 1.93 | 0 | 0 |
+| UNDER, seed 20261203 | 1 in the same 1,425 steps | no, no | 0 of 1 | 1.92 | 0 | 0 |
+
+- The bed's rides after the change of the rim's place: rim 1.85 to 1.93 L, ring 4 of 4, disk 0 of 4; inside
+  0.63 to 0.69 L, disk 4 of 4, ring 0; away 3.90 to 3.92 L, 0 hits; the plain Countess no ring, 0 hits.
+- UNDER HER SHE TELLS NO SECOND SNARE: in as many steps as the OVER knight met two Snares the UNDER knight
+  met one (and in an earlier ride that went on to 3,330 steps, still one), while her Ring-Volley was told
+  as often as OVER (8 tells of a bolt each way). The cause is NOT MEASURED (UNKNOWN): whether the same rule of
+  l.37 holds the disk back where the window would hide it is the elites builder's to say.
+
+### THE 26 ABSENT ECHOES OF THE STORED TABLES: ALL THE WINDOW'S (MEASURED by a probe, not in the sha)
+
+The probe: the land's own `rideOf` (the riders' test rider `kept-alive`, window `wide`, the model's first
+seed: the ride the stored tables of piece 2 were made by), each level to its end, the state read after each
+world tick. The ends are the stored ones (LA7.10: clear, tick 78,758).
+
+| Level | Veteran Snares | Ring told | Absent | Absent and she lived | Absent and the ring not whole, both ticks | The ride |
+| --- | --- | --- | --- | --- | --- | --- |
+| LA7.6 | 24 | 15 | 9 | 9 | 9 | 114 s |
+| LA7.7 | 20 | 11 | 9 | 9 | 9 | 122 s |
+| LA7.8 | 17 | 13 | 4 | 4 | 4 | 125 s |
+| LA7.9 | 13 | 11 | 2 | 2 | 2 | 125 s |
+| LA7.10 | 6 | 4 | 2 | 2 | 2 | 223 s |
+| All | 80 | 54 | 26 | 26 | 26 | |
+
+- The counts are those counted from the stored tables in LAND-7 6. Each of the 54 told rings lay whole on
+  both ticks and was told 12 ticks after its Snare's strike. Each of the 26 absent: she lived on the due
+  tick, and the ring did not lie whole in the window on the due tick nor on the one before. None is a ring
+  she did not outlive. No hold moved a disk in these rides.
+- The window as the state holds it: 18.00 by 10.13 L at zoom 0.75; the ring with its paint is over 4.2 L
+  across, and the strip of the HUD lies over the window's top.
+- This closes "The echo is absent after some Snares: its gate was not read" (LAND-7 2) and "which of the 26
+  the window hid" (LAND-7 6).
+
+### WHAT A PLAYER MEETS, a question sent to the keeper and not a difference named by me
+
+On the wide window about a third of the veteran's Snares come without their echo (26 of 80 for the test
+rider), and the knight who hugs the rim under the disk is not punished where the knight over it is. The plan
+has both lines: ENEMIES-elites.md l.468 "hugging its perimeter is punished" and ENEMIES-behaviours.md l.37 "A
+tell starts only when the full hurt shape is readable"; the elites' PICK under l.37 drops the tell the window
+hides. Which line wins on a window wider than tall is the lead's or Brandon's to say. No test marks it.
+
+### PICKS (mine inside my piece, rule 24; each with its reason and its undo)
+
+- The window: `wide`, by its name in config/showcase.json, the window of the land's stored tables. To undo:
+  `WIDE_NAME`.
+- OVER and UNDER: the rim straight over and straight under the disk's middle. Reason: on a window wider than
+  tall with a strip over its top these are the two places that split the gate. To undo: the two ways.
+- The UNDER ride is as long as the OVER ride of its seed. Reason: she tells him no second Snare, and the two
+  counts are then of the same length. Its tests read the first Snare alone, and ask only that there is one.
+- The rim's place by the hurt radius (above). To undo: `RIM_L`, `SLACK_L`.
+- The window is read on two ticks, the due one and the one before. Reason: the knight rides, and the window
+  with him; the test asks that the two agree, and they do in every ride here and in the 80 of the probe.
+- The picks of piece 6 stand (the ride-suite hand, her health filled, the safety put out, two Snares a ride).
+
+### NOT DONE
+
+- The wide-window probe of the five levels is not a test of the sha: a level is 114 to 223 s, too long for
+  `npm test`. It could stand behind the land's own switch (`LA7_MET`) if the lead wants it kept.
+- The lifting of D2 (waits for the lords builder's sha and the lead's TAKEN, R53). The land's cosmetics'
+  prices. Parked as before: the lure and the runner's todos (after round B); O1380 step 3; the Level Up cue
+  (Brandon); the store ride (after round B); E3, E4; the note O2435; the question of the hold (LAND-7 6).
+
 ## LAND-7 6: THE COUNTESS'S CLOSING RIM ECHO RIDDEN ON THE REAL LOOP; NO DIFFERENCE FOUND (Dec 9, 2026; written 5:41 PM MT, the clock read)
 
 The lead's words of 4:42 PM and 5:23 PM MT (ld7d, ld7f): Land 7 is mine to build on without his word; "Head by

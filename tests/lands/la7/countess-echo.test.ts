@@ -33,11 +33,25 @@
 // The bed's rider steers him until she arrives; from that tick he is moved by his inputs alone, one of
 // three ways:
 //   - AWAY: he stands where he stood. She holds her band to him, so he is past the outer rim.
-//   - RIM: when her Snare is told he rides to the middle of the ring's band on his own side of the disk and
-//     stands there: "hugging its perimeter".
+//   - RIM: when her Snare is told he rides into the ring's band on his own side of the disk, to the middle
+//     of the part of it where his hurt circle (`rider_hurt_radius_L`) is clear of the disk, and stands
+//     there: "hugging its perimeter".
 //   - INSIDE: when her Snare is told he rides to the middle of the disk's radius on his own side and stands.
 // THE CONTROL of the level: the RIM knight on the land's level under the veteran's on which she arrives
 // first. She is plain there, no ring is told, and the rim does not hurt him: so it is the trim that punishes.
+//
+// THE GATE'S TWO BRANCHES, on the judged window `wide` of config/showcase.json (the window the stored tables
+// of this land were ridden on; its view and its cap row are the app's own, through bots/levels-ride.ts's
+// rideWindows and the app's window rule): the window is wider than tall and a strip of the HUD lies over its
+// top, so the same ring is whole or not by where the knight stands. Two ways more, each to the middle of the
+// ring's band:
+//   - OVER: he rides to the rim straight over the disk's middle (nearer the window's top). The ring lies
+//     under him, whole in the window: it is told and it punishes him.
+//   - UNDER: he rides to the rim straight under the disk's middle. The ring reaches up past what the window
+//     shows under the strip: it is not told, and the rim does not hurt him. This ride is ridden as many
+//     steps as the OVER ride of its seed, and her tells in it are counted by their card and class.
+// Which of the two a place is, this file does not say by a number: it reads the state on the tick the ring is
+// due, as the bed's rides do.
 //
 // No number of the game is typed here: each time and length is asked of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -46,8 +60,12 @@ import type { Enemy, LevelId, SimEvent, State, Vec } from '../../../src/sim/cont
 import { eliteSlots } from '../../../src/sim/director/plan-of-level';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
+import * as simIndex from '../../../src/sim/index';
 import { STEER_GRID, buildModules, createSim } from '../../../src/sim/index';
 import type { InputBody } from '../../../src/sim/index';
+import { rideWindows } from '../../../bots/levels-ride';
+import { appRule } from '../../bots/doubles';
+import { read } from '../../bots/files';
 import { AwayRider, BED_SEEDS, data, start } from '../../sim/integration/bed';
 import { LA7_LOOP_MS } from './limits';
 import { LAND_CODE, land } from './ride';
@@ -58,6 +76,13 @@ vi.setConfig({ testTimeout: LA7_LOOP_MS, hookTimeout: LA7_LOOP_MS });
 const LEVELS = 30;
 const TIMES = 2;
 const CAP_ROW = 'computer';
+/** The judged window of config/showcase.json the gate's two branches are ridden on: its name, no number. */
+const WIDE_NAME = 'wide';
+const WIDE = (() => {
+  const found = rideWindows(simIndex, { read }, data, appRule('tests/lands/la7/countess-echo.test.ts')).find((w) => w.name === WIDE_NAME);
+  if (found === undefined) throw new Error(`config/showcase.json names no window ${WIDE_NAME}`);
+  return found;
+})();
 const SAY = process.env['LA7_SAY'] !== undefined;
 
 const ELITE = 'Armillary Countess';
@@ -80,11 +105,20 @@ const LIVE = ticksOf(TRIM.n('trimStrike_s'));
 const VETERAN_FROM = data.number('elite_veteran_from_level');
 const PAINT = data.number('mark_paint_outset_L');
 /** Where the knight stands to the disk's middle, and how near his place is near enough: parts of the card's own lengths. */
-const RIM_L = (INNER + OUTER) / 2;
+/** The rules hurt the knight where a shape reaches the circle of his hurt radius (the data's name). */
+const HURT = data.number('rider_hurt_radius_L');
+/**
+ * The rim: the middle of the part of the ring's band in which his hurt circle is clear of the disk, so that
+ * what hurts him there is the ring alone. (MEASURED Dec 9, 2026 at the middle of the whole band: the disk's
+ * pulse reached a knight who had stopped a little inside it.)
+ */
+const RIM_L = (INNER + HURT + OUTER) / 2;
 const INSIDE_L = INNER / 2;
-const SLACK_L = (OUTER - INNER) / 4;
+const SLACK_L = (OUTER - INNER - HURT) / 4;
 
-type Way = 'away' | 'rim' | 'inside';
+type Way = 'away' | 'rim' | 'inside' | 'over' | 'under';
+/** The window of a ride: the bed's square, or the judged window `wide`. */
+type Win = 'bed' | 'wide';
 
 /** Where a ride meets her: the level, and the second of the wave's clock the data gives her slot. */
 interface Meeting {
@@ -133,6 +167,8 @@ interface Snare {
   /** On the tick the ring is due: whether she lived, and whether the ring would lie whole in the window. */
   lived: boolean | null;
   whole: boolean | null;
+  /** The same reading one tick earlier: the window as the step of the due tick found it. */
+  wholeBefore: boolean | null;
   ring: Ring | null;
   /** The knight's hits by the card: in the disk's live ticks, in the ring's, and how far he was from the middle at each span's first tick. */
   byDisk: number;
@@ -144,6 +180,7 @@ interface Ride {
   seed: number;
   level: LevelId;
   way: Way;
+  win: Win;
   steps: number;
   arrived: number;
   veteran: boolean;
@@ -152,6 +189,8 @@ interface Ride {
   classes: string[];
   hits: number[];
   stray: number;
+  /** Her tells from her arrival on, counted by the attack's name and the beat's class. */
+  tells: Record<string, number>;
 }
 
 const steer = (x: number, y: number): InputBody[] => {
@@ -167,10 +206,15 @@ const spanEnd = (s: Snare): number => s.struck + AFTER + TELL + LIVE;
 function inputs(state: State, way: Way, snare: Snare | undefined): InputBody[] | null {
   if (state.run.overlay !== null) return null;
   if (way === 'away' || snare === undefined || state.clock.tick >= spanEnd(snare)) return steer(0, 0);
+  const at = state.rider.pos;
+  if (way === 'over' || way === 'under') {
+    // The window's top is the lesser y (State.view: the strip is counted down from y - h / 2).
+    const to = { x: snare.x, y: snare.y + (way === 'over' ? -RIM_L : RIM_L) };
+    return Math.hypot(to.x - at.x, to.y - at.y) > SLACK_L ? steer(to.x - at.x, to.y - at.y) : steer(0, 0);
+  }
   const reach = way === 'rim' ? RIM_L : INSIDE_L;
   const d = Math.hypot(snare.from.x - snare.x, snare.from.y - snare.y);
   const to = { x: snare.x + ((snare.from.x - snare.x) / d) * reach, y: snare.y + ((snare.from.y - snare.y) / d) * reach };
-  const at = state.rider.pos;
   return Math.hypot(to.x - at.x, to.y - at.y) > SLACK_L ? steer(to.x - at.x, to.y - at.y) : steer(0, 0);
 }
 
@@ -187,22 +231,28 @@ function wholeInWindow(state: State, x: number, y: number): boolean {
   return hudOverGround(state).every((p) => !(x + reach > p.x && x - reach < p.x + p.w && y + reach > p.y && y - reach < p.y + p.h));
 }
 
-function ride(at: Meeting, seed: number, way: Way): Ride {
+/**
+ * One ride. `steps`: where given, the ride is ridden that many steps (or till she is gone) and does not end
+ * at the Snares this file rides to.
+ */
+function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | null): Ride {
   const { level } = at;
   const row = data.level(level);
-  const sim = createSim({ ...start, level, firstRun: false }, seed, CAP_ROW, buildModules());
+  const sim = win === 'wide'
+    ? createSim({ ...start, level, firstRun: false, view: { ...WIDE.view } }, seed, WIDE.capRow, buildModules())
+    : createSim({ ...start, level, firstRun: false }, seed, CAP_ROW, buildModules());
   for (let i = 0; i < LEVELS; i += 1) sim.modules.cards.gainXp(sim.state, sim.ctx, sim.modules.cards.xpForNextLevel(sim.state, sim.ctx), 'test');
   const state = sim.state;
   // The wave's clock is put one tick before her slot and the fights before it are marked done (ride-suite.ts's hand).
   state.fightsDone = row.fights.map((_, i) => i).filter((i) => row.fights[i]!.atS < at.atS);
   state.clock.wave = ticksOf(at.atS) - 1;
   const bed = new AwayRider(seed, 'far');
-  const out: Ride = { seed, level, way, steps: 0, arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0 };
+  const out: Ride = { seed, level, way, win, steps: 0, arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0, tells: {} };
   const seen = new Set<number>();
   let id = -1;
   // The guard of the ride: the level's own length.
   const cap = ticksOf(row.lengthS);
-  while (state.run.end === null && out.steps < cap) {
+  while (state.run.end === null && out.steps < (steps ?? cap)) {
     state.rider.hp = state.rider.maxHp;
     // THE TEST'S HAND: no safety after a hit stands from one tick to the next (a hit of the card that an
     // earlier hit of a wave's body turned away would say nothing of the card).
@@ -219,6 +269,10 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         id = e.id;
         out.arrived = tick;
         out.veteran = e.veteran === true;
+      }
+      if (e.type === 'attackBeat' && e.id === id && e.beat === 'tell') {
+        const said = `${e.attack}, ${e.class}`;
+        out.tells[said] = (out.tells[said] ?? 0) + 1;
       }
       if (e.type === 'riderHit' && e.from === id && e.attack === ATTACK) {
         out.classes.push(e.class);
@@ -239,7 +293,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
       if (h.shape.kind === 'circle' && h.shape.r === REACH) {
         out.snares.push({
           told: tick, struck: h.liveAt, ended: h.endAt, x: h.shape.x, y: h.shape.y, r: h.shape.r, from: { x: state.rider.pos.x, y: state.rider.pos.y },
-          lived: null, whole: null, ring: null, byDisk: 0, byRing: 0, atDisk: null, atRing: null,
+          lived: null, whole: null, wholeBefore: null, ring: null, byDisk: 0, byRing: 0, atDisk: null, atRing: null,
         });
       } else if (h.shape.kind === 'ring') {
         const of = out.snares[out.snares.length - 1];
@@ -251,12 +305,13 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
     if (now !== undefined) {
       const away = Math.hypot(state.rider.pos.x - now.x, state.rider.pos.y - now.y);
       if (tick === now.struck) now.atDisk = away;
+      if (tick === now.struck + AFTER - 1) now.wholeBefore = wholeInWindow(state, now.x, now.y);
       if (tick === now.struck + AFTER) {
         now.lived = her !== undefined;
         now.whole = wholeInWindow(state, now.x, now.y);
       }
       if (tick === now.struck + AFTER + TELL) now.atRing = away;
-      if (out.snares.length >= TIMES && tick >= spanEnd(now)) break;
+      if (steps === null && out.snares.length >= TIMES && tick >= spanEnd(now)) break;
     }
     if (her === undefined) break;
   }
@@ -266,12 +321,12 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
 
 const SEEDS = BED_SEEDS.map((seed) => ({ seed, name: `seed ${seed}` }));
 const RIDES = new Map<string, Ride>();
-const key = (at: Meeting, seed: number, way: Way): string => `${at.level} ${seed} ${way}`;
-const ridden = (at: Meeting, seed: number, way: Way): Ride => {
-  const k = key(at, seed, way);
+const key = (at: Meeting, seed: number, way: Way, win: Win): string => `${at.level} ${seed} ${way} ${win}`;
+const ridden = (at: Meeting, seed: number, way: Way, win: Win = 'bed', steps: number | null = null): Ride => {
+  const k = key(at, seed, way, win);
   const had = RIDES.get(k);
   if (had !== undefined) return had;
-  const made = ride(at, seed, way);
+  const made = ride(at, seed, way, win, steps);
   RIDES.set(k, made);
   return made;
 };
@@ -319,7 +374,7 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
     it('safe outside the outer rim: the knight who stands past it is not hurt by the card', () => {
       const r = ridden(VETERAN, seed, 'away');
       for (const s of r.snares) {
-        expect(s.atRing!).toBeGreaterThan(OUTER);
+        expect(s.atRing!).toBeGreaterThan(OUTER + HURT);
         expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 0 });
       }
       expect(r.stray).toBe(0);
@@ -329,7 +384,7 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
       const r = ridden(VETERAN, seed, 'rim');
       for (const s of r.snares) {
         expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
-        expect(s.atDisk!).toBeGreaterThan(s.r);
+        expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
         expect(s.atRing!).toBeGreaterThan(INNER);
         expect(s.atRing!).toBeLessThan(OUTER);
         expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 1 });
@@ -343,7 +398,7 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
       for (const s of r.snares) {
         expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
         expect(s.atDisk!).toBeLessThan(s.r);
-        expect(s.atRing!).toBeLessThan(INNER);
+        expect(s.atRing!).toBeLessThan(INNER - HURT);
         expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 1, byRing: 0 });
       }
       expect(r.stray).toBe(0);
@@ -363,11 +418,73 @@ describe(`THE CONTROL: the plain Countess, ${PLAIN.level}, the knight on the rim
     for (const s of r.snares) {
       expect(s.lived).toBe(true);
       expect(s.ring).toBeNull();
-      expect(s.atDisk!).toBeGreaterThan(s.r);
+      expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
       expect(s.atRing!).toBeGreaterThan(INNER);
       expect(s.atRing!).toBeLessThan(OUTER);
       expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 0 });
     }
     expect(r.stray).toBe(0);
+  });
+});
+
+describe(`THE GATE'S TWO BRANCHES on the window ${WIDE_NAME}, ${VETERAN.level} (ENEMIES-behaviours.md l.37; ENEMIES-elites.md l.479)`, () => {
+  const over = (seed: number): Ride => ridden(VETERAN, seed, 'over', 'wide');
+  /** The UNDER ride is as many steps long as the OVER ride of its seed. */
+  const under = (seed: number): Ride => ridden(VETERAN, seed, 'under', 'wide', over(seed).steps);
+  beforeAll(() => {
+    for (const { seed } of SEEDS) under(seed);
+  });
+
+  it('the window is wider than tall and is not the bed\'s', () => {
+    expect(WIDE.view.w).toBeGreaterThan(WIDE.view.h);
+    expect(WIDE.view.w).not.toBe(start.view.w);
+  });
+
+  describe.each(SEEDS)('$name', ({ seed }) => {
+    it('she arrives in veteran trim and lives when each ring is due; OVER meets the Snares this file rides to, UNDER at least the one he rides under', () => {
+      for (const r of [over(seed), under(seed)]) {
+        expect(r.veteran, `${r.way}: veteran`).toBe(true);
+        for (const s of r.snares) expect(s.lived, `${r.way}: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true);
+      }
+      expect(over(seed).snares.length).toBe(TIMES);
+      expect(under(seed).snares.length).toBeGreaterThan(0);
+    });
+
+    it('the gate: a ring is told where it lies whole in the window on the tick it is due, and only there, both ways', () => {
+      for (const r of [over(seed), under(seed)]) {
+        for (const s of r.snares) {
+          // The knight rides here, and the window with him: the reading is asked on the due tick and on the one before.
+          expect(s.wholeBefore, `${r.way}: the Snare of tick ${s.told}, the two readings`).toBe(s.whole);
+          expect(s.ring !== null, `${r.way}: the Snare of tick ${s.told}`).toBe(s.whole);
+        }
+      }
+    });
+
+    it('OVER the disk the ring is whole in the window: it is told, and the knight on the rim is hurt once by each ring, by its class', () => {
+      const r = over(seed);
+      for (const s of r.snares) {
+        expect(s.whole, `the Snare of tick ${s.told}`).toBe(true);
+        expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
+        expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
+        expect(s.atRing!).toBeGreaterThan(INNER);
+        expect(s.atRing!).toBeLessThan(OUTER);
+        expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 1 });
+      }
+      expect(r.classes).toEqual(r.snares.map(() => TRIM.cls));
+      expect(r.stray).toBe(0);
+    });
+
+    it('UNDER the disk the window hides a part of the ring: it is not told, and the knight on the rim is not hurt by the card', () => {
+      const r = under(seed);
+      // The Snare he rides under: the first.
+      const s = r.snares[0]!;
+      expect(s.whole).toBe(false);
+      expect(s.ring).toBeNull();
+      expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
+      expect(s.atRing!).toBeGreaterThan(INNER);
+      expect(s.atRing!).toBeLessThan(OUTER);
+      expect({ byDisk: s.byDisk, byRing: s.byRing }).toEqual({ byDisk: 0, byRing: 0 });
+      expect(r.stray).toBe(0);
+    });
   });
 });
