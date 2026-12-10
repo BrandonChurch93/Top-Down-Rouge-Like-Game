@@ -14,6 +14,7 @@ import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, fac
 import { iconWidth } from './beside';
 import { headTitles } from './head-room';
 import { seatOf } from './seat';
+import { lookOf } from './state-look';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -73,6 +74,36 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
  * read of the page ... is made with the fade off", "The fade takes no press").
  */
 export interface Fade { rect: Rect; left: number; right: number }
+/**
+ * `ends` on an item kept in a list that scrolls up and down (a window cut at its top and foot, `clip: "y"`, whose
+ * rows are higher than it): THE SOFT END OF A CUT LIST (row O1740 of work/OWED.md; the lead's ruling of Dec 6,
+ * 2026, 4:21 AM MT, as the row holds it: "a list that scrolls may be cut by its window, but NOT by a hard line
+ * through a picture or a button: a soft fade over the last 24 px at a cut edge"; of 4:27 AM MT: "a rule of the
+ * painter, drawn by code"). The list's window in device px, the px of a layout unit where it stands (`unit`: the
+ * kit names the length in that unit, public/assets/ui/kit/register.json `list_fade.pt`, and the painter reads
+ * it: src/ui/paint.ts `endBands`), and which of the window's two edges cuts a thing of the list. One object on
+ * every thing of the list, by which the painter groups them, as `fade` is. The list's own bar carries none. This
+ * file measures nothing by it: a cut row is pressed on the part of it in sight, to the window's edge, as before.
+ * PICK (research/round7/compose/SCHEMA.md l.627, the one line of the plan that speaks of a fade, has it "clear
+ * at the window's edge and whole at that width inward" wherever a window names one; the ruling says "at a cut
+ * edge" and does not say what a cut edge is): an edge is cut where a thing of the list is drawn a pixel or more
+ * on both sides of it (less is the stroke of a face, as `crosses` reads it). So a row that stands whole at the
+ * window's foot, the gap to the next row under it, is whole (the row the keys bring into view is never dimmed),
+ * and a list at its end has no soft foot. Cost: while a list is dragged, the soft end comes and goes as a gap
+ * between two rows passes the edge. To undo: tell `top` where the list is moved at all and `bottom` where rows
+ * lie under the window (`softEnds`).
+ * PICK (the same line; game-plan/LEAD-RULINGS.md l.486, LR363, "one cut row"): a window whose file lays a band
+ * of its own over its cut edge (`FADE_OF`: Victory's and Defeat's pane, the lead's word of Dec 6, 2026, 10:44 AM
+ * MT) is told none, so no edge is softened twice. To undo: `banded`.
+ * NOT BUILT: a window that fades at its sides (`fade`) standing inside such a list keeps its own mask and is
+ * cut hard by the list (no carried file holds one).
+ * PICK (game-plan/rulings/LR489.md l.456, (d): "The World map's row of lands, which pans, keeps its own bar";
+ * game-plan/LEAD-RULINGS.md l.660, LR501, rules where the game brings the map to a land by its window's two
+ * edges and gives the map no soft end; research/round7/compose/look/world_map/RULES.md l.107, the foot rule:
+ * "the cut plate and the scroll bar are the cue"): a map that pans (`Scroll.place`) is no list and is told
+ * none. To undo: read `softEnds` for a window that moves by its file's own word too.
+ */
+export interface SoftEnds { rect: Rect; unit: number; top: boolean; bottom: boolean }
 /** The fit of a picture drawn whole in its box with its shape kept (SCHEMA.md l.95). */
 const FIT_WHOLE = 'contain';
 
@@ -125,8 +156,8 @@ export interface Highlit { words: readonly string[]; color: Paint }
 export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
 
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; ends?: SoftEnds; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -150,14 +181,33 @@ export interface Control {
   /** The list that scrolls and holds the control (a Scroll's name), where one does. */
   list?: string;
   /**
+   * The control is the one PICKED of its kind: it, or a part laid straight in it, carries the state `selected`
+   * (research/round7/compose/SCHEMA.md l.104; the plate of the land picked on the World Map, the tab and the
+   * chip that are open). A window that moves by its file's own word is stood, as its screen opens, where the
+   * control picked in it asks (its `reach`, its `across`; src/app/inputs/lists.ts `openedAt`; row O1566 of
+   * work/OWED.md).
+   */
+  picked?: true;
+  /**
    * Where a window cuts the control: that window's edge on each side it cuts. The hit rectangle ends there
    * (game-plan/rulings/LR515.md l.17 (f): "A row that the window cuts is pressed only on the part of it that
    * shows, and its hit rectangle ends at the window's edge"), so on that axis it may be less than a touch side.
    * Not there on a control that stands whole in its window.
    */
   stop?: { top?: number; bottom?: number; left?: number; right?: number };
-  /** How far that list must have moved for the control to stand whole in its window; not there where it stands whole now. */
+  /**
+   * How far that list must have moved for the control to stand whole in its window; not there where it stands
+   * whole now. A LAND OF A MAP (a window that moves by its file's own word) is brought by its SITE, not by its
+   * own box (`siteOf`, `broughtTo`; game-plan/LEAD-RULINGS.md l.660, LR501): the place the plan brings the map
+   * to for it; not there where the site stands whole in the window now.
+   */
   reach?: number;
+  /**
+   * In a window that moves both ways (`ACROSS`): the Scroll that moves it sideways and how far that one must
+   * have moved for the control to stand whole in the window, side to side; not there where it stands whole so.
+   * A land of a map is brought by its site this way too (`reach`).
+   */
+  across?: { list: string; reach: number };
 }
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
@@ -176,7 +226,26 @@ export interface Scroll {
    * The place is kept under that name, in that window's pixels; `over` and `at` here are this window's own.
    */
   lead?: string;
+  /**
+   * The bar the FILE draws for this window itself (the pan bar of the World Map: its `scroll.track` and its
+   * `scroll.thumb`), as laid: a bar to `onBar`, `barDrag` and `barTo`, along the window's own way (row O766 of
+   * work/OWED.md). Not `bar` and `thumb`, which are the bar the composer lays by rule: a window that pans has
+   * none (research/round7/compose/SCHEMA.md l.156, "no bar is drawn sideways").
+   */
+  own?: { bar: Rect; thumb: Rect };
 }
+/**
+ * A WINDOW THAT MOVES BOTH WAYS (a file that names `content_h` and `content_w` on one window: the iPad's World
+ * Map at Text size 150%, row O68) lays two Scrolls on its one rect: up and down under the window's own name,
+ * and sideways under that name with this ending, so that each place is kept by itself.
+ * PICK (game-plan/LEAD-RULINGS.md l.486, LR363: a list longer than its box scrolls, and names one way;
+ * research/round7/compose/SCHEMA.md l.154 to l.156 give a window `content_h` and, "the same sideways",
+ * `content_w`, and say nothing of one that carries both; game-plan/SCREENS-menus.md l.517 moves "the map"; the
+ * screens app builder's YES of Dec 10, 2026, 2:11 AM MT): two places of one window, each kept by itself, not
+ * one place of two numbers. A drag moves both (src/app/inputs/lists.ts), and a control says where the window
+ * must stand each way (`Control.reach`, `Control.across`).
+ */
+export const ACROSS = ' across';
 
 /**
  * A DEPTH OF THE PICTURE (`LayoutElement.depth`, set by a binder): where in `items` the element of that name
@@ -860,32 +929,147 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
   return { items: [pill(track, trackPaint), pill(thumb, thumbPaint, held ? { part: BAR_THUMB, pt: scale, upright: true } : undefined)], track, thumb };
 }
 
+/** The state of the thing picked of its kind (research/round7/compose/SCHEMA.md l.104: `selected`). */
+const PICKED_STATE = 'selected';
+/** True of a control that is the one picked: it, or a part laid straight in it, carries the state (`Control.picked`). */
+const isPicked = (el: LayoutElement): boolean => el.state === PICKED_STATE || (el.children ?? []).some((kid) => kid.hidden !== true && kid.state === PICKED_STATE);
+
+/** A stretch along one way of a window: where a thing begins and where it ends. */
+interface Span { from: number; to: number }
+/** True of a thing that holds words: it, or a thing laid in it that is not hidden, names a text. */
+const holdsWords = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined || (el.children ?? []).some((kid) => kid.hidden !== true && holdsWords(kid));
+const spanOf = (el: LayoutElement, way: 'x' | 'y'): Span => (way === 'x' ? { from: el.box![0]!, to: el.box![0]! + el.box![2]! } : { from: el.box![1]!, to: el.box![1]! + el.box![3]! });
+/** Two things of one window lie on each other: their boxes share more than an edge. */
+const liesOn = (a: LayoutElement, b: LayoutElement): boolean => (['x', 'y'] as const).every((way) => spanOf(a, way).from < spanOf(b, way).to && spanOf(b, way).from < spanOf(a, way).to);
+/**
+ * A LAND'S SITE IN A MAP, along one way the map moves, in the file's units: null for a control that has none
+ * but itself. The plan brings a map to a land's SITE, not to its plaque (research/round7/compose/screens/
+ * world_map.py l.440, `offset`: "not at all on an axis while land i's site lies wholly in the window there; or
+ * so far that land i lies in the middle of the window"; l.463: "the land in hand is whole in view (its plaque,
+ * its count, its flag and the knight's place)"), and the site is the tool's own (`units`): no file carries it.
+ * PICK (the builder's YES of Dec 10, 2026, 4:15 AM MT: "A land's site read from the file with your named PICK
+ * and no binder"): it is read from the window's own things. A control that holds words is a site's HEAD (the
+ * plaque with its count, world_map.py l.470: "A plaque with its count is one tapped box here"). Its site runs
+ * from where the head begins, over every thing of the window that begins there or after it and before the
+ * next head begins, and lies on no other head (the halo laid under the plaque picked is that plaque's ground,
+ * no part of the land before it): the pole, the flag, the knight where he stands. By where a thing lies, not
+ * by where the file lays it: the binder moves the knight's box alone (src/ui/binders/world_map.ts). A control
+ * that holds no words (the flag) has the site of the head it stands in. A row of chips has heads alone, so no
+ * chip has a site, and the row keeps its own rule. To undo: return null.
+ */
+function siteOf(home: LayoutElement, heads: readonly LayoutElement[], el: LayoutElement, way: 'x' | 'y'): Span | null {
+  const things = (home.children ?? []).filter((kid) => kid.hidden !== true && kid.box !== undefined);
+  const mine = (head: LayoutElement, thing: LayoutElement): boolean => {
+    const from = spanOf(head, way).from;
+    const next = Math.min(...heads.map((other) => spanOf(other, way).from).filter((start) => start > from));
+    const at = spanOf(thing, way).from;
+    return at >= from && at < next && !heads.some((other) => other !== head && liesOn(thing, other));
+  };
+  const head = heads.includes(el) ? el : heads.find((h) => mine(h, el));
+  if (head === undefined) return null;
+  const parts = things.filter((thing) => !heads.includes(thing) && mine(head, thing));
+  if (parts.length === 0) return null;
+  return { from: spanOf(head, way).from, to: Math.max(spanOf(head, way).to, ...parts.map((thing) => spanOf(thing, way).to)) };
+}
+/**
+ * WHERE A MAP IS BROUGHT TO A LAND, along one way, in the window's own pixels (`site`: the land's, from the
+ * map's start; `room`: what the window shows; `over`: how far the map can move; `at`: where it stands), or null
+ * where the site cannot stand whole in the window (the control's own rule stands then). The plan's rule
+ * (world_map.py l.440, `offset`): no move while the site lies wholly in the window ("So a tap on a land in view
+ * never shifts the map"); else so far that the land lies in the middle of the window, held by the map's ends.
+ * `heads`, in a COLUMN of lands alone (game-plan/LEAD-RULINGS.md l.660, LR501: "on the upright phone, where the
+ * game brings the map to a land, neither edge of the window falls in another land's plaque or count";
+ * world_map.py l.463, `_column_place`): between the map's ends, the nearest place to the middle at which the
+ * site is whole and neither edge of the window falls in a head; the middle where there is none.
+ * `clear` (`plateClear`, in the window's pixels): each edge of the window stands that far CLEAR of a head, the
+ * land's own too, as the plan's tool lays it (world_map.py l.476 to l.481: no edge between a plaque's top less
+ * the clearance and its foot more the clearance; the land's own top no nearer the window's top than it).
+ * The plan's tool counts from the map's rest; here from where the map stands, so that a land in view, however
+ * the map came there, moves nothing.
+ */
+function broughtTo(site: Span, room: number, over: number, at: number, heads: readonly Span[] | null, clear: number): number | null {
+  if (site.to - site.from > room + HAIR) return null;
+  if (site.from >= at - HAIR && site.to <= at + room + HAIR) return at;
+  const middle = Math.min(over, Math.max(0, (site.from + site.to) / 2 - room / 2));
+  if (heads === null || middle <= 0 || middle >= over) return middle;
+  const first = Math.max(0, site.to - room);
+  const last = Math.min(over, site.from - clear);
+  const inHead = (edge: number): boolean => heads.some((h) => edge > h.from - clear + HAIR && edge < h.to + clear - HAIR);
+  const clean = [middle, first, last, ...heads.flatMap((h) => [h.from - clear, h.to + clear, h.from - clear - room, h.to + clear - room])].filter((p) => p >= first && p <= last && !inHead(p) && !inHead(p + room));
+  const off = (p: number): number => Math.abs(p - middle);
+  return clean.reduce<number | null>((best, p) => (best === null || off(p) < off(best) || (off(p) === off(best) && p < best) ? p : best), null) ?? middle;
+}
+
+/** The row of src/data/ui/styles.json `effects` that is the drop shadow of a plate (a plaque of the World Map). */
+const PLATE_SHADOW = 'plate_shadow';
+/**
+ * HOW FAR CLEAR OF A PLAQUE an edge of a map's window stands where the game brings the map to a land, in the
+ * file's units: the blur of a plate's drop shadow (styles.json `effects.plate_shadow`, read by the painter's own
+ * reader, src/ui/state-look.ts `lookOf`), raised to the whole unit. The plan's own reason and no number of its
+ * module (research/round7/compose/screens/world_map.py l.82 to l.84, PAST_EDGE: "a plaque that starts at the
+ * edge itself shows a hairline there (its drop shadow: styles.json `plate_shadow`, a blur of 1.5); 2 is that
+ * blur to the whole point"; l.470: "PAST_EDGE clear of the edge"; l.89: "The upright phone's column keeps
+ * PAST_EDGE at its top: no hairline shows there").
+ * PICK (the builder's ruling of Dec 10, 2026, 4:42 AM MT: "reading the blur out of src/data/ui/styles.json and
+ * raising it to the whole unit types no number and follows the plan's own reason"): the widest blur of the
+ * row's shadows. To undo: return 0 (an edge may then stand at a plaque's own edge).
+ */
+function plateClear(): number {
+  const look = lookOf((styles.effects as Record<string, string>)[PLATE_SHADOW] ?? '');
+  if (look === null || look.glows.length === 0) throw new Error(`styles.json effects.${PLATE_SHADOW} holds no drop shadow this painter reads: the clearance of a map's window from a plaque is its blur.`);
+  return Math.ceil(Math.max(...look.glows.map((glow) => glow.blur)));
+}
+
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
 const BAR_TRACK = 'scroll.track';
 const BAR_THUMB = 'scroll.thumb';
 
-/** True where a point lies on a list's scroll bar (its track). */
-export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean =>
-  sc.bar !== undefined && p.x >= sc.bar.x && p.y >= sc.bar.y && p.x < sc.bar.x + sc.bar.width && p.y < sc.bar.y + sc.bar.height;
+/**
+ * The bar of a window and the way it runs: the bar the composer lays by rule (up and down, at a list's right
+ * edge), or the one the window's file draws itself (`Scroll.own`: along the window's way, sideways under a
+ * window that pans); null where the window has neither.
+ * PICK (game-plan/LEAD-RULINGS.md l.391, LR304: "with a mouse the bar itself is dragged, so it is the wider
+ * there", which gives a bar by rule its width by family; research/round7/compose/SCHEMA.md l.156 gives a window
+ * that pans no bar by rule, and the World Map's file draws its own, 6 units high): the bar a file draws takes
+ * the pointer on its track AS DRAWN, no wider.
+ */
+export function barOf(sc: Scroll): { track: Rect; thumb: Rect; sideways: boolean } | null {
+  const track = sc.bar ?? sc.own?.bar;
+  const thumb = sc.thumb ?? sc.own?.thumb;
+  return track === undefined || thumb === undefined ? null : { track, thumb, sideways: sc.bar === undefined && sc.axis === 'x' };
+}
+/** A bar's start, its thumb's way and its thumb's length, along the way the bar runs. */
+function runOf(sc: Scroll): { start: number; way: number; thumb: number } | null {
+  const bar = barOf(sc);
+  if (bar === null) return null;
+  return bar.sideways
+    ? { start: bar.track.x, way: bar.track.width - bar.thumb.width, thumb: bar.thumb.width }
+    : { start: bar.track.y, way: bar.track.height - bar.thumb.height, thumb: bar.thumb.height };
+}
+/** True where a point lies on a window's bar (its track): the one by rule, or the one its file draws. */
+export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean => {
+  const bar = sc.bar ?? sc.own?.bar;
+  return bar !== undefined && p.x >= bar.x && p.y >= bar.y && p.x < bar.x + bar.width && p.y < bar.y + bar.height;
+};
 /**
  * The bar itself dragged (LR304: "with a mouse the bar itself is dragged"): how far the list moves, in pixels,
- * for a pointer that moved `dy` down the track: the thumb follows the pointer, so the list moves as much more as
- * its rows are longer than the thumb's way. Nothing where the list has no bar or the thumb fills its track.
+ * for a pointer that moved `by` along the track (down a bar that stands, to the right along one that lies): the
+ * thumb follows the pointer, so the list moves as much more as its rows are longer than the thumb's way.
+ * Nothing where the list has no bar or the thumb fills its track.
  */
-export function barDrag(sc: Scroll, dy: number): number {
-  if (sc.bar === undefined || sc.thumb === undefined) return 0;
-  const way = sc.bar.height - sc.thumb.height;
-  return way > 0 ? dy * sc.over / way : 0;
+export function barDrag(sc: Scroll, by: number): number {
+  const run = runOf(sc);
+  return run !== null && run.way > 0 ? by * sc.over / run.way : 0;
 }
 /**
- * Where the list stands when the thumb's middle is brought to `y` on the track, never past an end.
+ * Where the list stands when the thumb's middle is brought to `to` on the track (a `y` of a bar that stands,
+ * an `x` of one that lies), never past an end.
  * PICK (LEAD-RULINGS.md l.391, LR304 says the bar is dragged and no more): a press on the track off the thumb
  * brings the thumb under the pointer and the drag goes on from there; no paging by presses.
  */
-export function barTo(sc: Scroll, y: number): number {
-  if (sc.bar === undefined || sc.thumb === undefined) return sc.at;
-  const way = sc.bar.height - sc.thumb.height;
-  return way > 0 ? Math.min(sc.over, Math.max(0, (y - sc.bar.y - sc.thumb.height / 2) / way * sc.over)) : sc.at;
+export function barTo(sc: Scroll, to: number): number {
+  const run = runOf(sc);
+  return run !== null && run.way > 0 ? Math.min(sc.over, Math.max(0, (to - run.start - run.thumb / 2) / run.way * sc.over)) : sc.at;
 }
 /** The part of a box inside a list's window on the axes the window cuts; null when none of it is. */
 function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
@@ -898,6 +1082,8 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
 
 /** A hair of a layout point: what a sum of floats may lose, not a number of the game. */
 const HAIR = 1e-3;
+/** The two sides of an edge a stroked border lies on, half its width on each: the inside of the box and the outside (src/ui/paint.ts `shape`). */
+const BORDER_SIDES = 2;
 /**
  * THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (the lead's word of Dec 6, 2026, 10:44 AM MT, by the mail of the builder
  * of Victory and Defeat): the ending of the name of a band laid over a window's cut edge. An element named
@@ -1004,7 +1190,18 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
       if (lost(r, top, bottom, left, right)) {
         const seen = sight(item.clip ?? r, box, y, x);
         if (seen === null) continue;
-        item.clip = seen;
+        // THE BORDER'S OUTER HALF (what was left of O876; floor reader 7's red 5193ecc4): the painter strokes a
+        // plain plate's border across its box's edge, half of it outside the box, so a part in sight that ends
+        // on the box's own edge hid that half on every side the window did not cut, and a cut plate stood with
+        // a thinner border there than the same plate whole beside it. On a side where the window leaves the box
+        // whole the part in sight reaches as far as the border is drawn; on a side it cuts, the window's edge.
+        // Asked of a plate this window cuts first: one cut before carries its sides as they were set then.
+        const out = item.clip === undefined && item.piece === undefined && item.stroke !== null && item.strokeW > 0 ? item.strokeW / BORDER_SIDES : 0;
+        if (out > 0) {
+          const before = top - r.y <= HAIR ? out : 0, after = r.y + r.height - bottom <= HAIR ? out : 0;
+          const near = left - r.x <= HAIR ? out : 0, far = r.x + r.width - right <= HAIR ? out : 0;
+          item.clip = { x: seen.x - near, y: seen.y - before, width: seen.width + near + far, height: seen.height + before + after };
+        } else item.clip = seen;
       }
       kept.push(item);
       continue;
@@ -1060,6 +1257,25 @@ function shrunk(el: LayoutElement, words: string, sizePx: number, room: number):
   if (measure === null || !(room > 0)) return null;
   const wide = measure(words, sizePx);
   return wide > room ? room / wide : null;
+}
+
+/**
+ * The soft ends of a list (`SoftEnds`): which of the window's two edges cuts a thing of `items` from `from` on, a
+ * thing drawn a pixel or more on both sides of the edge and under the window from side to side. `skip` are the
+ * list's own bar.
+ */
+function softEnds(items: readonly Item[], from: number, skip: ReadonlySet<Item>, box: Rect, unit: number): SoftEnds {
+  const [edgeTop, edgeFoot] = [box.y, box.y + box.height];
+  let top = false;
+  let bottom = false;
+  for (let i = from; i < items.length && !(top && bottom); i++) {
+    const item = items[i]!;
+    const r = item.rect;
+    if (skip.has(item) || r.x >= box.x + box.width || r.x + r.width <= box.x) continue;
+    if (r.y <= edgeTop - 1 && r.y + r.height >= edgeTop + 1) top = true;
+    if (r.y <= edgeFoot - 1 && r.y + r.height >= edgeFoot + 1) bottom = true;
+  }
+  return { rect: box, unit, top, bottom };
 }
 
 /** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
@@ -1200,7 +1416,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     }
   };
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
-  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
+  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; across?: { list: string; reach: number }; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
   /** The windows that move by their file's own word (`content_h`, `content_w`), the first of each length: its name, its way, its length in the file's units and in pixels, its scale. */
   const moved: { name: string; axis: 'x' | 'y'; units: number; scale: number; over: number }[] = [];
@@ -1236,6 +1452,14 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const list = scrolls.find((sc) => sc.name === of && sc.place !== true);
     return list === undefined || list.over - list.at < HAIR;
   }
+  // THE SOFT END OF A CUT LIST (`SoftEnds`), its second PICK: the windows a band of the file's own is named for.
+  const banded = new Set<LayoutElement>();
+  (function mark(home: readonly LayoutElement[]): void {
+    for (const el of home) {
+      if (el.name.endsWith(FADE_OF)) for (const other of home) if (other !== el && other.clip === 'y' && other.name === el.name.slice(0, -FADE_OF.length)) banded.add(other);
+      if (el.children !== undefined) mark(el.children);
+    }
+  })(file.elements);
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
     // LAID AT A DEPTH (`at_depth`, a binder's): not here, but where the depth of that name begins; `meet` lays it.
@@ -1272,10 +1496,17 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     // The bar a file draws itself under a window that pans (the sideways phone's World Map: "pan bar track", "pan
     // bar thumb"; SCHEMA.md l.156, "no bar is drawn sideways" by rule): its thumb stands where the window stands,
     // as the bar drawn by rule does (scrollBar): along the track's way by the part of the way the window has moved.
+    // From the TRACK's left end, not from the place the file drew it at: a file draws its thumb where the
+    // record's map stood when it was composed (`scroll_x`: with every land open, at its end), and the page's map
+    // stands where the page's place says (row O1566 of work/OWED.md).
     if (top && el.part === BAR_TRACK) panTrack = rect;
     if (top && el.part === BAR_THUMB && panTrack !== null) {
       const pan = scrolls.find((sc) => sc.axis === 'x' && sc.place === true);
-      if (pan !== undefined && pan.over > 0) rect = { ...rect, x: rect.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
+      if (pan !== undefined && pan.over > 0) {
+        rect = { ...rect, x: panTrack.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
+        // The window's own bar from here on: the page drags it with a mouse as it drags a bar by rule (Scroll.own).
+        pan.own = { bar: panTrack, thumb: rect };
+      }
     }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
@@ -1550,6 +1781,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT)) && !spentFade(child, el.children!)) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
+    /** The list's own bar where this is a list that scrolls, and null where it is none: what its soft ends are told by (`SoftEnds`). */
+    let listBar: Set<Item> | null = null;
     if (el.clip === 'y') {
       let bottom = rect.y + rect.height;
       for (let i = from; i < items.length; i++) bottom = Math.max(bottom, items[i]!.rect.y + items[i]!.rect.height);
@@ -1565,6 +1798,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // long as the box is of the rows, never under `min_thumb`, and as far down as the list has been moved.
         const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
+        listBar = new Set(bar?.items ?? []);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
         // in the window, its top at the window's top where it is taller than the window or lies above it.
@@ -1585,8 +1819,22 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     // which scrolls top to bottom on the upright phone and pans left to right on the sideways one
     // (game-plan/SCREENS-menus.md l.517). A list cut at its top and foot alone (`clip: "y"`) is measured by its
     // rows, above.
-    const told: 'x' | 'y' | null = el.clip === true && el.content_h !== undefined ? 'y' : (el.clip === true || el.clip === 'x') && el.content_w !== undefined ? 'x' : null;
-    if (told !== null) {
+    // A WINDOW THAT NAMES BOTH (the iPad's World Map at Text size 150%) moves both ways: up and down first, under
+    // its own name, then sideways under its name with `ACROSS` (row O68: before it the sideways way was dropped,
+    // and the lands at the map's right edge were cut by the window and never brought whole).
+    const ways: ('x' | 'y')[] = [...(el.clip === true && el.content_h !== undefined ? ['y' as const] : []), ...((el.clip === true || el.clip === 'x') && el.content_w !== undefined ? ['x' as const] : [])];
+    /** The Scroll this window laid up and down, where it moves both ways: a control's first list. */
+    let down: string | null = null;
+    /** What the window holds ends here: the bar of its first way, laid after it, is not moved by its second. */
+    const held = items.length;
+    /** The controls the file lays straight in the window, and the heads of sites among them (`siteOf`). */
+    const laidIn = ways.length === 0 ? [] : found.slice(foundFrom).map((f) => f.el).filter((kid) => kid.box !== undefined && (el.children ?? []).includes(kid));
+    const heads = laidIn.filter(holdsWords);
+    /** A COLUMN of lands: a window that moves up and down alone whose heads stand one under another, none beside another (the upright phone's World Map). */
+    const column = ways.length === 1 && ways[0] === 'y' && heads.length > 1 && heads.every((a) => heads.every((b) => a === b || spanOf(a, 'y').to <= spanOf(b, 'y').from || spanOf(b, 'y').to <= spanOf(a, 'y').from));
+    /** How far clear of a head each edge of the window stands at a brought place of a column (`plateClear`), in the window's pixels. */
+    const clear = column ? plateClear() * scale : 0;
+    for (const told of ways) {
       const units = told === 'y' ? el.content_h! - box.height : el.content_w! - box.width;
       const over = Math.max(0, units * scale);
       if (over >= 1) {
@@ -1595,34 +1843,51 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // way by the same length, in the file's units, are one thing that moves: they stand at one place, kept
         // under the first one's name and in its pixels (`Scroll.lead` on the others).
         const lead = moved.find((m) => m.axis === told && m.units === units);
-        const name = lead?.name ?? el.name;
+        const own = told === 'x' && ways.length > 1 ? `${el.name}${ACROSS}` : el.name;
+        const name = lead?.name ?? own;
         const leadScale = lead?.scale ?? scale;
         const leadOver = lead?.over ?? over;
         const at = Math.min(over, Math.max(0, Math.min(leadOver, Math.max(0, options.scroll?.[name] ?? 0)) / leadScale * scale));
         if (lead === undefined) moved.push({ name, axis: told, units, scale, over });
         const by = told === 'y' ? { x: 0, y: -at } : { x: -at, y: 0 };
         const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
-        for (let i = from; i < items.length; i++) carry(items[i]!, by.x, by.y);
+        for (let i = from; i < held; i++) carry(items[i]!, by.x, by.y);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
         const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
-        scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
+        scrolls.push({ name: own, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
         // A control of the window: where the thing must stand for it to be whole in the window (as a list's, above), in the first window's pixels.
         for (let i = foundFrom; i < found.length; i++) {
           const f = found[i]!;
-          if (f.list !== undefined) continue;
-          f.list = name;
+          // The second way of a window that moves both: the control's own list is the first way's, and this way is told beside it (`across`).
+          const second = down !== null && f.list === down;
+          if (f.list !== undefined && !second) continue;
           const [start, size, edge, room] = told === 'y' ? [f.drawn.y, f.drawn.height, rect.y, rect.height] : [f.drawn.x, f.drawn.width, rect.x, rect.width];
           const before = edge - start;
           const after = start + size - (edge + room);
-          const to = before > 0 || size > room ? at - before : after > 0 ? at + after : at;
+          const least = before > 0 || size > room ? at - before : after > 0 ? at + after : at;
+          // A LAND OF A MAP is brought by its site (`siteOf`, `broughtTo`): sideways wherever the map pans, up and
+          // down in a column of lands alone. NOT BUILT: the way down of lands that stand in rows (the iPad: the
+          // plan's rule there, world_map.py l.451 to l.459, asks the glow's reach, the plaque's upper padding and
+          // PAST_FOOT, numbers no file of the game carries): the least move that shows the plaque whole, as before.
+          const site = laidIn.includes(f.el) && (told === 'x' || column) ? siteOf(el, heads, f.el, told) : null;
+          /** A stretch of the window's units, from the map's start, in the window's pixels: by the control's own drawn place. */
+          const px = (span: Span): Span => ({ from: start - edge + at + (span.from - spanOf(f.el, told).from) * scale, to: start - edge + at + (span.to - spanOf(f.el, told).from) * scale });
+          const to = (site === null ? null : broughtTo(px(site), room, over, at, told === 'y' ? heads.map((h) => px(spanOf(h, 'y'))) : null, clear)) ?? least;
           const reach = Math.min(over, Math.max(0, to));
+          if (second) { if (reach !== at) f.across = { list: name, reach: Math.min(leadOver, reach / scale * leadScale) }; continue; }
+          f.list = name;
           if (reach !== at) f.reach = Math.min(leadOver, reach / scale * leadScale);
         }
+        if (told === 'y' && ways.length > 1) down = name;
       }
     }
     if (el.clip !== undefined && el.clip !== false) {
+      // The soft ends of a list that scrolls, read before the window cuts its things (a plain plate is shrunk to the window and a thing out of sight is dropped).
+      const ends = listBar !== null && !banded.has(el) ? softEnds(items, from, listBar, rect, scale) : null;
       cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+      // Told to the painter on each thing the list keeps but its bar (`SoftEnds`); a thing a window inside told first keeps that word.
+      if (ends !== null && (ends.top || ends.bottom)) for (let i = from; i < items.length; i++) if (!listBar!.has(items[i]!)) items[i]!.ends ??= ends;
       // The fade of a window whose row scrolls sideways, told to the painter on each thing the window keeps (Fade).
       if (el.clip !== 'y' && Array.isArray(el.fade) && (el.fade[0] > 0 || el.fade[1] > 0)) {
         const fade: Fade = { rect, left: el.fade[0] * scale, right: el.fade[1] * scale };
@@ -1682,7 +1947,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   };
   const controls = found.map((f, i): Control => ({
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), role: f.el.role ?? '', unseen: f.cut,
-    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
+    ...(isPicked(f.el) ? { picked: true as const } : {}),
+    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(f.across === undefined ? {} : { across: f.across }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
   // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word

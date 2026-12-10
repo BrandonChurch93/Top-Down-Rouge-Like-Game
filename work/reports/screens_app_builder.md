@@ -1,3 +1,81 @@
+## THE WARNING'S BANNER AND THE BAR'S SLOT (O893): A RED AND A BLOCKER; PROOFS FROM THE HANDS (Dec 10, 2026, 4:27 AM MT, clock read)
+
+Line agent/screens-t64-slot, over f5df2a4c (the block under this one). This block is the record alone: no code of src/ moves in it.
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+### 1. O893 (b), the lead's order sa38 (2): THE RED STANDS, THE CURE IS NOT BUILT, the lead asked at 4:24 AM MT
+- THE RED: 6123cfcf10a3f5102f91bb7e43fc892227e95944 on agent/screens-o893-red, tests/ui/warning-in-slot.test.ts alone (1 failed, 2 passed; tsc 0). A PROOF: it is in no head handed in (no red lands).
+- MEASURED on the composer's own items, every fight's name of every land (the data's) in every carried file of the warning of the computer, the iPad and the sideways phone at Text 100, 125, 150: 2,304 names in files, 1,488 end under the foot of the block of their kind's bar (src/ui/hud-top.ts `stripBottomPx` of `bossBarFile`, the names 'row' and 'boss').
+
+| family | plain bar | stronger form | Runner | twin |
+|---|---|---|---|---|
+| computer (1 px a unit) | 33.0 px (a name on one line) | 56.5 (two lines) | 51.0 | none over |
+| iPad (2 px a unit) | 116.9 (two lines) | 57.9 | 28.9 | 20.9 |
+| sideways phone (3 px a unit) | 36.0 (one line) | 66.4 (two lines) | 48.4 | 36.4 |
+
+  The same at the three Text sizes (the carried warning's files do not move with Text). The upright phone is no part of it (game-plan/SCREENS-run.md l.961: its banner stands under the slots, "not in the boss-bar zone").
+- WHY NO CURE: the banner fits the slot only with the name drawn under its size. The computer's plain slot is 91 units tall; the name at its size and the kind word at its own are 94 before the plate's edges. game-plan/SCREENS-run.md l.948 (LR345, LR496 (2)): "the name is never shortened and never under its size; the room grows, then wraps to a second line". The plan's rule is not loosened by me (rule 13).
+- THE THREE WAYS named to the lead: (1) LR345 gives way inside the slot in the three families: the group drawn smaller as one piece about the banner's top, never under `text_min`; one function in src/ui/hud-top.ts, one line in src/ui/binders/boss_warning.ts; no stored ride moves. (2) LR345 holds and the top strip's number counts the banner for the warning's three seconds (refused once: every stored ride's start moves). (3) LR345 holds and the row closes as the plan's own.
+- NOT MEASURED: whether a danger mark stands under the banner in any stored ride during the three seconds; no still.
+
+### 2. FLOOR READER 5's FOUR PROOFS (his mail of 4:22 AM MT; on 09cd9dee, main 817cc4b7 with O2425 over it; his runs, STATED to me, nothing committed)
+- O1745 CURED ON MAIN: src/ui/binders/evolve_fuse_choice.ts takes the file's cut off the picture of what is made (6d2c4052, under main); tests/ui/binders/change-light.test.ts 5 of 5, evolve_fuse_choice.test.ts 5 of 5. No still looked at.
+- O1767 CURED ON MAIN: tests/capture/walk-braces.test.ts 4 of 4, "shows no open brace" a plain `it`.
+- O884 DONE ON MAIN: tests/ui/limits.test.ts 5 of 5; the eight walks each alone green (fit 47, touch 49, compose-controls 28, compose-dead 4, compose-pad 2, results_rows 1, mount_won 9, codex_bestiary_pairs 6).
+- O1096 READ, not run: src/app/frame-pace.ts l.16 and l.23 carry the two PICKS with their plan lines. THE MEASURE ON A REAL DISPLAY OR A PHONE: NOT DONE, no device; the row stays open as that alone.
+- O1600 READ: the first half cured on main (`materialKey` of codex_armoury.ts and level_up.ts l.570 ask `factsOf`). THE BANISH CONFIRM'S PILL HAS NO TEST: tests/app/card-element.test.ts holds the element on level_up's five moments and not on banish_confirm. That half stays open, mine.
+
+### 3. OTHERS' MEASURES ON MY HEADS
+- The join d20f0235, the kit builder's machine, alone, 3:42 to 4:22 AM MT (STATED by him): tsc 0; his 36 checks exit 0 (picture-memory PASS, peak 293.7 of 300); his 55 files 389 passed, 15 expected fail; the 28 others 444 passed, 3 skipped; tests/tools/parts 8 files 63 passed; npm run parts -- --check PASS. NOT RUN by him: build, marks, the whole npm test.
+- 360d0f6d (O1666), floor reader 5's whole run, ALL FIVE GREEN (STATED, 4:13 AM MT): tsc 0; the quick list 778 files, 7,855 tests; kit and doorways 74 files; build and hostcheck PASS; page check 823 PASS 0 FAIL; the part net PASS in four windows.
+- f5df2a4c: floor reader 5's whole run began 4:21 AM MT; not ended as this is written.
+
+### 4. DOORS OTHERS NAMED, not on main as this is written
+- The contract builder's 949abcea (agent/door-cover): optional `listedBars?()` (level-scene.ts l.172) and `pictureCamera?()` (l.179); the scene's 99df4fe7 (agent/scene-dead). The small bar's page line (O1829) waits for both and for floor reader 6's cure of his own pick.
+- The capture builder's 4159a9fe (agent/capture-cures) reads `game.setScreenShake` and the row `member === 'setScreenShake'` of `game.displayDoors()` (`values`, `told`, `stored`): a name of these that moves is told to him in one line.
+
+## THE LINE AFTER THE HANDS' HEAD: THE BORDER HALF, THE LISTS, THE CONTROLLER'S LIST, THE SMALL BAR'S READER (Dec 10, 2026, 4:09 AM MT, clock read)
+
+Line agent/screens-t63-box, over the hands' head b3eaf5ef (the block under this one). Code measured: ed70032d56971565c1f0dae6443cc135ff967939 and, after it, tests alone (floor reader 7's 3393101c, merged at 85677210). NOT HANDED IN: the hands' head b3eaf5ef goes first.
+src/data/MANIFEST.json and the stored rides: NOT MOVED against b3eaf5ef (no path of either in the diff).
+
+### 1. MINE
+- 27c47901 GREEN (RED floor reader 7's 5193ecc4): A BORDERED PLAIN PLATE CUT BY A PANE KEEPS ITS WHOLE BORDER ON THE SIDES THE PANE DOES NOT CUT (O876's border half; the keeper's O2622). src/ui/compose.ts `cut`: the part in sight grows by half the stroke's width on the uncut sides. tests/ui/plate-cut-border.test.ts 4 of 4; compose-plate-cut and compose-clip ask the box as drawn.
+- ed70032d: the controller's BIND branch of src/app/core.ts and the pad read told when the page listens (src/app/game.ts pollPad), floor reader 9's lines as mailed at 3:59 AM.
+- f42ff3a7 (a merge): two knots tied, src/app/game.ts (the import of the lists' readers beside `listens`; `listsFor` is read through src/app/inputs/lists.ts alone now) and src/ui/compose.ts (a control carries `role`, `picked` and `across`).
+- b33edd72: four red files of floor reader 7's measures out of the head (no red lands); 128cc0fe, b922367e, 5edf722e, bd3a5309 stay as proofs.
+
+### 2. THE HANDS' HEADS LAID
+| hand | head | rows | what moved |
+|---|---|---|---|
+| floor reader 7 | bd3a5309 | O1751 no fault of code (the residue a look), O1749 held, O1720 the plan's own (my pick: the exception stands); O1750 STANDS in two, both in the second screens helper's binders, told to him; a sight: the lost controller's prompt over the plan's SAMPLE Pause | tests alone |
+| tools builder | 1f680f2c | the guard's kept list: hand-ahead and hand-ahead-file on a named limit (the keeper's O2630, O2631) | tests alone |
+| floor reader 6 | ee1796f7 | O1829 the READER alone: src/ui/small-bar-part.ts; THE PAGE IS NOT CURED (no line of game.ts or world.ts reads it). His own later measure on a stored ride: the pick as built (every elite's bar) breaks the top (170 marker-steps of one ride over the HUD's top); a cure of his follows, red first; the scene's door is 99df4fe7 (`listedBars`, `pictureCamera`), not on main | new src/ui/small-bar-part.ts; tests |
+| floor reader 8 | b1d403e0 | O68, O766, O1523, O1566 (1) and (2), O1740, each red then green | game.ts (the lists' roads, one line of the general press), new src/app/inputs/lists.ts, tap.ts, compose.ts, paint.ts (the list's mask), kit-register.ts (two places, the third helper's YES), layouts.ts (two words); eight tests |
+| floor reader 9 | 4da65418 | the controller's list of Remap keys and Open Settings (G, Menu) | gamepad.ts, intents.ts, keyboard.ts; test |
+| floor reader 7 | 3393101c | O2194, O2199, O2201 with O2310: NONE STANDS TODAY; three files hold them on the page as drawn | tests alone |
+
+### 3. MEASURED, my machine, each run alone and niced
+- 8c498ebe: 7 files 48 passed (stall-art-in-stage, prompt-shade-whole, prompt-over-dialog, hand-ahead, hand-ahead-file, the guard, plate-cut-border). The 34 files that read the clip: green on 27c47901.
+- 384dcbff: tsc 0; 4 files 61 passed (small-bar-part, marker-off-small-bar, the guard, edge-marker).
+- f42ff3a7: tsc 0; 51 files 371 passed (the 34 of the clip, floor reader 8's nine, kit-register, no-clock, remap-key-played, map-focus, the guard, plate-cut-border, small-bar-part).
+- ed70032d: tsc 0; 16 files 234 passed, 1 todo (remap-pad-played 13 and 1 todo, remap-key-played, turn-keys, inputs, face, hand-back, remap-road, settings-rows, map-focus, road, run-screens, store-seams, wait-back, review-door, the guard, no-clock).
+- ed70032d's code built by the page check itself: node tests/app/page-check.mjs only=menus all passed, page faults 0 (dist identity 6945388b3c2d7b116d8651900caf9f5050069ce4c4c14e128b3c42934d8add7e).
+NOT RUN on this line: the quick list, the whole page check, hostcheck, the whole npm test, floor reader 7's three new files on the joined tree (his run: 59 passed on 3393101c), a browser on the lists or the controller's list.
+
+### 4. PICKS laid with the hands' heads, each marked where it stands
+- Floor reader 8: O68 `ACROSS` (two places of one window); O766 `barOf` (the bar a file draws is pressed on its track); O1566 (2) `openedAt` (his own later reading: the plan DOES name the place, LR501 and world_map.py l.440, l.463; the game stands at the file's place in 3 of 16 carried files; a red of his follows, tests/ui/map-brought-place.test.ts); O1740 (an edge is soft where a thing of the list is drawn on both sides; a map that pans is told none, by LR489 l.456, LR501 l.660, RULES.md l.107); O1523 (a second finger is ignored; the browser's primary finger is never a second; ties go to the list).
+- Floor reader 9: only a button the plan labels is handed to a slot; Menu says Pause and Open Settings by the screen; a button set on a quick pick says it off the ride; Open Settings moves no focus.
+- Floor reader 6: SMALL_BAR_PIN 'bottom_left'; markerBodies (to be narrowed by his cure to the bodies whose arrow the page lays now).
+- Mine: O1720 the plan shows both on purpose; the lead's order of Dec 9 (a prompt's seal off the head words) governs every prompt, Pause and Remap too (said to the second screens helper).
+
+### 5. NOT DONE, FOUND
+- No press a player has leads to the controller's list: Remap keys opens on the keyboard's list, which bears no tab (floor reader 9, measured three windows). For a controller alone: his next head (roads.ts by the scaffold builder's yes). With both: the second screens helper's binder, told.
+- `Bindings.prompts` is set by nobody (the list is always the Xbox's); the tabs of Store, Outfitter, Loadout, Stable by Q/E and LB/RB: floor reader 9's next head.
+- The keys and the buttons set are in no save (O355, the scaffold builder's rows).
+- Main after End the run holds a Back to the Title on the computer alone (floor reader 7's sight; no row).
+- Met by floor reader 8, not touched: LR304 against the Bestiary's sideways `land chips` on the computer; SCHEMA l.156 and LR244 against the Armoury's `sections`.
+
 ## THE HANDS' HEAD, SECOND FORM: THE JOIN UNDER IT, THE HANDS' LATER HEADS, AND MY LINES (Dec 10, 2026, 3:42 AM MT, clock read)
 
 Line agent/screens-t62-hands. Code measured: cff324f8615e521a35f4d44b2d3f758c78815e42. Over the first form aadd5988 (the block under this one).

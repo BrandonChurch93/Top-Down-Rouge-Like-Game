@@ -19,17 +19,23 @@
 //     whose lines the composer tells stands on lines that end under it. tests/app/card-fit.test.ts holds the same of the bound boxes; this
 //     holds it of what is drawn.
 // Every place is read from the composed screen, the carried file and the data; no length is typed.
-import { describe, expect, it } from 'vitest';
+// THE TABLE OF WIDTHS IS AWAITED FIRST (src/ui/own-words.ts `widths`): the composer tells a word's lines once it
+// has come, and the page waits for it. Before Dec 10, 2026, 4:40 AM MT this file did not, and was green alone and
+// red in the company of the folder (the scaffold builder's whole run of tests/app; tests/app/hand-rank-row.test.ts).
+import { beforeAll, describe, expect, it } from 'vitest';
 import { rankCards, relics, settingNumber, weapons } from '../../src/data/index';
 import { fallbackCard } from '../../src/sim/cards/hand';
 import type { HandCard } from '../../src/sim/contract/index';
 import type { Item } from '../../src/ui/compose';
+import { widths } from '../../src/ui/own-words';
 import { textScales } from '../../src/ui/window-rule';
 import { HAIR, HALVES, RIDES_REAL_LOOP_MS, WINDOWS, foot, headOf, laidOf, middle, openHand, owe, partOf } from './hand-head';
 import { composed } from './helpers';
 
 /** A card's control, by the start of its id (src/ui/compose.ts `Control`). */
 const CARD = 'card:';
+
+beforeAll(async () => { await widths(); });
 
 /** Every card the data can put in a hand: each weapon and each relic at each rank it has a card for (tests/app/card-fit.test.ts). */
 function everyCard(base: HandCard): HandCard[] {

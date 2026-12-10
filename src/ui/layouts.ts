@@ -48,6 +48,14 @@ export interface LayoutElement {
    * `scroll_x`: the same sideways (no bar is drawn sideways"), in the layout's units.
    */
   content_w?: number;
+  /**
+   * Where the RECORD's list stood when the file was composed, in the layout's units: `scroll` up and down,
+   * `scroll_x` sideways (research/round7/compose/SCHEMA.md l.154 to l.156). The composer reads neither: the
+   * page's list stands where the page's place says (ComposeOptions.scroll), at rest at a screen's beginning, so a
+   * thing a file drew by them (the thumb of the pan bar) is laid again from its track's start (row O1566).
+   */
+  scroll?: number;
+  scroll_x?: number;
   pin?: string;
   opacity?: number;
   text_key?: string;

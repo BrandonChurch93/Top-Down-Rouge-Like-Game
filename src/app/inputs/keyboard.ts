@@ -14,9 +14,9 @@ const MOVES: readonly { action: string; dir: Dir }[] = [
   { action: 'move_up', dir: 'up' }, { action: 'move_down', dir: 'down' }, { action: 'move_left', dir: 'left' }, { action: 'move_right', dir: 'right' },
 ];
 /** The three rows of the quick pick (l.281, l.303), in the order of the hand's places. */
-const QUICKS = ['quick_pick_1', 'quick_pick_2', 'quick_pick_3'] as const;
-/** The rows of the list the reader of the intents plays beside them, by the names the Remap view's rows bear (`menu.remap.<action>`). */
-const ROW = { pause: 'pause', reroll: 'reroll', banish: 'banish', hold: 'hold', skip: 'skip', previousTab: 'previous_tab', nextTab: 'next_tab', openSettings: 'open_settings' } as const;
+export const QUICKS = ['quick_pick_1', 'quick_pick_2', 'quick_pick_3'] as const;
+/** The rows of the list the readers of the intents play beside them (this file and ./gamepad), by the names the Remap view's rows bear (`menu.remap.<action>`). */
+export const ROW = { pause: 'pause', reroll: 'reroll', banish: 'banish', hold: 'hold', skip: 'skip', previousTab: 'previous_tab', nextTab: 'next_tab', openSettings: 'open_settings' } as const;
 
 /**
  * The two ways of the turn of the figure on its plinth (game-plan/GAME-PLAN-settings.md l.264, l.265; l.295, the
@@ -186,7 +186,7 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter, Space, Tab
  * and the arrows stay theirs off the ride whatever row holds them (an arrow set on a row plays it on the ride
  * alone, where the Move rows and Pause are read); on a hand its own rows are asked before the tabs, on a page
- * the turn before them, so a key the player gave a row plays it where the row is read.
+ * the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
  */
 export function keyIntent(code: string, ground: KeyGround, shift = false, bindings?: Bindings): Intent | null {
   if (ground === 'listen') {
@@ -210,6 +210,8 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
     // shows one is the taker's (./intents).
     const turn = keyTurn(code, bindings);
     if (turn !== 0) return { kind: 'turn', step: turn };
+    // l.291: "`G` opens Settings" on the Title and on Main; which screen shows the gear is the taker's (./intents).
+    if (plays(ROW.openSettings, code, bindings)) return { kind: 'settings' };
   }
   if (ground === 'hand') {
     const quick = QUICKS.findIndex((row) => plays(row, code, bindings));
