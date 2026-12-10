@@ -432,6 +432,20 @@
    "say": "The lead, Dec 6, 2026, 3:17 AM MT, on the stills of the four single keys beside the guard (singles-sheet.py): `I see p3-v2-rec-1's bare head plainly larger than his guard's`; `p3-v2-rec-1 is cut smaller by code to the guard's helm, no take`. The key ALONE is cut, by the head's factor against the guard of Phase III as proof/helm-table.json held it before this cut (1.102); the sheet's other key stays."
   }
  },
+ "bootsOf": {
+  "say": "A KEY NAMED HERE STANDS WITH ITS BOOTS WHERE THEY STOOD BEFORE ITS HEAD WAS RETAKEN (row O1649 (2) of the list, its painter's own fault of Dec 5, 2026: `both figures stand a little left of where they stood on the anchor`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). The tool repainted the whole figure with the head, and the cut's own reading of the stance moved with the new boots. `keys`: the key and the sha that holds it as it was before the retake. `record`: made by boots-before.py from that sha by `git show`: how many pixels of paint each column held in the key's lowest rows. cut-keys.py slides the key along the foot's line to where its own columns agree best with the record's, and the index says how far (`bootsSlide`). No slide is typed. Held by tests/world/rider/vane-look-rows.test.ts.",
+  "record": "boots-before.json",
+  "keys": {
+   "p3-v2-tell-1": "5e8e19c6506b5751fd132c7212d89e8b36cbab6a",
+   "p3-v2-tell-2": "5e8e19c6506b5751fd132c7212d89e8b36cbab6a"
+  }
+ },
+ "takenOut": {
+  "say": "A PLACE OF A KEY THE CUT CLEARS (row O1650 (2) of the list, its painter's own fault of Dec 5, 2026: `a black spur about 4 by 6 px of the game right of the beard, where the far shoulder's edge shows now the head is smaller`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). The open recovery's head was retaken smaller and the take left a black horn standing where the larger head had been. `columns`, `top`, `line`, px of the canvas: in each of the columns every pixel from the row `top` down to the line through the two points is cleared; what lies under the line stays, the shade between his beard and his shoulder. PICKS of its painter's eye on the key at eight times its pixels: the columns from the beard's edge to the pauldron's, the line from under the beard's tip to the pauldron's top. Nothing is painted in. The index says how many pixels went (`takenOutPx`); the cut stops if the place holds none. Held by tests/world/rider/vane-look-rows.test.ts.",
+  "keys": {
+   "p3-v2-recopen-1": {"columns": [1041, 1065], "top": 586, "line": [[1041, 606], [1064, 612]]}
+  }
+ },
  "stanceSay": "named where one boot alone shows or stands on the line (the other leg is folded under him or thrown up): from the planted boot's outer column to the forward knee's or the lifted boot's, so that his hips stand over the anchor as in the keys beside it",
  "stance": {
   "p3-open-1": [

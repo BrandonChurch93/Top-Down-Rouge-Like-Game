@@ -514,9 +514,9 @@
    750
   ],
   "p3-v2-tell-1": [
-   987,
+   993,
    578,
-   1058,
+   1064,
    668
   ],
   "p3-v2-tell-2": [
@@ -712,6 +712,12 @@
  "tellRetaken": "p3-v2-tell-1 and p3-v2-tell-2 were cut anew from original/t1_p3tellhead.png (the lead's ruling of Dec 5, 2026, 12:47 PM MT); their boxes are read by the same eye on the new keys, on a dark ground. The boxes as they were (987, 577, 1070, 680 and 998, 566, 1081, 668) stand in the hand-in 5e8e19c6.",
  "recopenRetaken": "p3-v2-recopen-1 was cut anew from original/t3_p3recopenhead.png (the lead's word of Dec 5, 2026, 1:04 PM MT); its box is read by the same eye on the new key, on a dark ground. The box as it was (965, 522, 1053, 617) stands in the hand-in 832f95f6.",
  "p2Retaken": "p2-v2-tell-1 was cut anew from original/t2_p2heads.png, p2-v6-tell-2 from original/t1_p2heads.png and p2-v6-strike-1 from original/t3_p2heads.png (the lead's word of Dec 5, 2026, 1:04 PM MT). Their three boxes are NOT read anew by my eye: each is a box my eye had read, CARRIED into the new key by a fit (head-fit.py): the walk's box (p2-move-1) for p2-v2-tell-1, which wears the walk's head, and the key's own box as it was for the two that wear their own heads made larger. My eye checked each carried box on its key eight times enlarged: within about 3 of the key's pixels a side; on p2-v2-tell-1 the helm reads 2 to 3 px broader at its back than the box. STATED. The boxes as they were (1002, 479, 1091, 588; 944, 540, 1005, 604; 930, 504, 996, 576) stand in the hand-in 5bbb9062.",
+ "slid": {
+  "say": "A key keys.json names in `bootsOf` is slid along the foot's line by the cut to the boots it had before its head was retaken (row O1649 of the list; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). Its box here is the box as it stood on the key before the slide (`was`), moved by the slide keys/index.json names (`bootsSlide`); no eye read it anew. A key the cut slid by nothing keeps its box and is not named.",
+  "was": {
+   "p3-v2-tell-1": [987, 578, 1058, 668]
+  }
+ },
  "mirrored": {
   "say": "The keys keys.json names in `mirrored` are turned left for right about the foot's column by the cut (the lead's words of Dec 5, 2026, 2:04 PM and 2:23 PM MT). Their boxes here are the boxes as they stood on the keys before the mirror, turned with them about the same column (the canvas's breadth less the box's right and left sides); no eye read them anew and no fit was run anew. The boxes before the mirror (945, 532, 1017, 608; 928, 496, 1001, 576) stand in the hand-in b4f8abcc.",
   "keys": [

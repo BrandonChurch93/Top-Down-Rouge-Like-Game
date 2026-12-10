@@ -48,7 +48,13 @@ What it does, and nothing else:
      index says `mirrored` on such a key; its box and its stance are the mirrored ones, its `sheetBox` is the
      figure on the sheet as the tool drew it;
   7. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256, and the
-     yardstick's measure).
+     yardstick's measure);
+  8. A KEY keys.json NAMES IN `bootsOf` (a retake that repainted the whole figure with the head; row O1649 of the
+     list) is slid along the foot's line to where the columns of its lowest rows agree best with the columns of the
+     key it was before the retake (boots-before.json, made by boots-before.py from the sha named). The index says
+     how far (`bootsSlide`); its box and its stance are the slid ones. No slide is typed;
+  9. A PLACE keys.json NAMES IN `takenOut` is cleared once the key is laid (row O1650 of the list: the black horn
+     the open recovery's retake left right of his beard). The index says how many pixels went (`takenOutPx`).
 No colour is changed and nothing is painted in.
 """
 import hashlib, io, json, os, re, subprocess, sys
@@ -181,6 +187,10 @@ def main():
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     index, yards, bad = {}, {}, 0
     mirrored = spec.get('mirrored', {}).get('keys', [])
+    taken = spec.get('takenOut', {}).get('keys', {})
+    boots = json.load(open(os.path.join(HERE, spec['bootsOf']['record']))) if 'bootsOf' in spec else {'keys': {}}
+    if 'bootsOf' in spec and {n: b['from'] for n, b in boots['keys'].items()} != spec['bootsOf']['keys']:
+        stop(f"{spec['bootsOf']['record']} is not of the keys and shas keys.json names in `bootsOf`: run boots-before.py")
     if mirrored and cv['footX'] * 2 != cv['width']:
         stop('keys.json names mirrored keys, and the foot\'s column is not the canvas\'s middle: a mirror would move his ground point')
 
@@ -198,13 +208,51 @@ def main():
         canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
         canvas.paste(pic, (ox, oy))
         turned = name in mirrored
+        said = {}
+        if name in boots['keys']:     # 8: slid along the foot's line to the boots it had before its head was retaken
+            if turned or stance:
+                stop(f'{name} is named in `bootsOf` and is mirrored or has a named stance: one rule sets where it stands')
+            was = np.zeros(cv['width'], int)
+            rec = boots['keys'][name]
+            was[rec['first']:rec['first'] + len(rec['columns'])] = rec['columns']
+            now = (np.asarray(canvas)[cv['footY'] - boots['rows']:cv['footY'], :, 3] > ALPHA_MIN).sum(0)
+            best, least = 0, None
+            for dx in range(-boots['reach'], boots['reach'] + 1):
+                moved = np.zeros_like(now)
+                if dx >= 0: moved[dx:] = now[:len(now) - dx]
+                else: moved[:dx] = now[-dx:]
+                cost = int(np.abs(was - moved).sum())
+                if least is None or cost < least or (cost == least and abs(dx) < abs(best)):
+                    best, least = dx, cost
+            if abs(best) == boots['reach']:
+                stop(f"{name}: its boots agree best with the boots it had at the farthest slide asked ({best} px): they are not found")
+            if best:
+                ox, st = ox + best, st - best
+                canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+                canvas.paste(pic, (ox, oy))
+            said['bootsSlide'] = best
+        if name in taken:             # 9: a place of the key cleared
+            if turned:
+                stop(f'{name} is named in `takenOut` and is mirrored')
+            px = np.asarray(canvas).copy()
+            place = taken[name]
+            (ax, ay), (bx, by) = place['line']
+            gone = 0
+            for x in range(place['columns'][0], place['columns'][1] + 1):
+                under = round(ay + (x - ax) * (by - ay) / (bx - ax))
+                gone += int((px[place['top']:under, x, 3] > 0).sum())
+                px[place['top']:under, x] = 0
+            if not gone:
+                stop(f'{name}: the place keys.json names in `takenOut` holds no paint')
+            canvas = Image.fromarray(px, 'RGBA')
+            said['takenOutPx'] = gone
         if turned:      # left for right about the foot's column, which is the canvas's middle
             canvas = ImageOps.mirror(canvas)
             ox, st = cv['width'] - ox - w, w - st
         canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)
         index[name] = {**extra, 'factor': round(factor, 5), 'box': [ox, oy, w, h], 'stance': round(float(st), 1),
                        **({'stanceNamed': stance} if stance else {}), **({'groundNamed': ground} if ground is not None else {}),
-                       **({'mirrored': True} if turned else {})}
+                       **({'mirrored': True} if turned else {}), **said}
 
     rows, passed_in = {}, {}
     for sh in spec['sheets'].values():

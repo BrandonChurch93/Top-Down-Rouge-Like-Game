@@ -1751,12 +1751,13 @@
    ],
    "factor": 1.08225,
    "box": [
-    864,
+    870,
     575,
     382,
     525
    ],
-   "stance": 135.5
+   "stance": 129.5,
+   "bootsSlide": 6
   },
   "p3-v2-tell-2": {
    "sheet": "original/t1_p3tellhead.png",
@@ -1774,7 +1775,8 @@
     516,
     515
    ],
-   "stance": 220.0
+   "stance": 220.0,
+   "bootsSlide": 0
   },
   "p3-v2-strike-2": {
    "sheet": "original/t1_p3thrust.png",
@@ -1828,7 +1830,8 @@
     415,
     560
    ],
-   "stance": 162.5
+   "stance": 162.5,
+   "takenOutPx": 299
   },
   "gate1-3": {
    "sheet": "original/t2_gates.png",
