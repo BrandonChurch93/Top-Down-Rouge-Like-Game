@@ -467,6 +467,7 @@
    "near": "raised-wing",
    "far": "far-wing",
    "ring": "rayed-ring",
+   "swingS": 0.4,
    "at": {
     "gallop-1": {
      "raised-wing": [
@@ -643,7 +644,7 @@
     "raised-wing": [
      0,
      0,
-     0.6632
+     0.5934
     ],
     "far-wing": [
      0.0,
