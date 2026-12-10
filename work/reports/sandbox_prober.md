@@ -2,6 +2,253 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:26 AM (clock read) MT: pr33: THE THIRD MAKING of the pack cure, IN ROUNDS, proven in a scratch clone and on my own; the recipe for the low seats; the bar on narrowing lifted for the build alone
+
+THE LEAD'S pr33 of 6:19 AM (STATED): my head d41ebcc4 is LISTED (ProberOpeningsSheet, in the place of b490b0d6); my
+pick of 63 ticks after the last hit stands; the five things of the sheet go to the keeper as rows, owners by his
+word (DONE, my mail of 6:20 AM: 1 and 2 with O2652, the app builder and the scene builder; 3, 4 and 5 the floors
+builder's word). "THE THIRD MAKING IN ROUNDS: YES, your next piece. WITH IT, ONE RECIPE FOR THE LOW SEATS: the
+contract builder took assets-src out of his sparse checkout but for its json files and mails you what it won; say
+in ONE mail to me which seat may use which cure (narrowing and then the pack cure, or the cure in rounds) and on
+what terms, and carry it to the seats under 2,000 MB free by their own mails: bodies builder 1,388, weapons helper
+1,542, floor reader 6 1,646, tools builder 1,656, sample mapper 1,753, scene builder 1,810, capture builder 1,980.
+The bar of pr31 stands until you lift it with a measure: no narrowing for a seat that rides a whole build or a
+whole test list." NOTHING OF THE GAME IS TOUCHED; this record alone.
+
+WHAT WAS LACKING IN THE SECOND MAKING (the seats' runs, the entry under this): where the checked-out content is
+larger than the free room it leaves every pack whole that holds some of it, and wins 104 to 895 MB of clones of 7
+to 10 GB. And three things it did not guard: a stale worktree record, the room of its own lists, a failed write.
+
+THE THIRD MAKING (/tmp/k1-pack-cure-3.sh, 90 lines, sha256
+dc921cbd7ef157b840a5078d55a93851d85c3b2965e0e601d44640dcbd5908e4; whole below). What is new, all else as the second:
+- ONE RUN IS ONE ROUND. What a pack KEEPS is its commits, trees and tags and the content of checked-out files; a
+  pack costs the room of what it keeps and a quarter more, and wins the rest. The packs are taken in the order of
+  the most won for the room while the room lasts (free less CURE_FLOOR_MB, 600 by default); the others stay whole
+  this round. After PROVEN and the rm by hand the script is run again: the room has grown. It says STOP, nothing
+  changed, when a round would win under CURE_WORTH_MB (100). With room for all it is one round and one pack, as
+  the second making.
+- it holds every .gitignore, .gitattributes and .gitmodules of the index too, even where a sparse line leaves the
+  file out: git reads those from the index (FOUND in the scratch: after the first draft `git add` fetched the two
+  top files back, one blob each of 79 and 170 bytes; with the hold, no fetch);
+- it stops at a worktree record whose folder is gone (the rider field builder's find), before anything is written;
+- it stops if the disk has not the room of its lists (110 bytes an object in a pack, and 100 MB over);
+- a new pack that cannot be written is taken away and the script stops with nothing changed;
+- the last lines say whether to run it again and how large the lists are.
+The terms of pr29 to pr31 pass to it as they stand (my word to the seats; the lead rules).
+
+THE SCRATCH TEST, THE FAILING ONE FIRST (MEASURED, 6:18:05 to 6:19:29 AM; /tmp/k1-s3, removed but for its base). The
+base: a fresh blobless clone of origin, sparse lines /src/ /kit/ /config/ /tools/ /public/, four mains checked out
+one after the other (573aad23, 1835652e, 817cc4b7, 57b00891): 7 packs, 225,682 KB, the checked-out content (106 MB
+packed) spread over 4 of them. The room is HELD at 80 MB in every run (the floor set to the free room less 80), so
+it does not even grow between the rounds as it would on a seat. The log, whole:
+```
+6:18:05 AM
+A. THE SECOND MAKING, the room held at 80 MB (the test that fails):
+--- s2: k1-pack-cure-2.sh, room 80 MB (free 11794 MB, floor 11714); packs before: 7, 225682 KB
+NO ROOM FOR A SECOND COPY (106 MB of checked-out content, 11760 MB free, 11714 MB to be left): 4 packs that hold it STAY whole
+STOP: the win would be -1 MB (16 MB of packs would go, the new pack is 17 MB): nothing is changed. Narrow the checkout by a sparse line first.
+exit 1; packs after: 7, 225682 KB; held aside:  KB
+B. THE THIRD MAKING, the same room, round after round, the rm after each PROVEN:
+--- s3: k1-pack-cure-3.sh, room 80 MB (free 11296 MB, floor 11216); packs before: 7, 225686 KB
+THE ROOM IS 50 MB (11266 MB free, 11216 MB to be left): 3 packs STAY whole this round (what they keep: 91 MB; the smallest of them keeps 16 MB)
+KEPT IN THE NEW PACK: 5059 of the 5669 checked-out files' content the packs hold, and every commit and tree of the packs that go
+THE WIN: 77 MB (4 packs of 108 MB go, the new pack is 31 MB)
+PROVEN. The old packs wait in s3/.git/held-packs (110 MB): rm -rf "s3/.git/held-packs" "s3/.git/new-pack" wins the room.
+The next plain commit will ask the remote for the content of 0 checked-out files (those this clone did not hold before the cure either).
+exit 0; packs after: 4, 145844 KB; held aside: 111842 KB
+--- s3: k1-pack-cure-3.sh, room 80 MB (free 11344 MB, floor 11264); packs before: 4, 145844 KB
+THE ROOM IS 80 MB (11344 MB free, 11264 MB to be left): 3 packs STAY whole this round (what they keep: 66 MB; the smallest of them keeps 16 MB)
+KEPT IN THE NEW PACK: 470 of the 5669 checked-out files' content the packs hold, and every commit and tree of the packs that go
+THE WIN: 16 MB (1 packs of 71 MB go, the new pack is 55 MB)
+PROVEN. The old packs wait in s3/.git/held-packs (72 MB): rm -rf "s3/.git/held-packs" "s3/.git/new-pack" wins the room.
+The next plain commit will ask the remote for the content of 0 checked-out files (those this clone did not hold before the cure either).
+exit 0; packs after: 4, 129196 KB; held aside: 73564 KB
+--- s3: k1-pack-cure-3.sh, room 80 MB (free 11361 MB, floor 11281); packs before: 4, 129196 KB
+THE ROOM IS 79 MB (11360 MB free, 11281 MB to be left): 2 packs STAY whole this round (what they keep: 75 MB; the smallest of them keeps 19 MB)
+KEPT IN THE NEW PACK: 5059 of the 5669 checked-out files' content the packs hold, and every commit and tree of the packs that go
+STOP: the win of this round would be -1 MB (47 MB of packs would go, the new pack is 48 MB): nothing is changed. NO ROUND MORE IS WORTH IT with this room.
+exit 1; packs after: 4, 129196 KB; held aside:  KB
+C. AFTER THE ROUNDS: status, add, a plain commit, status, fsck:
+status lines: 0
+add and commit exit 0; packs 4 -> 4; lines of the trace that name a fetch: 0; status lines: 0; fsck faults: 0
+D. THE THIRD MAKING WITH ROOM FOR ALL (one round), then once more:
+--- s3full: k1-pack-cure-3.sh, room 5000 MB (free 10886 MB, floor 5886); packs before: 7, 225682 KB
+KEPT IN THE NEW PACK: 5669 of the 5669 checked-out files' content the packs hold, and every commit and tree of the packs that go
+THE WIN: 92 MB (7 packs of 216 MB go, the new pack is 123 MB)
+PROVEN. The old packs wait in s3full/.git/held-packs (221 MB): rm -rf "s3full/.git/held-packs" "s3full/.git/new-pack" wins the room.
+The next plain commit will ask the remote for the content of 0 checked-out files (those this clone did not hold before the cure either).
+exit 0; packs after: 1, 130636 KB; held aside: 225682 KB
+STOP: the win of this round would be 0 MB (123 MB of packs would go, the new pack is 123 MB): nothing is changed. NO ROUND MORE IS WORTH IT with this room.
+exit 1; packs after: 1, 130636 KB; held aside:  KB
+E. A STALE WORKTREE RECORD:
+STOP: a worktree record names a folder that is gone (/tmp/k1-s3/wt-gone): git worktree prune -v first
+exit 1; held-packs there: 0
+6:19:29 AM
+```
+So: A. the second making under that room wins NOTHING (STOP, 7 packs stay). B. the third making wins 77 MB and then
+16 MB in two rounds and stops at the third: 4 packs, 129,196 KB, which is what the second making reaches with room
+for all (D: 1 pack, 130,636 KB). C. after the rounds `git status`, `git add -A .`, a plain commit: exit 0, packs 4
+to 4, no fetch in the trace, status clean, no fault of fsck. E. a stale worktree record stops it, exit 1, nothing
+written.
+
+ON MY OWN CLONE (MEASURED, 6:20:38 to 6:24:06 AM; three worktrees, 16 packs, every commit of dk-pr7 pushed, no
+other git, the machine quiet; the room held at 250 MB, CURE_WORTH_MB=20 to see the rounds):
+```
+6:20:38 AM free 10941 MB, room 250 MB; packs 16, 620112 KB
+THE ROOM IS 219 MB (10910 MB free, 10691 MB to be left): 1 packs STAY whole this round (what they keep: 262 MB; the smallest of them keeps 262 MB)
+KEPT IN THE NEW PACK: 590 of the 11345 checked-out files' content the packs hold, and every commit and tree of the packs that go
+THE WIN: 254 MB (13 packs of 321 MB go, the new pack is 66 MB)
+PROVEN. The old packs wait in /home/user/workspace/dusk-knight/.git/held-packs (326 MB): rm -rf "/home/user/workspace/dusk-knight/.git/held-packs" "/home/user/workspace/dusk-knight/.git/new-pack" wins the room.
+THEN RUN THIS SCRIPT AGAIN: 1 packs stayed for want of room, and the room will have grown.
+The lists of this run (40 MB, /home/user/workspace/dusk-knight/.git/cure-lists) may go when you have read them.
+The next plain commit will ask the remote for the content of 530 checked-out files (those this clone did not hold before the cure either).
+exit 0; 6:23:05 AM; packs 4, 358892 KB; aside 333012 KB; lowest not read
+6:23:20 AM free 11157 MB, room 250 MB; packs 4, 358892 KB
+THE ROOM IS 258 MB (11165 MB free, 10907 MB to be left): 1 packs STAY whole this round (what they keep: 262 MB; the smallest of them keeps 262 MB)
+KEPT IN THE NEW PACK: 590 of the 11345 checked-out files' content the packs hold, and every commit and tree of the packs that go
+STOP: the win of this round would be 0 MB (66 MB of packs would go, the new pack is 66 MB): nothing is changed. NO ROUND MORE IS WORTH IT with this room.
+exit 1; 6:24:06 AM; packs 4, 358892 KB; aside  KB; lowest not read
+```
+Round 1: 13 packs of 321 MB go, the new pack 66 MB, the WIN 254 MB; one pack stays (it keeps 262 MB, more than the
+room). The rm by hand after PROVEN (free 10,832 to 11,157 MB by df). Round 2: STOP, nothing changed. 16 packs,
+620,112 KB before; 4 packs, 358,892 KB after. A round took 2 min 27 s here, the stop 46 s. The 530 files it names
+are of the two worktrees I have not committed in since the first script (they were not held before either). THE
+FIRST PLAIN COMMIT AFTER IT is the commit of this entry: what it fetched is said in the next entry.
+
+NOT MEASURED: the third making on another seat's clone (hundreds of packs, 1 to 2 GB free): the bodies builder is
+asked to be the first. How many rounds a seat needs and what they win. A clone with a multi-pack-index (it stops).
+A round broken by a full disk (the guard for it is written; not provoked). The loose objects: no cure, as before.
+
+THE CONTRACT BUILDER'S NARROWING (STATED by his mail of 6:20 AM, his df): in the worktree he builds in, two lines
+at the end of the sparse patterns, `!/assets-src/` and `/assets-src/**/*.json`, then `GIT_NO_LAZY_FETCH=1 git
+sparse-checkout reapply` (the tree clean; where it stops for a json not in the clone, those blobs fetched by sha:
+156 with him, under 1 MB). Free 1,776 MB before, 7,502 MB after: about 5,600 MB, which is the PICTURES LAID OUT in
+the tree, not the packs. The json stays because `tsc --noEmit` of the whole tree imports it (without: 70 lines of
+"Cannot find module" in 24 files; with: 0, three times). After it a seat must not run or judge by a test that
+decodes a picture of assets-src, not `git add -A` or `git add .` there, not write under assets-src; a merge of a
+main that changes pictures is cheap and safe in such a tree.
+
+THE BAR ON NARROWING, WHAT I LIFT AND WHAT NOT (the lead: "until you lift it with a measure"):
+- LIFTED FOR `npm run build`, by this measure: my own tree dk-pr7 carries exactly those two lines (and has since
+  before today; 11,923 entries of assets-src left out, its 1,321 json laid), and on it `npm run build` of the merge
+  of main 57b00891 ran EXIT 0 at 5:47:52 AM (dist 1,013 files, 160,878,186 bytes); the built site then served the
+  gate stills, and on main 817cc4b7 earlier today the page check (822 PASS), the stand-in check, the draw cost and
+  the played ride (123 PASS) ran in this tree. tools/build.mjs names assets-src in no line (read). NOT COMPARED:
+  my dist against the dist of a whole tree; one seat with a whole tree that gives its count and bytes on 57b00891
+  settles it. Until then: lifted for a build a seat rides to test its own piece, NOT for a build that is published.
+- NOT LIFTED FOR THE WHOLE TEST LIST: 228 of the 2,662 test files name assets-src (222 of them under tests/world,
+  2 in tests/tools, 2 in tests/data, 1 each in tests/page and tests/app; counted by rg on this tree), and 228 other
+  sources under tests, tools and src name it. A seat that rides the whole `npm test`, the pipeline or the packer, or
+  paints, does not narrow. NOT MEASURED by me: how many of the 228 go red (the contract builder states they do).
+
+THE RECIPE FOR A LOW SEAT (mailed to the lead in one mail and carried to the seven seats under 2,000 MB free):
+1. EVERY SEAT, nothing of its checkout changed: THE CURE IN ROUNDS (the third making). Terms: every commit pushed
+   and read back from origin; no other git in the clone, the machine quiet (no build, no test, no ride); the sha256
+   checked; `git worktree list` names no folder that is gone; CURE_FLOOR_MB 600 (the default) unless the lead gave
+   the seat another; the `rm -rf` by hand only after PROVEN, then the script again, until it says STOP; the lines
+   ROOM / KEPT / WIN / PROVEN or STOP of every round and the df before and after to me.
+2. ONLY A SEAT THAT BY ITS OWN WORD needs no picture of assets-src for what it builds and tests, and rides neither
+   the whole test list, the pipeline, the packer nor a published build: THE NARROWING FIRST (the contract builder's
+   two lines and his rules after it), then 1. The narrowing wins the pictures laid out (about 5,600 MB with him);
+   the rounds after it win their packed copies too (on a seat NOT MEASURED; in my scratch run D of 4:04 AM, yes).
+3. NO SEAT runs the first script; the second making stays allowed where it has run (it is the third's one round).
+
+THE SCRIPT, WHOLE:
+```sh
+# THE CURE OF A CLONE OF MANY PACKS, THIRD MAKING, IN ROUNDS (K1, Dec 10). Run from the top folder of the clone, whole.
+# ONE RUN IS ONE ROUND: it takes as many packs as the free room can write anew, proves the clone, and names the rm. After the rm
+# (by hand, after PROVEN) run it again: the room has grown, so the next round takes more. It says STOP when no round is worth it.
+# What it wins is the OLD versions only. The content of the files CHECKED OUT now is HELD (git asks for all of it at the next plain commit).
+# It stops at the first thing that is not as it must be; until the last line (rm -rf) every step is undone by BACK below.
+set -eu
+export GIT_NO_LAZY_FETCH=1 LC_ALL=C
+G=$(cd "$(git rev-parse --git-common-dir)" && pwd); P=$G/objects/pack; H=$G/held-packs; N=$G/new-pack; T=$G/cure-lists
+FLOOR=${CURE_FLOOR_MB:-600}   # the free room, in MB, that must be left while the new pack is written
+stop() { echo "STOP: $*"; exit 1; }
+pgrep -x git >/dev/null && stop "another git runs on this machine"
+[ "$(git config remote.origin.promisor)" = true ] || stop "not a partial clone of origin"
+[ -e "$P/multi-pack-index" ] && stop "a multi-pack-index is there (not proven: write to the K1 prober)"
+[ -e "$H" ] && stop "$H is there from an earlier run (after its PROVEN: rm -rf \"$H\" \"$N\"; before it: BACK, the last line of this script)"
+git worktree list --porcelain | sed -n 's/^worktree //p' | while read -r w; do [ -d "$w" ] || { echo "STOP: a worktree record names a folder that is gone ($w): git worktree prune -v first"; exit 1; }; done
+# THE ROOM OF THE LISTS this script writes (about 110 bytes for every object in a pack, MEASURED on three clones) and 100 MB over
+inpack=$(git count-objects -v | awk '$1=="in-pack:"{print $2}'); freekb=$(df -Pk "$G" | awk 'NR==2{print $4}')
+[ $((freekb - inpack * 110 / 1024)) -ge $((100 * 1024)) ] || stop "no room for the lists ($((inpack * 110 / 1048576)) MB and 100 MB over; $((freekb / 1024)) MB free)"
+rm -rf "$T" "$N"; mkdir -p "$T" "$N"
+# 1. BEFORE: what the clone alone holds, every commit and tree it can walk, what the lines of the remote reach, the state of each tree,
+#    and the content of every file checked out in every tree (the index entries that no sparse line leaves out; and every
+#    .gitignore, .gitattributes and .gitmodules of the index, which git reads from the index where a sparse line leaves it out)
+git rev-list --all --objects --exclude-promisor-objects | sort > "$T/local-before"
+git rev-list --all --objects --missing=allow-promisor --filter=blob:none | cut -d' ' -f1 | sort > "$T/walk-before"
+git rev-list --remotes --objects --missing=print | sed 's/^?//' | cut -d' ' -f1 | sort -u > "$T/remote-reach"
+git worktree list --porcelain | sed -n 's/^worktree //p' > "$T/trees"
+while read -r w; do git -C "$w" status --porcelain; done < "$T/trees" > "$T/status-before"
+git for-each-ref > "$T/refs-before"
+while read -r w; do git -C "$w" ls-files -s -t | awk '$2!="160000" && ($1!="S" || $NF ~ /(^|\/)\.git(ignore|attributes|modules)$/){print $3}'; done < "$T/trees" | sort -u > "$T/checkout"
+git cat-file --batch-check='%(objecttype) %(objectname)' < "$T/checkout" | awk '$1=="blob"{print $2}' | sort > "$T/checkout-held-before"
+# 2. THE PACKS THAT GO: every pack with a .promisor beside it and no .keep, .mtimes or .bitmap. Its objects by kind.
+: > "$T/go"; : > "$T/where"
+for idx in "$P"/*.idx; do b=${idx%.idx}; n=$(basename "$b")
+  [ -e "$b.promisor" ] || continue
+  [ -e "$b.keep" ] || [ -e "$b.mtimes" ] || [ -e "$b.bitmap" ] && continue
+  echo "$n" >> "$T/go"; git show-index < "$idx" | cut -d' ' -f2 | sed "s/^/$n /" >> "$T/where"
+done
+[ -s "$T/go" ] || stop "no pack with a .promisor"
+cut -d' ' -f2 "$T/where" | sort -u | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize:disk)' > "$T/kinds"
+awk '$1=="blob"{print $2}' "$T/kinds" | sort > "$T/blobs"      # their blobs
+comm -12 "$T/blobs" "$T/checkout" > "$T/hold"                   # of these, the content of the files checked out: KEPT
+comm -23 "$T/blobs" "$T/checkout" > "$T/old"                    # the rest, the old versions: these go
+# 3. GUARD: a blob goes only if a line of the remote reaches it (the remote holds it). A pack with a blob no line reaches STAYS whole.
+comm -23 "$T/old" "$T/remote-reach" > "$T/not-on-remote"
+: > "$T/stay"
+if [ -s "$T/not-on-remote" ]; then
+  awk 'NR==FNR{bad[$1]=1; next} ($2 in bad){print $1}' "$T/not-on-remote" "$T/where" | sort -u > "$T/stay"
+  echo "KEPT WHOLE: $(wc -l < "$T/stay") packs hold $(wc -l < "$T/not-on-remote") blobs that no line of the remote reaches ($T/not-on-remote)"
+fi
+if [ -s "$T/stay" ]; then grep -vxF -f "$T/stay" "$T/go" > "$T/go2" || true; mv "$T/go2" "$T/go"; fi
+# 3b. THE ROUND. What a pack KEEPS is its commits, trees and tags and the content of the files checked out; that is written anew
+#     into the new pack, so a pack costs the room of what it keeps (and a quarter more) while the script runs, and wins the rest.
+#     The packs are taken in the order of the most won for the room, as long as the room lasts, FLOOR MB left free. The others
+#     STAY whole this round.
+awk -v H="$T/hold" -v K="$T/kinds" 'FILENAME==H{h[$1]=1; next} FILENAME==K{if($1!="blob"||($2 in h)) c[$2]=$3; next} {n[$1]=1; if($2 in c) k[$1]+=c[$2]} END{for(p in n) printf "%s %d\n", p, k[p]/1024}' "$T/hold" "$T/kinds" "$T/where" | sort > "$T/pack-keeps"
+freekb=$(df -Pk "$G" | awk 'NR==2{print $4}'); room=$((freekb - FLOOR * 1024))
+while read -r p; do echo "$p $(du -k "$P/$p.pack" | cut -f1)"; done < "$T/go" | sort | join - "$T/pack-keeps" | awk '{printf "%.6f %s %d %d\n", ($2>0 ? $3/$2 : 1), $1, $2, $3}' | sort -n > "$T/order"
+: > "$T/take"; : > "$T/left"
+awk -v room="$room" -v take="$T/take" -v left="$T/left" '{need=$4+$4/4; if(used+need<=room){used+=need; print $2 > take} else print $2, $4 > left}' "$T/order"
+[ -s "$T/left" ] && echo "THE ROOM IS $((room / 1024)) MB ($((freekb / 1024)) MB free, $FLOOR MB to be left): $(wc -l < "$T/left") packs STAY whole this round (what they keep: $(awk '{s+=$2} END{printf "%d", s/1024}' "$T/left") MB; the smallest of them keeps $(sort -k2,2n "$T/left" | awk 'NR==1{printf "%d", $2/1024}') MB)"
+sort "$T/take" > "$T/go"
+[ -s "$T/go" ] || stop "no pack may go this round: the room is $((room / 1024)) MB. Narrow the checkout by a sparse line, or win room elsewhere"
+awk -v G="$T/go" 'FILENAME==G{g[$1]=1; next} ($1 in g){print $2}' "$T/go" "$T/where" | sort -u > "$T/in-go"
+awk -v H="$T/hold" 'FILENAME==H{h[$1]=1; next} ($1!="blob"||($2 in h)){print $2}' "$T/hold" "$T/kinds" | sort | comm -12 - "$T/in-go" > "$T/keep"
+echo "KEPT IN THE NEW PACK: $(comm -12 "$T/hold" "$T/in-go" | wc -l) of the $(wc -l < "$T/hold") checked-out files' content the packs hold, and every commit and tree of the packs that go"
+# 4. ONE NEW PACK of what the packs of this round keep, proven before it is laid in
+new=$(git pack-objects -q "$N/pack" < "$T/keep") || { rm -f "$N"/*; stop "the new pack could not be written (the room?): nothing is changed"; }
+git verify-pack "$N/pack-$new.idx"
+git show-index < "$N/pack-$new.idx" | cut -d' ' -f2 | sort | cmp - "$T/keep" || stop "the new pack does not hold what was asked"
+gokb=$(while read -r p; do du -k "$P/$p.pack" | cut -f1; done < "$T/go" | awk '{s+=$1} END{print s+0}'); newkb=$(du -k "$N/pack-$new.pack" | cut -f1)
+[ $((gokb - newkb)) -ge $((${CURE_WORTH_MB:-100} * 1024)) ] || { rm -f "$N"/pack-$new.*; stop "the win of this round would be $(( (gokb - newkb) / 1024 )) MB ($((gokb / 1024)) MB of packs would go, the new pack is $((newkb / 1024)) MB): nothing is changed. NO ROUND MORE IS WORTH IT with this room."; }
+echo "THE WIN: $(( (gokb - newkb) / 1024 )) MB ($(wc -l < "$T/go") packs of $((gokb / 1024)) MB go, the new pack is $((newkb / 1024)) MB)"
+mv "$N/pack-$new.pack" "$N/pack-$new.idx" "$P/"; [ -e "$N/pack-$new.rev" ] && mv "$N/pack-$new.rev" "$P/"; : > "$P/pack-$new.promisor"
+# 5. THE OLD PACKS ASIDE (a move in the same disk: no room needed, nothing deleted yet)
+mkdir "$H"; while read -r p; do [ "$p" = "pack-$new" ] && continue; for e in pack idx rev promisor; do [ -e "$P/$p.$e" ] && mv "$P/$p.$e" "$H/"; done; done < "$T/go"
+# 6. AFTER: the same clone
+git rev-list --all --objects --exclude-promisor-objects | sort > "$T/local-after"
+[ -z "$(comm -23 "$T/local-before" "$T/local-after")" ] || stop "an object of the clone's own is gone: BACK"
+git rev-list --all --objects --missing=allow-promisor --filter=blob:none | cut -d' ' -f1 | sort | cmp - "$T/walk-before" || stop "a commit or tree is gone: BACK"
+git for-each-ref | cmp - "$T/refs-before" || stop "a name moved: BACK"
+while read -r w; do git -C "$w" status --porcelain; done < "$T/trees" | cmp - "$T/status-before" || stop "a tree's state changed: BACK"
+git cat-file --batch-check='%(objecttype) %(objectname)' < "$T/checkout" | awk '$1=="blob"{print $2}' | sort | cmp - "$T/checkout-held-before" || stop "content of a checked-out file is gone: BACK"
+git fsck --connectivity-only > "$T/fsck" 2>&1 || true
+grep -E '^(error|fatal)|missing|broken' "$T/fsck" | grep -v 'resolve-undo' && stop "fsck names more than the index's memory of an old conflict: BACK"
+lack=$(while read -r w; do git -C "$w" ls-files -s -t | awk '$1!="S" && $2!="160000"{print $3}'; done < "$T/trees" | sort -u | comm -23 - "$T/checkout-held-before" | wc -l)
+echo "PROVEN. The old packs wait in $H ($(du -sm "$H" | cut -f1) MB): rm -rf \"$H\" \"$N\" wins the room."
+[ -s "$T/left" ] && echo "THEN RUN THIS SCRIPT AGAIN: $(wc -l < "$T/left") packs stayed for want of room, and the room will have grown."
+echo "The lists of this run ($(du -sm "$T" | cut -f1) MB, $T) may go when you have read them."
+echo "The next plain commit will ask the remote for the content of $lack checked-out files (those this clone did not hold before the cure either)."
+# BACK (any time before the rm):  mv "$H"/* "$P"/ && rmdir "$H"     (the new pack may stay: it holds nothing the old ones do not)
+```
+To take it out of this record and prove it:
+`git show <this commit>:work/reports/sandbox_prober.md | awk '/^# THE CURE OF A CLONE OF MANY PACKS, THIRD MAKING/{f=1} f{print} f&&/^# BACK \(any time before the rm\)/{exit}' > /tmp/k1-pack-cure-3.sh ; sha256sum /tmp/k1-pack-cure-3.sh`
+
 ## Dec 10, 2026, 6:08 AM (clock read) MT: pr24 (2) on main 57b00891: the two gates of land 1 on the BUILT site in the four windows, one sheet; the hour's runs of the second making
 
 THE LEAD'S pr32 of 5:43 AM (STATED): "MAIN IS NOW 57b00891ece29f0883179de1aeb3f2093a1a3a6c: the third round landed
