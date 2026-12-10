@@ -1,0 +1,789 @@
+{
+ "sheet": "Dusk Knight - Working - The two gates of land 1 on the built site, LA1.3, the four windows, with the interface and without it, main 57b00891 - 2136x6854.jpg",
+ "bytes": 2865726,
+ "sha256": "52f09845b48e439b2789f3df7a43d1933b30c9a2aa2668afe9f207dd943173d0",
+ "jpegQuality": 78,
+ "main": "main 57b00891",
+ "shake": {
+  "stepHz": 60,
+  "decayS": 0.22,
+  "safeS": 0.5,
+  "ceiling": 1,
+  "light": [
+   0,
+   0
+  ],
+  "endShare": 0.01,
+  "ticksToEndFromTheCeiling": 63,
+  "ticksOfTheSafetyAfterAHit": 30
+ },
+ "frames": {
+  "fit": [
+   600,
+   560
+  ],
+  "cut": [
+   720,
+   560
+  ],
+  "boxL": [
+   1.3,
+   1.7,
+   0.45
+  ],
+  "iron": {
+   "under": 150,
+   "bluer": 10
+  },
+  "times": 3.0,
+  "column": 8,
+  "gap": 3
+ },
+ "rows": [
+  {
+   "gate": "upper",
+   "window": "wide",
+   "folder": "out/work/k1-gates/upper",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,ipad,phoneUpright,phoneSideways --in 2.4 --wait 1.5 --interface off --out out/work/k1-gates/upper",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    1920,
+    1080
+   ],
+   "tick": 322,
+   "hp": 89.4,
+   "enemies": 13,
+   "ticksSinceTheLastHit": 158,
+   "layout": {
+    "family": "computer",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 1920,
+    "heightPx": 1080
+   },
+   "view": {
+    "x": 0,
+    "y": -15.833016740142675,
+    "w": 18,
+    "h": 10.125,
+    "zoom": 0.75,
+    "hudTop": 2.594
+   },
+   "gateByTheState": {
+    "id": 16,
+    "x": 0,
+    "y": -18.75
+   },
+   "gatePx": [
+    960.0,
+    228.9
+   ],
+   "pxOfALength": 106.67,
+   "box": [
+    821,
+    48,
+    1099,
+    277
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-wide.png",
+     "sha256": "c2c8896a64402d86793d9e94931144fc36b943d1b78b8136dd2149dcd2cb5b23"
+    },
+    "without": {
+     "file": "game-LA1.3-wide-plain.png",
+     "sha256": "a26187b032d08cc4bbc9aa658d5f113c385585e51d3b3ecd006c53155b672e67"
+    }
+   },
+   "with": {
+    "ironInTheBox": 5742,
+    "ironBeside": 3
+   },
+   "without": {
+    "ironInTheBox": 6198,
+    "ironBeside": 3,
+    "ironInItsRows": 5393,
+    "iron": [
+     869,
+     166,
+     1051,
+     271
+    ],
+    "ironToTheWindowsEdgePx": 166,
+    "ironMiddleLessTheStatesPx": 0.0
+   },
+   "interface": {
+    "pxOfTheWindow": 165994,
+    "shareOfTheWindow": 0.0801,
+    "pxOfTheIronsBox": 0,
+    "shareOfTheIronsBox": 0.0,
+    "rowsBetweenTheIronAndTheInterfaceOver": 64,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 432,
+    "columnsBetweenTheIronAndItToTheLeft": 387,
+    "columnsBetweenTheIronAndItToTheRight": null
+   },
+   "wait": 1.5,
+   "cut": [
+    600,
+    0,
+    1320,
+    560
+   ]
+  },
+  {
+   "gate": "upper",
+   "window": "ipad",
+   "folder": "out/work/k1-gates/scan/upper-ipad-1.0",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows ipad --in 2.4 --wait 1.0 --interface off --out out/work/k1-gates/scan/upper-ipad-1.0",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    2048,
+    1536
+   ],
+   "tick": 292,
+   "hp": 89.4,
+   "enemies": 12,
+   "ticksSinceTheLastHit": 120,
+   "layout": {
+    "family": "ipad",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 2048,
+    "heightPx": 1536
+   },
+   "view": {
+    "x": 0,
+    "y": -15.890568526327247,
+    "w": 15.588750000000001,
+    "h": 11.690999999999999,
+    "zoom": 0.75,
+    "hudTop": 3.207
+   },
+   "gateByTheState": {
+    "id": 16,
+    "x": 0,
+    "y": -18.75
+   },
+   "gatePx": [
+    1024.0,
+    392.3
+   ],
+   "pxOfALength": 131.38,
+   "box": [
+    853,
+    169,
+    1195,
+    451
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-ipad.png",
+     "sha256": "280f0ece4a1aa2108f6b0fa41f5247ce4b9b7ab93c94b8d2fa3275540191846a"
+    },
+    "without": {
+     "file": "game-LA1.3-ipad-plain.png",
+     "sha256": "779e98df973f61c334f517bee608adcc7c26cc25f17f4cce572517d928e1e9c1"
+    }
+   },
+   "with": {
+    "ironInTheBox": 9206,
+    "ironBeside": 3
+   },
+   "without": {
+    "ironInTheBox": 9260,
+    "ironBeside": 3,
+    "ironInItsRows": 8026,
+    "iron": [
+     912,
+     315,
+     1136,
+     444
+    ],
+    "ironToTheWindowsEdgePx": 315,
+    "ironMiddleLessTheStatesPx": 0.0
+   },
+   "interface": {
+    "pxOfTheWindow": 264549,
+    "shareOfTheWindow": 0.0841,
+    "pxOfTheIronsBox": 0,
+    "shareOfTheIronsBox": 0.0,
+    "rowsBetweenTheIronAndTheInterfaceOver": 140,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 528,
+    "columnsBetweenTheIronAndItToTheLeft": 324,
+    "columnsBetweenTheIronAndItToTheRight": null
+   },
+   "wait": 1.0,
+   "cut": [
+    664,
+    45,
+    1384,
+    605
+   ]
+  },
+  {
+   "gate": "upper",
+   "window": "phoneUpright",
+   "folder": "out/work/k1-gates/upper",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,ipad,phoneUpright,phoneSideways --in 2.4 --wait 1.5 --interface off --out out/work/k1-gates/upper",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    1179,
+    2556
+   ],
+   "tick": 322,
+   "hp": 94.7,
+   "enemies": 13,
+   "ticksSinceTheLastHit": 120,
+   "layout": {
+    "family": "upright_phone",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 1179,
+    "heightPx": 2556
+   },
+   "view": {
+    "x": 0,
+    "y": -14.029125,
+    "w": 9.16875,
+    "h": 19.87725,
+    "zoom": 0.75,
+    "hudTop": 5.957
+   },
+   "gateByTheState": {
+    "id": 16,
+    "x": 0,
+    "y": -18.75
+   },
+   "gatePx": [
+    589.5,
+    670.9
+   ],
+   "pxOfALength": 128.59,
+   "box": [
+    422,
+    452,
+    757,
+    729
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-phoneUpright.png",
+     "sha256": "5a54fdaf1b7c9467f8e1cd381a111fc76e4bc54a650ec221cdeb8df8ea5a20af"
+    },
+    "without": {
+     "file": "game-LA1.3-phoneUpright-plain.png",
+     "sha256": "6b9388e2c96286797aa1b058c18996ef54a94fa627acb919f920def1f2260385"
+    }
+   },
+   "with": {
+    "ironInTheBox": 9134,
+    "ironBeside": 3
+   },
+   "without": {
+    "ironInTheBox": 9134,
+    "ironBeside": 3,
+    "ironInItsRows": 7925,
+    "iron": [
+     480,
+     595,
+     699,
+     721
+    ],
+    "ironToTheWindowsEdgePx": 595,
+    "ironMiddleLessTheStatesPx": 0.0
+   },
+   "interface": {
+    "pxOfTheWindow": 172701,
+    "shareOfTheWindow": 0.0573,
+    "pxOfTheIronsBox": 0,
+    "shareOfTheIronsBox": 0.0,
+    "rowsBetweenTheIronAndTheInterfaceOver": 91,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 0,
+    "columnsBetweenTheIronAndItToTheLeft": null,
+    "columnsBetweenTheIronAndItToTheRight": null
+   },
+   "wait": 1.5,
+   "cut": [
+    230,
+    324,
+    950,
+    884
+   ]
+  },
+  {
+   "gate": "upper",
+   "window": "phoneSideways",
+   "folder": "out/work/k1-gates/scan/upper-phoneSideways-0.5",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows phoneSideways --in 2.4 --wait 0.5 --interface off --out out/work/k1-gates/scan/upper-phoneSideways-0.5",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    2556,
+    1179
+   ],
+   "tick": 262,
+   "hp": 89.4,
+   "enemies": 11,
+   "ticksSinceTheLastHit": 103,
+   "layout": {
+    "family": "sideways_phone",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 2556,
+    "heightPx": 1179
+   },
+   "view": {
+    "x": 0,
+    "y": -15.798846178216262,
+    "w": 19.87725,
+    "h": 9.16875,
+    "zoom": 0.75,
+    "hudTop": 2.94
+   },
+   "gateByTheState": {
+    "id": 16,
+    "x": 0,
+    "y": -18.75
+   },
+   "gatePx": [
+    1278.0,
+    210.0
+   ],
+   "pxOfALength": 128.59,
+   "box": [
+    1111,
+    0,
+    1445,
+    268
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-phoneSideways.png",
+     "sha256": "277b275ea8acec8b870a376a06117d10d1bc54cac2259eee51ab3828973f731e"
+    },
+    "without": {
+     "file": "game-LA1.3-phoneSideways-plain.png",
+     "sha256": "e6f4c4ce637ff680b8c60348c7dddfef6f1e265eb32da01169cddb84232c6056"
+    }
+   },
+   "with": {
+    "ironInTheBox": 8364,
+    "ironBeside": 2
+   },
+   "without": {
+    "ironInTheBox": 8968,
+    "ironBeside": 2,
+    "ironInItsRows": 7958,
+    "iron": [
+     1168,
+     134,
+     1388,
+     261
+    ],
+    "ironToTheWindowsEdgePx": 134,
+    "ironMiddleLessTheStatesPx": 0.0
+   },
+   "interface": {
+    "pxOfTheWindow": 240972,
+    "shareOfTheWindow": 0.08,
+    "pxOfTheIronsBox": 625,
+    "shareOfTheIronsBox": 0.0224,
+    "rowsBetweenTheIronAndTheInterfaceOver": 0,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 1314,
+    "columnsBetweenTheIronAndItToTheLeft": 414,
+    "columnsBetweenTheIronAndItToTheRight": 318
+   },
+   "wait": 0.5,
+   "cut": [
+    918,
+    0,
+    1638,
+    560
+   ]
+  },
+  {
+   "gate": "lower",
+   "window": "wide",
+   "folder": "out/work/k1-gates/scan/lower-wide-2.0",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide --in 2.4 --wait 2.0 --interface off --out out/work/k1-gates/scan/lower-wide-2.0 --lower",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    1920,
+    1080
+   ],
+   "tick": 352,
+   "hp": 84.10000000000001,
+   "enemies": 12,
+   "ticksSinceTheLastHit": 82,
+   "layout": {
+    "family": "computer",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 1920,
+    "heightPx": 1080
+   },
+   "view": {
+    "x": 0,
+    "y": 14.4375,
+    "w": 18,
+    "h": 10.125,
+    "zoom": 0.75,
+    "hudTop": 2.594
+   },
+   "gateByTheState": {
+    "id": 18,
+    "x": 0,
+    "y": 18.75
+   },
+   "gatePx": [
+    960.0,
+    1000.0
+   ],
+   "pxOfALength": 106.67,
+   "box": [
+    821,
+    819,
+    1099,
+    1048
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-lower-wide.png",
+     "sha256": "774502d464de5c7839a820a67a91a523cdea94787993184bcf2dc35bbfc71335"
+    },
+    "without": {
+     "file": "game-LA1.3-lower-wide-plain.png",
+     "sha256": "0826af4f15190bac7bfc602c784aff76e76575122dc4a178016700793af05032"
+    }
+   },
+   "with": {
+    "ironInTheBox": 5743,
+    "ironBeside": 0
+   },
+   "without": {
+    "ironInTheBox": 5743,
+    "ironBeside": 0,
+    "ironInItsRows": 5731,
+    "iron": [
+     854,
+     945,
+     1065,
+     1038
+    ],
+    "ironToTheWindowsEdgePx": 42,
+    "ironMiddleLessTheStatesPx": -0.5
+   },
+   "interface": {
+    "pxOfTheWindow": 166255,
+    "shareOfTheWindow": 0.0802,
+    "pxOfTheIronsBox": 0,
+    "shareOfTheIronsBox": 0.0,
+    "rowsBetweenTheIronAndTheInterfaceOver": 843,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 0,
+    "columnsBetweenTheIronAndItToTheLeft": null,
+    "columnsBetweenTheIronAndItToTheRight": null
+   },
+   "wait": 2.0,
+   "cut": [
+    600,
+    520,
+    1320,
+    1080
+   ]
+  },
+  {
+   "gate": "lower",
+   "window": "ipad",
+   "folder": "out/work/k1-gates/lower",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,ipad,phoneUpright,phoneSideways --in 2.4 --wait 1.5 --interface off --lower --out out/work/k1-gates/lower",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    2048,
+    1536
+   ],
+   "tick": 322,
+   "hp": 89.4,
+   "enemies": 12,
+   "ticksSinceTheLastHit": 158,
+   "layout": {
+    "family": "ipad",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 2048,
+    "heightPx": 1536
+   },
+   "view": {
+    "x": 0,
+    "y": 13.6545,
+    "w": 15.588750000000001,
+    "h": 11.690999999999999,
+    "zoom": 0.75,
+    "hudTop": 3.207
+   },
+   "gateByTheState": {
+    "id": 18,
+    "x": 0,
+    "y": 18.75
+   },
+   "gatePx": [
+    1024.0,
+    1437.4
+   ],
+   "pxOfALength": 131.38,
+   "box": [
+    853,
+    1214,
+    1195,
+    1497
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-lower-ipad.png",
+     "sha256": "e2ea6f8c123fb1529b365cfdd96645e0e2bec0f1c8dbe4c84d9fd3b47813294c"
+    },
+    "without": {
+     "file": "game-LA1.3-lower-ipad-plain.png",
+     "sha256": "9995e221f57b2f05c6869dc845acde60145346a82579c1bfe8e288265184cabb"
+    }
+   },
+   "with": {
+    "ironInTheBox": 8580,
+    "ironBeside": 0
+   },
+   "without": {
+    "ironInTheBox": 8580,
+    "ironBeside": 0,
+    "ironInItsRows": 8567,
+    "iron": [
+     893,
+     1370,
+     1154,
+     1485
+    ],
+    "ironToTheWindowsEdgePx": 51,
+    "ironMiddleLessTheStatesPx": -0.5
+   },
+   "interface": {
+    "pxOfTheWindow": 265184,
+    "shareOfTheWindow": 0.0843,
+    "pxOfTheIronsBox": 0,
+    "shareOfTheIronsBox": 0.0,
+    "rowsBetweenTheIronAndTheInterfaceOver": 1195,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 0,
+    "columnsBetweenTheIronAndItToTheLeft": null,
+    "columnsBetweenTheIronAndItToTheRight": null
+   },
+   "wait": 1.5,
+   "cut": [
+    664,
+    976,
+    1384,
+    1536
+   ]
+  },
+  {
+   "gate": "lower",
+   "window": "phoneUpright",
+   "folder": "out/work/k1-gates/scan/lower-phoneUpright-1.0",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows phoneUpright --in 2.4 --wait 1.0 --interface off --out out/work/k1-gates/scan/lower-phoneUpright-1.0 --lower",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    1179,
+    2556
+   ],
+   "tick": 292,
+   "hp": 94.7,
+   "enemies": 12,
+   "ticksSinceTheLastHit": 124,
+   "layout": {
+    "family": "upright_phone",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 1179,
+    "heightPx": 2556
+   },
+   "view": {
+    "x": 0,
+    "y": 9.561375,
+    "w": 9.16875,
+    "h": 19.87725,
+    "zoom": 0.75,
+    "hudTop": 5.957
+   },
+   "gateByTheState": {
+    "id": 18,
+    "x": 0,
+    "y": 18.75
+   },
+   "gatePx": [
+    589.5,
+    2459.6
+   ],
+   "pxOfALength": 128.59,
+   "box": [
+    422,
+    2241,
+    757,
+    2517
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-lower-phoneUpright.png",
+     "sha256": "27b9c77f00b908db5af1ff918fcba048de20a828ffe440be1911b5b246794b0c"
+    },
+    "without": {
+     "file": "game-LA1.3-lower-phoneUpright-plain.png",
+     "sha256": "3b3482953f06357a4e6d84062551c3b3819c1316b2a300ced567e5b9168e551f"
+    }
+   },
+   "with": {
+    "ironInTheBox": 8296,
+    "ironBeside": 0
+   },
+   "without": {
+    "ironInTheBox": 8296,
+    "ironBeside": 0,
+    "ironInItsRows": 8286,
+    "iron": [
+     462,
+     2393,
+     716,
+     2506
+    ],
+    "ironToTheWindowsEdgePx": 50,
+    "ironMiddleLessTheStatesPx": -0.5
+   },
+   "interface": {
+    "pxOfTheWindow": 172916,
+    "shareOfTheWindow": 0.0574,
+    "pxOfTheIronsBox": 0,
+    "shareOfTheIronsBox": 0.0,
+    "rowsBetweenTheIronAndTheInterfaceOver": 1889,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 0,
+    "columnsBetweenTheIronAndItToTheLeft": null,
+    "columnsBetweenTheIronAndItToTheRight": null
+   },
+   "wait": 1.0,
+   "cut": [
+    230,
+    1996,
+    950,
+    2556
+   ]
+  },
+  {
+   "gate": "lower",
+   "window": "phoneSideways",
+   "folder": "out/work/k1-gates/scan/lower-phoneSideways-2.0",
+   "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows phoneSideways --in 2.4 --wait 2.0 --interface off --out out/work/k1-gates/scan/lower-phoneSideways-2.0 --lower",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "size": [
+    2556,
+    1179
+   ],
+   "tick": 352,
+   "hp": 78.80000000000001,
+   "enemies": 12,
+   "ticksSinceTheLastHit": 91,
+   "layout": {
+    "family": "sideways_phone",
+    "scale": 1,
+    "capRow": "computer",
+    "widthPx": 2556,
+    "heightPx": 1179
+   },
+   "view": {
+    "x": 0,
+    "y": 14.915625,
+    "w": 19.87725,
+    "h": 9.16875,
+    "zoom": 0.75,
+    "hudTop": 2.94
+   },
+   "gateByTheState": {
+    "id": 18,
+    "x": 0,
+    "y": 18.75
+   },
+   "gatePx": [
+    1278.0,
+    1082.6
+   ],
+   "pxOfALength": 128.59,
+   "box": [
+    1111,
+    864,
+    1445,
+    1140
+   ],
+   "stills": {
+    "with": {
+     "file": "game-LA1.3-lower-phoneSideways.png",
+     "sha256": "8ff4700b71a1f88bc30829468ab9f4e77d00dfad27b99ce9206dbe2d7376c490"
+    },
+    "without": {
+     "file": "game-LA1.3-lower-phoneSideways-plain.png",
+     "sha256": "de92112d8eed1b61893fe08dffd240eaeed46e13c2eba8dfd3a5b62ca5104650"
+    }
+   },
+   "with": {
+    "ironInTheBox": 8573,
+    "ironBeside": 0
+   },
+   "without": {
+    "ironInTheBox": 8573,
+    "ironBeside": 0,
+    "ironInItsRows": 8565,
+    "iron": [
+     1150,
+     1016,
+     1405,
+     1129
+    ],
+    "ironToTheWindowsEdgePx": 50,
+    "ironMiddleLessTheStatesPx": -0.5
+   },
+   "interface": {
+    "pxOfTheWindow": 241447,
+    "shareOfTheWindow": 0.0801,
+    "pxOfTheIronsBox": 0,
+    "shareOfTheIronsBox": 0.0,
+    "rowsBetweenTheIronAndTheInterfaceOver": 876,
+    "rowsBetweenTheIronAndTheInterfaceUnder": null,
+    "columnsOfItInTheIronsRows": 0,
+    "columnsBetweenTheIronAndItToTheLeft": null,
+    "columnsBetweenTheIronAndItToTheRight": null
+   },
+   "wait": 2.0,
+   "cut": [
+    918,
+    619,
+    1638,
+    1179
+   ]
+  }
+ ],
+ "faults": [
+  "1. THE SIDEWAYS PHONE, THE UPPER GATE: the clock of the top bar lies ON the gate's top. The interface changes 625 px (2.2%) of the iron's box and no row lies between the clock and the iron; in the gate's own rows the interface lies over 1,314 of the window's 2,556 columns. The iron's top stands 134 px under the window's top. In the other three windows no px of the interface lies in the iron's box (64 rows between them in the wide window, 140 on the iPad, 91 on the upright phone).",
+  "2. THE WIDE WINDOW, THE IPAD AND THE SIDEWAYS PHONE, THE UPPER WALL: the panel of the twelve slots lies over the wall left of the gate (in the gate's rows the interface lies over 432 of 1,920 columns in the wide window, the nearest 387 px left of the iron; 528 of 2,048 on the iPad, the nearest 324 px left; on the sideways phone the nearest 414 px left). A wall under a panel reads as a wall cut off. On the upright phone the panel lies over the ground beyond the wall and over no column of the gate's rows.",
+  "3. THE LOWER GATE STANDS AT THE WINDOW'S FOOT in all four windows: 42 px (the wide window) to 51 px (the iPad) lie between the iron's foot and the window's foot, against 134 to 595 px over the upper gate. No px of the interface is near it. A fresh eye sees the upper gate with its ground beyond it and the lower gate with next to none.",
+  "4. THE TWO GATES ARE NOT ONE PICTURE: the lower gate's iron is 1.98 L broad and the upper's 1.71 L (211 against 182 px in the wide window) and it is lower (93 against 105 px); the upper gate stands between two capped piers, the lower between ivy and no cap. MEASURED and seen; whether it is meant is the walls' owner's word, not mine.",
+  "5. BEYOND THE UPPER GATE A STONE PILLAR STANDS IN THE GATE'S OWN LINE, and the clock lies over it in the wide window, on the iPad and on the sideways phone: a way that reads as stopped, under a clock.",
+  "6. A dark wedge stands before the knight toward the gate in every cut. I have not read what it is; a fresh eye would ask.",
+  "7. THE SHEET'S OWN: the eight rows are of five different ticks (262 to 352) and the knight's hp differs (78.8 to 94.7), because five of the first eight stills (all at --wait 1.5) lay nearer than 63 ticks after a hit and were thrown away for a stand of another length; the boars hit a knight who stands. The whole windows are reduced to between x0.22 and x0.31, where no word of the interface can be read. The cuts carry the JPEG's loss; the PNG stills are in out/ (not committed) and are made again by the commands. All four windows rode the cap row \"computer\"."
+ ]
+}
