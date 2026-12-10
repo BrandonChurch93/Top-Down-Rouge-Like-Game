@@ -16,7 +16,7 @@ import { TABS } from './codex_armoury';
 import type { Kept } from './g2/account';
 import { hasRun, openLevel, rideOf } from './g2/account';
 import type { SavedRun } from './fixtures/account';
-import { show as showCard } from './resume_panel';
+import { UNREADABLE, show as showCard } from './resume_panel';
 import { OPENS } from './g2/deeds';
 import type { Banner } from './g2/trouble';
 import { holdsNew } from './store';
@@ -42,6 +42,14 @@ export interface MainView {
   open: { land: string; level: number };
   /** Whether a ride is saved: the Resume card stands. */
   run: boolean;
+  /**
+   * The ride saved is one this build cannot read (GAME-PLAN-exact-rules.md l.135, H9; game-plan/SCREENS-menus.md
+   * l.578, LR390 with LR490 N15: it "keeps its Resume card where it was, drawn dark: the heading `RESUME`, the
+   * `warning` icon and the reason line; no land, level, clock or build strip ... `LEVEL SELECT` on Main lead[s]").
+   * The account says it by the Resume panel's own word for such a ride (`UNREADABLE`) as the ride kept. Not named:
+   * the ride is one the build reads, or none.
+   */
+  unread?: true;
   /** The doors earned. */
   doors: readonly Door[];
   /** The locked door whose lock tip is open (game-plan/SCREENS-menus.md l.576, LR243: one at a time). */
@@ -96,6 +104,8 @@ export type Pending = NonNullable<Kept['pending']>[number];
 
 export const LEVEL_SELECT = 'level_select';
 export const RESUME_CARD = 'resume_card';
+/** The heading of the Resume card, by its key in the data's text: the dark card of a ride that cannot be read holds it as its own word. */
+const RESUME_HEAD = 'menu.title.resume';
 export const UPGRADES = 'menu.main.upgrades';
 export const STORE = 'menu.main.store';
 export const VIEW_VICTORY = 'menu.main.view_victory';
@@ -126,6 +136,7 @@ export const UNSAVED: Banner = 'storage';
 export const VICTORY_BUILT = 'view_victory_not_approved';
 export type MainMoment =
   | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
+  | 'saved_unreadable' | 'cannot_save_unreadable_not_approved' | 'other_tab_unreadable_not_approved'
   | 'view_victory' | typeof VICTORY_BUILT | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
   | 'other_tab_not_approved' | `other_tab_tooltip${'' | '_codex'}_not_approved` | 'other_tab_view_victory_not_approved'
   | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved'
@@ -169,6 +180,10 @@ export function momentOf(view: MainView, moments: readonly string[] = []): MainM
   return worn === undefined || (moments.length > 0 && !moments.includes(worn)) ? of : worn;
 }
 function listed(view: MainView): MainMoment {
+  // A ride the build cannot read: the dark card's own files (row O2618). The planning composes it under no banner
+  // (`saved_unreadable`); under each banner the build's own, not approved (pipeline/compose/moments/main_menu.py).
+  // PICK (rule 24; no file composes a lock tip or VIEW VICTORY beside the dark card): as beside the gold card, neither is shown.
+  if (view.run && view.unread === true) return readOnly(view) ? 'other_tab_unreadable_not_approved' : view.trouble === UNSAVED ? 'cannot_save_unreadable_not_approved' : 'saved_unreadable';
   // A receipt stands in the Resume card's room on the card's own file, so that nothing else moves (LR385).
   if (view.run || receiptOf(view) !== null) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
   const tip = view.tip === null ? null : TIP_END[view.tip];
@@ -184,6 +199,10 @@ function listed(view: MainView): MainMoment {
  * The lock tip, VIEW VICTORY and the banner are the file's own: `momentOf` names the file that holds them.
  */
 export function show(elements: LayoutElement[], view: MainView, from?: Pick<BindContext, 'file' | 'sibling'>): void {
+  // The dark card of a ride the build cannot read takes the press of the Resume card (LR390: "it can be pressed and
+  // can take the focus"): the composed file names it by words of its own, so its control is told here, before
+  // anything of the page is laid by the column it stands in.
+  if (view.unread === true) for (const el of each(elements)) if (el.role !== undefined && (el.children ?? []).some((kid) => kid.text_key === RESUME_HEAD)) el.control = RESUME_CARD;
   const receipt = receiptOf(view);
   if (receipt !== null) layReceipt(elements, receipt, view, from);
   if (view.notice !== undefined) layNotice(elements, view.notice, from);
@@ -355,19 +374,50 @@ function boxOnPage(elements: LayoutElement[], is: (el: LayoutElement) => boolean
   }
   return null;
 }
+/**
+ * An element's box IN SIGHT on the page: its own box, or, where it is held by a list that scrolls (`clip`: the
+ * column of the sideways phone at the wider texts, under the dark card of a ride that cannot be read), the box of
+ * that list: what stands in it is in sight inside its box alone, wherever it is scrolled to.
+ */
+function sightOnPage(elements: LayoutElement[], is: (el: LayoutElement) => boolean, left = 0, top = 0): number[] | null {
+  for (const el of elements) {
+    if (el.box === undefined) continue;
+    const [x, y] = [left + el.box[X]!, top + el.box[Y]!];
+    if (is(el)) return [x, y, el.box[W]!, el.box[H]!];
+    const held = sightOnPage(el.children ?? [], is, x, y);
+    if (held !== null) return el.clip === undefined ? held : [x, y, el.box[W]!, el.box[H]!];
+  }
+  return null;
+}
+/**
+ * A thing's whole reach on the page: its box and whatever of its own stands out of it (the NEW badge over the top
+ * of its door). A list that scrolls shows nothing out of its box.
+ */
+function reachOnPage(el: LayoutElement, left = 0, top = 0): number[] {
+  const [x, y] = [left + el.box![X]!, top + el.box![Y]!];
+  const ends = [x, y, x + el.box![W]!, y + el.box![H]!];
+  if (el.clip === undefined) for (const kid of el.children ?? []) {
+    if (kid.box === undefined || kid.hidden === true) continue;
+    const [kx, ky, kw, kh] = reachOnPage(kid, x, y);
+    [ends[X], ends[Y], ends[W], ends[H]] = [Math.min(ends[X]!, kx!), Math.min(ends[Y]!, ky!), Math.max(ends[W]!, kx! + kw!), Math.max(ends[H]!, ky! + kh!)];
+  }
+  return [ends[X]!, ends[Y]!, ends[W]! - ends[X]!, ends[H]! - ends[Y]!];
+}
 /** The controls of Main's own column, from its top: the Resume card, VIEW VICTORY, LEVEL SELECT. */
 const COLUMN: readonly string[] = [RESUME_CARD, VIEW_VICTORY, LEVEL_SELECT];
 /** The top of Main's column in a file: the highest of the three that stand in it, or the receipt's plate where it stands over them. */
 function columnTop(elements: LayoutElement[]): number[] | null {
-  const boxes = [...COLUMN.map((control) => boxOnPage(elements, (el) => controlled(el, control))), boxOnPage(elements, (el) => el.name === RECEIPT)].filter((box): box is number[] => box !== null);
+  const boxes = [...COLUMN.map((control) => sightOnPage(elements, (el) => controlled(el, control))), sightOnPage(elements, (el) => el.name === RECEIPT)].filter((box): box is number[] => box !== null);
   return boxes.length === 0 ? null : boxes.reduce((top, box) => (box[Y]! < top[Y]! ? box : top));
 }
-/** Every control's box on the page (a held control's box is told from its holder's corner). */
+/** Every control's box in sight on the page (a held control's box is told from its holder's corner); a list that scrolls and holds a control is one box, its own. */
 function controlBoxes(elements: LayoutElement[], left = 0, top = 0): number[][] {
   return elements.flatMap((el) => {
     if (el.box === undefined) return [];
     const [x, y] = [left + el.box[X]!, top + el.box[Y]!];
-    return [...(el.role === undefined ? [] : [[x, y, el.box[W]!, el.box[H]!]]), ...controlBoxes(el.children ?? [], x, y)];
+    const held = controlBoxes(el.children ?? [], x, y);
+    if (el.clip !== undefined && held.length > 0) return [[x, y, el.box[W]!, el.box[H]!]];
+    return [...(el.role === undefined ? [] : [[x, y, el.box[W]!, el.box[H]!]]), ...held];
   });
 }
 
@@ -385,12 +435,14 @@ function controlBoxes(elements: LayoutElement[], left = 0, top = 0): number[][] 
  *    over the rider's picture under a taller column; the planning lets Main's lock notice cover "art or
  *    lettering and never a control"). PICK (rule 24, mine): it stands on the painting alone wherever the page
  *    holds a room for it: over no control ever, over no word, not on the lettering, not on the rider's picture.
- *    Three steps, the first that holds: (a) the first of the NAMED PLACES below that covers nothing; (b) the
+ *    Four steps, the first that holds: (a) the first of the NAMED PLACES below that covers nothing; (b) the
  *    FREE ROOM of the page nearest the column: a place for a plate of a named place's size inside the page's
  *    margins, the column's step from every thing of the page; (c) where the page holds no such room (the
  *    phones under the Resume card, MEASURED by tests/ui/binders/main-pack-notice.test.ts with a judge of its
  *    own), the named place that covers least: the rider's picture before the lettering, the lettering before
- *    any other thing, and the least of it;
+ *    any other thing, and the least of it; (d) where no named place holds at all (each lies on a control or
+ *    past a margin), the room of the page that covers least, the column's step from every control and word
+ *    where one is such, the nearest the column of those;
  *  - THE NAMED PLACES, UPRIGHT PHONE. PICK (the composed proposal of the lock tip there: "over the stack of
  *    controls, its foot S.gap above the stack's top, centred on the column"): where Main's notice is a plate
  *    of the kit over the column, over the top of THIS file's column (the Resume card, VIEW VICTORY or LEVEL
@@ -410,6 +462,11 @@ function controlBoxes(elements: LayoutElement[], left = 0, top = 0): number[][] 
  *    alike, or what its lowest control keeps from the foot where that is less; its two ends are the ends of
  *    its things. The painting's own words (the stand-in's "ART OWED", until the art has come: the page takes
  *    them out after this hand, src/app/title-art.ts) are held as a thing of the page;
+ *  - A COLUMN THAT SCROLLS (the sideways phone at the wider texts, under the dark card of a ride that cannot be
+ *    read: the file holds its column in a list with `clip`). PICK (rule 24, mine): the list is one thing of the
+ *    page by its own box, a control: the column's top, its foot and LEVEL SELECT's place are the list's, and
+ *    no place lies on it, wherever it is scrolled to (`sightOnPage`, `controlBoxes`); the place beside the
+ *    column's top stands by the foot of what the list shows of its highest control at its top;
  *  - PICK (LR243 lets one tip stand at a time): a press on Main puts the notice away, so a lock tip and the
  *    notice never stand together.
  * Where the model has not come, or the file holds no such column, nothing is laid.
@@ -420,14 +477,14 @@ function layNotice(elements: LayoutElement[], said: Said, from?: Pick<BindContex
   const tip = boxOnPage(tipped, (el) => el === model?.plate);
   if (model === null || tip === null || from === undefined) return;
   const overColumn = model.plate !== model.word;
-  const selectIn = (of: LayoutElement[]): number[] | null => boxOnPage(of, (el) => controlled(el, LEVEL_SELECT));
+  const selectIn = (of: LayoutElement[]): number[] | null => sightOnPage(of, (el) => controlled(el, LEVEL_SELECT));
   const [top, select, controls, page] = [columnTop(elements), selectIn(elements), controlBoxes(elements), elements[0]?.box];
   if (top === null || select === null || page === undefined) return;
   const on = (a: number[], b: number[]): boolean => a[X]! < b[X]! + b[W]! && b[X]! < a[X]! + a[W]! && a[Y]! < b[Y]! + b[H]! && b[Y]! < a[Y]! + a[H]!;
-  // What the page holds over its painting, each by its own box: the title's lettering, the pictures (the rider's), and every other thing (a word, a plate, a banner).
+  // What the page holds over its painting, each by its whole reach (its box and what of its own stands out of it): the title's lettering, the pictures (the rider's), and every other thing (a word, a plate, a banner).
   // The painting's own words (the stand-in's, until its art has come) are held as things too: the page reads the file after this hand.
   const held = [...(elements[0]?.children ?? []), ...elements.slice(1)].filter((el) => el.box !== undefined && el.hidden !== true);
-  const boxesOf = (is: (el: LayoutElement) => boolean): number[][] => held.filter(is).map((el) => el.box!);
+  const boxesOf = (is: (el: LayoutElement) => boolean): number[][] => held.filter(is).map((el) => reachOnPage(el));
   const [lettering, pictures, others] = [boxesOf((el) => el.text_key === LOGO), boxesOf((el) => el.picture !== undefined), boxesOf((el) => el.text_key !== LOGO && el.picture === undefined)];
   // The page's own margins: what its highest thing keeps from its top, kept from its foot alike (or what its lowest control keeps, where that is less); its two ends are the ends of its things.
   const ends = [...controls, ...lettering, ...others];
@@ -456,30 +513,49 @@ function layNotice(elements: LayoutElement[], said: Said, from?: Pick<BindContex
     const free = named.find((place) => place.covered[0] === 0);
     if (free !== undefined) { elements.push(free.plate); return; }
     const solid = [...controls, ...pictures, ...lettering, ...others];
-    const near = (box: number[]): boolean => solid.some((b) => on([b[X]! - gap + HAIR, b[Y]! - gap + HAIR, b[W]! + (gap - HAIR) * HALF, b[H]! + (gap - HAIR) * HALF], box));
+    const nearOf = (of: number[][]) => (box: number[]): boolean => of.some((b) => on([b[X]! - gap + HAIR, b[Y]! - gap + HAIR, b[W]! + (gap - HAIR) * HALF, b[H]! + (gap - HAIR) * HALF], box));
+    const near = nearOf(solid);
     const far = (box: number[]): number => Math.max(0, column[X]! - box[X]! - box[W]!, box[X]! - column[X]! - column[W]!) + Math.max(0, column[Y]! - box[Y]! - box[H]!, box[Y]! - column[Y]! - column[H]!);
-    let best: { plate: LayoutElement; at: number[]; far: number } | null = null;
-    const sized = new Set<string>();
-    for (const plate of places) {
-      if (plate === null) continue;
-      const [wide, high] = [plate.box![W]!, plate.box![H]!];
-      if (sized.has(`${wide} ${high}`)) continue;
-      sized.add(`${wide} ${high}`);
-      const xs = [left, right - wide, ...solid.flatMap((b) => [b[X]! + b[W]! + gap, b[X]! - gap - wide])];
-      const ys = [kept, floor - high, ...solid.flatMap((b) => [b[Y]! + b[H]! + gap, b[Y]! - gap - high])];
-      for (const y of ys) for (const x of xs) {
-        const at = [x, y, wide, high];
-        if (covers(at) === null || near(at)) continue;
-        if (best === null || far(at) < best.far - HAIR) best = { plate, at, far: far(at) };
+    /** Every room of the page for a plate of a named place's size: against a thing or a margin, at each of its sides. */
+    const rooms = function* (): Generator<{ plate: LayoutElement; at: number[] }> {
+      const sized = new Set<string>();
+      for (const plate of places) {
+        if (plate === null) continue;
+        const [wide, high] = [plate.box![W]!, plate.box![H]!];
+        if (sized.has(`${wide} ${high}`)) continue;
+        sized.add(`${wide} ${high}`);
+        const xs = [left, right - wide, ...solid.flatMap((b) => [b[X]! + b[W]! + gap, b[X]! - gap - wide])];
+        const ys = [kept, floor - high, ...solid.flatMap((b) => [b[Y]! + b[H]! + gap, b[Y]! - gap - high])];
+        for (const y of ys) for (const x of xs) yield { plate, at: [x, y, wide, high] };
       }
+    };
+    let best: { plate: LayoutElement; at: number[]; far: number } | null = null;
+    for (const { plate, at } of rooms()) {
+      if (covers(at) === null || near(at)) continue;
+      if (best === null || far(at) < best.far - HAIR) best = { plate, at, far: far(at) };
     }
     if (best !== null) { best.plate.box = best.at; elements.push(best.plate); return; }
     const least = named.reduce<(typeof named)[number] | null>((low, place) => (low === null || place.covered[0] < low.covered[0] || (place.covered[0] === low.covered[0] && place.covered[1] < low.covered[1] - HAIR) ? place : low), null);
-    if (least !== null) elements.push(least.plate);
+    if (least !== null) { elements.push(least.plate); return; }
+    // No named place holds (each lies on a control or past a margin: a column that scrolls, under a banner, at the widest text):
+    // the room of the page that covers least, a `gap` from every control and word where one is such, the nearest the column of those.
+    const things = nearOf([...controls, ...lettering, ...others]);
+    let last: { plate: LayoutElement; at: number[]; rank: number[] } | null = null;
+    for (const { plate, at } of rooms()) {
+      const covered = covers(at);
+      if (covered === null) continue;
+      const rank = [Number(things(at)), covered[0], covered[1], far(at)];
+      // The first measure of the four that differs tells which is the lesser.
+      const was = last?.rank ?? rank;
+      const turn = rank.findIndex((much, i) => Math.abs(much - was[i]!) > HAIR);
+      if (last === null || rank[turn]! < was[turn]!) last = { plate, at, rank };
+    }
+    if (last !== null) { last.plate.box = last.at; elements.push(last.plate); }
   };
-  const next = boxOnPage(elements, (el) => controlled(el, UPGRADES));
-  if (next === null) return;
-  const step = next[Y]! - select[Y]! - select[H]!;
+  // The step the column keeps between LEVEL SELECT and UPGRADES, by their own boxes (in a list that scrolls the two move as one).
+  const [first, next] = [LEVEL_SELECT, UPGRADES].map((control) => boxOnPage(elements, (el) => controlled(el, control)));
+  if (first === null || first === undefined || next === null || next === undefined) return;
+  const step = next[Y]! - first[Y]! - first[H]!;
   const across = (box: number[]): boolean => box[X]! < select[X]! + select[W]! && select[X]! < box[X]! + box[W]!;
   const low = Math.max(...controls.filter(across).map((box) => box[Y]! + box[H]!));
   const column = [select[X]!, top[Y]!, select[W]!, low - top[Y]!];
@@ -500,6 +576,9 @@ function layNotice(elements: LayoutElement[], said: Said, from?: Pick<BindContex
     stand([...rooms.map(([x, wide]) => lay(x!, wide!, foot)), ...rooms.map(([x, wide]) => middle(lay(x!, wide!, foot)))], column, step);
     return;
   }
+  // The foot of the column's highest control: in a list that scrolls, of what the list shows of it at its top.
+  const head = COLUMN.map((control) => boxOnPage(elements, (el) => controlled(el, control))).filter((box): box is number[] => box !== null).reduce<number[] | null>((high, box) => (high === null || box[Y]! < high[Y]! ? box : high), null);
+  const headFoot = head === null ? top[Y]! + top[H]! : Math.min(Math.max(head[Y]! + head[H]!, top[Y]!), top[Y]! + top[H]!);
   const widths = [...new Set([Math.min(tip[W]!, select[W]!), select[W]!])];
   const mid = (wide: number): number => select[X]! + (select[W]! - wide) / HALF;
   const past = select[X]! + select[W]! + step;
@@ -511,7 +590,7 @@ function layNotice(elements: LayoutElement[], said: Said, from?: Pick<BindContex
     // Beside the column's foot, past its end: its foot on the foot of that lowest control, growing up; then as wide as the page leaves past the column.
     ...[tip[W]!, right - past].map((wide) => lay(past, wide, low, false, true)),
     // Beside the top of the column: its foot on the foot of the column's highest control, growing up; then as wide as the page leaves there.
-    ...[tip[W]!, right - top[X]! - top[W]! - step].map((wide) => lay(top[X]! + top[W]! + step, wide, top[Y]! + top[H]!, false, true)),
+    ...[tip[W]!, right - top[X]! - top[W]! - step].map((wide) => lay(top[X]! + top[W]! + step, wide, headFoot, false, true)),
   ], column, step);
 }
 
@@ -535,6 +614,7 @@ export function viewOf(account: Kept, was?: MainView): MainView {
   const victory = (account.pending ?? [])[0];
   return {
     gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null,
+    ...(account.run === UNREADABLE ? { unread: true as const } : {}),
     ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
     fresh: holdsNew(account),
     ...(rideOf(account) === undefined ? {} : { ride: rideOf(account)! }),

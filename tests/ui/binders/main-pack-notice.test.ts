@@ -45,6 +45,11 @@ const [NONE, ONE] = [[].length, [SCREEN].length];
 const TIP = 'tooltip';
 const FILES = carried(SCREEN).filter((c) => !c.moment.includes(TIP));
 const REST: MainView = { gold: NONE, open: openLevel(emptyKept()), run: false, doors: [], tip: null };
+/** The reason line of a ride the build cannot read, by its key in the data's text: the dark card alone holds it (row O2618). */
+const UNREAD_REASON = 'menu.resume.incompatible';
+const holdsWord = (elements: readonly LayoutElement[], key: string): boolean => elements.some((el) => el.text_key === key || holdsWord(el.children ?? [], key));
+/** The view of a Main at rest a file is bound with: the dark card's file by the view that asks for it (the card is the Resume card's control only then). */
+const restOf = (c: Carried): MainView => (holdsWord(c.file.elements, UNREAD_REASON) ? { ...REST, run: true, unread: true } : REST);
 const NOTICES: Said[] = [NOTICE_ADDED, NOTICE_REMOVED].flatMap((key) => [A, B, LONG].map((id) => ({ key, vars: { pack: pack(id).name } })));
 const saidBy = (notice: Said): string => words(notice.key, notice.vars);
 /** The title's lettering: the one thing of words a notice may cover (the game's name as art, no line a player is told). */
@@ -80,6 +85,14 @@ function freeRoom(plate: Rect, things: Rect[], pictures: Rect[], controls: Rect[
   return xs.some((x) => ys.some((y) => !solid.some((b) => laps({ x: b.x - gap, y: b.y - gap, width: b.width + gap + gap, height: b.height + gap + gap }, { x, y, width: plate.width, height: plate.height }))));
 }
 const isText = (item: Item, said: string): boolean => item.kind === 'text' && item.text === said;
+/** What a window shows of a box: the part of it inside the window; null where none is. */
+function shown(box: Rect, pane: Rect | undefined): Rect | null {
+  if (pane === undefined) return box;
+  const [x, y] = [Math.max(box.x, pane.x), Math.max(box.y, pane.y)];
+  const [width, height] = [Math.min(box.x + box.width, pane.x + pane.width) - x, Math.min(box.y + box.height, pane.y + pane.height) - y];
+  return width > NONE && height > NONE ? { x, y, width, height } : null;
+}
+const isRect = (box: Rect | null): box is Rect => box !== null;
 
 describe('the packs\' notice on Main (row O206; PACKS.md l.170)', () => {
   // The plate is fitted to its words by the widths' table: until it has come the binder lays the model's own measures.
@@ -88,16 +101,21 @@ describe('the packs\' notice on Main (row O206; PACKS.md l.170)', () => {
   it('(1) to (3) on every file of Main that is no lock tip\'s, and under a receipt where the file holds the Resume card: the words once on a plate inside the page, over no control and no word, the controls as they stood; over the title\'s lettering and (5) on the rider\'s picture only where the page holds no free room', () => {
     let seen = NONE, cases = NONE; const faults: string[] = []; const onRider = new Set<string>(); const onLogo = new Set<string>(); let [ridden, lettered] = [NONE, NONE];
     for (const c of FILES) {
-      const held = bound(c, REST).page.controls.map((control) => control.id);
-      const views: MainView[] = [REST, ...(held.includes(RESUME_CARD) ? [{ ...REST, receipt: RECEIPT }] : [])];
+      const rest = restOf(c);
+      const held = bound(c, rest).page.controls.map((control) => control.id);
+      // A receipt stands in the room of the gold card alone: beside a ride kept, read or not, none is shown.
+      const views: MainView[] = [rest, ...(held.includes(RESUME_CARD) && !rest.run ? [{ ...rest, receipt: RECEIPT }] : [])];
       for (const view of views) {
         const { page: before, elements } = bound(c, view);
         const pageBox = before.items[NONE]!.rect;
         const unit = pageBox.width / elements[NONE]!.box![W]!;
         const tops = [...(elements[NONE]!.children ?? []), ...elements.slice(ONE)].filter((el) => el.box !== undefined && el.hidden !== true);
         const pictures = tops.filter((el) => el.picture !== undefined).map((el) => onPage(el.box!, unit));
-        const things = [...tops.filter((el) => el.picture === undefined).map((el) => onPage(el.box!, unit)), ...before.controls.map((control) => control.drawn)];
-        const controls = before.controls.map((control) => control.drawn);
+        // What a player sees: a control held by a list that scrolls is there by the part of it the list shows (the column of the sideways phone
+        // under the dark card), and every word by what is shown of it: the judge holds a word that stands out of its holder's box (the NEW badge) too.
+        const controls = before.controls.map((control) => shown(control.drawn, before.scrolls.find((list) => list.name === control.list)?.rect)).filter(isRect);
+        const read = before.items.flatMap((item) => (item.kind === 'text' ? [shown(item.rect, item.clip)] : [])).filter(isRect);
+        const things = [...tops.filter((el) => el.picture === undefined).map((el) => onPage(el.box!, unit)), ...controls, ...read];
         const [select, next] = [LEVEL_SELECT, UPGRADES].map((id) => before.controls.find((control) => control.id === id)!.drawn);
         const step = next!.y - select!.y - select!.height;
         expect(step, `${c.name}: UPGRADES stands under LEVEL SELECT`).toBeGreaterThan(NONE);

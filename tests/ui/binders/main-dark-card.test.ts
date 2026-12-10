@@ -130,10 +130,14 @@ describe('Main with a ride kept that this build cannot read (O2618; SCREENS-menu
       const card = cardOf(elements);
       expect(card, windowName(w)).not.toBeNull();
       expect(keysIn(card), windowName(w)).toEqual([HEADING, REASON].sort());
-      const reasonOf = (from: LayoutElement | null): LayoutElement | undefined => [...seen(from?.children ?? [])].find((kid) => kid.text_key === REASON);
-      const asked = reasonOf(cardOf(planOf(w).file.elements))!.icon;
-      expect(asked, windowName(w)).toBeDefined();
-      expect(reasonOf(card)?.icon, windowName(w)).toBe(asked);
+      // The `warning` icon stands before the reason line, or, where the reason is long, before the heading's word (the
+      // planning's own card, screens/_title_parts.py `dead_card`, P2C-191 (c): so on the sideways phone at the widest
+      // text). Changed by the binder's owner at the cure (Dec 10, 2026): the first form of this clause asked it of the
+      // reason line in every window, which the planning's card does not hold there. One icon, on one of the two words.
+      const iconsOf = (from: LayoutElement | null): (string | null)[] => [HEADING, REASON].map((key) => [...seen(from?.children ?? [])].find((kid) => kid.text_key === key)?.icon ?? null);
+      const asked = iconsOf(cardOf(planOf(w).file.elements));
+      expect(asked.filter((icon) => icon !== null).length, windowName(w)).toBe([REASON].length);
+      expect(iconsOf(card), windowName(w)).toEqual(asked);
     }
   });
 
