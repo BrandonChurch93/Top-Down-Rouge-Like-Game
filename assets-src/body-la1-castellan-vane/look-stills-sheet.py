@@ -278,8 +278,8 @@ def main(which='look'):
     where = []
     for window, w in per_window.items():
         pers = sorted({round(t['pxPerL'], 1) for _, _, _, fs in w['clips'] for t in fs})
-        zooms = sorted({t['zoom'] for _, _, _, fs in w['clips'] for t in fs if t['zoom']})
-        where.append(f"{w['word']} {w['W']}x{w['H']}, drawn at {' and '.join(str(p) for p in pers)} px a L" + (f" (the rules' camera stands back by {' and '.join(str(z) for z in zooms)})" if zooms and zooms != [1] else ''))
+        zooms = sorted({round(t['zoom'], 3) for _, _, _, fs in w['clips'] for t in fs if t['zoom']})
+        where.append(f"{w['word']} {w['W']}x{w['H']}, drawn at {' and '.join(str(p) for p in pers)} px a L" + (f" (the rules' camera stands back by {' and '.join(f'{z:.3g}' for z in zooms)})" if zooms and zooms != [1] else ''))
     passed = [f"{word(t['key'])} of {cl['name']} ({w['word']}) {t['ticksPassedForAFlash']}" for w in per_window.values() for cl, _, _, fs in w['clips'] for t in fs if t['ticksPassedForAFlash']]
     met = [f"{word(t['key'])} of {cl['name']} ({w['word']})" for w in per_window.values() for cl, _, _, fs in w['clips'] for t in fs if t['cellMeetsTheWindowsEdge']]
     lack = sorted({k for w in per_window.values() for k in w['lacking']})
