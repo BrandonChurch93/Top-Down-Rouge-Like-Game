@@ -1,0 +1,45 @@
+{
+ "_note": "Made by pipeline/compose/hand_names.py from the planning's one type scale (research/round7/compose/dk/shapes.py); never edited by hand. Sizes at Text size 100%, in the layout's unit, largest rung first; the floor is the size of the card's own words.",
+ "roles": {
+  "floor": "small",
+  "rungs": [
+   "name_l",
+   "name"
+  ]
+ },
+ "scales": {
+  "name": true,
+  "name_l": true,
+  "small": true
+ },
+ "shapes": {
+  "computer": {
+   "floor": 26,
+   "rungs": [
+    42,
+    42
+   ]
+  },
+  "ipad": {
+   "floor": 18,
+   "rungs": [
+    30,
+    22
+   ]
+  },
+  "sideways_phone": {
+   "floor": 14,
+   "rungs": [
+    21,
+    16
+   ]
+  },
+  "upright_phone": {
+   "floor": 14,
+   "rungs": [
+    21,
+    16
+   ]
+  }
+ }
+}
