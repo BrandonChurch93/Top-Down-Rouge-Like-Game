@@ -275,6 +275,18 @@ export interface WorldItem {
    */
   readonly turnFrom?: number | undefined;
   /**
+   * kind rider: the tick a whole swing to the gait he is in would have begun for his wings to stand where
+   * they stand now (the lead's ruling R54 of Dec 9, 2026; the scene builder's words of 4:40 PM MT; the
+   * knight's painter's name). He stands where his item's `speed` is 0, else he rides. On a step of the
+   * rules `now` where that differs from the step before, with `N` the swing's ticks, read by the scene
+   * from the rider's rig, nought where the rig names none: `p` is `N` where none was told before, else the
+   * lesser of `N` and `now - gaitFrom`; then `gaitFrom = now - (N - p)`, as `turnFrom` counts a flip.
+   * Absent until he first sets off. Earlier by the gate's ticks the world has stood since, as `sweepAt`
+   * is. The same under every word of Flashing and of Reduce Motion. No rule reads it. On every other
+   * kind it is absent.
+   */
+  readonly gaitFrom?: number | undefined;
+  /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
    * for the length of its leaving and no longer, beneath every danger mark as every solid is, with `t` the
