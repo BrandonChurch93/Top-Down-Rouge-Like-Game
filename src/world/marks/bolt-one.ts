@@ -67,9 +67,6 @@ interface Read { readonly all: readonly (Piece | null)[]; readonly own: number; 
 /** An even line on a circle (even): how far the circle's middle lies from the middle of a piece, in L (no end to it on a straight line), and the tangent of half the bend of every joint. */
 interface Even { readonly apothem: number; readonly tan: number }
 
-/** WorldItem.boltGround as the item carries it, whatever it is (read, `ground`). */
-const groundOf = (it: WorldItem): unknown => (it as { readonly boltGround?: unknown }).boltGround;
-
 /**
  * The line an item is a piece of, or null where it is no piece of a line this file can read: a card that is
  * no round-ended lane, a list that is no list of three places or more, each a number, or a piece whose two
@@ -81,9 +78,8 @@ const groundOf = (it: WorldItem): unknown => (it as { readonly boltGround?: unkn
  * the list's places less one"): a number that is no whole number from the count over to the pieces of the
  * list is no word, and the line begins at the count over. To undo: the one test of bolt-told.test.ts that
  * names it.
- * READ BY ITS NAME OFF THE ITEM (groundOf): the word stands in the contract's sha named above and not yet
- * in the src/contracts/world.ts of this tree; once a main brings it under this head, `it.boltGround` reads
- * the same thing and the cast can go.
+ * READ AS THE ITEM'S OWN WORD (MARKS 208): main 817cc4b7 holds the word in src/contracts/world.ts under this
+ * head, so the cast it was read through while no main held it is gone (tests/world/marks/own-words.test.ts).
  */
 function read(it: WorldItem, card: Card): Read | null {
   if (card.kind !== 'lane' || card.square) return null;
@@ -119,7 +115,7 @@ function read(it: WorldItem, card: Card): Read | null {
   if (!me) return null;
   const count: unknown = it.boltOver;
   const over = typeof count === 'number' && Number.isInteger(count) && count >= 0 && count <= pieces ? count : 0;
-  const ground = groundOf(it);
+  const ground: unknown = it.boltGround;
   const begin = typeof ground === 'number' && Number.isInteger(ground) && ground >= over && ground <= pieces ? ground : over;
   return { all, own, me, r, over: begin, even: even(path, all) };
 }

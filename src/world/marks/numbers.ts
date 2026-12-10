@@ -4,7 +4,7 @@
 // (kit/REQUESTS.md R31). What stands only in research/round6/tools/mark_paint.py (the shockwave's law, the
 // band's material, the cue's arcs, the ring's ticks) and what is measured off an approved picture stays
 // below once each, as a PICK with its file and line.
-import { kitCardNumber, kitNumber, planTable, proseNumber, settingFlag, settingNumber, settingWord, views } from '../../data/index';
+import { kitCardNumber, kitNumber, planTable, proseNumber, rosters, settingFlag, settingNumber, settingOfLand, settingWord, views } from '../../data/index';
 
 /** The four colours of a danger palette (GAME-PLAN-settings.md l.195 on, the table `danger_mark_palette`). */
 export interface DangerPalette {
@@ -1221,12 +1221,12 @@ export function chevronStep(p: number): number {
 //   `asTrack`, `inGame`: THE LEVER. While `inGame` is false a Bolt line by its plain word wears today's band
 //     (way B's, as every lane), and the track is asked by its name alone, `word.asTrack` (the sheet's page
 //     hands it by hand; no builder writes it). Set true, every Bolt line's tell wears the track.
-//   `ghost`, `ghostOf`: the faint stretch's strength, l.155: "`bolt_track_ghost_strength`, a start value for
-//     each land: 0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5". THE DATA DOES NOT HOLD THE
-//     NAME (src/data/settings.json has `bolt_lit_surround_L` and no `bolt_track_ghost_strength`): the plan's
-//     two numbers stand here once, by the plan's line, until the data names them (one line for
-//     kit/REQUESTS.md). No item and no sink names the land to a mark's painter today (see LAND_DUST above):
-//     the painter asks with no land and lays `ghost`; LA5's 0.65 is held and laid nowhere yet.
+//   The faint stretch's strength, l.155: "`bolt_track_ghost_strength`, a start value for each land: 0.50 on
+//     LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5". THE DATA HOLDS THE NAME (src/data/settings.json,
+//     a value a land; MARKS 208, the keeper's row O2422): no strength is typed here, trackGhost (below)
+//     reads the land's by the data's reader. No item and no sink names the land to a mark's painter today
+//     (see LAND_DUST above): the painter asks with no land and lays the strength the most lands share
+//     (PICK 93); LA5's own is read and laid nowhere yet.
 //   The lit stretch at the tell's first frame: none (the chosen picture: "The first moment, before any part
 //     is bright"); from then on it is the capsule from the shooter's end to the tell's share of the track's
 //     length, so its first sight is a disk of the track's width at the shooter's end (l.154: "lit at full
@@ -1235,8 +1235,6 @@ export const TRACK = {
   word: 'boltLine',
   asTrack: 'track',
   inGame: false,
-  ghost: 0.5,
-  ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
 } as const;
 
 // THE BOLT OF SEVERAL PIECES AS ONE LINE (bolt-one.ts; the keeper's row O1841, "the warning of a bent bolt of
@@ -1310,10 +1308,34 @@ export function trackSurroundL(): number {
   return (trackSurround ??= settingNumber('bolt_lit_surround_L'));
 }
 
-/** The faint stretch's strength on a land (`LA1` to `LA8`): its own where the plan names one, else `TRACK.ghost`. Never a throw. */
+/** The data's name of the faint stretch's strength, a value a land (game-plan/GAME-PLAN-settings.md l.155). */
+const TRACK_GHOST = 'bolt_track_ghost_strength';
+let trackGhosts: { readonly of: ReadonlyMap<string, number>; readonly most: number } | undefined;
+/**
+ * The data's strengths of the faint stretch, read once: `of`, each land's of the rosters by its code; `most`,
+ * the strength the most lands share (of two that share alike the fainter), which is laid where no land is
+ * told (PICK 93: the plan gives the faint stretch no strength without a land, and the painter is told none
+ * today; the strength of seven lands of eight is the one a Bolt most often wears).
+ */
+function trackGhostsOf(): { readonly of: ReadonlyMap<string, number>; readonly most: number } {
+  if (trackGhosts) return trackGhosts;
+  const of = new Map<string, number>();
+  const shared = new Map<number, number>();
+  for (const land of rosters) {
+    const own = settingOfLand(TRACK_GHOST, land.code);
+    of.set(land.code, own);
+    shared.set(own, (shared.get(own) ?? 0) + 1);
+  }
+  let most = NaN;
+  let lands = 0;
+  for (const [strength, count] of shared) if (count > lands || (count === lands && strength < most)) [most, lands] = [strength, count];
+  return (trackGhosts = { of, most });
+}
+
+/** The faint stretch's strength on a land (its code, `LA1` to `LA8`): the data's own for it; with no land told, or none the data names, the strength the most lands share. Never a throw for the land asked. */
 export function trackGhost(land?: string): number {
-  const own = typeof land === 'string' && Object.prototype.hasOwnProperty.call(TRACK.ghostOf, land) ? TRACK.ghostOf[land] : undefined;
-  return typeof own === 'number' && own > 0 && own <= 1 ? own : TRACK.ghost;
+  const all = trackGhostsOf();
+  return (typeof land === 'string' ? all.of.get(land) : undefined) ?? all.most;
 }
 
 // A SWEPT CONE'S EDGE (Castellan Vane's V1 Gate Sweep and V5 Banner Reversal; the mapper's row O1474, the

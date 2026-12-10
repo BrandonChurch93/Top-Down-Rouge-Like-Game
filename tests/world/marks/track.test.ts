@@ -32,8 +32,14 @@
 // The last test asks a share that is no number of the WHOLE mark: it found that every mark's wash then had
 // no strength (paint.ts, paintDanger: now the tell's first frame); no edit of this file after the red but
 // this note.
+// RESTATED AT MARKS 208 (Dec 10, 2026; the keeper's row O2422, "TRACK.ghost onto the data's reader"): the data
+// holds the name now (src/data/settings.json, `bolt_track_ghost_strength`, a value a land; its reader
+// src/data/settings.ts, settingOfLand), so the plan's two numbers stand in numbers.ts no more: TRACK names
+// no strength, and trackGhost reads the land's off the data. One clause restated (the land's strengths);
+// the faint stretch is read at the strength laid where no land is told (faintOf), as before by TRACK.ghost.
+// THE RED of the restated clause on the painter of MARKS 207 over main 817cc4b7: out/work/marks/a15/ghost-red.log.
 import { describe, expect, it, vi } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { rosters, settingNumber, settingOfLand } from '../../../src/data/index';
 import { paintNumbers } from '../../../src/world/marks/index';
 import * as numbers from '../../../src/world/marks/numbers';
 import { reader, type Part } from './raster';
@@ -43,7 +49,9 @@ import type { WorldItem } from '../../../src/contracts/world';
 
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
-interface Track { word: string; asTrack: string; inGame: boolean; ghost: number; ghostOf: Record<string, number> }
+interface Track { word: string; asTrack: string; inGame: boolean }
+/** The data's name of the faint stretch's strength (game-plan/GAME-PLAN-settings.md l.155). */
+const GHOST = 'bolt_track_ghost_strength';
 const N = numbers as unknown as { TRACK?: Track; trackGhost?: (land?: string) => number };
 const T = N.TRACK;
 const n = paintNumbers();
@@ -58,7 +66,8 @@ const need = (): Track => {
   return T!;
 };
 const byName = (t: Track): string => `${t.word}.${t.asTrack}`;
-const faintOf = (parts: readonly Part[], t: Track): Part[] => parts.filter((p) => p.colour === n.palette.bright && p.alpha === t.ghost);
+/** The faint stretch's parts: the pale at the strength laid where no land is told (paint.ts asks with none). `t` is kept for the callers' sake. */
+const faintOf = (parts: readonly Part[], _t: Track): Part[] => parts.filter((p) => p.colour === n.palette.bright && p.alpha === N.trackGhost!());
 const litOf = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.palette.bright && p.alpha === 1);
 const darkOf = (parts: readonly Part[]): Part[] => parts.filter((p) => p.colour === n.edge && p.alpha === 1);
 
@@ -78,16 +87,32 @@ describe('the Bolt\'s track: the numbers and the lever', () => {
     expect(t.inGame).toBe(false);
   });
 
-  it('the faint stretch\'s strength is the plan\'s start value for the land (l.155): 0.50, and 0.65 on LA5; never a throw', () => {
+  it('the faint stretch\'s strength is the DATA\'s for the land (l.155; `bolt_track_ghost_strength`): 0.50, and 0.65 on LA5; numbers.ts types none; with no land told, the strength most lands share; never a throw', () => {
     const t = need();
     expect(N.trackGhost, 'numbers.ts names trackGhost').toBeTypeOf('function');
     const of = N.trackGhost!;
-    expect(t.ghost).toBe(0.5);
+    // No strength stands typed beside the lever: the data holds the name.
+    expect(Object.keys(t).sort()).toEqual(['asTrack', 'inGame', 'word']);
+    // Every land of the rosters: the data's own value, by the data's own reader.
+    expect(rosters.length).toBeGreaterThan(0);
+    const shared = new Map<number, number>();
+    for (const land of rosters) {
+      const own = settingOfLand(GHOST, land.code);
+      expect(of(land.code), land.code).toBe(own);
+      expect(own, land.code).toBeGreaterThan(0);
+      expect(own, land.code).toBeLessThan(1);
+      shared.set(own, (shared.get(own) ?? 0) + 1);
+    }
+    // The plan's line, as it stands today (l.155).
     for (const land of ['LA1', 'LA2', 'LA3', 'LA4', 'LA6', 'LA7', 'LA8']) expect(of(land), land).toBe(0.5);
     expect(of('LA5')).toBe(0.65);
-    expect(of()).toBe(t.ghost);
-    expect(of('no land')).toBe(t.ghost);
-    expect(of('constructor')).toBe(t.ghost);
+    // No land told, or none the data names: the strength the most lands share (the fainter of two that share alike).
+    const most = [...shared.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]![0];
+    expect(most).toBe(0.5);
+    expect(of()).toBe(most);
+    expect(of('no land')).toBe(most);
+    expect(of('constructor')).toBe(most);
+    expect(of('')).toBe(most);
   });
 
   it('a Bolt line by its plain word wears today\'s band: no faint stretch, and the band\'s core', () => {

@@ -41,6 +41,69 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 208: THREE OWED ROWS OF MY OWN, ONE HEAD: THE QUAKE'S TICKS HELD ON THE REAL LOOP IN ALL EIGHT LANDS (a law, green at its first whole run); ROW O2422 CURED (the faint track's strength is the DATA's for the land; numbers.ts types none); THE CAST OF `boltGround` TAKEN OUT (the word stands in main now). MAIN 817cc4b7 MERGED UNDER IT. RED FIRST FOR BOTH CURES. A PLAYER SEES NOTHING NEW.
+
+MY OWN PICK OF THE ROWS (rule 24 (6)); no order of the lead's asks this head. His mp165b (2:38 AM MT, Dec 10) came while it was being built and is the next head (MARKS 209, the look `forkTrail`).
+
+### THE MERGE
+
+- Local merge commit 35b2951e97ce2f948822c7848143b960bd2280b7: parents e93946c2 (MARKS 207) and main 817cc4b7e9933ebde92fd85ac76a8306f95982e7. A merge, no rebase, no force. `git merge -X no-renames`: clean, no conflict. MEASURED: it drew about 377 MB of disk (the keeper's warning said 207 MB). WHY MERGED (the lead's mp42: "only where your order says so or your next piece needs it"): the cure of the cast needs the contract's `boltGround`, which stands in this main and in no main before it.
+- THIS HEAD STANDS ON MAIN 817cc4b7. 9ebb8d3f is under it (by the lead's word). NOT under it (MEASURED by `git merge-base --is-ancestor`): 0cae8056, b92e5fbb, 3979d8be, c79d47f4, 8047cd65.
+- The merge touches no file of src/world/marks or tests/world/marks (MEASURED: `git diff --name-only e93946c2 35b2951e` on the two folders: 0 files).
+
+### PICKS (rule 24 (1)), each with its reason
+
+- PICK 92, THE ORDER OF MY ROWS: the Quake's ride test first, then O2422, then the cast. WHY: the Quake's ticks (MARKS 197) were held on hand-made items alone, and the Breaker's wiring came to a main with 742e171d; a law over what a player meets outweighs two tidy-ups, and all three are small enough for one head.
+- PICK 93, WITH NO LAND TOLD THE FAINT TRACK WEARS THE STRENGTH MOST LANDS SHARE (the fainter where two are shared alike). WHY: the data gives the strength a land (`bolt_track_ghost_strength`: 0.50, and 0.65 on LA5) and no item names its land to the painter yet; before the cure numbers.ts typed 0.5 and 0.65 itself. The painter lays 0.50 as before: no picture changes. To undo: hand `trackGhost` a land.
+- PICK 94, A TEST THAT STEPS A BOSS'S RULES BY `bossFixture(` RIDES THE REAL LOOP AND NAMES THE RIDE'S LIMIT (tests/world/marks/limits.test.ts, `rides`). WHY: my own guard knew two helpers (`rideTo(`, `lordFixture(`) and turned red on the new file, which steps eight lands' fights (about 1.2 s a clause). The other road, the read's limit on a ride, would say a thing that is not so. No other file of the folder calls `bossFixture(` (MEASURED by rg), so no other file changes its limit.
+
+### WHAT IS BUILT
+
+- NEW tests/world/marks/quake-wired.test.ts (33 tests): every land's Breaker by the roles' own fixture, the scene's model ticked beside the rules. Four clauses a land: (1) the tell's listing: one ground item, form tell, the word `ticks`, the whole footprint unmoved, `t` rising by one tick's share, no shot; (2) the painter lays ticks and no fill: rows, outward, inside the band, none in the gap, farther out each tick; the same item without the word wears the fill; (3) the strike: one live item, its sizes the rules' band of the tick, no ticks, the core where the band hurts and not beyond the outset and a hair; (4) no paint beyond the ring wall's face in tell and strike, and the cut is no empty word.
+- src/world/marks/numbers.ts: `TRACK` holds no `ghost` and no `ghostOf`; `trackGhost(land?)` reads `settingOfLand('bolt_track_ghost_strength', ...)` over the rosters once.
+- tests/world/marks/track.test.ts: the clause restated (each roster land's strength is the data's; 0.5 and LA5 0.65; no land: the most shared).
+- src/world/marks/bolt-one.ts: the cast is out; the painter reads `it.boltGround`. tests/world/marks/own-words.test.ts: AHEAD is empty, `boltGround` is a fourth word of WORDS.
+- tests/world/marks/limits.test.ts: `rides` counts `bossFixture(` (PICK 94).
+
+### MEASURES (all MEASURED on my machine unless said)
+
+- RED FIRST, O2422: out/work/marks/a15/ghost-red.log: "1 failed | 18 passed (19)" (2:35 AM); after the cure 19 passed.
+- RED FIRST, the cast: out/work/marks/a15/words-red.log: "1 failed | 6 passed (7)" (2:37 AM); after the cure own-words, bolt-told, bolt-one, bolt-lure: 49 passed.
+- THE NEW LAW'S TEETH: with the scene's word unhooked in my numbers (`word: 'ticks'` made `'ticksX'`, then restored): 24 failed | 9 passed (33). It was green at its first whole run: A HELD LAW, no cure.
+- A RED OF MY OWN ON THE WAY (said, not hidden): the first whole list on the changed tree gave 1 failed | 252 passed (253 files), 1 failed | 4,117 passed (4,118): limits.test.ts on the new file's limit name (out/work/marks/a15/list-first-1-red.log). Cured by PICK 94.
+- BASELINE on the bare merge: tsc exit 0; THE LIST 252 files, 4,083 tests passed; skips PASS; build exit 0, 0 outside addresses.
+- THIS HEAD (out/work/marks/a15/chk3/): tsc exit 0; THE LIST 253 files passed (253), 4,118 tests passed (4,118); skips PASS ("the kept list holds every one"); build exit 0, 0 outside addresses that could be loaded; dist deleted after.
+- `REDUCE_MOTION_BIT` in paint.ts: 9, as before.
+- NOT RUN: the whole `npm test` (the rule); the game's page (no picture changes: see below).
+
+### MANIFEST AND THE STORED RIDES
+
+- BY MY PIECE: NOT MOVED. It touches six files of my two folders and nothing else.
+- BY THE MERGE OF MAIN: MOVED, as main moved them: src/data/MANIFEST.json (38 lines), six files of replays/ and replays/README.md, nine new files under references/ (MEASURED: `git diff --stat e93946c2 35b2951e`).
+- NO NEW STILL OF THE QUAKE IS OWED: `git diff 742e171d HEAD -- src/sim/boss/index.ts src/sim/boss/breaker.ts` is empty (MEASURED).
+
+### WHAT A PLAYER SEES
+
+Nothing new, so no sheet: the test holds what MARKS 197 painted, the faint track lays 0.50 as before and is not in the game (`TRACK.inGame` false), and the bent bolt's line begins where it began.
+
+### NOT HELD, AND A FINDING
+
+- NOT HELD by the wired test: Reduce Motion on the Quake (the fixture rides with it off); Land 7's hole under the Quake (the fixture lays no stone).
+- FINDING (READ and MEASURED while writing the test): a mark cut at the ring wall's face is laid in the cut's own pieces, pale triangles among them, so the test reads ticks on the item less its `paintCut` and holds the wall in a clause of its own.
+
+### MAILS READ WHILE BUILDING, AND WHAT THEY LEAVE OWED
+
+- The contract builder, 2:31 AM (low): he offers a form for O2572's lines if I send one. OWED by me: one mail with the form, after MARKS 209.
+- The boss roles builder (J2), 2:37 AM (low): the Sand-Khan's entry trails stand as grounds under the word `forkTrail` (c8e9b512, not to be fetched before the lead names it).
+- The lead's mp165b, 2:38 AM (high): MARKS 207 read; O2570 waits for the paint; faults 3 and 4 at the landing of 3979d8be; NEW: name a line for the look `forkTrail` to J2. That is MARKS 209.
+
+### LOOKED AT / NOT
+
+LOOKED AT: the four logs of the last chain; the two red logs; the scene's listing of the Quake in a probe of land 1 (tell and strike); `git diff --stat` of the merge. NOT LOOKED AT: any picture (none changes); the 1,197 files the merge brings beyond my folders, the stored rides and the MANIFEST (read at the lead's join).
+
+Clock read 2:48 AM MT, Dec 10, 2026; 9,918 working minutes.
+
+
 ## MARKS 207: ROW O2523 CURED BY ROAD B, AT THE LEAD'S ORDER (mp42): THE EDGES' LISTING OF A MARK ITS OWN CUT PARTS (THE ROOM'S WALL, A HOLE) FOLLOWS THE GROUND'S LAY, SO NO PIXEL OF ITS TWO EDGE LINES STRAYS ANY MORE, FAR FROM A BODY OR BESIDE IT. RED FIRST. ONE HEAD OVER MARKS 206 (5dd5248c). ONE SHEET OF BEFORE AND AFTER AND ONE CLIP, WORKING PICTURES (2:22 AM MT, Dec 10, 2026)
 
 THE ORDER (the lead's mp42, 1:08 AM MT, Dec 10), STATED by him: "MARKS 205 f1b7093ca21b442090cd1c9b31f9fe50723ea810 IS NOT TAKEN: your sheet was looked at by me. The cure is your own road B: the listing follows the grounds lay; a failing test first; ONE head, with a sheet of before and after at the middle of the fade. Faults 2 (the marks edge over the stand-in disc), 3 (the pieces of the Lure Bolt read as beads; the paint of boltPath) and 4 (the joints edge at the mirror) are yours too. MARKS 206 5dd5248c83bed77e29d0a895426f82f67cf59f77 IS READ, with your own list of faults; its sheet and clips are NOT looked at by me yet, my look follows. It lies over f1b7093c, so it is not taken as a head yet: lay the cure of MARKS 205 over it and that ONE head is the one I check."
