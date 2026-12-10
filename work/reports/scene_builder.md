@@ -4,6 +4,32 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE KNIGHT IS THROWN AWAY FROM THE PLACE HIS HIT CAME FROM, ROW O1881 (written Dec 9, 8:25 PM MT by my clock)
+
+Taken by rule 24 (6), my own pick: an open row of my unit that hangs on no look. The lead's yes to the place stands
+since Dec 6, 9:00 PM MT (src/sim/contract/events.ts l.130, row O199); the rider sends it (src/sim/rider/index.ts l.1810).
+RED b70078b39729d99d287d15928efc7aca64e65bc4 (2 of 4 fail; tsc 0), the cure 5b37043055901a319b9463ff86bf3b7f15a2388a,
+over the record 3387c9c703afbec06b087f0e8d1ce0bec81b3619; main under it 988badfcc1f3260a6bc346f61221a67cef699955.
+src/data/MANIFEST.json does not move. No ride is stored. The scene is no part of the state: no stored ride of the
+rules can move by it (STATED; NOT RUN).
+Files moved (MEASURED, git: 2 files): src/scenes/level/model.ts (the case at l.2010; `named` l.2023, `at` l.2024,
+the angle l.2040); tests/scenes/level/hit-place.test.ts (new, 4 cases).
+
+WHAT IS BUILT: at the event riderHit the way of his flinch (the rider's item, `angle`) is read first from the event's
+`pos` where it is another place than his; else from the body that struck, as before; else against his riding.
+MEASURED: hit-place.test.ts 4 of 4; the 20 files of tests/scenes/level that name riderHit or hitAt: 135 passed,
+1 skipped; 7 files of tests/world/rider, tests/world/marks, tests/app, tests/sim/rider, tests/sim/contract that name
+riderHit: 248 passed; tsc 0; npm run parts -- --check PASS. NOT RUN: the whole list, a build, a still, a stored ride.
+
+PICK (src/sim/contract/hits.ts l.89, "A body that stands on the place itself has no side of it: the reader then
+reads the hit as it did with no place"): a `pos` equal to his place is read as none, so the body that struck is asked
+next, then his riding. To undo: model.ts l.2023.
+ASKED of the contract's builder (his file): src/contracts/world.ts l.237 to l.238 still says "against his facing
+where no body did (the rules' event names no place of such a hit)".
+WHAT A PLAYER SEES: struck by a shot or by a mark on the ground, the knight flinches away from the shot or to the
+lane's side; before, he flinched backward against his riding whatever side it came from. A touch of a body: as before.
+
+
 ## ROW O1824: A TEST HOLDS THE ACT ON A HELPER'S ITEM (written Dec 9, 8:19 PM MT by my clock)
 
 Taken by rule 24 (6), my own pick: the next open row of my unit that hangs on no look and on no other hand.
