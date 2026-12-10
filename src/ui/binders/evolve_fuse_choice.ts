@@ -9,6 +9,7 @@ import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { layLights } from '../change-light';
+import { layPlainRule } from '../plain-rule';
 import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
@@ -16,6 +17,8 @@ import { chestOf, itemName } from './chest';
 export const screens = ['evolve_fuse_choice'] as const;
 
 const KEY_TITLE = 'run.chest.choice_title_';
+/** The name the carried files give the hair line over a card's closing line. */
+const RULE = 'rule';
 const KEY_CLOSES = ['run.chest.choice_closes', 'run.chest.choice_closes_both', 'run.chest.choice_closes_fusion', 'run.chest.choice_keeps_fusion'];
 
 /** A change a chest can offer, read from the data by the id of what it makes. */
@@ -115,7 +118,7 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
         inner.hidden = true;
         // The rule that sets the line apart goes with it.
         const before = parts[i - 1];
-        if (inner === el && before !== undefined && before.name === 'rule') before.hidden = true;
+        if (inner === el && before !== undefined && before.name === RULE) before.hidden = true;
       }
     }
   });
@@ -146,6 +149,10 @@ export const bind: Binder = (elements, { state }) => {
     if (again === undefined) { place.set(card.name, at); next += 1; }
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
+    // The rule over the closing line (the look sample's line 146; src/ui/plain-rule.ts): the kit's plain rule in
+    // the place of the file's hair line by code, laid before the line's fate is told so that a rule that goes
+    // with its line goes as the kit's piece too.
+    for (const el of each([card])) if (el.name === RULE) layPlainRule(el);
     bindChange(card, change, state, overlay.choices);
     // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
     // picture the card still shows, so not under a cue's that was taken off above.
