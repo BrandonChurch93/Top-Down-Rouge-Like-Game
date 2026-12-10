@@ -1,5 +1,186 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 110: WRONG FOOT'S "CAN DO" HELD ON THE REAL LOOP (THE OGRE OF LAND 1, THE LAST BOSS OF THE FIRST LEVEL): IT CAN BE DONE, AND A WIDE RIDE DOES NOT DO IT; A TEST, NO CODE OF THE GAME. WITH IT J 109: THE GUARDED READS OF `landRuleCalled` AND `shoveWay` ARE THE CONTRACT'S OWN
+
+WRITTEN 2:58 AM, Dec 10, 2026 MT (the clock read: 02:58:09). THE HEAD: agent/boss-39, this report's commit over
+9ebe8a971 (J 110, the test), over 5e290ce9c (J 109, code), over 30d0d2011 (the merge of main 817cc4b7e, round
+B2 of T62), over 46d66f05a (J 108, in the third round by the lead's line of 1:54 AM). Never rebased, never
+forced. A TURN OF MINE FAILED at about 1:51 AM (the platform stopped the answer; nothing of it reached the
+lead): its work was whole on the head (J 109 committed and pushed, the list run ended, the rides' run
+started); nothing was lost. Carried on from this record by the lead's mail of 1:54 AM.
+
+### WHY THIS PIECE (rule 24, point 6)
+
+Read at the keeper's rev 235 (7a6e7afe on agent/phase2-map, that id alone fetched, read by `git show`, no
+merge): section 2.1 names no row of mine that waits on nothing. O2480 waits on b40708ff in a main (it is not
+under 817cc4b7e; the sha is not in my clone). So I took the next thing of my own unit, as at J 105: the one
+sentence of a signature of mine that a player plays ON PURPOSE and that no test held on the real loop. Of
+the eight Breakers' cards the first land's comes first: the Siege-Breaker Ogre is the last boss of the first
+level (`src/data/levels.json`, LA1.1, "10:00 Breaker"), so a first ride that lasts its ten minutes meets it.
+Until this rev Wrong Foot was held on the boss's fixture alone (tests/sim/boss/breaker.test.ts), where the
+test PLACES the rider round the Ogre tick by tick.
+
+### FOR THE KEEPER: O2365 IS BUILT AND ON MAIN
+
+O2365 (the word `ticks` on the Quake Stomp's hazard) stands in rev 235 as waiting on the contract's
+builder. It is built: J 102, f44e04e00 (the failing test first, 5fadd94b0; held by
+tests/sim/boss/quake-ticks.test.ts), over the contract's 25420c13; MEASURED by ancestry: f44e04e00 is under
+main 817cc4b7e. The row may close on its sha.
+
+### WHAT THE HEAD HOLDS OVER 46d66f05a
+
+- 30d0d2011: the merge of main 817cc4b7e (round B2 of T62). No conflict in my folders (MEASURED: `git show
+  --cc` of the merge shows no hunk under src/sim/boss or tests/sim/boss).
+- J 109, 5e290ce9c (2 files): `src/sim/boss/index.ts` reads `ctx.modules.rider.shoveWay?.(...)` and
+  `ctx.modules.enemies.landRuleCalled?.(...)` by the contract's own optional words (src/sim/contract/
+  modules.ts; the contract's 3b201c97, in main 817cc4b7e): the frame's two local types and the two casts are
+  gone. No behaviour changes. `tests/sim/boss/giant-call-seam.test.ts` sets the method by the contract's
+  name and type. This was the second line of J 108's NOT DONE.
+- J 110, 9ebe8a971 (1 file, new): `tests/sim/boss/wrong-foot-can-do.test.ts` (326 lines, read by
+  `grep -c ""`), 22 tests. No file of src/ moves; no row of tests/tools/skips.list.ts.
+- `src/data/MANIFEST.json` does NOT move. Stored rides moved over J 108: 0 (J 109 changes no behaviour; J 110
+  is a test).
+
+### THE CARD (game-plan/boss-cards/LA1-borderland-keep.md l.38 to l.40)
+
+"if the Ogre has to turn more than `ogre.wrongfoot_turn_deg` = 90 degrees within `ogre.wrongfoot_window_s`
+= 1.0 s while it is resting or in a recovery that is not open, its boots cross ... open for
+`ogre.wrongfoot_open_s` = 1.8 s ... It happens at most once per loop." "Can do: after a Charge or a Smash,
+ride a tight pass close past its shoulder, or circle it within about 2 L ... Passing at 1.5 L at riding
+speed sweeps about 106 degrees in 1.0 s, so a close pass works and a wide one does not." "Never: it never
+trips during a tell, a strike or an opening".
+
+### THE RIDE
+
+Every Ogre's fight of the data (LA1.1 fight 1, LA1.3 fight 0, and the stronger form's LA1.5 fight 2, LA1.8
+fight 1, LA1.10 fight 1), both seeds of the bed, on every real module (createSim on buildModules), the clock
+set to the fight's second. The knight is steered by the test and kept alive; the Ogre's health is written
+full each step so that the fight lasts six loops. Two knights who differ by ONE distance:
+
+- both ride out of a mark of the Ogre's they stand in by the shortest of sixteen ways and wait clear of it
+  until it is spent, reading a mark as a player does (a lane is its card's rectangle; a Quake is left by its
+  gap alone, ENEMIES-bosses.md l.280 "the gap is the way out"; no place in the Ogre's body or beyond the
+  ring's wall is a way out);
+- with no mark standing both ride to the Ogre and circle it. THE CLOSE KNIGHT keeps 1.53 L from its middle:
+  0.6 of the distance at which a circle ridden at `knight_ride_speed_L_s` sweeps exactly the trip's turn in
+  the trip's window (2.55 L, worked from the three settings; the share is the test's). THE WIDE KNIGHT keeps
+  3.82 L (1.5 of it).
+
+### THE RESULT: NO FAULT. THE PLAY CAN BE DONE ON THE REAL LOOP; THE WIDE RIDE DOES NOT DO IT
+
+MEASURED (the `READING` lines of the test, equal by `diff` over two runs of the final file):
+
+| fight | seed | close: trips in 6 loops | loop missed | close: hits | wide: trips | wide: hits |
+|---|---|---|---|---|---|---|
+| LA1.1 fight 1 | 20261202 | 6 | none | none | 0 | none |
+| LA1.1 fight 1 | 20261203 | 5 | loop 1 | none | 0 | none |
+| LA1.3 fight 0 | 20261202 | 6 | none | none | 0 | none |
+| LA1.3 fight 0 | 20261203 | 5 | loop 3 | none | 0 | B1 1 |
+| LA1.5 fight 2, stronger | 20261202 | 6 | none | none | 0 | none |
+| LA1.5 fight 2, stronger | 20261203 | 6 | none | none | 0 | none |
+| LA1.8 fight 1, stronger | 20261202 | 6 | none | none | 0 | none |
+| LA1.8 fight 1, stronger | 20261203 | 6 | none | none | 0 | none |
+| LA1.10 fight 1, stronger | 20261202 | 6 | none | B2 1 | 0 | B1 1 |
+| LA1.10 fight 1, stronger | 20261203 | 6 | none | none | 0 | none |
+
+- THE CLOSE KNIGHT: 58 trips in 60 loops. Every trip fell in a rest (43 after a Smash, 11 after a Charge, 2
+  after a Quake, 2 with no attack named by the frame), none in a tell, a strike or an opening, never two in
+  a loop; the Ogre stood open in the trip's pose 108 ticks a trip (1.8 s), every time. His distance from the
+  Ogre's middle at the trip: 1.25 to 1.65 L (the Ogre walks at him while it rests). He was hit once in ten
+  rides (an Overhead Smash on LA1.10).
+- THE WIDE KNIGHT: 0 trips in 60 loops, in every ride. He was within 2.55 L of the Ogre on 10 to 103 of the
+  558 to 1092 steps a ride on which the frame watched him (the Ogre walks at him) and it did not trip.
+- The Ogre against the close knight plays Charge, Smash, Quake (B1 5 to 8, B2 5 or 6, B3 5 or 6 a ride);
+  against the wide knight the Smash is out of range and a second Charge stands in (B1 8 to 14, B2 0 to 3):
+  the kit's own rule (ENEMIES-bosses.md l.253).
+
+HELD by the test: for the close knight, on every fight and seed: the ride ends by its six loops; he trips
+the Ogre in more than half of them; no two trips in one loop; each trip from a rest or a recovery, not
+open; the open ticks are the trips times `ogre.wrongfoot_open_s`. For the wide knight: no trip, no tick
+open in the trip's pose. PRINTED, not held: the counts above.
+
+THE TEST BITES (two throwaways in src/sim/boss/breaker-la1.ts, each put back; `git status` clean after):
+with the trip never given, the ten close rides fail and the ten wide pass (10 failed, 12 passed); with half
+the turn enough to trip, the ten wide rides fail and the ten close pass (10 failed, 12 passed).
+
+### WHAT THE FIRST DRAFTS OF THE KNIGHT TAUGHT (the test's own faults, cured in the test; no fault of the game)
+
+- A knight who rides out of a Quake's mark "by the shortest way" rides INWARD, against the Ogre's body
+  (inside 1 L the band does not strike, and he cannot stand there: body 0.60 L and his own 0.36 L), and was
+  hit by nearly every Quake. The card says it: "there is no room against the Ogre for a rider to stand
+  clear of the band; the gap is the way out" (l.280). The knight now reads it so.
+- A knight who rides OUTWARD from the Quake meets the ring's wall inside the band's path and is hit there.
+  Same line of the card ("out to the ring wall"). The knight now counts no place beyond the wall.
+- The real rider speeds up from a stand (MEASURED on the steps the first draft turned round on: 0.0267 L a
+  step against the ride's 0.0667): a knight who takes a slow step for a stopped one turns round for nothing.
+  The knight now turns only after six steps with less than a tenth of a stride each.
+
+### WHAT A PLAYER MEETS
+
+Nothing changes in the game. What is now held where a player rides it: in the first land, a player who
+circles the Ogre close after its Charge or its Smash trips it in nearly every loop and gets 1.8 s open; a
+player who circles wide never does.
+
+### MEASURED (niced, one at a time; each run ended whole: its `ENDED` line read)
+
+ON J 109's TREE (5e290ce9c):
+
+- `npx tsc --noEmit`: exit 0. The three files of the seam (tests/sim/contract/land-rule-called.test.ts,
+  tests/sim/boss/giant-call-seam.test.ts, tests/sim/boss/over.test.ts): 3 files, 12 passed, 0 failed
+  (/tmp/q16/j109-two.log).
+- THE LIST (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract
+  tests/sim/enemies/told-blows.test.ts tests/capture/players-ride.test.ts tests/tools/skips.test.ts
+  tests/world/marks tests/scenes/level`, /tmp/q16/list-5.log): 804 files; 799 passed, 0 failed, 5 skipped;
+  10781 passed, 0 failed, 134 skipped, 10 todo; 2263.64 s. The 17 that failed at J 108 are gone: main
+  817cc4b7e holds the rides stored anew.
+- THE RIDES, THE SOUND AND THE BED (`nice npx vitest run tests/bots tests/capture tests/sound
+  tests/sim/integration`, /tmp/q16/bots-5.log): 200 files; 200 passed, 0 failed; 2731 passed, 0 failed,
+  37 skipped, 4 todo; 2980.06 s. Begun on 5e290ce9c; while it ran, the new test file of J 110 was written
+  in tests/sim/boss, a folder this run does not read.
+
+ON THE FINAL TREE (this report's commit):
+
+- `nice npx vitest run tests/sim/boss/wrong-foot-can-do.test.ts`: 1 file; 22 passed, 0 failed; 18.73 s. Run
+  twice on the final code: the `READING` lines of the two runs are equal by `diff`. After those runs two
+  line numbers of a comment were set right (l.283 to l.284 of ENEMIES-bosses.md, twice; no code), in this
+  report's commit; the folder's run below is on that file.
+- `nice npx vitest run tests/sim/boss tests/tools/skips.test.ts` (/tmp/q17/folder-1.log): 325 files; 320
+  passed, 0 failed, 5 skipped; 5381 passed, 0 failed, 131 skipped, 10 todo; 900.11 s.
+- NOT RUN ON THE FINAL TREE (a test file of my folder alone moved over J 109): the wider list and the rides.
+  Their figures on J 109's tree stand above.
+- `npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0 (dist: 1010 files, 159804141 bytes).
+  `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0, PASS, 161 rows
+  (boss_builder 16). `node tools/picks.mjs --check`: exit 1 as before; of my files it names
+  src/sim/boss/breaker-la8.ts 1 (l.139; J 104's, not yet in a main) and src/sim/boss/index.ts 1 (l.1123 in
+  the code, l.1084 in the file): the pick of rule 3's reckoning in the way-out check, itself unchanged; the
+  comment under it is the one J 109 reworded (OWED to THE CONTRACT'S OWN).
+- Free space after the runs: 4,185 MB (`df -m /tmp`).
+- The whole `npm test` was not run (the lead's rule of Dec 6).
+- A SLIP, PUT BACK: I ran `node tools/clock.mjs` to read the time; it wrote kit/CLOCK.json, the lead's
+  file. Put back by `git checkout -- kit/CLOCK.json` at once; never committed. The times of this report are
+  read by `date`.
+
+### MAIL OF THE NIGHT, NOTED (no row taken)
+
+- The keeper, 2:56 AM (rev 237): one new row under me, O2594, NOT OWED now: a helper asked on the ring's
+  wall where a solid of the field stands is born off the wall, inside the ring; named my seam by the
+  enemies' builder at land 3's ask, latent, not red on the join (his word). Not read by me yet; it opens on
+  one line of mine or the lead's.
+
+### PICKS
+
+None new in src/. The test names its own limits as limits (the two shares, six loops, sixteen ways, when
+the knight counts himself stopped).
+
+### NOT DONE
+
+- The card's straight "tight pass" is not ridden apart: the circle is the card's other wording, and after a
+  Charge the knight's ride to his circle is a pass.
+- The other six Breakers' "Can do" lines (lands 2 to 7) on the real loop: not read for this rev. Land 8's is
+  J 105 and J 107.
+- The roles' doubles (the Bombardier, one of the Runner): their owner's, as at J 108.
+- `quakeGaps` to the names of b40708ff (O2480): waits on a main, as before.
+
 ## J 108: ONE STRETCH OF OPEN HELD ON EVERY TICK OF THE BOSS'S FIXTURE (THE REST OF en20 / O2473): A GUARD IN `tick`, TWO MORE DOUBLES OF MINE FOUND AND CURED AT THE SOURCE (THE ETTIN'S QUARREL, THE TITAN'S DRUM), THE ROLES' (THE BOMBARDIER, ONE OF THE RUNNER) NAMED TO THEIR OWNER
 
 WRITTEN 12:30 AM, Dec 10, 2026 MT (the clock read: 00:30:38). THE HEAD: agent/boss-39, this report's commit over

@@ -21,7 +21,7 @@
 // HIS WAY, the cards' words and no more:
 //  - while a mark of the Ogre's stands he rides out of it by the shortest of sixteen ways if he stands in
 //    it, and waits clear of it until it is spent. He reads a mark as a player does: a lane is its card's
-//    rectangle; a Quake is left by its gap alone (ENEMIES-bosses.md l.280 "the gap is the way out", l.283
+//    rectangle; a Quake is left by its gap alone (ENEMIES-bosses.md l.280 "the gap is the way out", l.284
 //    "ride round the Ogre to the gap"); no place in the Ogre's body or beyond the ring's wall is a way out;
 //  - with no mark standing ("after a Charge or a Smash") he rides to the Ogre and circles it at one distance
 //    from its middle. THE CLOSE KNIGHT keeps at CLOSE_SHARE of the distance at which a circle ridden at
@@ -208,7 +208,7 @@ function ride(where: Where, seed: number, share: number): Reading {
      * the Ogre's body, not beyond the ring's wall, and clear of each mark. A lane is its card's rectangle,
      * which its mark carries (lane.ts): the shape is a stand-in inside it. A Quake (the mark's word `ticks`)
      * is read as the card words it, "the gap is the way out" (ENEMIES-bosses.md l.280; "What the rider does:
-     * ride round the Ogre to the gap", l.283): he is clear of it only in its gap, whatever the band's place.
+     * ride round the Ogre to the gap", l.284): he is clear of it only in its gap, whatever the band's place.
      */
     const ring = fight.ring;
     const clear = (q: Vec): boolean => {
