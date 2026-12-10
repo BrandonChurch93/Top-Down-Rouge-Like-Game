@@ -9,6 +9,7 @@ import { each, kids, named } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import type { Step } from '../road';
+import { layClear } from './g2/prompt-clear';
 import { viewIn } from './g2/view';
 
 export const screens = ['remap_keys'] as const;
@@ -275,4 +276,6 @@ export const bind: Binder = (elements, ctx) => {
   const view = viewIn<RemapView>(ctx);
   if (view !== undefined) show(elements, view, ctx);
   for (const { action, slots } of rowsOn(elements)) slots.forEach((slot, i) => { slot.control = slotControl(action, i); });
+  // The listening prompt stands clear of the head of the list dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).
+  layClear(elements, ctx.file);
 };

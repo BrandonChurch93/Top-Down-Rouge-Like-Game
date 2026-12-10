@@ -11,6 +11,7 @@ import type { Composed } from '../own-words';
 import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
+import { layClear } from './g2/prompt-clear';
 import { layCells, layLines, topIn } from './g2/row-lines';
 import { STAT_PLATE } from '../strip-words';
 
@@ -288,5 +289,7 @@ const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
  */
 export const bind: Binder = (elements, ctx) => {
   bindPaused(elements, ctx);
+  // A prompt over the Pause stands clear of the head of the Pause dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).
+  layClear(elements, ctx.file);
   layPointedRules(elements);
 };

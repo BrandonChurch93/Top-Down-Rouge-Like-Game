@@ -28,6 +28,12 @@
 //  - a prompt over the Pause, and the listening prompt, lie over TWO dims (the page under the Pause, then the
 //    Pause): the prompt is what stands over the LAST dim, and the head is of what stands under it;
 //  - a dim is told by its mark whatever it names (the files write `true` on a menu and a word in a ride).
+// AND THE PROMPT STAYS IN THE DESIGN BOX of its family (src/data/ui/rules.json `shapes.design_box`, in which every
+// carried prompt stands): it moves by the lap or by the room the design box leaves under it, the lesser. So:
+//  (1') a lap is left only where no room is left: the prompt's lowest thing then stands on the design box's foot,
+//       and what is left is the file's lap less the room the file had;
+//  (2') the length every thing of the prompt moves is that lesser one;
+//  (3') no thing of the prompt stands under the design box's foot.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Binder } from '../../../src/ui/bind';
 import * as buy from '../../../src/ui/binders/buy_confirm';
@@ -36,6 +42,7 @@ import * as refund from '../../../src/ui/binders/refund_confirm';
 import * as remap from '../../../src/ui/binders/remap_keys';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
+import { designBox } from '../../../src/ui/window-rule';
 import { G2_READS_FILES_MS, boundOf, carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -115,6 +122,10 @@ interface Read {
   /** The buttons over the dim that are not of the prompt's things, and what of the prompt stands outside the window. */
   strays: string[]; outside: string[];
   footAt: number; windowFoot: number;
+  /** The room the design box of the file's family left under the prompt's lowest thing as the file lays it, and the lesser of it and the lap. */
+  room: number; by: number;
+  /** How far the prompt's lowest thing stands over the design box's foot once bound; under nought where it stands under it. */
+  spare: number;
 }
 const READ: Read[] = [];
 const UNTOLD: string[] = [];
@@ -137,7 +148,11 @@ describe('a prompt\'s seal does not stand on the head of the panel dimmed under 
         const own = over.filter(({ el }) => inside(el.box!, panel));
         const down = ({ el, i }: { el: LayoutElement; i: number }): { name: string; by: number } => ({ name: el.name, by: (now[i]!.box?.[Y] ?? Number.NaN) - el.box![Y]! });
         const things = placed(own.map(({ i }) => now[i]!));
+        const design = designBox(of.file.shape);
+        const designFoot = design.y + design.height;
+        const room = Math.max(NONE, designFoot - Math.max(...placed(own.map(({ el }) => el)).map((p) => foot(p.box))));
         READ.push({
+          room, by: Math.min(file.lap, room), spare: designFoot - Math.max(...things.map((p) => foot(p.box))),
           where, file: of.name, window: `${of.family}${of.size}`,
           lap: file.lap, word: file.word, left: bound.lap,
           moved: own.map(down), others: over.filter(({ el }) => !inside(el.box!, panel)).map(down),
@@ -162,21 +177,27 @@ describe('a prompt\'s seal does not stand on the head of the panel dimmed under 
     expect(lapped.length).toBeLessThan(READ.length);
   });
 
-  it('bound, no seal of a prompt laps the word or the rule of the head of the panel dimmed under it', () => {
+  it('bound, no seal of a prompt laps the word or the rule of the head of the panel dimmed under it, but where the design box leaves the prompt no room: there it stands on the design box\'s foot and what is left is the lap less the room', () => {
     const on = READ.filter((r) => r.left > HAIR);
-    console.log(`prompt-over-head: bound, ${on.length} of ${READ.length} files lay a prompt's seal on a dimmed head${on.slice(NONE, SHOWN).map((r) => `\n  ${r.where}: ${r.left.toFixed(ONE)} units`).join('')}`);
-    expect(on.slice(NONE, SHOWN).map((r) => `${r.where}: ${r.left.toFixed(ONE)} units`)).toEqual([]);
+    // A lap left with room still under the prompt, or one that is not the file's lap less its room, is a fault.
+    const wrong = on.filter((r) => r.spare > HAIR || !(Math.abs(r.left - (r.lap - r.room)) < HAIR));
+    const cleared = READ.filter((r) => r.lap > HAIR && r.left <= HAIR);
+    console.log(`prompt-over-head: bound, ${cleared.length} of the ${READ.filter((r) => r.lap > HAIR).length} files that lay a seal on a dimmed head stand clear of it; ${on.length} of ${READ.length} files keep a part of the lap, each on the design box's foot:${on.map((r) => `\n  ${r.where}: ${r.left.toFixed(ONE)} units left of ${r.lap.toFixed(ONE)}, the room was ${r.room.toFixed(ONE)}`).join('')}`);
+    expect(wrong.slice(NONE, SHOWN).map((r) => `${r.where}: ${r.left.toFixed(ONE)} units left of ${r.lap.toFixed(ONE)}, the room was ${r.room.toFixed(ONE)}, ${r.spare.toFixed(ONE)} still under it`)).toEqual([]);
+    expect(cleared.length).toBeGreaterThan(on.length);
   });
 
-  it('the prompt moves whole and by the lap alone: the panel and all the file lays in it stand lower by the file\'s own lap, on the file\'s own rows where nothing laps, and what else stands over the dim stands on its row', () => {
-    const off = READ.filter((r) => r.reshaped || r.moved.some((m) => !(Math.abs(m.by - r.lap) < HAIR)) || r.others.some((m) => !(Math.abs(m.by) < HAIR)));
+  it('the prompt moves whole and by the lap alone, or by the room where that is less: the panel and all the file lays in it stand lower by one length, on the file\'s own rows where nothing laps, and what else stands over the dim stands on its row', () => {
+    const off = READ.filter((r) => r.reshaped || r.moved.some((m) => !(Math.abs(m.by - r.by) < HAIR)) || r.others.some((m) => !(Math.abs(m.by) < HAIR)));
     const still = READ.filter((r) => r.lap <= HAIR);
     const down = READ.filter((r) => r.lap > HAIR && !off.includes(r));
-    console.log(`prompt-over-head: ${down.length} prompts stand lower by their file's lap (${down.map((r) => `${r.file} ${r.lap.toFixed(ONE)}`).join(', ')}); ${still.filter((r) => !off.includes(r)).length} of ${still.length} files where nothing laps lay every thing over the dim on the file's own row; ${off.length} files do neither`);
-    expect(off.slice(NONE, SHOWN).map((r) => `${r.where}: the lap ${r.lap.toFixed(ONE)}, moved ${[...new Set(r.moved.map((m) => m.by.toFixed(ONE)))].join(' and ')}, others ${[...new Set(r.others.map((m) => m.by.toFixed(ONE)))].join(' and ')}${r.reshaped ? ', the panel reshaped' : ''}`)).toEqual([]);
+    console.log(`prompt-over-head: ${down.length} prompts stand lower by their file's lap or their room (${down.map((r) => `${r.file} ${r.by.toFixed(ONE)}`).join(', ')}); ${still.filter((r) => !off.includes(r)).length} of ${still.length} files where nothing laps lay every thing over the dim on the file's own row; ${off.length} files do neither`);
+    expect(off.slice(NONE, SHOWN).map((r) => `${r.where}: the lap ${r.lap.toFixed(ONE)}, the room ${r.room.toFixed(ONE)}, moved ${[...new Set(r.moved.map((m) => m.by.toFixed(ONE)))].join(' and ')}, others ${[...new Set(r.others.map((m) => m.by.toFixed(ONE)))].join(' and ')}${r.reshaped ? ', the panel reshaped' : ''}`)).toEqual([]);
   });
 
-  it('the prompt whole, its buttons with it, stands inside the window in every window at every Text size', () => {
+  it('the prompt whole, its buttons with it, stands inside the window and over the foot of its family\'s design box in every window at every Text size', () => {
+    const under = READ.filter((r) => r.spare < -HAIR);
+    expect(under.slice(NONE, SHOWN).map((r) => `${r.where}: ${(-r.spare).toFixed(ONE)} units under the design box's foot`)).toEqual([]);
     const out = READ.filter((r) => r.outside.length > NONE);
     const lowest = READ.reduce((a, b) => (b.windowFoot - b.footAt < a.windowFoot - a.footAt ? b : a));
     console.log(`prompt-over-head: ${out.length} of ${READ.length} prompts hold a thing outside the window; the least room under a prompt: ${(lowest.windowFoot - lowest.footAt).toFixed(ONE)} units of ${lowest.windowFoot.toFixed(ONE)} (${lowest.where})`);
