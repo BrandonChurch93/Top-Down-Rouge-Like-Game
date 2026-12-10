@@ -5,6 +5,44 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 125'S ONE STILL THAT DID NOT MOVE IS READ: THE CARRY'S OWN LAYOUT LEAVES THE TWO TRIGGER CAPS OUT THERE (written 2:02 AM MT by the clock, Dec 10, 2026); words alone, nothing built
+
+Of the cap's sixteen pairs of KIT 125 (agent/world-kit-w3 b3df8abe, `assets-src/ui-kit/proof/KIT 125 W3 cap.trigger.wide, the script's table of the sixteen pairs.tsv`) one was the same before and after the cut, 0 differing px: store/focus_tab_stock_buy on the sideways phone at Text 150. I wrote "why UNKNOWN". IT IS KNOWN NOW, MEASURED by reading the carried layouts of this head with a script of mine (not kept):
+- src/ui/layouts/store/focus_tab_stock_buy_sideways_phone_t150.json holds NO element of part `cap.trigger.wide`. Its row of hints holds three caps: "cap LB" and "cap RB" (cap.bumper) and "cap B" (cap.round). The same moment at Text 100 and at Text 125 on the sideways phone holds five: LB, RB, "cap LT" and "cap RT" (cap.trigger.wide), B.
+- Counted over every layout of the Store by family (files that hold the part, of the family's files): the computer 1 of 30 at each text size; the iPad 2 of 30; the upright phone 2 of 30, 2 of 31, 2 of 31; the sideways phone 2 of 30 at Text 100, 2 of 30 at Text 125, 0 OF 30 AT TEXT 150. Loadout, Outfitter, Stable and Remap keys hold it in every family at every text size.
+- So the still could not move: the picture is not drawn there. No fault of the cut and none of the kit.
+WHAT IS NOT KNOWN: why the carry leaves LT and RT out of the Store's hints at Text 150 on the sideways phone (room, by my guess; no line read says it). WHETHER IT IS A FAULT is not mine to say: the layouts are the carry's, byte for byte (the lead, Dec 6), and a fault of lay is cured by a rule of the composer. One line for the lead in my next mail. Not of the first ten minutes: the Store, with a controller, at the largest text, on a phone held sideways.
+
+
+## KIT 130, A SHEET AND A QUESTION, NOTHING BUILT: icon.arrow AND icon.plus, THE TWO ROWS BY CODE THAT NO WORD KEEPS (O1712, what is left of it) (written 1:59 AM MT by the clock, Dec 10, 2026); branch agent/world-kit-glyphs over 7f11d16a (KIT 129 and its block of the 28)
+
+FIRST LINES. (1) Nothing of the kit moves: no row, no pack, no test; a script and its sheet in my folder, and this block. `node pipeline/art/ui_kit.base_table.mjs --check` was run on KIT 129's measured sha and is not run again here: no file it reads moves. (2) WHICH MAIN: the old c0a13e39; 817cc4b7 is not under it.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHY THIS ROW, my pick of the open rows (the lead's kt26: "your next open row by your own pick"): it needs no fetch, no build, no generated picture and none of panel.frame's takes; and it is what stands between the parts tool's count and two more screens (parts/SCREENS.md as I left it at KIT 120b: built 44 of 47, and 2 not built by by-code rows alone, resume_panel and codex_armoury, by icon.arrow and icon.plus, which the lead's ruling on the five did not name; STATED from my block of KIT 120b, the tool not run again now).
+
+THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - icon.arrow and icon.plus drawn by code as the game draws them today, four windows, not judged, nothing built - 2124x1458.png` (671,297 B, sha256 fc3555883fc1ecd1b1bb329f4d01262fcfc9b1fbb081e9575c05aeed3c393712). Script: assets-src/ui-kit/proof_glyphs.py (its head holds the commands). The two glyphs as the game's own painter draws them, served from the source at Text 100, in the Armoury's recipe row (codex_armoury/sections_scrolled) in the four windows, each px of a still a whole square of sheet px. No two states stand side by side: nothing is compared, so no proof of a difference is owed. MEASURED by the script: in the register both are kind `glyph` with NO status; icon.plus is named 78 times in 66 carried layouts, icon.arrow 102 times in 90; drawn 28 px tall on the computer (1920 x 1080), 40 on the iPad (2048 x 1536), 60 on both phones.
+
+WHAT I SEE ON IT (my look, STATED): both read at once in all four windows, cream strokes with round ends on the dark floor, the weight of the words beside them; no softness, they are strokes and not a picture. In codex_armoury/early and later_reveal_recipe on the upright phone the recipe row is the last in sight of a scrolled column and the column's edge cuts the glyphs and the tiles alike: the lay of a scrolled list, not a fault of the glyph; the sheet uses sections_scrolled, where they stand whole. On the Resume card's open mark (resume_panel, two moments) no arrow is seen in the four stills of resume_panel/incompatible: the panel lies over the card.
+
+QUESTION TO THE LEAD, MY PICK YES: icon.arrow and icon.plus are KEPT AS DRAWN BY CODE, as the five (KIT 120b): on his yes I add the two names to `KEPT_BY_CODE` of pipeline/art/ui_kit.mjs with his words and their hour as `ruled`, red first; the keeper's tool then counts resume_panel and codex_armoury by them no more. NOT BUILT before his word: the status says "kept by the lead" and quotes him, and I write nothing I cannot show.
+
+O2292 IS NOT OPEN, A SLIP OF MINE in two mails of this night ("next: O2292"): the comment line was set right by 4b942f97c on Dec 9 (MEASURED: under 5600b358 and under fe702a5d by ancestry; on main 817cc4b7 l.41 still reads "ended by End the run", read by gh api). It closes when a round lands 5600b358.
+
+A SLIP OF MINE, 1:52 AM MT: I typed `node tests/world/kit/stills.mjs --help` to read its flags; the tool knows no such flag and began its whole work, which builds the page: a build under 1,600 MB free, against the lead's word. MEASURED: free space fell from 1,107 to 953 MB (dist/, 154 MB, ignored by git, no file of the repo); I stopped it within a minute and removed dist/: 1,107 MB again, the tree clean. The stills of this sheet were made after, with `--source`, which builds nothing, and are deleted (out/work/k130).
+
+MEASURED on ec83d03a (this block's first commit), 1:59 AM MT, three files one at a time, nothing beside: tests/no-clock.test.ts 2 passed, tests/engine-math.test.ts 14 passed, tests/world/kit/ui_kit.proof.test.ts 2 passed (the one test of mine that reads the proof folder). NOT RUN for this rev: the other tests, tsc, the build, the marks: no other file a test reads moves. MEASURED: `git diff --no-renames --name-only 7f11d16a HEAD` names the script, the sheet and this report alone.
+
+MY 23 ROWS OF work/OWED.md AT MAIN 817cc4b7, WHAT I FOUND BY READING THEM (for the keeper; ancestry MEASURED in my clone, the rest STATED):
+- O1446: its cure's commits 9f1d3910 (KIT 37) and 78c68ade (the painter's swap) are under the old main c0a13e39. What it left unheld (a bar's moving end, a fill drawn part clear) is the painter's side.
+- O2292: cured, above. O2007: the cut to the widest draw is KIT 122 (e13a32b7), under fe702a5d, not under main.
+- O1712: the five kept (31f07c9c under 5600b358); the two of this block left.
+- O1401 and O2051: assets-src/ui-kit/BASE-TABLE.md on this head says 52 files drawn larger than cut in some window, 32 in a judged window; the worst in a judged window are plates' and strips' caps on the upright phone (strip.parchment 2.81, pill.dark.plain.h160 2.70, plate.note 2.63). A cure is a picture painted larger, a working picture each; none made (the lead: "nothing is made again for its own sake"; Phase 3's look list).
+- O1905: the rows of ASSETS.md are the lead's pen now (his word); not mine to turn.
+- The others I did not read anew.
+
+
 ## KIT 129, THE 28 OTHER FILES ON THE TAKEN SHA fe702a5d, ASKED BY THE LEAD (his kt27, 1:48 AM MT; written 1:50 AM MT by the clock, Dec 10, 2026); this block alone lies over the taken sha, which stays fe702a5db99c6cc9d3e39ad728d1140d977e5176
 
 MEASURED ALONE on fe702a5db99c6cc9d3e39ad728d1140d977e5176, 1:45 AM to 1:50 AM MT, nothing beside it on my machine, one file at a time, 1,107 MB free after, the tree clean after: the 28 files of assets-src/ui-kit/join/others.txt: 28 files, 438 passed, 2 failed, 3 skipped, 0 expected fail. 26 files green whole; tests/ui/boxed-plates.test.ts 3 skipped of 3; tests/ui/binders/codex_bestiary.test.ts 2 failed, 33 passed of 35.
