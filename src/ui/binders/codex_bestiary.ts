@@ -965,8 +965,15 @@ export function besidePage(land: LayoutFile, body: LayoutFile): LayoutFile {
 /**
  * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the page of the
  * body it opens (`bestiaryMoment`), with the boxes of that body's own words at the height they need. Until
- * the save exists the account is otherwise Save A. A file whose body that account has not met (the elite's,
- * the lord's and the land rule's pages) is a moment the app cannot reach with it: it stays as composed.
+ * the save exists the account is otherwise Save A. With nothing opened the view is laid on every file whose page
+ * is a plain body's, met or not: the grid of the computer and of the iPad holds a body's page beside it, and an
+ * account that has not met that body is laid there all the same, the purse and the tally its own and the page
+ * veiled as the lock's detail (`veil`; LR487 point 30 with LR514: a body not met keeps its dark tile and says
+ * no name). PICK (rule 24, Dec 10, 2026, on the scaffold builder's find of 9:08 AM MT): the veiled page rather
+ * than no page, because the file's pane is composed with a page in it and `veil` is the one look of a body not
+ * met that the lists already hold. Only a file whose page is of another kind than the view's (the elite's, the
+ * lord's and the land rule's pages, for an account that has not met their body) is a moment no view of the
+ * road stands on (tests/ui/binders/codex-account.test.ts walks every view): it stays as composed.
  */
 const bindView: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
@@ -976,7 +983,7 @@ const bindView: Binder = (elements, ctx) => {
   const opened = given?.opened ?? entry;
   // The window's page in wide tiles, another moment's file of the screen: asked for when a land's page needs it, and the screen is laid again when it has come.
   const wide = (): LayoutElement[] | null => ctx.sibling?.(LAND_PAGES.lesson)?.elements ?? null;
-  if (given !== undefined && (opened === null || (entry !== null && (given.met.includes(opened) || given.opened !== undefined) && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file, wide); return; }
+  if (given !== undefined && (opened === null || (entry !== null && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file, wide); return; }
   const view = shownView();
   if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file, wide);
 };
