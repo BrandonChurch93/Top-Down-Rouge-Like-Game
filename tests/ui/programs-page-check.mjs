@@ -42,13 +42,15 @@
 //   --steps   how many steps of the ride; without it the whole ride
 //   --every   a picture every so many steps; without it every step, as a player's page draws
 //   --net     `judged`: a file asked of the net inside the ride is a fault; without it, or `told`, it is told
+//             (the files of the next level's groups, fetched ahead, are told either way and are no fault)
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page
 // (the recorder, the judge, the naming) is tests/ui/programs-made.mjs, held by tests/ui/programs-made.test.ts.
 // Last line: `programs: PASS` or `programs: FAIL`; exit code 0 only on PASS.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, leastOf, SMALL_SIDE } from './programs-made.mjs';
+import { openTs } from '../../tools/load-ts.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, leastOf, SMALL_SIDE, ASSETS_DIR, aheadFiles, aheadOf, packOfLevel } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
@@ -61,6 +63,7 @@ const CHUNK = 1000;
 const AFTER_END = 3;
 const REPLAYS = 'replays';
 const ENDING = '.json';
+const PACK_LIST = 'pack.json';
 
 const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object');
 const asked = arg('window', windows[0][0]);
@@ -77,6 +80,22 @@ const PATH = arg('file', null);
 const RIDE = PATH ?? arg('ride', rides[0]);
 // The page takes a ride by its name under its own replays/, or as the file's object.
 const GIVEN = PATH === null ? RIDE : JSON.parse(readFileSync(at(PATH), 'utf8'));
+// THE FILES FETCHED AHEAD (the lead's ruling of Dec 10, 2026, 9:53 AM MT): inside a level the door asks the net for the
+// sheets of the groups the next level shows and this one does not (src/world/index.ts `ahead`); those files, by the
+// ride's own level and the built page's own pack, are told inside a ride and are no fault. Every other file is.
+const LEVEL = (PATH === null ? JSON.parse(readFileSync(at('dist', REPLAYS, `${RIDE}${ENDING}`), 'utf8')) : GIVEN).start?.level ?? null;
+const AHEAD = await (async () => {
+  if (typeof LEVEL !== 'string') return [];
+  const pack = packOfLevel(LEVEL);
+  if (!existsSync(at('dist', ASSETS_DIR, pack, PACK_LIST))) return [];
+  const json = JSON.parse(readFileSync(at('dist', ASSETS_DIR, pack, PACK_LIST), 'utf8'));
+  const ts = await openTs();
+  try {
+    const { groupsOf, levelAfter } = await ts.load('src/world/sheets/levels.ts');
+    const next = levelAfter(LEVEL);
+    return aheadFiles(pack, json.sheets, groupsOf(json, LEVEL), next === null ? null : groupsOf(json, next));
+  } finally { await ts.close(); }
+})();
 const site = await serveDist();
 const { browser, version, drawing } = await launch({ gpu: GPU });
 // The card as the browser itself names it, asked on an empty page of its own (no context of the game's is touched).
@@ -93,6 +112,7 @@ const card = await (async () => {
 })();
 tell(`the card as the browser names it: ${card ?? 'none (the browser gave no drawing context)'}; drawing asked for: ${drawing}`);
 if (GPU && softwareCard(card)) tell('--gpu was asked for and the browser gave a SOFTWARE card: this machine has no other; every time below is the software card\'s');
+tell(`the ride's own level ${LEVEL ?? 'unnamed'}: ${AHEAD.length} file${AHEAD.length === 1 ? '' : 's'} of the next level's groups may be fetched ahead inside it`);
 tell(`the built page of dist/, ${version ?? 'the machine\'s browser'}; the ride ${RIDE}; a picture every ${EVERY === 1 ? 'step' : `${EVERY} steps`}; the window's small copy ${SIDE} px the longer side`);
 
 async function ride(name) {
@@ -211,8 +231,11 @@ async function ride(name) {
     say(files.inside.length === 0, `${name}: ${files.inside.length === 0 ? 'no texture from a picture file is sent to the card inside the ride' : `${files.inside.length} texture${files.inside.length === 1 ? '' : 's'} from picture files, ${megabytes(bytesOf(files.inside))}, sent to the card inside the ride`}`);
     // Told, and a fault only where the net is judged (--net=judged).
     const sayNet = (ok, text) => (NET_JUDGED ? say(ok, text) : tell(`${text}${ok ? '' : ' (TOLD, NOT JUDGED: --net=judged makes it a fault)'}`));
-    for (const row of net.inside) sayNet(false, `${name}: ASKED OF THE NET INSIDE THE RIDE: ${lineOfAsk(row)}`);
-    sayNet(net.inside.length === 0, `${name}: ${net.inside.length === 0 ? 'no file is asked of the net inside the ride' : `${net.inside.length} file${net.inside.length === 1 ? '' : 's'}, ${bytesOf(net.inside)} bytes, asked of the net inside the ride`}`);
+    const { ahead, faults: strays } = aheadOf(net.inside, AHEAD);
+    for (const row of ahead) tell(`${name}: fetched ahead of the next level inside the ride (allowed): ${lineOfAsk(row)}`);
+    for (const row of strays) sayNet(false, `${name}: ASKED OF THE NET INSIDE THE RIDE: ${lineOfAsk(row)}`);
+    const letBy = ahead.length === 0 ? '' : ` but the ${ahead.length} of the next level's groups fetched ahead, ${bytesOf(ahead)} bytes`;
+    sayNet(strays.length === 0, `${name}: ${strays.length === 0 ? `no file is asked of the net inside the ride${letBy}` : `${strays.length} file${strays.length === 1 ? '' : 's'}, ${bytesOf(strays)} bytes, asked of the net inside the ride${letBy}`}`);
     for (const p of judged.inside) {
       say(false, `${name}: MADE INSIDE THE RIDE: ${lineOf(list, list.indexOf(p))}`);
       const timed = timeAt(times, p.step);

@@ -553,6 +553,10 @@ describe('the files fetched ahead of the next level, inside a ride', () => {
     expect(guard.aheadFiles('p9', sheets, null, null)).toEqual([]);
   });
 
+  it('a level that loads its pack whole (its own groups null) leaves nothing to fetch ahead: none', () => {
+    expect(guard.aheadFiles('p9', sheets, null, ['one', 'two'])).toEqual([]);
+  });
+
   it('a file of the next level\'s groups asked inside the ride is fetched ahead: told, no fault', () => {
     const row = asked(FIRST_STEP + 3, at(`${dir}p9-2.webp`));
     expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, ['one'], ['two']))).toEqual({ ahead: [row], faults: [] });

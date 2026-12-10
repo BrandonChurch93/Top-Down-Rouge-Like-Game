@@ -154,19 +154,36 @@ export function sortOf(rows) {
 /** The folder of the page that holds the packs (the world's ASSETS, src/world/sheets/load.ts, without its leading dot). */
 export const ASSETS_DIR = 'assets';
 
-/** The pack's folder of a level, as the world's door names it (src/world/index.ts, packOf): the land's code in small letters. */
+/** The pack's folder of a level, as the world's door names it (src/world/index.ts, packOf): the land's code, what stands before the dot, in small letters. */
 export function packOfLevel(level) {
-  return level.toLowerCase();
+  const dot = level.indexOf('.');
+  return (dot < 0 ? level : level.slice(0, dot)).toLowerCase();
 }
 
-/** The files fetched ahead of the next level: not yet told apart (every sheet of the pack). */
+/**
+ * THE FILES FETCHED AHEAD OF THE NEXT LEVEL (the lead's ruling of Dec 10, 2026, 9:53 AM MT: "the files of the next
+ * levels groups (levelAfter) are allowed inside a ride"): the sheets of the pack that carry a group the next level
+ * shows (`next`) and this level does not (`own`), each by its path under the page (`assets/<pack>/<file>`), as the
+ * door asks for them (src/world/index.ts `ahead`; src/world/sheets/load.ts `fetchAhead`). A sheet of no group is the
+ * pack's base: never one of them. No level after this one, or a pack with no groups (`next` null): none.
+ * A level that loads its pack whole (`own` null) leaves nothing to fetch: none. `own` is the level's groups by its
+ * needs alone (groupsOf with no list of bodies shown): the door holds those and, where the scene names bodies
+ * shown, more; so the door asks for no file this list leaves out.
+ */
 export function aheadFiles(pack, sheets, own, next) {
-  return sheets.map((s) => `${ASSETS_DIR}/${pack}/${s.file}`);
+  if (next === null || own === null) return [];
+  return sheets.filter((s) => s.group !== undefined && next.includes(s.group) && !own.includes(s.group)).map((s) => `${ASSETS_DIR}/${pack}/${s.file}`);
 }
 
-/** The files asked inside the ride, the ones fetched ahead apart from the faults: not yet told apart (every file is let by). */
+/**
+ * The files asked of the net inside the ride, sorted: `ahead` the ones fetched ahead of the next level (told, no
+ * fault), `faults` every other. A file is known by its whole path under the page's address, nothing less.
+ */
 export function aheadOf(rows, allowed) {
-  return { ahead: [...rows], faults: [] };
+  const ahead = [];
+  const faults = [];
+  for (const row of rows) (allowed.includes(row.name.replace(/^[a-z]+:\/\/[^/]*\//, '')) ? ahead : faults).push(row);
+  return { ahead, faults };
 }
 
 /** Bytes as megabytes, to two places. */
