@@ -51,14 +51,14 @@ def main():
         px, py = (m['knight'] if m['kind'] == 'ring' else m['at'])
         mx = W / 2 + (px - cam['x']) * per
         my = H / 2 + (py - cam['y']) * H / cam['h']
-        side = 2 * (m['last'] + PAST) * per if m['kind'] == 'ring' else SHATTER_CELL * per
+        side = 2 * (m['last'] + PAST) * per if m['kind'] == 'ring' else m.get('cell', SHATTER_CELL) * per   # a group of shatters names its own cell (shatter_moments.mjs)
         side = int(min(round(side), W, H))
         x0 = min(max(int(round(mx - side / 2)), 0), W - side)
         y0 = min(max(int(round(my - side / 2)), 0), H - side)
         cut = im.crop((x0, y0, x0 + side, y0 + side))
         name = f"{window}-{m['asked']}.png"
         cut.save(os.path.join(ROOT, out, name))
-        cells.append({**{k: v for k, v in m.items() if k != 'view'}, 'file': name, 'window': [W, H], 'per': per, 'cut': [x0, y0, side, side], 'middle': [mx - x0, my - y0],
+        cells.append({**{k: v for k, v in m.items() if k != 'view'}, 'file': name, 'window': [W, H], 'per': per, 'perY': H / cam['h'], 'cut': [x0, y0, side, side], 'middle': [mx - x0, my - y0],
                       # the page's own word on the state it stood in at this still: two pages are set side by side only on one hash
                       'hash': still_of[m['show']]['run'].get('hash'), 'replaySha256': still_of[m['show']].get('replaySha256'),
                       'sha256': hashlib.sha256(cut.tobytes()).hexdigest()})

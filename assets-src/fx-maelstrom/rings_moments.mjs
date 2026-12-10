@@ -30,7 +30,7 @@ try {
   const io = { read: (file) => readFileSync(at(file), 'utf8') };
   const bots = await rules.load(BOTS);
   const { SceneModel } = await rules.load('src/scenes/level/model.ts');
-  const { isKnight } = await rules.load('src/scenes/level/kinds.ts');
+  const { isKnight, MAELSTROM_SHATTER } = await rules.load('src/scenes/level/kinds.ts');
   const start0 = await windowStart(rules, cfg, windowName);
   const score = bots.readCardScore(io.read(bots.MODEL_FILE)).value;
   const recipes = bots.readRecipes(io.read(bots.SYSTEMS_FILE), io.read(bots.BUILD_FILE), bots.weaponIdsByName(data)).value;
@@ -67,7 +67,15 @@ try {
       ring.last = steps; ring.most = Math.max(ring.most, s.shape.rOuter); ring.at[steps] = { inner: s.shape.rInner, outer: s.shape.rOuter };
       rings.set(s.id, ring);
     }
-    for (const e of events) if (e.weapon === weapon && e.beat === 'shatter') shatters.push({ step: steps, x: e.pos.x, y: e.pos.y });
+    // each shatter with the rules' own tick of its beat and the world's tick after this step, and what the scene
+    // lists of it a step (the item's own share of its life, at the tick's end): shatter_moments.mjs reads the age from these
+    for (const e of events) if (e.weapon === weapon && e.beat === MAELSTROM_SHATTER) shatters.push({ step: steps, tick: e.tick, now: state.clock.tick, x: e.pos.x, y: e.pos.y, listed: {} });
+    for (const it of list) {
+      if (it.kind !== 'shape' || it.look !== weapon || it.state !== MAELSTROM_SHATTER) continue;
+      const of = shatters.filter((s) => s.tick === it.stateSince && s.x === it.x && s.y === it.y);
+      if (of.length !== 1) throw new Error(`rings moments: step ${steps}: a listed shatter is the show of ${of.length} beats`);
+      of[0].listed[steps] = it.t;
+    }
   }
   const all = [...rings.values()];
   const open = (from, to) => { for (let s = from; s <= to; s++) if (!track[s - 1] || track[s - 1].covered) return false; return true; };
@@ -95,7 +103,7 @@ try {
     if (show > steps || !open(s.step, show) || (taken.length && show - taken[taken.length - 1].show < APART)) continue;
     add(`shatter${taken.length + 1}`, show, { kind: 'shatter', beat: s.step, at: [s.x, s.y] });
   }
-  writeFileSync(a.out, JSON.stringify({ weapon, level, window: windowName, seed, steps, until, end: state.run.end, cooldowns: all.filter((x) => x.what === 'ice').length, shatters: shatters.length,
+  writeFileSync(a.out, JSON.stringify({ weapon, level, window: windowName, seed, steps, until, end: state.run.end, cooldowns: all.filter((x) => x.what === 'ice').length, shatters: shatters.length, everyShatter: shatters,
     picks: { INTO, SHATTERS, APART, SHATTER_AFTER }, moments }));
   console.log(`rings moments: ${windowName}: ${all.length} rings and ${shatters.length} shatters in ${steps} steps; the cooldown from step ${best.ice.first} (${best.foes} foes in reach, last radius ${best.ice.most}); moments at ${moments.map((m) => `${m.asked}@${m.show}`).join(', ')}`);
 } finally { await rules.close(); }
