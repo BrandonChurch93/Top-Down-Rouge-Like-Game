@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:39 AM MT: O2690, THE EXPECTED FAIL AND ITS ROW IN ONE SHA, ON THE TOOLS BUILDER'S YES OF 8:36 AM; HIS STANDING YES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- IN THIS COMMIT: tests/world/floors/playback-weapon-revealed.test.ts (said in the block below) and its row in tests/tools/skips.list.ts: the line `node tools/skips.mjs --rows` printed, its quoting untouched, in its place by file, owner `screens_app_builder`, lifts `O2690`, with its ADDED note. The owner of the cure takes the mark and the row out in the sha of the cure.
+- MEASURED on the tree of this commit, 8:37 to 8:38 AM, each job alone: `node tools/skips.mjs --check` PASS (153 places, 153 rows); `node tools/pre-push.mjs tests/tools tests/sim/contract`: tests/tools passed (rode 45 s; its counts not read by me from this run), tests/sim/contract 123 files, 907 passed, 0 failed; the data set EQUAL (13368c2d699c, 23 stored rides); PASS; tsc 0. The test alone at 8:30 AM: 1 passed, 1 expected fail. No build, no whole list. Disk 2,612 MB free.
+- THE TOOLS BUILDER'S STANDING YES (his mail of 8:36 AM MT, STATED): for every later `it.fails` or skip of a test file of my own folders I lay its row myself in the sha of its test when all four hold: the row is the line the tool prints, untouched; it stands in its place by file with its ADDED note; `node tools/skips.mjs --check` is PASS on that head, run by me; the owner of the cure is told in one line and the row is named in my hand-in to the lead. "Nothing else of the file is yours to change".
+- src/data/MANIFEST.json does not move; no stored ride moves.
+
 ## Dec 10, 2026, 8:32 AM MT: THE KEEPER'S ROWS OF REV 246 (O2689, O2690, O2696): ONE EXPECTED FAIL WRITTEN, TWO ROWS ANSWERED BY READING
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
