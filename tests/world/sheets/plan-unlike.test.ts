@@ -1,0 +1,109 @@
+// A PLAN UNLIKE TODAY'S: what the levels' table (src/world/sheets/levels.ts) answers where the plan's staged
+// level is not as it is today.
+//
+// The counted pass of work/reports/sheets_builder.md (Dec 10, 2026) found the guards of `stagesOf` and
+// `needsOf` reached by no test of the list: they read the plan the module imports, and the plan of today
+// never trips them. Here the made data is handed to the table as it is but for ONE change a clause, and the
+// table must answer as its own words say: no stages (the level is loaded whole, as before the stages), or
+// the stages with the boss's warning where the last fight is no lord's.
+//
+// No number of the game is typed: the level is the table's own staged level, the pack is the committed one,
+// every other value is read from the made data or from the answer of the plan as it is.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { levels as made, settingNumber } from '../../../src/data/index';
+import { STAGED, groupsOf, levelOf, needsOf, stagesOf } from '../../../src/world/sheets/levels';
+import type { PackJson } from '../../../src/world/sheets/pack';
+
+type Land = (typeof made)[number];
+type Level = Land['levels'][number];
+type Fight = Level['fights'][number];
+
+/** The one change of a clause to the plan's lands (null: the plan as made), and the settings the table asked the plan for, by name. */
+const plan = vi.hoisted(() => ({ change: null as null | ((lands: readonly unknown[]) => readonly unknown[]), settings: [] as string[] }));
+
+vi.mock('../../../src/data/index', async (original) => {
+  const real = await original<typeof import('../../../src/data/index')>();
+  const mock = { ...real, settingNumber: (name: Parameters<typeof real.settingNumber>[0]) => { plan.settings.push(name); return real.settingNumber(name); } };
+  Object.defineProperty(mock, 'levels', { enumerable: true, get: () => (plan.change === null ? real.levels : plan.change(real.levels)) });
+  return mock;
+});
+
+const ROOT = join(__dirname, '../../..');
+const LEVEL = STAGED[0]!;
+const AT = levelOf(LEVEL)!;
+const json = JSON.parse(readFileSync(join(ROOT, 'public/assets', AT.code.toLowerCase(), 'pack.json'), 'utf8')) as PackJson;
+
+/** The plan with the staged level's fights changed, and nothing else. */
+function fights(change: (fights: readonly Fight[], land: Land) => readonly Fight[]): void {
+  plan.change = (lands) => (lands as readonly Land[]).map((land) => (land.code !== AT.code ? land : {
+    ...land,
+    levels: land.levels.map((l) => (l.level !== AT.level ? l : { ...l, fights: change(l.fights, land) })),
+  }));
+}
+const asMade = (): NonNullable<ReturnType<typeof stagesOf>> => { plan.change = null; return stagesOf(json, LEVEL)!; };
+
+/** The warnings among the settings the table asked for (it asks for others on its way). */
+const warningsAsked = (): string[] => plan.settings.filter((name) => name === 'boss_warning_s' || name === 'lord_entry_warning_s');
+
+afterEach(() => { plan.change = null; plan.settings.length = 0; });
+
+describe('the levels\' table against a plan unlike today\'s, one change a clause', () => {
+  it('the control: the plan as made stages the level, and the change of a clause reaches the table', () => {
+    const today = asMade();
+    expect(today).not.toBeNull();
+    expect(today.early.length).toBeGreaterThan(0);
+    expect(today.late.length).toBeGreaterThan(0);
+    // the change is read by the table: a level with no fights needs fewer bodies than the level as made
+    const needs = needsOf(LEVEL)!.length;
+    fights(() => []);
+    expect(needsOf(LEVEL)!.length).toBeLessThan(needs);
+  });
+
+  it('a staged level with ONE fight has no stages: nothing lies before the last to let go', () => {
+    fights((list) => list.slice(-1));
+    expect(stagesOf(json, LEVEL)).toBeNull();
+    // and it is loaded whole: its groups are still answered
+    expect(groupsOf(json, LEVEL)).not.toBeNull();
+  });
+
+  it('a last fight with no hour has no stages: the table would not know when to ask for it', () => {
+    fights((list) => list.map((f, i) => (i === list.length - 1 ? { ...f, at_s: null } as unknown as Fight : f)));
+    expect(stagesOf(json, LEVEL)).toBeNull();
+  });
+
+  it('a last fight of a body the plan does not name has no stages', () => {
+    fights((list) => list.map((f, i) => (i === list.length - 1 ? { ...f, lord: undefined, cardName: 'a body of this test that the plan does not name' } as unknown as Fight : f)));
+    expect(stagesOf(json, LEVEL)).toBeNull();
+  });
+
+  it('a last fight that is a boss\'s and no lord\'s keeps the stages and takes the BOSS\'s warning', () => {
+    const today = asMade();
+    fights((list, land) => list.map((f, i) => (i === list.length - 1 ? { ...f, lord: undefined, cardName: land.lord!.name } as unknown as Fight : f)));
+    plan.settings.length = 0;
+    const boss = stagesOf(json, LEVEL)!;
+    expect(boss).not.toBeNull();
+    // by the setting's name, for the two warnings may be as long as each other
+    expect(warningsAsked()).toEqual(['boss_warning_s']);
+    expect({ early: boss.early, late: boss.late, last: boss.last, atS: boss.atS }).toEqual({ early: today.early, late: today.late, last: today.last, atS: today.atS });
+    expect(boss.leadS).toBe(settingNumber('boss_warning_s'));
+    expect(today.leadS).toBe(settingNumber('lord_entry_warning_s'));
+    plan.settings.length = 0;
+    asMade();
+    expect(warningsAsked()).toEqual(['lord_entry_warning_s']);
+  });
+
+  it('middle fights of the last fight\'s own body are not early: with no other middle body there are no stages', () => {
+    fights((list, land) => list.map((f, i) => (i === list.length - 1 ? f : { ...f, cardName: land.lord!.name } as unknown as Fight)));
+    expect(stagesOf(json, LEVEL)).toBeNull();
+    expect(groupsOf(json, LEVEL)).not.toBeNull();
+  });
+
+  it('a level the plan does not hold has no needs, no groups and no stages: the pack is loaded whole', () => {
+    plan.change = (lands) => (lands as readonly Land[]).map((land) => (land.code !== AT.code ? land : { ...land, levels: land.levels.filter((l) => l.level !== AT.level) }));
+    expect(needsOf(LEVEL)).toBeNull();
+    expect(groupsOf(json, LEVEL)).toBeNull();
+    expect(stagesOf(json, LEVEL)).toBeNull();
+  });
+});
