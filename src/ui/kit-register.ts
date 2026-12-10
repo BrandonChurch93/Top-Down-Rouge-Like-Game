@@ -269,6 +269,7 @@ export function sliceAsCut(row: KitPart): Sides | undefined {
   return isSides(was) ? was : row.slice;
 }
 
+const REPEAT_FAULT = `carries a \`repeat\` that is not read (the word is one of ${REPEATS.join(', ')}, on a row of kind frame): the row is drawn with its one stretched run`;
 /** Why a row cannot be drawn, or null. */
 function faultOf(row: unknown): string | null {
   if (!isObject(row)) return 'is no row';
@@ -376,6 +377,7 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
     const said = faults.length;
     if (read.seat !== undefined && !isSeat(read.seat)) { delete read.seat; faults.push(`${name} ${SEAT_FAULT}`); }
     if (read.words !== undefined && !isPlateWords(read.words)) { delete read.words; faults.push(`${name} ${WORDS_FAULT}`); }
+    if (read.repeat !== undefined && !(read.kind === 'frame' && REPEATS.includes(read.repeat as Repeat))) { delete read.repeat; faults.push(`${name} ${REPEAT_FAULT}`); }
     if (read[WINDOW_KEY] !== undefined && !isWindowWord(read[WINDOW_KEY])) {
       delete read[WINDOW_KEY];
       faults.push(`${name} carries a word of its window that is no family of the window rule (${FAMILIES.join(', ')})`);
@@ -499,6 +501,12 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   if (!(scale > 0)) return STAND_IN;
   // A plate painted as one unit over and over: its run in whole units (never a turned one: no row is both).
   const units = !frame && row.turned !== true ? unitRun(row, rect.width / scale - acrossX) : null;
+  // A frame with `repeat`: its runs in repeated lengths (never a turned one: no row is both). The run across is
+  // what the box leaves between the left and the right corner, the run down between the top and the bottom one,
+  // in px of the picture at the corners' scale; the bleed is no part of a run.
+  const runs: FrameRuns | null = frame && row.repeat !== undefined && row.turned !== true
+    ? { across: repeatRun(innerW - acrossX, rect.width / scale - acrossX, row.repeat), down: repeatRun(innerH - acrossY, rect.height / scale - acrossY, row.repeat) }
+    : null;
   return {
     kind: 'slices', part: name, address, scale,
     cut: { left: cut.left + bleed.left, top: cut.top + bleed.top, right: cut.right + bleed.right, bottom: cut.bottom + bleed.bottom },
@@ -506,16 +514,35 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     width: rect.width / scale + bleed.left + bleed.right, height: rect.height / scale + bleed.top + bleed.bottom,
     ...how,
     ...(units !== null ? { units } : {}),
+    ...(runs !== null ? { runs } : {}),
   };
 }
 
 /**
  * A frame's run in repeated lengths (the row's `repeat`): the picture's run of `painted` px between two corners
- * laid over `need` px of the picture at the corners' scale. NOT BUILT YET: no length is laid.
+ * laid over `need` px of the picture at the corners' scale, as the lengths that lay it, end to end and all of
+ * one length. Each length is the WHOLE painted run, drawn `length` px long.
+ * "mirror": an ODD count, every other length mirrored end for end. Every join then meets itself (a length ends
+ * on the column its mirrored neighbour begins with), and the first and the last length lie as painted, so both
+ * corners meet the run as the picture has it. The count is the odd number whose share of the run is nearest
+ * the painted length from below and above alike: one length under two painted lengths (drawn out less than
+ * twice), three under four, five under six; from two painted lengths on no length is a third longer or
+ * shorter than painted.
+ * "tile": the nearest whole count, none mirrored; for a picture whose run's two ends meet.
+ * Null where the picture has no run or the box leaves it no length: the corners alone are laid.
+ * PICK (R210 names no count; the lead's g3p12 took the form "an odd count of lengths, every other one mirrored,
+ * shared evenly over the run"): the lengths share the run evenly and none is cut, so no seam falls inside the
+ * painted stone; the price is the stretch named above.
  */
 export function repeatRun(painted: number, need: number, how: Repeat): RunPiece[] | null {
-  void painted; void need; void how;
-  return null;
+  if (!(painted > 0) || !(need > 0)) return null;
+  const times = need / painted;
+  const mirror = how === REPEATS[0];
+  const n = mirror ? PAIR * Math.floor(times / PAIR) + 1 : Math.max(1, Math.floor(times + HALF));
+  const edge = (i: number): number => (i === n ? need : (i * need) / n);
+  const out: RunPiece[] = [];
+  for (let i = 0; i < n; i++) out.push({ at: edge(i), length: edge(i + 1) - edge(i), mirrored: mirror && i % PAIR === 1 });
+  return out;
 }
 
 /**
@@ -566,6 +593,7 @@ export function codeOf(register: KitRegister, piece: Piece | undefined): { name:
 }
 
 const HALF = 1 / 2; // the middle of a row, of a band, of a line's width: no number of the game
+const PAIR = 2; // a length and its mirrored neighbour: no number of the game
 const CHANNELS = [1, 3, 5] as const; // where the three channels of `#RRGGBB` begin
 const HEX_PAIR = 2;
 const HEX_BASE = 16;
@@ -918,11 +946,39 @@ export interface FloorTile { source: Rect; rect: Rect; flipX: boolean; flipY: bo
 
 /**
  * A frame laid with its runs in repeated lengths (`Laid.runs`), as the crops of its picture that draw it, each
- * with its place on the canvas, in the form the painter draws a floor's tiles in. NOT BUILT YET: no crop.
+ * with its place on the canvas, in the form the painter draws a floor's tiles in (`FloorTile`: the crop is
+ * drawn over its `rect`, mirrored where it says). `size` is the picture's own, in px. The four corners as
+ * painted at the corners' scale; each length of a run the WHOLE painted run between its two corners, at its
+ * corner's thickness, mirrored end for end where the length is; the middle the one stretched piece it was
+ * (a frame over a floor has a clear middle, and a painted middle is not this word's to repeat). The crops lie
+ * side by side and cover the laid picture once. None where the frame was laid with no lengths: it is drawn by
+ * its slices, as before.
  */
 export function framePieces(laid: Extract<Laid, { kind: 'slices' }>, size: readonly [number, number]): FloorTile[] {
-  void laid; void size;
-  return [];
+  if (laid.runs === undefined) return [];
+  const { cut, scale, runs } = laid;
+  /** One way of the picture: the corner at its start, the run's lengths, the corner at its end; `from`/`long` in the picture's px, `at`/`over` on the canvas. */
+  const way = (first: number, last: number, whole: number, laidLong: number, origin: number, lengths: RunPiece[] | null): { from: number; long: number; at: number; over: number; mirrored: boolean; run: boolean }[] => [
+    { from: 0, long: first, at: origin, over: first * scale, mirrored: false, run: false },
+    ...(lengths ?? []).map((p) => ({ from: first, long: whole - first - last, at: origin + (first + p.at) * scale, over: p.length * scale, mirrored: p.mirrored, run: true })),
+    { from: whole - last, long: last, at: origin + (laidLong - last) * scale, over: last * scale, mirrored: false, run: false },
+  ];
+  const across = way(cut.left, cut.right, size[0], laid.width, laid.x, runs.across);
+  const down = way(cut.top, cut.bottom, size[1], laid.height, laid.y, runs.down);
+  const out: FloorTile[] = [];
+  const put = (a: (typeof across)[number], d: (typeof down)[number], flipX: boolean, flipY: boolean): void => {
+    if (a.long > 0 && d.long > 0 && a.over > 0 && d.over > 0) out.push({ source: { x: a.from, y: d.from, width: a.long, height: d.long }, rect: { x: a.at, y: d.at, width: a.over, height: d.over }, flipX, flipY });
+  };
+  for (const d of down) for (const a of across) if (!(a.run && d.run)) put(a, d, a.mirrored, d.mirrored);
+  // The middle: what the corners leave, one piece.
+  if (runs.across !== null && runs.down !== null) {
+    put(
+      { from: cut.left, long: size[0] - cut.left - cut.right, at: laid.x + cut.left * scale, over: (laid.width - cut.left - cut.right) * scale, mirrored: false, run: true },
+      { from: cut.top, long: size[1] - cut.top - cut.bottom, at: laid.y + cut.top * scale, over: (laid.height - cut.top - cut.bottom) * scale, mirrored: false, run: true },
+      false, false,
+    );
+  }
+  return out;
 }
 
 /**
