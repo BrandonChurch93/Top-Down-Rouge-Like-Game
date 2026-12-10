@@ -412,11 +412,15 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
 // l.27; the giants' painter plays the keys and calls this after the last one): several spurts of the regular
 // size over the lying body, one after another, a puff of dust under each, and no piece drawn larger than the
 // pack holds pixels for (the spray of FX4-3 is the same size on every body).
+// THE DUST LIES LOW AND LATE, THE BLOOD READS FIRST (PICKS of Dec 10, 2026, on the giants painter's fault: "over a big body the dust reads before the
+// blood does, and by the middle of the fade the dust hides most of the wreck"; the card's order of words, l.27 above: the spray, then "dust that fades";
+// the sheet of offers and the measures: assets-src/fx-steel/RECIPE.md, "The big body's dust"). The puffs were as large as the pack holds, a seventh of the
+// radius under the body's middle, as thick as a regular death's and there from the spurt's first moment: a pale cloud over the whole wreck.
 export const BIG = {
   /** This many spurts for each painted body radius of the big body's radius, between these two. */
-  each: 1.35,
+  each: 2,
   fewest: 2,
-  most: 5,
+  most: 6,
   /** The spurts rise within this share of the body's radius to either side of the place given: a lying body is wider than its circle. */
   spread: 1.1,
   /** The last spurt begins at this share of the spray's life; each lasts to the end. */
@@ -424,16 +428,16 @@ export const BIG = {
   /** A spurt's foot above the place, in body radii, from and to: the body lies. */
   lift: [0.1, 0.45],
   /** A spurt beside the regular death's spray. */
-  spurt: 0.9,
-  /** A puff of dust under each spurt, beside the largest the piece is packed for; its foot this share of the body's radius under the place. */
-  puff: 1,
-  puffDrop: 0.15,
+  spurt: 1.1,
+  /** A puff of dust under each spurt, beside the largest the piece is packed for; its middle this share of the body's radius under the place: at the body's foot. */
+  puff: 0.6,
+  puffDrop: 0.6,
   /** A spurt leans within this share of a turn to either side of its line: a lying body's spurts stand every way. */
   lean: 0.11,
-  /** A puff begins this share of its spurt's own life after the spurt, comes in over this share of its own life, and is this thin beside the regular death's dust. */
-  puffAfter: 0,
-  puffRise: 0,
-  puffAlpha: 1,
+  /** A puff begins this share of its spurt's own life after the spurt, comes in from nothing over this share of its own life, and is this thin beside the regular death's dust. */
+  puffAfter: 0.35,
+  puffRise: 0.25,
+  puffAlpha: 0.8,
 } as const;
 
 /** The words of a big body's spray: BIG's own, each a number or a pair of them. A sheet's offer lays the game's painter under other words (dev); the game lays it under BIG. */
