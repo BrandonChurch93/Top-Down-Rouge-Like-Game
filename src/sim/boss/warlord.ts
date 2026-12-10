@@ -675,7 +675,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * PICK (l.490 "at four points of the ring, at least 2 L from the rider" names no places; the frame's pick
    * for card G1 on l.628): evenly round the ring wall, the first half a step round from the line from the
    * ring's middle to the rider, so that he stands as far from the two nearest as he can; a mark nearer him
-   * than the card's length is left out.
+   * than the card's length is left out. A mark on whose point a guard cannot stand is told beside it on the
+   * wall, or left out (entryMarks).
    */
   function startCall(state: State, ctx: Ctx, fight: BossFight, body: Enemy, skipped: () => void): void {
     const kit = kitFor(state, ctx);
@@ -687,7 +688,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     // "it plants the standard's foot in the ground" (l.491): the banner stands where the Warlord stands, or
     // on the one place of its standard (plantAt).
     own.banner = plantAt(own, body);
-    own.marks = entryMarks(state, fight, kit, own.aim);
+    own.marks = entryMarks(state, ctx, fight, kit, own.aim);
     let tellS = tellSeconds(ctx.data, own, c.tellS);
     dropTrails(fight, own);
     const land = seamsFor(state)?.marksOf?.(state, ctx, fight, body) ?? null;
@@ -726,16 +727,62 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     return Math.max(0, kitFor(state, ctx).helperCap - Math.max(0, riders));
   }
 
-  /** The entry marks of a Call to Arms, as its pick lays them. */
-  function entryMarks(state: State, fight: BossFight, kit: WarlordKit, aim: number): { x: number; y: number }[] {
+  /**
+   * The entry marks of a Call to Arms, as its pick lays them (startCall), each where a guard can stand.
+   * The fault this cures (the keeper's row O2753): only the rider's clearance was asked of a mark, so one
+   * was told on a solid of the field, and the guard was born at the field's nearest free place beside the
+   * mark that was told (src/sim/enemies/index.ts, spawn; the field's freePlace).
+   * PICK (ENEMIES-bosses.md l.490 "at four points of the ring, at least 2 L from the rider" and l.108
+   * "Helpers enter ... on an entry mark" name no rule for a solid that stands on such a point;
+   * ENEMIES-behaviours.md l.29 "Skip blocked or unsafe points"; the frame's own walk for the boss's entry,
+   * index.ts, entryPlace): a mark whose point is no free place for the land's largest guard is tried round
+   * the wall from its point, a guard's radius of wall at a step, to the one side and the other by turns,
+   * and stands at the first point that is free and no nearer the rider than the card's length. It leaves
+   * its own share of the wall at no step, and stays a step short of the share's end, so that two marks
+   * never stand nearer than two guards side by side. With no such point in its share the mark is left out
+   * (l.29). A mark nearer the rider than the card's length on its own point is left out as before, with no
+   * walk. A field that answers no freePlace, or a land with no guard of a radius, has no solid to answer
+   * for: the marks stand on their points.
+   */
+  function entryMarks(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number): { x: number; y: number }[] {
     const rider = state.rider.pos;
     const ring = fight.ring!;
     const from = angleTo(ring, rider, aim);
+    const share = TAU / kit.call.marks;
+    const free = ctx.modules.field.freePlace;
+    let bodyR = 0;
+    for (const look of guardLooks(ctx.data, state.meta.level.land)) if (look.radius > bodyR) bodyR = look.radius;
+    const at = (a: number): { x: number; y: number } => {
+      const u = unitOf(a);
+      return { x: ring.x + u.x * ring.r, y: ring.y + u.y * ring.r };
+    };
+    const stands = (p: Vec): boolean => {
+      if (!free || bodyR <= 0) return true;
+      const to = free(state, ctx, p, bodyR);
+      return to.x === p.x && to.y === p.y;
+    };
     const marks: { x: number; y: number }[] = [];
     for (let k = 0; k < kit.call.marks; k++) {
-      const u = unitOf(from + ((k + 1 / 2) * TAU) / kit.call.marks);
-      const mark = { x: ring.x + u.x * ring.r, y: ring.y + u.y * ring.r };
-      if (dist(mark, rider) >= kit.call.clearL) marks.push(mark);
+      // The mark's own point, in the words it was always laid by (not a bit of a ride moves where none is covered).
+      const point = from + ((k + 1 / 2) * TAU) / kit.call.marks;
+      const mark = at(point);
+      if (dist(mark, rider) < kit.call.clearL) continue;
+      if (stands(mark)) {
+        marks.push(mark);
+        continue;
+      }
+      const step = bodyR / ring.r;
+      let found: { x: number; y: number } | null = null;
+      for (let n = 1; found === null && (n + 1) * step <= share / 2; n++) {
+        for (const way of [n, -n]) {
+          const p = at(point + way * step);
+          if (dist(p, rider) >= kit.call.clearL && stands(p)) {
+            found = p;
+            break;
+          }
+        }
+      }
+      if (found) marks.push(found);
     }
     return marks;
   }
@@ -825,7 +872,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const own = warlordOwn(fight);
       let room = Math.min(count, capFor(state, ctx, fight, body) - liveHelpers(state));
       // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them.
-      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, fight, kit, own.aim));
+      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, ctx, fight, kit, own.aim));
       for (const mark of marks) {
         if (room <= 0) break;
         const guard = frame.helper(state, ctx, fight, behaviour, mark);
