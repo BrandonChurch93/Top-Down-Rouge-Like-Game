@@ -61,6 +61,12 @@ describe('OWED O354, LR430 (1) with LR511 (17)(ae): a mount won is NEW', () => {
     seen.fresh = [];
     settlementOf(state, state.run.end!).also!(seen, receipt);
     expect(seen.fresh).toEqual([]);
+    // A profile that names the mark and does not hold the mount (a code may carry such a list): the mount is won, the mark named once.
+    const marked = structuredClone(saves.account()) as Draft;
+    marked.unlocks.mounts = marked.unlocks.mounts.filter((m) => m !== mount);
+    settlementOf(state, state.run.end!).also!(marked, receipt);
+    expect(marked.unlocks.mounts).toContain(mount);
+    expect(marked.fresh).toEqual([mount]);
     // What the code of the account carries is read back whole.
     expect(saves.previewCode(saves.exportCode())).toMatchObject({ ok: true });
   }, RIDES_LOOP_MS);

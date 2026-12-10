@@ -44,8 +44,8 @@
 //    one line here and the map's reader.
 //
 // NOT DONE here, each owed with the screens that show it: the Runner's escape record (G4), the deeds' progress
-// and their grants (G5), the NEW badge of a mount won (`fresh`: no screen takes a mount out of it yet). The
-// doors of Main earned are the core's (`earnDoors`).
+// and their grants (G5). The NEW mark of a mount won is written here (`fresh`); no screen shows it on a mount
+// or takes it out yet (the Stable's, its binder's owner's). The doors of Main earned are the core's (`earnDoors`).
 import { buildData, stepHz } from '../sim/contract/index';
 import type { RunEnd, State } from '../sim/contract/index';
 import { receiptOf } from '../sim/field/index';
@@ -87,7 +87,12 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
       const done = draft.clears[land] ?? [];
       if (!done.includes(level)) draft.clears[land] = [...done, level].sort((a, b) => a - b);
       if (won === null) return;
-      if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) draft.unlocks.mounts.push(won.mount);
+      // A mount won is NEW from the win (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it); one the profile
+      // holds is not won again (l.89, F6), so its mark, once taken out by the screen that showed it, stays out.
+      if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) {
+        draft.unlocks.mounts.push(won.mount);
+        if (!draft.fresh.includes(won.mount)) draft.fresh.push(won.mount);
+      }
       // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
       if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
     },
