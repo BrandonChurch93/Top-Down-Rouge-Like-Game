@@ -81,6 +81,9 @@ function leftOut(elements: LayoutElement[], name: string): LayoutElement[] {
 }
 
 describe('the ring of the picked seal passes under its find badge (O2074)', () => {
+  // The hook's own time limit, by its name (the lead's ruling of Dec 9, 2026, 3:57 AM MT: "Every beforeAll of
+  // tests/ui/binders that READS THE CARRIED FILES carries the named limit G2_READS_FILES_MS as its second argument"):
+  // it binds the carried files, as the tests do.
   beforeAll(async () => {
     await widths();
     for (const lent of LENT) {
@@ -93,7 +96,7 @@ describe('the ring of the picked seal passes under its find badge (O2074)', () =
         }
       }
     }
-  });
+  }, G2_READS_FILES_MS);
 
   it('reads every level of the schedule, picked in each state with its weapon dark and revealed, on a file of each window at each Text size; each has one ring, on the picked seal, and that seal bears its find badge', () => {
     expect(LENT.length).toBe(REVEAL_SCHEDULE.length);

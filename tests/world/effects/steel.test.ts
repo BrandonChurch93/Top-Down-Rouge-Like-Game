@@ -2,6 +2,7 @@
 // settings do what the plan says of them.
 import { SMITE } from '../../../src/world/effects/smite';
 import { describe, expect, it, vi } from 'vitest';
+import { FALCON_HELD_FORM, FALCON_LOOK } from '../../../src/world/effects/falcons';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingFlag, settingNumber } from '../../../src/data/index';
 import { settingWord } from '../../../src/data/settings';
@@ -492,7 +493,12 @@ describe('installEffects', () => {
     const tail = rings.length + kegs.length + marks.length + 1 + 1 + 1 + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);
-    expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`) && l.endsWith(`|${ANY}`))).toBe(true);
+    // every weapon's line in every form; and, RESTATED Dec 9, 2026 for the Storm Falcons (the lead's ruling of 9:05 AM MT, row O2275: they have left the list of looks that wait),
+    // one line more for a form that has a painter of its own, laid straight after its look's: the Eagles' (falcons.test.ts)
+    expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`))).toBe(true);
+    const own = weapons.filter((l) => !l.endsWith(`|${ANY}`));
+    expect(own).toEqual([`${PACK}|shape|${FALCON_LOOK}|${FALCON_HELD_FORM}`]);
+    expect(weapons[weapons.indexOf(own[0]!) - 1]).toBe(`${PACK}|shape|${FALCON_LOOK}|${ANY}`);
     // and the scene's line from the knight to a hit, which stood for the weapons, is laid no more
     expect(lines.at(-1 - tail)).toBe(`${PACK}|trace|${ANY}|${ANY}`);
     // then the field's small lights, the marks of a body, the swing, the Banner's outline, its pennant, and last the shot

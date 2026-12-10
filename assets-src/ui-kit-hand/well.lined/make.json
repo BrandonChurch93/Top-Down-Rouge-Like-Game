@@ -1,0 +1,19 @@
+{
+  "note": "The numbers and names make.py reads; it holds none itself. Written by hand (the scaffold builder, a third hand of the kit builder, the lead's order sb1 of Dec 9, 2026, 3:02 PM MT). `slice_px` and `run_px` are the kit builder's picks of 3:07 PM MT (\"my pick 18 px, so slice_pt 6\"; \"2 x slice + a run of 64 px each way\"). `painted_for` is the shape at whose scale the piece is painted, the largest it is drawn at (his word: \"Painted at 3 px per pt, the phones' scale\"); the scale itself is read from `rules`. `layout` and `element` name the one element the piece is read from (the kit builder's example); `layout_roots` are the folders whose layouts are searched, a screen a folder, for every lined well the piece must stand for. `line_share`, `rim_chroma_share` and `luma` are this script's own picks, each said where make.py uses it.",
+  "part": "well.lined",
+  "file": "well.lined.png",
+  "record": "well.lined.json",
+  "painted_for": "sideways_phone",
+  "slice_px": 18,
+  "run_px": 64,
+  "rules": "src/data/ui/rules.json",
+  "layout": "src/ui/layouts/settings/focus_group_tab_{shape}.json",
+  "element": "display well",
+  "layout_roots": ["src/ui/layouts", "src/packs/layouts"],
+  "wells_end_in": " well",
+  "kit": "assets-src/ui-kit",
+  "kit_rows": "kit.json",
+  "well": { "row": "well.art.field", "line_share": 0.5 },
+  "plate": { "row": "plate.lesson", "rim_chroma_share": 0.25 },
+  "luma": [0.2126, 0.7152, 0.0722]
+}

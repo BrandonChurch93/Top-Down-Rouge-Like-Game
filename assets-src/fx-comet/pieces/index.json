@@ -1,0 +1,241 @@
+{
+ "made": "fx-comet/cut.py; no take: cut from the fusion's own icon (RECIPE.md)",
+ "icon": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png",
+ "sha256": "7272d401f39036be64d6a42933a484dba6c49583f80e6a459b6aefda50226bcc",
+ "iconPx": [
+  1254,
+  1254
+ ],
+ "read": {
+  "paint": 128,
+  "warm": 10,
+  "saturation": 0.5,
+  "dim": 0.3,
+  "hot": 0.85,
+  "black": 0.3,
+  "chain": [
+   1.38,
+   1.6,
+   0.9,
+   28.0
+  ],
+  "stub": [
+   1.03,
+   1.3
+  ],
+  "flameVal": 0.7,
+  "flameSat": 0.6,
+  "speck": 12,
+  "glint": [
+   3,
+   0.2
+  ],
+  "reach": 60,
+  "linkPx": 6,
+  "wreath": [
+   1.12,
+   1.55
+  ],
+  "tailFrom": 1.3,
+  "poly": 4,
+  "rootAt": 0.9,
+  "endDeg": 222.0,
+  "segments": 8,
+  "overlap": 0.35,
+  "half": 1.3,
+  "brightest": 0.2
+ },
+ "setting": "f_comet_comet_radius_L",
+ "times": 1.65,
+ "largestBallL": 0.825,
+ "partRadiusPx": 228.62,
+ "ball": {
+  "file": "pieces/ball.png",
+  "fileSha256": "6c672b6c52bd0effcde61a77ef9d35bc5a022ad0c12a723c29da812ba45f7bd2",
+  "frame": [
+   714,
+   714
+  ],
+  "middlePx": [
+   357.0,
+   357.0
+  ],
+  "iconMiddlePx": [
+   1017.0,
+   487.1
+  ],
+  "fattestPaintPx": [
+   990,
+   459,
+   196.0
+  ],
+  "stubDeg": -166.81,
+  "turnedDeg": -346.81,
+  "farthestPaintPx": 229.1
+ },
+ "wreath": {
+  "file": "pieces/wreath.png",
+  "fileSha256": "b0691baf7b4bc183038b5969b78ae6fd2c14606dea05f17d89fc36234453afc3",
+  "frame": [
+   714,
+   714
+  ],
+  "middlePx": [
+   357.0,
+   357.0
+  ],
+  "nearestPaintPx": 228.2,
+  "farthestPaintPx": 343.9
+ },
+ "tail": {
+  "arcMiddlePx": [
+   635.4,
+   442.1
+  ],
+  "ballDeg": 6.73,
+  "lineAtBallPx": 390.2,
+  "lineAtEndPx": 321.9,
+  "lengthPx": 1445.2,
+  "rootPx": 205.8,
+  "stepPx": 154.93,
+  "overlapPx": 54.23,
+  "halfPx": 297.2,
+  "lengthInRadii": 6.321,
+  "stepInRadii": 0.6777,
+  "segments": [
+   {
+    "name": "tail-0",
+    "file": "pieces/tail-0.png",
+    "fileSha256": "46b58e44c2272fcdab4e3f6036f26226bc9f8effb8316690a4b117a23e192a9b",
+    "frame": [
+     263,
+     594
+    ],
+    "middlePx": [
+     131.7,
+     297.2
+    ],
+    "behindPx": 283.23,
+    "paint": 49533
+   },
+   {
+    "name": "tail-1",
+    "file": "pieces/tail-1.png",
+    "fileSha256": "f43b49944455417bf88aff4fabe1514b12c294caa95c7584bbe821756e193e82",
+    "frame": [
+     263,
+     594
+    ],
+    "middlePx": [
+     131.7,
+     297.2
+    ],
+    "behindPx": 438.16,
+    "paint": 63995
+   },
+   {
+    "name": "tail-2",
+    "file": "pieces/tail-2.png",
+    "fileSha256": "b087422b696783351e7d7614589dab5b09b86b3eb8b5f5bc14eca58d848c4b66",
+    "frame": [
+     263,
+     594
+    ],
+    "middlePx": [
+     131.7,
+     297.2
+    ],
+    "behindPx": 593.09,
+    "paint": 46919
+   },
+   {
+    "name": "tail-3",
+    "file": "pieces/tail-3.png",
+    "fileSha256": "28c7f637c35b46224c60c29b09e83e73627c8cf06635d9ab295959e20576d3f6",
+    "frame": [
+     263,
+     594
+    ],
+    "middlePx": [
+     131.7,
+     297.2
+    ],
+    "behindPx": 748.02,
+    "paint": 35859
+   },
+   {
+    "name": "tail-4",
+    "file": "pieces/tail-4.png",
+    "fileSha256": "0ecdb5fa438bd46652329b1c1fb470d21c04524c1a21c93c73f6177bd6de93fe",
+    "frame": [
+     263,
+     594
+    ],
+    "middlePx": [
+     131.7,
+     297.2
+    ],
+    "behindPx": 902.95,
+    "paint": 26945
+   },
+   {
+    "name": "tail-5",
+    "file": "pieces/tail-5.png",
+    "fileSha256": "3e49adffba6f00092a7c7f00588ff91c5de3fa5f1675d518516a095c62cc830d",
+    "frame": [
+     263,
+     594
+    ],
+    "middlePx": [
+     131.7,
+     297.2
+    ],
+    "behindPx": 1057.88,
+    "paint": 21185
+   },
+   {
+    "name": "tail-6",
+    "file": "pieces/tail-6.png",
+    "fileSha256": "1394a211bd05e3189a92b2176a4fec5473f7f805b7cbf30b5edc19bc2aa2db40",
+    "frame": [
+     263,
+     594
+    ],
+    "middlePx": [
+     131.7,
+     297.2
+    ],
+    "behindPx": 1212.81,
+    "paint": 13605
+   },
+   {
+    "name": "tail-7",
+    "file": "pieces/tail-7.png",
+    "fileSha256": "64aaa3a726b421ba73187260c9af74ab08c89b47dc8a1ebdfc9004888a44d041",
+    "frame": [
+     209,
+     594
+    ],
+    "middlePx": [
+     77.5,
+     297.2
+    ],
+    "behindPx": 1367.75,
+    "paint": 7650
+   }
+  ]
+ },
+ "colours": {
+  "pale": [
+   253,
+   150,
+   2
+  ],
+  "ember": [
+   250,
+   69,
+   1
+  ],
+  "flamePx": 138847
+ }
+}

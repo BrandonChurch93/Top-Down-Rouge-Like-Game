@@ -7,9 +7,16 @@
 // stored ride of land 1 a number stood under the Level Up hand, under a chest's reveal, under its evolve or
 // fuse choice and under its summary.
 // What is held:
-// 1. ON THE REAL RIDE (the rules' own screens): at no step under the Level Up hand or a chest (its reveal,
-//    its choice, its summary) is a number listed; the ride met each of them, and met the hand and the chest
+// 1. ON THE REAL RIDES (the rules' own screens): at no step under the Level Up hand or a chest (its reveal,
+//    its choice, its summary) is a number listed; the rides met each of them, and met the hand and the chest
 //    opening over numbers that stood the step before (so the cut was needed there).
+//    THE RIDES (the lead's sc52 of Dec 9, 2026, 4:55 PM MT, and his sc53 of 5:05 PM): the stored rides of
+//    land 1's first level in turn (RIDES), each screen read from the first ride that holds one; a ride is
+//    played only while a screen is still unmet. Why: a stored ride is recorded anew at each join that moves
+//    the rules, and which screens one rider's ride meets is that ride's luck (over the contract builder's
+//    25420c13 the ride of the first file as it was stored met no evolve or fuse choice: this test was red on
+//    it). PICK: the two rides of the level that run to its clear, in the order of replays/README.md; the
+//    rule (no number under a screen) is held on every ride played. To undo: RIDES back to its first file.
 // 2. ON THE SCENE'S DEMO STATE, a screen laid by its kind alone (the scene reads no more of it): the hand,
 //    the hand with its Banish prompt, the chest in each stage, the Revive prompt, and Pause in each of its
 //    stages. The numbers of the step before and of the opening step itself are gone at the opening step,
@@ -34,8 +41,10 @@ import { storedRide } from './stored-ride';
 const TEST_MS = 60_000;
 /** The limit of the test that rides the real loop. */
 const RIDE_MS = 240_000;
-/** The stored ride: land 1's first level to its end (hands, and chests with a reveal, a choice and a summary). */
-const RIDE = 'replays/la1-1-none-seed-0.json';
+/** The stored rides of land 1's first level to its end, in the order they are read (replays/README.md). */
+const RIDES = ['replays/la1-1-none-seed-0.json', 'replays/la1-1-all-seed-0.json'];
+/** The screens the rides must meet between them: the hand, and a chest with a reveal, a choice and a summary. */
+const SCREENS = ['hand', 'chest reveal', 'chest choice', 'chest summary'];
 const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phone: 'phoneUpright' };
 
 type Overlay = NonNullable<State['run']['overlay']>;
@@ -93,49 +102,58 @@ function begin(): { model: SceneModel; state: State } {
 }
 
 describe('the field\'s numbers under a screen that halts the field', () => {
-  it('on the stored ride of land 1: no number is listed at any step under the Level Up hand or a chest, and both opened over numbers', () => {
-    // Not about the view: the stored ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts);
-    // a ride laid at another view is another ride (the taps no longer meet their screens).
-    const { file, sim, inputsAt } = storedRide(RIDE);
-    const win = windowPx(WINDOW_OF[file.capRow]!);
-    const model = new SceneModel();
-    model.setScreen(win.width, win.height);
+  it('on the stored rides of land 1: no number is listed at any step under the Level Up hand or a chest, and both opened over numbers', () => {
     /** A screen's steps, the steps of it a number was listed at, and its openings over a field whose last step listed a number. */
-    const seen = new Map<string, { steps: number; under: number; first: number; openedOverNumbers: number }>();
-    let fieldSteps = 0;
-    let fieldWithNumbers = 0;
-    let lastField = 0;
-    let before: Overlay | null = null;
-    // The loop is bound by the ride's own length.
-    for (let n = 0; n < file.steps && sim.state.run.end === null; n++) {
-      const report = sim.step(inputsAt(sim.state.run.gateTick));
-      model.tick(sim.state, report.events);
-      const numbers = numbersOf(model.list(sim.state, 0)).length;
-      const o = sim.state.run.overlay;
-      if (o === null) {
-        fieldSteps++;
-        if (numbers > 0) fieldWithNumbers++;
-        lastField = numbers;
-      } else {
-        const key = o.kind === 'chest' ? `chest ${o.stage}` : o.kind;
-        let s = seen.get(key);
-        if (!s) { s = { steps: 0, under: 0, first: -1, openedOverNumbers: 0 }; seen.set(key, s); }
-        s.steps++;
-        if (numbers > 0) { s.under++; if (s.first < 0) s.first = sim.state.run.gateTick; }
-        if (before === null && lastField > 0) s.openedOverNumbers++;
+    const seen = new Map<string, { steps: number; under: number; first: string; openedOverNumbers: number }>();
+    const unmet = (): string[] => SCREENS.filter((key) => (seen.get(key)?.steps ?? 0) === 0);
+    let played = 0;
+    // The loop is bound by the list of the rides.
+    for (const ride of RIDES) {
+      if (unmet().length === 0) break;
+      played++;
+      // Not about the view: the stored ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts);
+      // a ride laid at another view is another ride (the taps no longer meet their screens).
+      const { file, sim, inputsAt } = storedRide(ride);
+      const win = windowPx(WINDOW_OF[file.capRow]!);
+      const model = new SceneModel();
+      model.setScreen(win.width, win.height);
+      let fieldSteps = 0;
+      let fieldWithNumbers = 0;
+      let lastField = 0;
+      let before: Overlay | null = null;
+      // The loop is bound by the ride's own length.
+      for (let n = 0; n < file.steps && sim.state.run.end === null; n++) {
+        const report = sim.step(inputsAt(sim.state.run.gateTick));
+        model.tick(sim.state, report.events);
+        const numbers = numbersOf(model.list(sim.state, 0)).length;
+        const o = sim.state.run.overlay;
+        if (o === null) {
+          fieldSteps++;
+          if (numbers > 0) fieldWithNumbers++;
+          lastField = numbers;
+        } else {
+          const key = o.kind === 'chest' ? `chest ${o.stage}` : o.kind;
+          let s = seen.get(key);
+          if (!s) { s = { steps: 0, under: 0, first: '', openedOverNumbers: 0 }; seen.set(key, s); }
+          s.steps++;
+          if (numbers > 0) { s.under++; if (s.first === '') s.first = `${ride} step ${sim.state.run.gateTick}`; }
+          if (before === null && lastField > 0) s.openedOverNumbers++;
+        }
+        before = o;
       }
-      before = o;
+      if (process.env['NUMBERS_SAY']) console.log(`${ride}: ${fieldSteps} steps of the field, ${fieldWithNumbers} with a number; so far ${[...seen].map(([key, s]) => `${key}: ${s.steps} steps, ${s.under} with a number, opened over numbers ${s.openedOverNumbers}`).join('; ')}`);
+      // The field's numbers are the game's on each ride played (RED CONTROL of the bed).
+      expect(fieldWithNumbers, ride).toBeGreaterThan(0);
+      expect(fieldSteps, ride).toBeGreaterThan(fieldWithNumbers);
     }
-    if (process.env['NUMBERS_SAY']) console.log(`${RIDE}: ${fieldSteps} steps of the field, ${fieldWithNumbers} with a number; ${[...seen].map(([key, s]) => `${key}: ${s.steps} steps, ${s.under} with a number, opened over numbers ${s.openedOverNumbers} times`).join('; ')}`);
-    // The ride met the screens, and the field's numbers are the game's (RED CONTROL of the bed).
-    expect(fieldWithNumbers).toBeGreaterThan(0);
-    expect(fieldSteps).toBeGreaterThan(fieldWithNumbers);
-    for (const key of ['hand', 'chest reveal', 'chest choice', 'chest summary']) expect(seen.get(key)?.steps ?? 0, key).toBeGreaterThan(0);
+    // The rides met the screens between them.
+    expect(played).toBeGreaterThan(0);
+    expect(unmet(), `the screens no stored ride of ${RIDES.join(', ')} met`).toEqual([]);
     // A hand and a chest opened over numbers that stood the step before: there the cut is seen.
     expect(seen.get('hand')!.openedOverNumbers).toBeGreaterThan(0);
     expect([...seen].filter(([key]) => key.startsWith('chest')).reduce((sum, [, s]) => sum + s.openedOverNumbers, 0)).toBeGreaterThan(0);
     // THE RULE: under none of them is a number listed, at any step.
-    for (const [key, s] of seen) expect(s.under, `${key}: steps of ${s.steps} with a number listed (the first at step ${s.first})`).toBe(0);
+    for (const [key, s] of seen) expect(s.under, `${key}: steps of ${s.steps} with a number listed (the first at ${s.first})`).toBe(0);
   }, RIDE_MS);
 
   it('on the demo state: the numbers are gone at the step each screen of the rules or Pause opens, the other marks run on, and nothing comes back', () => {

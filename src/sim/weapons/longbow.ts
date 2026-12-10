@@ -25,11 +25,14 @@ interface Arrow {
   born: number; n: number;
 }
 
-/** Loose the arrows of one shot: one at each of the nearest in turn; spare arrows at the nearest again. */
-function loose(f: Fire, arrows: Arrow[]): void {
+/**
+ * Loose the arrows of one shot: one at each of the nearest in turn; spare arrows at the nearest again.
+ * False when nothing is in reach and no arrow leaves.
+ */
+function loose(f: Fire, arrows: Arrow[]): boolean {
   const at = f.state.rider.pos;
   const targets = nearestFirst(aimable(f.state), at, num('aim_reach_nearest_L'));
-  if (targets.length === 0) return;
+  if (targets.length === 0) return false;
   const own = row(f, 'count');
   const count = own + f.d.extraCount;
   for (let i = 0; i < count; i++) {
@@ -46,6 +49,7 @@ function loose(f: Fire, arrows: Arrow[]): void {
       born: f.now, n: nameOf(f),
     });
   }
+  return true;
 }
 
 function tick(f: Fire): void {
@@ -58,7 +62,12 @@ function tick(f: Fire): void {
   const scale = animScale(periodS(f, cooldown), num('w_longbow_anim_s'));
   if (startAt >= 0 && f.own['loosed'] === false && f.now >= startAt + f.ctx.ticks(num('w_longbow_windup_s') * scale)) {
     f.own['loosed'] = true;
-    loose(f, arrows);
+    // THE LEAD'S RULING of Dec 9, 2026, 8:56 AM MT (game-plan/BALANCE-weapons.md l.312, "holds when nothing is
+    // in reach"): "where nothing is in reach at the release, no arrow leaves and NO cooldown is spent; the bow
+    // stands ready as at a full cooldown and the shot starts anew on the step a foe is in reach, the arrow a
+    // draw later". The cooldown of the lost shot is over as of this tick (frame.ts, cycle: `nextAt`), so the
+    // next shot starts on the first tick a foe is in reach, and spends its cooldown from its own start.
+    if (!loose(f, arrows)) f.own['nextAt'] = f.now;
   }
   // Quiver's hits on one foe in one shot (quiver_extra_same_target_cap): pairs of shot and foe.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);

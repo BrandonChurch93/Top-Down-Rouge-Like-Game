@@ -82,12 +82,21 @@ function antlerRush(code: string, heading: string): LordCard {
       c.own.mem['travel'] = travel;
       c.own.mem['strip'] = strip;
       // The marks in their order: the strip (when the lane has one), then the left tip and the right.
-      // "Tell: Charge lane" (l.142): the strip's rectangle and each tip's are their marks, a charge lane's.
+      // "Tell: Charge lane, 1.30 s. Paired fork-shaped chevrons run inside a 1.8 L strip. In the last 1.25 L the
+      // strip flares into a fork" (l.142): the strip's rectangle and each tip's are their marks, and each
+      // carries the contract's word for a lane whose tell is travelling chevrons, in place of 'lane' (types.ts,
+      // DANGER_MARK_KINDS, T50; the lead's ruling of Dec 9, 2026, 5:46 AM MT, the keeper's rows O2260 and O2439:
+      // "the list of lanes that carry the word chevrons grows by a lane whose own card words chevrons: ENEMIES-
+      // lords.md l.142 (W1 Antler Rush) ... YES").
+      // PICK (l.142 names the chevrons "inside a 1.8 L strip" and the fork as the strip's own flare; ENEMIES-
+      // behaviours.md l.48, the chevrons "reach the far rim at release"): the two tips carry the word with the
+      // strip, since the fork is the lane's far end and a lane the wall cuts to its fork alone is still the
+      // card's lane. To undo: 'lane' on the two tips.
       // A strip whose own time comes to no tick (a run a hair longer than its fork) is not laid: the front is
       // in the fork from its first tick (O824).
-      if (runs(c, strip, pace)) layStretch(c, this, 'lane', at, c.own.aim, strip, wide, strikeAt, of).own['part'] = 'strip';
+      if (runs(c, strip, pace)) layStretch(c, this, 'chevrons', at, c.own.aim, strip, wide, strikeAt, of).own['part'] = 'strip';
       for (const side of [-1, 1]) {
-        if (fork > 0) layStretch(c, this, 'lane', tipFrom(at, c.own.aim, strip, side), c.own.aim, fork, tip, strikeAt, of).own['part'] = side < 0 ? 'left' : 'right';
+        if (fork > 0) layStretch(c, this, 'chevrons', tipFrom(at, c.own.aim, strip, side), c.own.aim, fork, tip, strikeAt, of).own['part'] = side < 0 ? 'left' : 'right';
       }
       return of;
     },

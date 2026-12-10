@@ -41,7 +41,25 @@ const WORDS: Record<string, DangerMarkKind> = { 'Charge lane': 'lane', Stampede:
  */
 const TEETH: DangerMarkKind = 'teeth';
 const namesTeeth = (heading: string): boolean => /\bteeth\b/.test(planCard(heading)['Tell']!.text);
-const familyOf = (heading: string): DangerMarkKind => namesTeeth(heading) ? TEETH : WORDS[takeWords(heading, 'Tell', `(${Object.keys(WORDS).join('|')})`)[0]!]!;
+/**
+ * T50 and the lead's ruling on the keeper's rows O2260 and O2439 (types.ts, DANGER_MARK_KINDS: "'chevrons': a
+ * lane whose tell is the plan's way A, travelling chevrons ... Its maker writes it in place of 'lane'"; the
+ * ruling of Dec 9, 2026, 5:46 AM MT, STATED by the row O2260: "the list of lanes that carry the word chevrons
+ * grows by a lane whose own card words chevrons: ENEMIES-lords.md l.142 (W1 Antler Rush) and l.420 (F4 Low
+ * Diamonds) YES"): of the lanes of lands 1 to 4 the ruling names the Antler Rush alone, whose Tell words them
+ * (l.142, "Paired fork-shaped chevrons run inside a 1.8 L strip"), which a test below holds. The Last Gate's
+ * Tell words chevrons too (l.97, "Two chevrons accelerate through the fill"); the ruling does not name it,
+ * so it keeps 'lane' here (a row for the keeper of the list, with Land 1's team). (The W1 word of this file
+ * is lent to the Land 2 team by the lords' builder, Dec 9, 2026, 6:04 PM MT, for the cure of O2439.)
+ */
+const CHEVRONS: DangerMarkKind = 'chevrons';
+const RULED_CHEVRONS: readonly string[] = ['W1. Antler Rush, The Horned Warden'];
+const namesChevrons = (heading: string): boolean => /\bchevrons\b/.test(planCard(heading)['Tell']!.text);
+const familyOf = (heading: string): DangerMarkKind => {
+  if (namesTeeth(heading)) return TEETH;
+  const family = WORDS[takeWords(heading, 'Tell', `(${Object.keys(WORDS).join('|')})`)[0]!]!;
+  return family === 'lane' && RULED_CHEVRONS.includes(heading) ? CHEVRONS : family;
+};
 const nameOf = (heading: string): string => heading.slice(heading.indexOf('. ') + 2, heading.indexOf(','));
 
 /** The rides: how far from the lord the rider circles, in parts of the ring, and his turn a tick, in parts of a turn. */
@@ -71,6 +89,18 @@ function inBox(c: Capsule, b: BoxShape): { back: number; front: number; side: nu
 describe('the lanes in whose Tell the plan names teeth', () => {
   it('of the lanes of lands 1 to 4: the Pike Wall alone', () => {
     expect(LANES.filter(([, heading]) => namesTeeth(heading)).map(([, heading]) => nameOf(heading))).toEqual(['Pike Wall']);
+  });
+});
+
+describe('the lanes that carry the word chevrons by the lead\'s ruling (O2260, O2439)', () => {
+  it('of the lanes of lands 1 to 4: the Antler Rush alone, a Charge lane whose own Tell words chevrons (l.142)', () => {
+    const ruled = LANES.filter(([, heading]) => RULED_CHEVRONS.includes(heading)).map(([, heading]) => heading);
+    expect(ruled.map(nameOf)).toEqual(['Antler Rush']);
+    for (const heading of ruled) {
+      expect(namesChevrons(heading), heading).toBe(true);
+      expect(familyOf(heading), heading).toBe(CHEVRONS);
+    }
+    expect(LANES.filter(([, heading]) => familyOf(heading) === CHEVRONS).map(([, heading]) => heading)).toEqual(ruled);
   });
 });
 

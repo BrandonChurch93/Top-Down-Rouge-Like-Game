@@ -221,6 +221,12 @@ export interface WorldItem {
    * `speed`: how fast the rules move it, in L a second; 0 where it stands.
    * `since`: the tick it first came on screen (Enemy.onScreenTick); absent while it has not.
    * `hitAt`: the tick of its last hit that no guard halved; absent where it was never hit.
+   * `flinchAt`: on a body of the form `boss` (a boss and a lord), the tick of the hit that began its flinch
+   * in course, a tick as `hitAt` is: a flinch is in course on the ticks of `boss_flinch_s` from that tick,
+   * that tick the first; a hit on one of them moves `hitAt` and not `flinchAt`; the first hit after them
+   * begins the next; once the flinch has run out it stays that tick until then. Absent where the body was
+   * never hit and on every other form. A dead body's item keeps it as it keeps `hitAt`. (The lead's ruling of
+   * Dec 9, 2026, 12:24 PM MT; the scene builder's sentence; the plan: game-plan/ENEMIES-bosses.md l.228.)
    * `deadAt`: the tick it died. A body with a `deadAt` is a dead one: the scene lists it, where a painter
    * answers for it, at the place it died for the longest death of the plan's clip table
    * (game-plan/ENEMIES-behaviours.md, the table `Clip`, the row `Death`), with the look, form, facing, `since`
@@ -256,6 +262,7 @@ export interface WorldItem {
   readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly sweepAt?: number | undefined;
+  readonly flinchAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
    * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now
@@ -267,6 +274,18 @@ export interface WorldItem {
    * `since` is absent; `since` and `sinceBefore` stand as they were. On every other kind it is absent.
    */
   readonly turnFrom?: number | undefined;
+  /**
+   * kind rider: the tick a whole swing to the gait he is in would have begun for his wings to stand where
+   * they stand now (the lead's ruling R54 of Dec 9, 2026; the scene builder's words of 4:40 PM MT; the
+   * knight's painter's name). He stands where his item's `speed` is 0, else he rides. On a step of the
+   * rules `now` where that differs from the step before, with `N` the swing's ticks, read by the scene
+   * from the rider's rig, nought where the rig names none: `p` is `N` where none was told before, else the
+   * lesser of `N` and `now - gaitFrom`; then `gaitFrom = now - (N - p)`, as `turnFrom` counts a flip.
+   * Absent until he first sets off. Earlier by the gate's ticks the world has stood since, as `sweepAt`
+   * is. The same under every word of Flashing and of Reduce Motion. No rule reads it. On every other
+   * kind it is absent.
+   */
+  readonly gaitFrom?: number | undefined;
   /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
@@ -323,7 +342,7 @@ export interface WorldItem {
    * `lanedAt`: on a block of the Skylord, in (A), (B) and (C), the first tick a lane ended at it, the same
    * tick while it lies and once it is gone; absent while no lane has, and on every other thing.
    * `what`: the rules' word of what the barrier is (Barrier.what, a word of BARRIER_WHATS), on each of the
-   * four where its maker said one; absent where none was said, and on every other thing. A field of its
+   * four where its maker said one, and on kind shape the weapon's word of which of its shapes it is (WeaponShape.what) where the weapon said one; absent where none was said, and on every other thing. A field of its
    * own and not the form (the scene's pick of 11:42 AM MT: the foot and the fall hold the form).
    */
   readonly lanedAt?: number | undefined;
@@ -1264,14 +1283,15 @@ export interface WorldPainter {
   (item: WorldItem, sink: WorldSink): void;
   /**
    * True on the painter of a look that is dimmed inside an enemy danger mark (kit/REQUESTS.md R88, the
-   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1206, the weapons that "must
-   * hold their brightness down inside a mark", and l.1208, "inside an enemy danger mark, the listed weapons
+   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1208, the weapons that "must
+   * hold their brightness down inside a mark", and l.1210, "inside an enemy danger mark, the listed weapons
    * draw at this share of their opacity ...; the mark itself is never dimmed"). The effects' painter sets
    * it on the listed looks; the scene reads it off the answer of `lookFor`. Absent: the look is not listed
-   * and is drawn as it is. A stand-in (no painter) is never listed. It is never false: a look that is not
-   * listed says nothing. On the painter of the Censer's look the word also says that outside a mark the
-   * scene shows its smoke up to censer_smoke_alpha_max_outside_mark (kit/addenda/049); every other listed
-   * ground look, and a Censer's painter that does not say it, up to weapon_ground_alpha_max.
+   * and is drawn as it is. A stand-in (no painter) says no word: the scene thins every stand-in of a weapon's shape
+   * inside a danger mark and round a drawn missile by its own rule (src/scenes/level/view.ts, STAND_INS_THIN). It
+   * is never false: a look that is not listed says nothing. On the painter of the Censer's look the word also says
+   * that outside a mark the scene shows its smoke up to censer_smoke_alpha_max_outside_mark (kit/addenda/049);
+   * every other listed ground look, and a Censer's painter that does not say it, up to weapon_ground_alpha_max.
    */
   readonly dimInMark?: true;
   /**
