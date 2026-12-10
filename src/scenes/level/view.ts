@@ -19,7 +19,7 @@ import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
-import { frame as worldFrame, lookFor } from '../../world/index';
+import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
 import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import type { GroundRect, HiddenDanger } from './hidden-mark';
@@ -437,6 +437,12 @@ export class LevelView implements LevelScene {
    * 13: this one word). The game sets it nowhere.
    */
   lineCut = true;
+  /**
+   * Whether that cut takes a standing solid's picture strip by strip where its frame says its tops
+   * (FrameStand.top; stood-cut.ts, `standing`; the keeper's row O1620), and not by its whole box. ON; for a
+   * dev page's still with and without, and the cure's undo (this one word). The game sets it nowhere.
+   */
+  lineTops = true;
   private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']>; riderBox: NonNullable<PictureSink['riderBox']>; coverBox: NonNullable<PictureSink['coverBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
@@ -1728,7 +1734,11 @@ export class LevelView implements LevelScene {
       if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
       if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
       else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
-      else if (this.solidLaying && !add) this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+      else if (this.solidLaying && !add) {
+        const top = this.topsOf(name);
+        if (top) this.stood.standing(x, y, rot, alpha, kx, ky, px, py, u0, v0, u1, v1, u0, v0, u1, v1, top);
+        else this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+      }
     }
     pic.position.set(x, y);
     // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
@@ -1878,7 +1888,11 @@ export class LevelView implements LevelScene {
     if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
     if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
     else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
-    else if (this.solidLaying && !add) this.stood.picture(x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+    else if (this.solidLaying && !add) {
+      const top = this.topsOf(name);
+      if (top) this.stood.standing(x, y, rot, alpha, kx, ky, px, py, tx, ty, tx + tw, ty + th, u0, v0, u1, v1, top);
+      else this.stood.picture(x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+    }
     if (rot === 0) pic.position.set(x + ox, y + oy);
     else {
       const c = Math.cos(rot);
@@ -1888,6 +1902,16 @@ export class LevelView implements LevelScene {
     pic.scale.set(kx, ky);
     pic.rotation = rot;
     pic.tint = tint;
+  }
+
+  /**
+   * The tops a standing frame says of itself (FrameStand.top), for the cut of a mark's line; null where the
+   * frame says none, lies flat or says nothing, or the switch `lineTops` is off: its whole box is taken.
+   */
+  private topsOf(name: string): readonly number[] | null {
+    if (!this.lineTops) return null;
+    const info = frameInfo(name);
+    return info !== null && info.lies === 'stands' && info.top !== undefined && info.top.length > 0 ? info.top : null;
   }
 
   private dynamicShape(shape: DynamicShape, p0: number, p1: number): GraphicsContext {
