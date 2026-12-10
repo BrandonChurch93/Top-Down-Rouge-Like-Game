@@ -1,4 +1,4 @@
-## THE LINE OVER MAIN 57b00891: THE RED OF THE HANDS FOUND AND CURED, THREE REDS OF MY OWN WHOLE RUN CURED, THE HANDS' PIECES LAID (Dec 10, 2026, 6:08 AM MT, clock read)
+## THE LINE OVER MAIN 57b00891: THE RED OF THE HANDS FOUND AND CURED, THREE REDS OF MY OWN WHOLE RUN CURED, THE HANDS' PIECES LAID (Dec 10, 2026, 6:07 AM MT, clock read)
 
 Line agent/screens-t64-slot. NOT A HAND-IN: the one head is named by mail when the scaffold builder's core lines and the register stand under it and floor reader 5 has run it whole.
 src/data/MANIFEST.json and the stored rides: moved by the merge of main 57b00891 alone (main's own round C), by no commit of mine or of a hand.
