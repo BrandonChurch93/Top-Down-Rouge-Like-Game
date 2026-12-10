@@ -274,7 +274,10 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       for (const [i, it] of list.entries()) {
         if (it.kind === 'hazard' && it.edges === true) { expect(i, 'a mark\'s edges').toBeGreaterThan(last); continue; }
         if (['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'enemy', 'health', 'rider', 'shot'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);
-        if (['trace', 'spark', 'burst', 'ring', 'number'].includes(it.kind)) expect(i, it.kind).toBeGreaterThan(last);
+        if (['trace', 'ring', 'number'].includes(it.kind)) expect(i, it.kind).toBeGreaterThan(last);
+        // A foe's spark and the burst of its death lie with the bodies since the lead's fx57, row (b), of
+        // Dec 10, 2026, 7:06 AM MT (spark-with-body.test.ts), and so under the weapons' shapes.
+        if (['spark', 'burst'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);
       }
       // The share of its life runs by the rules' ticks, between two ticks too, and stops at 1.
       const sh = made[0]!;

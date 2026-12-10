@@ -1,7 +1,8 @@
 // The scene's model: from the state of the rules, the events and alpha, the list of things to draw.
 // No PixiJS, no browser, no clock of the machine. The list is in the order of drawing:
 //   the ground, props, the arena ring and hazards under bodies, gems, coins, pickups, chests,
-//   bodies by their y, the rider, shots, the scene's own marks, damage numbers on top.
+//   bodies by their y (a foe's spark and the burst of its death with them), the rider, shots, the scene's
+//   own marks, damage numbers on top.
 //
 // The scene's own memory is small and moves only in tick(): marks whose life began at an event (a damage
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
@@ -13,9 +14,9 @@ import type { AnyShape, Barrier, BossFight, Bounds, Enemy, EnemyForm, FightGroun
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, edgeMarkerInsetsL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
-  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SPARKS_LIE, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
-import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
+import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
@@ -115,6 +116,8 @@ interface Effect {
    * from these at each picture (numberLift), never kept: it reads the painters that are registered, and a
    * painter registered after the hit (a pack that came in later) must give the picture a painter registered
    * before it gives. One step of the rules is one picture, whatever was drawn or loaded on the way to it.
+   * A spark: the id of the body it struck (-1 where the state held none), read only for its place in the
+   * order while that body lives (list, ofBody); what it says of the body it carries itself (`form`, `overR`).
    */
   owner: number;
   overLook: string;
@@ -246,6 +249,12 @@ interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoo
  * to give way by (give-way.ts; the box of its picture is there). `laid`: its item is in the list.
  */
 interface Standing { so: Solid; anchor: number; g: GiveWay; laid: boolean }
+
+/**
+ * A foe's spark or the burst of its death in the picture being listed (isOfBody), with its place in the
+ * bodies' order: `level` as a body's (over), `y` its height on the ground.
+ */
+interface OfBody { fx: Effect; level: number; y: number }
 
 /** A box on the ground, in L, y down the screen. */
 interface Box { x0: number; y0: number; x1: number; y1: number }
@@ -867,6 +876,14 @@ export class SceneModel {
   private readonly partsUsed: number[] = PART_KEYS.map(() => 0);
   private out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The sparks and the death bursts of the picture being listed that lie with their bodies (list), in their order; the records are kept from picture to picture. */
+  private readonly ofBody: OfBody[] = [];
+  private readonly ofBodyPool: OfBody[] = [];
+  /**
+   * Where a foe's spark and the burst of its death are listed (kinds.ts, SPARKS_LIE): with the body they are
+   * of, by the lead's order fx57 (b). The fallback of that row and the list as it was are the two other words.
+   */
+  sparksLie: SparksLie = SPARKS_LIE.withBody;
   /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
   private readonly barBodies = new Map<number, DrawItem>();
   /** How far over its place the top of the health mark of each body is in the picture being listed, in L (list, the health marks and the rows of status marks): by a body's id. */
@@ -2143,6 +2160,7 @@ export class SceneModel {
           // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
           const struck = enemyById(state, e.id);
           if (struck) {
+            spark.owner = e.id;
             spark.form = struck.form;
             spark.overR = struck.radius;
           }
@@ -4513,13 +4531,61 @@ export class SceneModel {
       while (rollsLaid < rollsCount && (windsUp || rolls[rollsLaid]!.y <= y)) layRoll(rolls[rollsLaid++]!);
       while (figuresLaid < figuresCount && (windsUp || figures[figuresLaid]!.y <= y)) layFigure(figures[figuresLaid++]!);
     };
+    // THE SPARK AND THE DEATH BURST OF A FOE, WITH THE BODY THEY ARE OF (the lead's fx57, row (b), of Dec 10,
+    // 2026, 7:06 AM MT, as the effects' painter gives it at 7:07 AM MT: "the spark and the death burst of a
+    // foe take the place in the order of the body they are of, by its place on the ground"; MEASURED by the
+    // painter on the Thunder Bell's ride: a foe struck up the screen from the knight lay under him and its
+    // spark and burst over him). The plan and the kit hold no line on the order of a spark or a burst;
+    // kit/REQUESTS.md R90 has "the burst at a death is the dying body's own look, drawn with the body".
+    // Each is laid as a body standing at its place would be (kit/02-SUBJECT.md l.82): right before the
+    // first body that lies over that place, with the solids, barrels, rolls and figures of the order up to
+    // it laid first. So it lies over every body and solid higher up the screen and under every one lower
+    // down, under the bodies aloft and those that wind up, and under all that is laid after the bodies:
+    // the lines of the danger marks, the health marks, the status rows, the shapes under the knight, the
+    // rings of a take, the knight. Before the order it lay over all of those.
+    // PICKS (the order says "the place of the body" and no more):
+    //  - a spark never lies under the body it struck: while that body lives its place is the body's where
+    //    the body has gone lower or lies at a higher level (aloft, winding up; a held part at its boss's
+    //    height), else the place of the hit. A spark whose body is gone, and a burst: the place of the event.
+    //  - at one height with a body the mark lies over it; two marks by their heights, then as they began.
+    //  - a line's splash (isSplash), the Rot's paint, a keg's blast and the Great Barrel's burst are no
+    //    death burst of a foe and stay where they were.
+    // To undo: sparksLie (kinds.ts, SPARKS_LIE.onTop).
+    const ofBody = this.ofBody;
+    ofBody.length = 0;
+    if (this.sparksLie === SPARKS_LIE.withBody) {
+      for (const fx of this.effects) {
+        if (!isOfBody(fx)) continue;
+        const rec = this.ofBodyPool[ofBody.length] ?? (this.ofBodyPool[ofBody.length] = { fx, level: 0, y: 0 });
+        const body = fx.owner >= 0 ? enemyById(state, fx.owner) : undefined;
+        rec.fx = fx;
+        rec.level = 0;
+        rec.y = fx.y;
+        if (body && !body.gone) {
+          const by = heldParts.get(body.id) ?? body;
+          rec.level = over(body, now);
+          rec.y = Math.max(fx.y, lerp(by.prev.y, by.pos.y, a));
+        }
+        ofBody.push(rec);
+      }
+      if (ofBody.length > 1) ofBody.sort((p, q) => p.level - q.level || p.y - q.y || p.fx.id - q.fx.id);
+    }
+    let ofLaid = 0;
+    const layOf = (m: OfBody): void => {
+      layUpTo(m.level !== 0, m.y);
+      this.effect(m.fx, flashNow, a, rx, ry);
+    };
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
       // Before a body aloft or one that winds up, every solid left: those are the last of the order. A part
       // laid by its boss (heldParts) stands in the order at his height, so nothing comes between the two.
       const holder = heldParts.get(e.id);
-      layUpTo(over(e, now) !== 0, holder ? lerp(holder.prev.y, holder.pos.y, a) : y);
+      const level = over(e, now);
+      const height = holder ? lerp(holder.prev.y, holder.pos.y, a) : y;
+      // The sparks and the bursts this body lies over (ofBody, above).
+      while (ofLaid < ofBody.length && (ofBody[ofLaid]!.level < level || (ofBody[ofLaid]!.level === level && ofBody[ofLaid]!.y < height))) layOf(ofBody[ofLaid++]!);
+      layUpTo(level !== 0, height);
       if (!seen(x, y, e.radius)) continue;
       // His status marks that lie on the ground under him (kinds.ts, STATUS_UNDER; the lead's order of Dec 5,
       // 2026, 9:03 AM MT, (1)): listed right BEFORE him, as many as the facts he carries of them; each is
@@ -4706,6 +4772,8 @@ export class SceneModel {
         sw.t = act.until > act.since ? clamp01((now + a - act.since) / (act.until - act.since)) : 0;
       }
     }
+    // The sparks and the bursts no body lies over (ofBody), each with the solids up to its place.
+    while (ofLaid < ofBody.length) layOf(ofBody[ofLaid++]!);
     // The solids lower down than every body.
     layUpTo(true, 0);
 
@@ -4840,6 +4908,9 @@ export class SceneModel {
     // of a take over them, so that a take's small glint is not lost under a wave as wide as the pulse.
     // To undo: the two lines change places.
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
+    // The fallback of the lead's fx57 (b) (kinds.ts, SPARKS_LIE.underKnight; nothing of the game sets it): the
+    // sparks and the death bursts of the foes here, over the shapes and under the rings of a take.
+    if (this.sparksLie === SPARKS_LIE.underKnight) for (const fx of this.effects) if (isOfBody(fx)) this.effect(fx, flashNow, a, rx, ry);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
@@ -5024,7 +5095,8 @@ export class SceneModel {
     // circle and the breath's sector: they were laid under the knight (above; R124).
     // PICK (no line of the plan orders a weapon's shape among the bodies; game-plan/BALANCE-feel.md l.326:
     // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
-    // where a weapon hits; under the scene's own marks of a hit.
+    // where a weapon hits; under the scene's own marks of a hit. (Since the lead's fx57, row (b), a foe's
+    // spark and the burst of its death lie with the bodies, ofBody above, and so under these shapes.)
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
 
     // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
@@ -5192,8 +5264,9 @@ export class SceneModel {
     // Its shadow is an item of its own, under the bodies (kegLobs, above the ground shapes).
     this.kegLobs(state, now, a, '');
 
-    // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    // The scene's own marks, in the order they began; the numbers last, on top of all. But the sparks and
+    // the death bursts of the foes, which lie with their bodies (ofBody, above; sparksLie).
+    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
     const cutNumbers = numbersCut(state);
@@ -6842,6 +6915,15 @@ function isTakeRing(fx: { kind: string; look: string }): boolean {
  */
 function burstShown(look: string, form: string): boolean {
   return lookFor('enemy', look, form) === null || lookFor('burst', look, form) !== null;
+}
+
+/**
+ * True for a foe's spark and for the burst of a foe's death that the list lays over the ground (list, ofBody;
+ * the lead's fx57, row (b)): every spark, which only a hit on a foe makes (onEvent, enemyHit), and a burst
+ * that is no keg's (kegs.ts), no line's splash (isSplash) and is laid in this picture (burstShown).
+ */
+function isOfBody(fx: { kind: string; look: string; form: string; line?: string | undefined }): boolean {
+  return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && burstShown(fx.look, fx.form));
 }
 
 /**

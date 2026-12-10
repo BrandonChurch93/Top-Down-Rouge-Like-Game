@@ -2128,6 +2128,19 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
 }
 
 /**
+ * Where the list lays a foe's spark and the burst of its death (model.ts, SceneModel.sparksLie; the lead's fx57,
+ * row (b), of Dec 10, 2026, 7:06 AM MT, as the effects' painter gives it at 7:07 AM MT: "the spark and the
+ * death burst of a foe take the place in the order of the body they are of, by its place on the ground").
+ *  - withBody: among the bodies and the solids that stand, by the ground place (model.ts, list). As ordered.
+ *  - underKnight: after every body and its marks, right before the knight: the effects' painter's second pick,
+ *    which "stays in the row as the fallback".
+ *  - onTop: after the knight and all that is laid over him, as it was before the order. The undo.
+ * A word of the list, no number of the game.
+ */
+export const SPARKS_LIE = { withBody: 'withBody', underKnight: 'underKnight', onTop: 'onTop' } as const;
+export type SparksLie = (typeof SPARKS_LIE)[keyof typeof SPARKS_LIE];
+
+/**
  * The knight's weapons' shapes that are listed under the knight and over every enemy and its marks, each by
  * its look and the kind of its shape (kit/REQUESTS.md R124; the lead's order of Dec 4, 2026, 5:29 PM MT:
  * "THE KNIGHT'S PICTURE IS DRAWN OVER HIS OWN STEEL PULSE AND HIS OWN FROST BREATH ... the pulse's circle
