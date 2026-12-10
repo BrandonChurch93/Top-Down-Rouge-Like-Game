@@ -1,5 +1,25 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 3:07 PM MT: THE JOIN with floor reader 6's line and the app builder's cure, for the tools builder to measure; the measure of Iron Bulwark. NOT a hand-in: ONE RED of the app builder's stands on it
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** d60b2caf55e1fbe46dac9251d8c22f64668217fd (code and tests); this report is one commit over it and moves no code. Over my listed 46a38c5b1b23c77b2235f187c24fe40e8dc28e6b it holds, by merges alone and never a rebase: floor reader 6's 0d591608c6b0cfc244e66761b11784a4a37fac81 (3fa982691; the app builder's 0af803f3 under it), the app builder's 4ed8dd734d47468891619538eb80036f505b7e25 (c909e543e), and one test of mine (d60b2caf5).
+
+**THE KNOTS OF THE JOIN (3fa982691), both sides kept:** `src/app/core.ts`, in `begin`: my four lists emptied (`slain`, `kills`, `evolved`, `fused`) and the app builder's `handLessons = null`; `tests/tools/skips.list.ts`: two ADDED notes, each kept. `node tools/skips.mjs --check`: PASS, 152 rows. The merge of 4ed8dd73 knotted nowhere.
+
+**WHICH OF THE THREE RULED FAULTS THIS HEAD CURES (the lead's sb26): NONE.** READ in the code, not measured on a built page: 1b, 2b and 3a all stand on it. It brings 1a and 2a by floor reader 6's word (his 0d591608). The cures of 1b (`src/app/core.ts`) and 3a (`src/app/save/saves.ts`) are mine and come next, over floor reader 6's failing tests (d0fda10875c4649cdebcdfeb060f3a0a067294e0, three files); 2b waits on the lead's choice of the fork the app builder brings him.
+
+**MEASURED on 3fa982691 (the join before the app builder's cure), alone, 2:48 to 3:03 PM MT:** tsc 0; tests/app WHOLE: 217 files, 216 passed, 1 failed; 3,140 passed, 2 failed, 15 expected fail, 1 todo. The one red file: `tests/app/prompt-shade-whole.test.ts` (wide, ipad). It is red on floor reader 6's 0d591608 alone too (MEASURED, checked out by itself) and green on my 0c6364ea4: it came with the app builder's 0af803f3, and he says so (2:57 PM MT). I STOPPED the rest of that chain at 3:04 PM MT (tests/ui, the quick list, the reach, the build, the five checks: NOT RUN on the join), since the cure under it moves the code.
+
+**MEASURED on d60b2caf5, alone, 3:05 to 3:06 PM MT:** tsc 0; `node tools/skips.mjs --check` PASS (152 rows); 21 files, 20 passed, 1 failed; 355 passed, 1 failed. Green: tests/app/prompt-shade-whole 9 of 9, first-hand-lesson-chain, reveal-tap-anywhere, teaching-chest-once, unscathed-block, settings-save-moments, settings-save-status, trouble, temporary-export, no-dead-control, open-settings-swap, settings-rows, import-through-save, keys-kept, shut-asks-only, deeds-kept, deeds-settled, tests/app/save/tabs, tests/ui/binders/settings, tests/sound/callers (green over the join: the red of my last head is cured by the app builder's line).
+**THE RED, NOT MENDED BY ME, the app builder's (told to him 3:06 PM MT):** `tests/ui/binders/first-hand-lesson.test.ts`, "the Banish prompt (PICK H3): nothing is laid on a file of its screen", l.352: `lowerHandForLesson` on banish_carried_computer_t125.json answers 47.5 where the clause asks 0. His cure 4ed8dd73 lowers the hand under the Banish prompt by design; the clause holds the pick it replaces. Without his cure prompt-shade-whole is red; with it this clause is. Either way one red of his line.
+**NOT RUN on d60b2caf5:** tests/app whole, tests/ui whole, the quick list, the reach, the build, the four other checks. They ride before the head I hand in.
+
+**THE UNKNOWN I NAMED, MEASURED (the lead's sb26): a hit the Iron Bulwark blocks is NOT counted in `stats.hitsTaken`.** `tests/app/unscathed-block.test.ts` (d60b2caf5, a test alone, 2 of 2): the rider's own `hurt` with the weapons' own module, as the rules ask it in a ride. Each hit a charge blocks answers `landed: false`, leaves `hitsTaken` at 0 and the health whole; the first hit past the charges lands and is counted once; the control (a weapon with no shield) counts its first hit. A BITE: with the count moved to the block the clause is red ("after 1 blocked: expected 1 to be 0"), the rider's file restored after. So Unscathed, which reads `hitsTaken` of a Clear receipt, already holds the row's "Iron Bulwark's blocked hit is not a hit". NOT measured: a hit waived by another safety (the row names the Bulwark alone).
+
+**DISK:** 2,022 MB free at 3:06 PM MT; two heads fetched by their full shas (4ed8dd73, d0fda108), no branch name fetched.
+
 ## Dec 10, 2026, 2:26 PM MT: O2722, ALL NINE DEEDS LAID AT THE SETTLEMENT; O2761; O2517. ONE head over 1f623985
 
 MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
