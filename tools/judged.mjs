@@ -29,7 +29,8 @@
 //                                                      Nothing of the judged list is read or written: no view
 //                                                      is set, no seed is passed over, a ride is kept as it ends
 //   --seed N        the first seed tried (default: `seed` of the config); with --ride, the one seed ridden
-//   --tries N       how many seeds are tried before the command gives up (default below)
+//   --tries N       how many seeds are tried before the command gives up (default below); a view whose line of
+//                   the plan holds a count of its own (`apart`, `tries`) is tried that many seeds, whatever N
 //
 // For each window a unit's views name, a rider of bots/ rides the level in that window (tools/lib/
 // judged-ride.mjs), the ride is played again from its file, and each view's moment is found in it by its
@@ -61,6 +62,18 @@ export const README = `${FOLDER}/README.md`;
 export const ALL = 'all';
 /** How many seeds are tried before the command gives up. A measure of this tool. */
 export const TRIES = 5;
+/**
+ * How many seeds after the one seed are tried, a window, for the knight thrown from the saddle (PLAN, the
+ * `tries` of its lines of `apart`; the lead's word of Dec 9, 2026, 9:20 PM MT: "a cap on the tries written in
+ * the table, and a plain red that names the window if none holds inside it"). No number of the game: a count of
+ * this command's tries, as TRIES is.
+ * PICK (the word names a cap and no count): twelve. MEASURED Dec 9, 2026, 8:25 to 9:21 PM MT on the joined head
+ * of round B2 (290c4dcc, data set 1a4744002388), the rider who has bought nothing on the middle level of the
+ * first land: two rides of five ended by death (wide: seed 20261202 clear, 20261203 death, 20261204 clear; iPad:
+ * 20261203 death; upright phone: 20261203 clear). At two in five, twelve seeds leave a window without its ride
+ * about once in five hundred sets. To undo: write another count here.
+ */
+export const THROWN_TRIES = 12;
 /** The places a second is written with: enough that it names one step and no other at any step rate a game runs at. */
 const SECOND_PLACES = 3;
 
@@ -207,14 +220,29 @@ export const PLAN = {
       // `level` below. To undo way A: take the six out of `views`, `level` and `apart`, write their `waitsOn`
       // back in the config and set `screens-run` again.
       still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing', still9: 'defeatInRing', still10: 'defeatInRing',
+      // THE KNIGHT THROWN, APART (the lead's word of Dec 9, 2026, 9:20 PM MT, cap39: "The sets ONE seed STAYS
+      // 20261202 ... The four stills of the knight thrown (screens-run still11 to still14) ride APART: each
+      // window takes the first seed after 20261202, counted up by one, whose ride of LA1.5 with rider none ends
+      // by death in that window; by the commands own rule, no seed by hand; a cap on the tries written in the
+      // table, and a plain red that names the window if none holds inside it"). WHY: the view is of a ride that
+      // ends by death, one a window, and until round B2 the four stood on the one seed's rides of the middle
+      // level, which all ended so. On the joined head of round B2 (290c4dcc, data set 1a4744002388) that rider
+      // clears the level in about every second ride (MEASURED Dec 9, 2026, 8:25 to 9:21 PM MT: seed 20261202
+      // fell on the wide's Clear, 20261203 on the upright phone's, 20261204 on the wide's), so a seed whose four
+      // windows all end by death is rare and the one seed would leave 20261202 for a far one or for none.
+      // Whether round B2 made the level lighter is UNKNOWN here. The count of the tries is THROWN_TRIES.
+      // To undo: take the four out of `apart` below and set `screens-run` again.
       still11: 'knightThrown', still12: 'knightThrown', still13: 'knightThrown', still14: 'knightThrown',
     },
     level: {
       still5: WARLORD_OF_LAND, still6: WARLORD_OF_LAND, still7: WARLORD_OF_LAND, still8: WARLORD_OF_LAND, still9: WARLORD_OF_LAND, still10: WARLORD_OF_LAND,
       still11: MIDDLE_OF_LAND, still12: MIDDLE_OF_LAND, still13: MIDDLE_OF_LAND, still14: MIDDLE_OF_LAND,
     },
-    apart: { still5: { rider: 'none' }, still6: { rider: 'none' }, still7: { rider: 'none' }, still8: { rider: 'none' }, still9: { rider: 'none' }, still10: { rider: 'none' } },
-    apartSaid: 'the lead\'s words of Dec 7, 2026, 2:54 AM MT ("Seed 20261202 stays in every window": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord)',
+    apart: {
+      still5: { rider: 'none' }, still6: { rider: 'none' }, still7: { rider: 'none' }, still8: { rider: 'none' }, still9: { rider: 'none' }, still10: { rider: 'none' },
+      still11: { rider: 'none', tries: THROWN_TRIES }, still12: { rider: 'none', tries: THROWN_TRIES }, still13: { rider: 'none', tries: THROWN_TRIES }, still14: { rider: 'none', tries: THROWN_TRIES },
+    },
+    apartSaid: 'the lead\'s words of Dec 7, 2026, 2:54 AM MT ("Seed 20261202 stays in every window": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord) and of Dec 9, 2026, 9:20 PM MT ("The four stills of the knight thrown (screens-run still11 to still14) ride APART": each window\'s first seed whose ride of the middle level ends by death)',
     clipSeconds: 20,
     ruled: {
       clip: {
@@ -423,8 +451,23 @@ const roundSecond = (step, hz) => {
 /** A length of steps in seconds, to the places a second is written with. */
 const lengthOf = (steps, hz) => Number(secondOfStep(steps, hz).toFixed(SECOND_PLACES));
 
-/** A view's own ride where the plan lists it as riding apart from the one seed ({ rider, ask? }), else null. */
+/** A view's own ride where the plan lists it as riding apart from the one seed ({ rider, ask?, tries? }), else null. */
 export const apartOf = (unit, view) => planOf(unit)?.apart?.[view] ?? null;
+/**
+ * How many seeds after the one seed are tried for a view that rides apart: the count its line of the plan holds
+ * (`tries`), else what the command was asked (`--tries`, TRIES).
+ * PICK (the lead's word of Dec 9, 2026, 9:20 PM MT names "a cap on the tries written in the table" and not how
+ * it stands beside `--tries`): the table's count stands for its view whatever the command is asked, so that the
+ * set gives the same answer with and without the word; to undo, take the lesser of the two here.
+ * @param {string} unit @param {string} view @param {number} asked
+ */
+export const apartTriesOf = (unit, view, asked) => apartOf(unit, view)?.tries ?? asked;
+/**
+ * The plain sentence of a view that rides apart and found no ride inside its tries: the count tried, the seed
+ * they come after, the ride asked, the view with its rule, the WINDOW by its name, and what each seed lacked.
+ * @param {{ tries: number, after: number, level: string, rider: string, window: string, unit: string, view: string, rule: string, lacked: string[] }} a
+ */
+export const apartLackWords = (a) => `No seed of ${a.tries} after ${a.after} gives a ride of ${a.level} (rider ${a.rider}, ${a.window}) that shows ${a.unit} ${a.view} (${a.rule}) in the window ${a.window}:\n  ${a.lacked.join('\n  ')}`;
 
 /**
  * What a unit's rules are asked with: the length of its clip in steps, where the plan gives the unit one, and
@@ -896,7 +939,8 @@ async function ride(units, cfg, rules, ask) {
       const ofLevel = levelOf(unit, view);
       const lacked = [];
       let kept = null;
-      for (let n = 1; n <= ask.tries && kept === null; n++) {
+      const tries = apartTriesOf(unit, view, ask.tries);
+      for (let n = 1; n <= tries && kept === null; n++) {
         const seed = oneSeed + n;
         const name = replayName(ofLevel, apart.rider, seed, window);
         const asked = `${name}\n${rule}\n${JSON.stringify(askOf(unit, hz, view))}`;
@@ -916,7 +960,7 @@ async function ride(units, cfg, rules, ask) {
         }
         if (kept !== null && !known) sayKept(made);
       }
-      if (kept === null) throw new Error(`No seed of ${ask.tries} after ${oneSeed} gives a ride of ${ofLevel} (rider ${apart.rider}, ${window}) that shows ${unit} ${view} (${rule}):\n  ${lacked.join('\n  ')}`);
+      if (kept === null) throw new Error(apartLackWords({ tries, after: oneSeed, level: ofLevel, rider: apart.rider, window, unit, view, rule, lacked }));
       if (!others.includes(kept)) others.push(kept);
       (kept.apart ??= []).push({ unit, view, after: oneSeed, said: planOf(unit).apartSaid, lacked });
     }

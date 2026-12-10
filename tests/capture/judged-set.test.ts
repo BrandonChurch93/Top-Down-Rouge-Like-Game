@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, WARLORD_ROLE, apartLine, apartOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, momentsOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -35,7 +35,7 @@ const windows = configWindows(real()) as Record<string, { width: number; height:
 const windowNames = Object.keys(windows);
 const data = sim.buildData();
 const level = sim.firstRideStart(data).level;
-const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; level?: Record<string, string>; ruled?: Record<string, { said: string; moved: string }> }>;
+const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown>; tries?: number }>; apartSaid?: string; level?: Record<string, string>; ruled?: Record<string, { said: string; moved: string }> }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
 const WHOLE = ['sample', 'game', 'arsenal', 'screens-run', 'screens-menus', 'land-1'];
@@ -253,11 +253,13 @@ describe('the level a planned view rides', () => {
         expect(Object.keys(p.views), `${unit}.${view}`).toContain(view);
         expect(LEVEL_WORDS, `${unit}.${view}`).toContain(word);
         expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(word);
-        // A view of a screen rides nothing and takes no word. Of the views with a word two kinds ride apart: the lord's
-        // (the rider of the unit's other views does not reach the lord, so that view has a rider and a seed of its
-        // own) and the Defeat inside a ring (way A: the one seed's ride need not end in a ring, so each has its seed).
+        // A view of a screen rides nothing and takes no word. Of the views with a word three kinds ride apart: the
+        // lord's (the rider of the unit's other views does not reach the lord, so that view has a rider and a seed of
+        // its own), the Defeat inside a ring (way A: the one seed's ride need not end in a ring, so each has its seed)
+        // and the knight thrown (the lead's word of Dec 9, 2026, 9:20 PM MT: the one seed's ride of the middle level
+        // need not end by death in every window, so each window has its seed).
         expect(isScreenRule(p.views[view]!), `${unit}.${view}`).toBe(false);
-        expect(apartOf(unit, view) !== null, `${unit}.${view}`).toBe(word === LORD_OF_LAND || p.views[view] === 'defeatInRing');
+        expect(apartOf(unit, view) !== null, `${unit}.${view}`).toBe(word === LORD_OF_LAND || p.views[view] === 'defeatInRing' || p.views[view] === 'knightThrown');
       }
     }
     expect(worded).toBeGreaterThan(0);
@@ -326,6 +328,42 @@ describe('the level a planned view rides', () => {
       expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
       expect((cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll, `${unit}.${view}`).toBeUndefined();
     }
+  });
+
+  it('plans the knight thrown APART from the one seed, a window its own seed, with the count of its tries in the table', () => {
+    // The lead's word of Dec 9, 2026, 9:20 PM MT (cap39): "The sets ONE seed STAYS 20261202 ... The four stills of
+    // the knight thrown (screens-run still11 to still14) ride APART: each window takes the first seed after
+    // 20261202, counted up by one, whose ride of LA1.5 with rider none ends by death in that window; by the
+    // commands own rule, no seed by hand; a cap on the tries written in the table, and a plain red that names the
+    // window if none holds inside it." Why: on the joined head of round B2 the rider who has bought nothing clears
+    // the middle level in about every second ride, and a seed whose four windows all end by death is rare.
+    const thrown = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'knightThrown').map(([view]) => ({ unit, view })));
+    expect(thrown.length).toBeGreaterThan(0);
+    for (const { unit, view } of thrown) {
+      // As the unit's own rider, and the table holds the count of the seeds tried for it.
+      expect(apartOf(unit, view), `${unit}.${view}`).toEqual({ rider: plan[unit]!.rider, tries: THROWN_TRIES });
+      expect(plan[unit]!.apartSaid, unit).toEqual(expect.stringMatching(/Dec 9, 2026, 9:20 PM MT/));
+      // The table's count stands for its view whatever the command is asked: fewer or more.
+      expect(apartTriesOf(unit, view, 1)).toBe(THROWN_TRIES);
+      expect(apartTriesOf(unit, view, THROWN_TRIES + 1)).toBe(THROWN_TRIES);
+    }
+    expect(Number.isInteger(THROWN_TRIES) && THROWN_TRIES > 1).toBe(true);
+    // A view that rides apart with no count in its line, and a view that does not ride apart, take the command's.
+    for (const [unit, p] of Object.entries(plan)) {
+      for (const [view, line] of Object.entries(p.apart ?? {})) {
+        if (line.tries === undefined) expect(apartTriesOf(unit, view, TRIES + 2), `${unit}.${view}`).toBe(TRIES + 2);
+      }
+    }
+    expect(apartTriesOf('sample', 'still1', TRIES)).toBe(TRIES);
+  });
+
+  it('says in a plain sentence which window found no ride for a view that rides apart, with the count tried and what each seed lacked', () => {
+    const [{ unit, view }] = Object.entries(plan).flatMap(([u, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'knightThrown').map(([v]) => ({ unit: u, view: v })));
+    const cfg = real();
+    const window = (windowsOfUnit(unit!, cfg) as Record<string, string>)[view!]!;
+    const words = apartLackWords({ tries: THROWN_TRIES, after: cfg.seed, level, rider: plan[unit!]!.rider, window, unit, view, rule: plan[unit!]!.views[view!], lacked: ['seed 2: the ride ends by clear', 'seed 3: the ride ends by clear'] }) as string;
+    expect(words).toBe(`No seed of ${THROWN_TRIES} after ${cfg.seed} gives a ride of ${level} (rider ${plan[unit!]!.rider}, ${window}) that shows ${unit} ${view} (knightThrown) in the window ${window}:\n  seed 2: the ride ends by clear\n  seed 3: the ride ends by clear`);
+    for (const name of windowNames) expect(words.includes(`in the window ${name}`), name).toBe(name === window);
   });
 
   it('plans the first land\'s crowd and its clip on the level of the word, beside the sample\'s on the first level, and its named elite with a chest dropping', () => {
