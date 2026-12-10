@@ -18,6 +18,20 @@
 // the real core, as wired-door has them, and the screen read as the page composes it (tests/app/helpers.ts
 // `composed`). The WORDS alone are asserted: no plate, no place, no size, no stay.
 //
+// THE PICKS OF THIS TEST (mine; the owner may turn each):
+// PICK 1 (game-plan/PACKS.md l.170, "the first menu screen after the run"): the results of the ended run are held
+//   to be of the run, not a screen of the menus: no notice over them. As tests/packs/wired-door.test.ts has it
+//   ("The results stand over the ended run: still the run's things, still no notice").
+// PICK 2 (game-plan/PACKS.md l.154 and l.159, "One notice"): ONE word of the first menu screen holds the notice's
+//   words, and the notice is not on the first menu screen after the NEXT run (src/app/doorways/pack-pages.ts
+//   l.84, "each given once"). How long it stays on the first is not asserted.
+// PICK 3 (game-plan/GAME-PLAN-text.md l.532 and l.533, the two keys' words): the words are looked for INSIDE a
+//   word of the screen, whole and with the pack's name as the text table fills them; a plate that sets them
+//   beside other words in one line passes.
+// PICK 4 (game-plan/PACKS.md l.170, "stand on"): what stands on a screen is read by tests/app/helpers.ts
+//   `composed`, the core's view through the screen's binder and the composer. A notice laid by the page over
+//   the core (src/app/game.ts) and not through the core's view is not seen by this file.
+//
 // No number of the game is typed here: the windows are config/showcase.json's, the words are the text table's,
 // the packs are the test adapter's sample list.
 import { describe, expect, it } from 'vitest';
