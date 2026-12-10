@@ -804,11 +804,50 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "bolt_lit_surround": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 156,
+    "nameIsThePlans": "the plan's own name: whether the lit stretch of a Bolt's track carries its dark surround, with its value in the same code marks; a paint setting of a mark, one of the list of game-plan/GAME-PLAN-settings.md \"Each has its value once, where its rule stands below\"; the data did not carry it and the marks painter held the plan's numbers in its own file (src/world/marks/numbers.ts, TRACK: \"until the data names them\"); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 169
+    },
+    "wordInCodeMarks": true,
+    "words": "`bolt_lit_surround = on`"
+  },
   "bolt_lit_surround_L": {
     "file": "game-plan/LEAD-RULINGS.md",
     "line": 600,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "bolt_tie_paint": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 159,
+    "nameIsThePlans": "the plan's own name: how Bolt tracks whose shots leave on the same frame are painted, with its value in the same code marks; a paint setting of a mark, one of the list of game-plan/GAME-PLAN-settings.md \"Each has its value once, where its rule stands below\"; the data did not carry it and the marks painter held the plan's numbers in its own file (src/world/marks/numbers.ts, TRACK: \"until the data names them\"); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 170
+    },
+    "wordInCodeMarks": true,
+    "words": "`bolt_tie_paint = grouped`"
+  },
+  "bolt_track_ghost_strength": {
+    "aValueALand": true,
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 155,
+    "nameIsThePlans": "the plan's own name: the strength of the faint stretch of a Bolt's track, a value a land; a paint setting of a mark, one of the list of game-plan/GAME-PLAN-settings.md \"Each has its value once, where its rule stands below\"; the data did not carry it and the marks painter held the plan's numbers in its own file (src/world/marks/numbers.ts, TRACK: \"until the data names them\"); the data builder's own row, Dec 9, 2026",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 171
+    },
+    "words": "Its strength is `bolt_track_ghost_strength`, a start value for each land: 0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5 (LR"
   },
   "bombardier.barrel.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
