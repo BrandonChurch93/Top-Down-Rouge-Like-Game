@@ -24,7 +24,7 @@
       "weaponFired.last": 1,
       "weaponLaidDown": 3
     },
-    "lines": 244,
+    "lines": 274,
     "loops": 83
   },
   "ends": {
@@ -858,6 +858,30 @@
         "trigger": "app.screen"
       },
       {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
+        "trigger": "app.screen"
+      },
+      {
         "key": "map",
         "trigger": "app.screen"
       },
@@ -889,6 +913,30 @@
       },
       {
         "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
         "trigger": "app.screen"
       },
       {
@@ -960,6 +1008,30 @@
         "trigger": "app.screen"
       },
       {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
+        "trigger": "app.screen"
+      },
+      {
         "key": "store",
         "trigger": "app.screen"
       },
@@ -994,6 +1066,30 @@
         "trigger": "app.screen"
       },
       {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
+        "trigger": "app.screen"
+      },
+      {
         "key": "map",
         "trigger": "app.screen"
       },
@@ -1025,6 +1121,30 @@
       },
       {
         "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
         "trigger": "app.screen"
       },
       {

@@ -26,6 +26,7 @@ import { FAMILIES } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
 await widths();
@@ -83,7 +84,7 @@ describe('the binder of the Bestiary', () => {
     for (const c of files.filter((f) => f.moment === grid)) {
       expect(openIn(c.file.elements).sort()).toEqual([...a.met].sort());
       expect(laid(c.file.elements, a)).toEqual(c.file.elements);
-      expect(boundBy(bind, SCREEN, c.file)).toEqual(asCarried(c.file.elements));
+      expect(boundBy(bind, SCREEN, c.file)).toEqual(ruled(asCarried(c.file.elements)));
       expect(said(named(c.file.elements, 'count')!)).toBe(words('menu.codex.bestiary_count', { met: count(a.met.length), met_total: count(bodyIds().length) }));
     }
   });
@@ -145,7 +146,7 @@ describe('the binder of the Bestiary', () => {
         expect(said(named(elements, 'count')!)).toBe(words('menu.codex.bestiary_count', { met: count(more.met.length), met_total: count(bodyIds().length) }));
       }
       const entry = entryIn(file.elements);
-      if (entry !== null && !a.met.includes(entry)) expect(boundBy(bind, SCREEN, file)).toEqual(asCarried(file.elements));
+      if (entry !== null && !a.met.includes(entry)) expect(boundBy(bind, SCREEN, file)).toEqual(ruled(asCarried(file.elements)));
     }
   });
 

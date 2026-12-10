@@ -3,6 +3,8 @@
 //
 //   node bots/campaign.mjs                       land 1 of the data, every level in order
 //   node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE] [--keep YYYY-MM-DD]
+//   node bots/campaign.mjs --land 2 --after bots/records/campaign-la1-<data>-<day>.json   land 2 come to with the
+//                                                gold the riders' own campaign of land 1 banked (ownArrivalOf)
 //
 // It rides the levels of a land in order by the rider of bots/policy.ts; before every attempt the gold banked
 // so far buys his ranks in the model's buy order (bots/campaign-ride.ts, bots/riders.ts). It prints the table and

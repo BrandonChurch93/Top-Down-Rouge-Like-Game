@@ -24,7 +24,7 @@ import { data } from '../../sim/integration/bed';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
 import { landLevel, rideOf } from './level';
 import { land } from './ride';
-import { EPS, NONE, ONE, fightOf, isRing, sets } from './signs';
+import { EPS, NONE, ONE, burstSeen, fightOf, isRing, sets } from './signs';
 
 rideLimit();
 
@@ -60,9 +60,10 @@ describe('the plan against the kiter\'s ride of the third level: the Rotcap Spor
       const last = thrown[thrown.length - ONE]!;
       const left = clouds.filter(isRing).filter((c) => c.tick >= tick && c.tick <= last.endAt);
       expect(left.length, `the lob laid on tick ${tick}: its clouds`).toBeLessThanOrEqual(ONE);
-      const burst = thrown.length === lob.count && last.liveSeen !== NO_TICK && (hers.ended === NO_TICK || last.endAt < hers.ended);
+      // The last ring's blast came: seen live, or landed on the rider on its first live tick (signs.ts, burstSeen).
+      const burst = thrown.length === lob.count && burstSeen(last) && (hers.ended === NO_TICK || last.endAt < hers.ended);
       if (!burst) {
-        expect(left.length, `the lob laid on tick ${tick}, ${thrown.length} rings of ${lob.count}, its last ${last.liveSeen === NO_TICK ? 'never seen live' : 'burst at the fight\'s end'}: its clouds`).toBe(NONE);
+        expect(left.length, `the lob laid on tick ${tick}, ${thrown.length} rings of ${lob.count}, its last ${burstSeen(last) ? 'burst at the fight\'s end' : 'with no blast seen'}: its clouds`).toBe(NONE);
         continue;
       }
       whole += ONE;

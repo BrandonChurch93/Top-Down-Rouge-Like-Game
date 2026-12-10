@@ -12,8 +12,8 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 const dir = new URL('./', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.test.ts')).sort();
 const SETS = /^vi\.setConfig\(\{ testTimeout: (READ_LIMIT_MS|RIDE_LIMIT_MS) \}\);$/m;
-/** A file rides the real loop where it steps a fight's rules itself: by the roles' helper, or by the lords' own fixture (sweep-beam-wired.test.ts). */
-const rides = (text: string): boolean => /\brideTo\(|\blordFixture\(/.test(text);
+/** A file rides the real loop where it steps a fight's rules itself: by the roles' helper, by the lords' own fixture (sweep-beam-wired.test.ts), by the bosses' (quake-wired.test.ts, MARKS 208) or by a stored ride played again (facing-ride.test.ts, MARKS 212). */
+const rides = (text: string): boolean => /\brideTo\(|\blordFixture\(|\bbossFixture\(|\bstoredRide\(/.test(text);
 
 describe('the time limits of the marks\' tests', () => {
   it('the two limits are no less than the least the lead names', () => {

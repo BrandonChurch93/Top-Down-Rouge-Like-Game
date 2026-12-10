@@ -13,7 +13,7 @@ const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.jso
 const wherePath = prov.where, mapPath = prov.map;
 const whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8'), mapText = recordText(mapPath);
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules, eliteAttacks: loadData('views.json').eliteAttacks, attackCards: 'attackCards' in o ? o.attackCards : loadData('attack-cards.json'), bossSignatures: loadData('views.json').bossSignatures },
+const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules, eliteAttacks: loadData('views.json').eliteAttacks, attackCards: 'attackCards' in o ? o.attackCards : loadData('attack-cards.json'), bossSignatures: loadData('views.json').bossSignatures, unlocks: 'unlocks' in o ? o.unlocks : loadData('views.json').unlocks },
   { path: mapPath, text: o.map ?? mapText }, { path: wherePath, text: o.where ?? whereText });
 const whereRows = whereText.split('\n').filter(Boolean).slice(1).map((l, i) => ({ cells: l.split('\t'), line: i + 2 }));
 
@@ -433,3 +433,58 @@ test('sound triggers: a boss loop with a fromEntry row starts at the row\'s beat
   const lone = `${end}\nfromEntry\t${loneId}\t${sound.cues[loneId].name}\t${rows[0].cells[3]}\t${rows[0].cells[4]}\n`;
   assert.throws(() => run({ where: lone }), (e) => e instanceof SoundTriggerError && e.message.includes(loneId) && /reads no fromEntry row/.test(e.message));
 });
+
+test('sound triggers (O2601): a mount\'s voice is paired with its reveal only where a land gives the mount; the mount of the start has no reveal, so no pair', () => {
+  // The lead's ruling pm179 (Dec 10, 2026, 4:10 AM MT): "the line of app.mountWon mount_destrier struck from the
+  // pairing, a test that no mount outside WON is paired". Which mounts a land gives is read from the made unlocks
+  // (views.unlocks, pipeline/unlocks.where.tsv), as the screen of the mount won reads it; no name is typed here.
+  const unlocks = loadData('views.json').unlocks, locks = unlocks.locks;
+  const mounts = Object.keys(locks).filter((id) => locks[id].table === 'mounts').sort();
+  const given = mounts.filter((id) => locks[id].land !== null);
+  assert.ok(given.length > 0 && given.length < mounts.length, 'some mounts are given by a land and some are not');
+  const keysOf = (trigger) => Object.values(made.cues).flat().filter((p) => p.trigger === trigger && p.key !== '*').map((p) => p.key).sort();
+  assert.deepEqual(keysOf('app.mountWon'), given);
+  // The pick in the Stable stays for every mount, the mount of the start with them.
+  assert.deepEqual(keysOf('app.stablePick'), mounts);
+  // A mount the unlocks do not know, and unlocks not handed over, are said, not guessed.
+  const short = clone(unlocks); delete short.locks[given[0]];
+  assert.throws(() => run({ unlocks: short }), SoundTriggerError);
+  assert.throws(() => run({ unlocks: undefined }), SoundTriggerError);
+});
+
+test('sound triggers (O2602): a cue that starts at screens alone starts at every screen the plan\'s map names for it by the screen\'s one name; a piece of music that another screen starts ends there', () => {
+  // The lead's ruling wh13 (Dec 10, 2026): the menus' music plays on the screens the plan's row names beside the
+  // Title and Main (game-plan/SOUND.md l.2319, the same row of the plan's map). The names are read here from the
+  // map: a member that is one name of a screen, alone or after its figure ("UI8-1 Stable", "Codex (UI7-1"), is a
+  // key of the cue in small letters. A member of two words or of a figure alone names no key and is not asked.
+  const head = mapText.split('\n')[0].split('\t');
+  const col = (name) => head.indexOf(name);
+  const mapRows = mapText.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+  const ONE_NAME = /^(?:UI\d+-\d+ )?([A-Z][a-z]+)(?: \(.*)?$/;
+  const ofScreens = sound.cueOrder.filter((id) => made.cues[id].length > 0 && made.cues[id].every((p) => p.trigger === 'app.screen'));
+  assert.ok(ofScreens.length > 1);
+  const ends = loadData('sound-ends.json').ends;
+  let asked = 0, most = 0;
+  for (const id of ofScreens) {
+    const keys = made.cues[id].map((p) => p.key);
+    const members = mapRows.filter((c) => c[col('kind')] === 'member' && c[col('cue_ids')].split(/[;,]/).map((x) => x.trim()).includes(id));
+    const names = members.map((c) => ONE_NAME.exec(c[col('thing')])).filter(Boolean).map((m) => m[1].toLowerCase());
+    for (const name of names) { assert.ok(keys.includes(name), `${id}: the plan's map names the screen "${name}" and the cue has no line of app.screen ${name}`); asked++; }
+    most = Math.max(most, names.length);
+    // each line of a screen stands in a hand row of the where file, the row's line in the provenance
+    for (const key of keys) {
+      const row = whereRows.find((w) => w.cells[0] === 'hand' && w.cells[1] === id && w.cells[3] === 'app.screen' && w.cells[4] === key);
+      assert.ok(row, `${id} ${key}`);
+      assert.ok(prov.cues[id].whereLines.includes(row.line), `${id} ${key}`);
+    }
+    // a piece of the music list ends at every screen where another piece of the list starts
+    if (!sound.musicOrder.includes(id)) continue;
+    for (const other of ofScreens) {
+      if (other === id || !sound.musicOrder.includes(other) || !ends[other]) continue;
+      const own = made.cues[other].map((p) => p.key);
+      for (const key of keys) if (!own.includes(key)) assert.ok(ends[other].some((e) => e.trigger === 'app.screen' && e.key === key), `${other} ends at the screen ${key}, where ${id} starts`);
+    }
+  }
+  assert.ok(asked > 2 && most > 2, 'the map names screens by one name, and one cue more than two of them');
+});
+

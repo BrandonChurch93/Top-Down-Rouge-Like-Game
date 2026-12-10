@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import { COMMITTED, lay, readRegister, type KitPart, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
+import { wholeBox } from '../../src/ui/whole-px';
 import type { Rect } from '../../src/ui/window-rule';
 
 // The file stands upright: narrow and tall. As read it lies: long and low.
@@ -88,7 +89,8 @@ describe('the painter lays a turned part\'s file a quarter back', () => {
 
   it('a plate or a frame: the file\'s top lies at the read picture\'s left, its right at the top; its sides are the read picture\'s, turned with it', () => {
     for (const part of PARTS.filter((name) => TURNED.parts[name]!.kind !== 'piece')) for (const box of BOXES) for (const piece of PIECES(part)) {
-      const laid = lay(TURNED, piece, box);
+      // A picture laid by its slices is drawn on the box of whole pixels (src/ui/whole-px.ts; tests/ui/paint-whole-px.test.ts).
+      const laid = lay(TURNED, piece, wholeBox(box));
       if (laid.kind !== 'slices') throw new Error('a plate or a frame is laid by its slices');
       const { painter, kid } = shown(TURNED, piece, box);
       expect(kid.constructor).toBe(pixi.NineSliceSprite);
