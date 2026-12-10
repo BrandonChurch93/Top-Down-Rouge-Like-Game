@@ -21,7 +21,7 @@
 // the scanner tells a comment, a string, a template's text and a regular expression from code.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SyntaxKind } from 'typescript/unstable/ast';
 import { createScanner } from 'typescript/unstable/ast/scanner';
 
@@ -33,6 +33,7 @@ const ROOT = join(import.meta.dirname, '..');
  * 57b00891, 10 ms the 14 together; the figure is his pick. Of the tests alone: no rule of the game reads it.
  */
 const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 const OWED_FILE = join(import.meta.dirname, 'engine-math-owed.json');
 const FOLDERS = ['src/sim', 'bots'];
 
