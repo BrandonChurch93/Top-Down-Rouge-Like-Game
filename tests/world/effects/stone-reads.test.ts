@@ -30,18 +30,22 @@ const SEEN_OF_STONE = 1 / 4;
 // before the word"). The rules say it on every tick a stone is listed (src/sim/weapons/rune_stones.ts, the word sinceTurn) and the scene hands it on
 // (src/scenes/level/model.ts, at the circle). SEEN on the strip of the stones in motion (assets-src/fx-stone/proof, Dec 10, 2026): the trace swung whole to
 // the new way on the tick after a bounce, over ground the stone had not flown.
+// THE STONE IS DRAWN BEHIND ITS PLACE between two ticks: the scene lists it "back by the share of its last move not yet shown" (src/scenes/level/model.ts, at the
+// shapes: its place less its step times that share), up to one whole step, and hands the word of the tick as the rules say it, to the stone's place ON the tick.
+// The painter is told no share. So the trace is held one step shorter than the word: in no picture of the tick does a length lie past the corner. SEEN on the
+// stills of Dec 10, 2026 (a picture at the tick's start): a length lay 4 px past the turn before this clause.
 describe('the Rune Stone\'s trace lies on no ground past the stone\'s last corner (T55)', () => {
   const FOOT = R * STONES.share * STONE_TRACE.fromStone;
   const LONG = R * STONE_TRACE.bitOfHit;
   const GAP = R * STONE_TRACE.gapOfHit;
   /** How far behind the stone the far end of the farthest length lies (the way is 0: behind is toward less x); 0 where no length is laid. */
   const reach = (pics: Pic[], x: number): number => paint(pics).reduce((far, p) => Math.max(far, x - p.x + LONG), 0);
-  it('a stone long in flight whose way turned a step ago lays no length; each length comes when the stone has flown its whole reach since the turn, and none sooner', () => {
+  it('a stone long in flight whose way turned a step ago lays no length; each length comes when the stone has flown its whole reach and one step since the turn (it is drawn up to a step behind its place), and none sooner', () => {
     const whole = paint(fly()).length;
     expect(whole).toBe(STONE_TRACE.bits);
     expect(paint(fly({ arc: STEP }))).toEqual([]);
     for (let bits = 1; bits <= STONE_TRACE.bits; bits++) {
-      const needs = FOOT + bits * LONG + (bits - 1) * GAP;
+      const needs = STEP + FOOT + bits * LONG + (bits - 1) * GAP;
       expect(paint(fly({ arc: needs * 0.999 })).length, `just short of ${bits}`).toBe(bits - 1);
       expect(paint(fly({ arc: needs * 1.001 })).length, `just over ${bits}`).toBe(bits);
     }
@@ -51,15 +55,20 @@ describe('the Rune Stone\'s trace lies on no ground past the stone\'s last corne
     for (let k = 1; k <= 40; k++) {
       const arc = (whole * 1.25 * k) / 40;
       const far = reach(fly({ arc }), stone().x);
-      expect(far, `flown ${arc} L since the turn`).toBeLessThanOrEqual(arc + 1e-9);
+      expect(far, `flown ${arc} L since the turn`).toBeLessThanOrEqual(Math.max(0, arc - STEP) + 1e-9);
     }
   });
   it('the lengths that are laid are the same ones, at the same places and strengths, as with no word: the word takes the far ones off and moves none', () => {
     const whole = fly();
-    const cut = fly({ arc: FOOT + 2 * LONG + GAP * 1.5 });
+    const cut = fly({ arc: STEP + FOOT + 2 * LONG + GAP * 1.5 });
     expect(paint(cut).length).toBe(2);
     expect(cut.filter((p) => p.frame === BOLT)).toEqual(whole.filter((p) => p.frame === BOLT).filter((p) => stone().x - p.x + LONG <= FOOT + 2 * LONG + GAP * 1.5));
     expect(body(cut)).toEqual(body(whole));
+  });
+  it('the step it is held back by is the step the scene tells (`size2`), not a number of this painter: a stone told twice the step is held twice as far', () => {
+    const one = FOOT + LONG;
+    expect(paint(fly({ arc: one + 2 * STEP * 0.999, size2: 2 * STEP })).length).toBe(0);
+    expect(paint(fly({ arc: one + 2 * STEP * 1.001, size2: 2 * STEP })).length).toBe(1);
   });
   it('`arc` 0 (not told, or nought on the tick the stone stands on its turn, when `angle` is still the way it came by): the trace as before the word; and a stone listed two ticks lays none, however far the word says', () => {
     expect(paint(fly({ arc: 0 })).length).toBe(STONE_TRACE.bits);
