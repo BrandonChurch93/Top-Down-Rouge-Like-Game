@@ -523,6 +523,15 @@ export const LAID_BY_CODE = {
   // and stay byte for byte): the Land view's binder lays them by code. Of the menus, let go at a land's load like the two.
   // tests/world/kit/ui_kit.land_badges.test.ts holds the rows.
   ...Object.fromEntries(['snare', 'mire', 'hatchet', 'glaive', 'ray', 'falcon'].map((badge) => [`icon.land_badge.${badge}`, { screens: ['land_view'], by: 'the Land view\'s binder, the seal of the level where a land\'s weapon is found (the second screens helper\'s lane, O2028 and O2029); the lead\'s order of Dec 8, 2026, 4:39 AM MT' }])),
+  // KIT 134 (O2616): the saved run's land on its card, for every land the menus' pack does not hold, NOT APPROVED IN THIS PLACE (the
+  // lead's yes of Dec 10, 2026, 7:54 AM MT). Each is the approved key picture of its land whole, reduced once to the largest draw of
+  // the place (assets-src/ui-kit/lands/make.py). No carried layout names one: the files lay land 1's picture in the place and the
+  // binder of the saved run puts the run's own land into its name and its picture (src/ui/binders/resume_panel.ts `showLand`); the
+  // page then reads the row `picture.<the land's code>` from the menus' pack first and from this register next (src/ui/
+  // menu-pictures.ts `rowAddress`). The screens are those whose carried files lay the place; they are screens of the menus, so the
+  // pictures are held with the menus. Drawn by the page from the rev that brings them: no row of NOT_DRAWN_YET. The codes are the
+  // data's lands less the one the menus' pack holds; tests/world/kit/ui_kit.lands.test.ts holds this list and the screens to both.
+  ...Object.fromEntries(['LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8'].map((code) => [`picture.${code}`, { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices'], what: 'part', by: 'src/ui/binders/resume_panel.ts showLand, the saved run\'s land on the Resume card and on the panel of the saved run; src/ui/menu-pictures.ts rowAddress' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -1360,6 +1369,21 @@ const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a
 const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
+/**
+ * THE NAME A ROW'S FILE SHIPS UNDER (KIT 134). A row's file is named by the row, but for the saved run's land on its
+ * card: the row must be `picture.<the land's code>` (the page asks it so, src/ui/menu-pictures.ts), and the ledger of
+ * picture memory counts a picture whose path holds a land's code WITH THAT LAND (src/app/doorways/picture-memory.mjs
+ * `groupOf`: "The land a picture belongs to"; MEASURED: "assets/ui/kit/picture.LA2.webp: marked menus and counted with
+ * LA2"), as a land's own sheets are named. A picture of the menus is no sheet of a land, so its file carries the word
+ * `land` and the land's number in the place of the code, as the menus' pack names its own (`land1.webp` for
+ * `picture.LA1`, public/assets/pictures/pack.json). Every other name ships as it is.
+ */
+const LAND_ROW = /^(picture\.)LA([0-9]+)$/;
+export const shippedName = (name) => name.replace(LAND_ROW, (_, head, number) => `${head}land${number}`);
+/** The row a shipped file's name is of: `shippedName` read back. */
+const LAND_FILE = /^(picture\.)land([0-9]+)$/;
+export const rowOfShipped = (file) => file.replace(LAND_FILE, (_, head, number) => `${head}LA${number}`);
+
 /** The size of a PNG or a WebP, read from its header. */
 /** The size of a row's picture as its file lies: the record's `size`, turned back where the record says `turned`. */
 const own = (row) => (row.turned === true ? [row.size?.[1], row.size?.[0]] : [row.size?.[0], row.size?.[1]]);
@@ -1974,7 +1998,7 @@ export function build(root = ROOT, given = {}) {
   /** Where the bytes of each shipped picture come from, before any trim: the path under the tree (read by pipeline/art/ui_kit.trim.mjs). */
   const sources = new Map();
   /** The file a row's picture ships as (the first name of the rows the record gives one original). */
-  const shipsAs = (name) => { const row = kit.rows[name]; return `kit/${ownerOf.get(row.original) ?? name}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`; };
+  const shipsAs = (name) => { const row = kit.rows[name]; return `kit/${shippedName(ownerOf.get(row.original) ?? name)}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`; };
   // The pictures painted again larger (REDRAWN), by the file they ship as. `given.redrawn` is a test's and the measure's.
   const redrawn = given.redrawn ?? (existsSync(join(root, SRC, REDRAWN)) ? readJson(join(root, SRC, REDRAWN)).rows ?? {} : {});
   /** The size of a row's picture as its file lies in the game: the trimmed or the redrawn file's, else as before any trim. */
@@ -2150,7 +2174,7 @@ export function build(root = ROOT, given = {}) {
     // their names, and the other row says `copy_of` (the lead's ruling of Dec 3, 2026, 12:03 PM MT; a picture
     // shipped twice is held twice). Each row keeps its own kind and numbers.
     const owner = ownerOf.get(row.original) ?? name;
-    const out = `kit/${owner}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`;
+    const out = `kit/${shippedName(owner)}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`;
     if (!files.has(out)) {
       const path = join(root, from);
       if (!existsSync(path)) { faults.push(`${name}: its original ${from} is not there (run --take)`); return null; }
@@ -2579,7 +2603,7 @@ export function build(root = ROOT, given = {}) {
     // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
     const cut = iconFiles.get(was);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
-    const name = path.slice('kit/'.length, path.lastIndexOf('.'));
+    const name = rowOfShipped(path.slice('kit/'.length, path.lastIndexOf('.')));
     const [w, h] = sizeOut(name);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? takeAt(kit.rows[name].take) : `${SRC}/${kit.rows[name].original}`] };
   }

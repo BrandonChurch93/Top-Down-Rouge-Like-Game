@@ -1,0 +1,45 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/ui/menu-pictures-fill.test.ts > the one answer the composer asks for a picture of the menus that fills its box > the Land view's ground is its land's picture of the menus' pack, filling its box, in every carried file; with no screen told, and on the screen of the mount won, it is none (O1503)
+menu-pictures-fill: the Land view's ground answered in 60 files; the same name told none on: mount_won
+
+stdout | tests/ui/menu-pictures-fill.test.ts > the one answer the composer asks for a picture of the menus that fills its box > the Loadout's rider tile and each mount's tile are the portrait's file of the kit, filling its box (O1502, the Loadout's half)
+menu-pictures-fill: the Loadout's cut tiles: 10 rows, 240 answered
+
+stdout | tests/ui/menu-pictures-fill.test.ts > the one answer the composer asks for a picture of the menus that fills its box > the Stable's large well is its mount's picture whole, and the figure the screen of the mount won names the same is none (O1502)
+menu-pictures-fill: the Stable's well answered 108 times, 4 rows; the same name told none on: mount_won
+
+stdout | tests/ui/menu-pictures-fill.test.ts > the one answer the composer asks for a picture of the menus that fills its box > nothing else is changed: a picture laid whole is what `artAddress` answered, no other place is told a picture that fills its box, every address is a file of the site, and a row of the kit is told on no screen but those its row says await it
+menu-pictures-fill: answered whole 13159, filling 831
+
+stdout | tests/ui/menu-pictures-fill.test.ts > the one thing the painter makes of it > THE PICK, MEASURED: how much larger than its file the land's picture is drawn to fill the window of each family
+menu-pictures-fill: picture.LA1 is 1672 x 941 px; drawn to fill: computer 1920 x 1080 px: 1.15 times its file, 100% of it in view; ipad 2048 x 1536 px: 1.63 times its file, 75% of it in view; sideways_phone 2556 x 1179 px: 1.53 times its file, 82% of it in view; upright_phone 1179 x 2556 px: 2.72 times its file, 26% of it in view
+
+ ❯ tests/ui/menu-pictures-fill.test.ts (8 tests | 1 failed) 2299ms
+   ❯ the one answer the composer asks for a picture of the menus that fills its box (5)
+     ✓ the Land view's ground is its land's picture of the menus' pack, filling its box, in every carried file; with no screen told, and on the screen of the mount won, it is none (O1503) 1244ms
+     × the saved run's land on the Resume card and on its panel is the land's picture, filling its box, wherever a carried file lays it; a land no pack holds is none, and its row is told by name (O1598) 46ms
+     ✓ the Loadout's rider tile and each mount's tile are the portrait's file of the kit, filling its box (O1502, the Loadout's half) 8ms
+     ✓ the Stable's large well is its mount's picture whole, and the figure the screen of the mount won names the same is none (O1502) 17ms
+     ✓ nothing else is changed: a picture laid whole is what `artAddress` answered, no other place is told a picture that fills its box, every address is a file of the site, and a row of the kit is told on no screen but those its row says await it 465ms
+   ✓ the one thing the painter makes of it (3)
+     ✓ a picture that fills its box covers the box and no more, keeps its shape, shows a piece inside its file, and keeps the middle in view 2ms
+     ✓ THE PICK, MEASURED: how much larger than its file the land's picture is drawn to fill the window of each family 1ms
+     ✓ the painter's picture: filling, it stands on its box with the piece of the file shown, made once; whole, it is laid as before, never larger than its file 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui/menu-pictures-fill.test.ts > the one answer the composer asks for a picture of the menus that fills its box > the saved run's land on the Resume card and on its panel is the land's picture, filling its box, wherever a carried file lays it; a land no pack holds is none, and its row is told by name (O1598)
+AssertionError: no carried file names a land the pack does not hold: expected undefined to be defined
+ ❯ tests/ui/menu-pictures-fill.test.ts:134:74
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  15:26:21
+   Duration  3.05s (tests 80%, transform 15%, import 6%)
+

@@ -5,7 +5,7 @@ M=${M:-/tmp/kit-join}; mkdir -p "$M"
 for c in "node pipeline/art/ui_kit.mjs --check" "node pipeline/art/ui_kit.trim.mjs --check" "node pipeline/art/ui_kit.base_table.mjs --check" "node pipeline/art/ui_kit.no_run.mjs --check" "node pipeline/art/ui_kit.contrast.mjs --dead" "node pipeline/art/ui_kit.lossless.mjs --check" "node pipeline/assets-rows.mjs --check" "node tools/plan-values.mjs --check" "python3 tests/ui/fit/part-edges.py --check" "python3 assets-src/ui-kit/faces/inset.py --check"; do
   $c >$M/c.out 2>&1; echo "$? $c :: $(tail -1 $M/c.out | cut -c1-160)"
 done
-for d in badges bands bare faces floors icon lit lock narrow owed pieces point portraits redrawn rims status tall title trim wells; do
+for d in badges bands bare faces floors icon lands lit lock narrow owed pieces point portraits redrawn rims status tall title trim wells; do
   python3 assets-src/ui-kit/$d/make.py --check >$M/c.out 2>&1; echo "$? $d/make.py --check :: $(tail -1 $M/c.out | cut -c1-140)"
 done
 for h in assets-src/ui-kit-hand/panel.frame/make.py assets-src/ui-kit-hand/well.lined/make.py assets-src/ui-kit-hand/divider.plain/make.py assets-src/ui-ribbon-card/make.py; do

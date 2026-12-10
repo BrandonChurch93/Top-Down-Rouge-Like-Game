@@ -8,30 +8,41 @@
 // saved run's land"), and the page reads the row `picture.<the land's code>` from the menus' pack and then from
 // the kit's register (src/ui/menu-pictures.ts `rowAddress`). With a run saved in any land but the first no pack
 // held the row, so the card stood a bare plate.
+// The file of a row ships as `kit/picture.land<n>.webp`, not under the land's code: the ledger counts a path that
+// holds a land's code with that land (MEASURED before the name was changed: "assets/ui/kit/picture.LA2.webp:
+// marked menus and counted with LA2"); the row keeps the code, as the page asks it.
 //
 // HELD HERE: every land of the data has its picture in one of the two packs and in one alone; each of the kit's
-// is the approved key picture of its land whole, at its own size, from a byte copy of references/approved/ held
-// to that folder's list of hashes, a piece held with the menus; it is waited for by the screens whose carried
-// files lay the saved run's land, no more and no fewer; the page answers its file at every such place of every
-// carried file once the binder has named the land; the folder holds what its script writes and nothing else.
-// No code, size or name of a land is typed: the lands are the data's, the sizes the pictures' own.
-// NOT HELD HERE: a look. The copy is lossy (assets-src/ui-kit/lands/make.py, `QUALITY`); nobody has judged it in
-// its place. And the Land view's ground of a land past the first: no code names that land's picture there yet.
+// is the approved key picture of its land whole, from a byte copy of references/approved/ held to that folder's
+// list of hashes, a piece held with the menus, AS LARGE AS THE LARGEST DRAW OF ITS PLACE in the judged windows
+// and no larger (the menus' pictures are loaded together while the menus stand, src/app/doorways/
+// picture-memory.mjs; seven paintings at their own size do not fit beside them: MEASURED on a41559e7, the menus'
+// side 130.1 MB against the land's 136.9, and seven of 1672 by 941 are 44.1 MB); it is waited for by the screens
+// whose carried files lay the saved run's land, no more and no fewer; the page answers its file at every such
+// place of every carried file once the binder has named the land; the folder holds what its script writes and
+// nothing else. No code, size or name of a land is typed: the lands are the data's, the sizes are read from the
+// pictures, the carried files and the window rule.
+// NOT HELD HERE: a look. The copy is reduced and lossy (assets-src/ui-kit/lands/make.py); nobody has judged it in
+// its place. And the painting at the size the Land view, the World Map and Mount won name: it is no row of the
+// kit and waits on a hold by screen; no code names a land's own picture on the Land view yet.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LAID_BY_CODE, LAYOUTS, ROOT, SRC, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { groupOf } from '../../../src/app/doorways/picture-memory.mjs';
 import { levels } from '../../../src/data/index';
 import { pictureOf } from '../../../src/ui/binders/resume_panel';
 import { addressOf } from '../../../src/ui/kit-register';
 import type { KitRegister } from '../../../src/ui/kit-register';
 import { menuPicture, readSheets } from '../../../src/ui/menu-pictures';
+import { referenceSize } from '../../../src/ui/window-rule';
+import type { Family } from '../../../src/ui/window-rule';
 
 type Row = { file: string; size: [number, number]; kind: string; status?: string; hold?: string; bound?: string; take?: string; take_from?: string; take_sha256?: string; awaited_by?: string[]; asked_by?: string[]; copy_of?: string };
-type Element = { name?: string; picture?: string; crop?: number[]; children?: Element[] };
-type Land = { take: string; take_from: string; take_sha256: string; size: [number, number]; bytes: number; sha256: string };
+type Element = { name?: string; picture?: string; crop?: number[]; box?: number[]; children?: Element[] };
+type Land = { take: string; take_from: string; take_sha256: string; take_size: [number, number]; size: [number, number]; bytes: number; sha256: string };
 
 /** The limit of a test of this file, in ms of the runner's clock (no number of the game): each reads the built kit, the carried files or a picture's head. */
 const READS_MS = 60_000;
@@ -53,6 +64,8 @@ const MANIFEST = 'references/approved/MANIFEST.sha256';
 /** The menus' pack, and the folder the site is built from. */
 const MENUS_PACK = 'public/assets/pictures/pack.json';
 const SITE = 'public';
+/** The folder of the kit's pack under the site, as the ledger of picture memory reads a picture's path (from `public/`). */
+const PACK_AT = 'assets/ui/';
 /**
  * The place of the saved run's land, by the names the carried files give it (src/ui/binders/resume_panel.ts
  * `LAND_PICTURE`: "/^((?:tile )?(?:saved run|Resume card) picture, )([^ ]+)(.*)$/"; src/ui/menu-pictures.ts `CARD`
@@ -75,13 +88,15 @@ const said = (): Record<string, Land> => (JSON.parse(readFileSync(join(dir, RECO
 const codes = levels.map((l) => l.code).filter((code): code is string => typeof code === 'string');
 const owed = codes.filter((code) => !sheets.some((s) => s.name === `${WHOLE}${code}`));
 
-/** Every node of every carried file, with its screen (the file's folder) and its file. */
-function elements(): [string, string, Element][] {
-  const out: [string, string, Element][] = [];
-  const walk = (screen: string, file: string, e: Element): void => { out.push([screen, file, e]); for (const c of e.children ?? []) walk(screen, file, c); };
+/** Every node of every carried file, with its screen (the file's folder), its file, and the px of its family's judged window to a unit of the file. */
+function elements(): [string, string, Element, number][] {
+  const out: [string, string, Element, number][] = [];
+  const walk = (screen: string, file: string, e: Element, by: number): void => { out.push([screen, file, e, by]); for (const c of e.children ?? []) walk(screen, file, c, by); };
   for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
     for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json') && n !== 'MANIFEST.json')) {
-      for (const e of (JSON.parse(readFileSync(join(ROOT, LAYOUTS, d.name, f), 'utf8')) as { elements?: Element[] }).elements ?? []) walk(d.name, f, e);
+      const laidOut = JSON.parse(readFileSync(join(ROOT, LAYOUTS, d.name, f), 'utf8')) as { shape?: Family; elements?: Element[] };
+      const by = laidOut.shape === undefined ? Number.NaN : referenceSize(laidOut.shape).pxPerPt;
+      for (const e of laidOut.elements ?? []) walk(d.name, f, e, by);
     }
   }
   return out;
@@ -89,6 +104,21 @@ function elements(): [string, string, Element][] {
 /** The places of the saved run's land: the nodes the binder renames, that lay a picture of the planning's cache whole. */
 const places = elements().filter(([, , e]) => typeof e.name === 'string' && CARD.test(e.name) && typeof e.picture === 'string' && e.picture.startsWith(CACHE) && e.crop === undefined);
 const waiting = [...new Set(places.map(([screen]) => screen))].sort();
+/** The places of a box's width and height. */
+const WIDTH = 2;
+const HEIGHT = 3;
+/**
+ * The size of a copy of a take: the take at the largest share a place draws it by, where the picture covers its
+ * box (the larger of the box's width over the picture's and its height over the picture's; research/round7/
+ * compose/SCHEMA.md l.95: "`cover` (default: fills the box, keeps its shape, crops)"), rounded up to a whole row;
+ * the take's own size where a place draws it larger: none is enlarged.
+ */
+function copySize([w, h]: [number, number]): [number, number] {
+  const share = Math.max(...places.map(([, , e, by]) => Math.max((e.box![WIDTH]! * by) / w, (e.box![HEIGHT]! * by) / h)));
+  if (!(share < 1)) return [w, h];
+  const rows = Math.ceil(h * share);
+  return [Math.round((w * rows) / h), rows];
+}
 
 describe('the paintings of the lands the menus\' pack does not hold (O2616)', { timeout: READS_MS }, () => {
   it('holds a picture of every land of the data in one pack and in one alone: the menus\' pack or the kit', () => {
@@ -102,7 +132,7 @@ describe('the paintings of the lands the menus\' pack does not hold (O2616)', { 
     }
   });
 
-  it('ships each as the approved key picture of its land whole, at its own size: a piece held with the menus, from a byte copy of the approved picture held to that folder\'s list of hashes', () => {
+  it('ships each as the approved key picture of its land whole, as large as the largest draw of its place and no larger: a piece held with the menus, from a byte copy of the approved picture held to that folder\'s list of hashes', () => {
     const approved = new Map(readFileSync(join(ROOT, MANIFEST), 'utf8').split('\n').filter((l) => l.trim() !== '').map((l) => { const at = l.indexOf(' '); return [l.slice(at).trim().replace(/^\*/, ''), l.slice(0, at)] as [string, string]; }));
     const lands = existsSync(join(dir, RECORD)) ? said() : {};
     for (const code of owed) {
@@ -115,6 +145,9 @@ describe('the paintings of the lands the menus\' pack does not hold (O2616)', { 
       expect(row!.file.endsWith(SHIPS_AS), name).toBe(true);
       expect(typeof row!.bound, name).toBe('string');
       expect(row!.copy_of, name).toBeUndefined();
+      // Its file's path names no land: the ledger of picture memory counts a picture with the land its path names
+      // (src/app/doorways/picture-memory.mjs `groupOf`), and a picture of the menus is "never counted beside one".
+      expect(groupOf(`${PACK_AT}${row!.file}`, codes, HOLD), `${name}: ${row!.file}`).toBe(HOLD);
       // The take: a file of the kit, the approved picture of this land byte for byte.
       const kept = record[name]!;
       expect(row!.take, name).toBe(kept.take);
@@ -123,18 +156,23 @@ describe('the paintings of the lands the menus\' pack does not hold (O2616)', { 
       const take = readFileSync(join(ROOT, SRC, kept.take!));
       expect(sha(take), name).toBe(kept.take_sha256);
       expect(approved.get(basename(kept.take!)), name).toBe(kept.take_sha256);
-      // The copy: the script's file as it lies in the folder, of the take's own size.
+      // The copy: the script's file as it lies in the folder, of the size the largest draw of the place asks, the take's shape kept.
       const piece = `${DIR}/${name}${SHIPS_AS}`;
       expect(binds[name]!.piece, name).toBe(piece);
       const copy = readFileSync(join(ROOT, SRC, piece));
       expect(sha(made.files.get(row!.file)!), name).toBe(sha(copy));
-      expect(row!.size, name).toEqual(sizeOf(take, kept.take));
+      const own = sizeOf(take, kept.take) as [number, number];
+      expect(row!.size, name).toEqual(copySize(own));
       expect(sizeOf(copy, piece), name).toEqual(row!.size);
+      expect(row!.size[0], name).toBeLessThanOrEqual(own[0]);
+      expect(row!.size[1], name).toBeLessThanOrEqual(own[1]);
+      // No place of a judged window draws the copy larger than it is (a copy of the take's own size is the most there is).
+      if (row!.size[0] < own[0]) for (const [, file, e, by] of places) expect(Math.max((e.box![WIDTH]! * by) / row!.size[0], (e.box![HEIGHT]! * by) / row!.size[1]), `${name}: ${file}`).toBeLessThanOrEqual(1);
       // The folder's record says the same of it.
       const land = lands[`${name}${SHIPS_AS}`];
       expect(land, name).toBeDefined();
       expect([land!.take, land!.take_from, land!.take_sha256], name).toEqual([kept.take, kept.take_from, kept.take_sha256]);
-      expect([land!.size, land!.bytes, land!.sha256], name).toEqual([row!.size, copy.length, sha(copy)]);
+      expect([land!.take_size, land!.size, land!.bytes, land!.sha256], name).toEqual([own, row!.size, copy.length, sha(copy)]);
     }
   });
 
