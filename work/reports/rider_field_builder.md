@@ -1,3 +1,131 @@
+## Dec 10, 2026, 6:44 AM MT: THE SWEEP OF THE REST (batch X, the parts of my files no sweep had ridden), TESTS ALONE, ON MAIN 57b00891
+
+Branch `agent/rider-field-rows`, ONE head over 86085590550962257d7eba553d0691a3278d4cff (taken by the lead 4:53 AM
+for the round after the third), with main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it by ONE merge
+(62019dbe0eb39d1b2a6451d39a9011d8b7548ab8, the lead's order of 5:43 AM; `git merge --no-ff -X no-renames`; one
+conflict, in this report: this branch's entries kept whole, main's one empty line taken). The order: the lead's
+4:45 AM, "YOUR PICK YES: the mutation sweep, tests alone, of the parts of your own files no sweep has ridden yet".
+Paths of mine since 86085590 (MEASURED, `git diff --name-status 62019dbe..HEAD`): A tests/sim/rider/rest-clauses.test.ts;
+A tests/sim/rider/way-out-rest-clauses.test.ts; A tests/sim/field/rest-clauses.test.ts; M tests/sim/rider/inside.test.ts
+(one describe added at its end, no expect moved); this report. NO file of src/ moved by me: no rule, no picture,
+no stored ride can move; src/data/MANIFEST.json moved by the merge alone (main's own), not by me.
+WHAT A PLAYER SEES: nothing. NO CLAUSE WAS RED BY ITSELF: every new test is green on the code as built.
+
+### The batch
+
+WHAT IT RODE (chosen from the listing of what the earlier lists L, Q, U, Y and the sweeps of the schedules and of
+the end of a run had not changed, /tmp/o-box/sw/coverall.mjs): 105 exact changes, one at a time, each a change of
+one clause, in 49 functions: rider index.ts (wallRoom, heldInWalls, glideOf, placeOf, onLine, framed, restOffset,
+thumbOf, layHoof, atRest, letGo, remember, carriedStep, afterStep, holdInRing, ofMapEdge, solidsAbout,
+settleCamera, overlayInput, rise, rewardsClosed, hurt), stand.ts (onWideStilts, passed, standOf), way-out.ts
+(circleAbout, solidToBe, hurtsIn, solidNear, rideClear, lost, diskAt), field index.ts (mayCarry, loosePickups,
+pickupCap, breakProp, hitProp, agesOf, cleanUp, init), maps.ts (walledLevel, shapeOfLevel), solids.ts (longSize,
+bridgeCell, forgetSolids, handed, clearedOf), barriers.ts (under, barriersStep).
+
+MEASURED, the first pass, 4:53:02 to 5:42:24 AM MT, niced, one change at a time, src clean after each list
+(`git diff --quiet -- src`), on the tree of 86085590:
+- field (29 changes) against 40 field files, 561 tests: 23 red, 6 green. One red is a hang at the tool's limit
+  of 150 s (the bridge's cell without the bridge's width): a hang of the changed code, not of the code as built.
+- way-out (19) against 16 files, 279 tests: 13 red, 6 green.
+- rider index.ts and stand.ts (45) against 68 files, 1,239 tests: 32 red, 13 green.
+- the camera's and the zoom's (12) against 21 files, 755 tests: 5 red, 7 green.
+Sum: 73 red, 32 green.
+
+MEASURED, the second pass (the green ones against the files the first pass left out), 5:43:13 to 6:06:13 AM:
+- the camera's 7 against camera-warning-aim, camera-tray-windows, field-zoom-first-ring, field-zoom-first-tick,
+  field-zoom, field-zoom-ring-ride, start-safe and tests/sim/boss/lords/ipad-lord-camera.test.ts (414 tests): the
+  five of wallRoom and heldInWalls RED (camera-warning-aim.test.ts holds them); then against the rider's 68 and
+  the way out's 16 (1,250 tests): restOffset's RED (motion.test.ts: the fixture's window is a square).
+- the rider's 8 against shove-round-clauses, start-safe, way-out-door, way-out-door-rides and the camera's 21
+  (814 tests): all green.
+- the way out's 5 against way-out-door, way-out-door-rides, start-safe, shove-round-clauses (59 tests): all green.
+- the field's 5 against lands-ride and the rider's 68 (1,248 tests): all green.
+After both: 79 red, 26 green.
+
+### The 26, each read beside its line
+
+EIGHT CLAUSES NO TEST HELD: one test each, written, green as built, and seen RED on its own change (MEASURED on
+the merged tree, 6:08 AM, eight of eight red, src clean after):
+1. FOOD IS COUNTED BY ITS OWN LIMIT (game-plan/BALANCE-build.md l.122, l.132; loosePickups). Found: with every
+   loose pickup counted against every kind's limit, all green. tests/sim/field/rest-clauses.test.ts: with every
+   tactical item at its own limit on the ground, food is still laid, up to its own limit and no further.
+2. A BOX THAT WILL STAND COUNTS BY ITS WHOLE WIDTH (ENEMIES-behaviours.md l.39, l.561, l.562; the contract's
+   Hazard.effect 'solid' and its AnyShape; circleAbout). Found: a box read about its middle by its half length
+   alone, all green (the tests of a solid to be lay circles and capsules). tests/sim/rider/way-out-rest-clauses.test.ts
+   (3 tests: the bed; a wide box the pad clear of him: the disk's middle lies way_out_clear_L / 2 off its side;
+   the same box farther: his own place). STATED: no ridge of the data is a box today; the reading is held for the
+   first that is.
+3. THE RING'S WALL TAKES HIS SPEED INTO IT AND NO OTHER (ENEMIES-bosses.md l.84; holdInRing). Found: his speed
+   away from the wall taken off too, all green. tests/sim/rider/rest-clauses.test.ts: a ring that locks with him
+   outside it while he rides at its middle: he is put on the wall and his velocity is a ringless twin's.
+4., 5. THE REVIVE'S CHOICE ASKS A CHECKPOINT, BY FALL AND BY RISE AGAIN (GAME-PLAN-exact-rules.md l.121, H2;
+   overlayInput). Found: no `reviveChoice` asked on either answer, all green: the loop's tests of the two
+   checkpoints ride a stand-in rider. Four tests: the prompt asks `revivePrompt` once; Fall and Rise again each
+   ask `reviveChoice` once after it; an answer inside the guard asks none.
+6. THE HERALD IS RIDDEN UNDER BY THE WORD `wide` AND BY NOTHING LESS (ENEMIES-bosses.md l.128; onWideStilts).
+   Found: a record of the stilts with no word read as wide, all green. Two tests.
+7. IN THE SETTLING HIS PLACE BEFORE IS HIS PLACE, UP AND DOWN TOO (exact-rules F4; prev-at-rest.test.ts;
+   settleCamera). Found: prev laid across alone, all green: the settling's tests ride to the right only. One test,
+   a ride at a slant.
+8. A STEER AT THE BODY'S MIDDLE IS NO THUMB (kit/addenda/008, rule 2; BUILD-22, point 1; thumbOf). Found: the
+   part at the middle taken off across alone and left whole along the wall, all green: he came out, later, and no
+   test said when (a probe, STATED: at the ring's wall 17, 12, 9 ticks for 9, 7, 4). tests/sim/rider/inside.test.ts,
+   a new describe (7 tests: giant, boss, lord at the ring's wall and at a prop, the side down the wall shut, he one
+   to four hands up the wall: steering at its middle he is clear on the tick a knight who steers nothing is; and
+   the bed: his steer has a part along the wall beyond facing_flip_deadzone at every start).
+   PICK (RULE 24 (1)): added to inside.test.ts, my own file, and not a new file: it stands on that file's scene.
+
+THIRTEEN EQUAL (no state the rules reach differs; no test can tell them apart):
+- letGo, "a rest so many steps back": the head of his memory is never a rest (remember takes rests off the head).
+- letGo, "a side told on the step gone back to": the side told on a step is the side his picture shows at that
+  step's end (the told side rules his facing before remember writes it).
+- rewardsClosed, twice (`risen` never true; the revive safety's end not moved): the rise wrote both ends on the
+  same tick, and no world tick runs under an overlay. It leans on revive_safety_s (2.0) being no less than overlay_safety_s (0.4), as src/data/settings.json reads them (STATED).
+- passed, "any solid that names him passing": by the contract's type only a Barrier carries `passing`.
+- circleAbout, "a ring by its inner radius": no footprint of a solid is a ring.
+- diskAt, the early null and `most > 0`: the later checks give null for the same places.
+- clearedOf, a new record each asking: no rule moved. under, `<=`: equal by freePlace's own measure.
+- breakProp, the item laid unreserved: a reservation is made only under the cap. breakProp, the food laid at
+  the prop: freePlace brings it inside the ring anyway. init, seenEnemy 0: no body stands before field.init.
+TWO PRUNINGS (the answer is the same, the probe's cost is not): rideClear without the depth; lost at `>=`.
+ONE GUARD against a record no module writes: placeOf of a spot with x and no y.
+TWO NOT HELD AND NO TEST WRITTEN (NOT DONE):
+- thumbOf, "no thumb where the centres are one" (d === 0): one state of a hair's width; a probe with the body's
+  middle laid on his place at the ring's wall gave the same ride either way (STATED).
+- thumbOf, "the outward part of the thumb taken off too": in every bed with both ways free the shorter way is his
+  way and the change is masked. A probe (STATED) with the body's middle on his line along the wall and a prop down
+  it gave a different path (2.16 L against 2.01 L down the wall), clear either way; I found no bed that parts
+  the two by a clause of the plan, so no test stands. The comment's own word ("A part that points away from the
+  middle stays") is held by no test.
+
+### MEASURED on the final tree (the merge 62019dbe with the four test paths laid over it, uncommitted in the run and committed unchanged after it), alone, niced, 6:08:23 to 6:43:48 AM MT, nothing beside it on this machine
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts`: 134 files
+  passed, 0 failed; 2,557 tests passed, 0 failed, 0 skipped, 1 expected fail (the one of before); 795.08 s.
+  Before this piece (rf37, on 3ff0d01b): 131 files, 2,538 passed and the same 1: three files and 19 tests more.
+- `npm run build`: exit 0 (dist/ 1,013 files, 153.43 MiB; not committed).
+- `node tools/skips.mjs --check`: PASS, 149 places, 149 rows (main's own count; none added by me).
+- `node tools/replay.mjs`: PASS, 23 of 23 replays equal at every checkpoint and at the end: no stored ride moved.
+- The eight changes against the four test files on this tree, 6:08 AM: eight of eight red, src clean after.
+- Disk: 12,596 MB free at the run's end.
+
+NOT RUN: the whole `npm test` list beyond tests/sim/rider, tests/sim/field and the lord's iPad camera test (the
+other owners' files: a red there that a whole run would find is not excluded by me); `npm run bots`, the play
+proof (no order asks for them); the changes of batch X against the four field-zoom-level files (six minutes
+each) and field-zoom-ride (150 s) (they ride in the gate above, on the code as built).
+UNKNOWN: whether any ridge of another owner's card will be a box; whether the keeper counts the eight as rows.
+STILL UNSWEPT in my files after X: by the same listing (rough: it lays a change on the nearest name above it),
+the functions with no change yet: rider index.ts roundingAt, bothWays, tellBumps, promptGuard, heldByBounds,
+follow, classSetting; field index.ts pickupKind, tacticalKind, distSq and the module's thin calls (place,
+solidsWindow, solidsNear, freePlace, raise, lower, clearSolids, walls, bounds, gates, gatesNear); maps.ts mapShape;
+way-out.ts's thin doors (wayOut, wayOutFirstLook, closerParts, wayOutCounts); and thin still (one change to more
+than twelve lines): glideOf, knightRoom, blended, atRest, awayFromSegment, isSpent, courtyardEdges, shapeEnd, within.
+PICKS (RULE 24 (1)): the sweep itself (the kit builder's rows are all pictures, no loan whole; the lead's yes);
+the second pass's sets as named above; one test added in inside.test.ts; the merge with -X no-renames; the pack
+cure of the prober run at 4:47 AM (2,458 to 13,165 MB free; three stale worktree records pruned before it;
+.git/cure-lists removed at 5:44 AM on his word). No PICK mark is added to src or tests.
+
 ## Dec 10, 2026, 4:40 AM MT: THE RING TABLE AS BUILT (O869, a loan of the scene's builder) AND THE LIMIT OF THE EASE FOR A HIT AND THE FALL (O1393's NOT DONE), TESTS ALONE
 
 Branch `agent/rider-field-rows`, ONE head over d4b3e6035f13b86d7efee003f5817a3239b41bd0 (taken by the lead 3:51 AM
