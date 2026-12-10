@@ -42,7 +42,9 @@ import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects, censerTurnTicks, CENSER_MOST_SETTING } from '../index';
-import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
+import { guardSpark, hitSpark, steelDeath, BIG, BIG_FORMS } from '../steel';
+import type { BigWords } from '../steel';
+import { bigDeathSprayWith } from '../index';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
 import { flareLaid } from '../flare';
@@ -1212,6 +1214,8 @@ type UnderKey = { url: string; pxPerL: number; ax: number; ay: number };
  * scene's burst names them (kit/REQUESTS.md R15, R16); `radius`: the setting of the body's radius, where it is
  * not a regular's (a thin ring of it is drawn: the body is its own painter's).
  */
+/** `bigAs`: the words a sheet's offer lays the game's spray of a big body's death under on the strips (../steel.ts, BigWords); null: the game's own painter. Nothing of it in the game. */
+let bigWords: BigWords | null = null;
 type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: number; body?: boolean; facing?: 1 | -1; way?: number; look?: string; form?: string; radius?: SettingName };
 /**
  * One figure of the Greatsword's sheet: a cut of the data's shape at a share of its life. `cut`: 1 or 2 of the
@@ -3875,6 +3879,11 @@ const effectsDev = {
    * pixels show), on a ground of one colour. `body`: the painted Boar Raider under a death, dying by its own
    * painter at the same share of the death. Gives the PNG's data address and its size.
    */
+  /** A sheet's offer: from now on the strips lay a big body's spray under these words in place of ../steel.ts BIG's (those not named stay the game's); null: the game's own painter again. Returns the words in force. */
+  bigAs(words: Partial<BigWords> | null): BigWords {
+    bigWords = words === null ? null : { ...BIG, ...words };
+    return bigWords ?? BIG;
+  },
   async strip(moments: StripMoment[], px: number, zoom: number, ground: number, under?: UnderKey): Promise<{ url: string; width: number; height: number; laid: string[][]; riseL: number }> {
     /** The page's own: the room a figure gets, in L, and where its feet stand in it; a big body gets more. */
     const roomy = moments.some((m) => m.what === 'big' || m.radius !== undefined);
@@ -3908,7 +3917,7 @@ const effectsDev = {
     const boarPainter = regularPainter(boar, frameInfo);
     const painters: Record<StripMoment['what'], WorldPainter> = {
       death: steelDeath(frameInfo, effects, r, deathFacts()), hit: hitSpark(frameInfo, effects, r), guard: guardSpark(frameInfo, effects, r),
-      big: bigDeathSpray(frameInfo),
+      big: bigWords ? bigDeathSprayWith(bigWords, frameInfo) : bigDeathSpray(frameInfo),
     };
     const laid: string[][] = [];
     moments.forEach((m, i) => {

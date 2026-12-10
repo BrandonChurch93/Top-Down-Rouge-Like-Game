@@ -200,14 +200,19 @@ try {
       const last = keys[keys.length - 1];
       under = { url: `data:image/png;base64,${readFileSync(`${a.giant}/${last.file}`).toString('base64')}`, pxPerL: part.size.px / part.size.L, ax: part.anchor[0], ay: part.anchor[1], key: `${part.part}/${last.name}` };
     }
-    for (const [label, r] of Object.entries(rows)) {
-      if (typeof a.only === 'string' && !label.startsWith(a.only)) continue;
+    // --bigwords '<json>' --bigname <word>: A SHEET'S OFFER, nothing of it in the game: the strips of a big body's spray laid by the game's own painter under
+    // these words in place of steel.ts BIG's (dev.ts, bigAs); the strips' files carry the word, the facts the words in force
+    const bigSaid = typeof a.bigwords === 'string' ? await w.page.evaluate((words) => window.effectsDev.bigAs(words), JSON.parse(a.bigwords)) : null;
+    const bigName = bigSaid ? `-${typeof a.bigname === 'string' ? a.bigname : 'offer'}` : '';
+    for (const [name, r] of Object.entries(rows)) {
+      if (typeof a.only === 'string' && !name.startsWith(a.only)) continue;
       await w.page.evaluate(([b, p]) => window.effectsDev.set(b, p), [r.blood, r.brightness ?? 100]);
       const big = r.moments.some((m) => m.what === 'big');
+      const label = big ? `${name}${bigName}` : name;
       for (const zoom of [1, 4]) {
         const s = await w.page.evaluate(([m, p, z, g, u]) => window.effectsDev.strip(m, p, z, g, u ?? undefined), [r.moments, px, zoom, GROUND, big ? under : null]);
         const file = `${OUT}/strip-${label}-${zoom}x.png`;
-        facts.push({ file, strip: label, width: s.width, height: s.height, pxPerL: px, zoom, shares: SHARES, blood: r.blood, brightnessPct: r.brightness ?? 100, ...(big && under ? { under: under.key, riseL: s.riseL } : {}), laid: s.laid, sha256: save(file, s.url) });
+        facts.push({ file, strip: label, width: s.width, height: s.height, pxPerL: px, zoom, shares: SHARES, blood: r.blood, brightnessPct: r.brightness ?? 100, ...(big && under ? { under: under.key, riseL: s.riseL } : {}), ...(big && bigSaid ? { bigWords: bigSaid, by: 'the dev page: a sheet\'s offer, the game\'s own painter under other words (dev.ts, bigAs)' } : {}), laid: s.laid, sha256: save(file, s.url) });
         console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L, ${zoom}x`);
       }
     }

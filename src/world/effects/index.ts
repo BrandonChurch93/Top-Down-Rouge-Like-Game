@@ -24,7 +24,8 @@ import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_FRAMES, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterBand } from './muster';
 import { greatswordReach, lanceBand } from './reach';
-import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
+import { bigDeathSpray as steelBigSpray, bigDeathSprayWith as steelBigSprayWith, guardSpark, hitSpark, PART, steelDeath } from './steel';
+import type { BigWords } from './steel';
 import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
 import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant, statusMark } from './status';
@@ -102,6 +103,12 @@ export function arcsOfTheData(): number[] {
 export function bigDeathSpray(book?: FrameBook): WorldPainter {
   const pack = book ?? (world as Sheets).frameInfo;
   return steelBigSpray(pack ?? (() => null), effects, paintedForL(), packedUpToL(), STONE);
+}
+
+/** bigDeathSpray under the words given (steel.ts, BigWords): a sheet's offer on the dev page; the game calls bigDeathSpray. */
+export function bigDeathSprayWith(words: BigWords, book?: FrameBook): WorldPainter {
+  const pack = book ?? (world as Sheets).frameInfo;
+  return steelBigSprayWith(words, pack ?? (() => null), effects, paintedForL(), packedUpToL(), STONE);
 }
 
 /**
