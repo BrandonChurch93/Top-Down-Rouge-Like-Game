@@ -172,7 +172,7 @@ describe('the record of a part', () => {
  * THE KEYS OF CASTELLAN VANE THAT NO RIDE OF THE KEPT RECORD LAYS, each with what the rides did not do. The
  * list is the record's own `neverLaid`, held here by name so that a key that comes to be laid (or one that is
  * laid no more) turns a test red and is looked at; its one row of tests/tools/skips.list.ts names the row of
- * the mappers' list. The words are READ off lordPoseAt and off the record's counts, not proved of the rules:
+ * the mappers' list, O2758 (the keeper's mail of Dec 10, 2026, 12:00 PM MT). The words are READ off lordPoseAt and off the record's counts, not proved of the rules:
  * whether the rules can ever reach such a key is the lords' builder's to say. A key's name, no number.
  */
 const OWED: Readonly<Record<string, string>> = {
@@ -212,7 +212,7 @@ describe('the kept record of Castellan Vane (tools/keys-laid/body-la1-castellan-
     });
   }
   for (const key of Object.keys(OWED).sort()) {
-    it.fails(`EXPECTED FAIL (no ride of the kept record lays it: ${OWED[key]}): the key ${key} is laid by some ride`, () => {
+    it.fails(`EXPECTED FAIL O2758 (no ride of the kept record lays it: ${OWED[key]}): the key ${key} is laid by some ride`, () => {
       expect(record.keys[key].ticks).toBeGreaterThan(0);
     });
   }

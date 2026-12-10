@@ -1,0 +1,706 @@
+{
+ "part": "body-la1-castellan-vane",
+ "look": "enemy_la1_castellan_vane",
+ "level": "LA1.10",
+ "seed": 1,
+ "window": "wide",
+ "dataSet": "13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5",
+ "entryTick": 68955,
+ "rides": [
+  {
+   "way": "at",
+   "ended": "the run ended (clear) at tick 99090",
+   "ticks": 30135,
+   "handed": 30135,
+   "unseen": 0,
+   "none": 13,
+   "keysLaid": 82
+  },
+  {
+   "way": "round",
+   "ended": "the run ended (clear) at tick 150108",
+   "ticks": 81153,
+   "handed": 81153,
+   "unseen": 0,
+   "none": 13,
+   "keysLaid": 71
+  },
+  {
+   "way": "away",
+   "ended": "the tool's own stop, 1500 s of the rules' clock after his entry: he still stood",
+   "ticks": 90000,
+   "handed": 90000,
+   "unseen": 0,
+   "none": 0,
+   "keysLaid": 45
+  }
+ ],
+ "keys": {
+  "death-1": {
+   "ticks": 60,
+   "by": {
+    "at": 30,
+    "round": 30
+   }
+  },
+  "death-2": {
+   "ticks": 60,
+   "by": {
+    "at": 30,
+    "round": 30
+   }
+  },
+  "death-3": {
+   "ticks": 60,
+   "by": {
+    "at": 30,
+    "round": 30
+   }
+  },
+  "death-4": {
+   "ticks": 60,
+   "by": {
+    "at": 30,
+    "round": 30
+   }
+  },
+  "death-5": {
+   "ticks": 60,
+   "by": {
+    "at": 30,
+    "round": 30
+   }
+  },
+  "death-6": {
+   "ticks": 180,
+   "by": {
+    "at": 90,
+    "round": 90
+   }
+  },
+  "entry-1": {
+   "ticks": 537,
+   "by": {
+    "at": 179,
+    "round": 179,
+    "away": 179
+   }
+  },
+  "gate1-1": {
+   "ticks": 153,
+   "by": {
+    "at": 51,
+    "round": 51,
+    "away": 51
+   }
+  },
+  "gate1-2": {
+   "ticks": 153,
+   "by": {
+    "at": 51,
+    "round": 51,
+    "away": 51
+   }
+  },
+  "gate1-3": {
+   "ticks": 54,
+   "by": {
+    "at": 18,
+    "round": 18,
+    "away": 18
+   }
+  },
+  "gate2-1": {
+   "ticks": 102,
+   "by": {
+    "at": 51,
+    "round": 51
+   }
+  },
+  "gate2-2": {
+   "ticks": 102,
+   "by": {
+    "at": 51,
+    "round": 51
+   }
+  },
+  "gate2-3": {
+   "ticks": 36,
+   "by": {
+    "at": 18,
+    "round": 18
+   }
+  },
+  "p1-flinch-1": {
+   "ticks": 2667,
+   "by": {
+    "at": 596,
+    "round": 1322,
+    "away": 749
+   }
+  },
+  "p1-flinch-2": {
+   "ticks": 2162,
+   "by": {
+    "at": 488,
+    "round": 1050,
+    "away": 624
+   }
+  },
+  "p1-guard-1": {
+   "ticks": 1329,
+   "by": {
+    "at": 289,
+    "round": 512,
+    "away": 528
+   }
+  },
+  "p1-move-1": {
+   "ticks": 1526,
+   "by": {
+    "round": 1462,
+    "away": 64
+   }
+  },
+  "p1-move-2": {
+   "ticks": 1591,
+   "by": {
+    "at": 11,
+    "round": 1492,
+    "away": 88
+   }
+  },
+  "p1-open-1": {
+   "ticks": 0,
+   "by": {}
+  },
+  "p1-rest-1": {
+   "ticks": 5064,
+   "by": {
+    "at": 780,
+    "round": 2164,
+    "away": 2120
+   }
+  },
+  "p1-v1-rec-1": {
+   "ticks": 4752,
+   "by": {
+    "at": 1728,
+    "away": 3024
+   }
+  },
+  "p1-v1-strike-1": {
+   "ticks": 968,
+   "by": {
+    "at": 352,
+    "away": 616
+   }
+  },
+  "p1-v1-strike-2": {
+   "ticks": 880,
+   "by": {
+    "at": 320,
+    "away": 560
+   }
+  },
+  "p1-v1-tell-1": {
+   "ticks": 1760,
+   "by": {
+    "at": 640,
+    "away": 1120
+   }
+  },
+  "p1-v1-tell-2": {
+   "ticks": 1760,
+   "by": {
+    "at": 640,
+    "away": 1120
+   }
+  },
+  "p1-v1-tell-3": {
+   "ticks": 1760,
+   "by": {
+    "at": 640,
+    "away": 1120
+   }
+  },
+  "p1-v1-tell-4": {
+   "ticks": 1344,
+   "by": {
+    "at": 504,
+    "away": 840
+   }
+  },
+  "p1-v2-rec-1": {
+   "ticks": 3111,
+   "by": {
+    "round": 2958,
+    "away": 153
+   }
+  },
+  "p1-v2-recopen-1": {
+   "ticks": 5402,
+   "by": {
+    "at": 1184,
+    "round": 2072,
+    "away": 2146
+   }
+  },
+  "p1-v2-strike-1": {
+   "ticks": 1206,
+   "by": {
+    "at": 144,
+    "round": 774,
+    "away": 288
+   }
+  },
+  "p1-v2-strike-2": {
+   "ticks": 1206,
+   "by": {
+    "at": 144,
+    "round": 774,
+    "away": 288
+   }
+  },
+  "p1-v2-tell-1": {
+   "ticks": 3484,
+   "by": {
+    "at": 416,
+    "round": 2236,
+    "away": 832
+   }
+  },
+  "p1-v2-tell-2": {
+   "ticks": 3350,
+   "by": {
+    "at": 400,
+    "round": 2150,
+    "away": 800
+   }
+  },
+  "p1-v2-tell-3": {
+   "ticks": 1692,
+   "by": {
+    "at": 204,
+    "round": 1068,
+    "away": 420
+   }
+  },
+  "p2-flinch-1": {
+   "ticks": 1848,
+   "by": {
+    "at": 894,
+    "round": 954
+   }
+  },
+  "p2-flinch-2": {
+   "ticks": 1565,
+   "by": {
+    "at": 733,
+    "round": 832
+   }
+  },
+  "p2-guard-1": {
+   "ticks": 3003,
+   "by": {
+    "at": 275,
+    "round": 802,
+    "away": 1926
+   }
+  },
+  "p2-move-1": {
+   "ticks": 0,
+   "by": {}
+  },
+  "p2-move-2": {
+   "ticks": 0,
+   "by": {}
+  },
+  "p2-open-1": {
+   "ticks": 0,
+   "by": {}
+  },
+  "p2-rest-1": {
+   "ticks": 32158,
+   "by": {
+    "at": 1607,
+    "round": 7760,
+    "away": 22791
+   }
+  },
+  "p2-v2-rec-1": {
+   "ticks": 0,
+   "by": {}
+  },
+  "p2-v2-recopen-1": {
+   "ticks": 12284,
+   "by": {
+    "at": 1110,
+    "round": 3256,
+    "away": 7918
+   }
+  },
+  "p2-v2-strike-1": {
+   "ticks": 1494,
+   "by": {
+    "at": 135,
+    "round": 396,
+    "away": 963
+   }
+  },
+  "p2-v2-strike-2": {
+   "ticks": 1494,
+   "by": {
+    "at": 135,
+    "round": 396,
+    "away": 963
+   }
+  },
+  "p2-v2-tell-1": {
+   "ticks": 4342,
+   "by": {
+    "at": 390,
+    "round": 1170,
+    "away": 2782
+   }
+  },
+  "p2-v2-tell-2": {
+   "ticks": 4164,
+   "by": {
+    "at": 375,
+    "round": 1114,
+    "away": 2675
+   }
+  },
+  "p2-v2-tell-3": {
+   "ticks": 1992,
+   "by": {
+    "at": 180,
+    "round": 528,
+    "away": 1284
+   }
+  },
+  "p2-v3-rec-1": {
+   "ticks": 4872,
+   "by": {
+    "at": 464,
+    "round": 1305,
+    "away": 3103
+   }
+  },
+  "p2-v3-rec-2": {
+   "ticks": 4032,
+   "by": {
+    "at": 384,
+    "round": 1080,
+    "away": 2568
+   }
+  },
+  "p2-v3-strike-1": {
+   "ticks": 3536,
+   "by": {
+    "at": 336,
+    "round": 945,
+    "away": 2255
+   }
+  },
+  "p2-v3-tell-1": {
+   "ticks": 3380,
+   "by": {
+    "at": 320,
+    "round": 900,
+    "away": 2160
+   }
+  },
+  "p2-v3-tell-2": {
+   "ticks": 3380,
+   "by": {
+    "at": 320,
+    "round": 900,
+    "away": 2160
+   }
+  },
+  "p2-v3-tell-3": {
+   "ticks": 3380,
+   "by": {
+    "at": 320,
+    "round": 900,
+    "away": 2160
+   }
+  },
+  "p2-v3-tell-4": {
+   "ticks": 2535,
+   "by": {
+    "at": 240,
+    "round": 675,
+    "away": 1620
+   }
+  },
+  "p2-v6-rec-1": {
+   "ticks": 8731,
+   "by": {
+    "at": 827,
+    "round": 2340,
+    "away": 5564
+   }
+  },
+  "p2-v6-strike-1": {
+   "ticks": 3528,
+   "by": {
+    "at": 336,
+    "round": 945,
+    "away": 2247
+   }
+  },
+  "p2-v6-tell-1": {
+   "ticks": 3024,
+   "by": {
+    "at": 288,
+    "round": 810,
+    "away": 1926
+   }
+  },
+  "p2-v6-tell-2": {
+   "ticks": 3024,
+   "by": {
+    "at": 288,
+    "round": 810,
+    "away": 1926
+   }
+  },
+  "p2-v6-tell-3": {
+   "ticks": 2856,
+   "by": {
+    "at": 272,
+    "round": 765,
+    "away": 1819
+   }
+  },
+  "p2-v6-tell-4": {
+   "ticks": 2184,
+   "by": {
+    "at": 208,
+    "round": 585,
+    "away": 1391
+   }
+  },
+  "p3-flinch-1": {
+   "ticks": 1260,
+   "by": {
+    "at": 583,
+    "round": 677
+   }
+  },
+  "p3-flinch-2": {
+   "ticks": 1080,
+   "by": {
+    "at": 482,
+    "round": 598
+   }
+  },
+  "p3-guard-1": {
+   "ticks": 1118,
+   "by": {
+    "at": 298,
+    "round": 820
+   }
+  },
+  "p3-move-1": {
+   "ticks": 1645,
+   "by": {
+    "round": 1645
+   }
+  },
+  "p3-move-2": {
+   "ticks": 1641,
+   "by": {
+    "round": 1641
+   }
+  },
+  "p3-open-1": {
+   "ticks": 0,
+   "by": {}
+  },
+  "p3-rest-1": {
+   "ticks": 4916,
+   "by": {
+    "at": 847,
+    "round": 4069
+   }
+  },
+  "p3-v2-rec-1": {
+   "ticks": 5559,
+   "by": {
+    "at": 867,
+    "round": 4692
+   }
+  },
+  "p3-v2-recopen-1": {
+   "ticks": 1110,
+   "by": {
+    "at": 1110
+   }
+  },
+  "p3-v2-strike-1": {
+   "ticks": 1116,
+   "by": {
+    "at": 288,
+    "round": 828
+   }
+  },
+  "p3-v2-strike-2": {
+   "ticks": 1116,
+   "by": {
+    "at": 288,
+    "round": 828
+   }
+  },
+  "p3-v2-tell-1": {
+   "ticks": 3224,
+   "by": {
+    "at": 832,
+    "round": 2392
+   }
+  },
+  "p3-v2-tell-2": {
+   "ticks": 3100,
+   "by": {
+    "at": 800,
+    "round": 2300
+   }
+  },
+  "p3-v2-tell-3": {
+   "ticks": 1488,
+   "by": {
+    "at": 384,
+    "round": 1104
+   }
+  },
+  "p3-v4-rec-1": {
+   "ticks": 0,
+   "by": {}
+  },
+  "p3-v4-recopen-1": {
+   "ticks": 2162,
+   "by": {
+    "at": 47,
+    "round": 2115
+   }
+  },
+  "p3-v4-recopen-2": {
+   "ticks": 1334,
+   "by": {
+    "at": 29,
+    "round": 1305
+   }
+  },
+  "p3-v4-strike-1": {
+   "ticks": 457,
+   "by": {
+    "at": 7,
+    "round": 450
+   }
+  },
+  "p3-v4-strike-2": {
+   "ticks": 457,
+   "by": {
+    "at": 7,
+    "round": 450
+   }
+  },
+  "p3-v4-strike-3": {
+   "ticks": 456,
+   "by": {
+    "at": 6,
+    "round": 450
+   }
+  },
+  "p3-v4-tell-1": {
+   "ticks": 828,
+   "by": {
+    "at": 18,
+    "round": 810
+   }
+  },
+  "p3-v4-tell-2": {
+   "ticks": 782,
+   "by": {
+    "at": 17,
+    "round": 765
+   }
+  },
+  "p3-v4-tell-3": {
+   "ticks": 828,
+   "by": {
+    "at": 18,
+    "round": 810
+   }
+  },
+  "p3-v4-tell-4": {
+   "ticks": 782,
+   "by": {
+    "at": 17,
+    "round": 765
+   }
+  },
+  "p3-v4-tell-5": {
+   "ticks": 782,
+   "by": {
+    "at": 17,
+    "round": 765
+   }
+  },
+  "p3-v5-rec-1": {
+   "ticks": 901,
+   "by": {
+    "at": 901
+   }
+  },
+  "p3-v5-strike-1": {
+   "ticks": 204,
+   "by": {
+    "at": 204
+   }
+  },
+  "p3-v5-strike-2": {
+   "ticks": 204,
+   "by": {
+    "at": 204
+   }
+  },
+  "p3-v5-tell-1": {
+   "ticks": 340,
+   "by": {
+    "at": 340
+   }
+  },
+  "p3-v5-tell-2": {
+   "ticks": 340,
+   "by": {
+    "at": 340
+   }
+  },
+  "p3-v5-tell-3": {
+   "ticks": 340,
+   "by": {
+    "at": 340
+   }
+  },
+  "p3-v5-tell-4": {
+   "ticks": 255,
+   "by": {
+    "at": 255
+   }
+  }
+ },
+ "neverLaid": [
+  "p1-open-1",
+  "p2-move-1",
+  "p2-move-2",
+  "p2-open-1",
+  "p2-v2-rec-1",
+  "p3-open-1",
+  "p3-v4-rec-1"
+ ],
+ "strangers": []
+}

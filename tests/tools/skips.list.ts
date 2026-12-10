@@ -297,6 +297,11 @@
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the tools' builder, lent to the knight's painter by the keeper's pairing of 11:33 AM MT,
+// the lead's pm186; by the rule above, TO ADD A SKIP): 1 place new, the fails EXPECTED FAIL O2758 of
+// tests/tools/keys-laid.test.ts. The one place stands for 7 tests, a key each of Castellan Vane's part that no
+// ride of the kept record tools/keys-laid/body-la1-castellan-vane.json lays, named in the file's `OWED`.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -390,6 +395,7 @@ export const KEPT = [
   { file: 'tests/sim/weapons/blight_curse.real.test.ts', how: 'it.runIf', name: 'Pestilence in the real loop: cursed bodies that die burst, and the cursed bodies the field clearing takes do not', owner: 'weapons_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/weapons/blight_curse.real.test.ts', how: 'it.runIf', name: 'OWED: the real enemies note no departure yet, so Pestilence reads no death in the real loop and bursts into nothing', owner: 'weapons_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/weapons/blight_curse.real.test.ts', how: 'describe.runIf', name: 'the Blight Curse and the real enemies\\\' removals (a boss warning, the far removal, a withdrawal, a helper fading)', owner: 'weapons_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/tools/keys-laid.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2758 (no ride of the kept record lays it: ${OWED[key]}): the key ${key} is laid by some ride', owner: 'tools_builder', lifts: 'O2758 of the mappers\' list: 7 keys of Castellan Vane\'s part that no ride of the kept record lays (the knight\'s painter\'s, the lords\' builder beside); lifted a key at a time, when a ride of tools/keys-laid.mjs lays it or the key leaves his part' },
   { file: 'tests/tools/pre-push-fixture/ride.test.ts', how: 'it.skip', name: 'rides on every host (skipped where the fixture is asked to play an unfit host)', owner: 'tools_builder', lifts: 'none: the fixture of tools/pre-push.mjs, skipped only where tests/tools/pre-push.test.ts asks it to play an unfit host' },
   { file: 'tests/tools/review.test.ts', how: 'it.skipIf', name: 'reads the cut of the repo\'s own kit pieces (needs ${lib.KIT_PARTS}/ in the clone; skipped without it)', owner: 'tools_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/binders/chest-lesson.test.ts', how: 'it.skip', name: 'THE RECORD equals its source: the plates as the planning composed them, by src/ui/carry-first-chest-lesson.mjs --check (skipped where the source is not on hand)', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
