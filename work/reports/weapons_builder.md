@@ -1,3 +1,46 @@
+## EVERY LINE OF src/sim/weapons THAT SAYS A BEAT IS HELD BY A TEST OF THE RULES: THE 12 THAT WERE NOT (tests only; my own row by rule 24 (6))
+
+Written at 10:12:19 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The row: the keeper's mail of 8:39 AM ("NO open row of your unit waits on nothing that a build serves ... by rule 24 (6) you pick by your record"); the pick was named to the keeper at about 8:49 AM.
+
+- THE SHA MEASURED: 827d5f91df484cadb88d1ecab8bd47cfbc06dc24, one commit over ecc733f94dcec59d84e4fe54e8dd9ef19dc21eb5 (listed by the lead at 8:47 AM for the round in hand); main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, not merged anew (`git ls-remote origin refs/heads/main` at about 09:40: the same sha). Its one file: tests/sim/weapons/beats_each_line.test.ts (new, 350 lines, 13 tests). This record is the commit after it.
+
+WHY (THE PROBE; STATED, a probe's figures, no test holds the probe itself): on ecc733f9, 08:40:09 to 09:20:47, each of the 54 lines of src/sim/weapons that call `beat(f, ` (22 files) was cut by hand, one at a time, 111 files of tests/sim/weapons run, and the tree put back. 42 cuts: red. 12 cuts: 4,658 passed, 0 failed. The 29 files of the folder outside the 111 (the real rides, made_7e_grid.test.ts, steel_pulse_loop.test.ts and the like) read no `weaponFired` and no `.beat` (`rg -c`: 0 each). A beat no test holds is a sound row of game-plan/SOUND.md and an effect that can go silent under a green list.
+
+THE 12 LINES AND THEIR CLAUSES (line numbers of this tree; a clause, a test, but (D) and (G) as said in the picks):
+- (A) iron_snares.ts l.117, `end` (SOUND.md l.305): a waiting thing the cap w_snares_max_alive takes.
+- (B) rune_stones.ts l.90, `end` (SOUND.md l.314): a thing in flight the cap w_runestones_max_alive takes.
+- (C) plague_mire.ts l.49, `end` (SOUND.md l.333): a pool the cap w_mire_max_pools closes.
+- (D) iron_snares.ts l.210 `pull` and l.224 `bite` (SOUND.md l.306, l.307): the evolved row; and none of both on the last base row.
+- (E) thunder_bell.ts l.70 and l.81, `jump` (SOUND.md l.311): to the other body inside w_bell_chain_range_L_evolved; back to its own body past it. Two tests.
+- (F) stormward_snares.ts l.97, `jump` (SOUND.md l.311): the return on a lone body.
+- (G) blight_curse.ts l.110, `jump` (SOUND.md l.329): every strike of a cast after its first; on the first and the last row of the check.
+- (H) mutation.ts l.322, (I) l.603, `fire`: one on the tick of a hit taken, at the knight, none inside the cooldown, one after it. (J) l.617, `fire`: one on the tick a marked body dies in the range, at its place.
+WHAT EACH ASKS: the beat on the tick of the thing it names, at that thing's place, as many as the things, and no other of its word in the ride. The things are read from the weapon's own record of the slot or from the hits; every count from the data.
+THE FORM: FILE_MS 120,000 by name; the beds at the view of 1 BY NAME (helper.ts, weaponFixture); every loop a count of ticks or of a list; no number of the game typed.
+
+IT BITES (MEASURED on a scratch tree, the file alone, each line cut by `sed "${line}s/\bbeat(f, /void (f, /"` and put back by `git checkout`; 09:39:22 to 09:39:54; the tree clean after): 12 cuts, 12 red. Each cut: 1 failed, 12 passed, the failed one its own clause; blight_curse.ts l.110: 2 failed, 11 passed (both (G)). iron_snares.ts l.210 and l.224 each: the first (D).
+THE FIRST RUN OF THE FILE WAS RED IN 2 OF 13, BOTH A FAULT OF THE TEST'S OWN PREMISE, not of the rules (named, nothing weakened): (E) l.70 read one hit's amount without status_shock_bonus (thunder_bell.test.ts, kindOf, reads it with and without; now so here, on every hit of the tick); (F) read the body's place at the ride's end where the body rides with the knight (helper.ts, rideStraight; now the place of each tick, read before that tick's fire). The asking of the beat (tick, place, count) stood unchanged in both.
+
+MEASURED on 827d5f91, alone on my machine (beside it: no command run, no mail written), 09:40:39 to 10:11:10, the tree clean before and after:
+- 171 files (the 170 of ecc733f9's list and the new file) at field_zoom_start 0.75: 171 passed, 6,754 passed, 4 expected fail, exit 0, 251.34 s (09:40:39 to 09:44:52). With l.2812 of src/data/settings.json laid to 1 and put back: 171 passed, 6,751 passed, 4 expected fail, exit 0, 261.36 s (09:44:52 to 09:49:16). 13 more than on 1e1cf727 in each. The new file 13 of 13 at both.
+- `npx tsc --noEmit` exit 0 (09:49:16 to 09:49:31); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (09:49:31 to 09:49:54).
+- tests/sim/weapons whole: 141 files passed, 5,847 passed, 1 skipped, exit 0, 1,273.55 s (09:49:54 to 10:11:10).
+
+NOT RUN ON THIS HEAD, named: `npm test` as one command and every test file outside the 171 and the folder; the replay tool and main's ride-reading files (no file of src/ moves over a50c13ee); no ride of the bots; the probe of 54 cuts was not run again over the new file (the 12 by the bite proof above; the other 42 STATED from the probe).
+
+PICKS (rule 24 (1)):
+- U1: the row itself: tests for the 12 lines, no line of src/ changed. Reason: each line reads as its SOUND.md row; the probe found no fault of the rules, only no test. To undo: delete the file.
+- U2: (A), (B), (C) lay `durationMult` by hand to the cap's own count, so that in the ride only the cap takes a thing and never its life (iron_snares.test.ts l.222, plague_mire.test.ts l.187 do the same). A bed, no build of a player.
+- U3: (D) holds l.210 and l.224 in one test, (G) is one clause on two rows. Reason: the `pull` and the `bite`s are of one snap, and the test reads the `bite` ticks from the `snap`'s tick. A cut of either line reddens it (MEASURED above). To undo: split into two tests.
+- U4: the place of a `jump` is the place of the body struck on the tick of the hit (as built: thunder_bell.ts l.70, l.81; stormward_snares.ts l.97; blight_curse.ts l.110).
+- U5: (H), (I), (J) lay the hit on the rider by `stats.hitsTaken += 1` and the death by `hp = Number.MIN_VALUE`, as tests/sim/weapons/mutation.test.ts does; the beat's word under `mutationId(line)` as built (contract 3, W3).
+
+FAULTS OF THE PLAN OR THE DATA: none found by this piece.
+
+WHAT A PLAYER SEES: nothing new. No sound, no effect and no number moves.
+
+DISK: free 1944 MB.
+
 ## THE BEAT `shatter` OF src/sim/weapons/frostfire_maelstrom.ts l.78: THE EFFECTS PAINTER'S MEASURE OF 7:21 AM READ (the plan, no fault of the rules), AND A TEST OF THE RULES THAT HOLDS THE BEAT (tests only)
 
 Written at 08:31:59 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The row is my own pick by rule 24 (6), confirmed by the lead's mail of 8:03 AM ("read whether ... is the plan or a fault, and name the plans line").
