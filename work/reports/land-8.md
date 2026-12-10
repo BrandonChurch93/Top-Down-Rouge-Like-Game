@@ -33,7 +33,8 @@ rule is changed. Four files ride by it: `chariot-rails-ride` (every fight of the
 `judicator-ride` (every level that brings the veteran, 6 to 10, with a rider who keeps by him),
 `helper-files-ride` and `card-overrides-ride` (the two fights each of Level 4 and of the land's first level
 with the Titan and the Bearer; these two were not among the six and leaned the same way).
-`tests/lands/la8/ride.ts` (the whole-level ride) is used by no test now; it stays for row O2428.
+`tests/lands/la8/ride.ts` (the whole-level ride) is used by no test now: rows O2428 (D7) and O2430 (the
+giants) were made with the hand too.
 
 What still leans: "the rides together tell a Star-Turn" asks one Star-Turn of the ten rides of the Judicator
 together (MEASURED: 3 of 10 tell one; every ride strikes one Cross). The case itself is driven without a ride
@@ -132,8 +133,8 @@ keeper's mail of 4:13 PM MT, STATED).
 
 ### The three giants (each reads `built` in the register; I did not look at their pictures)
 
-- `enemy_la8_giant_brazen_eye_wheel` (Level 1). Behaviour: 12 Giant Cut-ins in the ride; Pounce Chain never said: the kept-alive rider stood 1.73 to 1.90 L away at its slot and the move's When reads "2 to 6 L". Needs: a ride that stands in its range before it is called built or not (UNKNOWN today). Data: stands.
-- `enemy_la8_giant_dawn_lancer` (Level 2). Behaviour: 7 Giant Rams (3 of them on a floor axis); Wall Breaker never said: the rider stood 2.21 to 2.29 L away and its When reads "3 L or more". Needs: the same (UNKNOWN today). Data: stands.
+- `enemy_la8_giant_brazen_eye_wheel` (Level 1). Behaviour: 12 Giant Cut-ins in the ride; Pounce Chain never said: the kept-alive rider stood 1.73 to 1.90 L away at its slot and the move's When reads "2 to 6 L". By the hand with a kiter (`giants-ride.test.ts`, MEASURED, both bed seeds): Pounce Chain IS told, first 396 and 370 ticks into the fight, the rider 5.13 and 4.04 L away. So the move is built and is told in range; the kept-alive rider stands too near to ask it (a rider's way, row O2430). Needs: nothing of the rules. Data: stands.
+- `enemy_la8_giant_dawn_lancer` (Level 2). Behaviour: 7 Giant Rams (3 of them on a floor axis); Wall Breaker never said: the rider stood 2.21 to 2.29 L away and its When reads "3 L or more". By the hand with a kiter (the same file, MEASURED): Wall Breaker IS told, first 442 and 687 ticks into the fight, the rider 5.11 L away on both seeds. Needs: nothing of the rules. Data: stands.
 - `enemy_la8_giant_marble_acolyte` (Level 4). Behaviour: Giant Hook and Warcry Rally said; 30 Acolytes called, none as a file (D6); the giant's own entry as a file is NOT BUILT (the PICK at `src/sim/enemies/formation.ts` l.50). Needs: both, after the seam where the giant's helpers are born (the boss builder's). Data: stands.
 
 ### The six bosses and the lord (each reads `stand-in`; `src/data/levels.json` says "to be drawn" of each boss)
