@@ -39,14 +39,15 @@ const kit = json<{ rows: Record<string, KitRow> }>(`${SRC}/kit.json`).rows;
 const numbers = json<{ of: string; name: string; high: number }>(`${SRC}/${LIT}/cut.json`);
 
 describe('the name plate of the boss\'s bar with a larger lit face, cut in under the record\'s own name (KIT 105)', { timeout: READS_MS }, () => {
-  it('is bound as a piece cut anew of the record\'s picture, the only bind that says so, a working picture not approved, and the kit has no fault', () => {
+  it('is bound as a piece cut anew of the record\'s picture, one of the two binds that say so, a working picture not approved, and the kit has no fault', () => {
     expect(CUT_ANEW, 'pipeline/art/ui_kit.mjs exports CUT_ANEW').toBeDefined();
     expect(made.faults).toEqual([]);
     const b = binds[PLATE]!;
     expect(b, PLATE).toBeDefined();
     expect(b[CUT_ANEW]).toBe(true);
     expect(b[IN_PLACE]).toBeUndefined();
-    expect(Object.entries(binds).filter(([, v]) => v[CUT_ANEW] !== undefined).map(([n]) => n)).toEqual([PLATE]);
+    // KIT 121: the state tag of a Level Up card is bound so too, the floors builder's piece made anew of the record's picture of that name (ui_kit.hands.test.ts).
+    expect(Object.entries(binds).filter(([, v]) => v[CUT_ANEW] !== undefined).map(([n]) => n).sort()).toEqual([PLATE, 'ribbon.card'].sort());
     expect(b.status).toBe(STATUS);
     expect(parts[PLATE]!.status).toBe(STATUS);
     expect(String(b.why)).toMatch(/NOT APPROVED/);

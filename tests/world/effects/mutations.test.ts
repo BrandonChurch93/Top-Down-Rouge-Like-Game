@@ -411,16 +411,16 @@ describe('the lines of the mutations', () => {
     installEffects({ paint: (_pack, kind, look) => { if (kind === 'shape') named.push(look); }, frameInfo: book, ANY: '*' });
     for (const l of looks) expect(named.filter((n) => n === l).length).toBe(1);
   });
-  it('over the book the breath lays the gust on the sector of the rules and the pulse the wave inside its circle, for the life the data names', () => {
+  it('over a book that holds the Frost Horn\'s gust and none of the frost\'s own keys the breath lays NOTHING (O2533: the gust stands in no longer; the breath from its keys is held in keys.test.ts), and the pulse lays the wave inside its circle, for the life the data names', () => {
     const lines = mutationLines(book);
     const by = (look: string): WorldPainter => lines.find((l) => l.look === look)!.painter;
     const life = sunderLifeTicks();
     const breath = settingNumbers('mutation_frost_frost_breath');
     const len = breath[1]!, halfArc = (breath[2]! * Math.PI) / 360;
-    const g = run(by(MUTATION_FROST), item({ look: MUTATION_FROST, shape: 'sector', x: 4, y: 4, size: len, arc: halfArc, angle: 0.7, stateSince: 10, until: 10, t: 1 }), 10);
-    expect(g.length).toBeGreaterThan(0);
-    for (const p of g) { expect(p.frame.startsWith(`${HORN_PART}/`)).toBe(true); expect([p.x, p.y, p.rot]).toEqual([4, 4, 0.7]); expect(p.sx).toBeLessThanOrEqual(len + 1e-9); }
-    expect(run(by(MUTATION_FROST), item({ look: MUTATION_FROST, shape: 'sector', size: len, arc: halfArc, stateSince: 10, until: 10, endAt: 10, t: 1 }), 10 + life)).toEqual([]);
+    expect(book(`${HORN_PART}/gust-${breath[2]!}`)).not.toBeNull();
+    for (let now = 10; now <= 10 + life; now++) {
+      expect(run(by(MUTATION_FROST), item({ look: MUTATION_FROST, shape: 'sector', x: 4, y: 4, size: len, arc: halfArc, angle: 0.7, stateSince: 10, until: 10, t: 1, ...(now > 10 ? { endAt: 10 } : {}) }), now), `tick ${now}`).toEqual([]);
+    }
     const r = settingNumbers('mutation_steel_ironclad')[1]!;
     for (let now = 20; now < 20 + life; now++) {
       const w = run(by(MUTATION_STEEL), item({ look: MUTATION_STEEL, shape: 'circle', x: 1, y: 2, size: r, stateSince: 20, until: 20, t: 1, ...(now > 20 ? { endAt: 20 } : {}) }), now);

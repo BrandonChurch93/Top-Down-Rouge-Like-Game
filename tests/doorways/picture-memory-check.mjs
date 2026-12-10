@@ -99,6 +99,7 @@ import { heldOfFiles } from './land-held.mjs';
 import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
 import { GROUP_FIELD, LEVELS, changeFaults, changeTold, leaveFaults, levelFiles, levelsOf, lordLevels } from './level-held.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { familyLine } from './window-opened.mjs';
 import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
 
@@ -269,10 +270,13 @@ try {
       const rides = g.state() !== null;
       if (rides) for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
       const again = { ...snap(), runStands: rides };
-      return { title, run, left, again, level, canvas: { width: canvas.width, height: canvas.height }, screen };
+      return { title, run, left, again, level, canvas: { width: canvas.width, height: canvas.height }, screen, family: (() => { try { return g.layout().family; } catch { return null; } })() };
     }, STEPS);
     if (m.fault || faults.length) { say(false, `${name}: ${m.fault ?? faults.join(' | ').slice(0, 300)}`); await context.close(); continue; }
     measures.push({ window: name, ...m });
+    // The driven drive lays the window by its name, whatever the browser's window is: that it lays the window's
+    // own family is said (row O2087; tests/doorways/window-opened.mjs has the measure).
+    { const line = familyLine(name, m.family); say(line.ok, line.text); }
     say(m.run.peakBytes > 0 && m.run.made > 0, `${name}: the count sees the page's pictures (${m.run.made} made, ${m.run.released} released, ${m.run.textures} textures and ${m.run.buffers} render buffers held on ${m.screen})`);
     say(m.run.peakBytes < plan.dangerBytes, `${name}: the peak is ${mb(m.run.peakBytes)} MB (${mb(m.title.peakBytes)} MB on the Title), under the danger line of ${plan.dangerMb} MB; the canvas itself, ${m.canvas.width} by ${m.canvas.height}, is not in the count`);
     say(m.run.largestSide <= plan.sideMax, `${name}: the widest texture is ${m.run.largestSide} px a side, of ${plan.sideMax} px at most`);

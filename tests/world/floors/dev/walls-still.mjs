@@ -208,6 +208,9 @@ try {
     const view = await page.evaluate(() => window.wallsDev.viewNow());
     const shots = [];
     shots.push(['stand-ins', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+    // The scene's own shake of each picture as it was drawn (its move in L, its roll): a sheet that sets a still at
+    // true size says whether the still is drawn under a shake (a hit rolls the whole picture about its centre).
+    const shakes = { 'stand-ins': await page.evaluate(() => window.wallsDev.shake()) };
     errors.length = 0;
     const door = await page.evaluate(([b]) => window.wallsDev.world(b), [`/${SHOWN_PACK}/`]);
     if (!door.ready || !door.stood || !door.ground || door.wall !== inGame || door.faults.length) { failed = true; console.error(`walls still: ${name}: the door: ${JSON.stringify(door)}`); }
@@ -225,6 +228,7 @@ try {
       await page.evaluate(([c]) => window.wallsDev.deckEarth(c), [(grey << 16) | (grey << 8) | grey]);
     }
     shots.push([inGame ? 'in the game' : 'through the door', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+    shakes[inGame ? 'in the game' : 'through the door'] = await page.evaluate(() => window.wallsDev.shake());
     if (earth !== null) {
       earthPatches[name] = await page.evaluate(() => window.wallsDev.earthNow());
       if (!(earthPatches[name] > 0)) { failed = true; console.error(`walls still: ${name}: --earth darkened no patch of the deck's worn earth`); }
@@ -325,7 +329,7 @@ try {
       const bytes = pngBytes(shot.url);
       const file = `${OUT}/walls-${name}-${where}${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, standInBodies: standIns, walk, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
+      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, deck, things, standInBodies: standIns, walk, gates, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view, held, alpha: ALPHA, shake: shakes[kind] ?? null, corner: bridge ? `the Bridge's ${lower ? 'lower' : 'upper'} wall, ${along} L along` : side ? `the ${right ? 'right' : 'left'} wall's middle` : gate ? `the ${lower ? 'lower' : 'upper'} wall's middle` : `${lower ? 'lower' : 'upper'} ${right ? 'right' : 'left'}`, walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, standInIds: shot.counts.standInIds, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`walls still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standIns}`);
     }
     console.log(`walls still: ${name}: laid by the page (STATED until read from the still): ${JSON.stringify(held)}`);

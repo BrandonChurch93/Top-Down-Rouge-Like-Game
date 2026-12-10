@@ -27,7 +27,7 @@ import { SOLIDS, pillarShadows } from '../../../../src/world/floors/solids';
 import { SHADOW_FRAME } from '../../../../src/world/floors/things';
 import frames from '../../../../src/world/floors/frames.json';
 import things from '../../../../src/world/floors/things.json';
-import { PARTS, PILLAR, noMarks, onShadow, partOf, pillarsOf, rideOntoShadow, rideToCrowd, rideToFoeOnShadow, rideToMark, rideToward, startCourtyard } from './courtyard-ride';
+import { PARTS, PILLAR, noMarks, onShadow, partOf, pillarsOf, rideOn, rideOntoShadow, rideToCrowd, rideToFoeOnShadow, rideToMark, rideToward, startCourtyard } from './courtyard-ride';
 import type { Crowd, CrowdWay, MarkAcross, OnShadow, Part, PillarAt, Ridden, Ring } from './courtyard-ride';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -325,6 +325,14 @@ const courtyardDev = {
    */
   rideToward(ids: number[], share: number, seconds: number): Ridden {
     return rideToward(need(), ids, share, seconds, (state, events) => scene.tick(state, events));
+  },
+  /**
+   * Ride on toward the middle of the pillars named for `steps` steps of the rules more, the scene ticked with
+   * every step's events, as the app ticks it (courtyard-ride.ts, rideOn): for stills step by step while the
+   * view moves.
+   */
+  rideOn(ids: number[], steps: number): Ridden {
+    return rideOn(need(), ids, steps, (state, events) => scene.tick(state, events));
   },
   /**
    * The whole ride of the still of a pillar against a crowd, by the way given (courtyard-crowd.json): toward

@@ -13,6 +13,7 @@
 //                          (another ride from the first step on; the name says so)
 //   --until 3000           the ride is cut after that many steps (a ride with no end; the name says so)
 //   --weapon pyre_nova     the starter held (default pyre_nova)
+//   --name pyre            the word the files are named by (the Frostfire Maelstrom's sheet: --weapon frostfire_maelstrom --name maelstrom; assets-src/fx-maelstrom)
 //
 // Beside the replay: <name>.scan.json, a line for every step on which the rules list a shape of the weapon:
 // the step, the world's tick, the weapon's form, the ring (inner, outer), the knight's place and speed, the
@@ -29,6 +30,7 @@ const windowName = typeof a.window === 'string' ? a.window : 'wide';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const riderName = typeof a.rider === 'string' ? a.rider : 'none';
 const weapon = typeof a.weapon === 'string' ? a.weapon : 'pyre_nova';
+const fileWord = typeof a.name === 'string' ? a.name : 'pyre';
 const out = typeof a.out === 'string' ? a.out : 'out/work/pyre/rides';
 const stand = typeof a.stand === 'string' ? a.stand.split(',').map(Number) : null;
 const until = typeof a.until === 'string' ? Number(a.until) : Infinity;
@@ -104,7 +106,8 @@ try {
     const told = tell ? tell(state) : null;
     let inputs = bots.decide(state, mind);
     if (stand && steps >= stand[0] && steps < stand[1] && inputs.length === 1 && inputs[0].type === 'steer') inputs = [{ type: 'steer', x: 0, y: 0 }];
-    run.step(told === null || told === undefined ? inputs : [...inputs, told]);
+    // a ride whose starter is a FUSION dies where a chest draws the fusion a rank (src/sim/cards/pool.ts): the step is said, and the ride is made again with --until one step before it
+    try { run.step(told === null || told === undefined ? inputs : [...inputs, told]); } catch (e) { console.log(`DIED AT STEP ${steps + 1}: ${e.message}`); throw e; }
     steps++;
     const slot = state.build.weapons.find((w) => w.item === weapon) ?? null;
     const form = slot ? `${slot.form}/${slot.rank}` : 'none';
@@ -128,16 +131,16 @@ try {
     }
     lines.push({
       step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, form: slot ? slot.form : null, rank: slot ? slot.rank : null,
-      shapes: mine.map((s) => ({ id: s.id, phase: s.phase, from: s.from, until: s.until, show: s.show === true, kind: s.shape.kind, rInner: s.shape.rInner, rOuter: s.shape.rOuter })),
+      shapes: mine.map((s) => ({ id: s.id, phase: s.phase, from: s.from, until: s.until, show: s.show === true, kind: s.shape.kind, rInner: s.shape.rInner, rOuter: s.shape.rOuter, ...(s.what !== undefined ? { what: s.what } : {}) })),
       x: rider.pos.x, y: rider.pos.y, speed: Math.hypot(rider.vel.x, rider.vel.y), hp: rider.hp, inView, near, gaps, marks, view: { x: v.x, y: v.y, w: v.w, h: v.h },
     });
   }
   const replay = run.replay();
-  const name = `pyre-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}-seed-${seed}-${riderName}${kept ? '-kept' : ''}${stand ? `-stand-${stand[0]}-${stand[1]}` : ''}${Number.isFinite(until) ? `-until-${until}` : ''}`;
+  const name = `${fileWord}-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}-seed-${seed}-${riderName}${kept ? '-kept' : ''}${stand ? `-stand-${stand[0]}-${stand[1]}` : ''}${Number.isFinite(until) ? `-until-${until}` : ''}`;
   mkdirSync(at(out), { recursive: true });
   writeFileSync(at(out, `${name}.json`), JSON.stringify(replay));
   writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, rider: riderName, kept, stand, until: Number.isFinite(until) ? until : null, weapon, steps, end: state.run.end, forms, view: { w: state.view.w, h: state.view.h }, lines }));
-  console.log(`pyre ride: ${out}/${name}.json  ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape`);
+  console.log(`${fileWord} ride: ${out}/${name}.json  ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape`);
 } finally {
   await rules.close();
 }

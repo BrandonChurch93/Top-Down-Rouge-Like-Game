@@ -134,8 +134,20 @@ function theLevel(): LevelId {
  *   LA5.10: 149; 0; 0.  LA6.10: 106; 1; 2.  LA7.10: 77; 38; 2.  LA8.10: 160; 3; 2.
  * Five lands show both, each with as many in the air; of them the land with the most bodies in the ring is
  * taken. To undo: this one number.
+ * PICKED AGAIN, Dec 10, 2026, 2:40 AM MT (the join of round C, 01ed7086: main 817cc4b7, its data set and
+ * 36 heads; the landing builder's mail of 2:25 AM MT). The joined rules and data moved this ride as the note
+ * above foresaw, no rule failed: on land 7 the ring kept its bodies and the air lost its two (the red: "a
+ * body in the air", 0, l.451 then). Ridden again on 01ed7086, the last level of each of the eight lands with
+ * the bed's first seed; each: capsules; in a locked ring; in the air (a probe's figures, the scratch file
+ * deleted; this file's own ride holds the land picked):
+ *   LA1.10: 44; 5; 0.   LA2.10: 55; 12; 0.  LA3.10: 83; 12; 0.  LA4.10: 55; 1; 0.
+ *   LA5.10: 67; 0; 0.   LA6.10: 93; 1; 3.   LA7.10: 95; 77; 0.  LA8.10: 136; 0; 2.
+ * One land shows both and is taken. AT THIS PICKING THE RING'S WITNESS STANDS ON ONE BODY of that ride: a
+ * later round that moves the ride may take it away with no rule failed; such a red is read as the first, and
+ * is not to be cut. Bodies in the air took the push on two lands (6 and 8), bodies in a ring on six.
+ * To undo: this one number.
  */
-const RING_LAND = 7;
+const RING_LAND = 6;
 
 /** The last level of a land by the data: its boss locks a ring. */
 function lastLevelOf(land: number): LevelId {
