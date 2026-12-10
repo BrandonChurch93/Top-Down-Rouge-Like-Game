@@ -4,7 +4,7 @@
 // The bodies of the waves are taken off the field each second, so that the events stand alone.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { enemyCards, proseNumber, settingNumber, settings } from '../../../src/data/index';
-import { enemyById, shapeBox } from '../../../src/sim/contract/index';
+import { enemyById } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { attacking } from '../../../src/sim/enemies/index';
 import { bossDouble, makeBed, mine, pastEdge, RIDE_LIMIT_MS, LEVEL_RIDE_LIMIT_MS } from './driver';
@@ -70,11 +70,12 @@ describe('the events on the ground', () => {
         for (const b of s.bodies) {
           const e = enemyById(state, b.id);
           if (!e || e.gone) continue;
-          if (s.kind === 'stampede' && mark.shape.kind === 'capsule') {
-            // How far the body's centre stands from the lane's middle line.
-            const { x0, y0, x1, y1 } = mark.shape;
-            const len = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
-            const off = Math.abs((e.pos.x - x0) * (y1 - y0) - (e.pos.y - y0) * (x1 - x0)) / len;
+          if (s.kind === 'stampede' && mark.shape.kind === 'box') {
+            // How far the body's centre stands from the lane's middle line: the box's, through its middle
+            // along its half vector.
+            const { x, y, hx, hy } = mark.shape;
+            const len = Math.sqrt(hx * hx + hy * hy);
+            const off = Math.abs((e.pos.x - x) * hy - (e.pos.y - y) * hx) / len;
             outOfLane = Math.max(outOfLane, off - laneHalf);
           }
           if (s.kind === 'ring') {
@@ -120,8 +121,9 @@ describe('the events on the ground', () => {
   it('the stampede\'s lane carries the stampede\'s mark: the lane\'s own rectangle, end to end and as wide, from the tick it was laid', () => {
     const s = firstOf('stampede');
     const lane = s.marks[0]!;
-    if (lane.shape.kind !== 'capsule') throw new Error('the stampede lane is no capsule');
-    expect(lane.mark).toEqual({ kind: 'stampede', shape: shapeBox(lane.shape.x0, lane.shape.y0, lane.shape.x1, lane.shape.y1, lane.shape.r), from: s.tick });
+    if (lane.shape.kind !== 'box') throw new Error('the stampede lane is no box');
+    // The hazard's shape is that rectangle itself (O778, its last stand-in: tests/sim/director/stampede-lane-box.test.ts).
+    expect(lane.mark).toEqual({ kind: 'stampede', shape: lane.shape, from: s.tick });
     // It stays the mark of a warning: nothing on it says it may hurt, and no other kind's mark took the word.
     expect(lane.mark!.preview).toBeUndefined();
     for (const other of seen.filter((o) => o.kind !== 'stampede')) for (const h of other.marks) expect(h.mark, other.kind).toBeUndefined();
@@ -131,13 +133,13 @@ describe('the events on the ground', () => {
     const s = firstOf('stampede');
     expect(s.marks.length).toBe(1);
     const shape = s.marks[0]!.shape;
-    if (shape.kind !== 'capsule') throw new Error('the stampede lane is no capsule');
-    expect(shape.r).toBe(proseNumber('stampede_lane_wide_L') / 2);
+    if (shape.kind !== 'box') throw new Error('the stampede lane is no box');
+    expect(shape.w).toBe(proseNumber('stampede_lane_wide_L') / 2);
     // Through the place the rider stood: the middle of the lane is that place.
-    expect((shape.x0 + shape.x1) / 2).toBeCloseTo(s.rider.x);
-    expect((shape.y0 + shape.y1) / 2).toBeCloseTo(s.rider.y);
+    expect(shape.x).toBeCloseTo(s.rider.x);
+    expect(shape.y).toBeCloseTo(s.rider.y);
     // Both ends lie off the screen: the lane crosses it.
-    for (const end of [{ x: shape.x0, y: shape.y0 }, { x: shape.x1, y: shape.y1 }]) {
+    for (const end of [{ x: shape.x - shape.hx, y: shape.y - shape.hy }, { x: shape.x + shape.hx, y: shape.y + shape.hy }]) {
       expect(Math.max(Math.abs(end.x - bed.state.view.x) - bed.state.view.w / 2, Math.abs(end.y - bed.state.view.y) - bed.state.view.h / 2)).toBeGreaterThan(0);
     }
     expect(s.bodies.length).toBeGreaterThan(0);

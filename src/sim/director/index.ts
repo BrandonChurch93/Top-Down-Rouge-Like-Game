@@ -790,14 +790,19 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     const dx = p.x - state.view.x;
     const dy = p.y - state.view.y;
     const half = reach + Math.sqrt(dx * dx + dy * dy);
-    const lane = { kind: 'capsule' as const, x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 };
+    // The lane's middle line from end to end and its half width: what its rectangle is built from.
+    const lane = { x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 };
     // The lane ends at a wall: its middle line is cut to the walls' rectangle drawn in by the lane's half
-    // width, so that the whole capsule, round ends and all, lies inside (a capsule has no centre the
-    // contract's clip could cut it from: clip.ts, clipCentre).
+    // width (laneInside), as it was cut while the hazard was a capsule: each end of the rectangle stands
+    // its half width short of the wall it runs to, and no corner of it passes a wall.
     const laid = walled ? laneInside(state, lane) ?? lane : lane;
+    // The hazard's shape is the rectangle of its mark, corner to corner (O778, the last stand-in: the lane was
+    // a capsule, whose round ends reached its half width past the rectangle the mark shows). Two boxes of the
+    // same measures, one the hazard's and one its mark's: no shape is shared between two places of the state.
     // The stampede's mark, as the Crow Sweep's band carries it (the lead's ruling of 9:37 PM MT, Dec 3: "the
     // edge chevron reads mark.kind stampede"): the lane's own rectangle as it is laid, end to end and as wide.
-    mark('Stampede lane', laid, { dir: p.angle }).mark = { kind: 'stampede', shape: shapeBox(laid.x0, laid.y0, laid.x1, laid.y1, laid.r), from: state.clock.tick };
+    const box = () => shapeBox(laid.x0, laid.y0, laid.x1, laid.y1, laid.r);
+    mark('Stampede lane', box(), { dir: p.angle }).mark = { kind: 'stampede', shape: box(), from: state.clock.tick };
   } else if (p.kind === 'ring' && walled) {
     // The born arcs, as deep as the ring's ranks (ringAtWalls).
     ringAtWalls(state, ctx, p);

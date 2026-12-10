@@ -613,11 +613,11 @@ describe('the walls\' seam: an event on a level with walls', () => {
       expect(got.landed).toBe(true);
       expect(got.marks.length).toBe(1);
       const lane = got.marks[0]!.shape;
-      expect(lane.kind).toBe('capsule');
-      if (lane.kind !== 'capsule') continue;
-      for (const end of [{ x: lane.x0, y: lane.y0 }, { x: lane.x1, y: lane.y1 }]) {
-        expect(end.y + lane.r).toBeLessThanOrEqual(b.y1! + ROUND);
-        expect(end.y - lane.r).toBeGreaterThanOrEqual(b.y0! - ROUND);
+      expect(lane.kind).toBe('box');
+      if (lane.kind !== 'box') continue;
+      for (const end of [{ x: lane.x - lane.hx, y: lane.y - lane.hy }, { x: lane.x + lane.hx, y: lane.y + lane.hy }]) {
+        expect(end.y + lane.w).toBeLessThanOrEqual(b.y1! + ROUND);
+        expect(end.y - lane.w).toBeGreaterThanOrEqual(b.y0! - ROUND);
       }
       expect(got.born.length).toBe(got.size);
       for (const pos of got.born) expect(insideBounds(b, pos.x, pos.y)).toBe(true);

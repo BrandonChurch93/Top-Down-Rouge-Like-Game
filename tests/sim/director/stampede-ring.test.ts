@@ -226,7 +226,7 @@ describe('the stampede: at the Sprint, from just off the screen where its lane e
     const view = state.view;
     const warned = toWarning(bed);
     const pending = ownOf(state).pending[0]!;
-    const mark = state.hazards.find((h) => h.shape.kind === 'capsule')!;
+    const mark = state.hazards.find((h) => h.shape.kind === 'box')!;
     const shape = { ...mark.shape };
     const at = { x: view.x, y: view.y, w: view.w, h: view.h };
     const dir = { x: Math.cos(pending.angle), y: Math.sin(pending.angle) };
