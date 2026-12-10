@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:04 AM MT: AFTER FB18 (fb22, fb23): THE COURTYARD'S GATES' WAYS HELD AGAINST THE RULES' OWN GATES; NO ROW OF MINE WAITS ON NOTHING; THREE ROWS ASKED OF THE KEEPER
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- fb22 (6:51 AM MT): fa968946df69c51874012937eaa3fe1c95319090 stands in the list for the round after as FloorsFB18; the three words stand as given; Question 1 YES: one row to the keeper for the owner of the rules (sent 6:52 AM MT with the starting number, the step, the tick and both windows' figures; not mine to cure).
+- A NEW TEST, `tests/world/floors/gate-way.test.ts` (1dccfa914e6a733a8b0059c1414e0b0824e30961, pushed and read back at origin): a run of the real rules at the first Walled Courtyard, the four walls and the four gates as THE SCENE lists them, the things at the sizes of the floor's own frames; past no wall does a thing reach into the way of that wall's gate, THE GATE WHERE THE RULES STAND IT (walls.test.ts holds the mend against the painter's own middle alone). MEASURED: RED on the tree before the mend (walls.ts of de46a988 laid over and taken away): 37 things, 4 in a gate's way (upper 2, left 1, right 1; the lower none); green on the head: 33 things, the nearest 1.31 L clear of a way. So my figure of 6:49 AM (4 of 37, STATED) is MEASURED by a test now. `npx tsc --noEmit` exit 0 (7:03 AM MT). The line it prints ("GATE WAYS") is a measure, pinned nowhere.
+- THE KEEPER'S ROWS (fb23): rev 243 read at c93e035ecb7f52988b9f730103303a483ac39f62 (fetched by its full sha, no MB lost): of the 25 rows under me only O2666, O2667 and O2668 waited on nothing, and they are answered; the others wait on Brandon, the lead, the phase or another owner; work/LAND1.md names no row of mine that waits on nothing. Three rows asked of the keeper at 7:00 AM MT.
+- A SLIP, SAID: my line to the prober of 6:51 AM worded his cure's condition backwards (I am under his 3,000 MB, so it is open to me); corrected to him at 6:50 AM by the clock (my two lines of "6:51" were stamped a minute ahead of the clock's 6:49:59). The cure is not run; his third making replaces the second (his mail of 6:50 AM).
+- DISK: 2,653 MB free at 7:03 AM MT; the scratch pack and stills deleted at 6:49 AM.
+- NOT DONE: the count after form A has landed (main is still 57b00891 at 7:03 AM, his agent/boss-2-rows at 487a99c2); the keeper's three rows, not yet named.
+
 ## Dec 10, 2026, 6:49 AM MT: FB18 (fb21): THE THREE WORDS ON THE PROBER'S SHEET OF THE TWO GATES; THE PILLAR IN THE UPPER GATE'S LINE MENDED, RED FIRST, WITH A SHEET; THE COUNT OF BLIND GATES WITH FORM A LAID OVER (NOT YET LANDED)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
