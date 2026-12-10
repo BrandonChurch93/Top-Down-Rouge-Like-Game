@@ -41,6 +41,19 @@ lead's word (the lead's bb41, 1:31 PM: "Take your next row by your own order").
   The other five of the box's eight show the same first checkpoint and the same end hash as under the box.
   No ride is changed by my hand. The tests that read a stored ride were not run: they are red where they
   read one of the nine until it is stored anew.
+- THE LEAD'S bb42 (2:14 PM): "RULED (a): this cure ... LISTED for the round after in place of 3408e828 as a
+  MOVER ... In your record: how many marks are left out for want of a free point in the rings of the levels
+  as built; I expect none". ADDED 2:16 PM, a record alone, no line of code or test.
+  NONE IS LEFT OUT. MEASURED on b0fa777f0 by a probe of the test's own form (kept at
+  /tmp/q18/zz-giant-marks-count.test.ts, not committed; log gm-count.log), the real loop, the eight levels
+  of a Swarmer's giant, 20 seeds each from the bed's first seed on, 7 calls a ride: 1,120 calls, 6,720
+  marks, 0 left out, 176 walked (LA1.1 21, LA2.2 31, LA3.1 18, LA4.2 17, LA5.1 39, LA6.2 25, LA7.1 24,
+  LA8.4 1), the farthest 1.40 L from its point in a straight line. In the 16 rides of the committed test:
+  112 calls, 672 marks, 0 left out. NOT MEASURED: a ring locked where the bed's rider does not stand; the
+  rings are as many as the places a knight may lock one, and these are 160 of them.
+- THE ONE MAIL of bb42 to the landing builder and the capture builder, sent 2:14 PM: the four rides by
+  name, what each does now, and the lead's term ("made anew at the lay of the round after and not before";
+  the showcase's ride the capture builder's to make anew).
 - RUNS, niced, one at a time, each log ending `ENDED <exit>` (/tmp/q18): gm-red.log (10 failed, 9 passed),
   gm-green.log (19 passed), gm-set.log (44 files near the call, the marks and the giants, with
   tests/engine-math.test.ts: 749 passed, 1 expected fail, 43 skipped, exit 0), gm-tsc.log (0), gm-pv.log
