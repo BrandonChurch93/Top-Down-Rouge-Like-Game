@@ -2,6 +2,70 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE KEEPER'S SECOND LOT OF 4:47 PM: THREE CLOSING READS ON MAIN caf5e0f3 (O2670 IN PART, O2624 MET, O2565 MET); AND A RED THAT WAITS AT THE JOIN OF THE ENEMIES' HEAD (Dec 10, 2026, 4:50 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing pushed but this record: no src moved, no test laid or
+changed. The whole `npm test` was NOT RUN, no build was made. Disk 3,052 MB free at the end.
+
+Rows read whole in rev 264 (agent/phase2-map 02698b23). Main caf5e0f39584da7758476ae93e2bed3e05424660, detached;
+each file ALONE: `timeout 1500 nice -n 5 npx vitest run <file>`. All MEASURED.
+
+| Row | File | Passed | Failed | Skipped | Expected-fail | Time | Read |
+|---|---|---|---|---|---|---|---|
+| O2670 | tests/sim/integration/cut-in-ride.test.ts | 54 | 0 | 0 | 0 | 39.04 s | IN PART |
+| O2624 | tests/sim/boss/bellside-sinkhole-can-do.test.ts | 21 | 0 | 0 | 0 | 10.45 s | MET |
+| O2565 | tests/sim/boss/lords/hazard-card.test.ts | 4 | 0 | 0 | 0 | 10.95 s | MET (the three files together) |
+| O2565 | tests/sim/contract/world-mark-card.test.ts | 3 | 0 | 0 | 0 | 0.45 s | |
+| O2565 | tests/scenes/level/mark-card.test.ts | 5 | 0 | 0 | 0 | 2.41 s | |
+
+- O2670, IN PART. The row: the Cut-in's card is as deep as wide and what hurts is a circle moved along the
+  lane, so the two front corners of the plan's box (ENEMIES-behaviours.md l.133) do not hurt; the enemies'
+  builder's, waiting the lead's word, no cure asked then. The file holds the Cut-in on four rides of the bed's
+  first level (the knight who stands and the bed's fighter, the bed's two seeds; 54 tests). OF THE ROW'S THING
+  IT HOLDS THE SHAPE AS BUILT, NOT THE PLAN'S BOX: its clause of l.133 (l.347 to l.375 of the file) names any
+  strike's shape that is no `capsule` a fault (l.356), of the card's width and depth, never behind the origin
+  or past the lane's end. So it is the witness of what the row saw, as its finder said ("My test holds the
+  capsule as built and does not ask the corners"), and it holds nothing of the corners. THE CURE IS NOT ON
+  MAIN: main's src/sim/enemies/index.ts l.1184 still says "what hurts stays laneShape, the capsule that lies
+  in this rectangle, until the lead's word on the boxes"; the enemies' builder's O778 (efffb715, "the module's
+  lanes (Cut-in, Crossing Pair) ... hurt by the card's rectangle") and his head 1b7666af are no ancestors of
+  caf5e0f3 (`git merge-base --is-ancestor`, exit 1 each).
+  A RED THAT WAITS AT THE JOIN, MEASURED: this file as it stands on main, laid as an untracked scratch over
+  1b7666af's src (my 25e755ce; the file is not in his tree; bed.ts, src/sim/index.ts and src/data/index.ts
+  are the same on the two heads; the scratch removed): 4 failed, 50 passed (54), 40.30 s. The four are the
+  clause of l.133, one a ride: "the body 202 on the step 3948: a box", "the body 184 on the step 3879: a box",
+  "the body 297 on the step 5088: a box", "the body 181 on the step 3744: a box". So when his movers are laid
+  over this main, that one clause must be turned from the capsule to the box, by its owner (the contract's
+  builder) or with his yes; it is the cure showing, no fault of the rule.
+- O2624, MET. The row: the lip is tried at one place, the rim offered in 14 of 26 Smashes and in 4 of 16
+  after the first of a fight; cure: the middle of the lip sought along the bell-arm half of the rim; closes
+  on the failing test first, the cure, the new count. The cure f14bfeda, the test's bdbe3ec9 and the head
+  44db89ef are ancestors of caf5e0f3 (exit 0 each). HELD, on every Colossus's fight of the data (5) and both
+  seeds, 21 tests: the knight on the lip reaches it in more than half of the Smashes whose rim is offered,
+  each such recovery lasts the opening, open all through, he is never in the disk and takes no hit; the
+  knight on the far side never reaches it and every recovery of his is shorter; and NO SMASH IS PLAIN WHERE
+  A LIP HAS ROOM on the bell-arm half of the rim, by the file's own measure at the lock. THE NEW COUNT,
+  printed by the file and summed by me over its ten rides of the knight on the lip: 28 Smashes, the rim
+  offered in 18, and in 8 of 18 after the first of a fight (it stood at 14 of 26 and 4 of 16); a lip had room
+  at 18, each of them offered; the lip reached in 18. The knight on the far side: 40 Smashes, 39 offered, room
+  at 37, none plain where a lip had room. NOT HELD: the count itself (printed alone); the room is the file's
+  own measure (48 places of the half rim, 12 across an arc, a body of his to spare), not the rule's.
+  NOT RUN by me: the failing test before the cure.
+- O2565, MET by the three files together. The row: the card of B5, The Toll Returns, reaches no mark's row;
+  three hands. All three are on main: the contract's 8047cd65 and 186f2ac3, the lords' 5acc37a8, f5d088e9 and
+  e5e6b35e, the scene's c79d47f4 and ccddfe2f, and the painter's 5dd5248c are ancestors of caf5e0f3 (exit 0
+  each). HELD: (the lords') on the real loop, a lord a ride through his phases, every mark of a lord that can
+  hurt says `card`, a code of his own table whose name the mark carries; the contract's word and the frame's
+  own are one code on every mark; The Toll Returns is played on a ride and each of its marks says its code.
+  (The scene's) a row of a mark says the code its maker wrote on the hazard, on every row of it, in its tell
+  and in its strike, on a shot and on a warning; absent where he wrote none or '', never read from his own
+  bag; no other word of the row moves. (The contract's) the sentence of `WorldItem.card` for an item of a
+  hazard, piece by piece, and the rules' sentence of `Hazard.card`. NOT HELD BY THESE THREE: the chain in one
+  ride (the scene's test lays its hazards by hand with a card of the test's own, on the demo's state; none
+  rides B5 from the lord's lay to the scene's row); the two painted signs of B5 (the painter's files, not
+  named by the row's lot, not run); the judged ride the row's rev 262 names as failing by this card
+  (judged/la1-10-all-seed-20261203-ipad.json), not run.
+
 ## THE KEEPER'S LOT OF 4:40 PM: THREE CLOSING READS ON MAIN caf5e0f3 (O2705 MET, O969 IN PART, O645 MET); AND WHERE THE RING'S RIDES PART (TICK 32,233) (Dec 10, 2026, 4:45 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. Nothing pushed but this record: no src moved, no test laid or
