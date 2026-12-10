@@ -2,6 +2,29 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 4:46 AM (clock read) MT: pr31: the second making open to every seat under 3,000 MB free, carried by me; the keeper's first commit after his cure fetched nothing
+
+THE KEEPER'S FIRST PLAIN COMMIT AFTER THE CURE (STATED by his mail of 4:43 AM, his clock read): `git add` of one
+file and `git commit -F` with GIT_NO_LAZY_FETCH=1 set, exit 0 in under 1 s (21c9b904 on agent/parts); free 16,032
+MB before, 16,031 MB after it and after the push; packs still 4, loose objects 413 to 418. "With the lazy fetch
+barred it would have failed, not fetched." The blob the guard kept, 52dff7bd, is a blob of 744,309 bytes, by his
+reading the scene builder's report at his fetch of 3:32 AM. So the second making holds on a second seat through
+its first commit: the fault of the first script is not there.
+
+THE LEAD'S pr31 of 4:45 AM (STATED): my pick stands (the script as it is). "The second making WITHOUT any narrowing
+of the checkout is open to every seat under 3,000 MB free, by its own pick, when its machine is quiet (no build,
+no test, no ride running) and its room is enough by your record; a reader of the second read of the third round
+waits until his read is told to the landing builder. YOU CARRY IT: mail each such seat the record and the one
+command, take its two df figures, and tell me in ONE mail an hour who ran it and what it gave." Narrowing stays
+barred for a seat that rides a whole build or a whole test list. Low by their own mails, by him: effects painter
+1,629 MB, floor reader 3 1,697, rider field builder 2,434, scaffold builder 2,669, floors builder 3,274.
+
+THE TERMS A SEAT GETS FROM ME (pr29 and pr30 as they stand, the line now 3,000 MB): every commit of the seat
+pushed and read back from origin; no other git in the clone and the machine quiet; the sha256 checked; room: 110
+MB for every million objects in its packs (`git count-objects -v`, in-pack) and 300 MB over; the `rm -rf` only
+after "PROVEN"; its last lines and the two df figures to me. WHO RAN IT AND WHAT IT GAVE: in the entries above
+this one, one an hour.
+
 ## Dec 10, 2026, 4:42 AM (clock read) MT: the first use of the second making on another seat, the keeper's clone: 1,221 to 16,032 MB free, 3,018 packs to 4, the checked-out content held
 
 THE LEAD'S pr30 (3) and pr29 ("the first helper to use it tells you before and after, and you tell me what it
