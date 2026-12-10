@@ -1,0 +1,81 @@
+{
+ "key": "death-4",
+ "before": "82df468d29c5eb2f90a67430aaa122510c4e00a8",
+ "paintIsCoverOver": 24,
+ "sha256": {
+  "before": {
+   "death-4": "9d115e18a97349b63b69b8e11bad3a79ff7931f14f43d28fcd80cee6c10fec1d",
+   "edge-death-4": "843aee498a1c730f9a2523d5aa1e493d981c29a04771bb9462bd59ea01112974"
+  },
+  "after": {
+   "death-4": "70fc0e8860bb708b4dd1b0e0758973794c96beb1954db375df521c46eed57b0c",
+   "edge-death-4": "9762d22c2b9249294310a609196766b622ff089c8e6f429397154e781e2395ae"
+  }
+ },
+ "proved": {
+  "pixelsThatDiffer": 2500,
+  "piecesGone": [
+   {
+    "x": 592,
+    "y": 523,
+    "w": 32,
+    "h": 31,
+    "px": 769
+   },
+   {
+    "x": 632,
+    "y": 557,
+    "w": 30,
+    "h": 32,
+    "px": 746
+   },
+   {
+    "x": 554,
+    "y": 559,
+    "w": 31,
+    "h": 31,
+    "px": 762
+   }
+  ],
+  "theBodyAmongThem": false,
+  "everyPixelOfTheAfterIsTheBeforesOwn": true,
+  "piecesOfPaintInTheAfter": 1,
+  "eachPairOfStillsDiffers": true
+ },
+ "rows": [
+  {
+   "say": "the wide window, 100 percent (80 px a L)",
+   "still": [
+    174,
+    132
+   ]
+  },
+  {
+   "say": "the upright phone, 100 percent (96.442 px a L)",
+   "still": [
+    210,
+    159
+   ]
+  },
+  {
+   "say": "the wide window at 300 percent, the same pixels",
+   "still": [
+    522,
+    396
+   ]
+  },
+  {
+   "say": "the wide window at 300 percent, both at 0.5 of their strength, as the key fades",
+   "still": [
+    522,
+    396
+   ]
+  }
+ ],
+ "drawnBy": "this script on a flat ground, not the game",
+ "sheet": {
+  "file": "Dusk Knight - The Fox Plunder-Rider, the death's last key before and after its loose coins are taken out by the cut - 1120x1527.jpg",
+  "bytes": 321570
+ },
+ "quality": 92
+}

@@ -49,6 +49,11 @@ WHAT IS MEASURED, AND HOW (written to keys/fit.json; made again only when a shee
                        a pixel or two`). `back` (beside it, for the reader): the trunk's whole rise and fall.
 It stops (exit 1) when a sheet does not hold the figures named, when a key leaves the canvas, when a rider key
 holds more loose coins than keys.json allows, or when a planted key's hoof is not on the line.
+
+THE LOOSE PIECES TAKEN OUT (keys.json, layers.baked.looseTakenOut; Dec 10, 2026): a baked key named there is written
+with its body alone. Every other piece of paint is cleared with its own faint rim, and the count is written into
+keys/index.json (`looseTakenOut`; `loose` is then 0). It stops when a loose piece's rim runs into the body's, or when
+more than one piece is left. Held by tests/world/rider/fox-last-key.test.ts.
 """
 import hashlib, json, os, sys
 import numpy as np
@@ -517,6 +522,7 @@ def main():
     baked_report = {}
     if lay_.get('baked'):
         allow = lay_['baked'].get('looseAtMost', {})
+        taken_out = lay_['baked'].get('looseTakenOut', [])               # the baked keys that keep no loose piece at all
 
         def write(n, im, corner, sheet, box, f_, extra):
             ox, oy = corner
@@ -536,8 +542,25 @@ def main():
             most = allow.get(n, lay_['over']['coinsAtMost'])
             if loose > most:
                 stop(f'{n}: {loose} loose pieces, keys.json allows {most}')
+            taken = 0
+            if n in taken_out and loose:
+                # THE LOOSE PIECES TAKEN OUT (keys.json, `looseTakenOut`): every piece of paint but the largest, the
+                # body, with its own faint rim (the pixels of any cover that hang together with it and not with the body)
+                paint = px[..., 3] > ALPHA_MIN
+                lab, k = ndimage.label(paint)
+                body = 1 + int(np.argmax(ndimage.sum(paint, lab, range(1, k + 1))))
+                rims, _ = ndimage.label(px[..., 3] > 0)
+                gone = np.isin(rims, np.unique(rims[paint & (lab != body)]))
+                if (gone & (lab == body)).any():
+                    stop(f"{n}: a loose piece's faint rim runs into the body's; it is not taken out by this rule")
+                px[gone] = 0
+                c = Image.fromarray(px, 'RGBA')
+                taken, loose = loose, 0
+                if ndimage.label(px[..., 3] > ALPHA_MIN)[1] != 1:
+                    stop(f'{n}: more than the body is left after its loose pieces were taken out')
             c.save(os.path.join(HERE, 'keys', n + '.png'), optimize=True)
-            index[n] = {'dustTakenOut': len(small), 'loose': loose, 'sheet': 'original/' + sheet, 'sheetSha256': sha(os.path.join(HERE, 'original', sheet)),
+            index[n] = {'dustTakenOut': len(small), 'loose': loose, **({'looseTakenOut': taken} if n in taken_out else {}),
+                        'sheet': 'original/' + sheet, 'sheetSha256': sha(os.path.join(HERE, 'original', sheet)),
                         'sheetBox': list(box), 'factor': f_, 'box': [ox, oy, im.width, im.height], **extra}
 
         baked_report = baked(spec, index, write)
