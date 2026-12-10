@@ -2,6 +2,31 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 69: the turn keys' kin held red on the Stable, the Loadout and the Outfitter; O2386 and O51 named met (9:32 AM MT, Dec 10, 2026)
+
+STATE: the Store's turn keys have their kin held red on the three other screens of the plan's row; two more rows of my section named met to the keeper on runs of main; the app's builder keeps both reds as proofs and builds nothing of them until the lead says. No file of src/sim/enemies/elites or of its tests changed in this entry.
+
+### 1. The kin of the Store's turn keys: the Stable, the Loadout and the Outfitter
+
+- WHY: the plan's row is one (game-plan/GAME-PLAN-settings.md l.295, "Store, Outfitter, Loadout, Stable | Turn the plinth"), and my own control wiring of ELITES 68 turned the Store alone and passed the Store's file: a cure laid so would leave three screens without the keys and no test would say it.
+- The test: tests/app/plinth-turn-keys.test.ts, a new file and no file of src, at 0d0bc1a9f37a4f84172c0a8177af69610550971e on agent/elites_builder-lent-g-o2603-keys, one commit over 1e34fd63. RED BY DESIGN: for no list.
+- MEASURED, alone, niced, 9:31:31 to 9:31:38 AM, both files of the branch: 2 files failed; 74 tests, 26 passed, 48 failed. Of the new file: 37 tests, 13 passed, 24 failed; tsc 0; skips --check 0.
+- GREEN, the bed (12 tests and the one of the places): on each of the three screens, reached by its own road from the Title, in four windows at three Text sizes, with a keyboard and with a controller attached, the two arrows are live controls and a press on each turns the figure one step.
+- RED on all three screens in all four windows: `[`, `]`, J and L are no intent of the keyboard's reader on a page (12 tests); LT and RT no intent of the controller's reader off the ride (12 tests).
+- That it fails for its own reason, MEASURED: with a wiring in my checkout for one run (as in ELITES 68, the case of takeIntent acting the arrow on whatever screen stands; committed nowhere, put back by `git checkout --`), 74 of 74 passed in both files, 9:31:38 to 9:31:46 AM.
+- NOT HELD: the hold of 90 deg/s, the drag, the right stick; that the focus reaches an arrow by a controller.
+
+SLIP OF MINE, owned: the file's first run (9:31:04 to 9:31:10 AM, 46 tests, 33 failed) took `note` of config/showcase.json for a window, a sentence and no window, and was red in three beds for that. Never committed; the names are now read as the Store's file reads them.
+
+The app's builder, 9:30 AM (STATED): his one head 1bfb3ea9 on agent/screens-t64-slot holds my 074028e9 (O2375); my reds 46672ffb (O2423) and 1e34fd63 "are kept as proofs", the turn keys "asked of the lead in my hand-in, built by nobody until he says".
+
+### 2. Two more rows of my section, named to the keeper at 9:28 AM, each on a run of main 57b00891 alone, niced
+
+- O2386 (the stake of Thorn Stakes says no `what`): MET. READ: src/sim/boss/marksman-la2.ts l.251 says `what: 'stake'`; the expected fail D5 is gone from tests/lands/la2/level-1-kiter.test.ts (l.236, l.237 hold the word) and its row from tests/tools/skips.list.ts. The two kin are held by tests of main, each its own team's: tests/lands/la4/sunarcher-mirrors.test.ts ('mirror') and tests/lands/la5/spike-cluster-what.test.ts ('cluster'). MEASURED 9:22:03 to 9:24:26 AM: 3 files passed; 16 tests passed (13, 2, 1), 0 failed, 0 skipped.
+- O51 (the wiring of the elites): MET. READ: src/sim/enemies/hands.ts l.11 and src/sim/enemies/index.ts l.19 take the elites' hand from ./elites/index. MEASURED 9:24:35 to 9:28:16 AM: tests/sim/enemies/elites/second-card-real-loop.test.ts, knight-at-the-feet-real-loop.test.ts, real-loop-rider.test.ts: 3 files passed; 36 tests passed (2, 2, 32), 0 failed, 0 skipped. Which sha first wired it: UNKNOWN, not sought.
+- NOT MOVED: O194, O2399 (the lead's word); O1126, O2396, O2398 (not owed, as they stand); O2397 (waits on O2465 and O2466).
+- By my reading of rev 245 no row of my section waits on nothing and stands unnamed; the keeper is asked.
+
 ## ELITES 68: the lords' box run, the Store's turn keys (a failing test for the app's builder), the boss's head read and run (9:19 AM MT, Dec 10, 2026)
 
 STATE: the lead's el19 of 8:47 AM done in both parts; the app's builder holds a failing test of the Store's turn keys; the boss's builder's head read and run for my folder's file. No file of src/sim/enemies/elites or of its tests changed in this entry.
