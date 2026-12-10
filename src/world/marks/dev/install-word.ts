@@ -8,6 +8,8 @@
 // The asking is written on the page by still.mjs before this file is named (`window.marksWord`, a record of
 // words; no size of the game is typed here):
 //   word: <spark|aura|spot|bracket>   the word written on the item's `mark`
+//                                     (or an aura that says which it is: aura.howl, aura.toll, aura.sun,
+//                                     aura.chime; paint.ts, AURA_WORDS; MARKS 204)
 //   size: <L>                         the footprint's radius in its place (a spot's, a spark's own size)
 //   box: <long>x<thick>, turn: <deg>  the footprint as a box of that size at the item's place, turned so
 //   as: solid                         the look `solid` in the place of `neutral` (the tan)
