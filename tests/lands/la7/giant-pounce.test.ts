@@ -36,6 +36,12 @@
 //     bends no lane: it leaves one.
 // A ride ends when the TIMES-th Chain's recovery is said, or the fight is over.
 //
+// HIS SHIELD: a lunge the Iron Bulwark turned is a landed hit of 0 (the lead's ruling of Dec 10, 2026, rows O2717
+// and O2720, said whole in ./elite-ride.ts): the lane is spent on him and no riderHit is sent. The turns are read
+// at the weapons' one door (./elite-ride.ts, `Turned`) and a lane LANDED where it hurt him or, not hurting him,
+// was turned (`landed`). MEASURED on the cure's line (f3fb1df8), Dec 10, 2026: without this the STAND knight of
+// both seeds read one lane each (told at tick 646, at tick 579) as a lunge that reached him and did not hurt.
+//
 // WHAT A LANE IS READ BY: the mark's box is the lane as the plan draws it, square-ended from the giant's feet
 // to the lunge's end (the boss's layLunge); the hazard's shape, a capsule inside that box, is the ground the
 // lunge may hurt on (the boss's STAND-IN, lungeTold: it leaves the box's four corners unhurt). Lengths and
@@ -60,7 +66,7 @@ import { kitOf } from '../../../src/sim/boss/kit';
 import { levelId, ticksOf } from '../../../src/sim/contract/index';
 import type { DangerMarkKind, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { data } from '../../sim/integration/bed';
-import { HURT, SAY, SEEDS, begin, hands, rideTo, steer } from './elite-ride';
+import { HURT, SAY, SEEDS, begin, hands, landed, rideTo, steer } from './elite-ride';
 import type { Meeting } from './elite-ride';
 import { LA7_LOOP_MS } from './limits';
 import { land } from './ride';
@@ -121,20 +127,24 @@ interface Lane {
   card: string;
   word: string;
   /**
-   * Of the ticks of its lunge before it hurt him: where the knight was on the first, how far he went from
+   * Of the ticks of its lunge before it landed on him: where the knight was on the first, how far he went from
    * there, and the widest gap between his middle and the told shape (under his hurt radius: he overlaps it).
    */
   at: Vec | null;
   shift: number;
   gap: number;
-  /** The gap on the tick it hurt him, the nearer of before and after the step; null: it did not. */
+  /** The gap on the tick it hurt him or his shield turned it, the nearer of before and after the step; null: neither. */
   hitGap: number | null;
   /** Where the giant and the knight were when it was told. */
   giant: Vec;
   knight: Vec;
   /** The knight's hits by the card in the lane's live ticks. */
   hits: number;
+  /** The hits of the card his shield turned in the lane's live ticks (./elite-ride.ts, `Turned`). */
+  turned: number;
 }
+/** How often a lane landed on him: its hurts, or one where it did not hurt him and his shield turned it. */
+const landedOn = (l: Lane): number => landed(l.hits, l.turned);
 interface Chain {
   lanes: Lane[];
   /** The tick its recovery was said; -1: not said in the ride. */
@@ -200,7 +210,7 @@ function inputs(state: State, way: Way, giant: Vec | undefined, chain: Chain | u
 }
 
 function ride(seed: number, way: Way): Ride {
-  const { sim, bed, cap } = begin(AT, seed);
+  const { sim, bed, cap, turned } = begin(AT, seed);
   const state = sim.state;
   const out: Ride = { seed, level: AT.level, way, steps: 0, fought: -1, chains: [], tells: {}, classes: [], stray: 0, ended: 'cap' };
   const seen = new Set<number>();
@@ -209,6 +219,7 @@ function ride(seed: number, way: Way): Ride {
     hands(state, id);
     const body = id < 0 ? undefined : state.enemies.find((e) => e.id === id && !e.gone);
     const was: Vec = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const turnedBefore = turned.length;
     const events: readonly SimEvent[] = sim.step(inputs(state, way, body?.pos, out.chains[out.chains.length - 1]) ?? bed.inputs(state)).events;
     out.steps += 1;
     const tick = state.clock.tick;
@@ -218,7 +229,7 @@ function ride(seed: number, way: Way): Ride {
       out.fought = tick;
     }
     for (const l of out.chains.flatMap((c) => c.lanes)) {
-      if (tick < l.liveAt || tick > l.endAt || l.hits > 0) continue;
+      if (tick < l.liveAt || tick > l.endAt || l.hits > 0 || l.turned > 0) continue;
       l.at ??= was;
       l.shift = Math.max(l.shift, dist(was, l.at));
       l.gap = Math.max(l.gap, gapOf(l, was));
@@ -242,6 +253,17 @@ function ride(seed: number, way: Way): Ride {
           lane.hits += 1;
           lane.hitGap ??= Math.min(gapOf(lane, was), gapOf(lane, state.rider.pos));
         }
+      }
+    }
+    // The hits of the card his shield turned on this step: each is of a lane's lunge, as a hurt is, or a stray.
+    if (id >= 0) for (const t of turned.slice(turnedBefore)) {
+      if (t.from !== id || t.attack !== P.name) continue;
+      out.classes.push(t.cls);
+      const lane = out.chains.flatMap((c) => c.lanes).find((l) => tick >= l.liveAt && tick <= l.endAt);
+      if (lane === undefined) out.stray += 1;
+      else {
+        lane.turned += 1;
+        lane.hitGap ??= Math.min(gapOf(lane, was), gapOf(lane, state.rider.pos));
       }
     }
     const giant = id < 0 ? undefined : state.enemies.find((e) => e.id === id && !e.gone);
@@ -273,7 +295,7 @@ function ride(seed: number, way: Way): Ride {
         cls: h.class, card: h.card ?? '(no card)', word: h.mark?.kind ?? '(no mark)',
         at: null, shift: 0, gap: Number.NEGATIVE_INFINITY, hitGap: null,
         giant: giant === undefined ? { x: Number.NaN, y: Number.NaN } : { x: giant.pos.x, y: giant.pos.y },
-        knight: { x: state.rider.pos.x, y: state.rider.pos.y }, hits: 0,
+        knight: { x: state.rider.pos.x, y: state.rider.pos.y }, hits: 0, turned: 0,
       });
     }
     const last = out.chains[out.chains.length - 1];
@@ -395,31 +417,32 @@ describe(`the ${P.name} (card ${P.code}) of the ${WHERE.card}, ${AT.level}, the 
       }
     });
 
-    it.each(SEEDS)('$name, l.640 "Hit each": a hurt by the card is of its class, in a lane\'s lunge, once a lane, and where the told shape reaches him', ({ seed }) => {
+    it.each(SEEDS)('$name, l.640 "Hit each": a hurt by the card, or a hit of it his shield turned, is of its class, in a lane\'s lunge, once a lane, and where the told shape reaches him', ({ seed }) => {
       const r = ridden(seed, way);
-      expect(r.stray, 'hurts by the card outside every lane\'s lunge').toBe(0);
+      expect(r.stray, 'hurts by the card, and hits of it his shield turned, outside every lane\'s lunge').toBe(0);
       for (const cls of r.classes) expect(cls).toBe(P.class);
       for (const l of lanesOf(r)) {
         const at = `the lane told at tick ${l.told}`;
         expect(l.hits, at).toBeLessThanOrEqual(1);
+        expect(landedOn(l), at).toBeLessThanOrEqual(1);
         if (l.hitGap !== null) expect(l.hitGap, at).toBeLessThanOrEqual(HURT + EPS);
       }
     });
   });
 
-  it.each(SEEDS)('$name, STAND, l.640 "Hit each": a lunge hurts the knight who stands where its told shape reaches him, and one does', ({ seed }) => {
+  it.each(SEEDS)('$name, STAND, l.640 "Hit each": a lunge lands on the knight who stands where its told shape reaches him (it hurts him, or his shield turns it), and one does', ({ seed }) => {
     const stood = lanesOf(ridden(seed, 'stand')).filter((l) => l.at !== null && l.shift <= EPS && l.gap < HURT - EPS);
     expect(stood.length, 'lanes whose told shape reached the standing knight').toBeGreaterThan(0);
-    for (const l of stood) expect(l.hits, `the lane told at tick ${l.told}`).toBe(1);
+    for (const l of stood) expect(landedOn(l), `the lane told at tick ${l.told}: ${l.hits} hurts, ${l.turned} turned by his shield`).toBe(1);
   });
 
   it.each(SEEDS)('$name, TURN, l.643 "turn hard after each lunge": a later lane that reached where he stood does not hurt the knight who turned and rode clear of it, and one such is in the ride', ({ seed }) => {
     const r = ridden(seed, 'turn');
-    // A lane that reached where he stood hurts the knight who stands, each one (the STAND test above); so one
-    // that did not hurt this knight was left by his turn.
+    // A lane that reached where he stood lands on the knight who stands, each one (the STAND test above); so one
+    // that did not land on this knight (no hurt, and no hit of it turned by his shield) was left by his turn.
     const reached = r.chains.flatMap((c) => c.lanes.slice(1).filter((l) => c.stood !== null && gapOf(l, c.stood) < HURT - EPS));
-    const saved = reached.filter((l) => l.hits === 0);
-    expect(saved.length, `later lanes that reached where he stood (${reached.length}) and did not hurt him`).toBeGreaterThan(0);
+    const saved = reached.filter((l) => landedOn(l) === 0);
+    expect(saved.length, `later lanes that reached where he stood (${reached.length}) and did not land on him`).toBeGreaterThan(0);
     for (const l of saved) expect(l.gap, `the lane told at tick ${l.told}: his widest gap from it in its lunge`).toBeGreaterThanOrEqual(HURT);
   });
 });
