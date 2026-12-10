@@ -3,7 +3,13 @@
 THE TRAIL'S ENDS AND TURNS, BEFORE AND AFTER, ON THE GAME'S OWN PAGE: one leaf a step of a ride.
 
   python3 assets-src/fx-trail/ends_sheet.py --before <dir> --after <dir> --steps 393,640 --main <sha8> --head <sha8> \
-      --ride "<what the ride is>" [--times 3] [--pad 24] --out assets-src/fx-trail/proof
+      --ride "<what the ride is>" [--times 3] [--pad 24] --out assets-src/fx-trail/proof \
+      [--window "the iPad"] [--band "the band of Blazing Hooves"] [--record ends-sheet-ipad.json]
+
+--window: the word of the window the stills were drawn in (the computer when not said); --band: which band of the
+trail the ride had reached at these steps, when it is not the first; both go into the leaf's words and its file's
+name. --record: the name of the record written beside the leaves (ends-sheet.json when not said), so that a
+second run does not write over the record of the first.
 
 <dir>: what assets-src/fx-pyre/pyre_views.mjs wrote (s<step>.png and views.json), of ONE ride at the same steps:
 --before of the page built of the head with the pack as it stands (the pack holds none of the eleven new frames,
@@ -39,7 +45,9 @@ def arg(name, default=None):
 def main():
     before, after, out = arg('--before'), arg('--after'), arg('--out')
     times, pad = int(arg('--times', '3')), int(arg('--pad', '24'))
-    said = {'made by': 'assets-src/fx-trail/ends_sheet.py', 'main': arg('--main'), 'head': arg('--head'), 'ride': arg('--ride'), 'leaves': []}
+    window, band, record = arg('--window', 'the computer'), arg('--band'), arg('--record', 'ends-sheet.json')
+    also = f', {band}' if band else ''
+    said = {'made by': 'assets-src/fx-trail/ends_sheet.py', 'main': arg('--main'), 'head': arg('--head'), 'ride': arg('--ride'), 'window': window, 'band': band, 'leaves': []}
     for step in [int(s) for s in arg('--steps').split(',')]:
         pa, pb = os.path.join(ROOT, before, f's{step}.png'), os.path.join(ROOT, after, f's{step}.png')
         a, b = Image.open(pa).convert('RGB'), Image.open(pb).convert('RGB')
@@ -62,7 +70,7 @@ def main():
         cw, ch = cuts[0].size
         width = max(2 * bigs[0].width + 48, 2 * cw + 48, 1100)
         lines = [
-            (f"{arg('--ride')}, step {step} of the ride, the computer's window {a.width}x{a.height}, seed 20261202: the game's own page of the head {arg('--head')} over main {arg('--main')}. "
+            (f"{arg('--ride')}, step {step} of the ride{also}, the window of {window} {a.width}x{a.height}, seed 20261202: the game's own page of the head {arg('--head')} over main {arg('--main')}. "
              f"LEFT, BEFORE: the pack as it stands (none of the eleven new frames: the trail is laid as it was). RIGHT, AFTER: the same head, the eleven frames laid as sheets more of the common pack by the packer's own hands (a scratch; the sheets builder has not packed them). "
              f"ABOVE: {cw}x{ch} px of the window at true size. BELOW: the same px {t} times as large, not smoothed.", INK),
             (f"MEASURED on the two stills themselves: they are NOT equal px for px; {int((diff > 0).sum()):,} px differ, the most by {int(diff.max())} of 255 on a channel; "
@@ -81,7 +89,7 @@ def main():
             d.text((16 + i * half, hh), word, font=ImageFont.truetype(BOLD, 18), fill=INK)
             leaf.paste(cuts[i], (16 + i * half, hh + 26))
             leaf.paste(bigs[i], (16 + i * half, hh + 34 + ch))
-        name = f"Dusk Knight - The mounts fire trail, its ends and turns, before and after, step {step}, Borderland Keep level 1, the computer, true size and {t} times - main {arg('--main')} - {leaf.width}x{leaf.height}.png"
+        name = f"Dusk Knight - The mounts fire trail, its ends and turns, before and after, step {step}, Borderland Keep level 1, {window}{also}, true size and {t} times - main {arg('--main')} - {leaf.width}x{leaf.height}.png"
         path = os.path.join(ROOT, out, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         leaf.save(path, 'PNG', optimize=True)
@@ -100,8 +108,8 @@ def main():
         v = os.path.join(ROOT, folder, 'views.json')
         if os.path.exists(v):
             said[which + 'Views'] = json.load(open(v))
-    json.dump(said, open(os.path.join(ROOT, out, 'ends-sheet.json'), 'w'), indent=1)
-    open(os.path.join(ROOT, out, 'ends-sheet.json'), 'a').write('\n')
+    json.dump(said, open(os.path.join(ROOT, out, record), 'w'), indent=1)
+    open(os.path.join(ROOT, out, record), 'a').write('\n')
 
 
 if __name__ == '__main__':
