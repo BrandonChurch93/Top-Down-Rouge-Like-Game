@@ -48,10 +48,14 @@ const TAB = 'tab';
 const RULES = rules as unknown as { tab_label_inset_pt: number; shapes: Record<string, { scale?: number; tab_label_inset?: number } | undefined> };
 const floorOf = (shape: string): number => RULES.shapes[shape]?.tab_label_inset ?? RULES.tab_label_inset_pt * (RULES.shapes[shape]?.scale ?? 1);
 
-/** The three tabs, each with the view its lists' fixture makes, the purse the test's own. */
+/**
+ * The three tabs, each with the view of an account that has met all there is to meet (the lists' fixture with
+ * every entry revealed and made, every body met), the purse the test's own: the one view every carried file of
+ * a tab is laid with, since a file whose chosen entry the account has not met stays as composed.
+ */
 const LAY = {
-  codex_armoury: { bind: armoury.bind, view: (wallet: number): unknown => ({ ...armoury.shownView(), wallet }) },
-  codex_bestiary: { bind: bestiary.bind, view: (wallet: number): unknown => ({ ...bestiary.shownView(), wallet }) },
+  codex_armoury: { bind: armoury.bind, view: (wallet: number): unknown => ({ ...armoury.shownView(), revealed: armoury.entries(), made: armoury.entries(), wallet }) },
+  codex_bestiary: { bind: bestiary.bind, view: (wallet: number): unknown => ({ ...bestiary.shownView(), met: bestiary.bodyIds(), wallet }) },
   codex_achievements: { bind: achievements.bind, view: (wallet: number): unknown => ({ ...achievements.shownView(), wallet }) },
 } as const satisfies Record<string, { bind: Binder; view: (wallet: number) => unknown }>;
 type Screen = keyof typeof LAY;
@@ -117,7 +121,7 @@ function walk(screen: Screen): Seen {
       const elements = structuredClone(file.elements);
       bind(elements, contextOf(screen, of, elements, view(gold)));
       const [purse, row] = [purseOf(elements), rowOf(elements)];
-      // A file whose binder lays the lists' fixture and not the view handed (a moment the view does not reach) is not ridden.
+      // A file that lays another gold than the one handed is not ridden, and the first clause counts it missing.
       if (purse === null || row === null || purse.text !== count(gold)) break;
       out.laid += 1;
       out.families.add(of.family);
@@ -155,12 +159,12 @@ function walk(screen: Screen): Seen {
 describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it giving it room', () => {
   beforeAll(async () => { await widths(); });
 
-  it('each of the three tabs lays the gold it is handed in files of the four families; on two of them the tabs and the purse share a line', () => {
+  it('each of the three tabs lays the gold it is handed in every carried file, of the four families; on two of them the tabs and the purse share a line', () => {
     for (const screen of SCREENS) {
       const { files, shared, laid, families, gave } = walk(screen);
       console.log(`the head of ${screen}: ${files} files with a purse and a row of tabs, ${shared} where the two share a line; ${laid} purses laid with the test's gold; the row gave way from so many digits to so many: ${Object.entries(gave).map(([family, [from, to]]) => `${family} ${from} to ${to}`).join(', ')}`);
       expect(files, screen).toBeGreaterThan(0);
-      expect(laid, screen).toBeGreaterThan(0);
+      expect(laid, screen).toBe(files * String(MOST).length);
       expect([...families].sort(), screen).toEqual([...FAMILIES].sort());
       expect(shared, screen).toBeGreaterThan(0);
       expect(shared, screen).toBeLessThan(files);
