@@ -2702,7 +2702,9 @@ export function hitFlashMostPerS(word: string = FLASHING.on): number {
  * The colour of the pulse a foe's body shows when a hit lands on it (kit/addenda/047, rule 1: "The pulse a
  * foe's body shows at a hit is drawn in `HitFlash_rgb`"; rule 2: "Every painter that lays the pulse reads the
  * colour from the data, and none types it: ... and the scene's stand-ins"), as the number a stand-in lays.
- * The knight's own flash is not this one (rule 4: "The knight is not ruled here"; standin-style.ts, riderFlash).
+ * The stand-in knight's own flash at a hit is laid in it too (the mapper's row O2515; table.ts, rider; rule 4:
+ * "The knight is not ruled here. His own flash at a hit stays as it is built until a sheet of his shows it in
+ * this colour").
  */
 export function hitFlashColour(): number {
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('HitFlash_rgb'));
