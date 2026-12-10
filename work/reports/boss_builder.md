@@ -1,5 +1,135 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 121: A MOVER. THE KEEPER'S ROWS O779 AND O842: A LANE OF THE BOSSES HURTS BY ITS CARD'S RECTANGLE, THE CONTRACT'S BOX, IN THE PLACE OF THE STAND-IN CAPSULE
+
+WRITTEN 8:59 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over ba0d2ca05 (J 121, the cure), over 250acd4de (red first: the test
+alone), over 44db89eff (J 120, listed by the lead's bb29). Never rebased, never forced.
+A MOVER by the lead's bb30 (6:51 AM): rides move, and tests of four other hands are changed on their reading.
+
+### WHY THIS PIECE
+
+The keeper's rows O779 and O842: the stand-in of the ruling BUILD-36 (the lead's words of Dec 3, 5:01 PM:
+"where a reader cannot take a box yet ... a capsule as wide as the lane ... it leaves the rectangle's four
+corners unhurt ... is a STAND-IN ... the box is where it ends"). Every reader takes the box now (the lead's
+bb29, 6:19 AM; his run of tests/sim/integration/box-readers.test.ts on main). The lead's bb30: "Your pick
+stands as a working pick on agent/boss-39, red first, on two terms".
+
+### WHAT A PLAYER SEES
+
+- The Breaker's Charge and the Twin's two lanes: the painted rectangle is the hurt ground, its four corners
+  with it. Before, a rider in a corner of the band at the body's front was not hit. Now he is.
+- Cracked Step Plates (land 6): the crack that burns is the rectangle, corners with it.
+- A giant's lunge (Cut-in, Ram, Pounce Chain, Wall Breaker): the lane is told by the rectangle, and a lane a
+  wall cuts shorter than the body is deep hurts as that short rectangle. The round body that travels a long
+  lane is as it was (see NOT DONE).
+- Nothing is painted anew: the paint read the rectangle from the hazard's mark before and reads it now.
+
+### THE CURE (three files of mine)
+
+- src/sim/boss/lane.ts, `laneTold`: gives `laneBox(lane)` for every lane of some length. The capsule drawn in
+  at the two ends is gone, and with it the pick for a lane shorter than it is wide (a capsule laid across).
+  A lane of no length is still its one place with no width.
+- src/sim/boss/index.ts: `leadingEdge` is a box as wide as the lane and boss_leading_edge_L deep at the
+  body's front, no deeper than the front has run (the ruling's point one stays). `lungeTold` is
+  `laneTold(lungeLane(...))`. Four types widened to the contract's HazardShape.
+- src/sim/boss/breaker-la6.ts: one comment (the crack is the box).
+- No setting is new. The way-out check (`laneMark`, `laneKept`) is untouched: it read the rectangle before.
+  The roles' own `laneTold` (role.ts) and the lords' lanes are not mine and are untouched: still capsules.
+
+### RED FIRST
+
+tests/sim/boss/lanes.test.ts, a new holder `expectIsCard` (the told shape IS the card's box, five numbers)
+asked of the Charge long and short, the crack, a giant's lunge long and short, and `laneTold` itself; the
+leading band's four corners asked to hurt. Before any line of src changed (7:29 AM): 10 failed, 5 passed.
+After the cure: 15 passed.
+
+### MEASURED
+
+- My folder with the two guards (`tests/sim/boss tests/tools/skips.test.ts tests/engine-math.test.ts`), the
+  last run of all, 8:41 to 8:57 AM: 340 files, 335 passed, 5 skipped; 5,657 tests passed, 131 skipped,
+  10 todo; 0 failed; 947 s. The run before my mends: 4 failed (four expects of my own that held the capsule,
+  in breaker-la6, breaker, giant-flanker and twin .test.ts; each now holds the box).
+- Other hands' tests, first run on the cure (123 files: tests/sim/integration all 105, tests/bots/lane*,
+  tests/scenes/level lane-ride and charge-seams, tests/capture/barrier-rides, tests/lands la2 level-1 and
+  level-7, la5 twin-second-lane and boss-cards*, la7 giant-pounce and signatures): 6 files failed, 117
+  passed; 65 tests failed. Every one but two was a reader of the test that throws on a box.
+- After the changes below, the second run (15 files, 8:33 to 8:39 AM): 14 files passed, 1 failed; 411 tests
+  passed, 2 failed. By file: la7 giant-pounce 52 of 52; la5 twin-second-lane 28 of 28, boss-cards-ride-2 69,
+  -3 70, -4 37, -5 18, boss-cards-cover 4, frostbow-rebound 29, boss-cards-ride-1 59 of 61; la2 level-1-kiter
+  13, level-6-kiter 7, level-7-kiter 11; scenes lane-ride 2, stampede 2, charge-seams 10.
+- tsc --noEmit: 0. build: 0 (3,807 MB free). plan-values --check: 0. skips --check: 0 (149 rows, mine 16).
+  mathcheck: 0. picks --check: exit 1 as on a branch; by this head index.ts l.746 is new (the band) and
+  l.745 and lane.ts l.67 are no more in the code (the two picks of the stand-in).
+- NOT RUN: the whole `npm test`; the other lands' ride tests not named above.
+
+### TESTS OF OTHER HANDS CHANGED, EACH BY ITS OWNER'S YES, ON THE READING ALONE (term 1 of bb30)
+
+No expect of a count, a time or a place is moved or made looser in any of them.
+
+| File | Owner | His yes | What is changed |
+|---|---|---|---|
+| tests/lands/la7/giant-pounce.test.ts | Land 7, core_math_builder | 8:10 AM | a lane's hurt shape is read as a box or a capsule; the gap to a box is a rectangle's |
+| tests/lands/la5/boss-cards.ts | Land 5, lords_builder | 8:32 AM | `capsule(m)` reads a box as the capsule that lies in it (new word `laneLine`) |
+| tests/lands/la5/twin-second-lane.test.ts | Land 5, lords_builder | 8:32 AM | l.119, the steering reads the lane through `laneLine` |
+| tests/lands/la2/level-1-kiter.test.ts | Land 2, elites_builder | 8:32 AM | the Pounce Chain test alone reads a lane by its own length, width and two ends (`runOf`), a capsule or a box and nothing else; the Fan Volley and signs.ts untouched |
+| tests/scenes/level/lane-read.ts | scene_builder | no word by 8:59 AM; written to at 8:31 AM: "without a word I change it and list it" | `backOf` gives a box's back edge as the scene's own keptLane does |
+
+The lords' builder sharpens his reading after the landing (a box read as a box), by his own word.
+
+### LEFT RED, UNDER ITS OWNER'S NAME: A FAULT THAT SHOWS ON THE MOVED RIDE, NOT IN MY FILES
+
+tests/lands/la5/boss-cards-ride-1.test.ts, the ride of LA5.3: 2 of 61 fail on this head and pass on 44db89eff
+(61 of 61 there, measured). Both are rows of the Draugr Sled-Robber, a Runner, whose fight follows the
+Ettin's on that level: "Ice-Caltrop Toss ... the way ridden after it: expected 0 to be greater than 0.001",
+and "the stall: expected [30339, 108, true] to deeply equal [30317, 108, true]" (the stall of the cut-loose
+begins 22 ticks after its cue ends). The Runner reads no line of mine (runner.ts takes `laneTold` from
+role.ts). The Ettin's fight goes otherwise on the box, so the ride reaches the Runner otherwise. Runner or
+reading: UNKNOWN. The lords' builder holds both sides (src/sim/boss/runner-la5.ts and the test) and took it
+at 8:32 AM: he fetches this head and looks, failing test first if the Runner is at fault. Named to the lead
+at 8:31 AM.
+
+### WHAT MOVES: THE STORED RIDES (term 2 of bb30)
+
+MEASURED BY A RULE, NOT BY TWO RIDES OF EACH: a ride can move only where a changed lane is laid, and that is
+a fight of a Breaker or of a giant Pack Flanker or giant Charger (src/data/levels.json). Two rides of all
+123 stored files were not made: the five levels of one land took about 70 minutes this morning. Measured by
+a ride: the test rider's ride of LA5.3 moved (above).
+
+MAY MOVE, by name (a `-none` or `-met` ride that never meets such a fight does not move: UNKNOWN by file):
+- tests/lands/la2/rides: LA2.1, LA2.2, LA2.5, LA2.7, LA2.9, LA2.10, each -all.md and -none.md.
+- tests/lands/la3/rides: LA3.2.md, LA3.3.md, LA3.5.md, LA3.7.md, LA3.8.md, LA3.10.md.
+- tests/lands/la4/rides: LA4.1, LA4.4, LA4.6, LA4.8, LA4.10, each .md and read-*.json.
+- tests/lands/la5/rides: LA5.2, LA5.3, LA5.4, LA5.5, LA5.6, LA5.8, LA5.10, each -all.md and -none.md.
+- tests/lands/la6/rides: LA6.1.md, LA6.3.md, LA6.4.md, LA6.6.md, LA6.7.md, LA6.9.md, LA6.10.md.
+- tests/lands/la7/rides: LA7.2, LA7.6, LA7.7, LA7.9, LA7.10, each .md and -met.md.
+- tests/lands/la8/rides: LA8.1.md, LA8.2.md, LA8.3.md, LA8.6.md, LA8.8.md, LA8.9.md, LA8.10.md.
+- The tables that sum them move with their rows: la2 kept-alive-4-windows.md; la3 levels-all.md,
+  levels-kept-alive.md, levels-kept-alive-windows.md; la4 levels-kept-alive.md; la5 levels-la5.md; la6
+  levels.md; la7 LA7-kept-alive.md, LA7-rider-all.md, LA7-rider-none.md; la8 levels-kept-alive.md.
+
+CANNOT MOVE (no such fight on the level): LA2.3, 2.4, 2.6, 2.8; LA3.1, 3.4, 3.6, 3.9; LA4.2, 4.3, 4.5, 4.7,
+4.9 (with read-LA4.3-none-loan.json and read-LA4.9-ipad.json); LA5.1, 5.7, 5.9; LA6.2, 6.5, 6.8; LA7.1, 7.3,
+7.4, 7.5, 7.8; LA8.4, 8.5, 8.7. tests/lands holds no rides folder of Land 1; its levels 1, 2, 3, 4, 5, 8, 10 may move, 6, 7,
+9 cannot.
+
+### WORKING PICKS, EACH WITH ITS UNDO (rule 24)
+
+1. The box in the stand-in's place (the lead's bb30). UNDO: `laneTold` in lane.ts back to the capsule, one
+   function.
+2. The Charge's leading band is a box (ENEMIES-bosses.md l.155 gives the depth and the width and no shape).
+   Marked PICK at index.ts l.746. UNDO: `leadingEdge` back to a capsule across the lane, one function.
+
+### NOT DONE
+
+- The round body that travels a giant's long lunge lane (`lungeBody`, its own listed pick: "a round body,
+  half the depth its radius ... kept inside the lane's two ends") is untouched: it lies in the told box and
+  does not reach the lane's four corners. To make it a box is one function; it is not O779's stand-in, so it
+  waits on a word.
+- The roles' lanes (role.ts `laneTold`) and the lords' are not in my hands: capsules still.
+- Form B and the lip on the other half of the rim of land 3 wait on the lead (bb29).
+- The row D8 of Land 8 (the called marks at the birth step) is next.
+
 ## J 120: LAND 3, THE KEEPER'S ROW O2624: THE LIP OF THE BELLSIDE SINKHOLE IS SOUGHT ALONG THE BELL-ARM HALF OF THE RIM, NOT AT ONE PLACE
 
 WRITTEN 6:16 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
