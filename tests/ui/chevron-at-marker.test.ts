@@ -26,6 +26,9 @@
 //     handed, a chevron is that picture alone (no backing, no box), in its own shape, inside the room the
 //     chevron stood in, turned to point into the window; with no row handed it is as it was (the stand-in);
 //     what is no chevron is not touched.
+//  5. AS THE PAGE COMPOSES IT (src/ui/compose.ts, added with the cure): a chevron in the kit's look is ONE thing
+//     drawn, the kit's picture whole, told its turn; turned, it points into the window and lies inside the
+//     chevron's own room; the stand-in of the same chevron is more than one thing with a filled backing.
 //  4. WHAT THE APP LAYS (src/ui/border-danger.ts, dangerOnBorder, the screens app builder's): the chevron
 //     beside the marker, of the one call the page makes. RED until his line stands.
 // NOT HELD, said: the pulse (the plan names it and no rate; no setting of the data holds one); two chevrons at
@@ -44,14 +47,18 @@ import { addHazard } from '../../src/sim/contract/index';
 import type { Enemy, State } from '../../src/sim/contract/index';
 import { stampedeLaneWidthL } from '../../src/sim/director/index';
 import { dangerOnBorder } from '../../src/ui/border-danger';
+import { compose } from '../../src/ui/compose';
+import type { Item } from '../../src/ui/compose';
 import { borderSpan, bossMarker, bossMarkerForm, bossSafe, CHEVRON, entryChevrons, isChevronPart, markerSource, OPPOSITE } from '../../src/ui/edge-marker';
 import type { Side } from '../../src/ui/edge-marker';
 import { hudRowShare } from '../../src/ui/hud-top';
-import { REGISTER_FILE, readRegister } from '../../src/ui/kit-register';
+import { lay as layPiece, REGISTER_FILE, readRegister } from '../../src/ui/kit-register';
+import type { Piece } from '../../src/ui/kit-register';
 import * as laneEntry from '../../src/ui/lane-entry';
-import type { LayoutElement } from '../../src/ui/layouts';
-import { textScales } from '../../src/ui/window-rule';
-import type { WindowLayout } from '../../src/ui/window-rule';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { pinnedRect, textScales } from '../../src/ui/window-rule';
+import type { Pin, WindowLayout } from '../../src/ui/window-rule';
+import { nameOf, words } from '../../src/ui/words';
 import { layoutFile, makeCore, WINDOW_NAMES } from '../app/helpers';
 
 /**
@@ -108,8 +115,12 @@ function bed(window: string, way: number) {
   addHazard(state, { ownerId: id, owner: 'boss', class: 'Graze', phase: 'tell', liveAt: when, endAt: when, once: false, raw: 0, attack: 'A lane', own: {}, shape: laneTold(lane), mark: { kind: 'lane', shape: laneBox(lane), from: state.clock.tick } });
   const lay = core.layout();
   const source = markerSource(state)!;
-  const form = bossMarkerForm(layoutFile(source.id, source.moment, lay.family))!;
-  return { state, lay, form, row: hudRowShare(lay, BASE) };
+  const file = layoutFile(source.id, source.moment, lay.family);
+  const form = bossMarkerForm(file)!;
+  /** The elements as the page composes them over a run, with the kit's own cuts. */
+  const made = (elements: LayoutElement[]): Item[] =>
+    compose({ ...file, elements } as LayoutFile, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, cut: (part) => kit.parts[part] !== undefined }).items;
+  return { state, lay, form, made, row: hudRowShare(lay, BASE) };
 }
 
 const sideOf = (el: LayoutElement): Side => SIDES.find((s) => el.name === `${CHEVRON}, ${s}`)!;
@@ -234,6 +245,44 @@ describe('a lane\'s entry chevron and the lord\'s own marker at one spot of the 
         expect(chevronsInKitLook!([marker], KIT_ROW, piece), `way ${quarter}: a marker is no chevron`).toEqual([marker]);
       }
       expect([...seen].sort(), 'a chevron on each side of the border').toEqual([...SIDES].sort());
+    }, READS_CARRIED_MS);
+
+    it(`${window}: as the page composes it: a chevron in the kit's look is one thing drawn, the kit's picture whole, turned to point into the window, inside the chevron's room; the stand-in is a filled backing and more`, () => {
+      expect(typeof chevronsInKitLook, 'src/ui/lane-entry.ts exports chevronsInKitLook').toBe('function');
+      for (let quarter = 0; quarter < QUARTERS; quarter += 1) {
+        const { state, lay, form, made } = bed(window, quarter * QUARTERS);
+        const standIn = entryChevrons(form, state, lay);
+        const side = sideOf(standIn[0]!);
+        // The stand-in, as it is drawn today: more than one thing, the first a filled box.
+        const before = made(standIn);
+        expect(before.length, `${side}: the stand-in is a backing and an arrow`).toBeGreaterThan(1);
+        expect(before.some((item) => item.kind === 'rect' && (item as { piece?: Piece }).piece === undefined), `${side}: the stand-in has a plain box`).toBe(true);
+        // The kit's look.
+        const shown = chevronsInKitLook!(standIn, KIT_ROW, piece);
+        const items = made(shown);
+        expect(items.length, `${side}: one thing is drawn`).toBe(shown.length);
+        const item = items[0]! as Item & { piece?: Piece; turn?: number; about?: unknown; rect: { x: number; y: number; width: number; height: number } };
+        expect(item.piece?.part, `${side}: the kit's picture`).toBe(KIT_ROW);
+        expect(layPiece(kit, item.piece, item.rect).kind, `${side}: laid whole`).toBe('whole');
+        expect(item.about, `${side}: turned about its own middle`).toBeUndefined();
+        // It points into the window: the picture is cut pointing right and is told its turn, clockwise on the screen.
+        const turn = ((item.turn ?? 0) * TAU) / FULL;
+        const points = { x: cos(turn), y: sin(turn) };
+        const into = { left: { x: 1, y: 0 }, right: { x: -1, y: 0 }, top: { x: 0, y: 1 }, bottom: { x: 0, y: -1 } }[side];
+        expect(points.x, `${side}: points into the window`).toBeCloseTo(into.x);
+        expect(points.y, `${side}: points into the window`).toBeCloseTo(into.y);
+        // Turned about its middle it lies inside the chevron's own room on the page, and reaches its sides one way.
+        const [x, y, width, height] = shown[0]!.box as Box;
+        const room = pinnedRect(lay, { x, y, width, height }, shown[0]!.pin as Pin);
+        const onSide = Math.abs(points.y) > Math.abs(points.x);
+        const [dw, dh] = onSide ? [item.rect.height, item.rect.width] : [item.rect.width, item.rect.height];
+        const mid = { x: item.rect.x + item.rect.width / HALF, y: item.rect.y + item.rect.height / HALF };
+        const PX = 1; // a pixel of the page: what a drawn rectangle may be rounded by
+        expect(within([mid.x - dw / HALF, mid.y - dh / HALF, dw, dh], [room.x - PX, room.y - PX, room.width + PX + PX, room.height + PX + PX]), `${side}: inside the chevron's room`).toBe(true);
+        expect(Math.min(room.width - dw, room.height - dh), `${side}: as large as the room takes`).toBeLessThanOrEqual(PX);
+        // The picture's own shape, as drawn.
+        expect(Math.abs(item.rect.width / item.rect.height - piece!.size[0] / piece!.size[1]), `${side}: the picture's own shape`).toBeLessThan(PX / Math.min(item.rect.width, item.rect.height));
+      }
     }, READS_CARRIED_MS);
 
     it(`${window}: what the app lays (dangerOnBorder): the chevron beside the lord's marker at every bearing, the marker last and in its place; the look's reader over its list touches the chevrons alone`, () => {

@@ -17,8 +17,9 @@
 // Pure: a hazard, the view and the composed marker's form in; a place on the border or the chevrons out. No
 // Pixi, no page, no clock. The form, the border and the placing are src/ui/edge-marker.ts's own.
 import { cos, hypot, sin } from '../core/math';
+import { proseNumber } from '../data/index';
 import type { BoxShape, Hazard, State } from '../sim/contract/index';
-import { CHEVRON, entryOf, hudSafe, isChevronPart, OPPOSITE, place } from './edge-marker';
+import { borderSpan, CHEVRON, entryOf, hudSafe, isChevronPart, OPPOSITE, place } from './edge-marker';
 import type { SafeRect, Side } from './edge-marker';
 import type { LayoutElement } from './layouts';
 import type { WindowLayout } from './window-rule';
@@ -131,4 +132,116 @@ export function bossLaneChevrons(form: LayoutElement, state: State, lay: WindowL
     if (pin !== null) out.push(place(form, `${CHEVRON}, ${pin.side}`, pin, OPPOSITE[pin.side], view, lay, isChevronPart, safe));
   }
   return out;
+}
+
+type Box = [number, number, number, number];
+/**
+ * The side of the border a laid chevron stands on, read from its name as `place` writes it; undefined for what
+ * is no chevron. The sides are read at the call and not at the load: src/ui/edge-marker.ts loads this file
+ * before its own lists stand.
+ */
+const chevronSide = (el: LayoutElement): Side | undefined => (Object.keys(OPPOSITE) as Side[]).find((s) => el.name === `${CHEVRON}, ${s}`);
+
+/**
+ * THE CHEVRONS BESIDE THE LORD'S OWN MARKER (the keeper's row O1371: "On the upright phone a lane's entry
+ * chevron is hidden under the lord's own marker"; the lords' builder: "the chevron is laid first and the marker
+ * after it, each pinned where the lane's middle line and his body meet the border, which for a lane that starts
+ * at him is the same spot"; the lead: "a chevron and a lord's marker 0.00 to 0.01 L apart show one plate").
+ * MEASURED before this stood (tests/ui/chevron-at-marker.test.ts, a lane from the lord to the rider at sixteen
+ * bearings, each laid by its own reader): the two share ground at 6 bearings of 16 in the wide window, the
+ * iPad and the sideways phone and at 8 on the upright phone, and the chevron lies wholly under the marker at 2,
+ * 2, 4 and 4.
+ *
+ * PICK (game-plan/BALANCE-feel.md l.127 names both marks at the HUD-safe edge and says nothing of the two at
+ * one spot; l.105: the chevron "MUST" show "for the full tell duration"; l.405: each "pins its marker cleanly
+ * along that border"): THE MARKER HOLDS ITS PLACE AND THE CHEVRON GIVES WAY, along its own border. Reasons: the
+ * marker stands the whole fight where his body lies and a marker that hopped at each tell would say he had
+ * moved; the chevron lives for one tell and its lane's ground mark still shows where the lane runs; and it is
+ * the rule the gate's mark already keeps at the boss's marker (src/ui/border-danger.ts, besideMarker), so two
+ * marks at his marker move one way.
+ * PICK (the same lines; no room between two marks of the border is named): the room between the two is the
+ * plan's inset below the top strip (l.405, `edge_marker_inset_below_top_hud_L`), as the gate's mark keeps it;
+ * the chevron goes to the side of the marker its own place lies on, to the roomier side where the two stand
+ * middle on middle, and to the other side where that one runs past the border's end. Where neither side holds
+ * it (no window of the plan) it stays as it was laid.
+ * A chevron that stands that room or more from the marker, or not level with it across the border, is not
+ * touched; nor is one of another pin, or what is no chevron. Nothing handed is written on.
+ * NOT BUILT, said: two chevrons moved to one side of one marker may lie on each other; a moved chevron may meet
+ * a gate's mark. To undo: lay the chevrons as they are handed.
+ */
+export function chevronsBeside(chevrons: readonly LayoutElement[], marker: LayoutElement | null, state: State, lay: WindowLayout, safe: SafeRect): LayoutElement[] {
+  if (marker === null || marker.box === undefined) return [...chevrons];
+  const HALF = 2; // the middle of a box: half its side
+  const [mx, my, mw, mh] = marker.box as Box;
+  const room = ((proseNumber('edge_marker_inset_below_top_hud_L') / state.view.h) * lay.heightPx) / lay.pxPerUnit;
+  return chevrons.map((chevron) => {
+    const side = chevronSide(chevron);
+    if (side === undefined || chevron.pin !== marker.pin || chevron.box === undefined) return chevron;
+    const [cx, cy, cw, ch] = chevron.box as Box;
+    // Along the border and across it: a top or a bottom border lies along x.
+    const lying = side === 'top' || side === 'bottom';
+    const [at, size, his, hisSize] = lying ? [cx, cw, mx, mw] : [cy, ch, my, mh];
+    const [across, deep, hisAcross, hisDeep] = lying ? [cy, ch, my, mh] : [cx, cw, mx, mw];
+    if (!(across < hisAcross + hisDeep && hisAcross < across + deep)) return chevron;
+    const after = his + hisSize + room;
+    const before = his - room - size;
+    if (at >= after || at <= before) return chevron;
+    const { low, high } = borderSpan(safe, side, state.view, lay);
+    const fits = (spot: number): boolean => spot >= low && spot + size <= high;
+    const middle = at + size / HALF;
+    const hisMiddle = his + hisSize / HALF;
+    const first = middle > hisMiddle || (middle === hisMiddle && high - (his + hisSize) >= his - low) ? after : before;
+    const second = first === after ? before : after;
+    const spot = fits(first) ? first : fits(second) ? second : null;
+    if (spot === null) return chevron;
+    return { ...chevron, box: lying ? [spot, cy, cw, ch] : [cx, spot, cw, ch] };
+  });
+}
+
+/** The name of the one part of a chevron in the kit's look: an arrow, so `isChevronPart` keeps it where a chevron is laid again. */
+export const CHEVRON_PICTURE = 'attack-entry chevrons arrow';
+const QUARTER = 90; // degrees: a unit of the turn
+const FULL = 360; // degrees: a whole turn
+
+/**
+ * THE CHEVRONS IN THE KIT'S LOOK (the keeper's row O1371: "its plate is dark with a pale arrow where the plan
+ * says pulsing and danger-coloured", game-plan/BALANCE-feel.md l.127: "pulsing danger-coloured attack-entry
+ * chevrons at the HUD-safe edge"; the lead: "the entry chevron's box reads as a button"; the lead's order of
+ * Dec 5, 2026, 12:32 PM MT for the kit's picture: "the double chevron, in the styles danger colour ... with a
+ * dark edge and no box"). Each laid chevron of the list (by its name, as `place` writes it) is given back as
+ * the kit's picture ALONE: no backing, no guide arrow, one part, in the picture's own shape (the register's
+ * `size`), as large as the chevron's room takes, in the room's middle, turned to point the way the stand-in's
+ * arrow pointed (into the window). The room, the name, the pin and the place are the chevron's own: nothing is
+ * moved. What is no chevron (the lord's marker, a gate's mark) is given back as it was.
+ *
+ * `part` and `row` are HANDED: the name of the kit's row and the row itself as the page's register holds it
+ * (undefined where the kit of this page has no such cut: then the list is given back as it was, the stand-in).
+ * This file names no row of the kit: pipeline/art/ui_kit.mjs holds the danger chevrons on NOT_DRAWN_YET "until
+ * the HUD's painter lays the chevron from this picture", and tests/world/kit/ui_kit.let_go.test.ts holds that
+ * no file under src names it; who lays it names it, with the kit builder's child.
+ *
+ * THE TURN: the composed guide arrow is cut pointing up and the kit's chevrons pointing right (the register's
+ * picture, looked at), a quarter turn on; so the picture's turn is the stand-in's arrow's less a quarter. The
+ * painter turns a part about the middle of its box (src/ui/compose.ts, THE TURN, O1280), so on a quarter the
+ * box is given lying: the picture keeps its shape and, once turned, stands inside the room.
+ * NOT BUILT, said: THE PULSE. The plan says "pulsing" and names no rate, no depth and no curve; no setting of
+ * src/data names one; this file holds no clock. A WORKING LOOK under the guard: the picture is "not approved"
+ * in the register (the look sample rule). To undo: lay the list as it is handed.
+ */
+export function chevronsInKitLook(chevrons: readonly LayoutElement[], part: string, row: { size: readonly [number, number] } | undefined): LayoutElement[] {
+  if (row === undefined || !(row.size[0] > 0) || !(row.size[1] > 0)) return [...chevrons];
+  const HALF = 2; // the middle of a box: half its side
+  const [pw, ph] = row.size;
+  return chevrons.map((chevron) => {
+    if (chevronSide(chevron) === undefined || chevron.box === undefined) return chevron;
+    const arrow = (chevron.children ?? []).find((child) => child.icon !== undefined);
+    if (arrow === undefined) return chevron;
+    const [, , mw, mh] = chevron.box as Box;
+    const turn = ((((arrow.rotate ?? 0) - QUARTER) % FULL) + FULL) % FULL;
+    // On a quarter the picture is drawn on its side: its width runs down the room.
+    const onSide = turn % (QUARTER + QUARTER) !== 0;
+    const scale = onSide ? Math.min(mh / pw, mw / ph) : Math.min(mw / pw, mh / ph);
+    const [w, h] = [pw * scale, ph * scale];
+    return { ...chevron, children: [{ name: CHEVRON_PICTURE, box: [mw / HALF - w / HALF, mh / HALF - h / HALF, w, h], part, rotate: turn }] };
+  });
 }
