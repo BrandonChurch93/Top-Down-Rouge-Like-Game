@@ -2361,13 +2361,17 @@ function holdStrikes(state: State, tick: number, held: HeldStrikes): void {
 /**
  * A ring's gap (BALANCE.md l.326): a lane ev_ring_gap_L wide from the rider out along the gap's bearing stays
  * free of the ring's bodies as the ring closes. A body in pursuit that stands in it is set at its nearer side.
+ * RULED (the lead, Dec 10, 2026, 1:57 PM MT, as the enemies' builder gave it, under BALANCE-build.md l.94,
+ * LR80, "its body and all its clocks stop"): a held body is left where it stands, so the lane is not open
+ * where a body is frozen in it; it is set at the lane's side on the first tick it is not held. A hold as a
+ * stun is read as a Freeze, by the PICK of `separate`.
  */
-function holdGap(state: State, ctx: Ctx, bodies: Enemy[]): void {
+function holdGap(state: State, ctx: Ctx, bodies: Enemy[], tick: number): void {
   const half = ctx.data.number('ev_ring_gap_L') / 2;
   const rider = state.rider.pos;
   for (const e of bodies) {
     const ai = aiOf(e);
-    if (ai.gap !== 1 || ai.st !== 'move') continue;
+    if (ai.gap !== 1 || ai.st !== 'move' || tick < e.stunUntil) continue;
     const rx = e.pos.x - rider.x;
     const ry = e.pos.y - rider.y;
     if (rx * ai.gx + ry * ai.gy <= 0) continue;
@@ -2479,7 +2483,7 @@ export const enemies: EnemiesModule = {
       holdStrikes(state, tick, strikes);
       const mine = all.filter((e) => !e.gone);
       separate(state, ctx, mine, tick);
-      holdGap(state, ctx, mine);
+      holdGap(state, ctx, mine, tick);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.
       for (const e of mine) {

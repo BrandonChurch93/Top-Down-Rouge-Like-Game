@@ -218,6 +218,8 @@ interface Struck {
   lastLive: number;
   /** The strike's hazard as the list held it after each step from the strike's first tick on, until it was spent. */
   seen: Shown[];
+  /** The beats of the attack the body sent that name the strike's hazard, in the order sent. */
+  beats: string[];
 }
 
 /** What a reader of the list has of the strike's hazard on one tick. */
@@ -283,7 +285,8 @@ function strike(heading: string, form: EnemyForm, frozen: boolean, inCone: boole
       if (ev.type === 'riderHit' && (ev as Landed).from === e.id && (ev as Landed).attack !== 'contact') hits.push({ tick, attack: (ev as Landed).attack });
     }
   }
-  return { liveAt, thawAt, hits, lastLive, seen };
+  const beats = bed.events.flatMap((ev) => (ev.type === 'attackBeat' && ev.id === e.id && ev.hazard === first.id ? [ev.beat] : []));
+  return { liveAt, thawAt, hits, lastLive, seen, beats };
 }
 
 describe('a frozen body lands no strike, and at the thaw the strike goes on from the same point (BALANCE-build.md l.94, LR80)', () => {
@@ -334,5 +337,81 @@ describe('a frozen body lands no strike, and at the thaw the strike goes on from
       expect(after(plain).length).toBeGreaterThan(0);
       expect(after(held)).toEqual(after(plain));
     });
+
+    it(`${attack}: the strike goes on, it does not start again: the beat 'strike' is sent once for the held strike's hazard, and its beats are those of a strike never held`, { timeout: RIDE_LIMIT_MS }, () => {
+      const plain = strike(heading, form, false, false);
+      const held = strike(heading, form, true, false);
+      expect(plain.beats.filter((b) => b === 'strike').length).toBe(1);
+      expect(held.beats.filter((b) => b === 'strike').length).toBe(plain.beats.filter((b) => b === 'strike').length);
+      expect(held.beats).toEqual(plain.beats);
+    });
   }
+});
+
+/** Half the width of a ring's open lane (BALANCE.md l.326, "with a 2 L gap always open"). */
+const LANE = settingNumber('ev_ring_gap_L') / 2;
+
+/**
+ * A body of a ring in pursuit, standing in the ring's open lane: the lane runs from the knight along `x`,
+ * and the body stands ahead of him in it, to the side of its middle by a share of its own width.
+ */
+function inLane(bed: Bed): { e: Enemy; need: number; off: () => number } {
+  const knight = bed.state.rider;
+  const e = bed.put(SWARMER, 'regular', { x: knight.pos.x + LANE + LANE, y: knight.pos.y + R / 2 });
+  // The words a ring's body carries (src/sim/enemies/index.ts, Ai: `gap`, the lane's bearing `gx`, `gy`).
+  Object.assign(e.ai, { gap: 1, gx: 1, gy: 0 });
+  return { e, need: LANE + e.radius, off: () => e.pos.y - bed.state.rider.pos.y };
+}
+
+describe('the hold of a ring\'s open lane moves no frozen body (BALANCE-build.md l.94, LR80; BALANCE.md l.326; the lead\'s ruling of Dec 10, 2026, 1:57 PM MT)', () => {
+  it('the set-up bites: a ring\'s body in pursuit that stands in the lane is set at its nearer side in the one step', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed();
+    const { e, need, off } = inLane(bed);
+    expect(Math.abs(off())).toBeLessThan(need);
+    bed.step();
+    expect(off()).toBeGreaterThan(need - ROUND);
+    expect(e.gone).toBe(false);
+  });
+
+  it('a frozen body of a ring that stands in the lane stands where it stood through the whole hold, the knight still', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed();
+    const { e, need, off } = inLane(bed);
+    const was = at(e);
+    hold(bed, e);
+    for (let i = 0; i < HELD; i++) {
+      bed.step();
+      expect(heldNow(bed, e)).toBe(true);
+      expect(e.pos).toEqual(was);
+    }
+    expect(Math.abs(off())).toBeLessThan(need);
+  });
+
+  it('nor is it moved as the knight walks and the lane sweeps over it', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed();
+    const { e, need } = inLane(bed);
+    const knight = bed.state.rider;
+    const was = at(e);
+    hold(bed, e);
+    // The knight walks across the lane's width and the body's, a share of the body's size a step.
+    const stride = (need + need) / HELD;
+    for (let i = 0; i < HELD; i++) {
+      knight.prev = { ...knight.pos };
+      knight.pos = { x: knight.pos.x, y: knight.pos.y + stride };
+      bed.step();
+      expect(heldNow(bed, e)).toBe(true);
+      expect(e.pos).toEqual(was);
+    }
+  });
+
+  it('at the thaw the lane is held again: on the first step the body is not held it is set at the lane\'s nearer side', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed();
+    const { e, need, off } = inLane(bed);
+    hold(bed, e);
+    bed.step(HELD);
+    expect(heldNow(bed, e)).toBe(true);
+    expect(Math.abs(off())).toBeLessThan(need);
+    bed.step();
+    expect(heldNow(bed, e)).toBe(false);
+    expect(off()).toBeGreaterThan(need - ROUND);
+  });
 });
