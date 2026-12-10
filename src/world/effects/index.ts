@@ -335,6 +335,11 @@ export function shapeFacts(): ShapeFacts {
  * the shared pack since the sheets builder's f7e6cb2c (tests/world/effects/snares.test.ts holds both), and the
  * scene lists its circles on the ground (src/scenes/level/kinds.ts, GROUND_SHAPE_LOOKS). The iron stays at the
  * plan's cap (game-plan/BALANCE-weapons.md l.1211 names the snares). A working look, as the others.
+ * THE PLAGUE MIRE HAS LEFT IT, base and the Drowned Fen together (RULE 24 (1) and (4), MY PICK, written in
+ * work/reports/effects_painter.md, as the Iron Snares left): its two pictures, the pool and the Fen's surface,
+ * stand in the shared pack since the sheets builder's f7e6cb2c, and the scene lists its circles among the ground
+ * looks, in the one capped layer (tests/world/effects/mire.test.ts holds both). The pool stays at the plan's cap
+ * (game-plan/BALANCE-weapons.md l.1211 names the Plague Mire's pools). A working look, as the others.
  * THE STORMWARD SNARES HAVE JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
  * bolt is told from a sprung snare by the rules' word `bolt` alone (WeaponShape.what, the contract builder's
  * 25420c13), which no shape says before the weapons builder's sha, and its snares lie on the ground by the
@@ -342,7 +347,7 @@ export function shapeFacts(): ShapeFacts {
  * the shared pack since the sheets builder's f7e6cb2c. It leaves in one sha with its test and a sheet
  * (tests/world/effects/stormward.test.ts holds the wait).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['comet_flail', 'cathedral_of_dawn', 'stormward_snares'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
