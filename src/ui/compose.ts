@@ -7,7 +7,7 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
-import { artAddress } from './item-art';
+import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
@@ -81,7 +81,7 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art { address: string; fit: 'contain'; darken: number }
+export interface Art { address: string; fit: 'contain' | 'cover'; darken: number }
 
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
@@ -139,6 +139,8 @@ export interface Control {
   over: Item[];
   /** The control is of the header's own (an icon box or an icon: Back, the gear, a panel's X): pressed, never where the focus first lands. */
   aside: boolean;
+  /** The role its element has in the file laid (one of CONTROL_ROLES): what kind of control was pressed (src/app/sound-signals.ts, roleAmong). */
+  role?: string;
   /**
    * More than half of the control is outside its list's window (IN_SIGHT): no pointer reaches it and it has no
    * hit box of its own (`hit` is `drawn`, its place under the window's edge). The keys and the pad reach it:
@@ -609,11 +611,13 @@ function highlit(el: LayoutElement, plain: boolean): Highlit | null {
 
 /**
  * The height of a line, in the word's size, where the file names none: the record's own rule of its compose tool
- * (research/round7/compose/SCHEMA.md l.134: "`line_height` | default 1.2"; l.270: "`line-height` 1.2 unless
- * given. This will not change."). Its one home is src/ui/own-words.ts (G3's, typed there for the fit, dk/measure.py
- * l.1497; the lead's ruling of Dec 3, 2026, 12:29 PM MT: it stands typed until the data lays a row). It sets where
- * a word at its room's top or foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM
- * MT: at 1 a word at the top stood a tenth of its size high).
+ * (research/round7/compose/SCHEMA.md l.134 and l.270: the schema's default of `line_height`, "This will not
+ * change."). Its one home is src/ui/own-words.ts (G3's), which reads it from the data by name:
+ * `composeDefault('line_height')` of src/data, the view `composeDefaults` (work/OWED.md O654; held by
+ * tests/ui/line-height-by-name.test.ts). The lead's ruling of Dec 3, 2026, 12:29 PM MT let it stand typed there
+ * until the data laid a row; the row is laid and nothing types it now. It sets where a word at its room's top or
+ * foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM MT: at 1 a word at the top
+ * stood a tenth of its size high).
  */
 export { LINE_HEIGHT };
 
@@ -839,7 +843,7 @@ const barUnit = (family: Family): number => (rules.shapes as unknown as Record<s
  * pixels of one layout unit there. Both are pills (their radius half the width). The thumb's gold is the first
  * colour of the record's gradient, as every gradient of this composer is (the header of this file).
  */
-function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number): { items: Item[]; track: Rect; thumb: Rect } | null {
+function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number, held: boolean): { items: Item[]; track: Rect; thumb: Rect } | null {
   const trackPaint = parsePaint(BAR.track);
   const thumbPaint = parsePaint(BAR.thumb);
   if (trackPaint === null || thumbPaint === null || over <= 0) return null;
@@ -848,8 +852,12 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
   const length = Math.max(Math.min(box.height, BAR.min_thumb * barUnit(family) * scale), box.height * box.height / rows);
   const track: Rect = { x: box.x + box.width - width, y: box.y, width, height: box.height };
   const thumb: Rect = { x: track.x, y: box.y + (box.height - length) * (at / over), width, height: length };
-  const pill = (rect: Rect, fill: Paint): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha });
-  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint)], track, thumb };
+  const pill = (rect: Rect, fill: Paint, piece?: Piece): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha, ...(piece === undefined ? {} : { piece }) });
+  // THE THUMB IS THE KIT'S PICTURE where the kit holds it (`held`: the look sample's settings.173; STAND-INS.md
+  // "settings 173", entry 3.17: "Thumb: pointed ends fixed, run plain, 36 px wide. Track by code"): the kit's
+  // strip laid STANDING in the thumb's box (`Piece.upright`), over the gold pill, which is its face until the
+  // picture has come and where the kit has let it go. The track stays by code, by the same entry.
+  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint, held ? { part: BAR_THUMB, pt: scale, upright: true } : undefined)], track, thumb };
 }
 
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
@@ -962,6 +970,16 @@ function lineOf(el: LayoutElement): { box: [number, number, number, number]; fro
 }
 
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
+  // True where the window leaves less of a box in sight than the box itself, by more than a hair (work/OWED.md
+  // O2183, found by the third screens' helper: the part in sight is the lesser far edge less the greater near
+  // edge, and for a box that stands exactly in its window that sum comes out a grain of the machine's
+  // arithmetic short of the box's own length at many places of the window; MEASURED before this,
+  // tests/ui/compose-cut-hair.test.ts: of the words made as wide and as tall as their windows, a tenth to a
+  // fifth carried a `clip`).
+  // PICK (no line of the plan names a sum of floats; this file's own HAIR is "what a sum of floats may lose"):
+  // a box that loses no more than HAIR on either way is whole and carries no `clip`. To undo: the plain `<` of
+  // the two lengths in the two places below that ask this.
+  const lost = (r: Rect, top: number, bottom: number, left: number, right: number): boolean => r.height - (bottom - top) > HAIR || r.width - (right - left) > HAIR;
   const kept: Item[] = [];
   for (const item of items.splice(from)) {
     const r = item.rect;
@@ -983,7 +1001,7 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     if (item.kind === 'rect') {
       // A part of the kit is laid by its whole box (a plate by its slices, a piece at its own shape): shrunk, it
       // would be drawn small and whole. It keeps its box and carries the part in sight, as a word does.
-      if (bottom - top < r.height || right - left < r.width) {
+      if (lost(r, top, bottom, left, right)) {
         const seen = sight(item.clip ?? r, box, y, x);
         if (seen === null) continue;
         item.clip = seen;
@@ -998,7 +1016,7 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     if (item.kind !== 'text' && !((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width)))) continue;
     // Kept, and past the window on an axis it cuts (lore grown past a pane's foot, a chip's word past its row):
     // the part in sight goes with it, inside any window that cut it before.
-    if (bottom - top < r.height || right - left < r.width) {
+    if (lost(r, top, bottom, left, right)) {
       const seen = sight(item.clip ?? r, box, y, x);
       if (seen === null) continue;
       item.clip = seen;
@@ -1102,9 +1120,21 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const plated = noticePlates(named, (el) => {
     const of = wideOf(el);
     if (of === null) return null;
-    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width (two lines told, so the words wrap).
-    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * WRAPPED], lines: WRAPPED, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
-    return { ...of, linesIn };
+    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width. The plate follows its words, so the breaker
+    // may take the line more that keeps a hyphened name whole (game-plan/rulings/LR496.md l.13: "the plate grows by that line"; research/round7/compose/look/
+    // boss_bar/RULES.md l.167: "the name breaks at its space and the plate grows by one line of its words"; src/ui/line-break.ts `broken`; the keepers' row O1844):
+    // the box is told as many lines as the sentence has words, the most it can take broken at its spaces.
+    // PICK (game-plan/rulings/LR496.md l.13 asks the line for a hyphened name and for nothing else): that larger count is told only for a sentence that holds a
+    // hyphen, the breaker's own first mark of such a word (src/ui/line-break.ts `broken`: `t.includes('-')`); every other sentence is told two lines as before,
+    // so the words wrap. MEASURED Dec 10, 2026: without this bound 5 of 96 (the 8 notices of the data of more than one sentence, on the 12 got-away plates)
+    // would take a line the plan does not ask (tests/ui/line-break-hyphen-name.test.ts, "the bound"). The screens app builder's word of Dec 10, 2026, 2:23 AM MT.
+    // To undo: tell `most` for every sentence.
+    const most = of.said.includes('-') ? Math.max(WRAPPED, of.said.split(' ').length) : WRAPPED;
+    const toldIn = (room: number): string[] => linesTold({ ...el, box: [0, 0, room, of.line * most], lines: most, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said];
+    const linesIn = (room: number): number => (of.wide <= room ? 1 : toldIn(room).length);
+    // Whether the sentence in that room has a line that ends after a hyphen: a word parted there (LR496.md l.13: "no hyphened name parted", "The air goes first").
+    const partsIn = (room: number): boolean => of.wide > room && toldIn(room).slice(0, -1).some((line) => line.endsWith('-'));
+    return { ...of, linesIn, partsIn };
   });
   const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
   // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
@@ -1324,8 +1354,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
         // A stage of the mount's mutations (src/ui/item-art.ts): whole, its stall's file; cut by a `crop`, the
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
-        const address = el.fit === FIT_WHOLE ? artAddress(el) : null;
-        if (address !== null) art = { address, fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        const laid = artLaid(el, carried.screen_id);
+        if (laid !== null) art = { ...laid, darken: el.darken ?? 0 };
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
@@ -1533,7 +1563,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // no arrow caps"), by the record's rule (research/round7/compose/SCHEMA.md l.157; compose.py l.1438): at the
         // box's right edge, inside it, the family's `scrollbar_w` wide; the track as high as the box; the thumb as
         // long as the box is of the rows, never under `min_thumb`, and as far down as the list has been moved.
-        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
@@ -1574,7 +1604,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
         for (let i = from; i < items.length; i++) carry(items[i]!, by.x, by.y);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
-        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
         // A control of the window: where the thing must stand for it to be whole in the window (as a list's, above), in the first window's pixels.
@@ -1651,7 +1681,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return { x: left, y: top, width: right - left, height: bottom - top };
   };
   const controls = found.map((f, i): Control => ({
-    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
+    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), role: f.el.role ?? '', unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit

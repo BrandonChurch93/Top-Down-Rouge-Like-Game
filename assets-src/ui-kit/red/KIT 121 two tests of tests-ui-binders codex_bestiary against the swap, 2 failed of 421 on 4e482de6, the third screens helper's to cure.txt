@@ -1,0 +1,441 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/ui/binders/codex_bestiary.test.ts > every body of the Bestiary on the composed page of its kind (the lead's ruling of Dec 3, 1:37 AM MT) > OWED: the words that still do not fit, by name. PICKED: the cards each lord's phases name, and the names that took a line more than composed, by name
+bestiary PICKED: the cards the lords' phases name: 21
+enemy_la2_the_horned_warden | phase 1 | W3
+enemy_la2_the_horned_warden | phase 2 | W5
+enemy_la2_the_horned_warden | phase 3 | W6
+enemy_la3_the_drowned_baron | phase 1 | B1
+enemy_la3_the_drowned_baron | phase 2 | B4
+enemy_la3_the_drowned_baron | phase 3 | B6, B5
+enemy_la4_pharaoh_of_dust | phase 1 | D1
+enemy_la4_pharaoh_of_dust | phase 2 | D3
+enemy_la4_pharaoh_of_dust | phase 3 | D5, D7
+enemy_la5_the_winter_sovereign | phase 1 | F1
+enemy_la5_the_winter_sovereign | phase 2 | F3
+enemy_la5_the_winter_sovereign | phase 3 | F5, F7
+enemy_la6_the_ashen_monarch | phase 1 | A1
+enemy_la6_the_ashen_monarch | phase 2 | A6
+enemy_la6_the_ashen_monarch | phase 3 | A5, A7
+enemy_la7_the_gloaming_queen | phase 1 | G1
+enemy_la7_the_gloaming_queen | phase 2 | G6
+enemy_la7_the_gloaming_queen | phase 3 | G7, G8
+enemy_la8_the_dawn_archon | phase 1 | R1
+enemy_la8_the_dawn_archon | phase 2 | R4
+enemy_la8_the_dawn_archon | phase 3 | R8, R6
+bestiary PICKED: names that took a line more than the composed two: 21
+enemy_la1_giant_battering_rammer | entry panel head word | ipad | 1
+enemy_la1_giant_battering_rammer | entry panel head word | ipad | 1.25
+enemy_la1_giant_battering_rammer | entry panel head word | ipad | 1.5
+enemy_la1_giant_gargoyle_hound | entry panel head word | ipad | 1
+enemy_la1_giant_gargoyle_hound | entry panel head word | ipad | 1.25
+enemy_la1_giant_gargoyle_hound | entry panel head word | ipad | 1.5
+enemy_la2_giant_barkskin_treant | entry panel head word | ipad | 1
+enemy_la2_giant_barkskin_treant | entry panel head word | ipad | 1.25
+enemy_la2_giant_barkskin_treant | entry panel head word | ipad | 1.5
+enemy_la3_bloodfen_mosquito_queen | entry panel head word | ipad | 1
+enemy_la3_bloodfen_mosquito_queen | entry panel head word | ipad | 1.25
+enemy_la3_bloodfen_mosquito_queen | entry panel head word | ipad | 1.5
+enemy_la4_giant_sandstone_golem | entry panel head word | ipad | 1
+enemy_la4_giant_sandstone_golem | entry panel head word | ipad | 1.25
+enemy_la4_giant_sandstone_golem | entry panel head word | ipad | 1.5
+enemy_la7_giant_blackthorn_knight | entry panel head word | ipad | 1
+enemy_la7_giant_blackthorn_knight | entry panel head word | ipad | 1.25
+enemy_la7_giant_blackthorn_knight | entry panel head word | ipad | 1.5
+enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1
+enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1.25
+enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1.5
+bestiary OWED: words that do not fit their page: 0
+bestiary REACHED: head words that took their word's width into the panel's padding: 3
+enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1: 286 wide as composed, 298 now; padding left 15.5, the least 15.29; the frame's band 13.29, its corner 29
+enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.25: 286 wide as composed, 298 now; padding left 15.5, the least 15.29; the frame's band 13.29, its corner 29
+enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.5: 286 wide as composed, 298 now; padding left 15.5, the least 15.29; the frame's band 13.29, its corner 29
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > (i) BY RULING (A) (the lead, Dec 7, 2026, 1:05 PM MT: "a word that the pass capitals on plates does not mark is marked and laid by its capitals") a word off the middle row of every plate is marked as well: a heading with no plate stands by its capitals in its own box; such words are counted here and laid and judged by words-by-capitals.test.ts
+caps-on-plates: words marked off the middle row of every plate of the kit (ruling (A)): 24860
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > (iii) BY RULING (A) two words on one plate are marked both, each by its capitals in its own box (a block of lines by words-by-capitals.test.ts): counted here, and on no plate's line of a tail
+caps-on-plates: words marked beside another word on their plate (ruling (A)): 391
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > (i) and (ii) ONE PLATE, ONE LINE, of a word with a tail: 2 rows of the lit flat face or more are clear under the tail with the capitals in the middle, exactly 2 where the word is lifted; on a plate too low for its letters the capitals' top stands on the face's first row, or the word on main's line, or (on a plate named for the inner rim) on the line that leaves its tail exactly 2 rows to that rim; and THE LIFT FOR A TAIL IS CAPPED (the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT: "the lift for a tail is capped at 2 px [...] A tail that then keeps fewer than 2 clear rows to the last row of the lit face is LISTED as a row of the kit (plate too low for its letters, D2), not lifted further"): a word short of its 2 rows is lifted as far as the cap, or as far as keeps the middle of its capitals within the cap of the middle of its plate, and is listed
+caps-on-plates: THE KIT'S ROWS BY RULING (B), a tail short of 2 clear rows after the capped lift: badge 6 (2 short: 2, 3 short: 2, 4 short: 2), chip 272 (1 short: 89, 4 short: 33, 6 short: 48, 8 short: 27, 9 short: 42, 10 short: 33), key.wide 75 (1 short: 4, 3 short: 10, 5 short: 18, 6 short: 10, 7 short: 15, 9 short: 4, 11 short: 8, 13 short: 6), pill.dark 10 (1 short: 2, 6 short: 4, 7 short: 1, 8 short: 3), pill.dark.plain 336 (1 short: 8, 2 short: 77, 3 short: 141, 4 short: 48, 5 short: 7, 6 short: 31, 7 short: 16, 8 short: 8), pill.pale 113 (1 short: 45, 3 short: 33, 4 short: 26, 5 short: 9), plate.boss_name 60 (1 short: 60), section.pill 151 (3 short: 35, 4 short: 13, 5 short: 3, 6 short: 15, 7 short: 43, 8 short: 8, 9 short: 8, 10 short: 26), section.strip.iron.tall 56 (1 short: 13, 2 short: 33, 4 short: 10), stepper.plate 146 (1 short: 58, 5 short: 25, 7 short: 38, 8 short: 25)
+caps-on-plates: words lifted to leave a tail 2 clear rows, by their plate: badge 11 (at most 2.0 px), bar.escape.track 12 (at most 2.0 px), chip 610 (at most 2.0 px), key.wide 108 (at most 2.0 px), pill.dark 10 (at most 2.0 px), pill.dark.plain 963 (at most 2.0 px), pill.pale 245 (at most 2.0 px), plate.boss_name 126 (at most 2.0 px), section.pill 177 (at most 2.0 px), section.strip.iron.tall 126 (at most 1.0 px), stepper.plate 192 (at most 2.0 px)
+caps-on-plates: words of small letters on a plate laid by its word's box, judged by tests/ui/boxed-plates.test.ts and not here: 0
+caps-on-plates: THE PLATES THAT BREAK THE RULE: under 2 clear rows on a plate that is not too low: 0; lifted with no need: 0
+caps-on-plates: THE KIT'S ROWS, a plate too low for its letters (under 2 clear rows with the capitals on the face's first row or over it): key.wide 33 (7 short: 5, 8 short: 18, 9 short: 10)
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of 9:11 AM MT: "line (ii) binds a plate only where the word carries a letter with a tail"; the seventh reader's rows 310 and 311, the one large strip's name 3 px over the middle): it is lifted only where a word of its row holds a tail
+caps-on-plates: marked words with no tail of their own: 20782; of them lifted with a word of their row that holds one: 1274
+caps-on-plates: words that keep the middle where a tail, had they one, would be short of 2 rows, by plate: badge 60, bar.groove.track 78, bar.health.track 804, button.disabled 9, button.gold 55, button.iron 413, button.warn 57, cap.trigger.wide 54, chip 25, header.plate 30, key.wide 407, pill.dark 524, pill.dark.plain 1424, pill.dark.riveted 79, pill.pale 179, plate.level 711, plate.name.mount 24, plate.wallet 901, section.pill 213, section.strip 70, section.strip.iron.tall 26, stepper.plate 44, tag.new 90
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > (iii) a lit plate and its empty twin are like plates: a word alone in the middle of a piece that is no plate, of the size and in the box of a marked word on a plate of that size, stands on that word's line
+caps-on-plates: words on the empty twin of a lit plate: 36
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > a twin with no lit like plate on its screen and no letter with a tail keeps its mark: its capitals in the middle of its box, where its lit plate's word stands in the screen's other moment
+caps-on-plates: words on an empty twin with no lit like plate on their screen, with no tail: 12; not marked: 0
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > such a twin stands on the line of its lit plate's word: in another file of its screen, in the same window, a marked word of its size stands on a plate of the kit in the twin's box, on the same row
+caps-on-plates: twins alone on their file whose lit plate stands in their box in another file of their screen: 12 of 12; off its line: 0
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > one plate at two moments: in one window the words of one size and kind (with a tail; with none, in the middle; with none, lifted with a word of its row) on one plate stand as far under the plate's top, to the rows the plate itself falls on
+caps-on-plates: a plate and letters' size that hold a word with a tail at one moment and a word with none, in the middle, at another (the lead's ruling of 9:11 AM MT): 136
+  remap_keys/after_reset_computer.json: "Enter" and abandon_confirm/abandon_and_ride_computer.json: "Esc"
+  abandon_confirm/abandon_and_ride_computer.json: "Found weapons" and abandon_confirm/abandon_computer.json: "Relics"
+  remap_keys/after_reset_computer_t125.json: "Enter" and abandon_confirm/abandon_and_ride_computer_t125.json: "Esc"
+  abandon_confirm/abandon_and_ride_computer_t125.json: "Found weapons" and abandon_confirm/abandon_computer_t125.json: "Relics"
+  remap_keys/after_reset_computer_t150.json: "Enter" and abandon_confirm/abandon_and_ride_computer_t150.json: "Esc"
+  abandon_confirm/abandon_and_ride_computer_t150.json: "Found weapons" and buy_confirm/single_purchase_computer_t150.json: "CHEST REDRAW"
+  abandon_confirm/abandon_and_ride_ipad.json: "Found weapons" and abandon_confirm/abandon_ipad.json: "Relics"
+  abandon_confirm/abandon_and_ride_ipad_t125.json: "Found weapons" and codex_armoury/early_ipad_t125.json: "Evolved Forms"
+caps-on-plates: plates that carry words of one size in two files or more of one window: 555; the farthest apart 1.0 px
+
+stdout | tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it > the table of the clear room is the carry's: by window the least room a carried plate of one line keeps between its sample's end and its inner rim, and every such plate is the rule's width to half a unit
+boss-name-wide: the carry's clear room at each end, by window: {"computer":22.6,"ipad":16,"sideways_phone":13.7,"upright_phone":13.7}; from 126 carried plates of one line in 132 files
+
+stdout | tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it > no letter of a name stands past the inner rims of its plate, and every name is drawn at the size it is set at, never squeezed
+boss-name-wide: 16068 names laid in 132 files; the farthest past an inner rim: -8 px, Dread Gold-Thief on a Sand Strider in boss_bar/bar_runner_escaping_upright_phone.json
+
+stdout | tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it > a wider name set smaller on one line stands on a plate of one line as wide as that name and the carry's room, about the bar's middle and never wider than the bar; a name on two lines at its full size on a plate as wide as the bar and one line higher
+boss-name-wide: names wider than the bar holds at their full size, by window: computer 1 of 128, ipad 1 of 128, sideways_phone 1 of 128, upright_phone 63 of 128
+
+stdout | tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it > where a part with no room under it hangs under the bar, a name that one line at the floor holds only without the clear room stands on ONE line at the floor on a plate of one line as wide as the bar; every other name of one line keeps the clear room
+boss-name-wide: WITHOUT THE CLEAR ROOM: 36 laid, 4 names in 9 files, by window upright_phone
+
+stdout | tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it > the bar stands at the plate's foot under every name as the carry lays it, and all in its columns under the plate moves with it, nothing else
+boss-name-wide: 126 of 132 files pin all that stands in the bar's columns under the plate as the plate; in the others (hud) a piece of another corner may stay
+
+stdout | tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it > a name on two lines stands by its ink up and down: the middle between its first line's capitals' top and its last line's baseline within a pixel of the middle of the plate's lit flat face, or higher by no more than its last line's deepest tail needs to keep 2 clear rows
+boss-name-wide: THE KIT'S ROW, two lines on the plate of one line more: upright_phone face 101.7 px high, ink 86.6 px high, -0.6 over and -14.6 under it
+
+stdout | tests/ui/boss-name-wide.test.ts > a boss's name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it > THE TABLE FROM THE DATA: how every name the game writes on the bar falls, by window
+boss-name-wide: TABLE computer: 128 names, full size 34, floor 26; one line at the full size 127; one line set smaller 1 (by size 33.5: 1; the three smallest Dread Gold-Thief on a Sand Strider 33.5); two lines 0
+boss-name-wide: TABLE ipad: 128 names, full size 22, floor 11; one line at the full size 127; one line set smaller 1 (by size 21: 1; the three smallest Dread Gold-Thief on a Sand Strider 21); two lines 0
+boss-name-wide: TABLE sideways_phone: 128 names, full size 16, floor 11; one line at the full size 127; one line set smaller 1 (by size 15.5: 1; the three smallest Dread Gold-Thief on a Sand Strider 15.5); two lines 0
+boss-name-wide: TABLE upright_phone: 128 names, full size 16, floor 11; one line at the full size 65; one line set smaller 59 (by size 11: 3, 11.5: 2, 12: 7, 12.5: 6, 13: 6, 13.5: 7, 14: 10, 14.5: 3, 15: 9, 15.5: 6; the three smallest Dread Brigand Quarrelmaster 11; Dread Skull-Banner Warchief 11; Dread Crag Wyvern Matriarch 11); two lines 4 (Dread Gold-Thief on a Sand Strider; Dread Bloodfen Mosquito Queen; Dread Seraph of the Long Watch; Dread Sand-Khan of the Jackals)
+
+stdout | tests/ui/boss-name-wide.test.ts > ONE PLATE, ONE LINE: every name of a boss stands inside the lit flat face of its plate > in a file every name of one line at its full size stands on one row of its plate, a name with a tail as a name without one
+boss-name-wide: ONE LINE: 13944 names of one line at their full size in 132 files, 6057 with a tail and 7887 with none; files whose names stand on more rows than one: 0
+
+stdout | tests/ui/boss-name-wide.test.ts > ONE PLATE, ONE LINE: every name of a boss stands inside the lit flat face of its plate > a name of one line stands no more than 2.5 rows high, its capitals on the lit flat face, the deepest tail of its size 2 clear rows over the face's last row, or the name lifted as far as the cap of ruling (B) gives and listed
+boss-name-wide: ONE LINE: the highest of 15972: boss_bar/bar_dread_computer.json Dread Hollow Sentinel: 1 lines at 34 px of 34, T7 B10, 1.5 high, its tail 2 clear
+boss-name-wide: THE KIT'S ROW BY RULING (B), names of one line lifted to the cap whose deepest tail keeps fewer than 2 clear rows: 6009 of 15972
+  sideways_phone at 46.5 px: its tail 1 clear: 33
+  sideways_phone at 48 px: its tail 1 clear: 3984
+  upright_phone at 48 px: its tail 1 clear: 1992
+
+ ✓ tests/ui/boss-name-wide.test.ts (13 tests) 15169ms
+ ❯ tests/ui/binders/codex_bestiary.test.ts (35 tests | 2 failed) 15852ms
+   ✓ the binder of the Bestiary (7)
+     ✓ is found by its file; a grid shows bodies of the catalogue only, each once, and the whole grid shows them all 475ms
+     ✓ the grid is Save A laid over it: its five bodies open, the rest dark, the header counting the met of all the bodies 237ms
+     ✓ each file is the account it was composed for laid over it (where the lists wrote the count with no value, the file's count stands) 547ms
+     ✓ the page of a body: its moment, its slain tally (the mark of no value where none is known), its lore and classes of the data 619ms
+     ✓ a body met since opens its tile and raises the count; a body the account has not met keeps the later pages as composed 408ms
+     ✓ every word is a text key the data holds; it composes in the four windows with the three tabs as controls 1469ms
+     ✓ leaves the file untouched, and a screen opened from outside as its file stands 38ms
+   ❯ every body of the Bestiary on the composed page of its kind (the lead's ruling of Dec 3, 1:37 AM MT) (21)
+     ✓ sorts the bodies by kind: a lord, a named elite, a regular that teaches its land's rule, every other body 64ms
+     ✓ shows each body on every file of its moment entry in the window computer: its name, its land, its pictures, its words of the data 2298ms
+     ✓ shows each body on every file of its moment entry in the window ipad: its name, its land, its pictures, its words of the data 2290ms
+     ✓ shows each body on every file of its moment entry in the window sideways_phone: its name, its land, its pictures, its words of the data 575ms
+     ✓ shows each body on every file of its moment entry in the window upright_phone: its name, its land, its pictures, its words of the data 534ms
+     ✓ shows each body on every file of its moment elite_entry in the window computer: its name, its land, its pictures, its words of the data 314ms
+     ✓ shows each body on every file of its moment elite_entry in the window ipad: its name, its land, its pictures, its words of the data 281ms
+     ✓ shows each body on every file of its moment elite_entry in the window sideways_phone: its name, its land, its pictures, its words of the data 86ms
+     ✓ shows each body on every file of its moment elite_entry in the window upright_phone: its name, its land, its pictures, its words of the data 108ms
+     ✓ shows each body on every file of its moment lord_entry in the window computer: its name, its land, its pictures, its words of the data 177ms
+     ✓ shows each body on every file of its moment lord_entry in the window ipad: its name, its land, its pictures, its words of the data 130ms
+     ✓ shows each body on every file of its moment lord_entry in the window sideways_phone: its name, its land, its pictures, its words of the data 93ms
+     ✓ shows each body on every file of its moment lord_entry in the window upright_phone: its name, its land, its pictures, its words of the data 36ms
+     ✓ shows each body on every file of its moment land_rule_entry in the window computer: its name, its land, its pictures, its words of the data 317ms
+     ✓ shows each body on every file of its moment land_rule_entry in the window ipad: its name, its land, its pictures, its words of the data 305ms
+     ✓ shows each body on every file of its moment land_rule_entry in the window sideways_phone: its name, its land, its pictures, its words of the data 103ms
+     ✓ shows each body on every file of its moment land_rule_entry in the window upright_phone: its name, its land, its pictures, its words of the data 98ms
+     ✓ the lord the lists composed names under his phases what the rule of phaseCards gives: the plan's own line (SCREENS-menus.md l.264) 5ms
+     ✓ refuses a body on a file of another moment, and a body the account has not met on a page of its kind that is not the plain one 7ms
+     ✓ OWED: the words that still do not fit, by name. PICKED: the cards each lord's phases name, and the names that took a line more than composed, by name 792ms
+     × THE PANEL GROWS: on a register whose row names the band as drawn, each head that reached into the padding stands in a panel wider toward the grid by what the padding lacks, its word 2 pt or more clear of the band 7ms
+   ✓ the Bestiary's reducer (2)
+     ✓ takes every control a composed moment leaves live, or names it dead 610ms
+     ✓ a tab stays or opens its sibling, a chip goes to its land or to all, a body opens its page, met or not 28ms
+   ✓ the road's Back on the Bestiary (G, Dec 3, 2:23 AM: Back comes to the reducer first) (3)
+     ✓ closes a page that stands alone, and the grid is laid again as it was 1ms
+     ✓ is left to the road with no page open, and where the page stands beside the grid 0ms
+     ✓ names as paged exactly the families whose carried page holds no grid 37ms
+   ❯ the band of a frame whose picture the kit made smaller (KIT 32, `trimmed`) (2)
+     ✓ a reach as deep as the top slice of the picture as cut is the row's `slice_pt` as drawn, on every frame the kit made smaller and on every frame it left as cut 1ms
+     × the measured frame made smaller as the kit makes its smallest names the four it names as cut, and those are its row's own `band_pt` 1ms
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > the walk met the carried files and their stacks
+stacked-words: 3471 files; 483 stacks on the buttons of the table; by piece: button.disabled 156, button.gold 96, button.second2 123, button.small.iron 84, plate.stat 24
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > A BLOCK WHOSE LOWER WORD HOLDS NO TAIL STANDS BY ITS MIDDLE: the middle of its ink within 2 px of the middle of the lit flat face
+stacked-words: blocks whose lower word holds no tail: 192; farther than 2 px off the middle: 0; the farthest 1.4 px
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > A BLOCK WHOSE LOWER WORD HOLDS A TAIL stands by its middle too, or over it where its tail needs the rows: never under the middle, and lifted no farther than the tail needs
+stacked-words: blocks whose lower word holds a tail: 291; under the middle by more than 2 px: 0; over it with no need: 0; lifted 3.0 rows high or more: 0; lifted for the tail: 8
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > a tail of the lower word keeps 2 clear rows of the face, but on a plate too short for two lines and a tail (a point higher the block would stand 3.0 rows high or more, or over the face): listed
+stacked-words: blocks whose tail keeps fewer than 2 clear rows: 153; all on a plate too short for two lines and a tail (the kit's or the planner's rows): button.second2 73, button.gold 38, button.disabled 42; the least -11 clear rows; e.g. abandon_confirm/abandon_computer_t125.json button.second2 "LEVEL SELECT" over "Borderland Keep • Level 4": 4 rows over, 6 under, the ink 0.4 px over the middle, -2 clear under the tail | abandon_confirm/abandon_computer_t150.json button.second2 "LEVEL SELECT" over "Borderland Keep • Level 4": 2 rows over, 3 under, the ink 0.1 px under the middle, -7 clear under the tail | abandon_confirm/abandon_ipad_t150.json button.second2 "LEVEL SELECT" over "Borderland Keep • Level 4": 10 rows over, 11 under, the ink 0.2 px over the middle, -1 clear under the tail
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > THE PLATE OF A STAT IS OF THE RULE, and like plates in one row of a file carry their blocks on the same two lines
+stacked-words: 24 blocks on plate.stat, farther than 2 px off the middle: 0, the farthest 1.4 px; rows of like plates with a block on each: 8, not on the same lines: 0
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > THE MARK A STAT'S FIGURE MAY CARRY HAS ITS ROOM WHATEVER THE FIGURE READS: its foot keeps 2 whole points of the plate's ground over the gold line, the block closed no farther than that asks, and the upper word keeps its line's room over the figure
+stacked-words: the mark of a figure (plate.stat ","): 24 blocks; the least clear rows of the ground under it 6 (asked: 2 points); the least rows between the two words 20.3; closed (their boxes lap): 21; e.g. defeat/defeat_boss_ring_upright_phone.json plate.stat "KILLS" over "–": 5 rows over, 7 under, the ink 0.4 px over the middle; 7 clear rows of the ground under the mark, 20.3 rows between the two words (least 12.5) | defeat/defeat_standard_sideways_phone_t150.json plate.stat "KILLS" over "2,014": 4 rows over, 8 under, the ink 1.4 px over the middle; 7 clear rows of the ground under the mark, 31.0 rows between the two words (least 17.7) | defeat/defeat_standard_upright_phone.json plate.stat "KILLS" over "2,014": 7 rows over, 6 under, the ink 1.1 px under the middle; 6 clear rows of the ground under the mark, 20.3 rows between the two words (least 12.5)
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > THE CELLS OF A STAT'S PLATE (the pause's four: Time, Gold so far, Hits taken, Kills): the labels over their figures are one block in the middle of the plate's lit flat face, the cells of one row on the same two lines, the mark's room kept
+stacked-words: the cells of a stat's plate: between two rows of cells, the least clear rows under the upper figure's mark 16.3 (120 pairs)
+stacked-words: the cells of a stat's plate: 264 cells on 66 plates, 54 of them wide enough for their figures, of controller_lost, end_run_confirm, leave_prompt, pause, restart_confirm; plates by their rows of cells: 1: 24, 2: 30; farther than 2 px off the middle: 0, the farthest 0.9 px; plates whose cells of a row are not on the same lines: 0; the least clear rows of the ground under the mark 7
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > A FIGURE AND THE PICTURE BESIDE IT SHARE ONE MIDDLE in a cell of a stat's plate (the coins by 624, the skull by 2,504): every word of a cell stands by its capitals in the middle of its own box, where the painter stands the picture
+stacked-words: the cells of a stat's plate: 198 of 264 figures carry a picture; cells with a word not set by its capitals: 0
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > A STAT'S PLATE TOO NARROW FOR ITS FIGURES IS LEFT AS MAIN LAYS IT AND LISTED: where a figure with its picture stands outside the plate's lit flat face across, no word of its cells is moved or marked
+stacked-words: a stat's plates too narrow for their figures, listed for the kit builder (no ink on a border): 12 of 66
+stacked-words: too narrow: controller_lost/ctrl_lost_over_overlay_computer_t150.json plate.stat y287: "07:42" 7.2 px, "2,504" 11.6 px
+stacked-words: too narrow: controller_lost/ctrl_lost_over_overlay_ipad_t150.json plate.stat y388: "07:42" 0.3 px, "2,504" 6.3 px
+stacked-words: too narrow: end_run_confirm/end_run_confirm_computer_t150.json plate.stat y287: "07:42" 7.2 px, "2,504" 11.6 px
+stacked-words: too narrow: end_run_confirm/end_run_confirm_ipad_t150.json plate.stat y388: "07:42" 0.3 px, "2,504" 6.3 px
+stacked-words: too narrow: leave_prompt/leave_prompt_computer_t150.json plate.stat y287: "07:42" 7.2 px, "2,504" 11.6 px
+stacked-words: too narrow: leave_prompt/leave_prompt_ipad_t150.json plate.stat y388: "07:42" 0.3 px, "2,504" 6.3 px
+stacked-words: too narrow: pause/pause_build_computer_t150.json plate.stat y287: "07:42" 7.2 px, "2,504" 11.6 px
+stacked-words: too narrow: pause/pause_build_ipad_t150.json plate.stat y388: "07:42" 0.3 px, "2,504" 6.3 px
+stacked-words: too narrow: pause/pause_stats_computer_t150.json plate.stat y287: "07:42" 7.2 px, "2,504" 11.6 px
+stacked-words: too narrow: pause/pause_stats_ipad_t150.json plate.stat y388: "07:42" 0.3 px, "2,504" 6.3 px
+stacked-words: too narrow: restart_confirm/restart_confirm_computer_t150.json plate.stat y287: "07:42" 7.2 px, "2,504" 11.6 px
+stacked-words: too narrow: restart_confirm/restart_confirm_ipad_t150.json plate.stat y388: "07:42" 0.3 px, "2,504" 6.3 px
+
+stdout | tests/ui/stacked-words.test.ts > two words, one over the other, alone on one button > A BUTTON A BINDER TURNS OFF KEEPS ITS BLOCK WHERE IT STOOD: on the dead plate each of the two words stands on the rows it stood on alive
+stacked-words: 384 words of blocks on a live button read with a button of their file turned off (button.gold, button.small.iron); moved 0
+
+ ✓ tests/ui/stacked-words.test.ts (12 tests) 10050ms
+stdout | tests/ui/beside-ink.test.ts > an icon and its word, alone in the middle of a plate, are one group by their ink > the group's ink has its middle on the room's middle across, within a whole pixel
+beside-ink: groups of an icon and its word alone on a plate: 3776; moved by the composer: 3776; off the middle: 0
+
+stdout | tests/ui/beside-ink.test.ts > an icon and its word, alone in the middle of a plate, are one group by their ink > where a key cap stands on the plate beside the word, the ink has its middle on the middle of the room from the lit face's inner rim to the cap, within a whole pixel, lit and dimmed alike
+beside-ink: words beside a key cap on their plate: 123 (computer banish_confirm, computer level_up, computer teach_captions); off the room's middle: 0
+
+stdout | tests/ui/beside-ink.test.ts > a word and the picture beside it share one middle > the picture's middle stands on the middle of the capitals of its one-line word, within a whole pixel
+beside-ink: one-line words not set by their capitals with a picture at their side: 234 on 9 screens; told a rise: 234; farthest 0.4 px; off: 0; not judged: caps 6385, lines 0, top 0, seat 438, edge 0, unseen 0
+
+ ✓ tests/ui/beside-ink.test.ts (8 tests) 9524ms
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > A PLATE WHOSE WORD CHANGES IN PLACE KEEPS ONE LINE (the lead's bound (2) of 10:11 AM MT: "a plate whose word changes in place under the player's eye [...] keeps ONE line for all the words it can show: the lifted line if any of them has a tail, else the middle; no word hops when it changes"): the words one plate shows at one place of one screen, in one window and Text size, at the moments of the carried files stand by their capitals on one line (a word drawn smaller stands in the same middle)
+caps-on-plates: places where one plate shows two words or more at two moments: 569; with a hop: 0
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > A FACE THAT FADES TO ITS FOOT (src/ui/tail-plates.json `fades`; the lead's word of 6:44 PM MT: "a clear row is a whole row of the still"): every plate so named holds a word with a tail in the carried files, and at some place its foot falls inside a row, which is then no row of its face
+caps-on-plates: words with a tail on a plate whose face fades to its foot: 222; of them on a plate whose foot falls inside a row: 145
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > ONE BASELINE IN A ROW: the marked words that stand alone on plates of one row, their letters of one size, stand on one baseline (a lift is the row's)
+caps-on-plates: rows of two marked words or more on plates of one row: 4211
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > A TAIL COMES NO NEARER THAN 2 ROWS TO THE INNER RIM (the lead's ruling of 4:09 AM MT; his ruling (B) of 10:35 AM MT on the sixth reader's sixteenth table, the boss name on the computer: "T52's row stays", the base one row higher than main's and 2 clear rows under the tail): on the plates so named (src/ui/tail-plates.json `rim`: the boss's name plate), too low for their letters, a word on a tail's line keeps 2 rows of the plate's ground under its tail wherever its capitals can rise and stay on that ground
+caps-on-plates: words on a tail's line on the plates named for the inner rim: 132; nearer than 2 rows to it with room to rise: 0; on the other plates (main's line kept, not held here): badge 6, chip 183, key.wide 76, pill.dark 8, pill.dark.plain 328, pill.pale 33, section.pill 151, stepper.plate 88
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > A TAIL ON THE RIM IS A FAULT, NAMED AND NOT LIFTED FURTHER (the lead's one bound of ruling (B), Dec 7, 2026, 1:05 PM MT: "a tail that would then be drawn on or over the RIM of the plate is a FAULT, named in your hand-in with a crop at true size, and still not lifted further; the kit row for those comes first"): the words whose own tail is drawn on the rim at their plate's foot are listed, each lifted no further than the cap; and the words short of 2 clear rows that stand lower than on main's line (his ruling changes "nothing worse than main" for them: the capitals in the middle come first) are counted
+caps-on-plates: TAILS ON THE RIM (ruling (B), a fault of the kit's row): 465
+  badge at Text 125: 1, the deepest fusion/fusion_m4_computer_t125.json: "One weapon slot freed" on badge: its tail 1 rows onto the rim (lift 2)
+  badge at Text 150: 1, the deepest fusion/fusion_m4_computer_t150.json: "One weapon slot freed" on badge: its tail 1 rows onto the rim (lift 2)
+  chip at Text 125: 81, the deepest codex_armoury/early_computer_t125.json: "Weapons" on chip: its tail 3 rows onto the rim (lift 1)
+  chip at Text 150: 102, the deepest codex_armoury/early_ipad_t150.json: "Weapons" on chip: its tail 8 rows onto the rim (lift 1)
+  key.wide at Text 125: 1, the deepest remap_keys/controller_caps_playstation_computer_t125.json: "Options" on key.wide: its tail 1 rows onto the rim (lift 1)
+  key.wide at Text 150: 2, the deepest remap_keys/controller_caps_playstation_computer_t150.json: "Options" on key.wide: its tail 1 rows onto the rim (lift 2)
+  pill.dark at Text 125: 4, the deepest outfitter/tab_horse_cloth_computer_t125.json: "Equipped" on pill.dark: its tail 3 rows onto the rim (lift 1)
+  pill.dark at Text 150: 4, the deepest outfitter/tab_horse_cloth_computer_t150.json: "Equipped" on pill.dark: its tail 4 rows onto the rim (lift 1)
+  pill.dark.plain at Text 125: 72, the deepest stable/focus_tile_row_b_computer_t125.json: "Equipped" on pill.dark.plain: its tail 3 rows onto the rim (lift 1)
+  pill.dark.plain at Text 150: 72, the deepest stable/focus_tile_row_b_ipad_t150.json: "Equipped" on pill.dark.plain: its tail 5 rows onto the rim (lift 1)
+  section.pill at Text 125: 47, the deepest abandon_confirm/abandon_and_ride_computer_t125.json: "Found weapons" on section.pill: its tail 3 rows onto the rim (lift 1)
+  section.pill at Text 150: 53, the deepest abandon_confirm/abandon_and_ride_ipad_t150.json: "Found weapons" on section.pill: its tail 6 rows onto the rim (lift 1)
+  section.pill at Text as carried: 6, the deepest defeat/defeat_boss_ring_sideways_phone.json: "Damage by weapon" on section.pill: its tail 1 rows onto the rim (lift 1)
+  stepper.plate at Text 150: 19, the deepest save_notices/cannot_save_banner_computer_t150.json: "Big hits" on stepper.plate: its tail 3 rows onto the rim (lift 2)
+  AT THE TEXT SIZE AS CARRIED, each: defeat/defeat_boss_ring_sideways_phone.json: "Damage by weapon" on section.pill: its tail 1 rows onto the rim (lift 1); defeat/defeat_standard_sideways_phone.json: "Damage by weapon" on section.pill: its tail 1 rows onto the rim (lift 1); defeat/defeat_weapon_revealed_sideways_phone.json: "Damage by weapon" on section.pill: its tail 1 rows onto the rim (lift 1); victory/victory_first_clear_sideways_phone.json: "Damage by weapon" on section.pill: its tail 1 rows onto the rim (lift 1); victory/victory_unopened_chests_sideways_phone.json: "Damage by weapon" on section.pill: its tail 1 rows onto the rim (lift 1); victory/victory_weapon_revealed_sideways_phone.json: "Damage by weapon" on section.pill: its tail 1 rows onto the rim (lift 1)
+caps-on-plates: words short of 2 clear rows that stand lower than on main's line (ruling (B)): 1007
+  abandon_confirm/abandon_and_ride_computer.json: "Found weapons" on section.pill: -1 clear rows under its tail, its baseline at y 882, on main's line at y 880
+  abandon_confirm/abandon_and_ride_computer_t125.json: "Found weapons" on section.pill: -4 clear rows under its tail, its baseline at y 875, on main's line at y 873
+  abandon_confirm/abandon_and_ride_computer_t150.json: "Found weapons" on section.pill: -5 clear rows under its tail, its baseline at y 865, on main's line at y 862
+  abandon_confirm/abandon_and_ride_ipad.json: "Found weapons" on section.pill: -1 clear rows under its tail, its baseline at y 1306, on main's line at y 1302
+  abandon_confirm/abandon_and_ride_ipad_t125.json: "Found weapons" on section.pill: -5 clear rows under its tail, its baseline at y 1307, on main's line at y 1302
+  abandon_confirm/abandon_and_ride_ipad_t150.json: "Found weapons" on section.pill: -8 clear rows under its tail, its baseline at y 1305, on main's line at y 1298
+  abandon_confirm/abandon_computer.json: "Weapons" on section.pill: -1 clear rows under its tail, its baseline at y 384, on main's line at y 382
+  abandon_confirm/abandon_computer_t125.json: "Weapons" on section.pill: -4 clear rows under its tail, its baseline at y 329, on main's line at y 327
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > the words of the cells of a stat's plate (the pause's four) are marked each in its own box: counted here, judged by stacked-words.test.ts
+caps-on-plates: marked words of the cells of a stat's plate: 573
+
+stdout | tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > a bar's fill is no second plate: a word alone in the middle of a bar's track is marked whatever share its fill shows
+caps-on-plates: marked words on a bar's track with its fill under them: 800
+
+ ✓ tests/ui/caps-on-plates.test.ts (24 tests) 30713ms
+   ✓ a word is set up and down by its capitals only where it stands alone in the middle of a plate (24)
+     ✓ THE BOUND OF A PLATE THAT FADES (the lead's D1 of 8:08 AM MT): the carried table of the faces' rows is what the script reads from the kit's own pictures, a row of the face while its light is within 4 levels of the face's light beside the word 17019ms
+ ✓ tests/ui/binders/g2-row-ink.test.ts (4 tests) 7899ms
+stdout | tests/ui/coin-figure.test.ts > a figure beside its coin stands in the middle of the room the coin and its rule leave > the carried files hold such pills, in more folders than one, and the page composes their figures
+coin figures: 372 pills in 372 files of 5 folders (buy_confirm, chest, defeat, teach_captions, victory); 349 composed, 23 out of the sight of a list that scrolls; 3099 files hold none
+
+stdout | tests/ui/coin-figure.test.ts > a figure beside its coin stands in the middle of the room the coin and its rule leave > as the composer lays the files, each figure stands in the middle of the room from what stands before it to the pill's inner rim
+coin figures: as composed, the furthest a figure stands from the middle of its room: 0.001 px; 7 of them hold no digit and are set by their letters
+
+stdout | tests/ui/tall-kinds.test.ts > a plate the table names a tall kind for is drawn as the tall kind > no such plate is drawn as the kept part: tall ones are drawn, as many as the file lays kept ones or, where a list cuts its last rows off, fewer
+tall-kinds: 90 files lay 228 such plates; 5 files draw fewer than they lay (a list's rows under its window)
+
+stdout | tests/ui/tall-kinds.test.ts > a plate the table names a tall kind for is drawn as the tall kind > A NAME ON TWO LINES WHOSE LAST LINE HOLDS NO TAIL STANDS BY ITS MIDDLE (the lead's word of 6:44 PM MT on the kit builder's pick 2: "a name of two lines whose last line has no tail, by its middle"; the first line's tail hangs into the gap of the lines): every name a chest can show that falls so on a tall ribbon has its ink, from its first line's capitals to its last line's letters, no farther than 2 px off the middle of the lit flat face
+tall-kinds: names a chest can show on more lines than one on a tall ribbon, their last line with no tail: 145 layings, 11 names; farther than 2 px off the middle: 0; the farthest 1.5 px
+
+stdout | tests/ui/tall-kinds.test.ts > a plate the table names a tall kind for is drawn as the tall kind > a name on two lines whose last line holds a tail is left on the line the file lays it on (the pick names the last line with no tail alone): its box stands in the middle of its plate, or of the plate's lit flat face
+tall-kinds: names a chest can show on more lines than one on a tall ribbon, a tail in their last line: 105 layings, 7 names; moved off the file's line: 0; under 2 clear rows under the tail (the kit's rows): 21 layings in chest/chest_peak_three_sideways_phone_t150.json, the least -1
+
+stdout | tests/ui/tall-kinds.test.ts > a plate the table names a tall kind for is drawn as the tall kind > the tall ribbon is not too low for its letters: a name of one line on an upright one keeps 2 rows of the lit flat face clear over its capitals and, where it has a tail, 2 under the tail, or is lifted as far as the cap of ruling (B) gives and listed
+tall-kinds: 186 names of one line on upright tall ribbons, 91 of them with a tail; least over 7, least under a tail -2; rows high, the names: -1: 1, -0.5: 19, 0: 50, 0.5: 52, 1: 50, 1.5: 14
+tall-kinds: THE KIT'S ROW BY RULING (B), names of one line with a tail lifted as far as the cap gives, fewer than 2 clear rows under the tail: 46 of 91 (-2 clear: 8, 0 clear: 27, 1 clear: 11) in 27 files
+
+ ✓ tests/ui/tall-kinds.test.ts (10 tests) 8077ms
+stdout | tests/ui/coin-figure.test.ts > a figure beside its coin stands in the middle of the room the coin and its rule leave > on Buy Confirm live the price is moved once and not twice: after the binder's own move the rule sets it where it sets the file's
+coin figures: Buy Confirm live: 132 files, 132 prices moved by the binder before the rule, 264 composed as bound, the furthest from the middle of its room 0.000 px
+
+ ✓ tests/ui/coin-figure.test.ts (7 tests) 4997ms
+   ✓ a figure beside its coin stands in the middle of the room the coin and its rule leave (7)
+     ✓ on Buy Confirm live the price is moved once and not twice: after the binder's own move the rule sets it where it sets the file's 1574ms
+stdout | tests/ui/head-room.test.ts > the title of a header that ends after it > the Codex has such headers and headers that go on after the title, in every one of its three screens
+THE HEADERS OF THE CODEX, MEASURED
+ends after its title: 123 files (computer, computer_t125, computer_t150, sideways_phone, sideways_phone_t125, sideways_phone_t150)
+goes on after it: 125 files (ipad, ipad_t125, ipad_t150, upright_phone, upright_phone_t125, upright_phone_t150)
+
+stdout | tests/ui/head-room.test.ts > the title of a header that ends after it > stands, as its binder lays it, with the middle of its box within half a unit of the middle of its room
+THE TITLE'S LEFT EDGE, in the file's units, MEASURED
+computer: from 275 to 276 (the room 264 to 542.56): 23 files
+computer_t125: from 275 to 276 (the room 264 to 542.56): 23 files
+computer_t150: from 275 to 276 (the room 264 to 542.56): 23 files
+sideways_phone: from 175 to 174 (the room 167 to 252.94): 18 files
+sideways_phone_t125: from 123 to 121 (the room 113 to 200.94): 18 files
+sideways_phone_t150: from 123 to 121 (the room 113 to 200.94): 18 files
+
+stdout | tests/ui/head-room.test.ts > the title of a header that ends after it, in the look no binder lays > composed with no binder, the title stands where the look its binder lays stands it
+THE TITLE OF A SHORT HEADER, the file alone against its binder's look, MEASURED over 123 files
+alike in every file
+
+ ✓ tests/app/results.test.ts (9 tests) 3595ms
+   ✓ Retry (3)
+     ✓ on the Victory opens the Loadout on the same level (game-plan/GAME-PLAN-exact-rules.md l.89, F6: "Victory Retry opens Loadout on the same level") 1494ms
+ ✓ tests/ui/head-room.test.ts (11 tests) 3201ms
+   ✓ the title of a header that ends after it, in the look no binder lays (3)
+     ✓ composed with no binder, the title stands where the look its binder lays stands it 1267ms
+     ✓ is the rule of the screens of the Codex: the same header in a file of another screen is composed as that file lays it 666ms
+     ✓ a long header is composed with its title as the file lays it 568ms
+ ✓ tests/app/results-rise.test.ts (11 tests) 4191ms
+   ✓ a results screen rises on the page's own first pictures (kit/addenda/043) (11)
+     ✓ Victory rises alike, from the step that ends the ride 3387ms
+stdout | tests/ui/plate-groups.test.ts > the pictures before a plate's words and the words are one group in the middle of the plate > THE TABLE NAMES PLATES THE FILES HOLD: every screen and part of `groups` holds a group in a carried file, and every such plate is found drawn
+plate-groups: 22 plates of the table that hold pictures beside one word, 21 of them groups; by screen and part: evolution pill.dark.plain: 4 of 4, evolution pill.dark.plain.h160: 7 of 7, fusion pill.dark.plain.h160: 8 of 9, fusion pill.dark.plain: 2 of 2; laid and not drawn at rest (a list that scrolls): evolution/evolution_m4_sideways_phone_t150.json, fusion/fusion_m4_sideways_phone_t150.json
+
+stdout | tests/ui/plate-groups.test.ts > the pictures before a plate's words and the words are one group in the middle of the plate > ACROSS: the group's ink, from the left of the first picture the window draws (else the first ink of the words) to the last ink of the widest line, has its middle within the mark of the middle between the plate's inner rims
+plate-groups: across, the group's middle right of the face's (px), least -0.0, most 0.0
+
+stdout | tests/ui/plate-groups.test.ts > the pictures before a plate's words and the words are one group in the middle of the plate > UP AND DOWN: a group's word on more lines than one has the middle of its ink, from its first line's capitals' top to its last line's baseline, within the mark of the middle of the lit flat face
+plate-groups: up and down, the ink's middle under the face's (px), least -0.0, most 0.0; 15 words on more lines than one
+
+stdout | tests/ui/plate-groups.test.ts > the pictures before a plate's words and the words are one group in the middle of the plate > A PICTURE THE WINDOW DOES NOT DRAW STAYS: the stand-in of an owed picture stands on the plate where the file lays it
+plate-groups: 0 pictures of 21 groups that the window does not draw (owed)
+
+stdout | tests/ui/plate-groups.test.ts > the pictures before a plate's words and the words are one group in the middle of the plate > THE PICTURES OVER THE WORDS: a word on more lines than one under its pictures has the middle of its ink, from its first line's capitals' top to its last line's baseline, within the mark of the middle of the room they leave on the lit flat face (the ruling (C))
+plate-groups: the pictures over the words, the ink's middle under the room's (px): fusion/fusion_m4_upright_phone_t150.json 1.35 (the room 243.3, the ink 194.0)
+
+stdout | tests/ui/plate-groups.test.ts > the pictures before a plate's words and the words are one group in the middle of the plate > RED CONTROL: a plate of the table whose word is not set left after its pictures (the pictures over the words) is left across as the file lays it
+plate-groups: 1 plates of the table that hold no group: fusion/fusion_m4_upright_phone_t150.json (no side)
+
+ ✓ tests/ui/plate-groups.test.ts (12 tests) 1483ms
+ ✓ tests/ui/line-frames.test.ts (3 tests) 1283ms
+stdout | tests/ui/bar-in-strip.test.ts > the boss's block is drawn inside the top HUD strip the rules read > under every name the game writes on TWO lines the block ends no lower than the strip
+bar-in-strip: ON TWO LINES, wide: 0 names, 0 of them under the strip under some bar
+bar-in-strip: ON TWO LINES, ipad: 0 names, 0 of them under the strip under some bar
+bar-in-strip: ON TWO LINES, phoneUpright: 3 names, 0 of them under the strip under some bar
+bar-in-strip: ON TWO LINES, phoneSideways: 0 names, 0 of them under the strip under some bar
+
+stdout | tests/ui/bar-in-strip.test.ts > the boss's block is drawn inside the top HUD strip the rules read > of the names the game writes, each under its own kind of bar, ONE stands without the carry's clear room to its plate's inner rims, in one window under one kind of bar, at every Text size, and its block ends no lower than the strip
+bar-in-strip: WITHOUT THE CLEAR ROOM: 3 laid: Dread Gold-Thief on a Sand Strider under the runner bar, phoneUpright, 0 units clear for 13.7
+
+stdout | tests/ui/bar-in-strip.test.ts > the boss's block is drawn inside the top HUD strip the rules read > THE TABLE FROM THE DATA: by window, how many of the names the game writes on the bar put the block under the strip, and the farthest
+bar-in-strip: THE NAMES UNDER THE bar BAR, 63: Arbiter of Rays; Avalanche Ettin; Basalt Behemoth; Battlement Gargoyle; Bloodfen Mosquito Queen; Briar Boggart; Briar Huntmistress; Brigand Quarrelmaster; Cinder Dung-Roller; Crag Wyvern Matriarch; Death's-Head Moth; Drowned Bell-Captain; Drowned Colossus; Ember Wyrm; Fen Hydra-Spawn; Frostbow Draugr; Giant Ash Thrall; Giant Barkskin Treant; Giant Battering Rammer; Giant Blackthorn Knight; Giant Boar Raider; Giant Bog Drowned; Giant Brazen Eye-Wheel; Giant Briar Thrall; Giant Dawn Lancer; Giant Dire Wolf; Giant Dune Scorpion; Giant Frost Draugr; Giant Gargoyle Hound; Giant Glacial Ram; Giant Gloam Hound; Giant Hellhound; Giant Iron Juggernaut; Giant Jackal Raider; Giant Marble Acolyte; Giant Marsh Leech; Giant Mire Troll; Giant Redcap Cutthroat; Giant Sand Skitterer; Giant Sandstone Golem; Giant Snow Stalker; Gold-Seam Titan; Great Roc; Hierarch of the Host; Hollow Herald; Hollow Sentinel; Hollowmoon Owl; Icebound Mortarman; Jackal Sun-Archer; Lantern Courtier; Mammoth Bull; Marsh-Gas Ferryman; Marshal of Ruin; Powder-Badger; Rotcap Sporemother; Ruin Arbalester; Sand-Khan of the Jackals; Seraph of the Long Watch; Siege-Breaker Ogre; Skull-Banner Warchief; Smoke-Chain Bearer; Spore Duchess; Wolfmother Thane
+bar-in-strip: THE NAMES UNDER THE dread BAR, 39: Dread Arbiter of Rays; Dread Avalanche Ettin; Dread Basalt Behemoth; Dread Battlement Gargoyle; Dread Bloodfen Mosquito Queen; Dread Briar Boggart; Dread Briar Huntmistress; Dread Brigand Quarrelmaster; Dread Cinder Dung-Roller; Dread Crag Wyvern Matriarch; Dread Death's-Head Moth; Dread Drowned Bell-Captain; Dread Drowned Colossus; Dread Ember Wyrm; Dread Fen Hydra-Spawn; Dread Frostbow Draugr; Dread Giant Dune Scorpion; Dread Gold-Seam Titan; Dread Great Roc; Dread Hierarch of the Host; Dread Hollow Herald; Dread Hollow Sentinel; Dread Hollowmoon Owl; Dread Icebound Mortarman; Dread Jackal Sun-Archer; Dread Lantern Courtier; Dread Mammoth Bull; Dread Marsh-Gas Ferryman; Dread Marshal of Ruin; Dread Powder-Badger; Dread Rotcap Sporemother; Dread Ruin Arbalester; Dread Sand-Khan of the Jackals; Dread Seraph of the Long Watch; Dread Siege-Breaker Ogre; Dread Skull-Banner Warchief; Dread Smoke-Chain Bearer; Dread Spore Duchess; Dread Wolfmother Thane
+bar-in-strip: THE NAMES UNDER THE captioned BAR, 8: Castellan Vane; Pharaoh of Dust; The Ashen Monarch; The Dawn Archon; The Drowned Baron; The Gloaming Queen; The Horned Warden; The Winter Sovereign
+bar-in-strip: THE NAMES UNDER THE runner BAR, 16: Ashen Tithe-Rider; Draugr Sled-Robber; Dread Ashen Tithe-Rider; Dread Draugr Sled-Robber; Dread Fox Plunder-Rider; Dread Gold-Thief on a Sand Strider; Dread Hob Horse-Thief; Dread Reliquary Hart; Dread Toadback Smuggler; Dread Treasury Chariot; Fox Plunder-Rider; Gold-Thief on a Sand Strider; Hob Horse-Thief; Reliquary Hart; Toadback Smuggler; Treasury Chariot
+bar-in-strip: THE NAMES UNDER THE twin BAR, 2: Dread Twin Forge-Wardens; Twin Forge-Wardens
+bar-in-strip: wide: 384 laid, 128 names; under the strip 0 laid, 0 names
+bar-in-strip: ipad: 384 laid, 128 names; under the strip 0 laid, 0 names
+bar-in-strip: phoneUpright: 384 laid, 128 names; under the strip 0 laid, 0 names
+bar-in-strip: phoneSideways: 384 laid, 128 names; under the strip 0 laid, 0 names
+bar-in-strip: THE FOOT AGAINST THE STRIP, wide, px under it (own name; every name least to most): bar Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; dread Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; captioned Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; runner Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; twin Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0
+bar-in-strip: THE FOOT AGAINST THE STRIP, ipad, px under it (own name; every name least to most): bar Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; dread Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; captioned Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; runner Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; twin Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0
+bar-in-strip: THE FOOT AGAINST THE STRIP, phoneUpright, px under it (own name; every name least to most): bar Text 100: -58.5; -58.5 to -58.5 | Text 125: -58.5; -58.5 to -58.5 | Text 150: -58.5; -58.5 to -58.5; dread Text 100: -58.5; -58.5 to 0 | Text 125: -58.5; -58.5 to 0 | Text 150: -58.5; -58.5 to 0; captioned Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; runner Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; twin Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0
+bar-in-strip: THE FOOT AGAINST THE STRIP, phoneSideways, px under it (own name; every name least to most): bar Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; dread Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; captioned Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; runner Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0; twin Text 100: 0; 0 to 0 | Text 125: 0; 0 to 0 | Text 150: 0; 0 to 0
+
+ ✓ tests/ui/bar-in-strip.test.ts (5 tests) 2070ms
+ ✓ tests/ui/seat.test.ts (63 tests) 731ms
+stdout | tests/ui/paint-kit.test.ts > a frame's band and corner as a layout draws it (LR481: what a frame holds starts at its band) > the committed register names no band of a frame yet: each frame with a floor's inset is read by that inset (the PICK of frameIn)
+frames of the committed register: 20; with a band of their own: 8 (card.frame.dark, card.frame.default, card.frame.evolved, card.frame.gold, panel.frame, panel.parchment.frame, plaque.land, tooltip); read by the floor's inset: 3
+
+ ✓ tests/ui/strip-centred.test.ts (4 tests) 740ms
+ ✓ tests/ui/paint-kit.test.ts (62 tests) 691ms
+stdout | tests/ui/boss-name-one-line.test.ts > the boss's name stands on one line of its plate on every screen that draws it > more than one screen draws the plate, and on a plate of one height names of one size stand on ONE line, those with a tail and those with none alike
+boss-name-one-line: plates as laid (window, height, size): 6; of them with a name with a tail and a name with none: 4
+
+stdout | tests/ui/boss-name-one-line.test.ts > the boss's name stands on one line of its plate on every screen that draws it > a name with no tail stands on the plate's one line: its capitals' middle never under the middle of the lit flat face and no more than 2.5 rows over it
+boss-name-one-line: 108 names with no tail; the capitals' middle from the face's -0.48 to 1.36 px (more than 0: the capitals stand higher)
+
+ ✓ tests/ui/boss-name-one-line.test.ts (2 tests) 839ms
+ ✓ tests/ui/binders/results-knight-edge.test.ts (2 tests) 242ms
+stdout | tests/ui/words-tall.test.ts > a plate stands as many times its word's size high as its row of the register names > with a word on it the part is drawn the figure times the word's size high, in the four windows at every Text size
+words-tall: 12 files lay a word on such a part: bar.escape.track 64 px high under a word of 32 px; bar.escape.track 104 px high under a word of 52 px; bar.escape.track 96 px high under a word of 48 px
+
+stdout | tests/ui/words-tall.test.ts > a plate stands as many times its word's size high as its row of the register names > the word and what stands beside it on the part keep the middle row of the part's lit flat face
+words-tall: 12 worded parts; 0 with a middle off the face's middle row, e.g. 
+
+ ✓ tests/ui/words-tall.test.ts (6 tests) 709ms
+ ✓ tests/app/defeat-art.test.ts (2 tests) 122ms
+stdout | tests/ui/part-edges-size.test.ts > the table of the parts' edges is read from the pictures the register names > every part of the table holds the size the register gives its picture
+part edges: 235 parts in the table, 0 not of the register's size
+
+ ✓ tests/ui/part-edges-size.test.ts (1 test) 6ms
+ ✓ tests/ui/words-middle.test.ts (110 tests) 83ms
+stdout | tests/ui/binders/item-ink.test.ts > the table of the ink is read from the pictures the pack ships > every picture of the pack has a row, and every row holds the size and the sha256 the pack gives its picture
+item ink: 56 pictures in the pack, 56 rows in the table, 0 faults
+
+stdout | tests/ui/binders/item-ink.test.ts > the table of the ink is read from the pictures the pack ships > the ink of every row lies inside its picture turned: no further from the middle than the turned file reaches
+item ink: 56 rows told, 0 faults
+
+ ✓ tests/ui/binders/item-ink.test.ts (2 tests) 6ms
+ ↓ tests/ui/boxed-plates.test.ts (3 tests | 3 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui/binders/codex_bestiary.test.ts > every body of the Bestiary on the composed page of its kind (the lead's ruling of Dec 3, 1:37 AM MT) > THE PANEL GROWS: on a register whose row names the band as drawn, each head that reached into the padding stands in a panel wider toward the grid by what the padding lacks, its word 2 pt or more clear of the band
+AssertionError: panel.frame: expected 13.29 to be close to 14.802083333333334, received difference is 1.5120833333333348, but expected 0.05
+ ❯ tests/ui/binders/codex_bestiary.test.ts:356:92
+    354|     for (const part of Object.keys(reach)) {
+    355|       const told = COMMITTED.parts[part]!.band_pt;
+    356|       if (told !== undefined) expect(Array.isArray(told) ? Math.max(..…
+       |                                                                                            ^
+    357|     }
+    358|     const grown: string[] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/ui/binders/codex_bestiary.test.ts > the band of a frame whose picture the kit made smaller (KIT 32, `trimmed`) > the measured frame made smaller as the kit makes its smallest names the four it names as cut, and those are its row's own `band_pt`
+AssertionError: panel.frame left: expected 13.29 to be close to 14.5, received difference is 1.2100000000000009, but expected 0.05
+ ❯ tests/ui/binders/codex_bestiary.test.ts:540:79
+    538|       const told = row.band_pt;
+    539|       expect(Array.isArray(told), part).toBe(true);
+    540|       (told as number[]).forEach((pt, i) => expect(pt, `${part} ${side…
+       |                                                                               ^
+    541|     }
+    542|   });
+ ❯ tests/ui/binders/codex_bestiary.test.ts:540:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 23 passed | 1 skipped (25)
+      Tests  2 failed | 416 passed | 3 skipped (421)
+   Start at  01:46:27
+   Duration  48.75s (tests 87%, import 8%, transform 5%)
+
+exit 1

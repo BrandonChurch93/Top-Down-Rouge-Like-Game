@@ -5,7 +5,7 @@
 // Every number shown is read from the state of the rules or from a named setting; every word is a text key
 // or a shown name of the data. Where the rules hold no value yet, a line shows the dash the layouts
 // themselves use for "no value" and nothing is made up.
-import type { BossStage, State } from '../sim/contract/index';
+import type { BossStage, Slot, State } from '../sim/contract/index';
 import { slotReady } from '../sim/cards/told';
 import { xpNeed } from '../sim/cards/xp';
 import { stepHz } from '../sim/contract/ticks';
@@ -13,6 +13,7 @@ import type { RunUi } from './flow';
 import { showItem, shownItem } from './item-art';
 import { hudWaveFiles } from './hud-top';
 import type { LayoutElement, LayoutFile } from './layouts';
+import { SLOT_PART } from './strip-words';
 
 /** What a binder is given. `screen` is the screen's id in the composed lists (its folder under src/ui/layouts/; a file's own screen_id is a code of the composing round and is not it). `state` is the run's state, null on a screen of the menus (no run on hand). */
 export interface BindContext {
@@ -105,6 +106,45 @@ export function setPips(pips: LayoutElement[], rank: number): void {
   pips.forEach((p, i) => { const s = i < rank ? filled : empty; if (s !== undefined) p.state = s; });
 }
 
+/** The kit's slot of a thing in its final form: the HUD's slot (src/ui/strip-words.ts `SLOT_PART`) with a gold rim (LR492 (10)). */
+export const SLOT_FINAL_PART = 'slot.hud.final';
+/** The form of a carried thing that is no final form (src/sim/contract/types.ts `Slot.form`). */
+const BASE_FORM: Slot['form'] = 'base';
+/** Whether a carried thing stands in a final form: evolved or fused (LR492 (10): "a final form (evolved or fused)"). */
+export const isFinalForm = (slot: Slot): boolean => slot.form !== BASE_FORM;
+/** A rank place of a slot, by what follows the slot's name on it (`weapon slot 1 rank pip 3`). */
+const RANK_PLACE = / rank pip /;
+/** The rank places among a slot's parts. */
+export const rankPlaces = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => RANK_PLACE.test(k.name));
+/** The parts of a slot a file filled, under that slot's name: what a slot the file left bare is given. */
+export interface SlotForm { name: string; parts: LayoutElement[] }
+
+/**
+ * ONE SLOT OF THE BUILD, LAID BY WHAT THE RIDE HOLDS IN IT (game-plan/LEAD-RULINGS.md, LR492 (10): "A slot
+ * holding a final form (evolved or fused) shows its own icon, no rank marks, never the `READY` frame, and a gold
+ * rim, the kit's `slot.hud.final`"; the screens and app builder's order of Dec 9, 2026, 3:25 PM MT: "ONE function
+ * in src/ui/bind.ts lays a slot by the held thing's form", called by the HUD's binder and by the build strip of
+ * the hand; the Pause's Build rows are its third caller, owed). The ride decides, not the file:
+ *   nothing held   the kit's slot of the HUD, bare;
+ *   a base thing   the kit's slot of the HUD with the thing's picture and its rank places, as many filled as
+ *                  its rank;
+ *   a final form   the kit's gold-rimmed slot with the form's own picture and no rank place.
+ * A held slot that has no part, and a base thing's slot that has no rank place (a place the file drew for a
+ * final form), takes the parts of `form`, a slot the file filled, under its own name: the file's own pieces, no
+ * new form. The slot's box and everything else the file says of it are left. A WORKING PICTURE: the kit's two
+ * rows are not judged.
+ */
+export function laySlot(el: LayoutElement, slot: Slot | undefined, form?: SlotForm): void {
+  if (slot === undefined) { el.part = SLOT_PART; delete el.children; return; }
+  const final = isFinalForm(slot);
+  if (form !== undefined && (kids(el).length === 0 || (!final && rankPlaces(el).length === 0))) el.children = structuredClone(form.parts).map((k) => ({ ...k, name: k.name.replace(form.name, el.name) }));
+  el.part = final ? SLOT_FINAL_PART : SLOT_PART;
+  // The picture is the held thing's own: the file's picture of its sample, by the thing's id.
+  for (const k of kids(el)) showItem(k, shownItem(slot));
+  if (final) el.children = kids(el).filter((k) => !RANK_PLACE.test(k.name));
+  else setPips(rankPlaces(el), slot.rank);
+}
+
 /** What follows a slot's name on the pieces that tell a ready evolution (`weapon slot 2 ready frame`, `... ready star`). */
 const READY = /^ ready /;
 /** A slot of the build on the HUD, by its name alone (its parts bear the name too, with more after it). */
@@ -155,8 +195,11 @@ export function bindHud(elements: LayoutElement[], state: State): void {
   const need = xp.handQueue.length > 0 ? 1 : xpShare(state);
   const bar = named(elements, 'experience bar fill');
   if (bar) bar.amount = need;
-  // The slots the composed file filled, with their parts as the file holds them (read before any slot is changed).
-  const filled = [...each(elements)].filter((el) => SLOT.test(el.name) && kids(el).length > 0).map((el) => ({ name: el.name, parts: structuredClone(kids(el)) }));
+  // The slots the composed file filled with a thing and its rank places, with their parts as the file holds them
+  // (read before any slot is changed); a file that drew rank places on none, every slot it filled.
+  const drawn: SlotForm[] = [...each(elements)].filter((el) => SLOT.test(el.name) && kids(el).length > 0).map((el) => ({ name: el.name, parts: structuredClone(kids(el)) }));
+  const ranked = drawn.filter((f) => f.parts.some((k) => RANK_PLACE.test(k.name)));
+  const filled = ranked.length > 0 ? ranked : drawn;
   for (const [word, slots] of [['weapon', build.weapons], ['relic', build.relics]] as const) {
     for (const el of each(elements)) {
       const m = el.name.match(new RegExp(`^${word} slot (\\d+)( .*)?$`));
@@ -164,20 +207,13 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       const slot = slots[Number(m[1]) - 1];
       // The slot's ready frame and ready star: shown where the rules' own door says the carried weapon stands
       // ready to evolve (src/sim/cards/told.ts `slotReady`; the lead's ruling of Dec 5, 2026, 9:46 AM MT: the binder
-      // works out no rule), hidden everywhere else. The slot's own parts (its picture, its rank pips) bear the
-      // slot's name too and are left to the slot.
-      if (m[2] !== undefined) { if (READY.test(m[2]) && !(word === 'weapon' && slot !== undefined && slotReady(state, slot.item))) el.hidden = true; continue; }
-      if (slot === undefined) { delete el.children; continue; }
-      // A held slot the composed file left empty takes the parts of a slot the file filled (its picture and
-      // its rank pips, in the slot's own box: every slot of a file has one size), of its own kind where the
-      // file filled one. No new form: the file's own pieces, under this slot's name.
-      if (kids(el).length === 0) {
-        const form = filled.find((f) => f.name.startsWith(word)) ?? filled[0];
-        if (form !== undefined) el.children = structuredClone(form.parts).map((k) => ({ ...k, name: k.name.replace(form.name, el.name) }));
-      }
-      // The picture is the held thing's own: the file's picture of its sample, by the thing's id.
-      for (const k of kids(el)) showItem(k, shownItem(slot));
-      setPips(kids(el).filter((k) => / rank pip /.test(k.name)), slot.rank);
+      // works out no rule), hidden everywhere else, and on a final form's slot never (LR492 (10)). The slot's own
+      // parts (its picture, its rank pips) bear the slot's name too and are left to the slot.
+      if (m[2] !== undefined) { if (READY.test(m[2]) && !(word === 'weapon' && slot !== undefined && !isFinalForm(slot) && slotReady(state, slot.item))) el.hidden = true; continue; }
+      // The slot by what the ride holds in it (`laySlot`). A held slot the composed file left bare takes the
+      // parts of a slot the file filled (its picture and its rank pips, in the slot's own box: every slot of a
+      // file has one size), of its own kind where the file filled one.
+      laySlot(el, slot, filled.find((f) => f.name.startsWith(word)) ?? filled[0]);
     }
   }
   layReady(elements, state);
@@ -205,7 +241,7 @@ function layReady(elements: LayoutElement[], state: State): void {
   state.build.weapons.forEach((slot, i) => {
     const name = weaponSlot(i + 1);
     const to = all.find((el) => el.name === name)?.box;
-    if (to === undefined || !slotReady(state, slot.item) || all.some((el) => el.name.startsWith(`${name} ready `))) return;
+    if (to === undefined || isFinalForm(slot) || !slotReady(state, slot.item) || all.some((el) => el.name.startsWith(`${name} ready `))) return;
     for (const piece of pair) {
       if (piece.box === undefined) continue;
       const copy = structuredClone(piece);

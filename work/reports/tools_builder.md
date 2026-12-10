@@ -1,5 +1,210 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TL1 REV 3: A THIRD TAKE OF panel.frame BESIDE THE TWO: THE STONE'S OWN GRAIN ON THE RUNS, ONE GOLD LINE THROUGH THE CORNERS (Dec 9, 2026; written 6:17 PM MT)
+
+Why: the kit builder's mail of 5:51 PM MT, by the lead's kt14: the readers' one list of the second take (F1 the
+runs a smooth paler band beside corners of cracked stone, the grain stopping in a straight step; F2 the gold line
+flat on the runs and shaded on the slant, and one bright fleck on the bottom run; F3 the runs 1 to 4 px further out
+and the rim 2 to 4 px thinner than the record's; F4 the right run's gold darker than the left's; F5 the top run
+paler; F6 short and tall frames of two grains). Asked: "a third take beside the two, same size 752x701 and slices
+120, 96, 120, 93, in your folder with make.py --check, by sha to me." A WORKING PICTURE, as the two. The first and
+the second are the same files, byte for byte (a91973a5...e45a, 1836e09f...fc36), and their two sheets too. All of it
+in assets-src/ui-kit-hand/panel.frame/; src/data/MANIFEST.json does not move; no ride is touched; no file of src/,
+tests/, tools/, public/, pipeline/ changes. Built on main 988badfc (main is c0a13e39 now: not held, see NOT DONE).
+
+WHAT THE THIRD TAKE IS (third.py, new; its numbers in make.json's block "third"; make.py makes and checks it):
+- THE STONE OF A RUN is the approved sheet's own rail at the one scale, no median, no blur. Each run is laid from
+  its two corners inward: the same px the corner itself is cut from, so the grain runs on through the slice line.
+  Where two lays meet (the middle of the run) they cross over 64 px with the grain's strength kept (what each holds
+  over the rail's cross-section is added and divided by the root of the squared shares). The top run's two lays end
+  where the seal and the leaves begin, so a third piece of its own clear rail (the sheet's x 250 back to 170,
+  mirrored) lies between them, crossed over 32 px at the run's px 215 and 281.
+- THE GOLD LINE IS ONE SHAPE, PAINTED ONCE. Found as the gold px joined to the middle of each run's line (a boss
+  or a vein is not of it), widened by 1.25 px each way (to the kept one's 6, 5, 6, 5 px on the mean), and joined
+  with a band 5.5 px wide along the line's own middle: the middle of each rail's line, and in each corner the
+  straight line closest to the px of its slant. The band fills the flecks of light the sheet's line holds (F2's
+  fleck was one). The shape is painted at 3 times the size in ONE ramp from the kept line's rim (164, 94, 3) to its
+  core (251, 224, 132) by how far a px stands inside it: the same colours on every run and through every slant.
+- THE PLACE: one scale 1.23 (the first take's is 1.2) and each side moved in by its own px (left 2, top 2, right 5,
+  bottom 3). The plates still end inside their slices (px 111/92, 115/93, 108/87, 114/87 of 120/96 and 120/93).
+- THE TONE of the stone moved rail by rail to the kept picture's own rail (five shares of the run's middle third),
+  turned from one rail's to the next across each corner.
+- The cut (alpha) is made as the first take's, on this scale and place.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` (exit 0) and `... make.py --check` (PASS for the
+three pictures; the third's sha256 e93221fc9106614c86a7ba11721e9a7d84337d3037863288bc394a5dc66270da), each a proof
+make.py stops on:
+- each run 514 lines, the cut the same in all and through both slice lines;
+- the stone changes over the slice lines by 2.72 and 2.67 (top), 4.77 and 6.59 (bottom), 3.28 and 3.37 (left), 4.92
+  and 5.85 (right) of 255, where 0.98 of the run's own lines change by under 10.28, 11.19, 9.83, 12.76: a slice
+  line is not seen among the run's own lines (F1);
+- the gold line and its dark lines the same in every line of a run (from 4 lines inside each slice line; before
+  them a change of 7 of 255 at the most, on the bottom run);
+- GRAIN, the mean change of the stone from a line of a run to the next, of 255, left, top, right, bottom:
+  third 4.96, 3.6, 6.37, 5.35; second 1.95, 1.73, 1.69, 1.41; kept 10.4, 10.09, 9.73, 8.43 (F1, F6);
+- the gold line's median colour in the four runs and the four corners: (227, 189, 97) in all eight, differing by 0
+  (F2, F4);
+- the window clear; reach 47, 44, 47, 47 px, the rail beginning at px 10, 13, 11, 13 (floor's inset 34.76 px).
+MEASURED by a probe of mine, no test holds it (STATED by the rules): where each rail stands at the middle of its
+run, first px and one past the last with alpha over half: kept left 10 to 46, top 13 to 46, right 11 to 47,
+bottom 13 to 46; third 10 to 46, 13 to 44, 12 to 46, 13 to 47; second 8 to 43, 11 to 41, 7 to 40, 10 to 43 (F3).
+In points at 29 for 96 px: third 13.90, 13.29, 13.90, 14.20 against the record's 13.92, 13.92, 14.21, 13.63.
+`look.py --check` and `look.py --of look-second.json --check`: PASS, the same two files.
+`look.py --of look-third.json --check`: PASS.
+
+THE SHEET: "Dusk Knight - panel.frame drawn anew, second and third take, at the sizes of banish_confirm, joins at 300
+percent, not approved - 1694x4650.png": the seven boxes of banish_confirm, kept above, second under it, third under
+that (look.py reads a label `new_label` for the second row; without it the two older sheets are the same px).
+
+SEEN by me on the sheet and on crops at 2 to 8 times, judged by nobody: the stone of a run reads as the corner's
+stone (cracks, pale edge lines and orange flecks run on through the slice line; I find no step); the gold line is
+one flat bar of one tone round the whole frame with no fleck; the joins in the middle of the runs I do not find.
+The third's stone is the approved sheet's (larger soft patches, pale scratches), not the kept one's fine dark
+pattern: its grain is about half the kept one's and 2.5 to 3.8 times the second's.
+
+PICKS (3 more, inside the piece; none marked in code, no plan line settles them):
+8. The gold line is partly DRAWN: a band along the line's own middle joined to the sheet's gold px (rev 2's pick 7
+   was to spread the sheet's px alone). Without it the sheet's flecks of light stay holes in the line. Easiest to
+   undo: gold.slant_least over the px a slant holds stops it; the band is one block of third.py.
+9. The stone is not sharpened to the kept one's grain: it stays the sheet's px at the one scale.
+10. Where the sheet's rail is thinner than the kept one's (top by 2 px, right by 2 px) the px are shared: the top
+    begins where the kept one's does and ends 2 px short; the right begins 1 px in and ends 1 px short.
+
+NOT DONE, NOT MEASURED: F3 in full (the top band 2 px, 0.63 pt, under the record's; the bottom 1 px over; the
+right 1 px under). F5: the top run's stone is moved to the kept top's tone, which is itself paler than the sides';
+whether it still reads pink-white on wide is not judged. F6 on a tall frame: not laid beside a short one but on
+the sheet's seven boxes. `proof_rims.py` of the kit builder and his five readers' sheets: not read, his branch
+with KIT 121 was not named to me. main c0a13e39 is not merged in: I was not told main moved, and my disk is at
+2,157 MB (a fetch under 4 GB waits for the lead's word); the rev writes one folder of mine and this file. The
+whole `npm test` and `npm run build` are not run (no file of src, tests, tools, public changes). Another machine's
+Pillow or numpy: UNKNOWN (LANCZOS and BICUBIC of Pillow 13.0.0, numpy 2.5.5's svd for the slants).
+
+## TL1 REV 2: A SECOND TAKE OF panel.frame BESIDE THE FIRST, WIDER IN ITS GOLD AND IN THE KEPT ONE'S TONE (Dec 9, 2026; written 4:05 PM MT)
+
+Why: the lead's read of rev 1's sheet (tl2, 3:42 PM MT): the joins clean at every size, "the piece reads greyer and
+thinner in its gold than the kept one"; the kit builder weighs it beside the other rims of the kit. Asked by no one:
+the lead's tl3 (3:57 PM) said to go on with work of the piece that waits on no one. So the kit builder has both to
+weigh, rev 2 ADDS a second picture and changes nothing of the first: panel.frame.png is the same file, byte for
+byte (sha256 a91973a5...e45a as in rev 1), and rev 1's sheet is the same file. A WORKING PICTURE, as the first.
+All of it in assets-src/ui-kit-hand/panel.frame/ again; src/data/MANIFEST.json does not move; no ride is touched; no
+file of src/, tests/, tools/, public/, pipeline/ changes.
+
+WHAT THE SECOND TAKE IS (make.py's `second`, its numbers in make.json's block "second"):
+- The cut (alpha) is the first picture's, px for px (make.py stops if not): the reach, the window, the plates' ends
+  and the proofs of the joins are the first's.
+- THE GOLD LINE WIDER. Measured on each rail's median cross-section (the middle third of the run): the longest
+  unbroken row of px that are bright (red 140 or over) and gold (red less blue 45 or over). First: 3, 3, 3, 2 px
+  (left, top, right, bottom); kept: 6, 5, 6, 5. The first's gold is spread each way, in a disc, by half the mean of
+  what the kept line holds more, 1.375 px, at 4 times the picture's size. A boss (gold still there when shrunk by
+  4 px) is left as it is. Each run is spread as if it ran 8 px on past both slice lines, so a corner's gold changes
+  no line of a run. Second, measured the same way: 6, 5, 6, 6 px.
+- THE TONE MOVED. The colours of the whole px of the four runs' middle thirds at the shares 10, 25, 50, 75, 90 of 100:
+  first (22,16,3) (54,34,24) (71,59,52) (99,80,71) (182,149,109); kept (36,23,4) (85,64,24) (108,87,61) (145,110,74)
+  (231,167,104). Each colour of the first is moved along the straight lines between; black and white stay.
+- The kept picture's figures stand in make.json (printed by `make.py --measure-kept` from
+  public/assets/ui/kit/panel.frame.webp at main 988badfc, its sha256 named), so the take is made the same after
+  that file is bound anew; while the file is the one named, make.py measures it again and stops if the figures differ.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` on the second take (the same proofs as the first):
+each run 514 lines, the cut the same in all, no px changes over either slice line; the largest change of colour
+from a line to the next: top 25, bottom 19, left 23, right 29 of 255 (the limit 40). `make.py --check`: PASS for both
+pictures. `look.py --check` (rev 1's sheet): PASS, the same file. `look.py --of look-second.json --check`: PASS.
+
+THE SHEET: "Dusk Knight - panel.frame drawn anew, first and second take, at the sizes of banish_confirm, joins at 300
+percent, not approved - 1694x4650.png": the seven boxes of banish_confirm, kept above, first under it, second under
+that, each whole and with its eight joins at 300 percent (look.py --of look-second.json; look.py reads a list
+"more" of pictures laid under the new one; without it the sheet is rev 1's, px for px).
+
+SEEN by me on the sheet, judged by nobody: the second take's joins are as clean as the first's at every size; at
+computer size (corners at 0.302) its gold line shows about as the kept one's does and the frame reads warm, nearer
+the kept one than the first; its iron is lighter and flatter than the kept one's (the kept one's dark cracks and
+orange flecks are not in the approved sheet's pixels), and its gold is a paler yellow than the kept one's orange.
+
+PICKS (2 more, inside the piece; none marked in code, no plan line settles them):
+6. The kept picture is the measure of tone and of the gold line's width (not another rim of the kit: I read none).
+7. The gold is widened by spreading the sheet's own gold px, not by drawing a line.
+
+NOT DONE, NOT MEASURED: which take the kit builder binds is his; nothing is bound. The whole `npm test` and
+`npm run build` are not run (no file of src, tests, tools, public changes). Another machine's Pillow or numpy:
+UNKNOWN (the spread uses a BICUBIC enlargement and a BOX reduction of Pillow 13.0.0). The second take was not
+laid beside the other rims of the kit. The sheet's lay is mine, not the game's painter.
+
+## TL1: panel.frame OF THE UI KIT, DRAWN ANEW BY SCRIPT (Dec 9, 2026; written 3:27 PM MT)
+
+The lead's order of 3:00 PM MT (tl1), as the kit builder's second hand: panel.frame drawn anew, its fault the
+joins (banish_confirm.79 of the look sample). A WORKING PICTURE: not called finished before Brandon approves the
+look sample. Built on main 988badfc. All of it stands in one new folder of mine, assets-src/ui-kit-hand/panel.frame/
+(the kit builder's yes, 3:07 PM); nothing of binds.json, pipeline/art/ui_kit.*, public/assets/ui or assets-src/ui-kit
+is written. src/data/MANIFEST.json does not move; no ride is touched; no file of src/, tests/, tools/ changes.
+
+THE FILES (each one's sha256 stands in the mail, taken on the pushed tree):
+- make.py: the script. No clock, no random number. `--check` makes the picture again in memory and compares it
+  px for px with the one kept.
+- make.json: every number of the drawing. Size (752 x 701), slice (120, 96, 120, 93), slice_pt and floor_inset_pt
+  are read from the row panel.frame of public/assets/ui/kit/register.json, never typed.
+- panel.frame.png: the picture, PNG, RGBA, 752 x 701, no text chunk.
+- look.py, look.json: the look sheet's script and numbers (the boxes read from the four layouts
+  src/ui/layouts/banish_confirm/banish_carried_<shape>.json, the windows from config/showcase.json, the lay by the
+  rule of src/ui/kit-register.ts l.471-490). `--check` as above.
+- "Dusk Knight - panel.frame drawn anew, at the sizes of banish_confirm, joins at 300 percent, not approved -
+  1694x3166.png": the sheet. Seven boxes (computer 992.5 x 128 and 505.5 x 483.5; iPad 693 x 90 and 361 x 324;
+  sideways phone 361 x 237.5; upright phone 361 x 689.5 and 323 x 252.5), the kept picture above and the new one
+  below, each whole and with its eight joins at 300 percent, the slice line at the ticks.
+
+WHAT THE FAULT IS, AS READ. The kit builder's word (3:07 PM): the joins are the seams at the slice lines, where
+a corner laid at its shape meets a stretched run. MEASURED on the kept picture (public/assets/ui/kit/panel.frame.webp,
+by the same rule as make.py's: the last line whose outline stands more than 1 px from the rail's own): its plates
+end at px 96 and 97 down the side rails where the slice is 96, and at px 94 up them where the slice is 93: at the
+slice line or 1 px over it, with no room; along the top and bottom rails at px 102 to 109 of 120. And its paint
+changes right up to each line. SEEN on the sheet at the upright phone's size: the plate's end stands in the join.
+
+HOW THE NEW ONE IS MADE (all from the big panel of the approved sheet UI17-1, its own pixels, scaled once by 1.2):
+- The four corner plates are cut from the sheet and laid at the picture's four corners. Each ends inside its slice.
+- Each rail has ONE cross-section: the median of the sheet's own rail over spans clear of the plates, the seal and
+  the leaves. Inside each corner the plate's own pixels fade into that cross-section before the slice line.
+- The cut (alpha) of a rail is the same along its whole run. The gold line and its dark lines are the cross-section
+  along the whole run.
+- The iron of a run holds the sheet's own paint over the cross-section (what the sheet's rail differs by from its
+  median, blurred 2 px along the run), nil at each slice line and whole from 48 px in. make.json, paint.gain 0,
+  leaves every line of a run the same (MEASURED: the largest change from a line to the next is then 0).
+- The cut is a flood of the sheet's ground outside and of its floor inside; the window inside is clear.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` (its own proofs; it stops where one fails):
+- each run, 514 lines with one px past each slice line: the cut the same in all; no px changes over either slice
+  line; the largest change of a colour from a line to the next: top 23, bottom 13, left 21, right 19 of 255.
+- the window inside the slice lines: clear (alpha 0).
+- reach of the paint from the picture's edge at the middle of each run (one past the last px that is not clear),
+  left, top, right, bottom: 44, 41, 41, 43 px (the kept one: 46, 46, 47, 46). The floor's inset is 34.76 px
+  (10.5 pt at slice_pt 29 over 96 px). The rail begins at px 7, 10, 6, 10; no px between its edges is less than whole.
+- the plates end, in px from the picture's corner: top left 107 along and 88 down (fades begin 111 and 91; the
+  slices are 120 and 96); top right 108 and 89; bottom left 104 and 82 (fades 111 and 85; slices 120 and 93);
+  bottom right 106 and 82.
+- `make.py --check` PASS and `look.py --check` PASS (Pillow 13.0.0, numpy 2.5.5, Python 3 of this machine).
+
+WHAT MOVES IN THE LOOK, SEEN on the sheet (mine, not judged by anyone yet): the new frame is the approved sheet's
+own: grey iron with rust, a thin gold line, a white upper edge on the top rail. Beside the kept one it is greyer
+and its gold line is about half as thick; at the computer's size (corners at 0.302 of the picture) the gold line
+is about 1 px. The plate is smaller than the kept one's (the sheet's plate is 76 px tall on a rail 27 px thick, and
+it must end inside a slice of 96 px).
+
+PICKS (inside the piece, by the lead's "you decide inside it"; none marked in code, there is no plan line for them):
+1. The folder assets-src/ui-kit-hand/panel.frame/ (the kit builder: yes).
+2. The source: UI17-1's big panel alone; UI3-1 holds no frame with corner plates (SEEN on the picture).
+3. One scale, 1.2: the plates end inside their slices with 3 px or more before the fade.
+4. The iron of the runs keeps the sheet's paint, nil at the slice lines, in place of a rail the same in every line
+   (which I showed the kit builder first and which make.json gives again with paint.gain 0). Why: at the phone's
+   size a rail with no paint read as a drawn bar beside painted plates (SEEN on my own look, not judged).
+5. The cut keeps the frame's dark lines: 1.25 px of the sheet outside, 2.25 px inside.
+
+NOT DONE, NOT MEASURED:
+- No webp, no register row, no bind: the kit builder's.
+- No test in tests/ runs make.py: `--check` is the proof asked. Whether another machine's Pillow gives the same
+  px is UNKNOWN (the resampling is Pillow's).
+- The look sheet's lay is mine, by the rule's words: it is not the game's painter; the floor is a plain fill and
+  no shadow is drawn. The frame in the game itself: not seen.
+- The whole `npm test` and `npm run build`: not run (no file of src/, tests/, tools/, public/ changes; what was
+  run stands in the mail).
+
 ## T58 ROWS REV 2: THE GIANTS PAINTER'S HEAD MERGED UNDER, AND A ROW FOR HIS SHEET (Dec 7, 2026; written 6:35 PM MT)
 
 The lead's order of 6:33 PM MT: over rev 1 (93d6b213) the giants painter's head

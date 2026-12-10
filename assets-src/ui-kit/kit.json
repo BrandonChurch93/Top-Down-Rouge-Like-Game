@@ -2065,30 +2065,56 @@
     },
     "panel.frame": {
       "kind": "frame",
+      "status": "not approved",
+      "bound": "KIT 121, THE SWAP (the lead's order of Dec 9, 2026, 2:26 PM MT: \"redraw panel.frame\"; his ruling R56 of 4:53 PM MT: \"the redraw of panel.frame takes the place of the faulty picture under the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha; no second row panel.frame.anew stands in the kit\"; the look sample's lines level_up.138 and banish_confirm.79, the fault being the piece's own: its joins). A WORKING PICTURE, NOT APPROVED, made by the tools builder (the hand, his SECOND take: assets-src/ui-kit-hand/panel.frame/make.py, by script from the approved kit sheet's own pixels, no picture generated; his sha ff510755) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the approved sheet itself, UI17-1. The picture is of the size the record's picture shipped at after its trim (752 x 701) and its slices are those that one shipped with (left 120, top 96, right 120, bottom 93), so it lies in every box the row lay in; the scale of the slices, the floor, its inset, the soft dark edge and the effect are the record's row's own, read from it and typed nowhere here. The record's picture (a fault: \"The joins failed the phone-size test.\") stays untouched under original/ and ships no more; the row says what the record held (record_row). The lead's word on the hand's first take (\"reads greyer and thinner in its gold than the kept one: weigh it beside the other rims of the kit\") is why the SECOND take is the one bound; the weighing is the sheet in assets-src/ui-kit/proof/ and RECIPE.md, KIT 121.",
+      "record_row": {
+        "kind": "frame",
+        "status": "fault",
+        "size": [
+          1439,
+          917
+        ],
+        "source": "references/kit/parts/panel.frame.frame.webp",
+        "original": "original/panel.frame.frame.webp",
+        "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+        "slice_pt": 29,
+        "floor": "floor.iron",
+        "floor_inset_pt": 10.5,
+        "inner_shadow_pt": 31.5,
+        "effect": "panel_shadow",
+        "slice": {
+          "left": 124,
+          "top": 100,
+          "right": 124,
+          "bottom": 96
+        },
+        "run": [
+          1191,
+          721
+        ],
+        "fault": "The joins failed the phone-size test."
+      },
+      "slice": {
+        "left": 120,
+        "top": 96,
+        "right": 120,
+        "bottom": 93
+      },
       "slice_pt": 29,
+      "repeat": "mirror",
       "floor": "floor.iron",
-      "effect": "panel_shadow",
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,
+      "effect": "panel_shadow",
+      "original": "../ui-kit-hand/panel.frame/panel.frame.second.png",
+      "take": "original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+      "take_sha256": "d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af",
       "size": [
-        1439,
-        917
+        752,
+        701
       ],
-      "slice": {
-        "left": 124,
-        "top": 100,
-        "right": 124,
-        "bottom": 96
-      },
-      "run": [
-        1191,
-        721
-      ],
-      "status": "fault",
-      "fault": "The joins failed the phone-size test.",
-      "source": "references/kit/parts/panel.frame.frame.webp",
-      "original": "original/panel.frame.frame.webp",
-      "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4"
+      "sha256": "1836e09f48cb9eed39e3e33e01cea783da6e0f8086323873919f71b65834fc36"
     },
     "panel.gold": {
       "kind": "frame",
@@ -2655,6 +2681,43 @@
       "source": "references/kit/parts/redraw/plinth.turning_t1.webp",
       "original": "original/redraw/plinth.turning_t1.webp",
       "sha256": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0"
+    },
+    "ribbon.card": {
+      "kind": "plate",
+      "status": "not approved",
+      "bound": "KIT 121 (the lead's order of Dec 9, 2026, 2:55 PM MT, the state ribbon of a Level Up card: the look sample's line level_up.131: the cards of the Level up hand say their state on a dark pill where the approved picture UI3-1 shows a notched ribbon). The record holds ribbon.card as a FAULT (its long run is not one run; references/kit/parts/redraw/ribbon.card.png), so the kit did not take it. A WORKING PICTURE, NOT APPROVED, made anew of that picture by the floors builder (the hand: assets-src/ui-ribbon-card/make.py, by script, no picture generated; his sha 5c3ea6fb) and bound here as it lies in his folder, no copy and no hand of the kit in it. Its ends are its own (caps 76 and 76, a run of 403, the face from 48 px in at each end: his record assets-src/ui-ribbon-card/ribbon.json, held equal by tests/world/kit/ui_kit.hands.test.ts), and stand in the place of the record's (49 and 51, a run of 455). THE LEAD'S WORD (Dec 9, 2026, 3:57 PM MT): \"ribbon.card in the boxes of today lays the word over its notches; the wider boxes of its row 3 cure that and are a change of layout: yours to ask of the screens team\" - asked through him for kit/REQUESTS.md. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it.",
+      "record_row": {
+        "kind": "plate",
+        "status": "fault",
+        "caps": [
+          49,
+          51
+        ],
+        "size": [
+          555,
+          108
+        ],
+        "source": "references/kit/parts/redraw/ribbon.card.png",
+        "original": "original/redraw/ribbon.card.png",
+        "sha256": "f28d4aec3554bb039c8ef7eb1bdfdceb55cd55efd64cdd26fdd9b5eb684d50bb"
+      },
+      "run": 403,
+      "clear_from": [
+        48,
+        48
+      ],
+      "caps": [
+        76,
+        76
+      ],
+      "original": "../ui-ribbon-card/ribbon.card.png",
+      "take": "original/redraw/ribbon.card.png",
+      "take_sha256": "f28d4aec3554bb039c8ef7eb1bdfdceb55cd55efd64cdd26fdd9b5eb684d50bb",
+      "size": [
+        555,
+        108
+      ],
+      "sha256": "905b142d86e0b7726c20055efe30dd68bce84833c0a46d05c82e850c7179105c"
     },
     "ring.medallion": {
       "kind": "piece",
@@ -3442,16 +3505,56 @@
     "art.title.rider": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "The Title's default rider, a layer over the painting (game-plan/SCREENS-menus.md l.86, l.116, l.624: the title art's figure is the equipped rider; LR382), a WORKING PICTURE, NOT APPROVED AS A CUT (the lead's ruling of Dec 5, 2026, 12:51 and 1:43 AM MT: \"you hand the default figure's cut on clear as a row of its own (the approved KN1-1 ...), NOT APPROVED as a cut\"). The piece is the left figure of the approved sheet KN1 (references/approved/, taken byte for byte to original/picked/), cut alone on clear by pieces/make.py: the box and the join of the record's own row `knight` (research/round7/compose/art/art_index.json: box 38, 238, 792 x 543, join 6), every pixel of the figure the picture's own, none enlarged and none repainted. The layer's box in each family is of the cut's shape; the widest (the sideways phone's) draws it larger than it is cut, and the kit makes no pixel for that. A row of every window: it carries no `window`. The carried layouts hold the layer by its name, which stands for this row (ui_kit.mjs, STOOD_FOR) until the screens name it (kit/REQUESTS.md R132).",
-      "original": "pieces/art.title.rider.png",
-      "take": "original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
-      "take_from": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
-      "take_sha256": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38",
+      "bound": "KIT 122 (the lead's orders of Dec 9, 2026: kt13, 5:28 PM MT, \"KIT 122 for art.title.rider ONE sha over KIT 121\"; kt16, 7:58 PM MT, \"Bind the riders picture as ordered, a working picture not approved\"; kt17, 8:04 PM MT, \"bind his file as it stands, as a working picture not approved\"). The Title's rider, a layer over the painting (game-plan/SCREENS-menus.md l.86, l.116, l.624: the title art's figure is the equipped rider; LR382), a WORKING PICTURE, NOT APPROVED: the knight painter's picture of the lance knight for the Title (the hand: assets-src/rider/title-rider.py, from his take assets-src/rider/original/t11_title.png, the tool's file untouched; the model, the asking and the cut are his, in his record assets-src/rider/title/rider.json and his row of ASSETS.md), bound here as it lies in his folder, no copy and no hand of the kit in it. It takes the place of the cut of the approved KN1-1 that this row held from KIT 60 (pieces/art.title.rider.png, which stays in the kit's folder as the body the rider's head portrait is cut from, portraits/portraits.json, and ships no more as this row). THE ROW CARRIES, read by the script from the hand's record and typed nowhere: `bleed`, four sides in px of the picture, the ground under his feet that lies outside the box he is laid in (src/ui/kit-register.ts `lay`); and `on_painting`, by each family's name, where he stands in that family's painting, in shares of the painting, in the painter's own words: \"`foot_line` (of its height, from its top): the lower edge of his inner box, under which the kit lays the bleed; `foot_middle` (of its width, from its left): the middle of his picture; `height`, `width`: his inner box; `bleed`: the picture's rows under the foot's line (of the painting's height); `hooves`: the lowest row of his paint (of the painting's height), inside the bleed.\" The shares were read on the four paintings the kit binds; --take refuses a record read on another painting. A row of every window: it carries no `window`. The carried layouts hold the layer by its name, which stands for this row (ui_kit.mjs, STOOD_FOR) until the screens name it (kit/REQUESTS.md R132); the layer's box in each family is of the shape of his inner box, the picture less its bleed.",
+      "original": "../rider/title/rider.png",
+      "take": "../rider/original/t11_title.png",
+      "take_sha256": "ec2162b62a26f8ee2a5ef0573abb0a9af2f8362180a3b42819146f1375a89e06",
       "size": [
-        792,
-        543
+        1382,
+        1050
       ],
-      "sha256": "c6fe9cb50f76f97c0f456b05d0346c60a04e3ee358cd28317205f75a3d305f70"
+      "sha256": "49db9bc4b232eed643e19255c1351867c2edac54743d85d9ce551dc634f876a2",
+      "bleed": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 103
+      },
+      "on_painting": {
+        "computer": {
+          "foot_line": 0.808656,
+          "foot_middle": 0.725,
+          "height": 0.576108,
+          "width": 0.472917,
+          "bleed": 0.06266,
+          "hooves": 0.870099
+        },
+        "ipad": {
+          "foot_line": 0.83787,
+          "foot_middle": 0.741211,
+          "height": 0.406861,
+          "width": 0.445312,
+          "bleed": 0.044252,
+          "hooves": 0.881263
+        },
+        "sideways_phone": {
+          "foot_line": 0.887841,
+          "foot_middle": 0.72007,
+          "height": 0.714635,
+          "width": 0.481221,
+          "bleed": 0.077727,
+          "hooves": 0.964059
+        },
+        "upright_phone": {
+          "foot_line": 0.676643,
+          "foot_middle": 0.499364,
+          "height": 0.240023,
+          "width": 0.759119,
+          "bleed": 0.026106,
+          "hooves": 0.702242
+        }
+      },
+      "hand": "../rider/title/rider.json"
     },
     "button.seat": {
       "kind": "piece",
@@ -4057,6 +4160,44 @@
         72
       ],
       "sha256": "1cdd0b7a1d5b80bacc654250b9443e6c212ebbf4b7abadeccf36cb4baad2a994"
+    },
+    "well.lined": {
+      "kind": "frame",
+      "status": "not approved",
+      "bound": "KIT 121 (the lead's order of Dec 9, 2026, 2:26 PM MT: \"a piece for the lined well\"; the look sample's line settings.172, the lined wells of Settings being a fill and a line by code). A WORKING PICTURE, NOT APPROVED, made by the scaffold builder (the hand: assets-src/ui-kit-hand/well.lined/make.py, by script from the kit's own pixels, no picture generated; his sha 5d69eb42 over aee6f02c) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the kit's own well of the art (redraw/well.art.normal.png), whose shade its middle is; the size, the slices and the middle are his record's (assets-src/ui-kit-hand/well.lined/well.lined.json), held equal by tests/world/kit/ui_kit.hands.test.ts. A frame with a middle of its own: the dark of the well is in the picture, no floor behind it. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it.",
+      "slice": {
+        "left": 18,
+        "top": 18,
+        "right": 18,
+        "bottom": 18
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "original": "../ui-kit-hand/well.lined/well.lined.png",
+      "take": "original/redraw/well.art.normal.png",
+      "take_sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+      "size": [
+        100,
+        100
+      ],
+      "sha256": "fe11ee662164d86483075349be0b6341d1214827fa41b6f9d68b14d60483ccb3"
+    },
+    "divider.plain": {
+      "kind": "plate",
+      "status": "not approved",
+      "bound": "KIT 121 (the lead's order of Dec 9, 2026, 2:26 PM MT: \"a plain rule with no star from divider.arm\"; the look sample's lines defeat.98, victory.103 and evolve_fuse_choice.146, the rules of those screens being hair lines by code). A WORKING PICTURE, NOT APPROVED, made by the scaffold builder (the hand: assets-src/ui-kit-hand/divider.plain/make.py, by script from the arm of the kit's own divider, no picture generated; his sha 5d69eb42) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the divider's own (takes/divider_t1.png, the take divider.arm is cut from); the size and the caps are his record's (assets-src/ui-kit-hand/divider.plain/divider.plain.json), held equal by tests/world/kit/ui_kit.hands.test.ts. A SPINDLE, thickest in its middle and thinning to both tips, laid stretched along; by his look in the four windows it reads as a rule from 2 pt of height, and the boxes of today are 1 pt high: the box is the laying rev's. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it.",
+      "caps": [
+        6,
+        6
+      ],
+      "original": "../ui-kit-hand/divider.plain/divider.plain.png",
+      "take": "original/takes/divider_t1.png",
+      "take_sha256": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
+      "size": [
+        1840,
+        44
+      ],
+      "sha256": "c2afc1c7be9abc248f82697b06089c07c68317ad99ce03330dcaf3c7bdd5e7b9"
     },
     "icon.arrow": {
       "kind": "glyph",

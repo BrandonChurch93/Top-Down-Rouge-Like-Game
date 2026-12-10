@@ -52,11 +52,26 @@ const THE_ARROW = 'icon.guide_arrow.elite';
  * no watch of this file sees, so the row is held for a ride BEFORE that binder joins (tests/world/kit/ui_kit.lock.test.ts). */
 const THE_LOCK = 'well.art.chosen.lock';
 /** Every row of the list, and the hour of the ruling each stands by. */
-/** KIT 120: the chest's ribbon with no rivets, a working look the chest waits for and no code lays yet (the lead's yes of Dec 9, 2026,
- * 2:15 PM MT, (B)): on the list by the list's own rule until the rev that lays it (tests/world/kit/ui_kit.bare.test.ts). */
+/** KIT 120 set the chest's ribbon with no rivets on the list (the lead's yes of Dec 9, 2026, 2:15 PM MT, (B)). KIT 121 takes it off
+ * BEFORE the chest's binder joins (the second screens helper's chest.282; the lead's word of Dec 9, 2026, 4:26 PM MT: "YES, the child
+ * first", and the two shas hand in as one landing): the row is held for a ride as its waiter holds it (tests/world/kit/ui_kit.bare.test.ts). */
 const THE_BARE = 'section.strip.iron.tall.bare';
-const NOT_DRAWN = [...THE_FOUR, THE_BARE].sort();
-const RULED_AT = (name: string): string => (name === THE_BARE ? '2:15 PM MT' : '1:33 PM MT');
+/** KIT 121: the pieces of the hands that are rows new to the kit and that a ride's screen waits for, working pictures no code lays yet
+ * (the lead's word of Dec 9, 2026, 4:26 PM MT: "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is
+ * the screens helpers rev"). ONE: `well.lined` waits on screens of the menus alone, so this list has no word on it; the plain rule is taken off ahead (THE_PLAIN); and the panel's frame
+ * is no new row (R56, 4:53 PM MT: it stands under the one row panel.frame, which the layouts ask). tests/world/kit/ui_kit.hands.test.ts. */
+const THE_HANDS: string[] = [];
+/** KIT 127: the card's ribbon, the one row of the hands that KIT 121 set on the list, is taken off BEFORE the binder's piece joins (the
+ * screens app builder's ask of Dec 9, 2026, 10:18 PM MT, for level_up.131: his src/ui/binders/level_up.ts will name the row, and the Level
+ * up hand opens in a ride; the lead's precedent of KIT 111, 120c and 121: "YES, the child first"). It is held for a run as its waiter
+ * holds it (tests/world/kit/ui_kit.hands.test.ts). */
+const THE_RIBBON = 'ribbon.card';
+/** KIT 121, in the same rev: the plain rule is taken off BEFORE the composer's piece joins (the third screens helper's ask of Dec 9, 2026,
+ * 5:14 PM MT, for evolve_fuse_choice.146: "Have `divider.plain` off NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT:
+ * "YES, the child first"). It is held for a run as its waiter holds it (tests/world/kit/ui_kit.hands.test.ts). */
+const THE_PLAIN = 'divider.plain';
+const NOT_DRAWN = [...THE_FOUR, ...THE_HANDS].sort();
+const RULED_AT = (name: string): string => (THE_HANDS.includes(name) ? '4:26 PM MT' : '1:33 PM MT');
 const RIBBON = { part: 'section.strip', state: 'iron', row: 'section.strip.iron', tall: 'section.strip.iron.tall' };
 /** The four the owners named as drawn in a ride, which stay of a run (the apps' builder's mail of Dec 7, 2026, 1:38 PM MT). */
 const STAY = ['banner.danger.tall', 'coin.face.not_approved', 'coin.edge.not_approved', 'chest.front.half.not_approved'];
@@ -85,11 +100,14 @@ function code(dir = join(ROOT, 'src')): { path: string; text: string }[] {
 const names = (text: string, name: string): boolean => [`'${name}'`, `"${name}"`, `\`${name}\``].some((q) => text.includes(q));
 
 describe('the pictures a ride\'s screen waits for and no code draws yet are let go', { timeout: READS_MS }, () => {
-  it('the list is three of the lead\'s four and the chest\'s bare ribbon, and neither the lock\'s cut nor the elite\'s arrow, each with his ruling, what proves it undrawn and what takes it off the list', () => {
+  it('the list is three of the lead\'s four, and neither the lock\'s cut, the elite\'s arrow, the chest\'s bare ribbon, the plain rule nor the card\'s ribbon, each with his ruling, what proves it undrawn and what takes it off the list', () => {
     expect(NOT_DRAWN_YET, 'pipeline/art/ui_kit.mjs exports NOT_DRAWN_YET').toBeDefined();
     expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(NOT_DRAWN);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_LOCK);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_ARROW);
+    expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_BARE);
+    expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_PLAIN);
+    expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_RIBBON);
     for (const [name, row] of Object.entries(NOT_DRAWN_YET!)) {
       expect(row.by, name).toContain(RULED_AT(name));
       expect(row.proof.length, name).toBeGreaterThan(0);

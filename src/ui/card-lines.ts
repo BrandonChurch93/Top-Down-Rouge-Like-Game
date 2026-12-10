@@ -2,11 +2,11 @@
 // game-plan/GAME-PLAN-text.md sections 12 and 13, l.951-977):
 // - a weapon at rank 2 to 5: the stat tags of its rank card (text.json rankCards, card.weapon.<id>.rank<N>);
 // - a new weapon: its description (card.weapon.<id>.desc);
-// - a relic: its description, then its stat tags, each the step of its setting from the rank before;
+// - a relic: its description, then its stat tags, each the data's figure of its rank (views.relicTagFills);
 // - the partner line: "Evolves with {relic}" on a weapon, "Evolves {weapon}" or "Evolves {a} or {b}" on a relic;
 // - a fallback: its one line, with the share or the gold of the settings.
-import { rankCards, relicCardDescKey, relicCardLineKeys, relics, settingNumber, settings, strings, weapons } from '../data/index';
-import type { RelicId, SettingName } from '../data/index';
+import { rankCards, relicCardDescKey, relicCardLineKeys, relicTagStep, relics, settingNumber, strings, views, weapons } from '../data/index';
+import type { RelicId } from '../data/index';
 
 export interface Line { key: string; vars: Record<string, string | number> }
 
@@ -15,62 +15,35 @@ const all = strings as Record<string, string>;
 const relicRows = relics.items as Record<string, { name: string; cells: Record<string, string> } | undefined>;
 const weaponRows = weapons as Record<string, { armoury: Record<string, string> } | undefined>;
 
-/** The tags the plan makes from another setting than the relic's own (GAME-PLAN-text.md l.957). */
-const RATIO_TAGS: Record<string, 'quiver_extra_hit_share' | undefined> = { 'card.relic.quiver.extra_damage': 'quiver_extra_hit_share' };
-
 /** The item is a relic of the relics' table, by its setting name. */
 const isRelic = (item: string): item is RelicId => (relics.order as readonly string[]).includes(item);
 
-/** The blanks of a text ("{pct}", "{n}"), in its order. */
-const blanks = (text: string): string[] => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
-
-/** How many decimals the plan writes a value with. */
-const decimals = (raw: string): number => { const dot = raw.indexOf('.'); return dot < 0 ? 0 : raw.trim().length - dot - 1; };
+/** The first rank of a relic: a count, not a value of the game. */
+const FIRST_RANK = 1;
+/** What the data holds of a tag beside its figures: the blank its figure fills (null for a tag with none). */
+const tagFills = views.relicTagFills.tags as Record<string, { blank: string | null } | undefined>;
 
 /**
- * The stat tags of a relic at a rank: each is the step of the relic's setting from the rank before (the whole
- * value at rank 1), and a tag whose step is nothing is not shown (GAME-PLAN-text.md l.958: "n = 1 at ranks 1, 3
- * and 5").
- * PICK (game-plan/GAME-PLAN-text.md l.951-977 names the setting of each tag, the data holds no column for it):
- * where a setting holds several values a rank, a tag with the blank {pct} takes the first value whose unit is a
- * percentage, any other blank the first value left, in the plan's order. A tag the setting holds no value for
- * is not shown; a tag with no blank shows as it is. Quiver's "Extra shot damage" is the plan's own rule (l.957).
+ * The stat tags of a relic at a rank, in the order of the plan's rows (views.relicCardLines: text.json's own
+ * keys come out by the alphabet). Each figure is the data's, by its one reader (src/data/views.ts
+ * `relicTagStep`, the column "Fills" of game-plan/GAME-PLAN-text.md, "13. Relic cards", l.951-977): the step of
+ * the relic's setting from the rank before (the whole value at rank 1), Quiver's "Extra shot damage" the
+ * change new / old - 1 of its share (l.957). A tag whose figure is nothing is not shown (l.958: "n = 1 at
+ * ranks 1, 3 and 5"); a tag with no blank shows as it is.
+ * (Ended by O2448: this file's former PICK, which found each tag's part of the setting by itself while the data
+ * held no column for it. tests/ui/card-lines-data-step.test.ts holds the file to the one reader.)
+ * A rank the relics do not hold shows no tag: a chest's row asks with the rank its reward brings
+ * (src/ui/binders/chest.ts), and the reader stops by name there.
  */
 export function relicTags(item: string, rank: number): Line[] {
   if (!isRelic(item)) return [];
-  const setting = settings[item as SettingName];
-  if (setting === undefined || setting.kind !== 'columns') return [];
-  const raw = setting.raw as Record<string, string>;
-  const columns = Object.keys(raw);
-  const now = columns[rank - 1];
-  const before = columns[rank - 2];
-  if (now === undefined) return [];
-  const parts = (cell: string): string[] => cell.split('/').map((p) => p.trim());
-  const units = (setting.unit ?? '').split(' / ');
-  const free = parts(raw[now]!).map((_, i) => i);
+  if (!Number.isInteger(rank) || rank < FIRST_RANK || rank > views.relicTagFills.ranks) return [];
   const lines: Line[] = [];
-  // The tags stand in the order of the plan's rows (GAME-PLAN-text.md l.951-977), which the data gives
-  // (views.relicCardLines): text.json's own keys come out by the alphabet.
   for (const key of relicCardLineKeys(item)) {
-    const [blank] = blanks(all[key]!);
-    if (blank === undefined) { lines.push({ key, vars: {} }); continue; }
-    const ratio = RATIO_TAGS[key];
-    if (ratio !== undefined) {
-      // GAME-PLAN-text.md l.957: the change from the rank before, new / old - 1, as a whole percentage.
-      const shares = settings[ratio].value as number[];
-      const [to, from] = [shares[rank - 1], shares[rank - 2]];
-      const pct = to === undefined || from === undefined ? 0 : Math.round((to / from - 1) * PCT);
-      if (pct !== 0) lines.push({ key, vars: { [blank]: pct } });
-      continue;
-    }
-    const isPct = (i: number): boolean => /^(%|Percentage)/.test(units[i] ?? '');
-    const at = blank === 'pct' ? free.find(isPct) : free.find((i) => !isPct(i)) ?? free[0];
-    if (at === undefined) continue;
-    free.splice(free.indexOf(at), 1);
-    const text = parts(raw[now]!)[at]!;
-    const old = before === undefined ? undefined : parts(raw[before]!)[at];
-    const step = Number((Number(text) - (old === undefined ? 0 : Number(old))).toFixed(Math.max(decimals(text), decimals(old ?? ''))));
-    if (step !== 0) lines.push({ key, vars: { [blank]: step } });
+    const step = relicTagStep(key, rank);
+    const blank = tagFills[key]?.blank ?? null;
+    if (step === null || blank === null) lines.push({ key, vars: {} });
+    else if (step !== 0) lines.push({ key, vars: { [blank]: step } });
   }
   return lines;
 }

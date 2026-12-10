@@ -9,12 +9,16 @@ import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { layLights } from '../change-light';
+import { layPlainRule } from '../plain-rule';
+import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 
 export const screens = ['evolve_fuse_choice'] as const;
 
 const KEY_TITLE = 'run.chest.choice_title_';
+/** The name the carried files give the hair line over a card's closing line. */
+const RULE = 'rule';
 const KEY_CLOSES = ['run.chest.choice_closes', 'run.chest.choice_closes_both', 'run.chest.choice_closes_fusion', 'run.chest.choice_keeps_fusion'];
 
 /** A change a chest can offer, read from the data by the id of what it makes. */
@@ -86,6 +90,8 @@ export function titleKey(changes: readonly Change[]): string {
 }
 
 const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
+/** How the files name the cue of the mount's stage on a card. */
+const CUE = 'mount cue';
 const put = (el: LayoutElement, line: Line): void => { el.text_key = line.key; el.vars = { ...line.vars }; };
 
 /** One card, or the part of a card a narrow file sets apart: every element it has is bound by what it is. */
@@ -97,7 +103,7 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
     for (const inner of each([el])) {
       // STAND-IN (ui.mount-cue): the stage a change gives the mount is the weapons' to tell and the state names
       // no stage to come, so the sample's cue is taken off rather than shown as this change's.
-      if (inner.name.startsWith('mount cue')) { inner.hidden = true; continue; }
+      if (inner.name.startsWith(CUE)) { inner.hidden = true; continue; }
       // The picture of what is made, by the file's own way of naming it. Where the file cut the planning's
       // picture to fit a small box (its `crop`, counted in that picture's pixels; the sideways phone), the cut is
       // taken off: the site holds what is made as a file of its own, which is drawn whole in the same box, so the
@@ -114,17 +120,38 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
         inner.hidden = true;
         // The rule that sets the line apart goes with it.
         const before = parts[i - 1];
-        if (inner === el && before !== undefined && before.name === 'rule') before.hidden = true;
+        if (inner === el && before !== undefined && before.name === RULE) before.hidden = true;
       }
     }
   });
 }
 
+const isCue = (el: LayoutElement): boolean => el.name.startsWith(CUE);
+/**
+ * A card the binder tells nothing (a file shown with no run on hand: the page's fixed look, a sheet): its
+ * sample stands as composed, drawn as a ride draws a card. The cut is taken off its picture, as `bindChange`
+ * takes it off (the same PICK: the site holds the item's own file, drawn whole in the same box, and not the
+ * planning's picture the cut is counted in), and the picture has its light (src/ui/change-light.ts). The
+ * mount's cue stays as the file has it: its file IS its cut (src/ui/compose.ts), and a cue has no light.
+ */
+function dressSample(card: LayoutElement): void {
+  for (const el of each([card])) if (el.picture !== undefined && !isCue(el)) delete el.crop;
+  layLights(card, (picture) => !isCue(picture));
+}
+
 export const bind: Binder = (elements, { state }) => {
-  if (state === null) return;
-  bindHud(elements, state);
-  const overlay = chestOf(state);
-  if (overlay === null) return;
+  // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
+  // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
+  // Laid before all else, so that a file shown with no run on hand wears it too.
+  layPointedRules(elements);
+  // The rule over a card's closing line (the look sample's line 146; src/ui/plain-rule.ts): the kit's plain rule
+  // in the place of the file's hair line by code. With a run and with none, and before a line's fate is told, so
+  // that a rule that goes with its line goes as the kit's piece too.
+  for (const card of [...each(elements)].filter(isCard)) for (const el of each([card])) if (el.name === RULE) layPlainRule(el);
+  if (state !== null) bindHud(elements, state);
+  const overlay = state === null ? null : chestOf(state);
+  // No run on hand, or no chest open: the file's sample cards stand, drawn as a ride draws a card.
+  if (state === null || overlay === null) { for (const card of [...each(elements)].filter(isCard)) dressSample(card); return; }
   const changes = overlay.choices.map(changeOf);
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);

@@ -16,6 +16,7 @@ import { saveA } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
 import rules from '../../data/ui/rules.json';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['codex_bestiary'] as const;
 
@@ -949,7 +950,7 @@ export function besidePage(land: LayoutFile, body: LayoutFile): LayoutFile {
  * the save exists the account is otherwise Save A. A file whose body that account has not met (the elite's,
  * the lord's and the land rule's pages) is a moment the app cannot reach with it: it stays as composed.
  */
-export const bind: Binder = (elements, ctx) => {
+const bindView: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
   titleInRoom(elements);
   const entry = entryIn(elements);
@@ -960,6 +961,15 @@ export const bind: Binder = (elements, ctx) => {
   if (given !== undefined && (opened === null || (entry !== null && (given.met.includes(opened) || given.opened !== undefined) && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file, wide); return; }
   const view = shownView();
   if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file, wide);
+};
+/**
+ * The screen's binder: the view laid as above, then every stand-in of the pointed rule in the tree laid from the
+ * kit (src/ui/pointed-rule.ts: arm, star, arm mirrored in the rule's own box): last, so that what is taken from
+ * another moment's file wears it too.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindView(elements, ctx);
+  layPointedRules(elements);
 };
 
 const CHIP = 'chip ';
