@@ -3,8 +3,8 @@
 // down lanes (D1, D5, D7), a sand bank crosses the court (D2), he goes under the sand and comes up beneath
 // his crown (D3), and sand falls in disks (D4, D6), one of which D6 leaves live for D4 (l.33, l.356).
 // No number of the game is typed here: every time, length and angle is a measure of his cards in the data,
-// by its name where the data names it and by its place in the card's field where it does not (numbers.ts,
-// THE SEAM OF THE DATA).
+// by its name where the data names it in its field (numbers.ts, `named`) and by the card's key in the data's
+// view of the lords' cards where it does not (numbers.ts, `keyed`).
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
 import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
@@ -12,7 +12,7 @@ import { classOf, nameOf, timesOf } from './cards';
 import { FIRST_BEAT, SECOND_BEAT, answerable, blocks, followedBy, hold, laid, lay, layLane, moment, printLane, ridesOn, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, dist, gateAngle, head, lane, laneBox, rad, unitOf } from './geometry';
-import { PLACE, measure, named, words } from './numbers';
+import { keyed, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const PHARAOH_LAND = 4;
@@ -89,10 +89,9 @@ function travel(c: CardCtx): number | null {
  * clear seam between them.
  */
 function twinPillarSight(code: string, heading: string): LordCard {
-  // "Two 0.8 L Bolt lines, 1.40 s ... Keep 2.1 L unfilled between inner edges (LR471 (11) point 2)" (THE SEAM
-  // OF THE DATA: neither length has a name; they are the Tell's first and second).
-  const wide = measure(heading, 'Tell', 'L', PLACE.FIRST);
-  const seam = measure(heading, 'Tell', 'L', PLACE.SECOND);
+  // "Two 0.8 L Bolt lines, 1.40 s ... Keep 2.1 L unfilled between inner edges (LR471 (11) point 2)" (the card's keys `wide_L` and `seam_L`).
+  const wide = keyed(heading, 'wide_L');
+  const seam = keyed(heading, 'seam_L');
   const long = named(heading, 'Strike', 'long_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "At 0.22 s, two fixed parallel floor beams light and stay live to cutoff".
@@ -177,10 +176,9 @@ export const SEAM = 'seam';
  */
 function beneathTheCrown(code: string, heading: string): LordCard {
   const r = named(heading, 'Tell', 'radius_L');
-  // "Take a point 1.3 L ahead of the locked rider heading ... no more than 4.2 L from the Pharaoh" (THE SEAM
-  // OF THE DATA: When's two lengths have no names).
-  const ahead = measure(heading, 'When', 'L', PLACE.FIRST);
-  const most = measure(heading, 'When', 'L', PLACE.SECOND);
+  // "Take a point 1.3 L ahead of the locked rider heading ... no more than 4.2 L from the Pharaoh" (the card's keys `ahead_L` and `most_L`).
+  const ahead = keyed(heading, 'ahead_L');
+  const most = keyed(heading, 'most_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   const eruptS = named(heading, 'Keys', 'time_s');
   /** The end of the seam at this lock. */
@@ -274,9 +272,8 @@ function beneathTheCrown(code: string, heading: string): LordCard {
 function sarcophagusMouth(code: string, heading: string): LordCard {
   const r = named(heading, 'When', 'radius_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
-  // "0.50 s, Hit from 0.00 to 0.38 s" (THE SEAM OF THE DATA: the cutoff has no name; it is the Strike's
-  // second time).
-  const cutS = measure(heading, 'Strike', 's', PLACE.SECOND);
+  // "0.50 s, Hit from 0.00 to 0.38 s" (the cutoff is the card's key `cut_s`).
+  const cutS = keyed(heading, 'cut_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -303,17 +300,17 @@ function sarcophagusMouth(code: string, heading: string): LordCard {
  */
 function crossedHorizons(code: string, heading: string): LordCard {
   // "Center the crossing 1.5 L ahead of the Pharaoh. Each 1.0 L band extends across the arena at a different
-  // diagonal, 90 degrees apart" (THE SEAM OF THE DATA: the first three measures of When have no names).
-  const ahead = measure(heading, 'When', 'L', PLACE.FIRST);
-  const wide = measure(heading, 'When', 'L', PLACE.SECOND);
-  const apart = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  // diagonal, 90 degrees apart" (the card's keys `ahead_L`, `wide_L` and `apart_deg`).
+  const ahead = keyed(heading, 'ahead_L');
+  const wide = keyed(heading, 'wide_L');
+  const apart = rad(keyed(heading, 'apart_deg'));
   const from = named(heading, 'When', 'from_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "S1, 0.00 to 0.12 s: ... first stone fires; S2, 0.12 to 0.25 s: first beam stays active ...; S3, 0.25 to
   // 0.60 s: neither beam is active ...; S4, 0.60 to 0.85 s: second stone fires and its beam stays active to
-  // cutoff" (THE SEAM OF THE DATA: the first beam's end is the Strike's third time; the second's start is the
+  // cutoff" (the first beam's end is the card's key `firstEnd_s`; the second's start is the
   // Keys' named time, "At 0.00 and 0.60 s: first and second beams").
-  const firstEndS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  const firstEndS = keyed(heading, 'firstEnd_s');
   const secondAtS = named(heading, 'Keys', 'time_s');
   /** The crossing. PICK ("ahead of the Pharaoh" names no point): along his locked aim from his body's middle. */
   const crossing = (c: CardCtx): Vec => along(c.body.pos, c.own.aim, ahead);
@@ -358,17 +355,17 @@ function crossedHorizons(code: string, heading: string): LordCard {
  */
 function twoSandGlasses(code: string, heading: string): LordCard {
   const r = named(heading, 'When', 'radius_L');
-  // "each centre 2.4 L from the locked point (LR471 (11) point 4)" (THE SEAM OF THE DATA: When's second length).
-  const away = measure(heading, 'When', 'L', PLACE.SECOND);
+  // "each centre 2.4 L from the locked point (LR471 (11) point 4)" (the card's key `away_L`).
+  const away = keyed(heading, 'away_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
-  // "Near disk active 0.00 to 0.30 s; far disk 0.35 to 0.65 s" (THE SEAM OF THE DATA: the near disk's end is
-  // the Strike's second time; the far disk's start is the Keys' named time, "impacts synchronize at 0.00 and
+  // "Near disk active 0.00 to 0.30 s; far disk 0.35 to 0.65 s" (the near disk's end is the card's key
+  // `nearEnd_s`; the far disk's start is the Keys' named time, "impacts synchronize at 0.00 and
   // 0.35 s").
-  const nearEndS = measure(heading, 'Strike', 's', PLACE.SECOND);
+  const nearEndS = keyed(heading, 'nearEnd_s');
   const farAtS = named(heading, 'Keys', 'time_s');
   // "If followed by D4 the far disk remains active until 1.40 s after strike end. Otherwise it drains at
-  // strike end" (THE SEAM OF THE DATA: the Recovery's second time). The follow-up's code is the plan's word.
-  const lingerS = measure(heading, 'Recovery', 's', PLACE.SECOND);
+  // strike end" (the card's key `linger_s`). The follow-up's code is the plan's word.
+  const lingerS = keyed(heading, 'linger_s');
   const follow = /If followed by (\w+) the far disk remains active/.exec(words(heading, 'Recovery'));
   if (!follow) throw new Error(`${heading}: the Recovery names no card its far disk stays live for`);
   return {
@@ -423,16 +420,16 @@ function twoSandGlasses(code: string, heading: string): LordCard {
  */
 function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
   // "lock two 1.25 L parallel Bolt lines from the two stones with a 2.1 L clear middle corridor. Lock a second
-  // identical corridor at 90 degrees about the same point" (THE SEAM OF THE DATA: none of When's measures has
-  // a name).
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
-  const corridor = measure(heading, 'When', 'L', PLACE.SECOND);
-  const turn = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  // identical corridor at 90 degrees about the same point" (the card's keys `wide_L`,
+  // `corridor_L` and `turn_deg`).
+  const wide = keyed(heading, 'wide_L');
+  const corridor = keyed(heading, 'corridor_L');
+  const turn = rad(keyed(heading, 'turn_deg'));
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "first lock at 0.00 s, wrists turning at 0.45 s, quarter-turn midpoint during the pivot, second lock at
-  // 1.10 s, mask dip at 1.70 s" (THE SEAM OF THE DATA: the Keys' second and third times).
-  const firstEndS = measure(heading, 'Keys', 's', PLACE.SECOND);
-  const secondAtS = measure(heading, 'Keys', 's', PLACE.THIRD);
+  // 1.10 s, mask dip at 1.70 s" (the card's keys `firstEnd_s` and `secondAt_s`).
+  const firstEndS = keyed(heading, 'firstEnd_s');
+  const secondAtS = keyed(heading, 'secondAt_s');
   /** Lay the set about a point, its first corridor along `dir`. */
   const set = (c: CardCtx, card: LordCard, at: Vec, dir: number, strikeAt: number, of: number): void => {
     // "One moving tile stripe identifies the first pair and two stripes the second" (l.364): the beat each
