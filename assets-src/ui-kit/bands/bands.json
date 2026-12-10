@@ -190,8 +190,8 @@
       "from": "none"
     },
     "panel.frame": {
-      "of": "../ui-kit-hand/panel.frame/panel.frame.second.png",
-      "of_sha256": "1836e09f48cb9eed39e3e33e01cea783da6e0f8086323873919f71b65834fc36",
+      "of": "../ui-kit-hand/panel.frame/panel.frame.fourth.png",
+      "of_sha256": "d6be8fcda9e4d9ad3516214475d36cecd649f8530b1acd486ab1b971e78a5b6f",
       "size": [
         752,
         701

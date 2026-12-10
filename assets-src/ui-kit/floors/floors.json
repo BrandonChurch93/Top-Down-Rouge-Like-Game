@@ -132,8 +132,8 @@
       "left": "Not moved (KIT 112): its middle is painted, so its flat fill lies under the face and is seen only in the cut corners, a near-black on dark panels of a menu (import_save). LOOKED AT by the kit builder alone (KIT 113, Dec 7, 2026) on stills of import_save/paste_empty, the computer at 600 percent and the upright phone at 1000: nothing of the floor seen outside the frame. Its row names no band, so a reader takes the floor's inset for the band (src/ui/kit-register.ts `frameIn`): the number is not moved without the composer's keeper."
     },
     "panel.frame": {
-      "of": "../ui-kit-hand/panel.frame/panel.frame.second.png",
-      "of_sha256": "1836e09f48cb9eed39e3e33e01cea783da6e0f8086323873919f71b65834fc36",
+      "of": "../ui-kit-hand/panel.frame/panel.frame.fourth.png",
+      "of_sha256": "d6be8fcda9e4d9ad3516214475d36cecd649f8530b1acd486ab1b971e78a5b6f",
       "size": [
         752,
         701
