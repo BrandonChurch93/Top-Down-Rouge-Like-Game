@@ -385,12 +385,39 @@
     "unitInValue": "s",
     "value": 1.5
   },
+  "bolt_lit_surround": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "value": "on"
+  },
   "bolt_lit_surround_L": {
     "kind": "number",
     "parsed": true,
     "raw": "0.025 L",
     "unitInValue": "L",
     "value": 0.025
+  },
+  "bolt_tie_paint": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "grouped",
+    "value": "grouped"
+  },
+  "bolt_track_ghost_strength": {
+    "kind": "map",
+    "parsed": true,
+    "raw": "0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5",
+    "value": {
+      "LA1": 0.5,
+      "LA2": 0.5,
+      "LA3": 0.5,
+      "LA4": 0.5,
+      "LA5": 0.65,
+      "LA6": 0.5,
+      "LA7": 0.5,
+      "LA8": 0.5
+    }
   },
   "bombardier.barrel.tell_s": {
     "kind": "number",
@@ -862,6 +889,13 @@
     "raw": "200 MB",
     "unitInValue": "MB",
     "value": 200
+  },
+  "burrower_dig_cooldown_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.30 s",
+    "unitInValue": "s",
+    "value": 4.3
   },
   "burrower_soil_travel_s": {
     "kind": "number",
@@ -1354,6 +1388,12 @@
     "unitInValue": "x",
     "value": 1.5
   },
+  "crow_sweep_limit_per_block": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "One",
+    "value": 1
+  },
   "crow_sweep_pose_rate_per_s": {
     "kind": "number",
     "parsed": true,
@@ -1497,6 +1537,20 @@
     "raw": "4.00",
     "unit": "L",
     "value": 4
+  },
+  "dive_lead_cap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 L",
+    "unitInValue": "L",
+    "value": 0.6
+  },
+  "dive_lead_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20 s",
+    "unitInValue": "s",
+    "value": 0.2
   },
   "dodge_boss": {
     "cell": "0.80, 0.85, 0.86, 0.88",
@@ -5497,6 +5551,13 @@
     "raw": "1",
     "value": 1
   },
+  "rally_duration_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.00 s",
+    "unitInValue": "s",
+    "value": 3
+  },
   "rally_speed_classes_up": {
     "cell": "1, Hit",
     "kind": "number",
@@ -5536,6 +5597,13 @@
     "raw": "1.00 HP",
     "unitInValue": "HP",
     "value": 1
+  },
+  "regular_mark_min_travel_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 L",
+    "unitInValue": "L",
+    "value": 2
   },
   "relic_barding": {
     "kind": "columns",
@@ -6638,6 +6706,13 @@
     "parsed": true,
     "raw": "0.60",
     "value": 0.6
+  },
+  "split_child_offset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85 L",
+    "unitInValue": "L",
+    "value": 0.85
   },
   "splitter_children": {
     "kind": "text",

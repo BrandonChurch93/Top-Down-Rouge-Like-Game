@@ -17,7 +17,8 @@ import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar, takesPress } fro
 import { KEY_CAPS } from '../ui/cap-lines';
 import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
-import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { dangerOnBorder } from '../ui/border-danger';
+import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
@@ -57,11 +58,13 @@ import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { overRide, withPaintings } from './title-art';
-import { DisplayDoors, valuesOf } from './display-doors';
+import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
+import { HeardSession, createSoundDoor } from './sound-door';
+import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
-import { Focus, oneEach, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, takeIntent } from './inputs/intents';
 import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
@@ -86,6 +89,7 @@ import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
+import { rideFetch } from './ride-fetch';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
@@ -124,6 +128,12 @@ export interface AppGame extends Game {
    */
   laid(): string | null;
   /**
+   * The edge cues of the frame last laid (row O920): the bodies the scene cues, as the app read them for that
+   * frame, and the names of the gold markers the app laid at the border for it. Both empty where no live
+   * screen was laid. A door for the checks (tests/app/cued-page-check.mjs): it changes nothing.
+   */
+  edgeCues(): { cued: number[]; markers: string[] };
+  /**
    * The pieces of one part of the kit as they stand composed now, each with its place down the canvas and its
    * strength (the panel's own frame of a results screen that rises: kit/addenda/043). A door for the checks
    * (tests/app/way-back-check.mjs): it reads what is laid, lays nothing and changes nothing.
@@ -160,6 +170,12 @@ export interface AppGame extends Game {
   flashings(): string[];
   setFlashing(word: string): void;
   reduceMotion(): boolean;
+  /**
+   * The setting Screen shake set as a player's row sets it (the scene is told at the next drawing, by the
+   * display doors): for a maker of stills that draws a ride with the shake off (the capture's builder's ask
+   * of Dec 10, 2026, 2:00 AM MT).
+   */
+  setScreenShake(pct: number): void;
   /** The setting Guide arrows, read and set (the scene is told at the next drawing). */
   guideArrows(): boolean;
   setGuideArrows(on: boolean): void;
@@ -230,6 +246,8 @@ const S_PER_MIN = 60;
 /** The bytes of a dot of a picture held by the card: red, green, blue and its light (the door `wayBack`). */
 const BYTES_A_DOT = 4;
 const LIVE = LIVE_SCREENS;
+/** The display door of the Screen shake (src/app/display-doors.ts): its setting is read there, by the contract's member. */
+const SHAKE_DOOR = DISPLAY_DOORS.find((door) => door.member === 'setScreenShake')!;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
 /** The control of a card of the hand, by its place: the id a number key sends (src/app/inputs/intents.ts, `quick`). */
 const cardOf = (position: number): string => `card:${position}`;
@@ -286,6 +304,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const doors = createDoorways();
   // The door to the layouts (src/app/forms.ts, O1392): what is asked for is waited for where a drawing waits (`pending`).
   const forms = formsOf({ asked: (coming) => { pending.add(coming); void coming.finally(() => pending.delete(coming)); } });
+  // THE SOUND'S ENGINE IS THE PAGE'S TO MAKE (work/OWED.md O73; src/app/sound-door.ts): made over the page's audio
+  // context where the browser has one, started by the first press and by nothing before it (game-plan/SOUND.md
+  // l.216). The door reads no setting until that press, so it may stand before the core whose store it reads.
+  // What the core counts of the sitting is what the engine hears (HeardSession).
+  // The screen as it was composed last; declared here, over the core, since the core asks a pressed control's role of it (roleOf below).
+  let composed: Composed | null = null;
+  const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
+  const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const core = createCore({
     window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
     // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
@@ -298,6 +324,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A RESULTS SCREEN RISES (kit/addenda/043): counted by the same page, for the same reason (a still of
     // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
     resultsRise: !driven,
+    sounds: soundSession,
+    // The role of a pressed control among those drawn last, a binder's own rows with them (src/app/sound-signals.ts, roleAmong).
+    roleOf: (id) => roleAmong(composed?.controls ?? [], id),
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
@@ -397,7 +426,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const stick = playerStick((name) => core.store.setting(name));
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
-  let composed: Composed | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
   let stale = false;
   /**
@@ -557,6 +585,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * ride's own pictures asked beside the land, and the share its bar shows. Null where no marked press waits.
    */
   let laidNow: { laid: LayoutFile; family: Family } | null = null;
+  /** What `edgeCues` answers: made anew at each laying, empty where the screen laid is no live one. */
+  let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
   let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
   const TAKEN_KEY = 'the press taken';
 
@@ -627,7 +657,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     calmTold = on;
   };
   // Every step of a ride is told to the door to the painted world: at a level's first the next level is fetched ahead (src/app/world.ts `stepped`).
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); world.stepped(); };
+  // WHEN the menus' bytes and the level after are asked of the net is said by src/app/ride-fetch.ts (`fetches`):
+  // the bytes at the first step, the level after at the first step after they have come (O1666); with no row
+  // to bring, both at the first step.
+  const fetches = rideFetch(kit);
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
@@ -635,8 +669,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let landAsk = 0;
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
   let cutShort = false;
-  /** The ride that stands has taken its first step and the bytes of the menus' rows left were asked for (`Kit.bring`). */
-  let brought = false;
   const asksLand = (level: string, control: string | null = null): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
@@ -905,8 +937,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // of the ride" and names no ride that takes none): they are asked for from the first picture on which the
     // ride may step, its land entered (`world.entering`, the loop's own condition for a step), or at its end
     // where it ends before that. Easiest to undo: the step's count in the place of the two.
-    if (riding === null) brought = false;
-    else if (!brought && (!world.entering() || riding.run.end !== null)) { brought = true; void kit.bring?.(); }
+    if (riding === null) fetches.none();
+    else if (!world.entering() || riding.run.end !== null) fetches.due();
     if (riding === null) rideList = null;
     // A ride is on hand: the form of the plate that stands if its loop throws is asked for now, so that the
     // plate waits on no file after a fault (O1168). Nothing waits for it here.
@@ -1004,6 +1036,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tableHolds = null;
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
+    edgeCuesNow = { cued: [], markers: [] };
     if (state !== null && LIVE.includes(screen.id)) {
       // A row of slots a big body stands under is thinned so the body reads through it (src/ui/slots-thin.ts
       // `thinUnder`; the lead's ruling of Dec 5, 2026, 12:51 PM MT), before the border's markers are laid: they keep their strength.
@@ -1029,10 +1062,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // field no boss's block stands on the screen, and the border is laid from the row alone.
       const barShown = screen.id === 'boss_bar';
       const row = hudRowShare(lay, pct);
-      if (form !== null) {
-        const marker = barShown ? bossMarker(form, state, lay) : null;
-        danger.push(...entryChevrons(form, state, lay, barShown ? undefined : row), ...(marker === null ? [] : [marker]));
-      }
+      // The chevrons, the gates' marks and the boss's marker, in their order (src/ui/border-danger.ts; rows O877, O1372).
+      if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row));
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
@@ -1040,6 +1071,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const cued = cuedOf(scene as NamesCued);
       if (arrows) gold.push(...guideMarkers({ chest: chestForm, elite: elites ? form : null }, state, lay, row, cued, cut));
       if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued, chestForm, cut));
+      edgeCuesNow = { cued: [...cued], markers: gold.map((el) => el.name) };
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
@@ -1306,6 +1338,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the focus comes to it (LR363: a list longer than its box scrolls; a wheel or a drag after it moves the list freely).
     const at = id === null ? null : `${core.screen().id}/${core.screen().moment}/${id}`;
     if (at !== followed) {
+      // The ring went to another control of the screen that stood (game-plan/SOUND.md, the screens' triggers: `app.focusMove`).
+      const place = (of: string | null): string | null => (of === null ? null : of.slice(0, of.lastIndexOf('/')));
+      if (at !== null && followed !== null && place(at) === place(followed)) soundSession.app('focusMove');
       followed = at;
       // Each way the window moves (a map that moves both ways says its second in `across`: src/app/inputs/lists.ts).
       const moved = placesFor(on, scrollAt);
@@ -1369,6 +1404,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
 
   function ground(): KeyGround {
+    // A slot of Remap keys listens: the next key is the slot's (game-plan/GAME-PLAN-settings.md l.306).
+    if (listens(core)) return 'listen';
     const id = core.screen().id;
     if (core.state() !== null && LIVE.includes(id)) return 'ride';
     return HAND.includes(id) ? 'hand' : 'page';
@@ -1428,7 +1465,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     const riding = ground() === 'ride';
-    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
+    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS, core.bindings(), ground() === 'listen');
     padAim = read.aim;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
@@ -1559,6 +1596,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
 
   const onKeyDown = (e: KeyboardEvent): void => {
+    soundDoor.tap();
     if (e.repeat) { e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
     if (!core.pressed()) return;
@@ -1569,9 +1607,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
     const g = ground();
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
-    const held = keys.press(e.code);
+    const held = keys.press(e.code, core.bindings());
     const steers = g === 'ride' && held;
-    const i = keyIntent(e.code, g, e.shiftKey);
+    const i = keyIntent(e.code, g, e.shiftKey, core.bindings());
     // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
     const card = i === null ? null : liftCard(i);
     if (card !== null) lifts.press(e.code, card.id, handKey());
@@ -1619,6 +1657,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
   const onPointerDown = (e: PointerEvent): void => {
+    soundDoor.tap();
     if (!core.pressed()) return;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
@@ -1895,7 +1934,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (paused !== null) void keep(paused.state, paused.why);
   };
   /** The page hidden: only the held input goes here; the pause and the save are the watch's (src/app/save/page-hidden.ts, wired at boot). */
-  const onHide = (): void => { if (document.hidden) letGo(); };
+  const onHide = (): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); };
   let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
   const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
@@ -1904,6 +1943,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function loop(t: number): void {
     if (dead) return;
     pictureAt = t;
+    // The three volumes and Mute in background as the store holds them now (src/app/sound-door.ts): three reads a picture.
+    soundDoor.settingsMoved();
     // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
     // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
     // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
@@ -2072,6 +2113,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
     flashings: () => choicesOf('flashing'),
     setFlashing(word) { core.store.setSetting('flashing', word); },
+    setScreenShake(pct) { core.store.setSetting(SHAKE_DOOR.setting, pct); },
     guideArrows: () => core.store.guideArrows(),
     setGuideArrows(on) { core.store.setGuideArrows(on); },
     displayDoors: () => display.report((name) => core.store.setting(name)).map((door) => ({ ...door, values: valuesOf(door.setting) })),
@@ -2100,6 +2142,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),
+    edgeCues: () => ({ cued: [...edgeCuesNow.cued], markers: [...edgeCuesNow.markers] }),
     aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),

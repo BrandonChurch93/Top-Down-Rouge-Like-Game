@@ -22,10 +22,10 @@ import { describe, expect, it, vi } from 'vitest';
 import mireCut from '../../../assets-src/fx-mire/pieces/index.json';
 import mirePart from '../../../assets-src/fx-mire/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { WAITS_ON_A_LOOK, mirePartRadiusL, weaponLines } from '../../../src/world/effects/index';
+import { PACK, WAITS_ON_A_LOOK, installEffects, mirePartRadiusL, weaponLines } from '../../../src/world/effects/index';
 import { FEN_FORM, FEN_FRAME, MIRE, MIRE_AREA_CAP_SETTING, MIRE_CUT, MIRE_LOOK, MIRE_PART, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, POOL_FRAME } from '../../../src/world/effects/mire';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -174,9 +174,6 @@ describe('the Plague Mire in the weapons\' register', () => {
     expect(line().painter.dimInMark).toBe(true);
     expect(line().forms).toBeUndefined();
   });
-  it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT; 9:11 AM, 4: "plague_mire goes on the list of looks that wait, so the game draws as today")', () => {
-    expect(WAITS_ON_A_LOOK).toContain(MIRE_LOOK);
-  });
   it('TWO TAKES, ONE PART: the pool and the Fen\'s surface are cut by script (assets-src/fx-mire/cut.py) into the two frames of one part, whose radius stands for THE LARGEST POOL THE RULES CAN LAY, read by name (the Fen\'s radius and its growth by the cap of Area), all the paint of both inside it; the colours of the coded parts are the cut\'s own measures', () => {
     expect(mirePart.part).toBe(MIRE_PART);
     expect(mirePart.pack).toBe('common');
@@ -202,6 +199,56 @@ describe('the Plague Mire in the weapons\' register', () => {
     for (const form of FORMS) {
       expect(lay(pool(OPEN + 3, form, { shape: 'box' }), OPEN + 3), form).toEqual({ pics: [], parts: [] });
       expect(lay(pool(OPEN + 3, form, { size: 0 }), OPEN + 3), form).toEqual({ pics: [], parts: [] });
+    }
+  });
+});
+
+// THE PLAGUE MIRE HAS LEFT THE LIST OF LOOKS THAT WAIT, base and the Drowned Fen together (the lead's RULE 24 of
+// Dec 9, 2026, 1:08 PM MT: "(1) YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your
+// files"; "(4) ... A question of yours still open with me that lies inside your piece: your own pick stands, build
+// on it"; my record of 1:41 PM (5): "Each look leaves the list in one sha with its test and a sheet from the
+// pack, as the Falcons did"). Its two frames stand in the shared pack since the sheets builder's f7e6cb2c, and the
+// scene lists its circles among the ground looks (the clause HANDED BY THE SCENE, below). The pool stays at the
+// plan's cap (l.1211 names the Plague Mire's pools). A WORKING LOOK under the guard of the lead's fx20 (1:51 PM
+// MT), never a finished one.
+describe('the Plague Mire in the game\'s register', () => {
+  const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
+  const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, it says the word of a look held down inside a danger mark (l.1208), and it lays in every state of both forms what this file\'s clauses measure, a picture each and never the pool of code', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(MIRE_LOOK);
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    const handed = got.get(`shape|${MIRE_LOOK}|*`);
+    expect(handed).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${MIRE_LOOK}|`))).toEqual([`shape|${MIRE_LOOK}|*`]);
+    expect(handed!.pack).toBe(PACK);
+    expect((handed!.painter as { dimInMark?: boolean }).dimInMark).toBe(true);
+    for (const [what, it, now] of every) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      expect(a.laid, what).toEqual(lay(it, now, {}, packed));
+      expect(a.laid.pics.length, what).toBe(1);
+      expect(a.laid.pics[0]!.frame, what).toBe(frameOf(it.form));
+    }
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the pool and the Fen\'s surface, and no other; each as the pack\'s own script cuts it from its part', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    expect(COMMON.parts[MIRE_PART]).toBeDefined();
+    const seen = new Set<string>();
+    for (const [what, it, now] of every) {
+      const laid = lay(it, now, {}, packed);
+      for (const pic of laid.pics) {
+        seen.add(pic.frame);
+        expect(COMMON.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(COMMON.sheets[COMMON.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    expect([...seen].sort()).toEqual([POOL_FRAME, FEN_FRAME].sort());
+    for (const frame of [POOL_FRAME, FEN_FRAME]) {
+      const f = COMMON.frames[frame]!, own = FRAMES.get(frame)!;
+      expect([f.wL, f.hL, f.ax, f.ay].every((v, i) => near(v, [own.wL, own.hL, own.ax, own.ay][i]!, 1e-6)), frame).toBe(true);
     }
   });
 });

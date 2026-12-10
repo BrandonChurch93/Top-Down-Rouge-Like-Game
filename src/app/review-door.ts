@@ -65,7 +65,6 @@ import { needOf } from '../ui/own-words';
 import { kitInset } from '../ui/sheet-inset';
 import { designBox } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
-import { hasWords } from '../ui/words';
 import { packOf } from '../world/index';
 import { PACKS } from '../world/sheets/load';
 import { ROADS } from './roads';
@@ -73,13 +72,12 @@ import type { RoadScreen } from './roads';
 
 /** The word of the build's environment that opens the door, and the value that gives it (src/app/main.ts reads them). */
 export const REVIEW_WORD = 'VITE_REVIEW_COPY';
-/** The key of the line (ordered of the data builder by the lead, Dec 5, 2026, 12:06 AM MT). */
-export const REVIEW_LINE = 'menu.review.open_levels';
 /**
- * STAND-IN, until the data holds `REVIEW_LINE`: the lead's working words (12:07 AM MT), a local copy of that one
- * row, as the lead ordered at 12:06 AM MT. Where the table holds the key this is not read.
+ * The key of the line (ordered of the data builder by the lead, Dec 5, 2026, 12:06 AM MT). The text table holds
+ * it (src/data/text.json), and the line is said by the key alone: this file holds no copy of its words (row
+ * O2425; tests/app/review-line-data.test.ts).
  */
-export const REVIEW_LINE_STAND_IN = 'Review copy: every loaded level is open.';
+export const REVIEW_LINE = 'menu.review.open_levels';
 /** The name of the line's element: a built game that holds this name holds the door. */
 export const REVIEW_NAME = 'review line (the review door of the play copy, src/app/review-door.ts)';
 /** The name of the borrowed button. */
@@ -275,7 +273,7 @@ function wordsAt(file: LayoutFile, name: string, said: { text_key: string } | { 
 
 /** The Title or Main with the line (pick 3); the same file where no band holds it, or the widths' table has not come. */
 function withLine(file: LayoutFile): LayoutFile {
-  const said = hasWords(REVIEW_LINE) ? { text_key: REVIEW_LINE } : { text: REVIEW_LINE_STAND_IN };
+  const said = { text_key: REVIEW_LINE };
   return placed(file, (x, y, width) => {
     const line = wordsAt(file, REVIEW_NAME, said, 'small', x, y, width);
     return line === null ? null : [line];

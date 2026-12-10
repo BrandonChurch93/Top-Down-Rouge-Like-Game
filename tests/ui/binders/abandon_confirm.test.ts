@@ -13,6 +13,7 @@ import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFau
 import * as reducer from '../../../src/ui/binders/abandon_confirm';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 const SCREEN = 'abandon_confirm';
 const files = everyFile(SCREEN);
@@ -76,12 +77,12 @@ describe('the binder of the Abandon prompt', () => {
       bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view });
       const laid = structuredClone(file.elements);
       show(laid, view);
-      expect(elements).toEqual(laid);
+      expect(elements).toEqual(ruled(laid));
       expect(said(byKey(elements, BODY)[0]!)).toBe(words(BODY, { amount: count(view.run.kept) }));
       expect(said(named(elements, 'wallet')!)).toBe(count(view.wallet));
       const fixture = structuredClone(file.elements);
       show(fixture, a);
-      expect(boundBy(bind, SCREEN, file)).toEqual(fixture);
+      expect(boundBy(bind, SCREEN, file)).toEqual(ruled(fixture));
       expect(elements).not.toEqual(fixture);
     }
   });

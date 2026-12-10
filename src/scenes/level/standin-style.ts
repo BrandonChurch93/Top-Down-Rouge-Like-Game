@@ -11,10 +11,8 @@ export const COLOUR = {
   ground: 0x3d5a34,
   groundTuft: [0x4a6b3c, 0x35502e, 0x587a45],
   shadow: 0x0d1408,
-  // The knight's own flash at a hit, plain white as it was built (kit/addenda/047, rule 4: "The knight is not
-  // ruled here. His own flash at a hit stays as it is built until a sheet of his shows it in this colour").
-  // A foe's pulse is no colour of this file: it is the data's (kinds.ts, hitFlashColour).
-  riderFlash: 0xffffff,
+  // A hit's flash is no colour of this file: it is the data's (kinds.ts, hitFlashColour), on a foe's body
+  // (kit/addenda/047, rule 1) and on the stand-in knight's (the mapper's row O2515; table.ts, rider).
   // The rider.
   horse: 0xefe3c4,
   horseDark: 0x8a6a45,

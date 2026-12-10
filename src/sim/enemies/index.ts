@@ -26,15 +26,15 @@ import { broodsCleared } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
+import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
-import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
+import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
-import { onPost, outward, postOf } from './post';
-import type { Post } from './post';
+import { keptOut, onPost, outward, postOf, roundShare, wayPast } from './post';
+import type { Post, Round } from './post';
 import { holdSummon, inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
@@ -552,9 +552,11 @@ function roomFor(state: State, ctx: Ctx, laid: readonly Laid[]): boolean {
  *    Asked once, told as begun or cancelled, as a later warning of a card is (roomFor).
  */
 function followUp(state: State, ctx: Ctx, e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
-  const ai = aiOf(e);
   const b = bookOf(state, ctx);
-  const passes = !e.gone && ai.place !== undefined && ai.off !== 1;
+  // A body of the boss's (a giant, R89; ENEMIES-bosses.md l.612) holds no place of this module, and its bag
+  // is the boss's own: nothing of it is read or written here (ruleland.ts, "WHAT A RULE MAY NOT ASK OF A
+  // GIANT"). Its follow-up needs a free place, as a body's that holds none.
+  const passes = e.owner === 'enemies' && !e.gone && aiOf(e).place !== undefined && aiOf(e).off !== 1;
   if (!passes && placesUsed(b, e) >= b.budget) return null;
   // A cast of several (Host.cast) is one instance: all of it on the ground, one asking, one place.
   const laid = inits.map((init) => addHazard(state, init));
@@ -1313,7 +1315,10 @@ function takePush(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): v
   if (!shared.push) return;
   // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
   // a solid of the field.
-  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
+  // And, for a guard with a post, at the body it guards (row O2428; ./post.ts, roundShare).
+  const round = postOf(e) ? guarded(state, ctx, e) : null;
+  const clip = clipShare(state, e, shared.push, solids);
+  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * (round === null ? clip : Math.min(clip, roundShare(e.pos, shared.push, round)));
   e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
   delete shared.push;
 }
@@ -1403,6 +1408,21 @@ function runLane(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): vo
 }
 
 /**
+ * The body a guard with a post guards, as the round place its walk keeps out of (./post.ts, wayPast): the
+ * fight's own body (LA8-dawnreach-terrace.md l.170, the posts lie "on a square ... centred on the Hierarch";
+ * the post is written by the fight's boss alone, the contract's R73), at the distance BALANCE-feel.md l.248
+ * names for two centres ("at least `enemy_sep_factor` ... times `(body_rA + body_rB)` apart"). Null where no
+ * body of a fight stands (the warning, the body fallen).
+ */
+function guarded(state: State, ctx: Ctx, e: Enemy): Round | null {
+  const fight = state.boss;
+  if (!fight || fight.enemyId < 0 || fight.enemyId === e.id) return null;
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone) return null;
+  return { x: body.pos.x, y: body.pos.y, r: ctx.data.number('enemy_sep_factor') * (body.radius + e.radius) };
+}
+
+/**
  * A guard between its attacks (LA8-dawnreach-terrace.md l.170): "called guards do not run at the rider.
  * They take posts"; they "walk to their posts at their normal gait; a guard whose post lies within 2 L of
  * the knight waits where it is until the post is clear". On its post it stands and faces outward (l.171).
@@ -1434,7 +1454,11 @@ function toPost(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
   } else {
     // "waits where it is until the post is clear".
     if (!post.clear) return;
-    const way = wayRound(solids, e, ai, post, (post.x - was.x) / d, (post.y - was.y) / d, d);
+    // Round the body it guards (row O2428), then round a solid as in any walk.
+    const round = guarded(state, ctx, e);
+    const straight = { x: (post.x - was.x) / d, y: (post.y - was.y) / d };
+    const past = round === null ? straight : wayPast(was, post, straight.x, straight.y, d, round, ai.side);
+    const way = wayRound(solids, e, ai, post, past.x, past.y, d);
     e.pos = moveRound(solids, was.x, was.y, e.radius, way.x * reach, way.y * reach);
     ai.fx = way.x;
     ai.fy = way.y;
@@ -1951,6 +1975,13 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
       const ai = aiOf(child);
       ai.parent = of;
+      // A body born of another body carries no coin (ENEMIES-behaviours.md l.369, of a Summoner's summons:
+      // "give no independent experience or loot"; l.343, of a Small Child; ENEMIES-elites.md l.21, of an
+      // elite's: "zero experience, zero gold, zero chest"): it pays none at its death (paysNothing), so it
+      // shows none while it lives. The lead's order en1 of Dec 9, 2026, 6:18 AM MT: the flag is cleared here,
+      // after the birth, and the birth's draw on the coins' stream stands as every body's of the waves does
+      // (enemies.spawn), so that no later draw of a run is moved.
+      child.carriesGold = false;
       if (small) {
         // A Small Child (l.343): the class it is given, Walk, Graze on touch only, no experience, no coin.
         const size = small.hpClass.toLowerCase();
@@ -1960,7 +1991,6 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.radius = ctx.data.number(`enemy_${size}_body_radius_L` as SettingName);
         child.hurtRadius = ctx.data.number(`enemy_${size}_hurt_radius_L` as SettingName);
         child.contactClass = 'Graze';
-        child.carriesGold = false;
         ai.small = 1;
         // The tier of the brood (./splitter.ts, childClassOf): the child of a tougher body carries the word.
         if (small.tough) markTougher(child);
@@ -2064,8 +2094,14 @@ function paysNothing(e: Enemy): boolean {
  * (Host.hurt, with `died`: its hand plays the cards of a death, as for a kill).
  * PICK (ENEMIES-behaviours.md l.59, "On health reaching zero ... drop the regular's ordinary class experience
  * gem at its feet"; l.283 says "not a rider kill" of the Sapper itself and nothing of the bodies its blast
- * kills): such a body leaves what the Sapper leaves, its gems and its coins where it fell and an elite its
- * chest, with no credit of a kill: no event of a kill is sent, no count of the run's kills rises.
+ * kills): such a body leaves what the Sapper leaves, its gems and its coins where it fell, with no credit
+ * of a kill: no event of a kill is sent, no count of the run's kills rises (the lead's word en22 of Dec 9,
+ * 2026, 8:59 PM MT: the pick stands).
+ * An elite so felled leaves nothing (ENEMIES-elites.md l.21, "Only an actual rider kill drops the elite's
+ * reward: one upgrade chest ..., plus elite experience and `pouch` gold"; the lead's ruling en22: "an elite
+ * felled by anything but the rider leaves none of the chest, the elite experience and the pouch gold"): the
+ * field's drop is not asked for it (an elite's is its elite gem and its pouch, src/sim/field, drop), nor
+ * the chest.
  */
 function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   if (e.gone) return;
@@ -2077,10 +2113,7 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
     cinderFall(state, ctx, hostOf(state, ctx), e);
     rulesDied(state, ctx, hostOf(state, ctx), e);
   }
-  if (!paysNothing(e)) {
-    ctx.modules.field.drop(state, ctx, e, false);
-    if (isElite(e)) ctx.modules.chests.drop(state, ctx, { x: e.pos.x, y: e.pos.y }, 'elite');
-  }
+  if (!paysNothing(e) && !isElite(e)) ctx.modules.field.drop(state, ctx, e, false);
   noteDeparture(state, e, false, null);
 }
 
@@ -2089,7 +2122,7 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
  * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
  * strike or a recovery is anchored and is not moved. A body under the soil is no body of the crowd.
  */
-function separate(ctx: Ctx, all: Enemy[], tick: number): void {
+function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   // PICK (ENEMIES-behaviours.md l.462, "Underground, body has no contact and ordinary hits miss", says it of
   // the rider's touch and of hits and names no crowd; BALANCE-feel.md l.248 names "enemy centres"): a
   // Burrower under the soil is out of the separation both ways, neither pushed by the bodies above it nor
@@ -2179,7 +2212,10 @@ function separate(ctx: Ctx, all: Enemy[], tick: number): void {
     // or a carry of the rider's is not this step and moves it as on any tick.
     if (pausedAt(e, tick)) continue;
     const k = Math.min(len, most) / len;
-    e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
+    const to = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
+    // A guard on the way to its post is not pushed into the body it guards (row O2428; ./post.ts, keptOut).
+    const round = post ? guarded(state, ctx, e) : null;
+    e.pos = round === null ? to : keptOut(e.pos, to, round);
   }
 }
 
@@ -2301,7 +2337,7 @@ export const enemies: EnemiesModule = {
       });
       pack = null;
       const mine = all.filter((e) => !e.gone);
-      separate(ctx, mine, tick);
+      separate(state, ctx, mine, tick);
       holdGap(state, ctx, mine);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.
@@ -2328,6 +2364,8 @@ export const enemies: EnemiesModule = {
         broodsCleared(state);
         blastsCleared(state);
       }
+      // The arena's other boundary, the fight's end (l.517; landrule.ts, arenaOver): what its giant left goes.
+      else if (arenaOver(state)) effectsCleared(state);
       // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
       shotsNoted(state, 'move');
     } finally {
@@ -2364,7 +2402,14 @@ export const enemies: EnemiesModule = {
       // has the Plunderer leave a field with walls by a gate alone, "never through a wall or merely out of
       // view ... no disappearance short of it", and his gate may lie farther off than that margin): a
       // Plunderer between walls is not taken by the far removal. To undo: `gateRunner(state, e)` here.
-      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || pastEdge(state, e.pos, e.radius) <= margin) {
+      // And on any field (l.29, "Do not cull ... a Plunderer in its own escape sequence"; row O2466): a
+      // runner whose escape has begun (plunderer.ts, escaping) is not culled: on the Open Field it leaves
+      // by its escape alone, off the camera when its clock is over (l.488, "no disappearance short of it").
+      // PICK (ENEMIES-behaviours.md l.29 goes on, "Never discard a chest elite: ... re-enter it", which is
+      // no cull): an elite's coming back to the spawn edge stands as it was for an elite of that role in
+      // its escape on the Open Field. To undo: `!isElite(e)` here.
+      const spared = escaping(e) && !isElite(e);
+      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || spared || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
         continue;
       }
@@ -2549,6 +2594,11 @@ export const enemies: EnemiesModule = {
     // it go.
     dies(state, ctx, e, weapon);
     leave(state, ctx, e);
+    // A middle boss's death is its fight's end, an arena's boundary (ENEMIES-behaviours.md l.517; landrule.ts,
+    // arenaOver): the boss ends the fight inside this very hit (it asks this kill and writes `state.boss`
+    // null), so no tick of the rules reads its stage 'dying' or 'dead', and what the giant left goes here.
+    // Before the death's own Cinder Fall, which is laid after the boundary and stands.
+    if (e.owner === 'boss') effectsCleared(state);
     // Cinder Fall (l.583): "On an actual lethal hit ... once per corpse at its final feet", after the body
     // let go of what was its own; a removal never comes this way.
     cinderFall(state, ctx, hostOf(state, ctx), e);
@@ -2589,7 +2639,12 @@ export const enemies: EnemiesModule = {
     if (how === 'withdrawn' && elites.plays(e)) aiOf(e).left = eliteBagOf(e, 0).left.slice();
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
     // of a kill. Every other way leaves nothing.
-    if (how === 'clearedOnScreen' && !isPart(e)) ctx.modules.field.drop(state, ctx, e, false);
+    // And a body that pays nothing at its own end leaves nothing at a clearing either (the lead's ruling of
+    // Dec 9, 2026, 12:24 PM MT, row O2307; ENEMIES-elites.md l.69, "summoned hounds are cleared by the arena
+    // boundary with no drops"; ENEMIES-behaviours.md l.59, "no-drop children, summons and fight helpers are
+    // not ordinary wave bodies", l.343, l.369; BALANCE-build.md l.126, "no helper or no-loot child drops";
+    // ENEMIES-bosses.md l.67 speaks of "every ordinary enemy"): the one question the kill and the fall ask.
+    if (how === 'clearedOnScreen' && !isPart(e) && !paysNothing(e)) ctx.modules.field.drop(state, ctx, e, false);
     // No kill: the record says so (the far removal comes this way too).
     noteDeparture(state, e, false, null);
   },

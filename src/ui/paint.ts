@@ -34,7 +34,7 @@
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
-import { artSize } from './art-size';
+import { artSprite } from './art-fill';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -168,6 +168,8 @@ export interface Kit {
    */
   short?(): Promise<void>;
   bring?(): Promise<void>;
+  /** The rows left whose bytes `bring` would ask for now, in its order: none where no row was skipped, each has come, or the loader keeps no bytes. Absent on a kit that tells none. */
+  toBring?(): readonly string[];
   /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
   lacks?(addresses: readonly string[]): string[];
   /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
@@ -577,10 +579,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (queue === null) { begin(); next(); }
     return round;
   };
+  /** The rows `bring` asks for now (`Kit.toBring`): those skipped by the cut that are neither held, on their way nor failed. */
+  const toBring = (): string[] => io === null || io.keep === undefined ? [] : skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
   const bring = (): Promise<void> => {
     if (io === null || io.keep === undefined) return Promise.resolve();
     const keep = (address: string): Promise<void> => io.keep!(address).catch(() => undefined);
-    const list = skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
+    const list = toBring();
     return new Promise<void>((done) => {
       let flying = 0;
       let reachedOf = 0;
@@ -754,7 +758,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -1903,11 +1907,8 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
-    const drawn = new Sprite(texture);
-    const size = artSize(item.rect, texture);
+    const drawn = artSprite(texture, item.rect, art.fit === 'cover');
     drawn.label = art.address;
-    drawn.setSize(size.width, size.height);
-    drawn.position.set(item.rect.x + (item.rect.width - drawn.width) / 2, item.rect.y + (item.rect.height - drawn.height) / 2);
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
     drawn.tint = (level << 16) | (level << 8) | level;

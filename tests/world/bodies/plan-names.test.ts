@@ -6,7 +6,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber, settingWord, settings } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
-import { LINES_IN_DATA, lineColour, lineInData, lineNumber, veteranRing } from '../../../src/world/bodies/plan';
+import { LINES_IN_DATA, edgeAndShadow, lineColour, lineInData, lineNumber, veteranRing } from '../../../src/world/bodies/plan';
 import kept from '../../../src/world/bodies/plan-lines.json';
 import { BODY_TEST_LIMIT_MS } from './limit';
 
@@ -34,5 +34,16 @@ describe('the plan\'s values by the data\'s names', () => {
       if (typeof line.value === 'number') expect(settingNumber(name as SettingName), name).toBe(line.value);
       else expect(settingWord(name as SettingName).toLowerCase(), name).toBe(line.value.toLowerCase());
     }
+  });
+  // The data's painter's list of Dec 9, 2026, 3:31 PM MT (pipeline/settings-untested.mjs): `edge_dark_outside_max_L`
+  // (game-plan/BALANCE-feel.md l.214) is kept in plan-lines.json and no painter reads it: the dark laid outside a
+  // body is `edge_dark_L` less `edge_dark_inside_L` (plan.ts, edgeAndShadow). Held here: that share is no more than
+  // the plan's most. The list's other two are held through a table: `hold_shift_min_px` by clip.test.ts ("holds
+  // nothing still"), `veteran_ring_dark_rgb` by hit-colour.test.ts and painter.test.ts (veteranRing().darkRgb).
+  it('lays no more dark outside a body than the plan\'s most, by the plan\'s own name', () => {
+    const most = lineNumber('edge_dark_outside_max_L');
+    expect(most).toBe(kept.values.edge_dark_outside_max_L.value);
+    expect(edgeAndShadow().darkOutsideL).toBeGreaterThan(0);
+    expect(edgeAndShadow().darkOutsideL).toBeLessThanOrEqual(most);
   });
 });

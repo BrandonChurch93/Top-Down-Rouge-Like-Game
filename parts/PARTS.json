@@ -236,8 +236,8 @@
       ],
       "parts": 85,
       "by_state": {
-        "built": 32,
-        "stand-in": 53
+        "built": 36,
+        "stand-in": 49
       }
     },
     {
@@ -271,8 +271,8 @@
       ],
       "parts": 151,
       "by_state": {
-        "built": 23,
-        "stand-in": 128
+        "built": 25,
+        "stand-in": 126
       }
     },
     {
@@ -285,8 +285,8 @@
       ],
       "parts": 147,
       "by_state": {
-        "built": 113,
-        "stand-in": 34
+        "built": 115,
+        "stand-in": 32
       }
     },
     {
@@ -375,8 +375,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 290,
-      "stand-in": 2009,
+      "built": 298,
+      "stand-in": 2001,
       "fallback": 11
     }
   },
@@ -659,7 +659,7 @@
     {"id":"frost_horn","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"greatsword","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"iron_bulwark","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
-    {"id":"iron_snares","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"iron_snares","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"knight_lance","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"longbow","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"plague_mire","kind":"weapon","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -692,7 +692,7 @@
     {"id":"comet_flail","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"frostfire_maelstrom","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"stormward_snares","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"the_wild_hunt","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"the_wild_hunt","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"unbroken_charge","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"blight_curse","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"censer","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
@@ -701,7 +701,7 @@
     {"id":"frost_horn","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"greatsword","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"iron_bulwark","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
-    {"id":"iron_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"iron_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"knight_lance","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"longbow","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"plague_mire","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -734,7 +734,7 @@
     {"id":"comet_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"frostfire_maelstrom","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"stormward_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"the_wild_hunt","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"the_wild_hunt","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"unbroken_charge","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"relic_whetstone","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"relic_barding","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -881,7 +881,7 @@
     {"id":"defeat","kind":"screen","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"title","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"main_menu","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
-    {"id":"resume_panel","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"resume_panel","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"abandon_confirm","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"settings","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"remap_keys","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
@@ -897,7 +897,7 @@
     {"id":"refund_confirm","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"upgrades","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"stable","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
-    {"id":"codex_armoury","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"codex_armoury","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"codex_bestiary","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"codex_achievements","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"mount_won","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
@@ -1264,8 +1264,8 @@
     {"id":"marks.tick","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.cross","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"marks.warning","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
-    {"id":"marks.plus","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"marks.arrow","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"marks.plus","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
+    {"id":"marks.arrow","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.lord_crown","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.boss_skull","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.found_mark","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
@@ -1304,23 +1304,23 @@
     {"id":"achievement_medals.achievement_unbroken_oath","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"level.ground","kind":"scene_stand_in","row":"ground","unit":"land-1","state":"fallback","file":null,"hash":null},
     {"id":"level.rider","kind":"scene_stand_in","row":"rider","unit":"rider","state":"fallback","file":null,"hash":null,"sample":true},
-    {"id":"level.enemy","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
-    {"id":"level.enemy.form","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.enemy","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
+    {"id":"level.enemy.form","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
     {"id":"level.enemy.health","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
-    {"id":"level.enemy.flash","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null},
-    {"id":"level.elite.going","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.enemy.flash","kind":"scene_stand_in","row":"look","unit":"sample","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
+    {"id":"level.elite.going","kind":"scene_stand_in","row":"bodies","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
     {"id":"level.hazard","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.warning","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.arena","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.shot","kind":"scene_stand_in","row":"bodies","unit":"game","state":"fallback","file":null,"hash":null},
-    {"id":"level.gem","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"level.coin","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"level.pickup","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"level.chest","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"level.gem","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
+    {"id":"level.coin","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
+    {"id":"level.pickup","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
+    {"id":"level.chest","kind":"scene_stand_in","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
     {"id":"level.solid.small","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.solid.medium","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"level.solid.long","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
-    {"id":"level.prop","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null},
+    {"id":"level.prop","kind":"scene_stand_in","row":"ground","unit":"game","state":"stand-in","file":null,"hash":null,"by_land":{"LA1":"fallback"}},
     {"id":"level.weapon.trace","kind":"scene_stand_in","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"level.weapon.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},
     {"id":"level.guard.spark","kind":"scene_stand_in","row":"look","unit":"sample","state":"fallback","file":null,"hash":null},

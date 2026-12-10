@@ -40,7 +40,7 @@ describe('the beats of a mark that is a preview first (events.ts: preview, then 
     warn(f);
     const body = lordBody(f);
     const from = f.ctx.events.length;
-    const look = (ids: number[]) => marksOf(f.state, ids, 'x', [], () => 'named by its code');
+    const look = (ids: number[]) => marksOf(f.state, ids, 'x', undefined, [], () => 'named by its code');
     const h = previewed(f, 910, 'tell');
     const none = look([]);
     const shown = look([910]);
@@ -72,7 +72,7 @@ describe('the beats of a mark that is a preview first (events.ts: preview, then 
     warn(f);
     const body = lordBody(f);
     const from = f.ctx.events.length;
-    const look = (ids: number[]) => marksOf(f.state, ids, 'x', [], () => 'named by its code');
+    const look = (ids: number[]) => marksOf(f.state, ids, 'x', undefined, [], () => 'named by its code');
     const h = previewed(f, 911, 'tell');
     const shown = look([911]);
     sayMarks(f.state, f.ctx, body, look([]), shown, false);
@@ -86,7 +86,7 @@ describe('the beats of a mark that is a preview first (events.ts: preview, then 
     warn(f);
     const body = lordBody(f);
     const from = f.ctx.events.length;
-    const look = (ids: number[]) => marksOf(f.state, ids, 'x', [], () => 'named by its code');
+    const look = (ids: number[]) => marksOf(f.state, ids, 'x', undefined, [], () => 'named by its code');
     const h = previewed(f, 912, 'tell');
     const shown = look([912]);
     sayMarks(f.state, f.ctx, body, look([]), shown, false);
@@ -108,7 +108,7 @@ describe('the beats of a mark that is a preview first (events.ts: preview, then 
     warn(f);
     const body = lordBody(f);
     const from = f.ctx.events.length;
-    const look = (ids: number[]) => marksOf(f.state, ids, 'x', [], () => 'named by its code');
+    const look = (ids: number[]) => marksOf(f.state, ids, 'x', undefined, [], () => 'named by its code');
     const h = previewed(f, 914, 'tell');
     delete h.mark!.preview;
     const told = look([914]);

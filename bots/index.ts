@@ -14,3 +14,4 @@ export * from './table';
 export * from './command';
 export * from './record';
 export * from './levels-ride';
+export * from './main-held';

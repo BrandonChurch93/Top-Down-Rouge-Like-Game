@@ -198,6 +198,19 @@ export function gateRunner(state: State, e: Enemy): boolean {
   return e.role === ROLE && tierOf(e) !== null && wallsOf(state) !== null;
 }
 
+/**
+ * True for a Plunderer in its own escape sequence (ENEMIES-behaviours.md l.29, "Do not cull an active
+ * edge-cued attack or a Plunderer in its own escape sequence"): the far removal leaves it on any field.
+ * PICK (ENEMIES-behaviours.md l.29 names the sequence and not its first tick; l.488, "Start
+ * `gold_runner_escape_s` ... on first visible entry. Do not escape before that clock expires ... no
+ * disappearance short of it"; BALANCE.md l.197, "flees, escapes after 20 s off screen"): the sequence runs
+ * from the tick the escape's clock starts, the tick the body is first seen, to its escape; a runner that
+ * was never seen is in none. To undo: read `clockOver` here for `seenAt`, with the state and the ctx.
+ */
+export function escaping(e: Enemy): boolean {
+  return e.role === ROLE && tierOf(e) !== null && playOf(e).seenAt >= 0;
+}
+
 function clockOver(state: State, ctx: Ctx, play: Play): boolean {
   return play.seenAt >= 0 && state.clock.tick >= play.seenAt + ctx.ticks(ctx.data.number('gold_runner_escape_s'));
 }

@@ -1,0 +1,391 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la6-giant-iron-juggernaut/keys/move-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/move-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/move-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/move-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/move-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/move-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/move-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/move-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/move-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_move.png",
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/entry-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/entry-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/entry-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/entry-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/entry-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/entry-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/entry-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/entry-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/entry-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_entry.png",
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/rest-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_rest.png",
+   "sha256": "12b9bdfe9fe105c73a3ab49632f99ded2f5547742ea0a5f670a646d5000dc040"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/rest-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_rest.png",
+   "sha256": "12b9bdfe9fe105c73a3ab49632f99ded2f5547742ea0a5f670a646d5000dc040"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/rest-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_rest.png",
+   "sha256": "12b9bdfe9fe105c73a3ab49632f99ded2f5547742ea0a5f670a646d5000dc040"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/rest-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_rest.png",
+   "sha256": "12b9bdfe9fe105c73a3ab49632f99ded2f5547742ea0a5f670a646d5000dc040"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/rest-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_rest.png",
+   "sha256": "12b9bdfe9fe105c73a3ab49632f99ded2f5547742ea0a5f670a646d5000dc040"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/rest-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_rest.png",
+   "sha256": "12b9bdfe9fe105c73a3ab49632f99ded2f5547742ea0a5f670a646d5000dc040"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/open-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_opening.png",
+   "sha256": "28c437455703a2ac339f11c965ac7eea125f1677186f3107fde74d6fe7235ed2"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/open-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_opening.png",
+   "sha256": "28c437455703a2ac339f11c965ac7eea125f1677186f3107fde74d6fe7235ed2"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/open-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_opening.png",
+   "sha256": "28c437455703a2ac339f11c965ac7eea125f1677186f3107fde74d6fe7235ed2"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/open-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_opening.png",
+   "sha256": "28c437455703a2ac339f11c965ac7eea125f1677186f3107fde74d6fe7235ed2"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/open-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_opening.png",
+   "sha256": "28c437455703a2ac339f11c965ac7eea125f1677186f3107fde74d6fe7235ed2"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/open-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_opening.png",
+   "sha256": "28c437455703a2ac339f11c965ac7eea125f1677186f3107fde74d6fe7235ed2"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/flinch-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_flinch.png",
+   "sha256": "998a17ac4bad87127f68ced3242639b91b8066c204b4b0eb0107ae4a8e128bcc"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/flinch-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_flinch.png",
+   "sha256": "998a17ac4bad87127f68ced3242639b91b8066c204b4b0eb0107ae4a8e128bcc"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/flinch-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_flinch.png",
+   "sha256": "998a17ac4bad87127f68ced3242639b91b8066c204b4b0eb0107ae4a8e128bcc"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/flinch-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_flinch.png",
+   "sha256": "998a17ac4bad87127f68ced3242639b91b8066c204b4b0eb0107ae4a8e128bcc"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/flinch-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_flinch.png",
+   "sha256": "998a17ac4bad87127f68ced3242639b91b8066c204b4b0eb0107ae4a8e128bcc"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/flinch-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_flinch.png",
+   "sha256": "998a17ac4bad87127f68ced3242639b91b8066c204b4b0eb0107ae4a8e128bcc"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-tell-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-tell-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-tell-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-tell-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-tell-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-tell-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-tell-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-tell-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-tell-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramtell.png",
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-strike-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramstrike.png",
+   "sha256": "3a5bd7a4b60e0add32bff2ea16914f76458147e7ac7fbc65d7bd670c153140a4"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-strike-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramstrike.png",
+   "sha256": "3a5bd7a4b60e0add32bff2ea16914f76458147e7ac7fbc65d7bd670c153140a4"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-strike-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramstrike.png",
+   "sha256": "3a5bd7a4b60e0add32bff2ea16914f76458147e7ac7fbc65d7bd670c153140a4"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-strike-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramstrike.png",
+   "sha256": "3a5bd7a4b60e0add32bff2ea16914f76458147e7ac7fbc65d7bd670c153140a4"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-strike-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramstrike.png",
+   "sha256": "3a5bd7a4b60e0add32bff2ea16914f76458147e7ac7fbc65d7bd670c153140a4"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-strike-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramstrike.png",
+   "sha256": "3a5bd7a4b60e0add32bff2ea16914f76458147e7ac7fbc65d7bd670c153140a4"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-recovery-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-recovery-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-recovery-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-recovery-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-recovery-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-recovery-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/ram-recovery-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/ram-recovery-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/ram-recovery-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_ramrecovery.png",
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-tell-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertella.png",
+   "sha256": "844c82ce689653a30a9d1a4122831cc9b405ab342b16f20d0b667d3aec2ef568"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-tell-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertella.png",
+   "sha256": "844c82ce689653a30a9d1a4122831cc9b405ab342b16f20d0b667d3aec2ef568"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-tell-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertella.png",
+   "sha256": "844c82ce689653a30a9d1a4122831cc9b405ab342b16f20d0b667d3aec2ef568"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-tell-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertella.png",
+   "sha256": "844c82ce689653a30a9d1a4122831cc9b405ab342b16f20d0b667d3aec2ef568"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-tell-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertella.png",
+   "sha256": "844c82ce689653a30a9d1a4122831cc9b405ab342b16f20d0b667d3aec2ef568"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-tell-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertella.png",
+   "sha256": "844c82ce689653a30a9d1a4122831cc9b405ab342b16f20d0b667d3aec2ef568"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-tell-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertellb.png",
+   "sha256": "eda34c9e25ee33a79c6ac96beec106026b91ca59f0160ec38b90fd484fe23501"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-tell-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertellb.png",
+   "sha256": "eda34c9e25ee33a79c6ac96beec106026b91ca59f0160ec38b90fd484fe23501"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-tell-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertellb.png",
+   "sha256": "eda34c9e25ee33a79c6ac96beec106026b91ca59f0160ec38b90fd484fe23501"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-tell-4.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertellb.png",
+   "sha256": "eda34c9e25ee33a79c6ac96beec106026b91ca59f0160ec38b90fd484fe23501"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-tell-4.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertellb.png",
+   "sha256": "eda34c9e25ee33a79c6ac96beec106026b91ca59f0160ec38b90fd484fe23501"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-tell-4.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakertellb.png",
+   "sha256": "eda34c9e25ee33a79c6ac96beec106026b91ca59f0160ec38b90fd484fe23501"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-strike-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerstrike.png",
+   "sha256": "3f3b928ff4bf75bcc54de19576a13ae92ddc8fae2d5c4a6052f38b6df923df68"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-strike-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerstrike.png",
+   "sha256": "3f3b928ff4bf75bcc54de19576a13ae92ddc8fae2d5c4a6052f38b6df923df68"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-strike-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerstrike.png",
+   "sha256": "3f3b928ff4bf75bcc54de19576a13ae92ddc8fae2d5c4a6052f38b6df923df68"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-strike-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerstrike.png",
+   "sha256": "3f3b928ff4bf75bcc54de19576a13ae92ddc8fae2d5c4a6052f38b6df923df68"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-strike-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerstrike.png",
+   "sha256": "3f3b928ff4bf75bcc54de19576a13ae92ddc8fae2d5c4a6052f38b6df923df68"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-strike-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerstrike.png",
+   "sha256": "3f3b928ff4bf75bcc54de19576a13ae92ddc8fae2d5c4a6052f38b6df923df68"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-recovery-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-recovery-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-recovery-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-recovery-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-recovery-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-recovery-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/breaker-recovery-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/breaker-recovery-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/breaker-recovery-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_breakerrecovery.png",
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/death-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/death-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/death-1.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/death-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/death-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/death-2.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/keys/death-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/edge/death-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  },
+  "assets-src/body-la6-giant-iron-juggernaut/flash/death-3.png": {
+   "original": "assets-src/body-la6-giant-iron-juggernaut/original/t1_death.png",
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd"
+  }
+ }
+}

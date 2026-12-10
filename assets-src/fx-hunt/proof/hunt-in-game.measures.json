@@ -1,0 +1,7121 @@
+{
+ "main": "988badfc",
+ "head": "2c680ff1",
+ "pages": {
+  "with": {
+   "la1-1-phoneUpright": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": false,
+    "made": "Dec 9, 2026, 2:59 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-1-wide": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": false,
+    "made": "Dec 9, 2026, 2:58 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-phoneUpright": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": false,
+    "made": "Dec 9, 2026, 3:00 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-wide": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": false,
+    "made": "Dec 9, 2026, 2:58 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   }
+  },
+  "without": {
+   "la1-1-phoneUpright": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": true,
+    "made": "Dec 9, 2026, 3:07 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-1-wide": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": true,
+    "made": "Dec 9, 2026, 3:06 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-phoneUpright": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": true,
+    "made": "Dec 9, 2026, 3:07 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   },
+   "la1-5-wide": {
+    "commit": "2c680ff135fb1332eb4d0f93a79a08f3b7d7ab0c",
+    "dirty": true,
+    "made": "Dec 9, 2026, 3:06 PM MT",
+    "browser": "159.0.8154.6",
+    "drawing": "software (SwiftShader)"
+   }
+  }
+ },
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "named": {
+  "height": 0.38,
+  "low": 1.0,
+  "strikeLow": 0.5,
+  "falconSolid": 107041,
+  "falconPartRadiusPx": 337.75,
+  "arrowRadiusL": 0.12,
+  "arrowWL": 0.96,
+  "arrowHL": 0.208,
+  "arrowAx": 0.8875,
+  "arrowSolid": 17406,
+  "arrowPartRadiusPx": 60
+ },
+ "seen": 24,
+ "leaves": [
+  {
+   "file": "Dusk Knight - The Wild Hunt in the game, a working look, the darkest floor, upright phone - main 988badfc - 3390x1806.jpg",
+   "bytes": 2820440,
+   "quality": 90,
+   "size": [
+    3390,
+    1806
+   ],
+   "cells": 18,
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "floorLight": [
+    115.3672,
+    128.67559999999997
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Wild Hunt in the game, a working look, the darkest floor, computer - main 988badfc - 3390x1806.jpg",
+   "bytes": 2901712,
+   "quality": 89,
+   "size": [
+    3390,
+    1806
+   ],
+   "cells": 18,
+   "level": "LA1.1",
+   "window": "wide",
+   "floorLight": [
+    119.79299999999999,
+    138.03
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Wild Hunt in the game, a working look, the palest paving, upright phone - main 988badfc - 3390x1806.jpg",
+   "bytes": 2819391,
+   "quality": 89,
+   "size": [
+    3390,
+    1806
+   ],
+   "cells": 18,
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "floorLight": [
+    124.132,
+    147.8362
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Wild Hunt in the game, a working look, the palest paving, computer - main 988badfc - 3390x1806.jpg",
+   "bytes": 2942306,
+   "quality": 87,
+   "size": [
+    3390,
+    1806
+   ],
+   "cells": 18,
+   "level": "LA1.5",
+   "window": "wide",
+   "floorLight": [
+    124.6245,
+    141.51819999999998
+   ]
+  }
+ ],
+ "covered": {
+  "phoneUpright": [
+   0,
+   36
+  ],
+  "wide": [
+   0,
+   36
+  ]
+ },
+ "offsets": {
+  "the arrow": {
+   "pictures": 48,
+   "worstPx": 3.1276736764630466,
+   "meanPx": 0.6130304477628099
+  },
+  "the falcon": {
+   "pictures": 24,
+   "worstPx": 19.18719831115752,
+   "meanPx": 3.748605167589503
+  }
+ },
+ "fewestPxUnlikeTheTwin": 1263,
+ "cells": [
+  {
+   "file": "la1-1-phoneUpright-fusion-alone-0-arrow-2nd.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 696,
+   "tick": 676,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "d7ec62ee6c8023aeeed07801e57cfa361f5d5464959051492b1da51de59bfb8a",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    290,
+    1062,
+    560,
+    440
+   ],
+   "place": [
+    279.97298612931115,
+    219.72767878279114
+   ],
+   "knight": [
+    301.0504704389392,
+    145.8936086955498
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.8832038733447853,
+    "stepL": 0.26666666666666644,
+    "flown": 2,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 84,
+    "firstStep": 695,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -3.5478573743875486,
+     "y": 2.7265986156151696,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": -3.6997134862466834,
+    "y": 2.7555877283368115
+   },
+   "cellSha256": "8afb8844bfe27dc28fe522825df1dde6f727b664f411a0796cec4d0a47cbc99a",
+   "pixelsSha256": "fb147fc5b4c80933fa025b27b0a4603c46765eaaa816c1b7904a272c99b8efd5",
+   "twinPixelsSha256": "c7c4637ba42672a53e620f554735fa1da32799318bc9bb36ff6daa39a956425e",
+   "differPx": 6694,
+   "laidPx": 5991,
+   "measured": {
+    "wanted": [
+     279.97298612931115,
+     219.72767878279114
+    ],
+    "way": 1.8832038733447853,
+    "pointAheadPx": 13.887603680981114,
+    "inBox": 2998,
+    "arrowSolidPx": 1151.2405760000004,
+    "offset": [
+     -0.021839219297566714,
+     -0.23103503202757836
+    ],
+    "offsetPx": 0.23206494246979953,
+    "read": true
+   },
+   "floorLight": 124.98899999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-alone-1-arrow-third.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 705,
+   "tick": 685,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "faaab139988c574471faa8b7df42d6fd347d4f9d8c144d69bf200544f294e792",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    188,
+    1430,
+    560,
+    440
+   ],
+   "place": [
+    279.7063904557343,
+    220.1697775732896
+   ],
+   "knight": [
+    401.73704298729933,
+    -221.96961977153023
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.883346139052136,
+    "stepL": 0.2666666666666668,
+    "flown": 11,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 84,
+    "firstStep": 695,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -3.4905027652777862,
+     "y": 2.145061196339421,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": -4.437657518030021,
+    "y": 5.03932120701073
+   },
+   "cellSha256": "d8f24f2eb759f68737004a9cd2be2509d3f9c2f607dc24c57c7c8ef84551d94d",
+   "pixelsSha256": "af32cc5460893d95cc0338d1e93c0602ecf04b66eb0861019680fe2951e89a42",
+   "twinPixelsSha256": "5bf69af23b7c7ee4a068f8d0c3e2e26e31df43d66c5e8be36d6dc750445ce9d2",
+   "differPx": 6967,
+   "laidPx": 4132,
+   "measured": {
+    "wanted": [
+     279.7063904557343,
+     220.1697775732896
+    ],
+    "way": 1.883346139052136,
+    "pointAheadPx": 13.887603680981114,
+    "inBox": 2929,
+    "arrowSolidPx": 1151.2405760000004,
+    "offset": [
+     -0.21727553713431647,
+     -0.26414322524051315
+    ],
+    "offsetPx": 0.3420238332009426,
+    "read": true
+   },
+   "floorLight": 125.2524
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-alone-2-arrow-2thirds.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 715,
+   "tick": 695,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "6e540027af7137ff1d0d8dd033fbf258d8eb5c5c36efbcdbf2a9d6b83d0e9211",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    83,
+    1816,
+    560,
+    440
+   ],
+   "place": [
+    279.80882796320077,
+    220.0823523324334
+   ],
+   "knight": [
+    507.277567170598,
+    -608.9654531187334
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.883346139052136,
+    "stepL": 0.2666666666666668,
+    "flown": 21,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 84,
+    "firstStep": 695,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -3.494706270298325,
+     "y": 1.6814009922763522,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": -5.257619955220295,
+    "y": 7.576794894107426
+   },
+   "cellSha256": "11e08ab21ca8b354cd0a0e55fb9d910000273f4d5e616a4317503c1471f4751d",
+   "pixelsSha256": "e4256b918c0f8c3b4fd7048143aee129524cf1f936908c484030f44414703d7e",
+   "twinPixelsSha256": "415b7dd7cbbf5235c22ea7063ff63a05c4223ca37f6f6a07a3bcf7b08a77c971",
+   "differPx": 7044,
+   "laidPx": 4691,
+   "measured": {
+    "wanted": [
+     279.80882796320077,
+     220.0823523324334
+    ],
+    "way": 1.883346139052136,
+    "pointAheadPx": 13.887603680981114,
+    "inBox": 2814,
+    "arrowSolidPx": 1151.2405760000004,
+    "offset": [
+     -0.10258772843085495,
+     -0.18113440358930719
+    ],
+    "offsetPx": 0.20816799511033598,
+    "read": true
+   },
+   "floorLight": 126.9862
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-alone-3-arrow-last.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 725,
+   "tick": 705,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "97812af5e5b09fd3afa39abeb98219df309929598186fa456bcf7189d0096dc9",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    34,
+    2116,
+    560,
+    440
+   ],
+   "place": [
+    279.5434718050206,
+    285.69529262294645
+   ],
+   "knight": [
+    557.9642847883985,
+    -908.7768001968973
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 2.0344439357957027,
+    "stepL": 1.9860273225978185e-15,
+    "flown": 31,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 84,
+    "firstStep": 695,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -3.8495496020212903,
+     "y": 1.1218579851244286,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": -5.995586148691542,
+    "y": 9.860521212494454
+   },
+   "cellSha256": "7509e9ba7001568dc83104ca382375319f3e6f6db5a5401098e8a0a95771c77c",
+   "pixelsSha256": "eb5000af2d9f591ade5abc1f1197d309631fea0796aa52381849f88aca19f6f6",
+   "twinPixelsSha256": "88d267961fee949d0d991d5a2ed336e30e96f83b4da59253bd0f7095d2f23957",
+   "differPx": 3421,
+   "laidPx": 2778,
+   "measured": {
+    "wanted": [
+     279.5434718050206,
+     285.69529262294645
+    ],
+    "way": 2.0344439357957027,
+    "pointAheadPx": 13.887603680981114,
+    "inBox": 2362,
+    "arrowSolidPx": 1151.2405760000004,
+    "offset": [
+     -0.17921607042128507,
+     -0.1816024644197426
+    ],
+    "offsetPx": 0.2551428129118492,
+    "read": true
+   },
+   "floorLight": 128.553
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-alone-4-dive-flight.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 698,
+   "tick": 678,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "a1b02f901bf77d08108d1949828cf64edec1b2a9167cef7ee62fac141804af01",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    89,
+    1697,
+    560,
+    440
+   ],
+   "place": [
+    280.3255285724566,
+    219.83232229343116
+   ],
+   "knight": [
+    501.79075208554866,
+    -489.0109631615587
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 4.1991043010865,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 84,
+    "firstStep": 695,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -3.545837617573449,
+     "y": 2.592523164370854,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": -5.258072749019452,
+    "y": 7.560543018089519
+   },
+   "cellSha256": "178dc9e4d1b969eab266e03548ec43b8fc422f56dadf5851eee96364e56438c4",
+   "pixelsSha256": "fe8a93857cf93ce52a836ba408783d8a70564414ab7fabdcf3cc6dc3386f52e0",
+   "twinPixelsSha256": "6b3cbbcc20074e1171d1c5557894dee5f7278791f79096ecdabe6d5f8ef5fdd5",
+   "differPx": 12398,
+   "laidPx": 8835,
+   "measured": {
+    "wanted": [
+     280.3255285724566,
+     170.9685315640532
+    ],
+    "radiusPx": 51.435569188818924,
+    "liftPx": 48.863790729377975,
+    "inCircle": 4251,
+    "birdSolidPx": 2482.4844829790136,
+    "offset": [
+     1.8018532200628101,
+     -3.068860898327472
+    ],
+    "offsetPx": 3.5587332352866823,
+    "read": true
+   },
+   "floorLight": 126.91560000000001
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-alone-5-dive-strike.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 701,
+   "tick": 681,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "e2e497ab7c72ca48ee151cde4bf86b7dd1f2b4fc0eba3c465ba592437f89713f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    90,
+    1722,
+    560,
+    440
+   ],
+   "place": [
+    279.8898365919241,
+    219.9935526294064
+   ],
+   "knight": [
+    500.4804193021772,
+    -513.8969377921196
+   ],
+   "pxPerL": 128.5889229720473,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 84,
+    "firstStep": 695,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -3.5434242465287373,
+     "y": 2.391636421043329,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "x": -5.251270912728864,
+    "y": 7.555328108341663
+   },
+   "cellSha256": "7ce8d06b5ec6aacb2ecb5f7faf24d72852ce957afae0c93362870f574a4336d9",
+   "pixelsSha256": "4787c9e7e7472904baa4eb9b7e6f59b5bf79c77e5adbb7736e5868c1bbd66bcd",
+   "twinPixelsSha256": "e0e5ecbe3d769b23f042a8ca1470744d5c70f7d06a2c76da3b050b9e0bbd3c5c",
+   "differPx": 6498,
+   "laidPx": 4628,
+   "measured": {
+    "wanted": [
+     279.8898365919241,
+     195.5616572647174
+    ],
+    "radiusPx": 51.435569188818924,
+    "liftPx": 24.431895364688987,
+    "inCircle": 3636,
+    "birdSolidPx": 2482.4844829790136,
+    "offset": [
+     2.415168908625958,
+     1.4474186428733447
+    ],
+    "offsetPx": 2.8156813713435005,
+    "read": true
+   },
+   "floorLight": 127.77239999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-crowd-0-arrow-2nd.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 34618,
+   "tick": 33828,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "9629a1f1ec21326a1d5c64641a74578943331dd60b4369e27b9894bcf784da1f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    364,
+    972,
+    560,
+    440
+   ],
+   "place": [
+    279.69284098095716,
+    220.16500714373296
+   ],
+   "knight": [
+    237.52781097799323,
+    246.92280036610578
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.6969824690290406,
+    "stepL": 0.2666666666666674,
+    "flown": 2,
+    "of": 20
+   },
+   "near": 8,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 7823,
+    "firstStep": 34617,
+    "flightSteps": 20,
+    "near": 87,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -27.274538885516208,
+     "y": -4.372900235151292,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -26.712615512663554,
+    "y": -5.26291979901814
+   },
+   "cellSha256": "4a9b83d96813847fcd9cc7c9ea40733d5c54db331953e8690cca0dfdd437368a",
+   "pixelsSha256": "8b9513463ed332f5abe9108d330812452d7afc9572dfe780deebd7857585dfe4",
+   "twinPixelsSha256": "e7d940aadd22297f85bf702fc54b3840e4199df1943d659ae12a9e870faf45bc",
+   "differPx": 7165,
+   "laidPx": 5806,
+   "measured": {
+    "wanted": [
+     279.69284098095716,
+     220.16500714373296
+    ],
+    "way": -0.6969824690290406,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 1619,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     -0.9177777762253907,
+     -0.18781854814407842
+    ],
+    "offsetPx": 0.9367987262801828,
+    "read": true
+   },
+   "floorLight": 124.6109
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-crowd-1-arrow-third.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 34623,
+   "tick": 33833,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "1ad41e91be181066cd170f41a95ed1567019f49d96e887add24e33bebac48df7",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    459,
+    900,
+    560,
+    440
+   ],
+   "place": [
+    280.07842518988423,
+    220.43219840790448
+   ],
+   "knight": [
+    139.20039658684527,
+    317.82955640390105
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.7523813437409912,
+    "stepL": 0.2666666666666659,
+    "flown": 7,
+    "of": 20
+   },
+   "near": 17,
+   "marks": [],
+   "speed": 2.6,
+   "dive": {
+    "id": 7823,
+    "firstStep": 34617,
+    "flightSteps": 20,
+    "near": 87,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -27.27832815883779,
+     "y": -4.527276290615657,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -25.72735552726413,
+    "y": -6.161090442464986
+   },
+   "cellSha256": "304759ad4efc9a2544c398bab1f0646760d870f10322e10cb5fd5d18c01b38a8",
+   "pixelsSha256": "cf0f94dfb1b120a5b57462bd00dcd5118001f4d6063fdc50bcee022feaa5460d",
+   "twinPixelsSha256": "08e95f2ca581243e5449f5ac2d004ff5cf158028736a29a02072042be11f3fb2",
+   "differPx": 7212,
+   "laidPx": 3960,
+   "measured": {
+    "wanted": [
+     280.07842518988423,
+     220.43219840790448
+    ],
+    "way": -0.7523813437409912,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 740,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     -0.26016088982384566,
+     0.670389105187809
+    ],
+    "offsetPx": 0.7191002996442475,
+    "read": true
+   },
+   "floorLight": 124.3536
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-crowd-2-arrow-2thirds.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 34630,
+   "tick": 33840,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "820b1e33972647482da5812efeca03831130ecdd29e2b2f17f983f14a853e2c7",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    600,
+    785,
+    560,
+    440
+   ],
+   "place": [
+    279.66046050107343,
+    219.8716773001197
+   ],
+   "knight": [
+    -2.2910624846704195,
+    428.0780861539745
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.7523813437409912,
+    "stepL": 0.2666666666666659,
+    "flown": 14,
+    "of": 20
+   },
+   "near": 30,
+   "marks": [],
+   "speed": 2.8,
+   "dive": {
+    "id": 7823,
+    "firstStep": 34617,
+    "flightSteps": 20,
+    "near": 87,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -27.37323223963359,
+     "y": -4.604675154736486,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -24.36457017870684,
+    "y": -7.436731668751595
+   },
+   "cellSha256": "dbb41a117d84feba109480b344875101a2e1750ce4ff4600704fc07e14525f1d",
+   "pixelsSha256": "cc2d596ff4a028162db37c5d216c252fd36c635e2c938787ebf5c74f1d2a6b8d",
+   "twinPixelsSha256": "43c2bea7507ea3a127f7c5a8d86a9b4c44d6601e37f27855c0da82d1ddbe8f7d",
+   "differPx": 3758,
+   "laidPx": 2365,
+   "measured": {
+    "wanted": [
+     279.66046050107343,
+     219.8716773001197
+    ],
+    "way": -0.7523813437409912,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 1610,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     -0.3380685750926542,
+     -0.17948693224861664
+    ],
+    "offsetPx": 0.3827609179542722,
+    "read": true
+   },
+   "floorLight": 122.69879999999998
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-crowd-3-arrow-last.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 34636,
+   "tick": 33846,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "52143e861a51986108a61b900500c550ffddac3ddb0d63a54f04a93d4b9589f6",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    619,
+    656,
+    560,
+    440
+   ],
+   "place": [
+    375.0563526207161,
+    219.7987196633228
+   ],
+   "knight": [
+    -24.55535656295308,
+    547.0940421787739
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.7523813437409912,
+    "stepL": 0.2666666666666659,
+    "flown": 20,
+    "of": 20
+   },
+   "near": 32,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 7823,
+    "firstStep": 34617,
+    "flightSteps": 20,
+    "near": 87,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -27.391296883664054,
+     "y": -4.359729650960477,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -23.196468451372017,
+    "y": -8.530138434140117
+   },
+   "cellSha256": "b7a889591f9a9bfeff91c28fda5c394dcb87fa1d1146ded18f68f4a538c75879",
+   "pixelsSha256": "6b8cf03195cd16ee30ce45e9a42fedcc191d7875cc4ff12eb09330b0650ac8f5",
+   "twinPixelsSha256": "742f0ac7988188c74fe198c8ebbf7460fa3f91556ae80e9cc6413b92bc563d4a",
+   "differPx": 3898,
+   "laidPx": 2142,
+   "measured": {
+    "wanted": [
+     375.0563526207161,
+     219.7987196633228
+    ],
+    "way": -0.7523813437409912,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 1463,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     0.00642650174184034,
+     -0.7958741087553627
+    ],
+    "offsetPx": 0.7959000545996845,
+    "read": true
+   },
+   "floorLight": 121.1308
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-crowd-4-dive-flight.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 34611,
+   "tick": 33821,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "505faa9abd74dc680b4344fa6ce42522c034413f91fc7c3e0aa13534e0f24ea2",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    86,
+    979,
+    560,
+    440
+   ],
+   "place": [
+    279.9621845902312,
+    219.93397820345717
+   ],
+   "knight": [
+    516.1973532716096,
+    231.26893546611655
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 4.1809548876509925,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 8,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 7823,
+    "firstStep": 34617,
+    "flightSteps": 20,
+    "near": 87,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -27.10278955011627,
+     "y": -3.8520688796096563,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -29.420644102884776,
+    "y": -4.671901256760112
+   },
+   "cellSha256": "cca69afb205997356fc5fa8ca58af7a00257d3dafb7a388df8168218a226eb55",
+   "pixelsSha256": "345c1f942a785212983b25a0ff9e6442b6f15f1a3360db303b6279a20efffdd1",
+   "twinPixelsSha256": "d0ea29300cfcb6826f5f6b3d879c4497061ded3a5ad0fc79d89d1e65fd07ede7",
+   "differPx": 7521,
+   "laidPx": 5084,
+   "measured": {
+    "wanted": [
+     279.9621845902312,
+     183.2861351564237
+    ],
+    "radiusPx": 38.57667689161419,
+    "liftPx": 36.647843047033476,
+    "inCircle": 2168,
+    "birdSolidPx": 1396.3975216756953,
+    "offset": [
+     1.3468560001747392,
+     1.750765212579978
+    ],
+    "offsetPx": 2.2088911052351388,
+    "read": true
+   },
+   "floorLight": 127.985
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-crowd-5-dive-strike.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 34614,
+   "tick": 33824,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "ee77669cf7ca49e70d1d43ae8db7e10a6d2d1f1c87d7647233efff2b70e7a120",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    91,
+    993,
+    560,
+    440
+   ],
+   "place": [
+    279.73622276126866,
+    220.34909266661975
+   ],
+   "knight": [
+    510.8574429997045,
+    221.66229134405148
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 8,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 7823,
+    "firstStep": 34617,
+    "flightSteps": 20,
+    "near": 87,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -27.175847230984846,
+     "y": -4.082380457717631,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -29.44419997534771,
+    "y": -4.752743096936398
+   },
+   "cellSha256": "0bb03dac9c9b5c26791dd4eeb28c34f68a40c817fe4a39f7f62096fe3402bde7",
+   "pixelsSha256": "7258bc5477dada7541cb3885d94bbc333633370b6efabbb0f05d3a69414c1d5a",
+   "twinPixelsSha256": "807a4ea88d7836fb8fec482eab4ac86bb95c3134dee2606fc3f191b83fa14f0f",
+   "differPx": 3605,
+   "laidPx": 2695,
+   "measured": {
+    "wanted": [
+     279.73622276126866,
+     202.02517114310302
+    ],
+    "radiusPx": 38.57667689161419,
+    "liftPx": 18.323921523516738,
+    "inCircle": 1878,
+    "birdSolidPx": 1396.3975216756953,
+    "offset": [
+     1.2866739373469045,
+     1.0621558004539509
+    ],
+    "offsetPx": 1.6684438155016665,
+    "read": true
+   },
+   "floorLight": 128.67559999999997
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-mark-0-arrow-2nd.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 30256,
+   "tick": 29548,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "4d3debd8b2dda99a396d5d6304151f0d87a00057d76a95e1a66c3720b74fb2c0",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    309,
+    1032,
+    560,
+    440
+   ],
+   "place": [
+    279.5529313947999,
+    219.54377734235595
+   ],
+   "knight": [
+    294.1472099617022,
+    165.0790606721348
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.9093019731423766,
+    "stepL": 0.2666666666666658,
+    "flown": 2,
+    "of": 31
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 6500,
+    "firstStep": 30255,
+    "flightSteps": 31,
+    "near": 13,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 9.702633243753581,
+     "y": 9.809921289416888,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 9.692813127750734,
+    "y": 9.53559778838567
+   },
+   "cellSha256": "ecd9d05433e536bb22c920c0ecc5876d244894b97e7566240d5b0c2e74b5318a",
+   "pixelsSha256": "86f052fff5c6806d47d0bf9d91fc7a10e4073a03b70ae834fbed25cc3d4a2105",
+   "twinPixelsSha256": "9fa9a4fef528c74632339273cefc296e3187a8006534a0fdc71a68a2c6c31cbb",
+   "differPx": 10452,
+   "laidPx": 7458,
+   "measured": {
+    "wanted": [
+     279.5529313947999,
+     219.54377734235595
+    ],
+    "way": 1.9093019731423766,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 1274,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     -0.010665139718479821,
+     -0.01663465676349541
+    ],
+    "offsetPx": 0.019759985092453875,
+    "read": true
+   },
+   "floorLight": 125.43199999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-mark-1-arrow-third.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 30265,
+   "tick": 29557,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "497892db5c3ecb30504df542a4694608665dc8836edd541d7def744d4736736d",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    251,
+    1258,
+    560,
+    440
+   ],
+   "place": [
+    280.21284211993407,
+    220.43976032752175
+   ],
+   "knight": [
+    352.9151150120264,
+    -58.557576424977924
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 2.017114459780195,
+    "stepL": 0.26666666666666583,
+    "flown": 11,
+    "of": 31
+   },
+   "near": 2,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 6500,
+    "firstStep": 30255,
+    "flightSteps": 31,
+    "near": 13,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 9.40008511773894,
+     "y": 9.680494299479353,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 8.795707938814681,
+    "y": 11.758846054771094
+   },
+   "cellSha256": "b9e69d220af4c3e06c240b4c45687b666081a05426f649d6a88bedaddc3a9c4a",
+   "pixelsSha256": "5a705fe8370620167655fd83fe5c0012245e7a8c7497a37edde99da860a06c29",
+   "twinPixelsSha256": "77b72d19b38c0f12be2088bf85b0dac5406fa77285772915b023a019fe168a31",
+   "differPx": 3755,
+   "laidPx": 1386,
+   "measured": {
+    "wanted": [
+     280.21284211993407,
+     220.43976032752175
+    ],
+    "way": 2.017114459780195,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 1134,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     -0.20869627048752726,
+     0.17884228646250794
+    ],
+    "offsetPx": 0.274843040193018,
+    "read": true
+   },
+   "floorLight": 123.42739999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-mark-2-arrow-2thirds.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 30275,
+   "tick": 29567,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "7b7c2a2784362097a6d3097c651e92021244c2773ddfd7e0c7e219c1d7637fff",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    163,
+    1416,
+    560,
+    440
+   ],
+   "place": [
+    279.9423920611265,
+    219.8203586275149
+   ],
+   "knight": [
+    439.0357237763043,
+    -231.76804541189063
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 2.017114459780195,
+    "stepL": 0.26666666666666583,
+    "flown": 21,
+    "of": 31
+   },
+   "near": 5,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 6500,
+    "firstStep": 30255,
+    "flightSteps": 31,
+    "near": 13,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 9.164298460301676,
+     "y": 10.454067866177699,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 7.644648560434513,
+    "y": 14.164292669966311
+   },
+   "cellSha256": "268dea80690bf37f71e11f20c8401f0067b9f001465d22abc0bb18c504697ac2",
+   "pixelsSha256": "e944c7622dbd1b1677ed4e62b8a9acf82ad31e68d065778a219922e579dfbdbb",
+   "twinPixelsSha256": "95a7df076c90d910d7936796b51d573ffaa88d7e50aef67c68ffbbee84413f65",
+   "differPx": 3866,
+   "laidPx": 1529,
+   "measured": {
+    "wanted": [
+     279.9423920611265,
+     219.8203586275149
+    ],
+    "way": 2.017114459780195,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 1251,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     -0.19835592007244784,
+     -0.3381369536290323
+    ],
+    "offsetPx": 0.39202253817517896,
+    "read": true
+   },
+   "floorLight": 116.65259999999998
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-mark-3-arrow-last.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 30285,
+   "tick": 29577,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "a01ddc67d7cb07f85c0ea86ad6aa10c125bde3b388a592de08e9c82924d01fb1",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    67,
+    1559,
+    560,
+    440
+   ],
+   "place": [
+    279.7036626106675,
+    220.13099093397705
+   ],
+   "knight": [
+    528.8584750086221,
+    -380.849946178731
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 3.141592653589793,
+    "stepL": 8.881784197001252e-16,
+    "flown": 31,
+    "of": 31
+   },
+   "near": 5,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 6500,
+    "firstStep": 30255,
+    "flightSteps": 31,
+    "near": 13,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 9.126240506930213,
+     "y": 11.132987678788101,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": 6.608695119892361,
+    "y": 16.329194623642007
+   },
+   "cellSha256": "88a70b9e27e234e8f034fb095b24609f5a79bd3620b527ad8a1ab8956eb2b2bf",
+   "pixelsSha256": "d8ca31275093307274dc57c8a00223a2cdf11d7ecc24862089d75e67f53123ea",
+   "twinPixelsSha256": "2f7d27a8034ec5b829acf81a60fe458b7003a0051ac2c04c0ced53fb20d779ef",
+   "differPx": 1869,
+   "laidPx": 1269,
+   "measured": {
+    "wanted": [
+     279.7036626106675,
+     220.13099093397705
+    ],
+    "way": 3.141592653589793,
+    "pointAheadPx": 10.415702760735835,
+    "inBox": 1099,
+    "arrowSolidPx": 647.572824,
+    "offset": [
+     -0.21204015006834176,
+     -0.010034707048595201
+    ],
+    "offsetPx": 0.21227746132492734,
+    "read": true
+   },
+   "floorLight": 117.00959999999999
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-mark-4-dive-flight.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 37844,
+   "tick": 37034,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "050fbd76c9c03758c1e9e72afd5850ba399f8379c5a98769009930b1f6a2057f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    139,
+    1022,
+    560,
+    440
+   ],
+   "place": [
+    279.80379100826065,
+    220.41040251974823
+   ],
+   "knight": [
+    453.37174088469203,
+    495.6844245188381
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 2.4925588910320235,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Breaker Charge",
+     "live",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "speed": 0,
+   "dive": {
+    "id": 6500,
+    "firstStep": 30255,
+    "flightSteps": 31,
+    "near": 13,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -29.917732685583548,
+     "y": -4.241130293196331,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -31.687674761945708,
+    "y": -4.610157387782473
+   },
+   "cellSha256": "88eb9b773b3aa95d3caf7ba135c06273f5044c79327764ee7a368c2d0711e331",
+   "pixelsSha256": "0ddc9808efa338ebf8a49c208aacfdffdb552128f7b27ea9b07941b531d0ad9a",
+   "twinPixelsSha256": "a7c3cfa2e72ec5e472ad6fb1c6043697f7eee1d4cc07b43ff4c5d70c040c1e6c",
+   "differPx": 9389,
+   "laidPx": 4896,
+   "measured": {
+    "wanted": [
+     279.80379100826065,
+     183.76255947271477
+    ],
+    "radiusPx": 38.57667689161419,
+    "liftPx": 36.647843047033476,
+    "inCircle": 2120,
+    "birdSolidPx": 1396.3975216756953,
+    "offset": [
+     -6.708036291279541,
+     3.9850820367192057
+    ],
+    "offsetPx": 7.802475871446542,
+    "read": true
+   },
+   "floorLight": 116.0756
+  },
+  {
+   "file": "la1-1-phoneUpright-fusion-mark-5-dive-strike.png",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 37847,
+   "tick": 37037,
+   "replay": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "30eb16b48495b955089fbdaf53be8a0e8b51f75c8f4b9e6d681015f041d3f22e",
+   "stillSha256": "1b9aea3047ab648e35f5b25834bb4b9373bc613db012d7673e25c362389bbe2e",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    154,
+    1022,
+    560,
+    440
+   ],
+   "place": [
+    279.70740054036673,
+    219.78730227531446
+   ],
+   "knight": [
+    437.68129432113733,
+    495.82644353621527
+   ],
+   "pxPerL": 96.44169222903547,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 6500,
+    "firstStep": 30255,
+    "flightSteps": 31,
+    "near": 13,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -29.91057347313511,
+     "y": -4.242602882634515,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "x": -31.52598062598398,
+    "y": -4.61809087841424
+   },
+   "cellSha256": "089a2837879e5941eed323598cb24f31ff623a0690297cbd963ca8a4f85eb073",
+   "pixelsSha256": "7754a9fcc3f8c5e4ca937f68674345a91641f318dc5cd07f4fdceda47c0f7aa3",
+   "twinPixelsSha256": "accd65df0f66db66f30975e755da003dfa4024fe0afa104fad760edd805aa2b9",
+   "differPx": 7440,
+   "laidPx": 5650,
+   "measured": {
+    "wanted": [
+     279.70740054036673,
+     201.46338075179773
+    ],
+    "radiusPx": 38.57667689161419,
+    "liftPx": 18.323921523516738,
+    "inCircle": 2497,
+    "birdSolidPx": 1396.3975216756953,
+    "offset": [
+     -0.26587070456378115,
+     1.4158743543296168
+    ],
+    "offsetPx": 1.4406204978388828,
+    "read": true
+   },
+   "floorLight": 115.3672
+  },
+  {
+   "file": "la1-1-wide-fusion-alone-0-arrow-2nd.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 908,
+   "tick": 868,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "ebc9041b4b9c77b1ce1b08b337d4cdd53c2959253a8454b682a5d4f4ae834f38",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    725,
+    374,
+    560,
+    440
+   ],
+   "place": [
+    280.38381143495053,
+    219.64175829116368
+   ],
+   "knight": [
+    230.36535237675207,
+    211.0716685310207
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.10294007388723442,
+    "stepL": 0.2666666666666665,
+    "flown": 2,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 111,
+    "firstStep": 907,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 7.251714375315548,
+     "y": 17.54903097384014,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 7.67718760751821,
+    "y": 18.0519224578198
+   },
+   "cellSha256": "7bc936689dd91c364122190b35c5aa57f102acb7f9a528f3583f259704cb7176",
+   "pixelsSha256": "03444ebbe2b500a9d01bb77451179a06950dfb86cb42cb510efeb7da1437698c",
+   "twinPixelsSha256": "3b2bf833db0de7a3e84d48621f0dafe85e8cc332f7149283504943a278fae6e7",
+   "differPx": 5520,
+   "laidPx": 4949,
+   "measured": {
+    "wanted": [
+     280.38381143495053,
+     219.64175829116368
+    ],
+    "way": 0.10294007388723442,
+    "pointAheadPx": 11.520000000000005,
+    "inBox": 2024,
+    "arrowSolidPx": 792.1664000000002,
+    "offset": [
+     -0.2717067896262666,
+     -0.21030794512861894
+    ],
+    "offsetPx": 0.34358988825813036,
+    "read": true
+   },
+   "floorLight": 127.91799999999998
+  },
+  {
+   "file": "la1-1-wide-fusion-alone-1-arrow-third.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 917,
+   "tick": 877,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "c1af75f5a90a74fdfb1ea6bf3a16edb79f4243b4906be4b0f66359831fe5a713",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    925,
+    432,
+    560,
+    440
+   ],
+   "place": [
+    280.38961390686404,
+    219.51689125389646
+   ],
+   "knight": [
+    30.175556495190108,
+    153.71624876866815
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.09734936016039258,
+    "stepL": 0.266666666666666,
+    "flown": 11,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 111,
+    "firstStep": 907,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 7.764429165899679,
+     "y": 17.248402284457583,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 10.06495679627653,
+    "y": 18.293873139962862
+   },
+   "cellSha256": "ddedd6049a690b2d898812a82d553b85ef19a18b5af8ab9e12768a425e720322",
+   "pixelsSha256": "0a6bb2e8fdef7a2b3c2e797f03b3f20ebce536ffcaafb2f3b125d94a5d49ee53",
+   "twinPixelsSha256": "20802fdf47e17a7645ae69b62768749906d84de92a438a796625cbba772cc765",
+   "differPx": 4851,
+   "laidPx": 3246,
+   "measured": {
+    "wanted": [
+     280.38961390686404,
+     219.51689125389646
+    ],
+    "way": 0.09734936016039258,
+    "pointAheadPx": 11.520000000000005,
+    "inBox": 2104,
+    "arrowSolidPx": 792.1664000000002,
+    "offset": [
+     -0.2694687547879919,
+     -0.25293375933326323
+    ],
+    "offsetPx": 0.3695793506372455,
+    "read": true
+   },
+   "floorLight": 125.3484
+  },
+  {
+   "file": "la1-1-wide-fusion-alone-2-arrow-2thirds.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 927,
+   "tick": 887,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "879bb9fd42ae18bedcb021634d9217297e6e9f021fded0209111e73da5987948",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1148,
+    487,
+    560,
+    440
+   ],
+   "place": [
+    279.82513525268405,
+    219.91493651483108
+   ],
+   "knight": [
+    -192.95721754481906,
+    98.95232138844415
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.06034280903747247,
+    "stepL": 0.26666666666666655,
+    "flown": 21,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 111,
+    "firstStep": 907,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 8.338195059712117,
+     "y": 16.926075955089686,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 12.72405570270603,
+    "y": 18.490903484916227
+   },
+   "cellSha256": "b3470b0140069de3a6cc467337cf92121155f8372e2de8f3983c0c7a31cb6c2e",
+   "pixelsSha256": "10ed6338bc268241e04a0f9c3a123cb3f21ffddd09f6c924c90f75fc89663881",
+   "twinPixelsSha256": "a6df89b611a164ecf0821ebd616836d1dd1e60baedcc93a11e084738ff3ed340",
+   "differPx": 4889,
+   "laidPx": 2848,
+   "measured": {
+    "wanted": [
+     279.82513525268405,
+     219.91493651483108
+    ],
+    "way": 0.06034280903747247,
+    "pointAheadPx": 11.520000000000005,
+    "inBox": 1834,
+    "arrowSolidPx": 792.1664000000002,
+    "offset": [
+     -0.7689751584886935,
+     -0.3299959833280084
+    ],
+    "offsetPx": 0.8367915770281931,
+    "read": true
+   },
+   "floorLight": 127.565
+  },
+  {
+   "file": "la1-1-wide-fusion-alone-3-arrow-last.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 937,
+   "tick": 897,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "b95c8f7d734e3822a6c1bbaf74822fba2450c58f42d5a66a16f3ad3e61779a43",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1337,
+    512,
+    560,
+    440
+   ],
+   "place": [
+    280.3577285858423,
+    219.86387748326752
+   ],
+   "knight": [
+    -382.26728983949226,
+    72.57118620871904
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.0,
+    "stepL": 1.7763568394002505e-15,
+    "flown": 31,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 111,
+    "firstStep": 907,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 8.95695881740331,
+     "y": 16.836914501788073,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 15.119687522895582,
+    "y": 18.635638353193706
+   },
+   "cellSha256": "a46ea6671d02c4092aa2229c1eee8b2d61111d5b4e9a957e229d02a81e9eb523",
+   "pixelsSha256": "6ce735fa164068ca836f44751897d72c1ede027b15c08f74a9fae478829024ad",
+   "twinPixelsSha256": "ccd71a8e276a981978ab9e41d8d1d67d310ae74d354c5d0a945c7494e62c0304",
+   "differPx": 2260,
+   "laidPx": 1871,
+   "measured": {
+    "wanted": [
+     280.3577285858423,
+     219.86387748326752
+    ],
+    "way": 0.0,
+    "pointAheadPx": 11.520000000000005,
+    "inBox": 1578,
+    "arrowSolidPx": 792.1664000000002,
+    "offset": [
+     -0.3777285858423287,
+     -0.12703537800435746
+    ],
+    "offsetPx": 0.3985183456594633,
+    "read": true
+   },
+   "floorLight": 128.4182
+  },
+  {
+   "file": "la1-1-wide-fusion-alone-4-dive-flight.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 857,
+   "tick": 817,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "477f48b816aa3700c5132dea666ac3327bd62a8b33a7e4626443b66ff3198e53",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    655,
+    640,
+    560,
+    440
+   ],
+   "place": [
+    279.6307511941566,
+    257.31063903617496
+   ],
+   "knight": [
+    305.4480079106909,
+    -61.678645821129635
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 3.9999992721710305,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 111,
+    "firstStep": 907,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 5.707758097604573,
+     "y": 16.582005969658983,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 5.469921390049791,
+    "y": 19.931793210623123
+   },
+   "cellSha256": "57deb443a9d8dd493f518f508f486a73245df7371ec65dade4edf31b04dc9de3",
+   "pixelsSha256": "90d7e533f797db42937a952147033b37d7d138990dc0737dca48648db7a6747d",
+   "twinPixelsSha256": "9d2ce87570420bdaf8fefcf3e62e30504a5e2cea178762795fca39a82e81f69f",
+   "differPx": 9137,
+   "laidPx": 6338,
+   "measured": {
+    "wanted": [
+     279.6307511941566,
+     216.77730570284163
+    ],
+    "radiusPx": 42.66666666666667,
+    "liftPx": 40.53333333333334,
+    "inCircle": 2849,
+    "birdSolidPx": 1708.1927417552617,
+    "offset": [
+     -1.4312074946128632,
+     -2.1351505606864976
+    ],
+    "offsetPx": 2.5704518687257876,
+    "read": true
+   },
+   "floorLight": 128.8342
+  },
+  {
+   "file": "la1-1-wide-fusion-alone-5-dive-strike.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 860,
+   "tick": 820,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "05f5e4e588efe9dc04b1149f026b9454b7106de817aeda4477e27a651461bf7a",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    658,
+    640,
+    560,
+    440
+   ],
+   "place": [
+    279.84441207463897,
+    251.64242072374577
+   ],
+   "knight": [
+    302.3402943199451,
+    -61.930335045596735
+   ],
+   "pxPerL": 106.66666666666667,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 111,
+    "firstStep": 907,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 5.708767912517816,
+     "y": 16.78436555613836,
+     "w": 18,
+     "h": 10.125
+    },
+    "x": 5.501059275717556,
+    "y": 20.081013250423478
+   },
+   "cellSha256": "de1651f3eef311fab918ce1e545ac3db164a0fdd928f85109beff61b081f1782",
+   "pixelsSha256": "75e872ff1976bdfbd9fc3a865fe1e0fbc03bba36ee1a107eb88ad683657da106",
+   "twinPixelsSha256": "1915ca1e714cefe579a15f155f73e1771e335405921cf4d59efe36643fd814ff",
+   "differPx": 4546,
+   "laidPx": 3817,
+   "measured": {
+    "wanted": [
+     279.84441207463897,
+     231.3757540570791
+    ],
+    "radiusPx": 42.66666666666667,
+    "liftPx": 20.26666666666667,
+    "inCircle": 3513,
+    "birdSolidPx": 1708.1927417552617,
+    "offset": [
+     -0.10473089046587347,
+     -1.049394819959815
+    ],
+    "offsetPx": 1.0546080065959424,
+    "read": true
+   },
+   "floorLight": 128.9746
+  },
+  {
+   "file": "la1-1-wide-fusion-crowd-0-arrow-2nd.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 37353,
+   "tick": 36541,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "c08607c085debf0fc973cf2a99e01fded6cf30f8265c21e0242ba37cec3a7b82",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    660,
+    390,
+    560,
+    440
+   ],
+   "place": [
+    280.0662689529919,
+    220.01082509090588
+   ],
+   "knight": [
+    286.5084836805918,
+    181.19907970392262
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.6334383469054334,
+    "stepL": 0.2666666666666661,
+    "flown": 2,
+    "of": 19
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 8182,
+    "firstStep": 37352,
+    "flightSteps": 19,
+    "near": 39,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -11.391130816889204,
+     "y": 20.079902814283653,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -11.640302454976805,
+    "y": 20.955038127919977
+   },
+   "cellSha256": "13c301de9be96953dfb221e17a42a197353c34606d7c0e45bb00bb6b79a7ade3",
+   "pixelsSha256": "18fbca03101a0189839bb872fe168b64852dfb16f9cae95dc3adb55716ad84c6",
+   "twinPixelsSha256": "36a67b41f8ddde7c854f82ab63d1a9208a1933fe7c12a3ff965ded59c2233cc6",
+   "differPx": 3346,
+   "laidPx": 2077,
+   "measured": {
+    "wanted": [
+     280.0662689529919,
+     220.01082509090588
+    ],
+    "way": 1.6334383469054334,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1188,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.132026465855974,
+     -0.33090313926339304
+    ],
+    "offsetPx": 0.3562693858034776,
+    "read": true
+   },
+   "floorLight": 138.03
+  },
+  {
+   "file": "la1-1-wide-fusion-crowd-1-arrow-third.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 37358,
+   "tick": 36546,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "318330c6edc8c643549aeb962f1bda345ad4e4652f941ed168705b00b38fb480",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    628,
+    483,
+    560,
+    440
+   ],
+   "place": [
+    280.397779725463,
+    219.76192989647166
+   ],
+   "knight": [
+    315.8404771071853,
+    88.16177869555827
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.6334383469054334,
+    "stepL": 0.2666666666666661,
+    "flown": 7,
+    "of": 19
+   },
+   "near": 1,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 8182,
+    "firstStep": 37352,
+    "flightSteps": 19,
+    "near": 39,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -11.078742781584827,
+     "y": 20.251232177755064,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -11.72377053501654,
+    "y": 22.28575630146096
+   },
+   "cellSha256": "08b39780f725691fe9ded07119000c9a23609c46227e7cc01a728da2b26533b9",
+   "pixelsSha256": "c3057e85ed0b0e703a6311b0f0c4900cf7089a5c1cfaa551272d5b9091fe1351",
+   "twinPixelsSha256": "b9a9b1ad688008fe2b0e8cc8447aec143682d59e0bd1ce420b7d48f0f79ac1cd",
+   "differPx": 4909,
+   "laidPx": 2796,
+   "measured": {
+    "wanted": [
+     280.397779725463,
+     219.76192989647166
+    ],
+    "way": 1.6334383469054334,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1196,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.860905151338244,
+     -0.14597463928843918
+    ],
+    "offsetPx": 0.8731931486882583,
+    "read": true
+   },
+   "floorLight": 130.4916
+  },
+  {
+   "file": "la1-1-wide-fusion-crowd-2-arrow-2thirds.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 37364,
+   "tick": 36552,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "b513a279fe5ad914546844cbf88365720619b5ffcd414b09395133d1aa70993d",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    588,
+    599,
+    560,
+    440
+   ],
+   "place": [
+    280.10706199979836,
+    220.3907791597593
+   ],
+   "knight": [
+    353.12382290190953,
+    -26.70516522770413
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.6334383469054334,
+    "stepL": 0.2666666666666661,
+    "flown": 13,
+    "of": 19
+   },
+   "near": 15,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 8182,
+    "firstStep": 37352,
+    "flightSteps": 19,
+    "near": 39,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -10.6752705060617,
+     "y": 20.39023337021315,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -11.823932231064221,
+    "y": 23.88261810971014
+   },
+   "cellSha256": "272602fc4545306c9abd7b9d62eda8adf8d608f5656cd1ca2d33c9204b511907",
+   "pixelsSha256": "6f8f31c63bd4e56b49d7d17b8bd71c8560a511a92314486887a1f8fdd7e590e9",
+   "twinPixelsSha256": "ba0236d2a41691b9eabbe147c488bc4df99372f251c379fa0bb094328e4398a0",
+   "differPx": 5433,
+   "laidPx": 3801,
+   "measured": {
+    "wanted": [
+     280.10706199979836,
+     220.3907791597593
+    ],
+    "way": 1.6334383469054334,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1195,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.5086816162846013,
+     0.05773845996343985
+    ],
+    "offsetPx": 0.511947962692366,
+    "read": true
+   },
+   "floorLight": 124.279
+  },
+  {
+   "file": "la1-1-wide-fusion-crowd-3-arrow-last.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 37370,
+   "tick": 36558,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "f5b32d8428008c3988854a735658b0fdb2313dcb464a9b0aca78a24768316cba",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    549,
+    640,
+    560,
+    440
+   ],
+   "place": [
+    279.96562535080534,
+    295.54028883493345
+   ],
+   "knight": [
+    390.5564497733062,
+    -67.05144873907989
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 1.63343834690544,
+    "stepL": 0.2666666666666662,
+    "flown": 19,
+    "of": 19
+   },
+   "near": 23,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 8182,
+    "firstStep": 37352,
+    "flightSteps": 19,
+    "near": 39,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -10.28616424399698,
+     "y": 20.535226307522652,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -11.924093927111914,
+    "y": 25.47947991795932
+   },
+   "cellSha256": "f9b06e29c8b11ca165603525988622c2cec7f5f69d49daa8c20f87fd73b67da5",
+   "pixelsSha256": "a4fb6959d71974e660365a536fdcde1ef95e94d1d6f64aa073ad334e1c94a6c8",
+   "twinPixelsSha256": "9cf4aad63ee2d8934c3c04a1967606872ba035b558d2e1cb3c5f7fe2aedbccdf",
+   "differPx": 2288,
+   "laidPx": 1168,
+   "measured": {
+    "wanted": [
+     279.96562535080534,
+     295.54028883493345
+    ],
+    "way": 1.63343834690544,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 716,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.6667521318444729,
+     1.0622116700854627
+    ],
+    "offsetPx": 1.2541339790408748,
+    "read": true
+   },
+   "floorLight": 123.7134
+  },
+  {
+   "file": "la1-1-wide-fusion-crowd-4-dive-flight.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 37405,
+   "tick": 36593,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "6d94a12288643b4400d23ea4e36fef3ee7847548e3eecfae88bf9e995af55875",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    351,
+    640,
+    560,
+    440
+   ],
+   "place": [
+    279.6959991161675,
+    238.1056125693732
+   ],
+   "knight": [
+    593.5369940435643,
+    -70.23742322262285
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 6.400000000000058,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 18,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 8182,
+    "firstStep": 37352,
+    "flightSteps": 19,
+    "near": 39,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -8.590528982302043,
+     "y": 21.703602519570584,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -12.70682899334995,
+    "y": 25.92992267668775
+   },
+   "cellSha256": "a408a48cf64a3b08f3af303326dab87d1690492f658a8c0b73bfdb0c2c54e608",
+   "pixelsSha256": "590dd9d3a76ae9c6dad6034bfa35c9a0d693b45e6423b32810daeb8603189828",
+   "twinPixelsSha256": "11461954a16b60f1ed0b3e99dd90ce7ddeb6cf0a6721bc272153824adb978b31",
+   "differPx": 7903,
+   "laidPx": 5365,
+   "measured": {
+    "wanted": [
+     279.6959991161675,
+     207.7056125693732
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 30.4,
+    "inCircle": 1247,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     1.8729664010738816,
+     -4.211226041706794
+    ],
+    "offsetPx": 4.608950847416484,
+    "read": true
+   },
+   "floorLight": 123.0736
+  },
+  {
+   "file": "la1-1-wide-fusion-crowd-5-dive-strike.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 37408,
+   "tick": 36596,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "9c28652a907ed3484738cf167dbbf698a63546eeef79b8dd7ce7b88f69788095",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    337,
+    640,
+    560,
+    440
+   ],
+   "place": [
+    280.3713961277532,
+    228.25828338906808
+   ],
+   "knight": [
+    606.7128187216855,
+    -70.58453576605223
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 15,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 8182,
+    "firstStep": 37352,
+    "flightSteps": 19,
+    "near": 39,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -8.424360203627488,
+     "y": 21.82774972942454,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -12.707217752030573,
+    "y": 25.93097827178789
+   },
+   "cellSha256": "8b8b294fc5bed3fee8a5c4dd983fd2bd98bda264bdcefeec217d46b781f205ea",
+   "pixelsSha256": "65d6de9298a7e8cb74fcb9b12806ef84612b846bf2bc07cfaba70e7e2b25fa21",
+   "twinPixelsSha256": "b9471f8394cff4809eaadd02d7c9467fcf4f511d0327f91dafb9b2fbb1c8af7d",
+   "differPx": 4866,
+   "laidPx": 3219,
+   "measured": {
+    "wanted": [
+     280.3713961277532,
+     213.0582833890681
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 15.2,
+    "inCircle": 1198,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     2.2788542896090576,
+     -1.0816556762133303
+    ],
+    "offsetPx": 2.5225296579335037,
+    "read": true
+   },
+   "floorLight": 123.8434
+  },
+  {
+   "file": "la1-1-wide-fusion-mark-0-arrow-2nd.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 24735,
+   "tick": 24128,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "dd7546cfbe5282b36613856e450fdc4c5e16ea71c373833e953a1f56e113ab8c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    742,
+    372,
+    560,
+    440
+   ],
+   "place": [
+    279.5415774710176,
+    219.52322581664407
+   ],
+   "knight": [
+    239.6216754579615,
+    200.62910797026734
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.5603056522267567,
+    "stepL": 0.26666666666666594,
+    "flown": 2,
+    "of": 31
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 4880,
+    "firstStep": 24734,
+    "flightSteps": 31,
+    "near": 6,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -3.9517537161657645,
+     "y": 46.0120054926669,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -3.1824839977780446,
+    "y": 46.65604581537495
+   },
+   "cellSha256": "4527647eb277abdd52869ad8eba4cf1de299de5e3830f5cf44e663b4b43f4014",
+   "pixelsSha256": "d592d6f2b05ed07f8ba07b62a96bbe9be6c3088d83ed9fee3c847dbca6ab13a2",
+   "twinPixelsSha256": "ab84f4017de85b1f98b425d65441cd5fb9c9050b09def97cd07008b3644f63bc",
+   "differPx": 6889,
+   "laidPx": 4217,
+   "measured": {
+    "wanted": [
+     279.5415774710176,
+     219.52322581664407
+    ],
+    "way": 0.5603056522267567,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1051,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.6321336736479513,
+     3.063127428802174
+    ],
+    "offsetPx": 3.1276736764630466,
+    "read": true
+   },
+   "floorLight": 121.4376
+  },
+  {
+   "file": "la1-1-wide-fusion-mark-1-arrow-third.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 24744,
+   "tick": 24137,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "47aca453321b0bb25a8813ee30fe528a7b30fd7b9bc3d5f4804190cc16415ffc",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    934,
+    438,
+    560,
+    440
+   ],
+   "place": [
+    280.47488268973507,
+    219.75087388402767
+   ],
+   "knight": [
+    45.185257320337314,
+    130.8575826720654
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.5766374507130071,
+    "stepL": 0.266666666666668,
+    "flown": 11,
+    "of": 31
+   },
+   "near": 2,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 4880,
+    "firstStep": 24734,
+    "flightSteps": 31,
+    "near": 6,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.345562558157392,
+     "y": 46.483413627606375,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -1.1646265245357026,
+    "y": 47.95529955115672
+   },
+   "cellSha256": "0894ae97b0e7fb699aa810ccfc7549ae8f1ca2d64796ad89192f60a6409a2785",
+   "pixelsSha256": "ce1d785e011db110920e3bd658ba3c15aa85a928410d1fafcb453ee8e75b00ba",
+   "twinPixelsSha256": "fce13466e0b90b56fce3ebb8faa76ffaba99b4fbaa4b14a6dfe7e19dcb18e6a4",
+   "differPx": 7621,
+   "laidPx": 3136,
+   "measured": {
+    "wanted": [
+     280.47488268973507,
+     219.75087388402767
+    ],
+    "way": 0.5766374507130071,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 501,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.16157692891528974,
+     -0.09442638058091042
+    ],
+    "offsetPx": 0.18714551906820406,
+    "read": true
+   },
+   "floorLight": 120.55969999999999
+  },
+  {
+   "file": "la1-1-wide-fusion-mark-2-arrow-2thirds.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 24754,
+   "tick": 24147,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "4ad32a1065d6ea02febd7a369c119fbf432641a5567d98efac6a9da929433996",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1155,
+    522,
+    560,
+    440
+   ],
+   "place": [
+    279.62432537206723,
+    219.6762897520016
+   ],
+   "knight": [
+    -175.68199443737126,
+    46.99714540869468
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.5766374507130073,
+    "stepL": 0.26666666666666794,
+    "flown": 21,
+    "of": 31
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 4880,
+    "firstStep": 24734,
+    "flightSteps": 31,
+    "near": 6,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.861962124718342,
+     "y": 46.88823445466091,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 1.0708419424324964,
+    "y": 49.40918807656093
+   },
+   "cellSha256": "adf7e950cac931a713a720e2172ea8891fe8510814d10471edb8fca048fd88f8",
+   "pixelsSha256": "2ae600281b2d843aec54f09c49a3db03f513a21cf7b5b7b1b5398e6dde76d0e2",
+   "twinPixelsSha256": "bdfa37b1eaba9a7017d84a58aa290ad5074a02f9e25dffeb1c04be60b673169a",
+   "differPx": 2593,
+   "laidPx": 929,
+   "measured": {
+    "wanted": [
+     279.62432537206723,
+     219.6762897520016
+    ],
+    "way": 0.5766374507130073,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 784,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.24619095025632376,
+     0.30294492044384286
+    ],
+    "offsetPx": 0.390365993409823,
+    "read": true
+   },
+   "floorLight": 120.30199999999999
+  },
+  {
+   "file": "la1-1-wide-fusion-mark-3-arrow-last.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 24764,
+   "tick": 24157,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "440cbcc4e26fc2c67d4a4ed2af13e5d3a80123ed0b12cd086840886222d311df",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1360,
+    609,
+    560,
+    440
+   ],
+   "place": [
+    286.80495544122414,
+    219.84083361436637
+   ],
+   "knight": [
+    -378.7236403842154,
+    -37.09636543573333
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.0,
+    "stepL": 1.3322676295501878e-15,
+    "flown": 31,
+    "of": 31
+   },
+   "near": 2,
+   "marks": [
+    [
+     "Stampede lane",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 4880,
+    "firstStep": 24734,
+    "flightSteps": 31,
+    "near": 6,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -5.502298380311423,
+     "y": 47.10717732924514,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 3.0827635627038776,
+    "y": 50.71768774942472
+   },
+   "cellSha256": "08d4194bc8b723d8ff5d0b26b068efa9012b16d3925a5b8f233d19cdb1b341de",
+   "pixelsSha256": "71ba24c8ee8845253ad9b7de58328fafb52cd91e2c703935d1ecadb33ef50928",
+   "twinPixelsSha256": "b81712109ca64fb571ba1a2b7521f13e9ab5e31c54f49e5057e001e76d54674c",
+   "differPx": 1263,
+   "laidPx": 845,
+   "measured": {
+    "wanted": [
+     286.80495544122414,
+     219.84083361436637
+    ],
+    "way": 0.0,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 735,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.9449554412241401,
+     0.14896230400097232
+    ],
+    "offsetPx": 0.9566245626746093,
+    "read": true
+   },
+   "floorLight": 119.79299999999999
+  },
+  {
+   "file": "la1-1-wide-fusion-mark-4-dive-flight.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 23974,
+   "tick": 23408,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "16c63b2cf31d15b902719cbd1949ef9aff626d320c0a81d6bdc06fb552f08757",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    585,
+    384,
+    560,
+    440
+   ],
+   "place": [
+    280.33126032104667,
+    220.20696061150124
+   ],
+   "knight": [
+    370.22249283146346,
+    218.66000849401394
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 1.3906403995851715,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 2,
+   "marks": [
+    [
+     "Crossing Pair",
+     "live",
+     "capsule",
+     "chevrons"
+    ]
+   ],
+   "speed": 4,
+   "dive": {
+    "id": 4880,
+    "firstStep": 24734,
+    "flightSteps": 31,
+    "near": 6,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 1.8758016863425808,
+     "y": 51.16922711829557,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 0.6924424403556643,
+    "y": 51.97181412593933
+   },
+   "cellSha256": "7909a15494c4683c1878c68af0a4b7cdf0f264700eea73471655aa0b3c84d5bc",
+   "pixelsSha256": "283bc0421cfef5f653fe7031205463af8450b16138fe16637aef02c4c7191445",
+   "twinPixelsSha256": "cadb937959bb60953c38d3517c21d1c39d7a5adf03b0aad0c7decd65d25b1140",
+   "differPx": 4475,
+   "laidPx": 817,
+   "measured": {
+    "wanted": [
+     280.33126032104667,
+     189.80696061150124
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 30.4,
+    "inCircle": 419,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     10.068501015468826,
+     -16.333213594794785
+    ],
+    "offsetPx": 19.18719831115752,
+    "read": true
+   },
+   "floorLight": 129.0248
+  },
+  {
+   "file": "la1-1-wide-fusion-mark-5-dive-strike.png",
+   "level": "LA1.1",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 23977,
+   "tick": 23411,
+   "replay": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "replaySha256": "90dd3de9064367636afd2f93283e2116fa4dc176fb5dabd8921c34794bb58712",
+   "stillSha256": "2a883dba1f0ee65ae78483db2a932a112a0d3b7c50be88226275ce39fa1c744f",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    586,
+    412,
+    560,
+    440
+   ],
+   "place": [
+    279.701100202657,
+    220.3001881149338
+   ],
+   "knight": [
+    371.9390131214792,
+    191.54625592198488
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Crossing Pair",
+     "live",
+     "capsule",
+     "chevrons"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 4880,
+    "firstStep": 24734,
+    "flightSteps": 31,
+    "near": 6,
+    "markSteps": 4,
+    "markAt": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": 1.7907903849116125,
+     "y": 50.96831099279353,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": 0.6120541374448245,
+    "y": 52.122063344230206
+   },
+   "cellSha256": "9ba88a5791a8bdcc91ee6c69e5826a569d8c524d4e9a09406bb66388650b65c9",
+   "pixelsSha256": "f6476043ac3dc8d94988aec5c9eed0bff51baff8dcd48e79d08d89cf49f4ddfc",
+   "twinPixelsSha256": "4225bd5f96c615ebe263a19041c559db29819360d5e54fb02f488cc7a5ae2aad",
+   "differPx": 2360,
+   "laidPx": 1286,
+   "measured": {
+    "wanted": [
+     279.701100202657,
+     205.10018811493381
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 15.2,
+    "inCircle": 1252,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     3.7509764746592964,
+     0.06834223650389504
+    ],
+    "offsetPx": 3.7515990157182095,
+    "read": true
+   },
+   "floorLight": 126.922
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-alone-0-arrow-2nd.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 11836,
+   "tick": 11452,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "e2d4f2fc775e8f01207354ddf920133feb69a98f9864dcaec8301900a3bc35fa",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    307,
+    1602,
+    560,
+    440
+   ],
+   "place": [
+    279.95717568408816,
+    220.30565569828036
+   ],
+   "knight": [
+    285.5321801031196,
+    272.1793960236546
+   ],
+   "pxPerL": 110.09880187312838,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -1.617893069363419,
+    "stepL": 0.2666666666666671,
+    "flown": 2,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1939,
+    "firstStep": 11835,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -39.6797648886157,
+     "y": 0.8922442546405289,
+     "w": 10.708563398887962,
+     "h": 23.215511490718942
+    },
+    "x": -39.70286072864893,
+    "y": 5.836036979338
+   },
+   "cellSha256": "2c3406f922262caffef6df5954f3f81b6e3065841605a0d4c2c90990cb83a0bb",
+   "pixelsSha256": "c1a8457b5017584a91fce1e10a8b9c3fc41aa47c069d6e72e11d5d0f14e0249a",
+   "twinPixelsSha256": "dc464b697961dd07caf928896eacbe653c5a32127b836e73079abe3b838454ba",
+   "differPx": 12581,
+   "laidPx": 10075,
+   "measured": {
+    "wanted": [
+     279.95717568408816,
+     220.30565569828036
+    ],
+    "way": -1.617893069363419,
+    "pointAheadPx": 11.890670602297869,
+    "inBox": 1881,
+    "arrowSolidPx": 843.9644556115005,
+    "offset": [
+     -0.029502705018563447,
+     -0.823195827667064
+    ],
+    "offsetPx": 0.8237243351339542,
+    "read": true
+   },
+   "floorLight": 147.8362
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-alone-1-arrow-third.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 11845,
+   "tick": 11461,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "7feedec4db1a6a4c7b3ac1970bed291e0e0b6437f0b10b649e7b224e4b17cf5a",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    263,
+    1339,
+    560,
+    440
+   ],
+   "place": [
+    280.2265494083367,
+    219.549911550562
+   ],
+   "knight": [
+    323.52830774515826,
+    474.2950766821755
+   ],
+   "pxPerL": 110.07801215481939,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -1.6178930693633924,
+    "stepL": 0.26666666666666633,
+    "flown": 11,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1939,
+    "firstStep": 11835,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -39.39548152333868,
+     "y": 0.8900519732991299,
+     "w": 10.71058585561841,
+     "h": 23.21989605340174
+    },
+    "x": -39.81585112927399,
+    "y": 3.438698211168888
+   },
+   "cellSha256": "04ff55a72b5c7f479defa85e3246473a83a7175e80776088d177cdc4ae4d7e6b",
+   "pixelsSha256": "d9a336ce50dc7d1edb922a44501fecf70196c961ff90a6d8206c46291d8e7d93",
+   "twinPixelsSha256": "183f7a3160464831472a5e80aab7f50614fe3e58f0d1cd6c0a5a1b9c615fbb89",
+   "differPx": 11537,
+   "laidPx": 7559,
+   "measured": {
+    "wanted": [
+     280.2265494083367,
+     219.549911550562
+    ],
+    "way": -1.6178930693633924,
+    "pointAheadPx": 11.888425312720498,
+    "inBox": 2265,
+    "arrowSolidPx": 843.6457577432161,
+    "offset": [
+     -0.7694816234084882,
+     -0.296341435655199
+    ],
+    "offsetPx": 0.8245727470936369,
+    "read": true
+   },
+   "floorLight": 142.9056
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-alone-2-arrow-2thirds.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 11855,
+   "tick": 11471,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "a719fe6ff5b7c64484a8513f011c886d02d61d64e335a0c7fb6a5025a68187f3",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    225,
+    1046,
+    560,
+    440
+   ],
+   "place": [
+    280.0475839204352,
+    219.65964246808153
+   ],
+   "knight": [
+    359.9980893243055,
+    698.5544183458976
+   ],
+   "pxPerL": 110.05492193284314,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -1.66501540087556,
+    "stepL": 0.2666666666666664,
+    "flown": 21,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1939,
+    "firstStep": 11835,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -39.177352533779406,
+     "y": 0.8876161324265777,
+     "w": 10.712833004592381,
+     "h": 23.224767735146845
+    },
+    "x": -39.94471863241785,
+    "y": 0.7754870489181749
+   },
+   "cellSha256": "ae37d566afdc6fc1116237d2eb29c63e754cca5ccb4862175d38b9787784693a",
+   "pixelsSha256": "2142dafd0cbb1d1c88ae77e55c963d44e2cfed188ddae69768ebdc9dd979f720",
+   "twinPixelsSha256": "335de2ef5487850cb90cc76ce530ea8bb96e8e55b1602adbb102efb1154ed14a",
+   "differPx": 5595,
+   "laidPx": 3951,
+   "measured": {
+    "wanted": [
+     280.0475839204352,
+     219.65964246808153
+    ],
+    "way": -1.66501540087556,
+    "pointAheadPx": 11.885931568747065,
+    "inBox": 2286,
+    "arrowSolidPx": 843.2918646386356,
+    "offset": [
+     -0.5361098260504278,
+     0.31155494784599286
+    ],
+    "offsetPx": 0.6200646991364201,
+    "read": true
+   },
+   "floorLight": 141.73119999999997
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-alone-3-arrow-last.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 11865,
+   "tick": 11481,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "6e91f4e931bcab5d5203e028b69d04f27bb363e69f65f8358cf5dad5949aa078",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    203,
+    783,
+    560,
+    440
+   ],
+   "place": [
+    279.9223118717721,
+    220.02509395019308
+   ],
+   "knight": [
+    384.700290078653,
+    888.3700299149937
+   ],
+   "pxPerL": 110.03184171071767,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -1.5707963267948966,
+    "stepL": 1.5543122344752192e-15,
+    "flown": 31,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 1939,
+    "firstStep": 11835,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -39.201902305844804,
+     "y": 0.8851803248012331,
+     "w": 10.715080122894637,
+     "h": 23.229639350397534
+    },
+    "x": -40.17050999677512,
+    "y": -1.6138681485737512
+   },
+   "cellSha256": "c24e348d867f905f6307e94274f4f2f45ac9a71b90feaae0d88543525b4627b6",
+   "pixelsSha256": "1289e8aa3dcaa3f08cf321abc0de5844adfd1cfede75d7cb92d1edd46244bf19",
+   "twinPixelsSha256": "11a85fdd4032a409ea9d866a613e436c1c75626f80a6414a97f90204fcce07ce",
+   "differPx": 4074,
+   "laidPx": 3250,
+   "measured": {
+    "wanted": [
+     279.9223118717721,
+     220.02509395019308
+    ],
+    "way": -1.5707963267948966,
+    "pointAheadPx": 11.883438904757512,
+    "inBox": 1617,
+    "arrowSolidPx": 842.938198990135,
+    "offset": [
+     -0.35834495456442994,
+     0.986779037318828
+    ],
+    "offsetPx": 1.0498304505745946,
+    "read": true
+   },
+   "floorLight": 141.7256
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-alone-4-dive-flight.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 11882,
+   "tick": 11498,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "e2f29b218a2b648fb6421865838b7ea3b4e1f89de8e588505eafcba0e2c37e4f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    1381,
+    560,
+    440
+   ],
+   "place": [
+    205.71786156698442,
+    219.96028282088537
+   ],
+   "knight": [
+    596.8958889521953,
+    256.5182186263223
+   ],
+   "pxPerL": 109.99262838987453,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 4.200000000000029,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 3,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 1939,
+    "firstStep": 11835,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -39.913896017862285,
+     "y": 0.8810395413948733,
+     "w": 10.718900141389238,
+     "h": 23.237920917210253
+    },
+    "x": -43.40305837402201,
+    "y": 3.817238880828203
+   },
+   "cellSha256": "4336d04d107d0111f4de2833d787cf8fcec5124ade34437f8ef2bac2569236f4",
+   "pixelsSha256": "3266a6ba9eb75ece84daa2cdb9e5cb5165e2d46d708417ac489badeae37e6ec9",
+   "twinPixelsSha256": "e08d1ff8befaf172465e544936aa4c0366b3d90790f14329b30b90b62b069e91",
+   "differPx": 14949,
+   "laidPx": 10423,
+   "measured": {
+    "wanted": [
+     205.71786156698442,
+     178.16308403273305
+    ],
+    "radiusPx": 43.997051355949814,
+    "liftPx": 41.79719878815232,
+    "inCircle": 2893,
+    "birdSolidPx": 1816.3794725914252,
+    "offset": [
+     3.1260720659225854,
+     1.002315206810664
+    ],
+    "offsetPx": 3.282828404767055,
+    "read": true
+   },
+   "floorLight": 142.6482
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-alone-5-dive-strike.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 11885,
+   "tick": 11501,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "85e08202eeb84c4dd2036a59534f0d407c94622e7eb0628d9c9fa4ff46e8fa6c",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    1381,
+    560,
+    440
+   ],
+   "place": [
+    213.80870588146166,
+    220.07047353612643
+   ],
+   "knight": [
+    597.1874730735185,
+    257.00650017134876
+   ],
+   "pxPerL": 109.98571141736764,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 2,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 1939,
+    "firstStep": 11835,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -39.99258226957437,
+     "y": 0.8803088280229705,
+     "w": 10.719574250204161,
+     "h": 23.23938234395406
+    },
+    "x": -43.408401372593,
+    "y": 3.817694688174902
+   },
+   "cellSha256": "fa712490b5b09b077bb387040741cab899052a9985ae58b6d51b04efccce681e",
+   "pixelsSha256": "dc226058d87d54656218e3c5dd4dd87b27a3c1eaa2bdc4bffd6e971b7d2e4739",
+   "twinPixelsSha256": "b69b3e7e63e22ef9c5ec6fd3956abd0cc829b035c97cb1e1c60c74ff503dbd1b",
+   "differPx": 9941,
+   "laidPx": 7152,
+   "measured": {
+    "wanted": [
+     213.80870588146166,
+     199.17318836682657
+    ],
+    "radiusPx": 43.99428456694706,
+    "liftPx": 20.897285169299852,
+    "inCircle": 2656,
+    "birdSolidPx": 1816.1510308855718,
+    "offset": [
+     1.839637492032324,
+     1.761676091004773
+    ],
+    "offsetPx": 2.547109882142668,
+    "read": true
+   },
+   "floorLight": 143.0236
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-crowd-0-arrow-2nd.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 34758,
+   "tick": 33847,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "f5569342d85fdee96e8032692a0a873219ab3505e9379cc4fd514e37da4215b5",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    357,
+    1090,
+    560,
+    440
+   ],
+   "place": [
+    280.062805025541,
+    219.86186444423674
+   ],
+   "knight": [
+    237.13729762815194,
+    241.7700607032557
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.5838833562883506,
+    "stepL": 0.2666666666666684,
+    "flown": 2,
+    "of": 20
+   },
+   "near": 9,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 8146,
+    "firstStep": 34757,
+    "flightSteps": 20,
+    "near": 129,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -43.343309231865746,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -42.85013256398005,
+    "y": -0.4211263719226891
+   },
+   "cellSha256": "d16c4593163bdd0632d9f49384da905efbc00230f4face264aa7da5c88228bc0",
+   "pixelsSha256": "22ff74b9b3a691b3c111d4080a667ae8fbdb76333bb0db34544d70e0f539c1b2",
+   "twinPixelsSha256": "ac0d8e84f0865385462eb788611c35d71b03ebceab7eaff5b4665d55f4a1b47f",
+   "differPx": 3760,
+   "laidPx": 3121,
+   "measured": {
+    "wanted": [
+     280.062805025541,
+     219.86186444423674
+    ],
+    "way": -0.5838833562883506,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1642,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.4204913167913382,
+     0.26846077817937597
+    ],
+    "offsetPx": 0.49888288898055994,
+    "read": true
+   },
+   "floorLight": 143.9434
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-crowd-1-arrow-third.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 34763,
+   "tick": 33852,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "4eef6f6b3d70a5998757726ca58eba48888a9737ccf19cfd99b7218c6a377712",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    473,
+    1019,
+    560,
+    440
+   ],
+   "place": [
+    279.73931856737,
+    219.97104314863122
+   ],
+   "knight": [
+    122.14522143866418,
+    282.09281596910205
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.5849475775303654,
+    "stepL": 0.26666666666666394,
+    "flown": 7,
+    "of": 20
+   },
+   "near": 21,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 8146,
+    "firstStep": 34757,
+    "flightSteps": 20,
+    "near": 129,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -43.43034254696585,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -41.73772111398358,
+    "y": -1.1561887493864746
+   },
+   "cellSha256": "86889cb336e7007104c90f6bbe3bb8e35404af4fb55f5ebb45b399055eaad009",
+   "pixelsSha256": "a80ae951722ec57283a9288184e624d4927359bc3d5167d06d587e88fbbf9d70",
+   "twinPixelsSha256": "f225cc59017cb3f7f2779cb453821dfa68b97a860777984d07df4076fed06d01",
+   "differPx": 6341,
+   "laidPx": 2832,
+   "measured": {
+    "wanted": [
+     279.73931856737,
+     219.97104314863122
+    ],
+    "way": -0.5849475775303654,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1365,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.09069840939624285,
+     -0.07619960197776099
+    ],
+    "offsetPx": 0.11845919469833344,
+    "read": true
+   },
+   "floorLight": 141.0156
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-crowd-2-arrow-2thirds.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 34770,
+   "tick": 33859,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "22b2833dc34053e8fb5722bbb5ec79db77b7669e498482a6d6ec4021857dba33",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    598,
+    918,
+    560,
+    440
+   ],
+   "place": [
+    280.2301750342151,
+    220.03253495644094
+   ],
+   "knight": [
+    -11.444913252099013,
+    353.34244403042385
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.6059917225509892,
+    "stepL": 0.2666666666666685,
+    "flown": 14,
+    "of": 20
+   },
+   "near": 48,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 8146,
+    "firstStep": 34757,
+    "flightSteps": 20,
+    "near": 129,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -43.18595650759173,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -40.192125812262404,
+    "y": -2.2028136643385947
+   },
+   "cellSha256": "e5edef18cb74fd12d02e9eeef4d55a5878a5347c5a74931e0f6cd88ee938f230",
+   "pixelsSha256": "46c0c6dfabdd23543eaa1a128a61bd2773d8518b1faeef924a797690d11b321a",
+   "twinPixelsSha256": "64052c2a7a87ec001196d162db74e84280188cf98ddfe2a81cfedce49877f907",
+   "differPx": 9743,
+   "laidPx": 7157,
+   "measured": {
+    "wanted": [
+     280.2301750342151,
+     220.03253495644094
+    ],
+    "way": -0.6059917225509892,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1660,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.46721773796989474,
+     -0.3244306281221217
+    ],
+    "offsetPx": 0.5688124885561319,
+    "read": true
+   },
+   "floorLight": 131.5434
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-crowd-3-arrow-last.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 34776,
+   "tick": 33865,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "aec3441c89242209f517769c18cf99bea09e644fe13d10fbd75ab9cdfd1ed47a",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    619,
+    828,
+    560,
+    440
+   ],
+   "place": [
+    349.8272623189987,
+    220.18776695463544
+   ],
+   "knight": [
+    -40.01414468973178,
+    416.0645519772554
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.63865804521271,
+    "stepL": 0.266666666666666,
+    "flown": 20,
+    "of": 20
+   },
+   "near": 51,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 8146,
+    "firstStep": 34757,
+    "flightSteps": 20,
+    "near": 129,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -42.82462876176251,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -38.891400787335236,
+    "y": -3.1344082990615405
+   },
+   "cellSha256": "c9555e888e748beca9ecaaadda6ac4c71f29de11f7c3c81c8d5d33b9a1154e57",
+   "pixelsSha256": "2ee7c1e3a903d5b4d75f37079ab2d3a9818783ed9de92c2f4fb55605d8075ae7",
+   "twinPixelsSha256": "0e1057df16acf26e66a3da71127e31998d96408f2994c53ad1fe40bfb3b08b75",
+   "differPx": 4337,
+   "laidPx": 2075,
+   "measured": {
+    "wanted": [
+     349.8272623189987,
+     220.18776695463544
+    ],
+    "way": -0.63865804521271,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1471,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.2685899255672197,
+     -0.4977279840827306
+    ],
+    "offsetPx": 0.5655737743701201,
+    "read": true
+   },
+   "floorLight": 129.6172
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-crowd-4-dive-flight.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 34756,
+   "tick": 33845,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "d0c0bc26f0fc65f8a3d3164b18f2a6b456e700a9d695378f1d03538e65aebe95",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    1224,
+    560,
+    440
+   ],
+   "place": [
+    214.08260175184023,
+    220.47320647936567
+   ],
+   "knight": [
+    595.0703902937768,
+    120.62898233476903
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 5.377186732224771,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 8,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 8146,
+    "firstStep": 34757,
+    "flightSteps": 20,
+    "near": 129,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -43.35298442935282,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -47.24567119235855,
+    "y": 0.974649996605097
+   },
+   "cellSha256": "4bb033d09439f58dfef54e19519da99aad95116bf3d09aed6f6752e0af0f6547",
+   "pixelsSha256": "9706036a0c364f05d23cab7ae47c51ac073d85a1b0a0fd19c0c8f30ad00c43a2",
+   "twinPixelsSha256": "a904f0e925e892e93a03321046b1aaf8879b308ab3ec798add1f7e36b14cc8b0",
+   "differPx": 7845,
+   "laidPx": 5350,
+   "measured": {
+    "wanted": [
+     214.08260175184023,
+     183.82535371862946
+    ],
+    "radiusPx": 38.57668711656442,
+    "liftPx": 36.6478527607362,
+    "inCircle": 2351,
+    "birdSolidPx": 1396.398261920745,
+    "offset": [
+     1.8423238117497363,
+     1.6116943460238815
+    ],
+    "offsetPx": 2.447798131453128,
+    "read": true
+   },
+   "floorLight": 141.446
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-crowd-5-dive-strike.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 34759,
+   "tick": 33848,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "2033586fc6c2f949ce4b4fb53f89528c4722423e8fb641413acb00e33183cd0f",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    0,
+    1218,
+    560,
+    440
+   ],
+   "place": [
+    200.36496659959215,
+    220.03148735559216
+   ],
+   "knight": [
+    593.731113182636,
+    107.34059988749891
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 8,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 8146,
+    "firstStep": 34757,
+    "flightSteps": 20,
+    "near": 129,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -43.33909752292051,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -47.37402185143619,
+    "y": 0.9078562243291306
+   },
+   "cellSha256": "8611e5f61986486003d871759bc24f8d62fc9122e952af73745c1c871f259674",
+   "pixelsSha256": "ffd1e24c6294915ea3757cf38c703a9ca843be531d7c0e1189d19db037e7a29e",
+   "twinPixelsSha256": "d5b9d93b9d74ab212dd4b9dbedaff43b762aa52745606a04e2c1f0a81be53cbb",
+   "differPx": 5166,
+   "laidPx": 4188,
+   "measured": {
+    "wanted": [
+     200.36496659959215,
+     201.70756097522406
+    ],
+    "radiusPx": 38.57668711656442,
+    "liftPx": 18.3239263803681,
+    "inCircle": 2285,
+    "birdSolidPx": 1396.398261920745,
+    "offset": [
+     -0.7201088315396476,
+     0.9976906659138081
+    ],
+    "offsetPx": 1.2304240708442493,
+    "read": true
+   },
+   "floorLight": 141.6698
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-mark-0-arrow-2nd.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 39830,
+   "tick": 38879,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "d0d5b4ed53998eb03a04c6389eee31a737c6a45bf21c3b4f3cb298dbcc556210",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    322,
+    1242,
+    560,
+    440
+   ],
+   "place": [
+    280.28458951098685,
+    219.75499830435865
+   ],
+   "knight": [
+    251.65418585682733,
+    254.51429750805164
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.869753735760252,
+    "stepL": 0.2666666666666675,
+    "flown": 2,
+    "of": 31
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Quake Stomp",
+     "tell",
+     "sector",
+     null
+    ]
+   ],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 9996,
+    "firstStep": 39829,
+    "flightSteps": 31,
+    "near": 2,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -21.029478851698272,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -20.896915996081805,
+    "y": 1.1538437871910876
+   },
+   "cellSha256": "a1bade7ce36b56d2bced5ca9b59d1dfb8e34a8bd8b28dfd32fa465a18914fb8a",
+   "pixelsSha256": "da05923f3ad474700cc2b50091b0d935f827636682eeb60df9a8d803b1d0bfcf",
+   "twinPixelsSha256": "993aa2bc5cd942aa547e9ab0ac1540d351e399a823f5034ffcf8154fed8e46ed",
+   "differPx": 2624,
+   "laidPx": 1934,
+   "measured": {
+    "wanted": [
+     280.28458951098685,
+     219.75499830435865
+    ],
+    "way": -0.869753735760252,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1530,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.09845103745009354,
+     -0.38878107446398047
+    ],
+    "offsetPx": 0.401052777868907,
+    "read": true
+   },
+   "floorLight": 127.6164
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-mark-1-arrow-third.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 39839,
+   "tick": 38888,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "4d0cd18215bc9caf44484aa3aa5263718b47cc0b10fffc6102217799dd74707c",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    428,
+    1065,
+    560,
+    440
+   ],
+   "place": [
+    279.8591801692644,
+    219.87973284786426
+   ],
+   "knight": [
+    142.85033786326494,
+    390.59745942829863
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.8697537357602629,
+    "stepL": 0.2666666666666655,
+    "flown": 11,
+    "of": 31
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Quake Stomp",
+     "tell",
+     "sector",
+     null
+    ]
+   ],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 9996,
+    "firstStep": 39829,
+    "flightSteps": 31,
+    "near": 2,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -20.576141804427152,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -19.348880585114806,
+    "y": -0.6801644915231041
+   },
+   "cellSha256": "4032f17c2dd8a397157b1fa4e09ec8a2164ce7296105c74b15fd5ccc6586957c",
+   "pixelsSha256": "e49b375d7bd615ecccbd740b7d9e721a8375195f52c26b1256676a031d5eec78",
+   "twinPixelsSha256": "41e218be5d7a49fd55612cb3b461783d9c194a316ec543dd23a5379d47593799",
+   "differPx": 3951,
+   "laidPx": 2370,
+   "measured": {
+    "wanted": [
+     279.8591801692644,
+     219.87973284786426
+    ],
+    "way": -0.8697537357602629,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1541,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.37375207928073273,
+     -0.2254062873733457
+    ],
+    "offsetPx": 0.4364614658295809,
+    "read": true
+   },
+   "floorLight": 124.6936
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-mark-2-arrow-2thirds.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 39849,
+   "tick": 38898,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "b5480de773a34b85f0b8b7189efb8b5271227872efd18d6fd864bc20ef0e55ef",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    543,
+    868,
+    560,
+    440
+   ],
+   "place": [
+    279.8323929005552,
+    220.35166011842603
+   ],
+   "knight": [
+    25.367887422197782,
+    584.6172684161611
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -0.8697537357602627,
+    "stepL": 0.2666666666666654,
+    "flown": 21,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [
+    [
+     "Quake Stomp",
+     "tell",
+     "sector",
+     null
+    ]
+   ],
+   "speed": 3.8047577066250766,
+   "dive": {
+    "id": 9996,
+    "firstStep": 39829,
+    "flightSteps": 31,
+    "near": 2,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -20.04825472832305,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -17.62884123959592,
+    "y": -2.717951467872206
+   },
+   "cellSha256": "a0938f30857025a8d528935b70f625508bdb4220569a5c12da157c01ff8c96f8",
+   "pixelsSha256": "8f514d80fb488a1c6cf98e63862e24f8c84ea2e381afe2467b476ce9baaafb38",
+   "twinPixelsSha256": "92c068e54f153097fb8b298d749af8446b90f661962051d0e81e676f31eb2a87",
+   "differPx": 3896,
+   "laidPx": 2069,
+   "measured": {
+    "wanted": [
+     279.8323929005552,
+     220.35166011842603
+    ],
+    "way": -0.8697537357602627,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1546,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.11499654013948302,
+     -0.19431567615643147
+    ],
+    "offsetPx": 0.22579368070028638,
+    "read": true
+   },
+   "floorLight": 124.132
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-mark-3-arrow-last.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 39859,
+   "tick": 38908,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "556b8808c8d2dd8f90208dd5616e0f38e34c70dc32a75a595243e4111beeaca4",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    619,
+    691,
+    560,
+    440
+   ],
+   "place": [
+    284.5133915370029,
+    220.4763946619313
+   ],
+   "knight": [
+    -55.52825910165939,
+    764.4800276738858
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -1.5707963267948966,
+    "stepL": 8.881784197001252e-16,
+    "flown": 31,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 9996,
+    "firstStep": 39829,
+    "flightSteps": 31,
+    "near": 2,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -19.33679710219963,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -16.080805828628925,
+    "y": -4.551959746586399
+   },
+   "cellSha256": "d668ad443e5b6aeef5b98338c228c2752bb690738391a077b0d4e2ef40a8ef0b",
+   "pixelsSha256": "c36850b524528b7d8ebca2e1dc95d519a39936a8193d0461f281e3c4a8f83c42",
+   "twinPixelsSha256": "92365ba50e8cd5fb17d704c869fa695bed6cb35e68600930b82a661c7d522fd5",
+   "differPx": 2300,
+   "laidPx": 1797,
+   "measured": {
+    "wanted": [
+     284.5133915370029,
+     220.4763946619313
+    ],
+    "way": -1.5707963267948966,
+    "pointAheadPx": 10.415705521472397,
+    "inBox": 1586,
+    "arrowSolidPx": 647.5731672851821,
+    "offset": [
+     -0.43931085954110216,
+     -0.5323788787750692
+    ],
+    "offsetPx": 0.6902327881784099,
+    "read": true
+   },
+   "floorLight": 127.258
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-mark-4-dive-flight.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 39389,
+   "tick": 38438,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "c3b5437de5e3d4d2d64064336416a239f43e17aa493bb19f30a51c2629416acc",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    437,
+    1147,
+    560,
+    440
+   ],
+   "place": [
+    280.190865873387,
+    219.60366158014995
+   ],
+   "knight": [
+    149.87939938842624,
+    167.01121164079564
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 1.7729890371314996,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [
+    [
+     "Breaker Charge",
+     "live",
+     "capsule",
+     "lane"
+    ]
+   ],
+   "speed": 4,
+   "dive": {
+    "id": 9996,
+    "firstStep": 39829,
+    "flightSteps": 31,
+    "near": 2,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -16.752225789958636,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -15.428204725240947,
+    "y": 0.16722568186960596
+   },
+   "cellSha256": "7f350cc832114c33a912c70291d741b4ecd22fe8f9793d4c5a782f0b26833d37",
+   "pixelsSha256": "0575a1c00cad39897d6017caef56778a460a88afc255adaad15d344f3e4c3a9f",
+   "twinPixelsSha256": "dcb30d8b5da3618573ce1638cc42a4f34971259a12350e9928e0cc6601cab59e",
+   "differPx": 11691,
+   "laidPx": 5737,
+   "measured": {
+    "wanted": [
+     280.190865873387,
+     182.95580881941373
+    ],
+    "radiusPx": 38.57668711656442,
+    "liftPx": 36.6478527607362,
+    "inCircle": 1606,
+    "birdSolidPx": 1396.398261920745,
+    "offset": [
+     5.020217563723861,
+     -3.861163738467269
+    ],
+    "offsetPx": 6.3333379668525565,
+    "read": true
+   },
+   "floorLight": 128.18
+  },
+  {
+   "file": "la1-5-phoneUpright-fusion-mark-5-dive-strike.png",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 39392,
+   "tick": 38441,
+   "replay": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "replaySha256": "38401ee39efcf85eb6a52779cf9c4085400951d35350aec6783a4f0f254e7410",
+   "stillSha256": "88fef7e13016c1e6baa01fa1edae89c0c001bfaa6c4dee4af38f8fa0f6201981",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    425,
+    1143,
+    560,
+    440
+   ],
+   "place": [
+    279.9492736125644,
+    219.56414971232107
+   ],
+   "knight": [
+    162.50946482934205,
+    190.29959408806553
+   ],
+   "pxPerL": 96.44171779141105,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 9996,
+    "firstStep": 39829,
+    "flightSteps": 31,
+    "near": 2,
+    "markSteps": 3,
+    "markAt": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -16.758758911260752,
+     "y": -0.7515000000000001,
+     "w": 12.225,
+     "h": 26.503
+    },
+    "x": -15.561670387161007,
+    "y": 0.12534024249829495
+   },
+   "cellSha256": "3c060b67a5dfd18b9969252e326be42a17f9996919e5ef918437a92c7478568a",
+   "pixelsSha256": "e53581b8eda022cee923f777faf59c3650b071b37dd2360baedcd55f59e37ae1",
+   "twinPixelsSha256": "e524cd790102cfae25d45daffbcf0cd3d58906c39c4c090ed77586f0e6938501",
+   "differPx": 7433,
+   "laidPx": 5566,
+   "measured": {
+    "wanted": [
+     279.9492736125644,
+     201.24022333195296
+    ],
+    "radiusPx": 38.57668711656442,
+    "liftPx": 18.3239263803681,
+    "inCircle": 2266,
+    "birdSolidPx": 1396.398261920745,
+    "offset": [
+     9.90994968840647,
+     -1.114009739719961
+    ],
+    "offsetPx": 9.972367849560024,
+    "read": true
+   },
+   "floorLight": 134.0288
+  },
+  {
+   "file": "la1-5-wide-fusion-alone-0-arrow-2nd.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 13342,
+   "tick": 12958,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "965a899b44bbeb7f0161fb9ccf7c8f12260391a7ec852d78a6913cf8b45c2943",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    878,
+    606,
+    560,
+    440
+   ],
+   "place": [
+    279.52732454686543,
+    219.8899029782831
+   ],
+   "knight": [
+    300.9523556659876,
+    246.1807615520271
+   ],
+   "pxPerL": 64.91815476190476,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -2.1298424042525586,
+    "stepL": 0.2666666666666664,
+    "flown": 2,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 2191,
+    "firstStep": 13341,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -40.238159871847,
+     "y": -1.8037380203804942,
+     "w": 29.575702005730662,
+     "h": 16.6363323782235
+    },
+    "x": -37.1954467006036,
+    "y": 2.6001133217720853
+   },
+   "cellSha256": "de58ee2fcdc77a088a92bf3badcb76c544c512fcf7f23d292d9a770d998c99c8",
+   "pixelsSha256": "9969c85d87f58eaf80c6c4260d47be5e004aa73c3fa79ce101ca233f9a94de05",
+   "twinPixelsSha256": "478566dfa4221afa97d842eb82cc8035411c876610e515f5febdf064a69a88cb",
+   "differPx": 3204,
+   "laidPx": 1450,
+   "measured": {
+    "wanted": [
+     279.52732454686543,
+     219.8899029782831
+    ],
+    "way": -2.1298424042525586,
+    "pointAheadPx": 7.011160714285717,
+    "inBox": 777,
+    "arrowSolidPx": 293.4210753148915,
+    "offset": [
+     -0.305805531972867,
+     -0.09140401433670006
+    ],
+    "offsetPx": 0.3191734907884297,
+    "read": true
+   },
+   "floorLight": 136.099
+  },
+  {
+   "file": "la1-5-wide-fusion-alone-1-arrow-third.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 13351,
+   "tick": 12967,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "093357269210dba6cef5fabcc30558ba8ac9589ce07f818fbd9985df34ffc8da",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    795,
+    474,
+    560,
+    440
+   ],
+   "place": [
+    280.14597471990396,
+    219.64753900089556
+   ],
+   "knight": [
+    386.0748690935743,
+    352.04140061044154
+   ],
+   "pxPerL": 64.91815476190476,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -2.127124189058779,
+    "stepL": 0.26666666666666816,
+    "flown": 11,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 2191,
+    "firstStep": 13341,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -40.238159871847,
+     "y": -1.8037380203804938,
+     "w": 29.575702005730662,
+     "h": 16.6363323782235
+    },
+    "x": -38.464449957536964,
+    "y": 0.5630504313926135
+   },
+   "cellSha256": "55ed9e37b06b6dfdddc9e1d9bd6336f53f6842d353230878f28a6ad38edcdc05",
+   "pixelsSha256": "8c6bb997b2788575d9bf61ade56aaf4c2c36a9f1bd0646ad2acb456ff318621f",
+   "twinPixelsSha256": "c71d6bdcf8112be9b277d8077f614c8006e0e81560354b42e627f8fa36804931",
+   "differPx": 4892,
+   "laidPx": 3458,
+   "measured": {
+    "wanted": [
+     280.14597471990396,
+     219.64753900089556
+    ],
+    "way": -2.127124189058779,
+    "pointAheadPx": 7.011160714285717,
+    "inBox": 791,
+    "arrowSolidPx": 293.4210753148915,
+    "offset": [
+     -0.7145357580690481,
+     -0.30811002386733694
+    ],
+    "offsetPx": 0.7781343947974798,
+    "read": true
+   },
+   "floorLight": 137.2258
+  },
+  {
+   "file": "la1-5-wide-fusion-alone-2-arrow-2thirds.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 13361,
+   "tick": 12977,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "ce97bf6b480a748f125e5b3a5baaf2d577b498466966236612fd0e7147e32aee",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    704,
+    327,
+    560,
+    440
+   ],
+   "place": [
+    279.7288548157833,
+    219.6382165345509
+   ],
+   "knight": [
+    437.09458009709147,
+    482.46948428397764
+   ],
+   "pxPerL": 64.91815476190476,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -2.1271241890587786,
+    "stepL": 0.2666666666666682,
+    "flown": 21,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 2191,
+    "firstStep": 13341,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -40.238159871847,
+     "y": -1.8037380203804938,
+     "w": 29.575702005730662,
+     "h": 16.6363323782235
+    },
+    "x": -39.872640320300725,
+    "y": -1.7014828567995601
+   },
+   "cellSha256": "24d1ae7c46293d56ccea64be4a7fe2edbe0510ef6eaeca06adedf51779ceb312",
+   "pixelsSha256": "195f310d0738383e0424bb03613479423ceb30f2d9964c4ec311e730a173ac99",
+   "twinPixelsSha256": "256b2403b7b33e401ff5ecf6b49920dec275b25e8c046d96bc86c6ddad4a3b4b",
+   "differPx": 4976,
+   "laidPx": 3640,
+   "measured": {
+    "wanted": [
+     279.7288548157833,
+     219.6382165345509
+    ],
+    "way": -2.1271241890587786,
+    "pointAheadPx": 7.011160714285717,
+    "inBox": 784,
+    "arrowSolidPx": 293.4210753148915,
+    "offset": [
+     -0.09352149917144104,
+     -0.1954179144952542
+    ],
+    "offsetPx": 0.21664356005417823,
+    "read": true
+   },
+   "floorLight": 141.51819999999998
+  },
+  {
+   "file": "la1-5-wide-fusion-alone-3-arrow-last.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 13371,
+   "tick": 12987,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "0dc2661fce781b4dc0e7e34213f3d1baaa59458af1707f12f4902e047e8c51ab",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    621,
+    194,
+    560,
+    440
+   ],
+   "place": [
+    280.4534469020747,
+    220.32982631484072
+   ],
+   "knight": [
+    480.1142911006084,
+    598.8975679575134
+   ],
+   "pxPerL": 64.91815476190476,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -1.5707963267948966,
+    "stepL": 1.3322676295501878e-15,
+    "flown": 31,
+    "of": 31
+   },
+   "near": 0,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 2191,
+    "firstStep": 13341,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -40.238159871847,
+     "y": -1.8037380203804938,
+     "w": 29.575702005730662,
+     "h": 16.6363323782235
+    },
+    "x": -41.14001164678811,
+    "y": -3.7395628161725183
+   },
+   "cellSha256": "c84237fa536fe9b2b1863377d01971053d0c530ea67a28e9210bf56f23efbc56",
+   "pixelsSha256": "75a6d75200f35328f8c9bd64a02ab519acc7504f70ba3276f09824d5f3e4a29d",
+   "twinPixelsSha256": "fcb941e0740d9b9aa391fa4a3f242cfbeb029451d5ede2486d6251dd611d7fa6",
+   "differPx": 3860,
+   "laidPx": 3096,
+   "measured": {
+    "wanted": [
+     280.4534469020747,
+     220.32982631484072
+    ],
+    "way": -1.5707963267948966,
+    "pointAheadPx": 7.011160714285717,
+    "inBox": 671,
+    "arrowSolidPx": 293.4210753148915,
+    "offset": [
+     -0.18133439944500118,
+     -0.2092608555630604
+    ],
+    "offsetPx": 0.27689758051139285,
+    "read": true
+   },
+   "floorLight": 139.2476
+  },
+  {
+   "file": "la1-5-wide-fusion-alone-4-dive-flight.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 13345,
+   "tick": 12961,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "334aca3322febb14bb960a58321a4d57a2092369051b413301cd3403273a1849",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    333,
+    446,
+    560,
+    440
+   ],
+   "place": [
+    280.2750840163635,
+    220.49398209445405
+   ],
+   "knight": [
+    855.1331691568403,
+    396.9999480611749
+   ],
+   "pxPerL": 64.91815476190476,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 8.800000000000086,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 2191,
+    "firstStep": 13341,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -40.238159871847,
+     "y": -1.8037380203804938,
+     "w": 29.575702005730662,
+     "h": 16.6363323782235
+    },
+    "x": -45.57911445158348,
+    "y": 0.14477672959023796
+   },
+   "cellSha256": "aab54381353523ed090b3bebdb4cd2c85fdb27cf35a6b92119a119a07a751626",
+   "pixelsSha256": "6e48fd4b7e0cb170c6c4ce164c3c8292a13c5d7e0e39e2de1d2c7c69854f1f66",
+   "twinPixelsSha256": "98d102ef44cbf4f938a449d22dc0abf6758eacb4a256e9bb8d80ee9ff35088e8",
+   "differPx": 3509,
+   "laidPx": 2349,
+   "measured": {
+    "wanted": [
+     280.2750840163635,
+     195.82508328493026
+    ],
+    "radiusPx": 25.967261904761905,
+    "liftPx": 24.66889880952381,
+    "inCircle": 1081,
+    "birdSolidPx": 632.7202859537107,
+    "offset": [
+     1.6310214415458404,
+     1.3104393792695532
+    ],
+    "offsetPx": 2.092243367661287,
+    "read": true
+   },
+   "floorLight": 140.2952
+  },
+  {
+   "file": "la1-5-wide-fusion-alone-5-dive-strike.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "alone",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 13348,
+   "tick": 12964,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "d61977f7dc66b94c4ade90b0d2b957a42d5b820bb4cc0c6d1d4595d1113caf0c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "boss_bar",
+   "cut": [
+    329,
+    445,
+    560,
+    440
+   ],
+   "place": [
+    280.44196428571445,
+    219.52380952380952
+   ],
+   "knight": [
+    862.1934403204577,
+    388.81913457032283
+   ],
+   "pxPerL": 64.91815476190476,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 1,
+   "marks": [],
+   "speed": 4.000000000000001,
+   "dive": {
+    "id": 2191,
+    "firstStep": 13341,
+    "flightSteps": 31,
+    "near": 0,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -40.238159871847,
+     "y": -1.8037380203804938,
+     "w": 29.575702005730662,
+     "h": 16.6363323782235
+    },
+    "x": -45.638159871847,
+    "y": 0.11442816873125405
+   },
+   "cellSha256": "25889214c4fd00cb9536ba723dc498b395616b0d0ea3db437393e5f809a98299",
+   "pixelsSha256": "18a8f8b13b8054c2a7eb1fc061430b3af7098288e7f475d0cd253aabbad52f49",
+   "twinPixelsSha256": "37da38902d94a13840c8ea16b2135daf66e799e4dd373c18387e6aaacf3bbb08",
+   "differPx": 1716,
+   "laidPx": 1438,
+   "measured": {
+    "wanted": [
+     280.44196428571445,
+     207.18936011904762
+    ],
+    "radiusPx": 25.967261904761905,
+    "liftPx": 12.334449404761905,
+    "inCircle": 1355,
+    "birdSolidPx": 632.7202859537107,
+    "offset": [
+     0.2860799947283681,
+     -0.4620538459848831
+    ],
+    "offsetPx": 0.5434478079569419,
+    "read": true
+   },
+   "floorLight": 140.32479999999998
+  },
+  {
+   "file": "la1-5-wide-fusion-crowd-0-arrow-2nd.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 23710,
+   "tick": 23104,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "e64abc485185bd348e7759c176ca0a054a3a2d0bb83e450dcada2d2970b324d3",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    669,
+    640,
+    560,
+    440
+   ],
+   "place": [
+    280.3149914344376,
+    249.3975245753511
+   ],
+   "knight": [
+    302.0071337344257,
+    282.41370394591695
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -2.2568255908441706,
+    "stepL": 0.26666666666666666,
+    "flown": 2,
+    "of": 18
+   },
+   "near": 2,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 4642,
+    "firstStep": 23709,
+    "flightSteps": 18,
+    "near": 33,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.223056220490895,
+     "y": 5.75,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -4.356618827560424,
+    "y": 10.117469057191888
+   },
+   "cellSha256": "7bd035c0aceca8dece444059101d2ec56d806f73353f59af7b8bbfb6542701b3",
+   "pixelsSha256": "f4eba7f72bed60fb106c494d4737120c297407c0a1bf2c29050cf1961094239d",
+   "twinPixelsSha256": "3264b2647df8f05594aad47ace4513a0bd67ea5e88b8424dc73c63698ea34c8f",
+   "differPx": 6731,
+   "laidPx": 5104,
+   "measured": {
+    "wanted": [
+     280.3149914344376,
+     249.3975245753511
+    ],
+    "way": -2.2568255908441706,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1124,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.25276854358967604,
+     1.658475976985741
+    ],
+    "offsetPx": 1.6776276413040092,
+    "read": true
+   },
+   "floorLight": 124.6245
+  },
+  {
+   "file": "la1-5-wide-fusion-crowd-1-arrow-third.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 23715,
+   "tick": 23109,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "27fed68561eeb15441fdfee79846b1cd23843db824a388ca1094156f83378502",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    620,
+    587,
+    560,
+    440
+   ],
+   "place": [
+    279.66064141984384,
+    220.0193574255968
+   ],
+   "knight": [
+    352.3207578277372,
+    344.20000000000005
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -2.261908018922531,
+    "stepL": 0.26666666666666705,
+    "flown": 7,
+    "of": 18
+   },
+   "near": 6,
+   "marks": [],
+   "speed": 1.5316439341731463,
+   "dive": {
+    "id": 4642,
+    "firstStep": 23709,
+    "flightSteps": 18,
+    "near": 33,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.449392051699281,
+     "y": 5.75,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -5.203634033951233,
+    "y": 9.08774196781996
+   },
+   "cellSha256": "8fba480437a735facc684fb77b9ab02e505d4f40cfabb2859a73ba438b131fe0",
+   "pixelsSha256": "7764054e5fb8b54fddcd496ccf9cb0dd5c649b9b919e1436787bb55ede4eb488",
+   "twinPixelsSha256": "bc97736d3aeedafb67e3ab25f983e352645bff6f7888ef857d1a70607510f1ad",
+   "differPx": 6755,
+   "laidPx": 4039,
+   "measured": {
+    "wanted": [
+     279.66064141984384,
+     220.0193574255968
+    ],
+    "way": -2.261908018922531,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 946,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.3272251963439796,
+     -0.06801686937246425
+    ],
+    "offsetPx": 0.33421942439299795,
+    "read": true
+   },
+   "floorLight": 132.5562
+  },
+  {
+   "file": "la1-5-wide-fusion-crowd-2-arrow-2thirds.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 23721,
+   "tick": 23115,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "58df4b3437d5db8286d4e367f2e19204570862a9c7119f166a46d7189345fc1a",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    544,
+    489,
+    560,
+    440
+   ],
+   "place": [
+    279.9663587366134,
+    220.13088060919495
+   ],
+   "knight": [
+    425.90864900336385,
+    442.20000000000005
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -2.2733504830324764,
+    "stepL": 0.26666666666666655,
+    "flown": 13,
+    "of": 18
+   },
+   "near": 15,
+   "marks": [],
+   "speed": 0.38291098354328656,
+   "dive": {
+    "id": 4642,
+    "firstStep": 23709,
+    "flightSteps": 18,
+    "near": 33,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.5341139864576,
+     "y": 5.75,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -6.234534502249932,
+    "y": 7.8641360076149365
+   },
+   "cellSha256": "e2cc8c8ae1d62a5ac6dac93334ae57afbdeb7c2a08cf0153558f014317e75c5e",
+   "pixelsSha256": "68b52a803fa866cefd4f72844adc8f062ef4a69144a949214d13470ed20ee458",
+   "twinPixelsSha256": "7666602c375e95721bcaf4493a0392b939fcd2b975a24fe7fd1cea42c477e0f3",
+   "differPx": 8746,
+   "laidPx": 5708,
+   "measured": {
+    "wanted": [
+     279.9663587366134,
+     220.13088060919495
+    ],
+    "way": -2.2733504830324764,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1049,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.8103520701171778,
+     -0.15311138031134924
+    ],
+    "offsetPx": 0.8246899855849118,
+    "read": true
+   },
+   "floorLight": 130.62099999999998
+  },
+  {
+   "file": "la1-5-wide-fusion-crowd-3-arrow-last.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 23726,
+   "tick": 23120,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "f7692b55c2cfb7da915d52fdac7ea96db1ceb8c58809405fde41c4d9e928c8b7",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    471,
+    408,
+    560,
+    440
+   ],
+   "place": [
+    280.3986066815095,
+    219.7234927004156
+   ],
+   "knight": [
+    495.2656020375622,
+    523.2
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": -2.2733504830324764,
+    "stepL": 0.26666666666666655,
+    "flown": 18,
+    "of": 18
+   },
+   "near": 10,
+   "marks": [],
+   "speed": 0,
+   "dive": {
+    "id": 4642,
+    "firstStep": 23709,
+    "flightSteps": 18,
+    "near": 33,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.488575899385079,
+     "y": 5.75,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -7.096093315866211,
+    "y": 6.846543658755195
+   },
+   "cellSha256": "723408888b92f54ba31cd0ee391412bab1d54a3fd36557f1d550beb411ac54f4",
+   "pixelsSha256": "760240f337b4a2c258a180545e865f2b11956d110addf8537ccf620446268103",
+   "twinPixelsSha256": "4f8ed3aba31e86c9241c2a500c43b8c56cd2867768c622e2806f7d954712f6c4",
+   "differPx": 2716,
+   "laidPx": 1588,
+   "measured": {
+    "wanted": [
+     280.3986066815095,
+     219.7234927004156
+    ],
+    "way": -2.2733504830324764,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1088,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.07876865277170886,
+     -0.46653572325573683
+    ],
+    "offsetPx": 0.4731385439099456,
+    "read": true
+   },
+   "floorLight": 132.79659999999998
+  },
+  {
+   "file": "la1-5-wide-fusion-crowd-4-dive-flight.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 23714,
+   "tick": 23108,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "a7f8dd22f33da9e62c4c1713707e0b6795321684c8232a7485cd671fe595b264",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    447,
+    601,
+    560,
+    440
+   ],
+   "place": [
+    280.10036913905867,
+    219.80934029276114
+   ],
+   "knight": [
+    525.6049966115731,
+    330.20000000000005
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 2.999747809766376,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 6,
+   "marks": [],
+   "speed": 1.5316439341731463,
+   "dive": {
+    "id": 4642,
+    "firstStep": 23709,
+    "flightSteps": 18,
+    "near": 33,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.427417637594343,
+     "y": 5.75,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -7.338663023356109,
+    "y": 9.260116753659513
+   },
+   "cellSha256": "64d9554f562e7bfaff778385f485a101e8148fb9a096410351d22154018c9219",
+   "pixelsSha256": "e2cc7edfeb846d6d5548fbfa3bf7c96bb46345a00e5d9cd71a354de842de8b61",
+   "twinPixelsSha256": "b70a00ce14727a8dfc820fc836e31058426aaf542b8821517a9f9cfb4773c06c",
+   "differPx": 9488,
+   "laidPx": 6078,
+   "measured": {
+    "wanted": [
+     280.10036913905867,
+     189.40934029276113
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 30.4,
+    "inCircle": 1542,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     2.0682430528998452,
+     1.7106337669016511
+    ],
+    "offsetPx": 2.684007677025646,
+    "read": true
+   },
+   "floorLight": 129.67739999999998
+  },
+  {
+   "file": "la1-5-wide-fusion-crowd-5-dive-strike.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "crowd",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 23717,
+   "tick": 23111,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "690ee6aace1a155bda9ebfc24aa1fc52342c76d3ba11bafd347c0a5c95eca7f0",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    453,
+    601,
+    560,
+    440
+   ],
+   "place": [
+    279.5381767099101,
+    219.62584656474564
+   ],
+   "knight": [
+    518.8247896170591,
+    330.20000000000005
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 7,
+   "marks": [],
+   "speed": 1.5316439341731463,
+   "dive": {
+    "id": 4642,
+    "firstStep": 23709,
+    "flightSteps": 18,
+    "near": 33,
+    "markSteps": 0,
+    "markAt": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -4.494247246871576,
+     "y": 5.75,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -7.3375200379977,
+    "y": 9.257823082059321
+   },
+   "cellSha256": "85a239c5b3f413c71c45a148232595540f92688015171e06cf1c96f2dec10a29",
+   "pixelsSha256": "8a372e636aa5d55b351515d452297a860e1470a088c894770b99e0c2b3c4f03f",
+   "twinPixelsSha256": "ed91e07a051f9ce287d03084616a81e06afa81fa7ed1ab0c04438c5da61a2349",
+   "differPx": 7731,
+   "laidPx": 4600,
+   "measured": {
+    "wanted": [
+     279.5381767099101,
+     204.42584656474565
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 15.2,
+    "inCircle": 1457,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     0.17184388034382891,
+     2.8154025773270916
+    ],
+    "offsetPx": 2.8206421239908575,
+    "read": true
+   },
+   "floorLight": 131.04059999999998
+  },
+  {
+   "file": "la1-5-wide-fusion-mark-0-arrow-2nd.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2nd",
+   "n": 0,
+   "rank": 1,
+   "step": 25150,
+   "tick": 24544,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "2ac0f46d2a475399ccdbe17cedbde3409e1dfedea5765153c896a4efebca0a38",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    708,
+    410,
+    560,
+    440
+   ],
+   "place": [
+    280.0961645240541,
+    220.26202540059774
+   ],
+   "knight": [
+    244.43526187840757,
+    195.36216148020958
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.48710433686506244,
+    "stepL": 0.26666666666666394,
+    "flown": 2,
+    "of": 23
+   },
+   "near": 2,
+   "marks": [],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 5025,
+    "firstStep": 25149,
+    "flightSteps": 23,
+    "near": 22,
+    "markSteps": 2,
+    "markAt": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -59.0637903726355,
+     "y": 2.9924741144876563,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -58.712588316084826,
+    "y": 4.1207494319951286
+   },
+   "cellSha256": "fd6b01a744b247a3bbb0f1e93329619fbeca3d29af3587a1103f5fb47665444a",
+   "pixelsSha256": "0b1193436c76dc3eb0dc8571dbcb46e736cdd0b42fe4a49547237661d8dc80e1",
+   "twinPixelsSha256": "250f15b5755981f91db7224f98337f7cbd76e4cbded42f943d718d710db36b9b",
+   "differPx": 6628,
+   "laidPx": 3820,
+   "measured": {
+    "wanted": [
+     280.0961645240541,
+     220.26202540059774
+    ],
+    "way": 0.48710433686506244,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 875,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -1.049763838966074,
+     -0.17911218848134505
+    ],
+    "offsetPx": 1.0649344081507397,
+    "read": true
+   },
+   "floorLight": 135.9726
+  },
+  {
+   "file": "la1-5-wide-fusion-mark-1-arrow-third.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-third",
+   "n": 1,
+   "rank": 1,
+   "step": 25156,
+   "tick": 24550,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "5b8a8fac371c6f04be1e3b3030a90d608e873419fe68a5e62f9641d841eecf8a",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    808,
+    500,
+    560,
+    440
+   ],
+   "place": [
+    280.3043401693094,
+    219.7082282595071
+   ],
+   "knight": [
+    143.67581004638294,
+    105.53939829287083
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.4830004489488588,
+    "stepL": 0.2666666666666655,
+    "flown": 8,
+    "of": 23
+   },
+   "near": 2,
+   "marks": [
+    [
+     "Crow Sweep",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 5025,
+    "firstStep": 25149,
+    "flightSteps": 23,
+    "near": 22,
+    "markSteps": 2,
+    "markAt": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -58.90113283131787,
+     "y": 2.6207445563722156,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -57.2973285792015,
+    "y": 4.867097409616055
+   },
+   "cellSha256": "85572330cc78302cec6130b49e082ee859b776c06330f43fcb6d24c89886424d",
+   "pixelsSha256": "c3e8039b6f4ef0d437b7ec97a3eeb9a06c5836c74f4920c479ca29a2231a8b17",
+   "twinPixelsSha256": "894f0d3bb21036ba2ef1e123e59d9f56fb9dbf30831f3bf82da81a335448efc7",
+   "differPx": 7518,
+   "laidPx": 3253,
+   "measured": {
+    "wanted": [
+     280.3043401693094,
+     219.7082282595071
+    ],
+    "way": 0.4830004489488588,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 669,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.5064402002857271,
+     -0.13686109430441087
+    ],
+    "offsetPx": 0.524607124998935,
+    "read": true
+   },
+   "floorLight": 134.10989999999998
+  },
+  {
+   "file": "la1-5-wide-fusion-mark-2-arrow-2thirds.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-2thirds",
+   "n": 2,
+   "rank": 1,
+   "step": 25164,
+   "tick": 24558,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "03433b13b484a4c1f8cfa6e0a0ab2c2a2268094a89315cd34b53dcc4b6a804a5",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1002,
+    578,
+    560,
+    440
+   ],
+   "place": [
+    279.92094074649845,
+    219.85609762879233
+   ],
+   "knight": [
+    -36.56165056175507,
+    18.11207184678085
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.46158342039216904,
+    "stepL": 0.2666666666666674,
+    "flown": 16,
+    "of": 23
+   },
+   "near": 9,
+   "marks": [
+    [
+     "Crow Sweep",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 4,
+   "dive": {
+    "id": 5025,
+    "firstStep": 25149,
+    "flightSteps": 23,
+    "near": 22,
+    "markSteps": 2,
+    "markAt": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -59.422109775910386,
+     "y": 2.615414770962614,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -55.398098016579155,
+    "y": 5.838615991322518
+   },
+   "cellSha256": "27f053db815e827bc534c0071017a41ce555d7304f710ea625bce07a9045eeba",
+   "pixelsSha256": "9745d4b81d666fa36eff14f807c9332a026a79d9ef7346fec8b775e658bd2f56",
+   "twinPixelsSha256": "c8741abb1c0d1834e0aa979dd3375a62b2aa5a7f9242c541f248d4b78df1e81a",
+   "differPx": 6991,
+   "laidPx": 3922,
+   "measured": {
+    "wanted": [
+     279.92094074649845,
+     219.85609762879233
+    ],
+    "way": 0.46158342039216904,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 1070,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -1.571944483351805,
+     0.05499358061515969
+    ],
+    "offsetPx": 1.5729061487097853,
+    "read": true
+   },
+   "floorLight": 129.5932
+  },
+  {
+   "file": "la1-5-wide-fusion-mark-3-arrow-last.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "arrow-last",
+   "n": 3,
+   "rank": 1,
+   "step": 25171,
+   "tick": 24565,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "0e784704c78b51745e998e1e69304a6f1a5a9262ce6e1cb4bc8b30dc3962838c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1181,
+    630,
+    560,
+    440
+   ],
+   "place": [
+    279.82445960275436,
+    219.76530457426736
+   ],
+   "knight": [
+    -206.87121830131537,
+    -41.56250889779449
+   ],
+   "pxPerL": 80.0,
+   "r": 0.12,
+   "flight": true,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "arrow",
+    "way": 0.4556262405655132,
+    "stepL": 0.2666666666666688,
+    "flown": 23,
+    "of": 23
+   },
+   "near": 9,
+   "marks": [],
+   "speed": 4,
+   "dive": {
+    "id": 5025,
+    "firstStep": 25149,
+    "flightSteps": 23,
+    "near": 22,
+    "markSteps": 2,
+    "markAt": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -59.98216389481115,
+     "y": 2.787929226978463,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -53.72185814977672,
+    "y": 6.6599955341568045
+   },
+   "cellSha256": "22ad45133b2155b406c1143dc500dd5425918d0e2029ee6a2a5dbc780d38f370",
+   "pixelsSha256": "120af8c55db3a89e246866e7a60d068bd758b272a3b86bff0e7b1054d9bb1e44",
+   "twinPixelsSha256": "dbe079ac5fe81aa6c373e982fdcfceb030fa632db72a02ffb9ef29d08815d279",
+   "differPx": 7809,
+   "laidPx": 2722,
+   "measured": {
+    "wanted": [
+     279.82445960275436,
+     219.76530457426736
+    ],
+    "way": 0.4556262405655132,
+    "pointAheadPx": 8.640000000000002,
+    "inBox": 878,
+    "arrowSolidPx": 445.59360000000004,
+    "offset": [
+     -0.10411648150222952,
+     -0.1245447897645328
+    ],
+    "offsetPx": 0.162331901910548,
+    "read": true
+   },
+   "floorLight": 127.1182
+  },
+  {
+   "file": "la1-5-wide-fusion-mark-4-dive-flight.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-flight",
+   "n": 4,
+   "rank": 1,
+   "step": 25171,
+   "tick": 24565,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "0e784704c78b51745e998e1e69304a6f1a5a9262ce6e1cb4bc8b30dc3962838c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1066,
+    577,
+    560,
+    440
+   ],
+   "place": [
+    279.95862496937616,
+    219.5804649997899
+   ],
+   "knight": [
+    -91.87121830131537,
+    11.437491102205513
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": true,
+   "sinceTurn": 5.595458680180424,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 10,
+   "marks": [
+    [
+     "Crow Sweep",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 4,
+   "dive": {
+    "id": 5025,
+    "firstStep": 25149,
+    "flightSteps": 23,
+    "near": 22,
+    "markSteps": 2,
+    "markAt": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -59.98216389481115,
+     "y": 2.787929226978463,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -55.15768108269395,
+    "y": 5.995185039475837
+   },
+   "cellSha256": "c654a6f75e0ba6b4d03ebd73f5711812dc6b432c0356d1b972590cab05e42d7c",
+   "pixelsSha256": "5d7f91003c483639be9e76a9ab4b7e1e9c01188e92b3361e5955b739b322d4f6",
+   "twinPixelsSha256": "0549357810ef10371a8667071875c868cc2467e8eab2aad2f9a379326b592f0c",
+   "differPx": 7809,
+   "laidPx": 2722,
+   "measured": {
+    "wanted": [
+     279.95862496937616,
+     189.1804649997899
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 30.4,
+    "inCircle": 1110,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     0.8125462017949872,
+     2.1123277930028905
+    ],
+    "offsetPx": 2.263218954309088,
+    "read": true
+   },
+   "floorLight": 127.6037
+  },
+  {
+   "file": "la1-5-wide-fusion-mark-5-dive-strike.png",
+   "level": "LA1.5",
+   "window": "wide",
+   "form": "fusion",
+   "case": "mark",
+   "col": "dive-strike",
+   "n": 5,
+   "rank": 1,
+   "step": 25174,
+   "tick": 24568,
+   "replay": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "replaySha256": "e610b1ccc1a55d3ea5352fbc47758ef5bd69d97c6960ce12d14dbd7e27de482e",
+   "stillSha256": "a888d6be3daa07a6391ca333d3d630981812be6c3dcb2c11a1eaded64242839c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "screen": "hud",
+   "cut": [
+    1096,
+    574,
+    560,
+    440
+   ],
+   "place": [
+    280.03936040439294,
+    219.8153450513728
+   ],
+   "knight": [
+    -119.55430677086815,
+    12.35840972812207
+   ],
+   "pxPerL": 80.0,
+   "r": 0.4,
+   "flight": false,
+   "sinceTurn": null,
+   "state": null,
+   "into": null,
+   "own": {
+    "kind": "dive"
+   },
+   "near": 7,
+   "marks": [
+    [
+     "Crow Sweep",
+     "tell",
+     "capsule",
+     "stampede"
+    ]
+   ],
+   "speed": 3.9999999999999996,
+   "dive": {
+    "id": 5025,
+    "firstStep": 25149,
+    "flightSteps": 23,
+    "near": 22,
+    "markSteps": 2,
+    "markAt": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "pool": {
+    "view": {
+     "x": -60.206044305267945,
+     "y": 2.839445143057392,
+     "w": 24,
+     "h": 13.5
+    },
+    "x": -55.00555230021303,
+    "y": 6.012136956199552
+   },
+   "cellSha256": "eb98360d7af173163b22de77febacf35592fa0ef287d82e1e24136692ac6c3d7",
+   "pixelsSha256": "42a1d46d34c0e32e12fddbe3b9521e568e6f9eb07b00418db6daa282be4ffa05",
+   "twinPixelsSha256": "9c9e1eb091292f81141f9eb9f0f74214c1af1c4b63dcb151ba0af42e9d93ace2",
+   "differPx": 2390,
+   "laidPx": 1634,
+   "measured": {
+    "wanted": [
+     280.03936040439294,
+     204.6153450513728
+    ],
+    "radiusPx": 32.0,
+    "liftPx": 15.2,
+    "inCircle": 1628,
+    "birdSolidPx": 960.8584172373344,
+    "offset": [
+     -0.07252993756247861,
+     0.5541881181603685
+    ],
+    "offsetPx": 0.5589141813847164,
+    "read": true
+   },
+   "floorLight": 125.02239999999999
+  }
+ ]
+}

@@ -6,6 +6,7 @@
 // Beside it, the HUD's parts that lie over the field under the strip (R82, ViewSize.hudOver): hudOverPx, windowView.
 import type { WindowSpec } from '../core/window';
 import { bossCards } from '../data/boss-cards';
+import { sharesOneBar } from '../data/views';
 import { drawnHeightL } from '../scenes/level/bodies';
 import { hudOverGround, setViewBase, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
 import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
@@ -140,13 +141,14 @@ const TWIN_NAME = 'boss name';
 /** The Twins' card once it was read (`twinCard`): the word is the same in every file of the moment, so it is read once. */
 let twin: string | undefined;
 /**
- * The card of the bosses that share one bar with the line `One health for both` (game-plan/SCREENS-run.md
- * l.976, game-plan/ENEMIES-bosses.md l.98: "Twin bosses (the Twin Forge-Wardens) share one bar").
- * PICK (the plan names the Twins by their name and the data holds no word for "shares one bar" on a card or a
- * level's row; the rules say it only once the fight stands, BossFight.enemyIds, too late for a number that is
- * told before the fight): the card is the one the composed layout of the Twins' bar is drawn for, read from
- * that layout (boss_bar/bar_twin, the name's own `boss`), so no name is typed here. To undo: read it from the
- * data when a card or a row says it.
+ * The card the composed layout of the Twins' bar is drawn for, read from that layout (boss_bar/bar_twin, the
+ * name's own `boss`), so no name is typed here (game-plan/SCREENS-run.md l.976, the line `One health for both`).
+ * A READER OF THE COMPOSED BAR, kept for the tests (tests/ui/bar-kinds.test.ts, bar-paths-once.test.ts,
+ * one-bar-reader.test.ts): the kind of a fight's bar is no more read from it. This file's former PICK, that the
+ * bosses of one bar are the card of that layout because the data held no word for "shares one bar", is undone
+ * as it said ("read it from the data when a card or a row says it"): the data says it now, views.oneBarBosses
+ * (game-plan/ENEMIES-bosses.md l.98: "Twin bosses (the Twin Forge-Wardens) share one bar"), and `barKindOf`
+ * asks its reader `sharesOneBar` (row O2423 of work/OWED.md, the data builder's row of Dec 9, 2026, 4:29 PM MT).
  */
 export function twinCard(): string {
   if (twin !== undefined) return twin;
@@ -188,7 +190,8 @@ export function runnerCard(card: string): boolean {
  */
 export function barKindOf(fight: BarFight): BarKind {
   if (fight.row.lord === true) return 'captioned';
-  if (fight.card !== undefined && fight.card === twinCard()) return 'twin';
+  // The bosses of one bar by the data's own list (src/data/views.ts `sharesOneBar`, views.oneBarBosses): no layout is read for it.
+  if (fight.card !== undefined && sharesOneBar(fight.card)) return 'twin';
   if (fight.card !== undefined && runnerCard(fight.card)) return 'runner';
   return fight.row.strongerForm === true ? 'dread' : 'bar';
 }

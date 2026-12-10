@@ -1843,10 +1843,14 @@ export const director: DirectorModule = {
   },
 
   resume(state: State, ctx: Ctx): void {
-    // A middle boss is dead: a spawn the fight held waits elite_resume_delay_s; the held elites return from
-    // now, in the order they arrived, one every elite_return_gap_s.
+    // A middle boss has ended, slain or a Runner who got away (the boss's module calls this for both): a spawn
+    // the fight held waits elite_resume_delay_s; the held elites return in the order they arrived, the first
+    // elite_return_gap_s after this tick and each later one a gap after the one before it (ENEMIES-elites.md
+    // l.69, "Returns 0.50 s after a middle boss"; l.19, "after a middle boss ends (whether slain or an escaped
+    // Runner) and waves resume ... spaced `elite_return_gap_s` 0.50 s apart"; ENEMIES-bosses.md l.71, "one
+    // every 0.5 s"). The lead's ruling of Dec 9, 2026, 8:58 AM MT: the first came one step after the fight.
     const own = ownOf(state);
     own.resumeAt = state.clock.tick + ctx.ticks(ctx.data.number('elite_resume_delay_s'));
-    own.returnAt = state.clock.tick;
+    own.returnAt = state.clock.tick + ctx.ticks(ctx.data.number('elite_return_gap_s'));
   },
 };

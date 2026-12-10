@@ -1026,6 +1026,107 @@ try {
       await w.context.close();
     }
   }
+  // THE WILD HUNT'S MARK BY THE GAME'S OWN PAINTER, ITS FADE (dev.ts, the way `game`; Dec 9, 2026): with --replay <a ride that carries The Wild Hunt>:
+  //   --huntfade <tick>,<tick> [--shares 0.75,0.5,0.25]   at each tick whole pictures of the same step: -whole (the mark with its whole time left), -fade (the first
+  //                                         tick of its fade's stretch: still whole), -f<share> (that share of the fade's ticks left), -last (its last tick), -cap
+  //                                         (the sheet's stand-in of Dec 9 at the cap, the page's own paint) and -twin (the twin listed, nothing painted). The time
+  //                                         left is laid by hand on every marked foe; the painter is the game's. -over: the last tick with its step over
+  //                                         (nothing of the mark). `lefts` are the ticks LAID; the painter sees them less `drawn`, the share of a step the page draws at.
+  if (typeof a.huntfade === 'string') {
+    const put = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const near = typeof a.near === 'string' ? Number(a.near) : 3;
+    const shares = (typeof a.shares === 'string' ? a.shares : '0.75,0.5,0.25').split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const facts = [];
+      for (const tick of a.huntfade.split(',').map(Number).sort((x, y) => x - y)) {
+        const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [tick]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); break; }
+        const shot = await w.page.evaluate(([n, sh]) => {
+          const d = window.effectsDev;
+          const times = d.huntMarkTimes();
+          d.huntMarks('game', times.life);
+          const counts = d.show(1);
+          const seen = d.huntMarksSeen(n);
+          // the page draws a tick at the END of its step: the painter sees the ticks laid less that share (dev.ts, huntMarkDrawn). The ticks laid are those the cell
+          // is to SHOW and that share more; -over is the mark's last tick with its step over: nothing of it is to be on the still
+          const drawn = d.huntMarkDrawn();
+          if (!Number.isInteger(drawn)) throw new Error(`--huntfade: the page drew the mark at the share ${drawn} of a step: the ticks to lay cannot be told`);
+          const cells = [['whole', times.life], ['fade', times.fade + drawn], ...sh.map((s) => [`f${s}`, Math.max(1, Math.round(times.fade * s)) + drawn]), ['last', 1 + drawn], ...(drawn > 0 ? [['over', drawn]] : [])];
+          const urls = {};
+          for (const [key, left] of cells) { d.huntMarks('game', left); urls[key] = d.png(1); }
+          d.huntMarks('cap');
+          urls.cap = d.png(1);
+          d.huntMarks('twin');
+          urls.twin = d.png(1);
+          d.huntMarks(null);
+          return { seen, urls, times, drawn, lefts: Object.fromEntries(cells), unpainted: counts.unpainted, knight: d.riderNow() };
+        }, [near, shares]);
+        const files = Object.fromEntries(Object.entries(shot.urls).map(([key, url]) => [key, put(`huntfade-${name}-t${got.tick}-${key}.png`, url)]));
+        facts.push({ window: name, width: w.width, height: w.height, seed, tick: got.tick, pxPerL: got.pxPerL, files, times: shot.times, drawn: shot.drawn, lefts: shot.lefts, seen: shot.seen, unpainted: shot.unpainted, knight: shot.knight });
+        console.log(`effects still: huntfade-${name}-t${got.tick}: ${Object.keys(files).join(' ')}`);
+      }
+      writeFileSync(`${OUT}/huntfade-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, near, shares, stills: facts }));
+      if (w.errors.length) console.error(`effects still: ${name}: the page said: ${w.errors.slice(0, 3).join(' | ')}`);
+      await w.context.close();
+    }
+  }
+  // THE WILD HUNT'S MARK ON A FOE, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev.ts, withHuntMarks; the lead's fx26 of Dec 9, 2026, 3:23 PM MT: "a SHEET
+  // laid by hand, nothing built"). With --replay <a ride that carries The Wild Hunt>:
+  //   --huntmark scan:<from>,<to>,<every>   rides and writes, every so many ticks, the foes the rules hold marked and where each stands (huntmark-scan-<window>.json)
+  //   --huntmark <tick>,<tick>              at each tick four whole pictures: the mark laid on every marked foe at its two strengths (-firm, -cap: dev.ts,
+  //                                         HUNT_MARK); its twin (the stand-in listed, painted by nothing); and the twin with the foes' danger marks not shown
+  // --near 3: the L about a marked foe within which the bodies are counted (the sheet's pick).
+  if (typeof a.huntmark === 'string') {
+    const put = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const near = typeof a.near === 'string' ? Number(a.near) : 3;
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      if (a.huntmark.startsWith('scan:')) {
+        const [from, to, every] = a.huntmark.slice(5).split(',').map(Number);
+        const seen = [];
+        let end = 'reached';
+        for (let t = from; t <= to && end === 'reached'; t += every) {
+          const got = await w.page.evaluate(([x, n]) => { const d = window.effectsDev; const g = d.rideToTick(x); if (g.end !== 'reached') return { end: g.end }; if (!d.huntMarksSeen(n).marked.length) return { end: g.end }; d.show(1); return { end: g.end, seen: d.huntMarksSeen(n) }; }, [t, near]);
+          end = got.end;
+          if (got.seen && got.seen.marked.length) seen.push(got.seen);
+        }
+        writeFileSync(`${OUT}/huntmark-scan-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, from, to, every, near, end, seen }));
+        console.log(`effects still: huntmark-scan-${name}.json: ${seen.length} steps with a marked foe (${end})`);
+      } else {
+        const facts = [];
+        for (const tick of a.huntmark.split(',').map(Number).sort((x, y) => x - y)) {
+          const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [tick]);
+          if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); break; }
+          const shot = await w.page.evaluate(([n]) => {
+            const d = window.effectsDev;
+            d.huntMarks('firm');
+            const counts = d.show(1);
+            const seen = d.huntMarksSeen(n);
+            const url = d.png(1);
+            d.huntMarks('cap');
+            const cap = d.png(1);
+            d.huntMarks('twin');
+            const twin = d.png(1);
+            // the twin once more with the foes' danger marks not shown (dev.ts, dangerShown): what a danger mark lays is read as the difference of the two
+            d.dangerShown(false);
+            const bare = d.png(1);
+            d.dangerShown(true);
+            d.huntMarks(null);
+            return { seen, url, cap, twin, bare, unpainted: counts.unpainted, knight: d.riderNow() };
+          }, [near]);
+          const file = put(`huntmark-${name}-t${got.tick}-firm.png`, shot.url), cap = put(`huntmark-${name}-t${got.tick}-cap.png`, shot.cap), twin = put(`huntmark-${name}-t${got.tick}-twin.png`, shot.twin), bare = put(`huntmark-${name}-t${got.tick}-bare.png`, shot.bare);
+          facts.push({ window: name, width: w.width, height: w.height, seed, tick: got.tick, pxPerL: got.pxPerL, file, cap, twin, bare, seen: shot.seen, unpainted: shot.unpainted, knight: shot.knight });
+          console.log(`effects still: ${file}`);
+        }
+        writeFileSync(`${OUT}/huntmark-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, near, stills: facts }));
+      }
+      if (w.errors.length) console.error(`effects still: ${name}: the page said: ${w.errors.slice(0, 3).join(' | ')}`);
+      await w.context.close();
+    }
+  }
   // A STAND-IN STEP OF THE SHUFFLE DUST ON ANOTHER FLOOR, NOTHING OF IT IN THE GAME (dev.ts, withShuffleStand, shuffleStandHere): --duststand 13080
   // --dustoff -2.6,0.6 --dustages 4,10 [--level 1.5 --zoom 0.75]: at that tick of the page's ride, for each age, a step so far off the rider (in L), so many
   // ticks old, of the Ogre's own radius; two pictures: THE GAME'S OWN PAINTER laid on the stand-in, and its twin (the stand-in painted by nothing).

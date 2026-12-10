@@ -80,5 +80,100 @@
       "kept_px": { "left": 6, "right": 6, "top": 5, "bottom": 5 },
       "why": "A px of a rail's median cross-section is of the gold line where its red is bright or over and its red less its blue is `from` or over; kept_px is the longest unbroken row of them on the kept picture, rail by rail. The gold of the first picture (whole where red less blue is `whole`, nil under `from`) is spread each way, in a disc, by half the mean of what the kept line holds more, at `over` times the picture's size; each run is spread again as if it ran `pad` px on past both slice lines, so a corner's gold changes no line of a run. Gold that is still there when it is shrunk by line_most px is a boss and not the line: it and line_clear px round it are left as they are."
     }
+  },
+  "third": {
+    "file": "panel.frame.third.png",
+    "what": "A third take beside the two, asked by the kit builder on the readers' one list (Dec 9, 2026): the runs keep the grain of the stone, the gold line is of one tone through the corner. See third.py.",
+    "scale": 1.23,
+    "in": { "left": 2, "top": 2, "right": 5, "bottom": 3 },
+    "in_why": "Px each side of the picture is moved in from the first take's place, so each rail begins where the kept picture's begins (10, 13, 11, 13 px in at the middle of the left, top, right and bottom runs).",
+    "fade": {
+      "along_top_and_bottom": [116, 118],
+      "down_top_corners": [93, 94.5],
+      "up_bottom_corners": [88, 90],
+      "why": "As the first take's fade, of the cut and of the gold line alone: the stone of a run is the corner's own px laid on. The plate ends before the first."
+    },
+    "runs": {
+      "left": { "pieces": [{ "of": "near" }, { "of": "far" }], "joins": [256], "seam": 64 },
+      "right": { "pieces": [{ "of": "near" }, { "of": "far" }], "joins": [256], "seam": 64 },
+      "bottom": { "pieces": [{ "of": "near" }, { "of": "far" }], "joins": [256], "seam": 64 },
+      "top": {
+        "pieces": [{"of": "near"}, {"of": "sheet", "at": 250, "px": [199, 297], "mirror": true}, {"of": "far"}],
+        "joins": [215, 281],
+        "seam": 32
+      },
+      "why": "A run is laid from its near corner (left or top) and from its far corner, each the sheet's own px on from the corner's; joins: the px along the run where two pieces cross, over `seam` px. The top run's two lays end where the seal begins (the sheet's x 338 to 451), so a third piece of its own clear rail, the sheet's x 250 back to 170, lies between them."
+    },
+    "stone": {
+      "look": 6,
+      "soft": 2,
+      "why": "The stone of a rail ends at the darkest px of the `look` px before its gold line; the sheet's own px are whole to `soft` px before it."
+    },
+    "tone": {
+      "at": [10, 25, 50, 75, 90],
+      "turn": 1.5,
+      "why": "at: shares of 100. turn: how fast the tone turns from one rail's to the next across a corner (1 over the share of the corner's diagonal it takes)."
+    },
+    "gold": {
+      "over": 3,
+      "seeds": [0.25, 0.5, 0.75],
+      "core_at": 2.5,
+      "close": 2,
+      "open": 2,
+      "slant_clear": 3,
+      "slant_least": 40,
+      "why": "The line is the px that are whole, bright and gold as the second take reads them (second.gold bright and from), joined to the middle of the line at the shares `seeds` of each run. It is widened as the second take's and painted at `over` times the picture's size: the rim's colour at its edge, the core's from `core_at` px inside, or at its middle where it is narrower. close, open: px; a hole or a notch of the line up to twice `close` across is filled (a fleck of the sheet's light), a spur up to twice `open` across is taken off. slant_clear, slant_least: the px of a corner's slant are the line's px further than this many px from both rails' lines, and there must be this many of them for the straight line through them."
+    },
+    "kept": {
+      "stone": {
+        "left": [[63, 54, 40], [88, 72, 52], [102, 84, 63], [115, 96, 72], [133, 110, 80]],
+        "top": [[91, 71, 52], [101, 80, 59], [113, 91, 67], [130, 111, 91], [159, 140, 124]],
+        "right": [[58, 47, 32], [80, 67, 46], [102, 84, 63], [121, 99, 72], [149, 118, 83]],
+        "bottom": [[31, 25, 20], [83, 63, 41], [106, 87, 67], [126, 102, 76], [158, 135, 103]]
+      },
+      "rim": [164, 94, 3],
+      "core": [251, 224, 132],
+      "line_px": { "left": 6, "top": 5, "right": 6, "bottom": 5 },
+      "grain": { "left": 10.4, "top": 10.09, "right": 9.73, "bottom": 8.43 }
+    },
+    "prove": {
+      "share": 0.98,
+      "grain_share": 0.3,
+      "line_whole": 0.95,
+      "tone_most": 4,
+      "line_edge": 4,
+      "line_step_most": 8,
+      "why": "share: a slice line may change the stone by no more than this share of the run's own lines stay under. grain_share: the least share of the kept picture's grain a run must hold (the second take's runs hold under 0.2 of it). line_whole: the share of a px the gold line covers for it to be read as the line's tone. tone_most: the most two of the line's eight parts may differ, of 255. line_edge, line_step_most: the lines beside a slice line in which the gold line and its dark lines may still change, and by how much of 255."
+    }
+  },
+  "fourth": {
+    "file": "panel.frame.fourth.png",
+    "what": "A fourth take, asked by the kit builder on the readers' one list of the third (Dec 9, 2026, 8:32 PM MT): made as the third (its block, with what stands here instead), inside the first and second take's cut px for px, and the hue of each run held inside its two corners'.",
+    "scale": 1.2,
+    "in": { "left": 0, "top": 0, "right": 0, "bottom": 0 },
+    "cut_of": "first",
+    "gold": { "middle_on_px": true, "why": "The band of the gold line lies about the centre of a px on every rail (the bottom rail's line is 2 px on this scale, its middle on a px edge: half a px outward), so the line is painted the same on all four." },
+    "fade": { "along_top_and_bottom": [110, 118], "down_top_corners": [90, 95], "up_bottom_corners": [84, 92] },
+    "runs": {
+      "left": { "pieces": [{ "of": "near" }, { "of": "far" }], "joins": [256], "seam": 64 },
+      "right": { "pieces": [{ "of": "near" }, { "of": "far" }], "joins": [256], "seam": 64 },
+      "bottom": { "pieces": [{ "of": "near" }, { "of": "far" }], "joins": [256], "seam": 64 },
+      "top": {
+        "pieces": [{"of": "near"}, {"of": "sheet", "at": 250, "px": [192, 309], "mirror": true}, {"of": "far"}],
+        "joins": [208, 293],
+        "seam": 32
+      },
+      "why": "As the third's, on the first take's scale: the top run's two lays end where the seal begins (about the run's px 226 and 274 on this scale), so the piece between them is longer."
+    },
+    "hue": {
+      "share": 95,
+      "light": [0.299, 0.587, 0.114],
+      "why": "share: of 100; in a run's stone no px holds green or blue further over red than this share of the stone px of the run's two corners do. light: the weights of red, green and blue in the light of a px, which is kept (the usual ones of a colour picture's grey)."
+    },
+    "prove": {
+      "green_over": 0.5,
+      "why": "green_over: in a hundred; a run may hold this many more stone px with green above red than the larger count of its two corners (a reader counted 7.2 in a hundred on the third take's right run and 0.7 or less elsewhere)."
+    },
+    "scale_why": "The first take's scale and place (in: 0 on every side) and its fade, so the cut made here IS the first take's; make.py stops where a px of it differs."
   }
 }

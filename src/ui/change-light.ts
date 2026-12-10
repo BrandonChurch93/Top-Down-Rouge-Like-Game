@@ -115,20 +115,21 @@ export function lightBehind(picture: LayoutElement, holder?: readonly number[]):
 /**
  * Every picture on show under an element gets its light, laid just before it among its holder's kids, so the
  * light is drawn under the picture and over what its holder drew before. A picture that already has its light
- * keeps it (laying twice is harmless). Tells how many lights it laid.
+ * keeps it (laying twice is harmless). `lit` tells which pictures are lit (all, where none is told): a card
+ * shown as the file composed it still shows the mount's cue, which has no light. Tells how many lights it laid.
  */
-export function layLights(holder: LayoutElement): number {
+export function layLights(holder: LayoutElement, lit: (picture: LayoutElement) => boolean = () => true): number {
   if (holder.hidden === true) return 0;
   const all = holder.children ?? [];
   let laid = 0;
   for (let i = 0; i < all.length; i += 1) {
     const el = all[i]!;
     if (el.hidden === true) continue;
-    if (el.picture !== undefined && !isLight(all[i - 1], el)) {
+    if (el.picture !== undefined && lit(el) && !isLight(all[i - 1], el)) {
       const light = lightBehind(el, holder.box);
       if (light !== null) { all.splice(i, 0, light); i += 1; laid += 1; }
     }
-    laid += layLights(el);
+    laid += layLights(el, lit);
   }
   return laid;
 }

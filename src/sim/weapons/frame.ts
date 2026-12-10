@@ -153,7 +153,7 @@ export function periodS(f: Fire, rowSeconds: number): number {
 
 /**
  * The scale of an attack's timings: 1 unless the period is shorter than the attack's end time, then
- * period / end (weapon_anim_scale_rule, BALANCE-weapons.md l.76).
+ * period / end (weapon_anim_scale_rule, BALANCE-weapons.md l.79).
  */
 export function animScale(period: number, endS: number): number {
   return period < endS ? period / endS : 1;
@@ -162,7 +162,7 @@ export function animScale(period: number, endS: number): number {
 /**
  * The cooldown, start to start. True on the tick an attack starts. `ready` false holds the cooldown full
  * (aim_hold_when_empty): the attack starts on the first tick it is true.
- * PICK (BALANCE-weapons.md l.71): a weapon's first attack starts on the first tick it is carried.
+ * PICK (BALANCE-weapons.md l.75): a weapon's first attack starts on the first tick it is carried.
  */
 export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBeat | null = 'fire'): boolean {
   const next = typeof f.own['nextAt'] === 'number' ? f.own['nextAt'] : f.now;
@@ -305,6 +305,13 @@ export interface Shown {
    * listed; absent, the shape says no such word, as before it.
    */
   sinceTurn?: number;
+  /**
+   * Which of the weapon's shapes it is, where the weapon lays two of one kind (src/sim/contract/types.ts,
+   * WeaponShape.what; the lead's order wb26 of Dec 9, 2026): the weapon's own word, the same on every tick the
+   * shape is listed. Absent, the shape holds no key (the contract's guard, shapeWhatStrays, which also names
+   * a word of no letter: "a shape that says no word holds no key"). No rule reads it.
+   */
+  what?: string;
 }
 
 /** The shapes said in this call of fire, in the order they were said: the weapons in slot order, then the lines. */
@@ -322,6 +329,7 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
   };
   if (at.flight) out.flight = true;
   if (at.sinceTurn !== undefined) out.sinceTurn = at.sinceTurn;
+  if (at.what !== undefined) out.what = at.what;
   said.push({ key: `${f.id}|${name}`, shape: out });
 }
 
@@ -614,7 +622,7 @@ export interface HitOptions {
    * PICK (ENEMIES-behaviours.md l.163, "weapons flagged as piercing bypass guard", names no source of the
    * pierce; the lead's pick of Dec 2, 2026, 10:47 PM MT): a relic's pierce counts as a row's does.
    */
-  pierces?: boolean;
+  pierces?: boolean; /** The build's gain of Damage as a shot took it at its launch (the note at this file's end). */ gain?: number;
 }
 
 /**
@@ -792,7 +800,7 @@ export function credit(state: State, weapon: DataId, dealt: number): void {
  * opening bonus is the boss module's. The damage goes through enemies.damage and is counted by weapon.
  */
 export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {}): HitResult {
-  const basis = rowHit * f.d.damageMult * (options.local ?? 1);
+  const basis = rowHit * (options.gain ?? f.d.damageMult) * (options.local ?? 1);
   let amount = basis;
   let crit = false;
   let smote = false;
@@ -1646,3 +1654,12 @@ export function ownList<T extends Json>(own: JsonObject, name: string): T[] {
 }
 
 export type { SettingName };
+
+// THE BUILD'S GAIN OF A SHOT IN FLIGHT (HitOptions.gain; BALANCE-build.md l.30, "Active projectile hit, speed and
+// shape values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b).
+// A weapon whose shot is in flight (a shape it lists with the contract's `flight`: longbow.ts,
+// cinder_hatchets.ts, rime_glaive.ts, rune_stones.ts, the_wild_hunt.ts) writes the build's gain of Damage into
+// the shot's record on the tick it leaves and hands it to `hit` as `gain`; `hit` then multiplies the row's hit
+// by it in the place of the build's gain of this tick. Absent, `hit` reads the build's gain of this tick, as
+// every hit that is no shot's does. The order of BALANCE-build.md l.45 is not moved: the same factor stands in
+// the same place. The note stands at the file's end so that no line above it moves.

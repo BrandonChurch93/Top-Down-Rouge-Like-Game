@@ -29,7 +29,12 @@
 //                                                      Nothing of the judged list is read or written: no view
 //                                                      is set, no seed is passed over, a ride is kept as it ends
 //   --seed N        the first seed tried (default: `seed` of the config); with --ride, the one seed ridden
-//   --tries N       how many seeds are tried before the command gives up (default below)
+//   --tries N       how many seeds are tried before the command gives up (default below); a view whose line of
+//                   the plan holds a count of its own (`apart`, `tries`) is tried that many seeds, whatever N
+//   --jobs N        with --set: N processes of this command ride at once (tools/lib/judged-jobs.mjs). The set
+//                   asks, keeps and passes over in its own order as before and only waits for a ride where it
+//                   rode it itself; what a ride comes to hangs on what it is asked alone, so the set made is
+//                   the set made without the word. With no word the command rides in its own process.
 //
 // For each window a unit's views name, a rider of bots/ rides the level in that window (tools/lib/
 // judged-ride.mjs), the ride is played again from its file, and each view's moment is found in it by its
@@ -48,11 +53,12 @@ import { dirname } from 'node:path';
 import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
-import { CLIP_ROUTES, CONFIG, configWindows, kindOf, ROUTE_LEVEL_SECOND, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
-import { ROUTE_PAGE_NEEDS, routeWalk } from './views.mjs';
+import { CLIP_ROUTES, CONFIG, configWindows, kindOf, roadLacks, ROUTE_LEVEL_SECOND, secondOfStep, stepOfSecond, viewLacks } from './lib/views-read.mjs';
+import { ROUTE_PAGE_NEEDS, routeWalk, writeWindow } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { childHand, jobsOf, ridePool } from './lib/judged-jobs.mjs';
+import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, momentsOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -61,6 +67,18 @@ export const README = `${FOLDER}/README.md`;
 export const ALL = 'all';
 /** How many seeds are tried before the command gives up. A measure of this tool. */
 export const TRIES = 5;
+/**
+ * How many seeds after the one seed are tried, a window, for the knight thrown from the saddle (PLAN, the
+ * `tries` of its lines of `apart`; the lead's word of Dec 9, 2026, 9:20 PM MT: "a cap on the tries written in
+ * the table, and a plain red that names the window if none holds inside it"). No number of the game: a count of
+ * this command's tries, as TRIES is.
+ * PICK (the word names a cap and no count): twelve. MEASURED Dec 9, 2026, 8:25 to 9:21 PM MT on the joined head
+ * of round B2 (290c4dcc, data set 1a4744002388), the rider who has bought nothing on the middle level of the
+ * first land: two rides of five ended by death (wide: seed 20261202 clear, 20261203 death, 20261204 clear; iPad:
+ * 20261203 death; upright phone: 20261203 clear). At two in five, twelve seeds leave a window without its ride
+ * about once in five hundred sets. To undo: write another count here.
+ */
+export const THROWN_TRIES = 12;
 /** The places a second is written with: enough that it names one step and no other at any step rate a game runs at. */
 const SECOND_PLACES = 3;
 
@@ -207,14 +225,29 @@ export const PLAN = {
       // `level` below. To undo way A: take the six out of `views`, `level` and `apart`, write their `waitsOn`
       // back in the config and set `screens-run` again.
       still5: 'defeatInRing', still6: 'defeatInRing', still7: 'defeatInRing', still8: 'defeatInRing', still9: 'defeatInRing', still10: 'defeatInRing',
+      // THE KNIGHT THROWN, APART (the lead's word of Dec 9, 2026, 9:20 PM MT, cap39: "The sets ONE seed STAYS
+      // 20261202 ... The four stills of the knight thrown (screens-run still11 to still14) ride APART: each
+      // window takes the first seed after 20261202, counted up by one, whose ride of LA1.5 with rider none ends
+      // by death in that window; by the commands own rule, no seed by hand; a cap on the tries written in the
+      // table, and a plain red that names the window if none holds inside it"). WHY: the view is of a ride that
+      // ends by death, one a window, and until round B2 the four stood on the one seed's rides of the middle
+      // level, which all ended so. On the joined head of round B2 (290c4dcc, data set 1a4744002388) that rider
+      // clears the level in about every second ride (MEASURED Dec 9, 2026, 8:25 to 9:21 PM MT: seed 20261202
+      // fell on the wide's Clear, 20261203 on the upright phone's, 20261204 on the wide's), so a seed whose four
+      // windows all end by death is rare and the one seed would leave 20261202 for a far one or for none.
+      // Whether round B2 made the level lighter is UNKNOWN here. The count of the tries is THROWN_TRIES.
+      // To undo: take the four out of `apart` below and set `screens-run` again.
       still11: 'knightThrown', still12: 'knightThrown', still13: 'knightThrown', still14: 'knightThrown',
     },
     level: {
       still5: WARLORD_OF_LAND, still6: WARLORD_OF_LAND, still7: WARLORD_OF_LAND, still8: WARLORD_OF_LAND, still9: WARLORD_OF_LAND, still10: WARLORD_OF_LAND,
       still11: MIDDLE_OF_LAND, still12: MIDDLE_OF_LAND, still13: MIDDLE_OF_LAND, still14: MIDDLE_OF_LAND,
     },
-    apart: { still5: { rider: 'none' }, still6: { rider: 'none' }, still7: { rider: 'none' }, still8: { rider: 'none' }, still9: { rider: 'none' }, still10: { rider: 'none' } },
-    apartSaid: 'the lead\'s words of Dec 7, 2026, 2:54 AM MT ("Seed 20261202 stays in every window": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord)',
+    apart: {
+      still5: { rider: 'none' }, still6: { rider: 'none' }, still7: { rider: 'none' }, still8: { rider: 'none' }, still9: { rider: 'none' }, still10: { rider: 'none' },
+      still11: { rider: 'none', tries: THROWN_TRIES }, still12: { rider: 'none', tries: THROWN_TRIES }, still13: { rider: 'none', tries: THROWN_TRIES }, still14: { rider: 'none', tries: THROWN_TRIES },
+    },
+    apartSaid: 'the lead\'s words of Dec 7, 2026, 2:54 AM MT ("Seed 20261202 stays in every window": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord) and of Dec 9, 2026, 9:20 PM MT ("The four stills of the knight thrown (screens-run still11 to still14) ride APART": each window\'s first seed whose ride of the middle level ends by death)',
     clipSeconds: 20,
     ruled: {
       clip: {
@@ -423,8 +456,31 @@ const roundSecond = (step, hz) => {
 /** A length of steps in seconds, to the places a second is written with. */
 const lengthOf = (steps, hz) => Number(secondOfStep(steps, hz).toFixed(SECOND_PLACES));
 
-/** A view's own ride where the plan lists it as riding apart from the one seed ({ rider, ask? }), else null. */
+/** A view's own ride where the plan lists it as riding apart from the one seed ({ rider, ask?, tries? }), else null. */
 export const apartOf = (unit, view) => planOf(unit)?.apart?.[view] ?? null;
+/**
+ * How many seeds after the one seed are tried for a view that rides apart: the count its line of the plan holds
+ * (`tries`), else what the command was asked (`--tries`, TRIES).
+ * PICK (the lead's word of Dec 9, 2026, 9:20 PM MT names "a cap on the tries written in the table" and not how
+ * it stands beside `--tries`): the table's count stands for its view whatever the command is asked, so that the
+ * set gives the same answer with and without the word; to undo, take the lesser of the two here.
+ * @param {string} unit @param {string} view @param {number} asked
+ */
+export const apartTriesOf = (unit, view, asked) => apartOf(unit, view)?.tries ?? asked;
+/**
+ * Whether a view that rides apart tries its n-th seed after the one seed (n from 1), by the count of its tries
+ * (apartTriesOf): the rule by which a set made with `--jobs` asks a seed of the pool before it comes to it (the
+ * first seed of every such view, and the seed AHEAD of the one it waits for), so that no hand rides a seed the
+ * view never tries. False for a view that rides on the one seed.
+ * @param {string} unit @param {string} view @param {number} n @param {number} asked what the command was asked (`--tries`)
+ */
+export const apartTriesSeed = (unit, view, n, asked) => apartOf(unit, view) !== null && n >= 1 && n <= apartTriesOf(unit, view, asked);
+/**
+ * The plain sentence of a view that rides apart and found no ride inside its tries: the count tried, the seed
+ * they come after, the ride asked, the view with its rule, the WINDOW by its name, and what each seed lacked.
+ * @param {{ tries: number, after: number, level: string, rider: string, window: string, unit: string, view: string, rule: string, lacked: string[] }} a
+ */
+export const apartLackWords = (a) => `No seed of ${a.tries} after ${a.after} gives a ride of ${a.level} (rider ${a.rider}, ${a.window}) that shows ${a.unit} ${a.view} (${a.rule}) in the window ${a.window}:\n  ${a.lacked.join('\n  ')}`;
 
 /**
  * What a unit's rules are asked with: the length of its clip in steps, where the plan gives the unit one, and
@@ -672,6 +728,43 @@ async function pageScreen(windowName, cfg, open = null) {
   return stands;
 }
 
+/** Where the check's pictures of the roads are written: under a folder git ignores, and read by nothing. */
+const ROADS_OUT = 'out/work/judged/check-roads';
+
+/**
+ * The views of a screen that the config holds by a road (`road`: tools/lib/views-read.mjs, roadLacks), each
+ * walked on the built page by the views' own engine (tools/views.mjs, writeWindow): from the route's first
+ * screen by the road's presses, and where the road names a ride, on the save that ride leaves when it is ridden
+ * on the page itself (one ride for every view that names it). Each answer is { screen, moment }, the screen that
+ * stood when the picture was taken, or { error } where the road could not be walked to it.
+ * @param {{ unit: string, view: string, window: string, held: object }[]} asks
+ * @param {object} cfg
+ */
+async function pageRoads(asks, cfg) {
+  if (asks.length === 0) return [];
+  ensureBuilt();
+  const site = await serveDist();
+  const launched = await launch({});
+  const out = [];
+  try {
+    for (const ask of asks) {
+      try {
+        const [window] = windowsAsked([ask.window], cfg);
+        const jobs = [{ entry: { name: `${ask.unit}.${ask.view}`, kind: 'still', view: ask.held }, replay: null }];
+        const [drawn] = await writeWindow(launched.browser, site.url, window, jobs, null, null, ROADS_OUT, false, null, () => launch({}));
+        if (drawn.fault) throw new Error(drawn.fault);
+        out.push({ screen: drawn.screen.id, moment: typeof drawn.screen.moment === 'string' ? drawn.screen.moment : null });
+      } catch (e) {
+        out.push({ error: e.message ?? String(e) });
+      }
+    }
+  } finally {
+    await launched.browser.close();
+    await site.close();
+  }
+  return out;
+}
+
 /**
  * The planned views of a screen as the check opens them (the lead's rule of Dec 4, 2026, 3:27 PM MT, (c): "a
  * view of a screen with no ride (window, screen, moment) is set by those three, and its proof is that the view
@@ -680,9 +773,12 @@ async function pageScreen(windowName, cfg, open = null) {
  * how the page is asked for it (`open`: the screen's id at the first moment the plan's lists give it, as the
  * setter asks; null for the first screen, which is the page as it opens with nothing asked), and `fault`: null,
  * or in words what the config lacks of the three or where it parts from the rule that set it.
+ * A view the config holds by a `road` is asked nothing from outside (`open` null, `road` and `held` given): it
+ * is the screen as a player meets it, reached by the road's presses (tools/views.mjs), and stands on whichever
+ * of the screen's moments the road reaches; the check walks the road.
  * No browser is opened here.
  * @param {object} cfg config/showcase.json
- * @param {{ read: (file: string) => string }} io
+ * @param {{ read: (file: string) => string, has?: (file: string) => boolean }} io
  */
 export function screenViews(cfg, io) {
   const names = Object.keys(cfg.windows ?? {});
@@ -698,12 +794,25 @@ export function screenViews(cfg, io) {
         screen: typeof held.screen === 'string' ? held.screen : null,
         moment: typeof held.moment === 'string' ? held.moment : null,
         open: null, fault: null,
+        // The view as the config holds it, where it is reached by a road: the check walks it (pageRoads).
+        ...(held.road === undefined ? {} : { road: held.road, held }),
       };
       try {
-        if (id !== null) row.open = { id, moment: firstMomentOf(io, id) };
+        if (id !== null && held.road === undefined) row.open = { id, moment: firstMomentOf(io, id) };
         if (row.window === null || !names.includes(row.window)) throw new Error(`the config holds no window of the config for it (${held.window === undefined ? 'none' : String(held.window)})`);
         if (row.screen === null) throw new Error('the config holds no screen for it');
         if (row.moment === null) throw new Error('the config holds no moment for it');
+        if (held.road !== undefined) {
+          // A SCREEN AS A PLAYER MEETS IT (the mapper's row O2324): the config's road is whole, its screen is the
+          // plan's, its moment one of the moments the plan's lists give that screen (the one the road reaches,
+          // which the walk on the built page proves), and the ride of its save, where it names one, a file.
+          const lacks = roadLacks(held.road);
+          if (lacks.length) throw new Error(`the config's road lacks ${lacks.join('; ')}`);
+          if (id === null) throw new Error('the config holds a road for the first screen, which is the page as it opens with nothing asked');
+          if (row.screen !== id) throw new Error(`the config holds the screen ${row.screen}, and the plan asks for the screen ${id}`);
+          if (!momentsOf(io, id).includes(row.moment)) throw new Error(`the config holds the moment ${row.moment}, and the plan's lists give ${id} no such moment`);
+          if (typeof held.road.ridden === 'string' && typeof io.has === 'function' && !io.has(held.road.ridden)) throw new Error(`the config's road names the ride ${held.road.ridden}, and there is no such file`);
+        }
         if (row.open !== null && row.screen !== row.open.id) throw new Error(`the config holds the screen ${row.screen}, and the plan asks for the screen ${row.open.id}`);
         if (row.open !== null && row.moment !== row.open.moment) throw new Error(`the config holds the moment ${row.moment}, and the first moment of ${row.open.id} in the plan's lists is ${row.open.moment}`);
       } catch (e) {
@@ -724,6 +833,74 @@ export function screenViews(cfg, io) {
 export function screenFault(view, stands) {
   if (stands.screen === view.screen && stands.moment === view.moment) return null;
   return `the config holds the screen ${view.screen}/${view.moment} in ${view.window}, and the built page stands on ${stands.screen ?? 'none'}/${stands.moment ?? 'none'}`;
+}
+
+/** What a ride's trace is made with (tools/lib/judged-ride.mjs, traceOf): the measures of the rules and the rig. */
+async function measuresOf(rules) {
+  return { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules), chestShow: await chestShowOf(rules) };
+}
+
+/** What a ride reads of the repo: a file's text, and whether a file is there. */
+const repoIo = () => ({ read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) });
+
+/**
+ * One ride of a level in a window, played again from its file and read: what a view's rule is asked on. It hangs
+ * on what it is asked alone (the level, the rider, the seed, the window, the build's name), on the rules and on
+ * the config's windows: so it is the same made here or by another process of the command (`--jobs`, rideHand).
+ * @param {{ sim: object, data: object }} rules
+ * @param {object} cfg the config
+ * @param {{ read: (file: string) => string, has: (file: string) => boolean }} io
+ * @param {object} measures measuresOf(rules)
+ * @param {{ level: string, rider: string, seed: number, window: string, buildCommit: string }} ask
+ */
+export async function rideWhole(rules, cfg, io, measures, ask) {
+  const { level, rider, seed, window } = ask;
+  const hz = rules.data.stepHz;
+  const start = await windowStart(rules, cfg, window);
+  const began = process.hrtime.bigint();
+  // The judged rider waits through the show of the first chest of each ride (the lead's order of Dec 6, 2026,
+  // 9:35 PM MT; tools/lib/judged-ride.mjs, waitingRun), and the ride played again from its file must say so.
+  const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit, waitsFirstChest: true });
+  const again = checkFile(rules, replay);
+  if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
+  const { trace, state, firstChest } = traceOf(rules, replay, measures);
+  const unwaited = firstChestFault(firstChest);
+  if (unwaited !== null) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}): ${unwaited}`);
+  const end = await endScreen(rules, io, state);
+  const wayOut = await wayOutOf(rules, io, state);
+  const seconds = Number(process.hrtime.bigint() - began) / 1e9;
+  const how = `${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), the screen ${end.title}`;
+  return { level, rider, seed, window, capRow: start.capRow, replay, trace, moments: [], end, wayOut, name: replayName(level, rider, seed, window), checkpoints: again.checkpoints, how, seconds, view: start.view };
+}
+
+/**
+ * A hand of a set that rides with `--jobs`: this command started by itself with `--ride-hand`. It opens the rules
+ * once, rides each ride it is sent (rideWhole) and answers with what the ride made, or with its fault's words.
+ */
+async function rideHand() {
+  if (typeof process.send !== 'function') {
+    throw new Error('--ride-hand is the word this command starts its own riding processes with (`--set <units> --jobs N`): started by hand it has no one to answer.');
+  }
+  const cfg = readJson(CONFIG);
+  const rules = await openRules();
+  try {
+    const io = repoIo();
+    const measures = await measuresOf(rules);
+    let line = Promise.resolve();
+    process.on('message', (sent) => {
+      line = line.then(async () => {
+        try {
+          process.send({ made: await rideWhole(rules, cfg, io, measures, sent.ask) });
+        } catch (e) {
+          process.send({ error: String(e?.message ?? e) });
+        }
+      });
+    });
+    await new Promise((gone) => process.on('disconnect', gone));
+    return 0;
+  } finally {
+    await rules.close();
+  }
 }
 
 /**
@@ -747,8 +924,8 @@ async function ride(units, cfg, rules, ask) {
     return landsOf.get(unit);
   };
   const levelOf = (unit, view) => levelOfWord(levelWordOf(unit, view), Object.hasOwn(PLAN, unit) ? level : levelsOf(unit)[0], levelsOf(unit), (l) => bots.levelFactsOf(l, rules.data).lord, firstBossRowOf(rules.data));
-  const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
-  const measures = { ...(await traceMeasures(rules)), ...(await flashMeasures(rules)), picture: await pictureMeasures(rules), chestShow: await chestShowOf(rules) };
+  const io = repoIo();
+  const measures = await measuresOf(rules);
   // What the rule of the knight thrown is asked with: the death moment and the call of his flight, of the data and the rig.
   const fall = { ...fallMeasures(rules, io), ...(await dropMeasures(rules)) };
   // What each window must show, over the units: [{ unit, view, rule }].
@@ -767,24 +944,14 @@ async function ride(units, cfg, rules, ask) {
   // the same for every window"; "no seed is ridden on until a window clears"). A seed is passed over, in
   // every window at once, only when a ride of it never shows one of the views asked of its window; how a
   // ride ends is never a reason.
-  /** One ride of the level in a window, played again from its file and read: what a view's rule is asked on. */
-  const rideOnce = async (rider, window, seed, level) => {
-    const start = await windowStart(rules, cfg, window);
-    const began = process.hrtime.bigint();
-    // The judged rider waits through the show of the first chest of each ride (the lead's order of Dec 6, 2026,
-    // 9:35 PM MT; tools/lib/judged-ride.mjs, waitingRun), and the ride played again from its file must say so.
-    const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit, waitsFirstChest: true });
-    const again = checkFile(rules, replay);
-    if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
-    const { trace, state, firstChest } = traceOf(rules, replay, measures);
-    const unwaited = firstChestFault(firstChest);
-    if (unwaited !== null) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}): ${unwaited}`);
-    const end = await endScreen(rules, io, state);
-    const wayOut = await wayOutOf(rules, io, state);
-    const seconds = Number(process.hrtime.bigint() - began) / 1e9;
-    const how = `${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), the screen ${end.title}`;
-    return { level, rider, seed, window, capRow: start.capRow, replay, trace, moments: [], end, wayOut, name: replayName(level, rider, seed, window), checkpoints: again.checkpoints, how, seconds, view: start.view };
-  };
+  // One ride of the level in a window (rideWhole): ridden here, or, with `--jobs`, by a hand of the pool, where
+  // the set waits for it at the place it rode it itself. The pool rides a ride once: a ride asked before the set
+  // comes to it (below) is the ride the set then waits for.
+  const pool = ask.pool ?? null;
+  const askFor = (rider, window, seed, level) => ({ level, rider, seed, window, buildCommit: ask.buildCommit });
+  const rideOnce = pool === null
+    ? (rider, window, seed, level) => rideWhole(rules, cfg, io, measures, askFor(rider, window, seed, level))
+    : (rider, window, seed, level) => pool.ask(askFor(rider, window, seed, level));
   const say = (r, tail) => console.log(`judged:   ${r.level}, ${r.window}, rider ${r.rider}, seed ${r.seed}: ${r.how}${tail}; ${r.seconds.toFixed(1)} s`);
   // A view's moment in a ride by its rule; a rule that asks a moment of the screen at the ride's end
   // (`endMoment`) is held against the screen the game's page picks there, and a ride that ends elsewhere lacks it.
@@ -805,6 +972,9 @@ async function ride(units, cfg, rules, ask) {
     const seed = ask.seed + n;
     const these = [];
     let lacks = null;
+    // With `--jobs`: every ride of this seed is asked now, so that the hands ride them side by side; the loop
+    // below waits for each in its own order and keeps or passes over as it did.
+    if (pool !== null) for (const key of wanted.keys()) { const [rider, window, ofLevel] = key.split('\n'); void pool.ask(askFor(rider, window, seed, ofLevel)); }
     for (const [key, list] of wanted) {
       const [rider, window, ofLevel] = key.split('\n');
       const made = await rideOnce(rider, window, seed, ofLevel);
@@ -835,6 +1005,16 @@ async function ride(units, cfg, rules, ask) {
   // asks the same of the same ride (a still with its list turned beside its window's plain still) is answered
   // from here, and the ride is not ridden a second time.
   const lackedBefore = new Map();
+  // With `--jobs`: the first seed after the one seed is ridden for every view that rides apart (each is asked
+  // it in any case), side by side.
+  if (pool !== null) {
+    for (const unit of units) {
+      for (const view of Object.keys(planOf(unit).views)) {
+        const apart = apartOf(unit, view);
+        if (apartTriesSeed(unit, view, 1, ask.tries)) void pool.ask(askFor(apart.rider, windows[unit][view], oneSeed + 1, levelOf(unit, view)));
+      }
+    }
+  }
   for (const unit of units) {
     for (const [view, rule] of Object.entries(planOf(unit).views)) {
       const apart = apartOf(unit, view);
@@ -843,7 +1023,8 @@ async function ride(units, cfg, rules, ask) {
       const ofLevel = levelOf(unit, view);
       const lacked = [];
       let kept = null;
-      for (let n = 1; n <= ask.tries && kept === null; n++) {
+      const tries = apartTriesOf(unit, view, ask.tries);
+      for (let n = 1; n <= tries && kept === null; n++) {
         const seed = oneSeed + n;
         const name = replayName(ofLevel, apart.rider, seed, window);
         const asked = `${name}\n${rule}\n${JSON.stringify(askOf(unit, hz, view))}`;
@@ -852,6 +1033,9 @@ async function ride(units, cfg, rules, ask) {
           continue;
         }
         const known = others.find((r) => r.name === name);
+        // With `--jobs`: the seed after this one is ridden AHEAD, behind every ride asked for itself: it is the
+        // ride this view asks next if this one lacks it, and no ride of the set if this one shows it.
+        if (pool !== null && !known && apartTriesSeed(unit, view, n + 1, ask.tries)) void pool.ask(askFor(apart.rider, window, seed + 1, ofLevel), { ahead: true });
         const made = known ?? await rideOnce(apart.rider, window, seed, ofLevel);
         try {
           made.moments.push({ unit, view, rule, ...findIn({ unit, view, rule }, made) });
@@ -863,7 +1047,7 @@ async function ride(units, cfg, rules, ask) {
         }
         if (kept !== null && !known) sayKept(made);
       }
-      if (kept === null) throw new Error(`No seed of ${ask.tries} after ${oneSeed} gives a ride of ${ofLevel} (rider ${apart.rider}, ${window}) that shows ${unit} ${view} (${rule}):\n  ${lacked.join('\n  ')}`);
+      if (kept === null) throw new Error(apartLackWords({ tries, after: oneSeed, level: ofLevel, rider: apart.rider, window, unit, view, rule, lacked }));
       if (!others.includes(kept)) others.push(kept);
       (kept.apart ??= []).push({ unit, view, after: oneSeed, said: planOf(unit).apartSaid, lacked });
     }
@@ -879,6 +1063,9 @@ async function ride(units, cfg, rules, ask) {
   for (const unit of units) {
     for (const [view, rule] of Object.entries(planOf(unit).views)) {
       if (!isScreenRule(rule)) continue;
+      // A view the config holds by a road is kept as it stands (viewsSet): the set opens no screen at a fixed
+      // moment in its place, and the check walks its road.
+      if (cfg.units?.[unit]?.views?.[view]?.road !== undefined) continue;
       const id = screenOfRule(rule);
       found[unit][view] = { window: windows[unit][view], rule, ...(await pageScreen(windows[unit][view], cfg, id === null ? null : { id, moment: firstMomentOf(io, id) })) };
     }
@@ -1063,12 +1250,17 @@ async function set(a) {
   const seed = a.seed === undefined ? cfg.seed : Number(a.seed);
   const tries = a.tries === undefined ? TRIES : Number(a.tries);
   if (!Number.isInteger(seed) || !Number.isInteger(tries) || tries < 1) throw new Error('--seed and --tries take whole numbers.');
+  const jobs = jobsOf(a.jobs);
   const rules = await openRules();
+  // With `--jobs N` above 1 the rides are made by N processes of this command (rideHand); with 1 or no word, here.
+  const pool = jobs > 1 ? ridePool({ jobs, open: () => childHand('tools/judged.mjs', ['--ride-hand']) }) : null;
   try {
     const units = unitsAsked(a.set, cfg, rules.data);
-    console.log(`judged: ${units.join(', ')} on data ${rules.data.hash.slice(0, 12)}, from seed ${seed}${trial === null ? '' : ` (a trial into ${trial}/: nothing of the repo is written)`}`);
+    console.log(`judged: ${units.join(', ')} on data ${rules.data.hash.slice(0, 12)}, from seed ${seed}${trial === null ? '' : ` (a trial into ${trial}/: nothing of the repo is written)`}${pool === null ? '' : `; ${jobs} processes ride at once`}`);
     const buildCommit = git('rev-parse', '--short', 'HEAD');
-    const made = await ride(units, cfg, rules, { seed, tries, buildCommit });
+    const made = await ride(units, cfg, rules, { seed, tries, buildCommit, pool });
+    // Every ride the set asked is in; a ride asked ahead that no view took is let go with its hand.
+    pool?.close();
     // The replays the views named before this run, read before any is written over: what they were of.
     const was = new Map();
     for (const unit of units) {
@@ -1117,6 +1309,7 @@ async function set(a) {
     console.log(`judged: PASS  ${units.length} units set from ${made.rides.length} rides; ${trial === null ? `${CONFIG}, ${README} and ${FOLDER}/ are written: read them, then commit them` : `the views are ${units.map((u) => `${trial}/${u}.json`).join(', ')}`}`);
     return 0;
   } finally {
+    pool?.close();
     await rules.close();
   }
 }
@@ -1199,7 +1392,9 @@ async function check() {
   }
   // The views of a screen: each opened on the built page in its window, where it must stand as the config names it.
   const screens = screenViews(cfg, io);
-  const openable = screens.filter((v) => v.fault === null);
+  const whole = screens.filter((v) => v.fault === null);
+  const openable = whole.filter((v) => v.road === undefined);
+  const walkedBy = whole.filter((v) => v.road !== undefined);
   let stood = 0;
   let answers;
   try {
@@ -1208,8 +1403,15 @@ async function check() {
     // No built page, no site or no browser: every view of a screen is without its proof, and each is named.
     answers = openable.map(() => ({ error: e.message ?? String(e) }));
   }
+  // The views held by a road: each walked on the built page, on the save its road names.
+  let roads;
+  try {
+    roads = await pageRoads(walkedBy.map((v) => ({ unit: v.unit, view: v.view, window: v.window, held: v.held })), cfg);
+  } catch (e) {
+    roads = walkedBy.map(() => ({ error: e.message ?? String(e) }));
+  }
   for (const v of screens) {
-    const answer = v.fault === null ? answers[openable.indexOf(v)] : null;
+    const answer = v.fault !== null ? null : v.road === undefined ? answers[openable.indexOf(v)] : roads[walkedBy.indexOf(v)];
     const fault = v.fault ?? (typeof answer.error === 'string' ? answer.error : screenFault(v, answer));
     if (fault === null) stood += 1;
     else faults.push(`${v.unit} ${v.view}: ${fault}`);
@@ -1231,7 +1433,7 @@ async function check() {
     else faults.push(`${v.unit} ${v.view}: ${fault}`);
   }
   for (const f of faults) console.log(`judged:   FAIL  ${f}`);
-  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them; ${walkedWell} of ${routes.length} clips of a route pass their screens into a level on the built page and hold the ride their rule gives${faults.length ? `; ${faults.length} not` : ''}`);
+  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays; ${stood} of ${screens.length} views of a screen stand on the built page in their windows as the config names them${walkedBy.length ? ` (${walkedBy.length} of them reached by the presses of a road, as a player meets the screen)` : ''}; ${walkedWell} of ${routes.length} clips of a route pass their screens into a level on the built page and hold the ride their rule gives${faults.length ? `; ${faults.length} not` : ''}`);
   return faults.length === 0 ? 0 : 1;
 }
 
@@ -1379,7 +1581,7 @@ async function rideLevels(a) {
   }
 }
 
-export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', check: 'alone', ride: 'value', rider: 'value', window: 'value', out: 'value' };
+export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', jobs: 'value', check: 'alone', ride: 'value', rider: 'value', window: 'value', out: 'value', 'ride-hand': 'alone' };
 /** The words that go with `--ride`: the rider, the windows, the seed and the folder. */
 const RIDE_WORDS = ['ride', 'rider', 'window', 'seed', 'out'];
 /** The words that go with `--check`: it alone (a check reads the repo's own config and replays, no trial's). */
@@ -1390,6 +1592,11 @@ export async function main(a = args()) {
   // Before anything is ridden, read or written: a word that is not the command's is refused (tools/lib/
   // replay-run.mjs, knownWords). A mistyped `--trial` was once nothing said, and the set went into the repo.
   knownWords(a, WORDS, { tool: 'node tools/judged.mjs', head: 'tools/judged.mjs' });
+  if (a['ride-hand'] !== undefined) {
+    const more = Object.keys(a).filter((word) => word !== '_' && word !== 'ride-hand');
+    if (more.length) throw new Error(`--ride-hand goes with no other word, and --${more.join(', --')} was given: it is the word this command starts its own riding processes with (\`--set <units> --jobs N\`).`);
+    return rideHand();
+  }
   if (a.check !== undefined && a.set !== undefined) throw new Error('Say --set or --check, not both: a set rides and writes, a check reads.');
   if (a.check !== undefined) {
     const more = Object.keys(a).filter((word) => word !== '_' && !Object.hasOwn(CHECK_WORDS, word));
@@ -1403,8 +1610,12 @@ export async function main(a = args()) {
   }
   const strays = ['rider', 'window', 'out'].filter((word) => a[word] !== undefined);
   if (strays.length) throw new Error(`--${strays.join(', --')} go${strays.length === 1 ? 'es' : ''} with --ride alone.`);
-  if (typeof a.set === 'string') return set(a);
-  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] | --check | --ride <level>[,<level>] --rider <name> [--window <w>[,<w>]] [--seed N] [--out <dir>]   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
+  if (typeof a.set === 'string') {
+    // Read before anything is opened: a count that is no count rides nothing.
+    jobsOf(a.jobs);
+    return set(a);
+  }
+  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] [--jobs N] | --check | --ride <level>[,<level>] --rider <name> [--window <w>[,<w>]] [--seed N] [--out <dir>]   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
 }
 
 if (process.argv[1] && at(process.argv[1]) === at('tools/judged.mjs')) {

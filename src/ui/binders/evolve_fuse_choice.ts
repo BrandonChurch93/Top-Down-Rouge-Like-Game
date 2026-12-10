@@ -13,6 +13,7 @@ import { layPlainRule } from '../plain-rule';
 import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
+import { badgeFit } from './g2/badge-plate';
 
 export const screens = ['evolve_fuse_choice'] as const;
 
@@ -90,6 +91,8 @@ export function titleKey(changes: readonly Change[]): string {
 }
 
 const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
+/** How the files name the cue of the mount's stage on a card. */
+const CUE = 'mount cue';
 const put = (el: LayoutElement, line: Line): void => { el.text_key = line.key; el.vars = { ...line.vars }; };
 
 /** One card, or the part of a card a narrow file sets apart: every element it has is bound by what it is. */
@@ -101,7 +104,7 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
     for (const inner of each([el])) {
       // STAND-IN (ui.mount-cue): the stage a change gives the mount is the weapons' to tell and the state names
       // no stage to come, so the sample's cue is taken off rather than shown as this change's.
-      if (inner.name.startsWith('mount cue')) { inner.hidden = true; continue; }
+      if (inner.name.startsWith(CUE)) { inner.hidden = true; continue; }
       // The picture of what is made, by the file's own way of naming it. Where the file cut the planning's
       // picture to fit a small box (its `crop`, counted in that picture's pixels; the sideways phone), the cut is
       // taken off: the site holds what is made as a file of its own, which is drawn whole in the same box, so the
@@ -124,6 +127,19 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
   });
 }
 
+const isCue = (el: LayoutElement): boolean => el.name.startsWith(CUE);
+/**
+ * A card the binder tells nothing (a file shown with no run on hand: the page's fixed look, a sheet): its
+ * sample stands as composed, drawn as a ride draws a card. The cut is taken off its picture, as `bindChange`
+ * takes it off (the same PICK: the site holds the item's own file, drawn whole in the same box, and not the
+ * planning's picture the cut is counted in), and the picture has its light (src/ui/change-light.ts). The
+ * mount's cue stays as the file has it: its file IS its cut (src/ui/compose.ts), and a cue has no light.
+ */
+function dressSample(card: LayoutElement): void {
+  for (const el of each([card])) if (el.picture !== undefined && !isCue(el)) delete el.crop;
+  layLights(card, (picture) => !isCue(picture));
+}
+
 export const bind: Binder = (elements, { state }) => {
   // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
   // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
@@ -133,13 +149,14 @@ export const bind: Binder = (elements, { state }) => {
   // in the place of the file's hair line by code. With a run and with none, and before a line's fate is told, so
   // that a rule that goes with its line goes as the kit's piece too.
   for (const card of [...each(elements)].filter(isCard)) for (const el of each([card])) if (el.name === RULE) layPlainRule(el);
-  if (state === null) return;
-  bindHud(elements, state);
-  const overlay = chestOf(state);
-  if (overlay === null) return;
+  if (state !== null) bindHud(elements, state);
+  const overlay = state === null ? null : chestOf(state);
+  // No run on hand, or no chest open: the file's sample cards stand, drawn as a ride draws a card.
+  if (state === null || overlay === null) { for (const card of [...each(elements)].filter(isCard)) dressSample(card); return; }
   const changes = overlay.choices.map(changeOf);
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
+  const fitBadges = badgeFit(elements);
 
   // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
@@ -165,4 +182,6 @@ export const bind: Binder = (elements, { state }) => {
     const id = at === undefined ? undefined : overlay.choices[at];
     if (id !== undefined) card.name = `card ${id}`;
   }
+  // A badge is as wide as the file composes the badge of the word it now says (row CP2; src/ui/binders/g2/badge-plate.ts).
+  fitBadges(elements);
 };

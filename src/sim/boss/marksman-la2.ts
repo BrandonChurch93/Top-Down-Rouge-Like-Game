@@ -243,6 +243,12 @@ export function thornStakes(): Signature<MarksmanSeams> {
         for (const stake of own.stakes) {
           const laid = ctx.modules.field.raise?.(state, ctx, {
             shape: solidCircle(stake.x, stake.y, radius), until: own.until, owner: 'boss', ownerId: body.id, passUntilClear: true,
+            // The contract's T49 (src/sim/contract/types.ts, BARRIER_WHATS: "'stake', 'mirror', the Marksman's lands'
+            // (marksman-la2, marksman-la4)"): the stake says what it is, so the scene and the painters know the
+            // card's "hooked stakes" (boss-cards/LA2-blackwood-weald.md l.59) from any other raised solid. Written by
+            // the team of Land 2 (this file lent by the boss builder, Dec 9, 2026), held by the land's ride
+            // (tests/lands/la2/level-1-kiter.test.ts).
+            what: 'stake',
           });
           // A field that lays none holds no stake: the id is whatever number the field gave, of either sign.
           if (laid === undefined) delete stake.solid;
