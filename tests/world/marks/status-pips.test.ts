@@ -78,6 +78,15 @@ describe('Chill\'s stack pips: the pips of one mark', () => {
     expect(STATUS_PIP_WAYS).toContain(STATUS_PIP.way);
   });
 
+  // THE WORKING WAY, held (the keeper's row O2171, OWED rev 221, Dec 9, 2026: the third screens' helper follows the
+  // marks' working way of the pips, "said or held by a test"): `corner`, the way the lead's look of Dec 7, 2026,
+  // 9:35 PM MT picked (MARKS 133). Whoever changes it mails the keeper: a pip laid another way under a boss's bar
+  // would make two looks of one mark.
+  it('the way laid where none is asked is `corner`', { timeout: LIMIT_MS }, () => {
+    expect(STATUS_PIP.way).toBe('corner');
+    expect(statusPipParts('chill', 2, STATUS_PIP.way)).toEqual(statusPipParts('chill', 2, 'corner'));
+  });
+
   for (const way of ['foot', 'corner', 'under'] as const) {
     it(`${way}: as many rounds as stacks, each with the marks' outline about it, all within the mark's own painted box`, { timeout: LIMIT_MS }, () => {
       const box = statusMarkBox('chill');

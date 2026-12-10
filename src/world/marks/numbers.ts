@@ -1197,6 +1197,50 @@ export const TRACK = {
   ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
 } as const;
 
+// THE BOLT OF SEVERAL PIECES AS ONE LINE (bolt-one.ts; the keeper's row O1841, "the warning of a bent bolt of
+// several pieces is painted as one line ... a chain of 8 to 10 capsules in level 5 of land 7"; the plan,
+// game-plan/boss-cards/LA7-gloaming-glade.md l.76: "Three curved Bolt lines (new FX: the 0.25 L Bolt line
+// drawn as an arc)"; the lead's rulings of Dec 6, 2026, 12:29 PM MT, point 3, and 1:00 PM MT, point 5; the
+// contract's three words, src/contracts/world.ts, WorldItem.boltPath, boltTold, boltOver).
+// PICK 85 (MARKS 200, Dec 9, 2026; mine by Rule 24 (1), a look inside my files; A WORKING PICTURE under the
+// guard of that day, judged with the look sample and not before):
+//   (a) `inGame`, THE LEVER, IS ON: every round-ended lane in its tell that carries a list it stands on is
+//     painted as its share of the one line, WHATEVER ITS WORD; and a lane that names NO footprint and
+//     carries the list is a Bolt line, round at both ends (paint.ts, laneCard; rulings/LR490.md (12) 2: the
+//     Bolt's "ends are round"). Why: the plan asks ONE line drawn as an arc, the rules lay it as pieces
+//     with no word of a mark (src/sim/boss/marksman.ts l.347: "It carries no box in a mark"), so each was
+//     painted as a lane that names no footprint is, a rectangle with square ends, 1.19 L broad and 0.94 L
+//     longer than the piece of 0.84 L and less: the wash twice and three times along most of the arc and a
+//     dark rim across it at every joint. A lane that names a footprint keeps that footprint's ends. To
+//     undo: the flag (a piece is as before, list or no list); to take it out, this, bolt-one.ts and its
+//     lines of paint.ts.
+//   (b) The name `boltLine.one`, by which the one line was asked while the lever was off, is gone: it was
+//     in no main, no maker wrote it, and with the lever on it says nothing the list does not.
+//   (c) THE EVEN LINE ON A CIRCLE (bolt-one.ts, even and parted): a line of even pieces evenly bent is
+//     parted at every joint however short its pieces, where its circle's middle lies outside the paint and
+//     it turns no more than a half turn. Why: MEASURED over the arcs the rules can lay in a ring of 6 L
+//     (the numbers in the report), the rule of a piece as long as the paint is broad parts about three of
+//     four; this one parts every one. Every other line keeps the first rule.
+//   (d) A SPENT PIECE (SPENT below) lays the outline of its share, as its tell laid it at its first frame,
+//     in its tell and in its strike alike, and reads neither of the bolt's two numbers: a spent mark's
+//     outline is whole and fixed (LR279), so the pieces of a spent bolt wear ONE outline (the lead's look
+//     of MARKS 84, Dec 6, 2026, 9:50 PM MT: "(b) the seam of a listless spent bolt waits for BOLT_ONE:
+//     YES"). No thing of the game makes one today: Hazard.seen is written by the lords' frame alone and
+//     Hazard.pieceOf by the Marksman alone (READ).
+//   (e) IN THE STRIKE (form live) no cut: the scene lists a live piece as the shot, not as a ground mark
+//     (MEASURED, tests/world/marks/bolt-lure.test.ts), and a strike is the whole capsule as before.
+//   (f) No brightening toward the head: a round-ended lane wears none (paint.ts, laneGlow).
+//   `meetL`: how near two ends are one end, in L: a piece is found on its list where each of its two ends
+//     lies no farther than this from a place of it. A painter's own tolerance (a millionth of an L, the
+//     rounding of the scene's two sums), no number of the game.
+//   `even`: how near two lengths (in L) and the sines and cosines of two bends of a list are the same, for
+//     an even line (c). A painter's own tolerance (a millionth; the rules' pieces differ by the rounding of
+//     their sums, a few parts in a million million), no number of the game.
+//   `slack`: how far outside a piece's fill a place still counts as on its outline, a share of the fill's
+//     half breadth: the rounding of the sums that find where the head's line ends at a bend (bolt-one.ts,
+//     leaves). A painter's own tolerance, no number of the game.
+export const BOLT_ONE = { inGame: true as boolean, meetL: 1e-6, even: 1e-6, slack: 1e-9 } as const;
+
 // THE LOOK OF A SPENT STRIKE (paint.ts, paintSpent; src/contracts/world.ts, WorldItem.seen; the lead's ruling
 // of Dec 6, 2026, 3:30 PM MT: "a hazard seen and hurting no more stays to the end of its strike ... the look
 // of a spent strike: yours, a sheet first when the word stands"). The plan: game-plan/LEAD-RULINGS.md,
