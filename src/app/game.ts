@@ -1486,6 +1486,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
   function steerFromTouch(): void {
+    // THE RIDE GOES ON after a screen stood over it (rows O1874, O1929; src/app/inputs/touch.ts `turns`, `anew`):
+    // a thumb that held the stick has it anew where it rests, and a finger that waited begins it there.
+    if (stick.turns(ground() === 'ride')) {
+      stick.fit(core.layout().scale * core.window().deviceScale);
+      stick.anew(stickRest(core.window(), core.layout()));
+    }
     if (lastDevice !== 'pointer' || stick.pointer === null) return;
     const s = steerOn(ground(), stick.steer());
     core.steer(s.x, s.y);
@@ -1754,6 +1760,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
+    // A finger landed off the ride, in the stick's zone, on no control (a dimmed one is one) and on no list: it
+    // waits for the ride (row O1929; src/app/inputs/touch.ts `waits`).
+    if (!byMouse && under === null && ground() !== 'ride' && p.y >= stickZoneTop(win.height)) stick.waits(e.pointerId, p.x, p.y);
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
       stick.fit(core.layout().scale * win.deviceScale);
@@ -1834,8 +1843,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       drag.y = p.y;
       return;
     }
-    if (stick.pointer !== e.pointerId) return;
     const p = toCanvas(e);
+    // A finger that waits for the ride rests where it slid to (row O1929).
+    if (stick.pointer !== e.pointerId) { stick.slid(e.pointerId, p.x, p.y); return; }
     stick.move(p.x, p.y);
     steerFromTouch();
   };
@@ -1899,7 +1909,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       return;
     }
-    if (stick.pointer !== e.pointerId) return;
+    // A finger that waited for the ride and lifted waits no more (row O1929).
+    if (stick.pointer !== e.pointerId) { stick.lifted(e.pointerId); return; }
     stick.end();
     core.steer(0, 0);
   };
@@ -1907,6 +1918,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const letGo = (): void => {
     keys.clear();
     if (stick.pointer !== null) stick.end();
+    stick.lifted();
     drag = null;
     slide = null;
     taps.drop();

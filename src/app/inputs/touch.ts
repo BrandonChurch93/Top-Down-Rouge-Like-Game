@@ -55,6 +55,12 @@ export class TouchStick {
   private origin: { x: number; y: number } | null = null;
   private at = { x: 0, y: 0 };
   private floating = false;
+  /** A finger that landed off the ride and waits for it (`waits`): which it is, and where it rests. */
+  private waiting: { id: number; x: number; y: number } | null = null;
+  /** No step of a ride has been told since a step with none, or since a finger began to wait (`turns`). */
+  private off = true;
+  /** The finger that held the stick while a screen stood over the ride, as last told (`turns`, `waits`); null where none did. */
+  private through: number | null = null;
   pointer: number | null = null;
   /** `reachPx`: the stick's radius, how far the finger travels for a full lean at the sensitivity of one. `read`: the player's settings. */
   constructor(private reachPx: number, private readonly read: ReadSetting = atStart) {}
@@ -90,6 +96,65 @@ export class TouchStick {
     if (far > held) this.origin = { x: x - (dx / far) * held, y: y - (dy / far) * held };
   }
   end(): void { this.pointer = null; this.origin = null; }
+  /**
+   * THE STICK ANEW WHEN THE RIDE GOES ON (rows O1874 and O1929 of the keeper's list; the screens app builder's
+   * pick of Dec 6, 2026, 6:48 PM MT, and his order of Dec 10, 2026, 5:25 AM MT: "when the ride goes on after a
+   * Level Up hand (ground turns to 'ride' from a screen), (A) a thumb that held the stick and still rests has
+   * the stick's middle anew where it rests, leaning nothing until it moves; (B) a finger landed on the hand on
+   * no control and still down, in the stick's zone, with no stick held, begins the stick where it rests (the
+   * first such finger alone; a second is ignored, l.279)"; game-plan/BALANCE-feel.md l.270, l.279). The plan
+   * words no finger that stays down through a screen; the pick does. Five names, each the page's to call
+   * (src/app/game.ts); `begin`, `move`, `steer` and `end` are as they were.
+   *
+   * `waits`: a finger landed off the ride, in the stick's zone, on no control and on no list (the page says
+   * which). It waits for the ride if no finger holds the stick and none waits yet: the first such finger
+   * alone. A second is never the stick, also once the first has lifted (l.279: no "snapping to a resting
+   * second finger until a new touch lands").
+   */
+  waits(id: number, x: number, y: number): void {
+    this.off = true;
+    this.through = this.pointer;
+    if (this.pointer === null && this.waiting === null) this.waiting = { id, x, y };
+  }
+  /** A finger that is not the stick's moved: the one that waits rests there now. */
+  slid(id: number, x: number, y: number): void {
+    if (this.waiting !== null && this.waiting.id === id) this.waiting = { id, x, y };
+  }
+  /** A finger that is not the stick's lifted: the one that waits, waits no more. With none named, no finger is held any more. */
+  lifted(id?: number): void {
+    if (this.waiting !== null && (id === undefined || this.waiting.id === id)) this.waiting = null;
+  }
+  /**
+   * Told at every step whether the ride goes (the page's ground is 'ride'). True at the step the ride goes on:
+   * the first of a ride after a step with none, after a finger began to wait (a screen with no ride under it
+   * runs no step), and the first step of all. The page then fits the stick and calls `anew`.
+   */
+  turns(riding: boolean): boolean {
+    const on = riding && this.off;
+    this.off = !riding;
+    if (!riding) this.through = this.pointer;
+    return on;
+  }
+  /**
+   * The ride goes on. A finger that held the stick while the screen stood has it anew where it rests; with no
+   * finger on the stick, the finger that waits begins it where it rests. Either way it is `begin` of that
+   * finger at that place: floating, the middle is there and the lean nothing until it moves; fixed, the middle
+   * is `restAt` and the finger leans from it.
+   * A finger that landed on the ride itself, after the screen and before this telling, is the stick as `begin`
+   * made it and is left so: it held nothing while the screen stood. No finger waits after this.
+   * PICK (the order says "as `begin` has it"): the mode is read anew, the one that stands as the ride goes on,
+   * as it is the one that stands as a finger lands. To undo: keep `floating` as it was for a held stick.
+   * Whether a finger holds the stick then.
+   */
+  anew(restAt: { x: number; y: number }): boolean {
+    const waited = this.waiting;
+    this.waiting = null;
+    if (this.pointer !== null) {
+      if (this.pointer === this.through) this.begin(this.pointer, this.at.x, this.at.y, restAt);
+    } else if (waited !== null) this.begin(waited.id, waited.x, waited.y, restAt);
+    this.through = null;
+    return this.pointer !== null;
+  }
   /** The stick's middle as it stands, in the px the finger is told in; null with no finger on it. For a drawn base and for the tests. */
   middle(): { x: number; y: number } | null { return this.origin === null ? null : { ...this.origin }; }
   /** Where the finger on the stick is, in the same px; null with none on it. For the drawn knob (src/app/stick-look.ts). */
