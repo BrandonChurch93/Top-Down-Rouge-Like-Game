@@ -2,6 +2,106 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE STRAY CAPSULE OVER THE ENEMIES' BUILDER'S HEAD TRACED (THE LEAD'S wh25): A BODY DEAD ON THE PULSE'S OWN TICK; THE WITNESS WIDENED (O2606), ONE HEAD OVER 1df1a7d8 (Dec 10, 2026, 3:45 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN, no build was made. ONE HEAD:
+agent/weapons_helper-witness 25e755ceadec9f6576d74b04eaefdd8f0d82a0cb, one commit over
+agent/weapons_helper-over-enemies 1df1a7d862f5a842e47acd39d2467e28717bdbd5 (the enemies' builder's 1b7666af and
+the Shield Shove's ride test), ONE FILE, tests/sim/weapons/steel_pulse_loop.test.ts, no file of src. The file
+is the weapons' builder's: his YES of 2:53 PM MT with four bounds, and his YES of 2:57 PM MT for the three
+expects alike. With it the weapons' folder holds no red over the enemies' builder's head THAT I FOUND (the
+trial of 2:44 PM below showed this one alone; the folder was not ridden again).
+
+### The trace (the lead's wh25: "which line takes body 2132 out of the list of enemies on tick 34,682 and why")
+
+MEASURED on 1b7666af, a scratch print (a copy of the weapons' file laid untracked in tests/sim/enemies, removed
+after; `SPL_SHORT=1 npx vitest run tests/sim/enemies/spl.scratch.test.ts -t "each capsule is one pushed body"`,
+191.6 s), ride LA2.5, seed 20261202, the file's own first ride:
+
+| tick | what the step's events say of body 2132 (regular Light Pack Flanker, enemy_la2_dire_wolf) | the body as the tick ends |
+|---|---|---|
+| 34,680 | nothing | in the list, `move`, hp 26.0646 |
+| 34,681 | `enemyHit` weapon greatsword, amount 21 | in the list, `move`, hp 5.0646 |
+| 34,682 | the Steel pulse's capsule `mutation_steel|pushed@34682#2132` (r 0.24); `enemyHit` weapon mutation_fire, amount 5.0646 (all it had); `enemyKilled` weapon mutation_fire, credit true, burning true, helper false | NOT IN THE LIST |
+
+THE LINE THAT TAKES IT OUT: the enemies' `cleanUp`, `if (state.enemies.some((e) => e.gone)) state.enemies =
+state.enemies.filter((e) => !e.gone);` (src/sim/enemies/index.ts l.2512 on 1b7666af; the same line stands on
+main 57b00891 at l.2439). WHY: the body is DEAD on that tick, by a hit of the Fire line dealt after the Steel
+line's push in the same step. No taking back for falling behind, no other cause. That is the lead's case (a):
+"if the plan lets the body go on that tick (a death, or a taking back by its rule), the witness is too narrow
+and that is O2606". It is no fault of 1b7666af: MEASURED `git diff --stat 57b00891 1b7666af -- src/sim/weapons
+tests/sim/weapons src/sim/loop src/sim/contract` is empty; his rules moved the ride (LA2.5 seed 20261202: 30
+pulses and 63 capsules over his head, 36 and 116 on main) onto a case main's rides do not meet.
+
+### Whether main takes a body out on the tick of its push (the lead: "in any ride you can find quickly")
+
+MEASURED on main 57b00891, NOT FOUND in thirteen rides: the file's own five (LA2.5 seeds 20261202 and
+20261203, LA6.10 seed 20261202, LA2.10 seeds 20261202 and 20261203: "dead on the pulse's tick 0" on each, the
+table below) and eight more of a scratch search (the same untracked copy, `SPL_SEARCH=1 ... -t "SCRATCH
+SEARCH"`, 870.5 s, removed after), each: pulses; capsules; capsules with no body in the list at the tick's end:
+
+| level | seed 20261204 | seed 20261205 | seed 20261206 | seed 20261207 |
+|---|---|---|---|---|
+| LA2.5 | 30; 50; 0 | 41; 97; 0 | 85; 23; 0 | 83; 19; 0 |
+| LA2.10 | 44; 24; 0 | 44; 24; 0 | 49; 75; 0 | 55; 27; 0 |
+
+STATED: the line of `cleanUp` and the order of the lines in a step are main's too, so nothing of main forbids
+it; main's rides simply do not show it. UNKNOWN: how often a played run meets it.
+
+### The witness widened (O2606), inside the weapons' builder's four bounds
+
+- (1) The owner of a capsule is looked for in the list as it stood BEFORE the step only for a body that was not
+  gone before the step, is off the list after it AND has an `enemyKilled` of its id among that step's events
+  (`sim.step` hands them back). Any other capsule with no body after the step is still a stray; `out.stray`
+  and the three `expect(r.stray).toBe(0)` are not moved.
+- (2) Such a body is no shove: it stands in a field of its own, `Ridden.fallen` (the tests of `stood`, `put`
+  and `waits` read the tick after and have nothing to read of it). The three `expect(r.capsules)` ask
+  `r.shoves.length + r.fallen.length` (his yes of 2:57 PM for the three alike).
+- (3) Its capsule is held to the tick's own clauses, in the same loop as a shove's (`pushed(r)`, the shoves
+  and the fallen): from the knight's place, as wide as the body, from = until = the pulse's tick, and a push
+  of that tick on the body (read off the body the test still holds: its owner moves a dead body no more, and
+  the push it never took up still stands on it). No second ride was needed.
+- (4) Each ride's printed line says "dead on the pulse's tick N", so a 0 is read and not supposed.
+- A step now copies the list of bodies not gone before it (a filter a step); the events are read only on a
+  tick that lists a capsule with no body.
+
+RED FIRST: the file as it stood, over 1b7666af (the trial of 2:44 PM below): 1 failed, l.417
+`expect(r.stray).toBe(0)` received 1. MEASURED after, the file alone (`npx vitest run --reporter=verbose
+tests/sim/weapons/steel_pulse_loop.test.ts`; the first of the four with the default reporter), field_zoom_start
+laid in the working tree and put back, never committed:
+
+| head | view | tests | time | the ride LA2.5 seed 20261202: pulses; capsules; took the push; dead on the pulse's tick |
+|---|---|---|---|---|
+| main 57b00891 + the file | 0.75 | 11 passed of 11 | 740.0 s | 36; 116; 116; 0 |
+| main 57b00891 + the file | 1.00 | 11 passed of 11 | 732.9 s | 36; 116; 116; 0 | |
+| the new head (over 1b7666af) | 0.75 | 11 passed of 11 | 732.9 s | 30; 63; 62; 1 | |
+| the new head (over 1b7666af) | 1.00 | 11 passed of 11 | 735.7 s | 30; 63; 62; 1 | |
+
+THE FIVE RIDES ON THE NEW HEAD, as the file prints them (the same at 0.75 and at 1.00; the file lays its bed
+at the view of 1 by name), each: pulses; capsules; bodies that took the push; dead on the pulse's tick;
+capsules whose end is not the body's place:
+
+| ride | on main + the file | on the new head |
+|---|---|---|
+| LA2.5 seed 20261202 | 36; 116; 116; 0; 0 | 30; 63; 62; 1; 0 |
+| LA2.5 seed 20261203 | 86; 22; 22; 0; 0 | 82; 16; 16; 0; 0 |
+| LA6.10 seed 20261202 (the ring's ride) | 52; 93; 93; 0; 0 (in a locked ring 1, in the air 3) | 47; 115; 115; 0; 0 (in a locked ring 1, in the air 1) |
+| LA2.10 seed 20261202 (the hand's) | 74; 74; 74; 0; 0 (in a ring 25, at its wall 0) | 65; 56; 56; 0; 0 (in a ring 32, at its wall 0) |
+| LA2.10 seed 20261203 (the hand's) | 151; 174; 174; 0; 0 (in a ring 174, at its wall 9) | 172; 161; 161; 0; 0 (in a ring 161, at its wall 3) |
+
+The one fallen body of the new head's first ride passed the tick's clauses with the 62 shoves (the loop's list
+of faults is empty): from the knight's place, r its radius, from = until = its tick, a push of that tick on it.
+A THIN WITNESS, NAMED AND NOT MINE TO MOVE: over the enemies' builder's head the ring's ride (LA6.10) shows one
+body pushed in a locked ring and one in the air; the file's own note at RING_LAND says such a ride may lose its
+witness with no rule failed.
+
+ITS NEAR TESTS on the new head, one command (`npx vitest run tests/sim/weapons/mutation.test.ts
+tests/sim/weapons/steel_pulse_landed.test.ts tests/sim/weapons/steel_pulse_wall.test.ts`): 3 files, 74 passed of 74, at 0.75 (2.46 s) and at 1.00 (2.47 s).
+`npx tsc --noEmit -p tsconfig.json`: exit 0 on the new head.
+
+NOT RUN: the whole `npm test`, the whole weapons' folder over the new head (ridden at 2:44 PM over 1b7666af
+with my two heads: this file its one red), no build. NO PICK: the rule is the lead's, the bounds the owner's.
+
 ## THE TRIAL OVER THE ENEMIES' BUILDER'S HEAD (THE LEAD'S wh23), ONE RED OF THE WEAPONS' FOLDER THERE, AND ONE HEAD OVER HIS (Dec 10, 2026, 2:44 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN, no build was made. ONE HEAD:
