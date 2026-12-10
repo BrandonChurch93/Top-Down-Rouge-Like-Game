@@ -2,6 +2,77 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 12:50 PM (clock read) MT: THE LANDING BUILDER ASKED MY SEAT TO RIDE QUARTER 2 OF THE LAST WHOLE READ OF T64; I said yes; he took it back, rightly: my clone is too thin for it and too small to be made wide (NOT RUN)
+
+- 12:42 PM, the landing builder (STATED by him): none of the four floor readers holds 2,500 MB free (2,412, 1,859, 1,747, 1,904 MB, MEASURED by them), so quarter 2 (it holds `tests/world/kit/ui_kit.lay.test.ts`, about 845 MB of stills while it runs) cannot go to them; would my seat ride `nice -n 10 npx vitest run --shard=2/4 --reporter=default --reporter=json --outputFile=/tmp/t64.q2b.json` on the sha he pushes to trial/t64 (the join 932aadc7 with ten children of tests, records and played rows).
+- 12:43 PM, my answer: YES; 11,502 MB free (MEASURED); the second folder detached at 87e907b11e41641580226507aec23e032887487b, clean, nothing running.
+- 12:45 PM, my warning to him, unasked: my clone is THIN. Its sparse list (READ from `git sparse-checkout list` in the second folder) is the ten lines of the floor readers AND two more: `!/assets-src/` and `/assets-src/**/*.json`. So of assets-src my clone lays the json alone. (This is the trap that made 5 of 15 red in `tests/data/mutation-pictures.test.ts` this morning.)
+- 12:48 PM, floor reader 2 sent his ten lines word for word (md5 of his file 1755a15109eb5af20be02fe83b0b74dd, STATED by him): `/*`, `!/references/`, `!/research/`, `!/prompts/`, `/research/round7/compose/list/`, `/research/round7/compose/*.json`, `/research/round7/compose/*.md`, `/references/kit/`, `/references/approved/MANIFEST.sha256`, `/research/round8/model/balance_model_corrected_output.txt`. His list lays assets-src WHOLE.
+- 12:50 PM, the landing builder: NO, do not lay it. assets-src whole is 6,512 MB in the worktree on his seat (MEASURED by him) and about as much again in the store when fetched (STATED by him; ESTIMATE); that does not fit 11,502 MB with room to ride. He rides quarter 2 on his own seat (6,440 MB free) when his steps end. "Your seat stays free for the lead. Nothing owed."
+- What I measured to see whether a NARROW lay would do (MEASURED at 87e907b1, 12:49 PM, alone; `npx vitest list --filesOnly --shard=2/4`, exit 0): quarter 2 holds 703 files there; 68 of them name `assets-src` in their own text (66 under tests/world, 1 under tests/tools, 1 under tests/app); 47 of the namings are the bare folder (a walk of the whole of it), the rest fall on more than thirty folders (body-common/proof, body-ice, ui-kit, mount-destrier, in, marks/status, fx-censer, floor-la1 and others). What the helpers they import read besides: NOT LOOKED AT. So no narrow lay can be named cheaply, and his NO is right. On the sha he pushes the quarter may hold other files (ten children of tests): NOT MEASURED.
+- A thing this says about my own morning: every test I ran in my clone that reads a picture of assets-src stood on a clone that lays none. The 29 files of the landing builder's search went green on merges 34 and 36 and red only on 37 in the SAME clone, so those three reds are the merge's and not the clone's (MEASURED then). The keeper's rows were run on the built page of main and do not read assets-src (the two mutation tests did, and the folder was laid for them).
+- The step I had made ready and did NOT run (`/tmp/k1-shard.sh <full sha>`), kept here whole because a tool of mine goes into the record:
+
+```bash
+#!/bin/bash
+# K1: the landing builder's quarter 2 of the last whole read of T64, laid clean in dk-ra and run alone.
+# usage: k1-shard.sh <full sha>      log /tmp/k1-q2b.log, done file /tmp/k1-q2b.done, json /tmp/t64.q2b.json
+S=$1; cd /home/user/workspace/dk-ra || exit 9
+L=/tmp/k1-q2b.log; : > $L; rm -f /tmp/k1-q2b.done /tmp/t64.q2b.json /tmp/k1-q2b.df
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+free() { df -m / | tail -1 | awk '{print $4}'; }
+{
+echo "QUARTER 2 on $S; $(now)"
+echo "others running: $(pgrep -af 'node|chrom|vitest' | grep -v pgrep | wc -l)"
+WAS=$(git rev-parse HEAD); echo "stood on $WAS; status lines $(git status --short | wc -l)"
+echo "df before fetch: $(free) MB"
+git fetch --no-tags --no-write-fetch-head --filter=blob:none origin $S; echo "fetch exit $?"
+echo "df after fetch: $(free) MB"
+# The blobs the lay will need and the clone lacks: of the paths that differ between the head that stands and the sha,
+# those inside the sparse list (asked of git itself by check-ignore's sparse twin, ls-files after a read-tree is not
+# used: the list is applied by a plain pattern test here), fetched by name BEFORE the lay.
+export GIT_NO_LAZY_FETCH=1
+git diff --raw --no-abbrev --diff-filter=AM $WAS $S | awk -F'\t' '{split($1,a," "); print a[4]"\t"$2}' > /tmp/k1-q2b.changed
+echo "paths added or changed against the head that stood: $(wc -l < /tmp/k1-q2b.changed)"
+: > /tmp/k1-q2b.lack
+while IFS=$'\t' read -r oid path; do
+  case "$path" in
+    references/kit/*|references/approved/MANIFEST.sha256|research/round7/compose/list/*|research/round8/model/balance_model_corrected_output.txt|assets-src/mutations/*) ;;
+    research/round7/compose/*.json|research/round7/compose/*.md) case "${path#research/round7/compose/}" in */*) continue;; esac ;;
+    references/*|research/*|prompts/*) continue ;;
+    assets-src/*) case "$path" in *.json) ;; *) continue;; esac ;;
+  esac
+  git cat-file -e "$oid" 2>/dev/null || echo "$oid" >> /tmp/k1-q2b.lack
+done < /tmp/k1-q2b.changed
+sort -u /tmp/k1-q2b.lack -o /tmp/k1-q2b.lack
+echo "blobs of them the clone lacks (inside the sparse list): $(wc -l < /tmp/k1-q2b.lack)"
+unset GIT_NO_LAZY_FETCH
+if [ -s /tmp/k1-q2b.lack ]; then
+  git fetch --no-tags --no-write-fetch-head --filter=blob:none origin --stdin < /tmp/k1-q2b.lack; echo "blob fetch exit $?"
+fi
+echo "df after the blobs: $(free) MB"
+git sparse-checkout add '/assets-src/mutations/'; echo "sparse add exit $?"
+git checkout -q --detach $S; echo "checkout exit $?"
+export GIT_NO_LAZY_FETCH=1
+echo "head $(git rev-parse HEAD); status lines $(git status --short | wc -l)"
+echo "package-lock against the head that stood: $(git diff --name-only $WAS $S -- package-lock.json package.json | tr '\n' ' ')(empty = not moved)"
+echo "df after the lay: $(free) MB"
+echo "count before: $(git count-objects -v 2>/dev/null | tr '\n' ' ')"; echo "prune-packed -n: $(git prune-packed -n | wc -l)"
+git prune-packed; echo "prune-packed exit $?"
+echo "count after: $(git count-objects -v 2>/dev/null | tr '\n' ' ')"; echo "df after prune-packed: $(free) MB"
+unset GIT_NO_LAZY_FETCH
+if [ -n "$(git diff --name-only $WAS $S -- package-lock.json)" ]; then echo "package-lock MOVED: the run is NOT begun; npm ci is the prober's to decide"; touch /tmp/k1-q2b.done; exit 3; fi
+( while [ ! -e /tmp/k1-q2b.done ]; do echo "$(now) $(free)" >> /tmp/k1-q2b.df; sleep 20; done ) &
+echo "RUN BEGINS $(now)"
+GIT_NO_LAZY_FETCH=1 nice -n 10 npx vitest run --shard=2/4 --reporter=default --reporter=json --outputFile=/tmp/t64.q2b.json
+echo "EXIT $?"
+echo "RUN ENDS $(now); df $(free) MB; the lowest df read in the run: $(awk '{print $NF}' /tmp/k1-q2b.df | sort -n | head -1) MB"
+} >> $L 2>&1
+touch /tmp/k1-q2b.done
+```
+
+- No fetch was made, no file of the game changed, no cure run. df stands at 11,502 MB (MEASURED 12:45 PM).
+
 ## Dec 10, 2026, 12:26 PM (clock read) MT: A CORRECTION: THE 22.2 MB OF STEP 27,200 STANDS ON A CHEST, NOT ON THE RIDE; the ride once more, EACH SCREEN APART (row O2098); G3's prune-packed done (43 MB back); floor reader 3 under the line by the page check's second build; pr41 and the third line SENT to 39 seats
 
 ### THE CORRECTION (of my entries of 11:37 AM and 12:05 PM, and of my mails of 11:35 AM, 11:37 AM and 12:04 PM)
