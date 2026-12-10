@@ -48,6 +48,9 @@ import json, os, sys
 
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'kit-register'))
+import strips  # noqa: E402  (tests/ui/kit-register/strips.py: a row written as strips is read as the whole it stands for)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 OUT = os.path.join(ROOT, 'src', 'ui', 'part-edges.json')
@@ -287,7 +290,8 @@ def main():
         row = register['parts'][name]
         path = os.path.join(KIT_DIR, row.get('file', ''))
         if not isinstance(row.get('file'), str) or not os.path.isfile(path) or row.get('turned') is True: continue
-        im = Image.open(path).convert('RGBA')
+        # A row written as the strips of its band names a pack: measured as the whole picture it stands for (R210).
+        im = strips.whole_of(path, row).convert('RGBA')
         if list(im.size) != list(row.get('size', [])): continue
         if row.get('kind') not in ('piece', 'plate'): continue
         out = {'size': list(im.size)}

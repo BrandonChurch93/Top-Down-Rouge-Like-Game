@@ -25,6 +25,9 @@ import sys
 
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kit-register'))
+import strips  # noqa: E402  (tests/ui/kit-register/strips.py: a row written as strips is read as the whole it stands for)
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OWN_KIT = os.path.join(ROOT, 'public', 'assets', 'ui')
 # The kit's folder: the game's own, or another named by --kit=<folder> (a test's copy; the table is then only checked, never written).
@@ -97,7 +100,8 @@ def main():
         path = os.path.join(KIT, row['file'])
         if not os.path.isfile(path):
             continue
-        with Image.open(path) as im:
+        # A row written as the strips of its band names a pack: measured as the whole picture it stands for (R210).
+        with strips.whole_of(path, row) as im:
             if list(im.size) != list(row['size']):
                 continue
             told = face(im, row)

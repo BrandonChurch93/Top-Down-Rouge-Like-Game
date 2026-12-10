@@ -6,7 +6,7 @@ Writes <folder>/kit/register.json and every file the register's folder holds: a 
 for the rows this script packs, whose file is the pack (`strips.pack`) and whose row carries `strips`:
   every PIECE laid whole whose middle is clear over more than half of its picture (the two page frames are
   such), by `strips.reach`;
-  every FRAME that paints its own middle, by two strips that hold the whole picture between them (its upper and
+  every FRAME that paints its own middle and shares its file with no other row, by two strips that hold the whole picture between them (its upper and
   its lower half), so nothing of a painted middle is lost and the file is still a pack.
 Every other number of a row stays as it is. Prints what it packed, as JSON: {"pieces": {name: the pack's [width, height]}, "frames": {...}}.
 Nothing of the game is typed here; the kit on hand is not written.
@@ -34,10 +34,12 @@ def main():
     with open(os.path.join(KIT, 'kit', 'register.json'), encoding='utf8') as f:
         register = json.load(f)
     packed = {'pieces': {}, 'frames': {}}
+    # A file two rows name is left whole: a pack is the file of the one row that tells its strips.
+    named = [row.get('file') for row in register['parts'].values()]
     for name in sorted(register['parts']):
         row = register['parts'][name]
         path = os.path.join(KIT, row.get('file', '')) if isinstance(row.get('file'), str) else None
-        if path is None or not os.path.isfile(path) or row.get('turned') is True or 'ink' in row or 'px_per_pt' in row:
+        if path is None or not os.path.isfile(path) or named.count(row['file']) > 1 or row.get('turned') is True or 'ink' in row or 'px_per_pt' in row:
             continue
         with Image.open(path) as im:
             whole = im.convert('RGBA')
