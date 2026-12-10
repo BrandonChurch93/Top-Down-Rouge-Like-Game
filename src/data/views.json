@@ -14021,6 +14021,18 @@
       "unit": "",
       "value": 1
     },
+    "titan.quake_gap_deg": {
+      "raw": "`breaker.quake.gaps` = four, 40 degrees each, on the compass points",
+      "readFromProse": true,
+      "unit": "degree",
+      "value": 40
+    },
+    "titan.quake_gaps": {
+      "raw": "`breaker.quake.gaps` = four, 40 degrees each, on the compass points",
+      "readFromProse": true,
+      "unit": "",
+      "value": 4
+    },
     "touch_knob_diameter_large_pt": {
       "raw": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)",
       "readFromProse": true,

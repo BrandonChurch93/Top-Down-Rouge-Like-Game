@@ -18951,6 +18951,18 @@
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
+      "titan.quake_gap_deg": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "how": "number 2 of 2 of the plan's words \"`breaker.quake.gaps` = <w>, <n> degrees each, on the compass points\" (pipeline/views.where.tsv line 150)",
+        "line": 52,
+        "words": "`breaker.quake.gaps` = four, 40 degrees each, on the compass points"
+      },
+      "titan.quake_gaps": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "how": "number 1 of 2 of the plan's words \"`breaker.quake.gaps` = <w>, <n> degrees each, on the compass points\" (pipeline/views.where.tsv line 150)",
+        "line": 52,
+        "words": "`breaker.quake.gaps` = four, 40 degrees each, on the compass points"
+      },
       "touch_knob_diameter_large_pt": {
         "file": "game-plan/BALANCE-feel.md",
         "how": "number 6 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",

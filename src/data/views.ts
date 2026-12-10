@@ -165,6 +165,8 @@ export type ProseValueName =
   | "tell_last_key_curve_x2"
   | "tell_last_key_curve_y1"
   | "tell_last_key_curve_y2"
+  | "titan.quake_gap_deg"
+  | "titan.quake_gaps"
   | "touch_knob_diameter_large_pt"
   | "touch_knob_diameter_medium_pt"
   | "touch_knob_diameter_small_pt"

@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 6:59 PM MT: the gaps of the Gold-Seam Titan's Quake as two numbers of the data (`titan.quake_gaps`, `titan.quake_gap_deg`), asked by the bosses' builder by the lead's order. THE DATA SET MOVES: `1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7` to `69c4c88c9b784fe43e4ec66ec01e6aff21274bba4d16c93b4fbf50784e313ef4`. For the round after B2, one commit over `4e5452e1`.
+
+**Why.** The lead's mail of 6:26 PM MT ("The boss builder mails you the line of the gap of the Titan (src/data/boss-cards.json l.5480): a failing test first, the round after B2") and the bosses' builder's of 6:43 PM MT: the cell Overrides of the Titan's row "Quake Stomp (Four Gaps)" (`game-plan/boss-cards/LA8-dawnreach-terrace.md` l.52) says "`breaker.quake.gaps` = four, 40 degrees each, on the compass points (replaces the one turning gap)"; the data held the pair as the word "four" alone (`views.cardOverrides`, kind word) and the degrees in no view, so his `src/sim/boss/breaker-la8.ts` reads the number off the cell's raw words by a marked pick. ASKED: the width of a gap as a number under a name of my pick, read through `src/data/index`; the count too if it costs nothing.
+
+**What it holds.**
+- One row of two names at the end of `pipeline/views.where.tsv` (l.150): `titan.quake_gaps` (4, no unit) and `titan.quake_gap_deg` (40, degree), read by `proseNumber(...)`. 202 values of the prose. NO SETTING: 1,362 before and after, 0 differ; `settings.json` does not move; no entry there before changes (MEASURED by `git diff` of `src/data/views.json`: 12 lines added, none taken away).
+- `pipeline/lib/views.mjs`, one rule of the reader: in a row of several names a number written as a word takes no unit from a later place. Before it the count took "degree" over the comma. No value of the prose that stood before changed its unit (the same diff).
+- `pipeline/tests/views.test.mjs`: one new test of that rule over every row of several names; and one assertion of the test of every value of the prose is said rightly: a number that is no figure of the words must stand in them as a number word (it held this only where the row had one name, and went red on this row by ITS OWN FAULT: the figures of the other name were counted against this one).
+- `tests/data/titan-quake-gaps.test.ts` (3 tests): the two are read from one line of the land's file; the line is the Titan's row of the data's boss cards, kit card B3, and its Overrides and its Mark say the same count's word and the same degrees, the word being the one the pair of the overrides holds; a gap of that many degrees is as wide as the Mark says at the distance the Mark says (2 x 3.07 L x sin 20 degrees is 2.1 L to the Mark's one figure), no narrower than `boss_safe_gap_L`, and the gaps together leave band between them.
+- One paragraph of `pipeline/README.md`.
+
+**PICKS.**
+- THE TWO NAMES. The plan gives the Titan's gap no name of its own (`breaker.quake.gap_deg` is the one turning gap of the kit, 70 degrees, a setting, and stays). The names are in the manner of the plan's own names of the Titan (`titan.drum_life_s`, `LA8-dawnreach-terrace.md` l.272).
+- VALUES OF THE PROSE AND NOT SETTINGS: a name no line of the plan gives stays out of `settings.json`.
+- THE PAIR OF THE OVERRIDES STAYS A WORD: its kind is not changed (the one hard rule; row O1074).
+
+**MEASURED.**
+- RED FIRST 6:45:32 to 6:45:35 PM MT: 3 of 3 failed (no such value). Then `npm run data` red once on my own pipeline test (the assertion above), mended; then 2 of 3 red on the unit (the data keeps "degree" in the singular: A FAULT OF MY TEST, mended; and the count's unit "degree": a fault of the reader, mended by the rule above). Green 6:49:27 PM MT.
+- PERTURBED: the test, 20 changes, 20 red. The reader's rule taken out and the data made again: the new pipeline test red (1 of 307), put back, 307 of 307.
+- `npm run data` 6:52 PM MT: 0 settings differ, 307 of 307, data set `69c4c88c9b784fe43e4ec66ec01e6aff21274bba4d16c93b4fbf50784e313ef4`.
+- OWN LIST, alone on this machine: 6:53:01 to 6:59:01 PM MT. `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0, `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 136 files, 889 passed, 0 failed, 0 skipped (6:53:19 to 6:58:21 PM), `npm run build` 0.
+
+**NOT DONE.** The bosses' builder's move from his pick to `proseNumber('titan.quake_gap_deg')` is his, in his own sha, once this sha is in a main. The whole `npm test` is not run. No ride is touched: this moves the data set, so every stored ride is refused until made anew on the cut head. Main is not merged under (the lead's warning of the disk, 6:26 PM MT): main `988badfc` stands under this head as under `4e5452e1`.
+
+**ALSO, since the block below (no change of a file):** the sweep of the names is done. MEASURED 5:31 to 5:40 PM MT: of the names the plan writes in code marks with a number that are neither a setting nor a value of the prose, each one the game uses is held as a card's own measure by a row of `pipeline/behaviour-numbers.where.tsv` or `pipeline/elite-numbers.where.tsv`; `regular_mark_min_travel_L` (`ENEMIES-behaviours.md` l.40) stands in words only and no file reads it: not laid, not asked. The keeper's list (rev 222, his mail of 5:57 PM MT) holds no open row of mine but this one.
+
 ## Dec 9, 2026, 5:28 PM MT: the floors of a tell under the plan's own names (`TellFloor`, `HeavyTellFloor`), values of the prose, and a test that holds every tell of the data's cards at or above its floor. THE DATA SET MOVES: `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b` to `1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7`. This is the head I hand in for B2.
 
 **Why.** The first names read of the sweep of the block below. `game-plan/ENEMIES-behaviours.md` l.723: "`TellFloor` is at least 0.60 s regular and 0.70 s elite; `HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards. Boss and lord cards own their own floors." The elites' file says them again (l.23, l.24) and the rosters write the heavy one beside six tells. MEASURED 5:18 PM MT by rg: no file of `src`, `tests`, `bots` or `pipeline` named either, and no name of the data held them. So a line of `pipeline/OVERRIDES.tsv`, or a change of a card, could set a tell under the plan's own floor and nothing would say so.
