@@ -17,7 +17,8 @@ THE MOMENTS: for each form and each kind of rooted line, four ways (the foe to t
 the left, up the screen: the world's y runs down the screen): the EARLIEST shape of the ride whose way lies
 within NEAR degrees of that way, else within WIDE, else the nearest there is (said as `off`). The still's step
 is the middle of the steps the rules list that shape alive (not its tell); a shape of ONE step is shown AFTER
-steps later, as its look lingers. No step under an overlay is taken.
+steps later, as its look lingers. No step under an overlay is taken. Where two ways come to the same step (a
+star of beams, two balls on one turn) there is ONE still, and it names the other ways (`also`).
 --jumps (the Blight Curse): also threads NOT rooted at the knight that run up the screen (a jump from foe to
 foe), the first two, and the first that passes within the knight's body of his place.
 --balls (the Spiked Flail and the Comet Flail): the rules list the ball as a circle and NO shape for its chain
@@ -134,6 +135,18 @@ def main():
             if math.hypot(kx - (s['x0'] + u * dx), ky - (s['y0'] + u * dy)) <= body and e not in ups:
                 moments.append({**e, 'asked': 'jump-past', 'off': None})
                 break
+    # one still a step: where two ways (or two balls) come to the same step of the same form and kind, the first keeps the still and names the others
+    kept, first = [], {}
+    for m in moments:
+        key = (m['form'], m['kind'], m['show'])
+        if key in first and not str(m['asked']).startswith('jump'):
+            if m['asked'] != first[key]['asked'] and m['asked'] not in first[key]['also']:
+                first[key]['also'].append(m['asked'])
+            continue
+        m['also'] = []
+        first[key] = m
+        kept.append(m)
+    moments = kept
     for m in moments:
         t = track[m['show'] - 1]
         m['knight'] = [t[0], t[1]]

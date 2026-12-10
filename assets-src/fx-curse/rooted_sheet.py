@@ -290,8 +290,16 @@ def main():
                             d.text((x, y + im.size[1] + 2), f"step {c['show']}, {c['off']:.0f} degrees off that way" + (', a still 3 steps after its one step' if c['listed'] == 1 else ''), font=small, fill=DIM)
                         else:
                             d.rectangle((x, y, x + cell - 1, y + cell - 1), outline=(60, 60, 68))
-                            d.text((x + 12, y + 12), 'NOT SEEN: no ride of this window', font=small, fill=DIM)
-                            d.text((x + 12, y + 32), 'reached this form', font=small, fill=DIM)
+                            twin = next((c['asked'] for c, im in rows[k].get(window, []) if way in c.get('also', [])), None)
+                            if twin is not None:
+                                d.text((x + 12, y + 12), f'THE SAME STILL AS {WAY_WORDS[twin]}:', font=small, fill=DIM)
+                                d.text((x + 12, y + 32), 'the shape runs both ways on that step', font=small, fill=DIM)
+                            elif window in rows[k]:
+                                d.text((x + 12, y + 12), 'NOT SEEN: no shape of the ride', font=small, fill=DIM)
+                                d.text((x + 12, y + 32), 'ran this way', font=small, fill=DIM)
+                            else:
+                                d.text((x + 12, y + 12), 'NOT SEEN: no ride of this window', font=small, fill=DIM)
+                                d.text((x + 12, y + 32), 'reached this form', font=small, fill=DIM)
             y += height + 2 * GAP
         leaf = leaf.crop((0, 0, width, y + 8))
         first, last = group[0][0], group[-1][0]
@@ -305,7 +313,7 @@ def main():
         'underTheKnightAtThisHead': [list(p) for p in pairs],
         'list': listing,
         'rows': [{'row': '|'.join(k), 'verdict': verdicts['rows']['|'.join(k)], 'pairStands': ((k[0], 'capsule' if k[3] == 'jump' else 'circle' if k[3] == 'chain' else k[3]) in pairs),
-                  'cells': {w: [{n: c[n] for n in ('file', 'asked', 'off', 'show', 'tick', 'rank', 'listed', 'cut', 'knightAt', 'sha256')} for c, im in cs] for w, cs in rows[k].items()}} for k in ordered],
+                  'cells': {w: [{n: c[n] for n in ('file', 'asked', 'also', 'off', 'show', 'tick', 'rank', 'listed', 'cut', 'knightAt', 'sha256')} for c, im in cs] for w, cs in rows[k].items()}} for k in ordered],
         'pages': {f'{w}|{l}|{win}': b['page'] for (w, l, win), b in books.items()},
         'proved': {'cellsShown': len(seen_sha), 'noTwoEqual': True, 'everyCellOfTheHeadClean': True, 'everyCellAsLargeAsItsCut': True, 'throughHim': "the eye's, not measured"},
         'leaves': made,
