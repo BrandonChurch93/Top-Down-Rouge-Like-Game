@@ -108,7 +108,9 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     // The blight's puff with them (kit/REQUESTS.md R84; the lead's mail of Dec 4, 2026, 3:40 AM MT, the effects'
     // painter's ask: "mutation_blight is listed with the ground looks ... so that the blight puff lies in your
     // one capped layer"; BALANCE-weapons.md l.1211, "never draw above this opacity anywhere").
-    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id].sort());
+    // The Iron Snares' snare and the Plague Mire's pool with them (the effects' painter's ask of Dec 9, 2026,
+    // 7:43 AM MT; BALANCE-weapons.md l.1211 names both; ground-snares-pools.test.ts reads the rules' own shapes).
+    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id, 'iron_snares', 'plague_mire'].sort());
     // A solid that stands lies among the bodies (R93; solid-anchor.test.ts): over a shape of the ground.
     const UNDER = ['ground', 'prop', 'arena', 'warning', 'hazard'];
     const OVER = ['gem', 'coin', 'pickup', 'chest', 'solid', 'enemy', 'health', 'rider', 'shot'];

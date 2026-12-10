@@ -9,7 +9,7 @@
 // screen at rest to the unit, as before this row. No number of the game is typed: the shares are the test's own.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
@@ -17,7 +17,6 @@ import { carried, G2_READS_FILES_MS } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [, Y] = [0, 1] as const;
 /** Less than this is the arithmetic's own. */
 const HAIR = 1e-6;
@@ -32,7 +31,7 @@ function ended(): { state: State; ui: Ui } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };

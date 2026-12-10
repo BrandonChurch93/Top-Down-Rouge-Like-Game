@@ -3,7 +3,7 @@
 // 6:57 AM MT). Held on every carried file of the three screens of the Codex as their binders lay them, and on made
 // headers. The room is reckoned here from the files and the table of the parts' edges, not read from the module.
 import './fit/limit-files';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { Binder } from '../../src/ui/bind';
 import { bind as achievements } from '../../src/ui/binders/codex_achievements';
 import { bind as armoury } from '../../src/ui/binders/codex_armoury';
@@ -11,8 +11,10 @@ import { bind as bestiary } from '../../src/ui/binders/codex_bestiary';
 import { HEAD_PLATE, HEAD_TITLE, headRoom, titleInRoom } from '../../src/ui/head-room';
 import type { LayoutElement } from '../../src/ui/layouts';
 import edges from '../../src/ui/part-edges.json';
+import { referenceSize, type Family } from '../../src/ui/window-rule';
 import { READS_FILES_MS } from './fit/patience';
-import { boundBy, everyFile } from './binders/screens3_helpers';
+import { boundBy, everyFile, said } from './binders/screens3_helpers';
+import { composed, ready } from './warning-walk';
 
 const HALF = 2; // a middle: of two
 const BINDERS: Record<string, Binder> = { codex_armoury: armoury, codex_bestiary: bestiary, codex_achievements: achievements };
@@ -140,5 +142,46 @@ describe('the title of a header that ends after it', () => {
     titleInRoom(alone);
     expect(alone).toEqual(was);
     expect(headRoom(alone)).toBeNull();
+  }, READS_FILES_MS);
+});
+
+// THE SAME HEADER IN A LOOK NO BINDER LAYS (row O2130, the second piece; the lead's order of Dec 9, 2026, 11:14 AM MT: "fixed and by the road alike"). The check's table shows
+// each moment of a screen twice: as the road lays it, by its binder, and as the carried file alone is composed. The binders of the Codex lay the title in its room; the file
+// alone was composed with the title where the file has it: 2.6 px right of the middle of its room on the sideways phone at Text 100 and 5.6 px at Text 125 and 150 (MEASURED
+// Dec 9, 2026 on the built page of 20e698f7a by tests/ui/words-middle-page-check.mjs: 18 looks a size). Held here: the composer lays the title of such a header of a screen of
+// the Codex itself, so both looks stand alike.
+describe('the title of a header that ends after it, in the look no binder lays', () => {
+  beforeAll(async () => { await ready(); }, READS_FILES_MS);
+  /** Where the title of a file stands across as the file is composed in its family's own window: the left edge of its word's box, in px. */
+  const across = (file: (typeof short)[number]['file'], elements: LayoutElement[] = file.elements): number => {
+    const word = said(one(file.elements, HEAD_TITLE));
+    const titles = composed({ ...file, elements }).filter((item) => item.kind === 'text' && item.text === word);
+    expect(titles.length).toBe(1);
+    return titles[0]!.rect.x;
+  };
+  const pxOf = (c: (typeof short)[number]): number => referenceSize(c.file.shape as Family).pxPerPt;
+
+  it('composed with no binder, the title stands where the look its binder lays stands it', () => {
+    const off = new Map<string, number>();
+    for (const c of short) {
+      const by = across(c.file) - across(c.file, c.laid);
+      if (by !== 0) off.set(`${c.family}${c.size}: ${by} px`, (off.get(`${c.family}${c.size}: ${by} px`) ?? 0) + 1);
+    }
+    console.log(`THE TITLE OF A SHORT HEADER, the file alone against its binder's look, MEASURED over ${short.length} files\n${off.size === 0 ? 'alike in every file' : [...off].map(([key, n]) => `${key}: ${n} files`).join('\n')}`);
+    expect([...off.keys()]).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('is the rule of the screens of the Codex: the same header in a file of another screen is composed as that file lays it', () => {
+    const other = everyFile('world_map')[0]!.file.screen_id;
+    for (const c of short) {
+      expect(Object.keys(BINDERS)).not.toContain(other);
+      const moved = (boxOf(one(c.laid, HEAD_TITLE))[0] - boxOf(one(c.file.elements, HEAD_TITLE))[0]) * pxOf(c);
+      expect(moved, `${c.screen}/${c.moment} ${c.family}${c.size}`).not.toBe(0);
+      expect(across(c.file) - across({ ...c.file, screen_id: other }), `${c.screen}/${c.moment} ${c.family}${c.size}`).toBeCloseTo(moved, 6);
+    }
+  }, READS_FILES_MS);
+
+  it('a long header is composed with its title as the file lays it', () => {
+    for (const c of long) expect(across(c.file), `${c.screen}/${c.moment} ${c.family}${c.size}`).toBe(across(c.file, c.laid));
   }, READS_FILES_MS);
 });

@@ -1,0 +1,104 @@
+{
+  "part": "fx-comet",
+  "pack": "common",
+  "size": {
+    "px": 228.62,
+    "setting": "f_comet_comet_radius_L",
+    "times": 1.65,
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "ball",
+      "anchor": [
+        357.0,
+        357.0
+      ],
+      "file": "pieces/ball.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "wreath",
+      "anchor": [
+        357.0,
+        357.0
+      ],
+      "file": "pieces/wreath.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-0",
+      "anchor": [
+        131.7,
+        297.2
+      ],
+      "file": "pieces/tail-0.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-1",
+      "anchor": [
+        131.7,
+        297.2
+      ],
+      "file": "pieces/tail-1.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-2",
+      "anchor": [
+        131.7,
+        297.2
+      ],
+      "file": "pieces/tail-2.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-3",
+      "anchor": [
+        131.7,
+        297.2
+      ],
+      "file": "pieces/tail-3.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-4",
+      "anchor": [
+        131.7,
+        297.2
+      ],
+      "file": "pieces/tail-4.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-5",
+      "anchor": [
+        131.7,
+        297.2
+      ],
+      "file": "pieces/tail-5.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-6",
+      "anchor": [
+        131.7,
+        297.2
+      ],
+      "file": "pieces/tail-6.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    },
+    {
+      "name": "tail-7",
+      "anchor": [
+        77.5,
+        297.2
+      ],
+      "file": "pieces/tail-7.png",
+      "from": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+    }
+  ]
+}

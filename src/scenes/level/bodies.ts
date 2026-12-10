@@ -214,6 +214,17 @@ export function deadFightBodyListedTicks(form: Enemy['form']): number {
   return form === 'boss' ? Math.max(own, ticksOf(settingNumber('lord_death_s'))) : own;
 }
 
+/**
+ * THE WHOLE FLINCH OF A BOSS AND OF A LORD, IN TICKS (the lead's order sc42 of Dec 9, 2026, 12:24 PM MT):
+ * `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228).
+ * PICK (game-plan/ENEMIES-lords.md l.40 names no time of a lord's flinch, and the item's form tells no lord
+ * from a boss): the same length for a lord, as the lords' painter picked (src/world/bodies/lord.ts l.126 to
+ * l.127). To undo: another setting's name here, read by the fight's role.
+ */
+export function flinchTicks(): number {
+  return ticksOf(settingNumber('boss_flinch_s'));
+}
+
 /** The ticks a dead body of the form `form` stays on the scene's list. */
 export function deadBodyListedTicks(form: Enemy['form']): number {
   return FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());
@@ -248,6 +259,8 @@ interface Memo {
   /** The first tick (EnemyAct.since) of the wind-up whose first step was looked at; undefined outside a wind-up and a strike. */
   windSince: number | undefined;
   hitAt: number | undefined;
+  /** The tick of the hit that began the flinch in course, or the last one that ran out (hit, below). */
+  flinchAt: number | undefined;
   since: number | undefined;
   radius: number;
   body: string;
@@ -360,6 +373,8 @@ export interface DeadBody {
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
+  /** The tick of the hit that began its last flinch, as its memo held it at the death (BodyMoments.hit). */
+  flinchAt: number | undefined;
   /**
    * Whether it died inside a Freeze (kit/REQUESTS.md R105): the rules showed it `frozen` at the last tick
    * the scene saw it alive. A Freeze laid on the very tick of the death is not seen: the scene looks at a
@@ -457,6 +472,7 @@ export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
   private readonly deadShare = facingDeadShare();
   private readonly hold = ticksOf(enemyTurnHoldS());
+  private readonly flinch = flinchTicks();
   /** The bodies that died and are still listed, the oldest first. */
   readonly dead: DeadBody[] = [];
   /** The bodies that perished at their own live blast and are still listed, the oldest first. */
@@ -506,14 +522,21 @@ export class BodyMoments {
     return m && m.body !== '' ? m.radius : undefined;
   }
 
-  /** A hit of the body that no guard halved, at `tick`. */
+  /**
+   * A hit of the body that no guard halved, at `tick`. It is the body's last hit; and it begins a flinch
+   * where none is in course (the lead's ruling of Dec 9, 2026, 12:24 PM MT: "a hit inside a flinch in course
+   * does not begin it anew"): a flinch is in course on the `flinchTicks` ticks from the hit that began it,
+   * that hit's own tick the first of them. The clock runs by the hits alone, whatever the body does and
+   * whatever its painter shows of it.
+   */
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
+    if (m.flinchAt === undefined || tick - m.flinchAt >= this.flinch) m.flinchAt = tick;
   }
 
   /**
@@ -536,6 +559,7 @@ export class BodyMoments {
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
+      flinchAt: m ? m.flinchAt : undefined,
       frozen: m !== undefined && m.frozen,
       air: m !== undefined && m.air,
       open: m !== undefined && m.open,
@@ -585,7 +609,7 @@ export class BodyMoments {
       if (!by) continue;
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
-        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt,
+        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
         frozen: m.frozen, air: m.air, open: false, stand: m.stand,
       };
       let at = this.dead.length;
@@ -608,7 +632,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -738,5 +762,10 @@ export class BodyMoments {
   /** The tick of the body's last hit, where it was hit. */
   hitAtOf(id: number): number | undefined {
     return this.memo.get(id)?.hitAt;
+  }
+
+  /** The tick of the hit that began the body's flinch in course, or its last one where none is; undefined where it was never hit. */
+  flinchAtOf(id: number): number | undefined {
+    return this.memo.get(id)?.flinchAt;
   }
 }

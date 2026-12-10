@@ -28,7 +28,7 @@
 // The packs are made of assets-src/ by the sheets' packer into <out>/assets/ (never committed). The page is
 // served by the pinned Vite from the source, with no build: nothing here is in dist/. The browser is the
 // machine's own Chromium through playwright-core, headless. FACTS.json: each file's sha256 and what it holds.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -1959,15 +1959,37 @@ try {
       const groundAs = typeof a.groundas === 'string' ? Number(a.groundas) : null;
       if (groundAs !== null) await w.page.evaluate(([g]) => window.effectsDev.groundShownAs(g), [groundAs]);
       const laid = [];
+      // --marksstand with --marksat (and --marksfrom), as for a still: stand-in danger marks laid once at that tick of the film's ride, standing where they were laid
+      // and going through their tell by the ride's own ticks (dev.ts, marksStand: a copy of the state, they hurt nobody); said in the film's facts
+      let filmMarks = null;
+      const filmMarksAt = typeof a.marksat === 'string' ? Number(a.marksat) : from;
+      // --filmto: the pictures are not kept: each goes, as it is drawn, into one film of the window at the rules' ticks a second (<out>/film-<window>.mp4; the machine's
+      // ffmpeg, the colours written and named as bt709, an odd width padded by one black column); no film is committed. What the scene showed its ground looks and the
+      // Censer's smoke at is read back from the drawn tree on every picture and its least and most said in the facts.
+      const filmTo = a.filmto ? `${OUT}/film-${name}.mp4` : null;
+      const enc = filmTo ? spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(hz), '-c:v', 'png', '-i', '-', '-vf', `${w.width % 2 ? 'pad=iw+1:ih:0:0:black,' : ''}scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p`, '-c:v', 'libx264', '-crf', typeof a.filmcrf === 'string' ? a.filmcrf : '14', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', at(filmTo)], { stdio: ['pipe', 'inherit', 'inherit'] }) : null;
+      const encDone = enc ? new Promise((res) => enc.on('close', res)) : null;
+      const shownSaid = { ground: [], smoke: [], gemsInTheSmoke: [] };
       for (let i = 0; i < frames; i++) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from + i]);
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${from + i} was not reached (${got.end})`); break; }
+        if (typeof a.marksstand === 'string' && !filmMarks && from + i >= filmMarksAt) {
+          if (typeof a.marksfrom === 'string') { const given = JSON.parse(readFileSync(at(a.marksfrom), 'utf8')).copies; for (const c of given) await w.page.evaluate(([k, h, n]) => window.effectsDev.markGive(k, h, n), [c.kind, c.hazard, c.seen]); }
+          const list = a.marksstand.split(';').map((row) => { const [kind, dx, dy, share, q] = row.split(','); return { kind, dxL: Number(dx), dyL: Number(dy), share: Number(share), quarter: q === 'quarter' }; });
+          filmMarks = { atTick: from + i, laid: await w.page.evaluate(([ls]) => window.effectsDev.marksStand(ls), [list]), by: 'the dev page: stand-in danger marks in a copy of the state, standing where they were laid; they hurt nobody; not of a ride' };
+        }
         if (frost && i % every === 0) { await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[frost]]); laid.push({ tick: from + i, what: frost }); }
         if (whats.includes('pulse') && i === hz) { await w.page.evaluate(() => window.effectsDev.pulseHere()); laid.push({ tick: from + i, what: 'pulse' }); }
         const url = await w.page.evaluate(() => { window.effectsDev.show(0); return window.effectsDev.png(0); });
-        writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(url));
+        if (enc) {
+          const seen = await w.page.evaluate(() => { const d = window.effectsDev; const cen = d.shapesListed().filter((x) => x.look === 'censer'); const gems = d.placesOf('gem'); return { ground: d.groundShown(), smoke: d.smokeShown(), cen: cen.map((c) => ({ px: c.px, py: c.py, sizeL: c.sizeL })), gems: gems.map((g) => ({ px: g.px, py: g.py })) }; });
+          shownSaid.ground.push(...seen.ground); shownSaid.smoke.push(...seen.smoke);
+          shownSaid.gemsInTheSmoke.push({ tick: from + i, censer: seen.cen, gems: seen.gems });
+          if (!enc.stdin.write(pngBytes(url))) await new Promise((res) => enc.stdin.once('drain', res));
+        } else writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(url));
       }
-      writeFileSync(at(`${OUT}/film-${name}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, window: name, width: w.width, height: w.height, fromTick: from, frames, perSecond: hz, laid, ...(groundAs !== null ? { groundShownAs: groundAs, groundBy: 'the dev page: the ground looks\' layer shown at another strength than the scene\'s; nothing of it in the game' } : {}), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen' }, null, 1) + '\n');
+      if (enc) { enc.stdin.end(); const code = await encDone; if (code !== 0) { failed = true; console.error(`effects still: ${name}: the film's encoder ended with ${code}`); } }
+      writeFileSync(at(`${OUT}/film-${name}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, window: name, width: w.width, height: w.height, fromTick: from, frames, perSecond: hz, laid, ...(filmMarks ? { marks: filmMarks } : {}), ...(filmTo ? { film: filmTo, groundShownAt: [Math.min(...shownSaid.ground), Math.max(...shownSaid.ground)], smokeShownAt: [Math.min(...shownSaid.smoke), Math.max(...shownSaid.smoke)], seen: shownSaid.gemsInTheSmoke } : {}), ...(groundAs !== null ? { groundShownAs: groundAs, groundBy: 'the dev page: the ground looks\' layer shown at another strength than the scene\'s; nothing of it in the game' } : {}), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen' }, null, 1) + '\n');
       console.log(`effects still: ${dir}: ${frames} frames, one a tick, from tick ${from}; laid ${laid.map((l) => `${l.what}@${l.tick}`).join(', ')}`);
       await w.context.close();
     }
@@ -2062,8 +2084,11 @@ try {
         await w.page.evaluate(() => { window.effectsDev.markShown(false); window.effectsDev.groundShownAs(null); });
       }
       // --more 14940,14960: the same run ridden on to each later tick, the painted still alone
-      let sparksSaid = null, marksSaid = null, wingsSaid = null, wingsLastSaid = null, wingBeatSaid = null;
+      let sparksSaid = null, marksSaid = null, wingsSaid = null, wingsLastSaid = null, wingBeatSaid = null, wingsRootedSaid = null;
       for (const t of more) {
+        // --wingsrooted reach: the same offer grown out to the blow's own reach (dev/wings.ts, WING_AT_REACH: a film's third pane)
+        // --wingsrooted: THE LIGHT BEGUN AT THE WING, A SHEET'S ONE OFFER (dev.ts, wingsRooted): the look of the Holy line's sweep painted by the offer on the item the scene lists; said before the ride goes on
+        if (a.wingsrooted && !wingsRootedSaid) wingsRootedSaid = { ...(await w.page.evaluate(([r]) => window.effectsDev.wingsRooted(r), [a.wingsrooted === 'reach'])), by: 'the dev page: the sheet\'s offer in the place of the game\'s own painter of the look; the item is the scene\'s; nothing of it in the game' };
         // --wingslast built|fade|second,<at>,<spread>,<out>: THE WING SWEEP'S LIGHT OF A SHEET (dev.ts, wingsLast): the wings' boxes laid by the page at the tick <at>, as built or one of two offers; said before the ride goes on
         if (typeof a.wingslast === 'string' && !wingsLastSaid) { const [way, at0, sp, out] = a.wingslast.split(','); wingsLastSaid = { ...(await w.page.evaluate(([x, y, z, q]) => window.effectsDev.wingsLast(x, y, z, q), [way, Number(at0), Number(sp), Number(out)])), by: 'the dev page: the wings\' boxes as the rules lay them, into a copy of the list of shapes; the two offers are painted by the page; nothing of it in the game' }; }
         // --wingbeat <stage>,<at>: THE KNIGHT'S WING PLAYING ITS BEAT, a scratch film's (dev.ts, wingBeat): the rider's painter is given the Holy stage and the tick of the sweep; said before the ride goes on
@@ -2121,14 +2146,16 @@ try {
         // scene's own (dev.ts, groundShownAs; 0: no ground look at all), as level-<window>-t<tick>-ground<hundredths>.png, and with stand-in marks once more without them
         // (-ground<hundredths>-nomarks.png); the strength each was shown at is READ BACK FROM THE DRAWN TREE (dev.ts, groundShown) and said in the still's facts (`groundAs`),
         // with the scene's own for the painted still (`groundShownAt`) and the gems of the picture (`gems`: dev.ts, placesOf)
-        let groundTwins = null, groundShownAt = null, gems = null;
+        let groundTwins = null, groundShownAt = null, smokeShownAt = null, gems = null;
         if (typeof a.groundas === 'string') {
           groundShownAt = await w.page.evaluate(() => window.effectsDev.groundShown());
+          smokeShownAt = await w.page.evaluate(() => window.effectsDev.smokeShown());
           gems = await w.page.evaluate(() => window.effectsDev.placesOf('gem'));
           groundTwins = [];
-          for (const g of a.groundas.split(',').map(Number)) {
-            const key = `ground${Math.round(g * 100)}`;
-            const got2 = await w.page.evaluate(([sh, as, marks]) => { const d = window.effectsDev; d.groundShownAs(as); const url = d.png(sh); const shownAt = d.groundShown(); let bare = null, whole = null; if (marks) { d.marksShown(false); bare = d.png(sh); d.marksShown(true); d.dimShown(false); whole = d.png(sh); d.dimShown(true); } d.groundShownAs(null); d.show(sh); return { url, bare, whole, shownAt }; }, [shot.share, g, !!marksSaid]);
+          // `own`: the scene's own strength once more (no hand of the page on it), for its twins without the marks and with the hold off (-groundown-nomarks, -groundown-nodim)
+          for (const g of a.groundas.split(',').map((x) => (x === 'own' ? null : Number(x)))) {
+            const key = g === null ? 'groundown' : `ground${Math.round(g * 100)}`;
+            const got2 = await w.page.evaluate(([sh, as, marks]) => { const d = window.effectsDev; d.groundShownAs(as); const url = d.png(sh); const shownAt = d.groundShown(); const smokeAt = d.smokeShown(); let bare = null, whole = null, wholeAt = null; if (marks) { d.marksShown(false); bare = d.png(sh); d.marksShown(true); d.dimShown(false); whole = d.png(sh); wholeAt = { ground: d.groundShown(), smoke: d.smokeShown() }; d.dimShown(true); } d.groundShownAs(null); d.show(sh); return { url, bare, whole, wholeAt, shownAt, smokeAt }; }, [shot.share, g, !!marksSaid]);
             const twin = `${OUT}/level-${name}-t${t}-${key}.png`;
             writeFileSync(at(twin), pngBytes(got2.url));
             const twinBare = got2.bare ? `${OUT}/level-${name}-t${t}-${key}-nomarks.png` : null;
@@ -2136,8 +2163,41 @@ try {
             // the red control of the hold inside a mark (dev.ts, dimShown; kit/REQUESTS.md R88): the same picture with the marks standing and the hold OFF (-ground<hundredths>-nodim.png)
             const twinWhole = got2.whole ? `${OUT}/level-${name}-t${t}-${key}-nodim.png` : null;
             if (twinWhole) writeFileSync(at(twinWhole), pngBytes(got2.whole));
-            groundTwins.push({ asked: g, shownAt: got2.shownAt, file: twin, ...(twinBare ? { nomarks: twinBare } : {}), ...(twinWhole ? { nodim: twinWhole } : {}), by: 'the dev page: the ground looks\' layer shown at another strength than the scene\'s; nothing of it in the game' });
+            groundTwins.push({ asked: g === null ? 'own' : g, shownAt: got2.shownAt, smokeShownAt: got2.smokeAt, file: twin, ...(twinBare ? { nomarks: twinBare } : {}), ...(twinWhole ? { nodim: twinWhole, nodimShownAt: got2.wholeAt } : {}), by: 'the dev page: the ground looks\' layer shown at another strength than the scene\'s; nothing of it in the game' });
           }
+        }
+        // --censerdrift 0,1,2,3 --censerdriftfacts <json> (a sheet's panes, nothing of it in the game): THE CENSER'S CURLS LAID ONE BY ONE (dev.ts, censerDrift;
+        // dev/drift.ts): each later still once more as a CUT about the knight at its own size (dev.ts, pngCut), the Censer's circle the scene lists painted by the
+        // game's own painter (`own`), by each offer named (0: the eight pieces as the game lays its one frame), and with no ground look at all (`none`: the twin a
+        // sheet's script measures the smoke against), as level-<window>-t<tick>-drift-<pane>.png; the game's own painter stands again after it. The facts say the
+        // cut, what each pane was laid by and whether the copy of the pack holds the eight frames (--packed <a copy made by assets-src/fx-censer/drift_pack.py>).
+        let censerDriftSaid = null;
+        if (typeof a.censerdrift === 'string') {
+          const DRIFT_CUT = 1.45; // PICK: the cut's half side as a share of the circle's radius, so that the whole ring and some floor about it show
+          const curls = JSON.parse(readFileSync(String(a.censerdriftfacts), 'utf8')).curls;
+          const where = await w.page.evaluate(() => { const d = window.effectsDev; const k = d.riderNow(); const cen = d.shapesListed().filter((x) => x.look === 'censer')[0]; return cen ? { px: k.px, py: k.py, pxPerL: k.pxPerL, sizeL: cen.sizeL } : null; });
+          if (!where) throw new Error(`--censerdrift: the scene lists no Censer's circle at tick ${t}`);
+          const half = Math.ceil(where.sizeL * where.pxPerL * DRIFT_CUT);
+          const cx = Math.max(0, Math.min(w.width - 2 * half, Math.round(where.px) - half)), cy = Math.max(0, Math.min(w.height - 2 * half, Math.round(where.py) - half));
+          const cut = [cx, cy, Math.min(2 * half, w.width), Math.min(2 * half, w.height)];
+          const panes = [];
+          for (const pane of ['own', ...a.censerdrift.split(','), 'none']) {
+            const got3 = await w.page.evaluate(([sh, pn, cs, b]) => {
+              const d = window.effectsDev;
+              const said = pn === 'own' || pn === 'none' ? d.censerDrift(null) : d.censerDrift(Number(pn), cs);
+              if (pn === 'none') d.groundShownAs(0);
+              const url = d.pngCut(sh, b[0], b[1], b[2], b[3]);
+              if (pn === 'none') d.groundShownAs(null);
+              d.censerDrift(null);
+              return { url, said };
+            }, [shot.share, pane, curls, cut]);
+            if (pane !== 'own' && pane !== 'none' && got3.said.frames !== curls.length) throw new Error(`--censerdrift: the pack holds ${got3.said.frames} of the ${curls.length} frames of the curls: --packed wants a copy made by assets-src/fx-censer/drift_pack.py`);
+            const f3 = `${OUT}/level-${name}-t${t}-drift-${pane}.png`;
+            writeFileSync(at(f3), pngBytes(got3.url));
+            panes.push({ pane, file: f3, said: got3.said });
+          }
+          await w.page.evaluate(([sh]) => window.effectsDev.show(sh), [shot.share]);
+          censerDriftSaid = { cut, sizeL: where.sizeL, pxPerL: where.pxPerL, riderPx: [where.px, where.py], panes, by: 'the dev page: the Censer\'s circle painted by a sheet\'s offer in the place of the game\'s own painter (dev/drift.ts); `own` is the game\'s own painter, `none` no ground look at all' };
         }
         const sparkFoes = sparksSaid || flash.includes('storm') ? await w.page.evaluate(() => window.effectsDev.sparkFoesSaid()) : null;
         const riderAt = await w.page.evaluate(() => window.effectsDev.riderNow());
@@ -2146,7 +2206,7 @@ try {
         const riderHurt = await w.page.evaluate(() => window.effectsDev.riderHurt());
         // where the stand-in marks' middles fall in THIS picture by the scene's own camera and shake (dev.ts, pointsDrawn): what a sheet's script reads the drawn mark against
         const marksPx = marksSaid ? await w.page.evaluate(([ps]) => window.effectsDev.pointsDrawn(ps), [marksSaid.laid.map((m) => ({ x: m.shape.x ?? (m.shape.x0 + m.shape.x1) / 2, y: m.shape.y ?? (m.shape.y0 + m.shape.y1) / 2 }))]) : null;
-        facts.push({ file, ...(nomarks ? { nomarks } : {}), ...(groundTwins ? { groundAs: groundTwins, groundShownAt, gems } : {}), ...(marksSaid ? { marks: marksSaid, marksPx } : {}), ...(wingsSaid ? { wings: wingsSaid } : {}), ...(wingsLastSaid ? { wingsLast: wingsLastSaid } : {}), ...(wingBeatSaid ? { wingBeat: wingBeatSaid } : {}), ...(riderBox !== undefined ? { riderBox } : {}), ...(sparksSaid ? { sparks: sparksSaid } : {}), ...(sparkFoes ? { sparkFoes } : {}), ...(a.hiderider ? { riderHidden: true } : {}), riderAt, riderHurt, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(typeof a.hide === 'string' ? { hidden: { looks: a.hide.split(','), by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), ...(typeof a.rot === 'string' ? { rot: { mode: a.rot, deaths: shot.rot, by: 'the dev page, not a ride: the Blightborn spread stood in at every death of the ride, in a copy of the list of shapes; with `whole` the word on the burst that the scene will lay itself' } } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, ...(censerDriftSaid ? { censerDrift: censerDriftSaid } : {}), ...(nomarks ? { nomarks } : {}), ...(groundTwins ? { groundAs: groundTwins, groundShownAt, smokeShownAt, gems } : {}), ...(marksSaid ? { marks: marksSaid, marksPx } : {}), ...(wingsSaid ? { wings: wingsSaid } : {}), ...(wingsLastSaid ? { wingsLast: wingsLastSaid } : {}), ...(wingsRootedSaid ? { wingsRooted: wingsRootedSaid, wingsRootedSeen: await w.page.evaluate(() => window.effectsDev.wingsRootedSeen()) } : {}), ...(wingBeatSaid ? { wingBeat: wingBeatSaid } : {}), ...(riderBox !== undefined ? { riderBox } : {}), ...(sparksSaid ? { sparks: sparksSaid } : {}), ...(sparkFoes ? { sparkFoes } : {}), ...(a.hiderider ? { riderHidden: true } : {}), riderAt, riderHurt, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(typeof a.hide === 'string' ? { hidden: { looks: a.hide.split(','), by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), ...(typeof a.rot === 'string' ? { rot: { mode: a.rot, deaths: shot.rot, by: 'the dev page, not a ride: the Blightborn spread stood in at every death of the ride, in a copy of the list of shapes; with `whole` the word on the burst that the scene will lay itself' } } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       // --carried: what the page's rider carries at the tick and the last ticks at which a shape of each weapon began (to find a throw for a clip)

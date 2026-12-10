@@ -43,7 +43,7 @@ import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf,
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
-import { baseUnder, capsOf, faceEnds, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
+import { baseUnder, capsOf, faceEnds, inkColumn, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
 import type { Family, Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -856,6 +856,30 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
   // The canvas draws its own letters on a whole row, a half going down (MEASURED the same day: filled at 60.5 the last row of ink is 60, at 60.375 it is 59).
   const y = box.base === undefined ? Math.round(top - box.top * fit) : Math.round(Math.round((top + box.base * fit) / unit) * unit - Math.round(box.top + box.base) * fit);
   return { x: Math.round(x), y };
+}
+
+/**
+ * Where a word's canvas is put, by all the painter's rules of a word alone (`ScreenPainter.word`). `drawn`: the
+ * string the canvas draws; `letters`: the width of its letters in the canvas, the letter spacing after the last
+ * letter counted (as a browser counts it); `spacing`: that spacing; `fit`: the scale the canvas is drawn at;
+ * `oneLine`: the canvas drew one line; `byLine`: the word is set up and down by its line though it is marked.
+ */
+export function wordSpot(item: Pick<Item & { kind: 'text' }, 'rect' | 'align' | 'valign' | 'sizePx' | 'weight' | 'ink' | 'caps' | 'lift'>, drawn: string, letters: number, spacing: number, box: LineBox, fit: number, oneLine: boolean, byLine: boolean): { x: number; y: number } {
+  // A word set by its ink (a word of the run's top strip, src/ui/strip-words.ts): the middle of its letters'
+  // ink at the middle of its room, both ways, where the face's ink is told and the canvas's baseline is known.
+  const inked = item.ink === true && box.base !== undefined ? wordInk(drawn, item.sizePx, item.weight) : null;
+  const at = inked !== null ? inkPlace(item.rect, inked, letters - spacing, box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
+  // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
+  // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
+  const caps = inked === null && !byLine && item.caps === true && oneLine && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
+  // ACROSS THE SAME (the rule of the lead of Dec 7, 2026, 1:00 PM MT: "up and down and across"): a word so marked
+  // and set in the middle has the middle of its INK at the middle of its box. By its letters, the spacing after the
+  // last one counted, its ink stood left by half that spacing and half of what its last letter's own margin is more
+  // than its first's (MEASURED Dec 8, 2026 on the built page: 2.5 px, the gold button's word of Title and Credits
+  // on the upright phone). Left by its letters: a word whose first or last letter the face's table does not tell.
+  const across = caps !== null && item.align === 'center' ? wordInk(drawn, item.sizePx, item.weight) : null;
+  // A word with a tail is set `lift` higher, clear of the foot of its plate's face (the composer's tail rule).
+  return { x: across !== null ? inkColumn(item.rect, across, letters - spacing, fit) : at.x, y: caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y };
 }
 
 /** How a word's lines are made and its letters spaced. */
@@ -2495,15 +2519,8 @@ export class ScreenPainter {
     const letters = text.width - (box.spare ?? 0) + spacing;
     const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, letters) : 1, many && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
     text.scale.set(fit);
-    // A word set by its ink (a word of the run's top strip, src/ui/strip-words.ts): the middle of its letters'
-    // ink at the middle of its room, both ways, where the face's ink is told and the canvas's baseline is known.
-    const inked = item.ink === true && box.base !== undefined ? wordInk(drawn, item.sizePx, item.weight) : null;
-    const at = inked !== null ? inkPlace(item.rect, inked, letters - spacing, box.top + box.base!, fit) : wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
-    // A word in the middle of its box (the composer's mark, `caps`) that is drawn on one line: up and down, the middle of its
-    // capitals' height at the middle of its box, where the canvas's baseline is known (the same ruling, (1)).
-    const caps = inked === null && !byLine && item.caps === true && this.oneLine.has(text) && box.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    // A word with a tail is set `lift` higher, clear of the foot of its plate's face (the composer's tail rule).
-    text.position.set(at.x, caps !== null ? inkRow(item.rect, caps, box.top + box.base!, fit) - (item.lift ?? 0) : at.y);
+    const at = wordSpot(item, drawn, letters, spacing, box, fit, this.oneLine.has(text), byLine);
+    text.position.set(at.x, at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
   }

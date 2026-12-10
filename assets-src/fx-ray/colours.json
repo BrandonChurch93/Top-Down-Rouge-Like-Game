@@ -1,0 +1,26 @@
+{
+ "item": "saints_ray",
+ "tile": "WE5-2",
+ "made": "no take, no picture cut: two colours measured on the weapon's own icon",
+ "original": "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+ "sha256": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
+ "box": [
+  654,
+  271,
+  386,
+  394
+ ],
+ "solidPaintPx": 74971,
+ "goldPaintPx": 30708,
+ "gold": "0xe29d48",
+ "palePaintPx": 2168,
+ "pale": "0xfdfcf1",
+ "rule": {
+  "solidAlpha": 128,
+  "gold": [
+   150,
+   80
+  ],
+  "pale": 215
+ }
+}

@@ -13,7 +13,7 @@
 // No number of the game is typed: the totals are the test's own figures.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { each, kids } from '../../../src/ui/bind';
@@ -29,7 +29,6 @@ const RING = 'defeat_boss_ring';
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
 const REVEALED = /weapon_revealed$/;
 const ROWS_FORM = 'defeat_standard';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [, , UPRIGHT] = FAMILIES;
 /** The time every weapon is held and the step between two totals, the test's own. */
 const TEN = '0123456789'.length;
@@ -48,7 +47,7 @@ function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };
