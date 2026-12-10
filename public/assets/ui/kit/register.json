@@ -35,6 +35,13 @@
     "assets-src/ui-kit/original/node.locked.webp": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf",
     "assets-src/ui-kit/original/panel.parchment.frame.frame.webp": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png": "a9d4740f19ff708831829b6eab7897b595dfc4f6366efb1a631340ff9a4fd8eb",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png": "7deaf9efa834270b911fc239049f550585f8d942ba48654f25533f0245bc25fe",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png": "2dbba21461f54e0ef26d4f674cc44387bcc52c5f6d1a7fc1a4161b7fe9d3ef49",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png": "cac187e0254ea83d9285146a62b275a977b9907d3cf0fa16dcccc211e83dbb56",
@@ -6037,6 +6044,188 @@
         "victory"
       ],
       "hold": "over"
+    },
+    "picture.LA2": {
+      "file": "kit/picture.land2.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 2, Blackwood Weald: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA2 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA2` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA2`.",
+      "take": "original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA3": {
+      "file": "kit/picture.land3.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 3, Blighted Mire: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA3 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA3` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA3`.",
+      "take": "original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA4": {
+      "file": "kit/picture.land4.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 4, Scorched Wastes: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA4 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA4` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA4`.",
+      "take": "original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA5": {
+      "file": "kit/picture.land5.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 5, Frostpeak Pass: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA5 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA5` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA5`.",
+      "take": "original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA6": {
+      "file": "kit/picture.land6.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 6, Ashen Citadel: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA6 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA6` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA6`.",
+      "take": "original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA7": {
+      "file": "kit/picture.land7.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 7, the fae land: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA7 (references/approved/README.md l.68: \"can we do LA7 and LA8?\", word W5; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA7` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA7`.",
+      "take": "original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA8": {
+      "file": "kit/picture.land8.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 8, the heavenly land: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA8 (references/approved/README.md l.68: \"can we do LA7 and LA8?\", word W5; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA8` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA8`.",
+      "take": "original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
     },
     "picture.mount_aurochs": {
       "file": "kit/picture.mount_aurochs.webp",
