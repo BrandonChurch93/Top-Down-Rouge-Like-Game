@@ -27,20 +27,23 @@
 // NOT ASKED HERE:
 //   - the way DOWN of a map that moves both ways (the iPad at Text size 150%), which the plan rules by other
 //     words (world_map.py l.451 to l.459: the least move, and the first row out of view) that ask numbers no
-//     file of the game carries: printed where met;
-//   - the CLEARANCE of the plan's tool (world_map.py l.82, PAST_EDGE: on the upright phone the window's top
-//     stands that far under the foot of the plaque above, "no hairline shows there"): a number no file of the
-//     game carries (the builder's word of Dec 10, 2026, 4:15 AM MT: "no number ... a row for the keeper, not a
-//     constant in compose.ts"). So a place is asked to lie nearer to the file's own than the shape's least gap
-//     (src/data/ui/rules.json shapes.<shape>.gap_min, read), not to be it; and (his word of 4:27 AM MT) a thing
-//     may be WHOLE at one of the two places and CUT at the other, by no more than the two lie apart, each
-//     printed with what shows of it; never hidden at one and in view at the other; and never a plaque, which
-//     is a land's words and its count (LR501).
+//     file of the game carries: printed where met.
+//
+// THE CLEARANCE (world_map.py l.82 to l.84, PAST_EDGE: "a plaque that starts at the edge itself shows a hairline
+// there (its drop shadow: styles.json `plate_shadow`, a blur of 1.5); 2 is that blur to the whole point"; l.470:
+// "PAST_EDGE clear of the edge"; l.476 to l.481: no edge of the window between a plaque's top less it and its
+// foot more it, the land's own too). The builder's ruling of Dec 10, 2026, 4:42 AM MT: it is READ, the blur of
+// src/data/ui/styles.json `effects.plate_shadow` by the painter's own reader (src/ui/state-look.ts `lookOf`),
+// raised to the whole unit; no number of the plan's module is typed. So the game is asked to stand AT the
+// file's own place in every witness, and no edge of a brought window stands nearer a plaque than the clearance.
+// (Before it, his word of 4:15 AM MT held the clearance out as "a number no file of the game carries", and this
+// file asked a place near the file's own, with a thing whole at one and cut at the other let by: commits
+// 16e389fa and 3362f5ae.)
 //
 // No number of the game is typed here: every place and every length is read from a carried file.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import rules from '../../src/data/ui/rules.json';
+import styles from '../../src/data/ui/styles.json';
 import { ACROSS, compose } from '../../src/ui/compose';
 import type { Composed, Control, Scroll } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -48,6 +51,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { openedAt, placesFor } from '../../src/app/inputs/lists';
+import { lookOf } from '../../src/ui/state-look';
 import { screens as MAP_SCREENS } from '../../src/ui/binders/world_map';
 import { READS_FILES_MS } from './fit/patience';
 import { everyElement, layoutsOf } from './fit/walk';
@@ -113,17 +117,14 @@ function shown(thing: LayoutElement, way: Way, place: number): 'whole' | 'cut' |
 /** An edge of the window (at `place` or a window further) falls inside a thing: more than the arithmetic's own from both its ends. */
 const fallsIn = (thing: LayoutElement, way: Way, edge: number): boolean => edge > startOf(thing, way.axis) + NEAR && edge < startOf(thing, way.axis) + sizeOf(thing, way.axis) - NEAR;
 
-/**
- * The least gap of a shape, in the layout's units (src/data/ui/rules.json shapes.<shape>.gap_min, read): on the
- * upright phone a plaque's foot and its flag's top stand that far apart, so two places nearer than that stand
- * the window's edges in the same gaps of the column.
- */
-const leastGap = (file: LayoutFile): number => (rules.shapes as unknown as Record<string, { gap_min: number }>)[file.shape]!.gap_min;
-/** How much of a thing a window shows, one way, with the window at `place`, in the file's units. */
-function showsOf(thing: LayoutElement, way: Way, place: number): number {
-  const from = startOf(thing, way.axis) - place;
-  return Math.max(0, Math.min(from + sizeOf(thing, way.axis), way.room) - Math.max(from, 0));
-}
+/** The row of src/data/ui/styles.json `effects` the plan names for a plaque's drop shadow (world_map.py l.83). */
+const PLATE_SHADOW = 'plate_shadow';
+/** The blurs of that shadow as the painter's own reader reads the carried string, in the styles' px; none where it reads no shadow. */
+const shadowBlurs = (): number[] => (lookOf((styles.effects as Record<string, string>)[PLATE_SHADOW] ?? '')?.glows ?? []).map((glow) => glow.blur);
+/** The clearance, in the file's units: that blur "to the whole point" (world_map.py l.84). */
+const clearance = (): number => Math.ceil(Math.max(...shadowBlurs()));
+/** How far an edge of the window stands from a thing along the way: nothing inside it or at its own edge, else the way to its nearer end. */
+const awayFrom = (thing: LayoutElement, way: Way, edge: number): number => Math.max(0, startOf(thing, way.axis) - edge, edge - (startOf(thing, way.axis) + sizeOf(thing, way.axis)));
 
 /**
  * A window of a file that moves by the file's own word and holds controls: a map with its lands. The files are
@@ -154,12 +155,12 @@ const keptAt = (map: MapOf, place: (way: Way) => number): Record<string, number>
 const asked = (map: MapOf, way: Way): boolean => !(map.ways.length > 1 && way.axis === 'y');
 
 describe('the game stands a map where the plan\'s own files stand it (LR501; world_map.py `offset`, `_column_place`)', () => {
-  it('a file that names its map\'s own place with the picked land whole in view there: the game, opening it, stands the map nearer to that place than the shape\'s least gap; no thing of the map is hidden at one of the two places and in view at the other; a thing whole at one and cut at the other is no plaque and is cut by no more than the two places lie apart', () => {
+  it('a file that names its map\'s own place with the picked land whole in view there: the game, opening it, stands the map at that place', () => {
     const maps = mapsOf().filter((map) => map.ways.some((way) => way.own !== undefined));
     const wrong: string[] = [];
     const left: string[] = [];
     const byHand: string[] = [];
-    const slivers: string[] = [];
+    let stood = 0;
     let witnesses = 0;
     for (const map of maps) {
       const picked = map.lands.filter((c) => c.picked === true);
@@ -171,25 +172,11 @@ describe('the game stands a map where the plan\'s own files stand it (LR501; wor
       for (const way of map.ways) {
         const file = standsAt(own, map.el, way);
         const here = standsAt(game, map.el, way);
-        const apart = Math.abs(file - here);
-        const faults: string[] = [];
-        if (apart >= leastGap(map.file)) faults.push(`${apart} apart, the shape's least gap ${leastGap(map.file)}`);
-        for (const thing of map.el.children ?? []) {
-          const [inFile, inGame] = [shown(thing, way, file), shown(thing, way, here)];
-          if (inFile === inGame) continue;
-          const told = `${thing.name}: ${inFile} in the file, ${inGame} in the game (${showsOf(thing, way, file)} and ${showsOf(thing, way, here)} of ${sizeOf(thing, way.axis)} show)`;
-          // Whole at one place and cut at the other: a thing that is no plaque, and what the window cuts off it is
-          // no more than the two places lie apart (so less than the shape's least gap, by the bound above). A
-          // plaque is a land's words and its count, and no edge falls in it (LR501): shown unlike, it is a fault.
-          const cutOff = sizeOf(thing, way.axis) - Math.min(showsOf(thing, way, file), showsOf(thing, way, here));
-          const sliver = inFile !== 'hidden' && inGame !== 'hidden' && !thing.name.startsWith(PLAQUE) && cutOff <= apart + NEAR;
-          if (!sliver) faults.push(told);
-          else if (asked(map, way)) slivers.push(`${map.name}, ${told}`);
-        }
-        if (faults.length > 0) (asked(map, way) ? wrong : left).push(`${map.name}, ${way.axis === 'y' ? 'down' : 'across'}: the file ${file}, the game ${here}; ${faults.join('; ')}`);
+        if (Math.abs(file - here) <= NEAR) stood++;
+        else (asked(map, way) ? wrong : left).push(`${map.name}, ${way.axis === 'y' ? 'down' : 'across'}: the file ${file}, the game ${here}`);
       }
     }
-    console.log(`map-brought-place: ${maps.length} files name their map's own place; ${witnesses} are witnesses; moved by hand, no witness: ${byHand.join('; ') || 'none'}; not asked (a map that moves both ways, its way down): ${left.join(' | ') || 'none'}; whole at one place and cut at the other, by less than the two lie apart (the clearance no file carries, this file's head): ${slivers.join(' | ') || 'none'}`);
+    console.log(`map-brought-place: ${maps.length} files name their map's own place; ${witnesses} are witnesses; moved by hand, no witness: ${byHand.join('; ') || 'none'}; the game at the file's own place: ${stood} ways; not asked (a map that moves both ways, its way down): ${left.join(' | ') || 'none'}; wrong: ${wrong.join(' | ') || 'none'}`);
     expect(witnesses).toBeGreaterThan(0);
     expect(wrong).toEqual([]);
   }, MAP_PLACE_MS);
@@ -205,9 +192,41 @@ function isColumn(map: MapOf): boolean {
 }
 
 describe('a column of lands, brought to a land (LR501: "on the upright phone, where the game brings the map to a land")', () => {
-  it('every land of every such file, brought from the map\'s rest: its plaque, its flag and its pole whole in the window; neither edge of the window in another land\'s plaque; and the land once in view moves the map no further', () => {
+  it('the clearance is read: the carried string of a plate\'s shadow is one the painter\'s reader reads, with a blur; the plan\'s own files keep each edge of the window that far clear of every plaque at their own place between the map\'s ends, and one of them no further', () => {
+    const blurs = shadowBlurs();
+    expect(blurs.length, `styles.json effects.${PLATE_SHADOW}, as lookOf reads it`).toBeGreaterThan(0);
+    const blur = Math.max(...blurs);
+    expect(blur).toBeGreaterThan(0);
+    const clear = clearance();
+    expect(Number.isInteger(clear) && clear >= blur && clear - blur < 1, `the blur ${blur} to the whole unit: ${clear}`).toBe(true);
+    const nearer: string[] = [];
+    let files = 0;
+    let least = Number.POSITIVE_INFINITY;
+    for (const map of mapsOf().filter(isColumn)) {
+      const way = map.ways[0]!;
+      const at = way.own ?? 0;
+      const picked = map.lands.filter((c) => c.picked === true);
+      // A file moved by hand (the land picked out of view) and a map at one of its ends are no witness of a brought place.
+      if (picked.length === 0 || picked.some((c) => shown(childOf(map, c.name), way, at) !== 'whole') || at <= NEAR || at >= way.units - NEAR) continue;
+      files++;
+      for (const plaque of plaquesOf(map)) for (const [edge, word] of [[at, 'top'], [at + way.room, 'foot']] as const) {
+        const away = awayFrom(plaque, way, edge);
+        least = Math.min(least, away);
+        if (away < clear - NEAR) nearer.push(`${map.name}, the map at ${at}: the window's ${word} stands ${away} from ${plaque.name}`);
+      }
+    }
+    console.log(`map-brought-place: the blur of ${PLATE_SHADOW} is ${blurs.join(', ')}; the clearance ${clear}; ${files} files of a column stand at a brought place between the map's ends; the nearest an edge stands to a plaque in them: ${least}; nearer than the clearance: ${nearer.join(' | ') || 'none'}`);
+    expect(files).toBeGreaterThan(0);
+    expect(nearer).toEqual([]);
+    // The reading is the plan's own length and no larger: an edge of a file's own place stands exactly that far from a plaque.
+    expect(Math.abs(least - clear)).toBeLessThanOrEqual(NEAR);
+  }, MAP_PLACE_MS);
+
+  it('every land of every such file, brought from the map\'s rest: its plaque, its flag and its pole whole in the window; neither edge of the window in a plaque, nor nearer one than the clearance; and the land once in view moves the map no further', () => {
+    const clear = clearance();
     const maps = mapsOf().filter(isColumn);
     const wrong: string[] = [];
+    const cutThings: Record<string, number> = {};
     let places = 0;
     let moved = 0;
     let atEnd = 0;
@@ -229,15 +248,26 @@ describe('a column of lands, brought to a land (LR501: "on the upright phone, wh
         if (at <= NEAR) continue;
         moved++;
         if (at >= way.units - NEAR) { atEnd++; continue; }
+        // The plan's tool asks it of every plaque, the land's own too (world_map.py l.478).
         for (const other of plaques) {
-          if (other === plaque) continue;
           for (const [edge, word] of [[at, 'top'], [at + way.room, 'foot']] as const) {
             if (fallsIn(other, way, edge)) wrong.push(`${map.name}, ${land.name}, the map at ${at}: the window's ${word} falls ${edge - startOf(other, way.axis)} of ${sizeOf(other, way.axis)} down ${other.name}`);
+            else if (awayFrom(other, way, edge) < clear - NEAR) wrong.push(`${map.name}, ${land.name}, the map at ${at}: the window's ${word} stands ${awayFrom(other, way, edge)} from ${other.name}, nearer than the clearance ${clear}`);
           }
+        }
+        // The builder's asking of Dec 10, 2026, 4:42 AM MT ("the 5 places at Text 125 whole": with no clearance the
+        // foot cut 1.5 of 52 off the flag two lands down there). The plan rules a flag's cut by no word of its own
+        // (its files' own places cut the next land's flag: printed), so it is asked as measured: no thing of the map
+        // is short of whole by less than the clearance, which is the sliver a place short by the clearance leaves.
+        for (const thing of map.el.children ?? []) {
+          if (shown(thing, way, at) !== 'cut') continue;
+          const lost = sizeOf(thing, way.axis) - (Math.min(startOf(thing, way.axis) + sizeOf(thing, way.axis) - at, way.room) - Math.max(startOf(thing, way.axis) - at, 0));
+          if (lost < clear - NEAR) wrong.push(`${map.name}, ${land.name}, the map at ${at}: ${thing.name} is short of whole by ${lost} of ${sizeOf(thing, way.axis)}, less than the clearance ${clear}`);
+          else if (!thing.name.startsWith(PLAQUE)) { const kind = `${thing.name.split(' ')[0]} short by ${lost} of ${sizeOf(thing, way.axis)}`; cutThings[kind] = (cutThings[kind] ?? 0) + 1; }
         }
       }
     }
-    console.log(`map-brought-place: ${maps.length} files hold a column of lands (${[...new Set(maps.map((map) => map.file.shape))].join(', ')}), ${places} lands brought, ${moved} of them move the map, ${atEnd} of those to its end; ${wrong.length} wrong`);
+    console.log(`map-brought-place: ${maps.length} files hold a column of lands (${[...new Set(maps.map((map) => map.file.shape))].join(', ')}), ${places} lands brought, ${moved} of them move the map, ${atEnd} of those to its end; things no plaque that a brought window cuts, between the map's ends: ${Object.entries(cutThings).map(([kind, n]) => `${kind} (${n})`).join(', ') || 'none'}; ${wrong.length} wrong${wrong.length > 0 ? `, the first: ${wrong[0]}` : ''}`);
     expect(places).toBeGreaterThan(0);
     expect(moved).toBeGreaterThan(atEnd);
     expect(wrong).toEqual([]);
