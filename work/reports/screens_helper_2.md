@@ -4,6 +4,86 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## A PROMPT'S SEAL CLEAR OF THE DIMMED HEAD (O2659), THE POINTED RULE ON THIRTEEN MENUS (O2373), THE NAMES' MADE TABLE (O2754), OVER 05dfed5e (2:47 PM MT Dec 10, 2026, clock read)
+
+One head over 05dfed5ed3dfe9ed6c76f4173df5f85392942b9d (handed in 1:47 PM Dec 10, listed by the lead's s2ao), main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c under it (no new join of main). The full sha is in the mail: this file is
+in the head it names. src/data/MANIFEST.json NOT moved; no stored ride moved. MOVED: src/ui/layouts/MANIFEST.json,
+src/ui/layouts/CARRY.json, twelve copies under src/ui/layouts (listed below), src/ui/carry/buy_confirm.json and
+refund_confirm.json, pipeline/compose/layouts (12 new files), parts/SCREENS.md and
+assets-src/ui-kit/owed/ICONS-OWED.md (the makers' own run, a commit alone: 476fe713).
+
+### O2659 (the lead's s2ao, RULED YES as a working pick): the twelve prompts whose seal lay on the dimmed head
+THE FAULT (floor reader 3's clause of tests/ui/binders/prompt-and-head-in-box.test.ts): in twelve windows the seal
+of a prompt lay on the head of the screen it dims. THE CURE, three commits:
+- 4e88be8d: the composer. New `pipeline/compose/lower.py` (finds by rule, not by a list, the windows of a prompt's
+  module whose seal reaches the head beneath; lays them again with the head's foot as the room's top) and three
+  moments' files: `moments/buy_confirm.py`, `moments/refund_confirm.py`, `moments/leave_prompt.py`. Twelve files under
+  pipeline/compose/layouts, each moment named `<the planning's moment>_seal_clear_not_approved`; the lint of the
+  library PASSES each; no element of the prompt laps the head in any (scratch probe, STATED).
+- f0859c08 RED: CARRY.json gains `inPlace` (a screen, a planning's moment, the build's moment laid in its place), two
+  clauses of tests/ui/carry.test.ts. MEASURED 2 failed, 7 passed, 3 skipped of 12.
+- 7eb749c0 CURE: the frame's hunk (src/ui/carry-screen.mjs `inPlace`, `placedOf`, `inPlaceFaults`;
+  src/ui/carry-layouts.mjs), laid with the app builder's YES of 2:12 PM; twelve copies moved; the clause of
+  prompt-and-head-in-box turned from expected to fail into a plain passing test, its row of the skips out.
+THE TWELVE COPIES THAT MOVED (src/ui/layouts): buy_confirm/ focus_trap_sideways_phone_t150,
+found_weapon_over_loadout_sideways_phone_t125 and _t150, found_weapon_over_store_sideways_phone_t150,
+single_purchase_sideways_phone and _t150, upgrade_rank_ipad_t150, upgrade_rank_sideways_phone_t125;
+refund_confirm/ refund_with_saved_run_sideways_phone_t125 and _t150; leave_prompt/ leave_prompt_sideways_phone_t125
+and _t150. Every other window of the three screens is the planning's, byte for byte (`--check` of both carries: 0
+copies differ). No file of the planning changed (`git diff --stat 05dfed5e -- research references game-plan prompts`
+is empty; a clause of carry.test.ts holds that a planning's file of an in-place window still stands and is not the
+copy: it is SKIPPED in my clone, where the planning's layouts are not checked out, so NOT RIDDEN HERE; a scratch
+read of the twelve by `git show`, STATED: the planning's file gone 0, equal to the copy 0).
+PICKS (rule 24 (1), inside my files and the lent hunk):
+- (a) the moments are named `_seal_clear_not_approved` and are carried under NO name of their own: the copy stands
+  under the planning's name, its row of the carry says `notApproved: true` and `inPlaceOf`. Reason: a binder, a
+  test and the app ask a moment by the planning's name; a second name would need a door in each.
+- (b) nine of the twelve come lower by the module's own order of giving way alone. Two give up the rule under the
+  prompt's head (buy single_purchase and refund_with_saved_run, sideways phone, Text 150): the library's own next
+  step ("Give up the rule, then the seal"), taken before the seal because the seal is what the row is about.
+- (c) leave_prompt on the sideways phone at Text 150 holds in no form under the Pause's head: the prompt stays where
+  the module lays it, and the Pause beneath leaves its head word and its rule out whole (the Pause's own `cover`
+  state). SEEN on the still: the Pause's crest (its seal and sprigs) stays on the Pause's top edge with no word
+  under it, the prompt's seal below it. It is the frame's ornament and no word is covered; it is not judged.
+- (d) carry-layouts' count "the build's own" counts the in-place moments with the build's other moments.
+SEEN, NOT MINE TO MOVE HERE (STATED, by stills of the built page): where a prompt's head is one line, the diamond of
+the rule under it touches the capitals of the head word. It stands so in the planning's own windows on main
+(buy_confirm single_purchase sideways phone Text 125, upgrade_rank sideways phone Text 150, leave_prompt sideways
+phone before and after), and so in those of my twelve whose head came down to one line (single_purchase sideways
+phone at Text 100 is the one a player meets soonest). The files lay the rule four units inside the word's box; the
+page seats the capitals in the middle of the box. Named to the keeper for a row; whose it is (the composing library
+or the seat of a word) I do not judge.
+THE SHEETS (scratch, not committed): /tmp/one/nh/twelve/sheet-01..12-*.jpg, a window each, the planning's copy above
+and the build's below at true size (each under 1.1 MB, the script proves the two stills unlike); overview.jpg, the
+twenty-four made small. The stills are the built page's, each file opened from outside (window.showcase.openScreen);
+"before" is a build of this head with the twelve copies of 05dfed5e laid back for that build alone, then restored.
+
+### O2373 (taken by rule 24 (6)): the pointed rule on thirteen menus
+- 843d7130 RED, 6895dbb9 CURE: new `src/ui/binders/g2/pointed.ts`; thirteen menus' `bind` lay the kit's pointed rule
+  once, after every other hand. tests/ui/binders/g2-pointed-rule.test.ts 3 of 3. MEASURED by the test: 1605 files,
+  4430 stand-in rules, 0 kept, 4318 laid.
+- PICK: the Title is not in it: floor reader 7's b965de97e1ee8efd38d1acc3856a53f22b2ee27c holds the Title's and is
+  not on main; I take it after it lands.
+- Sheet (scratch): /tmp/one/nh/rule-sheet.jpg.
+
+### O2754 (d): what is in this head and what is not
+- 86741f22: ONE merge of the sound's builder's 02a2daed2dfb66c67f228160c55632541ffe76ba (`nameSizes`,
+  `handNames(elements, file, sizes)` in src/ui/binders/g2/hand-names.ts; his tests 5 of 5).
+- ad1e7e16: tests/ui/binders/g2-hand-names-made.test.ts with its row of the skips: the made table of the rungs is held
+  to its maker's own --check. The table is a stand-in of mine, marked so, until the data's builder's
+  4a22a71d5099a1979d6a33c35c12b4ff6fcee314 lands.
+- NOT in this head: the call of `handNames` in `bindHand` of level_up.ts. The lead's cm183 (as the sound's builder
+  relayed it 2:14 PM) gives the call to the app builder and the marks to the sound's builder; his one head
+  4ab7aedf202575e7ec04e40877ca384526d3bf96 over the app builder's 906f313c holds them (his mail of 2:42 PM). I laid
+  nothing in level_up.ts and merged neither.
+
+### Taken for after this head
+- O2812 (the keeper's pick of 2:26 PM, my yes of 2:27 PM): the Settings composed with Export's tip together with the
+  line of a profile with no ride kept, and one under a trouble's banner.
+- The red of tests/data/mutation-pictures.test.ts in this clone is the data's (the lead's g2s176, the pipeline
+  builder's 4cf9513e8ad928d4699a5152d7039e913ae514e4); the recipe is NOT made anew on this head.
+
 ## MAIN'S DARK CARD (O2618), A PROMPT'S LINES OF GOLD (O2284), O2659 HELD AS OWED, OVER MAIN 57b00891 (12:07 PM MT Dec 10, 2026, clock read)
 
 One head over dec6b5264e1a45ead9c8875e0b1b6400c89a1325 (handed in 11:29 AM Dec 10), main
