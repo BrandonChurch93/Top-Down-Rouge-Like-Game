@@ -484,6 +484,7 @@ export type BehaviourAttackCard =
   | "Ram, Telegraphed Charger"
   | "Rank Raise, elite Summoner"
   | "Shell Snap, Splitter"
+  | "Shield Shove, Heavy Shieldbearer"
   | "Single Bolt, Skirmisher"
   | "Split, Splitter on death"
   | "Turnback Ram, elite Telegraphed Charger";

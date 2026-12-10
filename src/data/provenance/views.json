@@ -2964,6 +2964,45 @@
           }
         }
       },
+      "Shield Shove, Heavy Shieldbearer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 165,
+        "names": {
+          "cap": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /; (\\w+) active, with/ (the count word \"one\")",
+            "line": 167,
+            "read": "When/; (\\w+) active, with/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 274
+            }
+          },
+          "capLater": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /with a (\\w+) allowed from LA\\d onward/ (the order word \"second\")",
+            "line": 167,
+            "read": "When/with a (\\w+) allowed from LA\\d onward/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 275
+            }
+          },
+          "capLaterFromLand": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /allowed from LA(\\d) onward/",
+            "line": 167,
+            "read": "When/allowed from LA(\\d) onward/",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 276
+            }
+          }
+        }
+      },
       "Single Bolt, Skirmisher": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 240,
@@ -3329,11 +3368,11 @@
     "counts": {
       "byCard": 35,
       "byName": 0,
-      "byPattern": 52,
+      "byPattern": 55,
       "byPlace": 181,
       "byWords": 4,
-      "cards": 24,
-      "numbers": 272
+      "cards": 25,
+      "numbers": 275
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",

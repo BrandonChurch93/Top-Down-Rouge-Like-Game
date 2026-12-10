@@ -42,8 +42,9 @@ test('behaviour numbers: the view holds what the reader makes for every card of 
       assert.equal(p.file, file);
       assert.equal(rows[p.where.line - 2][0], h);
       assert.equal(rows[p.where.line - 2][1], key);
-      // a number in figures stands on the line; a count the plan writes as a word is said so by the provenance
-      const word = /the count word "([A-Za-z]+)"/.exec(p.how)?.[1];
+      // a number in figures stands on the line; a count the plan writes as a word ("one active"), or a place in
+      // an order ("a second allowed"), is said so by the provenance, and that word stands on the line
+      const word = /the (?:count|order) word "([A-Za-z]+)"/.exec(p.how)?.[1];
       if (word) { assert.ok(new RegExp(`\\b${word}\\b`).test(plan[p.line - 1]), `${h}: ${key}, the word ${word} is not on ${file} line ${p.line}`); inWords++; }
       else assert.ok(numbersOf(plan[p.line - 1]).includes(value), `${h}: ${key} ${value} is not on ${file} line ${p.line}`);
       n++;
@@ -52,7 +53,7 @@ test('behaviour numbers: the view holds what the reader makes for every card of 
   assert.equal(n, rows.length);
   // The view of the enemy attacks and the view of the named elites stand as they were: none of these cards is theirs.
   for (const h of headings) { assert.ok(!allViews.enemyAttacks.order.includes(h), h); assert.ok(!allViews.eliteAttacks.order.includes(h), h); }
-  console.log(`behaviour numbers: ${n} on ${headings.length} cards (${r.counts.byPlace} by place, ${r.counts.byPattern} by the plan's words as a pattern, ${inWords} of them a count in a word, ${r.counts.byCard} as another card's)`);
+  console.log(`behaviour numbers: ${n} on ${headings.length} cards (${r.counts.byPlace} by place, ${r.counts.byPattern} by the plan's words as a pattern, ${inWords} of them a count or a place in a word, ${r.counts.byCard} as another card's)`);
 });
 
 test('behaviour numbers: another card\'s number is the number that card holds, with the plan line of that card\'s field', () => {

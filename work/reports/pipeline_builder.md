@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 10:35 AM MT: the Shield Shove's cap that grows from a later land is three named measures of its card (views.behaviourAttacks: `cap`, `capLater`, `capLaterFromLand`). THE DATA SET MOVES: `4d615ff681fa00547891a1b599bc9612363529d33659203b53a76c6d5fc19e98` to `c1c2629c440f7f83be40c4a16e3d5f66c321e89189785bd45321a443f040c278`.
+
+**Why.** STATED (the enemies' builder, Dec 10, 10:01 AM MT): "the Shield Shove's cap has no named measure (ENEMIES-behaviours.md l.167 ... "one active, with a second allowed from LA6 onward only on a different rider approach angle")"; his hand reads the three at their places, marked PICK in src/sim/enemies/plan.ts (`shoveCap`), and he swaps the read when the card holds them by name.
+
+**What.** Three rows of `pipeline/behaviour-numbers.where.tsv` for the card "Shield Shove, Heavy Shieldbearer", each the plan's words as a pattern with one group, no figure typed: `cap` ("; (\w+) active, with"), `capLater` ("with a (\w+) allowed from LA\d onward"), `capLaterFromLand` ("allowed from LA(\d) onward"). The card is new in views.behaviourAttacks (last in its order); the keys are the names the Shell Snap's card holds for the like. Read with `behaviourAttackNumber('Shield Shove, Heavy Shieldbearer', 'cap' | 'capLater' | 'capLaterFromLand')`. The pipeline's own test of this view knew a count word alone ("one"); it now also takes a place in an order ("second"), which the reader already made and named in the provenance, and still holds that the word stands on the plan's line. New test: `tests/data/behaviour-cap-grows.test.ts` (every behaviours card whose When says a count "allowed from LA<n> onward" names the three).
+
+**MEASURED.** Red first (the commit before this one): the one such card is no card of the view. After: cap 1, capLater 2, capLaterFromLand 6, each with ENEMIES-behaviours.md l.167 in the provenance. `node pipeline/data.mjs` 0; `--check` OK; `node --test pipeline/tests/` 323 of 323; `npx tsc --noEmit -p .` 0; tests/data, the whole of tests/sim/enemies, tests/world/marks/dive.test.ts, tests/world/bodies/card-times.test.ts, tests/engine-math.test.ts and tests/no-clock.test.ts in one run alone: 358 files, 6863 passed, 3 expected fail, 1 skipped, 1 todo; the three unread lists exit 0. The stored rides: not run here; no file of the game reads the new names on this head, so no ride can move by it, but the data set moves and they are ordered anew at the round.
+
+**PICKS.** PICK (ENEMIES-behaviours.md l.167): the three keys are the Shell Snap's names (`cap`, `capLater`, `capLaterFromLand`), as the asker named them. To undo: the three rows out, the data made anew.
+
+**NOT DONE.** The swap in src/sim/enemies/plan.ts is the enemies' builder's. "only on a different rider approach angle" is a word of the rule and no number: not read.
+
 ## Dec 10, 2026, 10:07 AM MT: the named elites and the fights' helpers that carry a land's rule are data (`elites` and `fights` of views.landRuleCarriers; `landRuleFightOf`). THE DATA SET MOVES: `e1c3b33f42a6695b3dee37de870509f6ecde12d10fe483b59c3568a7d3c5e512` to `4d615ff681fa00547891a1b599bc9612363529d33659203b53a76c6d5fc19e98`.
 
 **Why.** MEASURED on main 57b00891: src/sim/enemies/glamour.ts types the name of the elite that carries Fae Glamour (l.65, GLAMOUR_NAMED) and of the fight whose hounds carry it with their body (l.88, GLAMOUR_FIGHT_HOUNDS). STATED (the land rules' builder, 9:23 AM MT): "l.65 and l.88 are not lent yet: name me the keys when they stand", with the plan's lines (ENEMIES-elites.md l.439; boss-cards/LA7-gloaming-glade.md l.199).

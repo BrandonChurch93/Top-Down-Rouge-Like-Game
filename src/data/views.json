@@ -759,6 +759,16 @@
         },
         "strikeClass": "Graze"
       },
+      "Shield Shove, Heavy Shieldbearer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Shield Shove, Heavy Shieldbearer",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capLaterFromLand": 6
+        },
+        "strikeClass": "Hit"
+      },
       "Single Bolt, Skirmisher": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Single Bolt, Skirmisher",
@@ -927,7 +937,8 @@
       "Raise, Summoner",
       "Rank Raise, elite Summoner",
       "Fairy-ring Raise, LA7 Ring-Weaver",
-      "Fairy-ring Rank Raise, LA7 elite Summoner"
+      "Fairy-ring Rank Raise, LA7 elite Summoner",
+      "Shield Shove, Heavy Shieldbearer"
     ]
   },
   "bestiaryClasses": {
