@@ -93,10 +93,10 @@
   },
   {
    "file": "common-11.webp",
-   "width": 328,
+   "width": 327,
    "height": 1492,
-   "bytes": 639660,
-   "sha256": "b0cca38fe74a3c8f43b414224429e936cf2fa982fdc6d0cd454659562f5183d7",
+   "bytes": 639690,
+   "sha256": "312f5ad58c62b1675a18900c368b431bb2de0afed36a9c189fb0d00f13d64af7",
    "group": "fx-horn"
   },
   {
@@ -5535,7 +5535,7 @@
    "sheets": [
     11
    ],
-   "memoryBytes": 1957504,
+   "memoryBytes": 1951536,
    "weapons": [
     "frost_horn",
     "frostfire_maelstrom"
@@ -5630,5 +5630,5 @@
    ]
   }
  },
- "memoryBytes": 23626624
+ "memoryBytes": 23620656
 }
