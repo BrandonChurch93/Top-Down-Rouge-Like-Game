@@ -2013,16 +2013,18 @@ export interface BossFigure {
 
 /** A boss fight. Null outside one. The boss's body is an Enemy of state.enemies (owner 'boss'). */
 /**
- * T49, BossFight.entryMarks: the points of a call's entry marks, in L, in the order the helpers take them,
- * and the call's ticks as a hazard has them: `from` the tick its tell starts, `liveAt` the tick the tell
- * ends, `endAt` the tick the marks are over. A call with no strike of its own (a role's: the helpers step
- * in as the tell ends) has `endAt` equal to `liveAt`. The three never run backwards (entryMarksStray).
+ * T49, BossFight.entryMarks: the points of a call's entry marks, in L, in the order the helpers take them, and the call's ticks as a hazard has them: `from` the tick its tell starts, `liveAt` the tick the tell ends, `endAt` the tick the
+ * marks are over. A call with no strike of its own (a role's: the helpers step in as the tell ends) has `endAt` equal to `liveAt`. The three never run backwards (entryMarksStray). `form`: the form the land's card draws the marks in,
+ * where it names one (the marks' painter's ask of Dec 9, 2026, 6:30 PM MT, row O2238; boss-cards/LA7-gloaming-glade.md l.159, "Entry marks drawn as dashed grey rings of tiny toadstools", and l.214, "six dashed grey entry marks, drawn as
+ * tiny toadstool rings"): an open word the boss module gives and lists, written with the marks and the same for the whole call. Absent: the plain mark. The picture alone reads it; no rule reads it. A form that is no word of one letter or
+ * more strays (entryMarksStray). Hashed with the marks. PICK (LA7-gloaming-glade.md l.159 names one land's form and no list of forms): an open word, as FightGround.kind is. To undo: a closed list here and one clause of entryMarksStray.
  */
 export interface EntryMarks {
   marks: Vec[];
   from: Tick;
   liveAt: Tick;
   endAt: Tick;
+  form?: string;
 }
 
 /**
@@ -2039,16 +2041,14 @@ export interface EntryMarks {
  *  - `shape`: where it lies, in L on the state's ground; a capsule of the radius nought is a line.
  *  - `since`, `until`: the tick it is shown from and the tick it is over. A ground stands in the list from
  *    its `since` and only while `until` is ahead of the world's tick: its owner takes it out in its own step
- *    of the tick `until`, as BossFight.entryMarks goes on its `endAt`, and at once where the fight gives it
- *    up (a Rise again, the death, the fight's end).
+ *    of the tick `until`, as BossFight.entryMarks goes on its `endAt`, and at once where the fight gives it up (a Rise again, the death, the fight's end).
  *  - `state`: the word of its state, by which the picture changes, an open word its owner gives and lists;
  *    absent: its first state. The seam's: l.33, "At the first crossing through the seam, thin pale roots
  *    follow under the horse and the far ticks turn into return arrows".
  *  - `stateSince`: the tick `state` was written; absent where `state` is.
  *  - `side`: on a ground that is a line, the side its owner speaks of: 1 or -1, the sign of
  *    (x1 - x0) * (py - y0) - (y1 - y0) * (px - x0) for a place (px, py) on that side of the capsule's spine
- *    from (x0, y0) to (x1, y1). The seam's: l.32, "light the nearer side's ticks first". Absent: no side is
- *    told. Never on a shape that is no capsule.
+ *    from (x0, y0) to (x1, y1). The seam's: l.32, "light the nearer side's ticks first". Absent: no side is told. Never on a shape that is no capsule.
  * PICK (LA2-blackwood-weald.md l.32, l.33: the plan names the seam, its ticks and its arrows, and no list of
  * such grounds, of their words or of their states): `kind` and `state` are open words their owner gives, as
  * BossFight.role and BossFight.pose are, and `side` is the one fact of a line the plan asks beside them. To

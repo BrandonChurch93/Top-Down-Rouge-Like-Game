@@ -2666,3 +2666,14 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THE TEST: 1 test more (12 in the file). RED FIRST on `9ed20992`: 1 failed of 12.
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract` with the two guards of the quick list and `tests/tools/picks.test.ts`: 116 files, 881 passed, exit 0 (6:49:32 to 6:49:48 PM MT); the filtered tsc: no error.
 - NOT HELD here: that a lord writes them so (the lords' builder's `915f2457`, local with him, STATED); what a player meets of a pacing helper.
+
+### The form of a call's entry marks (`EntryMarks.form`; `tests/sim/contract/entry-marks.test.ts`; Dec 9, 2026, 6:53 PM MT; the marks' painter's ask of 6:30 PM MT, his A5 of row O2238, sent on by the lead's mp36)
+
+- THE PLAN: `game-plan/boss-cards/LA7-gloaming-glade.md` l.159, "Entry marks drawn as dashed grey rings of tiny toadstools", and l.214, "six dashed grey entry marks, drawn as tiny toadstool rings".
+- THE ASK: a word naming the form a call's entry marks are drawn in; no word of `EntryMarks` said it.
+- WHAT IS WRITTEN: `form?: string` on `EntryMarks` (`src/sim/contract/types.ts`), with its sentence; one clause of `entryMarksStray` (`src/sim/contract/state.ts`): a form that is no word of one letter or more strays; a section of the README. `types.ts` keeps 2,398 lines: two short lines of the comment over `FightGround` are joined to the lines before them, so `BossFight` and the key `entryMarks` stand on l.2068 and l.2122 as before, and l.659, l.864, l.959, l.975, l.1133 and l.1265 are unmoved (MEASURED by reading each).
+- My pick: an open word, as `FightGround.kind` is; absent is the plain mark; no rule reads it. Reason: the plan names one land's form and no list of forms, and a closed list would be a list of one. To undo: a closed list in `types.ts` and one clause of `entryMarksStray`.
+- THE TEST: 5 tests more (11 in the file). RED FIRST on `de50333c`: 3 failed of 11, and tsc red on 2 lines.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list, `tests/tools/picks.test.ts` and `tests/sim/integration/stub-beside-real.test.ts`: 117 files, 1,020 passed, exit 0 (6:52:52 to 6:53:09 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: the clause of `entryMarksStray` taken out: 1 failed of 11; put back.
+- NOT HELD here: that a boss module says the word (none does; the hash of every ride stands until one does); that the scene carries it to the item of the look `entry` (a word of `src/contracts/world.ts`, the lead's to lend, asked at 6:48 PM MT); the painted ring.

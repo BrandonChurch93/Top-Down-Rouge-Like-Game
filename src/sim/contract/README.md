@@ -852,6 +852,16 @@ Both are optional, laid with their lines of the plan. `openIds` is written by th
 
 The stub holds none of the four, and a caller that finds none goes on as ever. The enemies' side fills them (the enemies' builder for the module's door and the rules it owns, the land rules' agents for theirs); the boss calls them; each side red first. One pick, marked in `modules.ts`: the plan names no moment and the ruling names "start and strike"; the four moments are those a regular's own card has with a land rule, so that a rule is written once for both. The test of the contract's part: `tests/sim/contract/land-rule-seam.test.ts` (the three words, the guarded reading, a filled module reached through `ctx.modules`, and that no file under `src/sim/boss` names the enemies' folder in an import).
 
+### The form of a call's entry marks: `EntryMarks.form` (Dec 9, 2026; the marks' painter's ask of 6:30 PM MT, his A5 of the keeper's row O2238, sent on by the lead's mp36)
+
+- WHY: `game-plan/boss-cards/LA7-gloaming-glade.md` l.159, "Entry marks drawn as dashed grey rings of tiny toadstools", and l.214, "six dashed grey entry marks, drawn as tiny toadstool rings": one land's cards name a form for their entry marks, and no word of the marks said which form a call's marks are of.
+- THE KEY (`types.ts`, on `EntryMarks`): `form?: string`, an open word the boss module gives and lists, written with the marks and the same for the whole call. Absent: the plain mark. The picture alone reads it; no rule reads it.
+- THE GUARD (`state.ts`, `entryMarksStray`): true also when the marks name a form that is no word of one letter or more. The bed asks it of every fight of every ride, as before.
+- PICK (`types.ts`, at `EntryMarks`; the plan names one land's form and no list of forms): an open word, as `FightGround.kind` is. To undo: a closed list and one clause of `entryMarksStray`.
+- WHAT MOVES: nothing by this cut. No boss module says the word yet, and marks without it hash as before the key. It is hashed with the marks, so a ride with a call of land 7 moves from the commit of the boss module that first says it. `src/data/MANIFEST.json` does not move.
+- Who: the boss module of the land whose card names a form writes it; the scene carries it to the item of the look `entry`, by a word of `src/contracts/world.ts` that is the lead's to lend and is not in this cut; the marks' painter reads it.
+- Held by `tests/sim/contract/entry-marks.test.ts` (5 tests more, 11). Red first: 3 failed of 11 and tsc red on 2 lines on `de50333c`.
+
 ### The helpers a giant calls, told to the land's rule: `landRuleCalled` (Dec 9, 2026; the boss' builder's ask of 5:55 PM MT by the lead's bb15; the keeper's row O2391)
 
 `game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219 (the Giant Marble Acolyte's Warcry Rally): "Called Acolytes: they carry the land rule as their regular does"; l.220: "as do the files of the Acolytes it calls". Nothing told the land's rule who was born of a giant's call. One optional call more of `EnemiesModule` (`modules.ts`), of the family of the four above:
