@@ -1,6 +1,5 @@
 // The hand of a ride that meets one named elite of Land 7 on the real loop, shared by the land's tests of an
-// elite's card (first used by huntsman-snap.test.ts; countess-echo.test.ts holds its own copy of the same
-// hand, written before this file).
+// elite's card (huntsman-snap.test.ts, countess-echo.test.ts).
 //
 // THE HAND, as tests/sim/boss/lords/ride-suite.ts has it: the real loop with every real module of the
 // registry; the wave's clock is put one tick before the second the data gives the elite's slot and the fights
@@ -16,6 +15,7 @@ import type { DataId, InputBody, LevelId, State } from '../../../src/sim/contrac
 import { eliteSlots } from '../../../src/sim/director/plan-of-level';
 import { STEER_GRID, buildModules, createSim } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
+import type { RideWindow } from '../../../bots/levels-ride';
 import { AwayRider, BED_SEEDS, data, start } from '../../sim/integration/bed';
 import { land } from './ride';
 
@@ -61,6 +61,14 @@ export function meetingOf(body: DataId, veteran: boolean): Meeting {
   return first;
 }
 
+/** The one of them on which the body arrives first by the data (the echo file's choice). */
+export function earliestOf(body: DataId, veteran: boolean): Meeting {
+  const all = meetingsOf(body, veteran);
+  const best = all.reduce<Meeting | undefined>((b, m) => (b === undefined || m.atS < b.atS ? m : b), undefined);
+  if (best === undefined) throw new Error(`no level of land ${land.number} ${veteran ? 'from' : 'under'} level ${VETERAN_FROM} holds ${body}`);
+  return best;
+}
+
 /** One steer toward a way; a stand where the way has no length. */
 export const steer = (x: number, y: number): InputBody[] => {
   const d = Math.hypot(x, y);
@@ -74,7 +82,10 @@ export const rideTo = (state: State, to: { x: number; y: number }, slack: number
   return Math.hypot(to.x - at.x, to.y - at.y) > slack ? steer(to.x - at.x, to.y - at.y) : steer(0, 0);
 };
 
-/** A ride begun: the sim on the bed's window, the bed's rider who steers till the elite comes, the guard of its length. */
+/** A window other than the bed's: its view and its cap row, as bots/levels-ride.ts's rideWindows gives them. */
+export type Window = Pick<RideWindow, 'view' | 'capRow'>;
+
+/** A ride begun: the sim (on the bed's window where none is given), the bed's rider, the guard of its length. */
 export interface Begun {
   sim: Sim;
   bed: AwayRider;
@@ -82,9 +93,11 @@ export interface Begun {
   cap: number;
 }
 
-export function begin(at: Meeting, seed: number): Begun {
+export function begin(at: Meeting, seed: number, win?: Window): Begun {
   const row = data.level(at.level);
-  const sim = createSim({ ...start, level: at.level, firstRun: false }, seed, CAP_ROW, buildModules());
+  const sim = win === undefined
+    ? createSim({ ...start, level: at.level, firstRun: false }, seed, CAP_ROW, buildModules())
+    : createSim({ ...start, level: at.level, firstRun: false, view: { ...win.view } }, seed, win.capRow, buildModules());
   for (let i = 0; i < LEVELS; i += 1) sim.modules.cards.gainXp(sim.state, sim.ctx, sim.modules.cards.xpForNextLevel(sim.state, sim.ctx), 'test');
   // The wave's clock is put one tick before the slot and the fights before it are marked done (ride-suite.ts's hand).
   sim.state.fightsDone = row.fights.map((_, i) => i).filter((i) => row.fights[i]!.atS < at.atS);

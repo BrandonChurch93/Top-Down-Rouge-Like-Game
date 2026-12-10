@@ -21,8 +21,9 @@
 // THE HAND OF THE MEASURE, as tests/sim/boss/lords/ride-suite.ts has it: the real loop with every real module
 // of the registry, on the bed's two seeds and the bed's window; the wave's clock is put one tick before the
 // second the data gives her slot and the fights before it are marked done; the knight has not ridden those
-// minutes, so LEVELS levels are given him through the real cards.gainXp, each hand answered by an input; his
-// health is filled before every tick, AND SO IS HERS, so that his weapons do not fell her.
+// minutes, so levels are given him through the real cards.gainXp, each hand answered by an input; his
+// health is filled before every tick, AND SO IS HERS, so that his weapons do not fell her. The hand itself is
+// ./elite-ride.ts's, shared with the Huntsman's file.
 // THE TEST'S HAND ON THE SAFETY, said so: the rules hold a knight safe for `safety_after_hit_s` after a hit
 // that landed (src/sim/rider/index.ts, ruling O13: "safetyUntil turns away every hit"), and a wave's body
 // that has just hurt him so turns the ring's pulse away. MEASURED with the safety left as the rules run it,
@@ -55,27 +56,24 @@
 //
 // No number of the game is typed here: each time and length is asked of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { hudOverGround, levelId, ticksOf } from '../../../src/sim/contract/index';
-import type { Enemy, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
-import { eliteSlots } from '../../../src/sim/director/plan-of-level';
+import { ticksOf } from '../../../src/sim/contract/index';
+import type { Enemy, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
 import * as simIndex from '../../../src/sim/index';
-import { STEER_GRID, buildModules, createSim } from '../../../src/sim/index';
-import type { InputBody } from '../../../src/sim/index';
 import { rideWindows } from '../../../bots/levels-ride';
 import { appRule } from '../../bots/doubles';
 import { read } from '../../bots/files';
-import { AwayRider, BED_SEEDS, data, start } from '../../sim/integration/bed';
+import { data, start } from '../../sim/integration/bed';
+import { HURT, SAY, SEEDS, begin, earliestOf, hands, steer, wholeIn } from './elite-ride';
+import type { Meeting } from './elite-ride';
 import { LA7_LOOP_MS } from './limits';
-import { LAND_CODE, land } from './ride';
+import { LAND_CODE } from './ride';
 
 vi.setConfig({ testTimeout: LA7_LOOP_MS, hookTimeout: LA7_LOOP_MS });
 
-/** The test's own choices, no numbers of the game: the levels given (ride-suite.ts's), the Snares a ride is ridden to. */
-const LEVELS = 30;
+/** The test's own choice, no number of the game: the Snares a ride is ridden to. */
 const TIMES = 2;
-const CAP_ROW = 'computer';
 /** The judged window of config/showcase.json the gate's two branches are ridden on: its name, no number. */
 const WIDE_NAME = 'wide';
 const WIDE = (() => {
@@ -83,7 +81,6 @@ const WIDE = (() => {
   if (found === undefined) throw new Error(`config/showcase.json names no window ${WIDE_NAME}`);
   return found;
 })();
-const SAY = process.env['LA7_SAY'] !== undefined;
 
 const ELITE = 'Armillary Countess';
 const SNARE = `Fairy Ring Snare, ${ELITE}`;
@@ -102,11 +99,7 @@ const OUTER = TRIM.n('trimOuter_L');
 const AFTER = ticksOf(TRIM.n('trimAfter_s'));
 const TELL = ticksOf(TRIM.n('trimTell_s'));
 const LIVE = ticksOf(TRIM.n('trimStrike_s'));
-const VETERAN_FROM = data.number('elite_veteran_from_level');
-const PAINT = data.number('mark_paint_outset_L');
 /** Where the knight stands to the disk's middle, and how near his place is near enough: parts of the card's own lengths. */
-/** The rules hurt the knight where a shape reaches the circle of his hurt radius (the data's name). */
-const HURT = data.number('rider_hurt_radius_L');
 /**
  * The rim: the middle of the part of the ring's band in which his hurt circle is clear of the disk, so that
  * what hurts him there is the ring alone. (MEASURED Dec 9, 2026 at the middle of the whole band: the disk's
@@ -120,28 +113,8 @@ type Way = 'away' | 'rim' | 'inside' | 'over' | 'under';
 /** The window of a ride: the bed's square, or the judged window `wide`. */
 type Win = 'bed' | 'wide';
 
-/** Where a ride meets her: the level, and the second of the wave's clock the data gives her slot. */
-interface Meeting {
-  level: LevelId;
-  atS: number;
-}
-
-/** The land's level, of the veteran's levels or of those under them, on which she arrives first by the data. */
-function meeting(veteran: boolean): Meeting {
-  let best: Meeting | null = null;
-  for (const row of land.levels) {
-    if ((row.level >= VETERAN_FROM) !== veteran) continue;
-    const level = levelId({ land: land.number, level: row.level });
-    const of = data.level(level);
-    const slot = eliteSlots(data, of).findIndex((s) => s.body === BODY);
-    const atS = slot < 0 ? undefined : of.eliteTimesS[slot];
-    if (atS !== undefined && (best === null || atS < best.atS)) best = { level, atS };
-  }
-  if (best === null) throw new Error(`no level of land ${land.number} ${veteran ? 'from' : 'under'} level ${VETERAN_FROM} holds the ${ELITE}`);
-  return best;
-}
-const VETERAN = meeting(true);
-const PLAIN = meeting(false);
+const VETERAN = earliestOf(BODY, true);
+const PLAIN = earliestOf(BODY, false);
 
 interface Ring {
   told: number;
@@ -193,12 +166,6 @@ interface Ride {
   tells: Record<string, number>;
 }
 
-const steer = (x: number, y: number): InputBody[] => {
-  const d = Math.hypot(x, y);
-  // `+ 0`: no minus zero goes into an input (as the bed's riders have it).
-  return d > 0 ? [{ type: 'steer', x: Math.round((x / d) * STEER_GRID) + 0, y: Math.round((y / d) * STEER_GRID) + 0 }] : [{ type: 'steer', x: 0, y: 0 }];
-};
-
 /** The first tick after the span in which a Snare's ring is, or would be, live. */
 const spanEnd = (s: Snare): number => s.struck + AFTER + TELL + LIVE;
 
@@ -219,47 +186,19 @@ function inputs(state: State, way: Way, snare: Snare | undefined): InputBody[] |
 }
 
 /**
- * The ring round a middle lies whole in what the window shows now (ENEMIES-behaviours.md l.37, "the full hurt
- * shape is readable"): its box with the paint's outset inside the view, under the top strip, under no part of
- * the HUD that lies over the ground.
- */
-function wholeInWindow(state: State, x: number, y: number): boolean {
-  const v = state.view;
-  const top = v.y - v.h / 2 + (v.base.hudTop ?? 0) * v.zoom;
-  const reach = OUTER + PAINT;
-  if (x - reach < v.x - v.w / 2 || x + reach > v.x + v.w / 2 || y - reach < top || y + reach > v.y + v.h / 2) return false;
-  return hudOverGround(state).every((p) => !(x + reach > p.x && x - reach < p.x + p.w && y + reach > p.y && y - reach < p.y + p.h));
-}
-
-/**
  * One ride. `steps`: where given, the ride is ridden that many steps (or till she is gone) and does not end
  * at the Snares this file rides to.
  */
 function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | null): Ride {
   const { level } = at;
-  const row = data.level(level);
-  const sim = win === 'wide'
-    ? createSim({ ...start, level, firstRun: false, view: { ...WIDE.view } }, seed, WIDE.capRow, buildModules())
-    : createSim({ ...start, level, firstRun: false }, seed, CAP_ROW, buildModules());
-  for (let i = 0; i < LEVELS; i += 1) sim.modules.cards.gainXp(sim.state, sim.ctx, sim.modules.cards.xpForNextLevel(sim.state, sim.ctx), 'test');
+  const { sim, bed, cap } = begin(at, seed, win === 'wide' ? WIDE : undefined);
   const state = sim.state;
-  // The wave's clock is put one tick before her slot and the fights before it are marked done (ride-suite.ts's hand).
-  state.fightsDone = row.fights.map((_, i) => i).filter((i) => row.fights[i]!.atS < at.atS);
-  state.clock.wave = ticksOf(at.atS) - 1;
-  const bed = new AwayRider(seed, 'far');
   const out: Ride = { seed, level, way, win, steps: 0, arrived: -1, veteran: false, snares: [], classes: [], hits: [], stray: 0, tells: {} };
   const seen = new Set<number>();
   let id = -1;
-  // The guard of the ride: the level's own length.
-  const cap = ticksOf(row.lengthS);
   while (state.run.end === null && out.steps < (steps ?? cap)) {
-    state.rider.hp = state.rider.maxHp;
-    // THE TEST'S HAND: no safety after a hit stands from one tick to the next (a hit of the card that an
-    // earlier hit of a wave's body turned away would say nothing of the card).
-    state.rider.safetyUntil = 0;
-    // THE TEST'S HAND: she is not felled; her health is filled before every tick, as his is.
-    const held = id < 0 ? undefined : state.enemies.find((e) => e.id === id && !e.gone);
-    if (held !== undefined) held.hp = held.maxHp;
+    // THE TEST'S HANDS (./elite-ride.ts): his health filled, no safety standing, her health filled.
+    hands(state, id);
     const last = out.snares[out.snares.length - 1];
     const events: readonly SimEvent[] = sim.step((id >= 0 ? inputs(state, way, last) : null) ?? bed.inputs(state)).events;
     out.steps += 1;
@@ -305,10 +244,10 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
     if (now !== undefined) {
       const away = Math.hypot(state.rider.pos.x - now.x, state.rider.pos.y - now.y);
       if (tick === now.struck) now.atDisk = away;
-      if (tick === now.struck + AFTER - 1) now.wholeBefore = wholeInWindow(state, now.x, now.y);
+      if (tick === now.struck + AFTER - 1) now.wholeBefore = wholeIn(state, now.x, now.y, OUTER);
       if (tick === now.struck + AFTER) {
         now.lived = her !== undefined;
-        now.whole = wholeInWindow(state, now.x, now.y);
+        now.whole = wholeIn(state, now.x, now.y, OUTER);
       }
       if (tick === now.struck + AFTER + TELL) now.atRing = away;
       if (steps === null && out.snares.length >= TIMES && tick >= spanEnd(now)) break;
@@ -319,7 +258,6 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
   return out;
 }
 
-const SEEDS = BED_SEEDS.map((seed) => ({ seed, name: `seed ${seed}` }));
 const RIDES = new Map<string, Ride>();
 const key = (at: Meeting, seed: number, way: Way, win: Win): string => `${at.level} ${seed} ${way} ${win}`;
 const ridden = (at: Meeting, seed: number, way: Way, win: Win = 'bed', steps: number | null = null): Ride => {
