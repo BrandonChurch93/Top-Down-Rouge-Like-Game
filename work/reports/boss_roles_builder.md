@@ -100,6 +100,172 @@ the beat names its places in `at`, or the beat throws on its first tick. The sig
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
 
+## J2: THE ROWS THAT WAIT ON NOTHING, PIECE 1 (the lead's ld3l of 10:00 PM MT, Dec 9, 2026; rule 24; written 11:02 PM MT)
+
+Line `agent/boss-2-rows`, one line of commits over ef37a44daa0fd3f93ba1cbafdd466955e397543f (the Warlord's
+seam `guardAt`, TAKEN for B2; it sits over the boss builder's round B head fac5da5b, so the two boss land
+files touched here, `marksman-la7.ts` and `runner-la2.ts`, are edited with his head merged under). No main
+was merged under: none was named.
+
+### What it holds, a line a thing
+
+| Commit | Row | What |
+| --- | --- | --- |
+| 726ff0a57f | O1979 | the failing test alone: Follow Her Through reads a mark with a hole whole (`tests/sim/boss/marksman-la7.test.ts`) |
+| 851c6f65ef | O1979 | `marksman-la7.ts` `marked()` tests the hole by the contract's `isHoled` and `touchesHoled`; the other three readers of `wholeOf` (`skylord.ts`, `runner-la2.ts`, `bombardier.ts`) keep it, each with its why in a comment |
+| 88b63c1009 | O1986 | `tests/sim/boss/barrier-id-real-field.test.ts`, 8 tests more on the real field (13 in the file) |
+| b84813d274 | O621 | `tests/sim/boss/warlord-la8-place-ride.test.ts`, 2 tests on the real loop |
+| 1514d5a341 | O2473 | the failing test alone: `tests/sim/boss/open-stretch-roles.test.ts` |
+| 74c98804eb | O2473 | `role.ts`: a role's `bossOpen` is the call's, once a change of a call |
+
+### The twenty rows of OWED rev 227, part 2.1 (each said to the keeper in one line, 10:06 PM MT)
+
+Done before and said so: O415, O426, O734, O1136, O1810, O1973. Decided inside my piece: O417, O1091, O1441
+(the two todos stay, each on a thing that is not mine), O1840 (no fault of the rules: the turned mount is the
+look of `src/world/bodies/big/fox.ts`, the bodies' builder's; the bars are the scene's). Stale: O703 (for my
+roles; what is left of B668 is Land 8's), O790 (what is left is O2045), O1585. Not mine: O519 (the bodies'
+builder with the marks' painter), O1644 (a look, the lead's row). Unchanged: O1987. The reasons of each
+stand in that mail, which the keeper lays in his rev 231; they are not written again here from memory.
+OPEN AND MINE, taken in this order: O1979, O1986, O621, then O2442 (piece 2, below this piece when it is
+whole). Found on the way and mine by the boss builder's mail of 10:21 PM MT: O2473's half in the roles.
+O2508 (the six skipped stored rides of `runner-wall-what` and `skylord-block-what`): both are
+`it.skipIf(!ofThisDataSet(s.file))`, a matter of the stored rides alone, each with its row in
+`tests/tools/skips.list.ts`; nothing of mine to build (said to the keeper, 10:44 PM MT).
+
+### O1979: the four readers of `wholeOf` in the roles' files
+
+A shape with a hole (`HazardShape`) is read by a role either as its whole (`wholeOf`: the hole filled) or
+by the hole (`isHoled`, `touchesHoled`). Weighed one by one:
+- `marksman-la7.ts`, `marked()` (Follow Her Through, the card's "Never": no arch through a mark): TURNED.
+  A footprint that lies wholly in the hole of a mark is not in the mark, and the arches stopped there for
+  nothing. Failing test first (726ff0a57f: 1 failed, 46 passed, 10:08 PM MT); after the turn 47 passed.
+- `skylord.ts` (the second lane's way-out check): KEPT. The hazard is the role's own second lane, read
+  back by its id, and nothing lays a lane with a hole: the word narrows the type and fills nothing; were
+  one ever laid, the fill is wrong toward the lane's cancelling only.
+- `bombardier.ts` (`clearWith`): KEPT. The frame's check takes whole shapes alone and Frame takes no new
+  door; filled, the check may answer false where a way stood: wrong toward raising no solid only, never
+  toward a solid that boxes the knight in.
+- `runner-la2.ts` (the gap's reach): KEPT. The reach is a bound and no touch (each hazard taken as the
+  circle that holds it whole), so a hole changes nothing read there; wrong toward no gap only.
+  Each of the three carries its why in a comment that opens "WHY".
+The one maker of a holed hazard in the game today is the Breaker's Quake with a lee (`index.ts`,
+quakeMark; READ), and no fight holds a Breaker beside one of these four, so no ride moves (STATED).
+The card lines `marksman-la7.ts` names read one above the card on main today (its "l.85" is l.84; the
+strip's "first frame" is l.56): written in the comment, not mended across the file.
+
+### O1986: the real field (13 passed of 13 in the whole measure below; the figures are its prints there)
+
+`ride(role, land, plan, strong)` of the file now takes a fall of the knight (`fallAfter`, a Revive bought,
+his health written to nothing once: the test's own hand, no number of the game) and reads what stood at
+the fall and at the rise. What the rides printed (the test's own prints, held by its clauses):
+- LA2.1 the Huntmistress: fell tick 943 with 2 stakes standing, rose 945 with 0.
+- LA3.3 the Colossus: fell 4846, rose 4848 with the disk standing; the lip neither shown nor reached; the
+  disk's own time ends tick 5085 and it is first seen gone on 5085.
+- LA8.3 the Titan: a drum pushed tick 642 broke on the Titan on 686; staggered (pose `drumStagger`) and
+  open 108 ticks, 686 to 793, the card's count read from the data.
+- The stronger forms to their death: LA3.7 felled 6578; LA7.7 two stones raised, at most 1 standing,
+  felled 11485; LA8.8 felled 2564; LA2.6 felled 327; LA4.7 felled 302; nothing stood at any death.
+CONTROLS, by the commit's own message (STATED here: which lines they were is not kept in a file, and I do
+not write them from memory): three, each a line of src changed and put back, and each of the three new
+kinds of test was seen red by one. No file of src is touched by the commit.
+
+### O621: the Hierarch's own fight with the place of its standard (2 passed of 2 in the whole measure below; the figures are its prints there)
+
+LA8.1: the place kept the same through the fight; the walk to it 180 ticks, its longest stride one Slow
+stride, no mark, no opening and no attack on a tick of it; then the tell from the place; 3432 ticks of rest
+all on the place; the banner planted 11640 ticks, on the place. LA8.7 (stronger): walk 237, rest 2409,
+planted 7521. CONTROLS, by the commit's own message (STATED here, the lines not kept): two, each a line
+of src changed and put back, and both tests were seen red. No file of src is touched by the commit.
+
+### O2473: one stretch of open, one `bossOpen` true and one false, in the five roles
+
+THE FINDING (a probe test of mine, deleted after its run; then held by the test): a role's `setOpen` sent
+the event at each change, so a close and an opening on one tick said false and true on that tick. Two
+shapes: a signature's stand whose opening ends where the loop's own begins (the Bombardier of LA6 in all
+five stances, its stronger form in LA3 and LA5, the Marksman of LA8 in both forms), and the Runner's
+opening after an opening (LA3, LA6, LA3 stronger, the rider beside it). The Skylord and the Warlord: none
+in these rides.
+THE CURE, decided inside my piece (`role.ts` is mine; the boss builder cured the frame's half site by site
+in `index.ts` at his e90e1f8764): ONE place. `setOpen` writes `fight.open` and `fight.openUntil` and sends
+nothing; `stamped`, through which the frame makes every call of a role (begin, move, entry, rest, hit,
+died), sends one `bossOpen` as the call ends where `fight.open` is not what it was as the call began. WHY
+not site by site: there are 40 calls of `setOpen` in the five roles and `beat.ts`, and a land's signature
+makes more through the seams; a cure at each close has to know what the next call will open. No state is
+added, so no hash of a state moves; what moves is the place of the event among the events of its tick (it
+is now the last word of the role's call) and the two events that are no more sent.
+READ before it: the roles call three doors of the frame (`wayOut`, `raw`, `helper`), none of which opens
+or closes; the frame's own `setOpen` (`index.ts`: `leave`, `die`, the fight's end) is called outside a
+role's call, so nothing is said twice. Every role of the kit is made through `stamped`; no test makes
+`beats` bare.
+RED FIRST 1514d5a341, MEASURED alone 10:39:16 to 10:39:31 PM MT: 4 failed, 2 passed of 6. AFTER
+74c98804eb, 10:41 PM MT: 6 passed. The clause that the reading is not empty was widened in the cure's
+commit (a phase begun anew under the same word counts: the Runner's opening after an opening changes no
+word); said here as a change of a test after its red.
+STATED, not held by a test of mine: the sound asks the open cue once there now (`src/sound/signals.ts`
+asks it at each true; READ). The real loop's rides of these fights were not ridden for it by me.
+
+### MEASURED on the code of this piece
+
+THE WHOLE of this piece's code, head 74c98804eba110f362781f3bb0be8310a8c82ae5, tree clean before and
+after, niced (nice -n 15), 10:43:24 to 11:01:30 PM MT; no run of node beside it (beside it I read files,
+`git log` and `git show` with GIT_NO_LAZY_FETCH=1, and wrote this record's draft outside the tree):
+- `npx tsc --noEmit -p .`: exit 0, no line.
+- `npx vitest run tests/sim/boss tests/sound tests/sim/integration/stored-rides.test.ts
+  tests/sim/integration/run-away.test.ts tests/sim/integration/run-every-tick.test.ts
+  tests/tools/skips.test.ts`: exit 0; 339 files (334 passed, 5 skipped); 5685 tests (5594 passed, 0
+  failed, 81 skipped, 10 todo); 1032.50 s.
+- `node tools/skips.mjs --check`: exit 0 (139 places, 139 rows; none added, none taken away).
+- `npm run build`: exit 0 (dist 1008 files; removed after).
+- Free disk after: 6,098 MB.
+This record's commit adds this file's section alone over that head.
+
+### PICKS (none new of the game)
+
+Of tests alone: the knight's fall is written by the test (his health to nothing once, a Revive bought);
+`STONES_STRONG` (the stronger Colossus of LA7 is waited on for two stones: the third never came inside the
+guard's steps against the kiter); the knight keeps to the ring's middle where no drum lies (a drum laid at
+the wall has no far side); the five stances and three loops of `open-stretch-roles`. No comment of src
+opens a sentence with the word; `tools/picks.mjs --check` is red on every branch by its own word (it names
+the branch's picks against main's file) and, run on this head at 11:02 PM MT (exit 1), names 12 picks in the code and not in the file:
+11 of `src/sim/boss/index.ts` and `warlord.ts` l.203, all of the base ef37a44d and none of this piece.
+
+### Stored rides and MANIFEST
+
+`src/data/MANIFEST.json`: not touched (`git diff --stat ef37a44d..HEAD`: 9 files, none of `src/data`). The
+stored rides: no file of `replays/` or `judged/` touched; no state gains or loses a key by this piece
+(READ); on this tree every stored ride is of another data set and is skipped by name, so "not moved" is
+STATED, not measured by a play.
+
+### NOT DONE, NOT RUN
+
+- O2442 (the Marksman's and the Runner's Bolt lines name no footprint): piece 2, over this one.
+- The whole `npm test` (T51: no owner runs it), `tests/scenes`, `tests/world`, `tests/app`, `tests/bots`,
+  the real-loop rides of `tests/sim/integration` but the three named above.
+- The rows that wait on the main after B2 (D4 O2447, D5 O2432, the trails as grounds O2238, the Land 3
+  record): untouched.
+
+### SLIPS
+
+- The drum's stagger was not proven by the first shape of its test: the Smash's own recovery kept the
+  Titan open and the test green with the stagger struck out. Caught by the control; the pose is counted now.
+- The first measure of this piece (10:21:57 to 10:35:23 PM MT, on b84813d274: tsc 0; 313 files, 5195
+  tests, 0 failed; build 0) was begun before the boss builder's mail of 10:21 PM MT was read; the cure of
+  O2473 came after it, so it is the measure of that commit alone and the piece was measured again.
+- A mail to the team of Land 5 (D5 has no sha of mine: "none") was stamped 10:50 PM MT with no clock read;
+  the clock read after it said 10:54:19 PM MT.
+- The red commit of O2473 held a clause (the reading is not empty) that could not turn green for the
+  Runner as written; mended in the cure's commit and said there.
+
+### WHAT A PLAYER SEES
+
+- Where a boss's stand of its land's signature ends open and the loop's own opening begins on the same
+  tick (the Bombardier of Land 6; its stronger form in Lands 3 and 5; the Marksman of Land 8), and where
+  the Runner of Lands 3 and 6 stands open twice on end, the opening is told once, not twice: one open cue
+  for one stretch. Nothing of what hurts, of what is open or of how long changes.
+- Follow Her Through (Land 7's Marksman): nothing changes today; a mark with a hole never stands in that
+  fight.
+- The other rows are tests: nothing changes.
+
 ## J2: THE WARLORD'S SEAM `guardAt`: a land's signature names who steps out at a mark of a Call to Arms (asked by the team of Land 4, 5:21 PM MT, Dec 9, 2026; the keeper's row O2379; written 5:35 PM MT)
 
 Branch `agent/boss-2-warlord-guards`, over my head e48cc4a845ef75b0b3b277e11fb026d4bf3e1970 (the call's two
