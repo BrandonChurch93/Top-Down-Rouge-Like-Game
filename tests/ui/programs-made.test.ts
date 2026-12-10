@@ -19,7 +19,7 @@ import { groupsOf, levelAfter } from '../../src/world/sheets/levels';
 import type { PackJson } from '../../src/world/sheets/pack';
 import { READS_FILES_MS } from './fit/patience';
 import * as guard from './programs-made.mjs';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, TEST, STORE, FRAME, lineOfFirst, judgeFirsts, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type First, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, TEST, ASK, STORE, FRAME, lineOfFirst, lineOfAsks, judgeFirsts, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type First, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -761,12 +761,14 @@ describe('the firsts of the card: a question of the card first asked', () => {
   const LEAVE = 41;
   const PUT = 42;
   const NEARER = 51;
+  const FACE = 61;
+  const NO_NAME = 99;
   /** The step, inside a ride, of the first telling mark of a made-up page. */
   const MARK = FIRST_STEP + 6;
   /** Every bit of the stencil, and the one bit the dim keeps: made up, as wide as a stencil of eight bits. */
   const ALL_BITS = 255;
   const ONE_BIT = 128;
-  function askingCard(): { seen: Seen; gl: Record<string, (...a: unknown[]) => unknown> } {
+  function askingCard(): { seen: Seen; gl: Record<string, (...a: unknown[]) => unknown>; context: () => Record<string, (...a: unknown[]) => unknown> } {
     class Context {
       STENCIL_TEST = STENCIL;
       DEPTH_TEST = DEPTH;
@@ -775,15 +777,23 @@ describe('the firsts of the card: a question of the card first asked', () => {
       KEEP = LEAVE;
       REPLACE = PUT;
       LESS = NEARER;
+      FRONT = FACE;
       enable(cap: number): string { return `on ${cap}`; }
       stencilFunc(...a: unknown[]): number { return a.length; }
+      stencilFuncSeparate(...a: unknown[]): number { return a.length; }
       stencilOp(...a: unknown[]): number { return a.length; }
+      stencilOpSeparate(...a: unknown[]): number { return a.length; }
       stencilMask(...a: unknown[]): number { return a.length; }
+      stencilMaskSeparate(...a: unknown[]): number { return a.length; }
+      clearStencil(...a: unknown[]): number { return a.length; }
       depthFunc(...a: unknown[]): number { return a.length; }
+      depthRange(...a: unknown[]): number { return a.length; }
+      blendFunc(...a: unknown[]): number { return a.length; }
     }
     const scope: Record<string, unknown> = { WebGL2RenderingContext: Context };
     recorder(scope, KEEP);
-    return { seen: scope[KEEP] as Seen, gl: new Context() as unknown as Record<string, (...a: unknown[]) => unknown> };
+    const context = (): Record<string, (...a: unknown[]) => unknown> => new Context() as unknown as Record<string, (...a: unknown[]) => unknown>;
+    return { seen: scope[KEEP] as Seen, gl: context(), context };
   }
   /** A mask of a screen, as a page draws one from its start: the test on, dots that are the same pass, nothing is put. */
   const mask = (gl: Record<string, (...a: unknown[]) => unknown>): void => {
@@ -821,5 +831,98 @@ describe('the firsts of the card: a question of the card first asked', () => {
     gl.depthFunc(NEARER);
     dimBit(gl);
     expect(stepsOf(judgeFirsts(seen.firsts).faults)).toEqual([FIRST_STEP, MARK]);
+  }, READS_FILES_MS);
+
+  it('keeps a question at its first asking: the call and its arguments, the card\'s words by their names and the page\'s numbers as numbers, the step and the screen told last', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    seen.step = MARK;
+    seen.screen = 'b';
+    gl.stencilOp(PUT, LEAVE, PUT);
+    gl.stencilMask(ONE_BIT);
+    gl.depthFunc(NEARER);
+    expect(seen.firsts).toEqual([
+      { step: 0, ended: false, screen: null, kind: ASK, what: `stencilFunc(EQUAL, 0, ${ALL_BITS})` },
+      { step: MARK, ended: false, screen: 'b', kind: ASK, what: 'stencilOp(REPLACE, KEEP, REPLACE)' },
+      { step: MARK, ended: false, screen: 'b', kind: ASK, what: `stencilMask(${ONE_BIT})` },
+      { step: MARK, ended: false, screen: 'b', kind: ASK, what: 'depthFunc(LESS)' },
+    ]);
+  }, READS_FILES_MS);
+
+  it('a question asked again with the same arguments is no first; with other arguments it is one', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    seen.step = MARK;
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    gl.stencilFunc(SAME, 1, ALL_BITS);
+    gl.stencilFunc(SAME, 1, ALL_BITS);
+    expect(seen.firsts.map((row) => [row.step, row.what])).toEqual([[0, `stencilFunc(EQUAL, 0, ${ALL_BITS})`], [MARK, `stencilFunc(EQUAL, 1, ${ALL_BITS})`]]);
+  }, READS_FILES_MS);
+
+  it('another context of the page asks its questions for the first time itself', () => {
+    const { seen, context } = askingCard();
+    context().stencilMask(ONE_BIT);
+    seen.step = MARK;
+    context().stencilMask(ONE_BIT);
+    expect(seen.firsts.map((row) => row.step)).toEqual([0, MARK]);
+  }, READS_FILES_MS);
+
+  it('a number of the page\'s that is also the number of a word of the card stays a number; a word the card has no name for is kept by its number', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFunc(SAME, EVERY_DOT, SAME);
+    gl.stencilMask(LEAVE);
+    gl.depthFunc(NO_NAME);
+    expect(seen.firsts.map((row) => row.what)).toEqual([`stencilFunc(EQUAL, ${EVERY_DOT}, ${SAME})`, `stencilMask(${LEAVE})`, `depthFunc(${NO_NAME})`]);
+  }, READS_FILES_MS);
+
+  it('the forms that name a face, and the clearing value of the stencil, are questions too: the face and the words by their names', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFuncSeparate(FACE, EVERY_DOT, ONE_BIT, ONE_BIT);
+    gl.stencilOpSeparate(FACE, LEAVE, LEAVE, PUT);
+    gl.stencilMaskSeparate(FACE, ONE_BIT);
+    gl.clearStencil(0);
+    expect(seen.firsts.map((row) => [row.kind, row.what])).toEqual([
+      [ASK, `stencilFuncSeparate(FRONT, ALWAYS, ${ONE_BIT}, ${ONE_BIT})`],
+      [ASK, 'stencilOpSeparate(FRONT, KEEP, KEEP, REPLACE)'],
+      [ASK, `stencilMaskSeparate(FRONT, ${ONE_BIT})`],
+      [ASK, 'clearStencil(0)'],
+    ]);
+  }, READS_FILES_MS);
+
+  // LEFT OUT BY THE DATA (floor reader 10's table of 1:20 PM MT, 8 rides-and-windows on the software card): the
+  // range of the depth is first asked with a new depth of the gate in pictures that are not long, and the way of
+  // blending at the ninth step of every ride, never in a long picture. Neither is a question the recorder keeps.
+  it('a call that sets the range of the depth or the way of blending is no question: nothing is kept', () => {
+    const { seen, gl } = askingCard();
+    gl.depthRange(0, 1);
+    gl.blendFunc(1, 1);
+    expect(seen.firsts).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('the card still gets every question and the page every answer', () => {
+    const { gl } = askingCard();
+    expect([gl.stencilFunc(SAME, 0, ALL_BITS), gl.stencilFuncSeparate(FACE, SAME, 0, ALL_BITS), gl.stencilOp(LEAVE, LEAVE, PUT), gl.stencilOpSeparate(FACE, LEAVE, LEAVE, PUT)]).toEqual([3, 4, 3, 4]);
+    expect([gl.stencilMask(ONE_BIT), gl.stencilMaskSeparate(FACE, ONE_BIT), gl.clearStencil(0), gl.depthFunc(NEARER), gl.depthRange(0, 1)]).toEqual([1, 2, 1, 1, 2]);
+  }, READS_FILES_MS);
+
+  it('a page whose card has none of these calls is left as it is', () => {
+    class Bare { enable(cap: number): string { return `on ${cap}`; } }
+    const scope: Record<string, unknown> = { WebGL2RenderingContext: Bare };
+    recorder(scope, KEEP);
+    const questions = ['stencilFunc', 'stencilFuncSeparate', 'stencilOp', 'stencilOpSeparate', 'stencilMask', 'stencilMaskSeparate', 'clearStencil', 'depthFunc'];
+    expect(questions.filter((call) => call in Bare.prototype)).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('inside the ride a question first asked is a fault as a test first turned on is; before the ride\'s first step it is none, after its end it is told', () => {
+    const row = (step: number, kind: string, ended = false): First => ({ step, ended, screen: 'a', kind, what: '' });
+    const rows = [row(0, ASK), row(0, TEST), row(FIRST_STEP, ASK), row(FIRST_STEP, STORE), row(MARK, TEST), row(MARK, ASK), row(MARK, FRAME), row(MARK + 1, ASK, true)];
+    expect(judgeFirsts(rows)).toEqual({ before: [rows[0], rows[1]], faults: [rows[2], rows[4], rows[5]], built: [rows[3], rows[6]], after: [rows[7]], blind: false });
+  }, READS_FILES_MS);
+
+  it('a question is told by its step, its screen and what the card was asked; the questions of one picture in one line, counted', () => {
+    const at = { step: MARK, ended: false, screen: 'b', kind: ASK };
+    expect(lineOfFirst({ ...at, what: 'depthFunc(LESS)' })).toBe(`step ${MARK}, screen b: the card asked depthFunc(LESS) for the first time`);
+    expect(lineOfAsks([{ ...at, what: 'depthFunc(LESS)' }])).toBe(`step ${MARK}, screen b: 1 question of the card asked for the first time: depthFunc(LESS)`);
+    expect(lineOfAsks([{ ...at, what: `stencilMask(${ONE_BIT})` }, { ...at, what: 'depthFunc(LESS)' }])).toBe(`step ${MARK}, screen b: 2 questions of the card asked for the first time: stencilMask(${ONE_BIT}); depthFunc(LESS)`);
   }, READS_FILES_MS);
 });
