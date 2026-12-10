@@ -15,7 +15,7 @@ l.1300); src/scenes/level/model.ts (`shatters` l.689, the event l.2132, the list
 tests/scenes/level/maelstrom-shatter.test.ts (new, 4 cases).
 
 WHAT IS BUILT: at the event weaponFired of the weapon frostfire_maelstrom with the beat shatter
-(src/sim/weapons/frostfire_maelstrom.ts l.76) one item: kind `shape`, look `frostfire_maelstrom`, `state` 'shatter',
+(src/sim/weapons/frostfire_maelstrom.ts l.78 on my tree; a fault of mine named: the record 0d8d40a0 said l.76, the line of the asker's head) one item: kind `shape`, look `frostfire_maelstrom`, `state` 'shatter',
 `shape` 'circle' and size 0, `x`, `y` the beat's place, `x2`, `y2` the knight's shown place, `stateSince` the beat's
 tick, `t` the share of its life gone, `value` the slot, `form` the slot's form, an id of -1024 and down. One for
 each beat; listed with the shapes over the bodies and the knight; only where a painter answers the look.

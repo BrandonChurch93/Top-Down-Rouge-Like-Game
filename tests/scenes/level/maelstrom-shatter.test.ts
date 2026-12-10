@@ -2,7 +2,7 @@
 // the lead's mail sc58 of 8:59 PM MT: "The effects painters ask on the shatter is yours to answer to him").
 // The plan: "a foe still Frozen when it is hit shatters" (game-plan/BALANCE-weapons.md l.1115); the rules
 // send the weapon's beat `shatter` with the foe's place and lay no shape (src/sim/weapons/frostfire_maelstrom.ts
-// l.76), so nothing reached a painter.
+// l.78), so nothing reached a painter.
 // THE ASK: "an item listed at that place from the beat's tick, for a short show on the scene's own clock
 // (your pick how long; the burst's life is the nearest thing you hold), look `frostfire_maelstrom`, with a
 // word I can tell it by".
