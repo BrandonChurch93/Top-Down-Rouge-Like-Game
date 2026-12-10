@@ -5716,6 +5716,12 @@ export class SceneModel {
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
     it.liveAt = h.liveAt;
     it.endAt = h.endAt;
+    // THE CARD OF THE MARK (the keeper's row O2565; the lead's sc65 of Dec 10, 2026, 1:08 AM MT; the
+    // contract's clause at src/contracts/world.ts, WorldItem.card, "ON AN ITEM OF A HAZARD"): the code its
+    // maker wrote on the hazard (src/sim/contract/types.ts, Hazard.card: the rules' one word for it), on every
+    // row of it: a mark in its tell and its strike, a warning, a shot. Absent where he wrote none or '';
+    // never read from his own bag (`own`). No `state`, `stateSince` or `until` comes with it.
+    if (h.card !== undefined && h.card !== '') it.card = h.card;
     let spawn = false;
     if (!shot && isNeutralHazard(h) && isSolidHazard(h)) {
       // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID): neutral, a look of its own, its
