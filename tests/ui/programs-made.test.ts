@@ -17,6 +17,7 @@ import { packOf } from '../../src/world/index';
 import { ASSETS } from '../../src/world/sheets/load';
 import { groupsOf, levelAfter } from '../../src/world/sheets/levels';
 import type { PackJson } from '../../src/world/sheets/pack';
+import { READS_FILES_MS } from './fit/patience';
 import * as guard from './programs-made.mjs';
 import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, TEST, STORE, FRAME, lineOfFirst, judgeFirsts, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type First, type Made, type Seen, type Sent } from './programs-made.mjs';
 
@@ -740,4 +741,85 @@ describe('the firsts of the card: a test turned on, a store built, a frame made'
     expect(lineOfFirst({ ...at, kind: STORE, what: 'DEPTH24_STENCIL8, 6 by 5' })).toBe('step 7, screen b: a store of the card built (DEPTH24_STENCIL8, 6 by 5)');
     expect(lineOfFirst({ ...at, kind: FRAME, what: '' })).toBe('step 7, screen b: a frame of the card made');
   });
+});
+
+// THE WIDENING OF THE FIRSTS (G3's row lent to floor reader 10 with his yes, Dec 10, 2026, 1:12 PM MT: "a second kind
+// of first beside TEST: a QUESTION OF THE CARD FIRST ASKED, the first call in its context of a call that sets how
+// the card tests or writes ... with arguments not asked before ... A clause that judges a cause, not a time").
+// WHY (floor reader 10's reading of 1:10 PM MT, the software card, the stored ride la1-5-all-seed-0 in the wide
+// window's and the upright phone's small copies): the stencil's test is turned on at the ride's first step, and the
+// long picture of its step 7400 (447 and 411 ms against 37 and 33) turns no test on: it is the first picture in
+// which the scene writes the dim's bit, and the card is asked there, for the first time, to keep one bit of the
+// stencil apart, to pass every dot and to put the bit in its place. A clause that keeps the turning on of a test
+// alone passes that picture by.
+// The stand-in below is made up, its numbers too; its names are the card's own.
+describe('the firsts of the card: a question of the card first asked', () => {
+  const STENCIL = 11;
+  const DEPTH = 12;
+  const EVERY_DOT = 31;
+  const SAME = 32;
+  const LEAVE = 41;
+  const PUT = 42;
+  const NEARER = 51;
+  /** The step, inside a ride, of the first telling mark of a made-up page. */
+  const MARK = FIRST_STEP + 6;
+  /** Every bit of the stencil, and the one bit the dim keeps: made up, as wide as a stencil of eight bits. */
+  const ALL_BITS = 255;
+  const ONE_BIT = 128;
+  function askingCard(): { seen: Seen; gl: Record<string, (...a: unknown[]) => unknown> } {
+    class Context {
+      STENCIL_TEST = STENCIL;
+      DEPTH_TEST = DEPTH;
+      ALWAYS = EVERY_DOT;
+      EQUAL = SAME;
+      KEEP = LEAVE;
+      REPLACE = PUT;
+      LESS = NEARER;
+      enable(cap: number): string { return `on ${cap}`; }
+      stencilFunc(...a: unknown[]): number { return a.length; }
+      stencilOp(...a: unknown[]): number { return a.length; }
+      stencilMask(...a: unknown[]): number { return a.length; }
+      depthFunc(...a: unknown[]): number { return a.length; }
+    }
+    const scope: Record<string, unknown> = { WebGL2RenderingContext: Context };
+    recorder(scope, KEEP);
+    return { seen: scope[KEEP] as Seen, gl: new Context() as unknown as Record<string, (...a: unknown[]) => unknown> };
+  }
+  /** A mask of a screen, as a page draws one from its start: the test on, dots that are the same pass, nothing is put. */
+  const mask = (gl: Record<string, (...a: unknown[]) => unknown>): void => {
+    gl.enable(STENCIL);
+    gl.stencilMask(ALL_BITS);
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    gl.stencilOp(LEAVE, LEAVE, LEAVE);
+  };
+  /** The dim's bit written: one bit kept apart, every dot passes, the bit is put. */
+  const dimBit = (gl: Record<string, (...a: unknown[]) => unknown>): void => {
+    gl.enable(STENCIL);
+    gl.stencilMask(ONE_BIT);
+    gl.stencilFunc(EVERY_DOT, ONE_BIT, ONE_BIT);
+    gl.stencilOp(PUT, PUT, PUT);
+  };
+  const stepsOf = (rows: readonly First[]): number[] => [...new Set(rows.map((row) => row.step))];
+
+  it('the test on since before the ride, the dim\'s bit first asked inside it: a fault at the step of that picture, though no test is turned on there', () => {
+    const { seen, gl } = askingCard();
+    mask(gl);
+    seen.step = MARK;
+    seen.screen = 'a';
+    mask(gl);
+    dimBit(gl);
+    expect(stepsOf(judgeFirsts(seen.firsts).faults)).toEqual([MARK]);
+  }, READS_FILES_MS);
+
+  it('a test first turned on inside the ride is a fault still: at the ride\'s first step, and at the step of the first telling mark', () => {
+    const { seen, gl } = askingCard();
+    seen.step = FIRST_STEP;
+    seen.screen = 'a';
+    mask(gl);
+    seen.step = MARK;
+    gl.enable(DEPTH);
+    gl.depthFunc(NEARER);
+    dimBit(gl);
+    expect(stepsOf(judgeFirsts(seen.firsts).faults)).toEqual([FIRST_STEP, MARK]);
+  }, READS_FILES_MS);
 });
