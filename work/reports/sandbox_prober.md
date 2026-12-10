@@ -2,6 +2,81 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 10:59 PM (clock read) MT: row O2440 closed by a fall on the page, and the four rows of pr17 that wait on nothing (O164, O1364, O1391, O1587) read against today's main
+
+WHAT IT IS. One head over ce6b520b5 (what origin held of agent/packs-t62), on the lead's pr17 and pr18 (RULE 24:
+my rows on nothing, my picks with their reasons here). Main c0a13e39 (rounds A and B1) is merged under it
+(0c9805dd0, automatic). No path of src/, of public/, of the plan, of a stored ride or of the ledger is moved:
+tests/doorways/ and this record alone.
+
+ROW O2440 (the stand-in check stands on no Defeat since c21f4cb6): CLOSED BY ME, for the keeper to read.
+- THE ROW'S CURE AS LAID, AND WHAT I FOUND. The row says the check stands on Defeat again by the stored ride
+  replays/la1-1-death.json, "whether that stored ride serves the check is its owner's to try". TRIED, and it does
+  NOT serve on this machine: the ride is 13,599 steps and the check plays the page by the clock on the software
+  card. MEASURED alone, the sideways phone's window: a first run had not come to the death 835 s into the ride;
+  a second, with the steps counted, played 1,679 of the 13,599 steps in 3 min 2 s, 10:40 to 10:43 PM (stretches
+  of about 14 steps a second, stretches of under 2). Four windows of that are hours. No stored death ride is
+  shorter (every one I found is 13,599 steps or more). The try is kept beside the tree, in no commit:
+  /tmp/k1-o2440-stored-ride-cure.patch and /tmp/k1-standin-phoneSideways.stored-ride.log.
+- MY PICK, WITH ITS REASON. The third ride of the check ends by a fall BY THE CHECK'S OWN HAND: the two fields
+  of tests/doorways/end-road.mjs `FALL` laid to nothing on the page, then the page's own clock to Defeat. It is
+  the way the heavy ride falls since ad6f1f6fc and the lead's ruling of 3:57 AM, Dec 9 ("a real death by the
+  tests hand ... Defeat by the route death"). The rules' own death, the death moment and the Defeat screen are
+  the page's; only the blow is the check's. The route Defeat must be come to by is READ from the stored death
+  ride's end (replays/la1-1-death.json), not typed. WHAT THIS DOES NOT PROVE: that a death by an enemy's blow in
+  a long ride comes to the same screen; that stays with the stored ride and the tests of the app's core.
+- SECOND PICK. Defeat is looked at for as many frames as the menu is (the check's `FRAMES_SEEN`) before the way
+  back is pressed. The first green run read 1 frame of it, which judges little.
+- THE COMMITS. c19d18add (red first, the stored-ride road), e853b0a1a (red again, the fall: tests/doorways/
+  stand-in-roads.test.ts 4 failed of 4, 10:44:56 to 10:45:03 PM), 66ddffba9 (the cure). The roads of the check
+  now stand in tests/doorways/stand-in-roads.mjs, three of them, and the test holds that the check types no
+  press of a road and no field of the fall itself.
+- MEASURED on 66ddffba9, each run alone:
+  - `npx vitest run tests/doorways/stand-in-roads.test.ts tests/doorways/end-road.test.ts`, 10:46:32 to
+    10:46:40 PM: 2 files, 7 passed of 7.
+  - `node tests/doorways/stand-in-check.mjs trace`, the four windows, 10:49:23 to 10:56:57 PM: EXIT 0, 82 PASS
+    lines, 0 FAIL, last line `stand-in: PASS`. The new line 7, ride 3, in each window: route death; frames laid
+    as Defeat up to the press on the way back 11 (wide), 10 (ipad), 10 (phoneUpright), 10 (phoneSideways), every
+    one with the ride in hand, 0 holding a picture of the menus' own sizes, every one holding a land's. From the
+    fall to the last frame looked at: 9,260, 12,537, 11,535, 13,095 ms. The menu's first frame after the press
+    on Defeat's way back: 808, 1,758, 1,073, 1,659 ms; 0 frames of ride 3 hold the menus' pictures and a land's
+    together (of 55, 53, 52, 53). The fall is laid as soon as the land stands: the ride was left after 1 of the
+    rules' steps in each window, so ride 3 is a SHORT ride.
+  - `npx tsc --noEmit`, 10:57:03 to 10:57:21 PM: exit 0.
+  - `npx vitest run tests/doorways` (the folder), 10:57:26 to 10:57:41 PM: 25 files passed, 172 tests passed,
+    3 expected fails (the three OWED rows of hand-paint.test.ts, as before).
+- NOT RUN: the whole build after the cure (dist/ is the build of 10:19 PM; no path of src/ moved since), the
+  whole test list, the ride-first measure, the picture-memory check, the draw cost. Free disk 5,845 MB.
+
+THE FOUR ROWS OF pr17. Each was found ALREADY BUILT OR MEASURED under main; nothing new is built for them. What
+is below is what I read and ran today, 10:57:48 to 10:57:56 PM, on this head. The keeper may close them by this.
+- O164 (the store build's wordings: into src/data, or a made file). MY PICK STANDS: the made file
+  src/app/doorways/app-wordings.json, written by `node src/app/doorways/touch-wordings.mjs --write`. Reason:
+  src/data/text.json is itself made from the plan's text file, and STORES.md section 16 says the wordings are
+  "not edited into the other plan files now"; a made file with a `--check` cannot drift unseen. Held by
+  tests/doorways/app-wordings.test.ts (50253cac). RUN: `--check` says "is current", exit 0; the test passes.
+- O1587 (the draw cost's tool owes two prints and a switch). BUILT in 64ac790be: the frame by the body
+  (`byTheBody`), the mean of the measures (`meanOf`), the switch `--slow <rate>`, in tests/doorways/draw-cost.mjs
+  and draw-cost-check.mjs. Held by tests/doorways/draw-cost-slow.test.ts. RUN: that test and draw-cost.test.ts
+  pass.
+- O1364 (the draw cost on the main T47 leaves; the cut packs' own number). DONE in this record: the entry of
+  Dec 5, 11:40 AM (main 1fe21cdc: middle 95th 526.70 ms, 24.22 draw calls, 3.09 ms by the body) and the join
+  11bc7acd, the cut packs, beside main T46 in the entry of Dec 5, 8:40 AM. Those figures are of Dec 5 and are
+  not measured again. NOT RUN: the draw cost on today's main c0a13e39 (about 13 minutes alone; no row asks it).
+- O1391 (the ledger judges by the heaviest level). BUILT in e8272a70 (src/app/doorways/level-table.mjs,
+  tests/doorways/level-row.test.ts) and c0b7a975 (the played check through a change of level), under main since
+  T48. RUN: level-row.test.ts and level-held.test.ts pass; `node src/app/doorways/picture-memory.mjs --check`
+  exit 0, last line `picture-ledger: PASS`, peak 291.0 MB of 300, the played row 248.5 of 290 (ipad, LA1 by its
+  heaviest level LA1.10). The five test files together: 5 passed, 36 tests passed.
+
+A WORD GIVEN, 10:40 PM. The screens app builder asked whether he may make pipeline/PICTURE-MEMORY.tsv again by
+my script alone, as its own commit on his head 959784fa. I said YES: the played rows stay as last ridden, and
+the played ride with `--write` on the joined tree stays mine. His figures (292.9 of 300, 248.5 of 290) are
+STATED by him, not measured by me.
+
+MY ROWS STILL OPEN ON NOTHING (the keeper's rev 229): O612, O790, O1335, O1357, O1666, O1926, O1927, O2087.
+NOT BEGUN.
+
 ## Dec 9, 2026, 5:25 PM (clock read) MT: what the base holds by family, the peak, and where 10 MB can be won (the lead's R58)
 
 A MEASURE AND PICKS, NOTHING BUILT. No file of the game, of the kit, of a pack or of the ledger is touched; this
