@@ -86,8 +86,12 @@ function ridden(c: (typeof cases)[number]): Ridden {
     const shapes: HazardShape[] = [];
     for (const e of events) {
       if (e.type !== 'attackBeat' || e.id !== fight.enemyId || e.attack !== c.attack || e.beat !== 'tell') continue;
-      const mark = state.hazards.find((h) => h.id === e.hazard);
-      if (mark) shapes.push(JSON.parse(JSON.stringify(mark.shape)) as HazardShape);
+      // THE CAST IS READ BY ITS GROUP: one tell beat is said for a cast and names its first mark; a cast of
+      // more marks than one lays the others under that mark's id as their Hazard.group (the contract; the boss
+      // builder's word of 5:55 PM and 6:50 PM MT, Dec 9, 2026, of the Quake's fans between its gaps).
+      for (const mark of state.hazards) {
+        if (mark.id === e.hazard || mark.group === e.hazard) shapes.push(JSON.parse(JSON.stringify(mark.shape)) as HazardShape);
+      }
     }
     if (shapes.length > 0) told.push({ tick: state.clock.tick, x: boss.pos.x, y: boss.pos.y, shapes });
   });
