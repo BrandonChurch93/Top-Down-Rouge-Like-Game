@@ -1,5 +1,94 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 10, 2026, 11:17 AM MT (clock read 11:17:19). After en33 (2), the lead's el22 and en35: three rows joined to the head of ALL my movers: the Shield Shove's cap (O2718), an elite's card under its regular's cap, the second owed gold runner (O2014); the tougher tier's measure
+
+Branch agent/enemies-boxes still, over 4245a91a (the record below; its rows 1 to 4 stand as written). The sha
+and the WHOLE MEASURE stand in the hand-in mail. src/data/MANIFEST.json NOT MOVED. NO RIDE STORED. Every
+stored ride moves as before (23 of 23), made anew ONCE by the capture builder. No file of work/ but this.
+
+THE WHOLE RUN THROWN AWAY: begun 9:33:20 AM MT alone on 4245a91a, stopped by me 9:54:42 AM MT when en33 gave
+the head three more things; its finished stages were plan-values and tsc 0 and nothing of it is quoted.
+
+WHAT IS NEW, a row a line:
+
+5. O2718, THE SHIELD SHOVE'S CAP (en33, point 2; FOUND by the contract builder: two Shoves at once on LA1.2).
+   ENEMIES-behaviours.md l.167: "one active, with a second allowed from LA6 onward only on a different rider
+   approach angle". src/sim/enemies/index.ts `capOf`: the Shove's own count (1 under LA6, 2 from it);
+   `approachLets`, asked after postLets in the body's thought. src/sim/enemies/plan.ts `shoveCap`,
+   `SHOVE_CARD`; reads.ts ORDER_WORDS.
+   Failing test first: tests/sim/enemies/shove-cap.test.ts (3ea5b738: 14 failed of 18; 18 passed with
+   df65d0b9). lesson.test.ts l.193: the pair that shows two at once outside a beat is two Boar Raiders now
+   (two Ogre-Knights are one active by their card), the third body an Ogre-Knight.
+   PICK 1 (the data holds no measure of the Shove's cap: its "one" and "a second" are words of the card's
+   When): `shoveCap` reads the sentence by its form and throws where the form is gone. Asked of the pipeline
+   builder at 10:01 AM MT: three named measures (cap, capLater, capLaterFromLand). To undo: read the measures.
+   PICK 2 (l.167 names "a different rider approach angle" and no angle): two bearings are of different
+   approaches when they lie farther apart than the two fans' halves together (two Shield Shoves: 70 degrees).
+   Reason: turned onto one apex the two fans then share no direction, so no one approach of the knight runs
+   into both; it adds no number. To undo: the angle in `approachLets`.
+6. AN ELITE'S CARD UNDER ITS REGULAR'S CAP ("same cap": l.92 Raking Pair, l.141 Crossing Pair, l.179 Braced
+   Shove). Before, an elite of the three own behaviours had the land's WarningBudget alone. index.ts
+   `capCard`: an elite's card is counted under its regular's card; `capOf` reads that card's cap;
+   `approachLets` holds the Braced Shove with the Shield Shove.
+   Failing tests first: the weapons' helper's tests/sim/enemies/elite-same-cap.test.ts (42b5a05e, blob
+   49605ae2: 16 failed of 25 on this line, 11 on main; 25 passed with a80e5d77) and my
+   elite-one-count.test.ts (c09c3280: 3 failed of 3; 3 passed).
+   PICK (the three lines say "same cap" and not whether the elite's attack is counted with the regulars' or
+   beside them): ONE count. Reason: a cap of the behaviour's attacks in progress that an elite stood beside
+   would let more of them stand at once than the cap names. To undo: `capCard` returns the body's own card.
+   A named elite is not touched (a hand plays him).
+7. O2014, THE SECOND OWED GOLD RUNNER (the lead's el22 of 10:13 AM MT: "BALANCE.md l.328 ... BINDS for the
+   second owed runner"). src/sim/director/index.ts runEvents: `stepsLeft`, `goldOwed`, `runnerFirst` in the
+   place of `lastStep`: the runner is asked before the kinds on as many of the last steps as runners are owed.
+   Failing test first: the elites' builder's tests/sim/director/gold-two-owed.test.ts (e81ba363, blob
+   6fecdf74: 1 failed of 3; 3 passed with 20142d99); my gold-two-owed-hold.test.ts (f065dfc2: 3 failed of 4
+   with the kinds not held; 4 passed). gold-last-step.test.ts 4 passed, not turned.
+   PICK (the ruling names no way; l.500 "One live Plunderer in a level at a time" and `gold_runner_escape_s`
+   keep the first on the field past the gap, so on the last step the second may not come yet): where the
+   runner is asked first and waits on the one before him, no kind is told on that tick, and he comes on the
+   first tick the other is gone if the clear window has not opened. Never two on the field, never nearer
+   than the gap. Cost, said: on such a last step a kind that was due is not told and the level ends without
+   it. In the test's bed the second came 20.3 s after the first (printed, held as an order alone).
+   To undo: drop `held` in runEvents.
+8. O2704, a hold: the elites' builder's tests/sim/enemies/rule-carriers-lessons.test.ts (25fc8df9, blob
+   b3245855), 5 passed on this head. No src of it.
+
+9. tests/sim/director/lesson-late-tell.test.ts TURNED, read to its cause (517d00b7). It waited for a late
+   tell of the director's own run (tick 18,315 on LA4.5). With row 6 that run brings no Splitter's tell on
+   LA4.5 in the whole level (STATED, a probe of 11:13 AM MT: none on LA4.5, LA6.5, LA8.5 in 36,000 ticks;
+   tick 21,489 on LA5.5), so its hook ran to the level's end: 240,000 ms passed, alone 268.98 s. Now the
+   late tell is set by the test's hand on the first tick after the beat's end (one regular Splitter stood
+   within its card's reach of the knight; it tells on the next tick). The clause is as it was. 4 passed, 6.3 s.
+   Read as no fault of the game: in that bed the knight stands and kills nothing, 343 to 433 bodies ring
+   him, and before row 6 one Splitter of 49 told once in the level.
+
+A SCRATCH RUN THROWN AWAY, my slip: the own tests at 0.75 were started twice by me and ran side by side
+(10:25:51 and 10:25:59 to 10:56:07 AM MT, 1,807 s and 1,808 s for a run of about 1,010 s). Nothing of its
+times is quoted. Its reds, each read: the two ride-replaying tests and row 9's hook.
+
+PICKS in src/sim/enemies and src/sim/director without the folders and files that are not mine: 229 in 29
+files (225 before: rows 5, 6 and 7 add four).
+
+THE TOUGHER TIER (en35, en36), NOT IN THIS HEAD: measured first and mailed 10:18 AM MT: the level step of
+the data carries no 1.6 (hpGrowth equals the two steps' product on all 80 levels; level 5 to 6 is x1.0662 on
+every land; a probe, thrown away, no test holds it). RULED by en36: health by each behaviour's own line (up a
+class: l.88, l.137, l.212, l.250, l.287, l.373, l.421, l.447; kept: l.175, l.325, l.473, l.500; l.395 the
+caster alone as Raise), damage and experience by tier2_dmg and tier2_xp, the 1.6 nowhere. To be built on a
+line of its own cut from main, one setting undoing it, in no list before the rider's builder has measured
+levels 6 to 10 and the lead has said yes.
+
+LENDS of this stretch: the weapons' helper: src/sim/director/index.ts l.793 (the Stampede's lane in its tell,
+capsule to box) with a new test, and the capsule lines of tests/sim/director/events.test.ts, stampede-ring
+.test.ts, walls.test.ts; NOT sweep.test.ts. None of it is in this head.
+
+NEXT, by the lead's word: the tougher tier (its own line from main); then O2706 (en37: an event let go on
+the step of a boss's death; measure which it is first).
+
+NOT DONE: O559's rest, siteFree, the Cut-in's sides (O2253), the helper Splitter's Small Child, O2333's cure
+(none ruled). Named to the keeper, no row of mine: a Pack Flanker crosses the knight's body in pursuit
+(STATED, a probe); Crow Sweep 26 tells above the view's top; BILE_CARRIERS (la3.ts l.25) says two of its
+row's three lessons by its own word.
+
 ## Dec 10, 2026, 9:32 AM MT (clock read 9:32:28). After en32 (Rule 24, 6): ONE head of ALL my movers: the boxes in the place of the last stand-in capsules (O778, O780), the planted strike (O708), the chase that ends at touch (O969); the helpers' tests taken in
 
 Branch agent/enemies-boxes, over my handed head 2861646944794e09520502308da5027dff080d3f (itself over main
