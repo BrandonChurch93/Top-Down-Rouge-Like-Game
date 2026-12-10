@@ -1,5 +1,77 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## RULE 24, THE FOUR ROWS THAT WAIT ON NOTHING (O1179, O1557, O1561, O1994): THREE ARE DONE AND SAID TO THE KEEPER; O1179'S LEFTOVER RIDDEN, A RED FOUND AND MENDED (Dec 9, 2026; written 10:13 PM MT)
+
+Why: the lead's tl12 of 10:00 PM MT: "you own 4 rows that wait on nothing: O1179, O1557, O1561 and O1994. Take
+them now in your own order ... a failing test first where a rule is held ... A row you find stale, done or not
+yours: one line to the keeper." The rows read in work/OWED.md at 70c8016c (rev 227), each by its own line.
+src/data/MANIFEST.json does not move; no ride is touched; no file of src/ changes. Built over TL1 rev 4
+(cc14b8b7), on main 988badfc; main c0a13e39 is not merged under (the lead's word of 6:26 PM).
+
+THE FOUR ROWS, each read against this file's own older blocks (STATED: read, not run again):
+- O1557 (the whole npm test once under the gate's own launch words before a closing gate; "the tools' builder
+  rides it now on T47's join"): DONE Dec 5. The block "T48: THE GATE AND THE MAKER RIDE WITH GIT_NO_LAZY_FETCH=1
+  THEMSELVES; THE WHOLE TEST UNDER THE GATE'S M1 WORDS ON T47'S TREES": ridden alone on trial/t47 11bc7acd (exit
+  1, two reds mailed and cured by their owners) and on trial/t47b e540cad4, the tree of main 1fe21cdc (exit 0,
+  1,286 files, 21,068 passed). From T48 the gate and the maker of a record set the word themselves.
+- O1561 (a gate by records closes no phase until its proof of equality is made): DONE Dec 6. The block "T53: THE
+  PROOF AGAIN OF THE GATE BY RECORDS, ON THE LANDED MAIN OF T50 06f459f6: MADE, EQUAL": `node
+  tools/gate-record.mjs equal` exit 0, 40 lines, 27 held by a record, 0 differences; five real records (tests,
+  replay, held, programs, levels); the whole-length side the scaffold builder's (8 h 28 min, 0 red of 40).
+- O1994 (the walk's word rule takes any quoted `show`): MADE, NOT ON MAIN. agent/tools-o1994-walk 00ead7e8,
+  handed in and taken for B2 by the lead (tl9, 6:26 PM MT). MEASURED 10:01 PM by the host's compare of 00ead7e8
+  with main c0a13e39: diverged, main lacks its 3 commits. It waits on B2's landing, not on nothing.
+- O1179 (M15's false red mended; "the measure is not read again by a gate"; the files not checked out not
+  sized): DONE IN ITS WORDS. Read again PASS by the whole gates of d45fe8dc (T46), 1fe21cdc (T50, both) and
+  06f459f6 (T53, both; out/work/gate/phase-2.json of Dec 6, 1:31 PM: "the sizes of 71732 files of commit
+  06f459f60 were read from the host's tree listing, 0 of the tracked files are not in it"). The search of the
+  files not checked out is T51's (agent/gate-t51 c0fc0741, under main). ITS LEFTOVER, said NOT DONE in T51 and
+  T53 and in no row: no gate had ridden T51's M15 with the remote asked. Ridden now, below.
+
+THE LEFTOVER RIDDEN, AND WHAT IT FOUND. A probe, not a phase's gate: `node tools/gate.mjs --phase 0` with a
+stand-in for npm first on the PATH (M1, M3 and M6 are red by the stand-in, as in T51's probe; the first minutes,
+the host's listing, the fetch by name and M15 are the gate's own), WITHOUT --no-remote, alone, tree clean.
+- MEASURED on main 988badfc, detached, 10:04:00 to 10:04:28 PM MT: M15 FAIL. "the host's listing could not be
+  read: unexpected end of JSON input"; so no size was known, nothing was fetched, "6 text files are NOT
+  SEARCHED: their blobs are not in this clone".
+- THE CAUSE, MEASURED by hand: the one call `gh api repos/.../git/trees/<the root tree>?recursive=1` (16 MB,
+  truncated) exits 1 with those words after about 10 s, and answers whole in 2 to 5 s when asked again: 1 cut
+  of 4 tries in a row; cut once more in a script of mine. The gate asked each call once.
+- WHAT A CLOSING GATE WOULD HAVE MET: the listing is read in the first minutes and M15 is the phase's last
+  machine line: one cut answer of the host, and the gate is red after its hours.
+
+THE MEND (red first, c215ca78: 1 file failed, no module; then 9a3bda21):
+- tools/lib/host-listing.mjs, new: `listingOf({ api, tree, tries })` is the walk of the listing that stood in
+  tools/gate.mjs, with every call asked again where its answer does not come whole (the call fails, the answer
+  cannot be read, or it holds no list of entries), HOST_TRIES times at the most; it returns the sizes, the count
+  of calls and the calls that answered only at a later try. A call that fails every time stops the listing by
+  name ("the call ... failed 3 times of 3: ...") and M15 is FAIL, as before. `againWords` are the note's words.
+- tools/gate.mjs: `remoteSizes` reads by it (the call of gh stays in the gate); the first minutes' note of the
+  listing names every call asked again. No line of the gate changes its rule.
+- tests/tools/host-listing.test.ts, new, 7 tests, on a host written in the test: whole answers; a cut answer
+  asked again; given up by name after the count; an answer without entries; the note's words; the count named;
+  the gate's wiring.
+
+MEASURED after the mend, the same probe on 9a3bda21 (pushed, so the host lists it), alone, three times, 10:09:26
+to 10:11:15 PM MT: M15 PASS in all three. The first: "76492 files of commit 9a3bda217" listed; "4 of their 24187
+blobs were not in this clone, 4 fetched by name"; "37437 text files were searched from this clone's objects
+(24187 blobs, 596.878 MiB; 4 of the blobs were fetched by name in the gate's first minutes), 16498 are binary by
+name and 2 are larger than 8 MiB and were not searched): 0 found; 1 more thing ... named no secret in
+tools/KEYS-READ.json". The second and third: 0 blobs lacking, 0 fetched. Free disk 2,141 MB before and after.
+NOT MET in the three: a cut answer. The asking again is held by the tests alone; no real cut answer has been
+cured by it yet (STATED, by the rules).
+MEASURED alone on 9a3bda21: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/tools` 36 files, 699 passed, 0
+failed, 0 skipped (49 s); `node tools/skips.mjs --check` PASS.
+
+PICKS (1, marked in code): HOST_TRIES = 3 in tools/lib/host-listing.mjs (no line of the plan says how often a
+host that answers cut is asked again; no wait between the tries; to undo: 1).
+
+NOT DONE, NOT MEASURED: a whole-length gate, or a real phase 0 gate with the real npm, with the remote asked
+(the whole npm test is not ridden: no file of src/ changes; the probe's M1, M3 and M6 are the stand-in's reds).
+Why the host cuts the answer (its own limit of time, or the proxy's): UNKNOWN. A cut answer of the fetch by
+name itself (one call of git, not asked again): not seen, not mended. The whole `npm test` and `npm run build`.
+The other machines' gates: whether theirs met the cut answer is not known to me.
+
 ## TL1 REV 4: A FOURTH TAKE OF panel.frame: THE THIRD'S STONE AND LINE INSIDE THE SECOND'S CUT, THE HUE OF THE RUNS HELD TO THE CORNERS' (Dec 9, 2026; written 8:43 PM MT)
 
 Why: the kit builder's mail of 8:32 PM MT (his pick, said to the lead at 8:31 PM, who may still say no). His five
