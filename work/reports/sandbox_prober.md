@@ -2,6 +2,301 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 10:36 AM (clock read) MT: THE KEEPER'S TWO ROWS OF 10:09 AM RUN ON MAIN 57b00891: O2215 MEASURED (WORLD MAP's head, fixed looks only: iPad 6 x 3.0 px left, sideways phone 7 x 3.2 px left; as the road shows it 0.9 and 0.7 px, none off); O2718 MEASURED (two Shield Shoves at once: none on LA1.1 in 4 rides, first on LA1.2 at ride 1:04.13 by the rule's own count, 1:18.47 by tell or strike, in 7 of 8 rides)
+
+No file of src is written, nothing of another owner's is built, no cure of an owner is read, and no ride is stored: runs
+and reads alone. Every run below ran ALONE, one at a time, on my machine (4 cores, no graphics card; Chromium
+159.0.8154.6, software (SwiftShader), headless, for the page run; Node for the rides), nothing else of node or a browser
+running when each began (LOOKED AT by `pgrep` before each: 0). Free disk 12,151 MB at 10:34 AM (MEASURED, `df -m`).
+
+### THE ASK AND THE OWNERS
+
+- The keeper's mail of 10:09 AM (STATED, by the lead's pm185): rev 250 is 4fa608f0d5774d857eaac55d1f2eac2f51026561 on
+  `agent/phase2-map`; O1746 and O1776 close in it on my run of 9:03 to 9:44 AM; my lines on O1930 and O2132 are kept
+  for rev 251; two rows that need a run, O2215 and O2718, "Read no cure of his. Store no ride. One run at a time,
+  alone, and say so."
+- Each owner asked in one line at 10:11 AM, low, not waited on: `/root/screens_helper_2` (O2215) and
+  `/root/enemies_builder` (O2718). Neither answered before the runs ended (LOOKED AT: no mail of theirs to me by
+  10:36 AM). Each got his row's line when its run ended (10:16 AM and 10:34 AM).
+- The rows READ in rev 250 as fetched to `/tmp/k1-owed-4.md`: O2718 at its line 2079, O2215 at its line 2422.
+
+### O2215: WORLD MAP'S HEAD BAR ACROSS, TEXT 100, IPAD AND SIDEWAYS PHONE
+
+MET in the fixed looks only; NONE as the road shows it.
+
+- The run: `node tests/ui/words-middle-page-check.mjs --looks=out/work/k1-rows/o2215/looks.json
+  --rows=out/work/k1-rows/o2215/rows-100.json --crops=/tmp/k1-o2215-crops`, no `--text` (Text 100), 10:14:27 to
+  10:16:39 AM, exit 1 (the check fails on the 13 words below and on nothing else). MEASURED.
+- On what: the built page of main 57b00891ece29f0883179de1aeb3f2093a1a3a6c in my folder; the dist's sum READ AGAIN at
+  10:12 AM before the run: 1,013 files, 160,878,186 bytes, sha256
+  6b68bbf843a8281d5c25665c67ebd0828a2095c80bc2f5bc23f246560cf5ea7c, main's own.
+- The word is "WORLD MAP" on `header.bar`. The figure is the check's own `across`: the middle of the ink against the
+  middle of its row; minus is LEFT; the check's line is 2 px.
+
+| Window | Look | Moments | across, each | Off | The room's x (rows file) | The ink's x from..to |
+| --- | --- | --- | --- | --- | --- | --- |
+| iPad, 2048 x 1536, word 104 px | fixed | 6 of 6: focus_land, fog_lifting, fully_open, locked_land_tooltip, realm_save_a, realm_save_b | -3.0 px (3 px too far LEFT) | 6 of 6 | 760 | 765..1422 |
+| iPad | as the road shows it (live) | the same 6 | +0.9 px (0.88) | 0 of 6 | 763.76 | 769..1426 |
+| sideways phone, 2556 x 1179, word 84 px | fixed | 7 of 7: the six and scrolled | -3.2 px (-3.25 before rounding) | 7 of 7 | 1081.5 | 1088..1618 |
+| sideways phone | as the road shows it (live) | the same 7 | +0.7 px (0.70) | 0 of 7 | 1085.40 | 1092..1622 |
+
+- The check's clause (7), both windows: "IN THE FIXED LOOK ONLY" 6 and 7; "as the road shows it" 0; "in the fixed look
+  and as the road shows it too" 0. Every one of the 13 lines reads "off IN THE FIXED LOOK ONLY (the road shows the same
+  word in the same moment, judged, in the middle; no player meets a fixed look)".
+- The other clauses: (1) 18 of 18 and 20 of 20 looks open and show their screen; (3) 82 and 135 words judged up and
+  down, 0 off; (5) ACROSS 70 and 122 words judged, 6 and 7 off (these 13); (6) every word read, 0 unread. Up and down
+  the head word stands in the middle (`down` 0) in all 26 looks.
+- The lead's figures of Dec 9 (the third screens' helper's wide table: iPad 6 at -3 px, sideways phone 7 at -3.2 px)
+  are met again to the tenth on main as it stands. At Text 150 I measured the same counts and figures in the run
+  of the entry below.
+- How the two looks differ, READ in the rows file: the live look's room for the word stands 3.76 px (iPad) and 3.90 px
+  (sideways phone) further right than the fixed look's; the ink moves 4 px with it. That is the binder's move of O2069;
+  a fixed look is laid by no binder.
+- The table (my own, 38 looks; sha256 cdf0f6c6...ce81), every moment of `world_map` fixed and live in the two windows,
+  with one fixed moment each of six other screens for the check to show between a look's two pictures:
+- `ipad`: defeat/defeat_boss_ring; victory/victory_first_clear; credits/first_viewing; pause/pause_build; chest/chest_burst; buy_confirm/focus_trap; world_map/focus_land; world_map/focus_land (live); world_map/fog_lifting; world_map/fog_lifting (live); world_map/fully_open; world_map/fully_open (live); world_map/locked_land_tooltip; world_map/locked_land_tooltip (live); world_map/realm_save_a; world_map/realm_save_a (live); world_map/realm_save_b; world_map/realm_save_b (live)
+- `phoneSideways`: defeat/defeat_boss_ring; victory/victory_first_clear; credits/first_viewing; pause/pause_build; chest/chest_burst; buy_confirm/focus_trap; world_map/focus_land; world_map/focus_land (live); world_map/fog_lifting; world_map/fog_lifting (live); world_map/fully_open; world_map/fully_open (live); world_map/locked_land_tooltip; world_map/locked_land_tooltip (live); world_map/realm_save_a; world_map/realm_save_a (live); world_map/realm_save_b; world_map/realm_save_b (live); world_map/scrolled; world_map/scrolled (live)
+- It was made by reading `src/ui/layouts/world_map/*_ipad.json` and `*_sideways_phone.json` for the moments' names, each
+  twice (`{"screen","moment","kinds":[]}` and the same with `"live":true`), after the first moment by name of
+  `defeat`, `victory`, `credits`, `pause`, `chest`, `buy_confirm`.
+- SLIP OF MINE: the first run (10:12:11 to 10:13:18 AM) had `world_map` alone in its table. The check shows another
+  screen of the table between the two pictures of a look so that each word is drawn anew (its own head, l.21 to l.22);
+  with no other screen in the table it read no head word: clause (6) failed with 198 and 70 words unread and 0 words
+  were judged off. That run measures nothing and is counted for nothing; its log is kept beside the true one
+  (`o2215-words-100-first.log`). What it teaches: a table for this check needs a second screen in it.
+- 13 crops, one a word, at `/tmp/k1-o2215-crops` (not in the repo). The log: `out/work/k1-rows/o2215-words-100.log`
+  (sha256 d4622b97...f02f), scratch.
+- WHAT IS LEFT: nothing to measure. Whether a look no player meets is owed a cure is the lead's and the owner's.
+
+### O2718: TWO SHIELD SHOVES AT ONCE ON THE FIRST LAND
+
+MET, and not in a first ride: NONE on LA1.1; the first level is LA1.2.
+
+- The plan's line, READ (game-plan/ENEMIES-behaviours.md l.167): "`cooldown_s` 3.10 s; one active, with a second
+  allowed from LA6 onward only on a different rider approach angle."
+- On what: main 57b00891's src. My head 48c47352 holds the same src tree, 034b3a09452d971a33762da29576e9541da5fb20
+  (READ: `git rev-parse 57b00891:src HEAD:src`, the same word twice).
+- HOW IT RIDES, MY PICK (RULE 24): under Node by the repo's own ride of the levels (`bots/levels-ride.ts`, `levelRide`:
+  the start, the mind and the told view of `node bots/levels.mjs`), rider `none`: a new save with nothing bought, the
+  nearest the repo holds to a first player. Why not the capture page: the rules are the same module, the ride under
+  Node is the repo's own and takes 66 to 79 s a ride (MEASURED) where the page on this software card would take far
+  longer (ESTIMATE, not run), and nothing of the row is a picture. Why not `kept-alive`: he starts as the rider `all`, who is no first player. To undo: `--rider`.
+- WHAT IS COUNTED: after every call of step(), the bodies of the enemies' own, not gone, no part, played by no hand,
+  whose `ai.st` is not `move` and whose card (by `bodyDef(...).cards[ai.card].name`) is "Shield Shove". TWO READINGS of
+  "at once", both given, because l.167 says "one active" and not whether the recovery counts:
+  A = in the tell or the strike; B = in the tell, the strike or the recovery, which is the count the rule itself keeps
+  (src/sim/enemies/index.ts l.2318 to l.2325, `active`).
+- Three runs, each alone: 10:16:59 to 10:18:17 AM (LA1.1, wide, seed 0; the probe's first form, 1 ride, 71.0 s);
+  10:19:03 to 10:29:34 AM (LA1.2, four windows, seeds 0 and 1; 8 rides, 626.9 s); 10:29:53 to 10:34:25 AM (LA1.1, four
+  windows, seed 0; 4 rides, 264.4 s). All exit 0. 13 rides; 12 of them different (LA1.1 wide seed 0 was ridden twice
+  and gave the same end, 41,616 ticks, 2,758 kills, both times). Every ride reached the level's own end (clear).
+
+LA1.1, the first ride of a save: NONE (MEASURED, 4 rides).
+
+| Level | Window | Seed | The end | Ticks | Regular Heavy Shieldbearers seen | Shoves begun | First pair, B | First pair, A | Most at once |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA1.1 | wide | 0 | clear (kills 2758) | 41616 | 0 | 0 | none | none | 0 |
+| LA1.1 | ipad | 0 | clear (kills 2736) | 41693 | 0 | 0 | none | none | 0 |
+| LA1.1 | phoneUpright | 0 | clear (kills 2731) | 42200 | 0 | 0 | none | none | 0 |
+| LA1.1 | phoneSideways | 0 | clear (kills 3138) | 41193 | 0 | 0 | none | none | 0 |
+
+- The only body of the role on LA1.1 is the named elite Ironclad Captain ("Heavy Shieldbearer + Aura"), on the field
+  from tick 5,400 (1:30.00) in every ride; a hand plays it and its card is the Braced Shove, not this one.
+- READ in src/data/rosters.json, LA1: Ogre-Knight, "Heavy Shieldbearer", "First met: Level 2"; Ironclad Captain,
+  "First met: Level 1". So LA1.1 holds no body that can lay this card.
+
+LA1.2: a pair in 7 of 8 rides by either reading (MEASURED). The first Ogre-Knight comes at tick 3,600 (1:00.00) in every
+ride. Time is the ride's own (tick / 60); `wave` is the wave clock, which holds in a fight; a body's line is its id, its
+stage, how far from the rider and on which bearing.
+
+| Level | Window | Seed | The end | Ticks | Regular Heavy Shieldbearers seen | Shoves begun | First pair, B (tell, strike or recovery) | First pair, A (tell or strike) | Most at once |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA1.2 | wide | 0 | clear (kills 2294) | 41149 | 258 | 25 | tick 4107, ride 1:08.45, wave 1:08.45; #181 recover 5.58 L, -96 deg + #201 tell 0.99 L, -145 deg; pairs begun 3, ticks 98 | tick 25139, ride 6:58.98, wave 6:25.72; #1156 tell 1.34 L, 94 deg + #1212 tell 0.98 L, 119 deg; pairs begun 2, ticks 62 | 2 |
+| LA1.2 | wide | 1 | clear (kills 4990) | 38989 | 423 | 49 | tick 4264, ride 1:11.07, wave 1:11.07; #217 recover 4.40 L, 47 deg + #225 tell 0.99 L, -8 deg; pairs begun 11, ticks 357 | tick 4830, ride 1:20.50, wave 1:20.50; #229 tell 0.99 L, 153 deg + #234 strike 3.10 L, -166 deg; pairs begun 4, ticks 94 | 2 |
+| LA1.2 | ipad | 0 | clear (kills 1859) | 42743 | 235 | 27 | tick 4039, ride 1:07.32, wave 1:07.32; #189 recover 4.06 L, -62 deg + #193 tell 1.00 L, -120 deg; pairs begun 4, ticks 167 | tick 5381, ride 1:29.68, wave 1:29.68; #193 tell 1.52 L, -133 deg + #214 tell 0.94 L, -152 deg; pairs begun 1, ticks 45 | 2 |
+| LA1.2 | ipad | 1 | clear (kills 5086) | 39342 | 428 | 54 | tick 4478, ride 1:14.63, wave 1:14.63; #202 tell 0.97 L, -119 deg + #227 recover 3.37 L, -105 deg; pairs begun 15, ticks 517 | tick 5324, ride 1:28.73, wave 1:28.73; #245 tell 2.75 L, -53 deg + #252 tell 1.00 L, -74 deg; pairs begun 7, ticks 136 | 2 |
+| LA1.2 | phoneUpright | 0 | clear (kills 1923) | 42129 | 187 | 14 | none | none | 1 |
+| LA1.2 | phoneUpright | 1 | clear (kills 5508) | 39608 | 478 | 50 | tick 4081, ride 1:08.02, wave 1:08.02; #210 recover 4.00 L, 57 deg + #228 tell 0.99 L, 22 deg; pairs begun 11, ticks 507 | tick 4708, ride 1:18.47, wave 1:18.47; #240 tell 6.15 L, -33 deg + #251 tell 0.97 L, -35 deg; pairs begun 5, ticks 90 | 2 |
+| LA1.2 | phoneSideways | 0 | clear (kills 1866) | 43363 | 223 | 26 | tick 3848, ride 1:04.13, wave 1:04.13; #146 tell 0.99 L, -153 deg + #148 recover 3.32 L, 165 deg; pairs begun 6, ticks 117 | tick 38607, ride 10:43.45, wave 10:00.00 (held: warning); #2178 tell 3.19 L, -129 deg + #2202 tell 0.99 L, 163 deg; pairs begun 1, ticks 12 | 2 |
+| LA1.2 | phoneSideways | 1 | clear (kills 5145) | 39279 | 424 | 53 | tick 7019, ride 1:56.98, wave 1:56.98; #304 tell 1.00 L, 52 deg + #320 recover 4.19 L, -25 deg; pairs begun 10, ticks 398 | tick 34212, ride 9:30.20, wave 9:11.25; #4870 strike 1.15 L, 97 deg + #4893 tell 0.91 L, -74 deg; pairs begun 6, ticks 71 | 2 |
+
+- THE FIRST of all by B: ride 1:04.13 (tick 3,848; sideways phone, seed 0). The seven firsts by B, in order: 1:04.13,
+  1:07.32, 1:08.02, 1:08.45, 1:11.07, 1:14.63, 1:56.98. In each first pair by B one body is in its tell about 1.0 L
+  from the rider and the other in its recovery 3.3 to 5.6 L off: the rider has ridden on from the first.
+- THE FIRST of all by A: ride 1:18.47 (tick 4,708; upright phone, seed 1). The seven firsts by A, in order: 1:18.47,
+  1:20.50, 1:28.73, 1:29.68, 6:58.98, 9:30.20, 10:43.45 (the last in the boss warning, the wave clock held at 10:00).
+- The one ride with no pair by either reading: upright phone, seed 0 (14 shoves begun, never two at once).
+- Never three at once in any ride.
+- SO: a first ride (LA1.1, 10:00 on the wave clock) does not meet it; a save's second level meets it in that level's
+  second minute by B, and in 4 of 8 rides in its second minute by A. Whether the mark of the first ten minutes counts
+  a second ride is the keeper's and the lead's.
+- WHY, READ on main only: `capOf` (src/sim/enemies/index.ts l.814 to l.821) gives every card that is no lane
+  `hookCap(land)` (src/sim/enemies/plan.ts l.60 to l.63), the Swarmer Hook's count: 2 ("At most two Swarmer Hooks in
+  progress") and 3 from LA6 (src/data/views.json, `swarmer_hooks_in_progress_max` and `..._from_land`). The Shield
+  Shove has no cap of its own there. It agrees with the measure: most at once 2, never 3, on LA1.
+- NOT RUN: LA1.3 to LA1.10 and the other lands; the riders `expected`, `all`, `kept-alive`; more than two seeds; a
+  ride by hand on the built page. NOT DONE: no test written (the cure and its failing test are the owner's, in hand in
+  one head by the keeper's word); no file of his read.
+- The logs, scratch: `out/work/k1-rows/o2718-a.log`, `o2718-b.log` (sha256 cdaa0aa4...24f8), `o2718-c.log` (sha256
+  c314457a...da4b).
+
+The probe, whole (`out/work/k1-rows/o2718-probe.mjs`, 142 lines, sha256
+e218e22cd3f4bd35ba046c6102a48c55b1b2d01e5dbf5403fffde3ae00dd75da; a scratch file, not committed but here). The first
+run of 10:16:59 AM used its first form, which lacked the lines of `firstRegular`, `regulars`, `far` and `bearing`
+and counted the same things:
+
+```js
+// K1 (sandbox prober), Dec 10, 2026: the probe of row O2718, a SCRATCH file (out/work is not committed; the
+// whole of it stands in work/reports/sandbox_prober.md).
+//
+//   node out/work/k1-rows/o2718-probe.mjs --levels LA1.1 --rider none --seeds 3 --windows wide,ipad
+//
+// It rides levels under Node by the repo's own ride of the levels (bots/levels-ride.ts, levelRide: the same
+// start, the same mind, the same view told as `node bots/levels.mjs`), and after every call of step() reads
+// the state's enemies: how many bodies of the enemies' own stand in a Shield Shove at once.
+//   A  in the tell or the strike (the wind-up and the cone: the reading of "one active" I take first);
+//   B  in the tell, the strike or the recovery (ai.st !== 'move': the count the rule itself keeps,
+//      src/sim/enemies/index.ts, `active`, l.2318 to l.2325).
+// It writes no replay and no file: what it found goes to stdout alone. It changes no file of the game.
+import { openTs } from '../../../tools/load-ts.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const words = process.argv.slice(2);
+const CARD = 'Shield Shove';
+const clock = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, '0')}`;
+
+const ts = await openTs();
+try {
+  const levels = await ts.load('bots/levels-ride.ts');
+  const sim = await ts.load('src/sim/index.ts');
+  const bodies = await ts.load('src/sim/enemies/bodies.ts');
+  const hands = await ts.load('src/sim/enemies/hands.ts');
+  const hudTop = await ts.load('src/ui/hud-top.ts');
+  const rule = await ts.load('src/ui/window-rule.ts');
+  const textPct = rule.textScales()[0] * 100;
+  const windowRule = {
+    shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
+    viewOf: (name, size, data, kind) => {
+      const win = rule.referenceWindow(name, size);
+      return hudTop.windowView(win, rule.layoutWindow(win), data, textPct, kind);
+    },
+    bar: hudTop,
+    familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
+    from: 'K1 probe: the window rule as bots/levels.mjs builds it',
+  };
+  const io = { read: (file) => fs.readFileSync(path.join(ROOT, file), 'utf8') };
+  const args = levels.parseLevelsArgs(words);
+  const data = sim.buildData();
+  const hz = data.stepHz;
+
+  // The sim the ride is given: the repo's own, with step() read after each call. Nothing is written to it.
+  let seen = null;
+  const watched = {
+    ...sim,
+    createSim: (...a) => {
+      const made = sim.createSim(...a);
+      const state = made.state;
+      const s = (seen = { firstBody: null, firstRegular: null, regulars: new Set(), firstA: null, firstB: null, mostA: 0, mostB: 0, ticksA: 0, ticksB: 0, risesA: 0, risesB: 0, shoves: 0, names: new Set(), lastTick: -1, wasA: false, wasB: false, inShove: new Set() });
+      const read = () => {
+        if (state.clock.tick === s.lastTick) return;
+        s.lastTick = state.clock.tick;
+        const at = () => ({ tick: state.clock.tick, rideS: state.clock.tick / hz, waveS: state.clock.wave / hz, held: state.clock.held, phase: state.run.phase });
+        const a = [];
+        const b = [];
+        const now = new Set();
+        for (const e of state.enemies) {
+          if (e.owner !== 'enemies' || e.gone || e.form === 'part') continue;
+          if (s.firstBody === null && String(e.role).includes('Heavy Shieldbearer')) s.firstBody = { ...at(), body: e.body, role: e.role, form: e.form };
+          if (e.role === 'Heavy Shieldbearer' && e.form === 'regular') {
+            if (s.firstRegular === null) s.firstRegular = { ...at(), body: e.body, role: e.role, form: e.form };
+            s.regulars.add(e.id);
+          }
+          if (hands.handOf(e) !== undefined) continue;
+          const ai = e.ai;
+          if (typeof ai.st !== 'string' || ai.st === 'move') continue;
+          const card = bodies.bodyDef(data, e.body, e.form).cards[ai.card];
+          if (!card || !String(card.name).includes(CARD)) continue;
+          s.names.add(card.name);
+          now.add(e.id);
+          if (!s.inShove.has(e.id)) s.shoves++;
+          // Where it stands from the rider: how far, in L, and on which bearing, in degrees (for the plan's "different rider approach angle").
+          const dx = e.pos.x - state.rider.pos.x;
+          const dy = e.pos.y - state.rider.pos.y;
+          const row = { id: e.id, body: e.body, form: e.form, st: ai.st, tougher: e.tougher === true, far: Math.hypot(dx, dy), bearing: (Math.atan2(dy, dx) * 180) / Math.PI };
+          b.push(row);
+          if (ai.st === 'tell' || ai.st === 'strike') a.push(row);
+        }
+        s.inShove = now;
+        if (a.length > s.mostA) s.mostA = a.length;
+        if (b.length > s.mostB) s.mostB = b.length;
+        if (a.length >= 2) {
+          s.ticksA++;
+          if (!s.wasA) s.risesA++;
+          if (s.firstA === null) s.firstA = { ...at(), bodies: a };
+        }
+        if (b.length >= 2) {
+          s.ticksB++;
+          if (!s.wasB) s.risesB++;
+          if (s.firstB === null) s.firstB = { ...at(), bodies: b };
+        }
+        s.wasA = a.length >= 2;
+        s.wasB = b.length >= 2;
+      };
+      return {
+        get state() {
+          return made.state;
+        },
+        step: (inputs) => {
+          const out = made.step(inputs);
+          read();
+          return out;
+        },
+        replay: () => made.replay(),
+        hash: () => made.hash?.() ?? '',
+      };
+    },
+  };
+
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const srcTree = execFileSync('git', ['rev-parse', 'HEAD:src'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const plan = levels.levelsPlan(args, watched, io, { buildCommit: head.slice(0, 7), windowRule });
+  console.log(`o2718-probe: head ${head}, src tree ${srcTree}; rider ${args.rider}; ${plan.todo.length} rides; step ${hz} Hz; Text ${textPct}%`);
+  const began = process.hrtime.bigint();
+  let withA = 0;
+  let withB = 0;
+  for (const { level, window, seed } of plan.todo) {
+    seen = null;
+    const ride = levels.levelRide(plan.setup, level, window, seed);
+    const s = seen;
+    const end = ride.end ? `${ride.end.route} (kills ${ride.end.kills})` : `THROWS ${ride.thrown?.message?.slice(0, 80)}`;
+    const said = (f) => (f === null ? 'none' : `tick ${f.tick} = ride ${clock(f.rideS)}, wave clock ${clock(f.waveS)}${f.held === 'none' ? '' : ` (held: ${f.held})`}, phase ${f.phase}`);
+    const who = (f) => (f === null ? '' : `; ${f.bodies.map((x) => `#${x.id} ${x.body}${x.tougher ? ' tougher' : ''} ${x.form} ${x.st} ${x.far.toFixed(2)} L from the rider, bearing ${x.bearing.toFixed(0)} deg`).join(' + ')}`);
+    if (s?.firstA) withA++;
+    if (s?.firstB) withB++;
+    console.log(`${level} ${window.name} seed ${seed}: end ${end} at wave ${clock(ride.waveS ?? 0)}, ${ride.ticks} ticks`);
+    console.log(`  first Heavy Shieldbearer on the field: ${s?.firstBody ? `${said(s.firstBody)}; ${s.firstBody.body} (${s.firstBody.role}, ${s.firstBody.form})` : 'none'}`);
+    console.log(`  first REGULAR Heavy Shieldbearer on the field: ${s?.firstRegular ? `${said(s.firstRegular)}; ${s.firstRegular.body}` : 'none'}; regulars seen in the ride: ${s?.regulars.size ?? 0}`);
+    console.log(`  shoves begun: ${s?.shoves ?? 0}; card ${[...(s?.names ?? [])].join(' | ') || '-'}`);
+    console.log(`  A (tell or strike) first pair: ${said(s?.firstA ?? null)}${who(s?.firstA ?? null)}; most at once ${s?.mostA ?? 0}; pairs begun ${s?.risesA ?? 0}; ticks with a pair ${s?.ticksA ?? 0}`);
+    console.log(`  B (tell, strike or recovery) first pair: ${said(s?.firstB ?? null)}${who(s?.firstB ?? null)}; most at once ${s?.mostB ?? 0}; pairs begun ${s?.risesB ?? 0}; ticks with a pair ${s?.ticksB ?? 0}`);
+  }
+  console.log(`o2718-probe: ${plan.todo.length} rides; with a pair by A: ${withA}; by B: ${withB}; wall ${(Number(process.hrtime.bigint() - began) / 1e9).toFixed(1)} s`);
+} finally {
+  await ts.close();
+}
+```
+
+### WHAT STANDS OPEN WITH OTHERS
+
+- O1930: the before-beside-after sheet is the app's builder's; my 16 stills wait at `/tmp/k1-wb/` for his word.
+- O2437: the third screens' helper's next sight; 0 of 87 rides by me.
+- The cures: no seat told me of a run or a fault since the marks painter's (9:04 AM) and the sample mapper's line
+  (9:14 AM). The hourly mail stays ended (pr37).
+
 ## Dec 10, 2026, 9:59 AM (clock read) MT: THE HOURLY MAIL ENDED BY THE LEAD (pr37); O2437 COUNTED AGAIN BY THE FINDER'S OWN FILE, 0 of 87 rides in all; THE KEEPER'S THREE NEXT ROWS RUN ON MAIN 57b00891: the whole page check 823 PASS 0 FAIL (O1746, O1776), the way back PASS with 16 stills (O1930), the words' middle at Text 150 on the nine lines (O2132: five none, two off in the fixed look only, two off down in the file)
 
 No file of src is written and nothing of another owner's is built: runs and reads alone. Every run below ran ALONE on my
