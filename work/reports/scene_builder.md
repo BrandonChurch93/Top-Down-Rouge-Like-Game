@@ -4,6 +4,50 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE RIDER'S ITEM CARRIES gaitFrom (the lead's sc51 of Dec 9, 4:37 PM MT, R54; the keeper's row O2427) (written Dec 9, 5:59 PM MT by my clock)
+
+The head of the code is 470f5375e8d28bfed8bc707ede1f4f08c10b529b, over my 04f976f10edc9e01399bbbc4d52714f3f0900aab.
+Merged under it (474fc31a8a7, a merge): the contract builder's 3bffeddb90d06d989275c386682af85cb837a588
+(WorldItem.gaitFrom). The main under all is 988badfcc1f3260a6bc346f61221a67cef699955.
+src/data/MANIFEST.json does not move. No ride is stored; no file of replays/ moves; no rule moves.
+
+THE MAIN OF 5:57 PM IS NOT UNDER IT. Main moved to 29327d4d17f780b551a3475fda78c420125915fb (round A of
+T62) while the measure ran. Merged under this head it clashes in 2 files, neither mine; the merge was
+taken back (git merge --abort), nothing of it is committed:
+- parts/PARTS.json, the keeper's, l.378 to l.386, by_state: this branch built 248, stand-in 2051, fallback
+  11; main built 249, stand-in 2060, fallback 1. With 249, 2050, 11 laid there `npm run parts -- --check`
+  said PASS (tried on the merge's tree, then taken back).
+- work/reports/enemies_builder.md, the enemies builder's, l.3 to l.445: the entries of his d4f13ee6 line
+  (held by 25420c13) against main's entry of Dec 9, 9:19 AM MT.
+Both clashes stand already between main and the pieces under this one (1303b6ab holds the first, 25420c13
+the second). Asked: the lead, the keeper, the enemies builder.
+
+- src/scenes/level/kinds.ts: DrawItem.gaitFrom; gaitSwingSteps(): the rig's `wing.raised.swingS` (seconds)
+  in ticks, nought where the rig names none (src/world/rider/rig.json names none under this head; the key
+  comes in the knight's painter's own sha).
+- src/scenes/level/model.ts: on a step of the rules where he stands and rode the step before, or rides and
+  stood (he stands where his item's `speed` is 0; he stands before the first step): ran = the swing's ticks
+  where none was told, else the lesser of them and what has run since gaitFrom; gaitFrom = now less (the
+  swing's ticks less ran). Absent until he first sets off; absent again after reset(). Listed earlier by the
+  gate's ticks the world has stood since. Under every word of Flashing and of Reduce Motion alike.
+- tests/scenes/level/rider-gait-from.test.ts (4 tests): the count by hand beside the scene, step by step, as
+  the rig stands and with the rig's cue length laid as the swing for the test alone.
+
+PICK: the count runs in the scene's own count (the world's tick and all it has stood), so the word a picture
+carries and the word the next change counts from are one word: a swing runs on while the world stands. The
+contract names no clock for `now - gaitFrom` at the next change. To undo: the world's tick kept, what the
+world stood taken off in list() alone.
+
+MEASURED.
+- RED (da930e75d25): tests/scenes/level/rider-gait-from.test.ts, 4 of 4 fail. tsc on it: exit 0.
+- CURE (470f5375e8d): 4 of 4. tests/scenes/level, tests/world/marks, tests/world/sheets,
+  tests/world/effects, tests/app/guide-arrows-scene.test.ts, tests/tools, tests/sim/cards,
+  tests/sim/contract/world-gait-from.test.ts: 481 files, 6,517 passed, 0 failed, 5 expected fail, 4 skipped,
+  exit 0. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0. `npm run parts -- --check`: PASS.
+NOT RUN: the whole npm test; a ride; a still; anything over main 29327d4d.
+
+WHAT A PLAYER SEES: nothing new. A word on the rider's item for his painter; no drawing and no rule reads it yet.
+
 ## A SHAPE'S WORD RIDES THE ITEM; THE STORMWARD SNARES' SNARE ON THE GROUND; THE NUMBERS' CUT READS TWO RIDES (the lead's sc47 of Dec 9, 2:33 PM MT, and sc52 of 4:55 PM) (written Dec 9, 5:40 PM MT by my clock)
 
 The head of the code is fa063272b122e162146dc32205648f1e77611e48, over the taken
