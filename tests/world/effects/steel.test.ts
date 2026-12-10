@@ -138,7 +138,13 @@ describe('the death of a body by Steel', () => {
         expect(now.map(pieceOf), `${form} ${id} tick ${n}`).toEqual(before.map(pieceOf));
         now.forEach((x, k) => {
           const w = before[k]!;
-          for (const key of ['x', 'y', 'sx', 'sy', 'rot'] as const) expect(x[key], `${form} ${id} tick ${n} ${pieceOf(x)} ${key}`).toBeCloseTo(w[key], 9);
+          // Since Dec 10, 2026 the spray FALLS once it has flown apart, by the burst's whole life and not by the death
+          // (tests/world/effects/spray-fall.test.ts holds its height): the height of the spray's pieces is not read
+          // here; every other piece stands tick for tick where it stood, and the spray's place across, size and turn too.
+          for (const key of ['x', 'y', 'sx', 'sy', 'rot'] as const) {
+            if (key === 'y' && SPRAY.includes(pieceOf(x))) continue;
+            expect(x[key], `${form} ${id} tick ${n} ${pieceOf(x)} ${key}`).toBeCloseTo(w[key], 9);
+          }
           expect(x.add).toBe(w.add);
           if (FADES.includes(pieceOf(x))) expect(x.alpha, `${form} ${id} tick ${n} ${pieceOf(x)}`).toBeGreaterThanOrEqual(w.alpha - SEEN);
           else expect(x.alpha, `${form} ${id} tick ${n} ${pieceOf(x)}`).toBeCloseTo(w.alpha, 9);
