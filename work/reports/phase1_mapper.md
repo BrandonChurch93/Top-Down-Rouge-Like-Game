@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 8:09 PM MT, Dec 9: REV 224 handed in: 1765a8cf38a865cd3415cecf49ec115141702cf0
+
+- REV 224 on `agent/phase2-map`, one commit over a62b5928, `work/OWED.md` alone; pushed 8:08 PM MT, handed in 8:08 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` at 7:54 PM MT (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
+- COUNTS (MEASURED by the script that wrote the page): 1252 open rows of 2473 ids; nothing 448, the lead 376, another owner 200, not owed 105, Brandon 90, UNKNOWN 31, the data 2; 34 new (O2440 to O2473), 8 closed, 59 under another wait.
+- WHAT IT LAYS: fifty-five mails, each kept as a file and quoted: fifty-three of builders, 5:17 PM to 7:21 PM MT, and two of the lead's, pm159 (6:56 PM MT) and pm160 (7:35 PM MT).
+- PICK 1, with its reason: pm160 is taken into this rev though it came after the scope closed at 7:21 PM MT: its own line orders its eight rows into my next cut, and the page was not yet made. Every other mail after 7:21 PM MT is kept as a file for rev 225.
+- PICK 2, with its reason: eight rows close (O983, O1141, O1464, O1552, O1609, O2018, O2037, O2407) on two things together: the owner's word that the thing is done (STATED) and the sha he names under main c0a13e39 by ancestry (MEASURED by me). No test run by me for any; none bore the mark of the first ten minutes. Reason: RULE G2 closes a landed row for what its sha holds, and each owner read his own rows again and said so; the lead opens any by one line.
+- PICK 3, with its reason: a row that its owner's pick closes or leaves as built, with no sha under main and no word of the lead's, goes under not owed and stays open (22 rows): a builder's pick is named to the keeper and checked by the lead (RULE 24), so the keeper does not close on it.
+- PICK 4, with its reason: a row ruled by the lead to one owner for ONE sha in the round after B2 stands under the lead with the wait `the cut of B2`, its owner's own after: the owner may not build on it before the cut by the lead's line.
+- PICK 5, with its reason: O2428 (a guard through the Hierarch of the Host) goes from its finder, the Land 8 team, to the enemies' builder: the team's line names him and the row of `tests/tools/skips.list.ts`. O2399 goes under the lead for the play review, as O2394 is: its owner asked close-as-read or keep, and no test holds a share over its band.
+- PICK 6, with its reason: O2442 (the Marksman's straight Bolts square-ended) is laid on the boss' roles builder: the finder says the boss module's and names no builder; said to him once by mail, his to hand on.
+- PICK 7, with its reason: the mark of the first ten minutes is laid on O2458 alone (its finder's line and the lead's); O2465 and O2473 are said UNKNOWN to the lead in the hand-in and not marked: no line I hold says a first ride meets either, and land 1 is not measured for O2473.
+- A FAULT OF MINE, caught before the push: my own text of the page's section 6 named O2428 by a thing it is not (written from memory); found by reading the row, set right, the page made anew. A second mend the same way: the cause I gave for running no test named the lead's floors, and the free space (1,304 MB) is over his floor for a test run; the page now says so.
+- NOT RUN: any test, the whole npm test, tsc, the build; `npm run parts -- --check` on this rev's commit (its tree is main c0a13e39's but for three files of mine, and my one tree is of `agent/parts`).
+- SAID ONCE BY MAIL after the hand-in, each row waiting on nothing with no mail to its owner before: O2442 to the boss' roles builder; O2466 and O2428 to the enemies' builder (8:09 PM MT).
+- NOT DONE: rev 225, the mails after 7:21 PM MT (the lead's pm161 among them: B2 cut by 7:52 PM MT, so the rows of PICK 4 go to their owners there). Numbers given ahead: O2474 kept for the third screens' helper's row, O2475 given to the Land 7 team at 7:56 PM MT.
+
 ## 7:14 PM MT, Dec 9: REV 223 handed in; the eighteenth cut of LAND1 and the addenda lines of kit/PROGRESS.md handed in: a62b592836147b8b3adfebe61f1bef829d073651
 
 - REV 223, the landing rev of round A and round B1 of T62 together: 931ea0b36d95787fbc16febf851b584b5b4df105 on `agent/phase2-map`, handed in 7:04 PM MT. Its counts are on its page (MEASURED by the script that wrote it). My own list NOT RUN on it; no whole run.
