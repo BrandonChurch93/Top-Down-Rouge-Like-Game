@@ -22,6 +22,7 @@ import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
+import { layFirstHandLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -923,6 +924,12 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
   layPaint(elements);
   elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
+  // THE FIRST HAND'S LESSONS (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054; the floor
+  // reader's src/ui/binders/first-hand-lesson.ts): the plates of the lesson due on this hand, each a copy of
+  // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
+  // as carried and nowhere else (PICK H1); under the detail, which is laid last. Only on a frame that lays
+  // the open hand's own cards: through a choice the hand BEFORE it is drawn, and its lesson went with it.
+  if (laid === overlay.cards) layFirstHandLesson(elements, file, state, ui);
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.
