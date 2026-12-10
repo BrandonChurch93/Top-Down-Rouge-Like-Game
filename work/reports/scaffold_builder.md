@@ -1,5 +1,36 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 9, 2026, 10:23 PM MT: sb7, THE TWO ROWS THAT WAIT ON NOTHING: O1110 CURED (08a91835, red first), O1968 DONE AND RIDING B2
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** 08a9183545140af56507cc83b74ce2f49cfdf5db on `agent/signs-b-b319`, three commits over my last (98c359f0): a60b0637 (red), 1c4105a7 (the cure), 08a91835 (the bound of the cure, a test). `git diff --numstat 98c359f0 08a91835`: `src/app/save/saves.ts` +22 -2, `tests/app/save/hiding.test.ts` +93 -0; both mine. Main c0a13e39 is NOT merged under (the lead's disk word of 6:26 PM); the two files equalled main c0a13e39's before my cut (by blob hash), so a merge meets no line of mine.
+
+### 1. O1110 (OWED rev 227, mine by rule 24): my pick of Dec 4 had a hole, and I changed it
+
+- WHAT I FOUND TODAY, by a scratch test on 98c359f0 (not committed). A store as a page between pages left it (token, the account under the token's name, the plain name's record that is no account), opened by a page with one writer (a browser that gives no locks or no line):
+  - it read "invalid", wrote nothing, and a page between pages after it found the profile whole (wallet and ride). That half of the pick held.
+  - THE HOLE: the player's explicit reset (H9) wrote a new profile under the plain name; the next page between pages showed the profile from before the reset and wrote the record that is no account over the new one. Everything earned since the reset was gone, with no word. Delete save and a confirmed import go the same way (READ from the code, not run). My report of 3:43 PM said "the reset is the player's" and "to leave it and say so loses nothing": the second was wrong.
+- THE NEW PICK (written at the head of saves.ts and at `readStore`): where the store's token names a holder whose own name holds an account, whole or torn, the one writer goes on as that holder: it reads and writes under that holder's names and writes no token. Ground: addendum 021, rule 1, "No page reads an account under any name but the one that the store's token names"; its rule 10 asks nothing new of one writer and has no line on a store that names a holder. Where the token is of a build older than the addenda, or its holder kept no account under its name, the one writer stands on the plain name as it did.
+- WHY THIS AND NOT A REMOVAL AT THE RESET: nothing is removed, nothing is shown as unreadable that can be read, and what the one writer saves is what the next page between pages brings.
+- RED FIRST (a60b0637, tsc 0): two tests of a new describe in tests/app/save/hiding.test.ts, 2 failed: the first on `local: 'invalid'` where 'loaded' is asked, the second on the account's names left after a Delete.
+- THE CURE (1c4105a7): both green. THE BOUND (08a91835): a third test, green at its birth since it holds what did not move; its control, the cure made to follow any token that names a page: that test red (1 failed, 2 passed), put back byte for byte.
+- A page between pages runs the line it ran before: the new lines stand under `tabs === undefined` (READ from the diff).
+
+**MEASURED, niced 15, one at a time:**
+- On 08a91835: `npx tsc --noEmit -p .` exit 0; `tests/app/save` 9 files passed, 218 tests passed, 0 failed; `node tools/skips.mjs --check` PASS (no skip or todo added).
+- On 1c4105a7's tree (the same src; 08a91835 adds one test alone): `tests/app/save` 9 files, 217 passed; `tests/app` without the save folder 112 files passed, 1,679 tests passed, 1 todo, exit 0; the quick list (tests/page, tests/core, tests/engine-math, tests/no-clock, tests/scenes/level/standins, tests/tools, tests/doorways, tests/packs/save-ids, tests/packs/rules, tests/data/worked-settings-equal) 69 files passed, 1,028 passed, 3 expected fail, exit 0; `node tests/app/save/page-check.mjs` (real tabs, the browser's own storage) ALL PASS, exit 0, its 500 takings among them.
+- NOT RUN: the whole `npm test`, the build, `npm run replay`, the gate, old-build-check.mjs, hidden-page-check.mjs, frozen-tab-check.mjs.
+- STILL UNKNOWN: whether any browser a player has gives locks and a line at one launch and none at a later one on the same store. Not measurable here.
+- NOT CURED, and said: a store that could not be read at launch and answers later; Retry save there reads the plain name and answers "moved" (nothing written), as before; opening the stored profile again then follows the new pick.
+
+### 2. O1968 (OWED rev 227): done on my side, nothing more to cut
+
+- The cure is 27bc4931 (red 2f8e550f), reported at 3:43 PM; it rides B2 in the tools builder's 8d0ac5e0 (the lead's word of 6:26 PM, STATED). It is not on main c0a13e39: `src/sim/boss/bombardier-la6.ts` there is another blob than mine.
+- The one file's run the row names: J2's `tests/sim/boss/bombardier-ring-wall.test.ts` holds no `continue` and no todo any more (read on my head; the same blob at 27bc4931), and it passed in the whole of tests/sim/boss on 27bc4931 (302 files, 0 failed, 3:42 PM). The row closes when B2 lands.
+
+Free disk 3,645 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 with the lead; no gate until the lead names a head.
+
 ## Dec 9, 2026, 7:34 PM MT: THE LINED WELL ON SETTINGS (settings.172) HANDED TO G2; IT DOES NOT RIDE HIS HEAD YET, FOR A FAULT OF THE LOOK I MEASURED
 
 MANIFEST not moved (equals main c0a13e39's). Stored rides not moved (replays/, judged/).
