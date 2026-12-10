@@ -163,7 +163,8 @@ describe('Hazard.strikeBeat: which beat of its card\'s strike a mark strikes on'
     expect(places).toEqual([...places].sort((p, q) => p - q));
     // Such a mark, with its card said and no beat, does not stray; with a beat it is held as every mark is.
     const h = mark(makeFixture({}));
-    h.card = heading;
+    h.card = heading.slice(NONE, heading.indexOf('.'));
+    expect(heading.startsWith(`${h.card}. `)).toBe(true);
     expect('strikeBeat' in h).toBe(false);
     expect(strikeBeatStrays(h)).toBe(false);
   });
