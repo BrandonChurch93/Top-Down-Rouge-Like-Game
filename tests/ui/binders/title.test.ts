@@ -1,5 +1,6 @@
-// The Title's reducer and its binder that lays nothing. Every expectation is read from the data, from the
-// rules' own first ride or from the layouts as carried.
+// The Title's reducer and its binder, which lays nothing but the ride kept on the Resume card (row O2617; that
+// card, its door and its press are held by tests/ui/binders/title-resume.test.ts). Every expectation is read
+// from the data, from the rules' own first ride or from the layouts as carried.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
 import { BINDERS } from '../../../src/ui/bound';
@@ -21,12 +22,14 @@ const NONE = [].length;
 const ONE = [SCREEN].length;
 const FRESH: TitleView = { fresh: true, run: false };
 const BACK: TitleView = { fresh: false, run: false };
+/** A returning profile with a ride kept of which nothing is told: the card stands as its file composes it (row O2617). */
+const KEPT: TitleView = { fresh: false, run: true };
 const REFUSED: TitleView = { ...FRESH, trouble: STORAGE };
 /** Each profile under each banner: the views the app lays where the save is in trouble. */
 const TROUBLED: TitleView[] = BANNERS.flatMap((trouble) => [FRESH, BACK].map((view) => ({ ...view, trouble })));
 /** The moments of the folder and the view each is composed for; the ride starting is the same fresh profile, its ride begun. */
 const VIEWS: Record<string, TitleView> = {
-  first_ride: FRESH, focus_ride: FRESH, first_ride_starting: FRESH, returning_main: BACK,
+  first_ride: FRESH, focus_ride: FRESH, first_ride_starting: FRESH, returning_main: BACK, [momentOf(KEPT)]: KEPT,
   ...Object.fromEntries(TROUBLED.map((view) => [momentOf(view), view])),
 };
 /** The moments composed under a banner. */
@@ -39,7 +42,7 @@ const DEAD: Record<string, string> = {
 };
 
 describe('the binder of the Title', () => {
-  it('is found by its file and lays nothing: every file stands as composed, with a view and with none', () => {
+  it('is found by its file and lays nothing of a view that tells no ride: every file stands as composed, with its view and with none', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     expect(FILES.length).toBeGreaterThan(NONE);
     expect(Object.keys(VIEWS).sort()).toEqual([...new Set(FILES.map((f) => f.moment))].sort());
@@ -74,7 +77,8 @@ describe('the road of the Title', () => {
     expect(viewOf({ ...empty, rides: ONE, run: {} })).toEqual({ fresh: false, run: true });
     expect(momentOf(FRESH)).toBe('first_ride');
     expect(momentOf(BACK)).toBe('returning_main');
-    for (const moment of [FRESH, BACK, ...TROUBLED].map(momentOf)) expect(FILES.filter((f) => f.moment === moment)).toHaveLength(FILES.length / Object.keys(VIEWS).length);
+    expect(momentOf(KEPT)).not.toBe(momentOf(BACK));
+    for (const moment of [FRESH, BACK, KEPT, ...TROUBLED].map(momentOf)) expect(FILES.filter((f) => f.moment === moment)).toHaveLength(FILES.length / Object.keys(VIEWS).length);
   });
   it('a banner: a moment of its own on a fresh profile and on a returning one, its offers live on it and taken by the notices\' reducer, the trouble kept from view to view', () => {
     expect(BANNERS.every((b) => (TROUBLES as readonly string[]).includes(b))).toBe(true);
