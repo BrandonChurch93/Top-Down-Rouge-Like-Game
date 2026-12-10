@@ -4,6 +4,9 @@
 // Then (machine check M4): every committed replay (replays/*.json) is played twice headless, each time on
 // rules loaded afresh, and the two plays must give equal hashes at every checkpoint and at the end.
 //   --replays-only    the replays alone, with no browser      --frames-only    the frames alone
+//   --part k/n        with --replays-only: the k-th of n parts of the committed replays and no other ride
+//   --jobs n          with --replays-only: n processes of this command at once, each a part, gathered into
+//                     the one record; the lines and the record are the plain run's (tools/lib/replay-run.mjs)
 // And where asked (the mapper's row O308; kit/09-QA-GAUNTLET.md H8, "so every film frame can be drawn again"):
 // a stored ride's picture at a step of its own, drawn twice, each time in a browser launched afresh, and the
 // two files compared byte for byte; the picture of an earlier step must be another.
@@ -20,15 +23,24 @@ import { basename, relative } from 'node:path';
 import { args, at, config, mt } from './lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, record, serveDist } from './browser.mjs';
 import { windowsOf } from '../src/core/config.mjs';
-import { REPLAY_DIR, committedReplays, comparePlay, differenceWords, isRefusal, knownWords, openRules, playFile, readReplay } from './lib/replay-run.mjs';
+import {
+  REPLAY_DIR, committedReplays, comparePlay, differenceWords, gatherParts, isRefusal, jobsAsked, knownWords, openRules, partAsked, partRecord, partsOf, playFile,
+  playParts, readReplay, ridesWithSteps,
+} from './lib/replay-run.mjs';
 import { configWindows, isCommitted, rideWindow, twicePlaces, twiceVerdict, twiceWords } from './lib/views-read.mjs';
 
 /** The command's words: the ones that take a value, and the ones that are said alone. */
-const WORDS = { a: 'value', b: 'value', window: 'value', gpu: 'alone', 'replays-only': 'alone', 'frames-only': 'alone', stills: 'alone', 'stills-only': 'alone', replay: 'value', tick: 'value' };
+const WORDS = { a: 'value', b: 'value', window: 'value', gpu: 'alone', 'replays-only': 'alone', 'frames-only': 'alone', stills: 'alone', 'stills-only': 'alone', replay: 'value', tick: 'value', part: 'value', jobs: 'value' };
 const a = args();
+/** @type {{ part: number, of: number } | null} */
+let part = null;
+let jobs = 1;
 // Before anything is read, built or played: a word that is not the command's is refused.
 try {
   knownWords(a, WORDS, { tool: 'npm run determinism', head: 'tools/determinism.mjs' });
+  part = partAsked(a.part);
+  jobs = jobsAsked(a.jobs, part);
+  if ((part !== null || a.jobs !== undefined) && !a['replays-only']) throw new Error('--part and --jobs are of --replays-only: the stored rides played twice, in parts (tools/lib/replay-run.mjs).');
 } catch (e) {
   console.error(`determinism: ${e.message ?? e}`);
   process.exit(1);
@@ -46,12 +58,13 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
  * is proven, and the line says so; it is no failure of what this command proved before there were replays.
  * tools/replay.mjs, which proves nothing else, fails there.
  */
-async function replaysTwice() {
-  const files = committedReplays();
+async function replaysTwice(files = committedReplays(), of = null) {
   const results = [];
   let failed = 0;
   if (files.length === 0) {
-    console.log('determinism: NONE  replays/ and judged/ hold no committed replay: no replay was played twice, so M4 is not proven here.');
+    console.log(of === null
+      ? 'determinism: NONE  replays/ and judged/ hold no committed replay: no replay was played twice, so M4 is not proven here.'
+      : `determinism: NONE  part ${of.part} of ${of.of} holds no committed replay: this part played nothing.`);
     return { results, failed };
   }
   const plays = [];
@@ -76,17 +89,43 @@ async function replaysTwice() {
     if (error) {
       failed++;
       results.push({ file: name, equal: false, refused: isRefusal(error) ? error.name : null, error: error.message });
-      console.log(`determinism: FAIL  ${name}: ${isRefusal(error) ? `REFUSED (${error.name})` : 'not played'}: ${error.message}`);
-      return;
+    } else {
+      const same = comparePlay(second.play, first.play);
+      const equal = same.equal && first.play.hash === second.play.hash && first.play.steps === second.play.steps;
+      if (!equal) failed++;
+      // `differ`, on a ride that failed alone: the words of what differs, so a run in parts says them as its part would.
+      results.push({ file: name, equal, steps: first.play.steps, checkpoints: first.play.checkpoints.length, matched: same.matched, hashFirst: first.play.hash, hashSecond: second.play.hash, end: first.play.end, ...(equal ? {} : { differ: differenceWords({ ...same, play: second.play }) || `end hash ${first.play.hash} against ${second.play.hash}` }) });
     }
-    const same = comparePlay(second.play, first.play);
-    const equal = same.equal && first.play.hash === second.play.hash && first.play.steps === second.play.steps;
-    if (!equal) failed++;
-    results.push({ file: name, equal, steps: first.play.steps, checkpoints: first.play.checkpoints.length, matched: same.matched, hashFirst: first.play.hash, hashSecond: second.play.hash, end: first.play.end });
-    console.log(`determinism: ${equal ? 'PASS' : 'FAIL'}  ${name}: two plays of ${first.play.steps} steps ${equal ? `give ${same.matched} equal checkpoint hashes and the end hash ${first.play.hash}` : `DIFFER: ${differenceWords({ ...same, play: second.play }) || `end hash ${first.play.hash} against ${second.play.hash}`}`}`);
+    console.log(twiceLine(results.at(-1)));
   });
   return { results, failed };
 }
+
+/**
+ * The line the command says of one ride played twice, from its result as the record keeps it.
+ * @param {any} r
+ */
+function twiceLine(r) {
+  if (r.error !== undefined) return `determinism: FAIL  ${r.file}: ${r.refused ? `REFUSED (${r.refused})` : 'not played'}: ${r.error}`;
+  return `determinism: ${r.equal ? 'PASS' : 'FAIL'}  ${r.file}: two plays of ${r.steps} steps ${r.equal ? `give ${r.matched} equal checkpoint hashes and the end hash ${r.hashFirst}` : `DIFFER: ${r.differ}`}`;
+}
+
+/**
+ * Every committed replay played twice IN PARTS, at once: this command started once a part with --part k/n
+ * (never more parts than rides), each part playing its rides twice on rules loaded afresh each time, and the
+ * parts' results gathered in the list's order. The lines are the plain run's.
+ * @param {string[]} files
+ * @param {number} of
+ */
+async function replaysInParts(files, of) {
+  const records = await playParts({ tool: 'tools/determinism.mjs', words: ['--replays-only'], of, whole: REPLAYS_RECORD, say: (line) => console.error(`determinism: ${line}`) });
+  const results = gatherParts(files, records.map((r) => r.replays));
+  for (const r of results) console.log(twiceLine(r));
+  return { results, failed: results.filter((r) => !r.equal).length };
+}
+
+/** The record of the stored rides played twice, which the gate reads (tools/gate.mjs): the whole's; a part's lies beside it. */
+const REPLAYS_RECORD = 'out/work/determinism/replays.json';
 
 /** The folder of the stills drawn twice: kept where a ride fails, thrown away where it passes. */
 const STILLS_OUT = 'out/work/determinism/stills';
@@ -175,10 +214,15 @@ function stillsSaid(stills) {
 try {
   if (a['stills-only']) process.exit(stillsSaid(await stillsTwice()) ? 1 : 0);
   if (a['replays-only']) {
-    const replays = await replaysTwice();
+    const all = committedReplays();
+    const parts = Math.min(jobs, all.length);
+    const replays = parts > 1
+      ? await replaysInParts(all, parts)
+      : await replaysTwice(part === null ? all : partsOf(ridesWithSteps(all), part.of)[part.part - 1], part);
     mkdirSync(at('out/work/determinism'), { recursive: true });
-    writeFileSync(at('out/work/determinism/replays.json'), JSON.stringify(record({ made: mt(), replays: replays.results }), null, 2) + '\n');
-    if (replays.results.length) console.log(`determinism: ${replays.failed ? 'FAIL' : 'PASS'}  ${replays.results.length - replays.failed} of ${replays.results.length} committed replays equal over two plays`);
+    // A part's record lies beside the whole's and is never the whole's: the gate reads the whole's alone.
+    writeFileSync(at(part === null ? REPLAYS_RECORD : partRecord(REPLAYS_RECORD, part)), JSON.stringify(record({ made: mt(), ...(part === null ? {} : { part }), ...(parts > 1 ? { jobs: parts } : {}), replays: replays.results }), null, 2) + '\n');
+    if (replays.results.length) console.log(`determinism: ${replays.failed ? 'FAIL' : 'PASS'}  ${part === null ? '' : `part ${part.part} of ${part.of}: `}${replays.results.length - replays.failed} of ${replays.results.length} committed replays equal over two plays`);
     process.exit(replays.failed ? 1 : 0);
   }
   ensureBuilt();
