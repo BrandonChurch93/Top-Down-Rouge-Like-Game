@@ -10,7 +10,7 @@
 // the up scaled by the pose's squash, turned by the pose's lean about his ground point: regular.ts), with the share of
 // that key's own time that is gone and the radius of his shot's disk by the card; and on no other step a shape at all.
 // No number of the game is typed here.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { behaviourAttackNumber } from '../../../src/data/index';
@@ -18,6 +18,8 @@ import { FLAG } from '../../../src/world/index';
 import { frameOf, poseAt } from '../../../src/world/bodies/clip';
 import type { FrameBook, RegularBody } from '../../../src/world/bodies/regular';
 import { SHADOW_FRAME, momentOf, regularBody, regularPainter } from '../../../src/world/bodies/regular';
+import { sightOf, sightParts } from '../../../src/world/bodies/sight';
+import { PAINTED } from '../../../src/world/bodies/index';
 import { sightGlint } from '../../../src/world/effects/shots';
 import { BODY_TEST_LIMIT_MS } from './limit';
 import { withWord } from './made';
@@ -102,6 +104,18 @@ describe('THE SIGHT\'S GLINT ON THE BRIGAND CROSSBOWMAN\'S W3 (game-plan/ENEMIES
     none({ deadAt: 0 }, body.clips.death.ticks);
     // held: the ice of code lays shapes of its own (ice.ts: boxes and triangles); the glint's are diamonds and a disc
     none({ state: 'tell', until: a.times.tell, card: BOWMAN.card, flags: FLAG.stunned }, a.times.tell);
+  });
+
+  it('the sight is the part\'s own measure, read from its file and never typed: a part of his lays the glint where its own folder holds the measure, and borrows no other part\'s place', () => {
+    expect(sightOf(BOWMAN.part)).toEqual({ key: RELEASE.sight_key, forwardL: RELEASE.sight_forward_L, upL: RELEASE.sight_up_L });
+    expect(body.over).toBeDefined();
+    const his = PAINTED.filter((b) => b.id === BOWMAN.id).flatMap((b) => [{ part: b.part, elite: b.elite === true }, ...(b.further ?? []).map((f) => ({ part: f.part, elite: false }))]);
+    expect(his.map((h) => h.part).sort()).toEqual([BOWMAN.part, `${BOWMAN.part}-elite`, `${BOWMAN.part}-tougher`]);
+    // each of his parts is of pictures of its own (its quarrel's head stands elsewhere in its W3): the file of its own folder or no glint
+    const measured = his.filter((h) => existsSync(`assets-src/${h.part}/release.json`)).map((h) => h.part).sort();
+    expect(measured).toContain(BOWMAN.part);
+    expect(sightParts().filter((p) => his.some((h) => h.part === p))).toEqual(measured);
+    for (const h of his) expect(`${h.part}: ${regularBody(BOWMAN.id, h.part, h.elite).over !== undefined}`).toBe(`${h.part}: ${measured.includes(h.part)}`);
   });
 
   it('the Warhorn Herald, whose part names no sight, lays no shape through his tell', () => {

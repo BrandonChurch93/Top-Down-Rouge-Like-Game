@@ -7,11 +7,12 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
-import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
+import { APART_SHARE, clipsOf, frameOf, keyShareOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
 import { FLASH, flashFrom } from './flash';
 import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { sightOver } from './sight';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 /**
@@ -32,6 +33,20 @@ export function momentOf(item: WorldItem): Moment {
   // The contract's item carries every one of these since T34's main (src/contracts/world.ts l.150 to l.207); its
   // `state` is a plain word there and one of the four here, so that one is narrowed.
   return { id: item.id, state: item.state as Moment['state'], until: item.until, card: item.card, since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt };
+}
+
+/**
+ * WHAT THE PAINTER TELLS A BODY'S OWN `over` OF THE KEY IT HAS JUST LAID: the key's name in its part (`windup-3`), the
+ * share of that key's own time that is gone (clip.ts, keyShareOf), the scale the body is drawn at over its keys' own
+ * size, and `at`: where a point of the key's own space stands in the picture, L forward along the key's facing and
+ * up from its ground point, laid as the key is laid (mirrored by the facing, the up scaled by the pose's squash,
+ * turned by the pose's lean about the ground point, lifted with a Flier).
+ */
+export interface Laid {
+  readonly frame: string;
+  readonly share: number;
+  readonly scale: number;
+  readonly at: (forwardL: number, upL: number) => readonly [number, number];
 }
 
 export interface RegularBody {
@@ -59,6 +74,15 @@ export interface RegularBody {
    * its act) and mirrored where that way leads left (`headingOf`). Absent: it faces by the item's `facing`.
    */
   readonly turned?: boolean;
+  /**
+   * What is laid over the body's key by code, after its pictures and its hit and under its ice: the sight's glint of
+   * a body whose part names a sight (sight.ts; the lead's ruling bod166 of Dec 10, 2026, 1:40 AM MT, as the
+   * Quarrelmaster's body lays the crank's glint: big/quarrelmaster.ts, `over`). Absent: nothing.
+   * PICK (game-plan/ENEMIES-behaviours.md l.246 names the glint on the wind-up alone; GAME-PLAN-systems.md l.175,
+   * Freeze: a held body is still): it is not called for a body the ice holds, nor for a dead one. A glint that stood
+   * on a body held for a Phial's whole Freeze would be read as a shot about to come.
+   */
+  readonly over?: (item: WorldItem, sink: WorldSink, laid: Laid) => void;
 }
 
 /**
@@ -117,7 +141,8 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true)
     : body.sweep !== undefined ? sweepClipsOf(body)
     : clipsOf(body, body.flier ? flierClipTable() : body.heavy ? heavyClipTable() : regularClipTable());
-  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran, ...(body.sweep !== undefined ? { turned: true } : {}) };
+  const over = sightOver(part);
+  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran, ...(body.sweep !== undefined ? { turned: true } : {}), ...(over !== undefined ? { over } : {}) };
 }
 
 /** A colour between two (colour.ts): named here too, where its first readers found it. */
@@ -380,6 +405,15 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         const since = item.hitAt;
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', gx, iy, tint.rgb, tint.alpha * alpha);
       }
+    }
+    // THE BODY'S OWN SHAPES OVER ITS KEY (RegularBody.over: the sight's glint, sight.ts), over the body and its hit.
+    if (body.over !== undefined && !frozen && item.deadAt === undefined) {
+      const cos = Math.cos(rot), sin = Math.sin(rot), tall = 1 + pose.squash;
+      const at = (forwardL: number, upL: number): readonly [number, number] => {
+        const lx = facing * forwardL * scale, ly = -upL * tall * scale;
+        return [gx + lx * cos - ly * sin, iy + lx * sin + ly * cos];
+      };
+      body.over(item, sink, { frame: key, share: keyShareOf(body.clips, item.card, pose), scale, at });
     }
     // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in.
     // Every body tells its box, so that the scene's item after it (`frozen`; `thawed`, whose ice falls round
