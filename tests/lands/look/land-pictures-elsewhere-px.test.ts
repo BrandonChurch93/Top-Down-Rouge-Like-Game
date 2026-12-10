@@ -42,11 +42,26 @@
 // row); the layouts of the packs' screen (src/packs/layouts), which the walk of the carried files does not
 // reach; windows other than the four judged.
 //
+// O2803'S MEASURE, THE LAST CLAUSE (the lead's row of Dec 10, 2026, 1:42 PM MT, sm42): "first say where the
+// layouts name them, file and line. Then a table from your places: per screen and window the px at which a lands
+// picture is drawn there, how many are held at once, and the bytes loaded (w x h x 4) if each were cut at that px
+// from the 1672 x 941 originals, none over the datas shipped_picture_side_max_px ... No look judged, no picture
+// cut by you." WHERE: the carried layouts, src/ui/layouts/<screen>/<file>.json, each place's own line printed for
+// the first file of each screen (src/data/ui holds none of them). THE ORIGINAL is the largest picture of a land
+// this tree holds, read from its row, not typed. TWO CUTS are counted, PICK (mine, rule 24; the row says "cut at
+// that px" and not which): THE WHOLE PICTURE made as small as the largest place of that land on the screen draws
+// it (the page's fit then cuts it as now; one file serves every place of the land that draws it no larger), and
+// THE BOX ALONE (what is seen, a cut of that window and place alone). Either is brought under the data's largest
+// side with its shape kept. HELD AT ONCE is counted in one carried file, the fullest of the screen in that
+// window: its places, the lands they show, and one picture a land (the whole) or a place (the box). The carried
+// files are samples: the bound page shows the ride's own lands in the same places (NOT held here). A place drawn
+// LARGER than the original holds is said so; the cut is then of more px than the original has.
+//
 // No number of the game is typed: lands, rows, sizes, boxes, crops, marks, windows and Text sizes are read. No
 // file of the kit's or of src is touched by this file.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { levels } from '../../../src/data/index';
+import { levels, settingNumber } from '../../../src/data/index';
 import { each } from '../../../src/ui/bind';
 import type { Item } from '../../../src/ui/compose';
 import { COMMITTED } from '../../../src/ui/kit-register';
@@ -72,6 +87,12 @@ const PICTURES_AT = 'public/assets/pictures/';
 const KIT_AT = 'public/assets/ui/';
 const NAMED = 'picture.';
 const BINDERS_AT = 'src/ui/binders/';
+/** The carried layouts, from the repo's root, and the data's largest side of a shipped picture (addendum 028), read by name. */
+const LAYOUTS_AT = 'src/ui/layouts/';
+const SIDE_MAX = 'shipped_picture_side_max_px';
+/** The bytes of one px of a decoded picture (red, green, blue and its alpha), and of a mebibyte for the print. */
+const RGBA = 4;
+const MIB = 1024 * 1024;
 const COVER = 'cover';
 const CONTAIN = 'contain';
 const NONE = 0;
@@ -231,5 +252,57 @@ describe(`${ROW}: a land's picture where a carried file names it and it is not t
     }
     console.log(`${ROW}, MEASURED (the px of each family's judged window; ${r.places.length} places; drawn larger than the picture holds: ${[...over].map(([key, n]) => `a ${key} in ${n}`).join(', ')}, counted over every window and Text size):\n${lines.join('\n')}`);
     expect(r.held.length).toBeGreaterThan(NONE);
+  }, WALK_MS);
+
+  it('O2803\'s measure: prints where the layouts name the pictures and, by screen and window, the px a land\'s picture is drawn at, how many are held at once and the bytes of them cut at that px from the largest picture of a land the tree holds, no side over the data\'s largest side of a shipped picture', () => {
+    const r = read();
+    const cap = settingNumber(SIDE_MAX);
+    const from = [...r.held].sort((a, b) => b.width * b.height - a.width * a.height)[NONE]!;
+    const landOf = (p: Place): string => LANDS.find((land) => p.picture.slice(CACHED.length).startsWith(land))!;
+    /** A cut of w by h px in whole px, brought under the cap with its shape kept. */
+    const under = (w: number, h: number): { w: number; h: number; capped: boolean } => {
+      const f = Math.min(ONE, cap / Math.max(w, h));
+      return { w: Math.max(ONE, Math.round(w * f)), h: Math.max(ONE, Math.round(h * f)), capped: f < ONE };
+    };
+    const bytes = (cut: { w: number; h: number }): number => cut.w * cut.h * RGBA;
+    const told2 = (n: number): string => `${n.toLocaleString('en-US')} bytes (${(n / MIB).toFixed(1)} MiB)`;
+    const lines: string[] = [];
+    // WHERE THE LAYOUTS NAME THEM: the first carried file of each screen, each place's own line.
+    for (const screen of SCREENS) {
+      const on = r.places.filter((p) => p.screen === screen);
+      const files = [...new Set(on.map((p) => p.name))].sort();
+      const first = files[NONE]!;
+      const text = readFileSync(here(`${LAYOUTS_AT}${screen}/${first}`), 'utf8').split('\n');
+      const at = text.flatMap((line, i) => (line.includes(`"${CACHED}`) && LANDS.some((land) => line.includes(`"${CACHED}${land}`)) ? [`l.${i + ONE} ${line.trim().replace(/,$/, '')}`] : []));
+      expect(at.length, `${screen}/${first}`).toBeGreaterThan(NONE);
+      lines.push(`WHERE, ${screen}: ${files.length} files of ${LAYOUTS_AT}${screen}/ name ${on.length} places; the first, ${LAYOUTS_AT}${screen}/${first}: ${at.join('; ')}`);
+    }
+    lines.push(`THE TABLE (the original: ${from.land}, ${from.width} x ${from.height} px, ${from.file}; no side over ${SIDE_MAX}, ${cap} px; bytes are width x height x ${RGBA}):`);
+    let most = NONE;
+    for (const screen of SCREENS) for (const family of FAMILIES) {
+      const ref = referenceSize(family);
+      const on = r.places.filter((p) => p.screen === screen && p.family === family);
+      const all = on.map((p) => ({ p, d: drawn(p, from.width, from.height) })).sort((a, b) => a.d.scale - b.d.scale);
+      const [lo, hi] = [all[NONE]!, all[all.length - ONE]!];
+      for (const one of all) expect(Number.isFinite(one.d.scale) && one.d.scale > NONE, `${screen}/${one.p.name}`).toBe(true);
+      // One carried file is one screen as it stands at once.
+      const files = [...new Set(on.map((p) => p.name))].map((name) => {
+        const mine = all.filter((one) => one.p.name === name);
+        const lands = [...new Set(mine.map((one) => landOf(one.p)))];
+        const whole = lands.map((land) => { const big = mine.filter((one) => landOf(one.p) === land).at(-ONE)!; return bytes(under(big.d.width, big.d.height)); }).reduce((sum, n) => sum + n, NONE);
+        const boxes = [...new Set(mine.map((one) => { const cut = under(one.p.width, one.p.height); return `${landOf(one.p)}|${cut.w}|${cut.h}`; }))].map((key) => { const [, w, h] = key.split('|'); return bytes({ w: Number(w), h: Number(h) }); }).reduce((sum, n) => sum + n, NONE);
+        return { name, places: mine.length, lands: lands.length, whole, boxes };
+      }).sort((a, b) => a.whole - b.whole || a.boxes - b.boxes);
+      const full = files.at(-ONE)!;
+      const cutHi = under(hi.d.width, hi.d.height);
+      const boxHi = [...on].sort((a, b) => a.width * a.height - b.width * b.height).at(-ONE)!;
+      const cutBox = under(boxHi.width, boxHi.height);
+      for (const cut of [cutHi, cutBox]) expect(Math.max(cut.w, cut.h), `${screen} on the ${family}`).toBeLessThanOrEqual(cap);
+      most = Math.max(most, full.whole);
+      const larger = all.filter((one) => one.d.scale > ONE).length;
+      lines.push(`${screen} | ${family}, ${ref.width * ref.pxPerPt} x ${ref.height * ref.pxPerPt} px | the whole picture drawn at the most ${px(hi.d.width)} x ${px(hi.d.height)} px (${share(hi.d.scale)} of the original's px${hi.d.scale > ONE ? ', LARGER than it holds' : ''}), the least ${px(lo.d.width)} x ${px(lo.d.height)} px; larger than the original in ${larger} of ${all.length} places | cut at the most: ${cutHi.w} x ${cutHi.h} px${cutHi.capped ? ' (brought under the largest side)' : ''}, ${told2(bytes(cutHi))} | the largest box alone ${cutBox.w} x ${cutBox.h} px, ${told2(bytes(cutBox))} | held at once in the fullest file (${full.name}): ${full.places} places of ${full.lands} lands; whole pictures ${told2(full.whole)}; boxes alone ${told2(full.boxes)}`);
+    }
+    expect(most).toBeGreaterThan(NONE);
+    console.log(`O2803 (the measure; the lead's sm42), MEASURED on the carried layouts, no picture cut and no look judged:\n${lines.join('\n')}`);
   }, WALK_MS);
 });
