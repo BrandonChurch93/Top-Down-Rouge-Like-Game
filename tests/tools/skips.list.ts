@@ -289,6 +289,12 @@
 // tests/lands/la3/queen-call-ride.test.ts, 1; the keeper's row O2447). The owner of the cure takes mark and row
 // out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the tools' builder, lent to the knight's painter by the keeper's pairing of 11:33 AM MT,
+// the lead's pm186; by the rule above, TO ADD A SKIP; written here, over the note below and not under it, so
+// that it meets no other hand's note of today at a join): 1 place new, the fails EXPECTED FAIL O2758 of
+// tests/tools/keys-laid.test.ts. The one place stands for 7 tests, a key each of Castellan Vane's part that no
+// ride of the kept record tools/keys-laid/body-la1-castellan-vane.json lays, named in the file's `OWED`.
+//
 // ADDED (Dec 10, 2026, the land rules' builder, sample_mapper, at the join of round C, trial/t63-join 01ed7086,
 // by the landing builder's ask of 2:57 AM MT and the lead's rule R47): 3 places new, all `it.fails` of
 // tests/sim/enemies/land-rule-measures-by-name.test.ts, EXPECTED FAIL O2597 (the keeper's row, his mail of
@@ -296,11 +302,6 @@
 // and the hands of the two land rules still read them off the cards' raw words (src/sim/enemies/glamour.ts,
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
-//
-// ADDED (Dec 10, 2026, the tools' builder, lent to the knight's painter by the keeper's pairing of 11:33 AM MT,
-// the lead's pm186; by the rule above, TO ADD A SKIP): 1 place new, the fails EXPECTED FAIL O2758 of
-// tests/tools/keys-laid.test.ts. The one place stands for 7 tests, a key each of Castellan Vane's part that no
-// ride of the kept record tools/keys-laid/body-la1-castellan-vane.json lays, named in the file's `OWED`.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
