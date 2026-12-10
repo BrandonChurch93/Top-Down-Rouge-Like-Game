@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Iron Juggernaut killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, keys of the branch on main 988badfc - 3702x924.jpg",
+ "bytes": 638557,
+ "sha256": "2ab9473ce76c5ff678bbb6aa3c8cd0c4eecd92b80a7f56c64e3dfdf8d53f8ddb",
+ "madeFrom": "keys of the branch on main 988badfc",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-2",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-2": 324,
+  "death-1": 418,
+  "death-2": 261,
+  "death-3": 204
+ },
+ "shareOfTheOpening": {
+  "open-2": 1.0,
+  "death-1": 1.29,
+  "death-2": 0.81,
+  "death-3": 0.63
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-2",
+    "open-2",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-2": "35b5e0714b0d6c7a243331d7e0bed1c803ae1ebf846f3e8d85c644032cf5820d",
+  "death-1": "a0bf9762959ef44fab69e95d7334965e2e23e83e85e7046af9adef6eacfab6ac",
+  "death-2": "f82e85e74c0ab74ef3528860d70916ab6ab9f74e865b7fdde795ae1d82fdc812",
+  "death-3": "9765b5265d3af1ba5be4ec811a9b8495e034d1d836e4f6205ca5b1c86120e43b"
+ }
+}

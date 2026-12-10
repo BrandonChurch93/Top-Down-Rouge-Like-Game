@@ -1,0 +1,219 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Ash Thrall every attack as the dev page draws it, the games still and the painters cells at 300 percent of the wide window, keys of the branch on main 988badfc - 5334x3925.jpg",
+ "bytes": 2488536,
+ "sha256": "7af396c524b89c9916cca519e22ced0493411af2c4b67b371c0f3d7afba07050",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "replay": "out/work/giants/rides/la6-2-all-seed-20261202-wide.json",
+ "moment": [
+  "tell",
+  "hook",
+  "0.5"
+ ],
+ "nth": 0,
+ "seen": {
+  "nth": 0,
+  "misses": [],
+  "covered": false,
+  "looked": [
+   {
+    "nth": 0,
+    "step": 18666,
+    "tick": 18386,
+    "attack": "hook",
+    "misses": [],
+    "covered": false
+   }
+  ]
+ },
+ "still": {
+  "step": 18666,
+  "tick": 18386,
+  "phase": "tell",
+  "attack": "hook",
+  "width": 1920,
+  "height": 1080,
+  "pxPerL": 64.91815476190476,
+  "sha256": "320a1f72e9bdfb0a3460a36d02d9e2249d5fe04c849bd23ee557910b900bd9b8"
+ },
+ "stillPart": [
+  168,
+  355,
+  1350,
+  380
+ ],
+ "strip": {
+  "width": 2032,
+  "height": 661,
+  "zoom": 1,
+  "perRow": 8,
+  "cellW": 253.89459211460192,
+  "cellH": 165.16204278273807,
+  "sha256": "694cba2cf8886a8dd4677577287ca6e45839249a85ffe04169f50dbe9bb7e1e9"
+ },
+ "eachPixelTimes": 3,
+ "rows": [
+  {
+   "row": "Giant Hook, inherited giant Swarmer move",
+   "cells": [
+    {
+     "label": "Giant Hook, inherited giant Swarmer move, tell 1",
+     "frame": "body-la6-giant-ash-thrall/hook-tell-1"
+    },
+    {
+     "label": "Giant Hook, inherited giant Swarmer move, tell 2",
+     "frame": "body-la6-giant-ash-thrall/hook-tell-2"
+    },
+    {
+     "label": "Giant Hook, inherited giant Swarmer move, tell 3",
+     "frame": "body-la6-giant-ash-thrall/hook-tell-3"
+    },
+    {
+     "label": "Giant Hook, inherited giant Swarmer move, strike 1",
+     "frame": "body-la6-giant-ash-thrall/hook-strike-1"
+    },
+    {
+     "label": "Giant Hook, inherited giant Swarmer move, recovery 1",
+     "frame": "body-la6-giant-ash-thrall/hook-recovery-1"
+    },
+    {
+     "label": "Giant Hook, inherited giant Swarmer move, recovery 2",
+     "frame": "body-la6-giant-ash-thrall/hook-recovery-2"
+    },
+    {
+     "label": "Giant Hook, inherited giant Swarmer move, recovery 3",
+     "frame": "body-la6-giant-ash-thrall/hook-recovery-3"
+    }
+   ]
+  },
+  {
+   "row": "G1",
+   "cells": [
+    {
+     "label": "G1, tell 1",
+     "frame": "body-la6-giant-ash-thrall/cry-tell-1"
+    },
+    {
+     "label": "G1, tell 2",
+     "frame": "body-la6-giant-ash-thrall/cry-tell-2"
+    },
+    {
+     "label": "G1, tell 3",
+     "frame": "body-la6-giant-ash-thrall/cry-tell-3"
+    },
+    {
+     "label": "G1, strike 1",
+     "frame": "body-la6-giant-ash-thrall/cry-strike-1"
+    },
+    {
+     "label": "G1, recovery 1",
+     "frame": "body-la6-giant-ash-thrall/cry-recovery-1"
+    },
+    {
+     "label": "G1, recovery 2",
+     "frame": "body-la6-giant-ash-thrall/cry-recovery-2"
+    },
+    {
+     "label": "G1, recovery 3",
+     "frame": "body-la6-giant-ash-thrall/cry-recovery-3"
+    }
+   ]
+  },
+  {
+   "row": "the opening, the flinch and the fall",
+   "cells": [
+    {
+     "label": "opening",
+     "frame": "body-la6-giant-ash-thrall/open-2"
+    },
+    {
+     "label": "flinch 1",
+     "frame": "body-la6-giant-ash-thrall/flinch-1"
+    },
+    {
+     "label": "flinch 2",
+     "frame": "body-la6-giant-ash-thrall/flinch-2"
+    },
+    {
+     "label": "death 1",
+     "frame": "body-la6-giant-ash-thrall/death-1"
+    },
+    {
+     "label": "death 2",
+     "frame": "body-la6-giant-ash-thrall/death-2"
+    },
+    {
+     "label": "death 3",
+     "frame": "body-la6-giant-ash-thrall/death-3"
+    },
+    {
+     "label": "death, fading",
+     "frame": "body-la6-giant-ash-thrall/death-3"
+    }
+   ]
+  }
+ ],
+ "meanInk": [
+  {
+   "key": "open-2",
+   "rgb": [
+    73,
+    56,
+    48
+   ],
+   "warmOf100": 20,
+   "pixels": 99419
+  },
+  {
+   "key": "flinch-1",
+   "rgb": [
+    71,
+    54,
+    47
+   ],
+   "warmOf100": 21,
+   "pixels": 116860
+  },
+  {
+   "key": "flinch-2",
+   "rgb": [
+    75,
+    58,
+    50
+   ],
+   "warmOf100": 23,
+   "pixels": 132242
+  },
+  {
+   "key": "death-1",
+   "rgb": [
+    74,
+    57,
+    48
+   ],
+   "warmOf100": 23,
+   "pixels": 92461
+  },
+  {
+   "key": "death-2",
+   "rgb": [
+    68,
+    52,
+    45
+   ],
+   "warmOf100": 20,
+   "pixels": 81574
+  },
+  {
+   "key": "death-3",
+   "rgb": [
+    68,
+    53,
+    46
+   ],
+   "warmOf100": 17,
+   "pixels": 55659
+  }
+ ],
+ "warmIsRedOverBlueBy": 40,
+ "factsSha256": "73695022321b1659a5de33d4f3dc879012364b2c12d30e687218fa67f24b6208"
+}

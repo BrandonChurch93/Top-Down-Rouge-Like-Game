@@ -1,7 +1,8 @@
 // A giant of the Telegraphed Charger (game-plan/ENEMIES-bosses.md, the giants' table and card G3): the Giant
 // Battering Rammer of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.211 to l.222; the approved picture is
 // EN3's rammer, bottom right), the Giant Glacial Ram of land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.198 to
-// l.210) and the Giant Dawn Lancer of land 8 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.236 to l.249). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// l.210), the Giant Iron Juggernaut of land 6 (game-plan/boss-cards/LA6-ashen-citadel.md l.197 to l.209) and the
+// Giant Dawn Lancer of land 8 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.236 to l.249). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -15,7 +16,43 @@ import { bigTimes, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLa
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const GIANT_RAMMER_PART: PartName = 'body-la1-giant-battering-rammer';
 export const GIANT_RAM_PART: PartName = 'body-la5-giant-glacial-ram';
+export const GIANT_JUGGERNAUT_PART: PartName = 'body-la6-giant-iron-juggernaut';
 export const GIANT_LANCER_PART: PartName = 'body-la8-giant-dawn-lancer';
+
+/**
+ * THE FALL OUT OF AN OPENING (./big.ts, BigClips.openFall): the bodies of this file that are DOWN in their opening
+ * and stood up by death-1, and the key each one's fall begins on where it died in its opening (`death-<n>`).
+ * RULED by the lead on Dec 9, 2026, 7:58 PM MT on the body's own sheet (assets-src/<part>/proof/, KNEE-FALL.json):
+ * "The Giant Hellhound and the Giant Iron Juggernaut begin the fall out of an opening at death-2 (death-1 stands
+ * each of them up ...)". No other body of this file is named: the Battering Rammer, the Glacial Ram and the Dawn
+ * Lancer fall from their first key, as every death.
+ * The key stands through the ticks of the keys before it and its own; the fall takes the ticks it took. A death
+ * with no bit `open` on the dead item is the death of before. To undo a body: its line here.
+ */
+const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_JUGGERNAUT_PART, 2],
+]);
+
+/**
+ * THE RECOVERY INTO THE OPENING (./big.ts, BigClips.openInto): the bodies of this file whose added attack's recovery
+ * brings them up before the opening lays them low again, and how many keys of that recovery each lays BEFORE its
+ * opening; the keys left out show as the opening closes. The counts are my pick from each body's own rows of the
+ * sheets of Dec 10, 2026 (assets-src/body-la1-giant-boar-raider/proof/, INTO-WAYS-1-4.json, INTO-WAYS-5-6.json, INTO-WAYS-7-8.json).
+ * RULED by the lead on Dec 10, 2026, 1:08 AM MT on those sheets: "RULED: ROAD C FOR EVERY GIANT, WITH YOUR OWN COUNTS:
+ * keeping two: Boar Raider, Battering Rammer, Sandstone Golem, Snow Stalker, Glacial Ram, Hellhound, Blackthorn
+ * Knight, Marble Acolyte, Dawn Lancer; keeping one: Frost Draugr, Ash Thrall, Iron Juggernaut, Gloam Hound; as built:
+ * Gargoyle Hound, Sand Skitterer, Jackal Raider, Redcap Cutthroat, Brazen Eye Wheel. The giants of lands 2 and 3 are
+ * not drawn now (held by pipeline/art/held.json): YES. A working look under the guard, not called finished."
+ * Every body of this file is named. The Battering Rammer and the Dawn Lancer by my eye where the sheet's measure
+ * picked otherwise (the sheets' own words under their rows).
+ * To undo a body: its line here.
+ */
+const INTO_OPENING: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_RAMMER_PART, 2],
+  [GIANT_RAM_PART, 2],
+  [GIANT_LANCER_PART, 2],
+  [GIANT_JUGGERNAUT_PART, 1],
+]);
 
 /** The names the boss module gives a giant Charger's two attacks and the state its Wall Breaker ends in (src/sim/boss/index.ts). */
 const RAM = 'ram';
@@ -49,6 +86,8 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     flinch: even(n('flinch'), times.flinch),
     openKeys: n('open'),
     deathKeys: n('death'),
+    openFall: OPEN_FALL.get(part),
+    openInto: INTO_OPENING.get(part),
     attacks: [cardAttack(RAM, 'ram', g.ram, n, times), breaker],
     own: {
       [SLAM]: { prefix: 'breaker-strike', clip: held(ticksOf(g.wallbreaker.ringS)), keys: [n('breaker-strike') - 1] },
