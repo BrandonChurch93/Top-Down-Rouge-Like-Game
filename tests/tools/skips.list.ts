@@ -62,6 +62,11 @@
 // the roster's order; tests/lands/la3/first-meetings.test.ts, 2). The owner of the cure takes mark and row out
 // in the sha of the cure.
 //
+// ADDED (Dec 9, 2026, the team of Land 3, by the same rule R47): 1 place new, the expected fail of Land 3's
+// difference D4 (the Mosquito Queen's called Plague Mosquitoes attack in her Feeding Reach;
+// tests/lands/la3/queen-call-ride.test.ts, 1; the keeper's row O2447). The owner of the cure takes mark and row
+// out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -80,6 +85,7 @@ export const KEPT = [
   { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\") in the real loop: the first role of the cell arrives before the second', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
   { file: 'tests/lands/la3/giant-leech-bile.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-bosses.md l.612; the cure is enemies_builder\'s): a completed ${CUT} leaves the regular\'s pool: one at least over the ride', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the giant\'s pool of Lingering Bile (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-bosses.md l.612): Land 3\'s difference D1, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
   { file: 'tests/lands/la3/giant-leech-bile.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-behaviours.md l.548 to l.557; the cure is enemies_builder\'s): the giant\'s pool is the unscaled rule\'s: its ring, its tell, its live time, one Graze', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the giant\'s pool of Lingering Bile (game-plan/boss-cards/LA3-blighted-mire.md l.200, ENEMIES-bosses.md l.612): Land 3\'s difference D1, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
+  { file: 'tests/lands/la3/queen-call-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA3-blighted-mire.md l.96, l.116; the cure is boss_roles_builder\'s, the Skylord\'s role): no attack of a called helper is told or stands on a tick of a Feeding Reach', owner: 'boss_roles_builder', lifts: 'the keeper\'s row O2447: the cure of the Skylord\'s role, which holds its helpers back from no attack in a beat of its signature (src/sim/boss/skylord.ts with src/sim/boss/skylord-la3.ts; game-plan/boss-cards/LA3-blighted-mire.md l.96, l.116): Land 3\'s difference D4, work/reports/land-3.md' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
