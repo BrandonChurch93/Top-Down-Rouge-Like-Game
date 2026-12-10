@@ -3,6 +3,89 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 17: THE FIRST LOOP TO THE TICK, THE BONUS ON EVERY WAY, AND A MEND (Dec 9, 2026; written 8:17 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. Keeper's number since piece
+16: row P (the Heavy's third place that tells nothing) is O2476.
+
+### A MEND TO PIECE 16, said first
+
+- In 64cc41fc the added attack's own time was counted for every giant as tell, strike and recovery. For the
+  Pounce Chain that is wrong: card G2's Timeline (l.641) is the first lane's tell, three lunges, the crouch
+  between two, the recovery: 186 ticks, not the 132 the sha counted (STATED: the boss code counts it so too,
+  `src/sim/boss/index.ts`, `slotTicks`, read not edited). No ride met the Hound's knight beyond 6 L, so no
+  test of 64cc41fc passed or failed by the wrong number; it would have judged such a place wrongly had one
+  been met. Mended here: the time is a row of each giant (`addedSlot`), printed under `LA7_SAY` (120, 186,
+  168). STILL NOT MEASURED on a ride: the Hound's 186 (none goes beyond 6 L). My fault: a number read off
+  a rule and not off the card.
+
+### What the sha holds
+
+- `tests/lands/la7/giant-loop.test.ts` grows from 118 tests to 130, all pass, no expected fail, no new row
+  in `tests/tools/skips.list.ts`.
+- THE FIRST LOOP (game-plan/LEAD-RULINGS.md l.165, LR108: "The ring locks, the entry plays, and the first
+  full tell starts when the last entry key's 0.25 s ends (... 0.75 s for a giant)"): the entry's time is
+  read of the kit (`G.entryS`); on all three ways no tell comes before the entry's end; on FAR and ROUND
+  the first loop begins at the entry's end, so the holds of pieces 14 and 16 (two passed slots; the third
+  place) now take the first loop as well, to the tick.
+- THE BONUS (l.142, `open_bonus_giant`; piece 15) is asked on FAR and ROUND as on NEAR: one function for
+  the three ways.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-loop.test.ts` | 130 passed, 14.87 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 12 files, 386 passed, 2 expected fail (D1, D2), 97.68 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites, 1 | the entry made one tick longer in the file, the file run, the file put back | 6 failed, 124 passed |
+| the test bites, 2 | the bonus doubled in the file, the file run, the file put back (`cmp` same) | 18 failed, 112 passed |
+
+NO RED FIRST: the tests passed at their first run; the two bites stand for it. The bites were run one
+line of a comment before the handed file (a plan line's number mended); the five rows above are of the
+handed file itself.
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`)
+
+- THE ENTRY is 45 ticks. The first tell after the ring's lock: NEAR 49, 50, 48, 46, 46 and 45 ticks (the
+  Heavy of seed 20261203 on the entry's last tick itself; the others once the knight is in reach).
+- THE FIRST LOOP'S PASSED SLOTS: the Warcry Rally told 297 ticks after the lock on two rides (Swarmer FAR
+  seed 20261203, ROUND seed 20261202): the entry and twice the Hook's slot and the rest (45 and 252).
+- THE THIRD PLACE, now 42 loops read of 48 (six stood under a freeze): 32 told the added attack on the
+  place's first tick, 7 the inherited move on it, 3 told nothing (the Heavy ROUND: loops 1 and 3 of seed
+  20261203, loop 2 of 20261202; piece 16 read the first of them and did not judge it; it is judged now:
+  the knight 4.73 L off on the first tick, the opening on tick 168 for 120).
+- THE BONUS, blows in the openings' own time, four loops a ride:
+
+| Way | Judged | Of them critical | Not judged (Blight Curse's returns, burns of several amounts, no plain blow) |
+| --- | --- | --- | --- |
+| NEAR | 304 | 14 | 195 |
+| FAR | 350 | 10 | 185 |
+| ROUND | 98 | 1 | 159 |
+
+  Each of the 752 is its weapon's plain amount and half again. The fewest judged in a ride: 3 (Swarmer
+  ROUND, seed 20261203): the rider who only rides away still lands blows in every ride's openings.
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file)
+
+- The first loop begins on the tick the ring's lock is read plus the entry's time. MEASURED to hold to the
+  tick on every first loop read (8 of 12; four under a freeze).
+- The Pounce Chain's own time by card G2's Timeline (above). To undo: one row of the giant's.
+- "Such blows are met" is asked of every ride of the three ways (it held: 3 at the least).
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT MEASURED on a ride: the Pounce Chain's far slot (186 ticks), no knight of mine goes beyond 6 L.
+- NOT DONE: a second Slam ridden round behind; a knight who turns while riding.
+- UNKNOWN: which weapon of the bed's freezes.
+- Parked as before: D1 (O2359), D2 (the lords' 915f2457, not taken yet), the lure and runner todos, O1380
+  step 3, E3 and E4, the wide window, the open cue (O2473), O2435, O2475 (ruled: stands as built), O2476,
+  the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 16: THE KNIGHT WHO ONLY RIDES AWAY, AND THE THIRD PLACE (Dec 9, 2026; written 8:06 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
