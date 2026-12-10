@@ -22,9 +22,11 @@
 //      own laying, src/ui/kit-register.ts `lay`); that the painter then gives every pixel that colour is held
 //      by tests/ui/paint-ink.test.ts, not again here.
 //   4. THE KIT'S RULE of a picture drawn soft (pipeline/art/ui_kit.trim.mjs): on the computer and the iPad none
-//      is drawn larger than it is cut. THE CLAUSE THAT FAILS TODAY (an expected fail, counted in
-//      tests/tools/skips.list.ts): on both phones every one is. A measure and no look; the kit's own table
-//      lists the three files (assets-src/ui-kit/BASE-TABLE.md).
+//      is drawn larger than it is cut. THE CLAUSE THAT FAILED UNTIL ITS CURE (an expected fail under the kit's
+//      builder until his cure, the three icons and their light copies made larger by code of the record's own
+//      picture; the mark and its row of tests/tools/skips.list.ts are taken out in this sha, which rides only
+//      where that cure lies): on both phones every one was. A measure and no look; the kit's own table listed
+//      the three files (assets-src/ui-kit/BASE-TABLE.md).
 // PRINTED, not held (the look, Brandon's eye by the lead's ruling): the colour of the dead label beside the
 // icon, the icon's ink, and the strength the icon is drawn at.
 //
@@ -187,21 +189,18 @@ describe(`the light icon on a spent or dim tool of the hand (the look sample's l
     expect(faults).toEqual([]);
   }, WALK_MS);
 
-  // EXPECTED FAIL (the form the lead ordered of the land badges, Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot
-  // ride in a round ... make it an expected fail with a row in the list of skips under the kit builder"). MEASURED: on
-  // both phones every light icon of the hand is drawn larger than the tool's picture is cut. NO NEW FINDING: the kit's
-  // own table lists the three files as drawn over their cut in a judged window (assets-src/ui-kit/BASE-TABLE.md, the
-  // rows of kit/icon.reroll.png, kit/icon.banish.png, kit/icon.hold.png, STATED there by the kit's script); the
-  // keeper's row O1401 is that list. PICK (mine, rule 24; no line of the plan): the same rule as the land badges of
-  // the row O2051, so the sample's line has a measure that turns when the cure lands. The cure is the kit's builder's
-  // and the lead's; none is made here. Its owner takes the mark and the row of tests/tools/skips.list.ts out in the
-  // sha of the cure.
-  it.fails('EXPECTED FAIL level_up.133 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\'s, not ordered): no light icon of the hand is drawn larger than it is cut in a judged window', () => {
+  // Until its cure this clause was an expected fail (the form the lead ordered of the land badges, Dec 10, 2026,
+  // 10:13 AM MT, sm29): on both phones every light icon of the hand was drawn larger than the tool's picture is cut
+  // (the kit's own table listed the three files, assets-src/ui-kit/BASE-TABLE.md; the keeper's row O1401 is that
+  // list). PICK (mine, rule 24; no line of the plan): the same rule as the land badges of the row O2051. The cure
+  // is the kit's builder's (the three pictures and their light copies made larger); the mark and its row of
+  // tests/tools/skips.list.ts are out: a plain test, red where his cure does not lie.
+  it('level_up.133 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window): no light icon of the hand is drawn larger than it is cut in a judged window', () => {
     const read = walked();
     expect(read.places.filter((p) => p.scale > AS_CUT + FINE).map((p) => `${p.family}: ${p.file}: ${p.icon} at ${fix(p.scale)}`)).toEqual([]);
   }, WALK_MS);
 
-  it('the expected fail above fails by its measure: every light icon laid has a scale, and on the computer and the iPad none is drawn larger than it is cut', () => {
+  it('the clause above reads a measure: every light icon laid has a scale, and on the computer and the iPad none is drawn larger than it is cut', () => {
     const read = walked();
     expect(read.places.filter((p) => !Number.isFinite(p.scale)).map((p) => `${p.file}: ${p.icon}`), 'light icons laid with no scale').toEqual([]);
     const soft = FAMILIES.filter((family) => read.places.some((p) => p.family === family && p.scale > AS_CUT + FINE));
