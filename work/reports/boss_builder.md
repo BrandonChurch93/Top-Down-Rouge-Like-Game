@@ -1,5 +1,100 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 105: THE LOOSE DRUM'S "CAN DO" HELD ON THE REAL LOOP (O476, ITS FIRST HALF): NO FAULT; A TEST, NO CODE OF THE GAME
+
+WRITTEN 8:48 PM, Dec 9, 2026 MT (the clock read: 20:48:15). THE HEAD: agent/boss-39, this report's commit over the
+commit of the test, over 9a6d0eedb (J 104, TAKEN for the round after B2 by the lead's bb17 of 7:58 PM). Picked
+by rule 24 (bb17: "the next line of your own record, by rule 24, without my word").
+TAKEN IN WORK NEXT, NOT IN THIS HEAD: the lead's en20 (one stretch of open, one `bossOpen` true and one false;
+the keeper's row O2473), passed to me by the enemies' builder at 8:21 PM: the line is mine
+(src/sim/boss/index.ts, `setOpen`, and the three phases of `nextPhase` that close and hand on to the loop's
+opening on one tick). A failing test first, one sha, as J 106.
+
+### WHAT THE HEAD HOLDS OVER 9a6d0eedb (one commit with a test, and this report)
+
+- `tests/sim/boss/loose-drum-can-do.test.ts`, NEW (323 lines, read by `grep -c ""`). No file of src/ moves; no
+  row of tests/tools/skips.list.ts (the file has no gate: all of it always runs). `src/data/MANIFEST.json`
+  does NOT move. Stored rides moved over J 104: 0 (no code of the game moves).
+
+### WHY THIS ROW (rule 24, point 6: my own pick, noted here)
+
+- My rows in the keeper's list (work/OWED.md of agent/phase2-map, read at rev 223, "### J boss_builder"): the
+  one that stood on nothing, O2430, went in with J 104. The others wait on a main (b40708ff for the names of
+  the Quake's width; the contract's 3b201c97 for landRuleCalled). PICKED NEXT: O476, its first half, "no run of
+  the Loose Drum with the real field and the real rider". REASON: it is the one sentence of a signature of mine
+  that a player plays ON PURPOSE (the card's "Can do", LA8-dawnreach-terrace.md l.58) and that no test held on
+  the real loop; if the play could not be done there, a player of land 8 would meet it in every Titan's fight.
+  O476's second half (the picture and the sound of the drum) is not mine to build: no contract word carries it.
+
+### THE RESULT: NO FAULT. THE CARD'S PLAY CAN BE DONE ON THE REAL LOOP, AND IT COSTS NO HIT
+
+- THE RIDE (the file's head says it whole): a Titan's fight on every real module (`buildModules()`), the real
+  field laying the real barrier, the Titan choosing its own attacks; the knight steered by the test by the
+  card's words, kept alive, every hit on him counted. It ends when six drums (a limit of the test) were laid
+  and are gone and no stagger is owed.
+- HELD, 10 clauses: every Titan's fight of the data (LA8.3 fight 2, LA8.6 fight 1, and the stronger form:
+  LA8.8 fight 0, LA8.9 fight 1, LA8.10 fight 1) on both seeds of the bed, the knight who keeps to a compass
+  point of the Titan: a Smash is told for every drum; every drum laid is pushed; every drum breaks on the
+  Titan and on nothing else; the Titan is staggered once a drum and stands open in the stagger's pose for
+  `titan.drum_stagger_open_s` a drum; the knight is hit by nothing.
+  MEASURED (`nice npx vitest run tests/sim/boss/loose-drum-can-do.test.ts`, /tmp/q16/ld-11.log: 1 file, 12
+  passed, 12.58 s), each of the 10 rides: Smashes 6, drums laid 6, pushed 6, broke on the Titan 6, staggers 6,
+  648 ticks open in the pose, hits none; the push came 101 to 103 ticks after the drum was laid; the fight
+  ridden 3892 or 3893 steps (the plain Titan), 4918 to 4925 (the stronger form).
+- HELD, 1 clause more, of the knight who keeps straight before the Titan OFF the compass (10 rides): the ride
+  ends by its drums, and every drum that broke on the Titan staggered it for the stagger's time (l.57).
+- READ AND NOT HELD (printed `READING ...`), the same knight off the compass: of 6 drums he pushed 1 (the plain
+  Titan: 4 rides of 4) or 3 (the stronger form: 6 rides of 6; in one, LA8.9 seed 20261203, one of the 3 broke
+  on the ring), and he was hit (the plain Titan: seed 20261202 B1 5, B2 2, B3 3; seed 20261203 B1 5, B2 1,
+  B3 3). WHAT IT SAYS AND WHAT IT DOES NOT: the drum lies "its long axis
+  on the compass axis nearest to across the Titan's line" (l.56), so its roll line runs through the Titan only
+  when the knight stood near a compass point of it at the Smash; off the compass the line passes beside the
+  Titan and the play waits for the Titan to walk onto it (l.58 "The Titan walks at you along that line"). The
+  figures are those of THIS FILE'S SIMPLE KNIGHT, who waits right behind the drum: they are no measure of a
+  player. No change made, none asked: the plan's card stands. Named to the lead as a reading.
+- A LOOK THAT ENDED WITH NO FAULT (said so that nobody looks again): with a first dodge the test's knight was
+  hit by the first ticks of a Charge beside the Titan's shoulder, clear of the hazard's `shape`. CAUSE: the
+  test read the lane's stand-in capsule; a lane is its card's RECTANGLE, which the hazard's mark carries
+  (src/sim/boss/lane.ts, the ruling BUILD-36: "nothing of a lane hurts beyond its card's rectangle"), and the
+  hit lay inside that rectangle. With the rectangle read (`laneOfMark`, `laneAway`) he is hit by nothing.
+  The frame was not touched.
+
+### PICKS OF THE TEST (no number of the game; each a limit of the test, said in the file)
+
+- KEEP_SHARE 0.6 (where he keeps, as a share of `breaker.smash.range_L`), DRUMS_ASKED 6, WAYS 16 and REACH 60
+  (the ways and the reach a way out of a mark is looked for in), the guard of the ride (half the level's
+  length). The knight is KEPT ALIVE (his health written full each step): the file measures whether the play
+  can be done; that it costs no hit is held beside it.
+- No `PICK` of the game: `node tools/picks.mjs --check` names the same paths as at J 104.
+
+### NOT DONE
+
+- The card's second "Can do" (l.58 "or push it in the middle of a Charge tell to stop the Charge before its
+  lane goes live") on the real loop: held on the fixture alone (tests/sim/boss/breaker-la8.test.ts). On the
+  held rides the drum is gone before the next Charge is told.
+- O476's second half (the picture and the sound of the drum): not mine.
+- Carried from J 104, each waiting on a main: `quakeGaps` to the names of b40708ff; the guarded read of
+  `landRuleCalled` (the contract's 3b201c97).
+
+### MEASURED ON THIS TREE (the test's commit; the report's commit moves no code)
+
+- THE LIST (`nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract
+  tests/sim/enemies/told-blows.test.ts tests/capture/players-ride.test.ts tests/tools/skips.test.ts
+  tests/world/marks tests/scenes/level`, /tmp/q16/list-2.log, begun 8:16:53 PM, ENDED whole, no ENOSPC):
+  782 files: 775 passed, 2 failed, 5 skipped; 10516 passed, 17 failed, 134 skipped, 10 todo; 1774.64 s.
+  Over J 104's list (781 files, 10504 passed): one file and 12 tests more, this file's.
+  THE REDS, none new and none of this head (the parting lines of the two logs are equal by `diff`): 16 of the
+  stored rides of tests/capture/players-ride.test.ts and 1 of tests/scenes/level/numbers-cut.test.ts, the
+  base's, as at J 104.
+- NOT RUN ON THIS TREE: tests/bots and the rest of tests/capture (run on J 104's e30821102: 67 files, 65
+  passed, 2 failed, the known tests/bots/courtier-ride.test.ts l.139 with them). This head moves a test of
+  tests/sim/boss alone and no code of the game: STATED that they stand as there. They are run whole for J 106,
+  which moves code.
+- `npx tsc --noEmit`: exit 0. `nice npm run build`: exit 0 (dist 1008 files, 156953864 bytes).
+  `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: PASS, 145 rows (boss_builder
+  16). `node tools/picks.mjs --check`: exit 1 as before, the boss's lines equal to J 104's by `diff`.
+- Free disk after the runs: 4,705 MB (`df -m /tmp`).
+
 ## J 104: O2430 (A GIANT'S ADDED MOVE IS TOLD AT A RIDER IN ITS RANGE: HELD, NO FAULT OF THE BOSS), THE HOUNDS COPY READ (bb12), THE GOLD-SEAM TITAN'S FOUR GAPS ANSWERED (O2389, THE LAND'S HALF; A STAND-IN READ OF THE WIDTH)
 
 WRITTEN 7:38 PM, Dec 9, 2026 MT (the clock read: 19:38:49). THE HEAD: agent/boss-39, this report's commit over
