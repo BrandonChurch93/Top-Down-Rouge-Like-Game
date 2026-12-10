@@ -15,11 +15,17 @@
 // HELD HERE:
 //  1. the seam: the one answer the composer asks (src/ui/item-art.ts `artLaid`) gives the ground of every
 //     carried file of Mount won whose land's row the site holds that row's file, filling its box;
-//  2. bound and drawn: in the four windows, on the real core, Mount won of the mount Land 1's lord gives, opened
-//     as the road shows it and bound by its binder, tells the painter that file once, filling its box, at the
+//  2. bound and drawn, no ride on hand (as VIEW VICTORY of Main opens it): in the four windows, on the real core,
+//     Mount won of the mount Land 1's lord gives, bound by its binder, tells the painter that file once, filling its box, at the
 //     size its file gives that box (the whole window where the file says `bleed`: the computer, the iPad and
 //     the sideways phone, and there under every word of the screen; the upright phone's file lays the land
 //     in a panel of its own, its title above it: READ on the files);
+//  2b. THE ROAD OF THE FIRST REVEAL (grown Dec 10, 2026, 11:45 AM MT; game-plan l.172: "Mount won | Victory
+//     continuation"; tests/app/mount-road.test.ts): a lord's Victory of a whole first level, CONTINUE, the ride
+//     STILL ON HAND under the reveal: the same, in the four windows. The page composes a screen that stands
+//     while a ride is on hand as over a ride (src/app/game.ts l.1141, `overScene: core.state() !== null`), and
+//     there src/ui/compose.ts l.1519 leaves out a bleeding ground that holds a picture: so the seam's one line
+//     alone does not draw the land on this road in the three families whose file bleeds it (MEASURED below).
 //  3. guards: the land's row is read from the menus' pack and its file stands on the site; a ground whose row
 //     neither the pack nor the kit holds is told none (the stand-in stays); the mount's own figure on Mount won
 //     is told none (the mount's half: no red).
@@ -31,12 +37,22 @@
 // windows), the 3 guards green. With a trial of one line in src/ui/menu-pictures.ts `laidWhole` (the screen of
 // these files and the head of the ground's name; NOT committed, the cure is the builder's) all 8 were green,
 // and tests/ui/menu-pictures-laid.test.ts was red at its l.188 alone ("is told none": the line to turn).
+// GROWN BY 2b, MEASURED (runner 4, Dec 10, 2026, 11:45 AM MT, this file alone over 54008e81): 12 tests, 9 red (1,
+// 2 and 2b in the four windows), the 3 guards green. With the same trial of one line (NOT committed): 2b told
+// the land's picture on the upright phone alone; wide, ipad and phoneSideways told none.
 // NOT HELD HERE, each the page's (no test of Node loads the painter's fetch): "fetched when the screen opens and
 // NOT held through the ride"; "or it has not come, the stand-in stays". A look is not held: working looks.
 // Every id is read (the files' own pictures, the pack's own rows, the data's mounts and lands); none is typed.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
+import type { Core } from '../../src/app/core';
+import { createSaves, landCode, memoryDoor } from '../../src/app/save/index';
+import { CLEAR } from '../../src/app/settle';
+import { firstRideStart } from '../../src/sim/index';
+import { CONTINUE } from '../../src/ui/binders/results';
+import { RIDE } from '../../src/ui/binders/title';
 import { artLaid } from '../../src/ui/item-art';
 import { addressOf } from '../../src/ui/kit-register';
 import type { Item } from '../../src/ui/compose';
@@ -44,7 +60,7 @@ import { WON, landOfMount, momentOf, screens } from '../../src/ui/binders/mount_
 import { LANDS } from '../../src/ui/binders/world_map';
 import { layoutMoments } from '../../src/ui/layouts';
 import type { LayoutElement } from '../../src/ui/layouts';
-import { WINDOW_NAMES, composed, layoutFile, makeCore } from '../app/helpers';
+import { SEED, WINDOW_NAMES, composed, layoutFile, makeCore, quietField, windowOf } from '../app/helpers';
 import showcase from '../../config/showcase.json';
 import { layoutsOf } from './fit/walk';
 
@@ -61,6 +77,8 @@ const GROUND = 'scene: land painting ';
 const FIGURE = 'mount art ';
 const SCREEN = screens[0];
 /** The reference windows that are windows (config/showcase.json holds a note beside them). */
+/** The time one ride of a whole level may take, in ms: a test's patience, not a number of the game (tests/app/mount-road.test.ts). */
+const RIDE_MS = 180_000;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 
 interface Sheet { file: string; name: string }
@@ -82,6 +100,68 @@ const groundsOf = (elements: readonly LayoutElement[]): LayoutElement[] => eleme
 const LAND = LANDS[0]!.code;
 const MOUNT = WON.find((mount) => landOfMount(mount) === LAND);
 const ROW = WHOLE_ROW + LAND;
+
+/** The moment of the first land's mount in the family the core's window takes. */
+function momentIn(core: Core): string {
+  const family = core.layout().family;
+  return momentOf({ mount: MOUNT! }, layoutMoments(family).filter((m) => m.startsWith(`${SCREEN}/`)).map((m) => m.slice(SCREEN.length + 1)))!;
+}
+
+/** Mount won stands on the core, of the moment named: its composed picture tells the painter the land's file once, as its file lays the ground. */
+function landDrawn(core: Core, window: string, moment: string): void {
+  const address = rowAddress(ROW)!;
+  expect(core.screen()).toMatchObject({ id: SCREEN, moment });
+  // The file the window takes names the first land's painting (a guard: the form of Land 1).
+  const grounds = groundsOf(layoutFile(SCREEN, moment, core.layout().family).elements);
+  expect(grounds.map(rowOf)).toEqual([ROW]);
+  const ground = grounds[0]!;
+  const box = ground.box!;
+  const items: Item[] = composed(core).items;
+  const told = items.flatMap((item, at) => (item.kind !== 'text' && item.art?.address === address ? [{ item, at }] : []));
+  expect(told.length, `${window}: ${SCREEN}/${moment} tells the painter ${address}`).toBe(1);
+  const { item, at } = told[0]!;
+  expect(item.art?.fit, window).toBe(FILLS);
+  const lay = core.layout();
+  // The box is the file's own: its size in the window's pixels (the reference windows are their files' shapes).
+  expect(item.rect.width, window).toBeCloseTo(box[2] * lay.pxPerUnit, 3);
+  expect(item.rect.height, window).toBeCloseTo(box[3] * lay.pxPerUnit, 3);
+  if (ground.bleed === true) {
+    expect(item.rect.x, window).toBeLessThanOrEqual(0);
+    expect(item.rect.y, window).toBeLessThanOrEqual(0);
+    expect(item.rect.x + item.rect.width, window).toBeGreaterThanOrEqual(lay.widthPx);
+    expect(item.rect.y + item.rect.height, window).toBeGreaterThanOrEqual(lay.heightPx);
+    // Over the whole window it is the ground: every word of the screen is drawn after it.
+    const firstWord = items.findIndex((one) => one.kind === 'text');
+    expect(firstWord, `${window}: the screen says its words`).toBeGreaterThanOrEqual(0);
+    expect(at, `${window}: the land lies under every word`).toBeLessThan(firstWord);
+  }
+}
+
+/**
+ * A core on an empty store whose first ride, a whole first level on a quiet field, ends in a Clear with a lord's
+ * victory locked, the mount the first land's: the Victory stands and the ride is on hand (the way of
+ * tests/app/mount-road.test.ts, `wonPage`, taken as it is).
+ */
+async function wonCore(window: string): Promise<Core> {
+  const saves = createSaves({ door: memoryDoor(new Map()) });
+  await saves.open();
+  const core = createCore({ window: windowOf(window), seed: SEED, saves, modules: quietField });
+  core.act(RIDE);
+  const state = core.state()!;
+  const land = landCode(state.meta.level.land)!;
+  expect(land, 'the first ride is of the first land').toBe(LAND);
+  const next = LANDS[LANDS.findIndex((l) => l.code === land) + 1]!;
+  state.stats.lordKilled = { card: 'a lord of a test', mount: MOUNT!, opensLand: next.number };
+  const others = LANDS.find((l) => l.code === land)!.levels.map((l) => l.level).filter((l) => l !== state.meta.level.level);
+  await saves.changeAccount((draft) => { draft.clears[land] = others; });
+  const level = core.data.level(firstRideStart().level);
+  const limit = level.lengthS * core.data.stepHz * 2;
+  for (let n = 0; core.state()!.run.end === null && n < limit; n += 1) if (!core.step()) break;
+  expect(core.state()!.run.end?.route).toBe(CLEAR);
+  expect(core.screen().id).toBe('victory');
+  await saves.retry();
+  return core;
+}
 
 describe('OWED O2591, the land\'s half: the guards', () => {
   it('the menus\' pack holds the picture of the first land, and its file stands on the site', () => {
@@ -132,37 +212,18 @@ describe('OWED O2591, the land\'s half: Mount won draws the picture of its land 
     for (const { one, el, address } of held) expect(artLaid(el, one.file.screen_id), `${one.name} ${el.name}`).toEqual({ address, fit: FILLS });
   });
 
-  it.each(WINDOWS)('bound and drawn, the window %s: Mount won of the first land\'s mount tells the painter the land\'s picture once, filling its box, at the size its file gives it (the whole window, under every word, where the file bleeds)', (window) => {
-    const address = rowAddress(ROW)!;
+  it.each(WINDOWS)('bound and drawn, the window %s, no ride on hand (as VIEW VICTORY of Main opens it): Mount won of the first land\'s mount tells the painter the land\'s picture once, filling its box, at the size its file gives it (the whole window, under every word, where the file bleeds)', (window) => {
     const core = makeCore(window);
-    const family = core.layout().family;
-    const moment = momentOf({ mount: MOUNT! }, layoutMoments(family).filter((m) => m.startsWith(`${SCREEN}/`)).map((m) => m.slice(SCREEN.length + 1)))!;
-    // The file the window takes names the first land's painting (a guard: the form of Land 1).
-    const grounds = groundsOf(layoutFile(SCREEN, moment, family).elements);
-    expect(grounds.map(rowOf)).toEqual([ROW]);
-    const ground = grounds[0]!;
-    const box = ground.box!;
+    const moment = momentIn(core);
     core.openLive(SCREEN, moment);
-    expect(core.screen()).toMatchObject({ id: SCREEN, moment });
     expect(core.state(), 'no ride is on hand').toBeNull();
-    const items: Item[] = composed(core).items;
-    const told = items.flatMap((item, at) => (item.kind !== 'text' && item.art?.address === address ? [{ item, at }] : []));
-    expect(told.length, `${window}: ${SCREEN}/${moment} tells the painter ${address}`).toBe(1);
-    const { item, at } = told[0]!;
-    expect(item.art?.fit, window).toBe(FILLS);
-    const lay = core.layout();
-    // The box is the file's own: its size in the window's pixels (the reference windows are their files' shapes).
-    expect(item.rect.width, window).toBeCloseTo(box[2] * lay.pxPerUnit, 3);
-    expect(item.rect.height, window).toBeCloseTo(box[3] * lay.pxPerUnit, 3);
-    if (ground.bleed === true) {
-      expect(item.rect.x, window).toBeLessThanOrEqual(0);
-      expect(item.rect.y, window).toBeLessThanOrEqual(0);
-      expect(item.rect.x + item.rect.width, window).toBeGreaterThanOrEqual(lay.widthPx);
-      expect(item.rect.y + item.rect.height, window).toBeGreaterThanOrEqual(lay.heightPx);
-      // Over the whole window it is the ground: every word of the screen is drawn after it.
-      const firstWord = items.findIndex((one) => one.kind === 'text');
-      expect(firstWord, `${window}: the screen says its words`).toBeGreaterThanOrEqual(0);
-      expect(at, `${window}: the land lies under every word`).toBeLessThan(firstWord);
-    }
+    landDrawn(core, window, moment);
   });
+
+  it.each(WINDOWS)('THE ROAD OF THE FIRST REVEAL, the window %s: a lord\'s Victory in the first land, CONTINUE, the ride still on hand: Mount won tells the painter the land\'s picture as above', async (window) => {
+    const core = await wonCore(window);
+    expect(core.act(CONTINUE), 'CONTINUE of the Victory').toBe('screen');
+    expect(core.state(), 'the ride is still on hand under the reveal').not.toBeNull();
+    landDrawn(core, window, momentIn(core));
+  }, RIDE_MS);
 });
