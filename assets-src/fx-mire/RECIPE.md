@@ -49,6 +49,17 @@ By the kinds of `kit/FAULTS.md`; the sheet of the game is `assets-src/fx-mire/pr
 - Flat or plastic material: the base pool's rim is glossy, a wet highlight on every pit; on a matte floor it may read as plastic.
 - The Fen's bright middle: the spiral's heart is the brightest paint of either picture and stands in the middle of every Fen pool.
 
+## Rev 2, Dec 9, 2026, 6:35 PM MT: the look off the list of looks that wait, the sheet made anew
+
+The look left the list in dc559052ff081b48032c935c5335efb45ed288cd (the painter, the cut and the two takes are rev 1's, not touched; no take made). The morning's sheet was made on a scratch: the name off the list, the two frames laid in the common pack by the packer's own code, the name set on the scene's list of ground looks. All three stand in the tree now (the shared pack since the sheets builder's f7e6cb2c; the scene's listing), so rev 2 is the head as it is committed. It stands beside rev 1, which is untouched.
+
+- The rides: `node assets-src/fx-falcon/falcon_ride.mjs --weapon plague_mire --name pool --level <LA1.1|LA1.5> --window <wide|phoneUpright> --kept --out out/work/mire/rides`, run from the root of the tree. Their sha256 are the morning's (8c184a4a, 8f68cf89, 4ef2fbe5, 917640a9: read by the script from both records).
+- The moments: `python3 assets-src/fx-mire/mire_moments.py out/work/mire/rides/<ride>.scan.json > out/work/mire/moments/<level-window>.json`, run from the root (the moments name the ride by that path). The pools let go: `python3 assets-src/fx-mire/mire_let_go.py out/work/mire/rides/*.scan.json --out out/work/mire/let-go.json`. The 182 steps shown are the morning's, every one.
+- The stills, twice at the same steps: `python3 assets-src/fx-falcon/falcon_stills.py out/work/mire/moments/*.json --cell 560x400 --cases alone,crowd,mark,same,touch,over --out out/work/mire/cells/<with|bare>` and `... --cell 1040x640 --cases most --out out/work/mire/cells/<with_most|bare_most>`. WITH on the head as it is committed (92c8e61a047920a126623489968462bb1939f8e4, the page's record says not dirty). BARE on a scratch that is never committed: one line at the head of the painter (`plagueMire`) so that it lays nothing; the floor, the bodies and every other paint as in the first.
+- The sheet: `python3 assets-src/fx-mire/mire_sheet.py out/work/mire/cells --main 988badfc --let-go out/work/mire/let-go.json --out assets-src/fx-mire/proof --rev 2 --head 92c8e61a`. It breaks if the stills WITH are not of the head named and clean, or if the twin is not of a scratch.
+
+MEASURED, rev 2 against rev 1 (`proof/mire-in-game-rev2.measures.json` against `proof/mire-in-game.measures.json`): the same 182 cells at the same steps, ticks and boxes of the same four rides; the counts of the covered, the edges, the pixels outside every circle, the cap's bound and the fewest pixels unlike the twin are EQUAL number for number; the pixels laid in a cell differ in 74 cells, by 101 px at the most (of up to 186,289 laid). No cell is equal pixel for pixel to the morning's (the head holds other paint since: the shared pack, the other looks). So the head as committed draws the pool the morning's scratch drew.
+
 ## The prompts, whole
 
 ### `t1_mire_pool.png`

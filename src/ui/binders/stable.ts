@@ -15,6 +15,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { groundUnderFrame } from './g2/ground-under-frame';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
@@ -255,6 +256,9 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
     if (el.text_key === 'menu.map.land_lock') { hide(el, form !== 'locked'); if (form === 'locked') el.vars = { lord: picked?.land?.lord?.name ?? NO_VALUE }; }
     if (el.text_key === 'menu.map.lock_place') { hide(el, form !== 'locked'); if (form === 'locked') el.vars = { land: picked?.land?.name ?? NO_VALUE }; }
   }
+
+  // The stall's owed ground lies under the stall's frame, not over its corner plates (./g2/ground-under-frame; row O2495).
+  groundUnderFrame(elements);
 }
 
 /**

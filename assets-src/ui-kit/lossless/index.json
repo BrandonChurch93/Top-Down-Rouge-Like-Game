@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12153411,
-  "bytes": 8624368,
+  "from_bytes": 13296991,
+  "bytes": 9444002,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -38,13 +38,13 @@
     "kit/art.title.rider.png": {
       "ships": "kit/art.title.rider.webp",
       "file": "lossless/kit/art.title.rider.webp",
-      "from_sha256": "c6fe9cb50f76f97c0f456b05d0346c60a04e3ee358cd28317205f75a3d305f70",
-      "from_bytes": 474137,
-      "sha256": "00c8f6ac162784ea53cd01093b57bce803306d481b7e8ba27256c6daed197702",
-      "bytes": 356462,
+      "from_sha256": "49db9bc4b232eed643e19255c1351867c2edac54743d85d9ce551dc634f876a2",
+      "from_bytes": 1583663,
+      "sha256": "e37e0c6138118da8bffc1075beb6f6217886edb84bfaade85abafcaba9f871d0",
+      "bytes": 1153964,
       "size": [
-        792,
-        543
+        1382,
+        1050
       ]
     },
     "kit/badge.iron.png": {
@@ -1175,6 +1175,18 @@
         238
       ]
     },
+    "kit/ribbon.card.png": {
+      "ships": "kit/ribbon.card.webp",
+      "file": "lossless/kit/ribbon.card.webp",
+      "from_sha256": "905b142d86e0b7726c20055efe30dd68bce84833c0a46d05c82e850c7179105c",
+      "from_bytes": 32550,
+      "sha256": "74248d859800a885f89e45b9da63ff6a381ada7682ec163761147f2a453c30bb",
+      "bytes": 21686,
+      "size": [
+        555,
+        108
+      ]
+    },
     "kit/ring.medallion.png": {
       "ships": "kit/ring.medallion.webp",
       "file": "lossless/kit/ring.medallion.webp",
@@ -1257,6 +1269,18 @@
       "size": [
         564,
         540
+      ]
+    },
+    "kit/well.lined.png": {
+      "ships": "kit/well.lined.webp",
+      "file": "lossless/kit/well.lined.webp",
+      "from_sha256": "fe11ee662164d86483075349be0b6341d1214827fa41b6f9d68b14d60483ccb3",
+      "from_bytes": 1504,
+      "sha256": "eaea6c28af0b8768df259d7eccc1309a90d0475fff830d24a8de2683aafdb806",
+      "bytes": 446,
+      "size": [
+        100,
+        100
       ]
     }
   }

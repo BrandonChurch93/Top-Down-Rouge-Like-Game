@@ -30,8 +30,10 @@
 //   (R71), laid by the frame's `neutralMark` (O126): the picture reads it from the state's hazards like
 //   every other mark. The bag's `marks` and `lordView(...).marks` name the same marks by their hazard's id,
 //   for the frame's own memory; a reader that draws takes the hazard and not the view, or it draws twice;
-// - a helper held outside its window: the frame holds it by `stunUntil` (frame.ts, holdHelper). Contract 3
-//   has Enemy.holdAttackUntil (E7); no rule of src/sim/enemies/ reads it yet, so the move is NOT DONE;
+// - a helper held outside its window: the frame holds it back from a tell by Enemy.holdAttackUntil (E7 (c);
+//   frame.ts, holdHelper) and it paces by its own gait. One thing is NOT DONE: the contract has no word by
+//   which a lord ends a card of the enemies' that is under way, so a helper whose own mark still stands at
+//   the lord's next tell is stopped by `stunUntil` (frame.ts, cutHelper);
 // - the events with their ticks, for a reader that came after the tick: the bag's `owed` list (`owedSince`).
 import type { BossFight, Ctx, DataId, Shape, Solid, State, Tick } from '../../contract/index';
 import { gateAngle } from './geometry';

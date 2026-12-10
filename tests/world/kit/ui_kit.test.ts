@@ -7,9 +7,12 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, takeAt, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
+
+/** KIT 122. The rows bound from a hand's folder with the hand's own take, each with the folder that take lies in (from the repo's root). */
+const OF_A_HAND: Record<string, string> = { 'art.title.rider': 'assets-src/rider/original/' };
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[]; awaited_by?: string[]; status?: string; hold?: string; turned?: boolean; not_a_part?: string };
@@ -416,7 +419,8 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       // tests/world/kit/ui_kit.trim.test.ts holds the made file to it.
       if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(asCut(row)!));
       expect(sha(readFileSync(join(ROOT, row.from))), name).toBe(register.originals[row.from]);
-      expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
+      // KIT 122: a piece bound from a hand's folder with the hand's own take (the Title's rider, the knight painter's) is traced to that take where it lies, in the hand's folder (ui_kit.rider.test.ts).
+      expect(row.from.startsWith(`${SRC}/original/`) || Object.values(OF_A_HAND).some((folder) => row.from.startsWith(folder)), name).toBe(true);
     }
   });
 
@@ -580,16 +584,22 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     const BADGES = ['icon.land_badge.falcon', 'icon.land_badge.glaive', 'icon.land_badge.hatchet', 'icon.land_badge.mire', 'icon.land_badge.ray', 'icon.land_badge.snare'];
     // KIT 120: the chest's ribbon with no rivets is one more, the tall chest ribbon with the field of another stretch of itself over each stud; its `take` is the tall ribbon's, the kit's own picture (ui_kit.bare.test.ts).
     const BARE = ['section.strip.iron.tall.bare'];
+    // KIT 121: the four pieces of the hands are four more, each a working picture bound from the hand's own folder; the `take` of each is the picture it was made of (ui_kit.hands.test.ts).
+    const HANDS = ['divider.plain', 'panel.frame', 'ribbon.card', 'well.lined'];
     const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
-    const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS, ...STATUS];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
+    // KIT 121: the frame drawn anew is of the approved kit sheet, a picked picture's byte copy; the lined well and the card's ribbon are each of a picture of the kit's record.
+    const OF_PICKED = ['panel.frame'];
+    const OF_THE_RECORD = ['ribbon.card', 'well.lined'];
+    // KIT 122: the Title's rider is the knight painter's picture, its `take` his own in his folder (OF_A_HAND; ui_kit.rider.test.ts); the cut of the approved KN1-1 it was is bound no more.
+    const PICKED = [...CUT, ...PORTRAITS, ...STATUS, ...OF_PICKED];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...HANDS, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
-      const take = `${SRC}/${b.take}`;
-      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's, a taller one's, the bare ribbon's, the lock's cut's and a land badge's.
-      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || BARE.includes(name) || LIT.includes(name) || LOCK.includes(name) || BADGES.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      const take = takeAt(b.take) as string;
+      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's, a taller one's, the bare ribbon's, the lock's cut's and a land badge's; the lined well's and the card's ribbon's are pictures of the record (KIT 121).
+      expect(b.take, name).toMatch(Object.hasOwn(OF_A_HAND, name) ? /^\.\.\/[a-z-]+\/original\// : PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || BARE.includes(name) || LIT.includes(name) || LOCK.includes(name) || BADGES.includes(name) || OF_THE_RECORD.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;

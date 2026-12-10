@@ -196,17 +196,16 @@ describe('the pictures of the rider\'s and the mounts\' places before a ride (O1
     }
   });
 
-  it('gives the rider\'s body no second file: the Loadout\'s plinth has the kit\'s own piece of the approved rider, and the rider\'s portrait is a square of that piece', () => {
+  it('gives the rider\'s body no row: from KIT 122 the Title\'s rider is the knight painter\'s picture, so the cut of the approved rider ships in no part, stands in the kit\'s folder as the record boxes it, and the rider\'s portrait is a square of it', () => {
     const riders = Object.entries(bodies).filter(([, body]) => body.body_is !== undefined);
     expect(riders.length).toBeGreaterThan(0);
     for (const [id, body] of riders) {
       expect(parts[`${WHOLE}${id}`], id).toBeUndefined();
-      const whole = Object.entries(binds).filter(([, b]) => b.piece === body.body_is).map(([name]) => name);
-      expect(whole.length, id).toBe(1);
-      expect(parts[whole[0]!], whole[0]).toBeDefined();
-      expect(parts[whole[0]!]!.size, id).toEqual([body.box![WIDTH], body.box![HEIGHT]]);
+      expect(Object.entries(binds).filter(([, b]) => b.piece === body.body_is).map(([name]) => name), id).toEqual([]);
+      const held = picture(readFileSync(join(ROOT, SRC, body.body_is!)));
+      expect([held.width, held.height], id).toEqual([body.box![WIDTH], body.box![HEIGHT]]);
       expect(join(DIR, index.portraits[`${HEAD}${id}.png`]!.of), id).toBe(body.body_is);
-      expect(record[`${HEAD}${id}`]!.take_sha256, id).toBe(record[whole[0]!]!.take_sha256);
+      expect(record[`${HEAD}${id}`]!.take_sha256, id).toBe(sha(readFileSync(join(ROOT, SRC, body.take))));
     }
   });
 });

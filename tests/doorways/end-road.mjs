@@ -33,5 +33,7 @@ export const RESUME = 'run.pause.resume';
  * are laid to nothing, after which the rules end the ride by the route of a death in their next step (the way of
  * tests/app/helpers.ts `toDefeat` and of tests/app/page-check.mjs, by the lead's ruling of Dec 9, 2026, 3:57 AM
  * MT: "a real death by the tests hand ... Defeat by the route death"). The fields are named, no number is typed.
+ * The heavy ride falls so (tests/doorways/heavy-ride.mjs), and the stand-in check's third ride
+ * (tests/doorways/stand-in-roads.mjs; row O2440).
  */
 export const FALL = Object.freeze(['reviveLeft', 'hp']);
