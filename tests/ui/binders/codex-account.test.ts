@@ -109,3 +109,45 @@ describe('the Achievements read the account (O2687)', () => {
     expect(wrong).toEqual([]);
   }, 60_000);
 });
+
+// Floor reader 9 found the fixture's gold laid in 24 of the Armoury's 66 files and 72 of the Bestiary's 140 where a
+// view with another purse was handed (the keeper's row O2687). Those are the files whose entry the view handed had
+// not met: the road chooses the file by the view, so no player stands on one. These two hold what a player can meet.
+describe('a file the account can reach lays the account (O2687)', () => {
+  const laysTheGold = (screen: 'codex_armoury' | 'codex_bestiary', bind: typeof armoury.bind, viewFor: (elements: Parameters<typeof armoury.bind>[0]) => unknown): { laid: number; wrong: string[] } => {
+    const wrong: string[] = [];
+    let laid = 0;
+    for (const { moment, family, size, file } of everyFile(screen)) {
+      const view = viewFor(structuredClone(file.elements));
+      if (view === null) continue;
+      const elements = structuredClone(file.elements);
+      bind(elements, { screen, state: null, ui: freshRunUi(), file, view });
+      const wallet = named(elements, 'wallet');
+      if (wallet === null) continue;
+      laid += 1;
+      if (said(wallet) !== count(GOLD)) wrong.push(`${moment} ${family}${size}: ${said(wallet)}`);
+    }
+    return { laid, wrong };
+  };
+  it('the Armoury: every file whose entry the account has met says the account\'s gold', () => {
+    const view = armoury.viewOf({ ...poor(), revealed: armoury.foundWeapons() });
+    const { laid, wrong } = laysTheGold('codex_armoury', armoury.bind, (elements) => {
+      const chosen = armoury.chosenIn(elements);
+      if (chosen === null) return view;
+      return armoury.isMet(view, chosen) ? { ...view, chosen } : null;
+    });
+    expect(wrong).toEqual([]);
+    expect(laid).toBeGreaterThan(0);
+  }, 60_000);
+  it('the Bestiary: with every body met, every file says the account\'s gold', () => {
+    const view = bestiary.viewOf(withBodies(poor(), Object.fromEntries(bestiary.bodyIds().map((id) => [id, GOLD]))));
+    const files = everyFile('codex_bestiary').length;
+    const { laid, wrong } = laysTheGold('codex_bestiary', bestiary.bind, (elements) => {
+      const opened = bestiary.entryIn(elements);
+      const land = bestiary.landIn(elements);
+      return { ...view, ...(opened === null ? {} : { opened }), ...(land === null ? {} : { land }) };
+    });
+    expect(wrong).toEqual([]);
+    expect(laid).toBe(files);
+  }, 60_000);
+});

@@ -5,6 +5,7 @@ import { NO_VALUE, count, each, kids, named, setText, share } from '../bind';
 import { nameOf, words } from '../words';
 import type { Binder } from '../bind';
 import type { Kept } from './g2/account';
+import { viewIn } from './g2/view';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { catalogue, settingNumber } from '../../data/index';
@@ -33,11 +34,18 @@ export function shownView(): AchievementsView {
 }
 
 /**
- * The view of an account (the form the menus' screens share: src/app/roads.ts `row`). STAND-IN FOR THE RED HEAD:
- * what the road gives today, the view it had or the fixture's.
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse and how far each task has got are the account's own; the task chosen of the view it had stays,
+ * and nothing else of that view.
+ * PICK (the account keeps how far a task has got and no list of grants; the Store reads a deed's prize as owned
+ * where its record has reached its target, src/ui/binders/store.ts, a lock of the kind `deed`): a task at its target is granted.
  */
-export function viewOf(_account: Kept, was?: AchievementsView): AchievementsView {
-  return was ?? shownView();
+export function viewOf(account: Kept, was?: AchievementsView): AchievementsView {
+  const done = { ...account.records.achievements };
+  return {
+    wallet: account.gold, done, granted: achievementIds().filter((id) => (done[id] ?? 0) >= targetOf(id)),
+    ...(was?.chosen === undefined ? {} : { chosen: was.chosen }),
+  };
 }
 
 /**
@@ -241,7 +249,7 @@ export function show(elements: LayoutElement[], view: AchievementsView, other?: 
 export const bind: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
   titleInRoom(elements);
-  show(elements, shownView(), ctx.sibling === undefined ? undefined : (moment) => ctx.sibling!(moment)?.elements ?? null);
+  show(elements, viewIn<AchievementsView>(ctx) ?? shownView(), ctx.sibling === undefined ? undefined : (moment) => ctx.sibling!(moment)?.elements ?? null);
   // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
   // mirrored in the rule's own box), last, so that what is taken from
   // another moment's file wears it too.

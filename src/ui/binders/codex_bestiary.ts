@@ -34,11 +34,20 @@ export function shownView(): BestiaryView {
 }
 
 /**
- * The view of an account (the form the menus' screens share: src/app/roads.ts `row`). STAND-IN FOR THE RED HEAD:
- * what the road gives today, the view it had or the fixture's.
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse and the tallies are the account's own; the entry opened and the land of the view it had stay, and
+ * nothing else of that view.
+ * PICK (GAME-PLAN-exact-rules.md l.99, G4: "Enemy types recorded in the Bestiary add one slain count per true
+ * kill"): a body the account holds a tally of is met, and its tally is its count slain; the bodies met stand in
+ * the Bestiary's own order.
  */
-export function viewOf(_account: Kept, was?: BestiaryView): BestiaryView {
-  return was ?? shownView();
+export function viewOf(account: Kept, was?: BestiaryView): BestiaryView {
+  // STAND-IN: the menus' shared type names the achievements of `records` alone (src/ui/binders/g2/account.ts, `Kept`); the save keeps the Bestiary's tallies beside them.
+  const tallies = (account.records as { bestiary?: Readonly<Record<string, number>> }).bestiary ?? {};
+  return {
+    wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined), slain: { ...tallies },
+    ...(was?.opened === undefined ? {} : { opened: was.opened }), ...(was?.land === undefined ? {} : { land: was.land }),
+  };
 }
 
 const LAND_GROUP = /^Bestiary \/ \w+: /;

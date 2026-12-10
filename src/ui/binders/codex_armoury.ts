@@ -36,11 +36,18 @@ export function shownView(): ArmouryView {
 }
 
 /**
- * The view of an account (the form the menus' screens share: src/app/roads.ts `row`). STAND-IN FOR THE RED HEAD:
- * what the road gives today, the view it had or the fixture's.
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse, the found weapons revealed and the weapons unlocked are the account's own; the entry chosen and
+ * the section of the view it had stay, and nothing else of that view.
+ * PICK (GAME-PLAN-exact-rules.md l.101, G5, names what a ride's end records: kills, the Bestiary, Longest
+ * survived, deed progress and grants, revealed weapons; no word of a form made, and the save's account keeps
+ * none): no form is made. A form's entry so shows its hint for good; the word is the save's to keep first.
  */
-export function viewOf(_account: Kept, was?: ArmouryView): ArmouryView {
-  return was ?? shownView();
+export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
+  return {
+    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [], bought: [...account.unlocks.weapons],
+    ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
+  };
 }
 
 /**
