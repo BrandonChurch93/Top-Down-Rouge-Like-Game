@@ -12,9 +12,11 @@
 // no): (1) the word is ONE land's `code` of src/data/levels.json, a string, never a list (a painting is one
 // land's); (2) a kit given no teller of the land, and one whose teller names none, fetches NO row with the word:
 // not as the word of the window, where no teller loads all, for the reason of this word is the memory; (3) at a
-// change of land the new land's rows are fetched first and the left land's go when they have come, as a window
-// that turned (`paint-window.test.ts`, the turn's bare moment), so for that moment two lands stand and never
-// three; (4) a word that is no land of the data is said as a fault and the row is read as a row without the
+// change of land the left land's rows GO FIRST and the new land's are fetched after, so ONE land's rows alone
+// stand at every instant (the prober's word of Dec 10, 3:12 PM MT, whose ledger counts one land alone: "let the
+// left land go first (the stand-in ground until the new has come)"; my first form, the new first as a window
+// that turned, held two lands for a moment and is struck); one of the left land still on its way at the change
+// is not held when it comes; (4) a word that is no land of the data is said as a fault and the row is read as a row without the
 // word; (5) by address: a picture that a row without the word reads too stays under every land.
 // NOT HELD HERE: that the app tells the land and tells the kit again when it changes (src/app, the screens app
 // builder's); the ledger of the packs (the prober's half); a real picture (the register here is made up).
@@ -232,7 +234,7 @@ describe('the row\'s word of its land', () => {
       expect(kit.texture(ground(FIRST))).toBeUndefined();
     });
 
-    it('a change of land: the left land\'s painting goes when the new land\'s has come, not before', async () => {
+    it('a change of land: the left land\'s painting goes before the new land\'s is fetched', async () => {
       let land: Land = FIRST;
       const log: string[] = [];
       const kit = await kitIn(() => land, log);
@@ -240,8 +242,57 @@ describe('the row\'s word of its land', () => {
       const from = log.length;
       await kit.hold!(MENUS);
       const after = log.slice(from);
-      expect(after.indexOf(`load ${ground(SECOND)}`)).toBeGreaterThanOrEqual(0);
-      expect(after.indexOf(`unload ${ground(FIRST)}`)).toBeGreaterThan(after.indexOf(`load ${ground(SECOND)}`));
+      expect(after.indexOf(`unload ${ground(FIRST)}`)).toBeGreaterThanOrEqual(0);
+      expect(after.indexOf(`load ${ground(SECOND)}`)).toBeGreaterThan(after.indexOf(`unload ${ground(FIRST)}`));
+    });
+
+    it('a change of land: no painting of the left land is held at the moment the new land\'s is fetched', async () => {
+      let land: Land = FIRST;
+      const heldAtFetch: string[] = [];
+      const kit: Kit = (paint.kitOf as unknown as KitOf)(MADE_UP, {
+        load: (address) => { if (address === ground(SECOND)) heldAtFetch.push(...LANDS.filter((code) => kit.texture(ground(code)) !== undefined)); return Promise.resolve(made()); },
+        unload: () => Promise.resolve(),
+      }, undefined, undefined, false, undefined, () => land);
+      await kit.ready;
+      land = SECOND;
+      await kit.hold!(MENUS);
+      expect(kit.texture(ground(SECOND))).toBeDefined();
+      expect(heldAtFetch).toEqual([]);
+    });
+
+    it('a change of land: the screen that stands is drawn again when the left land\'s painting has gone', async () => {
+      let land: Land = FIRST;
+      const kit = await kitIn(() => land);
+      const seen: boolean[] = [];
+      kit.watch!(() => { seen.push(kit.texture(ground(FIRST)) === undefined); });
+      land = SECOND;
+      await kit.hold!(MENUS);
+      expect(seen[0]).toBe(true);
+    });
+
+    it('a painting of the left land still on its way at the change is not held when it comes', async () => {
+      let land: Land = null;
+      const log: string[] = [];
+      let come: (() => void) | null = null;
+      const kit: Kit = (paint.kitOf as unknown as KitOf)(MADE_UP, {
+        load: (address) => {
+          log.push(`load ${address}`);
+          if (address !== ground(FIRST)) return Promise.resolve(made());
+          return new Promise((resolve) => { come = () => resolve(made()); });
+        },
+        unload: (address) => { log.push(`unload ${address}`); return Promise.resolve(); },
+      }, undefined, undefined, false, undefined, () => land);
+      await kit.ready;
+      land = FIRST;
+      const taken = kit.take!([ground(FIRST)]);
+      expect(come).not.toBeNull();
+      land = SECOND;
+      await kit.hold!(MENUS);
+      expect(kit.texture(ground(SECOND))).toBeDefined();
+      come!();
+      await taken;
+      expect(kit.texture(ground(FIRST))).toBeUndefined();
+      expect(since(log, 0, 'unload')).toContain(ground(FIRST));
     });
 
     it('three lands gone through: one land\'s painting alone is held after each telling', async () => {
@@ -252,6 +303,28 @@ describe('the row\'s word of its land', () => {
         await kit.hold!(MENUS);
         expect(LANDS.filter((code) => kit.texture(ground(code)) !== undefined), next).toEqual([next]);
       }
+    });
+
+    it('three lands gone through: at no fetch of a land\'s painting is another land\'s held', async () => {
+      let land: Land = FIRST;
+      const two: string[] = [];
+      let madeKit: Kit | null = null;
+      const kit: Kit = (paint.kitOf as unknown as KitOf)(MADE_UP, {
+        load: (address) => {
+          const mine = LANDS.find((code) => ground(code) === address);
+          const now = madeKit;
+          if (mine !== undefined && now !== null) two.push(...LANDS.filter((code) => code !== mine && now.texture(ground(code)) !== undefined).map((code) => `${code} beside ${mine}`));
+          return Promise.resolve(made());
+        },
+        unload: () => Promise.resolve(),
+      }, undefined, undefined, false, undefined, () => land);
+      madeKit = kit;
+      await kit.ready;
+      for (const next of [SECOND, THIRD, FIRST]) {
+        land = next;
+        await kit.hold!(MENUS);
+      }
+      expect(two).toEqual([]);
     });
 
     it('the land no more shown: the telling after it lets its painting go and fetches none', async () => {
