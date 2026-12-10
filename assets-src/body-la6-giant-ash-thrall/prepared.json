@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 13 takes made, 29 keys cut of 29 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la6_giant_ash_thrall",
  "name": "Giant Ash Thrall",
  "land": 6,
@@ -530,6 +530,75 @@
    "background": "transparent"
   }
  ],
+ "built": {
+  "keys": 29,
+  "keyNames": [
+   "cry-recovery-1",
+   "cry-recovery-2",
+   "cry-recovery-3",
+   "cry-strike-1",
+   "cry-tell-1",
+   "cry-tell-2",
+   "cry-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "hook-recovery-1",
+   "hook-recovery-2",
+   "hook-recovery-3",
+   "hook-strike-1",
+   "hook-tell-1",
+   "hook-tell-2",
+   "hook-tell-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2"
+  ],
+  "sheets": [
+   "original/t1_cryrecovery.png",
+   "original/t1_crystrike.png",
+   "original/t1_crytell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_hookrecovery.png",
+   "original/t1_hookstrike.png",
+   "original/t1_hooktell.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 3,
+   "entry": 3,
+   "rest": 2,
+   "open": 2,
+   "flinch": 2,
+   "hook-tell": 3,
+   "hook-strike": 1,
+   "hook-recovery": 3,
+   "cry-tell": 3,
+   "cry-strike": 1,
+   "cry-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-ash-thrall-crop.png",
+   "measure": "height",
+   "px": 582,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "boots"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -554,6 +623,282 @@
    "sha256": "746fed793b41b2d6757502e49323b1ac0ea65c46ff5be7e8e7424ba257cb0745",
    "kept": true,
    "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown tall, the dome helm, the ash-pale rags and the wrist wraps of the approved picture, a rusted plate on the near shoulder, the cleaver huge, rust-dark, notched and hooked. STATED, my eye: it stands taller than it is wide, as asked; the cleaver slants forward and up from the belt and no part of the blade lies across a leg; both legs are seen from the hip to the boot; only the eyes glow. MEASURED: the tool gave 1180x1333 where 1:1 was asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2146,
+   "h": 733,
+   "bytes": 1612667,
+   "sha256": "7d99d82f2bdd2c665629394c821f8ead2d0605c6dcc41c555d2c205a8ae8d3ac",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same charred soldier in all four, the cleaver carried in both hands in front of the belt, slanting forward and up, clear of the legs; three keys of a stride: the near leg forward, the legs passing with the far boot lifted, the far leg forward. The head keeps its height. MEASURED: the tool gave 2146x733 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2127,
+   "h": 739,
+   "bytes": 1688070,
+   "sha256": "700d6659e134ada2ff612e37b927298a0d5700c9b12511457c88552e46e5fc46",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: hunched low with the cleaver held down and back in the rear hand, the other hand clawed forward; straightened with the cleaver swung forward in both hands, the near hand open; both boots planted wide, the cleaver raised high. The hunched figure, seen also at its full size, is painted a little smaller than the look. MEASURED: the tool gave 2127x739 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1675263,
+   "sha256": "710d2c11d509da6a23f42c9b90b21d45ff0a255e3c5b80af7c24408517d6887b",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of the guard: the cleaver low and forward across the front with the helm down; the same with the blade dipped level and the helm raised. Both stand as the look does. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1538555,
+   "sha256": "69381a1f82095900c434a11a03535272c8f6b29374294674ede02faaf8ba2160",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of one held pose: bent over the cleaver, its hooked tip set in the ground in front of the boots, both hands on the grip, the head up; then the head hung low so that the helm hides the face. The blade crosses in front of the near shin in both, as a propped blade must. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2201327,
+   "sha256": "9880a66fb410893966f04c60312b0bdf7b80cd2d4bfdf3206289ea88e5c1748b",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: thrown back with both boots off the ground, the cleaver flung out high behind in the rear hand, the other hand thrown up, the jaw open; then the leading boot stamped forward, the cleaver back in both hands in front of the belt. Seen also at its full size: the first is leaner than the look and is in the air where the card has it back on its heels. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hooktell",
+   "w": 2137,
+   "h": 736,
+   "bytes": 1621311,
+   "sha256": "423d1ae4590c2627ac09073d8d6de9ef50afe7cb73c8eeb972bfaf86c2c893ca",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the cleaver drawn back level behind the hip, the hook to the left; the shoulders twisted round so that the back shows, the cleaver up behind the far shoulder; coiled with the cleaver raised high behind the skull, its edge orange with heat as asked. Seen also at its full size: in the last the blade is longer, slimmer and more curved than the look's, and the last two are leaner in the chest than the look. MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1405552,
+   "sha256": "cda12afb87130124a8a8d16ee726b24eac95e2fe229594e2aed2f91d361a634c",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: one key: a long lunge on the near leg, both arms thrust out level with the cleaver ahead of the body, the surcoat streaming back. Two figures were asked and two stand. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookrecovery",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2119912,
+   "sha256": "4f0b7ba97908d12409d8c33c4589bfe00bc66ec578f731e4dc78d629d2e9f808",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the cleaver fallen low in front, its hook by the near boot, the body bent after it; the blade hauled back level across the front; the guard again. The second and third are near to one another. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crytell",
+   "w": 1938,
+   "h": 811,
+   "bytes": 1605592,
+   "sha256": "0487cd58c00e4f66ffe074413b52a5b31db74ad117b6c76b80cfa95fc0d3cd1f",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the cleaver stands planted upright behind it, hook down, a hand on its hilt, clear of the legs in all three; the shoulders thrown back with the far arm flung out, the fingers spread; the skull tipped far back, the jaw open to the sky; a deep crouch with the jaw wide and the far hand clawed beside the skull. Seen also at its full size: the ribcage is not lit from inside as asked, and the crouched figure is smaller than the look. MEASURED: the tool gave 1938x811 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crystrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1629995,
+   "sha256": "332fde685ccd48d733b74a2499e4f0af6c870d1dc52bcb8115b67b1895bbba2b",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: one key: upright with the jaw wide open, the far arm swept out high to the front with the fingers spread, the cleaver held upright in the rear hand, hook up. Two figures were asked and two stand. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cryrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1746197,
+   "sha256": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the head dropped forward with both hands on the grip and the cleaver hanging hook down behind the near leg; the boots squared with the cleaver level across the front; the guard again. The second and third are near to one another and to the look. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:37 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-ash-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1797610,
+   "sha256": "e1f944aec846f8773a08ffb83d7b481fc0551132ba9f19898258f4df08f78583",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: on both knees pitched forward, the cleaver flat on the ground in front of it; collapsed on its side, the helm against the shoulder, the cleaver lying before it; lower still, the body a heap of rags with the helm beside it. The cleaver lies apart from the body in the last three: the cut joins it to the body nearest to it. The card's spray of ash and sparks is the effects' and not painted. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [
