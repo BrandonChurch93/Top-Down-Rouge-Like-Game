@@ -1,5 +1,65 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 7:46 PM MT: THE ONE LEAF FOR BRANDON: THE IRON SNARES' IRON AT THE PLAN'S CAP, AS BUILT, BESIDE THE OFFER (WHOLE OUTSIDE A FOE'S DANGER MARK, BACK AT THE CAP INSIDE ONE); MADE BY SCRIPT FROM THE GAME'S OWN STILLS, NO TAKE, NOTHING BUILT (the lead's fx29 of 6:26 PM)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): the snares are a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+THE ORDER, word for word (the lead, 6:26 PM): "Q1: NO for now: game-plan/BALANCE-weapons.md l.1211 sets weapon_ground_alpha_max = 0.35, and ground effects, the snares among them, never draw above it anywhere, so that a ground danger mark under them reads. Your offer (the iron whole outside a danger mark, back at the cap inside one) is a change of the plan: it goes to Brandon once, with the look sample; one row to the keeper; make ONE leaf by script after the Mire, the Flail and the Cathedral, no take."
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 403a83ab5d436a0fe09cf3e88984a02d60bb48b7 (the Cathedral of Dawn rev 2, handed in as FX33 at 7:11 PM, not yet answered). main stands at 988badfcc1f3260a6bc346f61221a67cef699955 and is not merged anew (the lead's disk warning). Under this commit, oldest first: 712e1fe59038762a6da444b34f0af1c9e730e60d (falcon_ride.mjs `--dangers`), dfca32a9b1efb577fb9275bb3935e12aea1feea5 and 054e60200ad0b02180a3f804aad4a3a9099fa6d2 (the script's first two forms), 9cc41419534651628b078e293efde5ff6b5f0c2c (its third form: the head the stills are of). NO FILE OF src/ OR tests/ MOVES: the game draws what FX33's head draws. src/data/MANIFEST.json does not move; no stored ride moves.
+
+WHAT IT HOLDS (all under assets-src/, my folders).
+- `assets-src/fx-falcon/falcon_ride.mjs`: the word `--dangers`. Each line of a ride's scan then names every foe's danger mark of that step with the rules' own shape of it (who, tell or live, ring, sector, capsule or circle with its measures) and the places of the things in view. Without the word the scan is as it was. It reads the state and changes nothing in it (the four rides' sha256 are rev 2's, below).
+- `assets-src/fx-snare/snare_offer_moments.py`: picks the steps. `assets-src/fx-snare/snare_offer.py`: makes the offer's stills, proves them, reads the iron's strength back from the pictures, writes the leaf and its record. `snare_sheet.py`: `named()` hands out the drop's radius too.
+- `assets-src/fx-snare/proof/`: the leaf and `snares-offer.measures.json`. `RECIPE.md`: how it is made again.
+
+HOW THE OFFER IS MADE. The scene draws the ground looks' one layer once, at floor(0.35 x 255)/255 = 0.349 of its paint (src/scenes/level/kinds.ts l.2068, `groundShownAt`), so the built still is twin + share x (paint - twin), the twin being the same step with the look laying nothing. The script takes offer = twin + (built - twin) / share on the pixels where a snare's iron lies (the pack's own picture of the trap on the rules' place) outside the rules' shape of every danger mark, and leaves the built still on every other pixel. So the offer's iron is the game's own paint of the trap at whole strength, not a picture of mine; where a body or a pickup lies over the trap the two stills are equal and it lies over the offer too.
+
+MY PICKS, each with its reason (Rule 24 (1); all inside my files):
+1. BY SCRIPT FROM TWO STILLS, NOT BY A SCRATCH OF THE SCENE. Reason: the cap is the scene builder's one layer (his file); a scratch in it would be a build of the offer in another owner's file for one picture. The arithmetic above is exact but for the rounding of the built still's 8 bits, and the read-back holds it.
+2. ONLY THE TRAP THAT WAITS. Reason: a sprung trap lies under the foe that sprang it on this tree (rev 2's fault, with the scene builder: his 54d82d84 lists it over the bodies, not on this tree); the burst of a snap and the Maw's pull are light, not iron, and stay at the cap in the offer.
+3. IN A MARK THE TRAP STANDS HALF IN IT (0.3 to 0.7 of its iron in the mark's shape). Reason: a trap wholly in a mark is the built still pixel for pixel and would show nothing; half in shows what the offer's words do at a mark's edge. SAID PLAINLY: this shows the offer at its worst (fault 3).
+4. THE STEPS ARE THE SCRIPT'S OWN, NOT REV 2'S. Reason: rev 2 picked for a crowd about the trap; here a covered trap shows nothing of the question. No body, thing, knight or sprung snare over the trap (the bounds are named in the recipe).
+5. TRUE SIZE AND THE SAME CROP WITH EACH PIXEL DOUBLED, no smoothing; 300 by 220 of the window's pixels about the rules' place. Reason: the lead's order of true size; the doubled crop for a reader not at the screen.
+6. IF BRANDON TAKES THE OFFER, MY PICK FOR THE BUILD: the WHOLE trap goes back to the cap while ANY of its iron stands in a mark (no seam), and it goes there over the mark's own tell and not in one tick. It is not what the leaf shows (the leaf shows the offer's words, pixel by pixel). It reaches the scene's layer and the plan, so it is the lead's and Brandon's, not built.
+7. NO TAKE.
+
+THE LEAF (assets-src/fx-snare/proof/): `Dusk Knight - Iron Snares, the iron at the plan's cap as built beside the offer (whole outside a danger mark), both floors, computer and upright phone - main 988badfc - 3664x4384.jpg`, 2,937,906 B (JPG at quality 77, the highest under 3,000,000 B). 16 pairs: the darkest floor (level 1 of land 1) and the palest paving (level 5), the computer and the upright phone, the snare and the Maw of the Pit, alone and in a foe's danger mark. Each pair twice: at true size, and doubled. Left AS BUILT, right THE OFFER; over each pair the step, the mark's name, the iron's pixels inside and outside the mark and the strength read back.
+
+MEASURED BY THE SCRIPT BEFORE THE LEAF WAS WRITTEN (it breaks otherwise; `snares-offer.measures.json`):
+- The four rides are rev 2's byte for byte (sha256 b33d60a3, 2c874b57, 85b0f31e, caef8bff). The stills WITH are of 9cc41419, the page's record says not dirty; the twins of a scratch of the same head; built and twin of a pair are the same ride, step and tick.
+- 16 pairs, NONE equal pixel for pixel: the offer is unlike the built still on 1,579 pixels at the fewest (a pair in a mark) and 2,856 (alone). On every pixel inside a mark's rule shape and on every pixel where no iron lies the two ARE equal (0 unlike; the script breaks on one).
+- THE IRON'S STRENGTH READ BACK FROM THE DRAWN PICTURES (the middle of the shares, pixel by pixel, of the way from the bare floor to the pack's own picture of the trap; 662 to 5,749 pixels read a pair): AS BUILT 0.339 to 0.347 outside a mark (16 pairs) and 0.332 to 0.348 inside one (7 pairs), 0.349 wanted; THE OFFER 0.970 to 0.994 outside (1.00 wanted) and 0.332 to 0.348 inside (the built still's). The pack's picture laid at that strength on the rules' place missed the built still by 2.0 to 6.4 of 255 in the mean: the trap is drawn where and as the rules and the pack say.
+- HOW MUCH THE IRON CHANGES THE FLOOR in its own pixels (of 255, the mean): alone on the darkest floor 14 to 18 as built and 39 to 53 in the offer; alone on the palest paving 19 to 21 and 55 to 59; the half-in-a-mark traps 14 to 24 and 37 to 45.
+- The mark under the iron, in the twin (redness inside the mark's shape against outside it in the cell): 93 to 111 inside against 51 to 71 outside in the seven pairs with a part in a mark: the rules' shape in the scan is where the drawn mark is.
+- SAID PLAINLY, THE WEAK PAIR: LA1.5 on the computer, the base form: the ride holds no step with a waiting base trap half in a mark and clear; the pair shown has 113 of its 1,764 iron pixels in a mark (a crossbow's lane), the strength inside it not read (too few pixels), and a foe 1.4 L off.
+- One pixel of one pair (LA1.5 on the computer, the Maw in a mark) went past white in a channel and was held at 255. In one pair (LA1.5 on the computer, alone) 19,627 pixels of the look's other paint (a neighbour's snap) lie in the cell and are left as built.
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number before the comparison sets exist). Looked at by me on the leaf whole, in four parts.
+AS BUILT, AT THE PLAN'S CAP:
+1. Empty or unfinished area: the trap is a ghost. On the computer at true size the base snare is hardly found on either floor without knowing where it lies; the Maw is found by its glow, not by its iron. A player cannot tell where his own traps wait.
+2. One thing reads as another: at the cap the trap reads as a stain or a shadow on the ground, and the Maw's glow as a patch of sun; neither reads as iron.
+THE OFFER:
+3. Visible seam or edge: a trap that stands across a mark's edge is cut in two along the mark's line, solid iron on one side and the ghost on the other (seven pairs show it). By my pick 6 a build would not cut a trap.
+4. Flicker or pop: NOT SHOWN, stated: a trap would turn from whole to faint when a mark comes over it and back when it goes; in one tick that is a pop.
+5. One thing reads as another: the Maw whole is a bright ring of spikes with a fire in it, the brightest thing on the ground beside a danger mark; a fresh eye may take it for a danger to the knight. Its fire is orange, not the danger colour, and it is the icon's own paint.
+6. Flat or plastic material: whole, the trap has no shadow of its own on the ground: it reads as laid on the grass, not standing in it. On the doubled crops the offer's iron is a little coarse: that is the script's rounding, not what the game would draw.
+7. Parts pass through each other: nothing new: bodies and pickups lie over the trap as before; the trap lies over a mark as before.
+8. Does not match the approved picture: none is approved. The offer is the icon's trap; the built ghost is not.
+9. NOT SHOWN: a trap wholly inside a mark (the built still, pixel for pixel); the sprung trap; the snap and the pull (as built in both); the iPad and the sideways phone; the colour sets; a crowd over the traps.
+
+WHAT THE OFFER WOULD COST, STATED, not measured: the cap is laid by the scene's one layer for all ground looks at once; a whole iron outside a mark needs the snares listed outside that layer with the cap held by the look itself where a mark's shape lies, and the plan's l.1211 changed by Brandon's word. The scene builder's and the contract's, on the lead's word alone. Nothing of it is built.
+
+MEASURED on the tree of this commit (Dec 9, 7:43 to 7:46 PM MT, on 9cc41419 with the leaf, its record and the recipe's words in place; no file of src/ or tests/ moved since FX33's head; after it only this entry's words were written, and the six readers and `node tools/marks.mjs` were run again over them, below): the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, tools/skips): 62 files, 1015 passed / 0 failed / 0 skipped, with the 5 expected failures the kept list of skips names; `node tools/skips.mjs --check` PASS (138 rows); the 18 other test files that read the effects: 204 passed / 0 / 0; the six readers (marks, assets-rows, rights, items, gate2, parts-rule): 196 passed / 0 / 0; `npx tsc --noEmit` exit 0; `node tools/build.mjs` exit 0; `node tools/marks.mjs` exit 0 (1173 pictures read); `node pipeline/parts.mjs --check` PASS. The whole `npm test` was NOT run (the lead's rule). AGAIN over the entry, 7:48 PM: the six readers 6 files, 196 passed / 0 / 0; `node tools/marks.mjs` exit 0.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new. THE DISK: 1,641 MB free at the commit. SAID PLAINLY: the leaf took three passes of rides and stills (rev 2's steps were covered or crowded; a neighbour's snap was lifted with the iron in the second: both cured in the script before this leaf, neither leaf sent or kept); with the unpruned scans of a pass in place the free disk stood at 1,379 MB at its lowest (over the line of 1,200, under the 1,600 I am to keep) and they were cut to the picked steps at once.
+
+QUESTION, with my pick: none that waits. Pick 6 goes with the leaf to Brandon's look if the lead will.
+
+NOT DONE: the Stormward Snares (the last name on the list) and the Frostfire Maelstrom, both after the main that holds the weapons builder's words; the Hunt's mark after his sha; O1683 after.
+
 ## Dec 9, 2026, 7:09 PM MT: THE CATHEDRAL OF DAWN LEAVES THE LIST OF LOOKS THAT WAIT, AS BUILT; ONE SHEET OF FIVE LEAVES OF THE GAME'S OWN STILLS FROM THE SHARED PACK; THE BEAMS SHOWN WITH THE RAY'S TWO CURES (the lead's order of 3:57 AM, the second fusion; his fx20 of 1:51 PM; RULE 24 (1), (3), (4), (6))
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
