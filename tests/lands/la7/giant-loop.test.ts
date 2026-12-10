@@ -40,6 +40,16 @@
 // slots were passed, and it is told two slots and two rests after the loop began. The boss builder holds the
 // rider who only rides away on its own bed and, as a reading, on the real loop for the Heavy
 // (tests/sim/boss/giant*.test.ts); here it is held on this land's three, on the real loop, to the tick.
+// THE OPENING'S BONUS (l.142: "During an opening it takes extra damage by the opening bonus named in
+// `BALANCE.md` (lead ruling LR44)"; BALANCE.md l.1029, `open_bonus_giant`, "as a share"): of the knight kept
+// near, each blow on the giant in the opening's own time (the last ticks of the open stretch, as many as the
+// opening has: an open recovery before it is the card's, held in giant-rings.test.ts) is a plain amount of
+// its weapon and the giant's bonus. A weapon's plain amounts are those of its blows on the giant while
+// nothing is open, cut by no guard; a critical blow is judged against the critical ones. PICK (the test's
+// own measure): a weapon is judged where its plain blows of the ride are of ONE amount. One whose blows are
+// of several (the Blight Curse's returns are a share of the strike that sent them, parted by the jumps left:
+// src/sim/weapons/blight_curse.ts; a mutation's burn) cannot be told plain from more by its amount, and one
+// with no plain blow has nothing to be told by: neither is judged, both are counted.
 // THE OPENING is read off the state (`state.boss.open`), tick by tick. NOT HELD, said so: the event bossOpen,
 // which is sent false and true on one tick between an open recovery and the opening (the report, LAND-7 13;
 // a row for the keeper).
@@ -60,6 +70,8 @@ vi.setConfig({ testTimeout: LA7_LOOP_MS, hookTimeout: LA7_LOOP_MS });
 /** The test's own choices, no number of the game: the loops a ride is ridden to; how near his place is near enough. */
 const LOOPS = 4;
 const SLACK_L = HURT / 4;
+/** How near two amounts are the same (a rounding of the machine's sums, no number of the game). */
+const EPS = 1e-9;
 /** The places of a loop (l.614: two inherited moves and the added attack's). */
 const PLACES = 3;
 
@@ -69,6 +81,7 @@ const G = KIT.giant;
 const REST_S = data.numbers('boss_rest_by_land_s')[land.number - 1]!;
 const REST = ticksOf(REST_S);
 const OPENING = ticksOf(KIT.openingS);
+const BONUS = G.openBonus;
 
 interface Giant {
   /** The behaviour the giant is the giant of, in the data's list of a level's fights. */
@@ -149,6 +162,10 @@ interface Ride {
   other: Record<string, number>;
   /** The ticks at whose end the giant stood under a freeze or a stun of the weapons' (Enemy.stunUntil). */
   held: number[];
+  /** A weapon's plain amounts: of its blows on the giant while nothing was open, cut by no guard (critical ones under their own name). */
+  plain: Record<string, number[]>;
+  /** The knight's blows on the giant while the fight said open before the step and after it. */
+  blows: { tick: number; key: string; amount: number; guarded: boolean }[];
   /** The event bossOpen, as it was sent: the tick and the word. */
   said: { tick: number; open: boolean }[];
   ended: string;
@@ -159,7 +176,7 @@ const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 function ride(g: Giant, where: Where, seed: number, keepL: number): Ride {
   const { sim, bed, cap } = begin({ level: where.level, atS: where.atS }, seed);
   const state: State = sim.state;
-  const out: Ride = { kind: g.kind, keptL: keepL, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], strange: [], other: {}, held: [], said: [], ended: 'cap' };
+  const out: Ride = { kind: g.kind, keptL: keepL, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], strange: [], other: {}, held: [], plain: {}, blows: [], said: [], ended: 'cap' };
   let id = -1;
   while (state.run.end === null && out.steps < cap) {
     hands(state, id);
@@ -172,10 +189,12 @@ function ride(g: Giant, where: Where, seed: number, keepL: number): Ride {
       const uy = d > 0 ? (k.y - body.pos.y) / d : 0;
       inputs = rideTo(state, { x: body.pos.x + ux * keepL, y: body.pos.y + uy * keepL }, SLACK_L);
     }
+    const openWas = id >= 0 && state.boss !== null && state.boss.open === true;
     const events: readonly SimEvent[] = sim.step(inputs).events;
     out.steps += 1;
     const tick = state.clock.tick;
     const fight = state.boss;
+    const openIs = id >= 0 && fight !== null && fight.open === true;
     if (id < 0 && fight !== null && fight.fight === where.fight && fight.stage === 'fight') {
       id = fight.enemyId;
       out.fought = tick;
@@ -185,6 +204,14 @@ function ride(g: Giant, where: Where, seed: number, keepL: number): Ride {
       if ((e.type === 'bossKilled' || e.type === 'bossEscaped') && id >= 0) over = true;
       if (id < 0) continue;
       if (e.type === 'bossOpen' && e.fight === where.fight) out.said.push({ tick, open: e.open });
+      if (e.type === 'enemyHit' && e.id === id && e.source !== 'enemy') {
+        const key = `${e.weapon ?? '(no weapon)'}${e.kind === undefined ? '' : ` ${e.kind}`}${e.crit ? ' critical' : ''}`;
+        if (!openWas && !openIs && e.guarded !== true) {
+          const list = (out.plain[key] ??= []);
+          if (!list.includes(e.amount)) list.push(e.amount);
+        }
+        if (openWas && openIs) out.blows.push({ tick, key, amount: e.amount, guarded: e.guarded === true });
+      }
       if (e.type !== 'attackBeat' || e.id !== id) continue;
       if (e.attack !== g.own.name && e.attack !== g.added.name) {
         out.other[e.attack] = (out.other[e.attack] ?? 0) + 1;
@@ -344,6 +371,22 @@ describe.each(GIANTS.map((g) => ({ g, where: whereOf(g.kind) })).map((x) => ({ .
         if (o.to === end) onTheTick += 1;
       }
       expect(onTheTick, 'openings over on the tick of their time').toBeGreaterThan(0);
+    });
+
+    it.each(SEEDS)('$name, l.142 and `open_bonus_giant`: each blow of the knight\'s in the opening\'s own time is a plain amount of its weapon and the giant\'s bonus; such blows are met', ({ seed }) => {
+      const r = of(seed);
+      let judged = 0;
+      for (const [i, o] of r.open.slice(0, LOOPS).entries()) {
+        for (const b of r.blows) {
+          if (b.tick <= o.to - OPENING || b.tick >= o.to) continue;
+          const plain = r.plain[b.key];
+          if (plain === undefined || plain.length !== 1) continue;
+          judged += 1;
+          const what = `loop ${i + 1}, ${b.key} at tick ${b.tick}, ${b.amount}${b.guarded ? ', guarded' : ''}, against ${plain[0]!}`;
+          expect(Math.abs(b.amount - plain[0]! * (1 + BONUS)), what).toBeLessThanOrEqual(EPS * Math.max(1, Math.abs(b.amount)));
+        }
+      }
+      expect(judged, 'blows judged').toBeGreaterThan(0);
     });
 
     it.each(SEEDS)('$name, l.614 "the loop then starts again": the next loop\'s first move is told no sooner than the opening\'s end, and on that very tick at least once', ({ seed }) => {

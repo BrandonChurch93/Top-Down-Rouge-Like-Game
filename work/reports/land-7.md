@@ -3,6 +3,86 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 15: THE OPENING'S BONUS ON THE REAL LOOP (Dec 9, 2026; written 7:55 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file edited, so no head merged under. Picked from a read of the
+land's plan lines against `tests/lands/la7/`: the loop's times were held (pieces 13, 14), what the opening
+is FOR was not, on the real loop with the bed's own weapons.
+
+### What the sha holds
+
+- `tests/lands/la7/giant-loop.test.ts` grows from 66 tests to 72, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The tests of pieces 13 and 14 are as they were.
+- One test more for each giant and seed of the NEAR way (ENEMIES-bosses.md l.142, "During an opening it
+  takes extra damage by the opening bonus named in `BALANCE.md`"; BALANCE.md l.1029, `open_bonus_giant`):
+  each blow of the knight's on the giant in the opening's own time (the last ticks of the open stretch, as
+  many as the opening has) is a plain amount of its weapon and the giant's bonus; such blows are met.
+- The bonus is read of the kit (`G.openBonus`), the plain amounts off the ride itself (a weapon's blows on
+  the giant while nothing is open, cut by no guard; critical blows under their own name): no number typed.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/giant-loop.test.ts` | 72 passed, 10.41 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 12 files, 328 passed, 2 expected fail (D1, D2), 99.71 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites | the bonus doubled in the file, the file run, the file put back (`cmp` same) | 6 failed, 66 passed |
+| red first | the first form took any of a weapon's several plain amounts; the file run | 1 failed, 71 passed (below) |
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`; blows in the opening's own time, four loops a ride)
+
+| Giant | Seed | Judged | Of them critical | Not judged |
+| --- | --- | --- | --- | --- |
+| Swarmer | 20261202 | 42 | 0 | 21 (Blight Curse 18, a mutation's burn 3) |
+| Swarmer | 20261203 | 43 | 3 | 26 (Blight Curse 19, a mutation's burn 6, no plain blow 1) |
+| Pack Flanker | 20261202 | 54 | 2 | 38 (Blight Curse) |
+| Pack Flanker | 20261203 | 80 | 5 | 34 (Blight Curse 33, no plain blow 1) |
+| Heavy | 20261202 | 42 | 3 | 39 (Blight Curse 33, a mutation's burn 6) |
+| Heavy | 20261203 | 43 | 1 | 37 (Blight Curse 33, a mutation's burn 4) |
+
+- 304 blows judged, 14 of them critical, each the plain amount and half again (the bonus 0.5 as a share):
+  the longbow 16.2 plain is 24.3 open; its critical 24.3 plain is 36.45 open. Bonus and critical multiply.
+- Judged weapons: fireball and its burn, longbow, censer, iron bulwark, greatsword's and a steel
+  mutation's status, and the Blight Curse's critical where it had one plain amount.
+- RED FIRST, and what it taught: Swarmer seed 20261202, loop 2, Blight Curse 0.513 at ticks 1228, 1233
+  and 1238 was none of its plain amounts with the bonus. It is no fault: a return of the curse is a share
+  of the strike that sent it, parted by the jumps left (STATED: `src/sim/weapons/blight_curse.ts` l.123;
+  `w_curse_lone_return_total_share`), so its amount is not its own to judge.
+- THIS CLOSES piece 11's UNKNOWN (Blight Curse plain amounts half again apart). MEASURED: a first strike
+  of 20.52 plain is 30.78 in an opening; its returns, parted by four jumps left, are 0.2565 plain and
+  0.38475 of an open strike, in the opening and, in five rides of six, also after it closed (the amount
+  stands among the plain ones). So a return carries the bonus once, through the strike that sent it, and
+  takes none of its own (it is half again a plain return, not that twice over). A return of a plain strike
+  landing in an opening: none met. A guarded blow while open: 0 of 1,292 blows of the twelve rides.
+- Whether the plan means a return to carry its strike's bonus past the opening's end is settled by no line
+  I found (l.142 says "During an opening"): a row for the keeper with this measure, marked nowhere in code.
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file)
+
+- A weapon is judged only where its plain blows of the ride are of ONE amount; one of several (the curse's
+  returns, a mutation's burn) or of none is counted, not judged. To undo: one condition in the test.
+- The opening's own time is the last ticks of the open stretch, as many as the opening has; blows in an
+  open recovery before it are the card's (held in `giant-rings.test.ts`) and not judged here.
+- A blow counts as open where the fight said open before the step and after it; plain where neither.
+- Two amounts are the same within a part in a thousand million (the machine's sums, no number of the game).
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the bonus on the FAR way (the far knight's weapons seldom reach); a guarded blow in an opening
+  (none met); the Blight Curse's returns judged against the strike that sent them.
+- UNKNOWN: which weapon of the bed's freezes (met on one seed of the two).
+- Still open, small: a knight who rides round the wall away from the giant; a second Slam ridden round; a
+  knight who turns while riding; a loop with nothing told; addendum 011's far slot (none met).
+- Parked as before: D1 (O2359, the enemies builder's next sha), D2 (the lords' cure 915f2457, once named
+  for my round), the lure and runner todos (after round B), O1380 step 3, E3 and E4, the wide window, the
+  open cue (the enemies builder's by ld7i), O2435, the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 14: THE GIANTS' LOOP AGAINST THE KNIGHT KEPT FAR (Dec 9, 2026; written 7:45 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
