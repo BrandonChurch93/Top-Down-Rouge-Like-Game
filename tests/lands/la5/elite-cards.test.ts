@@ -80,8 +80,12 @@ interface Mark { id: number; at: number; cls: DamageClass; liveAt: number; endAt
 /** A body born of a cast. `hpClass` null: it fell within the step of its birth, and was read from the step's events alone. */
 interface Child { id: number; at: number; body: string; hpClass: string | null; pos: Vec; touchAt: number | null }
 interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phases: Phase[]; marks: Mark[]; born: Child[]; beat: boolean; open: boolean }
-/** One step of a body between its cards: where the rider stood, and how the body moved. */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number }
+/**
+ * One step of a body between its cards: where the rider stood, and how the body moved. `pressed`: at the
+ * step's end a body of the crowd no lighter than he stood so near him that the crowd's parting may have
+ * moved him on this step (see `pressers`).
+ */
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -103,6 +107,18 @@ function ride(level: LevelId): Seen {
   let coins = new Set<number>();
   let rider: Vec | null = null;
   const grace = ticksOf(landData.number('arrival_grace_s'));
+  // THE CROWD'S PARTING (game-plan/BALANCE-feel.md l.248: "soft repulsion keeps enemy centres at least
+  // `enemy_sep_factor` times `(body_rA + body_rB)` apart, capped at `enemy_sep_push_L_s`"; ENEMIES-behaviours.md
+  // l.26, "Heavy weight pushes light weight, never the other way around", and the regulars' three circles one
+  // weight, src/sim/enemies/pack.ts). A body that parted him on a step stood nearer than the parting's distance
+  // before it and each of the two was moved by no more than the cap, so at the step's end it stands within that
+  // distance and twice the cap: every body that pressed him is among these, and a body beyond pressed him not.
+  const sep = landData.number('enemy_sep_factor');
+  const push = landData.number('enemy_sep_push_L_s') / landData.stepHz;
+  const light = Math.max(landData.number('enemy_fodder_body_radius_L'), landData.number('enemy_light_body_radius_L'), landData.number('enemy_medium_body_radius_L'));
+  const weight = (radius: number): number => Math.max(radius, light);
+  const pressers = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone && weight(o.radius) >= weight(e.radius)
+    && dist(o.pos, e.pos) < (o.radius + e.radius) * sep + push + push + SLACK);
 
   const stayOf = (state: State, e: Enemy, events: readonly SimEvent[]): Stay => {
     let stay = stays.get(e.id);
@@ -151,7 +167,7 @@ function ride(level: LevelId): Seen {
         const away = dist(before.pos, rider);
         const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult });
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0 });
       }
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick });
       stay.adds = Math.max(stay.adds, state.enemies.filter((c) => !c.gone && c.parent === e.id).length);
@@ -397,12 +413,23 @@ function jarl(seen: () => Seen): void {
     if (rest !== null) expect(rest).toBeGreaterThanOrEqual(ticksOf(n(DRAG, 'cooldown_s')));
   });
 
-  it('the Jarl, Slow speed: in the view and between his cards no step of his is longer than a Slow stride (l.299)', () => {
+  // HIS OWN STRIDE is held on the steps no body of the crowd may have parted him on (`Step.pressed`): what a
+  // watch reads of a step is the way his middle went, his stride and the crowd's parting in one, and the plan
+  // writes his speed (l.299), not the crowd's. A ride of the veteran level has him walk beside an elite of his
+  // own circle, which parts him a few millionths of an L on a step (work/reports/land-5.md, "The Jarl's
+  // stride and the crowd"). The pressed steps are held by the test after this one.
+  it('the Jarl, Slow speed: in the view and between his cards no step of his own is longer than a Slow stride (l.299)', () => {
     const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
-    const steps = staysOf(seen(), JARL).flatMap((s) => s.steps).filter((s) => s.seen);
+    const steps = staysOf(seen(), JARL).flatMap((s) => s.steps).filter((s) => s.seen && !s.pressed);
     expect(steps.length).toBeGreaterThan(0);
     expect(Math.max(...steps.map((s) => s.moved))).toBeLessThanOrEqual(stride + SLACK);
     expect(steps.some((s) => s.moved > stride - SLACK)).toBe(true);
+  });
+
+  it('the Jarl in the crowd: a step a body of his weight or more may have parted him on is no longer than a Slow stride and the parting\'s most of one step (l.299; BALANCE-feel.md l.248)', () => {
+    const stride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
+    const most = landData.number('enemy_sep_push_L_s') / landData.stepHz;
+    for (const s of staysOf(seen(), JARL).flatMap((t) => t.steps).filter((t) => t.seen && t.pressed)) expect(s.moved).toBeLessThanOrEqual(stride + most + SLACK);
   });
 }
 
