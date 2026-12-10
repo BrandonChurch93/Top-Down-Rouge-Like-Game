@@ -356,6 +356,12 @@
 // beside row O2591 (the lead's ruling there: a rule of the composer that gives a land's painting an address).
 // The cure is the app's builder's, not ordered; its owner takes mark and row out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the keeper of the look sample, on the keeper's row O2800 of rev 258, the lead's pm200 (j)):
+// 1 place new, the expected fail of tests/lands/look/land-rows-found-by-reader.test.ts (whether the page's reader
+// finds a row and a shipped file for the picture of every land on the saved run's card). Red on main by two
+// halves that are on two lines: the reader src/ui/menu-pictures.ts on the app's builder's, the rows
+// `picture.<land>` of lands 2 to 8 on the kit's. Whoever joins the two over main takes mark and row out.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -375,6 +381,7 @@ export const KEPT = [
   { file: 'tests/lands/look/hand-names-of-the-data.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2754 (every card of the data in every place of the hand; the cure is screens_helper_2\\\'s, not ordered): no card\\\'s name, laid on the lines it is told, stands on its own tags or on another word of its own card, in any judged window at any Text size', owner: 'screens_helper_2', lifts: 'O2754' },
   { file: 'tests/lands/look/hand-names-of-the-data.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2754 (every card of the data in every place of the hand, the pips; the cure is screens_helper_2\\\'s, not ordered): no card\\\'s name, laid on the lines it is told, stands on a pip of its own card, in any judged window at any Text size', owner: 'screens_helper_2', lifts: 'O2754' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'kit_builder', lifts: 'O2051' },
+  { file: 'tests/lands/look/land-rows-found-by-reader.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2800 (the reader src/ui/menu-pictures.ts is on the app builder\\\'s line and the rows picture.<land> of lands 2 to 8 on the kit builder\\\'s, neither on main; the join is not ordered): the page\\\'s reader finds, on the saved run\\\'s card, a row and a shipped file for the picture of every land of the data', owner: 'screens_app_builder', lifts: 'O2800 (the keeper\'s row of rev 258: whether the page\'s reader finds the kit\'s rows of the land pictures of lands 2 to 8; lifted by the join of the app builder\'s reader, src/ui/menu-pictures.ts, with the kit\'s rows of KIT 134 over main)' },
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'kit_builder', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
   { file: 'tests/lands/look/resume-card-land-picture.test.ts', how: 'it.fails', name: 'EXPECTED FAIL title.102 (src/ui/compose.ts, a picture that is no item\\\'s is laid as a plain plate; the cure is the app builder\\\'s, the keeper\\\'s rows O2620 and O2591, not ordered): the painter is told a picture for the land on the Resume card of Main', owner: 'screens_app_builder', lifts: 'O2620 (the land\\\'s picture on the Resume card and panel is a dark tile; beside it O1598 and O2591, the composer\\\'s address for a land\\\'s painting)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
