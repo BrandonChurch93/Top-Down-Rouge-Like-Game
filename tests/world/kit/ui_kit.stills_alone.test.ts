@@ -23,11 +23,15 @@
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ROOT } from './lay_measure.mjs';
 
-/** The limit of a test that rides the page in a browser (the lead's rule: "at least 240,000 for a test that rides
- * the real loop"): two runs of the stills tool, one after the other. */
+/** Every test of this file reads carried files and pictures: a named limit of its own in ms (the lead's rule: "at
+ * least 60,000 for one that reads a pack, a carried file or decodes pictures"); the kit's rule holds every suite of
+ * its files to this name (tests/world/kit/ui_kit.test.ts). */
+const READS_MS = 60_000;
+/** The drawing before the tests rides the page in a browser (the same rule: "at least 240,000 for a test that rides
+ * the real loop"): two runs of the stills tool, one after the other. MEASURED Dec 10, 2026, alone: 33,083 ms. */
 const RIDES_MS = 240_000;
 const LAYOUTS = 'src/ui/layouts';
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
@@ -82,21 +86,25 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
   run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
 });
 
-describe('the stills tool draws a moment the same, whatever was drawn before it', { timeout: RIDES_MS }, () => {
+describe('the stills tool draws a moment the same, whatever was drawn before it', { timeout: READS_MS }, () => {
+  const p = pair();
+  const after = join(OUT, 'after'), alone = join(OUT, 'alone');
+
+  beforeAll(async () => {
+    if (p === undefined) return;
+    await draw(['--windows', p.window, '--out', after, `${p.screen}/${p.first}`, `${p.screen}/${p.second}`]);
+    await draw(['--windows', p.window, '--out', alone, `${p.screen}/${p.second}`]);
+  }, RIDES_MS);
   afterAll(() => { rmSync(join(ROOT, OUT), { recursive: true, force: true }); });
 
-  it('a moment asked after another of its screen is the same still as that moment asked alone', async () => {
-    const p = pair();
+  it('a moment asked after another of its screen is the same still as that moment asked alone', () => {
     expect(p, 'no two moments of one screen move one place by different amounts: this test says nothing').toBeDefined();
     const { screen, window, first, second } = p!;
-    const after = join(OUT, 'after'), alone = join(OUT, 'alone');
-    await draw(['--windows', window, '--out', after, `${screen}/${first}`, `${screen}/${second}`]);
-    await draw(['--windows', window, '--out', alone, `${screen}/${second}`]);
     const still = (dir: string) => join(ROOT, dir, screen, `${second}_${window}.png`);
     const controls = (dir: string) => readFileSync(join(ROOT, dir, screen, `${second}_${window}.controls.json`), 'utf8');
     expect(existsSync(still(after)) && existsSync(still(alone)), 'the tool wrote both stills').toBe(true);
     const said = `${screen}/${second} in the window ${window}, asked after ${screen}/${first} and asked alone (the place "${p!.place}")`;
     expect(controls(after), `the controls of ${said}`).toBe(controls(alone));
     expect(readFileSync(still(after)).equals(readFileSync(still(alone))), `the still of ${said} is the same picture`).toBe(true);
-  }, RIDES_MS);
+  });
 });
