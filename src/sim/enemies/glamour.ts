@@ -33,7 +33,7 @@
 import { CLOCKWISE, addHazard, isHoled, shapeHits, touchesHoled } from '../contract/index';
 import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec, WeaponShape } from '../contract/index';
 import { hypot } from '../../core/math';
-import { landRuleAttackNumber } from '../../data/index';
+import { landRuleAttackNumber, landRuleCarriersOf, type LandRuleCarrierRule } from '../../data/index';
 import { rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hasRoom, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
@@ -51,7 +51,7 @@ export const COPY = 'landrule.glamour';
  * The bodies that carry the rule (l.514, the land rule table: "Gloam Hound | Will-o'-Wisp | Glamour
  * Changeling"; l.517: "Other regular bodies of that role and arena helpers keep the plain attack").
  */
-export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp", 'Glamour Changeling'];
+export const GLAMOUR_CARRIERS: readonly string[] = landRuleCarriersOf(GLAMOUR_RULE as LandRuleCarrierRule).bodies;
 
 /**
  * The named elite that carries the rule (l.601: "The Huntsman, Giant Gloam Hound and Horse-Thief's named
@@ -121,7 +121,7 @@ export const GLAMOUR_FIGHT_HOUNDS = { fight: 'Hob Horse-Thief', body: 'Gloam Hou
  * a giant shows a copy only where the module answers the seam's start (ctx.modules.enemies.landRuleStart),
  * so that no copy stands that could only end at the giant's first tell. To undo: the test in `tick`.
  */
-export const GLAMOUR_GIANTS: readonly string[] = ['Giant Gloam Hound'];
+export const GLAMOUR_GIANTS: readonly string[] = landRuleCarriersOf(GLAMOUR_RULE as LandRuleCarrierRule).giants.map((giant) => giant.name);
 
 /**
  * The name's answer by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the

@@ -26,7 +26,7 @@
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
-import { enemyCardNumber, landRuleAttackNumber, proseNumber } from '../../data/index';
+import { enemyCardNumber, landRuleAttackNumber, landRuleAttackWord, landRuleGiantOf, proseNumber, type LandRuleCarrierRule } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
@@ -42,7 +42,7 @@ export const FORMATION_RULE = CARD.split(',')[0]!.trim();
  * The bodies that carry the rule (l.515, the land rule table: "Marble Acolyte | Choir Cantor | Dawn Lancer";
  * l.517: "Other regular bodies of that role and arena helpers keep the plain attack").
  */
-export const FORMATION_CARRIERS = { file: 'Marble Acolyte', bolt: 'Choir Cantor', ram: 'Dawn Lancer' } as const;
+export const FORMATION_CARRIERS = { file: landRuleAttackWord(CARD, 'fileBody'), bolt: landRuleAttackWord(CARD, 'boltBody'), ram: landRuleAttackWord(CARD, 'ramBody') } as const;
 /** The three names as one list: what the rule's land is asked by (ruleland.ts). */
 const CARRIER_NAMES: readonly string[] = Object.values(FORMATION_CARRIERS);
 
@@ -61,7 +61,7 @@ const CARRIER_NAMES: readonly string[] = Object.values(FORMATION_CARRIERS);
  * file of one giant at its entrance; it would be the boss's own entrance and a call the seam does not hold.
  * To undo: a part for it in `gridPart` and the call that asks it.
  */
-export const FORMATION_GIANTS = { file: 'Giant Marble Acolyte', ram: 'Giant Dawn Lancer' } as const;
+export const FORMATION_GIANTS = { file: landRuleGiantOf(FORMATION_RULE as LandRuleCarrierRule, FORMATION_CARRIERS.file), ram: landRuleGiantOf(FORMATION_RULE as LandRuleCarrierRule, FORMATION_CARRIERS.ram) } as const;
 /** The land first: on a level of another land no call of the rule asks anything of a body. */
 const onLand = (state: State, ctx: Ctx): boolean => onRuleLand(state, ctx, CARRIER_NAMES);
 
