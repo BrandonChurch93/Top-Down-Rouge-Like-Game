@@ -18,6 +18,7 @@ import { RUNNER_KEY } from '../../../src/sim/boss/runner';
 import { SKYLORD_KEY } from '../../../src/sim/boss/skylord';
 import { WARLORD_KEY } from '../../../src/sim/boss/warlord';
 import { rideLevel } from './ride';
+import type { Steer } from './ride';
 
 /**
  * One act of the boss's body, as Enemy.act said it. `moved`: its clock moved while it ran (a freeze held it,
@@ -98,6 +99,8 @@ export interface Fight {
   bossId: number;
   body: string;
   radius: number;
+  /** The radius of the circle a blow or a shard must reach to hit it (Enemy.hurtRadius). */
+  hurt: number;
   hpMost: number;
   ring: { x: number; y: number; r: number } | null;
   acts: Act[];
@@ -131,9 +134,10 @@ const numberOr = (v: unknown, or: number): number => (typeof v === 'number' ? v 
 
 /**
  * Ride a level and write its boss fights down. `last`: the ride ends with the end of this fight of the
- * level (its place in the level's list); null rides the level to its end.
+ * level (its place in the level's list); null rides the level to its end. `steer`: a steer that may take the
+ * reins from the test rider (./ride.ts); none when not given.
  */
-export function watchBosses(level: LevelId, land: number, last: number | null): Fight[] {
+export function watchBosses(level: LevelId, land: number, last: number | null, steer?: Steer): Fight[] {
   const fights: Fight[] = [];
   const signEnd = `.la${land}`;
   let cur: Fight | null = null;
@@ -153,7 +157,7 @@ export function watchBosses(level: LevelId, land: number, last: number | null): 
       if (v.type !== 'bossWarning') continue;
       cur = {
         level, fight: v.fight, card: v.card, role: v.role ?? null, dread: v.dread ?? false, warnedAt: tick, lockedAt: null, endAt: null,
-        how: null, bossId: -1, body: '', radius: 0, hpMost: 0, ring: null, acts: [], marks: [], opens: [], beats: [], hits: [], struck: [],
+        how: null, bossId: -1, body: '', radius: 0, hurt: 0, hpMost: 0, ring: null, acts: [], marks: [], opens: [], beats: [], hits: [], struck: [],
         born: [], fell: [], raised: [], spilled: [], sign: [], ticks: [],
       };
       fights.push(cur);
@@ -209,6 +213,7 @@ export function watchBosses(level: LevelId, land: number, last: number | null): 
     if (e) {
       c.body = e.body;
       c.radius = e.radius;
+      c.hurt = e.hurtRadius;
       if (e.hp > c.hpMost) c.hpMost = e.hp;
       const a = e.act;
       const key = a ? `${a.state}|${a.card ?? ''}` : '';
@@ -271,6 +276,6 @@ export function watchBosses(level: LevelId, land: number, last: number | null): 
       }
     }
     return done;
-  });
+  }, undefined, steer);
   return fights;
 }
