@@ -41,7 +41,7 @@ import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
 import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
-import { readLandRuleCarriers, LandRuleCarrierError } from './landrulecarriers.mjs';
+import { readLandRuleCarriers, readLandRuleOthers, LandRuleCarrierError } from './landrulecarriers.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
 import { readTougherStart, TougherStartError } from './tougherstart.mjs';
@@ -482,6 +482,11 @@ export function buildData(root, opt = {}) {
     const lessons = ownTables.values.tables.landLessons, lessonsProv = ownTables.provenance.landLessons;
     if (!lessons || !lessonsProv) throw new BuildError('view landRuleCarriers: the data holds no table landLessons');
     const r = readLandRuleCarriers(lessons, lessonsProv, firstRun.rosters.values, levels.cards.values, { file: bossesFile, lines: md.lines }, views.values.landRuleTargets.order);
+    // The named elites and the fights' helpers that carry a rule: the rows of pipeline/landrule-carriers.where.tsv,
+    // held against the elites' shared rule and every line of a boss's card that says its helpers use a land rule.
+    const elitesFile = `${planDir}/ENEMIES-elites.md`, elitesMd = firstRun.byPath.get(elitesFile), carriersWhere = 'pipeline/landrule-carriers.where.tsv';
+    if (!elitesMd) throw new BuildError(`view landRuleCarriers: the plan holds no file ${elitesFile}`);
+    readLandRuleOthers(r, { path: carriersWhere, text: fs.readFileSync(path.join(root, carriersWhere), 'utf8') }, enemyCards.values, enemyCards.provenance, { file: elitesFile, lines: elitesMd.lines }, firstRun.rosters.values, levels.cards.values, levels.cards.provenance, firstRun.byPath);
     views.values.landRuleCarriers = r.value;
     views.provenance.landRuleCarriers = r.provenance;
     views.counts.views++;

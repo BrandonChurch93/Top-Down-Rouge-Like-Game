@@ -335,8 +335,10 @@ export interface EliteMoveSecondCue { trigger: SoundTriggerName; beat: string; c
 export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
 /** A land rule that has carriers: a rule of the plan's land rule table (views.landRuleCarriers), by the name its row gives it. */
 export type LandRuleCarrierRule =${union([...views.landRuleCarriers.order])};
-/** The bodies that carry a land's rule (the cells of its row, in the order of the lessons) and the giants that carry it, each with the body it is made large from. */
-export interface LandRuleCarriers { rule: LandRuleCarrierRule; land: string; bodies: string[]; giants: { name: string; body: string }[] }
+/** The bodies that carry a land's rule (the cells of its row, in the order of the lessons), the giants that carry it, each with the body it is made large from, the named elites of its land that use it, and the fights whose helpers carry it, each with the helpers' body. */
+export interface LandRuleCarriers { rule: LandRuleCarrierRule; land: string; bodies: string[]; giants: { name: string; body: string }[]; elites: string[]; fights: LandRuleFight[] }
+/** A fight whose helpers carry a land's rule: the name of the boss's card and the helpers' body, one of the rule's bodies. */
+export interface LandRuleFight { fight: string; body: string }
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
 export interface LandRuleSpan { min: number; max: number; of: string | null; raw: string }
 /** What the table gives beside a land rule's cap: cap, the name of its setting; shares, the cell "Target share in normal crowds"; starts, the cell "Visible starts per active crowd minute". Targets of the play review, never a roll per body. */
@@ -925,6 +927,12 @@ export function landRuleGiantOf(rule: LandRuleCarrierRule, body: string): string
   const of = landRuleCarriersOf(rule).giants.filter((g) => g.body === body);
   if (of.length !== 1) throw new Error('the plan names no giant that carries ' + rule + ' as the body ' + body);
   return of[0]!.name;
+}
+/** The one fight whose helpers carry a land's rule, with the helpers' body (views.landRuleCarriers, the line of the boss's card that calls for the rule); throws where the plan names none, or more than one, for the rule. */
+export function landRuleFightOf(rule: LandRuleCarrierRule): LandRuleFight {
+  const of = landRuleCarriersOf(rule).fights;
+  if (of.length !== 1) throw new Error('the plan names ' + of.length + (of.length === 1 ? ' fight' : ' fights') + ' whose helpers carry ' + rule);
+  return of[0]!;
 }
 /** The rows of a run of the minute pattern, in written order: 'run', the column of level_length_s (levels 1 to 9); 'lord', the column of lord_level_length_s (level 10). A row the run does not have is left out; throws when the table holds no such column. */
 export function minuteRows(column: 'run' | 'lord'): readonly MinuteRow[] {

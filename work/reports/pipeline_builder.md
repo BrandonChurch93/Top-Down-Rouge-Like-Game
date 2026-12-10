@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 10:07 AM MT: the named elites and the fights' helpers that carry a land's rule are data (`elites` and `fights` of views.landRuleCarriers; `landRuleFightOf`). THE DATA SET MOVES: `e1c3b33f42a6695b3dee37de870509f6ecde12d10fe483b59c3568a7d3c5e512` to `4d615ff681fa00547891a1b599bc9612363529d33659203b53a76c6d5fc19e98`.
+
+**Why.** MEASURED on main 57b00891: src/sim/enemies/glamour.ts types the name of the elite that carries Fae Glamour (l.65, GLAMOUR_NAMED) and of the fight whose hounds carry it with their body (l.88, GLAMOUR_FIGHT_HOUNDS). STATED (the land rules' builder, 9:23 AM MT): "l.65 and l.88 are not lent yet: name me the keys when they stand", with the plan's lines (ENEMIES-elites.md l.439; boss-cards/LA7-gloaming-glade.md l.199).
+
+**What.** `pipeline/landrule-carriers.where.tsv` (`rule`, `kind`, `card`, `read`), six rows, read by `readLandRuleOthers` (`pipeline/lib/landrulecarriers.mjs`). An `elite` row names an attack card of ENEMIES-elites.md: the elite is the card's caster, one body of the rule's land; the pattern's one group must be the rule's name. A `fight` row names a boss's card of the rule's land and reads its own line "- Helpers and the land rule: ...": the helpers' body (one of the rule's bodies) and the rule's name. NOTHING IS LEFT UNREAD: the rules with an elite's row must be the three the elites' shared rule lists (ENEMIES-elites.md l.26), and every line of a boss's card that says "use the land rule, " must have its row; either stops the build by name. Each rule of the view gains `elites` and `fights`; `landRuleFightOf(rule)` gives the one fight of a rule and throws where the plan names none or more than one.
+
+**MEASURED.** Red first (the commit before this one): the pipeline's test finds no export, tsc fails in tests/data/land-rule-carriers.test.ts. After: elites: Alpha Dire Wolf (Briar Snags), Obsidian Scarab-Guard (Sand Ridges, by two cards), Huntsman of the Glade (Fae Glamour); fights: Hob Horse-Thief with Gloam Hound (Fae Glamour), Smoke-Chain Bearer with Marble Acolyte (Geometric Formation). `node pipeline/data.mjs` 0; `--check` OK; `node --test pipeline/tests/` 323 of 323; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 143 files, 912 passed; the three unread lists exit 0. The stored rides: not run here; no file of the game reads the new names yet.
+
+**PICKS.** An elite's card names the rule where its words are the rule's name or that name less its last "s" (the Scarab-Guard's cards write "one exact LA4 Sand Ridge"). To undo: the test of `said` in `readLandRuleOthers`.
+
+**NOT DONE.** The swap of glamour.ts l.65 and l.88: not lent yet; the keys are named to the land rules' builder. The Shield Shove's cap by name (asked by the enemies' builder, 10:01 AM MT): next.
+
 ## Dec 10, 2026, 9:36 AM MT: the Formation's three bodies are named words by their role (`fileBody`, `boltBody`, `ramBody`), and a rule's giant is asked by the body it makes large (`landRuleGiantOf`). THE DATA SET MOVES: `5193a76820d3de4eff927e26b1342ac57d4bf5a96b0f26e7de2899bcc130f1a7` to `e1c3b33f42a6695b3dee37de870509f6ecde12d10fe483b59c3568a7d3c5e512`.
 
 **Why.** STATED (the land rules' builder, 9:23 AM MT, lending src/sim/enemies/formation.ts l.45 and l.64): "FORMATION_CARRIERS and FORMATION_GIANTS are asked by role (`file`, `bolt`, `ram`): read no role by its place in the table. The plan's line for the three is game-plan/ENEMIES-behaviours.md l.605 ... A giant's role is its `body`'s ... Until those keys stand, leave l.45 and l.64 as they are." The data held one of the three roles (`fileBody`) and no reader from a body to its giant.

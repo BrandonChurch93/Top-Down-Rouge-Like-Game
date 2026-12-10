@@ -6,16 +6,26 @@
 // of the game is typed here: every expected one is read from the made data.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadData, recordText } from './helpers.mjs';
-import { readLandRuleCarriers, LandRuleCarrierError, SAYS, ENDS } from '../lib/landrulecarriers.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, loadData, recordText } from './helpers.mjs';
+import { readLandRuleCarriers, readLandRuleOthers, LandRuleCarrierError, SAYS, ENDS } from '../lib/landrulecarriers.mjs';
 
 const allViews = loadData('views.json'), view = allViews.landRuleCarriers, prov = loadData('provenance/views.json').landRuleCarriers;
 const tables = loadData('tables.json').tables, tablesProv = loadData('provenance/tables.json');
 const rosters = loadData('rosters.json'), bossCards = loadData('boss-cards.json');
 const lessons = tables.landLessons, lessonsProv = tablesProv.landLessons;
 const bossesFile = prov.giants.file, bossLines = recordText(bossesFile).split('\n');
-const made = (over = {}) => readLandRuleCarriers(over.lessons ?? lessons, lessonsProv, rosters, over.bossCards ?? bossCards, { file: bossesFile, lines: over.lines ?? bossLines }, over.rules ?? allViews.landRuleTargets.order);
-const fails = (re, over) => assert.throws(() => made(over), (e) => e instanceof LandRuleCarrierError && re.test(e.message), String(re));
+// The made view holds the named elites and the fights' helpers too (readLandRuleOthers; its own test is
+// landruleothers.test.mjs): they are laid in here with the plan's own files, so that the whole view is compared.
+const enemyCards = loadData('enemy-cards.json'), enemyProv = loadData('provenance/enemy-cards.json'), bossProv = loadData('provenance/boss-cards.json');
+const elitesFile = prov.others.elitesListed.file, wherePath = prov.others.where;
+const byPath = new Map();
+for (const provs of Object.values(bossProv)) for (const p of provs) if (!byPath.has(p.file)) byPath.set(p.file, { lines: recordText(p.file).split('\n') });
+const others = (m) => readLandRuleOthers(m, { path: wherePath, text: fs.readFileSync(path.join(ROOT, wherePath), 'utf8') }, enemyCards, enemyProv, { file: elitesFile, lines: recordText(elitesFile).split('\n') }, rosters, bossCards, bossProv, byPath);
+const bare = (over = {}) => readLandRuleCarriers(over.lessons ?? lessons, lessonsProv, rosters, over.bossCards ?? bossCards, { file: bossesFile, lines: over.lines ?? bossLines }, over.rules ?? allViews.landRuleTargets.order);
+const made = (over = {}) => others(bare(over));
+const fails = (re, over) => assert.throws(() => bare(over), (e) => e instanceof LandRuleCarrierError && re.test(e.message), String(re));
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const giantLine = prov.giants.line, said = bossLines[giantLine - 1];
 const withLine = (text) => ({ lines: bossLines.map((l, i) => (i === giantLine - 1 ? text : l)) });

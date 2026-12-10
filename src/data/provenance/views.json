@@ -15125,6 +15125,8 @@
   "landRuleCarriers": {
     "counts": {
       "bodies": 21,
+      "elites": 3,
+      "fights": 2,
       "giants": 10,
       "rules": 7
     },
@@ -15133,8 +15135,110 @@
       "file": "game-plan/ENEMIES-bosses.md",
       "line": 612
     },
-    "how": "the bodies: the cells of the lessons' columns (\"Level <n> lesson\") of the rule's row \"<land>: <rule>\" of the table landLessons, each the name of one body of the land; the giants: the one sentence \"These giants carry it: <giants> (<rule>), .... The others carry none.\", each the name of one giant of the rule's land and one of the rule's bodies made large",
+    "how": "the bodies: the cells of the lessons' columns (\"Level <n> lesson\") of the rule's row \"<land>: <rule>\" of the table landLessons, each the name of one body of the land; the giants: the one sentence \"These giants carry it: <giants> (<rule>), .... The others carry none.\", each the name of one giant of the rule's land and one of the rule's bodies made large; the named elites and the fights' helpers: the rows of pipeline/landrule-carriers.where.tsv (an elite by the caster of its attack card, which names the rule; a fight by its card's own line, which names the helpers' body and the rule), held against the elites' shared rule (\"every named elite that uses its land's regular rule (...)\") and every line of a boss's card that says \"use the land rule,\"",
     "line": 509,
+    "others": {
+      "elitesListed": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 26
+      },
+      "rules": {
+        "Briar Snags": {
+          "elites": [
+            {
+              "card": "Triple Briar Lunge, Alpha Dire Wolf",
+              "elite": "Alpha Dire Wolf",
+              "field": "Strike",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 111,
+              "read": "Strike/attempts one exact \\S+ (.+?) warned neutral/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 2
+              }
+            }
+          ],
+          "fights": []
+        },
+        "Fae Glamour": {
+          "elites": [
+            {
+              "card": "Glamour Spear-Vault, Huntsman of the Glade",
+              "elite": "Huntsman of the Glade",
+              "field": "When",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 439,
+              "read": "When/exact \\S+ `([^`]+)` rule/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 5
+              }
+            }
+          ],
+          "fights": [
+            {
+              "body": "Gloam Hound",
+              "field": "Helpers and the land rule",
+              "fight": "Hob Horse-Thief",
+              "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+              "line": 199,
+              "read": "Helpers and the land rule/lets loose \\S+ (.+?)s \\(the land's [^()]+\\)\\. They use the land rule, ([^,]+),/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 6
+              }
+            }
+          ]
+        },
+        "Geometric Formation": {
+          "elites": [],
+          "fights": [
+            {
+              "body": "Marble Acolyte",
+              "field": "Helpers and the land rule",
+              "fight": "Smoke-Chain Bearer",
+              "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+              "line": 117,
+              "read": "Helpers and the land rule/calls up to \\S+ (.+?)s each loop\\. On this fight they use the land rule, ([^,]+),/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 7
+              }
+            }
+          ]
+        },
+        "Sand Ridges": {
+          "elites": [
+            {
+              "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+              "elite": "Obsidian Scarab-Guard",
+              "field": "Strike",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 243,
+              "read": "Strike/attempts one exact \\S+ (.+?) crosswise/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 3
+              }
+            },
+            {
+              "card": "Horn-Toss Fissure, Obsidian Scarab-Guard",
+              "elite": "Obsidian Scarab-Guard",
+              "field": "Strike",
+              "file": "game-plan/ENEMIES-elites.md",
+              "line": 254,
+              "read": "Strike/Attempts one exact \\S+ (.+?) crosswise/",
+              "where": {
+                "file": "pipeline/landrule-carriers.where.tsv",
+                "line": 4
+              }
+            }
+          ],
+          "fights": []
+        }
+      },
+      "where": "pipeline/landrule-carriers.where.tsv"
+    },
     "rules": {
       "Briar Snags": {
         "line": 509

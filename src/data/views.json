@@ -8699,6 +8699,10 @@
           "Thorn Archer",
           "Bramble Pod"
         ],
+        "elites": [
+          "Alpha Dire Wolf"
+        ],
+        "fights": [],
         "giants": [
           {
             "body": "Briar Thrall",
@@ -8714,6 +8718,8 @@
           "Obsidian Knight",
           "Iron Juggernaut"
         ],
+        "elites": [],
+        "fights": [],
         "giants": [
           {
             "body": "Hellhound",
@@ -8733,6 +8739,15 @@
           "Will-o'-Wisp",
           "Glamour Changeling"
         ],
+        "elites": [
+          "Huntsman of the Glade"
+        ],
+        "fights": [
+          {
+            "body": "Gloam Hound",
+            "fight": "Hob Horse-Thief"
+          }
+        ],
         "giants": [
           {
             "body": "Gloam Hound",
@@ -8747,6 +8762,13 @@
           "Marble Acolyte",
           "Choir Cantor",
           "Dawn Lancer"
+        ],
+        "elites": [],
+        "fights": [
+          {
+            "body": "Marble Acolyte",
+            "fight": "Smoke-Chain Bearer"
+          }
         ],
         "giants": [
           {
@@ -8767,6 +8789,8 @@
           "Venom Toad",
           "Bloat Corpse"
         ],
+        "elites": [],
+        "fights": [],
         "giants": [
           {
             "body": "Marsh Leech",
@@ -8782,6 +8806,10 @@
           "Sandstone Golem",
           "Dune Scorpion"
         ],
+        "elites": [
+          "Obsidian Scarab-Guard"
+        ],
+        "fights": [],
         "giants": [
           {
             "body": "Jackal Raider",
@@ -8801,6 +8829,8 @@
           "Rime Javelineer",
           "Shatter Wisp"
         ],
+        "elites": [],
+        "fights": [],
         "giants": [
           {
             "body": "Snow Stalker",
