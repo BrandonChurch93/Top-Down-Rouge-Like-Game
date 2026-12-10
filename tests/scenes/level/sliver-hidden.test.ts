@@ -141,11 +141,14 @@ describe('O1264, the lead\'s sc167 point 5: a body of which only a sliver shows 
     expect(OFF).toBeLessThan(1 / 2);
   }, TEST_MS);
 
-  it('the model starts from the one named number of the draw side, a share from nothing to under the whole', () => {
+  // The lead's word on the number (sc168 of Dec 10, 2026, 5:43 AM MT, point 1, from the sheet of 5:29 AM MT):
+  // the stone gives way for a foe of whose box about a third shows (the sheet's row 2) and stands whole
+  // where more than a half shows (its row 3). The number itself is named in give-way.ts alone.
+  it('the model starts from the one named number of the draw side: a share over a third, so that a sliver counts as hidden, and under a half', () => {
     const named = (giveWay as Record<string, unknown>)['BODY_SLIVER_SHARE'];
     expect(typeof named).toBe('number');
-    expect(named as number).toBeGreaterThanOrEqual(0);
-    expect(named as number).toBeLessThan(1);
+    expect(named as number).toBeGreaterThan(1 / 3);
+    expect(named as number).toBeLessThan(1 / 2);
     expect((new SceneModel() as unknown as { bodySliverShare: number }).bodySliverShare).toBe(named);
   }, TEST_MS);
 
