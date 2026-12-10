@@ -4,6 +4,34 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A TEST HOLDS THE SLIVER ON A STORED RIDE (O1264), AND O2654 STANDS AS RULED (written Dec 10, 2026, 6:50 AM MT by the machine's clock)
+
+Asked: the lead's sc170 of Dec 10, 6:46 AM MT ("if a test can hold it cheaply it is yours to add, by your own pick"); his sc168, point 4, and the keeper's row O2654; the marks' painter's mail in answer to mine of 6:45 AM MT.
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 07e3e3e0efabac6a557ce051eb752be01c045aed.
+
+Commit:
+- HOLD fc77762318c2e8e67cd4e17deaec4ee13114a13d: tests/scenes/level/sliver-ride.test.ts. It plays replays/la1-1-death.json whole, as stored, with two models (share 0 and `BODY_SLIVER_SHARE`): at every step a standing solid that gives way at 0 gives way at the named share; on some step the named share alone makes one give way. No count, tick or id of a ride is typed.
+
+MEASURED:
+- sliver-ride.test.ts 1 of 1 passed, 28 s; tsc 0. RED CONTROL by hand: the named model's share laid at 0, 1 failed ("expected 0 to be greater than 0"); restored.
+- The count of the entry below (125 starts at 0, 156 at 0.45) stays STATED: the test holds that the share adds and never takes, not the figures.
+- MANIFEST not moved. No stored ride moves. No ride stored.
+- The build of main 57b00891 itself in this machine's narrowed tree (the prober's ask by the lead's pr35): `npm run build` exit 0; dist-sum 1,013 files, 160,878,186 bytes, sha256 6b68bbf843a8281d5c25665c67ebd0828a2095c80bc2f5bc23f246560cf5ea7c, the same as the prober's three seats (STATED by him). dist removed.
+
+NOT RUN: the wide set anew (one test file is added and no file of src moves), the whole test list, a ride of the page, a still.
+
+O2654, status rows listed before the rider. PICK: no change; the list stands as ruled.
+- The sighting (the marks' painter, STATED by him on his head c9935ee1 over the old main; SEEN by me on his sheet): replays/la1-1-none-seed-0.json, step 4383, the wide window. A hound stands 0.65 L right of the knight and 0.27 L up the screen; the Bleed mark of its status row lies under the knight's lance and is cut in two.
+- The rule: kit/addenda/029-the-pale-line-of-a-danger-mark.md l.25 ("The line lies above every body and above a body's status marks and ice. It lies under every health mark, under the knight"): a body's status marks lie under the knight. The scene lists them so (src/scenes/level/model.ts l.4799).
+- The painter holds no broken rule and names none. The cost: a mark half covered reads as another thing for the steps the knight's picture crosses it.
+- Undo, if the lead wants a cure: (a) a row is not drawn while the knight's picture covers more than a share of it; (b) the row is listed by depth with its body. Either moves the order of addendum 029 l.25 or adds a number: the lead's word first.
+
+Picks, each with its undo:
+1. The ride test plays the shortest stored ride alone, not the six. Undo: a list of files.
+2. O2654: no change (above).
+
+What a player sees: nothing new.
+
 ## THE SLIVER'S NUMBER 0.45 (O1264), THE FIGURES HELD UNDER THE BANNER (O893), THE EDGE THIN UNDER THE CLOCK (O2577), THE THUNDER BELL UNDER THE KNIGHT (O2656), MAIN 57b00891 MERGED UNDER (written Dec 10, 2026, 6:44 AM MT by the machine's clock)
 
 Asked: the lead's sc168 of Dec 10, 5:43 AM MT (point 1: "MY WORD ON THE NUMBER: 0.45"; "Your next ONE head stands over this main by ONE merge of main"); his sc167 of 4:45 AM MT, points 1 and 4; the effects' painter's mail of 6:08 AM MT (the lead's fx54); the contract builder's mail of 5:58 AM MT.
