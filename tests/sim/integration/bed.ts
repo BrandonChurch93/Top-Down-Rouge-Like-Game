@@ -10,7 +10,7 @@ import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, NO_TICK, STEER_GRID, STEPS, barrierStrays, blastStrays, buildData, buildModules, createSim, directorWordsStray, entryMarksStray, faceToldStrays, fieldZoomRateStrays, fieldZoomStart, hitKindStrays, firstHit, firstRideStart, hashState, killKind, moveRound,
-  figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
+  figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shapeWhatStrays, shotStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { CapRowName, InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
@@ -414,6 +414,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   if (shapeShowStrays(watch.shapes, state.shapes)) faults.push(`a weapon's shape strays in its word \`show\` at the world tick ${state.clock.tick}: ${JSON.stringify(state.shapes.filter((shape) => 'show' in shape).map((shape) => [shape.id, shape.weapon, shape.from, shape.until, shape.flight ?? false]))}`);
   // WeaponShape.sinceTurn: a shape in flight alone says how far it has flown since its turn, a length of nought or more (shapes.ts, sinceTurnStrays).
   for (const fault of sinceTurnStrays(state.shapes)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
+  // WeaponShape.what: a shape that holds the key holds a word of one letter or more (shapes.ts, shapeWhatStrays).
+  for (const fault of shapeWhatStrays(state.shapes)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   watch.shapes = state.shapes.map((shape) => ({ ...shape }));
   // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
   let leftAt = state.clock.tick - 1;

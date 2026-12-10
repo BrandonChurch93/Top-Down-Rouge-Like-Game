@@ -14,9 +14,12 @@
 // and 17 degrees off the compass points in the first three). No file of src/sim/ reads either name of the data
 // (`cardOverride`, src/data/views.ts); the data holds both.
 //
-// Who cures: the Lattice is the land's own (src/sim/boss/bombardier-la8.ts, by the frame's seam `rings`,
-// src/sim/boss/bombardier.ts); the Quake needs a seam the Breaker's frame does not hold (src/sim/boss/breaker.ts,
-// BreakerSeams: `shelter` leaves one strip unfilled and no more), which is its owner's.
+// CURED, both: the Lattice by the land's own file (src/sim/boss/bombardier-la8.ts, by the frame's seam `rings`,
+// src/sim/boss/bombardier.ts; this team's e5134f309); the Quake by the boss builder's J 104 (9a6d0eed on
+// agent/boss-39: the seam `gaps` of BreakerSeams in src/sim/boss/breaker.ts and its answer in
+// src/sim/boss/breaker-la8.ts, his file by the lead's ruling ld8f): one cast of four fans under one
+// Hazard.group, a gap on each compass point. The two tests of the Quake stood as EXPECTED FAIL D4 until that
+// sha; mark and rows left in the join over it (R53).
 // THE FORM (the lead's ruling R60 of Dec 9, 2026, 5:23 PM MT: "the test is written anew so that it drives its
 // own case and leans on no one ride"): each of the two fights itself is ridden on the real loop, on both bed
 // seeds, by the test's hand of ./hand.ts (the fights before written down as done, the wave clock set one tick
@@ -115,14 +118,14 @@ describe('Land 8: the Overrides of the Titan\'s Quake and the Bearer\'s Lattice 
     expect(ride.told.length).toBeGreaterThan(0);
   });
 
-  it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\'s team\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\'s that is not built yet): every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', () => {
+  it('every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', () => {
     const quakes = toldOf(TITAN);
     expect(quakes.length).toBeGreaterThan(0);
     const filled = quakes.flatMap((q) => POINTS.filter((p) => q.shapes.some((s) => fills(s, p))).map((p) => `seed ${q.seed}, tick ${q.tick}: the point at ${p / QUARTER} quarters is filled`));
     expect(filled).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\'s team\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\'s that is not built yet): every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', () => {
+  it('every Quake of the Titan fills each of the four bearings between two compass points (l.52, "four gaps of 40 degrees": the band stands between them)', () => {
     const quakes = toldOf(TITAN);
     expect(quakes.length).toBeGreaterThan(0);
     const open = quakes.flatMap((q) => BETWEEN.filter((p) => !q.shapes.some((s) => fills(s, p))).map((p) => `seed ${q.seed}, tick ${q.tick}: the bearing at ${p / QUARTER} quarters is open`));

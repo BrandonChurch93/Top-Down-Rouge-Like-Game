@@ -85,10 +85,6 @@ export const ROWS: readonly Row[] = [
     reason: 'The dev page of the effects: a first ride\'s start, or a replay\'s start with its view changed to the page\'s own field unless the page is asked for the ride as recorded.',
   },
   {
-    file: 'src/world/marks/dev/block-lay.ts', owner: 'the marks\' painter (Q6)', sets: ['place'],
-    reason: 'The lay of the sheet of the falling block\'s shadow (card S2): on pack-state.ts\'s state it lays the Block Drop\'s ring by hand and places the rider under it.',
-  },
-  {
     file: 'src/world/marks/dev/cut-state.ts', owner: 'the marks\' painter (Q6)', sets: ['bare', 'place'],
     reason: 'The states of the sheet of the paint cut at walls (MARKS 22): a fixture with the view held at a wall and the rider placed in it.',
   },

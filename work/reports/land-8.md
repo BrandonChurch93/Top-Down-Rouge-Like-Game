@@ -49,9 +49,13 @@ by the elites' own test (`tests/sim/enemies/elites/judicator-star-after-hit.test
   and `fileWord` on the seams `calls` and `called` of e48cc4a8; `src/sim/enemies/formation.ts`, A FILE A FIGHT
   CALLS; `tests/sim/boss/bombardier-la8-files.test.ts`, `tests/sim/enemies/formation.called.test.ts`).
 
-Five expected fails stand: D7 one (below), D1 one (the enemies builder's), D4 two (the Quake's gaps: the boss builder's seam
-`BreakerSeams.gaps` is in his 742e171d, not landed; he says `breaker-la8.ts` is his and waits on a datum for
-the width), D6 one (the giant's called Acolytes: his seam `landRuleCalled`, not in the contract yet).
+Three expected fails stand: D7 one (below), D1 one (the enemies builder's), D6 one (the giant's called
+Acolytes: the boss builder's seam `landRuleCalled` stands in his J 103, and no module answers it yet).
+D4 IS CURED (Dec 9, 2026, 7:40 PM MT) by the boss builder's J 104, 9a6d0eedbcc58f640652d32da12308e058f32c39
+on agent/boss-39, merged under this line: the seam `gaps` and its answer in `breaker-la8.ts` (his file by the
+lead's ruling ld8f; the width a stand-in read of the card's cell until the pipeline names it). The test reads
+the cast by its group (the told mark and every hazard whose group is its id). MEASURED at the join: with the
+marks still on, both tests of D4 failed to fail; the two marks and the two rows left in the join's sha (R53).
 
 ### The picks of this piece (each a PICK comment in its file)
 
@@ -182,7 +186,7 @@ keeper's mail of 4:13 PM MT, STATED).
 
 ### The six bosses and the lord (each reads `stand-in`; `src/data/levels.json` says "to be drawn" of each boss)
 
-- `enemy_la8_gold_seam_titan` (Breaker; Levels 3, 6, 8, 9, 10). Behaviour: Breaker Charge, Overhead Smash, Quake Stomp; Twin Charge on the stronger fights (8, 9, 10). Needs: the Quake's four gaps on the compass points (D4: a seam in `breaker.ts`, the boss builder's, then `breaker-la8.ts`, mine). The Loose Drum was seen as a moment, not read number by number. Picture: later.
+- `enemy_la8_gold_seam_titan` (Breaker; Levels 3, 6, 8, 9, 10). Behaviour: Breaker Charge, Overhead Smash, Quake Stomp; Twin Charge on the stronger fights (8, 9, 10). The Quake's four gaps on the compass points stand since the boss builder's J 104 (D4, cured). The Loose Drum was seen as a moment, not read number by number. Picture: later.
 - `enemy_la8_arbiter_of_rays` (Marksman; 2, 5, 6, 8). Behaviour: Fan Volley of five lines 45 degrees apart on the compass bearings, Tracking Burst on bearings, Fall Back; Bolt Wall on the stronger fights (6, 8). Needs: nothing found; the sidestep and the jam were not read number by number. Picture: later.
 - `enemy_la8_smoke_chain_bearer` (Bombardier; 4, 6, 8, 10). Behaviour: Keg Lob, Fuse Roll, Powder Ring, Snag the Chain (haul-back told 54 steps; a snag cancelled the haul once); Great Barrel on the stronger fights (8, 10). Needs: the Lattice on the compass points (D5: `bombardier-la8.ts`, mine); its called Acolytes as files (D6: the seam `calls`/`called` of `bombardier.ts`, taken by its owner at 4:14 PM MT, then mine). Picture: later.
 - `enemy_la8_seraph_of_the_long_watch` (Skylord; 3, 5, 7, 9). Behaviour: Block Drop, Swoop, Rookery Call; Cross Swoop on the stronger fights (7, 9); the dive lanes turn 45 degrees each time and pass through the ring's centre. Needs: nothing found; Keep the Head was not read number by number. Picture: later.
@@ -228,7 +232,7 @@ four ride tests no longer ride a whole level. The table below is as it was hande
 | D1 | `ENEMIES-behaviours.md` l.714, l.703: Level 4 teaches "Flier, War Banner", the comma is order | the director teaches "War Banner, Flier" | `first-meetings.test.ts` (1 red of 3) | the enemies builder |
 | D2 | `ENEMIES-elites.md` l.521, l.525: the Halberd-Cross strikes Heavy once; the veteran adds a Star-Turn, told and struck | Level 6, twice of twice: the Cross's strike beats name marks that no longer stand; the Star-Turn's tells name marks that never stand; it is never struck. Cause UNKNOWN | `judicator-ride.test.ts` (3 red of 4) | the elites builder |
 | D3 | boss card l.198, l.201: a junction gives a single glint; the chariot drives only on the rails | Level 7: the Rails tell said 207 times, 200 of them on steps 33563 to 33762 running while the chariot stood still on the outer rail (26 on Level 5, 6 on Level 3). Cause not verified | `chariot-rails-ride.test.ts` (2 red of 3) | me (`runner-la8.ts`), after round B |
-| D4 | boss card l.52: four gaps of 40 degrees, one on each compass point | Level 8: each of 6 Quakes is one band with the kit's one gap of 70 degrees, on no compass point; no code reads `breaker.quake.gaps` | `card-overrides-ride.test.ts` (2 red) | the boss builder (a seam), then me |
+| D4 | boss card l.52: four gaps of 40 degrees, one on each compass point | Level 8: each of 6 Quakes is one band with the kit's one gap of 70 degrees, on no compass point; no code reads `breaker.quake.gaps` | `card-overrides-ride.test.ts` (2 red; CURED by the boss builder's J 104 9a6d0eed, marks out) | the boss builder |
 | D5 | boss card l.108: the Lattice is turned to the compass points, not his facing | Level 8: the four rings lie 6, 23 and 17 degrees off the compass | `card-overrides-ride.test.ts` (1 red) | me (`bombardier-la8.ts`), after round B |
 | D6 | boss card l.117, l.219, l.220; behaviours l.517: the Acolytes these two fights call use the land's rule | Level 4: 12 called by the Bearer and 30 by the giant, the file's cue said of none (Levels 6, 8, 10 the same) | `helper-files-ride.test.ts` (2 red of 3) | the owners of the helpers' birth (a seam each), then me |
 
