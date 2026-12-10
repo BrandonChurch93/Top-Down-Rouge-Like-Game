@@ -3,6 +3,42 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 32: THE TODO OF THE COURTIER'S BENT BOLTS ON THE REAL LOOP IS LIFTED, WITH ITS ROW (the keeper's row O2382) (Dec 10, 2026; written 11:08 AM MT, the clock read)
+
+A small piece, taken by the lead's cm168 (idle with no order: one row of the keeper's list that waits on nothing, with
+its owner's yes). The row O2382 is the Land 7 team's own and waited on the landing of round B: MEASURED, the boss
+builder's head fac5da5b155386e23b836b4d04047dfb832df95d lies under main 57b00891 (`GIT_NO_LAZY_FETCH=1 git merge-base
+--is-ancestor`, exit 0), so the guard written in LAND-7 2 and LAND-7 3 (no edit of a boss land file before the merge
+of the boss builder's head) is met.
+
+WHAT MOVED, in commit 73e8a238582c5a351249cf9b7b4560a9d30e3569 (tree 30f1021b), two files, both outside the land's
+folder and both lent by name by their owner, the boss' roles builder (his mail of 11:04 AM MT: "YES, LENT BY NAME for
+the keeper's row O2382 and no more"):
+
+- tests/sim/boss/marksman-la7-lure.test.ts: the describe "what waits for another hand" with its one `it.todo` ("on the
+  real loop, in her fight of a level, her burst is bent bolts") is out; a comment naming the ride that holds it stands
+  in its place. No test and no expect of the file is touched.
+- tests/tools/skips.list.ts: the row of that todo is out (149 rows to 148) and a LIFTED note is laid over the list.
+  The words of the file's old note of Dec 6 that name the todo (l.19, lent too) are left as they stand: they tell what
+  was done that day.
+
+WHAT HOLDS IT: tests/lands/la7/fights-ride.test.ts, "the Courtier's bursts are bent bolts: each bolt a thing of
+several pieces (boss-cards/LA7-gloaming-glade.md l.76)", on a ride of her fight of LA7.5 that is always on.
+
+MEASURED on the tree of the commit, each run alone and niced, 11:04 to 11:07 AM MT (the logs' own times): `node
+tools/skips.mjs --check` exit 0 (148 places, 148 rows); `npx tsc --noEmit` exit 0; `npx vitest run
+tests/sim/boss/marksman-la7-lure.test.ts tests/tools/skips.test.ts` exit 0, 2 files, 41 passed, 0 failed, 3.09 s;
+`LA7_SAY=1 npx vitest run tests/lands/la7 tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 115.12 s;
+`npm run build` exit 0.
+
+FOR THE JOIN, STATED by the boss' roles builder and not merged by me: his listed head 3ba694ef takes another row out
+of the same list 21 lines below this one (the todo of O1988), so over both the list counts 147; the two cuts lie
+apart.
+
+NOT MOVED: no file of src/, no stored ride, src/data/MANIFEST.json. NOT RUN: the whole npm test (the lead's rule); the
+sound's lists (no file of the sound moved since c8f4bd5a). PICKS: none. STILL OPEN of the same kind: the todo of
+tests/sim/boss/runner-la7.test.ts l.465 (the hounds' copies cannot be pinned), not taken here.
+
 ## LAND-7 31: THE LINE CARRIES THE SOUND'S SECOND HEAD OF SOUND 51 (O2680), A JOIN AND A MOVER OF THE DATA SET BY THE DATA AGENT'S COMMITS (Dec 10, 2026; written 10:57 AM MT, the clock read)
 
 No file of tests/lands/la7 is written by this section's head. Its piece is the sound's
