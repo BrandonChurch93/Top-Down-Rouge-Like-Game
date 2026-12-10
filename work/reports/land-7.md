@@ -3,6 +3,138 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 24: THE BREAKER'S LOOP ON THE REAL LOOP (Dec 9, 2026; written 9:59 PM MT, the clock read)
+
+One new file, `tests/lands/la7/breaker-loop.test.ts`. No stored ride and no `src/data/MANIFEST.json` moved
+by this piece. No file outside `tests/lands/la7/` and this report. No difference found on this head, so no
+new mark and no new row. D2's mark and its row stand as in LAND-7 23: the lords builder's cure
+(`d7090934`, his mail of 9:37 PM) is not merged, the lead has not named its sha to me.
+
+### What the sha holds
+
+- The loop of the land's Breaker, the Briar Boggart (LA7.2) and the Dread Briar Boggart (LA7.7), on the
+  real loop: 8 rides (2 forms, 2 keeps of the test's knight, seeds 20261202 and 20261203), 3 loops each.
+  1 test of the data; 9 tests a ride of the plain form, 10 of the stronger; 1 a form of what its rides come
+  to: 79.
+- Held, each from the plan's lines (`game-plan/ENEMIES-bosses.md`): every place of every loop tells its own
+  card or none, once, in the loop's order, and no other card (l.253; the Twin Charge last in the stronger
+  form, l.289); the first place begins as the entry ends (LR108); each tell's time to its strike, with the
+  first loop's extra, both tells of a Twin Charge (l.146); the second place tells the Smash where the
+  knight is within its range and a second Charge where he is not (l.253, l.267); a run no longer than the
+  lane at the Charge's pace (l.261, 60 ticks); the Wall Stun, open, in the place of the recovery and of the
+  next rest (l.253, l.262, 108 ticks); the Smash's strike and its open recovery (l.270, l.271, 9 and 72
+  ticks); the Quake's strike (l.283, 60 ticks); the Twin Charge's second tell as its first run ends, its
+  skid, its Wall Stun with the opening after it (l.292 to l.296); each attack told when the one before, its
+  recovery and the land's rest are over (l.134, l.136 to l.141); the opening last, 120 ticks, and no open
+  stretch in a loop but the plan's (l.142).
+- A place that tells nothing (l.145, "the boss takes its rest instead"): the land's rest stands in its
+  place, then the loop goes on as after that attack, its own rest, or from the last place the opening.
+  That it stands and for how long is held; why the attack was not told is the frame's and is not.
+- The tantrum of the Standing Stone (`game-plan/boss-cards/LA7-gloaming-glade.md` l.54): read of the
+  signature's own state (`standingStoneOwn(fight).tantrum`, `src/sim/boss/breaker-la7.ts`). Where one is
+  owed it begins as the Quake's recovery ends, open, 90 ticks (`boggart.tantrum_open_s`); in the plain form
+  the opening follows in the same open stretch; in the stronger form the Twin Charge's place begins as it
+  ends. What earns it is `signatures.test.ts`'s, not this file's.
+- A test of what the rides come to, so that no branch above is held of nothing: every card of the form
+  told, a run that ended in the wall and one that did not, a place that held a rest, and in the stronger
+  form a Twin Charge of two runs.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the new file | `LA7_SAY=1 npx vitest run tests/lands/la7/breaker-loop.test.ts` | 79 passed, 7.41 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 16 files, 630 passed, 1 expected fail (D2), 107.13 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+
+All five on the file as handed (compared SAME with the copy the bites put back).
+
+Red first, on the test's side (one line changed, run, put back, the file compared SAME after each), of 79:
+
+| Bite | Changed | Read |
+| --- | --- | --- |
+| 1 | the land's rest one tick longer | 9 failed, 70 passed |
+| 2 | the opening one tick longer | 12 failed, 67 passed |
+| 3 | the Wall Stun one tick longer | 9 failed, 70 passed |
+| 4 | the first loop's extra left out | 9 failed, 70 passed |
+| 5 | the longest run one tick shorter | 8 failed, 71 passed |
+| 6 | the tantrum one tick longer | 2 failed, 77 passed |
+| 7 | the entry one tick longer | 7 failed, 72 passed |
+| 8 | the Smash's open recovery one tick longer | 4 failed, 75 passed |
+| 9 | the Quake's strike one tick longer | 8 failed, 71 passed |
+| 10 | the second place's When turned round | 8 failed, 71 passed |
+| 11 | a place that tells nothing counted as one rest, not two | 4 failed, 75 passed |
+| 12 | the Quake and the second place swapped in the order | 8 failed, 71 passed |
+| 13 | the Charge's recovery one tick longer | 6 failed, 73 passed |
+| 14 | the Twin Charge's skid one tick longer | 4 failed, 75 passed |
+| 15 | the Quake's recovery one tick longer | 10 failed, 69 passed |
+| 16 | the Smash's strike one tick longer | 4 failed, 75 passed |
+| 17 | the Twin Charge's first run read one tick longer | 2 failed, 77 passed |
+
+Bite 7 was run twice: the first time the test of what the rides come to failed with it (it walked with
+the first place's expects on); the walk now has a part that holds nothing and counts, and the bite reads 7.
+Bites 1 to 6 were run again on the file so changed, the same numbers; 8 to 17 only on it.
+
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any folder but `tests/lands/la7` and the test of
+the kept list.
+
+### What the rides read (MEASURED, the say lines of the run above; ticks counted from the ring's lock, 182)
+
+- Seed 20261203, near, plain, loop 1, no freeze: Charge told 60, struck 138 (66 + 12), run 60, recovery
+  42 and rest 36; Smash told 276, struck 348, recovery said 357, open 72, rest 36; Quake told 465, struck
+  537, recovery said 597, 48; opening 645 to 765. Loop 2: the Charge ran 48 ticks into the wall, Wall Stun
+  108 open, and the Smash was told as it ended.
+- Told over the 4 rides of a form: plain, Charge 16, Smash 6, Quake 12; Dread, Charge 17, Smash 6, Quake
+  10, Twin Charge 11 (4 of them of two runs, all with the far keep). Wall Stuns 6 and 12; runs short of
+  the wall 10 and 16; places that held a rest 2 and 4; one tantrum a form (near, seed 20261202, loop 1).
+- With the far keep the second place told a second Charge or nothing, never the Smash; with the near keep
+  the Smash every time. So the tests of the Smash hold nothing in the 4 far rides (bites 8 and 16: 4 of 8).
+- The tantrum, plain: one open stretch of 210 ticks from the Quake's recovery's end (90 + 120). Dread: 90
+  open, then the Twin Charge was not told (the knight still behind the stone), the rest 36, the opening.
+- A Twin Charge of two runs (Dread, far, seed 20261203, loop 1): told 726, struck 804, second tell 864 (the
+  run 60), struck 942, recovery said 1002, skid 54, opening 1056. One whose first run reached the wall
+  (loop 3): one open stretch of 228 ticks (108 + 120).
+- One freeze in the 8 rides (plain, near, seed 20261202, `mutation_frost`, on tick 60, 23 ticks held).
+
+THE QUESTION OF LAND-7 23, ANSWERED (MEASURED by a probe that is not in the sha: the frame's bag and the
+level's solids printed on the tick; STATED of the boss builder's file): "its first loop on seed 20261202
+begun with the Smash and no Charge" is no fault. On that seed the Boggart of LA7.2 enters at (11.87,
+-1.03) with a Medium prop (radius 1 L) at (9.99, -2.31) between it and the knight; the lane is 0.80 L,
+shorter than the front that hurts (`boss_leading_edge_L`), and the bag reads a rest with no attack on tick
+60 (MEASURED). By the code that is `runLane` giving no run and the rest in the Charge's place (STATED: the
+lead's ruling of Dec 6, 9:35 PM, in `src/sim/boss/index.ts`). The freeze on the same tick is beside the
+point. On the Dread's ring of that seed a Medium prop stood 1.80 L before it: the
+Charge was told, ran 14 ticks and ended in a Wall Stun (`BALANCE-feel.md` l.326, "a Breaker boss whose
+charge hits a pillar is stunned just as on the ring wall").
+The Quake not told in loops 2 and 3 of the Dread on seed 20261203, near: in loop 2 the knight stood
+between the planted stone and the ring's wall, 0.36 L from the wall, and the bag reads a rest with no
+attack and `gives` set (MEASURED); by the code that is the way-out check failing (STATED; l.145, "the
+knight pinned against a wall by a block"). Loop 3 reads the same in the ride; its cause was not printed.
+Not a fault by the plan.
+
+### PICKS (each marked `PICK` in the file with its plan line; each is the reading easiest to undo)
+
+- Two keeps of the test's knight, so that the rides come to both attacks of the second place and to both
+  runs of a Twin Charge: near, on his own side, halfway between `breaker.charge.range_min_L` and
+  `breaker.smash.range_L` (3.25 L); far, across the ring's middle, `boss_arena_radius_L` (6 L) from it.
+- Each attack is filed under its loop and its place by the frame's own count (`bossOwn(fight).loop` and
+  `.step`, read, never written): events alone do not say which place a rest stood in. Every tick held is an
+  event's or `BossFight.open`.
+- The cause of a held tick is read from the statuses the ride laid, as in LAND-7 19, 22 and 23.
+
+### NOT HELD, NOT DONE, UNKNOWN, parked
+
+- NOT HELD: why a place was not told; where a mark lies; the stone and its strip; the length of a run
+  against its lane (only its most); the Quake's gap.
+- NOT DONE: the Runner's loop (next).
+- UNKNOWN: whether a third seed reads otherwise; a second run of a Twin Charge that ends in the wall (not
+  seen in these rides: the walk has the one line for both runs' ends, measured on the first run's).
+- Parked as before: D2 (the lead names the sha), the lure and runner todos, O1380 step 3, E3 and E4, the
+  wide window, O2473, O2435, O2476, O2484, O2501, O2502, O2503, the Level Up cue. Pictures and sound: NOT
+  NOW.
+
 ## LAND-7 23: THE SKYLORD'S LOOP ON THE REAL LOOP; D2 STOPPED; ONE TEST LOOSENED TO THE PLAN'S WORD (Dec 9, 2026; written 9:36 PM MT, the clock read)
 
 One new file, `tests/lands/la7/moth-loop.test.ts`, and one test of `tests/lands/la7/queen-helpers.test.ts`
