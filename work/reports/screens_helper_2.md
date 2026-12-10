@@ -4,6 +4,121 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2418 (NEW OVER MAIN'S STORE) AND O206 (THE PACKS' NOTICE ON MAIN), OVER MAIN 57b00891 (9:36 AM MT Dec 10, 2026, clock read)
+
+One head over f3f5844a49fa0f92e01596f9d26f2787290c2133 (listed by the lead's s2ai as Screens2Remap); no join of
+main in it (main stood at 57b00891ece29f0883179de1aeb3f2093a1a3a6c when it was made). The full sha is in the mail:
+this file is in the head it names. Rows by my pick (rule 24 (1), (6); the lead's s2ai: "Go on by your pick with
+O2418"); O206 came as a patch for my file from floor reader 6 (7:13 AM MT Dec 10), laid here with picks of mine.
+
+### O2418: Main's STORE wears the gold NEW while the Store holds a new thing, and only then
+
+Plan: game-plan/SCREENS-menus.md l.113; LEAD-RULINGS.md LR430 (2), (3). The red before it: floor reader 7's
+690020eba8edb3ff1319658b419be819e1380615 through the page; mine at the binder, 701478e1 (3 of 6 failed).
+
+- `src/ui/binders/store.ts`: `isNew(item, {fresh, revealed})`, `holdsNew(account)`; the tab's own badge reads `isNew`.
+- `src/ui/binders/main_menu.ts`: `MainView.fresh?` (no `Door` renamed or dropped); `viewOf` tells it from
+  `holdsNew(account)`; six moments more (`early_new_not_approved`, `tooltip[_codex]_new_not_approved`,
+  `cannot_save_new_not_approved`, `cannot_save_tooltip[_codex]_new_not_approved`), `WITH_NEW` (plain moment to
+  its badge moment), `momentOf` names the badge moment when `fresh` is true; `show` clears the badge where
+  `fresh` is false on a file composed with it (the Resume card's, VIEW VICTORY's): the room stays, nothing moves.
+- `pipeline/compose/moments/main_menu.py`: the six moments by the planning module's own `early` view told
+  `new`, so the badge has the room the module keeps for it; a lock tooltip that would lie on the badge is asked
+  for beside it (six files of the sideways phone).
+- Carried by `node src/ui/carry-layouts.mjs`: 72 files new under src/ui/layouts/main_menu/, CARRY.json and
+  src/ui/layouts/MANIFEST.json moved. src/data/MANIFEST.json NOT moved. No stored ride moved.
+- parts/SCREENS.md made again by its tool (965c5cf7), alone.
+- tests/ui/turned-pieces.test.ts: `TURNED` counted anew with the 72 files (24 more turned `tooltip pointer`,
+  none with children), 16ad57c2; the whole list had turned red on it (2 files, 3 tests, with the one below).
+- The kit's made files by the makers' own run, alone (418dd997): assets-src/ui-kit/owed/ICONS-OWED.md and
+  assets-src/ui-kit/BASE-TABLE.md; each maker's --check exit 0 after; `npm run parts` moved nothing.
+
+MEASURED: lay.py main_menu 192 files, lint PASS; `--prove` 207 equal, 12 equal but for the root, 0 differ; the
+120 files the build made before are byte-equal; carry-layouts --check exit 0. On the 72 files against their
+twins without the badge: only `door STORE with its badge` and `NEW badge` more; on the computer and the iPad
+STORE's row stands lower by the badge's rise, on the upright phone UPGRADES higher, on the sideways phone
+nothing moves.
+
+PICKS (O2418), each with its line:
+1. No badge under the other tab's banner: LR430 (2) says "Main's entry to that screen", and the module lays
+   none on a STORE that cannot be opened.
+2. The badge taken off the Resume card's and VIEW VICTORY's files leaves its composed room: nothing else moves.
+3. Main at rest with NEW is composed anew (six moments), not laid by the binder: a badge laid by the binder
+   stood on UPGRADES on the computer and the iPad (my first cure failed its own test there).
+4. The lock tooltip stands beside the badge by the kit's gap where it would lie on it.
+5. A window told to hold no badge file shows the plain file, with no badge.
+6. `fresh` untold: the file as composed.
+
+For the app's side (STATED, scratch copies of his tests run in tests/app and removed): floor reader 7's
+`tests/app/main-new-badge-owed.test.ts` turns 24 of 24; his `main-new-badge-place.test.ts` turns 24 of 24 once
+its line 36 uses `ACCOUNTS.fresh` or `ACCOUNTS.both` in place of `ACCOUNTS.owed`.
+
+### O206: the packs' notice on Main (game-plan/PACKS.md l.170)
+
+Floor reader 6's patch (sha256 d6a5846f88f8…, 185 lines) is commit 7811a160 as he gave it, with my test of its
+place beside it, RED: 1 failed of 2. His red through the page's core stays his (b78c7b89, the WORDS; the core's
+line that lays the notice on the view is the scaffold builder's and is not in this head, so on this head no
+player meets the notice yet). The cure is 913fd36b.
+
+What the test met on the patch as given (MEASURED, with the widths' table read): on the upright phone under the
+Resume card and a banner at Text 125 the plate of the 25-letter pack's removed notice stood on the Settings
+control. What the page's own stills showed (STATED: a scratch line in src/app/core.ts, reverted at once, no test
+holds a picture): beside the column the plate lay on the rider on the sideways phone at Text 150.
+
+PICKS (O206; PACKS.md names no place on Main; the planning's lock notice may cover "art or lettering and never
+a control", screens/main_menu.py):
+1. The patch's: the notice wears Main's own notice plate without its pointer; a press on Main puts it away;
+   `leftMain` drops it; `viewOf` carries it from `was`.
+2. Mine: in the windows where Main's lock tip stands under its door (computer, iPad, sideways phone) the notice
+   stands UNDER the column, on its middle, growing down, where its foot stays inside the page; else OVER the
+   column's top where that room stands empty (over the receipt's plate in the room the Resume card has left);
+   else the patch's place beside the top of the column.
+3. Mine: on the upright phone, where a plate as wide as the lock tip's would stand on a control, it is as wide
+   as the column, then as the page's widest thing (fewer lines, a lower plate). Never on a control: where no
+   width holds it nothing is laid (MEASURED: no file of Main is such).
+4. Mine: the top of the column counts the receipt's plate, so notice and receipt never lie on each other.
+
+MEASURED by tests/ui/binders/main-pack-notice.test.ts (2 of 2): 1080 notices on 180 bound files (every file of
+Main that is no lock tip's, and again under a receipt where the file holds the Resume card; six notices each:
+added and removed for three sample packs): the words once, on a plate, inside the page, on no control, the
+controls as they stood, on no word but the title's lettering. Over the title's lettering in 5 kinds of file and
+over the rider's picture in 16, each a file whose column is taller than LEVEL SELECT over UPGRADES (the Resume
+card, VIEW VICTORY). Those two are what stays open of the look.
+
+NOT DONE (O206): no file is composed with the notice; no picture of the Resume card's files with a notice (the
+sheet holds Main with no ride and Main with a receipt); the size of the notice's words is not asserted.
+
+### Measures of the head
+
+MEASURED on the tree of 418dd997afc5e53e3d161070e384c621280e8490 (the head before this record's own commit,
+which moves this file alone):
+- the whole list I run before a hand-in (tests/app, tests/ui, tests/tools/git-reads.test.ts, tests/tools/parts,
+  tests/world/kit and the others of /tmp/one/list17.sh): Test Files 568 passed, 1 skipped (569); Tests 6848
+  passed, 20 expected fail, 6 skipped, 1 todo (6875); 0 failed; 2397.94 s. `node tools/skips.mjs --check` 0.
+- tests/world/kit, tests/tools, turned-pieces, turned-groups and Main's four files: 99 files, 1259 passed, 15
+  expected fail, 1 skipped, 0 failed.
+- tsc --noEmit 0; plan-values --check 0; `npm run build` 0; carry-layouts --check 0; panel_rules 0; frame-faces
+  0; `npm run parts -- --check` 0.
+- The run before it, on 965c5cf7, was RED (2 files, 3 tests): the count of turned pieces and the kit's
+  ICONS-OWED.md, both moved by the carry; cured by 16ad57c2 and 418dd997 and the whole list run again.
+
+Sheets (attached to the mail, not committed): O2418, sixteen stills (not new, NEW at Text 100 and 150, NEW with
+the Stable's lock tip, four windows); O206, sixteen stills (no ride left, and a ride just ended with its
+receipt, Text 100 and 150, four windows). Both made through the page with a scratch line in src/app/core.ts
+that was reverted; the sheet tool proved every still unlike every other. Not finished looks: nothing here is
+judged before the look sample.
+
+### What is next, by my pick (rule 24 (6))
+
+- O2617 (the returning Title with a ride kept) is LENT to floor reader 7 with my yes (mail of 9:03 AM MT Dec 10,
+  the keeper's pairing of 9:02 AM), over the weapons' helper's red 00ae70e5cb74001862ed4e156bb7766b0fa4021d. My
+  picks for it: the planning's own `returning_resume` carried, nothing composed anew for it; RESUME's press opens
+  the Resume panel as Main's card does; under the other tab's banner MAIN MENU alone as today; under the storage
+  banner a build moment of its own; the dark card (O2618) stays mine.
+- Mine next: floor reader 8's test of O2215 (397692f0) and the elites' builder's of O2603 (4ac6c862) under my
+  line; `bestiary` on `Kept.records` for G3 (O2687); O1822 over floor reader 2's red (9359c1b4) with O1821 read
+  beside it; then O2618, O2659 and the sights mailed to me.
+
 ## O2640: REMAP KEYS BY WHAT IS ATTACHED, OVER MAIN 57b00891 (Dec 10, 2026, 6:54 AM MT, clock read)
 
 The lead's s2ah of 5:43 AM MT Dec 10: "Your next ONE head stands over this main by ONE merge of main". This
