@@ -94,7 +94,7 @@ import type { KegBlast, KegFlight, KegRoll, KegView } from './kegs';
 import { KEG_FLASH as GAME_KEG_FLASH, KEG_LOOKS as GAME_KEG_LOOKS, blastSplinters as gameBlastSplinters, kegBlastLife as gameKegBlastLife, kegLobAt as gameKegLobAt, kegPainter as gameKegPainter, kegRollAt as gameKegRollAt } from '../kegs';
 import type { KegLook as GameKegLook } from '../kegs';
 import { kitCard, kitCardDurationS, kitCardNumber, kitNumber } from '../../../data/index';
-import { laneTold } from '../../../sim/boss/role';
+import { boltTold } from '../../../sim/boss/role';
 import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt, legPieceOf } from './strays';
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
@@ -2494,7 +2494,7 @@ const effectsDev = {
         lanes.push(a);
         if (l0.lanes !== false) q.hazards.push({
           id: Number.MAX_SAFE_INTEGER - 600 - n++, ownerId: -1, owner: 'boss', attack: kitCard('R2').name, class: 'Hit', phase: 'tell',
-          shape: laneTold({ x0: root.x, y0: root.y, x1: root.x + Math.cos(a) * laneL, y1: root.y + Math.sin(a) * laneL, length: laneL }, wideL),
+          shape: boltTold({ x0: root.x, y0: root.y, x1: root.x + Math.cos(a) * laneL, y1: root.y + Math.sin(a) * laneL, length: laneL }, wideL),
           tellAt: now + toRelease - flickTell, liveAt: now + toRelease, endAt: now + toRelease + flickStrike, once: true, raw: 0, own: {},
         });
       }
