@@ -2648,7 +2648,7 @@ export class SceneModel {
       const box = bar ? laidBoxOf(bar, pointL, this.figuresPt, this.auraBox) : null;
       if (!bar || !box) continue;
       for (const o of this.out) {
-        if (o.id !== id || o.mark !== AURA_MARK || (o.kind !== 'warning' && o.kind !== 'hazard')) continue;
+        if (o.id !== id || o.mark === undefined || markFamilyOf(o.mark) !== AURA_MARK || (o.kind !== 'warning' && o.kind !== 'hazard')) continue;
         const dx = Math.max(Math.abs(bar.x + box.x0 - o.x), Math.abs(bar.x + box.x1 - o.x));
         const dy = Math.max(Math.abs(bar.y + box.y0 - o.y), Math.abs(bar.y + box.y1 - o.y));
         const clear = Math.hypot(dx, dy) + AURA_BAR_GAP_L;
@@ -5690,7 +5690,7 @@ export class SceneModel {
     if (printed) it.mark = printed.kind;
     // An aura about the body that made it (kinds.ts, AURA_MARK): where its line begins is said once his small
     // bar is listed (auraBegins), so the hazard and its maker are kept for this picture alone.
-    if (printed && printed.kind === AURA_MARK && s.kind === 'circle' && h.owner === 'enemies' && h.ownerId >= 0) this.auras.push(h.id, h.ownerId);
+    if (printed && markFamilyOf(printed.kind) === AURA_MARK && s.kind === 'circle' && h.owner === 'enemies' && h.ownerId >= 0) this.auras.push(h.id, h.ownerId);
     // A swept fan's part that hurts (kinds.ts, DrawItem.part; src/contracts/world.ts, WorldItem.part, T52): on
     // a live fan whose printed word is of the sweep, the middle and the half angle of the rules' own live
     // shape, copied; the item's places and sizes stay the printed fan's (`s` above).
