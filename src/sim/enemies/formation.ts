@@ -31,7 +31,7 @@ import { measure, rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
 import { inView, ruleCap } from './landrule';
-import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
+import { NEUTRAL_CLASS, cardOf } from './reads';
 import { giantCard, giantInCard, giantName, giantWay, isGiant, onRuleLand } from './ruleland';
 
 const CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
@@ -102,12 +102,12 @@ export function fileRelease(): number {
   return landRuleAttackNumber(CARD, 'release_L');
 }
 
-/** "up to three bodies per file" (l.605): the count, by its word on the card. */
+/**
+ * "up to three bodies per file" (l.605): the count, asked of the data by its name (views.landRuleAttacks,
+ * `landRuleAttackNumber`; the map's row O2597), not read off the card's words.
+ */
 export function fileMost(): number {
-  const word = /up to (\w+) bodies per file/.exec(cardOf(CARD).fields['When']?.raw ?? '')?.[1];
-  const n = COUNT_WORDS.findIndex((w) => w === word);
-  if (n < 0) throw new Error(`The card "${CARD}" names no count of bodies per file in its When`);
-  return n;
+  return landRuleAttackNumber(CARD, 'fileMost');
 }
 
 const GAITS: readonly Gait[] = ['Slow', 'Walk', 'Run', 'Sprint'];
@@ -120,12 +120,12 @@ export function fileGait(): Gait {
   return gait;
 }
 
-/** "After the lesson at most two parallel Lancers may advertise" (l.605): the count, by its word on the card. */
+/**
+ * "After the lesson at most two parallel Lancers may advertise" (l.605): the count, asked of the data by its
+ * name (views.landRuleAttacks, `landRuleAttackNumber`; the map's row O2597), not read off the card's words.
+ */
 export function parallelLancers(): number {
-  const word = /at most (\w+) parallel Lancers/.exec(cardOf(CARD).fields['When']?.raw ?? '')?.[1];
-  const n = COUNT_WORDS.findIndex((w) => w === word);
-  if (n < 0) throw new Error(`The card "${CARD}" names no count of parallel Lancers in its When`);
-  return n;
+  return landRuleAttackNumber(CARD, 'parallelLancers');
 }
 
 /**

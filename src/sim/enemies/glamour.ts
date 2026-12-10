@@ -38,7 +38,7 @@ import { rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hasRoom, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
 import { carries, inView, onFloor, ruleCap, ruleInPlay } from './landrule';
-import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
+import { NEUTRAL_CLASS, cardOf } from './reads';
 import { giantInCard, giantName, giantWay, isGiant, onRuleLand } from './ruleland';
 
 const CARD = 'Fae Glamour, LA7 Flanker, Skirmisher and Splitter';
@@ -207,13 +207,11 @@ export function glamourMeasures(): { offset: number; clearance: number; appear: 
 
 /**
  * The cap while a lesson's beat runs (l.594, "cap one in lessons, three at levels 4 to 10"): the count the
- * card's sentence names, read as the frame reads a count in words.
+ * card's sentence names, asked of the data by its name (views.landRuleAttacks, `landRuleAttackNumber`; the
+ * map's row O2597), not read off the card's words (tests/sim/enemies/land-rule-measures-by-name.test.ts).
  */
 export function lessonCap(): number {
-  const word = /cap (\w+) in lessons/.exec(cardOf(CARD).fields['When']?.raw ?? '')?.[1];
-  const n = COUNT_WORDS.findIndex((w) => w === word);
-  if (n < 0) throw new Error(`The card "${CARD}" names no cap in lessons in its When`);
-  return n;
+  return landRuleAttackNumber(CARD, 'lessonCap');
 }
 
 /** "Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius plus `GlamourClearance` 0.10 L" (l.594). */

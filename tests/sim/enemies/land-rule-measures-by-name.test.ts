@@ -12,14 +12,11 @@
 // No number of the game is typed: the other number is the data's own, moved by the measure's place in the
 // view's list of names. No card's name is typed: a card is found by the rule's name its hand exports.
 //
-// THE VIEW NAMES MORE SINCE THE JOIN OF ROUND C (the data hand's 0cae80560, "a name for each number the code
-// read off a card's raw words"): `lessonCap` of the Fae Glamour, `fileMost`, `parallelLancers` and `fileGap_L`
-// of the Geometric Formation. The six measures of O1882 stay held as they were. The hands of the two rules
-// still read three of the new four off the card's raw words (`lessonCap` of glamour.ts; `fileMost` and
-// `parallelLancers` of formation.ts): each is an EXPECTED FAIL below with its row in tests/tools/skips.list.ts
-// (the lead's rule R47; the map's row O2597, the keeper's word of Dec 10, 2026, 3:05 AM MT), because nothing
-// of src/ may move while the rides of that join are stored. The cure is the land rules' builder's: he takes
-// the three marks and the three rows out in its sha. `fileGap_L` is asked by no hand of a land rule (its
+// THE VIEW NAMES MORE SINCE ROUND C (the data hand's 0cae80560, "a name for each number the code read off a
+// card's raw words"): `lessonCap` of the Fae Glamour, `fileMost`, `parallelLancers` and `fileGap_L` of the
+// Geometric Formation. The hands of the two rules read the first three off the card's raw words until the
+// map's row O2597 (three expected fails here through round C); they ask them of the data by name since, and
+// the three are held below as the six of O1882 are. `fileGap_L` is asked by no hand of a land rule (its
 // readers are the director's src/sim/director/file.ts and the fight's src/sim/boss/bombardier-la8.ts, the
 // same row O2597): it is named here as not asked, so that the last test below still counts every name.
 import { describe, expect, it, vi } from 'vitest';
@@ -55,13 +52,13 @@ const keysOf = (card: LandRuleAttackCard): LandRuleAttackMeasure[] => views.land
 /** What stands in the data's place for the keys named, in the order named. */
 const standingOf = (card: LandRuleAttackCard, keys: readonly LandRuleAttackMeasure[]): Partial<Record<LandRuleAttackMeasure, number>> => Object.fromEntries(keys.map((k) => [k, landRuleAttackNumber(card, k)]));
 
-/** The measures a hand asks of the data by name today (O1882), by rule: held by the two tests of the measures. */
+/** The measures a hand asks of the data by name (O1882), by rule: held by the two tests of the measures. */
 const ASKED: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> = {
   glamour: ['appear_s', 'clearance_L', 'dissolve_s', 'offset_L', 'step_s'],
   formation: ['release_L'],
 };
-/** The names a hand of the rule still reads off the card's raw words: each an EXPECTED FAIL below (O2597). */
-const OWED: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> = {
+/** The counts a hand asks of the data by name (O2597), by rule: each held by its own test below. */
+const COUNTS: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> = {
   glamour: ['lessonCap'],
   formation: ['fileMost', 'parallelLancers'],
 };
@@ -91,20 +88,20 @@ describe('the land rules\' hands ask the data for their measures by name (the ma
     expect({ release_L: fileRelease() }).toEqual(standingOf(card, ASKED.formation));
   }, READS_MADE_DATA_MS);
 
-  it.fails('EXPECTED FAIL O2597 (the cure is the land rules\' builder\'s, in src/sim/enemies/glamour.ts, `lessonCap`): the Fae Glamour\'s cap in a lesson is the one that stands in the data\'s place', () => {
+  it('the Fae Glamour\'s cap in a lesson is the one that stands in the data\'s place (O2597)', () => {
     expect(lessonCap()).toBe(landRuleAttackNumber(cardOfRule(GLAMOUR_RULE), 'lessonCap'));
   }, READS_MADE_DATA_MS);
 
-  it.fails('EXPECTED FAIL O2597 (the cure is the land rules\' builder\'s, in src/sim/enemies/formation.ts, `fileMost`): the most bodies of a file of the Geometric Formation is the one that stands in the data\'s place', () => {
+  it('the most bodies of a file of the Geometric Formation is the one that stands in the data\'s place (O2597)', () => {
     expect(fileMost()).toBe(landRuleAttackNumber(cardOfRule(FORMATION_RULE), 'fileMost'));
   }, READS_MADE_DATA_MS);
 
-  it.fails('EXPECTED FAIL O2597 (the cure is the land rules\' builder\'s, in src/sim/enemies/formation.ts, `parallelLancers`): the most parallel Lancers of the Geometric Formation is the one that stands in the data\'s place', () => {
+  it('the most parallel Lancers of the Geometric Formation is the one that stands in the data\'s place (O2597)', () => {
     expect(parallelLancers()).toBe(landRuleAttackNumber(cardOfRule(FORMATION_RULE), 'parallelLancers'));
   }, READS_MADE_DATA_MS);
 
-  // BEFORE THE HANDS TURN TO THE DATA (O2597): the three counts the cards write in a word. The data's number,
-  // unmoved, is the count of the word the card writes where the hand reads it today, so the turn moves no number.
+  // THE HANDS' TURN TO THE DATA MOVED NO NUMBER (O2597): the three counts the cards write in a word. The data's
+  // number, unmoved, is the count of the word the card writes where the hand read it before the turn.
   it('the three counts a card writes in a word: the data\'s own number is the count of the card\'s word', async () => {
     const real = await vi.importActual<typeof import('../../../src/data/index')>('../../../src/data/index');
     for (const [rule, name, words] of [[GLAMOUR_RULE, 'lessonCap', /cap (\w+) in lessons/], [FORMATION_RULE, 'fileMost', /up to (\w+) bodies per file/], [FORMATION_RULE, 'parallelLancers', /at most (\w+) parallel Lancers/]] as const) {
@@ -116,9 +113,9 @@ describe('the land rules\' hands ask the data for their measures by name (the ma
     }
   }, READS_MADE_DATA_MS);
 
-  it('every name the view holds for the two cards is counted here: asked by its hand, owed by its hand, or another hand\'s', () => {
+  it('every name the view holds for the two cards is counted here: asked by its hand, or another hand\'s', () => {
     for (const [rule, at] of [[GLAMOUR_RULE, 'glamour'], [FORMATION_RULE, 'formation']] as const) {
-      const counted = [...ASKED[at], ...OWED[at], ...NOT_THE_RULES[at]];
+      const counted = [...ASKED[at], ...COUNTS[at], ...NOT_THE_RULES[at]];
       expect(new Set(counted).size, rule).toBe(counted.length);
       expect([...counted].sort(), rule).toEqual([...keysOf(cardOfRule(rule))].sort());
     }
