@@ -94,10 +94,17 @@ function startDive(state: State, ctx: Ctx, e: Enemy, host: Host, p: Vec, nth: nu
   lock(e, bearing(e.pos, p, { x: k.fx, y: k.fy }));
   enter(state, ctx, e, 'tell', num(heading, nth === 0 ? 'tell_s' : 'secondTell_s'));
   play.downAt = k.until + ctx.ticks(num(heading, 'descent_s'));
+  const r = ringRadius(state, ctx, e, nth);
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
-    shape: { kind: 'circle', x: p.x, y: p.y, r: ringRadius(state, ctx, e, nth) },
+    shape: { kind: 'circle', x: p.x, y: p.y, r },
     liveAt: play.downAt, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: { hand: RING },
+    // The Landing ring's word (the contract's DANGER_MARK_KINDS, 'dive'; ENEMIES-behaviours.md l.50, way A:
+    // "rotating ticks"; l.441, "Two bright ticks turn clockwise across a still outer edge"; l.452, the Echo
+    // Dive: "Each has turning ticks around its own fixed rim"): on the ring of a Dive and on each of the two
+    // of an Echo Dive, the ring's own circle, from the first tick of its tell (the lead's order of Dec 9,
+    // 2026, 10:08 AM MT). Without it the scene paints the plain ring.
+    mark: { kind: 'dive', shape: { kind: 'circle', x: p.x, y: p.y, r }, from: state.clock.tick },
   }).id;
 }
 

@@ -29,13 +29,10 @@ const NONE = 0;
 const SLOW = 'slow';
 const GIANT_HOOK = 'Giant Hook';
 
-/** The differences of the land's rule this level's ride shows today (level.ts): expected fails until the cure. */
-landLevel(SECOND, {
-  D4: (held) => it.fails('EXPECTED FAIL D4 (game-plan/ENEMIES-behaviours.md l.517, l.544; the cure is enemies_builder\'s): the land\'s rule, D4: no slowing patch laid before the field\'s clearing of a fight\'s warning waits or stands past it', held, BED_MS),
-});
+landLevel(SECOND);
 
 describe('the plan against the ride of the second level: the giant of the Swarmer carries the land\'s rule (LR74)', () => {
-  it.fails('EXPECTED FAIL D1 (game-plan/boss-cards/LA2-blackwood-weald.md l.190, ENEMIES-bosses.md l.612; the cure is enemies_builder\'s): a completed Giant Hook struck under the cap leaves the regular\'s snag, the giant\'s own, and its Warcry Rally leaves none', () => {
+  it('a completed Giant Hook struck under the cap leaves the regular\'s snag, the giant\'s own, and its Warcry Rally leaves none', () => {
     const { level, seen } = rideOf(SECOND);
     const fight = level.fights.find((f) => f.row.giantOf !== undefined);
     expect(fight, 'the level\'s row names a giant').toBeDefined();
@@ -45,7 +42,9 @@ describe('the plan against the ride of the second level: the giant of the Swarme
     const snags = seen.hazards.filter((h) => h.effect === SLOW);
     const free = hooks.filter((h) => !snags.some((s) => s.tick <= h.lastTick && s.lastTick >= h.lastTick));
     const left = snags.filter((s) => s.makerBody === giant);
-    const rallies = own.filter((h) => h.attack !== GIANT_HOOK && h.effect !== SLOW);
+    // The boss's own marks (the owner's mend by the Land 2 team's yes of Dec 9, 2026, 4:14 PM MT): the rest of a
+    // snag's site is a hazard of the giant's making too (owner 'enemies', l.523) and is none of them.
+    const rallies = own.filter((h) => h.owner === 'boss' && h.attack !== GIANT_HOOK);
     console.log(`  ${level.id}, ${fight!.card} (${String(giant)}): ${hooks.length} Giant Hooks seen live, ${free.length} of them with no slowing patch standing at their end; ${left.length} slowing patches of the giant's making; ${rallies.length} other marks of the giant`);
     expect(hooks.length, 'the giant struck with its inherited Hook on this ride').toBeGreaterThan(NONE);
     expect(free.length, 'a Hook struck while no snag stood or waited').toBeGreaterThan(NONE);

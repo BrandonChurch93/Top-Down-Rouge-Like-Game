@@ -1,0 +1,440 @@
+# The team of Land 7 (/root/core_math_builder, line agent/land-7): reports, newest on top
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
+read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
+
+## LAND-7 3: THE FINDS OF THE LAND HELD BY A TEST; ITS ELITES, GIANTS, BOSSES AND LORD READ TICK BY TICK AGAINST THE RIDES (Dec 9, 2026; written 4:05 PM MT, the clock read)
+
+The lead's word of 3:52 PM MT: "NEXT: what is left of unit land-7 that does not hang on round B, your pick;
+name it in one line with your next sha."
+
+THE PICK, in one line: the finds of Land 7 (the found weapon and its loan, the armour, the mount and the land
+the lord opens) held by `tests/lands/la7/finds.test.ts`, the loan ridden once on the real loop; and the tells,
+strikes, recoveries and rests of the land's two elites, three giants, six bosses and its lord read tick by tick
+out of the ten rides of piece 1. Why this and not the rest: it is the part of the order's step 2 ("the three
+giants, the bosses, the lord, the rule of the land, its finds") that piece 2 read by counts only, it needs no
+file of round B, and the loan was the one find no ride of the land had shown (row D).
+
+No difference was found in this piece: no expected fail is added. The one of piece 2 (D1) stands.
+
+### What the sha holds
+
+- `tests/lands/la7/finds.test.ts`, new, 10 tests, no number of the game typed:
+  - the reveal schedule of the rules (`REVEAL_SCHEDULE`, src/sim/cards/pool.ts) lends in the land exactly what
+    the store's locks say is found in it, on the same level (exact-rules l.67, E1; catalogue l.28);
+  - `loanAt` gives the weapon on that level while it is not bought and nothing once it is; no other level of
+    the land lends (l.75, E5);
+  - the found weapon's price in the catalogue is `price_found_weapon_base` + `price_found_weapon_step` for
+    each land past the first (BALANCE.md l.429, D32);
+  - the land's armour is opened by the first clear of the land's last level and its set price is the
+    catalogue's (catalogue l.43);
+  - the lord's first clear gives the one mount whose lock names the last level and the lord, and opens the
+    next land (catalogue l.149; ENEMIES-lords.md l.560);
+  - ON THE REAL LOOP: one ride of the reveal level started with the loan the rules give, ended at its first
+    hand: it throws nothing, the first hand holds the loan as a new weapon that met the guarantee, and it is
+    the hand's first card (l.69, E2).
+- `tests/lands/la7/ride.ts`: `Facts.hands` (each Level up hand as it opened: number, tick, cards), and a fourth
+  argument of `rideOf`, the weapon lent, handed to the riders' `levelRide` as the weapon held. No stored ride
+  and no table of piece 1 is rewritten.
+- `tests/tools/skips.list.ts`, my one row (the lead's YES of 3:42 PM): `lifts` now names O2359, the keeper's
+  number of 3:48 PM. Nothing else of the file is touched.
+
+### MEASURED (all on this tree, niced, each alone, nothing beside it on the machine)
+
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 5 files passed, 33 tests passed, 1
+  expected fail (D1), 58.16 s, exit 0, ended 4:03 PM MT. `finds.test.ts` alone after its last comment: 10 of
+  10, 2.40 s, 4:04 PM MT.
+- RED FIRST, 4:00 PM MT: the same file with the loan not laid at the ride's start: 8 passed, 2 failed (the two
+  of E2). The test bites; the file was put back and ridden green after.
+- `node tools/skips.mjs --check`: PASS, 139 rows, exit 0.
+- `nice -n 15 npx tsc --noEmit`: exit 0 (4:04 PM MT). `nice -n 15 npm run build`: exit 0 (4:04 PM MT).
+- The found weapon is `storm_falcons`, level 3, 1,300 gold; the armour `armour_fae_court`, level 10, 1,500; the
+  mount `mount_ninth`; the land opened LA8: read by the test from the data, none typed in it.
+
+### The tick readings (MEASURED from the kept rides of piece 1, seed 0, `out/work/la7/LA7.N-met.json`; 60 ticks a second; every line AGREES with the plan)
+
+Elites (ENEMIES-elites.md l.426 to l.488):
+- Huntsman: Spear-Vault tell 57, strike 28, recovery 40, least gap between two of it 280 = 40 + 240 (cooldown
+  4.00 s); Chain-Snare Orbit tell 57, strike 15, recovery 42, least gap 306 = 42 + 264 (4.40 s); the veteran's
+  Inward Chain Snap told 15 ticks after the Orbit's strike, tell 51, strike 10.
+- Countess: Fairy Ring Snare tell 72, strike 11, the summon at the strike, recovery 32, least gap 392 = 32 +
+  360 (6.00 s); Ring-Volley 4 bolts, tell 57, strike 10, recovery 33, least gap 255 = 33 + 222 (3.70 s); the
+  veteran's Closing Rim Echo told 12 ticks after the Snare's strike, tell 51. She may tell a Volley while the
+  echo warns (the echo is a ring of its own). The echo is absent after some Snares: its gate was not read
+  (UNKNOWN to me; the elites builder's file).
+
+Giants (ENEMIES-bosses.md l.596 to l.660; kit addenda 005, 010, 011):
+- Hook tell 54, strike 6, recovery 30 and rest 36; Warcry Rally 54, 30, 36, then an opening of 120; Cut-in 54,
+  18, recovery 36 and rest 36; Shield Shove 54, 10, recovery 42 and rest 36; Bulwark Slam 60, 48, 60, then an
+  opening of 120. First-loop tells 12 longer (`boss_first_loop_extra_tell_s` 0.2). The land's rest is 36.
+- An extra 22 ticks on some waits (openings of 142) is a Freeze hold of the rider's weapon (LR67; `frozen`,
+  `holdClocks` in src/sim/boss/index.ts), not a rule of the land.
+- Gloam Hound, LA7.2: loop 1 Cut-in, Cut-in, opening (a slot passed, addendum 005); loop 2 three Cut-ins
+  (addendum 010 rule 4, the rider too near: the inherited move in the added attack's place). Pounce Chain was
+  told 0 times in the ten rides: row F, a question of the play test, not a difference.
+
+Bosses, first tell to first strike of every attack met in the ten rides, against the kit card's time
+(ENEMIES-bosses.md l.244 on; each also met 12 longer on a first loop):
+- Breaker: Charge 66 (1.1 s), Overhead Smash 60 (1.0), Quake Stomp 60 (1.0), Twin Charge 66 (1.1). On the
+  Boggart (LA7.2): Charge recovery 42 and rest 36; Smash strike 9, recovery 72 open; the Standing Stone told at
+  the Smash's strike; Quake strike 60, recovery 48, opening 120; Wall Stun 108 in the place of the next rest.
+- Marksman: Fan Volley 54 (0.9), Tracking Burst 54 (0.9), Fall Back 54 (0.9), Bolt Wall 72 (1.2).
+- Bombardier: Keg Lob 60 (1.0), Fuse Roll 60 (1.0), Powder Ring 120 (2.0), Great Barrel 144
+  (`bombardier.barrel.tell_s` 2.4).
+- Skylord: Swoop 72 (1.2), Block Drop 60 (1.0), Rookery Call 54 (0.9), Cross Swoop 72 (1.2).
+- Warlord: Call to Arms 60 (1.0), Rallying Roar 54 (0.9), Scimitar Reave 54 (0.9), Muster Line 72 (1.2).
+- Runner: Caltrop Spill 54, Knife Flick 54, Wheel and Gore 54, Cart Fishtail 54 (0.9 each).
+- Signatures met: the Duchess's wilt (B305) once on LA7.3, an opening of 142 = 120 + the 22 of a Freeze, in the
+  place of the next rest (`duchess.wilt_open_s` 2.0); the Horse-Thief's shadow pinned (B334) once on LA7.7, an
+  opening of 120 (`horsethief.pinned_open_s` 2.0); the Moth lost (B316, B317) on LA7.1, 4, 7 and 9.
+- NOT met in any ride: the Boggart's tantrum, the Courtier caught, the Herald's topple. The test rider does not
+  answer them; their own unit tests hold them (STATED, not ridden by me).
+- A naming note, no rule: the beats of a boss's attack carry the kit's Keep names (Keg Lob, Fuse Roll, Powder
+  Ring, Cart Fishtail, Wheel and Gore), not the land's dress names of the boss cards (Cap Lob, Coffer Swing).
+
+The lord, LA7.10 (ENEMIES-lords.md l.556 to l.649), first tell to first strike:
+- Thorn Courtesy 56 (0.93 s); Mirror Court 93 (1.55), 105 on the first loop (`lord_first_loop_tell_bonus_s`
+  0.2); Loose the Pale Hunt 66 (1.10), once; Thorn Through Glass 93 (1.55); Silver Footfall 93 (1.55); Last
+  Court 105 (1.75).
+- Bad Ground for Dancing 70, 82 on the first loop: the tell's 56 and the 0.22 s at which the thorns rise
+  (l.587); Kindly Lie 122: the tell's 105 and the 0.28 s at which the disk shutters (l.609). The strike beat of
+  these two is the moment the ground bites, as their cards say.
+- Phase I opened Bad Ground, Mirror Court, Bad Ground, then Thorn Courtesy, Mirror Court, Bad Ground round and
+  round: the first Thorn Courtesy fell to the plain fallback G3 (l.556), the rider being farther than its 2.6 L
+  (l.564). STATED as the reading; the rider's distance at that tick was not measured.
+
+### STATED or UNKNOWN
+
+- STATED (the riders builder's mail of 4:00 PM MT): his 6b83ebfc776b1153c629f098d7b5b259f7ceba24 on
+  agent/riders-t62, not on main, lays the loan in every start of the riders by `loanAt`: the cure of row D
+  (O2357). The tables of LA7.3 of piece 1 are of a rider without the loan and stand so named. Whether my
+  fourth argument of `rideOf` is still wanted over his head: UNKNOWN until it is on main and merged.
+- STATED: the store's lock of the armour by the lord's fall is the screens' binder
+  (src/ui/binders/store.ts, `lordFell`); read, not ridden.
+- UNKNOWN: a buy of the found weapon on the real store screen after the reveal (E3, E4: the reveal banked,
+  the weapon for sale after the level); no test of mine opens the store.
+
+### PICKS
+
+- The pick of the piece, above.
+- In `finds.test.ts`, marked PICK: E2's "before other draws" is read as the hand's first card. If the hand is
+  ever shown in another order, that one test goes and the test of the guarantee stands.
+- The ride of the reveal level is ended at its first hand: the hand is all the test reads, and a whole ride of
+  LA7.3 is already kept from piece 1.
+
+### NOT RUN
+
+- The whole `npm test`: NOT RUN (the standing word: no owner runs it before handing in).
+- No whole ride of a level was ridden again; the tick readings are of the rides kept from piece 1.
+
+### NOT DONE, and why
+
+- The todos of `marksman-la7-lure` and `runner-la7` and their rows: they wait for round B (a boss land file is
+  edited only over the boss builder's head fac5da5b).
+- O1380 step 3 (the play): waits for e16d85b0 to land. The Level Up cue: waits for Brandon's choice.
+- No painted look judged (addendum 052).
+
+### The rows with the keeper (/root/phase1_mapper)
+
+A O2359 (the order of a level's two lessons; D1); B O2380; C O2381; D O2357 (the riders lay no loan; cured on
+agent/riders-t62, STATED above); E O2382; F sent after piece 2 (Pounce Chain never told; a question of the play
+test), its number not yet given to me. O450 holds my sighting.
+
+## LAND-7 2: THE PLAN'S PAGES OF LAND 7 AGAINST THE RIDES AND THE DATA; THE DIFFERENCES; A LINE A PART (Dec 9, 2026; written 3:41 PM MT, the clock read; the difference renamed by rule R47 at 3:44 PM MT, the clock read)
+
+The lead's order of 1:51 PM MT, steps 2 to 4: "(2) read the plans pages of Land 7 against the rides and the
+data, line by line: the levels, the waves, the three giants, the bosses, the lord, the rule of the land, its
+finds; (3) each difference is a failing test in tests/lands/la7/ ... and one line to the builder who owns the
+folder to be cured ...; (4) for each part of unit land-7 in parts/PARTS.json one line in
+work/reports/land-7.md: what it needs to be built (behaviour, data, a picture later)."
+
+### The commits (over LAND-7 1, 9fad97eb9)
+
+- `5f90abb22`: tests/lands/la7/first-meetings.test.ts (the one difference, an it.fails), tests/lands/la7/
+  fights-ride.test.ts (one watched ride, two agreements held on the real loop), tests/lands/la7/ride.ts (a
+  watcher may end a ride early), and ONE row and a note in tests/tools/skips.list.ts (the lead's yes, ld7a).
+- this report's commit, THE SHA HANDED: this report; the difference under its name of rule R47 (EXPECTED
+  FAIL D1) in first-meetings.test.ts; its row of tests/tools/skips.list.ts under the same name, the owner
+  now the owner of the cure.
+
+### THE READING: ONE DIFFERENCE
+
+**DIFFERENCE 1, the order of level 4's two lessons (the director's; owner enemies_builder, told by one line
+by mail; the keeper's ROW A).** ENEMIES-behaviours.md l.703: "In each two-item cell the comma is order, not
+simultaneity"; l.646: Lesson A is "the first new regular role in that level's first-meeting entry", Lesson B
+the second; l.713, the row LA7, level 4: "Flier, War Banner". The director takes a level's lessons in the
+roster's order (src/sim/director/plan-of-level.ts, lessonRoles over newRoles), and the roster numbers the Gloom
+Piper (80, War Banner) before the Gorget Moth (81, Flier). MEASURED: `lessonRoles(data, LA7.4)` = War Banner,
+Flier; the ride of LA7.4 (kept-alive, seed 0) bears the Gloom Piper first at 1:00 and the Gorget Moth at 3:00;
+the same on level 4 of all 8 lands (a script over lessonRoles and each land's cell: every land's level 4 comes
+in the roster's order, the reverse of its cell); no other level of Land 7 differs. The enemies builder named
+it at 3:25 PM as waiting "for the data's view on main"; the data holds the table today
+(`planTable('ENEMIES-behaviours')`, the table whose header holds "L4, air plus one"), and my test reads it so.
+THE EXPECTED FAIL (the lead's rule R47 of 3:41 PM MT, in the form Land 2 wrote): tests/lands/la7/
+first-meetings.test.ts, `EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.713, l.646; the cure is
+enemies_builder's, the director): on every level of the table the lessons come in the cell's order`. It fails
+for its own reason: it asks the cell's order of `lessonRoles`. Four tests beside it pass (the table's cells
+are the roster's first meetings and the director's lessons, the order aside). Its row stands in
+tests/tools/skips.list.ts with the owner of the cure, enemies_builder; he writes `it` for `it.fails` and takes
+the row out in the sha of the cure. It is the same difference as Land 2's D2 (agent/land-2 3587cc70e, STATED
+from its tests/lands/la2/level.ts).
+
+### THE READING: WHAT AGREES (MEASURED from one kept-alive ride a level, seed 0, window wide: tests/lands/la7/rides/LA7.n-met.md; and from the data)
+
+- THE LEVELS: the fights' order, times and Dread forms of all ten levels against levels.json and the order
+  table (ENEMIES-bosses.md l.1100 to l.1129); the three giants on levels 1, 2 and 4 alone; the Queen's warning
+  at the lord's time. The map shapes are the plan's by the level's number (src/sim/field/maps.ts; STATED, the
+  field's own tests hold them).
+- THE WAVES: the minute pattern followed row by row on LA7.2, 3, 5, 6 and 10; the first meetings of all ten
+  regular bodies on the roster's levels (Redcap and Hound 1; Blackthorn Knight and Wisp 2; Toadstool and
+  Changeling 3; Piper and Moth 4; Ring-Weaver 5; Gilded Hob 6); no tougher tier before level 6, from minute 3
+  of LA7.6 one role at a time; the events first at 2:00 (stampede), 4:00 (ring), 5:00 (ambush); the gold
+  runner from LA7.6.
+- THE ELITES: the times are BALANCE's `elite_times_s` and the slots D37's on all ten levels; the veterans
+  from level 6; the Huntsman's Glamour Spear-Vault and Chain-Snare Orbit, the Countess's Fairy Ring Snare
+  (with its summon) and Armillary Ring-Volley are met, and from level 6 the beats of the two veteran trims
+  (more tells than recoveries of the Orbit and of the Snare). Their numbers are the elites builder's and were
+  not read tick by tick (STATED).
+- THE THREE GIANTS: Redcap (Giant Hook, Giant Hook, Warcry Rally, opening), Gloam Hound (Giant Cut-in, and
+  ONE Fae Glamour copy in its life), Blackthorn Knight (Giant Shield Shove, Bulwark Slam). NOTE: the Pounce
+  Chain was not met in the ride of LA7.2 (0 in 3 loops; the test rider stood outside its When of 2 to 6 L and
+  the slot went to the inherited move or waited, as addenda 005 and 011 rule): a thing of the ride, not of
+  the rules; the boss builder's own tests hold the card.
+- THE SIX BOSSES: each kit loop against ENEMIES-bosses.md section 2; each stronger form's added attack in its
+  place (Bolt Wall, Great Barrel, Twin Charge, Cross Swoop, Muster Line, and the Runner's fourth card, which the beats name by the kit's name, Cart Fishtail); each land
+  signature met in a ride: Standing Stone after the Smash, Follow Her Through with the Fall Back, the buds,
+  Lost in the Dust (the cloud gone at the fan), Between the Stilts, Pin the Shadow after the Knife Flick; the
+  Horse-Thief looses 2 Gloam Hounds. NEW, on the real loop (tests/lands/la7/fights-ride.test.ts, LA7.5,
+  31,831 ticks): the Courtier's bursts are bent bolts, 24 bolts of 9 or 10 pieces each and no piece breaks
+  the contract's sentence (pieceStrays); each of the Horse-Thief's 2 hounds forms one Fae Glamour copy and
+  no second (l.199, GG7 l.271, "Once per life").
+- THE LORD: phase I G1, G2, G3; phase II G4 once on entry, then G6, G1, G5; phase III G7, G1, G2, G8
+  (ENEMIES-lords.md l.556). The first loop reads G3, G2, G3 because the rider stood beyond G1's 2.6 L and
+  "Plain fallback: G3" took its slot: no difference. Every card's times on the real loop, in ticks of 60 Hz:
+  G1 tell 56 (0.93 s), strike 51 (0.85 s); G2 tell 93 (1.55 s); G3 tell 56 and the damage 14 ticks into the
+  strike (0.22 s), 36 on (to 0.82 s); G4 tell 66 (1.10 s), strike 24 (0.40 s); G5 tell 105 (1.75 s), damage
+  17 ticks in (0.28 s), 40 on (0.95 s); G6 and G7 tell 93, strike 75 (1.25 s); G8 tell 105, strike 111
+  (1.85 s), its second front 66 ticks after the first (1.10 s). The first pass through phase I adds 12 ticks
+  (0.20 s) to each tell, the fallback included, and no later pass does (l.22). The phase break is 120 ticks
+  (2.0 s). The kill says land 7, the mount `mount_ninth`, and opens land 8 (l.560).
+- THE RULE OF THE LAND: the cap of copies at once is 1 on LA7.1 to 3 and 3 on LA7.4 to 10 (the most alive
+  at once in each ride), the Horse-Thief's fight on LA7.3 included; the Hound from level 1, the Wisp from 2,
+  the Changeling from 3.
+- THE FINDS: the Queen's first clear as above. Storm Falcons at LA7.3 is the rules' (src/sim/cards/pool.ts,
+  loanAt; STATED: the bots lay no loan, so no ride of mine shows it; the riders' builder is told, ROW D).
+- THE LAND'S OWN FILES: `npx vitest run tests/sim/boss/*la7*.test.ts tests/sim/boss/lords/queen*.test.ts
+  tests/sim/enemies/glamour*.test.ts tests/sim/enemies/elites/glamour*.test.ts`: 19 files, 495 passed, 1
+  skipped, 3 todo, exit 0 (3:25 PM MT).
+
+### NOTES FOR THE LEAD (no difference of a rule; the keeper has them as rows)
+
+- ROW B, the tune: the rider `all` clears 35 of 50 (5, 5, 4, 3, 4, 2, 4, 1, 3, 4 of 5 seeds on levels 1 to
+  10), where BALANCE.md l.45 to l.47 ask 95% or more of him on levels 1 to 9.
+- ROW C, a question for the play test: in ten kept-alive rides 2,555 Gloam Hound copies were popped and no
+  hound stepped through one (the wisps stepped 124 times, the Huntsman once, the changelings never): the
+  weapons pop a hound's copy before its Cut-in comes due. The plan means the copy to cost a rider who
+  ignores it (GG7, l.271).
+- A CONSEQUENCE OF THE PLAN'S OWN WORDS (the slot rule, ENEMIES-behaviours.md l.645): the Ring-Weaver comes
+  only at LA7.5 minute 1 and LA7.10 minute 13, the Gloom Piper only at LA7.4 minute 1 and LA7.10 minutes 12
+  and 14, the Toadstool never on LA7.10. And the Gorget Moth (Flier, first met level 4) is seen on LA7.1 at
+  10:00 as the Death's-Head Moth's helper (Rookery Call), by the order table.
+- A boss's opening reads 142 ticks where `boss_opening_s` is 120: a stun on the boss holds the opening's
+  clock (src/sim/boss/index.ts, holdClocks). STATED from the code; the boss builder's.
+- Split children are born form `regular` (the keeper's O450, seen again).
+
+### A LINE A PART OF UNIT land-7 (parts/PARTS.json, 37 parts; "behaviour" is what the rules do today, MEASURED where a ride met it)
+
+Bodies, the regulars (state stand-in; the hands are the enemies builder's):
+- `enemy_la7_redcap_cutthroat`: behaviour in (Swarmer, Hook; met from LA7.1 0:00). Data in. Picture: to draw, plain and tougher.
+- `enemy_la7_gloam_hound`: behaviour in (Pack Flanker, Cut-in, Fae Glamour by glamour.ts; met LA7.1 1:00). Data in. Picture: to draw (tougher drawn in Round 5 and kept), plus the copy's and the step's 3/3/3 keys.
+- `enemy_la7_blackthorn_knight`: behaviour in (Heavy Shieldbearer, Shield Shove, front guard; met LA7.2 1:00). Data in. Picture: to draw, plain and tougher.
+- `enemy_la7_will_o_wisp`: behaviour in (Skirmisher, bolt, Fae Glamour; met LA7.2 3:00; 124 steps through a copy in ten rides). Data in. Picture: to draw, with the copy and step keys.
+- `enemy_la7_cap_blight_toadstool`: behaviour in (Sapper, Lit Fuse; met LA7.3 1:00). Data in. Picture: to draw (tougher drawn in Round 5 and kept).
+- `enemy_la7_glamour_changeling`: behaviour in (Splitter, Shell Snap, Fae Glamour, two shards; met LA7.3 3:00). Owed: the child's form (O450). Data in. Picture: to draw, with the shards and the copy keys.
+- `enemy_la7_ring_weaver`: behaviour in (Summoner, the LA7 Raise with its 1.20 L ring; met LA7.5 1:00); the land-only card inside summoner.ts goes to lands/la7.ts on the land's first failing test of it (the enemies builder's word): none owed today. Data in. Picture: to draw.
+- `enemy_la7_gloom_piper`: behaviour in (War Banner; met LA7.4 1:00). OWED: DIFFERENCE 1, its lesson should follow the Flier's. Data in. Picture: to draw.
+- `enemy_la7_gorget_moth`: behaviour in (Flier, Dive; met LA7.4 3:00, and as the Moth's helper from LA7.1). OWED: DIFFERENCE 1, its lesson should come first. Data in. Picture: to draw.
+- `enemy_la7_gilded_hob`: behaviour in (Plunderer, the gold runner's event; met LA7.6 2:25). Data in. Picture: to draw.
+- `enemy_la7_huntsman_of_the_glade`: behaviour in (named elite 1; both attacks met from LA7.1 1:30; veteran from 6). Data in. Picture: to draw at 1.8x, with the veteran trim.
+- `enemy_la7_armillary_countess`: behaviour in (named elite 2; both attacks met from LA7.2 1:30; veteran from 6). Data in. Picture: to draw at 1.8x, with the veteran trim.
+
+Bodies, the giants (state built; the boss builder's):
+- `enemy_la7_giant_redcap_cutthroat`: behaviour in (Giant Hook, Warcry Rally; met LA7.1 5:00). Data in. Picture: to draw (body and key-pose sheet).
+- `enemy_la7_giant_gloam_hound`: behaviour in (Giant Cut-in, one copy a life; met LA7.2 5:00); the Pounce Chain not met in the ride (note above). Data in. Picture: to draw, with its copy and three step keys.
+- `enemy_la7_giant_blackthorn_knight`: behaviour in (Giant Shield Shove, Bulwark Slam; met LA7.4 3:30). Data in. Picture: to draw.
+
+Bodies, the bosses and the lord (state stand-in; the land files are this team's by the boss builder's pick):
+- `enemy_la7_briar_boggart`: behaviour in (Breaker; Standing Stone, breaker-la7.ts; first met LA7.2, Dread on LA7.9 and LA7.10). Data in. Picture: to draw, plain and stronger; the planted stone and its lee strip.
+- `enemy_la7_lantern_courtier`: behaviour in (Marksman; Lure Bolts and Follow Her Through, marksman-la7-lure.ts and marksman-la7.ts; bent bolts MEASURED on the real loop). Open: the todo of its own test waits for round B (NOT DONE). Data in. Picture: to draw; the curved Bolt line, the arch pair, the hoof-mark.
+- `enemy_la7_spore_duchess`: behaviour in (Bombardier; Trample the Buds, bombardier-la7.ts). Data in. Picture: to draw; the bud with its growth circle and crush puff.
+- `enemy_la7_deaths_head_moth`: behaviour in (Skylord; Lost in the Dust, skylord-la7.ts; no lasting block). Open: its todo (a mark drawn on top of the haze) is the picture's. Data in. Picture: to draw; the dust cloud's haze.
+- `enemy_la7_hollow_herald`: behaviour in (Warlord; Between the Stilts, warlord-la7.ts). Data in. Picture: to draw; the stilt silk arch.
+- `enemy_la7_hob_horse_thief`: behaviour in (Runner; Pin the Shadow, runner-la7.ts; 2 hounds with the land rule, MEASURED). Open: two todos of its own test (the hounds' copies cannot be pinned; `horsethief.shadow_head_L`, which the data names today) wait for round B. Data in. Picture: to draw; the stretched shadow, the escape.
+- `enemy_la7_the_gloaming_queen`: behaviour in (lords/queen.ts; three phases, G1 to G8, every card's times MEASURED on the real loop). Data in. Picture: to draw, the three phase bodies, the apparitions, the six death keys.
+
+Attacks (state stand-in; each needs its mark's and its poses' pictures, the behaviour is in):
+- `attack_la7_huntsman_of_the_glade_glamour_spear_vault`: behaviour in (met; with his Fae Glamour, glamour.ts GLAMOUR_NAMED; 1 step in ten rides). Picture: 4/4/3 poses and the 3/3/3 glamour keys.
+- `attack_la7_huntsman_of_the_glade_chain_snare_orbit`: behaviour in (met; from level 6 the Inward Chain Snap). Picture: 4/4/3 poses, the chain ring layer.
+- `attack_la7_armillary_countess_fairy_ring_snare`: behaviour in (met, with 1 to 3 Redcaps; from level 6 the Closing Rim Echo). Picture: 4/4/3 poses, the echo's 3/1/3 keys.
+- `attack_la7_armillary_countess_armillary_ring_volley`: behaviour in (met; four bolts and the open archway). Picture: 4/4/3 poses and the bolt.
+- `attack_la7_the_gloaming_queen_thorn_courtesy` (G1): behaviour in, times MEASURED. Picture: the thorn fan, 4 wind-up and 3 recovery keys.
+- `attack_la7_the_gloaming_queen_mirror_court` (G2): behaviour in, times MEASURED. Picture: the true line and the two copies.
+- `attack_la7_the_gloaming_queen_bad_ground_for_dancing` (G3, the plain fallback): behaviour in, times MEASURED. Picture: the thin ring and the stems.
+- `attack_la7_the_gloaming_queen_loose_the_pale_hunt` (G4): behaviour in, once on phase II's entry, MEASURED; her two hounds keep the plain Cut-in (STATED, glamour.ts and its tests). Picture: the two spawn marks.
+- `attack_la7_the_gloaming_queen_kindly_lie` (G5): behaviour in, times MEASURED. Picture: the ring and the false body.
+- `attack_la7_the_gloaming_queen_thorn_through_glass` (G6): behaviour in, times MEASURED. Picture: the line in its fixed outline, the copy.
+- `attack_la7_the_gloaming_queen_silver_footfall` (G7): behaviour in, times MEASURED. Picture: the ring and the path.
+- `attack_la7_the_gloaming_queen_last_court` (G8, the signature): behaviour in, both fronts MEASURED. Picture: the two cones and the fake torsos.
+
+The ground and the music:
+- `LA7` (land_ground): needs the painted ground of the Glade; nothing of the rules hangs on it. A picture later, after Brandon's look sample.
+- `level.ground.LA7` (scene_stand_in): the scene's stand-in ground under the levels today (the scene builder's); it goes when `LA7` is painted.
+- `S007` (music_line, marked gone): the land's track of game-plan/sound/music.tsv; nothing is played (ElevenLabs is 0 and stays 0). Needs Brandon's word on music before anything.
+
+### MEASURED
+
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 4 files, 23 passed, 1 expected fail,
+  exit 0, 58.96 s (ended 3:45 PM MT, on the tree of the sha handed, alone on the machine).
+- `node tools/skips.mjs --check`: exit 0, PASS, 139 places and 139 rows (enemies_builder 6 with mine).
+- `nice -n 15 npx tsc --noEmit`: exit 0 (3:44 PM MT). `nice -n 15 npm run build`: exit 0 (3:46 PM MT), both
+  on the tree of the sha handed, this report's words aside.
+- The land's own files: 19 files, 495 passed, 1 skipped, 3 todo (3:25 PM MT).
+- Two probes, not kept (a ride each of LA7.3 and LA7.5 to the end of the Horse-Thief's fight, side by side):
+  2 helpers and 2 helper copies in each.
+
+### NOT RUN
+
+- The whole `npm test` (by the standing order: no owner runs it before handing in).
+
+### STATED AND UNKNOWN
+
+- STATED: the elites' and the six bosses' numbers tick by tick (their owners' tests); the map shapes; the
+  loan of LA7.3; the Queen's hounds without the land rule; the 142 ticks of an opening.
+- UNKNOWN: the Fae Court armour and the price of the land's cosmetics (not read); whether the Queen's helpers
+  pay nothing on the real loop (the frame's, not ridden apart); the expected rider (NOT RIDDEN AS THE PLAN
+  MEANS HIM).
+
+- UNKNOWN: the stamps of my three mails of this piece (to the enemies builder, the riders builder and the
+  keeper) against the clock: they were sent after the push of 5f90abb22 and before 3:41:08 PM MT, the next
+  read of the clock.
+
+### PICKS
+
+- No pick now: the row and the note in tests/tools/skips.list.ts, a file not mine, have the lead's YES (ld7a,
+  3:42 PM MT) and follow rule R47. The row's `lifts` names the keeper's row by what it is, not by a number:
+  the keeper has given the team no number yet (UNKNOWN; ROW A of my mail to him).
+- The agreements of fights-ride.test.ts are held on ONE ride, always on (57 s), of the level the data gives
+  (the land's level with both fights whose later one comes soonest): LA7.5 today. To undo: put it under the
+  switch `LA7_MET`.
+- The todo of tests/sim/boss/marksman-la7-lure.test.ts stays until round B (the lead's guard: no edit of a
+  boss land file before the merge of the boss builder's head), though its ride is held now.
+- No test of mine for ROW B, C, D: they are no difference of a rule from the plan.
+
+### NOT DONE
+
+- The lift of the three todos of my boss land tests that can go (marksman-la7-lure's ride; runner-la7's
+  `horsethief.shadow_head_L`, which the data names today): after round B.
+- The reading of each elite's and each boss's kit numbers tick by tick, as the Queen's was done here.
+
+## LAND-7 1: THE RIDES OF LAND 7, A TABLE A LEVEL (Dec 9, 2026; written 3:21 PM MT, the clock read)
+
+The lead's order of 1:51 PM MT, step 1: "ride each level of Land 7 to its end by the bots on main (a table a
+level in the form of bots/out/LA1.1.md); a level that does not load or cannot be ridden is a finding".
+
+### The commits
+
+- `2eefb093e`: the riders' head 80837e566f20bf26ff07136bce843b9247b104b7 (agent/riders-t61, bots/ and
+  tests/bots/ alone, not on main yet) merged under this line over main 988badfcc1f3260a6bc346f61221a67cef699955,
+  by the riders' word of 2:21 PM MT: without it `bots/run.mjs` refuses every level of Land 7.
+- `0506e572e`: the tables and the team's reading tool, tests/lands/la7/ alone.
+- this report's commit: work/reports/land-7.md alone.
+
+### WHAT IT HOLDS
+
+- tests/lands/la7/rides/LA7.1.md to LA7.10.md: the table a level, in the form of bots/out/LA1.1.md
+  (`node bots/run.mjs --level LA7.N --seeds 5 --out ...`: the three riders, 5 seeds each, 15 rides a level).
+- tests/lands/la7/rides/LA7-kept-alive.md, LA7-rider-none.md, LA7-rider-all.md: the land in one table each
+  (`node bots/levels.mjs --land 7 --windows wide --jobs 4`, with no rider, `--rider none --seeds 5`,
+  `--rider all --seeds 5`).
+- tests/lands/la7/rides/LA7.1-met.md to LA7.10-met.md: what one ride of each level met (the bodies born by
+  minute, the elites, the fights, every beat of the bosses and the lord, the hits, the chests), written by
+  tests/lands/la7/met.test.ts under its switch `LA7_MET`; ride.ts and limits.ts beside it. This is the team's
+  reading for step 2 and no rule of the game.
+
+### MEASURED (Dec 9, this machine, 4 cores; each ride niced 15)
+
+| What | Command | Clock (MT) | Result |
+|---|---|---|---|
+| Every level to its own end, the test rider kept alive, window wide, seed 0 | `node bots/levels.mjs --land 7 --windows wide --jobs 4` | 1:55:48 to 2:03:55 PM, 484.2 s, alone | exit 0: 10 of 10 levels reach their own end (clear at 10:00; LA7.10 at 15:00, the lord killed), 0 throws, 0 cues without a name, elites 5 of 5 on every level, giants met on LA7.1, LA7.2, LA7.4; fights won 2 of 3 on LA7.5 and LA7.7 (the Hob Horse-Thief rides out: the riders' known row), all others whole; most alive 242 (LA7.7) |
+| The rider none, 5 seeds a level | the same with `--rider none --seeds 5` | 2:04:11 to 2:14:17 PM, 603.4 s; tsc once beside it | exit 1, as the tool says of a land not cleared: 50 rides, 50 deaths, 0 throws, 0 cues without a name; most alive 300 at the cap 300 (LA7.5, 2:29) |
+| The rider all, 5 seeds a level | the same with `--rider all --seeds 5` | 2:14:30 to 2:36:42 PM, 1328.0 s, alone | exit 1: 35 of 50 rides clear, 15 die, 0 throw, 0 cues without a name. Clear a level: LA7.1 5, LA7.2 5, LA7.3 4, LA7.4 3, LA7.5 4, LA7.6 2, LA7.7 4, LA7.8 1, LA7.9 3, LA7.10 4 of 5. `bossEscaped` 6, `landRuleMet` 50 of 50, `lordKilled` 4 |
+| The table a level | `node bots/run.mjs --level LA7.N --seeds 5 --out tests/lands/la7/rides/LA7.N.md`, N 1 to 10, four side by side | 2:37:17 to 3:19:07 PM; tsc once and the two reading rides beside them | exit 0 on all ten: 150 rides, "15 of 15 rides reached an end without error" a level, each replay "equal at the end". Each table says "The tree holds main 988badfc" (read: it is this clone's merge-base) |
+| What a ride met | `LA7_MET=LA7.1,LA7.3,LA7.5,LA7.7,LA7.9 npx vitest run tests/lands/la7/met.test.ts` and the same of the even levels | 3:05:37 to 3:17 PM, beside the rides above | 5 of 5 and 5 of 5 tests pass, exit 0 and 0 |
+| The folder and the list of skips | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 3:19 PM | 2 files, 15 tests, all pass; `node tools/skips.mjs --check` PASS, 138 places, 138 rows (this folder adds none) |
+| Types | `npx tsc --noEmit` | 3:19 PM | exit 0, no line |
+| Build | `npm run build` | 3:20:12 to 3:20:40 PM, alone | exit 0 |
+
+The clear rate of the rider all in the tables a level equals the land's table (100, 100, 80, 60, 80, 40, 80,
+20, 60, 80%). The readings "not met" of the tables a level that are not the rider expected's (he is NOT RIDDEN
+AS THE PLAN MEANS HIM past a land's first level: the riders' word; his rows are the rider none's):
+
+| Level | Not met (rider: reading, band) |
+|---|---|
+| LA7.1, LA7.2 | none |
+| LA7.3 | none: health lost a minute 66.8% (25 to 40%); all: first evolution 3.5 min (4:00 to 6:00) |
+| LA7.4 | all: clear 60% (95% or more), worst minute 164.1% (under 90%), first evolution 3.5 min |
+| LA7.5 | none: health lost a minute 42.8% |
+| LA7.6 | all: clear 40%, health lost a minute 49.7% (5 to 30%); none: health lost a minute 54.5% |
+| LA7.7 | all: first evolution 3.5 min |
+| LA7.8 | all: clear 20%, health lost a minute 66.8%, worst minute 120.9%, first evolution 3.5 min |
+| LA7.9 | all: clear 60%; none: health lost a minute 56.2% |
+| LA7.10 | all: middle boss kill 86.7 s (20 to 60 s), last boss of the level 105.4 s (15 to 45 s) |
+
+These are readings of balance, listed and not tuned (LR93, the tables' own word). The riders' known limits
+stand over them: the test rider is blind to a wind-up with no mark and steers badly in a Marksman's fight.
+
+### FINDINGS OF THE RIDES (no level fails to load; none cannot be ridden)
+
+1. Every level of Land 7 loads and is ridden to its own end: 0 throws in 260 rides (10 + 50 + 50 + 150).
+2. The rider all, the strongest the bots have, clears LA7.8 once in 5 and LA7.6 twice in 5; the band of the
+   plan is 95% or more (BALANCE.md l.47). A row for the keeper of what is owed; the lever is none of mine.
+3. The bots' level rides do not lay the level's loan (bots/levels-ride.ts l.509 to l.512: `loan` only where
+   `holds` is given), so no ride of LA7.3 shows the land's found weapon, Storm Falcons. One line to the riders.
+4. The Hob Horse-Thief (Runner) rides out of his ring against a rider who does not chase: LA7.5 and LA7.7
+   read 2 of 3 fights won under the kept-alive rider; `bossEscaped` 6 times in the 50 rides of the rider all.
+   Known to the riders (their word of 1:55 PM MT); whether the plan means it is read in piece 2.
+
+### NOT RUN
+
+- The whole `npm test`: NOT RUN (the lead's standing rule: no owner runs it before handing in).
+- No ride in a portrait window: the plan's sample of the land rule's shares ("full portrait runs on levels 4,
+  7 and 10") is in none of these tables.
+
+### STATED / UNKNOWN
+
+- STATED: `src/data/MANIFEST.json` did not move; no stored ride moved (the two commits of mine touch
+  tests/lands/la7/ and this file alone; the merge brings bots/ and tests/bots/ and the riders' report).
+- STATED: the proof pictures (`/assets-src/*/proof/`) are out of this clone's sparse checkout, to hold disk.
+- UNKNOWN: how the land reads under the rider the plan means (expected, with his ranks bought): no tool rides
+  him on Lands 2 to 8 today (the riders' word; their campaign rides Land 1 alone).
+
+### PICKS (each the easiest to undo)
+
+1. The reading rides (the `-met` tables) are of the test rider kept alive, window wide, the model's first
+   seed: one ride a level that reaches every minute and every fight. Reason: a table of what a level HOLDS
+   needs the whole level; the riders of the plan die early on this land. To undo: `rideOf`'s two words.
+2. `bots/run.mjs` ridden with no `--rider`: one table a level with the three riders, as bots/out/LA1.1.md is.
+3. The reading rides stand under a switch (`LA7_MET`) and lay no test without it, so the folder adds no
+   place to the kept list of skips and no minute to `npm test`.
+4. The four time limits of tests/lands/la7/limits.ts (240,000 a ride of a part of a level, 60,000 a reading,
+   900,000 a whole level, 1,800,000 the lord's), after the riders' and the sound's.
+
+### MY SLIP
+
+In my mail to the riders' builder I typed "2:05 PM" as its time when the clock read about 1:54 PM: a stamp
+typed and not read. Every stamp since is read from the clock.
+
+### NOT DONE (the order's steps 2 to 4, the next piece)
+
+The plan's pages against the rides and the data, line by line; a failing test a difference in
+tests/lands/la7/ with one line to its owner and a row to the keeper; a line a part of unit land-7.

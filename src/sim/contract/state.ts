@@ -593,11 +593,11 @@ const HELPER_FORM: EnemyForm = 'helper';
  * PICK (the manager's ruling of Dec 2, 2026, 7:08 PM MT, "add `helper: boolean` beside credit"): the event's
  * `helper` is optional in revision 1 and the form is read when it is absent, so no merged module breaks
  * and the kind is right before an owner fills the field; the two never disagree, as both come from the form.
- * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): a summoned child (form 'child') pays no
- * experience, gold or chest, and its credited kill is a 'kill' here.
+ * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): a summoned body pays no experience, gold or
+ * chest, and its credited kill is a 'kill' here. No module writes the form 'child': it is born 'regular'.
  * PICK (work/CONTRACT-3-ASKS.md, E2 and section 4; ENEMIES-behaviours.md l.369): a child's kill counts in
- * the tallies as any kill; what it does not do is pay, and that is read from the form by who pays. To undo:
- * a fourth kind.
+ * the tallies as any kill; what it does not do is pay, and that is the enemies' own rule, read from no
+ * form. To undo: a fourth kind.
  */
 export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolean }): KillKind {
   if (!of.credit) return 'removal';
