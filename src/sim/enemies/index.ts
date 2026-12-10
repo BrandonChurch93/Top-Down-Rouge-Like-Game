@@ -816,13 +816,26 @@ function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
 }
 
 /**
- * The most attacks of a card in progress at once, the behaviour's own cap (ENEMIES-behaviours.md l.80, l.129),
- * which stands beside the land's count of places (takePlace). The plan gives an elite's card no cap of its
- * own: the land's WarningBudget, which no count of one card can pass, is written here so that the land's
- * count alone binds it.
+ * The card under whose cap and count a body's card stands: its own; an elite's, its regular's
+ * (ENEMIES-behaviours.md l.92, Raking Pair: "clear feet and same cap"; l.141, Crossing Pair: "assigned half
+ * and cap"; l.179, Braced Shove: "Same cap as Shield Shove"). A body of OWN_ROLES holds one card a form
+ * (./bodies.ts, bodyDef), so the regular's stands at the elite's own place in the list.
+ * PICK (l.92, l.141 and l.179 say "same cap" and do not say whether the elite's card is counted with the
+ * regular's or beside it): ONE count, an elite's attack and a regular's of the behaviour together under the
+ * regular's cap, since a cap of the behaviour's attacks "in progress" (l.80) that an elite stood beside
+ * would let more of them stand at once than the cap names. To undo: return the body's own card here, and
+ * the cap alone is shared.
  */
-function capOf(state: State, e: Enemy, card: CardDef): number {
-  if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
+function capCard(ctx: Ctx, e: Enemy, at: number): CardDef {
+  const own = bodyDef(ctx.data, e.body, e.form).cards[at]!;
+  return e.form === 'elite' ? bodyDef(ctx.data, e.body, 'regular').cards[at] ?? own : own;
+}
+
+/**
+ * The most attacks in progress at once under a card (capCard), the behaviour's own cap
+ * (ENEMIES-behaviours.md l.80, l.129, l.167), which stands beside the land's count of places (takePlace).
+ */
+function capOf(state: State, card: CardDef): number {
   if (card.kind === 'lane') {
     // The first lesson beat of the role: any beat that runs, by the contract's reading (lessonOf).
     return lessonOf(state) !== null ? planNumber('cut_in_active_cap_lesson') : planNumber('cut_in_active_cap');
@@ -839,25 +852,26 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
 
 /**
  * The Shield Shove's second (ENEMIES-behaviours.md l.167, "a second allowed from LA6 onward only on a
- * different rider approach angle"): true for every other card, and for a Shove while fewer than the early
- * lands' count are in progress; past that, true only where the bearing the body would lock lies on another
- * approach than every Shove in progress.
+ * different rider approach angle"): true for every card that stands under another's cap, and for one under
+ * the Shove's (the Braced Shove with it, l.179) while fewer than the early lands' count are in progress;
+ * past that, true only where the bearing the body would lock lies on another approach than every such
+ * attack in progress.
  * PICK (l.167 names "a different rider approach angle" and no angle): two bearings are of different
- * approaches when they lie farther apart than the Shove's own fan is wide (the card's Strike, "Cone at 70
- * degrees", whole): turned onto one apex, the two fans then share no direction, so no one approach of the
- * rider runs into both. To undo: the angle asked here.
+ * approaches when they lie farther apart than the two fans' halves together (two Shield Shoves: the card's
+ * Strike, "Cone at 70 degrees", whole): turned onto one apex, the two fans then share no direction, so no
+ * one approach of the rider runs into both. To undo: the angle asked here.
  */
-function approachLets(state: State, ctx: Ctx, e: Enemy, card: CardDef, dir: Vec): boolean {
-  if (card.heading !== SHOVE_CARD) return true;
-  const others: Ai[] = [];
+function approachLets(state: State, ctx: Ctx, e: Enemy, card: CardDef, under: CardDef, dir: Vec): boolean {
+  if (under.heading !== SHOVE_CARD) return true;
+  const others: { ai: Ai; half: number }[] = [];
   for (const o of state.enemies) {
     if (o.owner !== 'enemies' || o.gone || o.id === e.id || isPart(o) || handOf(o) !== undefined) continue;
     const other = aiOf(o);
-    if (other.st !== 'move' && bodyDef(ctx.data, o.body, o.form).cards[other.card]?.heading === card.heading) others.push(other);
+    if (other.st === 'move' || capCard(ctx, o, other.card).heading !== under.heading) continue;
+    others.push({ ai: other, half: bodyDef(ctx.data, o.body, o.form).cards[other.card]!.halfAngle });
   }
   if (others.length < shoveCap().cap) return true;
-  const least = cos(card.halfAngle + card.halfAngle);
-  return others.every((other) => dir.x * other.dx + dir.y * other.dy < least);
+  return others.every((o) => dir.x * o.ai.dx + dir.y * o.ai.dy < cos(card.halfAngle + o.half));
 }
 
 /**
@@ -1705,7 +1719,8 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       // A tougher body waits the tougher tier's cooldown where its card names one (l.88, the Hook: "Tougher
       // tier ... with a 1.85 s recovery-to-next-tell cooldown"; ./reads.ts, tierNum: the body's own word).
       ai.cds[ai.card] = tick + ctx.ticks(tougher(e) && has(card.heading, 'tougher_cooldown_s') ? num(card.heading, 'tougher_cooldown_s') : card.cooldownS);
-      active.set(card.name, (active.get(card.name) ?? 1) - 1);
+      const under = capCard(ctx, e, ai.card).name;
+      active.set(under, (active.get(under) ?? 1) - 1);
     }
   }
 
@@ -1780,7 +1795,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
-      if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
+      // The card whose cap and count this one stands under: an elite's, its regular's (capCard).
+      const under = capCard(ctx, e, at);
+      if ((active.get(under.name) ?? 0) >= capOf(state, under)) continue;
       // A land rule's start, before the body's own feet are tested (LandRule.start; Fae Glamour, l.595, "test
       // the fully formed copy's position first, rather than requiring the original feet to be in range").
       if (anyRuleStarts() && rulesStart(state, ctx, host, e, () => {
@@ -1800,11 +1817,11 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       // A guard of a square: from its post, and outward alone (./post.ts).
       if (!postLets(e, dir.x, dir.y)) continue;
       // A Shield Shove beside one in progress: on another approach alone (l.167).
-      if (!approachLets(state, ctx, e, next, dir)) continue;
+      if (!approachLets(state, ctx, e, next, under, dir)) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
       if (!takePlace(state, ctx, e, !next.mark, () => cardLaid(state, ctx, e, next, dir))) continue;
-      active.set(next.name, (active.get(next.name) ?? 0) + 1);
+      active.set(under.name, (active.get(under.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
       return;
     }
@@ -2375,7 +2392,7 @@ export const enemies: EnemiesModule = {
       all.forEach((e, i) => {
         const ai = aiOf(e);
         if (hands[i] === undefined && ai.st !== 'move') {
-          const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
+          const name = capCard(ctx, e, ai.card).name;
           active.set(name, (active.get(name) ?? 0) + 1);
         }
       });
