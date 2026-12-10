@@ -69,10 +69,13 @@ describe('the roads of the played checks out of a ride', () => {
   }, RIDES_LOOP_MS);
 
   it('the two played checks that leave a ride by End the run, and the heavy ride, take their road from tests/doorways/end-road.mjs', () => {
-    for (const file of ['stand-in-check.mjs', 'ride-first-measure.mjs', 'heavy-ride.mjs']) {
+    // The stand-in check's roads stand in a file of their own since row O2440 (tests/doorways/stand-in-roads.mjs,
+    // which the check takes them from: stand-in-roads.test.ts); the check itself types no press of the leaving still.
+    for (const file of ['stand-in-roads.mjs', 'ride-first-measure.mjs', 'heavy-ride.mjs']) {
       const text = readFileSync(resolve(__dirname, file), 'utf8');
       expect(text, file).toMatch(/from '\.\/end-road\.mjs'/);
       expect(text, `${file} types no press of the leaving of its own`).not.toMatch(/'run\.pause\.leave(_end_btn)?'/);
     }
+    expect(readFileSync(resolve(__dirname, 'stand-in-check.mjs'), 'utf8'), 'stand-in-check.mjs types no press of the leaving of its own').not.toMatch(/'run\.pause\.leave(_end_btn)?'/);
   }, RIDES_LOOP_MS);
 });

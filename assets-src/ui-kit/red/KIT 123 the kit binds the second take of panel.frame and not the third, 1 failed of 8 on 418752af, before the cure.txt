@@ -1,0 +1,40 @@
+KIT 123 (a name of mine for the head that binds the THIRD TAKE of panel.frame; KIT 122 is the Title's rider): tests/world/kit/ui_kit.hands.test.ts asking the tools builder's panel.frame.third.png, on 418752afe (his 1383eafa merged, nothing bound), before the cure. The command: npx vitest run tests/world/kit/ui_kit.hands.test.ts; exit 1.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.hands.test.ts (8 tests | 1 failed) 17200ms
+   ❯ the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) (8)
+     × builds with no fault; each row is of the hand's own file as it lies in his folder, of his kind, not approved 9ms
+     ✓ each row says what the hand's own record says of the picture: its size, its ends or its slices 1ms
+     ✓ THE SWAP: the panel's frame drawn anew stands under the ONE row panel.frame, in the place of the record's faulty picture, which leaves the pack; what lies behind it is the record's row's own 2ms
+     ✓ the plain rule is of the arm's take; the card's ribbon stands in the place of the record's own picture of that name, a fault, and has a measured face 0ms
+     ✓ NO CODE LAYS ONE OF THE THREE NEW ROWS YET, its screens wait for it: the one a ride's screen waits for and that stays let go stands on the list and in the table of a ride's base as let go alone; the one taken off ahead is of a run and the table counts it; the one of the menus alone stands on no list 1ms
+     ✓ the records of the hands whose scripts read an approved picture name it, each by a path of its own 1ms
+     ✓ each hand's own script that reads the kit's files alone finds his picture what it makes now, where python3 with Pillow answers 2144ms
+     ✓ each hand's own script that reads an approved picture finds his picture what it makes now, where python3 with Pillow answers and the tree holds that picture 15037ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) > builds with no fault; each row is of the hand's own file as it lies in his folder, of his kind, not approved
+AssertionError: panel.frame: expected 'assets-src/ui-kit-hand/panel.frame/pa…' to be 'assets-src/ui-kit-hand/panel.frame/pa…' // Object.is equality
+
+Expected: "assets-src/ui-kit-hand/panel.frame/panel.frame.third.png"
+Received: "assets-src/ui-kit-hand/panel.frame/panel.frame.second.png"
+
+ ❯ tests/world/kit/ui_kit.hands.test.ts:79:73
+     77|       expect(row.status, name).toBe('not approved');
+     78|       // the bind names the hand's file where it lies, and the kit's r…
+     79|       expect(join(SRC, binds[name]!.piece).split('\\').join('/'), name…
+       |                                                                         ^
+     80|       expect(kit[name]!.sha256, name).toBe(sha(readFileSync(join(ROOT,…
+     81|       expect(made.files.has(row.file), name).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  02:55:45
+   Duration  20.23s (tests 86%, import 14%)
+

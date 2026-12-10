@@ -52,6 +52,11 @@ BRIGHTEST = 0.998        # the sun: the median place of the painting's pixels br
 FOOT = 22                # the rows that fade at the foot, px of the take
 LOWER = 30               # clear rows above the figure, px of the take: how far he is moved down in the box
 
+# What `on_painting` reads (no pick: the kit's and the screens' own names):
+KIT = 'assets-src/ui-kit'                           # the kit's originals and its rows (kit.json): read, never written
+MOMENT = 'src/ui/layouts/title/first_ride_%s.json'  # the Title's first moment of a family
+PAINTING_OF = 'art.title.%s'                        # src/app/title-art.ts `paintingOf`
+
 
 def read(path):
     return os.path.join(ROOT, path)
@@ -83,6 +88,41 @@ def sun_in_box():
     px = json.load(open(read('src/data/ui/rules.json')))['shapes'][layout['shape']]['px_per_pt']
     x, y, w, h = [v * px for v in box]
     return ((sun[0] - x) / w, (sun[1] - y) / h), (w, h), sun
+
+
+def on_painting(size, bleed, lowest):
+    """WHERE HE STANDS IN EACH FAMILY'S PAINTING, in shares of that painting (the screens app builder's need of Dec 9,
+    2026, 3:44 PM MT: his code lays the layer pinned to the painting and types no number). The place is the one of
+    the sheets the lead took: the family's painting laid to cover its reference window (src/data/ui/rules.json), the
+    picture laid by the kit's rule (`src/ui/kit-register.ts` `lay`) in the layer's box of the Title's first moment.
+    `lowest`: the lowest row of the picture that holds paint."""
+    rows = json.load(open(read(f'{KIT}/kit.json')))['rows']
+    shapes = json.load(open(read('src/data/ui/rules.json')))['shapes']
+    inner_w, inner_h = size[0] - bleed['left'] - bleed['right'], size[1] - bleed['top'] - bleed['bottom']
+    out = {}
+    for family in sorted(shapes):
+        row = rows.get(PAINTING_OF % family)
+        if row is None:
+            continue
+        painting = f"{KIT}/{row['original']}"
+        pw, ph = Image.open(read(painting)).size
+        px = shapes[family]['px_per_pt']
+        w, h = [v * px for v in shapes[family]['pt']]
+        f = max(w / pw, h / ph)                       # the painting covers the window, its middle on the window's
+        off_x, off_y = (pw * f - w) / 2, (ph * f - h) / 2
+        bx, by, bw, bh = [v * px for v in find(json.load(open(read(MOMENT % family)))['elements'], LAYER)['box']]
+        s = min(bw / inner_w, bh / inner_h)
+        left, top = bx + (bw - inner_w * s) / 2, by + (bh - inner_h * s) / 2
+        out[family] = {
+            'painting': painting, 'painting_sha256': sha256(painting), 'painting_size': [pw, ph], 'layout': MOMENT % family,
+            'foot_line': round((top + inner_h * s + off_y) / (ph * f), 6),
+            'foot_middle': round((left + inner_w * s / 2 + off_x) / (pw * f), 6),
+            'height': round(inner_h * s / (ph * f), 6),
+            'width': round(inner_w * s / (pw * f), 6),
+            'bleed': round(bleed['bottom'] * s / (ph * f), 6),
+            'hooves': round((top + (lowest + 1) * s + off_y) / (ph * f), 6),
+        }
+    return out
 
 
 def cut(take):
@@ -138,6 +178,8 @@ def make():
         'take_sha256': sha256(TAKE),
         'model': 'gpt-image-2.6-flare',
         'read': {'painting': PAINTING, 'painting_sha256': sha256(PAINTING), 'layout': LAYOUT, 'layer': LAYER, 'box_px': [bw, bh], 'sun_px': list(sun_px), 'sun_in_box': [round(v, 4) for v in sun]},
+        'on_painting_what': "BY EACH FAMILY'S NAME, where he stands in that family's painting, in shares of the painting: `foot_line` (of its height, from its top): the lower edge of his inner box, under which the kit lays the bleed; `foot_middle` (of its width, from its left): the middle of his picture; `height`, `width`: his inner box; `bleed`: the picture's rows under the foot's line (of the painting's height); `hooves`: the lowest row of his paint (of the painting's height), inside the bleed. As on the sheets the lead took: the painting laid to cover the family's reference window, the picture laid by the kit's rule in the layer's box of the Title's first moment.",
+        'on_painting': on_painting(piece.size, {'left': 0, 'right': 0, 'top': 0, 'bottom': piece.height - inner}, int(np.where(np.asarray(piece)[:, :, 3] > ALPHA_FLOOR)[0].max())),
         'picks': {'ALPHA_FLOOR': ALPHA_FLOOR, 'SHADE': SHADE, 'SHADE_K': SHADE_K, 'SHADE_NEAR': SHADE_NEAR, 'SHADE_REACH': SHADE_REACH, 'SATURATION': SATURATION, 'RIM': RIM, 'RIM_K': RIM_K, 'RIM_REACH': RIM_REACH, 'RIM_SOFT': RIM_SOFT, 'BRIGHTEST': BRIGHTEST, 'FOOT': FOOT, 'LOWER': LOWER},
     }
     return piece, record

@@ -1,11 +1,128 @@
 [
-  {
-    "file": "t1_look",
-    "piece": "look",
-    "take": 1,
-    "at": "Dec 6, 2026, 4:17 PM MT",
-    "model": "gpt_image_2_6_flare",
-    "kept": true,
-    "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the wedge helm with its bars, its one brow spike and the orange fire behind the bars, the pauldrons, the red-brown loincloth with its pale strip, the iron rust-brown as the approved picture wears it; new, the spiked plate gauntlets over the rock fists and the chain round the waist. STATED, my eye: the wide hunched stance asked, both gauntlets hanging beside the knees, clear of the legs; no weapon; only the fire behind the bars glows. MEASURED: the tool gave 1254x1254, 1:1 as asked; 1 figure stands apart; no solid pixel on a canvas edge."
-  }
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 6, 2026, 4:17 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the wedge helm with its bars, its one brow spike and the orange fire behind the bars, the pauldrons, the red-brown loincloth with its pale strip, the iron rust-brown as the approved picture wears it; new, the spiked plate gauntlets over the rock fists and the chain round the waist. STATED, my eye: the wide hunched stance asked, both gauntlets hanging beside the knees, clear of the legs; no weapon; only the fire behind the bars glows. MEASURED: the tool gave 1254x1254, 1:1 as asked; 1 figure stands apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: three keys of a heavy tread, the long arms swinging low: the near leg stepped forward; standing on the near leg with the far boot brought past, both gauntlets beside the knees; the far leg forward with the near boot back, its heel lifted. The helm keeps its height. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: hunched low with the near leg lifted in a stomp, the sole of its boot toward the viewer, the gauntlets swung low; upright with both gauntlets met knuckle to knuckle before the chest and the fire bright; the boots set very wide with the gauntlets hanging by the knees. The stomping figure is smaller than the look. MEASURED: the tool gave 2142x734 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of the wide hunched stance: the gauntlets hanging by the knees, the helm forward; then the pauldrons risen and the chest swelled, the helm higher and the fire brighter. MEASURED: the tool gave 2073x758 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of one spent pose, dropped forward onto the knuckles of both gauntlets like an ape, the helm hung low: the back risen high, the fire dull; then the back sunk and the helm lower still, its brow spike near the ground, the fire almost out. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: thrown back with the helm tipped up and both arms flung wide, the hands open; then the leading boot stamped forward with the pauldrons rolled over it, the gauntlets down by the knees. Seen also at its full size: the open hands of the first are bare stone fingers with iron bands at the wrist, where the look has spiked gauntlets, and the body is seen from the front. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramtell",
+  "piece": "ram-tell",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the helm dropped low with one boot scraped far back; both knees bent with the gauntlets clenched at the waist; crouched and coiled, leaned over the leading knee with the pauldrons pushed forward beside the helm. The three are smaller than the reference pose beside them. MEASURED: the tool gave 2124x740 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramstrike",
+  "piece": "ram-strike",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: running pitched far forward and almost level, the helm leading with its point, the near leg out behind and the gauntlets swept back; then both boots planted and both gauntlets thrown up above the helm in a double uppercut. The second is seen nearer to the front than the look. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramrecovery",
+  "piece": "ram-recovery",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the legs braced and slanted with a gauntlet dragging on the ground behind; standing upright with the chest out and the gauntlets loose; the wide hunched stance again. The helm is dropped between the pauldrons in none. MEASURED: the tool gave 2051x767 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakertella",
+  "piece": "breaker-tell-a",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: bowed forward with the rear leg straight far behind, the helm hung at the height of the leading knee, the gauntlets to the ground; then the helm still low with both arms drawn far back behind the hips, the rear gauntlet high behind the body. MEASURED: the tool gave 1942x809 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakertellb",
+  "piece": "breaker-tell-b",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: the leading leg lifted high and bent, the sole of its boot toward the viewer, the fire behind the bars at its brightest; then drawn taut and low, both knees bent deep, the gauntlets cocked back beside the ribs, the fire bright. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakerstrike",
+  "piece": "breaker-strike",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: running level with the helm carried low, the gauntlets back, the near leg out behind; then come down with both gauntlets slammed flat on the ground in front, the body pitched over them and a boot still in the air behind. MEASURED: the tool gave 1983x793 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakerrecovery",
+  "piece": "breaker-recovery",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: both gauntlets flat on the ground ahead of the boots, the back rounded and the helm hung low, seen from the front; the body pulling up with the gauntlets lifted; squared in the wide hunched stance again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 9, 2026, 6:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: sagging on bent knees with both gauntlets knuckles down on the ground, the bars dark; toppled on its side with the helm on the ground and no fire; lower and smaller, crumbled into pieces of dark stone and rusted plate that lie in its shape. Nothing glows in the last two. MEASURED: the tool gave 2138x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
 ]

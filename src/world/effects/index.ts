@@ -493,7 +493,7 @@ export function trailPainter(book: FrameBook): WorldPainter {
 export function mutationLines(book: FrameBook): ShapeLine[] {
   return mutationShapeLines({
     trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
-    gust: (s) => frostBreath(book, s, frostStagesOfTheData(), hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING))),
+    gust: (s) => frostBreath(book, s, frostStagesOfTheData()),
     wave: (s) => steelPulse(book, s, pulseRadiusL(), bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING))),
     sparks: (s) => stormSparks(book, s),
     wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),

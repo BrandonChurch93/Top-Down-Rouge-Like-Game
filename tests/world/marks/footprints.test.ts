@@ -7,7 +7,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { attackCards, type AttackMark, type AttackMarkShape } from '../../../src/data/index';
 import { NEUTRAL_WORDS, ROUND_SHAPE, patchWord, shapesOf, squareEnded } from '../../../src/world/marks/paint';
-import { CHEVRON, FUSE, PATCH, SWEEP, TEETH } from '../../../src/world/marks/numbers';
+import { CHEVRON, DIVE, FUSE, PATCH, SHOCK_TICKS, SWEEP, TEETH } from '../../../src/world/marks/numbers';
 import type { MarkKind } from '../../../src/world/marks/seam';
 import { markFamilyOf } from '../../../src/sim/contract/marks';
 import { READ_LIMIT_MS } from './limits';
@@ -47,15 +47,35 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 // DANGER_MARK_KINDS on agent/contract-t53, for round T53; the lead's order of 10:16 AM MT) stand here the same
 // way, ahead of the contract. RED FIRST, 10:30 AM MT, with the row alone: 1 failed of 9 ("the kind sweep.beam:
 // expected [] to have a length of 1").
+// `dive` (the lead's ruling of Dec 9, 2026, 10:08 AM MT, point 1: "YES, dive; the contract builder adds it to
+// DANGER_MARK_KINDS"; his order of 10:17 AM MT: "lay the key dive in that KINDS ... The word will stand right
+// behind ring.front in the contracts list") stands here the same way, ahead of the contract: with the word
+// in the contract's list and no key here tsc is red at this line (TS2322, the contract builder's measure of
+// 10:14 AM MT). RED FIRST, 10:19 AM MT, with the row alone: 1 failed of 10 ("the kind dive: expected [] to
+// have a length of 1"): the word is a dress word (below), and stood in no list of them.
+// `ticks` (the lead's mp31 of Dec 9, 2026, 2:55 PM MT, point 1: "YES to PICK 78 (a), the word ticks, as dive
+// was ruled: ordered of the contract builder into DANGER_MARK_KINDS (ct33)"; the contract builder's mail of
+// 3:05 PM MT: the word right behind `dive`, a family of its own with no front, and his ask that the key and
+// the dress word be laid here AHEAD of the contract, so that the one head is green by tsc) stands here the
+// same way. RED FIRST, 3:08 PM MT, with the row alone: 1 failed of 11 ("the kind ticks: expected [] to have
+// a length of 1"; out/work/marks/a3/ticks-red.log).
+// The four auras that say which they are (`aura.howl`, `aura.toll`, `aura.sun`, `aura.chime`: MARKS 204; the
+// contract builder's f3aa72e1 of Dec 9, 2026, 10:35 PM MT, on agent/door-cover, and his measure of it: "tsc
+// at tests/world/marks/footprints.test.ts l.62 (KINDS lacks the four keys)") stand here the same way, AHEAD
+// of the contract: neutral families (NEUTRAL_WORDS of paint.ts holds them), so no footprint of the data
+// words them and the looks answer for them (tests/world/marks/aura-words.test.ts).
 const KINDS: Record<MarkKind, true> & Record<string, true> = {
   none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true,
   spark: true, aura: true, spot: true, bracket: true,
+  'aura.howl': true, 'aura.toll': true, 'aura.sun': true, 'aura.chime': true,
   patch: true, fuse: true,
   chevrons: true,
   sweep: true, 'sweep.against': true,
   teeth: true,
   'patch.cross': true,
   'sweep.beam': true, 'sweep.head': true, 'sweep.against.head': true, 'cone.front': true, 'ring.front': true,
+  dive: true,
+  ticks: true,
 };
 /** The neutral families: no footprint of the data's attack cards words them; the looks answer for them. */
 const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[]).includes(k);
@@ -72,7 +92,15 @@ const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[])
  * either; and a cone that carries one is read as the cone is (the test before the last). One dresses a
  * STAMPEDE lane: `teeth`, Castellan Vane's Pike Wall, whose tell wears teeth behind its fill
  * (game-plan/ENEMIES-lords.md l.86; teeth.ts). The card words the Stampede lane under it; no term holds the
- * word; and a lane that carries it keeps the Stampede lane's ends (the last test). THE PAINTER'S OWN WORDS (numbers.ts, PATCH.word,
+ * word; and a lane that carries it keeps the Stampede lane's ends (the test before the last). A third dresses a
+ * ROUND mark: `dive`, the Landing ring of a Flier's Dive, whose tell wears one break at its foot and a turning
+ * pair inside its rim (game-plan/ENEMIES-behaviours.md l.50; dive.ts; numbers.ts, DIVE.word). The cards word
+ * the ring under it; no term holds the word; and a ring that carries it is read as the ring is (the test
+ * before the last). A fourth dresses a ROUND mark too: `ticks`, a Shockwave ring drawn as its full path (the
+ * Ogre's Quake Stomp), whose tell wears way A's ticks that run outward along the band
+ * (game-plan/ENEMIES-bosses.md l.280; shock.ts; numbers.ts, SHOCK_TICKS.word). The cards word the ring
+ * under it; no term holds the word; and a ring that carries it is read as the ring is (the last test).
+ * THE PAINTER'S OWN WORDS (numbers.ts, PATCH.word,
  * FUSE.word and CHEVRON.word; tied Dec 5, 2026, 8:48 AM MT, for T48, where the two words become the contract's and the scene
  * hands them): the list is read from the painter, and KINDS above still types the two as the maker writes
  * them, so a painter that listens for another word than the maker's is red here ("the painter listens for
@@ -86,7 +114,7 @@ const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[])
  */
 const SWEEP_POINTED: readonly string[] = [`${SWEEP.word}.${SWEEP.asBeam}`, `${SWEEP.word}.${SWEEP.asHead}`, `${SWEEP.word}.${SWEEP.asAgainst}.${SWEEP.asHead}`];
 const SWEEP_WORDS: readonly string[] = [SWEEP.word, `${SWEEP.word}.${SWEEP.asAgainst}`, ...SWEEP_POINTED];
-const PAINTED_DRESS: readonly string[] = [PATCH.word, FUSE.word, CHEVRON.word, SWEEP.word, `${SWEEP.word}.${SWEEP.asAgainst}`, TEETH.word, ...SWEEP_POINTED];
+const PAINTED_DRESS: readonly string[] = [PATCH.word, FUSE.word, CHEVRON.word, SWEEP.word, `${SWEEP.word}.${SWEEP.asAgainst}`, TEETH.word, ...SWEEP_POINTED, DIVE.word, SHOCK_TICKS.word];
 /**
  * The word of the patch's family that dresses a round mark, as the maker writes it (src/sim/contract/types.ts,
  * DANGER_MARK_KINDS, from T52): `patch.cross`, the Hex-Cross Root Glyph. The cards word the ring under it; no
@@ -129,9 +157,10 @@ describe('the ends of a lane against the footprints of the data', () => {
     for (const w of NEUTRAL_WORDS) expect(kinds as string[], `the neutral family ${w}`).toContain(w);
   });
 
-  it('the painter listens for the maker\'s words: PATCH.word is `patch`, FUSE.word is `fuse`, CHEVRON.word is `chevrons`, SWEEP.word is `sweep` and with SWEEP.asAgainst `sweep.against`, TEETH.word is `teeth`, and the three pointed words of the sweep with SWEEP.asBeam and SWEEP.asHead, nine words and no two alike', () => {
+  it('the painter listens for the maker\'s words: PATCH.word is `patch`, FUSE.word is `fuse`, CHEVRON.word is `chevrons`, SWEEP.word is `sweep` and with SWEEP.asAgainst `sweep.against`, TEETH.word is `teeth`, DIVE.word is `dive`, SHOCK_TICKS.word is `ticks`, and the three pointed words of the sweep with SWEEP.asBeam and SWEEP.asHead, eleven words and no two alike', () => {
     // The words as the maker of a hazard writes them (KINDS, typed above from the contract builder's mails).
-    const MAKERS: Record<string, true> = { patch: true, fuse: true, chevrons: true, sweep: true, 'sweep.against': true, teeth: true, 'sweep.beam': true, 'sweep.head': true, 'sweep.against.head': true };
+    const MAKERS: Record<string, true> = { patch: true, fuse: true, chevrons: true, sweep: true, 'sweep.against': true, teeth: true, 'sweep.beam': true, 'sweep.head': true, 'sweep.against.head': true, dive: true, ticks: true };
+    expect(Object.keys(MAKERS).length).toBe(11);
     expect([...PAINTED_DRESS].sort()).toEqual(Object.keys(MAKERS).sort());
     expect(new Set(DRESS_WORDS).size).toBe(DRESS_WORDS.length);
     for (const w of DRESS_WORDS) expect(KINDS[w], `the word ${w}`).toBe(true);
@@ -207,5 +236,28 @@ describe('the ends of a lane against the footprints of the data', () => {
     expect(ENDS.lane).toBe('square');
     expect(squareEnded('stampede')).toBe(true);
     expect(squareEnded(TEETH.word)).toBe(squareEnded('stampede'));
+  });
+
+  it('a round mark that carries `dive` is read as the kind `ring` is: a shape with no ends, no patch, and a family of its own word', () => {
+    // The word takes the place of `ring` in Hazard.mark.kind on the Landing ring of a Flier's Dive: were it
+    // read as a round-ended line or as a patch, the footprint would change with the dress.
+    expect(KINDS[DIVE.word]).toBe(true);
+    expect(shapesOf('ring')).toEqual(['ring']);
+    expect(ENDS.ring).toBe('none');
+    expect(squareEnded(DIVE.word)).toBe(squareEnded('ring'));
+    expect(patchWord(DIVE.word)).toBe(false);
+    // No pointed word: the painter asks the word itself (paint.ts, diveOf).
+    expect(markFamilyOf(DIVE.word)).toBe(DIVE.word);
+  });
+
+  it('a round mark that carries `ticks` is read as the kind `ring` is: a shape with no ends, no patch, and a family of its own word', () => {
+    // The word takes the place of `ring` in Hazard.mark.kind on a Shockwave ring drawn as its full path:
+    // were it read as a round-ended line or as a patch, the footprint would change with the dress.
+    expect(KINDS[SHOCK_TICKS.word]).toBe(true);
+    expect(SHOCK_TICKS.word).toBe('ticks');
+    expect(squareEnded(SHOCK_TICKS.word)).toBe(squareEnded('ring'));
+    expect(patchWord(SHOCK_TICKS.word)).toBe(false);
+    // No pointed word: the painter asks the word itself (paint.ts, ticksOf).
+    expect(markFamilyOf(SHOCK_TICKS.word)).toBe(SHOCK_TICKS.word);
   });
 });

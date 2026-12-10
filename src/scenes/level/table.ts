@@ -470,9 +470,15 @@ function rider(it: DrawItem, s: PartSink): void {
   const f = it.facing;
   const a = it.flags & FLAG.down ? ALPHA.down : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
-  const horse = flash ? COLOUR.riderFlash : COLOUR.horse;
-  const dark = flash ? COLOUR.riderFlash : COLOUR.horseDark;
-  const steel = flash ? COLOUR.riderFlash : COLOUR.knight;
+  // His flash at a hit: the data's colour of a hit's pulse, read and not typed (the mapper's row O2515, by
+  // the lead's word of Dec 9, 2026, 10:23 PM MT: the stand-in follows the painted knight's flash, which the
+  // knight's painter lays in `HitFlash_rgb`; kit/addenda/047, rule 4: "until a sheet of his shows it in this
+  // colour"). A working pick: it falls if Brandon refuses the colour on the knight. To undo: a colour of
+  // standin-style.ts in the place of `pulse`.
+  const pulse = flash ? hitFlashColour() : 0;
+  const horse = flash ? pulse : COLOUR.horse;
+  const dark = flash ? pulse : COLOUR.horseDark;
+  const steel = flash ? pulse : COLOUR.knight;
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
   // Separated dashes, as every harmless thing's ring (LEAD-RULINGS.md l.377, LR290 (1), (2); the lead's ruling
@@ -528,7 +534,7 @@ function rider(it: DrawItem, s: PartSink): void {
   const seatX = it.x - f * half * 0.3;
   rim(s, seatX, it.y - r * 1.15, r * 0.6, r * 0.8, r * 0.6, a);
   rim(s, seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, r * 0.6, a);
-  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.riderFlash : COLOUR.cape, a);
+  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? pulse : COLOUR.cape, a);
   s.add('disc', seatX, it.y - r * 1.15, r * 0.6, r * 0.8, 0, steel, a);
   s.add('disc', seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, 0, steel, a);
   s.add('box', it.x + f * half * 0.75, it.y - r * 0.85, half * 2.4, r * 0.14, -f * 0.1, COLOUR.lance, a);
@@ -949,6 +955,9 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
   }
 }
 
+/** The share of a live shape's strength the stand-in lays a shape at that does not hit: a tell, a waiting shape, a kept one. Named, not moved. */
+export const STAND_IN_NOT_LIVE = 0.5;
+
 /**
  * A weapon's shape of the rules (kit/REQUESTS.md R24), by its geometry: the place the weapon hits, in the
  * colour of its slot (the trace's own), half as strong before it is live and once it left the rules' list.
@@ -970,11 +979,13 @@ function weaponShape(it: DrawItem, s: PartSink): void {
   if (it.state === SHAPE_REACH) return;
   const n = COLOUR.weapon.length;
   const colour = COLOUR.weapon[((Math.trunc(it.value) % n) + n) % n]!;
-  const strength = it.state === 'live' && it.endAt === undefined ? 1 : 0.5;
+  const strength = it.state === 'live' && it.endAt === undefined ? 1 : STAND_IN_NOT_LIVE;
   const r = it.size;
   // The Cathedral's smoke with them, by its look and its circle (kinds.ts, SHAPES_ON_THE_GROUND; row O2110,
   // term (d): "its stand-in is the other ground looks stand-in, nothing new drawn for it").
-  if (isGroundShape(it.look, it.shape)) {
+  // The Stormward Snares' snare too, by its look and no word (kinds.ts, GROUND_LOOKS_WHERE_NO_WORD).
+  // A snare that has sprung is drawn as every shape over the bodies is (kinds.ts, isSprungSnare).
+  if (isGroundShape(it.look, it.shape, it.what, it.state)) {
     const alpha = ALPHA.tellFill * strength;
     switch (it.shape) {
       case 'circle':

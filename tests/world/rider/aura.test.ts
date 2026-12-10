@@ -732,3 +732,15 @@ describe('the gold after a rise: the flecks leave his body to be read', () => {
     }
   });
 });
+
+// The names the painter's words say the data holds (the Phase 1 mapper's row O2424: the words said `no such name
+// yet` after the data held both). Read, not typed: a tree whose data loses a name fails here, and the words with it.
+describe('the plan of the gold reads the data', () => {
+  it('the ring is as wide across as the data\'s revive_aura_across_L', () => {
+    expect(riderPlan().aura.acrossL).toBe(settingNumber('revive_aura_across_L'));
+  });
+
+  it('the flecks rise as high as the data\'s rider_picture_reach_up_L', () => {
+    expect(riderPlan().aura.riseL).toBe(settingNumber('rider_picture_reach_up_L'));
+  });
+});

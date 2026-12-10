@@ -18,6 +18,8 @@
 //     src/world/effects (dev/ apart) that name the part, by its word or by the constant that holds it, are written
 //     here; a new file that names one breaks this test, and its author reads the table.
 //  3. No file of src/ outside src/world/effects names a frame of an fx part.
+//  4. NO FALL-BACK BORROWS A WEAPON'S PICTURE: with any one "always" part taken out of the book, a line that is no
+//     weapon's asks no part with a list.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -26,6 +28,7 @@ import weaponsOfTheData from '../../../src/data/weapons.json';
 import heldBy from '../../../src/world/effects/held-by.json';
 import { WAITS_ON_A_LOOK, installEffects, mutationLines, weaponLines } from '../../../src/world/effects/index';
 import { KEG_FLASH } from '../../../src/world/effects/kegs';
+import * as mutationWords from '../../../src/world/effects/mutations';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import * as weaponWords from '../../../src/world/effects/weapons';
 
@@ -68,8 +71,13 @@ function framesHeld(sharedAlone: boolean): Set<string> {
   return out;
 }
 const BOOKS = ['every name', 'every fx part', 'the shared pack alone'] as const;
-/** Who asked which part: a line's name -> its parts. `held`: the frames the book holds; null: it answers every name. */
-function drive(held: Set<string> | null): Map<string, Set<string>> {
+/** Whether a line of the drive is a weapon's: a shape whose look is an id of the data. */
+const isAWeapons = (who: string): boolean => { const [kind, look] = who.split(' '); return kind === 'shape' && IDS.includes(look!); };
+/**
+ * Who asked which part: a line's name -> its parts. `held`: the frames the book holds; null: it answers every name.
+ * `only`: the lines driven (absent: all).
+ */
+function drive(held: Set<string> | null, only?: (who: string) => boolean): Map<string, Set<string>> {
   const asked = new Map<string, Set<string>>();
   let who = 'while the lines were named';
   const note = (frame: string): void => { let s = asked.get(who); if (!s) { s = new Set(); asked.set(who, s); } s.add(frame.split('/')[0]!); };
@@ -84,8 +92,10 @@ function drive(held: Set<string> | null): Map<string, Set<string>> {
   }
   // every word weapons.ts tells a shape by: its exported lower-case words (the tell, the held form, the bolt, the mark, the ice, the fire, the shatter, and each that comes)
   const words = (Object.values(weaponWords) as unknown[]).filter((v): v is string => typeof v === 'string' && /^[a-z]+$/.test(v));
+  // and every word mutations.ts tells a burst or a shape by (the six lines' ids: a death's burst says its line as its state)
+  const lineWords = (Object.values(mutationWords) as unknown[]).filter((v): v is string => typeof v === 'string' && /^[a-z_]+$/.test(v));
   const shapes = ['circle', 'ring', 'capsule', 'sector', 'box', 'cone'];
-  const phases = ['tell', 'live', 'spent', 'reach', ...words];
+  const phases = ['tell', 'live', 'spent', 'reach', ...words, ...lineWords];
   const forms = ['base', 'evolved', 'fusion', 'regular', 'elite', 'live', ''];
   let seed = SEED;
   const rnd = (): number => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
@@ -93,6 +103,7 @@ function drive(held: Set<string> | null): Map<string, Set<string>> {
   const or = <T>(v: T): T | undefined => (rnd() < 0.3 ? undefined : v);
   for (const l of lines) {
     who = l.name;
+    if (only && !only(who)) continue;
     for (let i = 0; i < ITEMS_A_LINE; i++) {
       const from = Math.floor(rnd() * 200), life = 1 + Math.floor(rnd() * 300), now = from + Math.floor(rnd() * (life + 20));
       const item = {
@@ -136,15 +147,14 @@ function filesNaming(part: string): string[] {
  *  - open.ts holds the first weapons' painters and every part's word; index.ts hands each its setting.
  *  - kegs.ts names the Fireball's blast for a foe's keg under the word KEG_FLASH.by 'fire', which is not the game's
  *    (held below): were it, fx-fireball would be "always".
- *  - mutations.ts names the Blight Curse's strike for the blight line's burst and stain WHERE THE BOOK HOLDS NO
- *    FRAME OF fx-rot ("until the pack carries the part fx-rot"): the shared pack carries it and the table holds it
- *    "always" (held below), so the strike is asked by the Curse alone; the drive's two books of real frames reach
- *    no such ask.
+ *  - mutations.ts named the Blight Curse's strike for the blight line's burst and stain where the book held no
+ *    frame of fx-rot, and the Frost Horn's gust for the breath where it held none of fx-frost, until Dec 10, 2026
+ *    (O2533): both are gone, and the clause NO FALL-BACK BORROWS A WEAPON'S PICTURE below holds it so.
  */
 const NAMED_IN: Record<string, string[]> = {
   'fx-cathedral': ['cathedral.ts'],
   'fx-comet': ['comet.ts'],
-  'fx-curse': ['mutations.ts', 'open.ts'],
+  'fx-curse': ['open.ts'],
   'fx-eagle': ['falcons.ts'],
   'fx-eaglebolt': ['falcons.ts'],
   'fx-falcon': ['falcons.ts'],
@@ -214,14 +224,18 @@ describe('held-by.json: the weapons whose holding draws each fx part of the shar
     expect(KEG_FLASH.by).not.toBe('fire');
   });
 
-  it('the blight line never falls back to the Curse\'s strike: the part fx-rot holds each frame it asks first, in the shared pack, and is held "always"', () => {
-    expect(TABLE['fx-rot']).toBe(ALWAYS);
-    const shared = framesHeld(true);
-    for (const frame of ['splash-burst', 'splash-whole', 'splash-sink', 'stain']) expect(shared, frame).toContain(`fx-rot/${frame}`);
-    // and with fx-rot's frames taken out of the book the mutation's lines DO ask the strike: the row of the reading is not idle
-    const without = new Set([...framesHeld(false)].filter((f) => !f.startsWith('fx-rot/')));
-    const asked = drive(without);
-    expect([...asked].filter(([, parts]) => parts.has('fx-curse')).map(([who]) => who.split(' ')[1]).filter((look) => look !== 'blight_curse').length).toBeGreaterThan(0);
+  it('NO FALL-BACK BORROWS A WEAPON\'S PICTURE: with any one "always" part taken out of the book, a line that is no weapon\'s still asks no part with a list', () => {
+    // why: a part with a list may lie in a group that is not loaded; a mutation's line, a status or a death that fell back to it would lay nothing, or another weapon's picture with no weapon held
+    const all = framesHeld(false);
+    const borrowed: string[] = [];
+    for (const [part, by] of Object.entries(TABLE)) {
+      if (by !== ALWAYS) continue;
+      const without = new Set([...all].filter((f) => !f.startsWith(`${part}/`)));
+      for (const [who, parts] of drive(without, (line) => !isAWeapons(line))) {
+        for (const p of parts) if (TABLE[p] !== undefined && TABLE[p] !== ALWAYS) borrowed.push(`without ${part}, the line "${who}" asks ${p}`);
+      }
+    }
+    expect(borrowed).toEqual([]);
   });
 
   it('no file of src/ outside src/world/effects names a frame of an fx part', () => {

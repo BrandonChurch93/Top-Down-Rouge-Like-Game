@@ -116,6 +116,23 @@ export function sinceTurnStrays(shapes: readonly WeaponShape[]): string[] {
 }
 
 /**
+ * WeaponShape.what (the lead's order ct31 of Dec 9, 2026): what a list of shapes breaks of the
+ * key's sentence in types.ts, one line for each; empty where it breaks none, and where no shape holds the
+ * key: as before the word. A shape that holds the key holds a word of one letter or more; a shape that says
+ * no word holds no key. Not asked: which word (the words are the weapon's own, and no list of them stands
+ * in the contract). The bed asks it of every state of every ride. It reads the list and writes nothing.
+ */
+export function shapeWhatStrays(shapes: readonly WeaponShape[]): string[] {
+  const faults: string[] = [];
+  for (const shape of shapes) {
+    if (!('what' in shape)) continue;
+    const said: unknown = shape.what;
+    if (typeof said !== 'string' || said.length === 0) faults.push(`shape ${shape.id} (${shape.weapon}): its word of which shape it is is ${JSON.stringify(said) ?? String(said)}: the word is a word of one letter or more, and a shape that says none holds no key`);
+  }
+  return faults;
+}
+
+/**
  * T51, WeaponShape.show: true when a shape of `now` holds the key `show` with anything but true, says it
  * is a show and a shot in flight at once, is a show listed again with a later `until` than `was` held for
  * its id, or says the word where `was` did not for its id, or no longer says it where `was` did (the word

@@ -50,6 +50,17 @@ export function verifyData(dataDir, root, overridesFile) {
       } else if (p.namedValue !== undefined) {
         // a named value of the plan in a word (a damage class): the words hold the word, and the word in small letters is a setting
         if (s.kind !== 'word' || typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw) || s.raw.toLowerCase() !== p.namedValue || !Object.hasOwn(settings, p.namedValue)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a named value of the plan` });
+      } else if (p.aValueALand) {
+        // a value a land: the words hold the value's own text, every land's code of that text has a number in the data,
+        // and each number is the one the text writes before " on " ahead of that code (read here anew, not by the reader)
+        const raw = typeof s.raw === 'string' ? s.raw : '', value = s.kind === 'map' && s.value && typeof s.value === 'object' ? s.value : {};
+        const codes = raw.match(/[A-Z]+\d+/g) ?? [];
+        const numberBefore = (code) => {
+          const at = raw.search(new RegExp(`(?<![A-Za-z0-9])${code}(?![0-9])`));
+          const said = at < 0 ? [] : [...raw.slice(0, at).matchAll(/(\d+(?:\.\d+)?) on /g)];
+          return said.length === 0 ? null : Number(said[said.length - 1][1]);
+        };
+        if (raw === '' || !p.words.includes(raw) || codes.length === 0 || new Set(codes).size !== codes.length || Object.keys(value).length !== codes.length || codes.some((c) => !Object.hasOwn(value, c) || value[c] !== numberBefore(c))) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value a land ${JSON.stringify(s.raw)} as the data has it` });
       } else if (p.wordInCodeMarks) {
         // a word the plan writes in the code marks of its own setting: the words are that code mark, name and value
         if (s.kind !== 'word' || typeof s.raw !== 'string' || s.value !== s.raw || p.words !== '`' + name + ' = ' + s.raw + '`') differ.push({ name, why: `the words of ${p.file}:${p.line} are not the code mark of ${name} with the value ${JSON.stringify(s.raw)}` });

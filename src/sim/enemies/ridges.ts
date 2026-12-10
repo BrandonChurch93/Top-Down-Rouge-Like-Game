@@ -13,6 +13,7 @@ import type { Host, LandRule, RuleEnd } from './frame';
 import { shapeTouches } from './hand';
 import { carries, layRule, onFloor } from './landrule';
 import { NEUTRAL_CLASS, cardOf } from './reads';
+import { giantName, isGiant } from './ruleland';
 
 const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
 /** The rule's name, as its hazard carries it in `attack` and in `own.rule`. */
@@ -23,12 +24,33 @@ export const RIDGE = 'ridges.ridge';
 export const RIDGE_CARRIERS: readonly string[] = ['Jackal Raider', 'Sandstone Golem', 'Dune Scorpion'];
 /** The carrier whose parent attack is a shove: its ridge is anchored at the cone's tip, not at its feet (l.561). */
 const SHOVER = RIDGE_CARRIERS[1]!;
+/**
+ * The giants that carry Sand Ridges (game-plan/ENEMIES-bosses.md l.612, LR74: "a giant has no signature. It
+ * is a regular made large, so in lands 2 to 8 it also carries its land's rule wherever its regular carries
+ * it ... Giant Jackal Raider and Giant Sandstone Golem (Sand Ridges) ... The others carry none"), by the
+ * names the catalogue shows, in the order of their regulars above: a rush, a shove. The land's third
+ * carrier is its Breaker, of which the plan names no giant that carries the rule.
+ * A giant is a body of the boss's (ruleland.ts, isGiant): the rule hears of it by the module's door alone
+ * (EnemiesModule.landRuleEnded, said by the boss "once for each completed attack where the card's last
+ * strike is over (never for a cancelled one)"), and reads of it the contract's own (its id, its radius) and
+ * its shown name (giantName): never the enemies' bag or the roster, which hold nothing of it.
+ * Written by the team of Land 4 by the loan of this file's owner (Dec 9, 2026, 3:25 PM MT).
+ */
+export const RIDGE_GIANTS: readonly string[] = ['Giant Jackal Raider', 'Giant Sandstone Golem'];
+/** The giant whose inherited attack is the shove (boss-cards/LA4-scorched-wastes.md l.254): anchored as SHOVER is. */
+const GIANT_SHOVER = RIDGE_GIANTS[1]!;
 
 /** A number with no minus zero (the engine-math ruling: the sign of a zero is never read, so none is kept). */
 const plain = (v: number): number => v + 0;
 
-/** True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.568, "Later tiers keep the same ridge"). */
-export const carriesRidges = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, RIDGE_CARRIERS);
+/**
+ * True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.568, "Later
+ * tiers keep the same ridge"), or of the boss's bodies one of the two giants (RIDGE_GIANTS).
+ */
+export const carriesRidges = (ctx: Ctx, e: Enemy): boolean => (isGiant(e) ? RIDGE_GIANTS.includes(giantName(ctx, e)) : carries(ctx, e, RIDGE_CARRIERS));
+
+/** True for the carrier whose ridge is anchored at its cone's tip (l.561): the shover, or the giant of it. */
+const shoves = (ctx: Ctx, e: Enemy): boolean => (isGiant(e) ? giantName(ctx, e) === GIANT_SHOVER : rosterBody(ctx.data, e.body).name === SHOVER);
 
 /** The nth measure of a unit in a field of the card. */
 function read(field: string, unit: string, n: number): number {
@@ -71,7 +93,7 @@ export function ridgeAt(ctx: Ctx, e: Enemy, at: Vec, bearing: Vec): Ridge | null
   if (!(far > 0)) return null;
   const m = ridgeMeasures();
   const dir = { x: plain(bearing.x / far), y: plain(bearing.y / far) };
-  const ahead = (rosterBody(ctx.data, e.body).name === SHOVER ? m.pastTip : e.radius + m.pastFeet) + m.thick / 2;
+  const ahead = (shoves(ctx, e) ? m.pastTip : e.radius + m.pastFeet) + m.thick / 2;
   const mid = { x: plain(at.x + dir.x * ahead), y: plain(at.y + dir.y * ahead) };
   const half = (m.across - m.thick) / 2;
   // Across the bearing: the bearing turned a quarter.
@@ -170,9 +192,11 @@ export function ridgeOf(h: Hazard): Ridge {
  * or the other open at the way-out widths (so no doorway and no dead end's mouth that the ridge would shut).
  * PICK (the lead's, Dec 3, 2026, 11:45 AM MT, named to the manager; l.564, "At tell end recheck no rider or
  * ground body overlaps and at least one complete reachable route stays open through the full 2.00 s solid
- * window", names the recheck and no reader of the route; the rider's way out is the way out of a danger of
- * l.39 and answers "where he is" where none stands or is warned): where no danger stands the route of l.564
- * is held by these tests of l.561 run again, and by the way out where one does (routeOpen). The view and the
+ * window", names the recheck and no reader of the route): the route of l.564 is held twice, by these tests
+ * of l.561 run again on the tick's own ground, and then by the rider's way out (routeOpen), asked only where
+ * these hold. The rider's way out answers for a knight nothing threatens too (the lead's order of Dec 5,
+ * 2026, 3:53 AM MT, OWED O611; src/sim/rider/way-out.ts, "A barrier alone"): it reads the ridge in its tell
+ * as the solid it will be, and a ridge that would pen him is refused there, danger or none. The view and the
  * floor are the lay's alone: a camera that moved shuts no route. The feeler from the anchor is the lay's too
  * (where a Ram ended); asked from the ridge's own middle it lies inside the ridge. To undo: the call in tick.
  */
@@ -222,9 +246,11 @@ interface WayOutSide {
  * live as nothing, the field's barrier standing for it (contract 3B, README.md, "A hazard that will be a
  * solid"). The module made the ridge live before this call and no barrier is raised yet, so its phase is
  * put back for the asking and no longer.
- * STATED of the reader (src/sim/rider/way-out.ts, wayOut): where nothing hurts and nothing is laid it
- * answers that he is where he is; a route is a way out of a danger, so a ridge is refused here only where a
- * danger stands or is warned.
+ * STATED of the reader (src/sim/rider/way-out.ts, wayOut, "A barrier alone"; the lead's order of Dec 5,
+ * 2026, 3:53 AM MT, OWED O611): only where nothing hurts, nothing is laid and no solid to be is warned does
+ * it answer that he is where he is. A ridge in its tell is a solid to be, so of a ridge it always asks: a
+ * clear disk `way_out_clear_L` across in reach of his pivot, the ridge a wall to his travel from the tick it
+ * stands to the end of its window. Null is the pen, and the ridge is refused here, danger or none.
  * True where no rider's module answers (a bed).
  */
 function routeOpen(state: State, ctx: Ctx, h: Hazard): boolean {

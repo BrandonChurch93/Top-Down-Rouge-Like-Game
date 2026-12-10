@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -21,8 +21,13 @@ import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, 
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
+import { boltFront, boltShare, type BoltFront } from './bolt-one';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
+import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
+import { shockTicks, ticksRoom } from './shock';
+import { clampAsk, laneClamp, type ClampAsk } from './clamp';
+import { fissureAsk, laneFissure, type FissureAsk } from './fissure';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { grain, trail } from './trail';
@@ -122,7 +127,11 @@ export function squareEnded(mark: string | undefined): boolean {
  */
 function laneCard(it: WorldItem): Card {
   // A Bolt line asked to wear its track by name (numbers.ts, TRACK) is a Bolt line: round at both ends.
-  const square = paintNumbers().squareLanes && squareEnded(it.mark === TRACK_BY_NAME ? TRACK.word : it.mark);
+  // So is a lane that names no footprint and carries the list of a bolt of several pieces (the contract's
+  // WorldItem.boltPath, "The path of a bolt of several pieces"; rulings/LR490.md (12) 2: the Bolt's "ends
+  // are round"; numbers.ts, BOLT_ONE, PICK 85 (a)): the rules lay a bent bolt's pieces with no word.
+  const bolt = it.mark === TRACK_BY_NAME || (it.mark === undefined && BOLT_ONE.inGame && it.boltPath !== undefined);
+  const square = paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark);
   const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
   if (!square || !(it.size2 > 0)) return card;
   return { ...card, reach: Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2), way: it.angle };
@@ -169,12 +178,28 @@ const SHAPE_SAID: readonly string[] = [SOLID_LOOK, NEUTRAL_LOOK];
  * footprint's kind). Each is a form of the broken mark (brokenMark): a spark, an aura and a spot on a whole
  * circle, a bracket on a lane. tests/world/marks/looks.test.ts holds this list against the contract's.
  */
-export const NEUTRAL_WORDS = ['spark', 'aura', 'spot', 'bracket'] as const;
+export const NEUTRAL_WORDS = ['spark', 'aura', 'aura.howl', 'aura.toll', 'aura.sun', 'aura.chime', 'spot', 'bracket'] as const;
 export type NeutralWord = (typeof NEUTRAL_WORDS)[number];
+/**
+ * The auras that say which they are (MARKS 204; the keeper's row O1738; the contract builder's f3aa72e1 of
+ * Dec 9, 2026, 10:35 PM MT, on agent/door-cover: "'aura.howl' = Pack Snarl, Alpha Dire Wolf (ENEMIES-elites.md
+ * l.120); 'aura.toll' = Drowned Toll, Coven Mire-Witch (l.207); 'aura.sun' = Solar Standard, Sun-Priestess
+ * (l.273); 'aura.chime' = Harmonic Cadence, Chime Caller (l.552). Plain 'aura' stays the Captain's (l.43) and
+ * the War Banner's"; "Each says which aura it is and nothing of its look; no rule reads which"). Each is of the
+ * aura's FAMILY (src/sim/contract/marks.ts, markFamilyOf) and is painted as a form of the aura (brokenMark;
+ * numbers.ts, PICK 86). AHEAD OF THE CONTRACT on a head that holds no main with f3aa72e1: the words stand
+ * here as plain words, and tests/world/marks/looks.test.ts holds them against the contract's list where it
+ * has them and as words ahead of it where it has not.
+ */
+export const AURA_WORDS = ['aura.howl', 'aura.toll', 'aura.sun', 'aura.chime'] as const satisfies readonly NeutralWord[];
+/** The word of the aura's family, the plain aura's own. */
+const AURA_FAMILY: NeutralWord = 'aura';
+/** Whether a form is of the aura's family: the plain aura, or one that says which it is. */
+const isAura = (form: string): boolean => markFamilyOf(form) === AURA_FAMILY;
 /** The forms of a broken mark: its footprint's plain rim in pieces, or one of the neutral families. */
 type Form = 'plain' | NeutralWord;
 /** The families that are a form of a whole circle alone. */
-const CIRCLE_WORDS: readonly string[] = ['spark', 'aura', 'spot'] satisfies readonly NeutralWord[];
+const CIRCLE_WORDS: readonly string[] = ['spark', 'aura', ...AURA_WORDS, 'spot'] satisfies readonly NeutralWord[];
 
 /**
  * Every look of the row `warning` this file has a case for: the shapes of an event's mark, the entry mark, a
@@ -275,22 +300,37 @@ export function darkWide(w: Widths): number {
  * the lingering patch, the spent strike and the edges' listing above the weapons (edgesOf) all end in it,
  * so the lines of the last are the lines of the first.
  */
-function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, accent: boolean): void {
-  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
-  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, accent: boolean, broken: DiveRoom | null = null): void {
+  const dark = layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1);
+  const pale = layer(sink, n.palette.bright, 1);
+  if (broken && card.kind === 'round') {
+    // A Flier's Dive (dive.ts): the two lines with the one break, and each end closed in the dark over both.
+    rimStroke(dark, card, n.outsetL, darkWide(w), broken);
+    rimStroke(pale, card, n.outsetL - w.dark, w.pale, broken, 0.5);
+    rimCaps(layer(sink, n.edge, 1), card, n.outsetL, w.dark + w.pale, broken);
+    return;
+  }
+  stroke(dark, card, n.outsetL, darkWide(w));
+  stroke(pale, card, n.outsetL - w.dark, w.pale);
 }
 
 /**
  * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
  * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
- * `shade`: the falling block's shadow (shadeOf), laid on the wash and under the front and the edges.
  * `wayA`: a lane's tell wears travelling chevrons in place of the band, asked so (wayAOf; chevrons.ts).
  * `track`: a Bolt line's tell wears its track in place of the band, asked so (trackOf; track.ts).
  * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
  * its blade has crossed, asked so (sweepOf; sweep.ts).
  * `teeth`: a lane's tell wears teeth over its fill, asked so (teethOf; teeth.ts).
+ * `dive`: a whole round mark's tell wears the Landing ring's one break and turning pair in place of the
+ * disk's growing head, asked so (diveOf; dive.ts).
+ * `ticks`: a ring's tell wears a Shockwave ring's ticks in place of its growing fill, asked so (ticksOf; shock.ts).
+ * `fissure`: a lane's tell wears a Fissure's crack and its pale head in place of the band, asked so (fissureOf; fissure.ts).
+ * `clamp`: a lane's tell wears a Clamp box's two closing seams in place of the band, asked so (clampOf; clamp.ts).
+ * `bolt`: a piece of a bent bolt's tell wears its share of the one fill and of the one head line in place of
+ * the band of its own, asked so (boltOf; bolt-one.ts, boltFront).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -300,13 +340,66 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const under = n.outsetL - w.dark - w.pale / 2;
   const strength = n.washFrom + n.washClimb * p;
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
-  // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
-  if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
+  // A Flier's Dive (dive.ts): the turning pair in place of the disk's growing head; where the ring cannot
+  // hold the form, the head as every disk without the word wears it.
+  const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
+  if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
+  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
-  edgeLines(card, sink, n, w, accent);
+  edgeLines(card, sink, n, w, accent, turning);
+}
+
+/** The turning pair of a Flier's Dive at a moment: the share of its one turn that is run (0 to 1; 0 and 1 are home). */
+export interface DiveAsk { readonly turn: number }
+
+/** The ticks of a Shockwave ring at a moment: the share of their run outward that is run (0 to 1). */
+export interface TicksAsk { readonly run: number }
+
+/**
+ * THE TICKS OF A SHOCKWAVE RING, WAY A (numbers.ts, SHOCK_TICKS, PICK 78; shock.ts): what the tell of a mark
+ * wears whose item says the word; null for every other item and in the strike. Whether the mark can hold
+ * them is the front's to say (shock.ts, ticksRoom: a lane, a cone and a ring too small wear what they wear
+ * without the word). THE RUN: evenly with the item's own share of the tell, at the rim at release. Reduce
+ * Motion: the run's share at the last of the data's three steps the tell has reached (chevronStep), and its
+ * end at release. Never a throw.
+ */
+function ticksOf(it: WorldItem): TicksAsk | null {
+  if (it.mark !== SHOCK_TICKS.word || it.form === 'live') return null;
+  const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  return { run: t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t };
+}
+
+/**
+ * THE LANDING RING OF A FLIER'S DIVE (numbers.ts, DIVE, PICK 77; dive.ts): what the tell of a whole round
+ * mark wears whose item says the word; null for every other item, in the strike, and on a ring that cannot
+ * hold the form (then the mark wears what it wears without the word, in all three of its listings).
+ * THE TURN: one whole turn over the TELL, home "as the dive starts" (ENEMIES-behaviours.md l.50): with the
+ * rules' tick the mark goes live on and the picture's moment, the pair is home the card's harmless descent
+ * (diveDescentTicks) before that tick and stands home through it; the tell's whole time is reckoned from
+ * the item's own share (the scene's: the time run over the time from the tell's first tick to `liveAt`).
+ * With no clock, or no descent in the data: the item's own share. Reduce Motion: the turn's share at the
+ * last of the data's three steps it has reached (chevronStep), home once it is whole. Never a throw.
+ */
+function diveOf(it: WorldItem, card: Card, sink: WorldSink): { ask: DiveAsk; room: DiveRoom } | null {
+  if (it.mark !== DIVE.word || it.form === 'live' || card.kind !== 'round') return null;
+  const n = numbersFor(sink);
+  const room = diveRoom(card, n.outsetL, widths(n, sink.pointL, true, sink.pixelL));
+  if (!room) return null;
+  const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  let turn = t;
+  const down = diveDescentTicks();
+  const { liveAt } = it;
+  if (down > 0 && liveAt !== undefined && Number.isFinite(liveAt) && sink.now !== undefined) {
+    const left = liveAt - sink.now;
+    // The tell's whole time with the descent, by the share that is run and the time that is left.
+    const whole = t < 1 ? left / (1 - t) : 0;
+    turn = left > down && whole > down ? (t * whole) / (whole - down) : 1;
+  }
+  if (!(turn < 1)) turn = 1;
+  else if ((it.flags & REDUCE_MOTION_BIT) !== 0) turn = chevronStep(turn);
+  return { ask: { turn }, room };
 }
 
 /**
@@ -390,15 +483,24 @@ function fuseMarks(card: Extract<Card, { kind: 'round' }>, fuses: Fuses, sink: W
   // The ash: where a mark is burnt, from its burning end (under the bead) or its near cap to its far cap.
   const ash = all * FUSE.ashOfCord;
   if (ash > 0) {
+    // The ash lies where the cord stood, tip to tip (the fuse's finding C5, MARKS 203): beyond the middle of
+    // the cord's cap it runs on to where the cap's tip was, less its own round end, so that the bare rim
+    // between two burnt marks is the gap between two standing ones. One short piece, the same at every moment.
+    const on = (all - ash) / 2 / at;
+    const inner = (at - ash / 2) / (at + ash / 2);
     for (let k = 0; k < count; k++) {
       const s = stands(k);
       if (s >= 1) continue;
       const a0 = from(k);
       const a1 = from(k) + run;
       pieces(faint, a1, run * (1 - s), -1, ash);
-      faint('sector', px(a1), py(a1), ash / 2, ash / 2, a1 + HALF, HALF, 0);
+      if (on > 0) faint('sector', card.x, card.y, at + ash / 2, at + ash / 2, a1 + on / 2, on / 2, inner);
+      faint('sector', px(a1 + on), py(a1 + on), ash / 2, ash / 2, a1 + on + HALF, HALF, 0);
       // A mark burnt out: its ash is round at its near end too.
-      if (!(s > 0)) faint('sector', px(a0), py(a0), ash / 2, ash / 2, a0 - HALF, HALF, 0);
+      if (!(s > 0)) {
+        if (on > 0) faint('sector', card.x, card.y, at + ash / 2, at + ash / 2, a0 - on / 2, on / 2, inner);
+        faint('sector', px(a0 - on), py(a0 - on), ash / 2, ash / 2, a0 - on - HALF, HALF, 0);
+      }
     }
   }
   // The cords' dark: the surround whole along each, round at its ends.
@@ -465,47 +567,6 @@ function fusesOf(it: WorldItem, card: Card, sink: WorldSink): Fuses | null {
   if (liveAt !== undefined && Number.isFinite(liveAt) && sink.now !== undefined) left = (liveAt - sink.now) / of.ticks;
   else left = of.count * (1 - (it.t > 0 ? (it.t < 1 ? it.t : 1) : 0));
   return { count: of.count, left: left > 0 ? left : 0 };
-}
-
-/** The falling block's shadow at a moment: how broad (its radius), how dark its heart, how soft its rim and in how many discs, its colour. */
-export interface Shade { readonly r: number; readonly heart: number; readonly featherL: number; readonly steps: number; readonly colour: number }
-
-/**
- * THE FALLING BLOCK'S SHADOW (card S2, game-plan/ENEMIES-bosses.md l.442: "the block's shadow grows inside
- * it as the fill closes"; numbers.ts, DROP, PICK 49 and 50): the shade a whole round mark wears whose item
- * says the word of the block; null for every other item, where the data names no block and where the mark
- * has no size. Over the tell it grows from a share of the block's footprint to the footprint, darkens from
- * a share of the block's own strength to that strength (the lead's ruling, DROP.deeper), and its rim
- * firms from a soft one to the contact shadow's feather (DROP.softFrom: a thing nearing the ground), each
- * straight with the tell's share `t` (the same share the mark's front closes by: it reads no clock); in the
- * strike it is whole and its rim the last frame's. Never broader than the mark, its rim never more than
- * its own radius. Never a throw.
- */
-function shadeOf(it: WorldItem, card: Card): Shade | null {
-  if (it.mark !== DROP.word || card.kind !== 'round' || card.hole > 0 || !(card.r > 0)) return null;
-  const of = dropCard();
-  if (!of) return null;
-  const p = it.form === 'live' ? 1 : it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
-  const whole = of.blockR < card.r ? of.blockR : card.r;
-  const r = whole * (DROP.from + (1 - DROP.from) * p);
-  const soft = DROP.softFrom + (1 - DROP.softFrom) * p;
-  const feather = of.featherL * soft;
-  // As many more discs as the rim is wider: no step of it coarser than at the tell's end.
-  return { r, heart: of.full * (DROP.faintFrom + (1 - DROP.faintFrom) * p), featherL: feather < r ? feather : r, steps: 1 + Math.ceil((DROP.steps - 1) * soft - 1e-9), colour: of.colour };
-}
-
-/**
- * The shade laid: a round shade about the mark's middle, its rim soft: `steps` discs of one strength, one
- * in another over the feather, all of them one on another the heart's strength. Discs alone: a shade that
- * grows asks no new shape of the sink from frame to frame.
- */
-function blockShade(card: Card, shade: Shade, sink: WorldSink): void {
-  const steps = shade.steps;
-  const each = 1 - Math.pow(1 - shade.heart, 1 / steps);
-  for (let i = 0; i < steps; i++) {
-    const ri = shade.r - (steps > 1 ? (shade.featherL * i) / (steps - 1) : 0);
-    if (ri > 0) sink.add('disc', card.x, card.y, ri, ri, 0, shade.colour, each);
-  }
 }
 
 /**
@@ -760,6 +821,29 @@ export function patchWord(mark: unknown): boolean {
 const TRACK_BY_NAME = `${TRACK.word}.${TRACK.asTrack}`;
 
 /**
+ * What cuts a piece of a bent bolt down to its share of the one line (bolt-one.ts; numbers.ts, BOLT_ONE,
+ * PICK 85): of a tell, while the lever is on, where the item is a piece of a list it stands on. No cut for
+ * every other, and in the strike: the mark whole.
+ * `spent`: a spent piece's print (numbers.ts, SPENT), in its tell and in its strike alike: the outline of
+ * its share as its tell laid it at its first frame, whatever the bolt's two numbers say since (PICK 85 (d)).
+ */
+function oneOf(it: WorldItem, card: Card, grown: number, spent = false): Cutter[] {
+  if (!BOLT_ONE.inGame || (it.form === 'live' && !spent)) return NO_CUT;
+  return boltShare(it, card, grown, spent) ?? NO_CUT;
+}
+
+/**
+ * A piece's share of the one fill and of the one head line of a bent bolt (bolt-one.ts, boltFront): of a
+ * tell that is painted as its share of the one line (oneOf) and that says how far the thing's tell has run
+ * (the contract's WorldItem.boltTold). Null for every other, and in the strike: the lane's own band by its
+ * own `t`.
+ */
+function boltOf(it: WorldItem, card: Card, n: PaintNumbers, w: Widths): BoltFront | null {
+  if (it.form === 'live' || !BOLT_ONE.inGame) return null;
+  return boltFront(it, card, n.outsetL, n.outsetL - w.dark - w.pale / 2);
+}
+
+/**
  * Whether an item's tell wears the Bolt's track (track.ts): it is a lane, in its tell, and a Bolt line that
  * is asked to: by name, or by its plain word once the lever says the track is in the game.
  */
@@ -859,6 +943,18 @@ function teethOf(it: WorldItem, card: Card): TeethAsk | null {
   return teethAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
 }
 
+/** The Clamp's form an item's tell asks (clamp.ts): a lane that says the contract's word; null for every other item. */
+function clampOf(it: WorldItem, card: Card): ClampAsk | null {
+  if (it.form === 'live' || card.kind !== 'lane') return null;
+  return clampAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+}
+
+/** The Fissure's form an item's tell asks (fissure.ts): a lane that says the contract's word; null for every other item. */
+function fissureOf(it: WorldItem, card: Card): FissureAsk | null {
+  if (it.form === 'live' || card.kind !== 'lane') return null;
+  return fissureAsk(it.mark, (it.flags & REDUCE_MOTION_BIT) !== 0);
+}
+
 /**
  * The order notches an item's tell asks (notch.ts): so many as its `mark` says; 0 for every other item. A
  * mark that cannot hold them wears none (notch.ts, notchMarks).
@@ -893,7 +989,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
@@ -911,6 +1007,18 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // The Bolt's track (track.ts): the band stands and the track alone tells the time; where the card can
     // hold none the line wears way B's band.
     if (track && !live && laneTrack(card, p, layer(sink, n.palette.bright, trackGhost()), dark, pale, trackSurroundL())) return;
+    // A Fissure (fissure.ts): the footprint is fixed, its crack stands whole and the pale head alone tells
+    // the time; where the lane cannot hold the head whole it wears way B's band.
+    if (fissure && !live && laneFissure(card, p, layer(sink, n.palette.core, n.stripeStrength), dark, pale, n.outsetL, w.dark + w.pale, w.pale, w.surround, fissure)) return;
+    // A Clamp (clamp.ts): the footprint is fixed and its two seams close on the middle line; where the box
+    // can hold no seam it wears way B's band.
+    if (clamp && !live && laneClamp(card, p, dark, pale, n.outsetL, w.dark + w.pale, w.pale, w.surround, clamp)) return;
+    // A piece of a bent bolt that says the thing's share (bolt-one.ts, boltFront): its share of the one fill
+    // and of the one head line, and no band of its own.
+    if (bolt && !live) {
+      boltLay(card, bolt, sink, n, w, under, core, dark, pale);
+      return;
+    }
     laneFront(card, p, live, core, dark, pale, w, under);
     if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     // The teeth (teeth.ts): over the fill and its head, under the two edge lines; where the lane can hold
@@ -947,6 +1055,13 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (live) {
     // The strike: the whole footprint is filled.
     fill(core, card, under, cutBands(sink, card, under, n.palette.core, n.coreStrength, false));
+    return;
+  }
+  // Way A on a ring (shock.ts): the footprint is fixed and ticks run outward on it; where the ring cannot
+  // hold them it wears way B's fill, as every ring without the word does.
+  const running = ticks ? ticksRoom(card, n.outsetL, w) : null;
+  if (ticks && running) {
+    shockTicks(card, ticks.run, running, dark, pale, w.surround);
     return;
   }
   const hole = card.hole - under;
@@ -1035,7 +1150,7 @@ const END_SLICES = 32;
  * the painted length (GAME-PLAN-settings.md l.135), with the pale line at the head. Inside a round end the
  * band is laid in slices that end inside the round.
  */
-function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boolean, core: Lay, dark: Lay, pale: Lay, w: Widths, under: number): void {
+function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boolean, core: Lay, dark: Lay, pale: Lay, w: Widths, under: number, headAt?: number): void {
   const big = card.r + under;
   if (big <= 0) return;
   const { len, turn, reach } = laneFrame(card);
@@ -1045,7 +1160,8 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
   // whose rectangle says its own reach (shapes.ts, laneFrame).
   const out = reach + under;
   // The head, along the lane from the card's first end: from the painted back end to the painted far end.
-  const head = live ? len + out : -out + p * (len + out * 2);
+  // `headAt`: the head where another says it (boltLay: the head of a line of several pieces), along the lane.
+  const head = headAt !== undefined ? headAt : live ? len + out : -out + p * (len + out * 2);
   const slices = (from: number, to: number, centre: number): void => {
     const each = Math.max(big / END_SLICES, w.point);
     for (let a = from; a < to; a += each) {
@@ -1084,6 +1200,30 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
   const at = head - w.pale / 2;
   dark('box', card.x + ux * at, card.y + uy * at, w.pale + w.surround * 2, across, turn);
   pale('box', card.x + ux * at, card.y + uy * at, w.pale, across, turn);
+}
+
+/**
+ * A piece's share of the ONE fill and of the ONE head line of a bent bolt (bolt-one.ts, boltFront; the
+ * contract's WorldItem.boltTold). The fill is the lane's own, laid with no head line of its own: whole, up to
+ * a head that stands square across the piece, or whole less what lies ahead of a head that turns at one of
+ * its joints (a cut over the sink's own, as a hole's). The head's line is the lane's too, the pale line with
+ * its dark surround behind the head, laid where the line says it: through the piece's own sink, which cuts
+ * it to the piece's share, so the pieces it touches lay it once together.
+ */
+function boltLay(card: Extract<Card, { kind: 'lane' }>, bolt: BoltFront, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, core: Lay, dark: Lay, pale: Lay): void {
+  if (bolt.fill === 'full') laneFront(card, 1, true, core, dark, pale, w, under);
+  else if (bolt.fill === 'head') laneFront(card, 1, true, core, dark, pale, w, under, bolt.at);
+  else if (bolt.fill === 'turn' && bolt.ahead) {
+    const lap = lapOf(sink);
+    const less = cutSink(sink, bolt.ahead, w.pale * STRIP.rimOff, lap, lap * STRIP.lapMost, barOf(w));
+    laneFront(card, 1, true, layer(less, n.palette.core, n.coreStrength), dark, pale, w, under);
+  }
+  const line = bolt.line;
+  if (!line) return;
+  const x = line.x - Math.cos(line.turn) * (w.pale / 2);
+  const y = line.y - Math.sin(line.turn) * (w.pale / 2);
+  dark('box', x, y, w.pale + w.surround * 2, line.across, line.turn);
+  pale('box', x, y, w.pale, line.across, line.turn);
 }
 
 /**
@@ -1175,12 +1315,17 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
   if (!share) return;
   const about = cast ? middleOf(cast.discs) : null;
+  // A piece of a bent bolt lays its share of the one line alone, and where it says the thing's share it
+  // wears the thing's, in its wash and in its fill (bolt-one.ts; oneOf, boltOf). A spent piece lays the
+  // outline of its share (numbers.ts, BOLT_ONE, PICK 85 (d)).
+  const one = patch ? NO_CUT : oneOf(it, card, n.outsetL, spent);
+  const bolt = spent || patch ? null : boltOf(it, card, n, w);
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it));
+    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt);
   };
-  const cuts = share.length > 0 ? [...all, ...share] : all;
+  const cuts = share.length > 0 || one.length > 0 ? [...all, ...share, ...one] : all;
   if (cuts.length === 0) {
     paint(sink);
     return;
@@ -1236,13 +1381,18 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
   const cast = patchOf(it, card) ? castOf(it, card) : null;
   const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
   if (!share) return;
+  // The line of a piece of a bent bolt is the one line's: its share of the one outline alone (dangerOf).
+  const one = oneOf(it, card, n.outsetL, spentAsked(it));
   const lap = lapOf(sink);
   // What cuts the mark under the bodies cuts its line, in the same order; the maker's box after them.
   const less = (cutters: Cutter[]): WorldSink => {
-    const by = box || share.length > 0 ? [...cutters, ...share, ...(box ? [box] : [])] : cutters;
+    const by = box || share.length > 0 || one.length > 0 ? [...cutters, ...share, ...one, ...(box ? [box] : [])] : cutters;
     return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
   };
-  stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  // A Flier's Dive (dive.ts): the pale line with the break, its two ends short of the closed ends (no dark is laid here to close them over it).
+  const broken = spentAsked(it) ? null : diveOf(it, card, sink);
+  if (broken && card.kind === 'round') rimStroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale, broken.room, 1);
+  else stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
   if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
@@ -1369,11 +1519,16 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   const cast = patchOf(it, card) ? castOf(it, card) : null;
   const share = cast ? shareOf(cast, n.outsetL) : NO_CUT;
   if (!share) return;
+  // The lines of a piece of a bent bolt are the one line's: its share of the one outline alone (dangerOf).
+  const one = oneOf(it, card, n.outsetL, spent);
+  // What cuts the mark under the bodies cuts its two lines here, in the same order.
+  const cuts = share.length > 0 || one.length > 0 ? [...all, ...share, ...one] : all;
   const lap = lapOf(sink);
   // The fade's length, and the boxes near enough to cut a line of this mark or to fade one.
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
   const accent = !spent && strikesNow(it, sink);
+  const broken = spent ? null : (diveOf(it, card, sink)?.room ?? null);
   // THE FADING BOX (the lead's ruling of Dec 7, 2026, 5:20 AM MT; edge-fade.ts): the lines laid once, each
   // cut end one `fade` along the line. The kite of a closing wedge is a JOIN of the line (the lead's word of
   // Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"; edge-fade.ts, the file's head): for
@@ -1384,15 +1539,28 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     const own = (cutters: Cutter[]): WorldSink => (cutters.length > 0 ? cutSink(sink, allOf(cutters), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink);
     const ask = { boxes, length, pad: tol, lap, steps };
     const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
-    const band = recorded((lay) => stroke(lay, card, n.outsetL, w.dark + w.pale));
+    // A Flier's Dive (dive.ts): each line with the break; its two closed ends a line of their own, laid after.
+    // EVERY LINE ENDS UNDER THE MIDDLE OF THE CLOSED END (the lead's order of Dec 9, 2026, 10:08 AM MT, point 4:
+    // "the same cure there if the pale line ends bare"; MEASURED on a kept still of 590289e7: one pale pixel
+    // bare in the break beside a closed end, where a body's box reached the ring): the pale line as edgeLines
+    // ends it, and the band and the dark line with it, for the fading box lays no stroke that is not, end
+    // for end, the band's (edge-fade.ts, fadedLine). The closed end is dark over both lines' breadth, so the
+    // dark line's own end shows nowhere.
+    const line = (lay: Lay, g: number, wide: number): void => {
+      if (broken && card.kind === 'round') rimStroke(lay, card, g, wide, broken, 0.5);
+      else stroke(lay, card, g, wide);
+    };
+    const band = recorded((lay) => line(lay, n.outsetL, w.dark + w.pale));
     const joined = band.some((l) => !l.piece);
     const lines = [
-      { colour: dark, laid: recorded((lay) => stroke(lay, card, n.outsetL, darkWide(w))), bare: joined ? recorded((lay) => stroke(lay, card, n.outsetL, w.dark)) : undefined },
-      { colour: n.palette.bright, laid: recorded((lay) => stroke(lay, card, n.outsetL - w.dark, w.pale)) },
+      { colour: dark, laid: recorded((lay) => line(lay, n.outsetL, darkWide(w))), bare: joined ? recorded((lay) => line(lay, n.outsetL, w.dark)) : undefined },
+      { colour: n.palette.bright, laid: recorded((lay) => line(lay, n.outsetL - w.dark, w.pale)) },
     ];
     const side = hole ? recorded((lay) => sideLines(lay, hole, card, n.outsetL, w.pale)) : null;
-    // Asked of both before either is laid: a mark is laid one way whole.
-    if ((!side || side.every((l) => l.piece)) && fadedLine(own(share.length > 0 ? [...all, ...share] : all), band, lines, ask)) {
+    const caps = broken && card.kind === 'round' ? recorded((lay) => rimCaps(lay, card, n.outsetL, w.dark + w.pale, broken)) : null;
+    // Asked of all before any is laid: a mark is laid one way whole.
+    if ((!side || side.every((l) => l.piece)) && (!caps || caps.every((l) => l.piece)) && fadedLine(own(cuts), band, lines, ask)) {
+      if (caps) fadedLine(own(cuts), caps, [{ colour: n.edge, laid: caps }], ask);
       if (side) fadedLine(own(walls), side, [{ colour: STRIP.line, laid: side }], ask);
       return;
     }
@@ -1403,7 +1571,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
       const cut = by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
       return step.strength < 1 ? faint(cut, step.strength) : cut;
     };
-    edgeLines(card, less(share.length > 0 ? [...all, ...share] : all), n, w, accent);
+    edgeLines(card, less(cuts), n, w, accent, broken);
     if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
   }
 }
@@ -1435,7 +1603,7 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  * with another effect (none: a Dead Fuse, a rally; slow until its maker writes its look), which hurts no
  * rider, wears the look `neutral` and is its footprint's rim in separated neutral pieces, or, where its
  * footprint's word names one (the contract's R71: spark, aura, spot, bracket; the item's `mark`), that
- * family's own form.
+ * family's own form; an aura that says which it is (AURA_WORDS) wears its own form of the aura's.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
   warningOf(it, sink, FADE.inGame);
@@ -1499,9 +1667,12 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     }
     const form = formOf(it, card);
     // The aura's pale inside is a word of its own in the data's picks (numbers.ts, PICK 33); every other form's is the cue's off-white.
+    // Of the auras that say which they are, the howl's and the toll's are words of their own (PICK 86 (a)).
+    const aura = isAura(form);
+    const pale = it.look === SOLID_LOOK ? SOLID.tan : form === 'aura.howl' ? NEUTRAL.auraHowl : form === 'aura.toll' ? NEUTRAL.auraToll : aura ? NEUTRAL.aura : NEUTRAL.inner;
     // A neutral patch in its harmless fade (numbers.ts, FADE): the key of this tick, where the keys are asked.
     const key = fade && it.look === NEUTRAL_LOOK ? fadeKeyOf(it, sink.now) : -1;
-    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : form === 'aura' ? NEUTRAL.aura : NEUTRAL.inner, form, it.t, it.form === 'live', form === 'aura' ? auraClear(it) : 0, key);
+    brokenMark(card, into, pale, form, it.t, it.form === 'live', aura ? auraClear(it) : 0, key);
     return;
   }
   dangerOf(it, sink);
@@ -1565,6 +1736,28 @@ function cueLozenge(c: CueLine, x: number, y: number, a: number, from: number, t
   lay(c.inner, q - (c.dark * side) / half, half - (c.dark * side) / q);
 }
 
+/**
+ * A fang of a cue on the bearing `a` about x, y (numbers.ts, AURA_HOWL): a pointed tooth, the two ends of its
+ * base on the radius `rim`, `half` to each side of the bearing, its point at the radius `tip` toward the
+ * middle: the graphite one, and the inner one a dark edge within it on each of its three sides (none where
+ * the tooth is too small to hold it).
+ */
+function cueFang(c: CueLine, x: number, y: number, a: number, rim: number, tip: number, half: number): void {
+  if (!(half > 0) || !(rim > half)) return;
+  const base = Math.sqrt(rim * rim - half * half);
+  const high = base - tip;
+  if (!(high > 0)) return;
+  const ux = Math.cos(a);
+  const uy = Math.sin(a);
+  c.outer('tri', x + ux * (base - high / 2), y + uy * (base - high / 2), high, half * 2, a + Math.PI);
+  // The same tooth drawn in by the dark edge at right angles to each side: the share of it about the middle
+  // of the circle that touches its three sides.
+  const k = 1 - (c.dark * (half + Math.hypot(half, high))) / (half * high);
+  if (!(k > 0)) return;
+  const within = base - c.dark;
+  c.inner('tri', x + ux * (within - (k * high) / 2), y + uy * (within - (k * high) / 2), k * high, k * half * 2, a + Math.PI);
+}
+
 /** A piece of a cue's line on a circle, its middle at the radius `r`. */
 function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: number, core = true): void {
   if (!(r > 0)) return;
@@ -1624,6 +1817,9 @@ function fadeKey(card: { readonly x: number; readonly y: number; readonly r: num
  *     ("expands with notched shield-rim ticks"), whole in the strike. Where the item says the radius its
  *     line begins clear of (`clear`; auraClear), the rim begins that and the line's breadth out, so that
  *     no part of the line lies under the small bar of the body it stands about.
+ *     An aura that says which it is (AURA_WORDS; numbers.ts, PICK 86) keeps that run and that clear radius;
+ *     `aura.howl` adds a fang in each notch, `aura.toll` is the aura's own form, `aura.sun` is rays alone,
+ *     `aura.chime` straight dashes on the sides of an octagon.
  *   - `spot` on a whole circle (ENEMIES-behaviours.md l.367, l.378; numbers.ts, SPOT): the cue's three arcs,
  *     turning and drawing in over the tell ("broken rings rotate toward the centres").
  * `t` is the share of the tell gone and `live` the strike, as the item says them: no clock of the painter's.
@@ -1683,19 +1879,56 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
     }
     return;
   }
-  if (whole && form === 'aura') {
+  if (whole && isAura(form)) {
     // Where the rim begins: a share of its radius, or, where the item says the radius the whole line stands
     // clear of when it begins (`clear`, auraClear), that and the line's own breadth if that is farther out;
     // never past its radius. From there it runs out by the same share of the way on every step of the tell.
+    // An aura that says which it is (numbers.ts, PICK 86) begins as far out as its own innermost paint needs
+    // to stand clear: a fang's or a ray's point, the middle of a straight dash's inner edge.
     const before = card.r * AURA.from;
     const told = clear > 0 ? line(Math.max(before, clear)) : null;
-    const from = told ? Math.min(card.r, Math.max(before, clear + told.wide)) : before;
+    const corner = Math.PI / AURA_CHIME.sides;
+    const needs = !told ? 0
+      : form === 'aura.sun' ? clear / (1 - AURA_SUN.long)
+        : form === 'aura.chime' ? (clear + told.wide) / Math.cos(corner)
+          : form === 'aura.howl' ? Math.max(clear + told.wide, clear / (1 - AURA_HOWL.fang))
+            : clear + told.wide;
+    const from = told ? Math.min(card.r, Math.max(before, needs)) : before;
     const r = from + (card.r - from) * run;
     const c = line(r);
     if (!c) return;
+    if (form === 'aura.sun') {
+      // The sunburst (ENEMIES-elites.md l.273): rays alone, long and short by turns, each outer point on the rim;
+      // none reaches in past the radius told.
+      const lap = lapOf(sink);
+      for (let i = 0; i < AURA_SUN.rays; i++) {
+        const inner = Math.max(r * (1 - (i % 2 === 0 ? AURA_SUN.long : AURA_SUN.short)), clear);
+        if (r - inner > c.dark * 2) cueLozenge(c, card.x, card.y, (TURN * i) / AURA_SUN.rays, inner, r, (c.wide * AURA_SUN.broad) / 2, lap);
+      }
+      return;
+    }
+    if (form === 'aura.chime') {
+      // The octagon (l.552): a straight dash on the middle of each side, the side's outer edge its own; the
+      // corners, which lie on the rim, are bare.
+      const middle = r * Math.cos(corner) - c.wide / 2;
+      const half = r * Math.sin(corner) * AURA_CHIME.along;
+      for (let i = 0; i < AURA_CHIME.sides; i++) {
+        const a = (TURN * i) / AURA_CHIME.sides;
+        cuePiece(c, card.x + Math.cos(a) * middle, card.y + Math.sin(a) * middle, -Math.sin(a), Math.cos(a), -half, half, 0);
+      }
+      return;
+    }
     for (let i = 0; i < AURA.segments; i++) {
       const a = AURA.firstDeg * RAD + (TURN * i) / AURA.segments;
       cueArc(c, card.x, card.y, r - c.wide / 2, a, a + AURA.segmentDeg * RAD);
+    }
+    if (form === 'aura.howl') {
+      // The fangs (l.120): one in each bare notch, on its middle bearing, its base on the rim.
+      const notch = TURN / AURA.segments - AURA.segmentDeg * RAD;
+      for (let i = 0; i < AURA.segments; i++) {
+        const a = (AURA.firstDeg + AURA.segmentDeg) * RAD + notch / 2 + (TURN * i) / AURA.segments;
+        cueFang(c, card.x, card.y, a, r, Math.max(r * (1 - AURA_HOWL.fang), clear), (r * notch * AURA_HOWL.ofNotch) / 2);
+      }
     }
     return;
   }

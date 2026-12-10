@@ -40,6 +40,8 @@ const STAT_PLATE = 'plate.stat';
 const HALF_PT = 0.5;
 /** A quarter of a point: a box cut on half points stands in the middle of its plate to this. */
 const QUARTER_PT = 0.25;
+/** Half a pixel: the painter puts a word's canvas on a whole pixel, so the middle of its ink is within this of its box's. */
+const HALF_PX = 0.5;
 /** What a sum of the table's rounded lengths may add, in px: far under a pixel. */
 const HAIR_PX = 0.01;
 /** How many faults a red test shows of all it found. */
@@ -71,6 +73,12 @@ interface Read { file: string; text: string; plate: string; unit: number; offY: 
 interface Pair { file: string; text: string; unit: number; offX: number }
 const read: Read[] = [];
 const pairs: Pair[] = [];
+/** The marked words set in the middle across, each alone in its box. */
+const solo: Pair[] = [];
+/** The same of every other folder of the carried files: the screens outside a ride. */
+const others: Pair[] = [];
+/** The files that lay a stat's plate inside another element (the list that scrolls). */
+const deep = new Set<string>();
 const left: Record<Class, number> = { unseen: 0, dash: 0, lines: 0, edge: 0, top: 0, bare: 0, panel: 0, seat: 0, unmeasured: 0 };
 const seen = new Set<string>();
 
@@ -86,7 +94,11 @@ function inkDrawn(item: Word, el: LayoutElement): { y: number; height: number; a
   const caps = capsOf(item.sizePx, item.weight);
   if (measure === null || caps === null || item.unit === undefined) return null;
   const spacing = (item.tracking ?? 0) * item.sizePx;
-  const letters = measure(item.text, item.sizePx);
+  const advance = measure(item.text, item.sizePx);
+  // The canvas tells the GREATER of a word's advance and the width of its ink (PixiJS `CanvasTextMetrics._measureText`;
+  // MEASURED Dec 8, 2026 in the build's browser, "Off" of the heaviest weight at 64 px: advance 95.6 px, ink 98.8 px):
+  // a word whose last letter's ink hangs past its advance, further than its first letter's margin, is told by its ink.
+  const letters = advance + (of === null ? 0 : Math.max(0, -(of.left + of.right)));
   // Beside an icon the words are fitted in the room the icon and its gap leave (src/ui/paint.ts `beside`).
   const room = item.icon === undefined ? item.rect : wordsRoom(item.rect, { width: iconWidth(COMMITTED, item.icon.piece, item.icon.h), height: item.icon.h, gap: item.icon.gap, side: item.icon.side });
   const fit = Math.min(1, room.width > 0 ? room.width / Math.max(1, letters) : 1);
@@ -103,7 +115,9 @@ function inkDrawn(item: Word, el: LayoutElement): { y: number; height: number; a
     : item.icon !== undefined ? Math.round(item.rect.y + (item.rect.height - box.height * fit) / HALF - box.top * fit)
     : placed.y;
   const base = y + Math.round(row) * fit;
-  return { y: base - caps * fit, height: caps * fit, across: of === null || item.icon !== undefined ? null : { x: placed.x + of.left * fit, width: (letters - spacing - of.left - of.right) * fit } };
+  // Across: the painter's own sum of where a word alone is put (src/ui/paint.ts `wordSpot`).
+  const spot = paint.wordSpot({ ...item, rect: room }, item.text, letters, spacing, box, fit, true, false);
+  return { y: base - caps * fit, height: caps * fit, across: of === null || item.icon !== undefined ? null : { x: spot.x + of.left * fit, width: (advance - spacing - of.left - of.right) * fit } };
 }
 
 beforeAll(async () => {
@@ -137,6 +151,8 @@ beforeAll(async () => {
         const drawn = inkDrawn(item, el);
         if (drawn === null) { left.unmeasured += 1; continue; }
         if (drawn.across !== null) across.set(k, drawn.across);
+        // A word the composer marks, set in the middle across, with no icon beside it: its ink against its own box.
+        if (drawn.across !== null && item.caps === true && item.align === 'center') solo.push({ file: `${folder}/${name}`, text: item.text, unit: item.unit!, offX: drawn.across.x + drawn.across.width / HALF - midX(item.rect) });
         if (!/[\p{L}\p{N}]/u.test(item.text)) { left.dash += 1; continue; }
         if (item.valign !== 'middle') { left.edge += 1; continue; }
         if (item.icon?.side === 'top') { left.top += 1; continue; }
@@ -163,11 +179,13 @@ beforeAll(async () => {
       }
       if (!STAT_FOLDERS.includes(folder)) continue;
       // A stat's plate holds its icon, its rule, then its label and its figure. The room right of the icon: from the last thing drawn before the words to the plate's inner right edge.
-      for (const el of file.elements) {
+      // AT ANY DEPTH: where the results do not fit their window the files lay the stats' plates inside the list that scrolls (seven files at Text 125 and 150 on the phones).
+      for (const el of flat) {
         const kids = (el as { children?: LayoutElement[] }).children ?? [];
         if (el.part !== STAT_PLATE || !kids.some((kid) => kid.icon !== undefined && kid.text_key === undefined && (kid as { text?: unknown }).text === undefined)) continue;
         const mine = kids.map((kid) => where.get(kid)).filter((k): k is number => k !== undefined && across.has(k));
         if (mine.length === 0) continue;
+        if (!file.elements.includes(el)) deep.add(`${folder}/${name}`);
         const first = Math.min(...mine);
         const centre = { x: midX(items[first]!.rect), y: midY(items[first]!.rect) };
         let p = -1;
@@ -185,6 +203,37 @@ beforeAll(async () => {
         const end = right(plate.rect) - clear.right;
         pairs.push({ file: `${folder}/${name}`, text: mine.map((k) => (items[k] as Word).text).join(' '), unit: (items[first] as Word).unit!, offX: (from + to) / HALF - (start + end) / HALF });
       }
+    }
+  }
+  // ACROSS, EVERY OTHER FOLDER OF THE CARRIED FILES: the rule of the lead of Dec 8, 2026, 10:46 PM MT is whole ("every
+  // one-line word the composer marks is set across by its ink"), so the words of every screen are read, not the
+  // thirteen folders of a ride alone. Only the across is asked of them here.
+  for (const folder of readdirSync(new URL('../../src/ui/layouts/', import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory() && !FOLDERS.includes(d.name)).map((d) => d.name).sort()) {
+    const at = new URL(`../../src/ui/layouts/${folder}/`, import.meta.url);
+    for (const name of readdirSync(at).filter((n) => n.endsWith('.json')).sort()) {
+      const file = JSON.parse(readFileSync(new URL(name, at), 'utf8')) as LayoutFile;
+      const items: Item[] = composed(file);
+      const used = new Set<number>();
+      const walk = (es: readonly LayoutElement[]): void => {
+        for (const el of es) {
+          const literal = (el as { text?: unknown }).text;
+          if ((el.text_key !== undefined || typeof literal === 'string') && el.hidden !== true) {
+            const text = el.text_key !== undefined ? words(el.text_key, el.vars) : String(literal);
+            const k = items.findIndex((item, i) => !used.has(i) && item.kind === 'text' && (item.text === text || item.text === text.toUpperCase()));
+            if (k >= 0) {
+              used.add(k);
+              const item = items[k] as Word;
+              let lines: string[];
+              try { lines = linesOf(item, el, file); } catch { lines = [item.text]; }
+              const drawn = lines.length > 1 ? null : inkDrawn(item, el);
+              if (drawn !== null && drawn.across !== null && item.caps === true && item.align === 'center') others.push({ file: `${folder}/${name}`, text: item.text, unit: item.unit!, offX: drawn.across.x + drawn.across.width / HALF - midX(item.rect) });
+            }
+          }
+          const kids = (el as { children?: LayoutElement[] }).children;
+          if (Array.isArray(kids)) walk(kids);
+        }
+      };
+      walk(file.elements);
     }
   }
 }, INK_MS);
@@ -220,8 +269,31 @@ describe('a word in the middle of its plate stands there by its ink', () => {
   }, INK_MS);
 
   it('across: on a stat\'s plate the label and the figure stand, as one, in the middle of the room right of the icon, within half a point', () => {
+    expect(deep.size).toBeGreaterThan(0);
+    expect(pairs.some((r) => deep.has(r.file))).toBe(true);
     const faults = pairs.filter((r) => Math.abs(r.offX) > HALF_PT * r.unit + HAIR_PX).sort((a, b) => Math.abs(b.offX / b.unit) - Math.abs(a.offX / a.unit))
       .map((r) => `${r.file}: "${r.text}": ${pt(r.offX, r.unit)} off the middle`);
+    expect(told(faults)).toEqual(told([]));
+  }, INK_MS);
+
+  // ACROSS, THE TWIN OF THE CAPITALS (the rule of Dec 7, 2026, 1:00 PM MT: "up and down and across"): the painter set a
+  // marked word across by its letters, the letter spacing after its last letter counted, so its ink stood left of the
+  // middle of its box, the more the larger the word (MEASURED on the built page Dec 8, 2026: 2.5 px, the gold button's
+  // word of Title and Credits on the upright phone). A word's box is the room the composer gives it (`capRooms`).
+  it('across: the middle of the ink of a marked one-line word, set in the middle with no icon beside it, is within half a pixel of the middle of its box', () => {
+    expect(solo.length).toBeGreaterThan(FOLDERS.length * seen.size);
+    const faults = solo.filter((r) => Math.abs(r.offX) > HALF_PX + HAIR_PX).sort((a, b) => Math.abs(b.offX) - Math.abs(a.offX))
+      .map((r) => `${r.file}: "${r.text}": ${r.offX.toFixed(2)} px off the middle`);
+    console.log(`ink-middle: ${solo.length} marked words of one line set in the middle across, ${faults.length} with the ink's middle more than half a pixel off their box's`);
+    expect(told(faults)).toEqual(told([]));
+  }, INK_MS);
+
+  it('across, on every other screen: the same of every marked one-line word of the carried files outside the thirteen folders', () => {
+    expect(new Set(others.map((r) => r.file.split('/')[0])).size).toBeGreaterThan(FOLDERS.length);
+    expect(others.length).toBeGreaterThan(solo.length);
+    const faults = others.filter((r) => Math.abs(r.offX) > HALF_PX + HAIR_PX).sort((a, b) => Math.abs(b.offX) - Math.abs(a.offX))
+      .map((r) => `${r.file}: "${r.text}": ${r.offX.toFixed(2)} px off the middle`);
+    console.log(`ink-middle: ${others.length} marked words of one line set in the middle across on the screens outside a ride, ${faults.length} with the ink's middle more than half a pixel off their box's`);
     expect(told(faults)).toEqual(told([]));
   }, INK_MS);
 });
