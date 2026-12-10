@@ -87,6 +87,7 @@ import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/p
 import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { standInRoads } from './stand-in-roads.mjs';
+import { familyLine, openedAs } from './window-opened.mjs';
 import { windowsAsked } from './window-asked.mjs';
 
 // The check's own numbers (none of the game's). The slowed network: bytes a second down and up, and the
@@ -145,7 +146,9 @@ try {
   const ofMenus = (address) => { const path = decodeURIComponent(new URL(address).pathname); return menus.some((r) => path.endsWith(`/${r.file}`)); };
 
   for (const [name, win] of menus.length > 0 && menusOwn.length > 0 ? windows : []) {
-    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    // The window as its device opens it (tests/doorways/window-opened.mjs, row O2087): by its px alone, at the
+    // address alone, the page lays the computer's family in the iPad's and the phones' windows.
+    const context = await browser.newContext(openedAs(name).context);
     await context.addInitScript(TALLY_SCRIPT);
     const page = await context.newPage();
     const wire = await context.newCDPSession(page);
@@ -199,6 +202,7 @@ try {
       return null;
     }, { own: menusOwn, landOwn });
     if (begun !== null) { say(false, `${name}: the page did not come up: ${begun}`); await context.close(); continue; }
+    { const line = familyLine(name, await page.evaluate(() => { try { return window.game.layout().family; } catch { return null; } })); say(line.ok, line.text); }
 
     // A wait: the asking (it answers how far the condition is, 0 when it holds) is made again after a rest. It
     // is given up only when an asking begun after the far limit came no nearer than the one before it.

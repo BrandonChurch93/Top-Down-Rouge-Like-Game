@@ -29,6 +29,15 @@
 //     Main menu laid with its controls;
 //   - whether any painted frame of the way back showed the menu with fewer of the menus' pictures than it holds
 //     when it stands (an empty menu), by the sizes no other picture has, as tests/doorways/stand-in-check.mjs.
+//     THE FIRST ROW LAID ON THE MENU IS SAID APART, and is no painted frame of it: this measure's watching is
+//     begun before the page's own loop, so a row is read BEFORE its frame is painted, and the menu's pictures
+//     are made at its first painting. MEASURED Dec 9, 2026, 11:28:59 to 11:29:56 PM MT, the wide window, by the
+//     browser's own cast of what it shows (a probe, in no commit): the row that first says the menu is laid
+//     held 1 of its 8 pictures; the picture shown for it was still the frame before (the End the run panel),
+//     and the next picture shown was the menu whole. No picture of the menu short of its pictures was shown.
+//     And the menu is taken as standing when two rows laid on it, a rest apart, count the same (it was the
+//     last row after a fixed wait: MEASURED the same night, a row read 1 and 0 of the menu's pictures as
+//     "what it stands with" where the frames of a software card come over half a second apart).
 // `frames=<ms>` (the lead's order of Dec 6, 2026, 12:29 PM MT: "the frames of the first 15 seconds of a ride on
 // the slow and on the fast line, with and without the asking (the count of frames over 33 thousandths of a
 // second and the longest frame), so that the asking is shown to cost the ride nothing"): the page's painted
@@ -55,6 +64,7 @@ import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/p
 import { END_ROAD, FALL_BACK, MENU, PAUSE } from './end-road.mjs';
 import { ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { familyLine, openedAs } from './window-opened.mjs';
 
 const arg = (name, fallback = null) => process.argv.find((a) => a.startsWith(`${name}=`))?.slice(name.length + 1) ?? fallback;
 const dir = resolve(arg('dist', at('dist')));
@@ -73,6 +83,8 @@ const FRAMES_REST_MS = 1000;
 const RIDDEN_MS = Math.max(Number(arg('ridden', '2000')), FRAMES_MS > 0 ? FRAMES_MS + FRAMES_REST_MS : 0);
 const SIZE = arg('size');
 const SETTLE_MS = 1500;
+// The rest between the two rows by which the menu is taken as standing. The measure's own.
+const STANDS_REST_MS = 1000;
 const AGAIN_MS = 2000;
 const BYTES_A_MB = 1000000;
 const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
@@ -150,11 +162,15 @@ const [TITLE_RIDE, [[RESULT, WAY_BACK]]] = ['menu.title.ride', FALL_BACK];
 const { browser, version, drawing } = await launch({});
 console.log(`ride-first: ${TAG}: Chromium ${version}, ${drawing}; the line ${RATE} bytes a second, the answers kept by the browser; RIDE pressed ${READ_MS} ms after the Title stood; ${menus.length} files of the ${MENUS} in the ledger`);
 const windows = Object.entries(config().windows).filter(([name, w]) => typeof w === 'object' && (ONLY === null || ONLY.includes(name)));
-if (SIZE !== null) { const [width, height] = SIZE.split('x').map(Number); windows.push([`small ${SIZE}`, { width, height }]); }
+if (SIZE !== null) { const [width, height] = SIZE.split('x').map(Number); windows.push([`small ${SIZE}`, { width, height, small: true }]); }
 const table = [];
 try {
   for (const [name, win] of windows) {
-    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    // A judged window as its device opens it (tests/doorways/window-opened.mjs, row O2087); the small window of `size=` is
+    // opened by its px, one px a point, no touch, as it always was, and the family the page lays in it is said.
+    const device = win.small === true ? null : openedAs(name);
+    const context = device !== null ? await browser.newContext(device.context)
+      : await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 }); // not a judged window
     await context.addInitScript(TALLY_SCRIPT);
     await context.addInitScript(BITMAPS_SCRIPT);
     const page = await context.newPage();
@@ -182,6 +198,8 @@ try {
       return { at: Date.now() };
     }, { patience: PATIENCE_MS, own: menusOwn, lands: landOwn }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 200) }));
     if (stood.fault) { console.log(`ride-first: ${TAG}: ${name}: the Title did not stand: ${stood.fault}; faults ${JSON.stringify(faults)}`); await context.close(); continue; }
+    const family = await page.evaluate(() => { try { return window.game.layout().family; } catch { return null; } });
+    console.log(`ride-first: ${TAG}: ${device !== null ? familyLine(name, family).text : `${name}: no judged window; the page lays the family ${family}`}`);
 
     // A press as a player makes it: the pointer on the control's box, when the screen laid holds it live. Answers the time of the press, or null.
     const boxOf = (id) => page.evaluate((c) => {
@@ -297,6 +315,14 @@ try {
     if (menu !== null && SHOT !== null) await page.screenshot({ path: join(SHOT, `${TAG}--${RATE}--${name}--the-menu-laid.png`) }).catch(() => undefined);
     if (menu === null) { const stands = await page.evaluate(() => { const g = window.game; const s = g.state(); return `${g.laid ? g.laid() : g.screen().id} is laid, step ${s === null ? '-' : s.clock.tick}, the controls ${g.controls().filter((k) => k.enabled).map((k) => k.id).slice(0, 8).join(', ')}`; }).catch((e) => String(e.message ?? e).slice(0, 120)); console.log(`ride-first: ${TAG}: ${name}: the road was not walked to the ${MENU} (the ride left: ${walked}, the ${RESULT} screen: ${result !== null}, its way back pressed: ${back !== null}; ${stands}); faults ${JSON.stringify(faults)}`); await context.close(); continue; }
     await page.waitForTimeout(SETTLE_MS);
+    // The menu stands: two rows laid on it, read a rest apart, count the same of the menus' pictures.
+    if (menu !== null) await wait(async ({ id, rest }) => {
+      const rows = window.__rideFirst.rows; const a = rows.at(-1);
+      if (!a || !String(a.laid).startsWith(`${id}/`)) return null;
+      await new Promise((done) => setTimeout(done, rest));
+      const b = rows.at(-1);
+      return b !== a && b.menus === a.menus && String(b.laid).startsWith(`${id}/`) ? true : null;
+    }, { id: MENU, rest: STANDS_REST_MS });
 
     const seen = await page.evaluate(() => window.__rideFirst);
     const frames = seen.rows;
@@ -313,7 +339,10 @@ try {
     const inRide = menusFiles.filter((r) => r.asked > step && r.asked < ended);
     // The menu when it stands: the menus' own pictures of the last frames; a frame of the way back laid on the menu with fewer is an empty menu.
     const stands = frames.at(-1).menus;
-    const empty = frames.filter((r) => r.t > back && r.laid.startsWith(`${MENU}/`) && r.menus < stands);
+    const laidOn = frames.filter((r) => r.t > back && r.laid.startsWith(`${MENU}/`));
+    // The first row laid on the menu is read before its frame is painted (the header): it is said apart.
+    const empty = laidOn.slice(1).filter((r) => r.menus < stands);
+    const firstRow = laidOn.length > 0 ? laidOn[0].menus : null;
     const together = frames.filter((r) => r.t > pressed && r.menus > 0 && r.land > 0);
     const line = {
       tag: TAG, rate: RATE, window: name, readMs: READ_MS, titleMs: stood.at - from, rideMs: step - pressed,
@@ -321,13 +350,13 @@ try {
       menusByPress: came(0, pressed).length, menusInWait: came(pressed, step).length, menusInWaitBytes: sum(came(pressed, step)), menusAskedInRide: inRide.length,
       menusFromEnd: fromEnd.length, menusFromEndBytes: sum(fromEnd), endToLastByteMs: Number.isFinite(lastByte) ? lastByte - ended : null,
       endToResultMs: result === null ? null : result - ended, resultToPressMs: result === null ? null : back - result, pressToMenuMs: menu - back, endToMenuMs: menu - ended,
-      emptyMenuFrames: empty.length, menusStand: stands, framesWithMenusAndLand: together.length, frames: frames.length, faults: faults.length,
+      emptyMenuFrames: empty.length, menuFirstRow: firstRow, menusStand: stands, framesWithMenusAndLand: together.length, frames: frames.length, faults: faults.length,
     };
     if (framesLine !== null) Object.assign(line, framesLine);
     table.push(line);
     console.log(`ride-first: ${TAG}: ${name}: the Title stood after ${line.titleMs} ms; RIDE to the first step ${line.rideMs} ms (files of the ${MENUS} come by the press ${line.menusByPress}, in the wait ${line.menusInWait}, ${line.menusInWaitBytes} B; asked in the ride ${line.menusAskedInRide})`);
     console.log(`ride-first: ${TAG}: ${name}: the card held at most ${mb(line.cardPeak)} MB (${line.cardPeakAt}); the kit's pictures unpacked at most ${mb(line.bitmapsPeak)} MB (${line.bitmapsPeakAt}); the two in one frame at most ${mb(line.bothPeak)} MB (${line.bothPeakAt}); frames holding pictures of the ${MENUS} and a land's together after the press: ${line.framesWithMenusAndLand}`);
-    console.log(`ride-first: ${TAG}: ${name}: from the ride's end: ${line.menusFromEnd} files of the ${MENUS} asked, ${line.menusFromEndBytes} B, the last byte ${line.endToLastByteMs} ms after the end; ${result === null ? `no result screen stood (End the run leaves to the ${MENU}: its last press is the way back); the ${MENU} laid with its controls ${line.endToMenuMs} ms after the end` : `the result screen took a press ${line.endToResultMs} ms after the end; its way back pressed ${line.resultToPressMs} ms later; the ${MENU} laid with its controls ${line.pressToMenuMs} ms after that press (${line.endToMenuMs} ms after the end)`}; frames of the way back laid on the ${MENU} with fewer of its pictures than it stands with (${line.menusStand}): ${line.emptyMenuFrames}; page faults ${line.faults}`);
+    console.log(`ride-first: ${TAG}: ${name}: from the ride's end: ${line.menusFromEnd} files of the ${MENUS} asked, ${line.menusFromEndBytes} B, the last byte ${line.endToLastByteMs} ms after the end; ${result === null ? `no result screen stood (End the run leaves to the ${MENU}: its last press is the way back); the ${MENU} laid with its controls ${line.endToMenuMs} ms after the end` : `the result screen took a press ${line.endToResultMs} ms after the end; its way back pressed ${line.resultToPressMs} ms later; the ${MENU} laid with its controls ${line.pressToMenuMs} ms after that press (${line.endToMenuMs} ms after the end)`}; frames of the way back laid on the ${MENU} with fewer of its pictures than it stands with (${line.menusStand}): ${line.emptyMenuFrames} after its first row (that row, read before its frame is painted, held ${line.menuFirstRow}); page faults ${line.faults}`);
     await context.close();
   }
 } finally {
