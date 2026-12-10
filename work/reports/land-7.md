@@ -3,6 +3,27 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 29: MAIN 57b00891 (THE THIRD ROUND, LANDED) UNDER MY LINE BY ONE MERGE (Dec 10, 2026; written 7:43 AM MT, the clock read)
+
+The lead's cm168 (5:43 AM MT): "MAIN IS NOW 57b00891ece29f0883179de1aeb3f2093a1a3a6c ... Your next ONE head stands
+over this main by ONE merge of main, never a rebase, never force". The merge is
+3e631f868d57c7142d0d3a3b51e9bc9cf106b03e (main fetched by its full sha, 4,649 MB free before). No file of Land 7 is
+written by this section's head but this record; the head's other piece is the sound's (SOUND 50,
+work/reports/core_math_builder.md). `src/data/MANIFEST.json` is the blob main holds; no stored ride moved.
+
+MEASURED:
+- The merge: two clashes, neither in a file of mine (tests/tools/skips.list.ts, work/reports/enemies_builder.md), both
+  closed as main holds the file. No file of tests/lands/la7 differs by name between my head before the merge and the
+  merged tree (git diff --name-only --no-renames 74a4df61 3e631f86): the line held already what the round landed.
+  `tests/lands/la7/huntsman-snap.test.ts` is one blob (a1325d2d) on the cure head 90b51248 of LAND-7 28, on main and
+  here: the round took the cure as handed.
+- On the merged tree, each run alone and niced, 6:52 to 7:02 AM MT: `npx tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest
+  run tests/lands/la7 tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 123.23 s; `node
+  tools/skips.mjs --check` exit 0 (149 places, 149 rows; no row of a file of tests/lands/la7); `npm run build` exit 0.
+
+NOT RUN: the whole npm test (the lead's rule). PICKS: none new. Rows for the keeper: none of the land's from this
+section.
+
 ## LAND-7 28: A SNAP CUT BY THE BOSS'S WARNING, A CURE OVER THE JOIN OF T63 (Dec 10, 2026; written 2:56 AM MT, the clock read)
 
 The lead's cm7r165 (2:30 AM MT) and the landing builder's mail (2:33 AM MT): on the trial head of the third round,
