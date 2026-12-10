@@ -176,10 +176,11 @@ export interface Drawn { id: string; role?: string }
 /**
  * The role of a control among those the page drew, by the id it is pressed by (a stepper's arrow by its own):
  * what the player pressed on, a binder's control and a dead one too. Null where none of that id is drawn, or
- * the composer told no role of it: a press on nothing sounds nothing.
+ * the composer told no role of it (none, or an empty one): a press on nothing sounds nothing.
  */
 export function roleAmong(controls: readonly Drawn[], control: string): string | null {
-  return controls.find((drawn) => drawn.id === control)?.role ?? null;
+  const role = controls.find((drawn) => drawn.id === control)?.role;
+  return role === undefined || role === '' ? null : role;
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
