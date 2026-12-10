@@ -47,6 +47,8 @@ import type { Core } from './core';
 import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
+import { listBoxes } from './list-boxes';
+import type { ListBox } from './list-boxes';
 import { frameClock, onePicture } from './frame-clock';
 import { aheadFile, createHandAhead } from './hand-ahead';
 import { restNow } from './rest-word';
@@ -126,6 +128,14 @@ export interface AppGame extends Game {
    * (tests/app/way-back-check.mjs): it reads what is laid, lays nothing and changes nothing.
    */
   drawn(part: string): { y: number; alpha: number }[];
+  /**
+   * The lists of the screen laid, each by its name and its box in the canvas's pixels, as `controls()` gives a
+   * control's: the windows that move under a wheel or a drag, with how far each can move and has
+   * (src/app/list-boxes.ts). A door for the tools (the lead's order O2251, asked by the capture's builder: his
+   * hand turns the wheel over the list and not at the window's middle): it changes nothing. None while the
+   * screen showing waits for its file or its pictures.
+   */
+  lists(): ListBox[];
   /**
    * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
    * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
@@ -2035,6 +2045,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
+    lists() { refresh(); return stale ? [] : listBoxes(composed); },
     capsShown() {
       refresh();
       if (composed === null) return [];
