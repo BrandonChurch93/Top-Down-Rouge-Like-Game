@@ -1,5 +1,72 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 125: A MOVER. A GIANT'S ENTRY MARKS STAND WHERE A HELPER CAN STAND (A SEAM OF THE KEEPER'S O2753)
+
+WRITTEN 2:07 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-giant-marks, this
+record's commit over b0fa777f0 (GREEN) over 4e42f15f9 (RED) over my ONE head agent/boss-39 3408e8285, which
+it does not move. A MOVER of stored rides, beyond the box. Never rebased, never forced. It rides only on the
+lead's word (the lead's bb41, 1:31 PM: "Take your next row by your own order").
+
+- THE FAULT, named to me by the roles' builder (1:26 PM, READ by him, beside his cure of the keeper's O2753):
+  a giant's Warcry Rally laid its six marks at even steps of the ring wall and asked the field nothing
+  (src/sim/boss/index.ts, startTell, the case 'warcry'). A mark was told on a solid, and the helper was born
+  at the field's nearest free place beside it.
+- MEASURED on 3408e8285, the real loop, every fight of a Swarmer's giant in the data (LA1.1, LA2.2, LA3.1,
+  LA4.2, LA5.1, LA6.2, LA7.1, LA8.4), both bed seeds, 7 calls a ride: 8 rides of 16 red, 34 lines. The
+  field moved a told mark 0.02 to 0.78 L; a helper was born 0.08 to 0.78 L off its told mark in LA3.1,
+  LA5.1, LA6.2 and LA8.4. Named to the lead at 1:37 PM. NOT MEASURED: whether a rider sees it at play size.
+- THE FAILING TEST FIRST: tests/sim/boss/giant-marks-free.test.ts, a new file, in the form of the roles'
+  builder's tests/sim/boss/warlord-marks-free.test.ts. Clauses 1 and 2 on the boss's fixture with one round
+  post; clause 3 the ridden game above. RED 4e42f15f9: 10 failed, 9 passed. GREEN b0fa777f0: 19 passed.
+- THE CURE, src/sim/boss/index.ts alone: `callMarks` and `calledRadius`; the case 'warcry' asks them. The
+  first import of `namedOrNull` from ./role (the roles' builder's file, read, not written).
+- MY PICK, a working pick (the roles' builder's of O2753, taken by his word; ENEMIES-bosses.md l.628 and
+  l.108 name no rule for a solid on a mark's point; ENEMIES-behaviours.md l.29 "Skip blocked or unsafe
+  points"): a mark whose point is no free place for the body of the regular the giant calls walks round the
+  wall inside its own share, that body's radius of wall at a step, to the first free point; with none in
+  its share it is left out and the call brings one helper fewer. A mark on a free point stands where it
+  always stood. TO UNDO: lay every mark on its point again (one loop in `callMarks`).
+- ANOTHER FORM, NOT BUILT, the lead's to pick if the cost below is too high: tell the mark where the helper
+  is born today (the field's free place of the point). No body moves and the rides' ends stand; the mark
+  may stand up to 0.78 L off the wall, which departs from l.628 "six points of the ring wall".
+- WHAT MOVES, MEASURED 1:48 to 2:05 PM by `node tools/replay.mjs`, plain, all 23 stored rides, against the
+  record of the box of 10:34 AM (J 124): 14 of 23 equal, as under the box. FOUR MOVE BY THIS CURE:
+  - judged/la1-1-none-seed-20261203-wide.json: equal under the box; now unequal at checkpoint 56 of 119,
+    and NO END is reached (stored: a clear at tick 38440). config/showcase.json names this ride.
+  - judged/la1-1-none-seed-20261202-phone-sideways.json: checkpoint 46 of 122 (the box: 119); THE END
+    DIFFERS, a death at tick 32841 (stored: a clear at tick 48070).
+  - judged/la1-1-none-seed-20261202-phone-upright.json: checkpoint 44 of 114 (the box: 52); THE END
+    DIFFERS, a death at tick 29989 (stored: a clear at tick 46581).
+  - replays/la1-1-none-seed-0.json: checkpoint 52 of 115 (the box: 113); it ends the same.
+  The other five of the box's eight show the same first checkpoint and the same end hash as under the box.
+  No ride is changed by my hand. The tests that read a stored ride were not run: they are red where they
+  read one of the nine until it is stored anew.
+- RUNS, niced, one at a time, each log ending `ENDED <exit>` (/tmp/q18): gm-red.log (10 failed, 9 passed),
+  gm-green.log (19 passed), gm-set.log (44 files near the call, the marks and the giants, with
+  tests/engine-math.test.ts: 749 passed, 1 expected fail, 43 skipped, exit 0), gm-tsc.log (0), gm-pv.log
+  (plan-values 0), gm-skips.log (skips 0), gm-replay.log and gm-replay.json. The whole `npm test` was not run.
+- NO TEST OF ANOTHER HAND IS CHANGED. No number of the game is typed in the new test.
+- NOT MEASURED: the roles' fixtures and rides (bombardier, warlord, skylord, runner, lords), which do not
+  play the giant's call; tests/world and the page.
+
+### THE STRETCH BEFORE IT, 12:34 TO 1:37 PM: TWO FAILING TESTS ALONE, AND MY FAULTS
+
+- agent/boss_builder-hunt-lane-red 8685181da (over 3408e8285): tests/sim/boss/warlord-la2-lane-box.test.ts,
+  3 red. The Thane's Broken Hunt Count lane must be the contract's box (LA2 card l.140 to l.141). Of the
+  four lanes of the lead's bb37 (3), three swept discs stay (skylord-la6.ts Slab Shard, skylord-la2.ts
+  Bare-Wing Volley, warlord-la5.ts Platform Crew). The cure is the elites' builder's, agent/land-2-hunt-lane-box
+  86f48c7f1 (the lead's bb39), READ by me, not run.
+- agent/boss_builder-giant-death-red 84f83203f (over main 57b00891e): tests/sim/boss/giant-death-land-rule.test.ts,
+  1 red, 1 holding. A Giant Snow Stalker killed inside the tell of his Shatter Shards keeps them: MEASURED on
+  the giants' painter's ride LA5.2, seed 20261202, wide (the giant killed at tick 20559, the rays live 20579
+  to 20609). The lead's bb40 (1:16 PM) ruled it a FAULT and gave the cure to the lords' builder. Its commit
+  message names the enemies' builder for the cure: wrong, not amended.
+- O2664 and O2665: FINDINGS, no failing test owed (the lead's bb38).
+- MY FAULTS, each owned to the lead when it showed: two mails stamped with a clock I had not read; a false
+  line, "the box reaches farther at far corners", taken back; a slow first probe of the stored rides
+  (18 minutes, no fault found by it); the cure of the giant's death named to the wrong hand; one probe file
+  of mine removed by hand (`rm`), told to the prober at 1:17 PM.
+
 ## J 124: A RECORD ALONE. THE STORED RIDES OF replays/ AND judged/ THAT THE BOX MOVES, BY NAME (THE LEAD'S bb36)
 
 WRITTEN 11:57 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this record's commit
