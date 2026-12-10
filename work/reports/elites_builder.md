@@ -2,6 +2,25 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 58, fourth: the folder at both views on the head; the lead's word on the knight at the feet (11:00 PM MT Dec 9, clock read)
+
+No src and no test in this sha. On the tree of 227d9aa8, each run alone, niced:
+- tests/sim/enemies/elites at the data's own view (10:55 to 10:59 PM MT): 62 files, 62 passed; 2,791 tests:
+  2,790 passed, 0 failed, 1 skipped (the one of glamour-pair that stood before).
+- the same at 1.00 (the overlay on src/data/settings.json, the "field_zoom_start" block's raw and value,
+  committed nowhere, put back at 10:55:34 PM, git status clean after; 10:52 to 10:55 PM MT): 62 files, 62
+  passed; 2,789 tests: 2,788 passed, 0 failed, 1 skipped. The two tests fewer are of cards-window.test.ts
+  (1,579 tests at the data's view, 1,577 at 1.00: it makes its tests from the data's own view); every other
+  file holds the same count at both (MEASURED by the two logs' lines of files, compared).
+- tsc --noEmit exit 0 at 10:28 PM MT, on the three test files as they are committed (no src or test moved since).
+THE LEAD, 10:52 PM MT, on the knight at the feet (the entry below, point 2): "YES, your pick: one row to the
+keeper beside O2499 for the same play review, naming the Houndmaster with your measure ... and the plans
+lines. No cure: the game does what the plans lines say; whether a knight may stand inside the least reach of
+every card is the plans question and goes to Brandon with a recommendation." The row was asked of the keeper
+at 10:35 PM MT.
+NOT RUN: the whole npm test, npm run build, the bots, the stored rides, the lands other than Land 2 on this head
+(la3, la6, la7 were green on a3b7bec2; no src moved since).
+
 ## ELITES 58, third: the real loop's test red first, measured; two faults of my own stamps; a red file not mine; a mail kept (Dec 9, 2026, 10:38 PM MT, clock read)
 
 Over 62fce554 (the entry below). No src and no test in this sha.

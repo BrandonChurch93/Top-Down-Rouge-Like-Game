@@ -3,6 +3,34 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## Land 2 whole at a view of 1.00 (the overlay), green; two elites of Land 2 have no card for a knight at their feet (11:00 PM MT Dec 9, clock read)
+
+THE ORDER (the lead's ld2k, 10:00 PM MT): "Owed by your own list before that round: a bot ride or a real loop
+with one of the four, and Land 2 at a view of 1.00."
+THE OVERLAY: src/data/settings.json, the block "field_zoom_start", its raw "0.75" to "1.00" and its value 0.75
+to 1; committed nowhere; put back by git checkout at 10:55:34 PM MT, git status clean after (MEASURED).
+WHAT IT MOVES HERE, said plainly: the seventeen level files lay their rides at a view of 1 BY NAME (ZOOM_NONE,
+tests/lands/la2/ride.ts `startOf`), and the Stag's three do too, at both values; the overlay moves what
+reads the data's start: tests/lands/la2/finds-app-save.test.ts (the app's own start) and whatever the
+modules read of the setting themselves.
+MEASURED under the overlay, on the tree of 227d9aa8 (10:34 to 10:52 PM MT, each lane niced, the level files
+three at a time):
+- the 17 level files of tests/lands/la2: every one exit 0; 166 passed, 0 failed, no expected fail.
+- the five other files of tests/lands/la2 with tests/tools/skips.test.ts,
+  tests/sim/contract/writers-named.test.ts, tests/sim/enemies/plunderer.test.ts: 8 files, 48 passed, 2
+  expected fail (D8, row O2465; D9, row O2466), 0 failed.
+The same counts as at the data's own view on a3b7bec2 (the entry below).
+node tools/skips.mjs --check exit 0 (141 rows), 10:59 PM MT, at the data's own view.
+NOT RUN: the whole npm test; build; the bots; the stored rides on this tree; the 0.67 and 0.83 choices.
+
+FOUND BESIDE IT, the elites' own measure (work/reports/elites_builder.md, ELITES 58): of Land 2's two named
+elites, a knight kept at the feet meets NO card of either, by the plan's own lines: the Alpha Dire Wolf (row
+O2499) and the Elder Briar Witch (1.00 L of her, 2,472 ticks of the bed: game-plan/ENEMIES-elites.md l.140
+Crossed Hex-Wands "within 2.00 to 4.80 L"; l.151 Briar Ring Call needs a site "at least 1.50 L from rider").
+No cure (the lead, 10:52 PM MT: "No cure: the game does what the plans lines say; whether a knight may stand
+inside the least reach of every card is the plans question and goes to Brandon with a recommendation"); one
+row with the keeper beside O2499. On a ride of the real loop of Land 2 it is NOT measured.
+
 ## The enemies builder's Level 4 cure merged under the head; D2 is plain; Land 2 ridden whole on it (9:50 PM MT Dec 9, clock read)
 
 THE ORDER (the lead's ld2j, 8:59 PM MT): "tests/lands/la2/level-4-ride.test.ts still holds the expected fail
