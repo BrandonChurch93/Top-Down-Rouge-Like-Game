@@ -1006,6 +1006,12 @@ export class Shaped extends Container {
     this.by = new AlphaMask({ mask: shape });
     this.addEffect(this.by);
   }
+  /** The shape, out of this holder and no longer its mask: the well of a bar is kept (`ScreenPainter.wellOver`); the holder is then let go. */
+  release(): Container {
+    this.removeEffect(this.by);
+    this.removeChild(this.shape);
+    return this.shape;
+  }
 }
 
 /**
@@ -1598,6 +1604,18 @@ export class ScreenPainter {
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
   /**
+   * THE WELL OF A BAR IS PUT TOGETHER ONCE AND KEPT (row O1664 of work/OWED.md; tests/ui/bar-well-kept.test.ts,
+   * floor reader 4's red): the shapes of the wells of the screen that stands, each in its holder (`wellsOn`),
+   * and between a screen let go and the one laid after it the shapes taken out of their holders, by the well
+   * they are the shape of (`wellsIdle`: the register's laying of it, whole, so a well in another place or of
+   * another size is another well). A bar that stands in the screen laid after takes its own shape again
+   * (`wellOver`); a shape no bar took is let go (`drain`).
+   */
+  private wellsOn: Shaped[] = [];
+  private wellsIdle = new Map<string, Container[]>();
+  /** The well a kept shape is the shape of, and the picture it was made with: a picture loaded anew makes a new shape. */
+  private readonly wellOf = new WeakMap<Container, { key: string; texture: Texture }>();
+  /**
    * WHAT WAS MADE AHEAD OF A SCREEN (`ahead`): every word made then, on the stage or off it (`aheadWords`);
    * those of them that lie off the stage, by their label (`aheadIdle`); the fading grounds, by their keys of
    * `glows` (`aheadGlows`). While a screen is laid ahead the kit hears nothing of it (`quiet`).
@@ -1802,6 +1820,15 @@ export class ScreenPainter {
       if (child instanceof Faded || child instanceof Ended) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
       put(child);
     };
+    // The wells come out of their holders before the holders are let go with what they hold (O1664).
+    for (const holder of this.wellsOn) {
+      const shape = holder.release();
+      const key = this.wellOf.get(shape)!.key;
+      const idle = this.wellsIdle.get(key) ?? [];
+      idle.push(shape);
+      this.wellsIdle.set(key, idle);
+    }
+    this.wellsOn = [];
     for (const child of this.root.removeChildren()) free(child);
     this.holders = [];
     this.used.clear();
@@ -1905,7 +1932,9 @@ export class ScreenPainter {
       // multiplies the holder by the shape's alpha, so the two are made clear as one picture (a fill made clear
       // alone under a whole rim, or each made clear by itself, shows the track's dark row by the share it is clear).
       if (shape !== null && rim !== null) shape.alpha = item.alpha;
-      const inWell = shape !== null ? [new Shaped(shape, rim !== null ? [...made, rim.over()] : made)] : made;
+      const held = shape !== null ? new Shaped(shape, rim !== null ? [...made, rim.over()] : made) : null;
+      if (held !== null) this.wellsOn.push(held);
+      const inWell = held !== null ? [held] : made;
       const flipped = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
       const drawn = item.turn !== undefined ? [turned(item.about ?? { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 }, item.turn, flipped)] : flipped;
       if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
@@ -2212,6 +2241,9 @@ export class ScreenPainter {
       this.aheadIdle.set(label, kept);
     }
     this.pool.clear();
+    // A well no bar of the screen laid took again is let go (O1664: kept while its bar stands, no longer).
+    for (const list of this.wellsIdle.values()) for (const shape of list) shape.destroy({ children: true });
+    this.wellsIdle.clear();
     for (const [key, crop] of this.crops) {
       if (this.used.has(key)) continue;
       crop.destroy(false);
@@ -2233,8 +2265,19 @@ export class ScreenPainter {
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
     const rim = rimOf(this.kit.register, track.piece, on);
     if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
+    // The well this bar had in the screen let go, made with the picture that stands, is its well again (O1664).
+    const key = JSON.stringify(laid);
+    const idle = this.wellsIdle.get(key);
+    const at = idle?.findIndex((one) => this.wellOf.get(one)!.texture === texture) ?? -1;
+    if (idle !== undefined && at !== -1) {
+      const [kept] = idle.splice(at, 1);
+      // The strength a fill under a rim laid on it is the laying's, not the well's (`add`).
+      kept!.alpha = 1;
+      return kept!;
+    }
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
+    this.wellOf.set(shape, { key, texture });
     return shape;
   }
 
@@ -2706,6 +2749,8 @@ export class ScreenPainter {
     // A guest is its owner's: taken out before the root is let go with all it holds.
     for (const { layer } of this.guests.values()) layer.parent?.removeChild(layer);
     this.guests.clear();
+    // The wells that stand are let go with the root, in their holders.
+    this.wellsOn = [];
     this.root.destroy({ children: true });
   }
 }
