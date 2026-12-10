@@ -17,7 +17,20 @@ says the colour it read (rule 7 of the addendum). The record: proof/hit-colour.j
   node assets-src/rider/hit-colour.mjs --tag before      (on the tree before)
   node assets-src/rider/hit-colour.mjs --tag after       (on the tree after)
   python3 assets-src/rider/hit-colour.py
+
+THE TWO SHEETS MORE (the lead's kp12 of Dec 9, 2026, 11:04 PM MT: `make the sheet of the flash on the iPad and the
+sideways phone and under Flashing off, from the games own pictures, no take`), of the driver's second run:
+
+  node assets-src/rider/hit-colour.mjs --tag before --set more      (on the tree before)
+  node assets-src/rider/hit-colour.mjs --tag after --set more       (on the tree after)
+  python3 assets-src/rider/hit-colour.py more       (the iPad and the sideways phone, Flashing on and reduced)
+  python3 assets-src/rider/hit-colour.py off        (Flashing off, the four windows)
+
+WITH FLASHING OFF no shape is laid, so the change of the colour may change nothing: there the script proves that
+the step of the hit is THE SAME PICTURE on both trees (and stops if it is not), that it is not the picture of the
+step before it (the hit is told by something), and lays it once, not twice: nothing is set beside itself.
 """
+import sys
 import hashlib
 import json
 import os
@@ -26,9 +39,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PICK = json.load(open(os.path.join(ROOT, 'assets-src/rider/hit-colour.json')))
-CUTS = 'out/work/rider/hit-colour/%s'
 PROOF = 'assets-src/rider/proof'
-RECORD = f'{PROOF}/hit-colour.json'
 NAME = 'HitFlash_rgb'
 STATUS = ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, '
           'listed on a store or given a copyright line before Brandon\'s word in writing.')
@@ -75,20 +86,32 @@ def differ(a, b):
     return diff.histogram()[255]
 
 
-def main():
+def main(which):
     word, rgb = colour()
+    if which == 'first':
+        cuts, what, record_name = '%s', 'computer and upright phone', 'hit-colour.json'
+        wanted = [{'window': w, 'flashing': PICK['flashing']} for w in PICK['windows']]
+    else:
+        if which not in PICK['sheets']:
+            raise SystemExit(f'the picks hold no sheet {which}')
+        cuts, what, record_name = 'more-%s', PICK['sheets'][which]['what'], PICK['sheets'][which]['record']
+        wanted = PICK['sheets'][which]['rows']
+    CUTS = 'out/work/rider/hit-colour/' + cuts
+    RECORD = f'{PROOF}/{record_name}'
+    only_off = all(f == 'off' for r in wanted for f in r['flashing'])
     rides = {tag: json.load(open(at(CUTS % tag + '/ride.json'))) for tag in ('before', 'after')}
     if rides['before']['painterSha256'] == rides['after']['painterSha256']:
         raise SystemExit('the two trees hold the same src/world/rider/index.ts: the sheet would set a thing beside itself')
     shot = lambda tag, key, flashing, what: next(s for s in rides[tag]['shots'] if s['window'] == key and s['flashing'] == flashing and s['what'] == what)
     load = lambda tag, s: Image.open(at(CUTS % tag + '/' + s['file'])).convert('RGB')
-    names = {'wide': 'COMPUTER', 'phoneUpright': 'UPRIGHT PHONE'}
+    names = {'wide': 'COMPUTER', 'ipad': 'IPAD', 'phoneUpright': 'UPRIGHT PHONE', 'phoneSideways': 'SIDEWAYS PHONE'}
     pad, gap, line, small = PICK['pad'], PICK['gap'], PICK['line'], PICK['small']
     f_title, f_text, f_bold, f_small = font(PICK['title'], True), font(PICK['type']), font(PICK['type'], True), font(small)
     blocks, told = [], []
-    for key in PICK['windows']:
+    for want in wanted:
+        key = want['window']
         rows = []
-        for flashing in PICK['flashing']:
+        for flashing in want['flashing']:
             sb, sa = shot('before', key, flashing, 'still'), shot('after', key, flashing, 'still')
             hb, ha = shot('before', key, flashing, 'hit'), shot('after', key, flashing, 'hit')
             if hb['step'] != ha['step'] or hb['tick'] != ha['tick']:
@@ -97,7 +120,9 @@ def main():
             if differ(still_b, still_a) != 0:
                 raise SystemExit(f'{key} {flashing}: the step before the hit differs between the trees: more than the hit\'s shape changed')
             d_hit, d_before, d_after = differ(hit_b, hit_a), differ(still_b, hit_b), differ(still_a, hit_a)
-            if d_hit == 0:
+            if flashing == 'off' and d_hit != 0:
+                raise SystemExit(f'{key} off: {d_hit} px of the hit differ between the trees: with Flashing off no shape is laid, and the colour changed the picture')
+            if flashing != 'off' and d_hit == 0:
                 raise SystemExit(f'{key} {flashing}: the hit is the same picture on both trees: the sheet would set a thing beside itself')
             if d_before == 0 or d_after == 0:
                 raise SystemExit(f'{key} {flashing}: the step of the hit is the picture of the step before it')
@@ -112,29 +137,47 @@ def main():
                 if not (fact['after']['dataColourPx'] > 0 and fact['after']['pureWhitePx'] == 0):
                     raise SystemExit(f'{key}: Flashing on, the tree after: {fact["after"]}')
             told.append(fact)
+            if flashing == 'off':
+                cells = [
+                    (still_a, [f'step {sa["step"]}: the step before the hit', 'the same picture on both trees', f'key {sa["state"]}']),
+                    (hit_a, [f'step {ha["step"]}: THE HIT, the same picture on both trees', f'{d_after} px differ from the step before it', f'{fact["after"]["pureWhitePx"]} px of #FFFFFF, {fact["after"]["dataColourPx"]} px of {word}']),
+                ]
+                rows.append((f'Flashing off (given by: {ha["flashingBy"]}): NO SHAPE IS LAID; 0 px differ between the two trees on the step of the hit', cells))
+                continue
             cells = [
                 (still_a, [f'step {sa["step"]}: the step before the hit', 'the same picture on both trees', f'key {sa["state"]}']),
                 (hit_b, [f'step {hb["step"]}: THE HIT, BEFORE', f'{fact["before"]["pureWhitePx"]} px of #FFFFFF', f'{fact["before"]["dataColourPx"]} px of {word}']),
                 (hit_a, [f'step {ha["step"]}: THE HIT, AFTER', f'{fact["after"]["pureWhitePx"]} px of #FFFFFF', f'{fact["after"]["dataColourPx"]} px of {word}']),
             ]
             rows.append((f'Flashing {flashing} (given by: {ha["flashingBy"]}): {d_hit} px differ between the two trees on the step of the hit', cells))
-        s = shot('after', key, PICK['flashing'][0], 'hit')
+        s = shot('after', key, want['flashing'][0], 'hit')
         blocks.append((key, s, rows))
     after, before = rides['after'], rides['before']
-    head = [
+    head_off = [
+        'Every cell is ONE STEP OF THE GAME, cut from the game\'s own picture in that window: a pixel of the game is a pixel of this sheet.',
+        f'BY THE RULES AND THE SCENE, nothing by the page\'s hand but the value of Flashing: the stored ride {os.path.basename(after["replay"])} as it is stored, to his first hit.',
+        f'WITH FLASHING OFF NO SHAPE OF THE HIT IS LAID, so the change of its colour to the data\'s {NAME}, {word}, changes nothing here:',
+        'the script proves the step of the hit is the same picture on the tree before the change and on the tree with it, and lays it once.',
+        'What tells the hit with Flashing off is what told it before: the outline and the recoil. Not changed by this change; shown for Brandon\'s eye.',
+        f'The pack: the game\'s own ({after["base"]}). The browser: {after["browser"]}, drawn by {after["drawing"]}.',
+    ]
+    head = head_off if only_off else [
         'Every cell is ONE STEP OF THE GAME, cut from the game\'s own picture in that window: a pixel of the game is a pixel of this sheet.',
         f'BY THE RULES AND THE SCENE, nothing by the page\'s hand but the value of Flashing: the stored ride {os.path.basename(after["replay"])} as it is stored, to his first hit.',
         f'BEFORE: the painter as it was (pure white). AFTER: the shape of the hit laid in the data\'s {NAME}, {word} (read from src/data/settings.json),',
-        'the colour every foe\'s pulse is laid in. Whole with Flashing on, at the painter\'s cap with reduced; with off no shape is laid, as before (not shown).',
+        'the colour every foe\'s pulse is laid in. Whole with Flashing on, at the painter\'s cap with reduced; with off no shape is laid, as before'
+        + (' (not shown).' if which == 'first' else ' (its own sheet).'),
         'A WORKING PICK of the knight\'s painter, BRANDON\'S TO REFUSE: one line of src/world/rider/index.ts (riderPlan, `flashRgb`) sets it back.',
         f'The pack: the game\'s own ({after["base"]}). The browser: {after["browser"]}, drawn by {after["drawing"]}.',
     ]
     foot = [STATUS]
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
-    title = 'Dusk Knight: the knight\'s flash at a hit in the data\'s colour, before and after, DRAWN BY THE GAME, at true size'
+    title = ('Dusk Knight: the knight at a hit with Flashing off, the same before and after the data\'s colour, DRAWN BY THE GAME, at true size' if only_off
+             else 'Dusk Knight: the knight\'s flash at a hit in the data\'s colour, before and after, DRAWN BY THE GAME, at true size')
     widths, heights = [], []
     for key, s, rows in blocks:
-        widths.append(3 * s['w'] + 2 * gap)
+        most_cells = max(len(r[1]) for r in rows)
+        widths.append(most_cells * s['w'] + (most_cells - 1) * gap)
         heights.append(line + pad + len(rows) * (line + s['h'] + 3 * (small + 4) + pad))
     text_w = max(probe.textlength(t, font=f_text) for t in head + foot + [r[0] for b in blocks for r in b[2]])
     W = int(2 * pad + max(max(widths), text_w, probe.textlength(title, font=f_title)))
@@ -163,10 +206,12 @@ def main():
     for t in foot:
         draw.text((pad, y), t, font=f_text, fill=INK)
         y += line
+    stem = (f'Dusk Knight - the knight at a hit {what}, the same before and after the colour of the data' if only_off
+            else f'Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, {what}')
     for old in os.listdir(at(PROOF)):
-        if old.startswith('Dusk Knight - the flash of the knight at a hit in the colour of the data'):
+        if old.startswith(stem + ' - '):
             os.remove(at(f'{PROOF}/{old}'))
-    name = f'Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - {W}x{H}.jpg'
+    name = f'{stem} - {W}x{H}.jpg'
     sheet.save(at(f'{PROOF}/{name}'), quality=PICK['quality'])
     size = os.path.getsize(at(f'{PROOF}/{name}'))
     if size > PICK['most']:
@@ -181,4 +226,4 @@ def main():
     print(f'{name}: {size} bytes; ' + '; '.join(f'{t["window"]} {t["flashing"]}: {t["pixelsThatDifferBetweenTheTrees"]} px differ' for t in told))
 
 
-main()
+main(sys.argv[1] if len(sys.argv) > 1 else 'first')

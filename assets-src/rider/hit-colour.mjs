@@ -7,8 +7,11 @@
 // The tree it runs on is the tree it stands in: run once on the tree before the change (--tag before) and once on
 // the tree with it (--tag after); hit-colour.py sets the two side by side and proves they differ.
 // It stops unless: the page said no error, a hit fell on him inside the picks' limit, and he lived that hit.
-//   node assets-src/rider/hit-colour.mjs --tag before|after [--base /public/assets/]
+//   node assets-src/rider/hit-colour.mjs --tag before|after [--set more] [--base /public/assets/]
 // Into out/work/rider/hit-colour/<tag>/ (scratch, never committed): the cuts and ride.json.
+// --set more (the lead's kp12): the picks' `more` in place of the first sheet's windows and values (the iPad and the
+// sideways phone under on, reduced and off; the wide screen and the upright phone under off), into
+// out/work/rider/hit-colour/more-<tag>/. The two sheets of them: hit-colour.py more, hit-colour.py off.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -19,7 +22,10 @@ const a = args();
 if (a.tag !== 'before' && a.tag !== 'after') throw new Error('--tag before|after');
 const packBase = typeof a.base === 'string' ? a.base : '/public/assets/';
 const pick = JSON.parse(readFileSync(at('assets-src/rider/hit-colour.json'), 'utf8'));
-const OUT = `out/work/rider/hit-colour/${a.tag}`;
+const set = typeof a.set === 'string' ? a.set : 'first';
+const rows = set === 'first' ? pick.windows.map((window) => ({ window, flashing: pick.flashing })) : pick[set];
+if (!Array.isArray(rows)) throw new Error(`the picks hold no set ${set}`);
+const OUT = `out/work/rider/hit-colour/${set === 'first' ? '' : `${set}-`}${a.tag}`;
 const replay = 'replays/la1-1-none-seed-0.json';
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const painter = createHash('sha256').update(readFileSync(at('src/world/rider/index.ts'))).digest('hex');
@@ -38,10 +44,10 @@ try {
   rmSync(at(OUT), { recursive: true, force: true });
   mkdirSync(at(OUT), { recursive: true });
   const shots = [];
-  for (const key of pick.windows) {
+  for (const { window: key, flashing } of rows) {
     const w = config().windows[key];
     if (!w) throw new Error(`no window ${key} in config/showcase.json`);
-    for (const word of pick.flashing) {
+    for (const word of flashing) {
       const context = await browser.newContext({ viewport: { width: w.width, height: w.height }, deviceScaleFactor: 1 });
       const page = await context.newPage();
       const errors = [];
@@ -71,7 +77,7 @@ try {
       await context.close();
     }
   }
-  writeFileSync(at(`${OUT}/ride.json`), `${JSON.stringify({ note: 'MADE BY assets-src/rider/hit-colour.mjs: scratch, never committed.', tag: a.tag, painterSha256: painter, browser: version, drawing, replay, base: packBase, boxL: pick.boxL, shots }, null, 1)}\n`);
+  writeFileSync(at(`${OUT}/ride.json`), `${JSON.stringify({ note: 'MADE BY assets-src/rider/hit-colour.mjs: scratch, never committed.', tag: a.tag, set, painterSha256: painter, browser: version, drawing, replay, base: packBase, boxL: pick.boxL, shots }, null, 1)}\n`);
   console.log(`${a.tag}: ${shots.length} cuts; ` + shots.filter((s) => s.what === 'hit').map((s) => `${s.window} ${s.flashing} step ${s.step} (${s.flashingBy})`).join('; '));
 } catch (e) {
   console.error(String(e?.stack ?? e));
