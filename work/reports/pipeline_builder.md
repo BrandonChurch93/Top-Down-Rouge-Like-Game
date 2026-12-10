@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 11:12 AM MT: the test of the chest's ground reads the carried styles from a copy every seat holds (`tests/data/carried/styles.json`), held to the build's own sha256. The data set does not move.
+
+**Why.** STATED (the lead, pb31, Dec 10, 11:02 AM MT): "tests/data/chest-show-ground.test.ts fails with ENOENT on research/round7/compose/styles.json on a seat that holds no file of research/ (the sound builder met it on his join of your 942bd540; 141 of 142 files green beside it) ... If the test is yours: let it read what it needs from a place every seat holds (src/data, game-plan or a file under tests/), failing first as always; your pick how." The test is mine (DV-T54j, Dec 6).
+
+**What.** The last case of the test ("changes nothing the carried styles hold") read the carried file by the path the made data's record names, under research/. It now reads `tests/data/carried/styles.json`, a byte copy of that file, and first holds the copy's sha256 to the one the record names for the file the build read (`src/data/provenance/ui.json`, `styles.sha256`): a copy gone stale is red by name. `tests/data/carried/README.md` says what the folder is and how to mend it. The made styles are key-sorted, so the carried file cannot be made anew from src/data alone: that is why a copy and not a reading of src/data.
+
+**MEASURED.** Red first (the commit before this one): 1 of 4 cases fails on this seat for the missing copy, the same fault the other seat met. After: 4 of 4; the copy is 14,624 B, sha256 `2bbf61356450cb7e4198609d829deead06c0f0fdbe65e9725a0cfe60a61fb851`, equal to the record's and `cmp` equal to the file of research/. `node --test pipeline/tests/` 327 of 327; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts in one run alone: 146 files, 919 passed. `src/data/` is untouched: the data set stays `f3dbd17281b5dd60f9d64bd8ab0f4be0821564d4a67b261de4d546e0cb00ad98`. UNKNOWN: a run on a seat that holds no research/ (I hold it); the test file names no path under research/ any more (MEASURED by a search of it and of its helper).
+
+**PICKS.** PICK: a byte copy under tests/, held by its sha256, over a weaker case that would ask the made data alone. To undo: the copy out and the old line back.
+
+**NOT DONE.** No guard that keeps another test of tests/data from reading research/ by a path of the provenance: the sound's builder's run names this one case alone (STATED, 1 of 934).
+
 ## Dec 10, 2026, 11:05 AM MT: the named elites whose own card plants a breakable part are a view of the data (views.elitePlanters; `elitePartPlanters`). THE DATA SET MOVES: `d11ce8ade5c42409b90134dcbf02b3c56b29990bea08dfce95a3080274614d94` to `f3dbd17281b5dd60f9d64bd8ab0f4be0821564d4a67b261de4d546e0cb00ad98`.
 
 **Why.** MEASURED on main 57b00891: src/scenes/level/kinds.ts l.838 types one elite's name (`PART_PLANTERS = ['Chime Caller']`, a PICK of its comment, the row O2257 of the list of what is owed). STATED (the lead, pb29, 10:26 AM MT): "ask the scene builder for the second in one line"; (the scene's builder, 10:46 AM MT): "YES. When the data gives the names (say the sha on main, the import and its path), I swap the typed name for the read in my own file, a failing test first; I lend no line."
