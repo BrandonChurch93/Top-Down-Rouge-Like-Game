@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DIVE, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -24,6 +24,7 @@ import { laneTrack } from './track';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
+import { shockTicks, ticksRoom } from './shock';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { grain, trail } from './trail';
@@ -300,8 +301,9 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
  * `teeth`: a lane's tell wears teeth over its fill, asked so (teethOf; teeth.ts).
  * `dive`: a whole round mark's tell wears the Landing ring's one break and turning pair in place of the
  * disk's growing head, asked so (diveOf; dive.ts).
+ * `ticks`: a ring's tell wears a Shockwave ring's ticks in place of its growing fill, asked so (ticksOf; shock.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -315,7 +317,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
+  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -324,6 +326,23 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
 
 /** The turning pair of a Flier's Dive at a moment: the share of its one turn that is run (0 to 1; 0 and 1 are home). */
 export interface DiveAsk { readonly turn: number }
+
+/** The ticks of a Shockwave ring at a moment: the share of their run outward that is run (0 to 1). */
+export interface TicksAsk { readonly run: number }
+
+/**
+ * THE TICKS OF A SHOCKWAVE RING, WAY A (numbers.ts, SHOCK_TICKS, PICK 78; shock.ts): what the tell of a mark
+ * wears whose item says the word; null for every other item and in the strike. Whether the mark can hold
+ * them is the front's to say (shock.ts, ticksRoom: a lane, a cone and a ring too small wear what they wear
+ * without the word). THE RUN: evenly with the item's own share of the tell, at the rim at release. Reduce
+ * Motion: the run's share at the last of the data's three steps the tell has reached (chevronStep), and its
+ * end at release. Never a throw.
+ */
+function ticksOf(it: WorldItem): TicksAsk | null {
+  if (it.mark !== SHOCK_TICKS.word || it.form === 'live') return null;
+  const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  return { run: t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t };
+}
 
 /**
  * THE LANDING RING OF A FLIER'S DIVE (numbers.ts, DIVE, PICK 77; dive.ts): what the tell of a whole round
@@ -899,7 +918,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
@@ -953,6 +972,13 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (live) {
     // The strike: the whole footprint is filled.
     fill(core, card, under, cutBands(sink, card, under, n.palette.core, n.coreStrength, false));
+    return;
+  }
+  // Way A on a ring (shock.ts): the footprint is fixed and ticks run outward on it; where the ring cannot
+  // hold them it wears way B's fill, as every ring without the word does.
+  const running = ticks ? ticksRoom(card, n.outsetL, w) : null;
+  if (ticks && running) {
+    shockTicks(card, ticks.run, running, dark, pale, w.surround);
     return;
   }
   const hole = card.hole - under;
@@ -1184,7 +1210,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null);
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it));
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {

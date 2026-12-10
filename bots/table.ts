@@ -4,7 +4,7 @@
 // lever where the reading is not inside its band. Under it: the gold, the middle boss, the attacks avoided, the
 // lines by minute, the opening minute, the cap and the events. Nothing here is a number of the game.
 import { ADDENDUM, ADDENDUM_FILE, GIANT_LEVERS } from './manager';
-import { BALANCE_FILE, CORRECTED_OUTPUT_FILE, modelGold, modelReading, readLevers } from './plan';
+import { BALANCE_FILE, CORRECTED_OUTPUT_FILE, NO_CELL, S_PER_MIN, modelGold, modelReading, readLevers } from './plan';
 import type { Band, LevelFacts, Measure, ModelOutput, RiderName, TargetRow } from './plan';
 import type { RunRecord } from './play';
 import { ATTACK_KINDS } from './policy';
@@ -131,6 +131,22 @@ export function show(value: number | null, unit = ''): string {
   return unit === '%' ? `${text}%` : unit === '' ? text : `${text} ${unit}`;
 }
 
+/** What opens the head's sentence of a level the model prints no cell for (bots/plan.ts, ModelOutput.cells). */
+export const NO_CELL_NOTE = 'The model prints no cell for this level';
+/** What the head says of the expected rider on a level after the campaign's first (bots/command.ts, runCommand). */
+export const NOT_THE_PLANS_EXPECTED = 'NOT ridden as the plan means him';
+
+/**
+ * The model's cell of a row: its reading with its seeds and line, or NO_CELL alone where the model prints no
+ * cell for the level (the line of the model's cells table stands once, in the head).
+ */
+function modelCell(text: string, seeds: number | null, line: number, more = ''): string {
+  return text === NO_CELL ? NO_CELL : `${text}${more} (${seeds ?? '-'} seeds, l.${line})`;
+}
+
+/** The whole minutes of the level: the clocks of the tables by minute where the model prints no row (bots/play.ts, `wholeMinutes`). */
+const wholeMinutesOf = (input: TableInput): number => Math.floor(input.level.lengthS / S_PER_MIN);
+
 /** A reading as the table words it: the number, the seeds it is of and its 95% interval. */
 export function showReading(r: Reading, measure: Measure, band: Band): string {
   if (r.value === null) return `- (0 of ${r.played} ${r.ofWhat === 'runs' ? 'runs' : r.ofWhat})`;
@@ -189,7 +205,7 @@ function targetLines(input: TableInput, group: RiderRuns[]): string[] {
       const verdict = verdictOf(r, band);
       const lever = verdict === 'not met' || verdict === 'at the edge' ? leversOf(input, row.measure, runs.rider) : '-';
       const p = modelReading(input.plan, row.measure, runs.rider, input.level);
-      const model = `${m.text}${row.measure === 'fullBuild' ? ' rank points of the build (median)' : ''} (${m.seeds ?? '-'} seeds, l.${m.line})${p.text === m.text ? '' : `; the plan's file: ${p.text} (l.${p.line})`}`;
+      const model = `${modelCell(m.text, m.seeds, m.line, row.measure === 'fullBuild' ? ' rank points of the build (median)' : '')}${p.text === m.text ? '' : `; the plan's file: ${p.text} (l.${p.line})`}`;
       out.push(bar([`${row.name} (l.${row.line})`, runs.rider, band.kind === 'none' ? '-' : band.text, model, showReading(r, row.measure, band), verdict, lever]));
     }
   }
@@ -210,7 +226,9 @@ function goldLines(input: TableInput, group: RiderRuns[]): string[] {
       const i = medianInterval(values);
       return values.length === 0 ? `- (0 ${what})` : `${show(median(values))} (${values.length} ${what}${i ? `, 95% ${show(i.lo)} to ${show(i.hi)}` : ''})`;
     };
-    out.push(bar([runs.rider, one(clear, 'clears'), `${show(g.clear)} (${g.seeds} seeds, l.${g.line})`, `${show(p.clear)} (${p.seeds} seeds, l.${p.line})`, one(defeat, 'defeats'), show(g.defeat), show(p.defeat)]));
+    const printed = (m: typeof g) => (m.seeds === null ? NO_CELL : `${show(m.clear)} (${m.seeds} seeds, l.${m.line})`);
+    const lost = (m: typeof g) => (m.seeds === null ? NO_CELL : show(m.defeat));
+    out.push(bar([runs.rider, one(clear, 'clears'), printed(g), printed(p), one(defeat, 'defeats'), lost(g), lost(p)]));
   }
   return out;
 }
@@ -230,8 +248,8 @@ function middleBossLines(input: TableInput, group: RiderRuns[]): string[] {
     const p = modelReading(input.plan, 'bossMiddleS', runs.rider, input.level);
     out.push(bar([
       runs.rider, band.kind === 'none' ? '-' : band.text, showReading(r, 'bossMiddleS', band), verdictOf(r, band),
-      `${m.text} (${m.seeds ?? '-'} seeds, l.${m.line})`, plain(m.value, band),
-      `${p.text} (${p.seeds ?? '-'} seeds, l.${p.line})`, plain(p.value, band), leversOf(input, 'bossMiddleS', runs.rider),
+      modelCell(m.text, m.seeds, m.line), plain(m.value, band),
+      modelCell(p.text, p.seeds, p.line), plain(p.value, band), leversOf(input, 'bossMiddleS', runs.rider),
     ]));
   }
   return out;
@@ -276,12 +294,14 @@ function clockText(seconds: number): string {
 function minuteLines(input: TableInput, group: RiderRuns[], what: 'level' | 'kills'): string[] {
   const model = what === 'level' ? input.model.levelByMinute : input.model.killsByMinute;
   const first = what === 'level' ? 0 : 1;
-  const count = model.value.length;
+  // Where the model prints no row, the clocks are the level's own whole minutes, as the riders count them (bots/play.ts).
+  const count = model === null ? wholeMinutesOf(input) + 1 - first : model.value.length;
   const heads = Array.from({ length: count }, (_, i) => clockText((i + first) * 60));
   const out = [bar(['Line', ...heads]), bar(['---', ...heads.map(() => '---')])];
-  out.push(bar([`Model, corrected copy, expected rider (l.${model.line})`, ...model.value.map((v) => show(v))]));
   const plan = what === 'level' ? input.plan.levelByMinute : input.plan.killsByMinute;
-  if (plan.value.join() !== model.value.join()) out.push(bar([`The plan's file, expected rider (l.${plan.line})`, ...plan.value.map((v) => show(v))]));
+  if (model === null) out.push(bar([`Model, corrected copy, expected rider: ${NO_CELL}`, ...heads.map(() => '-')]));
+  else out.push(bar([`Model, corrected copy, expected rider (l.${model.line})`, ...model.value.map((v) => show(v))]));
+  if (plan !== null && plan.value.join() !== model?.value.join()) out.push(bar([`The plan's file, expected rider (l.${plan.line})`, ...plan.value.map((v) => show(v))]));
   for (const runs of group) {
     const of = what === 'level' ? runs.records : runs.records.filter((r) => r.cleared);
     const line = heads.map((_, i) => show(median(of.map((r) => (what === 'level' ? r.levelByMinute[i] : r.killsByMinute[i]) ?? 0))));
@@ -292,7 +312,7 @@ function minuteLines(input: TableInput, group: RiderRuns[], what: 'level' | 'kil
 
 /** The ground by minute: the gems lying and the share of the kills' XP gathered, each the mean of the runs that reached the clock. */
 function groundLines(input: TableInput, group: RiderRuns[]): string[] {
-  const count = input.model.levelByMinute.value.length;
+  const count = input.model.levelByMinute === null ? wholeMinutesOf(input) + 1 : input.model.levelByMinute.value.length;
   const heads = Array.from({ length: count }, (_, i) => clockText(i * 60));
   const out = [bar(['Line', ...heads]), bar(['---', ...heads.map(() => '---')])];
   const meanOf = (values: (number | null)[]): number | null => {

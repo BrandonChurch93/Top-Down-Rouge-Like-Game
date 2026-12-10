@@ -12,6 +12,7 @@ import type { Step } from '../road';
 import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../settings-rows';
 import type { ChoiceRow, RangeRow, SettingRow } from '../settings-rows';
 import { hasWords, words } from '../words';
+import { layPointedRules } from '../pointed-rule';
 import { viewIn } from './g2/view';
 
 export const screens = ['settings'] as const;
@@ -189,7 +190,7 @@ function shakeList(elements: LayoutElement[], view: SettingsView, ctx: BindConte
   }
 }
 
-export const bind: Binder = (elements, ctx) => {
+const bindRows: Binder = (elements, ctx) => {
   const view = viewIn<SettingsView>(ctx) ?? viewOf({});
   shakeList(elements, view, ctx);
   for (const { row, setting } of rowsOn(elements)) {
@@ -201,6 +202,17 @@ export const bind: Binder = (elements, ctx) => {
   // list moves when the mode changes"; what the line does while the row is live is not said): the reason line
   // shows while the row is dim and is left out while it is live; its place stays empty.
   for (const el of each(elements)) if (el.text_key === NEEDS.reason) { if (isDim(view, NEEDS.setting)) delete el.hidden; else el.hidden = true; }
+};
+/**
+ * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
+ * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
+ * PICK (rule 24; the list names the line on the chest and on Defeat, and names none for the heads of Pause, its
+ * prompts and Settings, which hold the same rule by code): every screen G2 binds lays it alike, so that a head's
+ * rule is one look from the Pause to the Defeat of one ride.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindRows(elements, ctx);
+  layPointedRules(elements);
 };
 
 /** The setting and the end a control names; null where it is not a row's. */

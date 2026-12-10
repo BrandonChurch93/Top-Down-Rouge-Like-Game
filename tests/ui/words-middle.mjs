@@ -252,7 +252,9 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const downs = stacked ? [fy] : [fy, dy];
       if (flat !== null && flat !== undefined && !stacked) downs.push(dy - ((flat[0] - flat[1]) / HALF) * (cr.height / e.size[1]));
       // The capitals' body (from the capitals' top to the line the letters stand on) in place of the ink box.
-      const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => (block ? k.cap : capOf(k, t))));
+      // ONE READING OF A WORD'S CAPITALS, ALONE OR IN ITS BLOCK: a word of one line begins where a capital of its size and weight begins over its line, in the rows of
+      // its plate taken together as alone (`capOf`; a word the composer tells on several lines begins where its ink is read, there as here).
+      const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => capOf(k, t)));
       const line = Math.max(...ws.filter(([k]) => y1 - k.ink[3] <= OFF_PX).map(([k]) => k.base));
       const shift = (cap + line) / HALF - (y0 + y1) / HALF;
       // THE LINES AND THEIR PICTURE AS ONE GROUP (the lead's ruling of Dec 9, 2026, 6:47 AM MT on QUESTION 1 of row O2142: "The lines and a picture that stands over

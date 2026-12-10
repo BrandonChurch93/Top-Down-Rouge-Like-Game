@@ -4,16 +4,17 @@
 // painter lays for the rules' ring: the one-sided cut of the fire trail's band in chords, the seam near the inner
 // edge of the band that hits and the flame over all of it, never squeezed past its pick, the Fireball's embers
 // at the birth alone, and nothing by a clock of the wall or by dice.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import embersRing from '../../../assets-src/fx-pyre/embers-ring.json';
 import frontPiece from '../../../assets-src/fx-trail/pieces/front.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { bandAt } from '../../../src/sim/weapons/pyre_nova';
-import { trailBandL, weaponLines } from '../../../src/world/effects/index';
+import { PACK, WAITS_ON_A_LOOK, installEffects, trailBandL, weaponLines } from '../../../src/world/effects/index';
 import { TRAIL_PART } from '../../../src/world/effects/mutations';
 import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects/open';
 import { PYRE, PYRE_LOOK, pyreRing } from '../../../src/world/effects/pyre';
@@ -104,6 +105,48 @@ describe('the Pyre Nova in the weapons\' register', () => {
     expect(lay({ size: 2, size2: 2, t: 0.5 })).toEqual([]);
     expect(lay({ size: 2, size2: 3, t: 0.5 })).toEqual([]);
     expect(lay(ringAt(LASTS[0]!, 10), 500, () => null)).toEqual([]);
+  });
+});
+
+// THE PYRE NOVA HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "THE PYRE
+// NOVA: my hold is lifted; your pick stands (it leaves the list as built, one sha with its test and a sheet from
+// the pack, after the Ray)"). A working look under the guard of the same mail, never a finished one.
+describe('the Pyre Nova in the game\'s register', () => {
+  const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
+  const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+  const cases = (): [string, Partial<WorldItem>, number][] => LASTS.flatMap((last) => [0, Math.round(SPAN / 2), SPAN - 1].flatMap((into) => (['base', 'evolved'] as const).map((form): [string, Partial<WorldItem>, number] => [`${form}, ${last} L, step ${into}`, { ...ringAt(last, into), form }, 400 + into])));
+
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, and it lays what this file\'s clauses measure', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(PYRE_LOOK);
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    const every = got.get(`shape|${PYRE_LOOK}|*`);
+    expect(every).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${PYRE_LOOK}|`))).toEqual([`shape|${PYRE_LOOK}|*`]);
+    expect(every!.pack).toBe(PACK);
+    expect(every!.painter.dimInMark).toBe(true);
+    for (const [what, it, now] of cases()) {
+      const a = sink(now); every!.painter(item(it), a.sink);
+      expect(a.laid, what).toEqual(lay(it, now, packed));
+      expect(a.laid.length, what).toBeGreaterThan(0);
+    }
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the one-sided flame and the Fireball\'s embers, and no other', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    for (const part of [TRAIL_PART, FIREBALL_PART]) expect(COMMON.parts[part], part).toBeDefined();
+    const seen = new Set<string>();
+    for (const [what, it, now] of cases()) {
+      const laid = lay(it, now, packed);
+      expect(laid.length, what).toBeGreaterThan(0);
+      for (const pic of laid) {
+        seen.add(pic.frame);
+        expect(COMMON.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(COMMON.sheets[COMMON.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    expect([...seen].sort()).toEqual([EMBERS, BAND].sort());
   });
 });
 

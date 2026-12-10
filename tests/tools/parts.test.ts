@@ -2,7 +2,7 @@
 // through the register's own list; no row of the kit's table (kit/03-METHOD.md) is left without parts; nothing is
 // ever removed; making the register never moves a state; a kind is struck in one line.
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -18,7 +18,7 @@ const FILE_LIMIT_MS = 60 * 1000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { KINDS, STATES, REGISTER_FILE, FIRST_RUN_FILE, FIRST_RUN_WAYS, FIRST_RUN_MARKED, STAND_INS_FILE, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;
+const { KINDS, STATES, REGISTER_FILE, FIRST_RUN_FILE, FIRST_RUN_WAYS, FIRST_RUN_MARKED, STAND_INS_FILE, STRUCK_DIR, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 const json = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8'));
@@ -29,6 +29,13 @@ type Part = { id: string; kind: string; row: string; unit: string; state: string
 const parts: Part[] = register.parts;
 const held = parts.filter((p) => !p.gone);
 const byKind = (kind: string) => held.filter((p) => p.kind === kind);
+
+/** The lines the owners' tables of the screens' stand-ins say are gone, counted here plainly from the files (parts/struck/<owner>.tsv: id, tab, `built` or `gone`, tab, the test or the reason). */
+function struckGone(): number {
+  const dir = join(root, STRUCK_DIR ?? 'parts/struck');
+  if (!existsSync(dir)) return 0;
+  return readdirSync(dir).flatMap((name) => readFileSync(join(dir, name), 'utf8').split('\n')).filter((l) => !l.startsWith('#') && l.split('\t')[1] === 'gone').length;
+}
 
 /** The data's count of a kind, read here from src/data and from STAND-INS.md's own count, not from pipeline/parts.mjs. */
 function dataCounts(): Record<string, number> {
@@ -61,7 +68,8 @@ function dataCounts(): Record<string, number> {
     banner: group('Store and Outfitter / Banners'),
     card_frame: group('Store and Outfitter / Card Frames'),
     screen: json(`${data}ui/screens_run.json`).counts.screens + json(`${data}ui/screens_menus.json`).counts.screens,
-    screen_stand_in: stated.lines,
+    // less the lines an owner's table says are no stand-in in the game: each keeps its line, marked gone (tests/tools/parts-struck.test.ts)
+    screen_stand_in: stated.lines - struckGone(),
     // The kit's own counts: its summary, not its lists (the script reads the lists).
     kit_piece: kit.summary.parts,
     icon: kit.summary.small_icons + kit.summary.medals + kit.summary.icons_cut_from_passed_sheets + kit.summary.icons_standing_cut_outs + kit.summary.pickup_reference_drawings,

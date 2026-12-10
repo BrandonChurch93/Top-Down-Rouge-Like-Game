@@ -20,6 +20,7 @@ import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { lineCount, needOf, wordWidth } from '../own-words';
+import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { designBox, ownMargin } from '../window-rule';
 import { nameOf, words as said } from '../words';
@@ -1446,7 +1447,7 @@ function goneThisShowing(elements: LayoutElement[], stand: LayoutElement, ctx: B
   return false;
 }
 
-export const bind: Binder = (elements, ctx) => {
+const bindChest: Binder = (elements, ctx) => {
   // READ BEFORE ANYTHING IS WRITTEN: the page hands the binder the copy it writes on as the file
   // (src/ui/bound.ts), so what is asked of the file as carried is asked here, first
   // (tests/ui/binders/chest-as-the-page-binds.test.ts).
@@ -1456,6 +1457,17 @@ export const bind: Binder = (elements, ctx) => {
   // Said last, when everything over the chest stands.
   if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx, peak);
   layDrawnFrom(elements, stand, from, ctx);
+};
+/**
+ * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
+ * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
+ * PICK (rule 24; the list names the line on the chest and on Defeat, and names none for the heads of Pause, its
+ * prompts and Settings, which hold the same rule by code): every screen G2 binds lays it alike, so that a head's
+ * rule is one look from the Pause to the Defeat of one ride.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindChest(elements, ctx);
+  layPointedRules(elements);
 };
 
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
