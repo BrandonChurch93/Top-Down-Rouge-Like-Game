@@ -1,6 +1,7 @@
-// THE LEAVE SCREEN OF A RIDE WHOSE STORE REFUSES, for the two tests of row O2619 (tests/app/leave-refused-stands
-// .test.ts and tests/app/leave-refused-banner-owed.test.ts): a ride begun from the Title on a store that takes
-// its writes, the store shut before Pause is pressed, so that the paused checkpoint is the write that fails
+// THE LEAVE SCREEN OF A RIDE WHOSE STORE REFUSES, for the tests of row O2619 (tests/app/leave-refused-stands
+// .test.ts, and the red test of the banner owed, which stands in the commit 22ec8bb3 and comes back with its
+// cure): a ride begun from the Title on a store that takes its writes, the store shut before Pause is
+// pressed, so that the paused checkpoint is the write that fails
 // (game-plan/GAME-PLAN-exact-rules.md l.103, G6: "Save and leave writes the current paused checkpoint ... If that
 // write fails ..."), and LEAVE pressed. The store that refuses is the stand-in the tests of the save's trouble
 // share (tests/app/stand-ins.ts `shutDoor`, read, not changed); the save is the page's own (src/app/save).

@@ -1,5 +1,6 @@
 // ROW O2418, WHERE THE NEW BADGE IS DRAWN ON MAIN (the keeper's list: "the NEW badge is bound to nothing").
-// What the badge is owed to tell is tests/app/main-new-badge-owed.test.ts (red where this file was laid). This
+// What the badge is owed to tell is a test that stands red, 24 of 24, in the commit 690020eb and comes back
+// with its cure (LR430: Main's STORE wears NEW while the Store holds a new thing, and only then). This
 // file holds what stands and is right whatever binds it: WHERE the badge is drawn when Main draws it, on the
 // four windows at every Text size, through the page's own core and as drawn.
 //
@@ -11,7 +12,7 @@
 // right of STORE's middle, across STORE's upper edge (its top above the edge and its foot below it). And the
 // Main of a profile with nothing owed and nothing new draws no badge.
 // The Main that draws it here is the one with a presentation owed: the only Main the core reaches today that
-// holds the badge (see the other file's head); when the binder binds the badge to the Store's new things this
+// holds the badge (the core's account holds no ride kept, so no Main with the Resume card); when the binder binds the badge to the Store's new things this
 // file's account is the one line to change.
 // PICK (game-plan/SCREENS-menus.md l.113, "gold `NEW` over Store"): "over" is held as the place the carried
 // files give it in every window and at every Text size (across STORE's upper edge, right of its middle), no

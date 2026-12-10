@@ -1,6 +1,7 @@
-// MAIN'S NEW BADGE AND THE STORE BEHIND IT, for the two tests of row O2418 (tests/app/main-new-badge-owed.test.ts
-// and tests/app/main-new-badge-place.test.ts): a returning profile's Main through the page's own core, on an
-// account kept in memory, and what Main and the Store then draw of the badge's word.
+// MAIN'S NEW BADGE AND THE STORE BEHIND IT, for the tests of row O2418 (tests/app/main-new-badge-place
+// .test.ts, and the red test of what the badge is owed to tell, which stands in the commit 690020eb): a
+// returning profile's Main through the page's own core, on an account kept in memory, and what Main and the
+// Store then draw of the badge's word.
 // The road to Main is the one tests/app/view-victory.test.ts takes: the Title shown as a returning profile's,
 // and its MAIN MENU pressed. No number of the game is typed here.
 import type { Core } from '../../src/app/core';
@@ -13,7 +14,7 @@ import { ITEMS } from '../../src/ui/binders/store';
 import { words } from '../../src/ui/words';
 import { composed, makeCore } from './helpers';
 
-/** Each test of the two files composes carried files through the core: its own limit, in ms. */
+/** Each test of the row composes carried files through the core: its own limit, in ms. */
 export const READS_CARRIED_MS = 60_000;
 export const [MAIN, STORE_SCREEN] = ['main_menu', 'store'] as const;
 export { STORE };

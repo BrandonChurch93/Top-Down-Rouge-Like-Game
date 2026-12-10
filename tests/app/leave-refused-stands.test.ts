@@ -7,7 +7,7 @@
 // from before the Pause (tests/app/leave-refused.ts): the halves of G6 that stand today. After SAVE AND LEAVE is
 // pressed on such a store the Leave screen stands, the ride is frozen where it was (no step of its clock, no
 // end), nothing is banked, Main is not opened, and CANCEL is live and leads back to Pause.
-// WHAT IS OWED is the banner: tests/app/leave-refused-banner-owed.test.ts (red where this file was laid).
+// WHAT IS OWED is the banner: its test stands red, 4 of 4, in the commit 22ec8bb3 and comes back with its cure.
 // NOT HELD HERE, on purpose: whether SAVE AND LEAVE is live. Today it is drawn dim and takes no press on every
 // store (src/ui/binders/pause.ts `bindPrompt`: "The manager's ruling O10: Save and leave shows, dim, and leads
 // nowhere in Phase 1"); these lines hold with it dim and with it live.
