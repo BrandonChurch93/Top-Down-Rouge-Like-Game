@@ -9,29 +9,51 @@ the pack's right), under it the right strip likewise; each strip carries an apro
 it (clear beyond the edge), so a strip stands 1 px in from the pack's left and top and 2 px from the next; the pack is
 max(W, S) + 2 wide and t + b + l + r + 8 high. For a frame the strips are its slices with its bleed."
 
-WHICH STRIPS (my word to him of 10:43 PM MT): a FRAME's are its slices, so each of its eight slices lies whole in one
-strip; a frame whose middle is not clear inside its slices is REFUSED and stays whole. A PIECE or a PLATE has no such
-slices here: its strips are the measured margins of its clear middle (clear_middle.py).
+WHAT MOVED SINCE (his mail of 11:40 PM MT, his tests/ui/kit-register/strips.py on agent/screens-3-rows c5b86653):
+(1) THE APRON BEYOND THE PICTURE'S EDGE IS THE EDGE'S OWN PX AGAIN, not clear: "with a clear apron the window's outer
+    columns differed from the picture drawn whole by up to 34 of 255 ...; a picture drawn whole reads its own edge px
+    beyond its edge." Inside the picture the apron is the true neighbour.
+(2) A FRAME'S STRIPS NEED NOT BE ITS SLICES: his `lay` cuts each corner and run into the parts the strips hold of it.
+    So the strips of every row here are the measured margins of its clear middle (clear_middle.py `middle`: the
+    largest clear rectangle that holds the centre).
+(3) A FILE THAT TWO ROWS NAME is a pack for every row that names it or for none: the strips are read per FILE here,
+    so every row of a file carries the same.
+LEFT OUT, as he leaves them out ("ILL ...: strips on a plate, a turned row, a row in one ink, a floor's piece"): a
+file of which any row is a plate, is `turned`, carries `ink`, or is the `floor` of a frame.
+
+WHERE HIS SCRIPT STANDS (tests/ui/kit-register/strips.py in the tree, or the path in the variable STRIPS_REFERENCE),
+every pack made here is compared to HIS pack px for px, all four channels, the apron with it, and his unpack of it
+to the whole picture; the last line says how many were compared. Where it does not stand, that line says 0.
 
     python3 assets-src/ui-kit/strips/pack.py            writes PACK-SHAPE.md beside itself, nothing else
     python3 assets-src/ui-kit/strips/pack.py --check    writes nothing; exit 1 where the table is not current
 
 THE PROOF, for every row, in memory: the pack unpacked is the whole picture px for px (alpha everywhere, colour where
-alpha is over 0). NOT PROVED here: the apron (it is laid from the whole picture by `with_apron`, and no draw at a
-small scale is compared to the whole yet).
+alpha is over 0). The apron is proved only against the helper's own pack, where his script stands; no draw at a
+small scale is compared to the whole yet.
 The lead's kt21 (5): "cut nothing of the strips into a packed file and write no new word into register.json before my
 look at the third helpers stills". This writes no picture and no word of the register.
 """
-import json, os, sys
+import importlib.util, json, os, sys
 import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from clear_middle import UI, CHANNELS, MB, HERE, middle  # noqa: E402
+from clear_middle import UI, CHANNELS, MB, HERE, ROOT, middle  # noqa: E402
 
 TABLE = os.path.join(HERE, 'PACK-SHAPE.md')
 APRON = 1          # px of the whole picture about each strip (the helper's draft)
 QUARTER = -1       # np.rot90's count for a quarter turn WITH the clock
+SIDES = ('left', 'top', 'right', 'bottom')
+REFERENCE = os.environ.get('STRIPS_REFERENCE') or os.path.join(ROOT, 'tests', 'ui', 'kit-register', 'strips.py')
+
+
+def reference():
+    """The third screens helper's own script, where it stands; else None."""
+    if not os.path.exists(REFERENCE): return None
+    spec = importlib.util.spec_from_file_location('strips_reference', REFERENCE)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
 
 
 class Refused(Exception):
@@ -46,13 +68,12 @@ def boxes(w, h, s):
 
 
 def with_apron(img, box):
-    """The strip and APRON px of the whole picture about it, clear beyond the picture's edge."""
+    """The strip and APRON px of the whole picture about it; beyond the picture's edge, the edge's own px again."""
     h, w = img.shape[:2]
     x0, y0, x1, y1 = box
-    out = np.zeros((y1 - y0 + 2 * APRON, x1 - x0 + 2 * APRON, CHANNELS), dtype=img.dtype)
-    sx0, sy0, sx1, sy1 = max(0, x0 - APRON), max(0, y0 - APRON), min(w, x1 + APRON), min(h, y1 + APRON)
-    out[sy0 - (y0 - APRON):sy1 - (y0 - APRON), sx0 - (x0 - APRON):sx1 - (x0 - APRON)] = img[sy0:sy1, sx0:sx1]
-    return out
+    ys = np.clip(np.arange(y0 - APRON, y1 + APRON), 0, h - 1)
+    xs = np.clip(np.arange(x0 - APRON, x1 + APRON), 0, w - 1)
+    return img[np.ix_(ys, xs)]
 
 
 def pack(img, s):
@@ -89,46 +110,47 @@ def same(a, b):
 
 def rows():
     reg = json.load(open(os.path.join(UI, 'kit', 'register.json'), encoding='utf-8'))['parts']
+    floors = {row['floor'] for row in reg.values() if isinstance(row.get('floor'), str)}
     by_file = {}
     for name, row in sorted(reg.items()):
         if row.get('file'): by_file.setdefault(row['file'], []).append((name, row))
-    out = []
+    his, out, compared = reference(), [], 0
     for file, named in sorted(by_file.items()):
-        img = np.asarray(Image.open(os.path.join(UI, file)).convert('RGBA'))
+        whole = Image.open(os.path.join(UI, file)).convert('RGBA')
+        img = np.asarray(whole)
         h, w = img.shape[:2]
         m = middle(img[:, :, 3] == 0)
         if m is None: continue
         row = named[0][1]
         kinds = sorted({str(r.get('kind')) for _, r in named})
-        slices = [r.get('slice') for _, r in named if r.get('slice')]
-        if slices:
-            if any(sl != slices[0] for sl in slices) or len(slices) != len(named):
-                out.append({'file': file, 'names': [n for n, _ in named], 'kind': ', '.join(kinds), 'hold': row.get('hold'), 'size': (w, h), 'refused': 'its rows do not hold one slice'}); continue
-            s, by = {k: int(slices[0][k]) for k in ('left', 'top', 'right', 'bottom')}, 'its slices'
-        else:
-            x0, y0, x1, y1 = m
-            s, by = {'left': x0, 'top': y0, 'right': w - x1, 'bottom': h - y1}, 'its clear middle'
-        base = {'file': file, 'names': [n for n, _ in named], 'kind': ', '.join(kinds), 'hold': row.get('hold'), 'size': (w, h), 'strips': s, 'by': by, 'now': w * h * CHANNELS}
-        try:
-            p = pack(img, s)
-        except Refused as e:
-            out.append({**base, 'refused': str(e)}); continue
+        x0, y0, x1, y1 = m
+        s = {'left': x0, 'top': y0, 'right': w - x1, 'bottom': h - y1}
+        base = {'file': file, 'names': [n for n, _ in named], 'kind': ', '.join(kinds), 'hold': row.get('hold'), 'size': (w, h), 'strips': s, 'now': w * h * CHANNELS}
+        ill = [why for why, hit in (('a plate', 'plate' in kinds), ('a turned row', any(r.get('turned') for _, r in named)), ('a row in one ink', any(r.get('ink') is not None for _, r in named)), ('a floor\'s piece', any(n in floors for n, _ in named))) if hit]
+        p = pack(img, s)  # the middle is clear by `middle`; Refused would be a fault of this script
         assert p.shape[:2] == (s['top'] + s['bottom'] + s['left'] + s['right'] + 8, max(w, h - s['top'] - s['bottom']) + 2), file
         assert same(unpack(p, w, h, s), img), file  # THE PROOF
         after = p.shape[0] * p.shape[1] * CHANNELS
         if after >= base['now']: continue
+        if ill:
+            out.append({**base, 'refused': 'left out by the composer: ' + ', '.join(ill)}); continue
+        if his is not None:
+            theirs = np.asarray(his.pack(whole, s))
+            assert theirs.shape == p.shape and (theirs == p).all(), f'{file}: this pack is not the reference\'s pack px for px'
+            assert same(np.asarray(his.unpack(Image.fromarray(p), (w, h), s)), img), f'{file}: the reference\'s unpack of this pack is not the whole'
+            compared += 1
         out.append({**base, 'pack': (p.shape[1], p.shape[0]), 'after': after})
-    return sorted(out, key=lambda r: (r.get('after', 0) - r.get('now', 0), r['file']))
+    return sorted(out, key=lambda r: (r.get('after', 0) - r.get('now', 0), r['file'])), compared
 
 
 def table(rs):
     L = ['# The kit\'s pictures with a clear middle, each as ONE pack of four strips, measured', '',
-         'Written by `python3 assets-src/ui-kit/strips/pack.py`; never by hand. A WORKING TABLE (KIT 126): nothing is cut by it, nothing packed, no word of register.json (the lead\'s kt21 (5)). The shape is the third screens helper\'s draft of Dec 9, 2026, 10:41 PM MT (R210 (1)): top and bottom upright, left and right a quarter turned with the clock, an apron of ' + str(APRON) + ' px, the pack max(W, S) + 2 wide and t + b + l + r + 8 high. A frame\'s strips are its slices; a piece\'s or a plate\'s are the margins of its clear middle. Loaded = width times height times four. PROVED for every row that is not refused: the pack unpacked is the whole picture px for px.', '',
-         '| picture | rows | kind | hold | size | strips (left, top, right, bottom) | read from | pack | loaded now, B | as the pack, B | won, B | won, MB |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
+         'Written by `python3 assets-src/ui-kit/strips/pack.py`; never by hand. A WORKING TABLE (KIT 126): nothing is cut by it, nothing packed, no word of register.json (the lead\'s kt21 (5)). The shape is the third screens helper\'s draft of Dec 9, 2026, 10:41 PM MT (R210 (1)): top and bottom upright, left and right a quarter turned with the clock, an apron of ' + str(APRON) + ' px, the pack max(W, S) + 2 wide and t + b + l + r + 8 high. Every row\'s strips are the margins of its clear middle (the largest clear rectangle that holds the centre), a frame\'s as a piece\'s (his word of 11:40 PM MT); beyond the picture\'s edge the apron is the edge\'s own px. Loaded = width times height times four. PROVED for every row that is not refused: the pack unpacked is the whole picture px for px.', '',
+         '| picture | rows | kind | hold | size | strips (left, top, right, bottom) | pack | loaded now, B | as the pack, B | won, B | won, MB |', '|---|---|---|---|---|---|---|---|---|---|---|']
     ok = [r for r in rs if 'after' in r]
     for r in ok:
         s, won = r['strips'], r['now'] - r['after']
-        L.append(f"| {r['file']} | {', '.join(r['names'])} | {r['kind']} | {r['hold']} | {r['size'][0]} x {r['size'][1]} | {s['left']}, {s['top']}, {s['right']}, {s['bottom']} | {r['by']} | {r['pack'][0]} x {r['pack'][1]} | {r['now']} | {r['after']} | {won} | {won / MB:.2f} |")
+        L.append(f"| {r['file']} | {', '.join(r['names'])} | {r['kind']} | {r['hold']} | {r['size'][0]} x {r['size'][1]} | {s['left']}, {s['top']}, {s['right']}, {s['bottom']} | {r['pack'][0]} x {r['pack'][1]} | {r['now']} | {r['after']} | {won} | {won / MB:.2f} |")
     L.append('')
     for hold in sorted({str(r['hold']) for r in ok}):
         s = [r for r in ok if str(r['hold']) == hold]
@@ -136,19 +158,21 @@ def table(rs):
     L.append(f"- in sum: {len(ok)} pictures, {sum(r['now'] - r['after'] for r in ok)} B won ({sum(r['now'] - r['after'] for r in ok) / MB:.2f} MB)")
     no = [r for r in rs if 'refused' in r]
     if no:
-        L += ['', 'REFUSED, they stay whole:', '']
+        L += ['', 'LEFT OUT, they stay whole (each would be smaller as a pack):', '']
         L += [f"- {r['file']} ({', '.join(r['names'])}; {r['kind']}, {r['size'][0]} x {r['size'][1]}): {r['refused']}" for r in no]
     return '\n'.join(L) + '\n'
 
 
 def main(argv):
-    text = table(rows())
+    rs, compared = rows()
+    text = table(rs)
+    said = f"{[l for l in text.split(chr(10)) if l.startswith('- in sum')][0][2:]}; {compared} packs compared px for px to the reference's ({os.path.relpath(REFERENCE, ROOT) if compared else 'it does not stand here'})"
     if '--check' in argv:
         if not os.path.exists(TABLE) or open(TABLE, encoding='utf-8').read() != text:
             print('strips pack: PACK-SHAPE.md is not current'); return 1
-        print('strips pack: whole'); return 0
+        print('strips pack: whole; ' + said); return 0
     open(TABLE, 'w', encoding='utf-8').write(text)
-    print(text.strip().split('\n')[-1] if 'REFUSED' not in text else [l for l in text.split('\n') if l.startswith('- in sum')][0])
+    print('strips pack: ' + said)
     return 0
 
 
