@@ -1,5 +1,52 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE FIVE RULED SAVE FAULTS ON THE TWO HEADS BEFORE THEIR JOIN (the lead's tb182): 0d591608 CURES 1a AND 2a, AND 2b IN ONE PLACE; 46a38c5b CURES NONE OF THE FIVE. Dec 10, 2026, 2:43 to 3:07 PM MT
+
+No rev: nothing committed but this report, no file of the repo changed. Each head fetched by its full sha, checked out detached, built alone by `npm run build`, ridden alone by the scratch `/tmp/g/save/save-states.mjs` (504 lines, sha256 d7a2bfae0bb90d1d..., NOT in the repo; it judges nothing and ends 0), then dist/ and the stills removed; back on agent/tools-keys-laid 25dae110, tree clean (MEASURED: `git status --porcelain | wc -l` 0). One build at a time; free disk 1,830 MB before the first fetch, lowest 1,493 MB read during a ride (stills), 1,778 MB at the end. No build was begun under 1,600 MB (1,825 and 1,795 before the two).
+
+| | (a) floor reader 6, 0d591608c6b0cfc244e66761b11784a4a37fac81 | (b) scaffold builder, 46a38c5b1b23c77b2235f187c24fe40e8dc28e6b |
+|---|---|---|
+| build | 2:44:08 to 2:44:45 PM, exit 0 | 2:57:35 to 2:58:09 PM, exit 0 |
+| ride | 2:45:03 to 2:54:31 PM, and `tab` again 2:54:43 to 2:56:51 PM, all exit 0 | 2:58:09 to 3:06:42 PM, eight states, all exit 0 |
+| pages threw | 0 in every state | 0 in every state |
+| 1a | CURED | STANDS |
+| 1b | STANDS | STANDS |
+| 2a | CURED | STANDS |
+| 2b | STANDS, less one place (Settings from Main now carries the banner) | STANDS |
+| 3a | STANDS | STANDS |
+
+All MEASURED on the built page, headless chromium 1255, `?mode=live&window=wide`, mouse only. The sheet: `out/work/sheets/save-states-tb182/save-states-two-heads.png` (sha256 d13004de..., ten stills, row one head (a), row two head (b), columns 1a, 1b, 2a, 2b, 3a).
+
+### Head (a) 0d591608
+
+- 1a CURED: Settings' Save group on the tab that reads only (moment `settings/save_read_only`) says `Save status / Dusk Knight is open in another tab`, with the notice and `Take over` (menu.save.take_over) in Settings; Export, Import and Delete dead, a press on each changes nothing. Take over pressed in Settings makes the page the writer (`Saved on this device`, the store to `account.1-...`): measured in the run I stopped, see below.
+- 1b STANDS: the old tab after the take over stands on pause/pause_build with `saveStands()` elsewhere, no notice, no offer. RESUME rides on: tick 52 to 77 (`tab`), 31 to 103 (`tab3`); in `tab2` the press left it paused, as on main. Its Victory says `+350` and `Already in your purse`; the store letter for letter as after the take over.
+- 2a CURED: Settings with the store refused, and with the store changed (moment `settings/save_cannot_save`): `Save status / Progress cannot be saved`, with `Retry save` (menu.save.retry) and `Export code` (menu.save.export_btn) in Settings. Retry pressed there while refused: stays, store unchanged. After a Retry that could write (full, then freed): `Saved on this device`. Opened from Pause (`save_from_pause`): the status says `Progress cannot be saved`, no Retry there; the Export press is made there.
+- 2b STANDS IN PART: the banner is now also on Settings opened from Main. None on Pause, Victory, the world map, the Store.
+- 3a STANDS, as on main: Retry on the changed store leaves it as the other tab wrote it; the same banner, 700 gold and Level 3 on the page; no Take over while the other tab is open and none after it closes; Export hands gold 700, rides 2 (1,681 letters); the page loaded again shows 350, Level 2. Nothing offers the stored profile and nothing says the progress changed.
+
+### Head (b) 46a38c5b
+
+Press for press the lines of the five are those of main; the only differences read are the names of Main's moments (`early_new_not_approved`, `cannot_save_new_not_approved`, `saved`, `second_tab`) and a run record in the store (`dusk-knight.run.<token>.a`, 6,406 letters).
+- 1a STANDS: Settings on the reading tab (`settings/group_save`): `Save status / Saved on this device`, no notice, no Take over.
+- 1b STANDS: pause/pause_build, elsewhere, no notice, no offer; RESUME rides on (tick 43 to 63 in `tab`, 36 to 108 in `tab3`; stayed paused in `tab2`); Victory `+350`, `Already in your purse`, the store as after the take over.
+- 2a STANDS: Settings refused, full and changed: `Saved on this device`, `menu.save.retry` NOT OFFERED there. From Pause the same words.
+- 2b STANDS: banner on Title and Main only.
+- 3a STANDS: as main (store as B wrote it after each Retry; 700 and Level 3 shown; no Take over; loaded again 350, Level 2). The codes are longer on this head: 1,592 letters after one ride, 2,007 for the temporary progress.
+
+### Beside the five, seen and not pressed
+
+- BOTH heads lay a RESUME card on Main (`resume_card`: `RESUME / Borderland Keep / Level 2 / Saved time 00:00`): live on the taker's Main after Take over, while the old tab can still ride on; dead (`resume_card(off)`) on the old tab's Main after its unwritten Victory. I pressed it nowhere. Stills kept: /tmp/g/save/kept/a-taker-main-resume-card.png, b-taker-main-resume-card.png, a-old-tab-main-resume-card.png, b-old-tab-main-resume-card.png.
+- Still 7 of the sheet (head (b), 1b) shows the old tab PAUSED with `The game stalled and paused itself.` and no word of another tab: the screenshot itself stalled the page. The riding on is in the log (ticks above), not in that still; my scratch presses RESUME on such a self pause, so the pause that comes and goes in `tab3` on both heads is the stall rule and my own press, not a fault I name.
+
+### Spoiled, thrown away
+
+- Head (a), `tab`, first run 2:45:03 to 2:47:58 PM, stopped by me (exit 143): my scratch pressed Take over in Settings, which this head now offers there, and so lost the state it was to read. The scratch was changed (`--settingstake=yes` presses it; without it the offer is only reported) and `tab` ridden again 2:54:43 to 2:56:51 PM, exit 0. That is a change of the probe between the two heads' runs of nothing else: head (b) rode the changed scratch from the start.
+
+### NOT RUN, NOT MEASURED
+
+`npm test`, the whole page check, tests/app/save/*: not run on either head. No other browser, no other window size, no touch, no keyboard but Esc, no screen reader. A frozen or crashed old tab: not ridden. The RESUME card: not pressed. O2531 (Export on the reading page) and O355 (import): not measured as rows; what was read is that Export is dead on the reading tab's Settings on both heads.
+
 ## THE THREE SAVE STATES ON THE BUILT PAGE OF MAIN, BY THE BROWSER'S OWN MEANS (the lead's tb180): SECOND TAB FAULT, STORE REFUSED OR FULL FAULT, CHANGED WHILE BLOCKED FAULT; each holds what is MET beside it. Dec 10, 2026, 1:59 to 2:15 PM MT
 
 No rev: nothing committed but this report, no file of the repo changed. Main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, a detached checkout, `npm run build` (start 1:59:53 PM, exit 0); dist/ removed after, back on agent/tools-keys-laid 25dae110, tree clean (MEASURED: `git status --porcelain | wc -l` 0). Plan read at main: game-plan/GAME-PLAN-exact-rules.md l.129 (H6), l.131 (H7); game-plan/GAME-PLAN-settings.md l.67.
