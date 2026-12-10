@@ -48,6 +48,48 @@ export function seamCommands(ledger) {
   return { commands: [...out.values()], faults };
 }
 
+/**
+ * The seams a test file is titled for: the numbers after `M12.` where a title opens with it ("M12.<n>: ..."),
+ * as the gate finds a seam's tests (tools/lib/gate2.mjs, testsOfMeasure). Read from the file's words, in any
+ * of the three quotes; each number once, in order.
+ * @param {string} text @returns {number[]}
+ */
+export function seamsTitled(text) {
+  const found = new Set();
+  for (const m of String(text).matchAll(/['"`]M12\.(\d+):/g)) found.add(Number(m[1]));
+  return [...found].sort((a, b) => a - b);
+}
+
+/**
+ * The faults of the ledger's notes against the tree (row O328 of work/OWED.md: two notes said "no test is
+ * titled ... yet" long after the tests stood on main). The gate reads a seam's tests by their titles and never
+ * by a note, so a stale note reddens no line of it: tests/tools/seams-ledger.test.ts holds the notes.
+ * PICK (work/OWED.md, row O328, names the two lines and no rule for a note; the ledger's own head says "A seam
+ * whose proof is a test needs no row here"): three rules, each on what the ledger itself says and none on what
+ * another owner must write. (1) A row with no proof of its own (`none`), whose seam has tests in the tree,
+ * names at least one of their files: one, not each, so a second file of an owner reddens nothing here. (2) A
+ * test file a note names holds a title of that seam. (3) No note says "no test is titled": the tree says it.
+ * @param {Record<string, string>[]} ledger the rows of tools/store-seams.tsv (seamsLedger)
+ * @param {{ file: string, seams: number[] }[]} tests the test files of the tree with the seams each is titled for
+ * @returns {string[]}
+ */
+export function noteFaults(ledger, tests) {
+  const faults = [];
+  for (const r of ledger) {
+    const n = Number(r.n);
+    const note = r.note ?? '';
+    const own = tests.filter((t) => t.seams.includes(n)).map((t) => t.file).sort();
+    const named = [...new Set(note.match(/tests\/[A-Za-z0-9_./-]+\.test\.ts/g) ?? [])];
+    const proof = r.proof && r.proof !== 'none' ? r.proof : null;
+    if (!proof && own.length > 0 && !named.some((f) => own.includes(f))) {
+      faults.push(`seam ${n}: its row names no proof and its note names none of the files whose tests are titled M12.${n}: (${own.join(', ')})`);
+    }
+    for (const f of named) if (!own.includes(f)) faults.push(`seam ${n}: its note names ${f}, which holds no test titled M12.${n}:`);
+    if (/no test is titled/i.test(note)) faults.push(`seam ${n}: its note says "no test is titled": a note says where a proof is and never that there is none`);
+  }
+  return faults;
+}
+
 /** The last line of a command's output that says something. @param {string} text */
 export const lastLine = (text) => String(text).replace(/\u001b\[[0-9;]*m/g, '').split('\n').map((l) => l.trim()).filter(Boolean).pop() ?? '';
 
