@@ -1,0 +1,93 @@
+{
+ "by": "the effects' painter's eye on every cell at true size, Dec 10, 2026 (STATED, not measured); the page is the scene builder's listing of the pairs (his 892919b9, the Fireball's own blast with it) laid under this line, a local trial handed in nowhere; the rides are kept alive by the script (start.keptAlive), so the knight's bar may read empty where he would have fallen: no fault of the game",
+ "rows": {
+  "knight_lance|LA1.1|evolved|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Sunderlance, the knight and the horse read whole over the couch's fire in all four ways; up the screen it rises from behind his plume, left and right it runs out from under the horse. What a fresh eye may fault, slight: the fire leaves from the hooves and not from the lance's point (one thing reads as another)."
+  },
+  "knight_lance|LA1.3|evolved|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole in all four ways on both windows; a ruin on the ground stands before the fire where the fire runs behind it, as a thing of the ground should."
+  },
+  "frost_horn|LA1.3|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Horn of the Long Winter, the knight and the horse read whole over the cone of ice in all four ways on both windows; up the screen the cone rises from behind him. Slight: the cone's point lies at the hooves (one thing reads as another)."
+  },
+  "greatsword|LA1.1|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Crimson Oath, the white cut stands beyond the knight and the horse in all four ways; where it is up the screen his plume and the lance stand before it. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+  },
+  "greatsword|LA1.3|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole in all four ways on both windows. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+  },
+  "greatsword|LA1.1|evolved|turn": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the whole turn, the pale round of the cut lies on the ground about him and does not wash him; the bright edge stands beyond him; he reads whole. Not in the list and none wanted."
+  },
+  "greatsword|LA1.3|evolved|turn": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the whole turn on both windows, he reads whole over the pale round, the bright edge beyond him. Not in the list and none wanted."
+  },
+  "blight_curse|LA1.1|base|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the knight and the horse read whole over the thread in all four ways on both windows. Slight: to the left the thread ends with a hard edge at the horse's rear (visible seam or edge)."
+  },
+  "blight_curse|LA1.1|base|jump": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: of the thread: where it jumps on past the first foe he reads whole on both windows. NOT of this weapon and a fault: the Thunder Bell's strike, another weapon of the ride's build, is drawn OVER the knight where the foe it strikes stands at him, his horse reads dark blue (parts pass through each other); the keeper's row O2656; ruled by the lead at 6:07 AM (fx54): the pair thunder_bell and circle goes under the knight, the scene builder's to build. Seen in the iPad's cell of step 8,460 and the sideways phone's cell of step 6,020."
+  },
+  "blight_curse|LA1.1|evolved|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: of the thread: Pestilence, whole over the thread in all four ways on both windows. NOT of this weapon and a fault: the Thunder Bell's strike, another weapon of the ride's build, is drawn OVER the knight where the foe it strikes stands at him, his horse reads dark blue (parts pass through each other); the keeper's row O2656; ruled by the lead at 6:07 AM (fx54): the pair thunder_bell and circle goes under the knight, the scene builder's to build. Seen in the sideways phone's cell to the right, step 21,722."
+  },
+  "knight_lance|LA1.1|base|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole over the thrust in all four ways on both windows; up the screen it rises from behind him. A fault of my own painter: a pale square patch with a hard upright edge lies about the start of the thrust at the hooves (visible seam or edge)."
+  },
+  "frost_horn|LA1.1|base|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the knight and the horse read whole over the cone of ice in all four ways on both windows; up the screen the cone rises from behind him. Slight: the cone's point lies at the hooves (one thing reads as another)."
+  },
+  "greatsword|LA1.1|base|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole in all four ways on both windows: the pale reach lies on the ground, the bright edge stands at the reach's end, beyond him. ['greatsword','sector'] is not in the list and none is wanted."
+  },
+  "saints_ray|LA1.1|base|box": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the knight and the horse read whole over the ray in all four ways on both windows."
+  },
+  "saints_ray|LA1.1|evolved|box": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Eye of Dawn, whole over the ray, to the right and down the screen on both windows; the ride gave no moment up the screen or to the left."
+  },
+  "spiked_flail|LA1.1|base|chain": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: he reads whole over the chain and the ball in all four ways on both windows. Slight: the chain leaves from under the hooves and not from his hand (one thing reads as another)."
+  },
+  "spiked_flail|LA1.1|evolved|chain": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole over the chain and the ball in all four ways on both windows. Slight: the chain leaves from under the hooves (one thing reads as another)."
+  },
+  "cathedral_of_dawn|LA1.1|base|box": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: he reads whole over the beams and their tells on both windows."
+  },
+  "unbroken_charge|LA1.1|base|capsule": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: he reads whole over the Charge's line in all four ways on both windows."
+  },
+  "comet_flail|LA1.1|base|chain": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: whole over the chain in all four ways on both windows. Slight: the chain leaves from under the hooves (one thing reads as another)."
+  },
+  "comet_flail|LA1.1|base|blast": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: he reads whole over the Comet's blast where he stands within it, his bar with him, on both windows."
+  },
+  "fireball|LA1.1|evolved|blast": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Hellfire Barrage, he reads whole over the Fireball's own blast where he stands within it, on the computer and the upright phone; the balls in the air pass behind him. This is the pair fireball and circle of the scene builder's 892919b9."
+  }
+ }
+}

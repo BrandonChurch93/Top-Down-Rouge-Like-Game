@@ -1,0 +1,3179 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "817cc4b7",
+ "head": "8423aa89",
+ "seed": 20261202,
+ "underTheKnightAtThisHead": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ],
+  [
+   "blight_curse",
+   "capsule"
+  ],
+  [
+   "saints_ray",
+   "box"
+  ],
+  [
+   "cathedral_of_dawn",
+   "box"
+  ],
+  [
+   "spiked_flail",
+   "circle"
+  ],
+  [
+   "comet_flail",
+   "circle"
+  ],
+  [
+   "fireball",
+   "circle"
+  ]
+ ],
+ "list": [],
+ "rows": [
+  {
+   "row": "blight_curse|LA1.1|base|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the knight and the horse read whole over the thread in all four ways on both windows. Slight: to the left the thread ends with a hard edge at the horse's rear (visible seam or edge)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "blight_curse-la1-1-ipad-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 10.0,
+      "show": 273,
+      "tick": 270,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       863,
+       611,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.44032444513448,
+       213.01487596802428
+      ],
+      "sha256": "1fe0f3725cc1cb1bf7096668dc1c7b58176200b2c1baa6128a4fad2ac60a54ee"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 6.5,
+      "show": 75,
+      "tick": 72,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       864,
+       616,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.7169409152416
+      ],
+      "sha256": "3b96513bac6a8cba3eee2b61f2595a8dfe54b0b2a45fc20b7ab409c06d86689c"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.9,
+      "show": 1183,
+      "tick": 1140,
+      "rank": 2,
+      "listed": 1,
+      "cut": [
+       857,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.9515038688877,
+       212.79162354358004
+      ],
+      "sha256": "5eb47830d4974f35a90cfb9a06a08c3e7273bd66a470eb62cbe743a480ae1703"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 7.0,
+      "show": 3200,
+      "tick": 3117,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       857,
+       618,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.25710592013684,
+       212.14798433376507
+      ],
+      "sha256": "f9f28211bfaa31e6c846c94a097cc8192b90b207abcc9ffd6e322fc7bfdbffac"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "blight_curse-la1-1-phoneSideways-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 2.4,
+      "show": 974,
+      "tick": 951,
+      "rank": 2,
+      "listed": 1,
+      "cut": [
+       1125,
+       428,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6017537593134,
+       211.33207852760734
+      ],
+      "sha256": "f7259f206e0a2b68a68e74f6965dc1813c4d537586f21568fcc8261302c3ee7d"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 6.5,
+      "show": 75,
+      "tick": 72,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       210.95147484662573
+      ],
+      "sha256": "39e3cd627b660a022dfbdae31cc67692197be4dccb4d60e771a0861d436bf2c9"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 3.2,
+      "show": 2070,
+      "tick": 2007,
+      "rank": 3,
+      "listed": 1,
+      "cut": [
+       1119,
+       419,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.53411024824436,
+       211.09367710572565
+      ],
+      "sha256": "e9c3322c8425e7fef67fd36ac1b36183cbaeb274cc8391c87e961cdf873aa410"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 11.3,
+      "show": 2945,
+      "tick": 2862,
+      "rank": 4,
+      "listed": 1,
+      "cut": [
+       1123,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.21614398200222,
+       211.34815601999026
+      ],
+      "sha256": "3bb65aa3205dffd794e9b73347d3a7a6ba4b06af7f93cf03dd32db320d012047"
+     }
+    ]
+   }
+  },
+  {
+   "row": "blight_curse|LA1.1|base|jump",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: of the thread: where it jumps on past the first foe he reads whole on both windows. NOT of this weapon and a fault: the Thunder Bell's strike, another weapon of the ride's build, is drawn OVER the knight where the foe it strikes stands at him, his horse reads dark blue (parts pass through each other); the keeper's row O2656; ruled by the lead at 6:07 AM (fx54): the pair thunder_bell and circle goes under the knight, the scene builder's to build. Seen in the iPad's cell of step 8,460 and the sideways phone's cell of step 6,020."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "blight_curse-la1-1-ipad-base-capsule-jump-up-s597.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 23.0,
+      "show": 597,
+      "tick": 574,
+      "rank": 2,
+      "listed": 1,
+      "cut": [
+       1015,
+       358,
+       480,
+       480
+      ],
+      "knightAt": [
+       14.965931208085976,
+       473.45488541091106
+      ],
+      "sha256": "75c85d31d8eaffb2edcde131803afdcfd1f8afae9acc1a80c68c242123bda506"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-base-capsule-jump-up-s880.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 15.2,
+      "show": 880,
+      "tick": 857,
+      "rank": 2,
+      "listed": 1,
+      "cut": [
+       722,
+       556,
+       480,
+       480
+      ],
+      "knightAt": [
+       302.16947921731867,
+       269.1368551423533
+      ],
+      "sha256": "016d8b92f498c0c0c2d994121a193a92b701a6fb93613235585f07e04f562112"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-base-capsule-jump-past-s8460.png",
+      "asked": "jump-past",
+      "also": [],
+      "off": null,
+      "show": 8460,
+      "tick": 8297,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       836,
+       629,
+       480,
+       480
+      ],
+      "knightAt": [
+       190.10346167344937,
+       208.6437857913097
+      ],
+      "sha256": "c97ae9e348700c486617cd2a7cad981e8eb5abc792811327435eee11152628a6"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "blight_curse-la1-1-phoneSideways-base-capsule-jump-up-s2080.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 15.4,
+      "show": 2080,
+      "tick": 2017,
+      "rank": 3,
+      "listed": 1,
+      "cut": [
+       881,
+       244,
+       480,
+       480
+      ],
+      "knightAt": [
+       400.12108918027684,
+       388.70480618348563
+      ],
+      "sha256": "d6e755198d308b02ca132f179e30fea80ea1fd164f2a29fff464c72ce37db141"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-base-capsule-jump-up-s2090.png",
+      "asked": "jump-up",
+      "also": [],
+      "off": 21.9,
+      "show": 2090,
+      "tick": 2027,
+      "rank": 3,
+      "listed": 1,
+      "cut": [
+       590,
+       240,
+       480,
+       480
+      ],
+      "knightAt": [
+       691.8668703234819,
+       398.48549140198975
+      ],
+      "sha256": "778ccc3ffe7d210a1d0aafff52c8016d918c094736ab8da17193a98c5702177c"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-base-capsule-jump-past-s6020.png",
+      "asked": "jump-past",
+      "also": [],
+      "off": null,
+      "show": 6020,
+      "tick": 5877,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       942,
+       452,
+       480,
+       480
+      ],
+      "knightAt": [
+       325.4305490804993,
+       183.55455285826156
+      ],
+      "sha256": "f182516774e019c107f2048750657ab0186ca1f9129e0b592dfce96085cfea50"
+     }
+    ]
+   }
+  },
+  {
+   "row": "blight_curse|LA1.1|evolved|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: of the thread: Pestilence, whole over the thread in all four ways on both windows. NOT of this weapon and a fault: the Thunder Bell's strike, another weapon of the ride's build, is drawn OVER the knight where the foe it strikes stands at him, his horse reads dark blue (parts pass through each other); the keeper's row O2656; ruled by the lead at 6:07 AM (fx54): the pair thunder_bell and circle goes under the knight, the scene builder's to build. Seen in the sideways phone's cell to the right, step 21,722."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "blight_curse-la1-1-ipad-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 5.4,
+      "show": 19157,
+      "tick": 18812,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       528,
+       627,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.43821773041498,
+       195.96445046976623
+      ],
+      "sha256": "bbdcd579e9692b0dab3c11d428f694922847706abe5caa72b0019cd5a40fdcfc"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 2.9,
+      "show": 18909,
+      "tick": 18564,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       745,
+       466,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.54527765576597,
+       196.3002509281265
+      ],
+      "sha256": "7cbf796e3063ecf137cdfd8a6eb7dd37d2de7bc2186cc23b7d6b6cac6388e5f5"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 3.2,
+      "show": 18537,
+      "tick": 18192,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       725,
+       723,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.68033385974468,
+       196.14384221431374
+      ],
+      "sha256": "521eb92ff75ffa1ca6712c17fd4f4f467c18fed5b3ec65ee018b2cefab08566b"
+     },
+     {
+      "file": "blight_curse-la1-1-ipad-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 6.3,
+      "show": 20313,
+      "tick": 19866,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       874,
+       656,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.76771948090436,
+       199.3862434133971
+      ],
+      "sha256": "a88f492bfaf6858e051ac9588c2eb36f951dba146ce36db117aea7104ee4a843"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "blight_curse-la1-1-phoneSideways-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 8.1,
+      "show": 21722,
+      "tick": 21295,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       1134,
+       450,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.15398372867162,
+       198.77886625766882
+      ],
+      "sha256": "426fafc54351494b387e2688859d8a2e699d304978e00eb3639b00be3cbf3df1"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 10.1,
+      "show": 21778,
+      "tick": 21351,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       1103,
+       446,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.28589076129356,
+       198.95977423312888
+      ],
+      "sha256": "8e70281fe28b38aca15e596c94a4da8bd80866cf55e995ab2a80f08f272a3bf4"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 4.9,
+      "show": 21083,
+      "tick": 20717,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       1105,
+       452,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.7363738375866,
+       198.32000490797543
+      ],
+      "sha256": "7c07dee4d9c3456f9fe5c06b253340f48080d2d4c63fb28bcd0007d54a852393"
+     },
+     {
+      "file": "blight_curse-la1-1-phoneSideways-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 14.0,
+      "show": 20835,
+      "tick": 20469,
+      "rank": 5,
+      "listed": 1,
+      "cut": [
+       1125,
+       445,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0296252586295,
+       198.46029329250473
+      ],
+      "sha256": "77fd11089011f9467a95c5dc35cf3077b104a167d6acfc88ef82f23dce0f2611"
+     }
+    ]
+   }
+  },
+  {
+   "row": "knight_lance|LA1.1|base|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole over the thrust in all four ways on both windows; up the screen it rises from behind him. A fault of my own painter: a pale square patch with a hard upright edge lies about the start of the thrust at the hooves (visible seam or edge)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "knight_lance-la1-1-ipad-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "cc9496789de7b08c413989a205564d0b4409ef8d06fb63f762b1d4b25ecd12ae"
+     },
+     {
+      "file": "knight_lance-la1-1-ipad-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 101,
+      "tick": 101,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       864,
+       610,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.95727264795994
+      ],
+      "sha256": "d192c0136cbc443ab44d0c3be45165250bf27bdd2cf95eca43c718e8f88ac83d"
+     },
+     {
+      "file": "knight_lance-la1-1-ipad-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 4241,
+      "tick": 4241,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       874,
+       621,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.81281981280495,
+       203.23251752585054
+      ],
+      "sha256": "44e7792f7ba63f1ea05028c2a43a7290e50fa6dddb00eef4004d4cccc4c896fa"
+     },
+     {
+      "file": "knight_lance-la1-1-ipad-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 911,
+      "tick": 911,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       861,
+       620,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6629673489233,
+       212.16170601487931
+      ],
+      "sha256": "d24739c0c3d9374be36db7f8c8d51b575039b257547cbc657492c069f2ebbddc"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "knight_lance-la1-1-phoneSideways-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "cba0c712fe0dbd749e4874913e8e0844f8c48279914f805d59790003add7ee03"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneSideways-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 101,
+      "tick": 101,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1118,
+       419,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.31542085889578
+      ],
+      "sha256": "76320adfe30830d6982a03c327f366c5029fed8cfb33f76b09cd0c4d49e2e65a"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneSideways-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 1451,
+      "tick": 1451,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1119,
+       428,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.76272530641677,
+       210.789233457798
+      ],
+      "sha256": "ed1986d01e713fa1168e4d7a268bea01803611596a68938ace6cc7721b725ef2"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneSideways-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 461,
+      "tick": 461,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1115,
+       428,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.6193980067717,
+       211.56353865030678
+      ],
+      "sha256": "1f55cf4156d915db29f27e12b6d696917b7ea13e4223b0bc73968c22ca235341"
+     }
+    ]
+   }
+  },
+  {
+   "row": "knight_lance|LA1.1|evolved|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Sunderlance, the knight and the horse read whole over the couch's fire in all four ways; up the screen it rises from behind his plume, left and right it runs out from under the horse. What a fresh eye may fault, slight: the fire leaves from the hooves and not from the lance's point (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "knight_lance-la1-1-ipad-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 46113,
+      "tick": 45770,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       834,
+       631,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.73317469031178,
+       199.86496549370543
+      ],
+      "sha256": "cd24896de709f1f8006e66419d36814eeac31598930681b4f2c1af551bb37f13"
+     },
+     {
+      "file": "knight_lance-la1-1-ipad-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 44960,
+      "tick": 44617,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       853,
+       602,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.89812414089135,
+       198.98735603132013
+      ],
+      "sha256": "c254349b99cdc81f6d92274526ff7a49a5baf93876658f4e60f3fb87df7b46c4"
+     },
+     {
+      "file": "knight_lance-la1-1-ipad-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 45897,
+      "tick": 45554,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       884,
+       638,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.73841991742984,
+       199.62935402214168
+      ],
+      "sha256": "a77a6a3cce158a399e6ec88ff110a59d33c76b4fc16769d1da25e8be8544a352"
+     },
+     {
+      "file": "knight_lance-la1-1-ipad-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 45320,
+      "tick": 44977,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       864,
+       661,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.79701904437945,
+       199.20654766410485
+      ],
+      "sha256": "6abf081d6f3029908ded52e63d2c601c56982272d518f351b57b4ff3f75c34b2"
+     }
+    ]
+   }
+  },
+  {
+   "row": "knight_lance|LA1.3|evolved|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole in all four ways on both windows; a ruin on the ground stands before the fire where the fire runs behind it, as a thing of the ground should."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneSideways": [
+     {
+      "file": "knight_lance-la1-3-phoneSideways-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 36093,
+      "tick": 35609,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       2155,
+       423,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.21733539599336,
+       198.25632883435594
+      ],
+      "sha256": "902354e1ed60f2667be7241f4eb995b1ac6f32f38da797ddd9a4525db1edbf9f"
+     },
+     {
+      "file": "knight_lance-la1-3-phoneSideways-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 36400,
+      "tick": 35896,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       2177,
+       410,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.99970569369498,
+       198.58002944785267
+      ],
+      "sha256": "d3ec451392119e7fe1395193e2706a0ff21022710aa4fa220ab6a026f83f0d74"
+     },
+     {
+      "file": "knight_lance-la1-3-phoneSideways-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 37409,
+      "tick": 36905,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       1131,
+       801,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.38710183752778,
+       198.61840490797556
+      ],
+      "sha256": "eb7cdfae85f208f44ad1220060f43621e22ac4422f1e1461a4e401184124bf3b"
+     },
+     {
+      "file": "knight_lance-la1-3-phoneSideways-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 35877,
+      "tick": 35393,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       1403,
+       464,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.92605667282942,
+       198.89021840490796
+      ],
+      "sha256": "f111f4d3bfce22fe77ac591ba099e97cd692e36eaba67e6bd7c440ee69c3d393"
+     }
+    ]
+   }
+  },
+  {
+   "row": "frost_horn|LA1.1|base|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the knight and the horse read whole over the cone of ice in all four ways on both windows; up the screen the cone rises from behind him. Slight: the cone's point lies at the hooves (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "frost_horn-la1-1-ipad-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 20,
+      "tick": 20,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "573391eacb962ebdc0445728a4c5582098177174661d7db69e5b0732c994b7a0"
+     },
+     {
+      "file": "frost_horn-la1-1-ipad-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 2420,
+      "tick": 2420,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       859,
+       618,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.7195579501673,
+       209.8060825150145
+      ],
+      "sha256": "c5de8edc5a0cc3796a295a7fcffa8e30772cc1227c6092270d4148592ef8b040"
+     },
+     {
+      "file": "frost_horn-la1-1-ipad-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 140,
+      "tick": 140,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       866,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.08104713358466,
+       212.3896029026613
+      ],
+      "sha256": "0b8bb5f17a7d1a8e6b31b20c7597c8d13b794c8e76284b9fa4fd5ea9f1af79a9"
+     },
+     {
+      "file": "frost_horn-la1-1-ipad-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 260,
+      "tick": 260,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       863,
+       623,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.07903153999814,
+       212.3673607986766
+      ],
+      "sha256": "e2f4572be1481f9f1949b8f12e25b038d42a69945be7b4b4761f58081c81a7f3"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "frost_horn-la1-1-phoneSideways-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 20,
+      "tick": 20,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "1384f42af6d01c87fca82cdc44de269a323baeeed99c9eddaf6cb2222fcfb3af"
+     },
+     {
+      "file": "frost_horn-la1-1-phoneSideways-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 260,
+      "tick": 260,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       1121,
+       423,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.35488421465698,
+       211.00592392638043
+      ],
+      "sha256": "9ef51a3d1112adb24fd363c527c58c70fa5a69bf1509eab500902cfc5c4de74c"
+     },
+     {
+      "file": "frost_horn-la1-1-phoneSideways-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 1700,
+      "tick": 1700,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       1121,
+       429,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8469530104244,
+       211.2346643359581
+      ],
+      "sha256": "9b47209af65a0176e2d052165b439c9b56843de0cca78f3928b9648e8315de10"
+     },
+     {
+      "file": "frost_horn-la1-1-phoneSideways-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 1460,
+      "tick": 1460,
+      "rank": 1,
+      "listed": 15,
+      "cut": [
+       1114,
+       428,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.71766712869157,
+       211.66866108800218
+      ],
+      "sha256": "112c73c0be5050e1fb12ec378569a1659a515a734e57c5e0c0f0cdcf74a04592"
+     }
+    ]
+   }
+  },
+  {
+   "row": "frost_horn|LA1.3|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Horn of the Long Winter, the knight and the horse read whole over the cone of ice in all four ways on both windows; up the screen the cone rises from behind him. Slight: the cone's point lies at the hooves (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "frost_horn-la1-3-ipad-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 31040,
+      "tick": 30596,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       929,
+       679,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.61925273033444,
+       191.30303926096997
+      ],
+      "sha256": "1e003ac5bb9d0538087295105080d86fe62c659e6e525d36705eaf3d7a0d30b1"
+     },
+     {
+      "file": "frost_horn-la1-3-ipad-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 30752,
+      "tick": 30308,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       865,
+       600,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.54685590570125,
+       199.52997690531174
+      ],
+      "sha256": "4fa54dbda559cea6e83ca8fe1c17fc68d62a0a9a669d8fc2e1a51c65247fb1f5"
+     },
+     {
+      "file": "frost_horn-la1-3-ipad-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 31544,
+      "tick": 31100,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       1290,
+       699,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.47902776040428,
+       191.74520092378748
+      ],
+      "sha256": "84d92627634e4c390cceb37af94ddab5726eeff7b526a32d9361b193b60ae397"
+     },
+     {
+      "file": "frost_horn-la1-3-ipad-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 30464,
+      "tick": 30020,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       866,
+       657,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.2435872023093,
+       199.63236335642807
+      ],
+      "sha256": "9c3de5ed5923b542c2e869c8acfd87b36151e72d41ec0f868759fb9c8e189558"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "frost_horn-la1-3-phoneSideways-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 33452,
+      "tick": 32948,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       1851,
+       414,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0935516733955,
+       198.17441226993867
+      ],
+      "sha256": "3919d0e84f47d2ef70818a583375e401985a3de539b555588621a220c16d451e"
+     },
+     {
+      "file": "frost_horn-la1-3-phoneSideways-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 30284,
+      "tick": 29780,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       210,
+       445,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.15678949552864,
+       191.24954404907976
+      ],
+      "sha256": "de9344f1f29b8254c25b2302503ad8b3453d943bfada64fab2d8349b869becf8"
+     },
+     {
+      "file": "frost_horn-la1-3-phoneSideways-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 30192,
+      "tick": 29708,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       466,
+       402,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.90376696977683,
+       190.9232952147239
+      ],
+      "sha256": "a76c314cc2a7650671491324971afd0cc9312b3c0843403957c53b556b7ee641"
+     },
+     {
+      "file": "frost_horn-la1-3-phoneSideways-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 32516,
+      "tick": 32012,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       335,
+       466,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.62452854393837,
+       198.73032638036807
+      ],
+      "sha256": "307397ead32380c5be590e28ac7555ad5f5045dfafc3cc27b3bf7cc99e2f20c6"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.1|base|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole in all four ways on both windows: the pale reach lies on the ground, the bright edge stands at the reach's end, beyond him. ['greatsword','sector'] is not in the list and none is wanted."
+   },
+   "pairStands": false,
+   "cells": {
+    "ipad": [
+     {
+      "file": "greatsword-la1-1-ipad-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 343,
+      "tick": 343,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       860,
+       614,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.72360579556937,
+       212.94463423354375
+      ],
+      "sha256": "ad82f1cc5def74895d7a0bf125e54512121237453e01f1345f9b8ce4d083b03c"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 1851,
+      "tick": 1811,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       860,
+       616,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.12771564962816,
+       212.98257164392624
+      ],
+      "sha256": "c564fccf0eeea013408c40a2a1853f989defb8e7d474b434540c26411852584a"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 1069,
+      "tick": 1069,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       868,
+       619,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.14238738143467,
+       213.01718879101963
+      ],
+      "sha256": "8bd00e2a864f5ac94ddd06da2d831d974e92bdbe8d315f27086679c434ed1550"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 145,
+      "tick": 145,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       862,
+       620,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.95048388359078,
+       212.1945508384838
+      ],
+      "sha256": "90d04a7bceab3e667db8510d979e6f3b249d6fda1d44791d5aa4abdd1bbf91a4"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "greatsword-la1-1-phoneSideways-base-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 425,
+      "tick": 425,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       1119,
+       427,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.51692734928793,
+       211.87430184049083
+      ],
+      "sha256": "d57b3a56324be289847d5c00834b3d6d66f150f98a0bf434cce44e86b5bfe6ef"
+     },
+     {
+      "file": "greatsword-la1-1-phoneSideways-base-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 145,
+      "tick": 145,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       1120,
+       419,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.40589818536728,
+       211.63432147239268
+      ],
+      "sha256": "9c478c76096121ed36f0a674f544bda47913663ce057933ae14d82ce2e99c4db"
+     },
+     {
+      "file": "greatsword-la1-1-phoneSideways-base-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 227,
+      "tick": 227,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       1121,
+       421,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.40246210501437,
+       211.88462822085887
+      ],
+      "sha256": "a2100df2796a7de7a71efa8ed3dd5bdc06362f321392fd55a0a6c1ca0438e22e"
+     },
+     {
+      "file": "greatsword-la1-1-phoneSideways-base-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 3987,
+      "tick": 3907,
+      "rank": 1,
+      "listed": 9,
+      "cut": [
+       1114,
+       432,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.567953401458,
+       211.00726605638556
+      ],
+      "sha256": "68dad611706ef3db08faf26753094c9be78fbf8613647814e7ee2ee6a31b4b4c"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.1|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Crimson Oath, the white cut stands beyond the knight and the horse in all four ways; where it is up the screen his plume and the lance stand before it. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+   },
+   "pairStands": false,
+   "cells": {
+    "ipad": [
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 15.0,
+      "show": 36924,
+      "tick": 36560,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       875,
+       645,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01812158130474,
+       199.64599068798373
+      ],
+      "sha256": "7edd1e7a6472f726f0f4b1ed8153eceee1c1c6d3867b676b14fce3f6a76baa46"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 15.0,
+      "show": 36632,
+      "tick": 36268,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       884,
+       615,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01727239529646,
+       199.41070124951398
+      ],
+      "sha256": "38602dc044a24a8d869902912147b52b224fcca18c28a5c539ab7a9fa006cc21"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 36876,
+      "tick": 36512,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       877,
+       627,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.60748217070272,
+       199.5530988949531
+      ],
+      "sha256": "43552452574c430e50d97fc9877518d71007282e5acaa2e18718acf70d5d1898"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 15.0,
+      "show": 36855,
+      "tick": 36491,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       871,
+       626,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.65206034657353,
+       198.94403167471353
+      ],
+      "sha256": "194b8dba60cef4c63bb1628de63bf4d213f9ab288a5e6e55e3b7fa9e3e7776b3"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.1|evolved|turn",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the whole turn, the pale round of the cut lies on the ground about him and does not wash him; the bright edge stands beyond him; he reads whole. Not in the list and none wanted."
+   },
+   "pairStands": false,
+   "cells": {
+    "ipad": [
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 36618,
+      "tick": 36254,
+      "rank": 5,
+      "listed": 3,
+      "cut": [
+       787,
+       524,
+       480,
+       480
+      ],
+      "knightAt": [
+       239.73433083420832,
+       279.1964979221808
+      ],
+      "sha256": "57eee803c234633cb09c81d6228b6b66467b6863f8d6912d2f92518e0e1079de"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.3|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole in all four ways on both windows. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneSideways": [
+     {
+      "file": "greatsword-la1-3-phoneSideways-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 15.0,
+      "show": 28984,
+      "tick": 28540,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       148,
+       526,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.2572840810475,
+       198.8578797546013
+      ],
+      "sha256": "7a1cd4fc9e11336db977a85423dbd9e0f2df7a858958ef4efaa7b43b58df5df7"
+     },
+     {
+      "file": "greatsword-la1-3-phoneSideways-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 7.5,
+      "show": 29000,
+      "tick": 28556,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       180,
+       579,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.878658265102,
+       198.34339141104306
+      ],
+      "sha256": "dd40ef9d9451d235ec4056858fa7133040b42b4319c93adf2a1ab898b7a1dd02"
+     },
+     {
+      "file": "greatsword-la1-3-phoneSideways-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 7.5,
+      "show": 29035,
+      "tick": 28591,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       84,
+       515,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.70774780213583,
+       198.6677472392638
+      ],
+      "sha256": "fcb9ef335028b75a9d1654a7edd9a12a9f0fde64496f5a3ec8b76e81a750a3cd"
+     },
+     {
+      "file": "greatsword-la1-3-phoneSideways-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 7.5,
+      "show": 29242,
+      "tick": 28798,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       965,
+       596,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01323020035466,
+       198.83984785276084
+      ],
+      "sha256": "a7ac0b574a13a221c1dcd57d7e365c369c61307bd91870c76a2ea4d4d359682a"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.3|evolved|turn",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the whole turn on both windows, he reads whole over the pale round, the bright edge beyond him. Not in the list and none wanted."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneSideways": [
+     {
+      "file": "greatsword-la1-3-phoneSideways-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 29018,
+      "tick": 28574,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       38,
+       453,
+       480,
+       480
+      ],
+      "knightAt": [
+       240.37186431724717,
+       278.4853546012271
+      ],
+      "sha256": "3c367c2581db515f6b08cad091aeb0a25b460f45afcdcc9df9a94958024213e7"
+     }
+    ]
+   }
+  },
+  {
+   "row": "saints_ray|LA1.1|base|box",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the knight and the horse read whole over the ray in all four ways on both windows."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "saints_ray-la1-1-ipad-base-box-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 3.8,
+      "show": 4022,
+      "tick": 3922,
+      "rank": 2,
+      "listed": 96,
+      "cut": [
+       865,
+       622,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.81318527318763,
+       211.6870258177355
+      ],
+      "sha256": "1c97b5dbe3267517a795a08261f2d2b9008c648b06aae9e1b9b38056fc41e997"
+     },
+     {
+      "file": "saints_ray-la1-1-ipad-base-box-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 3.8,
+      "show": 1106,
+      "tick": 1066,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       859,
+       618,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.30187844084662,
+       212.33290623658195
+      ],
+      "sha256": "18864311f5c0979c84c306926c701653b2e10259c6977b23b063911ccf550052"
+     },
+     {
+      "file": "saints_ray-la1-1-ipad-base-box-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 3.8,
+      "show": 58,
+      "tick": 58,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "1f72160aa18407c3c91316a5ccaf42318455999d08610b9f85a0f9ec1703d18d"
+     },
+     {
+      "file": "saints_ray-la1-1-ipad-base-box-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 3.8,
+      "show": 1798,
+      "tick": 1738,
+      "rank": 2,
+      "listed": 96,
+      "cut": [
+       868,
+       618,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.49272811077049,
+       212.41112268822235
+      ],
+      "sha256": "b6c0901edfef2e169ed2546a39f2b32a335381d7722f79bf508e8be15cacb6b1"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "saints_ray-la1-1-phoneSideways-base-box-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 3.8,
+      "show": 2134,
+      "tick": 2074,
+      "rank": 2,
+      "listed": 96,
+      "cut": [
+       1117,
+       431,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.93846251193963,
+       211.27909004801256
+      ],
+      "sha256": "c3756fb15f0e8935bae8e04ea569f6227faeabe9e837bbf4bd35ae901bacfd3b"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneSideways-base-box-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 3.8,
+      "show": 2994,
+      "tick": 2914,
+      "rank": 2,
+      "listed": 96,
+      "cut": [
+       1112,
+       427,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.3514404970374,
+       211.34307220594053
+      ],
+      "sha256": "3fc7014fea7bdf2f6c9ed3cab1afae124cc17a250ee0786b9b148b874a3c18de"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneSideways-base-box-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 3.8,
+      "show": 58,
+      "tick": 58,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "6bc73bc8f85d580368b304a6b671be61a66d7c921b9e7aaae2593e92a1a58eb2"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneSideways-base-box-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 3.8,
+      "show": 226,
+      "tick": 226,
+      "rank": 1,
+      "listed": 96,
+      "cut": [
+       1123,
+       427,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.9069521514491,
+       211.23521472392633
+      ],
+      "sha256": "67ff2b73f2cf327e4b598b6db70a9b64ceb2f52f485adaacc36eb1faf29b3baf"
+     }
+    ]
+   }
+  },
+  {
+   "row": "saints_ray|LA1.1|evolved|box",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Eye of Dawn, whole over the ray, to the right and down the screen on both windows; the ride gave no moment up the screen or to the left."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "saints_ray-la1-1-ipad-evolved-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 5.0,
+      "show": 27826,
+      "tick": 27179,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       863,
+       644,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.52296867730502,
+       199.30789314659694
+      ],
+      "sha256": "dc1dba5f686a1541ad629f0798e31212dacd1b29667aea6bef7884417d1a0574"
+     },
+     {
+      "file": "saints_ray-la1-1-ipad-evolved-box-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 5.0,
+      "show": 28346,
+      "tick": 27679,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       870,
+       623,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8233856685306,
+       199.318089150564
+      ],
+      "sha256": "372438188c0665f207b799f04904ac7bdcdf9331ae303c9c0eeb27e10393c005"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "saints_ray-la1-1-phoneSideways-evolved-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 5.0,
+      "show": 26128,
+      "tick": 25502,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       1094,
+       435,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.3621408244935,
+       198.38194601226974
+      ],
+      "sha256": "ecb47681be9a39b3d06616959535196ecf375515ca6155a448a8fc8028c8bb7f"
+     },
+     {
+      "file": "saints_ray-la1-1-phoneSideways-evolved-box-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 5.0,
+      "show": 26648,
+      "tick": 26002,
+      "rank": 5,
+      "listed": 72,
+      "cut": [
+       1132,
+       452,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.00236953770627,
+       198.97098650306748
+      ],
+      "sha256": "07d428790b661f89f23e5ee1729aa2b9005007b952d267c83c751ffa250f38cf"
+     }
+    ]
+   }
+  },
+  {
+   "row": "spiked_flail|LA1.1|base|chain",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: he reads whole over the chain and the ball in all four ways on both windows. Slight: the chain leaves from under the hooves and not from his hand (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "spiked_flail-la1-1-ipad-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 96,
+      "tick": 96,
+      "rank": 1,
+      "listed": 21995,
+      "cut": [
+       864,
+       611,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.43155190080859
+      ],
+      "sha256": "5bc1e92babb67f79ce4f39f7a10c819d6860666a134715e17d3ac5fd1cfd3aa4"
+     },
+     {
+      "file": "spiked_flail-la1-1-ipad-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 24,
+      "tick": 24,
+      "rank": 1,
+      "listed": 21995,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "759ca6b6f36d01ffd2ae96e397c6bc308be3ad1555bbdf819899a91a4eeca759"
+     },
+     {
+      "file": "spiked_flail-la1-1-ipad-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 48,
+      "tick": 48,
+      "rank": 1,
+      "listed": 21995,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "f617e4d7dc7987c490f002990f143b938e82904f04df08aa489fa28e0cf85489"
+     },
+     {
+      "file": "spiked_flail-la1-1-ipad-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 72,
+      "tick": 72,
+      "rank": 1,
+      "listed": 21995,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "0ab47794f7d50d8fd4a11eb90cc1b44a706627d852bfd68f9d4a3e257090e3d8"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 96,
+      "tick": 96,
+      "rank": 1,
+      "listed": 21507,
+      "cut": [
+       1118,
+       419,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.779626993865
+      ],
+      "sha256": "2fd8d891ec78e42e2bd66637ce24ecc4ba0db79b2182174621a6895cbfdab4a4"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 24,
+      "tick": 24,
+      "rank": 1,
+      "listed": 21507,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "783f07868d834914b8665beaf319fb683cb3e7cb0b9b08a1047b376ac0d268a3"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 48,
+      "tick": 48,
+      "rank": 1,
+      "listed": 21507,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "16666c1cdae972b84860e147d7e82bdd42ddbf239834fab27c89b04a29f78bb8"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 72,
+      "tick": 72,
+      "rank": 1,
+      "listed": 21507,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "99ba554b98b14ca2bd0ce068bdd002fec99023fdee6e0d130798a90bec937ce8"
+     }
+    ]
+   }
+  },
+  {
+   "row": "spiked_flail|LA1.1|evolved|chain",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole over the chain and the ball in all four ways on both windows. Slight: the chain leaves from under the hooves (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "spiked_flail-la1-1-ipad-evolved-chain-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 1.6,
+      "show": 22006,
+      "tick": 21663,
+      "rank": 5,
+      "listed": 20437,
+      "cut": [
+       969,
+       685,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.28450903862813,
+       197.5176040091493
+      ],
+      "sha256": "39a24c7fb61067387943bc9caa3471fd60dcbb7a211438d58bcd9598543e2d60"
+     },
+     {
+      "file": "spiked_flail-la1-1-ipad-evolved-chain-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 2.9,
+      "show": 22023,
+      "tick": 21680,
+      "rank": 5,
+      "listed": 20437,
+      "cut": [
+       938,
+       655,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.96199507680876,
+       198.6323589918453
+      ],
+      "sha256": "124d3d131763fcb66fbafd59b1c6a85bd4404b8d92d7d371de90a413c9dc1bc3"
+     },
+     {
+      "file": "spiked_flail-la1-1-ipad-evolved-chain-left.png",
+      "asked": "left",
+      "also": [
+       "right"
+      ],
+      "off": 1.0,
+      "show": 22041,
+      "tick": 21698,
+      "rank": 5,
+      "listed": 20437,
+      "cut": [
+       863,
+       634,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.2042042546252,
+       199.6934405174311
+      ],
+      "sha256": "7c90b1e11aa9b0b4dc5f424b92c6165908775fd724f1be08ff5ae66c50d85f12"
+     },
+     {
+      "file": "spiked_flail-la1-1-ipad-evolved-chain-up.png",
+      "asked": "up",
+      "also": [
+       "down"
+      ],
+      "off": 0.3,
+      "show": 22058,
+      "tick": 21715,
+      "rank": 5,
+      "listed": 20437,
+      "cut": [
+       846,
+       637,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.26577068321217,
+       199.18779533064844
+      ],
+      "sha256": "757e3610d43de3a0b6ab1eba955ee82529ad3282719863275aa00f7a09ffe3f5"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-evolved-chain-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 2.1,
+      "show": 21524,
+      "tick": 21182,
+      "rank": 5,
+      "listed": 20038,
+      "cut": [
+       1142,
+       446,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.2242246744338,
+       198.1930625766871
+      ],
+      "sha256": "c3fd34c0abc26b0d23c1cf3f2d32b2aaa5f124f303f115731066470cb1ba95d3"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-evolved-chain-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 0.8,
+      "show": 21541,
+      "tick": 21199,
+      "rank": 5,
+      "listed": 20038,
+      "cut": [
+       1141,
+       441,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.39868377462835,
+       198.23402944785266
+      ],
+      "sha256": "86af90b59d08cd343ce92d0de1e8ef85acaaeac085928f3269cbb78932488362"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-evolved-chain-left.png",
+      "asked": "left",
+      "also": [
+       "right"
+      ],
+      "off": 0.5,
+      "show": 21558,
+      "tick": 21216,
+      "rank": 5,
+      "listed": 20038,
+      "cut": [
+       1106,
+       455,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.20421641878352,
+       198.2479754601228
+      ],
+      "sha256": "a82e02790c1f4d2990fe453299568dc3b1f145946549776c519b8b299ad65c69"
+     },
+     {
+      "file": "spiked_flail-la1-1-phoneSideways-evolved-chain-up.png",
+      "asked": "up",
+      "also": [
+       "down"
+      ],
+      "off": 1.8,
+      "show": 21575,
+      "tick": 21233,
+      "rank": 5,
+      "listed": 20038,
+      "cut": [
+       1103,
+       457,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.02453377081724,
+       198.4420245398769
+      ],
+      "sha256": "0f434b3343475e734de78b96a3bd86c6125ebd1898c572554bf48605d70a3460"
+     }
+    ]
+   }
+  },
+  {
+   "row": "cathedral_of_dawn|LA1.1|base|box",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: he reads whole over the beams and their tells on both windows."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "cathedral_of_dawn-la1-1-ipad-base-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 0.0,
+      "show": 1,
+      "tick": 1,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "5d784cdaf86aabcc5b88ee2f5372d0ec1c5efa5fd7ad9ebd50980c9a329d0286"
+     },
+     {
+      "file": "cathedral_of_dawn-la1-1-ipad-base-box-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 15.0,
+      "show": 121,
+      "tick": 121,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       867,
+       611,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.38432917683986,
+       212.83488633467164
+      ],
+      "sha256": "3a4e5845a58da71ad4cde883e724612572eef2014be690547b4ed6ab241334e0"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "cathedral_of_dawn-la1-1-phoneSideways-base-box-right.png",
+      "asked": "right",
+      "also": [
+       "left"
+      ],
+      "off": 0.0,
+      "show": 1,
+      "tick": 1,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "9b7d5534aa802989af249a28ab9ff2383c92e588dfe5baf9d1255d2869b30256"
+     },
+     {
+      "file": "cathedral_of_dawn-la1-1-phoneSideways-base-box-down.png",
+      "asked": "down",
+      "also": [
+       "up"
+      ],
+      "off": 7.5,
+      "show": 121,
+      "tick": 121,
+      "rank": 1,
+      "listed": 1,
+      "cut": [
+       1120,
+       424,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.1538639553662,
+       210.9870576687117
+      ],
+      "sha256": "8334b05c5ecb7ed28783f33c41b05dfe3bcaa5019ab2023ed61474ae1f669462"
+     }
+    ]
+   }
+  },
+  {
+   "row": "unbroken_charge|LA1.1|base|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: he reads whole over the Charge's line in all four ways on both windows."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "unbroken_charge-la1-1-ipad-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "fbb72ab262e8601cfd80832c011f25a72ebd93073cd0867b95528a44bc7a0d76"
+     },
+     {
+      "file": "unbroken_charge-la1-1-ipad-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 77,
+      "tick": 77,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.06772363133734
+      ],
+      "sha256": "c059ee92866f63e9f66dd49a94378c38c4eea787697d6041827f3882a1cc4a4a"
+     },
+     {
+      "file": "unbroken_charge-la1-1-ipad-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 407,
+      "tick": 407,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       868,
+       620,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0885218937599,
+       212.21819911147918
+      ],
+      "sha256": "446a27adf65d1cc949a969011dcb7a32355a3a90f5be1b7d8ee5835d679d2318"
+     },
+     {
+      "file": "unbroken_charge-la1-1-ipad-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 209,
+      "tick": 209,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       860,
+       619,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.05599526829462,
+       212.70976124208175
+      ],
+      "sha256": "1f21a21de33a701ba7e9241782b54487a604594617203ee7a7ef7dd88bdc9760"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "unbroken_charge-la1-1-phoneSideways-base-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 11,
+      "tick": 11,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "fad999cdaed04c1bff12c627483ec555f00ef7a67e2212d667698588725216c3"
+     },
+     {
+      "file": "unbroken_charge-la1-1-phoneSideways-base-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 77,
+      "tick": 77,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.29609325153376
+      ],
+      "sha256": "27512507caa2894c7ef596d97993e0b9e895946fd4289e3583ea4c8ccba29e05"
+     },
+     {
+      "file": "unbroken_charge-la1-1-phoneSideways-base-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 4499,
+      "tick": 4499,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1139,
+       435,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.63583416991946,
+       202.32374387634627
+      ],
+      "sha256": "781542b5fecd8bc17a620f41648cb35b6b7fee051b292661da757eaf591a71d1"
+     },
+     {
+      "file": "unbroken_charge-la1-1-phoneSideways-base-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 143,
+      "tick": 143,
+      "rank": 1,
+      "listed": 8,
+      "cut": [
+       1122,
+       427,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.50661910822896,
+       211.1207705521473
+      ],
+      "sha256": "51784096b0c234216712fb3fb87e351b08ed1d1ab7ebe2558524e18c5d88da83"
+     }
+    ]
+   }
+  },
+  {
+   "row": "comet_flail|LA1.1|base|chain",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole over the chain in all four ways on both windows. Slight: the chain leaves from under the hooves (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "comet_flail-la1-1-ipad-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 60,
+      "tick": 60,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "fe870b91c0aaf8e34c8b6df712ed3e640681f6634cf2c9eed92ad9dbce7b685c"
+     },
+     {
+      "file": "comet_flail-la1-1-ipad-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 15,
+      "tick": 15,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "b4b86d552e15cc0a48085acb5a778d70aa4f20d0a9ab79bbb6c6b33a321413c3"
+     },
+     {
+      "file": "comet_flail-la1-1-ipad-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 30,
+      "tick": 30,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "77c4a0f5eb13adf7b5163bdf90c0533a9672d75c8a4fe6b1c94d8180ea26c637"
+     },
+     {
+      "file": "comet_flail-la1-1-ipad-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 45,
+      "tick": 45,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       864,
+       617,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       212.4395270345401
+      ],
+      "sha256": "dbf0a1dbe43836f1a444bac6bba15f2c4c642e328f020c418be04dc86db976a8"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "comet_flail-la1-1-phoneSideways-base-chain-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 60,
+      "tick": 60,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "6e12086b5fcfb6186618a9f1a44a89a9b5c92a1be428c0d5bbb5dd2df0f41653"
+     },
+     {
+      "file": "comet_flail-la1-1-phoneSideways-base-chain-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 15,
+      "tick": 15,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "078de39ca5d7c9ca9667bc3d9dab05e17810703deb07d84e05d975927ffce7d2"
+     },
+     {
+      "file": "comet_flail-la1-1-phoneSideways-base-chain-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 30,
+      "tick": 30,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "c985c841d4af82d892032fe0a3cb4b97898f7eb63674894b7a06b60ddcd9bd8e"
+     },
+     {
+      "file": "comet_flail-la1-1-phoneSideways-base-chain-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 45,
+      "tick": 45,
+      "rank": 1,
+      "listed": 6000,
+      "cut": [
+       1118,
+       425,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0,
+       211.65999999999997
+      ],
+      "sha256": "40985191979ebbb4612383e0cd6ad52e04737ddd2aa50e93f5eb6c8895b7c454"
+     }
+    ]
+   }
+  },
+  {
+   "row": "comet_flail|LA1.1|base|blast",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: he reads whole over the Comet's blast where he stands within it, his bar with him, on both windows."
+   },
+   "pairStands": true,
+   "cells": {
+    "ipad": [
+     {
+      "file": "comet_flail-la1-1-ipad-base-blast-blast-up-tell.png",
+      "asked": "blast-up-tell",
+      "also": [],
+      "off": null,
+      "show": 332,
+      "tick": 332,
+      "rank": 1,
+      "listed": 54,
+      "cut": [
+       858,
+       614,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.78576203165676,
+       212.46509980891835
+      ],
+      "sha256": "a145af38226aa5f0c018623578aae0972a22263ed91d65b4d54c99c921e07339"
+     },
+     {
+      "file": "comet_flail-la1-1-ipad-base-blast-blast-up-live.png",
+      "asked": "blast-up-live",
+      "also": [],
+      "off": null,
+      "show": 344,
+      "tick": 344,
+      "rank": 1,
+      "listed": 54,
+      "cut": [
+       858,
+       613,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.4387168456666,
+       212.0816758386975
+      ],
+      "sha256": "2ef33a29044607db713282d36abbceb10b6d9c5fc3ab71f4f8429f1f30909eb5"
+     }
+    ],
+    "phoneSideways": [
+     {
+      "file": "comet_flail-la1-1-phoneSideways-base-blast-blast-down-tell.png",
+      "asked": "blast-down-tell",
+      "also": [],
+      "off": null,
+      "show": 2512,
+      "tick": 2432,
+      "rank": 1,
+      "listed": 54,
+      "cut": [
+       1121,
+       423,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.86521945548338,
+       211.63999576126116
+      ],
+      "sha256": "87e9893d2d76537dd78524f5137baf469f343cc82317a7f5dfd6071023c6a583"
+     },
+     {
+      "file": "comet_flail-la1-1-phoneSideways-base-blast-blast-down-live.png",
+      "asked": "blast-down-live",
+      "also": [],
+      "off": null,
+      "show": 2524,
+      "tick": 2444,
+      "rank": 1,
+      "listed": 54,
+      "cut": [
+       1121,
+       428,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.2724861027632,
+       211.74177576167256
+      ],
+      "sha256": "71420710c320d8ceb05aacf31dc7175339b6810fea3c481727fae377e19eee4f"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": {
+  "blight_curse|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:48 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "blight_curse|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:49 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "cathedral_of_dawn|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:49 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "cathedral_of_dawn|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:49 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "comet_flail|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:50 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "comet_flail|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:50 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "frost_horn|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:51 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "frost_horn|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:52 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "frost_horn|LA1.3|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:52 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "frost_horn|LA1.3|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:53 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:53 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:54 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.3|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:54 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:55 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:55 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.3|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:56 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "saints_ray|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:56 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "saints_ray|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:57 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "spiked_flail|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:57 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "spiked_flail|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:58 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "unbroken_charge|LA1.1|ipad|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:58 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "unbroken_charge|LA1.1|phoneSideways|cells4": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:58 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.1|ipad|cells3": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:14 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.1|ipad|cells3": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:13 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "proved": {
+  "cellsShown": 124,
+  "noTwoEqual": true,
+  "everyCellOfTheHeadClean": true,
+  "everyCellAsLargeAsItsCut": true,
+  "throughHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the iPad and the sideways phone, Blight Curse, Pestilence, Knights Lance - main 817cc4b7 - 3242x2548.jpg",
+   "bytes": 2894521,
+   "quality": 90
+  },
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the iPad and the sideways phone, Sunderlance, Frost Horn, Horn of the Long Winter, Greatsword, Crimson Oath - main 817cc4b7 - 3242x2578.jpg",
+   "bytes": 2815711,
+   "quality": 89
+  },
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the iPad and the sideways phone, Crimson Oath, Saints Ray, Eye of Dawn - main 817cc4b7 - 3242x2520.jpg",
+   "bytes": 2564206,
+   "quality": 95
+  },
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the iPad and the sideways phone, Spiked Flail, Morning Star of Ruin, Cathedral of Dawn, Unbroken Charge, Comet Flail - main 817cc4b7 - 3242x2578.jpg",
+   "bytes": 2843623,
+   "quality": 89
+  }
+ ],
+ "tag": "the iPad and the sideways phone",
+ "windows": {
+  "ipad": "2048x1536",
+  "phoneSideways": "2556x1179"
+ },
+ "page": "the local trial 8423aa89: this line's 6346da08 with the scene builder's 892919b9 merged under it, handed in nowhere"
+}

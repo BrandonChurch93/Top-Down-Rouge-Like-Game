@@ -44,7 +44,18 @@ sys.path.insert(0, os.path.join(HERE, '..', 'fx-snare'))
 from snare_sheet import BOLD, DIM, FONT, GROUND, INK, PARTNER, WARN, fit_text, head_of, save_under  # noqa: E402
 
 GUARD = 'A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.'
-ORDER = ['blight_curse', 'knight_lance', 'frost_horn', 'greatsword', 'saints_ray', 'spiked_flail', 'cathedral_of_dawn', 'unbroken_charge', 'comet_flail']
+def jump_words(asked):
+    """The words under a cell of a row laid as a jump is: a jump, a whole turn, a blast (its way from him, its tell or live)."""
+    if asked in JUMP_WORDS:
+        return JUMP_WORDS[asked]
+    part = asked.split('-')
+    if part[0] == 'blast' and len(part) == 3:
+        where = {'up': 'above him', 'down': 'below him', 'left': 'to his left', 'right': 'to his right'}.get(part[1], part[1])
+        return ('in the air, its landing ' + where) if part[2] == 'tell' else ('the blast landed ' + where + ', he in it')
+    raise SystemExit(f'rooted sheet: no words for the cell {asked}')
+
+
+ORDER = ['blight_curse', 'knight_lance', 'frost_horn', 'greatsword', 'saints_ray', 'spiked_flail', 'cathedral_of_dawn', 'unbroken_charge', 'comet_flail', 'fireball']
 WAYS = ['right', 'down', 'left', 'up']
 WAY_WORDS = {'right': 'TO THE RIGHT', 'down': 'DOWN THE SCREEN', 'left': 'TO THE LEFT', 'up': 'UP THE SCREEN'}
 WINDOWS = ['wide', 'phoneUpright']
@@ -55,7 +66,9 @@ FLOOR = {'LA1.1': 'the darkest floor (level 1 of land 1)', 'LA1.3': 'level 3 of 
 KIND_WORDS = {'capsule': 'line (capsule)', 'sector': 'cone (sector)', 'box': 'beam (box)', 'chain': "chain (the painter's; the rules list the ball's circle)", 'circle': 'circle', 'ring': 'ring'}
 LABEL = 600      # PICK, px: the row's words
 GAP = 6          # PICK, px
-JUMP_WORDS = {'jump-up': 'a jump up the screen from foe to foe', 'jump-past': 'a jump that passes the knight', 'turn': 'the cut a whole turn about him'}
+JUMP_WORDS = {'jump-up': 'a jump up the screen from foe to foe', 'jump-past': 'a jump that passes the knight', 'turn': 'the cut a whole turn about him',
+              'blast-down-tell': 'in the air, its landing below him', 'blast-down-live': 'the blast landed below him, he in it',
+              'blast-up-tell': 'in the air, its landing above him', 'blast-up-live': 'the blast landed above him, he in it'}
 CAP = 40         # PICK, px: the two lines under a cell
 LEAF = 2500      # PICK, px: the most a leaf's rows stand high
 YES, NO = (236, 120, 96), (150, 206, 150)
@@ -218,12 +231,12 @@ def main():
         group = 'weapons' if weapon in data['weapons'] else 'fusions'
         arm = data[group][weapon]['armoury']
         shown = arm['Evolved name'] if form == 'evolved' else arm['Shown name']
-        jump = kind in ('jump', 'turn')
+        jump = kind in ('jump', 'turn', 'blast')
         size = max(im.size[1] for cs in rows[k].values() for c, im in cs)
-        look_kind = 'capsule' if kind == 'jump' else 'sector' if kind == 'turn' else ('circle' if kind == 'chain' else kind)
+        look_kind = 'capsule' if kind == 'jump' else 'sector' if kind == 'turn' else ('circle' if kind in ('chain', 'blast') else kind)
         stands = (weapon, look_kind) in pairs
         text = [(f'{shown} ({weapon}), {form}' if group == 'weapons' else f'{shown} ({weapon}), a fusion', INK, bold)]
-        what = 'a JUMP of the thread from foe to foe (not rooted at him)' if kind == 'jump' else 'its cone grown to a WHOLE TURN about him (a sector whose half angle is the half turn), in the larger cell' if kind == 'turn' else f'its {KIND_WORDS[kind]}'
+        what = 'a JUMP of the thread from foe to foe (not rooted at him)' if kind == 'jump' else 'its cone grown to a WHOLE TURN about him (a sector whose half angle is the half turn), in the larger cell' if kind == 'turn' else 'the fireball it hurls and its blast (a circle, a tell and then live), where he stands within it' if kind == 'blast' else f'its {KIND_WORDS[kind]}'
         for line in wrap(what + f', {FLOOR[level]}', word, LABEL - 28):
             text.append((line, DIM, word))
         text.append((f"THROUGH HIM (the eye's): {v['through'].upper()}", YES if v['through'].lower().startswith('yes') else NO, bold))
@@ -316,13 +329,13 @@ def main():
                 for wi, window in enumerate(WINDOWS):
                     if window not in rows[k]:
                         continue
-                    x = LABEL + (wi * (4 * (cell + GAP) + 3 * GAP) if k[3] == 'turn' else 0)    # a turn: one cell a window, under its window's words
+                    x = LABEL + (wi * (4 * (cell + GAP) + 3 * GAP) if k[3] in ('turn', 'blast') else 0)    # a turn, a blast: its cells under its window's words
                     for c, im in sorted(rows[k][window], key=lambda ci: (ci[0]['asked'], ci[0]['show'])):
                         leaf.paste(im, (x, jy))
                         d.text((x, jy + im.size[1] + 2), f"{WINDOW_WORDS[window].split(' (')[0].lower()}, step {c['show']}", font=small, fill=DIM)
-                        d.text((x, jy + im.size[1] + 20), JUMP_WORDS[c['asked']], font=small, fill=DIM)
+                        d.text((x, jy + im.size[1] + 20), jump_words(c['asked']), font=small, fill=DIM)
                         x += im.size[0] + GAP
-                    if k[3] != 'turn':
+                    if k[3] == 'jump':
                         jy += size + CAP + GAP
             else:
                 for wi, window in enumerate(WINDOWS):
@@ -359,7 +372,7 @@ def main():
         'partner': PARTNER, 'guard': GUARD, 'main': main_sha, 'head': head, 'seed': 20261202,
         'underTheKnightAtThisHead': [list(p) for p in pairs],
         'list': listing,
-        'rows': [{'row': '|'.join(k), 'verdict': verdicts['rows']['|'.join(k)], 'pairStands': ((k[0], 'capsule' if k[3] == 'jump' else 'sector' if k[3] == 'turn' else 'circle' if k[3] == 'chain' else k[3]) in pairs),
+        'rows': [{'row': '|'.join(k), 'verdict': verdicts['rows']['|'.join(k)], 'pairStands': ((k[0], 'capsule' if k[3] == 'jump' else 'sector' if k[3] == 'turn' else 'circle' if k[3] in ('chain', 'blast') else k[3]) in pairs),
                   'cells': {w: [{n: c[n] for n in ('file', 'asked', 'also', 'off', 'show', 'tick', 'rank', 'listed', 'cut', 'knightAt', 'sha256')} for c, im in cs] for w, cs in rows[k].items()}} for k in ordered],
         'pages': {f'{w}|{l}|{win}' + ('' if len(cells_dirs) == 1 else f'|{os.path.basename(folder)}'): b['page'] for (w, l, win, folder), b in books.items()},
         'proved': {'cellsShown': len(seen_sha), 'noTwoEqual': True, 'everyCellOfTheHeadClean': True, 'everyCellAsLargeAsItsCut': True, 'throughHim': "the eye's, not measured"},

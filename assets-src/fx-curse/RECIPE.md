@@ -106,3 +106,16 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 5. `rooted_sheet.py --cells <cells> --verdicts assets-src/fx-curse/rooted_after_verdicts.json --main <sha> --head <the page's sha> --windows wide,phoneUpright --no-list --tag "the evolved forms" --page "<what page>" --record rooted-evolved.measures.json --out assets-src/fx-curse/proof`: the same proofs as the sweep's, the list left out; a turn stands in a row of its own, one cell a window. `--kinds-of <sha>` reads the pairs from that commit's kinds.ts where another tree is checked out.
 
 PICKS: none new (CELL 320, JUMP 480 for a turn, rooted_stills.py l.26 to 27; LABEL 600, CAP 40, LEAF 2500, rooted_sheet.py l.56 to 60).
+
+## The iPad and the sideways phone, the Fireball's own blast, and the Thunder Bell's strike over him, Dec 10, 2026, 6:16 AM MT (the lead's fx52 and fx54; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The rides as before, `--window ipad` and `--window phoneSideways`; the Fireball as the starter on `wide` and `phoneUpright`, the WHOLE ride (the first 6,000 steps give no blast across him).
+2. `rooted_moments.py <scan> [--jumps] [--balls] [--blasts] [--form F] [--turns] [--after N]`: `--blasts` for the Comet Flail and the Fireball (a blast whose circle holds the knight: late in its tell and on its second live step, one below him and one above).
+3. The stills as before (`rooted_stills.py`), one job at a time.
+4. Look at every cell at true size; write `rooted_ipad_verdicts.json` (a row a weapon, a level, a form and a kind; `blast` is a kind).
+5. `rooted_sheet.py --cells <cells>[,<cells>] --windows ipad,phoneSideways --no-list --tag "the iPad and the sideways phone" --page "<what page>" --record rooted-ipad-sideways.measures.json --main <sha> --head <the page's sha> --kinds-of <the page's sha> --verdicts assets-src/fx-curse/rooted_ipad_verdicts.json --out assets-src/fx-curse/proof`. The Fireball's leaf: the same with `--cells <a folder of the Fireball's books and cells alone> --windows wide,phoneUpright --tag "the Fireballs own blast, the computer and the upright phone" --record rooted-fireball-blast.measures.json`. A row of the kind `blast` is laid as a jump's row, its words under each cell.
+6. `bell_stills.py --cells <cells> --main <sha> --head <the page's sha> --page "<what page>" --out assets-src/fx-curse/proof`: the cells named in its CELLS (found by the eye) side by side at their own size; it breaks where two are equal, where a cell is not as large as its cut, or where a cell is not of the page named, clean.
+
+PICKS: GAP 6, EDGE 16 (bell_stills.py l.28 to 29); the others as before (CELL 320, JUMP 480, rooted_stills.py l.26 to 27; BLAST_OFF 0.3, rooted_moments.py l.40; LABEL 600, CAP 40, LEAF 2500, rooted_sheet.py).
