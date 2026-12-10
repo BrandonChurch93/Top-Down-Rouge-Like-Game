@@ -2,6 +2,279 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 2:31 PM (clock read) MT: A RED OF MY PLAYED CHECK ON THE TRIAL OF T64 WAS A PIN OF THE CHECK, NOT A SECOND LIST; THE CURE IS ONE HEAD 16277028 (tests/doorways alone), 114 PASS 0 FAIL on the round's tree; AND THE LEDGER'S 295.0 MB IS NO FORECAST: 291.9 MB ON THE JOIN, WHERE THE PEAK CHANGES SIDES TO THE MENUS
+
+### The red, as told
+- 1:07 PM, the landing builder (high, STATED by him): on the read head of T64, a8fdf2c92f755b6005953565870656005708e644, `node tests/doorways/picture-memory-check.mjs --write` exits 1 with 112 PASS and 2 FAIL: ipad, through the lord's Victory of LA1.10, by Retry and by Continue; the page's peak 246,355,348 B against a limit of 243,869,976 B (the most beside the land 119,338,120 B with the level's list 124,531,856 B); 2,485,372 B held between two pictures; the grain 100,000 B. His second try at 1:28 PM gave the same bytes. On T63 the same clause read 249,285,972 B and 0 between, on T62 249,152,344 B and 0 (STATED by him). His try-1 files stand at agent/landing-builder c21da59b89cf404665079768a8897ce7b83c814c (`work/reports/landing-builder-t64/played-try1.peak.json`, `played-try1.txt`; READ by me).
+- The lead's pr42 (1:16 PM): name the KIND to the landing builder and to him first. pr43 (1:28 PM): the kind is read; the cure is mine to build as laid, on three terms (the must-fail case a true holding of two lists; no judging sentence out unnamed; the round does not go to main with the check failing).
+
+### The kind (MEASURED, 1:11 to 1:28 PM, alone; mailed 1:25 PM to the lead and the landing builder)
+- A PIN THE CHECK MUST MOVE. Not a flake: the probe below gave the same bytes twice on my seat on 932aadc73663e2912df2035289db7c95cc6d1c49's built page (the join; a8fdf2c9 was not at origin then), and his two tries agree. No list held twice.
+- The probe writes a line at every texture made or given back (421 lines through the Victory by Continue). The land's own sheets (LA1, 34 files of the ledger) weigh 124,531,856 B at the ride left and never more at any line; no texture of a size of the land is made. All 2,485,372 B fall inside the FIRST picture of the Victory, up to line 138: made 10,698,752 B of the page's own lettering and panels, 1,064,064 B of the group "over", and 589,824 B more by a 640 x 640 in the place of a 512 x 512 of the menus; given back 9,211,908 B of lettering and 655,360 B of buffers. After line 138 the same picture gives back 47,458,340 B (57,325,608 B in all) and shows 198,897,008 B.
+- The contrast on main's built page (57b00891, my first folder; MEASURED 1:23 to 1:28 PM): the same makes and the same 2,485,372 B up to line 138, but only 9,867,268 B given back inside the picture, which ends at its highest, 249,285,972 B. So the old clause read 0 there: the same lettering stood in the picture itself. The land there 127,525,968 B, never over. The round gives the ride's lettering back sooner; that is what turned a told number into a red.
+- The lord's ride is MADE by the check (`lordRideOf`: LA1.10, rider "all", seed 20261202, 69,774 steps), not the stored judged ride.
+
+### The cure: ONE head, tests/doorways alone
+- HEAD 16277028b335e4663716269edf7ddf780ff9db51, branch `agent/packs-t64-lord` (pushed 2:24 PM, read back by `git ls-remote`), only parent 932aadc73663e2912df2035289db7c95cc6d1c49, Brandon's name, the trailer once. Nine files: `land-held.mjs` and `.d.mts` (new `toldSizes`), `level-change.mjs` (`changeRide` takes `watch`, the land's sizes, and weighs them at every change of the page's count by a Proxy on the count's own `held`; hands back `landPeakBytes`, `landLeastBytes`, `landPeakAt`), `level-held.mjs` and `.d.mts` (`changeFaults` and `leaveFaults` judge the clause on that reading), `picture-memory-check.mjs` (hands the watch to the three rides and the reading to the faults; the said lines gain "the land's own sheets at every texture made"), `level-row.test.ts`, `lord-change.test.ts`, NEW `level-change.test.ts`. No it.fails, no skip; `tests/tools/skips.list.ts` not touched.
+- FAILING FIRST (MEASURED 1:29 PM, the judging held back): exit 1; 2 tests red and 1 file red ("toldSizes is not a function"), 15 passed. AFTER: 32 of 32 in the five files; `tsc --noEmit` 0 lines. The first tsc showed errors in my new test alone (the type of `changeRide`'s result), cured by a cast in the test.
+- TERM (1), the must-fail case is a true holding of two lists: `level-change.test.ts` rides a made page through `changeRide`; with a loader made like the game's it passes; with a loader that holds the list twice inside ONE picture (made and given back before the next picture is read) it FAILS BY NAME through `changeFaults` ("between two pictures ... the lists of both levels were held at once"). A reading that saw less than a picture shows, or never as little, or is no number, judges NOTHING (no pass).
+- TERM (2), the ONE judging sentence that moved: OLD, "the page's peak through the change passes the most held beside the land at a picture with the heavier list: more than one level's list was held between two pictures", judged by the WHOLE peak (an inference). NOW, where the ride hands in the reading, the same clause is judged on the land's own sheets at every texture made against the heavier list (the level's list on a lord's road); the whole peak over the pictures is told in the line and judges nothing there, because a Victory's own lettering made before the ride's is given back is no list. The peak itself stays judged by the line after it (the card's peak and the tripwire), unchanged; every other sentence stands; a ride with no reading is judged by the old sentence still.
+- TERM (3), the whole result on my seat (MEASURED, alone, `node tests/doorways/picture-memory-check.mjs --write`):
+  - on 932aadc7's own built page, 1:33 to 1:56 PM: exit 1, 108 PASS, 2 FAIL, both of the tree: ipad, the change by Next and by Retry "was not ridden: This replay was made on the data set 13368c2d...; the data set here is 5193a768..." (the judged rides of 932aadc7 are older than its data). The lord's two lines PASS.
+  - on a8fdf2c9 laid in the second folder with the child's nine files over it (`git cherry-pick -n`, no commit there; nothing of tests/doorways, src or tools moved between 932aadc7 and a8fdf2c9), built anew (exit 0, 1,030 files), 1:58 to 2:24 PM: EXIT 0, 114 PASS, 0 FAIL.
+  - the four lines of the clause there, ipad: Next LA1.1 to LA1.2: peak 192,070,868 B; the land's own sheets at every texture made at the most 74,207,312 B (LA1.2's list to the byte), at the least 0; between 0. Retry LA1.1: peak 184,882,068 B; at the most 64,139,920 B; between 0. The lord's Victory by Retry and by Continue: peak 246,355,348 B; at the most 124,531,856 B (the list to the byte), at the least 0; between two pictures 2,485,372 B, told and not judged. The peak lines after them PASS: 246.4 MB under the card's 272.5 MB and under the tripwire of 290 MB.
+  - the whole of tests/doorways by vitest on the same tree, 2:25 PM: exit 0, 28 files, 199 tests passed.
+  - `--write` changed `pipeline/PICTURE-MEMORY.page.json` in my tree both times (numbers of the run); taken back; it is in no commit of mine. The played rows are the landing builder's to write.
+- Mailed: 1:58 PM (low, where it stood), 2:24 PM (high, the head and the whole result) to the landing builder and the lead.
+
+### The lead's question (3) of pr42 and the kit builder's one measure (2:16 PM, by kt52 (a)): one mail at 2:30 PM to the landing builder, the kit builder and the lead
+The tool counts MB of 1,000,000 bytes.
+- MEASURED by `node src/app/doorways/picture-memory.mjs --check`, alone: main 57b00891 298.4 MB of 300 (base 81.9, kept 19.6, over 22.3, asked 37.6, the page's own 9.4, LA1.10 127.5); the round's tree a8fdf2c9 291.4 MB (291,374,439 B: base 81,969,404, over 18,950,792, asked 37,645,740, kept 18,835,343, LA1.10 124,531,856, the page's own in a ride 9,441,304; the menus' side there 287,566,847 B). The kit's head: 295.0 MB, STATED by the tool on his seat (5ec5c0fb, and again on 1a6cd880).
+- THE JOIN of a8fdf2c9 with the kit's head 1a6cd880c5e94a20865699923e385f2a32807f8c (KIT 139, eight commits over KIT 137), laid in the second folder by `git merge --no-commit --no-ff`, never committed, taken back by `git merge --abort` (MEASURED 2:27 PM): 7 knots (assets-src/ui-kit/BASE-TABLE.md, assets-src/ui-kit/owed/ICONS-OWED.md, parts/PARTS.json, parts/SCREENS.md, pipeline/PICTURE-MEMORY.tsv, public/assets/ui/pack.json, work/reports/weapons_helper.md); the one the ledger reads, pack.json, knots on the bytes and sha of kit/register.json alone (I took the kit's two lines in the working tree for the probe). The tool there: 415 pictures, peak 291.9 MB (291,907,957 B) of 300, WITH THE MENUS; 0 faults of the sums, and the ledger's text not current.
+- What makes it there: base 81,986,972 + over 18,950,792 + asked 37,645,740 + kept 19,313,589 = 157,897,093 B beside either side. The land's side: + LA1.10 124,531,856 + 9,441,304 = 291,870,253 B. The menus' side: + the menus 106,161,052 (105 pictures) + the page's own with the menus shown 27,849,812 = 291,907,957 B. THE PEAK CHANGES SIDES: the kit's seven pictures of the lands at the card's size (494 x 278, 549,328 B each; 3,845,296 B and 478,296 B of files kept) lift the menus' side 37,704 B over the land's. Room to the danger line of 300,000,000 B: the menus' side 8,092,043 B, the land's side 8,129,747 B.
+- The tripwire of 290 judges the PLAYED count in ipad (127.3 MB beside the land with LA1.10's 124.5: 251.8 MB), not the ledger's sum; the ledger's peak is judged against 300.
+- The ledger's own forecast lines of a8fdf2c9 (READ; they judge nothing): LA1 with every body the plan lists, level 10 beside the 166.8 MB counted beside a land: 297.8 to 298.6 MB of 300 (292.8 to 293.6 with the flash made at the draw); played 258.2 to 259.1 MB of the tripwire.
+- PLAYED on a8fdf2c9 today (MEASURED), held in all with every screen of the menus shown: wide 156.3 MB, ipad 147.3, phone upright 111.2, phone sideways 130.0; the ride of LA1.10 242.5 MB (ipad).
+- The kit builder's measure, eight whole pictures of 1672 x 941 while the menus stand: BY THE LEDGER as it reckons, NO: seven wholes more (44,053,856 B; land 1's, `assets/pictures/land1.webp`, 6,293,408 B, file 671,308 B, is in the menus' sum already) put the menus' side at 335,961,813 B and about 4.7 MB of kept files more (ESTIMATE by land 1's file); even seven copies of 997 x 561 (15,660,876 B) put it at 307,568,833 B and more. BY WHAT THE PAGE HOLDS, YES as a sum: 200.4, 191.4, 155.3, 174.1 MB in the four windows (ESTIMATE: today's measure plus 44.1 MB). NOT MEASURED: a played ride with eight wholes on the World Map (files of the game and the kit). NOT COUNTED by either: the browser's decoded copies, the canvas's own buffers.
+- A SLIP OF MINE IN THAT MAIL, corrected here and to the three: I wrote "264.6 MB of textures by the sum against 147.3 MB played". The sum of textures on the menus' side is 272.6 MB (291,907,957 less the kept 19,313,589: 272,594,368 B). No other figure of the mail hangs on it.
+- What I laid before the lead, BUILT BY NO ONE (the cures of the picture memory wait for his reading): my pick, the menus' side of the ledger reckoned as the land's side already is, by a played row of its own (held in all with every screen shown, by window, the tripwire judging it), the sum by rule kept as a told line; or ship nothing more to the menus until LA1 is finished; or move the line of 300, which is not mine to say.
+
+### Faults and runs of other seats, passed to the lead at once
+- 1:07 PM, the kit builder (low, STATED): his `git prune-packed` on the five terms: count 4,195 to 1,858, size 180,599 to 170,378 KB, packs 1,135, prune-packable 2,337 to 0; df 11,735 to 11,740 MB; head 5ec5c0fb. Passed 1:10 PM.
+- 1:16 PM, the boss builder (low, STATED): a fetch of agent/land-2-hunt-lane-box cost 13 MB (3,740 to 3,727 MB); he removed by hand only his own untracked probe. No fault. Passed 2:24 PM.
+- 2:20 PM, the contract builder (high, his clock not read): since about 2:15 PM no shell call of his answers; he had started two jobs at once (tsc then one vitest file each, in dk-t47 and a new dk-e) beside a sweep, with 4,042 MB free; he asked me to stop them. I could not: his folders and processes are not on my box (MEASURED: none of dk-e, dk-t47, /tmp/int here). My box answered (load 4.25; 5,372 of 7,957 MB available; no swap). Told him and the lead at 2:21 PM.
+
+### A wrong word of mine, corrected
+- 1:26 PM, the boss roles builder asked me, as the team of Land 4, about his row O2753 (marks laid by `WarlordSeams.marksOf`, src/sim/boss/warlord-la4.ts l.142, NOT CURED; 2 covered marks in Land 4's four ridden fights, STATED of his probe; his cure ea3ee94d92 on agent/boss-2-rows). I first answered that this seat is not Land 4's. That was WRONG: `work/reports/land-4.md` l.3 names this seat. Corrected to him at 1:31 PM: he sends the row to the keeper; I take it when the keeper or the lead places it. Told the lead at 2:24 PM. Nothing of it is built.
+
+### Clock slips
+- My stamps "1:08 PM" (to the landing builder) and "1:10 PM" (to the lead) this afternoon were RECKONED and not read. Every stamp of this entry after 1:29 PM was read.
+
+### The disk and the store (MEASURED)
+- 1:11 PM, 932aadc7 laid in the second folder by the step below: 11,501 to 11,494 MB; prune-packed 0. 1:57 PM, a fetch of trial/t64-read: 11,489 to 11,489 MB. 2:26 PM, a fetch of the kit's head: 11,484 to 11,483 MB; the merge laid its pictures: 11,474 MB. 2:29 PM, with every commit of mine pushed and read back and nothing running: `git count-objects -v` count 816, size 15,450 KB, packs 50, prune-packable 1; `git prune-packed -n` 1 line; `git prune-packed` exit 0; after: count 815, prune-packable 0; 11,476 MB free. The second folder stands clean on a8fdf2c9 (detached), its dist built from it.
+
+### The probes, whole (a tool of mine goes into the record)
+`out/work/k1-rows/lord-probe.mjs` (in no commit as a file; the same bytes in both folders):
+
+```js
+// K1 PROBE (a scratch probe, in no commit): THE LORD'S VICTORY ON THE TRIPWIRE'S WINDOW, EVERY TEXTURE THE PAGE
+// MAKES AND GIVES BACK, IN ITS ORDER, from the picture of "the ride left" to the pictures after the press.
+//   node out/work/k1-rows/lord-probe.mjs [--press=continue|retry] [--each=1] [--land=LA1]
+// HOW: as tests/doorways/picture-memory-check.mjs rides it (the same ride made by `recordRide` with the riders'
+// own test rider and the stored won ride's seed, the same window, the same page function's steps as
+// tests/doorways/level-change.mjs `changeRide`), with one script more handed to the page after the count
+// (TALLY_SCRIPT): it wraps the calls of WebGL 2 that make or give back a texture or a buffer and writes a line
+// each time the count's liveBytes moved: the mark it stands under, the call, the bytes, what is held after it,
+// and which sizes came or went. With --each=1 a picture is drawn after EVERY step of the ride's last `back`
+// steps (the check draws none there), so what the ride itself makes before its end is told from what the
+// Victory makes.
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { heldOfFiles } from '../../../tests/doorways/land-held.mjs';
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { at, config } from '../../../tools/lib.mjs';
+import { BOTS, recordRide, windowStart } from '../../../tools/lib/judged-ride.mjs';
+import { openRules } from '../../../tools/lib/replay-run.mjs';
+import { CLOCK_DOOR, LEDGER, TALLY_SCRIPT, TRIPWIRE, mb } from '../../../src/app/doorways/picture-memory.mjs';
+import { clockScript } from '../../../tests/doorways/over-let-go.mjs';
+import { CHANGE, DRAWS, SECONDS_AFTER } from '../../../tests/doorways/level-change.mjs';
+import { LEVELS, levelsOf, lordLevels } from '../../../tests/doorways/level-held.mjs';
+
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const PRESS = arg('press', 'continue') === 'retry' ? CHANGE.retry : CHANGE.continue;
+const EACH = arg('each', '0') === '1';
+const LAND = arg('land', 'LA1');
+const name = TRIPWIRE.window;
+const cfg = config();
+const win = cfg.windows[name];
+const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
+ensureBuilt();
+const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t'))
+  .map(([group, file, width, height, bytes]) => ({ group, file, size: `${width}x${height}`, bytes: Number(bytes) }));
+const LEVELS_TABLE = existsSync(at(LEVELS)) ? levelsOf(readFileSync(at(LEVELS), 'utf8')) : null;
+const WON = readdirSync(at('judged')).filter((n) => n.endsWith('.json')).sort()
+  .map((n) => ({ name: `judged/${n}`, file: JSON.parse(readFileSync(at('judged', n), 'utf8')) }))
+  .filter((r) => r.file?.end?.route === CHANGE.won && Number.isInteger(r.file.steps))
+  .sort((a, b) => Number(b.file.capRow === TRIPWIRE.window) - Number(a.file.capRow === TRIPWIRE.window))[0];
+const t0 = Date.now();
+// The ride is made once a tree and kept beside the probe (--ride=<file>): the same ride for every run of one tree.
+const KEPT = arg('ride', '');
+let file;
+if (KEPT && existsSync(KEPT)) { file = JSON.parse(readFileSync(KEPT, 'utf8')); console.log(`lord-probe: the ride read from ${KEPT}: ${file.steps} steps, ends on ${file.end?.route}`); }
+else {
+  const rules = await openRules();
+  const bots = await rules.load(BOTS);
+  const levels = lordLevels(LEVELS_TABLE, LAND, (level) => bots.levelFactsOf(level, rules.data).lord === true);
+  const start = await windowStart(rules, cfg, name);
+  file = await recordRide(rules, { read: (n) => readFileSync(at(n), 'utf8') }, { level: levels[0], rider: bots.TEST_RIDER_AS, seed: WON.file.seed, start });
+  await rules.close();
+  if (KEPT) writeFileSync(KEPT, JSON.stringify(file));
+  console.log(`lord-probe: the ride made: ${levels[0]}, rider ${bots.TEST_RIDER_AS}, seed ${WON.file.seed} (of ${WON.name}), ${file.steps} steps, ends on ${file.end?.route}; ${Math.round((Date.now() - t0) / 1000)} s`);
+}
+
+const LOG_SCRIPT = `(() => {
+  const P = typeof WebGL2RenderingContext === 'undefined' ? null : WebGL2RenderingContext.prototype;
+  const m = window.__pictureMemory;
+  const k = window.__k1 = { log: [], mark: '', on: false, last: 0, held: {} };
+  if (!P || !m) return;
+  k.begin = () => { k.on = true; k.last = m.liveBytes; k.held = { ...m.held }; };
+  for (const call of ['texImage2D', 'texStorage2D', 'texSubImage2D', 'compressedTexImage2D', 'texImage3D', 'texStorage3D', 'deleteTexture', 'renderbufferStorage', 'renderbufferStorageMultisample', 'deleteRenderbuffer', 'generateMipmap']) {
+    const f = P[call];
+    if (typeof f !== 'function') continue;
+    P[call] = function (...a) {
+      const r = f.apply(this, a);
+      if (k.on && m.liveBytes !== k.last) {
+        const diff = {};
+        for (const key of new Set([...Object.keys(k.held), ...Object.keys(m.held)])) { const d = (m.held[key] ?? 0) - (k.held[key] ?? 0); if (d !== 0) diff[key] = d; }
+        k.log.push([k.mark, call, m.liveBytes - k.last, m.liveBytes, diff]);
+        k.last = m.liveBytes; k.held = { ...m.held };
+      }
+      return r;
+    };
+  }
+})()`;
+
+const { browser, drawing } = await launch({});
+const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+await context.addInitScript(clockScript(CLOCK_DOOR));
+await context.addInitScript(TALLY_SCRIPT);
+await context.addInitScript(LOG_SCRIPT);
+const site = await serveDist();
+const page = await context.newPage();
+const faults = [];
+page.on('pageerror', (e) => faults.push(String(e.message)));
+await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+console.log(`lord-probe: drawing with ${drawing}; window ${name} ${win.width} by ${win.height}; press ${PRESS}; ${EACH ? 'a picture after EVERY step of the last' : 'no picture in the last'} ${STEPS * SECONDS_AFTER} steps`);
+const out = await page.evaluate(async ({ file, back, press, draws, each }) => {
+  await window.showcase.ready;
+  const g = window.game, s = window.showcase, m = window.__pictureMemory, k = window.__k1;
+  const marks = [];
+  const mark = (at) => { k.mark = at; marks.push({ at, screen: g.screen()?.id ?? null, liveBytes: m.liveBytes, peakBytes: m.peakBytes, held: { ...m.held } }); };
+  await s.loadReplay(file);
+  s.toTick(Math.max(0, file.steps - back));
+  for (let i = 0; i < draws; i++) await g.draw();
+  mark('the ride left');
+  m.peakBytes = m.liveBytes;
+  k.begin();
+  if (each) for (let t = file.steps - back + 1; t <= file.steps; t++) { k.mark = `step ${t}, stepped`; s.toTick(t); k.mark = `step ${t}, drawn (${g.screen()?.id ?? 'no screen'})`; await g.draw(); }
+  else { k.mark = 'stepped to the end, no picture'; s.toTick(file.steps); }
+  mark('at the end, before a picture');
+  for (let i = 0; i < draws; i++) { k.mark = `the result, picture ${i + 1}`; await g.draw(); mark(`the result, picture ${i + 1}`); }
+  const offered = (g.controls() ?? []).map((c) => c.id);
+  g.core.setPlayback(false);
+  k.mark = `${press} pressed`;
+  const pressed = g.pressControl(press);
+  mark(`${press} pressed`);
+  for (let i = 0; i < draws; i++) { k.mark = `after the press, picture ${i + 1}`; await g.draw(); mark(`after the press, picture ${i + 1}`); }
+  return { marks, log: k.log, peakBytes: m.peakBytes, offered, pressed };
+}, { file, back: STEPS * SECONDS_AFTER, press: PRESS, draws: DRAWS, each: EACH });
+const bySize = new Map();
+for (const r of rows) { if (!bySize.has(r.size)) bySize.set(r.size, []); bySize.get(r.size).push(r); }
+const whose = (size) => { const l = bySize.get(size) ?? []; return l.length === 0 ? 'no file of the ledger' : `${[...new Set(l.map((r) => r.group))].join('/')}: ${l.slice(0, 2).map((r) => r.file).join(', ')}${l.length > 2 ? ` and ${l.length - 2} more` : ''}`; };
+console.log(`lord-probe: the marks (what is held, the peak so far):`);
+for (const x of out.marks) console.log(`  ${x.at} (${x.screen}): held ${x.liveBytes} B (${mb(x.liveBytes)} MB), peak ${x.peakBytes} B`);
+console.log(`lord-probe: the peak through it ${out.peakBytes} B; offered ${out.offered.length} controls; pressed ${out.pressed}; ${out.log.length} lines of textures made or given back; faults of the page: ${faults.length}`);
+let top = out.marks[0].liveBytes; let topAt = 'the ride left';
+// The lines: runs of the same mark are told as one line each where they are many (the first 12 and the sum).
+const groups = [];
+for (const l of out.log) { const g0 = groups[groups.length - 1]; if (g0 && g0.mark === l[0]) g0.lines.push(l); else groups.push({ mark: l[0], lines: [l] }); if (l[3] > top) { top = l[3]; topAt = l[0]; } }
+for (const g0 of groups) {
+  const up = g0.lines.filter((l) => l[2] > 0).reduce((a, l) => a + l[2], 0); const down = g0.lines.filter((l) => l[2] < 0).reduce((a, l) => a + l[2], 0);
+  console.log(`  UNDER "${g0.mark}": ${g0.lines.length} lines, made ${up} B, given back ${-down} B, held after ${g0.lines[g0.lines.length - 1][3]} B, the highest inside ${Math.max(...g0.lines.map((l) => l[3]))} B`);
+  for (const l of g0.lines.slice(0, 14)) console.log(`      ${l[1]} ${l[2] > 0 ? '+' : ''}${l[2]} B -> ${l[3]} B; ${Object.entries(l[4]).map(([size, d]) => `${d > 0 ? '+' : ''}${d} of ${size} (${whose(size)})`).join('; ') || 'no size came or went'}`);
+  if (g0.lines.length > 14) console.log(`      ... and ${g0.lines.length - 14} lines more`);
+}
+console.log(`lord-probe: the highest held at any line: ${top} B, under "${topAt}"; over the ride left by ${top - out.marks[0].liveBytes} B; ${Math.round((Date.now() - t0) / 1000)} s in all`);
+// THE LAND'S OWN SHEETS AT EVERY LINE (what is held is built again from the ride left by each line's sizes): the
+// clause itself, read at every texture made and not at the pictures alone.
+const landWhole = rows.filter((r) => r.group === LAND);
+const held = { ...out.marks[0].held };
+const landAt = (h) => heldOfFiles({ held: h }, landWhole, rows).bytes;
+const land0 = landAt(held);
+let landTop = land0, landTopAt = 'the ride left', landLow = land0, i = 0, peakLine = -1, landMade = 0;
+const sums = new Map();
+const add = (group, bytes) => sums.set(group, (sums.get(group) ?? 0) + bytes);
+for (const l of out.log) {
+  for (const [size, d] of Object.entries(l[4])) { held[size] = (held[size] ?? 0) + d; if (held[size] <= 0) delete held[size]; if (d > 0 && landWhole.some((r) => r.size === size)) landMade += d; }
+  const now = landAt(held);
+  if (now > landTop) { landTop = now; landTopAt = `${l[0]}, line ${i}`; }
+  if (now < landLow) landLow = now;
+  if (peakLine < 0) {
+    // What came and went up to the highest line, by the ledger's groups of the sizes (a size of no file: the page's own).
+    const keys = Object.keys(l[4]);
+    const group = keys.length === 0 ? 'a buffer (no size)' : [...new Set(keys.map((size) => { const g1 = [...new Set((bySize.get(size) ?? []).map((r) => r.group))]; return g1.length === 0 ? "the page's own (no file of the ledger)" : g1.join('/'); }))].join(' + ');
+    add(`${l[2] > 0 ? 'made' : 'given back'}: ${group}`, l[2]);
+    if (l[3] === top) peakLine = i;
+  }
+  i += 1;
+}
+console.log(`lord-probe: THE LAND'S OWN SHEETS (${LAND}, ${landWhole.length} files of the ledger) at every line: ${land0} B at the ride left; the most at any line ${landTop} B (${landTopAt}); the least ${landLow} B; textures of a size of the land made in all the lines: ${landMade}`);
+console.log(`lord-probe: UP TO THE HIGHEST LINE (line ${peakLine} of ${out.log.length}, under "${out.log[peakLine]?.[0]}"), what came and went since the ride left:`);
+for (const [k1, v] of [...sums.entries()].sort((x, y) => y[1] - x[1])) console.log(`      ${k1}: ${v > 0 ? '+' : ''}${v} B`);
+console.log(`      in sum ${[...sums.values()].reduce((x, y) => x + y, 0)} B`);
+const DUMP = arg('dump', '');
+if (DUMP) { writeFileSync(DUMP, JSON.stringify({ steps: file.steps, press: PRESS, each: EACH, peakBytes: out.peakBytes, marks: out.marks, log: out.log })); console.log(`lord-probe: the whole of it written to ${DUMP}`); }
+for (const f of faults.slice(0, 3)) console.log(`lord-probe: FAULT OF THE PAGE: ${f.slice(0, 300)}`);
+await browser.close();
+await site.close?.();
+process.exit(0);
+```
+
+Its runner, `/tmp/k1-lord-run.sh`:
+
+```bash
+#!/bin/bash
+# K1: the lord probe, one run alone. usage: k1-lord-run.sh <ra|pr7> <each 0|1> <press>
+export GIT_NO_LAZY_FETCH=1
+if [ "$1" = ra ] && [ "$2" = 1 ]; then exit 0; fi
+T=$1; E=$2; P=${3:-continue}; cd /home/user/workspace/dk-$T; L=/tmp/k1-lord-$T-$E-$P.log; rm -f /tmp/k1-lord-$T-$E-$P.done
+{ echo "tree $(git rev-parse HEAD); begins $(TZ=America/Boise date '+%-I:%M:%S %p'); others running $(pgrep -af 'node|chrom|vitest' | grep -v pgrep | wc -l)"; node out/work/k1-rows/lord-probe.mjs --each=$E --press=$P --ride=/tmp/k1-lord-ride-$T.json --dump=/tmp/k1-lord-$T-$E-$P.json 2>&1 | grep -v "^dist/assets"; echo "EXIT ${PIPESTATUS[0]}; ends $(TZ=America/Boise date '+%-I:%M:%S %p')"; } > $L 2>&1
+touch /tmp/k1-lord-$T-$E-$P.done
+```
+
+The step that lays a sha, `/tmp/k1-lay.sh`:
+
+```bash
+#!/bin/bash
+# K1: lay a sha clean in dk-ra (fetch, checkout detached, prune-packed on the five terms). usage: k1-lay.sh <full sha>
+S=$1; cd /home/user/workspace/dk-ra || exit 9
+L=/tmp/k1-lay.log; : > $L; rm -f /tmp/k1-lay.done
+free() { df -m / | tail -1 | awk '{print $4}'; }
+{
+echo "LAY $S; $(TZ=America/Boise date '+%-I:%M:%S %p')"
+echo "others running: $(pgrep -af 'node|chrom|vitest' | grep -v pgrep | wc -l)"
+echo "stood on $(GIT_NO_LAZY_FETCH=1 git rev-parse HEAD); df before fetch: $(free) MB"
+git fetch -q --no-tags --no-write-fetch-head --filter=blob:none origin $S; echo "fetch exit $?"
+echo "df after fetch: $(free) MB"
+git checkout -q --detach $S; echo "checkout exit $?"
+export GIT_NO_LAZY_FETCH=1
+echo "head $(git rev-parse HEAD); status lines $(git status --short | wc -l); df after the lay: $(free) MB"
+echo "parents and first-parent line to 932aadc7: $(git rev-list --count 932aadc73663e2912df2035289db7c95cc6d1c49..HEAD) commits over it; src moved against it: $(git diff --name-only 932aadc73663e2912df2035289db7c95cc6d1c49 HEAD -- src | wc -l) files"
+echo "count before: $(git count-objects -v 2>/dev/null | tr '\n' ' ')"; echo "prune-packed -n: $(git prune-packed -n | wc -l)"
+git prune-packed; echo "prune-packed exit $?"
+echo "count after: $(git count-objects -v 2>/dev/null | tr '\n' ' ')"; echo "df after prune-packed: $(free) MB"
+echo "ENDS $(TZ=America/Boise date '+%-I:%M:%S %p')"
+} >> $L 2>&1
+touch /tmp/k1-lay.done
+```
+
+The ledger's sums by group, `/tmp/k1-ledger-probe.mjs`:
+
+```js
+// K1 probe: the ledger's own sums of the tree it is run in, by the tool's own measure(); judges nothing, writes nothing.
+// usage (from the tree's root): node /tmp/k1-ledger-probe.mjs [name-pattern]
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+const { measure } = await import(pathToFileURL(join(process.cwd(), 'src/app/doorways/picture-memory.mjs')).href);
+const m = measure();
+const mb = (b) => (b / 1048576).toFixed(3);
+console.log(`peak ${m.peakBytes} B (${mb(m.peakBytes)} MB) with ${m.peakWith}; danger ${m.plan.dangerBytes}; kept ${m.keptBytes}; pageBytes ${m.pageBytes}; page ${JSON.stringify(m.page)}`);
+for (const g of m.groups) console.log(`group ${g.group}\t${g.files} files\t${g.bytes} B\t${mb(g.bytes)} MB${g.level ? `\tby ${g.level}, whole ${g.whole}` : ''}`);
+console.log(`windows ${JSON.stringify(m.windows)}`);
+const pat = process.argv[2];
+if (pat) for (const r of m.rows.filter((r) => r.file.includes(pat))) console.log(`row ${r.group}\t${r.file}\t${r.width}x${r.height}\t${r.bytes} B\tkept ${r.kept}\thold ${r.hold}\t${JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k]) => !['group','file','width','height','bytes','kept','hold'].includes(k))))}`);
+console.log(`faults ${m.faults.length}${m.faults.length ? ': ' + m.faults.map((f) => f.slice(0, 160)).join(' | ') : ''}`);
+```
+
 ## Dec 10, 2026, 12:50 PM (clock read) MT: THE LANDING BUILDER ASKED MY SEAT TO RIDE QUARTER 2 OF THE LAST WHOLE READ OF T64; I said yes; he took it back, rightly: my clone is too thin for it and too small to be made wide (NOT RUN)
 
 - 12:42 PM, the landing builder (STATED by him): none of the four floor readers holds 2,500 MB free (2,412, 1,859, 1,747, 1,904 MB, MEASURED by them), so quarter 2 (it holds `tests/world/kit/ui_kit.lay.test.ts`, about 845 MB of stills while it runs) cannot go to them; would my seat ride `nice -n 10 npx vitest run --shard=2/4 --reporter=default --reporter=json --outputFile=/tmp/t64.q2b.json` on the sha he pushes to trial/t64 (the join 932aadc7 with ten children of tests, records and played rows).
