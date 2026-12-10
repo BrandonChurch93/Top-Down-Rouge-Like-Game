@@ -42,6 +42,65 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 223: THE SHEET OF A MARK SHOWN AS A PREVIEW (O1476 WITH O1910, mp185): THE PLAN'S DASHES BESIDE TODAY'S LOOK, THE CROSS SWOOP AND FIRST LIGHT, THE FOUR WINDOWS, THE PALEST AND THE DARKEST FLOOR. WORKING PICTURES, HAND-SET. NO FILE OF THE GAME'S PAINTER CHANGES.
+
+Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 3:50:17 PM the reading for the sheet; 3:57:01 PM the lay and the hand wired into the dev page; 4:00:27 PM the first stills read and the lay mended; 4:05:06 PM the four sheets made and read; 4:08:10 PM the new test green; 4:08:24 PM the chain begun; 4:16:50 PM the chain read.
+
+THE ORDER. The lead's mp185 (3:24 PM): "O1476 with O1910 are ONE row: the look of a mark shown as a preview. The plan gives it (GAME-PLAN-settings.md l.173 to l.180 ...) and says it is to be judged on a sheet before the build: on R6 First Light and on the second lane of S4 Cross Swoop. ... Make that sheet first, in the four windows, on the palest and the darkest floor; the scene builder lays the word on the item after my yes on it. A working look under the guard." The lead's mp186 (4:01 PM): "Go on with the previews sheet as you say. MAIN IS caf5e0f3 since 3:48 PM MT."
+
+THE FOUR SHEETS (`assets-src/marks/proof/`, each 4032 x 2600, a WORKING PICTURE and said so in its head line):
+- `Dusk Knight - a preview's dashes, the Cross Swoop, the four windows, the palest floor LA5, HAND-SET - 4032x2600.png`
+- `Dusk Knight - a preview's dashes, the Cross Swoop, the four windows, the darkest floor LA2, HAND-SET - 4032x2600.png`
+- `Dusk Knight - a preview's dashes, First Light, the four windows, the palest floor LA5, HAND-SET - 4032x2600.png`
+- `Dusk Knight - a preview's dashes, First Light, the four windows, the darkest floor LA2, HAND-SET - 4032x2600.png`
+Bytes, in that order: 1,034,583, 1,121,200, 875,337, 963,171. The stills and their facts are not committed (`out/work/marks/preview/`, 112 stills and FACTS.json); the two tools make them again.
+Each sheet: a row to a window (wide 1920 x 1080, ipad 2048 x 1536, phoneUpright 1179 x 2556, phoneSideways 2556 x 1179). In a row: the whole window shrunk, three times (TODAY, the preview as the mark at the first moment of its tell, model.ts l.5811 to l.5815; THE PLAN'S DASHES with the first beat's tell half run; the same with that tell all but run); then three places of the second picture at the game's own size and again at 300 percent. Under the rows, each window's figures of one outline.
+
+HOW THEY ARE MADE. The marks are HAND-SET on the marks' dev page: no rule of the game laid them. `dev/preview-lay.ts` lays the two attacks with the cards' own figures from the data (the lane's breadth, the X's turn, the tells; First Light's four quarter sectors and its refuge) about the window's middle, as large as the window's short side lets, so that every corner stands in the window; the later mark carries the contract's `mark.preview`, as the makers write it (skylord.ts l.1086 to l.1091, archon.ts l.429 to l.441). `dev/preview-hand.ts` lays a hazard that says `preview` as the plan's dashes: the game's own two edge lines (`paintSpent`: the dark outer and the pale inner at their usual widths, the danger colours, no wash, no front) through a cut that takes the gaps away. The first beat's marks are the game's painter untouched. `dev/preview-still.mjs` makes the stills (112: two attacks, two lands, four windows, seven moments; all 112 unlike by their sums), `dev/preview-sheet.py` the sheets.
+
+MEASURED, the fitting (the page's own reckoning, held by the new test):
+- The outline is the footprint grown by `mark_paint_outset_L` 0.47 L, round corners of that radius; a dash stands on the middle of each of the four corners; each run from corner to corner holds the whole periods nearest 0.50 L, dash to gap 3 to 2.
+- The Cross Swoop's second lane, wide: 21.55 L round, 42 dashes; the long sides 8.24 L in 16 (dash 0.309, gap 0.206), the ends 2.54 L in 5 (0.305, 0.203). ipad 25.01 L, 50 dashes. The two phones 19.44 L, 38 dashes.
+- A later sector of First Light, wide: 17.64 L round, 35 dashes; the sides 3.53 L in 7 (0.303, 0.202), the hole's arc 2.36 L in 5 (0.283, 0.188), the rim 8.22 L in 16 (0.308, 0.205). ipad 20.43 L, 42. The two phones 15.93 L, 32.
+- The colours as drawn (`out/work/marks/a29/colours.txt`, the wide window): the dark line (36, 8, 18), the pale line (255, 158, 181). Contrast of each to the ground under it: on LA5's floor (156, 170, 193) the dark 7.99 and the pale 1.21; on LA2's floor (72, 74, 73) the dark 2.10 and the pale 4.60. On the first lane's wash not yet filled: LA5 dark 6.48, pale 1.49; LA2 dark 2.38, pale 4.06. On it filled: LA5 dark 4.79, pale 2.02; LA2 dark 2.73, pale 3.54.
+
+STATED, what I see on the sheets (my reading of pictures, no measure; the judging is the lead's):
+1. The Cross Swoop. The second lane reads as a dashed box and no second danger, on both floors and over the first lane's wash. One line of the two carries each dash: the dark one on the pale floor, the pale one on the dark floor; the other is close to lost there (1.21 and 2.10 above), so a dash looks half as broad as the solid edge beside it.
+2. First Light, the plan's own UNKNOWN (ENEMIES-lords.md l.719 to l.720: "whether dashes at the grown footprint, lying 0.94 L inside the first pair's wash along each edge, read cleanly"). The sides do lie 0.94 L (twice 0.47) inside the first pair's wash and read there as dashes. Two things do not read cleanly: (a) at the rim and at the refuge the preview's line lies ON the first pair's own solid line for the last 0.47 L of each side (the same two circles), so its dashes there cannot be told from that line, and a short stub stands out where the first pair's corner turns away: eight such places a pair; (b) each corner dash of the preview (four to a sector) lies a hair inside a round corner of the first pair and reads as a mark on that corner.
+3. TODAY. With a preview drawn as the mark at the first moment of its tell, First Light is one whole washed ring from its first tick and the X two washed lanes: the beats are told apart by the fill alone.
+
+UNKNOWN: the look on a card with a GPU (drawn in software, SwiftShader); with bodies over the marks; in motion and at the 0.15 s of turning live; at a wall; on the six lands not drawn; with the hollow ticks.
+
+NOT DRAWN, and why: hollow ticks (the painter reads no strike beats today, row O2229); an outline with no corner (a disk, a ring: the hand lays none, the two attacks named have none); a wall's cut of the dashes; the turning live; Reduce Motion.
+
+THE TEST. `tests/world/marks/preview-dashes.test.ts`, 16 tests, fast, the file's own figures: the outline goes once round and its pieces meet (a lane, a lane whose rectangle is said whole, a wedge with a hole), its length by the sum; none where nothing grows, on round ends, on a whole ring; each run holds the periods nearest 0.50 L and at least one, each gap and the half dash before it by the run's own scale, no corner's middle in a gap; the lay in the four windows' shapes (the second a preview whose tell begins when the first ends or strikes, the card's turn and refuge, every grown corner and rim inside the window, the rider on the crossing or under the preview); the share asked; `later` and no marks. NOT held: where the cutters lie on the ground (the close crops show it), the page's painter.
+
+THE CHAIN (`out/work/marks/a29/chk/`): the type check 0; THE LIST 281 files (the 280 of MARKS 222 and the new one), 4,770 tests, all green, 467.11 s; `node tools/skips.mjs --check` PASS, 149 rows; `npm run build` 0, `dist/` removed after. The whole `npm test` is not run by me.
+
+PICKS (rule 24):
+- PICK 171: the sheet is hand-set on the dev page and no ride of the rules. Why: mp185 asks the palest and the darkest floor (LA5, LA2) and the four windows; the Skylord and the Dawn Archon stand on other lands, and a ride gives no say over the window's fit. The cards' own figures are read from the data all the same. To undo: a ride to S4 and R6 with the same hand.
+- PICK 172: a corner's dash is two halves, each scaled with its own run (the plan: "the dash and the gap of that run are scaled together to fill it"), so it is not to the last bit even about the corner's middle. The most on the sheets: 0.153 beside 0.141 L at First Light's inner corners on the phones (about 1.4 pixels). To undo: one scale for the corner dash.
+- PICK 173: a dash ends square, across the line (the plan names no end). To undo: a round or a slanted end in the cut.
+- PICK 174: in the lay the first beat's marks carry `tellAt`, which the game's makers leave to the scene's first sight: the page has no earlier picture to reckon a share from. The lay's own figures (the first lane's way 0.07 of a turn, 0.3 L kept from the window's edge, the rider at 0.6 of the ring's radius) are no numbers of the game.
+- PICK 175: main caf5e0f3 (mp186) is not merged into this head: no order asks it and the sheet touches the dev page alone.
+
+MY OWN FAULTS:
+1. The lay's first draft named a box as the wrong kind of shape; the type check was red once; mended.
+2. On the first stills the first pair's fill did not follow the share asked (the scene reckons a tell from its first sight of a mark, and the page has none). Found on reading the picture, mended by PICK 174, the stills made again.
+3. The new test's first run was red, 2 of 16, both by the test's own figures (a square-ended lane reaches r beyond each end unless its reach is said; a card that held no short run). Mended in the test.
+4. One call of mine broke off in the middle of writing the test file and left half a file; written again whole before any run.
+5. The 112 stills were made twice whole (the lay's figures were added to the facts after the first whole run).
+6. One over-long print (the chevrons' still-maker read nearly whole).
+
+LOOKED AT: the four sheets, each whole and shrunk, and nearer (at 56 to 75 percent) the two top rows of First Light on LA5 and LA2 and of the Cross on LA2, and the foot of one; twelve stills singly or four to a picture (LA5 wide, LA2 phoneUpright); the plan's lines of the preview; model.ts l.5780 to l.5820; shapes.ts `laneFrame`. NOT: any sheet at its full size; every row of every sheet near; the ipad and phoneSideways stills singly; any moving picture.
+
+MAILS READ: the lead's mp186 (4:01 PM): Marks 222 9638dc94 LISTED; main is caf5e0f3; no answer owed.
+
+OWED, named to the keeper: O1476 with O1910: the sheet is made in this head and waits on the lead's yes; after it the scene builder's word on the item, then my painter. O2686 and O2699 (the sweep): stopped since 3:39 PM, goes on from bolt-one.ts now that no row of mine waits on me. O2707: stands as ruled (mp177). The slice test for sweep.ts stands owed with that file's turn.
+
+NEXT, in my own order: the sweep again (the true src and tests laid into the five shadows first), bolt-one.ts's 412 judged, then gust.ts.
+
+
 ## MARKS 222: chevrons.ts JUDGED: chevrons-room.test.ts (59 TESTS) HOLDS WHAT THE SWEEP FOUND LOOSE. THE SWEEP IS STOPPED: A ROW IS RULED MINE (THE PREVIEW'S SHEET, O1476 WITH O1910). NO FILE OF src CHANGES, NO STORED FILE MOVES.
 
 Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 3:01:26 PM the file begun; 3:02:02 PM its first run; 3:16:49 PM the first kill check ended; 3:22:57 PM green with the rows added; 3:38:20 PM the second kill check ended; 3:39:12 PM the sweep stopped and the true src laid into the five shadows; 3:39:37 PM the chain begun; 3:48:10 PM the chain read.
