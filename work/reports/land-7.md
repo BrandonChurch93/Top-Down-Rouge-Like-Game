@@ -3,6 +3,51 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 21: D1 IS OUT: THE ENEMIES BUILDER'S CURE MERGED UNDER THE LINE (Dec 9, 2026; written 9:03 PM MT, the clock read)
+
+By the lead's word (ld7k, 8:59 PM MT: "D1: YES: merge the enemies builders record 28978bd8... under your
+head, your tests, a new ONE head"). `src/data/MANIFEST.json` MOVES by this merge (his, not mine). No stored
+ride moved: the tables of `tests/lands/la7/rides/` are not ridden again and still name the data set they
+were ridden on (0147251e...), which is no longer the tree's.
+
+### What the sha holds
+
+- A merge, no rebase: `28978bd8f70ebde7ad75e84954862ff7dca93d1d` (the enemies builder's record; his cure
+  `807f9be33454ed348f599613567d8d6238c64099` of Level 4's order, the keeper's row O2359, is under it by
+  git) under LAND-7 20 `f5f10715`. Fetched by its full sha, 5,379 MB free before, 5,369 MB after; 191
+  commits, 247 paths of his side by name.
+- One conflict, closed by hand, `tests/tools/skips.list.ts`: his row of Land 2 kept, my row of D1 out, my
+  row of D2 kept. The mark of D1 in `tests/lands/la7/first-meetings.test.ts` is out by his sha (`it` for
+  `it.fails`), as R47 has it.
+- One commit of mine over the merge: the comment above that test now says the place was D1 and is cured
+  (a comment, no code).
+- The land's differences now: D2 alone (the other hound does not pace; O2434; the lords' cure is not
+  named to me yet).
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 13 files, 438 passed, 1 expected fail (D2), 99.84 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+
+All four were run on the merged tree with the comment in. Before the merge the same run read 437 passed
+and 2 expected fail (LAND-7 20): the one that moved is D1's place, which now passes as a plain test.
+NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests, his own among them:
+what his 247 paths hold is his measure, not mine.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the stored rides ridden again on the moved data set (the order: no stored ride may move).
+  UNKNOWN therefore: whether a table of `rides/` would read otherwise today.
+- Begun, not handed: a read of the six bosses' loops on the real loop (a probe of one seed; nothing held
+  yet, no finding yet).
+- Parked as before: D2 (the lords' 915f2457, not named yet), the lure and runner todos, O1380 step 3, E3
+  and E4, the wide window, the open cue (O2473; the boss builder cures it as J 106), O2435, O2476, O2484,
+  the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 20: THE GLOAMING QUEEN'S LOOP, PLACE BY PLACE AND TICK BY TICK, ON THE REAL LOOP (Dec 9, 2026; written 8:55 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
