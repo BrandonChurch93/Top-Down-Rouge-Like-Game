@@ -9,6 +9,7 @@ import type { Kept } from '../ui/binders/g2/account';
 import type { Ride } from '../ui/binders/g2/ride';
 import * as abandon from '../ui/binders/abandon_confirm';
 import * as buy from '../ui/binders/buy_confirm';
+import * as ending from '../ui/binders/campaign_ending';
 import * as achievements from '../ui/binders/codex_achievements';
 import * as armoury from '../ui/binders/codex_armoury';
 import * as bestiary from '../ui/binders/codex_bestiary';
@@ -86,6 +87,29 @@ const LOADOUT_MOMENT = 'save_a';
 /** The moment Remap keys open on: the keyboard's list at rest, the device its view opens on (src/ui/binders/remap_keys.ts lays every other form over it from its siblings). */
 const REMAP_MOMENT = 'list';
 
+/**
+ * What the Credits stand on: their names, whether this is the first viewing (the finale's road, given by the
+ * ending's CONTINUE: src/ui/binders/campaign_ending.ts, `press`), and whether this account has seen the ending.
+ */
+export type CreditsShown = credits.CreditsView & Pick<credits.CreditsRoad, 'finale' | 'endingSeen'>;
+/**
+ * Whether the account has seen the campaign's ending. PICK (the account keeps no key of it, and the plan names
+ * none: game-plan/GAME-PLAN-exact-rules.md l.89, F6, knows the ending by the first clear of the last lord's
+ * level alone, "Lord replays go straight to the World Map without ... auto-playing the ending again"): the
+ * last level of the last land is cleared, and no Victory is owed its ending still (src/app/settle.ts lays the
+ * ending owed with that first clear; the core empties it at the Credits' WORLD MAP).
+ */
+export function endingSeen(account: Kept): boolean {
+  const last = map.LANDS[map.LANDS.length - 1], level = last?.levels[last.levels.length - 1]?.level;
+  if (last === undefined || level === undefined) return false;
+  return (account.clears[last.code] ?? []).includes(level) && !(account.pending ?? []).some((e) => e.ending);
+}
+/** The deed of the Credits' WORLD MAP, by the name its binder gives it (src/ui/binders/credits.ts, `press`). */
+export const ENDING_SEEN: string | null = (() => {
+  const step = credits.press(credits.shownView(), credits.TO_MAP);
+  return step !== null && step.kind === 'deed' ? step.deed.type : null;
+})();
+
 export const ROADS: Readonly<Record<string, RoadScreen>> = {
   title: row(title, (view) => title.momentOf(view)),
   main_menu: row(main, (view, where) => main.momentOf(view, where.moments)),
@@ -133,8 +157,20 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   // What the Settings open (l.577: "Delete Save has two steps"; l.547; l.588).
   delete_save: held((): erase.DeleteView => ({ step: erase.STEPS[0] }), (view, control) => erase.press(view, control), (view) => erase.deleteMoment(view.step)),
   import_save: held((): bring.ImportView => ({ pasted: '', refusal: null, facts: null }), (view, control) => bring.press(view, control), (view) => bring.importMoment(view)),
-  // The later viewing (l.588: "Credits from Settings only on later viewing"). The account keeps no word of the ending seen yet.
-  credits: held(() => credits.shownView(), (view, control) => credits.press(view, control), (_view, where) => credits.creditsMoment({ finale: false, paused: where.paused, endingSeen: false })),
+  // THE FINALE (OWED O2600; game-plan/GAME-PLAN-exact-rules.md l.89, F6: "Next plays the Gryphon reveal, the
+  // ending and credits, then opens the fully open World Map"; SCREENS-menus.md l.589: "Continue opens Credits").
+  // The ending shows no value of the account; the core opens it (src/app/core.ts, `ending`).
+  campaign_ending: held((): ending.EndingView => ({}), (view, control) => ending.press(view, control), () => ending.MOMENT),
+  // The first viewing, where the ending's CONTINUE opened them (l.590: "On first viewing, Back returns to
+  // Campaign ending"; "The first viewing's `WORLD MAP` button opens the fully open World Map"), and the later
+  // one (l.588: "Credits from Settings only on later viewing"; LR456: "A later viewing of the Credits shows
+  // Back alone", so its WORLD MAP takes no press; LR455: "the Ending's painting stands under the Credits only
+  // once the ending has been seen"). Which viewing it is stays the view's: a way back shows the same one.
+  credits: {
+    view: (account, was): CreditsShown => ({ ...credits.shownView(), finale: (was as Partial<credits.CreditsRoad> | null | undefined)?.finale === true, endingSeen: endingSeen(account) }),
+    press: (view, control) => ((view as CreditsShown).finale ? credits.press(view as CreditsShown, control) : null),
+    moment: (view, where) => credits.creditsMoment({ finale: (view as CreditsShown).finale, paused: where.paused, endingSeen: (view as CreditsShown).endingSeen }),
+  },
   remap_keys: {
     view: (_account, was, where) => {
       const view = remap.viewOf(where.bindings, was as remap.RemapView | undefined);

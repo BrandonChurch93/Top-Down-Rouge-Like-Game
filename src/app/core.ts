@@ -54,7 +54,7 @@ import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
-import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
+import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
@@ -67,6 +67,7 @@ import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
+import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
@@ -1208,7 +1209,7 @@ export function createCore(options: CoreOptions): Core {
     return openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
   }
   /** What a settled run is still owed of its earned presentation, as the save keeps it; null where nothing is. */
-  function owedOf(runId: string | null): { run_id: string; mount: string; land: string } | null {
+  function owedOf(runId: string | null): { run_id: string; mount: string; land: string; ending: boolean } | null {
     if (saves === null || runId === null) return null;
     return saves.account().pending.find((e) => e.run_id === runId) ?? null;
   }
@@ -1217,13 +1218,13 @@ export function createCore(options: CoreOptions): Core {
    * out (src/app/save/account.ts, `pending`: "who has shown one takes it out"). A page that reads only
    * writes nothing (exact-rules l.129, H6).
    */
-  function shown(runId: string, part: 'mount' | 'land'): void {
+  function shown(runId: string, part: 'mount' | 'land' | 'ending'): void {
     if (saves === null || readsOnly()) return;
     void saves.changeAccount((draft) => {
       const i = draft.pending.findIndex((e) => e.run_id === runId);
       const entry = draft.pending[i];
       if (entry === undefined) return;
-      entry[part] = '';
+      if (part === 'ending') entry.ending = false; else entry[part] = '';
       if (entry.mount === '' && entry.land === '' && !entry.ending) draft.pending.splice(i, 1);
     });
   }
@@ -1242,6 +1243,31 @@ export function createCore(options: CoreOptions): Core {
     showing = runId;
     sounds.app('panelOpens');
     return true;
+  }
+  /**
+   * The campaign's ending of a Victory that owes it (OWED O2600; l.89, F6: "On the first Dawn Archon clear,
+   * Next plays the Gryphon reveal, the ending and credits, then opens the fully open World Map"). `over`: it
+   * stands over the ended run, whose Victory is its way back (game-plan/SCREENS-menus.md l.40: "Back returns
+   * to Victory; the ending stays pending and the grant is kept"); else it takes the place of the screen
+   * showing where that is the mount's reveal, seen by now, and the way back is the reveal's own (Main, whose
+   * VIEW VICTORY opened it). The ending stays owed until the Credits' WORLD MAP (`take`, the deed of the
+   * Credits). False, with nothing changed, where this family holds no layout of the ending.
+   */
+  function ending(runId: string, over: boolean): boolean {
+    const id = ENDING_SCREENS[0], road = roads[id];
+    if (road === undefined) return false;
+    const from = { menu, menuView, trail };
+    if (over) trail = []; else if (menu.id !== 'mount_won') trail = [...trail, { at: { ...menu }, view: menuView }];
+    if (!stand(id, road, seen(id, road, undefined), null)) { ({ menu, menuView, trail } = from); return false; }
+    if (over) aside = true;
+    showing = runId;
+    return true;
+  }
+  /** What a Victory owed shows next (F6): the mount's reveal where that is unseen, then the ending where one is owed, else the World Map. */
+  function present(owed: { run_id: string; mount: string; land: string; ending: boolean } | null, over: boolean): Taken {
+    if (owed !== null && owed.mount !== '' && reveal(owed.run_id, owed.mount, over)) return 'screen';
+    if (owed !== null && owed.ending && ending(owed.run_id, over)) return 'screen';
+    return toMap(owed);
   }
   /**
    * The World Map after a lord's Victory, Main its parent: with the fog lifting over the land the lord opened
@@ -1355,11 +1381,12 @@ export function createCore(options: CoreOptions): Core {
         // Main's VIEW VICTORY (l.89, F6: "Main shows View victory for an unfinished presentation; it points to
         // that saved Victory"). PICK (l.127, H5, "reopen the committed result or unresolved presentation": the
         // saved Victory is not shown again from its receipt yet, NOT DONE): the presentation goes on where it
-        // stood, the mount's reveal where that is unseen, else the World Map with the fog lifting.
+        // stood, the mount's reveal where that is unseen, then the ending where one is owed, else the World Map
+        // with the fog lifting.
         if (step.screen === OPENS.victory) {
           const owed = owedOf((step.with as { presentation?: { run_id: string } } | undefined)?.presentation?.run_id ?? null);
           if (owed === null || readsOnly()) return 'none';
-          return owed.mount !== '' && reveal(owed.run_id, owed.mount, false) ? 'screen' : toMap(owed);
+          return present(owed, false);
         }
         return openTo(step.screen, step.with, true, step.view);
       }
@@ -1383,6 +1410,15 @@ export function createCore(options: CoreOptions): Core {
           const taken = abandon(view);
           if (taken !== 'none') heard.deed(step.deed);
           return taken;
+        }
+        // The Credits' WORLD MAP on the finale's road (l.590: "The first viewing's `WORLD MAP` button opens the
+        // fully open World Map"): the ending is seen, and nothing of that Victory is owed after. The deed is
+        // no change of the account's own keys: what it empties is the Victory owed (`shown`).
+        if (step.deed.type === ENDING_SEEN) {
+          if (showing === null) return 'none';
+          heard.deed(step.deed);
+          shown(showing, 'ending');
+          return toMap(null);
         }
         if (!done(step.deed)) return 'none';
         heard.deed(step.deed);
@@ -1481,8 +1517,7 @@ export function createCore(options: CoreOptions): Core {
       // "Lord replays go straight to the World Map" (l.89, F6).
       if (control === LORD_CONTINUE) {
         if (run.end.route !== 'clear' || state.stats.lordKilled === undefined) return 'none';
-        const owed = owedOf(settledRun);
-        return owed !== null && owed.mount !== '' && reveal(owed.run_id, owed.mount, true) ? 'screen' : toMap(owed);
+        return present(owedOf(settledRun), true);
       }
       if (control === NEXT) {
         const after = land === null ? null : nextLevel(land, level);
@@ -1868,12 +1903,14 @@ export function createCore(options: CoreOptions): Core {
     if (control === SETTINGS && (menu.id === 'title' || menu.id === 'main_menu')) return openSettings();
     // Every other screen is its row's of src/app/roads.ts: the press goes to the screen's reducer, Back first
     // (a panel or a pick that is open closes); where the reducer answers null, Back returns to the opener.
-    // Mount won's CONTINUE in a presentation (l.172: "Continue follows F6"): the reveal is seen, and the land
-    // the lord opened is shown on the World Map.
+    // Mount won's CONTINUE in a presentation (l.172: "Continue follows F6"; game-plan/SCREENS-menus.md l.588:
+    // "At the final reveal, Continue goes to the ending instead"): the reveal is seen, and the ending stands
+    // where the Victory owes one; else the land the lord opened is shown on the World Map.
     if (menu.id === 'mount_won' && control === MOUNT_CONTINUE && showing !== null) {
       const runId = showing;
       shown(runId, 'mount');
-      return toMap(owedOf(runId));
+      const owed = owedOf(runId);
+      return owed !== null && owed.ending && ending(runId, aside) ? 'screen' : toMap(owed);
     }
     const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
