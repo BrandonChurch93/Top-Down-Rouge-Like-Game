@@ -132,10 +132,10 @@
   },
   {
    "file": "la1-16.webp",
-   "width": 1792,
-   "height": 1520,
-   "bytes": 2249910,
-   "sha256": "588c6e90e4ba02606fed6dbe1d8fe2a21a8a290c7f3af8e0498b623a4b52db54",
+   "width": 1788,
+   "height": 1512,
+   "bytes": 2245906,
+   "sha256": "ef68f81a657d1b035053e06c485fa9fca069fe8d9a96d1b13209fdaf524a605c",
    "group": "body-la1-fox-plunder-rider"
   },
   {
@@ -9298,7 +9298,7 @@
   },
   "body-la1-fox-plunder-rider/death-1": {
    "sheet": 16,
-   "x": 170,
+   "x": 181,
    "y": 747,
    "w": 170,
    "h": 170,
@@ -9340,22 +9340,22 @@
   },
   "body-la1-fox-plunder-rider/death-4": {
    "sheet": 16,
-   "x": 869,
-   "y": 1055,
+   "x": 1,
+   "y": 1306,
    "w": 184,
-   "h": 132,
+   "h": 109,
    "wL": 1.867754,
-   "hL": 1.335125,
+   "hL": 1.104319,
    "ax": 0.547529,
-   "ay": 1.00266,
+   "ay": 1.003215,
    "from": [
     "assets-src/body-la1-fox-plunder-rider/original/t1_fall.png"
    ]
   },
   "body-la1-fox-plunder-rider/edge-death-1": {
    "sheet": 16,
-   "x": 508,
-   "y": 577,
+   "x": 674,
+   "y": 746,
    "w": 172,
    "h": 171,
    "wL": 1.743474,
@@ -9396,21 +9396,21 @@
   },
   "body-la1-fox-plunder-rider/edge-death-4": {
    "sheet": 16,
-   "x": 869,
-   "y": 920,
+   "x": 1053,
+   "y": 1305,
    "w": 185,
-   "h": 133,
+   "h": 110,
    "wL": 1.881958,
-   "hL": 1.352879,
+   "hL": 1.118522,
    "ax": 0.545283,
-   "ay": 0.997375,
+   "ay": 0.996825,
    "from": [
     "assets-src/body-la1-fox-plunder-rider/original/t1_fall.png"
    ]
   },
   "body-la1-fox-plunder-rider/edge-entry-1": {
    "sheet": 16,
-   "x": 1546,
+   "x": 1368,
    "y": 575,
    "w": 218,
    "h": 172,
@@ -9424,8 +9424,8 @@
   },
   "body-la1-fox-plunder-rider/edge-entry-2": {
    "sheet": 16,
-   "x": 1187,
-   "y": 749,
+   "x": 187,
+   "y": 1306,
    "w": 169,
    "h": 166,
    "wL": 1.718618,
@@ -9438,7 +9438,7 @@
   },
   "body-la1-fox-plunder-rider/edge-entry-3": {
    "sheet": 16,
-   "x": 512,
+   "x": 1,
    "y": 393,
    "w": 179,
    "h": 182,
@@ -9452,8 +9452,8 @@
   },
   "body-la1-fox-plunder-rider/edge-entry-4": {
    "sheet": 16,
-   "x": 1027,
-   "y": 749,
+   "x": 869,
+   "y": 577,
    "w": 158,
    "h": 167,
    "wL": 1.60144,
@@ -9480,7 +9480,7 @@
   },
   "body-la1-fox-plunder-rider/edge-escape-2": {
    "sheet": 16,
-   "x": 1516,
+   "x": 1520,
    "y": 915,
    "w": 200,
    "h": 146,
@@ -9494,8 +9494,8 @@
   },
   "body-la1-fox-plunder-rider/edge-escape-3": {
    "sheet": 16,
-   "x": 693,
-   "y": 576,
+   "x": 1,
+   "y": 577,
    "w": 178,
    "h": 171,
    "wL": 1.803839,
@@ -9508,8 +9508,8 @@
   },
   "body-la1-fox-plunder-rider/edge-flinch-1": {
    "sheet": 16,
-   "x": 1,
-   "y": 393,
+   "x": 692,
+   "y": 394,
    "w": 176,
    "h": 175,
    "wL": 1.789635,
@@ -9522,7 +9522,7 @@
   },
   "body-la1-fox-plunder-rider/edge-flinch-2": {
    "sheet": 16,
-   "x": 873,
+   "x": 870,
    "y": 400,
    "w": 163,
    "h": 175,
@@ -9550,7 +9550,7 @@
   },
   "body-la1-fox-plunder-rider/edge-gore-recovery-1": {
    "sheet": 16,
-   "x": 179,
+   "x": 333,
    "y": 395,
    "w": 172,
    "h": 175,
@@ -9592,8 +9592,8 @@
   },
   "body-la1-fox-plunder-rider/edge-gore-strike-1": {
    "sheet": 16,
-   "x": 153,
-   "y": 919,
+   "x": 872,
+   "y": 920,
    "w": 188,
    "h": 143,
    "wL": 1.910365,
@@ -9607,7 +9607,7 @@
   "body-la1-fox-plunder-rider/edge-gore-strike-2": {
    "sheet": 16,
    "x": 1,
-   "y": 918,
+   "y": 208,
    "w": 150,
    "h": 183,
    "wL": 1.523321,
@@ -9634,8 +9634,8 @@
   },
   "body-la1-fox-plunder-rider/edge-gore-tell-2": {
    "sheet": 16,
-   "x": 353,
-   "y": 395,
+   "x": 519,
+   "y": 749,
    "w": 150,
    "h": 169,
    "wL": 1.523321,
@@ -9648,7 +9648,7 @@
   },
   "body-la1-fox-plunder-rider/edge-gore-tell-3": {
    "sheet": 16,
-   "x": 508,
+   "x": 1,
    "y": 750,
    "w": 170,
    "h": 154,
@@ -9718,8 +9718,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-1": {
    "sheet": 16,
-   "x": 1375,
-   "y": 1312,
+   "x": 1425,
+   "y": 1306,
    "w": 172,
    "h": 109,
    "wL": 1.750576,
@@ -9732,8 +9732,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-2": {
    "sheet": 16,
-   "x": 479,
-   "y": 1315,
+   "x": 542,
+   "y": 1309,
    "w": 169,
    "h": 107,
    "wL": 1.718618,
@@ -9746,8 +9746,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-3": {
    "sheet": 16,
-   "x": 299,
-   "y": 1307,
+   "x": 563,
+   "y": 1192,
    "w": 178,
    "h": 115,
    "wL": 1.803839,
@@ -9760,8 +9760,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-4": {
    "sheet": 16,
-   "x": 1190,
-   "y": 1307,
+   "x": 1240,
+   "y": 1305,
    "w": 183,
    "h": 110,
    "wL": 1.857102,
@@ -9774,8 +9774,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-5": {
    "sheet": 16,
-   "x": 1579,
-   "y": 1191,
+   "x": 1062,
+   "y": 1064,
    "w": 187,
    "h": 118,
    "wL": 1.899712,
@@ -9788,8 +9788,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-6": {
    "sheet": 16,
-   "x": 153,
-   "y": 1064,
+   "x": 1476,
+   "y": 1063,
    "w": 186,
    "h": 125,
    "wL": 1.885509,
@@ -9802,8 +9802,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-7": {
    "sheet": 16,
-   "x": 1502,
-   "y": 1063,
+   "x": 283,
+   "y": 1052,
    "w": 166,
    "h": 126,
    "wL": 1.68666,
@@ -9816,8 +9816,8 @@
   },
   "body-la1-fox-plunder-rider/edge-move-8": {
    "sheet": 16,
-   "x": 841,
-   "y": 1189,
+   "x": 566,
+   "y": 1066,
    "w": 169,
    "h": 124,
    "wL": 1.715067,
@@ -9830,8 +9830,8 @@
   },
   "body-la1-fox-plunder-rider/edge-open-1": {
    "sheet": 16,
-   "x": 1,
-   "y": 745,
+   "x": 848,
+   "y": 746,
    "w": 167,
    "h": 171,
    "wL": 1.690211,
@@ -9844,8 +9844,8 @@
   },
   "body-la1-fox-plunder-rider/edge-open-2": {
    "sheet": 16,
-   "x": 341,
-   "y": 572,
+   "x": 1588,
+   "y": 575,
    "w": 165,
    "h": 172,
    "wL": 1.679559,
@@ -9858,8 +9858,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-caltrop-recovery-1": {
    "sheet": 16,
-   "x": 943,
-   "y": 1423,
+   "x": 996,
+   "y": 1417,
    "w": 109,
    "h": 93,
    "wL": 1.107869,
@@ -9872,8 +9872,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-caltrop-recovery-2": {
    "sheet": 16,
-   "x": 1549,
-   "y": 1422,
+   "x": 883,
+   "y": 1407,
    "w": 111,
    "h": 94,
    "wL": 1.129175,
@@ -9886,8 +9886,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-caltrop-recovery-3": {
    "sheet": 16,
-   "x": 535,
-   "y": 1426,
+   "x": 580,
+   "y": 1418,
    "w": 127,
    "h": 87,
    "wL": 1.292514,
@@ -9900,8 +9900,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-caltrop-strike-1": {
    "sheet": 16,
-   "x": 1306,
-   "y": 1423,
+   "x": 1444,
+   "y": 1417,
    "w": 109,
    "h": 91,
    "wL": 1.104319,
@@ -9914,8 +9914,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-caltrop-tell-1": {
    "sheet": 16,
-   "x": 823,
-   "y": 1422,
+   "x": 883,
+   "y": 1310,
    "w": 118,
    "h": 95,
    "wL": 1.19309,
@@ -9928,8 +9928,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-caltrop-tell-2": {
    "sheet": 16,
-   "x": 1662,
-   "y": 1422,
+   "x": 713,
+   "y": 1417,
    "w": 110,
    "h": 93,
    "wL": 1.118522,
@@ -9942,8 +9942,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-caltrop-tell-3": {
    "sheet": 16,
-   "x": 1279,
-   "y": 1064,
+   "x": 358,
+   "y": 1417,
    "w": 106,
    "h": 94,
    "wL": 1.075912,
@@ -9956,8 +9956,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-knife-recovery-1": {
    "sheet": 16,
-   "x": 189,
-   "y": 1316,
+   "x": 1218,
+   "y": 1417,
    "w": 105,
    "h": 93,
    "wL": 1.061708,
@@ -9970,8 +9970,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-knife-recovery-2": {
    "sheet": 16,
-   "x": 452,
-   "y": 1192,
+   "x": 1,
+   "y": 1417,
    "w": 109,
    "h": 94,
    "wL": 1.107869,
@@ -9984,8 +9984,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-knife-recovery-3": {
    "sheet": 16,
-   "x": 189,
-   "y": 1424,
+   "x": 1555,
+   "y": 1417,
    "w": 114,
    "h": 89,
    "wL": 1.161132,
@@ -9998,8 +9998,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-knife-strike-1": {
    "sheet": 16,
-   "x": 1054,
-   "y": 1423,
+   "x": 1107,
+   "y": 1417,
    "w": 109,
    "h": 93,
    "wL": 1.107869,
@@ -10012,8 +10012,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-knife-tell-1": {
    "sheet": 16,
-   "x": 1190,
-   "y": 1419,
+   "x": 1652,
+   "y": 1190,
    "w": 114,
    "h": 98,
    "wL": 1.161132,
@@ -10027,7 +10027,7 @@
   "body-la1-fox-plunder-rider/edge-rider-knife-tell-2": {
    "sheet": 16,
    "x": 1,
-   "y": 1229,
+   "y": 1188,
    "w": 111,
    "h": 112,
    "wL": 1.122073,
@@ -10040,8 +10040,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-knife-tell-3": {
    "sheet": 16,
-   "x": 1670,
-   "y": 1063,
+   "x": 451,
+   "y": 1052,
    "w": 113,
    "h": 126,
    "wL": 1.146929,
@@ -10054,8 +10054,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-rest-1": {
    "sheet": 16,
-   "x": 1165,
-   "y": 1191,
+   "x": 743,
+   "y": 1192,
    "w": 109,
    "h": 96,
    "wL": 1.104319,
@@ -10068,8 +10068,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-rest-2": {
    "sheet": 16,
-   "x": 421,
-   "y": 1424,
+   "x": 466,
+   "y": 1418,
    "w": 112,
    "h": 88,
    "wL": 1.139827,
@@ -10082,8 +10082,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-ride-1": {
    "sheet": 16,
-   "x": 305,
-   "y": 1424,
+   "x": 1671,
+   "y": 1417,
    "w": 114,
    "h": 89,
    "wL": 1.154031,
@@ -10096,8 +10096,8 @@
   },
   "body-la1-fox-plunder-rider/edge-rider-ride-2": {
    "sheet": 16,
-   "x": 1417,
-   "y": 1423,
+   "x": 1325,
+   "y": 1417,
    "w": 117,
    "h": 89,
    "wL": 1.189539,
@@ -10110,7 +10110,7 @@
   },
   "body-la1-fox-plunder-rider/entry-1": {
    "sheet": 16,
-   "x": 1038,
+   "x": 1035,
    "y": 576,
    "w": 216,
    "h": 171,
@@ -10124,7 +10124,7 @@
   },
   "body-la1-fox-plunder-rider/entry-2": {
    "sheet": 16,
-   "x": 1516,
+   "x": 1520,
    "y": 749,
    "w": 168,
    "h": 164,
@@ -10138,8 +10138,8 @@
   },
   "body-la1-fox-plunder-rider/entry-3": {
    "sheet": 16,
-   "x": 693,
-   "y": 394,
+   "x": 512,
+   "y": 393,
    "w": 178,
    "h": 180,
    "wL": 1.803839,
@@ -10152,7 +10152,7 @@
   },
   "body-la1-fox-plunder-rider/entry-4": {
    "sheet": 16,
-   "x": 1358,
+   "x": 1362,
    "y": 749,
    "w": 156,
    "h": 166,
@@ -10180,8 +10180,8 @@
   },
   "body-la1-fox-plunder-rider/escape-2": {
    "sheet": 16,
-   "x": 1187,
-   "y": 917,
+   "x": 671,
+   "y": 919,
    "w": 199,
    "h": 145,
    "wL": 2.016891,
@@ -10194,7 +10194,7 @@
   },
   "body-la1-fox-plunder-rider/escape-3": {
    "sheet": 16,
-   "x": 682,
+   "x": 1017,
    "y": 749,
    "w": 176,
    "h": 169,
@@ -10208,8 +10208,8 @@
   },
   "body-la1-fox-plunder-rider/flinch-1": {
    "sheet": 16,
-   "x": 1,
-   "y": 570,
+   "x": 692,
+   "y": 571,
    "w": 175,
    "h": 173,
    "wL": 1.771881,
@@ -10222,7 +10222,7 @@
   },
   "body-la1-fox-plunder-rider/flinch-2": {
    "sheet": 16,
-   "x": 178,
+   "x": 333,
    "y": 572,
    "w": 161,
    "h": 173,
@@ -10278,7 +10278,7 @@
   },
   "body-la1-fox-plunder-rider/gore-recovery-3": {
    "sheet": 16,
-   "x": 1038,
+   "x": 1035,
    "y": 400,
    "w": 162,
    "h": 174,
@@ -10292,7 +10292,7 @@
   },
   "body-la1-fox-plunder-rider/gore-strike-1": {
    "sheet": 16,
-   "x": 679,
+   "x": 1062,
    "y": 920,
    "w": 188,
    "h": 142,
@@ -10306,8 +10306,8 @@
   },
   "body-la1-fox-plunder-rider/gore-strike-2": {
    "sheet": 16,
-   "x": 1,
-   "y": 208,
+   "x": 182,
+   "y": 393,
    "w": 149,
    "h": 182,
    "wL": 1.512668,
@@ -10320,7 +10320,7 @@
   },
   "body-la1-fox-plunder-rider/gore-tell-1": {
    "sheet": 16,
-   "x": 1368,
+   "x": 496,
    "y": 575,
    "w": 176,
    "h": 172,
@@ -10334,7 +10334,7 @@
   },
   "body-la1-fox-plunder-rider/gore-tell-2": {
    "sheet": 16,
-   "x": 873,
+   "x": 181,
    "y": 577,
    "w": 149,
    "h": 168,
@@ -10348,7 +10348,7 @@
   },
   "body-la1-fox-plunder-rider/gore-tell-3": {
    "sheet": 16,
-   "x": 508,
+   "x": 1,
    "y": 906,
    "w": 169,
    "h": 153,
@@ -10418,8 +10418,8 @@
   },
   "body-la1-fox-plunder-rider/move-1": {
    "sheet": 16,
-   "x": 650,
-   "y": 1315,
+   "x": 1599,
+   "y": 1306,
    "w": 171,
    "h": 109,
    "wL": 1.739923,
@@ -10432,8 +10432,8 @@
   },
   "body-la1-fox-plunder-rider/move-2": {
    "sheet": 16,
-   "x": 823,
-   "y": 1315,
+   "x": 713,
+   "y": 1310,
    "w": 168,
    "h": 105,
    "wL": 1.704415,
@@ -10446,8 +10446,8 @@
   },
   "body-la1-fox-plunder-rider/move-3": {
    "sheet": 16,
-   "x": 1012,
-   "y": 1307,
+   "x": 1474,
+   "y": 1190,
    "w": 176,
    "h": 114,
    "wL": 1.786084,
@@ -10460,8 +10460,8 @@
   },
   "body-la1-fox-plunder-rider/move-4": {
    "sheet": 16,
-   "x": 1579,
-   "y": 1311,
+   "x": 358,
+   "y": 1306,
    "w": 182,
    "h": 109,
    "wL": 1.842898,
@@ -10474,8 +10474,8 @@
   },
   "body-la1-fox-plunder-rider/move-5": {
    "sheet": 16,
-   "x": 1,
-   "y": 1343,
+   "x": 865,
+   "y": 1191,
    "w": 186,
    "h": 117,
    "wL": 1.88906,
@@ -10488,8 +10488,8 @@
   },
   "body-la1-fox-plunder-rider/move-6": {
    "sheet": 16,
-   "x": 1279,
-   "y": 1181,
+   "x": 872,
+   "y": 1065,
    "w": 184,
    "h": 124,
    "wL": 1.867754,
@@ -10502,8 +10502,8 @@
   },
   "body-la1-fox-plunder-rider/move-7": {
    "sheet": 16,
-   "x": 674,
-   "y": 1064,
+   "x": 1,
+   "y": 1061,
    "w": 165,
    "h": 125,
    "wL": 1.676008,
@@ -10516,8 +10516,8 @@
   },
   "body-la1-fox-plunder-rider/move-8": {
    "sheet": 16,
-   "x": 129,
-   "y": 1191,
+   "x": 393,
+   "y": 1180,
    "w": 168,
    "h": 123,
    "wL": 1.700864,
@@ -10530,7 +10530,7 @@
   },
   "body-la1-fox-plunder-rider/open-1": {
    "sheet": 16,
-   "x": 860,
+   "x": 1195,
    "y": 749,
    "w": 165,
    "h": 169,
@@ -10544,8 +10544,8 @@
   },
   "body-la1-fox-plunder-rider/open-2": {
    "sheet": 16,
-   "x": 342,
-   "y": 746,
+   "x": 353,
+   "y": 749,
    "w": 164,
    "h": 170,
    "wL": 1.668906,
@@ -10558,8 +10558,8 @@
   },
   "body-la1-fox-plunder-rider/rider-caltrop-recovery-1": {
    "sheet": 16,
-   "x": 1056,
-   "y": 918,
+   "x": 519,
+   "y": 920,
    "w": 108,
    "h": 130,
    "wL": 1.097217,
@@ -10572,8 +10572,8 @@
   },
   "body-la1-fox-plunder-rider/rider-caltrop-recovery-2": {
    "sheet": 16,
-   "x": 679,
-   "y": 1191,
+   "x": 1362,
+   "y": 1181,
    "w": 110,
    "h": 121,
    "wL": 1.114971,
@@ -10586,8 +10586,8 @@
   },
   "body-la1-fox-plunder-rider/rider-caltrop-recovery-3": {
    "sheet": 16,
-   "x": 1,
-   "y": 1103,
+   "x": 737,
+   "y": 1066,
    "w": 126,
    "h": 124,
    "wL": 1.278311,
@@ -10600,8 +10600,8 @@
   },
   "body-la1-fox-plunder-rider/rider-caltrop-strike-1": {
    "sheet": 16,
-   "x": 453,
-   "y": 1061,
+   "x": 172,
+   "y": 1051,
    "w": 109,
    "h": 129,
    "wL": 1.104319,
@@ -10614,8 +10614,8 @@
   },
   "body-la1-fox-plunder-rider/rider-caltrop-tell-1": {
    "sheet": 16,
-   "x": 343,
-   "y": 918,
+   "x": 172,
+   "y": 919,
    "w": 116,
    "h": 130,
    "wL": 1.178887,
@@ -10628,8 +10628,8 @@
   },
   "body-la1-fox-plunder-rider/rider-caltrop-tell-2": {
    "sheet": 16,
-   "x": 343,
-   "y": 1050,
+   "x": 1252,
+   "y": 920,
    "w": 108,
    "h": 130,
    "wL": 1.100768,
@@ -10642,8 +10642,8 @@
   },
   "body-la1-fox-plunder-rider/rider-caltrop-tell-3": {
    "sheet": 16,
-   "x": 1686,
-   "y": 749,
+   "x": 290,
+   "y": 921,
    "w": 104,
    "h": 129,
    "wL": 1.054607,
@@ -10656,8 +10656,8 @@
   },
   "body-la1-fox-plunder-rider/rider-knife-recovery-1": {
    "sheet": 16,
-   "x": 1173,
-   "y": 1064,
+   "x": 1664,
+   "y": 1063,
    "w": 104,
    "h": 125,
    "wL": 1.051056,
@@ -10670,8 +10670,8 @@
   },
   "body-la1-fox-plunder-rider/rider-knife-recovery-2": {
    "sheet": 16,
-   "x": 341,
-   "y": 1182,
+   "x": 1251,
+   "y": 1180,
    "w": 109,
    "h": 123,
    "wL": 1.107869,
@@ -10684,8 +10684,8 @@
   },
   "body-la1-fox-plunder-rider/rider-knife-recovery-3": {
    "sheet": 16,
-   "x": 564,
-   "y": 1191,
+   "x": 168,
+   "y": 1182,
    "w": 113,
    "h": 122,
    "wL": 1.146929,
@@ -10698,8 +10698,8 @@
   },
   "body-la1-fox-plunder-rider/rider-knife-strike-1": {
    "sheet": 16,
-   "x": 564,
-   "y": 1061,
+   "x": 1252,
+   "y": 1052,
    "w": 108,
    "h": 126,
    "wL": 1.097217,
@@ -10712,7 +10712,7 @@
   },
   "body-la1-fox-plunder-rider/rider-knife-tell-1": {
    "sheet": 16,
-   "x": 1388,
+   "x": 1362,
    "y": 917,
    "w": 113,
    "h": 131,
@@ -10726,7 +10726,7 @@
   },
   "body-la1-fox-plunder-rider/rider-knife-tell-2": {
    "sheet": 16,
-   "x": 1256,
+   "x": 1253,
    "y": 576,
    "w": 109,
    "h": 149,
@@ -10754,8 +10754,8 @@
   },
   "body-la1-fox-plunder-rider/rider-rest-1": {
    "sheet": 16,
-   "x": 1055,
-   "y": 1181,
+   "x": 283,
+   "y": 1180,
    "w": 108,
    "h": 124,
    "wL": 1.093666,
@@ -10768,8 +10768,8 @@
   },
   "body-la1-fox-plunder-rider/rider-rest-2": {
    "sheet": 16,
-   "x": 1465,
-   "y": 1191,
+   "x": 1058,
+   "y": 1184,
    "w": 112,
    "h": 119,
    "wL": 1.139827,
@@ -10782,7 +10782,7 @@
   },
   "body-la1-fox-plunder-rider/rider-ride-1": {
    "sheet": 16,
-   "x": 1388,
+   "x": 1362,
    "y": 1050,
    "w": 112,
    "h": 129,
@@ -10796,8 +10796,8 @@
   },
   "body-la1-fox-plunder-rider/rider-ride-2": {
    "sheet": 16,
-   "x": 1056,
-   "y": 1050,
+   "x": 396,
+   "y": 921,
    "w": 115,
    "h": 129,
    "wL": 1.171785,
@@ -34858,7 +34858,7 @@
   "assets-src/body-la1-fox-plunder-rider/edge/death-1.png": "6eef59d3d11418adf17b7d95ebef7af41464eea6ad9678d50dd54c9ecf82c944",
   "assets-src/body-la1-fox-plunder-rider/edge/death-2.png": "0f5ce786be888c7fe11d5a6a999d69e20b955c7ce667b04f51a920b6f0dabfdb",
   "assets-src/body-la1-fox-plunder-rider/edge/death-3.png": "73e64aa0cf1c9b42d3e080c71cb91739ea88183944feecca9d55b62286a86166",
-  "assets-src/body-la1-fox-plunder-rider/edge/death-4.png": "843aee498a1c730f9a2523d5aa1e493d981c29a04771bb9462bd59ea01112974",
+  "assets-src/body-la1-fox-plunder-rider/edge/death-4.png": "9762d22c2b9249294310a609196766b622ff089c8e6f429397154e781e2395ae",
   "assets-src/body-la1-fox-plunder-rider/edge/entry-1.png": "79d15d72c7d50bb40fcdf78ee8db962a38bb256e7714a65b9790b9e5a3273fca",
   "assets-src/body-la1-fox-plunder-rider/edge/entry-2.png": "fa0256bdc0a38a5e5c3ea6e8f2f6057334a5b198ba803dda1a7de5e5211bc6cf",
   "assets-src/body-la1-fox-plunder-rider/edge/entry-3.png": "7e411e589721de0ff96d4a4e83d9ec00e90ff9a6a4a3a0e0682585338853f9d9",
@@ -34912,7 +34912,7 @@
   "assets-src/body-la1-fox-plunder-rider/keys/death-1.png": "5474c7e16774a60439beccc1794865a02f05ab5057cad6f2ed77f6fef46b9be4",
   "assets-src/body-la1-fox-plunder-rider/keys/death-2.png": "257d1237a2f21c7a90320ef45ee0beb03734c14a7393f6341b09a674babd4c1f",
   "assets-src/body-la1-fox-plunder-rider/keys/death-3.png": "43e3037c771224f1777f344e583c02557d78763edf627d67c03ff5d0fad798c2",
-  "assets-src/body-la1-fox-plunder-rider/keys/death-4.png": "9d115e18a97349b63b69b8e11bad3a79ff7931f14f43d28fcd80cee6c10fec1d",
+  "assets-src/body-la1-fox-plunder-rider/keys/death-4.png": "b47b9b3b549db8a5f3090c478159ffda2264f81febec4bbc65c0dfc45332cff1",
   "assets-src/body-la1-fox-plunder-rider/keys/entry-1.png": "ab466c0f51177562e5e6973866248e2e2c46d1197b35883078a73e7975a131b7",
   "assets-src/body-la1-fox-plunder-rider/keys/entry-2.png": "2cbf22ae1b966584d683dc2ec38c16655035796dc8904d9a66b0b71fc6986fe7",
   "assets-src/body-la1-fox-plunder-rider/keys/entry-3.png": "c8688d1c140451be3122e75cfe93a49c51959a4851abb275e674ee49fd07e0e7",
@@ -36787,7 +36787,7 @@
    "sheets": [
     16
    ],
-   "memoryBytes": 10895360
+   "memoryBytes": 10813824
   },
   "body-la1-gargoyle-hound": {
    "parts": [
@@ -36943,5 +36943,5 @@
    "memoryBytes": 1141504
   }
  },
- "memoryBytes": 182527184
+ "memoryBytes": 182445648
 }
