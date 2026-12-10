@@ -1,5 +1,84 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TL1 REV 3: A THIRD TAKE OF panel.frame BESIDE THE TWO: THE STONE'S OWN GRAIN ON THE RUNS, ONE GOLD LINE THROUGH THE CORNERS (Dec 9, 2026; written 6:17 PM MT)
+
+Why: the kit builder's mail of 5:51 PM MT, by the lead's kt14: the readers' one list of the second take (F1 the
+runs a smooth paler band beside corners of cracked stone, the grain stopping in a straight step; F2 the gold line
+flat on the runs and shaded on the slant, and one bright fleck on the bottom run; F3 the runs 1 to 4 px further out
+and the rim 2 to 4 px thinner than the record's; F4 the right run's gold darker than the left's; F5 the top run
+paler; F6 short and tall frames of two grains). Asked: "a third take beside the two, same size 752x701 and slices
+120, 96, 120, 93, in your folder with make.py --check, by sha to me." A WORKING PICTURE, as the two. The first and
+the second are the same files, byte for byte (a91973a5...e45a, 1836e09f...fc36), and their two sheets too. All of it
+in assets-src/ui-kit-hand/panel.frame/; src/data/MANIFEST.json does not move; no ride is touched; no file of src/,
+tests/, tools/, public/, pipeline/ changes. Built on main 988badfc (main is c0a13e39 now: not held, see NOT DONE).
+
+WHAT THE THIRD TAKE IS (third.py, new; its numbers in make.json's block "third"; make.py makes and checks it):
+- THE STONE OF A RUN is the approved sheet's own rail at the one scale, no median, no blur. Each run is laid from
+  its two corners inward: the same px the corner itself is cut from, so the grain runs on through the slice line.
+  Where two lays meet (the middle of the run) they cross over 64 px with the grain's strength kept (what each holds
+  over the rail's cross-section is added and divided by the root of the squared shares). The top run's two lays end
+  where the seal and the leaves begin, so a third piece of its own clear rail (the sheet's x 250 back to 170,
+  mirrored) lies between them, crossed over 32 px at the run's px 215 and 281.
+- THE GOLD LINE IS ONE SHAPE, PAINTED ONCE. Found as the gold px joined to the middle of each run's line (a boss
+  or a vein is not of it), widened by 1.25 px each way (to the kept one's 6, 5, 6, 5 px on the mean), and joined
+  with a band 5.5 px wide along the line's own middle: the middle of each rail's line, and in each corner the
+  straight line closest to the px of its slant. The band fills the flecks of light the sheet's line holds (F2's
+  fleck was one). The shape is painted at 3 times the size in ONE ramp from the kept line's rim (164, 94, 3) to its
+  core (251, 224, 132) by how far a px stands inside it: the same colours on every run and through every slant.
+- THE PLACE: one scale 1.23 (the first take's is 1.2) and each side moved in by its own px (left 2, top 2, right 5,
+  bottom 3). The plates still end inside their slices (px 111/92, 115/93, 108/87, 114/87 of 120/96 and 120/93).
+- THE TONE of the stone moved rail by rail to the kept picture's own rail (five shares of the run's middle third),
+  turned from one rail's to the next across each corner.
+- The cut (alpha) is made as the first take's, on this scale and place.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` (exit 0) and `... make.py --check` (PASS for the
+three pictures; the third's sha256 e93221fc9106614c86a7ba11721e9a7d84337d3037863288bc394a5dc66270da), each a proof
+make.py stops on:
+- each run 514 lines, the cut the same in all and through both slice lines;
+- the stone changes over the slice lines by 2.72 and 2.67 (top), 4.77 and 6.59 (bottom), 3.28 and 3.37 (left), 4.92
+  and 5.85 (right) of 255, where 0.98 of the run's own lines change by under 10.28, 11.19, 9.83, 12.76: a slice
+  line is not seen among the run's own lines (F1);
+- the gold line and its dark lines the same in every line of a run (from 4 lines inside each slice line; before
+  them a change of 7 of 255 at the most, on the bottom run);
+- GRAIN, the mean change of the stone from a line of a run to the next, of 255, left, top, right, bottom:
+  third 4.96, 3.6, 6.37, 5.35; second 1.95, 1.73, 1.69, 1.41; kept 10.4, 10.09, 9.73, 8.43 (F1, F6);
+- the gold line's median colour in the four runs and the four corners: (227, 189, 97) in all eight, differing by 0
+  (F2, F4);
+- the window clear; reach 47, 44, 47, 47 px, the rail beginning at px 10, 13, 11, 13 (floor's inset 34.76 px).
+MEASURED by a probe of mine, no test holds it (STATED by the rules): where each rail stands at the middle of its
+run, first px and one past the last with alpha over half: kept left 10 to 46, top 13 to 46, right 11 to 47,
+bottom 13 to 46; third 10 to 46, 13 to 44, 12 to 46, 13 to 47; second 8 to 43, 11 to 41, 7 to 40, 10 to 43 (F3).
+In points at 29 for 96 px: third 13.90, 13.29, 13.90, 14.20 against the record's 13.92, 13.92, 14.21, 13.63.
+`look.py --check` and `look.py --of look-second.json --check`: PASS, the same two files.
+`look.py --of look-third.json --check`: PASS.
+
+THE SHEET: "Dusk Knight - panel.frame drawn anew, second and third take, at the sizes of banish_confirm, joins at 300
+percent, not approved - 1694x4650.png": the seven boxes of banish_confirm, kept above, second under it, third under
+that (look.py reads a label `new_label` for the second row; without it the two older sheets are the same px).
+
+SEEN by me on the sheet and on crops at 2 to 8 times, judged by nobody: the stone of a run reads as the corner's
+stone (cracks, pale edge lines and orange flecks run on through the slice line; I find no step); the gold line is
+one flat bar of one tone round the whole frame with no fleck; the joins in the middle of the runs I do not find.
+The third's stone is the approved sheet's (larger soft patches, pale scratches), not the kept one's fine dark
+pattern: its grain is about half the kept one's and 2.5 to 3.8 times the second's.
+
+PICKS (3 more, inside the piece; none marked in code, no plan line settles them):
+8. The gold line is partly DRAWN: a band along the line's own middle joined to the sheet's gold px (rev 2's pick 7
+   was to spread the sheet's px alone). Without it the sheet's flecks of light stay holes in the line. Easiest to
+   undo: gold.slant_least over the px a slant holds stops it; the band is one block of third.py.
+9. The stone is not sharpened to the kept one's grain: it stays the sheet's px at the one scale.
+10. Where the sheet's rail is thinner than the kept one's (top by 2 px, right by 2 px) the px are shared: the top
+    begins where the kept one's does and ends 2 px short; the right begins 1 px in and ends 1 px short.
+
+NOT DONE, NOT MEASURED: F3 in full (the top band 2 px, 0.63 pt, under the record's; the bottom 1 px over; the
+right 1 px under). F5: the top run's stone is moved to the kept top's tone, which is itself paler than the sides';
+whether it still reads pink-white on wide is not judged. F6 on a tall frame: not laid beside a short one but on
+the sheet's seven boxes. `proof_rims.py` of the kit builder and his five readers' sheets: not read, his branch
+with KIT 121 was not named to me. main c0a13e39 is not merged in: I was not told main moved, and my disk is at
+2,157 MB (a fetch under 4 GB waits for the lead's word); the rev writes one folder of mine and this file. The
+whole `npm test` and `npm run build` are not run (no file of src, tests, tools, public changes). Another machine's
+Pillow or numpy: UNKNOWN (LANCZOS and BICUBIC of Pillow 13.0.0, numpy 2.5.5's svd for the slants).
+
 ## TL1 REV 2: A SECOND TAKE OF panel.frame BESIDE THE FIRST, WIDER IN ITS GOLD AND IN THE KEPT ONE'S TONE (Dec 9, 2026; written 4:05 PM MT)
 
 Why: the lead's read of rev 1's sheet (tl2, 3:42 PM MT): the joins clean at every size, "the piece reads greyer and
