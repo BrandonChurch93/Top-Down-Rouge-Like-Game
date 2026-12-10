@@ -2,6 +2,15 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 59, second: the folder whole on 0d6dfa05 (Dec 9, 2026, 11:24 PM MT, clock read)
+
+No src and no test in this sha. MEASURED 11:20 to 11:23 PM MT, tests/sim/enemies/elites alone, niced, at the
+data's own view, on the tree of 0d6dfa05 (the entry below): 63 files, 63 passed; 2,793 tests: 2,792 passed,
+0 failed, 1 skipped (the one of glamour-pair that stood before). One file and two tests more than on 9a5d0378
+(62 files, 2,790 passed): the new real-loop file. node tools/skips.mjs --check exit 0 at 11:19 PM MT.
+NOT RUN on this tree: the folder at 1.00 by overlay, Land 2, the whole npm test, npm run build, the bots, the
+stored rides.
+
 ## ELITES 59: the knight at the Houndmaster's feet on the real loop, measured on the level he first comes on (Dec 9, 2026, 11:19 PM MT, clock read)
 
 My own pick among my open rows (the lead, 11:04 PM MT: "NEXT by your own pick among your open rows"). It closes
