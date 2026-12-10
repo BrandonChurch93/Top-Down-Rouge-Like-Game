@@ -833,15 +833,22 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(b.saves.hasRun()).toBe(true);
     expect(store.kept.size).toBe(0);
 
-    // The store answers again: the first to retry takes the claim and commits; the other's ride in memory is
-    // not written over it and is not thrown away (H7: the export stays).
+    // The store answers again: the first to retry takes the claim and commits; what the other holds in memory
+    // is not written over it and is not thrown away (H7: the export stays). The other finds a profile it never
+    // read: it reads only from there, shows the stored wallet, and keeps its own as the temporary code (the
+    // lead's ruling of Dec 10, 2026, 2:39 PM MT, fault 3a; until then this clause asked that it stayed under
+    // the banner with its own wallet).
     for (const door of doors) { door.failReads = false; door.failWrites = false; }
     expect((await a.saves.retry()).saved).toBe(true);
     expect(web.holder()).toBe(0);
     const after = whole(store.kept);
-    expect((await b.saves.retry()).saved).toBe(false);
-    expect(b.saves.status()).toBe('cannotSave');
-    expect(b.saves.account().gold).toBe(22);
+    const code = b.saves.exportCode();
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'moved' });
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(b.saves.account().gold).toBe(11);
+    expect(b.saves.temporaryExport()).toBe(code);
+    expect(b.saves.previewCode(code)).toMatchObject({ ok: true, preview: { gold: 22 } });
+    expect(web.holder()).toBe(0);
     expect(whole(store.kept)).toEqual(after);
   });
 
@@ -923,30 +930,47 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     }
   }, LONG);
 
-  it('H7, "If shared progress changed while blocked, do not overwrite it automatically": another page had the profile meanwhile, changed the wallet and is gone. Retry save writes nothing, letter for letter, and holds no claim after it; memory and its export stay, under the banner; asked again it answers the same; a launch returns to the stored profile', async () => {
+  // RULED A FAULT (the lead, Dec 10, 2026, 2:39 PM MT, fault 3a of the tools builder's five: "changed while
+  // blocked: nothing offers the return to the existing saved profile and nothing says the progress changed"):
+  // the two clauses below asked until then that memory stayed under the banner and that a launch was the
+  // return. They ask now what O1131's page does (`lose`): the page reads only and shows the stored profile,
+  // what it held beyond the store is the temporary code, and Take over is the return.
+  it('H7, "If shared progress changed while blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing saved profile": another page had the profile meanwhile, changed the wallet and is gone. Retry save writes nothing, letter for letter, and holds no claim after it; the page reads only and shows the stored wallet; what it held is kept as the temporary code; it is told once that the profile is not its own; asked again it answers the same; Take over is the return: the page writes the stored profile again and the code is gone', async () => {
     for (const before of [[1], [1, 2, 3]]) {
       const { store, web, door, b } = await blockedAtLaunch(before);
       const c = await openPage(store.door(), web.tab());
       expect(c.saves.status()).toBe('saved');
       expect((await c.saves.changeAccount((draft) => { draft.gold = 22; })).saved).toBe(true);
+      const left = c.saves.exportCode();
       c.tab.end();
       door.failWrites = false;
       const stored = whole(store.kept);
       const code = b.saves.exportCode();
+      expect(b.events).toEqual([]);
       for (const asked of [1, 2]) {
-        expect((await b.saves.retry()).saved, `asked ${asked}`).toBe(false);
+        expect(await b.saves.retry(), `asked ${asked}`).toEqual({ saved: false, why: 'moved' });
+        await turn();
         expect(whole(store.kept)).toEqual(stored);
-        expect(b.saves.status()).toBe('cannotSave');
-        expect(b.saves.account().gold).toBe(11);
-        expect(b.saves.exportCode()).toBe(code);
+        // H6, "the last saved menu and settings": the stored wallet shows, and nothing of this page is written over it.
+        expect(b.saves.status()).toBe('elsewhere');
+        expect(b.saves.account().gold).toBe(22);
+        expect(b.saves.exportCode()).toBe(left);
+        // "offer export of temporary progress": what the page held when it asked.
+        expect(b.saves.temporaryExport()).toBe(code);
+        expect((await b.saves.changeAccount((draft) => { draft.gold = 33; })).saved).toBe(false);
         expect(web.holder()).toBeNull();
+        expect(b.events, 'told once').toEqual(['lost']);
       }
-      expect(await b.saves.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+      // "or return to the existing saved profile": Take over, with no other page left to answer.
+      expect((await within(b.saves.takeOver())).status).toBe('saved');
       expect(b.saves.account().gold).toBe(22);
+      expect(b.saves.temporaryExport()).toBeNull();
+      expect((await b.saves.changeAccount((draft) => { draft.gold = 23; })).saved).toBe(true);
+      expect((await openPage(store.door(), web.tab())).saves.account().gold).toBe(23);
     }
   }, LONG);
 
-  it('H7, the same where the ride moved and the wallet did not: another page took the ride up meanwhile, rode it to a later checkpoint and is gone. Retry save writes nothing and holds no claim after it; memory stays under the banner; a launch is offered the ride as that page left it', async () => {
+  it('H7, the same where the ride moved and the wallet did not: another page took the ride up meanwhile, rode it to a later checkpoint and is gone. Retry save writes nothing and holds no claim after it; the page reads only; Take over is the return, and it is offered the ride as that page left it', async () => {
     const { store, web, door, b } = await blockedAtLaunch([1], 1);
     const read = b.saves.run();
     if (read.kind !== 'ready') throw new Error('The blocked page was offered no ride.');
@@ -962,16 +986,43 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     c.tab.end();
     door.failWrites = false;
     const stored = whole(store.kept);
-    expect((await b.saves.retry()).saved).toBe(false);
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'moved' });
     expect(whole(store.kept)).toEqual(stored);
-    expect(b.saves.status()).toBe('cannotSave');
-    expect(b.saves.account().gold).toBe(11);
+    expect(b.saves.status()).toBe('elsewhere');
+    // The stored wallet shows; the wallet this page held is the temporary code's.
+    expect(b.saves.account().gold).toBe(1);
+    expect(b.saves.previewCode(b.saves.temporaryExport()!)).toMatchObject({ ok: true, preview: { gold: 11 } });
     expect(web.holder()).toBeNull();
-    const again = await b.saves.open();
+    const again = await within(b.saves.takeOver());
     expect(again).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
     if (again.run.kind !== 'ready') throw new Error('No ride was offered.');
     expect(hashState(again.run.state)).not.toBe(hashState(read.state));
     expect(left).not.toBe(hashState(read.state));
+  }, LONG);
+
+  it('H7, the same on a page whose store could not be read at launch: it answers now and holds a profile this page never read. Retry save writes nothing; the page reads only and shows that profile; what it held is the temporary code; Take over is the return', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const first = await openPage(store.door(), web.tab());
+    expect((await first.saves.changeAccount((draft) => { draft.gold = 22; })).saved).toBe(true);
+    first.tab.end();
+    const door = faultyDoor(store.door());
+    door.failReads = true;
+    const b = await openPage(door, web.tab());
+    expect(b.saves.status()).toBe('cannotSave');
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(false);
+    const code = b.saves.exportCode();
+    door.failReads = false;
+    const stored = whole(store.kept);
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'moved' });
+    expect(whole(store.kept)).toEqual(stored);
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(b.saves.account().gold).toBe(22);
+    expect(b.saves.temporaryExport()).toBe(code);
+    expect(web.holder()).toBeNull();
+    expect((await within(b.saves.takeOver())).status).toBe('saved');
+    expect(b.saves.account().gold).toBe(22);
+    expect(b.saves.temporaryExport()).toBeNull();
   }, LONG);
 
   it('H7, "the complete current state" holds the ride: a blocked page rides the stored ride on in memory, past a checkpoint the store did not take; with no conflicting save, Retry save commits the wallet and the ride, the ride beside the last successful save and not over it (addendum 015, rule 4), in whichever place that save lay; the next launch is offered the ride as memory held it', async () => {
