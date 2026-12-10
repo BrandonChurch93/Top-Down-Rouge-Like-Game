@@ -9,6 +9,7 @@ import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
+import { wonGround } from './menu-pictures';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
@@ -1519,7 +1520,11 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // A ground fills the whole window: scaled to cover, centred (LR515 (e)); no black bar shows.
         scale = cover;
         rect = { x: (lay.widthPx - ref.width * cover) / 2 + bx * cover, y: (lay.heightPx - ref.height * cover) / 2 + by * cover, width: bw * cover, height: bh * cover };
-        if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined)) return;
+        // Over a ride the layout's own picture of the field is left out: the scene is under it. BUT ONE: the ground
+        // of Mount won where the site holds its land's picture (src/ui/menu-pictures.ts `wonGround`; O2591, the
+        // land's half: the ruling names the screen, not the road it is opened by, and on the road of the first
+        // reveal the ride is still on hand). Every other ground that bleeds stays left out, as before.
+        if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined) && !wonGround(el, carried.screen_id)) return;
       } else if (el.pin !== undefined) rect = pinnedRect(lay, box, el.pin as Pin);
       else rect = blockRect(lay, box);
     } else if (el.well === true && within !== null && (el.box === undefined || wellIn(above.piece, within) !== null)) {
