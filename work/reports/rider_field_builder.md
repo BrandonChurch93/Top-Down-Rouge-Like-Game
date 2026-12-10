@@ -1,3 +1,119 @@
+## Dec 9, 2026, 11:27 PM MT: THE SWEEP OF THE END OF A RUN (settleRun, beginClear, settle, quarter, addGold, endRun, receiptOf); and O2511 DECIDED
+
+Branch `agent/rider-field-settle-sweep`, over ce43ea3242534e770166476c3f170782a3ec47c8 (D8 and O2268, taken by
+the lead at 10:20 PM for the round after B2) and main 988badfcc1f3260a6bc346f61221a67cef699955 (T61); the lead
+has named no newer main to me and none is merged under. The head of the tests is
+ce00b827234957cdb248b3189cb89a1de1171c84 (tree 038aaf4eadd4b81d1500bf960a31695e120fe6d5), two commits: ONE new
+test file, tests/sim/field/settle-held.test.ts; no file of src moved. This entry rides the commit over it and
+moves no other file. MANIFEST not moved. No stored ride moved (MEASURED below). Free disk 2976 MB (MEASURED
+11:27 PM).
+
+WHY THIS ROW (RULE 24 (6), my own pick, noted here): the keeper's list (rev 228, then rev 230 by its mail of
+10:41 PM) holds no row of mine that waits on nothing but O2511 (below). My own record named the clear's fly-in
+and payout as NOT SWEPT ("beginClear, settle ... the level's end, past the first ten minutes"): the end of a
+run is what a player reads on Victory and on Defeat every ride, so it came next.
+
+### What was done
+
+113 throwaway changes of src/sim/field/index.ts, each one exact change laid, the tests run, the file put back
+(the probe /tmp/o-box/sw/mut.mjs; after each list `git diff --quiet -- src` clean, MEASURED): landGoldFactor
+and credit (8), settleRun (67), quarter (2), beginClear (16), settle (13), addGold and endRun (5), receiptOf (1),
+and one of the guard that pays a run once.
+- Against ten fast files of the field (settle, receipt-stages, clear-first, ground, pickups, loop, contract3,
+  first-ten, tactical, purse; 150 tests), 10:19:02 to 10:28:05 PM: 89 red, 24 let through.
+- The 24 against five files of other owners that ask the settlement (tests/data/settlement-every-level,
+  tests/sim/integration/clear-gold, settle-camera, level-ends, tests/sim/loop/checkpoints; 71 tests),
+  10:33:09 to 10:35:25 PM: 5 red there (the lord's level never; the death's share of the whole gold; the
+  death's quarters and the floor with no land's factor; the floor rounded up). 19 let through by every test.
+- 10 more changes written for what the 19 showed (the Gold gain on the death's lines and on the kept gold, the
+  land's factor twice, a line of nothing for the clear's two lines, the receipt's two copies).
+
+NO FAULT OF THE RULES WAS FOUND: in each of the 29 the code does what the plan says and no test said so. The
+plan read for it: exact-rules G3 (l.97), its table (l.107 to l.115), G5 (l.103), G7 (l.105); BALANCE.md l.412;
+the model's `settle` (game-plan/model/balance_model.py l.680 to l.695: the quarters, the clear's bonuses and
+the floor take the land's factor alone, `gm = mults(land, level)[3]`, and no Gold gain).
+
+### The tests (tests/sim/field/settle-held.test.ts, 16 tests; 1 to 8 each stand on the changes named above them)
+
+ 1. G3, "not again at settlement": on the plan's own gold fixture (the land and the rank of
+    game-plan/model/check_build_output.txt) a Clear's quarters, clear bonus and first-clear bonus, and a
+    death's quarters and floor, have the land's factor alone; the collected gold has the gain once. The bed is
+    asked first: on that land the gain would move each line were it applied.
+ 2. A line that pays nothing is not written: no quarter line with no mark reached, no line of a clear on a
+    loss, a floor line on a death alone, no first-clear line on a level cleared before.
+ 3. G7: a Clear names no fight though the lord still stands `dying` in his locked ring (the same state lost
+    names him); a body struck past nothing reads 0 left, never less.
+ 4. G5: the receipt and state.run.end carry the run level, the kills, the damage by weapon, the world tick and
+    the wave tick, on each of the four losses; the receipt's damage by weapon and its lines are its own copies.
+ 5. A prompt open at the end is closed; a Clear's settling time is spent (0) at Victory.
+ 6. At Clear a coin on the ground is told once, where it lay, on its own line, with the gold credited.
+ 7. The fly-in goes to where the rider stands, nearer on each axis every tick, and is within the touch as it
+    ends (the bed before had the rider at 0, 0, where x and y read alike).
+ 8. The solids near the view follow the camera through the settling.
+
+ 9. (ce00b827, after the first gate) BALANCE.md l.1009, "A clear also pays the three it has passed": the model
+    pays every mark on a clear (balance_model.py l.684, `q = 3 if cleared`), the field pays the marks reached.
+    The test holds what makes them one: on each of the 80 levels of the data the last fight stands past the
+    last quarter mark of the wave clock, so no level is cleared before its last mark. It asks the data; no
+    change of my source reddens it.
+
+AFTER THE TESTS, MEASURED 10:38:44 to 10:40:57 PM: the 24 and the 10 new against settle-held, settle and
+settlement-every-level: 32 red, 2 let through, and those two are left by my pick:
+ - S28, the first-clear bonus rounded up in place of down: EQUAL on the plan's numbers (first_clear_bonus and
+   lord_first_clear_bonus times any land's factor are whole), so no test can tell them apart without a typed
+   number. The clear bonus's and the quarters' rounding are held (red).
+ - S97, the lists of the pulled gems and coins not emptied at Clear: no reader after a Clear (collect returns
+   in every phase but live; the next level's init lays them anew). A player meets nothing; a test would ask
+   the field's own inner state only. Left. A SMALL FACT beside it: beginClear empties flyGems and flyCoins and
+   leaves flyGemAge and flyCoinAge; agesOf reads the ages by the ids, so nothing reads them either.
+
+### PICKS (none new in src; these are my decisions inside my piece, RULE 24 (1))
+
+ - The tests stand in one new file of mine and move no expect of another owner's test.
+ - S28 and S97 are left with their reasons above, not held.
+ - O2511 (the keeper's row of 10:41 PM: `field.walls` and `field.gates` have no caller under src outside the
+   tests): THEY STAY, and `field.bounds` with them. Why: another owner's test names all three as the field's
+   own (tests/sim/integration/stub-beside-real.test.ts l.1511 to l.1513: "the field's own, no door of the
+   contract: its tests read it"); taking one out reddens that test (MEASURED for `gates` on dca60c03, 9:42
+   PM) for no gain a player meets; each is three lines over maps.ts, held by my own tests (maps.test.ts,
+   gates.test.ts); the lead's word of 10:20 PM: "field.gates kept: YES". To undo: take the three out with the
+   contract builder's yes for its three rows. No change is laid; the row is decided.
+
+### THE GATE, each run alone, nothing beside it on this machine but the writing of this entry's text, niced (MEASURED)
+
+ON e96dfd76 (tests 1 to 8), 10:41:37 to 11:12:36 PM:
+
+- node tools/plan-values.mjs --check: exit 0. npx tsc --noEmit: exit 0.
+- npx vitest run tests/sim/rider tests/sim/field and five files beside (stub-beside-real,
+  settlement-every-level, clear-gold, settle-camera, level-ends): 130 files passed, 0 failed; 2583 tests
+  passed, 1 expected fail, 0 failed; 742.10 s.
+- npm run build: exit 0. node tools/skips.mjs --check: PASS (138 rows).
+- node tools/replay.mjs: 21 of 21 stored rides equal at every checkpoint and at the end. None moved.
+ON ce00b827 (test 9 added; `git diff --stat e96dfd76 ce00b827` names the one test file, 22 lines in, 2 out),
+11:15:03 to 11:27:26 PM:
+- node tools/plan-values.mjs --check: exit 0. npx tsc --noEmit: exit 0. node tools/skips.mjs --check: PASS (138).
+- npx vitest run, the same list: 130 files passed, 0 failed; 2584 tests passed, 1 expected fail, 0 failed;
+  719.10 s.
+- The 80 levels of test 9: a throwaway probe of the same loop counted 80 levels and none short (MEASURED
+  11:14 PM); the test asks each and counts no figure of its own.
+
+NOT RUN
+- npm run build and the stored rides on ce00b827: run on e96dfd76, whose src and tools are the same files.
+- npm test whole: it cannot be green on this clone (tests of other owners read pictures of assets-src outside
+  the sparse checkout; MEASURED Dec 9, three files). No test outside the 130 files was run on this head; no
+  file of src moved, so none can have moved by it (STATED).
+- The changes were not run against the ride files (lands-ride, court-ride, the loops, the bots): a change let
+  through above is let through by the files named, no more.
+- The first list ran with nothing beside it but my reading of files; the gate ran alone.
+UNKNOWN
+- Whether a ride of the whole game reaches a lord's Clear with him still `dying` at the settlement's end (test
+  3 lays the state by hand; the guard holds either way).
+- Whether a ride of the real loop reaches each mark before its last fight: test 9 asks the data's times, not a
+  ride (tests/sim/integration/run-clear.test.ts rides to a Clear; it is another owner's and was not read for
+  this).
+
+WHAT A PLAYER SEES: nothing new. Victory and Defeat pay and read as before; 16 more tests say so.
+
 ## Dec 9, 2026, 10:15 PM MT: D8 (O2465), A CAUGHT GOLD RUNNER LEAVES ITS PURSE; and O2268 SET RIGHT: `field.gates` IS KEPT, `nearestGate` ALONE GOES
 
 Branch `agent/rider-field-purse`, over 4aa533ac5b0ac500a2a612bb20861afb3afbab08 (the sweep) and main
