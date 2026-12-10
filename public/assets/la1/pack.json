@@ -8,8 +8,8 @@
    "file": "la1-0.webp",
    "width": 2012,
    "height": 2028,
-   "bytes": 4959906,
-   "sha256": "880207a32420583b4fedef8f29ffd34f1c043e68a2ef36c11cd8fbf2c390bece"
+   "bytes": 5009594,
+   "sha256": "04f4ed344217d3192b33ae18d6c9fd28a7dee98f67410411fb34076baa4e3809"
   },
   {
    "file": "la1-1.webp",
@@ -22,8 +22,8 @@
    "file": "la1-2.webp",
    "width": 1094,
    "height": 1094,
-   "bytes": 1672044,
-   "sha256": "5f656fe1a55da3e91bd4b3277731256dd0c1521eaa5220f41945fc7f4fdcefe8",
+   "bytes": 1799296,
+   "sha256": "fc4e45cf6adeaf02ce935908dd8d24c38854ba086f744ce193eff519c71630b1",
    "repeat": true
   },
   {
@@ -36154,7 +36154,7 @@
   "assets-src/body-la1-warhorn-herald/baked/windup-2.png": "c2747ede37a13db5697c29343dedab099ee4e8fa8afa612be4594e8c0c023652",
   "assets-src/body-la1-warhorn-herald/baked/windup-3.png": "3e40150ff67d10957a0851eb56256957ae7c67cf610b3dfe6ae4da8c5681ebb0",
   "assets-src/body-la1-warhorn-herald/part.json": "822b9618670a715296604de7bbb4793544d6dafaef5b9bea81df08437b7b87b5",
-  "assets-src/floor-la1/base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+  "assets-src/floor-la1/base.png": "f4cc17210bb56852687cec75edfd58fcebdf2a417551f2465b37321692faf595",
   "assets-src/floor-la1/flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
   "assets-src/floor-la1/flowers_violet_b.png": "f622f3d567282f338d8779ab23310c835664ea1a86ae82725c2580163832c0bd",
   "assets-src/floor-la1/flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
@@ -36224,11 +36224,11 @@
   "assets-src/floor-la1/stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
   "assets-src/floor-la1/stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
   "assets-src/floor-la1/stones_e.png": "8903c84b6b11a6c07612d1792c00533648e8c99cf28228064432fe17b5148818",
-  "assets-src/floor-la1/wear_a.png": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d",
-  "assets-src/floor-la1/wear_b.png": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea",
-  "assets-src/floor-la1/wear_c.png": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
-  "assets-src/floor-la1/wear_d.png": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759",
-  "assets-src/floor-la1/wear_e.png": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854",
+  "assets-src/floor-la1/wear_a.png": "d5cb16560892010ee596f160398ea76af109bdf4fe9f46e5ebbffadaefd9de9f",
+  "assets-src/floor-la1/wear_b.png": "119c97f738dca920297ff8d93065e0d2e38f0fd395d66abe5a821f6b25db0233",
+  "assets-src/floor-la1/wear_c.png": "e6b702313708dded30cde0aa399ed4dede25652a691a700ad28262ec8312c657",
+  "assets-src/floor-la1/wear_d.png": "a85652b449ebf69eb459ebe5072847292f27a3e3c65974d70730fbc7340f7c81",
+  "assets-src/floor-la1/wear_e.png": "0442a7b3a5d7da0f0062061b2e19eaccd0b82dfaf4f74eabaf50a53973ab32ea",
   "assets-src/fx-hoof/firm/kick-1-late.png": "bcc9f51906cdbdb3698530e4c40764613593c39ecedf038a16440649d3e1a444",
   "assets-src/fx-hoof/firm/kick-1-young.png": "436728482f48fc577f2ddef940b5e8822e09a04520c136d7e68885154844e8ee",
   "assets-src/fx-hoof/firm/kick-2-late.png": "2c9c3e71047ee7ebe9b7902f76c9c6271b8551ad5c97537cd9113cd930a83197",
