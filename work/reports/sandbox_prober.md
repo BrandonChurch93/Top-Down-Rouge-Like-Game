@@ -2,6 +2,358 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 9:59 AM (clock read) MT: THE HOURLY MAIL ENDED BY THE LEAD (pr37); O2437 COUNTED AGAIN BY THE FINDER'S OWN FILE, 0 of 87 rides in all; THE KEEPER'S THREE NEXT ROWS RUN ON MAIN 57b00891: the whole page check 823 PASS 0 FAIL (O1746, O1776), the way back PASS with 16 stills (O1930), the words' middle at Text 150 on the nine lines (O2132: five none, two off in the fixed look only, two off down in the file)
+
+No file of src is written and nothing of another owner's is built: runs and reads alone. Every run below ran ALONE on my
+machine (4 cores, no graphics card; Chromium 159.0.8154.6, software (SwiftShader), headless), on the dist of main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c built in my folder, its sum READ AGAIN at 9:03 AM before the first of them:
+1,013 files, 160,878,186 bytes, sha256 6b68bbf843a8281d5c25665c67ebd0828a2095c80bc2f5bc23f246560cf5ea7c, main's own.
+
+### THE RULINGS AND THE SEATS' LINES OF THIS STRETCH
+
+- STATED by the lead (pr37, 8:47 AM MT, on my mail of 8:41 AM): "(2) THE MARKS PAINTER: answered with this sending
+  (mp172): YES, his prune-packed may run with the three scratch branches unpushed. Term 0 is for work meant for a round;
+  prune-packed removes only loose objects that a pack also holds. He writes the three tips whole in his record first,
+  reads each back after, and stops and mails you and me if one fails."; "(4) RULED YES to your proposal: the hourly mail
+  ENDS. Mail me at once when a seat tells you of a run or a fault."; "(3) Your three rows are received with the record
+  fb4f17c743639120199561e3ee9f9cb02a9f335d ... (a record alone; bc93ae19 stays the listed head). O1759: taken as you
+  say ...; what is left (a card well under the line, a real phone) is not to be had in this sandbox and goes on the
+  list of what a device must show. O2517 and O2437: with their owners, as you sent them. NEXT, since your machine is
+  quiet with 12,279 MB free: the keepers next rows that need a probe or a run (he is told, pm185)."
+- SO: no mail by the hour is owed any more; a seat's run or fault is mailed to the lead at once.
+- STATED by the marks painter (his mail of 9:04:32 AM): git prune-packed RUN by mp172, "the three scratch tips written
+  whole in my pushed record first, MARKS 215 fb7356cd"; "Before: 4,689 loose objects, 322,964 KB, 3,078 prune-packable,
+  9,041 MB free. Exit 0. After: the three tips never pushed (0a3227c8, 572c066e, de936358) each read back with git
+  cat-file -e, tip and tree, all there; 1,611 loose, 125,068 KB, 0 prune-packable; 9,234 MB free (193 MB more). Neither
+  gc nor repack." Mailed to the lead at once, high. PRUNE-PACKED NOW: five seats run (effects painter, giants painter,
+  bodies builder, knight painter, marks painter), none failed.
+- STATED by the sample mapper (his mail of 9:14 AM): "my disk is 1,712 MB free now (MEASURED, df, 9:13 AM), over the line
+  of 1,600; the 1,556 of 8:02 AM was the low of my two merges. No cure run, none needed". No run and no fault: not
+  mailed on.
+- THE ASKING OF THE ROWS (the keeper's mail of 8:48 AM, high, by the lead's pm185, STATED): "THREE, each a run on a built
+  page of main 57b00891, read whole in rev 246 (5fba36b7, work/OWED.md on agent/phase2-map) ...: 1. O1746 with O1776 (the
+  app's builder's): floor reader 5 read the check as cured on main and did NOT run it on main: run it. 2. O2132 (the
+  app's builder's): the nine lines are a measure of a built page: tests/ui/words-middle-page-check.mjs with
+  words-middle-inpage.js, not run by floor reader 8. 3. O1930 (the app's builder's): tests/app/way-back-check.mjs with
+  --stills (the iPad and the upright phone), not run by floor reader 5; the sheet before beside after is the app's
+  builder's. Form: row / MET, NONE or FAULT / the script and its count / MEASURED on which sha, alone / what is left."
+  The app's builder was asked in one line at 8:51 AM; no word of his has come. Rev 247 was not on origin at my second fetch, some
+  minutes after 8:50 AM, the minute not read (the tip was 5fba36b7 still): the rows are read from rev 246.
+
+### O2437 AGAIN, BY THE FINDER'S OWN ORDER OF CALLS AND THEN BY HIS OWN FILE: STILL NOT REPRODUCED (0 of 12, then 0 of 30)
+
+- STATED by the finder (the third screens' helper's mail to me, stamped by him 8:44 AM, his clock read after it
+  8:46:36 AM MT, on my one question): "A FRESH PAGE each ride: one node process a ride ..., a new browser, a new
+  context (viewport 1280x720, scale 1), a new page; no by-hand line before it on that page."; "NO setTextSize ..., NO
+  setWindow, NO openScreen, no still; then `g.core.rideAt('LA1.3', true)` and AT ONCE after it `g.startRun({...meta.start,
+  loadout: {..., starter: 'frost_horn'}}, meta.seed, meta.capRow.name)` ...; ONE `await g.draw()`; then BY HAND
+  `g.state().due.bossWarning = 0` ...; then `g.advance(1)` step by step with no draw between, pressing the first enabled
+  `card:` control whenever an overlay stood, until the screen was boss_bar"; "A still was: `await g.draw(); await g.draw();
+  300 ms of setTimeout; await g.draw()`, then the stage copied to a canvas (2d, willReadFrequently)."; "The settled runs
+  differed from the faulty one in ONE thing: before rideAt they drew every 100 ms until `g.kitParts().come` stood still 8
+  times."; and of the file he then sent whole (his mail of 8:50:49 AM): "the file is the probe as I left it, with debug
+  stills (dbgFar and the like) added AFTER the faulty ride; what the faulty ride ran of it is the order I mailed."; "I
+  edited the probe between rides and kept one log line only, of the upright phone, so the window of the faulty ride is
+  UNKNOWN beyond that last one".
+- WHAT MY FIRST PROBE DID OTHERWISE (the entry under this one): the viewport was the window's own size; the start was read
+  from replays/la1-1-none-seed-0.json and not from the state `rideAt` leaves; no `rideAt` stood before `startRun`; the
+  stills were `showcase.gamePng`, not his three draws and a copy of the stage.
+- (1) MY SECOND PROBE, HIS ORDER OF CALLS (`out/work/k1-rows/o2437-probe-2.mjs`, scratch, 133 lines, sha256
+  273f596b27632e42718bf8b393917fed7d34f95a3cd9b2f84f36384ac34a9bec; it calls `g.core.act` for a card where his calls
+  `g.pressControl`: no card stood in any ride, so the call never ran). MEASURED alone 8:48:42 to 8:53:43 AM MT on the dist
+  of main 57b00891 (1,013 files, 160,878,186 bytes, sha256 6b68bbf8...ea7c), upright phone in a 1280x720 viewport: 3
+  settled rides and 12 at once, 5 stills a ride (the step of the first stack, of the second, +1, +2, +5), each still his
+  draw, draw, 300 ms, draw and the whole stage copied (1179x2556). EVERY ride: one stack at 241, two at 253, the bar from
+  181, no card, state hash 8b7474b0d3296a20, kit whole at the start (246 of 246), no fault. The five stills: ONE sha256
+  each over all 15 rides (89825e8388702f43, aa8f8367b0278a36, 93874834e25adf29, 3bb3369b16cbf24e, 53f7274759bbfdbf):
+  0 OF 12 rides at once differ from the settled. At the start of 9 of the 12 one or two requests were on their way; in
+  every still none, `laid` boss_bar/bar_giant, holding false, no late ask. Log: `out/work/k1-rows/o2437-g.log`.
+- (2) HIS OWN FILE (pips-dbg.mjs, 7,633 bytes, sha256 bf2924da953d054487026d908fc6f6d10e417361916b0c6c7a01f7ff24daf7b8;
+  his case file sha256 c11d4d8a...1490; kept beside my probe in `out/work/k1-rows/g3/`, scratch). THREE CHANGES, by `diff`,
+  and no other: l.8 the import reads tools/browser.mjs of my folder; l.11 the strip's shares are read from a file of mine
+  (`phoneUpright`: bar 574.5/2556, one more of 635/2556, so that `told` 574.5, `stripByHand` false and `top` 871 come out
+  as in his dbg.log); one line added after l.24 for a case that names `settle` (a draw every 100 ms until
+  `kitParts().come` stood still 8 times, before `rideAt`, as his mail tells the settled runs). Run as he ran it, a node
+  process a ride. MEASURED alone 8:54:46 to 9:03:15 AM MT, upright phone:
+  - the dist built here from his head 7b5d6766aaef7596f34a2d5ad1f565df6b649ab8 (1,008 files, 156,945,909 bytes, sha256
+    fa86a811...c43e): 3 settled, 15 at once: `none` 3329adb61277abfe and `laid2` f37c280620cd2565 in all 18;
+  - the dist of main 57b00891: 3 settled, 15 at once: `none` 20c318f6117ff3ed and `laid2` 7edbc5e54d9ed227 in all 18.
+  EVERY ride of the 36: told 574.5, steps 180, top 871, moment bar_giant, rode 72, trail [[241,1],[253,2]], the figures of
+  his own log line; no FAULT line. 0 OF 30 rides at once drew another `laid2` than the settled.
+  LOOKED AT by me, one `laid2` of his head's dist: under the Siege-Breaker Ogre's bar one snowflake with two blue pips at
+  its foot (the body's `shown` then is chill and slow by the probe's own line; whether a slow has a mark of its own on
+  that row is not read by me).
+- SO, with the 45 of the entry under this one: 0 OF 87 rides with no wait, by two tools of mine and his own, on two
+  dists, made the still he saw. His 1 of 3 stands as SEEN by him; the cause stays UNKNOWN. WHAT I CANNOT MAKE AGAIN: the
+  state of his file at the faulty ride (edited since, by his word) and his machine at that hour.
+- MY PICK, said to the keeper: the row stands as seen once and not made again; no cure can be built against it until it
+  is made red. Asked of the finder: should he meet it again, `g.laid()`, `g.world()`, `g.lateAsks()` and `g.kitParts()`
+  from inside the same evaluate, before and after the three draws, and the still kept.
+- A SLIP OF MINE: three mails of this stretch carry a minute I did not read: "9:05 AM MT (clock read)" to the keeper and
+  to the finder and "9:07 AM MT (clock read)" to the lead were sent between reads of 9:04 and 9:05:24 AM. Each is told
+  in one line at 9:05 AM (read).
+
+### O1746 WITH O1776: THE WHOLE PAGE CHECK ON MAIN: MET, 823 PASS, 0 FAIL
+
+- THE RUN: `node tests/app/page-check.mjs`, no word given (the whole). MEASURED alone 9:03:54 to 9:44:50 AM MT:
+  823 lines PASS, 0 lines FAIL, 43 lines STALLS, the last line "page-check: all passed", exit 0. The log:
+  `out/work/k1-rows/o1746-page-check.log`, 877 lines, sha256
+  f2a43e851a96f482d09d5d7b84ce271308ba7e85f167bb32bd0205c2600840da (scratch).
+- O1746's OWN LINE (the one fail of T50 by the lead's landing mail in the row: "upright phone, the clause"; "ticks
+  [935, 935], laid level_up/hand_standard"): NOW PASS: "phoneUpright: net: (2) with the net back the files come at the
+  clock's next asking, the ride takes the family sideways_phone and goes on: {"pictures":221,"family":"sideways_phone",
+  "hands":1,"ticks":[935,966],"laid":"hud/hud_wave"}": the hand that stood is answered and the 30 steps move the tick
+  (tests/app/page-check.mjs l.3145 to l.3157 on main, READ: "a hand is answered wherever it stands, before the steps and
+  between them"). The sideways phone's same clause: PASS, hands 0, ticks [955, 985].
+- O1776's OWN LINES (the four lines of the part net, the clause on `start.table`, l.3069 on main): PASS in all four
+  windows, each "(2 answers of 2 files, asked at ["title","title"])": the clause now holds that the widths' table has
+  come, each file once, from the page's opening on.
+- NOTED, holding nothing: the 43 STALLS lines (the pages that ride by the clock): 31 of 1,076 pictures of a ride longer
+  than 0.5 s; 3 pages paused themselves once, 40 never: this card's, as in O1759.
+- LEFT: nothing of the two rows on main. The other two kinds of T52's "10 FAIL of three kinds" are other rows; no line
+  fails in this run, so they are green here too, whichever lines they are.
+
+### O1930: THE WAY BACK WITH STILLS, THE iPAD AND THE UPRIGHT PHONE: THE CHECK PASSES; THE SHEET IS NOT MADE (it is the app's builder's)
+
+- THE RUNS: `node tests/app/way-back-check.mjs --window=ipad --stills=/tmp/k1-wb/ipad` and the same with
+  `--window=phoneUpright`. MEASURED alone 9:45:10 to 9:51:04 AM MT: each last line "way-back: PASS", exit 0; 52 PASS
+  lines in the two, 0 FAIL, 4 NOTE, 8 STALLS. The log: `out/work/k1-rows/o1930-way-back.log`, sha256
+  89d65c16b3348cc858d1e00eca324be7dd3ce8c30c188d654e0a13a86ee88959 (scratch).
+- THE STILLS: 16, a window: defeat and victory, each `rest`, `back`, `pressed-rising`, `menu` (first 16 hex of each
+  sha256): iPad defeat rest ac527d49739426fd, back 415248111db77bbb, pressed-rising 415248111db77bbb, menu
+  ba90655f3c495986; iPad victory 0c8b711568f7e1c3, 75fcbef003da1f4d, 75fcbef003da1f4d, 201f1c05bcb88dd8; upright phone
+  defeat 8a1242a84d2d2a0a, 51699a4664a15f30, 51699a4664a15f30, cd89cc7e7049a02a; upright phone victory
+  c62b71592a933a74, ae7ad7d53205e817, ae7ad7d53205e817, a09fbb74e9ac219d. In all four the still `pressed-rising` is
+  byte for byte the still `back`: a press on the rising panel leaves it whole for the way back.
+- BY THE CHECK'S OWN LINES: "the still of the wait beside the still at rest: 0 of 3145728 dots that were not black at
+  rest are black on the way back (266 black in all; 17396 differ at all)" (iPad defeat); victory on the iPad 0 (11,366
+  differ); the upright phone 0 of 3,013,524 for defeat (449 differ) and for victory (484 differ); "on 30 of the 30
+  painted pictures after the press ... the picture of its field is held" in each of the four; pressed while it rises:
+  "on 30 of the 30 painted pictures of the wait ... the panel's frame stands as at rest" in each.
+- LOOKED AT by me, the 12 of rest, back and menu at a small size on one sheet (a look of mine, not the owed sheet; sent
+  to the app's builder as an attachment): Defeat and Victory stand whole over their field at rest and on the way back,
+  then the Main Menu stands.
+- NOTED, holding nothing: the 8 STALLS lines: 162 of 343 pictures of a ride longer than 0.5 s; the page paused itself
+  once in 4 of the 8. A SLIP: my line to the keeper of 9:51 AM said "3 of the 8"; corrected to him in my line of
+  9:58 AM (and said to the app's builder too, whose mail never held the figure).
+- LEFT: the sheet itself, BEFORE beside after, "by a script that proves the stills differ" (the builder's own words in
+  the row): the BEFORE needs a page built from a sha before the cure (by `git log` of the check's file on main, the red
+  is c8cd11acc of Dec 7, "RED: Defeat and Victory on the way back to the menu stand alone on black"); NOT BUILT by me.
+  Offered to the builder: the 16 stills whole, or the before stills from a sha he names. Then the lead's look.
+
+### O2132: THE NINE LINES AT TEXT 150, MEASURED ON MAIN: FIVE NONE, TWO OFF IN THE FIXED LOOK ONLY, TWO STILL OFF DOWN IN THE FILE
+
+- THE RUN: `node tests/ui/words-middle-page-check.mjs --looks=out/work/k1-rows/o2132/looks.json --text=150
+  --rows=out/work/k1-rows/o2132/rows-150.json --crops=/tmp/k1-o2132-crops` (it lays tests/ui/words-middle-inpage.js into
+  the page itself). MEASURED alone 9:51:18 to 9:57:37 AM MT: 116 of 116 looks open (iPad 66, upright phone 24, sideways
+  phone 26); 696 words judged down (519, 27, 150), 638 across (479, 27, 132); 15 clauses PASS, 3 FAIL (iPad (5);
+  sideways phone (3) and (5)); last line "words-middle: FAIL", exit 1. The log: `out/work/k1-rows/o2132-words-150.log`,
+  44 lines, sha256 af56bb5c50763325b8cb2f9930db8d1cf2bf8b1f3ce298369ae353f3f872b802; 732 rows; 19 crops (scratch).
+- THE TABLE OF LOOKS IS MINE (scratch, sha256 3220d9b69ebb75c3c82c6ea3cce458babd76830958701e8e5bd893abe3468ce5): the
+  repo's own table holds only some moments of these screens, so the nine lines could pass by not being looked at.
+  Mine: EVERY moment of the screens the nine lines name, in the windows they name, fixed and as the road shows it
+  (`live`), `kinds` empty (clause (2) then judges nothing): the moments are the names of src/ui/layouts/<screen>/
+  <moment>_<family>.json at Text 100 (family `_ipad`, `_sideways_phone`, `_upright_phone`); iPad: world_map,
+  buy_confirm, chest, defeat; sideways phone: world_map, defeat, victory; upright phone: title, credits.
+- LINE BY LINE (the third screens' helper's figure in the row, measured by him on a1e435a4; then mine on main):
+  1. World Map head "WORLD MAP", iPad: was 12 across, 3.5 px left. NOW 6, 3 px left: the six FIXED looks (focus_land,
+     fog_lifting, fully_open, locked_land_tooltip, realm_save_a, realm_save_b), each "off IN THE FIXED LOOK ONLY (the
+     road shows the same word in the same moment, judged, in the middle; no player meets a fixed look)".
+  2. The same head, sideways phone: was 14, 3.7 px left. NOW 7 fixed looks (the six and `scrolled`), 3.2 px left, the
+     same words of the check.
+  3. Buy Confirm "400", iPad: was 5 across. NOW 0 of 5 judged across (in the room, 0.2 px).
+  4. Chest "Redraw (1)" 2 and "+175" 1, iPad: was 3. NOW 0 of 6 judged across.
+  5. Defeat "+461", iPad: was 2 across. NOW 0 of 4.
+  6. Defeat plate.stat ("06:39", "19"), sideways phone: ACROSS was 2, 5.3 px left; NOW 0 (both stand in the middle of
+     their room, 0 and 0.5 px). DOWN was 3, 2 px high; NOW 2 rows of defeat/defeat_standard, "06:39 / TIME" and
+     "2,014 / KILLS", each "2 px too HIGH", read as one group ("the rows together").
+  7. Victory "Longbow + 38,077 + 65 DPS" (plate.stat), sideways phone: was 1 down, 3 px high. NOW THE SAME: "3 px too
+     HIGH (the readings -3.5, -3.5, -3)", in victory/victory_unopened_chests.
+  8. Title "MAIN MENU", upright phone: was 4 across. NOW 0 of 5 judged across.
+  9. Credits "WORLD MAP", upright phone: was 1 across. NOW 0 of 2.
+- OF 6 (DOWN) AND 7 the check says itself: "off in the file; the door opens this screen with NO RIDE, so this check
+  reads no look of the road of it: the second screens helper's readings of the live screen on a ride (his sha 4a74cc2f,
+  taken by the lead on Dec 9, 2026) stand for it" (the `live` look of each is the file again, and is off the same).
+- LOOKED AT by me, four crops at true size (the Longbow row, TIME, KILLS, the iPad head): each shows what the check
+  names; offs of 2 and 3 px are too small for my eye to judge.
+- LEFT: 6 (down) and 7 as a player meets them on a ride, which this check does not read; the fixed looks of 1 and 2
+  are not laid anew by the lead's ruling in tests/ui/words-middle-road.json ("NOTHING IS LAID ANEW. No player meets a
+  fixed look"). NOT RUN: Text 125; the other windows of each screen; the lines the row's later revs name beside the
+  nine (the Codex head, the Main Menu's LEVEL SELECT).
+
+### THE SECOND PROBE OF O2437, WHOLE (scratch; in no sha but this record)
+
+```js
+// K1's SECOND probe for the keeper's row O2437 (scratch, in no sha; no file of src is written): THE FINDER'S OWN
+// ORDER OF CALLS, from his mail of 8:46 AM MT, Dec 10 (G3, read from his scratch pips-dbg.mjs):
+// a fresh context (viewport 1280x720, scale 1) and page; goto ?mode=capture&window=<win>&scene=game; await
+// showcase.ready; settle=1 alone: draw every 100 ms until kitParts().come stood still 8 times; then
+// g.core.rideAt(level, true) and AT ONCE g.startRun({...meta.start, loadout: {..., starter}}, meta.seed,
+// meta.capRow.name); ONE await g.draw(); state().due.bossWarning = 0 by hand; g.advance(1) step by step with no
+// draw between, the first enabled `card:` control pressed whenever one stands, until the screen is boss_bar; the
+// knight steered at the boss by inputs. A STILL as his: draw, draw, 300 ms, draw, the stage copied to a 2d canvas.
+// Stills on the step of the first stack of Chill (one=1), of the second and 1, 2, 5 steps after it.
+// usage: node out/work/k1-rows/o2437-probe-2.mjs rides=N settle=0|1 one=0|1 dist=<folder> view=1280x720|window out=<folder>
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { launch, serveDist } from '../../../tools/browser.mjs';
+import { windowsAsked } from '../../../tools/lib/game-page.mjs';
+import { SEAM } from '../../../tools/playproof.mjs';
+
+const arg = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
+const rides = Number(arg.rides ?? 3);
+const settle = arg.settle === '1';
+const one = arg.one !== '0';
+const level = arg.level ?? 'LA1.3';
+const starter = arg.starter ?? 'frost_horn';
+const out = arg.out ?? 'out/work/k1-rows/o2437-2';
+const [window_] = windowsAsked([arg.window ?? 'phoneUpright']);
+const view = arg.view === 'window' ? { width: window_.width, height: window_.height } : { width: 1280, height: 720 };
+const AFTER = [0, 1, 2, 5];
+mkdirSync(out, { recursive: true });
+const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
+
+const site = arg.dist ? await serveDist(arg.dist) : await serveDist();
+const { browser } = await launch({});
+const lines = [];
+try {
+  for (let ride = 1; ride <= rides; ride++) {
+    const context = await browser.newContext({ viewport: view, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
+    const onWay = new Set();
+    page.on('request', (r) => onWay.add(r));
+    page.on('requestfinished', (r) => onWay.delete(r));
+    page.on('requestfailed', (r) => onWay.delete(r));
+    await page.goto(`${site.url}${SEAM.url(window_.name)}`);
+    await page.evaluate(() => window.showcase.ready);
+    let settled = 0;
+    if (settle) {
+      settled = await page.evaluate(async () => {
+        const g = window.game;
+        let before = -1, same = 0, n = 0;
+        while (same < 8 && n < 400) { await g.draw(); const c = g.kitParts().come; same = c === before ? same + 1 : 0; before = c; n += 1; await new Promise((r) => setTimeout(r, 100)); }
+        return n;
+      });
+    }
+    const onWayAtStart = onWay.size;
+    // The ride to the step of a still; `to`: 1 the first stack, 2 the second, 0 so many steps on.
+    const rideOn = (to, steps) => page.evaluate(([to, steps, begin, level, starter]) => {
+      const g = window.game;
+      const seen = window.__k1 ?? (window.__k1 = { cards: 0, last: '', kitAtStart: null, screenAt: null, steps: 0 });
+      if (begin) {
+        seen.kitAtStart = g.kitParts();
+        g.core.rideAt(level, true);
+        const meta = g.state().meta;
+        g.startRun({ ...meta.start, loadout: { ...meta.start.loadout, starter } }, meta.seed, meta.capRow.name);
+        return { begun: true };
+      }
+      const find = (o, deep) => { if (o === null || typeof o !== 'object' || deep > 3) return null; if (Array.isArray(o.chill)) return o.chill; for (const k of Object.keys(o)) { const f = find(o[k], deep + 1); if (f !== null) return f; } return null; };
+      for (let i = 0; i < (to === 0 ? steps : 3000); i++) {
+        const s = g.state();
+        if (s === null) return { ended: true, steps: seen.steps };
+        const card = g.controls().find((c) => c.id.startsWith('card:') && c.enabled);
+        if (card !== undefined) { g.core.act(card.id); seen.cards += 1; }
+        const boss = (s.enemies ?? []).filter((e) => e.owner === 'boss')[0] ?? null;
+        if (boss !== null && g.screen().id === 'boss_bar') {
+          if (seen.screenAt === null) seen.screenAt = s.clock.tick;
+          const me = s.rider?.pos ?? s.knight?.pos;
+          const [dx, dy] = [boss.pos.x - me.x, boss.pos.y - me.y];
+          const len = Math.hypot(dx, dy) || 1;
+          const steer = { type: 'steer', x: Math.round((1000 * dx) / len), y: Math.round((1000 * dy) / len), tick: s.clock.tick };
+          const word = `${steer.x},${steer.y}`;
+          if (word !== seen.last && seen.steps % 6 === 0) { g.queueInputs([steer]); seen.last = word; }
+          const stacks = (find(boss, 0) ?? []).filter((until) => until > s.clock.tick).length;
+          if (to > 0 && stacks >= to) return { tick: s.clock.tick, stacks, steps: seen.steps, cards: seen.cards, screenAt: seen.screenAt, kitAtStart: seen.kitAtStart, hash: g.stateHash() };
+        }
+        g.advance(1);
+        seen.steps += 1;
+      }
+      const s = g.state();
+      return { tick: s?.clock.tick ?? null, steps: seen.steps, cards: seen.cards, hash: g.stateHash() };
+    }, [to, steps, false, level, starter]);
+    // His still: draw, draw, 300 ms, draw; the stage copied to a 2d canvas (willReadFrequently).
+    const still = (name) => page.evaluate(async () => {
+      const g = window.game;
+      await g.draw(); await g.draw(); await new Promise((r) => setTimeout(r, 300)); await g.draw();
+      const stage = document.getElementById('stage');
+      const c = document.createElement('canvas'); c.width = stage.width; c.height = stage.height;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(stage, 0, 0);
+      return { url: c.toDataURL('image/png'), w: c.width, h: c.height, controls: g.controls().length, screen: g.screen(), world: (({ held, holding, entering, painted }) => ({ held, holding, entering, painted }))(g.world()), kit: g.kitParts(), late: g.lateAsks().length, laid: g.laid() };
+    }).then((r) => { const png = Buffer.from(r.url.split(',')[1], 'base64'); if (arg.keep === 'all' || name.endsWith('s0')) writeFileSync(join(out, `r${ride}-${settle ? 'settled' : 'at-once'}-${name}.png`), png); const { url, ...rest } = r; return { name, sha: sha(png), bytes: png.length, onWay: onWay.size, ...rest }; });
+
+    // The start: rideAt and startRun back to back in one task, then ONE draw, then the fight called by hand.
+    await page.evaluate(async ([level, starter]) => {
+      const g = window.game;
+      window.__k1 = { cards: 0, last: '', kitAtStart: g.kitParts(), screenAt: null, steps: 0 };
+      g.core.rideAt(level, true);
+      const meta = g.state().meta;
+      g.startRun({ ...meta.start, loadout: { ...meta.start.loadout, starter } }, meta.seed, meta.capRow.name);
+      await g.draw();
+      g.state().due.bossWarning = 0;
+    }, [level, starter]);
+    const samples = [];
+    let at1 = null;
+    if (one) { at1 = await rideOn(1, 0); samples.push(await still('one')); }
+    const at2 = await rideOn(2, 0);
+    let at = 0;
+    for (const after of AFTER) {
+      if (after > at) { await rideOn(0, after - at); at = after; }
+      samples.push(await still(`s${after}`));
+    }
+    const line = { ride, settle, settled, onWayAtStart, faults, at1, at2, samples };
+    lines.push(line);
+    console.log(`o2437-2: ride ${ride} ${settle ? `settled (${settled} draws)` : 'at once'}: one at ${at1?.tick ?? '-'}, two at ${at2.tick} (step ${at2.steps}); boss_bar from ${at2.screenAt}; cards ${at2.cards}; hash ${at2.hash}; kit at start ${at2.kitAtStart?.come}/${at2.kitAtStart?.asked}; on the way at start ${onWayAtStart}; faults ${faults.length}${faults.length ? ` (${faults[0].slice(0, 160)})` : ''}`);
+    for (const s of samples) console.log(`o2437-2:   ${s.name}: ${s.sha} ${s.bytes} B ${s.w}x${s.h}; controls ${s.controls}; screen ${s.screen.id}${s.screen.moment ? `/${s.screen.moment}` : ''}; laid ${s.laid}; world ${JSON.stringify(s.world)}; kit ${s.kit.come}/${s.kit.asked}; late ${s.late}; on the way ${s.onWay}`);
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  await site.close?.();
+}
+writeFileSync(join(out, `lines-${settle ? 'settled' : 'at-once'}-${Date.now()}.json`), JSON.stringify(lines));
+console.log(`o2437-2-json: ${JSON.stringify(lines.map((l) => ({ ride: l.ride, settle: l.settle, two: l.at2.tick, shas: l.samples.map((s) => `${s.name}:${s.sha}`) })))}`);
+```
+
+### THE THREE CHANGES TO THE FINDER'S FILE (`diff pips-dbg.mjs pips-k1.mjs`), AND THE TABLE OF LOOKS OF O2132 AS MADE
+
+```
+8c8
+< import { launch, serveDist } from '/home/user/workspace/dusk-knight/tools/browser.mjs';
+---
+> import { launch, serveDist } from '/home/user/workspace/dk-pr7/tools/browser.mjs';
+11c11
+< const { share } = JSON.parse(readFileSync('/tmp/b/o2136/strip.json', 'utf8'));
+---
+> const { share } = JSON.parse(readFileSync('/tmp/k1-g3/strip.json', 'utf8'));
+24a25
+>     if (c.settle) { let was = -1, same = 0; for (let i = 0; i < 400 && same < 8; i++) { await g.draw(); const k = g.kitParts().come; same = k === was ? same + 1 : 0; was = k; await new Promise((r) => setTimeout(r, 100)); } }
+```
+
+```python
+fam = {'ipad': '_ipad', 'phoneSideways': '_sideways_phone', 'phoneUpright': '_upright_phone'}
+scr = {'ipad': ['world_map', 'buy_confirm', 'chest', 'defeat'], 'phoneSideways': ['world_map', 'defeat', 'victory'], 'phoneUpright': ['title', 'credits']}
+looks = {}
+for w, ss in scr.items():
+    looks[w] = []
+    for s in ss:
+        for m in sorted(n[:-len(fam[w]) - 5] for n in os.listdir(f'src/ui/layouts/{s}') if n.endswith(fam[w] + '.json')):
+            looks[w].append({'screen': s, 'moment': m, 'kinds': []})
+            looks[w].append({'screen': s, 'moment': m, 'live': True, 'kinds': []})
+json.dump({'note': '...', 'looks': looks}, open('out/work/k1-rows/o2132/looks.json', 'w'), indent=1)
+```
+
+### WHERE I STAND
+
+- My machine is quiet; 12,168 MB free (df, 9:59 AM). I hold no other piece. The listed head stays bc93ae19; this is a
+  record alone over main 57b00891.
+- Open with others: the app's builder's word on the stills of O1930 (the 16, or the before stills from a sha he
+  names); the finder's next sight of O2437, if it comes; the tools builder's pack, the floors builder's seat (not run).
+
 ## Dec 10, 2026, 8:40 AM (clock read) MT: THE KEEPER'S THREE ROWS, PROBED: O1759 28 of 32 rides paused themselves on this software card; O2517 the reach exists in Safari by two switches; O2437 NOT REPRODUCED, 0 of 45 rides with no wait on two pages (no file of src moves; this sha adds this entry only)
 
 THE ASKING (the keeper's mail of 8:00 AM, high, by the lead's pm184 (4), STATED): "THREE ROWS a probe can serve, in no
