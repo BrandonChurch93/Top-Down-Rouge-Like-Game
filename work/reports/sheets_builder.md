@@ -12,6 +12,16 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## A DRY PACK OF THE EFFECTS' PAINTER'S EIGHT FRAMES MORE (fx-trail at ee8354f345b75e2ae712b3b8e04f387125550eef; his mail of 1:15 PM MT), Dec 10 (written 1:19 PM MT by the clock read, minute 10,826)
+
+ASKED: "what the pack loads of them is yours to measure dry". Whether ee8354f3 takes ea86eb6d's place in the ONE pack is the lead's word, not given when this was written. MY PICK: where he lists it, the eight ride in the ONE pack with the eleven; they cost little.
+
+- HOW (STATED, a scratch pack, nothing of the tree written): his head fetched by its full sha, the 26 files of `assets-src/fx-trail/part.json` and `pieces/` written out of it to scratch; `node pipeline/art/pack.mjs --src <scratch of the tree's common parts with his folder laid in> --out /dev/shm/dryfx/outC`, 47 s. Beside it stand the scratch packs of the block of the eleven below: outA, the tree's parts alone (the control), and outB, with the eleven.
+- THE ELEVEN AND `trail` ARE AS AT ea86eb6d, MEASURED: the twelve pictures compared byte for byte with my scratch copy of that head, none differs.
+- WHAT THE PACK MAKES OF THE EIGHT (STATED): common 342 frames with the eleven, 350 with the eight more; 19 sheets as before; ONE sheet changes, `common-0.webp`, 1892x1728 with the eleven, 1992x1644 with the eight more (the tree's is 1736x1796); the other 18 sheets are the tree's byte for byte. The eight lie on that sheet at 21x73, 10x73, 20x57, 9x62, 19x71, 9x69, 17x66 and 8x57 px, as he measured. 292 of the 342 frames change their place on the sheet.
+- LOADED: 24,248,624 B, that is 21,888 B over the pack with the eleven and 627,968 B over the tree's. FILES: 6,645,396 B, 22,174 B over the eleven and 161,828 B over the tree's; in the first load of all four windows, as the shared pack is.
+- THE PEAK, BY SUM (STATED; the ledger NOT run on it): the dry pack of the three stood at 295,883,303 B; with the trail's nineteen new frames 296,511,271 B, that is 488,729 B under the 297 line. The ledger is run on the ONE pack before it is committed, by the lead's sh29; over the line I stop and mail.
+
 ## THE COUNTED PASS GOES ON: THE LEVELS' TABLE AGAINST A PLAN UNLIKE TODAY'S, SEVEN CLAUSES (`tests/world/sheets/plan-unlike.test.ts`), Dec 10 (written 1:12 PM MT by the clock read, minute 10,819)
 
 WHY (my own pick, Rule 24 (6)): the pass left 11 lines of `src/world/sheets/levels.ts` reached by none and said "reaching them wants the plan's file mocked, which I did not build". Built now: the made data is handed to the table as it is but for ONE change a clause (the lands' list read through a getter of the test), the pack is the committed one, no number of the game typed. NO FAULT WAS FOUND; no source is changed.
