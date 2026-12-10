@@ -234,8 +234,10 @@ export interface WorldItem {
    * lays no mark of its own over a dead body.
    * The rider's item (kind rider) carries his own moments by the same names: `speed`, in L a second from the
    * rules' `vel`, 0 at a halt; `hitAt`, the tick of his last hit, absent where he was never hit, and with it
-   * `angle`, the direction the hit threw him, in radians: away from the body that struck, or against his
-   * facing where no body did (the rules' event names no place of such a hit); `since`, the tick his facing
+   * `angle`, the direction the hit threw him, in radians: away from the place the hit came from, where the
+   * rules' event names one that is another place than his (src/sim/contract/events.ts, riderHit, `pos`);
+   * else away from the body that struck, where it stands on the field at another place than his; else
+   * against his riding (row O1881 of work/OWED.md; kit/REQUESTS.md R213); `since`, the tick his facing
    * last changed, absent while it has not; and `sinceBefore` (kit/REQUESTS.md R22), the tick of his facing
    * change before that one, absent where there was none and wherever `since` is absent: the facing before
    * this one had lasted `since - sinceBefore` ticks when it ended, so a turn begun inside an unfinished flip

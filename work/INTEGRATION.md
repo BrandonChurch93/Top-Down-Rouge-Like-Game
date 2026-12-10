@@ -2724,3 +2724,11 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list, `tests/tools/picks.test.ts` and `tests/sim/integration/stub-beside-real.test.ts`: 121 files, 1,045 passed (7:54:11 to 7:54:29 PM MT); the filtered tsc: no error.
 - RED BY THROWAWAY: the guard let nought through: 1 failed of 10; put back.
 - NOT HELD here: that a card writes the key (the Dawn Archon's R4 writes `own.part`: the lords' builder's, and a ride of that card moves with his commit); that the scene hands it on; the painted sign, no finished look.
+
+### The rider's `angle`: the hit's place first (`src/contracts/world.ts`, the comment over `speed`; `tests/sim/contract/world-rider-angle.test.ts`; Dec 9, 2026, 9:16 PM MT; kit/REQUESTS.md R213; row O1881 of work/OWED.md; the lead's lend of the one sentence in his ct39 of 8:59 PM MT)
+
+- WHY: the sentence said "away from the body that struck, or against his facing where no body did (the rules' event names no place of such a hit)". The event has named a place since row O199 (`src/sim/contract/events.ts`, riderHit, `pos`), and the scene builder's `5b370430` reads it first (his mail of 8:26 PM MT; his file read at that sha: `src/scenes/level/model.ts` l.2010 to l.2040, STATED, not under this head).
+- WHAT IS WRITTEN: the one sentence, three arms in their order: away from the place the hit came from, where the event names one that is another place than his; else away from the body that struck, where it stands on the field at another place than his; else against his riding. Two lines more in the file; no field, no rule.
+- THE TEST: 4 tests. RED FIRST on `11e31171`: 2 failed of 4.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 121 files, 915 passed (9:15:47 to 9:16:04 PM MT); the filtered tsc: no error.
+- NOT HELD here: that the scene does so (his tests, his head).
