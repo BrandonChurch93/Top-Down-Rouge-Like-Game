@@ -60,6 +60,11 @@ const CLEAR_L = 2.5;
 const MOST_LOOPS = 14, WITHIN_S = 1500;
 /** The same box over his feet and the same share of wholly white px as clip-stills.mjs reads for a flash. */
 const BOX_HALF_L = 1.2, BOX_TOP_L = 2.4, BOX_BOTTOM_L = 0.3, WHITE_SHARE = 0.03;
+/** A PICK of this script, no number of the game: the floor under his feet that must lie inside the window for a still
+ *  to be called WHOLE (look-stills-sheet.py's `BELOW_L`, the floor its cell keeps there; a test holds the two as one).
+ *  In the sideways phone the view follows the rider away and his feet leave the window's bottom edge: a still that is
+ *  not whole is kept only until a tick of the same key at which he stands whole, if the key holds so long. */
+const BELOW_L = 0.45;
 /** The page's own round, in seconds a turn: READ from the page's file, not typed here (dev.ts, `const ROUND_S`). */
 const ROUND_S = Number((/const ROUND_S = ([0-9.]+);/.exec(readFileSync(at('src/world/bodies/dev/dev.ts'), 'utf8')) ?? [])[1]);
 if (!(ROUND_S > 0)) { console.error('open stills: the page names no ROUND_S any more'); process.exit(1); }
@@ -159,15 +164,19 @@ try {
       if (key !== WANT) continue;
       // through the open recovery and the guard he picks up at its end, a tick at a time
       const hold = {};
+      // whole: the box over his feet and the floor under them lie inside the window (the sheet's script is the judge of its own cell)
+      const whole = (t) => t.at.px - BOX_HALF_L * t.at.pxPerL >= 0 && t.at.px + BOX_HALF_L * t.at.pxPerL <= width
+        && t.at.py - BOX_TOP_L * t.at.pxPerL >= 0 && t.at.py + BELOW_L * t.at.pxPerL <= height;
       let tick = r.tick, first = tick, now = key;
       for (;;) {
         if (s.at.key !== now) { now = s.at.key; first = tick; }
         if (now !== WANT && now !== CLIP.guard) break;
-        if (!hold[now] && s.at.flash !== true && s.riderOffL >= CLEAR_L) {
+        const w = whole(s);
+        if ((!hold[now] || (!hold[now].whole && w)) && s.at.flash !== true && s.riderOffL >= CLEAR_L) {
           const p = await shot(s);
-          if (p.white <= WHITE_SHARE) hold[now] = { ...p, tick, first, pose: s.at.state, card: s.at.card };
+          if (p.white <= WHITE_SHARE) hold[now] = { ...p, tick, first, pose: s.at.state, card: s.at.card, whole: w };
         }
-        if (hold[WANT] && hold[CLIP.guard]) break;
+        if (hold[WANT] && hold[CLIP.guard] && hold[CLIP.guard].whole) break;
         const n = await rideOn('leave', true);
         if (n.over) { over = n.over; break; }
         tick = n.tick;
@@ -185,9 +194,9 @@ try {
         const m = got[k];
         const file = `${OUT}/clip-${name}-1-${i + 1}-${k}.png`;
         writeFileSync(at(file), pngBytes(m.url));
-        stills.push({ file, clip: CLIP.name, window: name, width, height, capRow: row, seed, level, tick: m.tick, keyFirstTick: m.first, whiteShare: Number(m.white.toFixed(4)), riderOffL: Number(m.riderOffL.toFixed(3)), pose: m.pose, phase: PHASE, card: m.card, at: m.at });
+        stills.push({ file, clip: CLIP.name, window: name, width, height, capRow: row, seed, level, tick: m.tick, keyFirstTick: m.first, whiteShare: Number(m.white.toFixed(4)), riderOffL: Number(m.riderOffL.toFixed(3)), wholeInTheWindow: m.whole, pose: m.pose, phase: PHASE, card: m.card, at: m.at });
       });
-      console.log(`vane open stills: ${name}: ${[CLIP.guard, WANT].map((k) => `${got[k].tick}(${got[k].tick - got[k].first} passed, the rider ${got[k].riderOffL.toFixed(2)} L off):${k}`).join(' ')} after ${loops} loops of the phase`);
+      console.log(`vane open stills: ${name}: ${[CLIP.guard, WANT].map((k) => `${got[k].tick}(${got[k].tick - got[k].first} passed, the rider ${got[k].riderOffL.toFixed(2)} L off, ${got[k].whole ? 'whole in the window' : 'NOT WHOLE in the window'}):${k}`).join(' ')} after ${loops} loops of the phase`);
     }
     if (errors.length) { failed = true; console.error(`vane open stills: the page said: ${errors.join(' | ')}`); }
     await context.close();

@@ -33,10 +33,11 @@ interface Clip { name: string; guard: string; card: string; keys: string[]; mayb
 interface Still { key: string; cured: boolean; flash?: boolean; riderOffL?: number; tick: number; keyFirstTick: number; pxOfTheCellThatDiffer: number; pxOfTheCell: number; mostLevelsApart: number; cellMeetsTheWindowsEdge: boolean; files: [string, string] }
 interface Window { width: number; height: number; clips: { clip: string; stills: Still[] }[] }
 interface Sheet { file: string; bytes: number; percent: number; holds: [string, string, string[]][] }
-interface Rec { was: string; stillsBy: string; clipsOf: string; cured: string[]; windows: Record<string, Window>; sheets: Sheet[] }
+interface CutOff { window: string; key: string; say: string }
+interface Rec { was: string; stillsBy: string; clipsOf: string; cured: string[]; cutOff?: CutOff[]; windows: Record<string, Window>; sheets: Sheet[] }
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(DIR, name), 'utf8')) as T;
-const said = read<{ clips: Clip[] }>('open-stills.json');
+const said = read<{ clips: Clip[]; cutOff?: CutOff[] }>('open-stills.json');
 const look = read<{ was: string; clips: Clip[] }>('look-stills.json');
 const index = read<{ keys: Record<string, unknown> }>(join('keys', 'index.json'));
 const script = readFileSync(join(DIR, 'open-stills.mjs'), 'utf8');
@@ -64,6 +65,14 @@ describe('Castellan Vane, the thrust\'s open recovery of Phase III in the game\'
     expect(/ROUND_S = [0-9]/.test(script)).toBe(false);
     expect(/const ROUND_S = [0-9.]+;/.test(readFileSync(join(ROOT, 'src', 'world', 'bodies', 'dev', 'dev.ts'), 'utf8'))).toBe(true);
     expect(clearL()).toBeGreaterThan(0);
+  });
+
+  it('the floor under his feet that a whole still keeps inside the window is the sheet\'s own floor under a cell', () => {
+    const sheet = readFileSync(join(DIR, 'look-stills-sheet.py'), 'utf8');
+    const ofScript = (/const BELOW_L = ([0-9.]+);/.exec(script) ?? [])[1];
+    const ofSheet = (/^BELOW_L = ([0-9.]+)/m.exec(sheet) ?? [])[1];
+    expect(ofScript).toBeDefined();
+    expect(ofScript).toBe(ofSheet);
   });
 
   it('the two records together hold the four judged windows, each once, and no other', () => {
@@ -115,8 +124,21 @@ describe.each(RECORDS)('Castellan Vane, the thrust\'s open recovery of Phase III
     for (const [w, s] of stills(record())) expect(s.riderOffL, `${w}: ${s.key}`).toBeGreaterThanOrEqual(clearL());
   });
 
-  it('his whole figure stands inside the window in every still: no cell meets the window\'s edge', () => {
-    for (const [w, s] of stills(record())) expect(s.cellMeetsTheWindowsEdge, `${w}: ${s.key}`).toBe(false);
+  it('the key stands whole inside the window in every still, and no cell meets the window\'s edge but a guard\'s that the clip\'s file names cut off there', () => {
+    const r = record();
+    const c = said.clips[0]!;
+    const named = (said.cutOff ?? []).filter((x) => Object.keys(r.windows).includes(x.window));
+    // a record laid before the clip's file held the list names none
+    expect(r.cutOff ?? []).toEqual(named);
+    for (const x of named) { expect(x.key, x.window).toBe(c.guard); expect(x.say.length, x.window).toBeGreaterThan(0); }
+    for (const [w, s] of stills(r)) {
+      if (s.key !== c.guard) expect(s.cellMeetsTheWindowsEdge, `${w}: ${s.key}`).toBe(false);
+      expect(s.cellMeetsTheWindowsEdge, `${w}: ${s.key}`).toBe(named.some((x) => x.window === w && x.key === s.key));
+    }
+  });
+
+  it('a window the clip\'s file names as cutting a still off is one of the four judged windows', () => {
+    for (const x of said.cutOff ?? []) expect(judged(), x.key).toContain(x.window);
   });
 
   it('every still stands on a sheet at 100 percent and on a sheet at 300, and no sheet is over the proofs\' limit', () => {

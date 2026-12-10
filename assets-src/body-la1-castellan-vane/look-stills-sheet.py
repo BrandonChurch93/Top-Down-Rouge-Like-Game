@@ -201,6 +201,12 @@ def main(which='look'):
     for c in covered:
         if c['window'] not in WIN or c['clip'] not in [x['name'] for x in clipset['clips']]: stop(f"`covered` names {c['window']}, {c['clip']}")
     record['covered'] = covered
+    # a set of the open recovery: the stills the clips' file names as cut off by the window's edge, those of this set's windows
+    every_window = {w for t in SETS.values() for w in t.get('windows', WINDOWS)}
+    for c in clipset.get('cutOff', []):
+        if c['window'] not in every_window or c['key'] not in [k for x in clipset['clips'] for k in [x['guard']] + x['keys']]: stop(f"`cutOff` names {c['window']}, {c['key']}")
+    cut_off = [c for c in clipset.get('cutOff', []) if c['window'] in WIN] if gasp else []
+    if gasp: record['cutOff'] = cut_off
     per_window = {}
     for window, wword in WIN.items():
         rides = {}
@@ -257,6 +263,12 @@ def main(which='look'):
                 cells['was'].append(ca); cells['cut'].append(cc)
                 facts.append(dict(key=n, cured=n in cut_keys, flash=x['at']['flash'], **({'riderOffL': x['riderOffL']} if gasp else {}), tick=x['tick'], keyFirstTick=x['keyFirstTick'], ticksPassedForAFlash=x['tick'] - x['keyFirstTick'], feetPx=[round(px, 2), round(py, 2)], pxPerL=round(per, 3), zoom=x['at'].get('zoom'), facing=face,
                                   state=x['at']['state'], cell=list(rect), cellMeetsTheWindowsEdge=clipped, pxOfTheCellThatDiffer=in_cell, pxOfTheCell=int(cell_apart.size), pxOutsideTheCellThatDiffer=outside, mostLevelsApart=most, files=[x['file'], y['file']]))
+            if gasp:
+                # no cell meets the window's edge but one the clips' file names, each it names does, and none is a cured key
+                for t in facts:
+                    named_cut = any(c['window'] == window and c['key'] == t['key'] for c in cut_off)
+                    if t['cellMeetsTheWindowsEdge'] and t['cured']: stop(f"{window} {t['key']}: the cured key's cell meets the window's edge")
+                    if t['cellMeetsTheWindowsEdge'] != named_cut: stop(f"{window} {t['key']}: its cell {'meets' if t['cellMeetsTheWindowsEdge'] else 'does not meet'} the window's edge and {the['clips']} says otherwise (`cutOff`)")
             clips.append((clip, keys, cells, facts))
         record['notStilled'][window] = lacking
         per_window[window] = dict(word=wword, a=a, clips=clips, lacking=lacking, W=a['stills'][0]['width'], H=a['stills'][0]['height'])
@@ -302,7 +314,7 @@ def main(which='look'):
     def blocks_of(group, times):
         bl = []
         for wword, (clip, keys, cells, facts) in group:
-            names = ', '.join(word(k) for k in keys) + ''.join('. ' + c['say'] for c in covered if WIN[c['window']] == wword and c['clip'] == clip['name'])
+            names = ', '.join(word(k) for k in keys) + ''.join('. ' + c['say'] for c in covered if WIN[c['window']] == wword and c['clip'] == clip['name']) + ''.join('. ' + c['say'] for c in cut_off if WIN[c['window']] == wword and c['key'] in keys)
             smooth = ', no smoothing' if times > 1 else ''
             bl.append((f"{cap(wword)}: {clip['name']}, {'AS THEY WERE' if which == 'look' else 'AS IT WAS'}, {times * 100} percent{smooth}: {names}", strip(cells['was'], times)))
             bl.append((f"{cap(wword)}: {clip['name']}, AS CUT, {times * 100} percent{smooth}: {names}", strip(cells['cut'], times)))

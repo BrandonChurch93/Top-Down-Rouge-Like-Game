@@ -1,5 +1,9 @@
 {
  "say": "THE GATE THRUST'S OPEN RECOVERY OF PHASE III (the gasp, the mapper's rows O1650 (1) and (2)), STILLED IN THE GAME BESIDE THE GUARD OF ITS PHASE, AS IT WAS AND AS CUT (the lead, Dec 10, 2026, 9:50 AM MT: `the still of the open recovery`). No take, nothing cut by this file. look-stills.json names this key under `maybe` and clip-stills.mjs never met it: the game lays it only where the thrust stands in the last slot of his loop as the fallback for a Last Gate that has no run, which is where he stands at the ring's wall with the rider beyond him. open-stills.mjs steers the page's rider to that wall by the page's own two ways of riding and stills the key there; look-stills-sheet.py open rides it twice, on the folder as `was` of look-stills.json holds it and as the head holds it, and lays the sheet.",
+ "sayOfCutOff": "A still the window's edge cuts off, named here so that the sheet's script stops where a cell meets the window's edge and this file does not name it, and where it names one that stands whole. SEEN ON THE RIDES (Dec 10, 2026): in the sideways phone the view follows the page's rider, who rides off from the wall while the open recovery plays; at the guard's every tick his feet lie under the window's bottom edge (open-stills.mjs looks for a tick of the guard at which he stands whole and found none).",
+ "cutOff": [
+  {"window": "phoneSideways", "key": "p3-guard-1", "say": "THE GUARD IS CUT OFF AT HIS SHINS BY THE WINDOW'S BOTTOM EDGE in both rows: the view follows the rider, who rides off from the wall while the open recovery plays. The key itself stands whole"}
+ ],
  "clips": [
   {"name": "Phase III, the thrust's open recovery", "guard": "p3-guard-1", "card": "p3-v2-", "keys": ["p3-v2-recopen-1"]}
  ]
