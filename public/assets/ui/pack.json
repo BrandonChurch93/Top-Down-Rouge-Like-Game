@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "1a633f81d01397da553b9ee149cb4b6e1598a6e8260867e8ae8d08945c69c461"
+    "assets-src/ui-kit/kit.json": "d180951e2fd982f0a510c38aca826bf385eae6092170bdd621757ea0203fc7a1"
   },
   "originals": {
     "assets-src/rider/original/t11_title.png": "ec2162b62a26f8ee2a5ef0573abb0a9af2f8362180a3b42819146f1375a89e06",
@@ -962,8 +962,8 @@
     },
     {
       "file": "kit/icon.land_badge.glaive.webp",
-      "bytes": 7454,
-      "sha256": "62c55aa4ae0e99d9cc9c705ee3d47ede297b970f48136cef87e16cee6bdfc84b",
+      "bytes": 7404,
+      "sha256": "1ad71f9157ddf167c038478b31db5131c7c157c7786b2c00a530e7bdbe62aeb7",
       "hold": "menus"
     },
     {
@@ -1616,8 +1616,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 372444,
-      "sha256": "e318cab77aaa8e3ace9ea7f1e90183b232bd8a59637493076a395d2d8a0c6817"
+      "bytes": 372946,
+      "sha256": "207064de9c0cbe01de7323dfa133219a9f62fb34745e8a14baefce2eed8a541a"
     },
     {
       "file": "kit/ribbon.card.png",
