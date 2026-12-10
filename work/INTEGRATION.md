@@ -2779,3 +2779,12 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THE TEST: 5 tests. RED FIRST on `6ccfe95a`: 3 failed of 5.
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 124 files, 931 passed (9:26:39 to 9:26:58 PM MT); the filtered tsc: no error.
 - NOT HELD here: that the scene sets the bit so (its tests); the bit on the thaw's item and a held body's (not written by the scene yet).
+
+### The first level of each land after the first, ridden whole by the fighter (`tests/sim/integration/land-2-ride.test.ts` to `land-8-ride.test.ts`, `level-ride.ts`; Dec 9, 2026, 10:20 PM MT; rule 24 (6), by my own choice, under row O1991)
+
+- WHY: `level-ride.ts` named it NOT HELD: "any land but the first". The lands after the first were ridden by throwaway probes alone, which hold nothing. The level a player meets when he has taken a land is the next land's first.
+- WHAT IS WRITTEN: `levelRide(place, landPlace)` of `level-ride.ts` takes the land's place in the data's list of lands too (the first land where none is given, so the nine files of the first land stand as they stood); seven files, one a land, each one ride of the land's first level. The ride and the four clauses are those of the first land's files: the bed's fighter, the bed's first seed, kept alive, no first run, a view of 1 by name; a Clear before the cap, every fight of the level's row begun and ended as the lead ruled on Dec 7, the chests, no fault of the bed's guards at any tick.
+- GREEN (MEASURED, dk-pair, niced, one file at a time, beside a throwaway sweep of mine in the other clone; 10:04:10 to 10:17:36 PM MT, exit 0): 7 files, 28 tests passed. Each ride ended by a Clear with both fights of its row killed and no fault: LA2.1 40,453 steps, LA3.1 39,952, LA4.1 40,501, LA5.1 40,825, LA6.1 39,456, LA7.1 41,205, LA8.1 42,163, each of a cap of 72,000.
+- RED BY THROWAWAY (MEASURED, 10:17:52 to 10:19:18 PM MT, the cap of one length in place of two, put back at once): `land-2-ride.test.ts` 2 failed of 4 (the Clear before the cap, the fights).
+- THE COST: one ride a file, about two minutes each on this machine; seven files more in the whole list.
+- NOT HELD: a level after the first of a land after the first; the second seed; a ride not kept alive; the data's own start of the view. A throwaway sweep of all ten levels of each land with the fighter on this head is said below when it has ended.
