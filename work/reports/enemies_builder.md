@@ -1,5 +1,113 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## en22: an elite felled by anything but the rider leaves none of its reward (row O2509)
+
+Dec 10, 2026, 12:44 AM MT (clock read).
+
+ONE code sha: 57f713f7cb32b424e84e7962887ca88700986085 (agent/enemies-elite-felled), over b1c4043b (the four-row head, taken by the lead at
+10:12 PM MT Dec 9; it stands unmoved on agent/enemies-runner).
+
+THE RULING (the lead's en22, Dec 9, 8:59 PM MT, STATED): "THE ELITES DIFFERENCE: YES, by
+game-plan/ENEMIES-elites.md l.21 (Only an actual rider kill drops the elites reward): an elite felled by
+anything but the rider leaves none of the chest, the elite experience and the pouch gold. A failing test
+first, ONE sha, a row to the keeper."
+
+WHAT IT HOLDS, a row a line:
+- 096bf322 the failing test first: tests/sim/enemies/elite-felled.test.ts (11 tests; LIMIT_MS 60,000 named;
+  the bed at a view of one by name). MEASURED without the cure: 3 failed (the named elite and the two elites
+  of the first Ride, each felled by a Sapper's blast, left their drop of the field), 8 passed.
+- bf076112 the cure: src/sim/enemies/index.ts, `fall` (the end of a body that is no kill of the rider's:
+  Host.hurt with a death, Host.perish). For an elite neither `field.drop` (its elite gem and its pouch) nor
+  `chests.drop` is asked. A body of the waves leaves its ordinary drop with no credit, as before (the pick of
+  en21, which the lead let stand in en22). The PICK comment of `fall` is reworded: the count stays 223 in 29
+  files.
+- 57f713f7 Land 2's test, by its owner's named yes (the elites' builder's mail of 12:26 AM MT Dec 10, the ONE
+  file lent for these lines only): tests/lands/la2/level-3-ride.test.ts, the call `brambleCutoff(THIRD)` and
+  its import out, a comment in their place. No expected fail and no row of the kept list: his reading, "a
+  ride that a ruled cure moved and that draws no card holds nothing of the card". The card stays held on
+  levels 5 and 7. No src line differs between bf076112 and 57f713f7.
+
+MEASURED alone on 57f713f7cb32b424e84e7962887ca88700986085, Dec 10, 12:27:54 to 12:43:55 AM MT (script
+/tmp/zz126/measure22.sh, prefix v; every TREE line is that sha): tsc exit 0; tests/lands with
+tests/tools/skips.test.ts: 31 files passed, 241 passed, 0 failed, 1 expected fail (Land 2's D8);
+elite-felled and wiring: 2 files, 22 passed; build exit 0 (29.41 s); skips PASS, 140 rows.
+NOT RUN on 57f713f7 itself: the own tests at both views and every other list below. They are MEASURED on
+bf076112, which differs from 57f713f7 in that one test file of Land 2 and in nothing else.
+
+MY READING, inside my piece: "anything but the rider" is every call of `fall`, so both a death by another
+body's blast (Host.hurt, src/sim/enemies/sapper.ts l.93) and a death at a body's own blast (Host.perish,
+sapper.ts l.214). No elite carries the Sapper's card today by the data, so the second is a guard, not a
+case seen.
+
+WHAT A PLAYER SEES: an elite that dies in a Sapper's blast (or any blast that is not the knight's) falls
+with its death played as before, and leaves nothing on the ground: no chest, no elite gem, no pouch of
+gold. It is no kill of the run's count. A body of the waves so felled still leaves its gem and its coin.
+An elite the knight kills leaves all three as before.
+
+MEASURED, whole and alone on bf07611213c51add49dcac215afab33fc5b8b96d, Dec 9, 10:12:15 PM to 11:52:21 PM MT
+(nothing beside it on this machine; every TREE line is that sha; script /tmp/zz126/measure21.sh, prefix u):
+- tsc: exit 0.
+- own tests (tests/sim/enemies, tests/sim/director): at the view 0.75: 248 files, 6,446 passed, 0 failed,
+  2 skipped, 1 todo; at the view 1.00: 248 files, 6,444 passed, 0 failed, 2 skipped, 1 todo.
+- build: exit 0 (built in 30.39 s).
+- others (7 files): 204 passed. clear (33 files): 425 passed, 1 skipped. marks (238 files): 3,913 passed.
+  readers (7 files): 91 passed. boss (16 files, 1 skipped): 386 passed, 3 skipped, 2 todo. guards
+  (33 files): 599 passed, 8 skipped, 2 todo. skips: PASS, 140 rows.
+- tests/lands with tests/tools/skips.test.ts: 31 files, 30 passed, 1 FAILED; 241 passed, 1 failed, 1 expected
+  fail (Land 2's D8). The red, word for word: tests/lands/la2/level-3-ride.test.ts, "the plan against the
+  fighter's ride of level 3 of the land: the Reliquary Hart's Bramble Cutoff > every disc of the wall ...":
+  "AssertionError: the Hart linked a wall on this ride: expected 0 to be greater than 0" (signs.ts l.132).
+- tests/sim/integration whole (a step new in this measure): 94 files, 93 passed, 1 FAILED; 1,124 passed,
+  3 failed, 38 skipped, 4 todo. The red: tests/sim/integration/run-clear.test.ts (below).
+- stored rides: 0 of 21 (refused by the data set, 0147251e... against 1a474400..., as on c4951901).
+- ride tests (48 files): 6 failed, 41 passed, 1 skipped; 46 failed tests, the same 46 as on c4951901
+  (players-ride 30, ride-list 6, words-made 6, hand-pictures-played 2, numbers-cut 1, courtier-ride 1).
+
+THE RED OF LAND 2'S LEVEL 3, READ TO ITS CAUSE (each run alone):
+- green on c4951901 (the measure of 8:50 to 10:05 PM); red on bf076112 in the whole measure and again alone
+  (12:23:45 to 12:25:24 AM MT Dec 10).
+- MEASURED by a probe line in `fall` (untracked, taken out again): on the fighter's ride of LA2.3 one elite
+  (enemy_la2_briar_thrall, id 352) is felled by another body's blast. On c4951901 the ride had 7 chests
+  dropped, 7 opened, the Hart killed on tick 41078; on bf076112 6 and 6, the Hart killed on 41144; 3 fights
+  begun and killed, the end clear, faults 0 on both. The moved ride draws no Bramble Cutoff, and the test
+  asks one of this ride. Levels 5 and 7 draw it still (1 wall, 3 discs each, green).
+- So the red is the ruled change showing on a ride, and the test is Land 2's: asked of the elites' builder
+  at 12:26 AM MT with my pick; his yes came at 12:26 AM; mended in 57f713f7, green there (above).
+
+A RED I HAD NOT MEASURED BEFORE: tests/sim/integration/run-clear.test.ts (the bed's one ride that ends by a
+Clear, seed 20261204), 3 failed of 19: "expected 'death' to be 'clear'", "expected 1 to be 2", "expected 0
+to be greater than 0". It is NOT of this cure:
+- MEASURED by a bisect over the first parents of 28978bd8 from main 988badfc, each run alone, 12:00 to
+  12:22 AM MT Dec 10: green on 988badfc and 0785a1c1; FIRST RED 3ad9e850 (the director: the first held elite
+  returns elite_return_gap_s after a middle boss ends, the lead's ruling en5); red on 5d114dd9, 4372cf0b,
+  faa6130e, 28978bd8, and on c4951901 (11:52 to 11:56 PM) and bf076112.
+- On bf076112 the gatherer dies on tick 56464 in the second fight (begun 48366; the first ended 30186), hit
+  by Quake Stomp 6, Breaker Charge 2, Giant Hook 1; elites arrived 5.
+- MY MISS: the file was in none of the lists of my measures from en5 on, so every hand-in since then said
+  nothing of it. The step `integ` (tests/sim/integration whole) is in my measure from now on.
+- I told the contract's builder (12:26 AM) and the landing builder. A SLIP OF MINE: the line to the landing
+  builder was stamped 12:29 AM with no clock read; by the clock it went between 12:25:46 and 12:27:54 AM.
+- IT IS CURED ALREADY, NOT BY ME (both STATED to me, not measured by me): the contract's builder's d10454ab
+  (row O2413, in B2) names the seed 20261237 with room asked; my heads do not hold it, so my tree rides the
+  old file. The landing builder (12:34 AM): green at the join of B2, head 362696a0 of trial/t62c, 16 passed,
+  4 skipped of 20. The contract's builder (12:35 AM): green on a throwaway join of his 9ebb8d3f with
+  eae692ca, and with bf076112 under it too, 16 passed, 4 skipped each. Nothing is owed by me.
+
+NOT RUN: the rest of tests/ (tests/sim/weapons, tests/sim/rider, tests/sim/cards, tests/ui, tests/scenes,
+tests/world beyond the lists above, tests/data beyond the two files, tests/app beyond one file); `npm test`
+whole; the heads of Lands 1, 4 and 5 (not under this sha).
+
+MANIFEST: src/data/MANIFEST.json does not move against b1c4043b. No stored ride is stored by me; the 21 and
+the courtier's are refused or red already and are recorded anew after the join by the capture builder. A
+live ride in which an elite falls to a blast moves from that tick on (LA2.3's fighter is one, MEASURED).
+
+FOR THE KEEPER'S QUESTION (can a first ride of Land 1 fell an elite so): STATED, not measured: yes by the
+rules, where a Siege Sapper's blast reaches an elite that has less health left than the blast deals
+(sapper.ts l.93 hurts every body in the zone). Not seen by me on a ride of Land 1; the bed's ride of seed
+20261204 shows none ("enemyKilled without credit 0"). Seen on Land 2, level 3.
+
+PICKS: 223 in 29 files (none new; one reworded, src/sim/enemies/index.ts, `fall`).
+
 ## Dec 9, 2026, 10:08 PM MT: FOUR ROWS IN ONE HEAD (O2466 Land 2's D9, O2428 Land 8's D7, O2450, O2421), code sha c495190173a24e564c309aa3015dbb8f8317601f
 
 Branch agent/enemies-runner, made from the level-4 record 28978bd8 (code 807f9be3), with Land 2's ONE head
