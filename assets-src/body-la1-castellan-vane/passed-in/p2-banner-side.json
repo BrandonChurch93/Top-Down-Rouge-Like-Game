@@ -1,0 +1,59 @@
+{
+ "file": "passed-in/p2-banner-side.png",
+ "from": "references/approved/Dusk Knight - Approved - EN6 - Borderland Keep lord Castellan Vane three phases - 1672x941.png",
+ "figure": 1,
+ "approvedBox": [
+  437,
+  253,
+  1045,
+  878
+ ],
+ "scale": 0.5932951289398282,
+ "boxes": [
+  [
+   156,
+   203,
+   259,
+   463
+  ],
+  [
+   572,
+   184,
+   296,
+   482
+  ],
+  [
+   1024,
+   23,
+   411,
+   643
+  ],
+  [
+   1592,
+   21,
+   424,
+   645
+  ]
+ ],
+ "keysFactor": 0.68,
+ "figures": [
+  {
+   "key": "p2-v6-tell-1",
+   "sha256": "5aee657cdf003ec7977c85cb2c8d501530e884872e7d426d4c476cca4c6ba5f7"
+  },
+  {
+   "key": "p2-v6-tell-2",
+   "sha256": "e9ed33a3534b6c8a96cf065ae04e304ecf3f6c7883274fd829d9b2d1a051a87e"
+  },
+  {
+   "key": "p2-v6-strike-1",
+   "sha256": "88a7fe653f67826835ff66794526ca0c333903c4e2eb2045a68fc53d9cf25240"
+  },
+  {
+   "key": "p2-v6-tell-4",
+   "sha256": "956a5ea4610366893869ed21162c3101be0f8c4491d638a66bad5484abae653e"
+  }
+ ],
+ "sha256": "fd817f209052535d2836ac15208f7100621e62de87f218173a24bf74bddfb8d9",
+ "say": "made by head-row.py from his cut keys; `scale` is the canvas's factor over the approved picture times keysFactor"
+}

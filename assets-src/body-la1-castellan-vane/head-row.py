@@ -68,10 +68,10 @@ HEADS = dict(RR.HEADS, **{
                                                   (1090, 578), (1098, 592), (1106, 608), (1112, 622), (1116, 630), (1111, 638), (1113, 648), (1109, 662), (1105, 674),
                                                   (1099, 686), (1088, 693), (1074, 686), (1066, 676), (1058, 666), (1046, 658), (1038, 650)]},
 })
-ROW_F = {'p2-heads': 0.68, 'p2-strike-2nd': 0.68}                              # PICK: the keys' factor on a row that rest-row.py's F does not fit
+ROW_F = {'p2-heads': 0.68, 'p2-strike-2nd': 0.68, 'p2-banner-side': 0.68}                              # PICK: the keys' factor on a row that rest-row.py's F does not fit
 # the old head is taken off WHOLE, also under the laid one: a helm's outline is looser than hair's, and the old helm showed through inside it
 WHOLE_OFF = {'p2-heads', 'p2-tell-2nd'}
-ROW_LIKE = {'p2-heads': 'passed-in/p2-four.json', 'p2-tell-2nd': 'passed-in/p2-four.json', 'p2-strike-2nd': 'passed-in/p2-four.json'}       # Phase II's row of rows.py: the approved picture and his box in it
+ROW_LIKE = {'p2-heads': 'passed-in/p2-four.json', 'p2-tell-2nd': 'passed-in/p2-four.json', 'p2-strike-2nd': 'passed-in/p2-four.json', 'p2-banner-side': 'passed-in/p2-four.json'}       # Phase II's row of rows.py: the approved picture and his box in it
 ROWS = {        # PICK: `at`, the laid head's size over the walk's; of an `own` head, its size over what it was
     'p3-thrust-tell': [('key', 'p3-move-1'), ('laid', 'p3-v2-tell-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-tell-2', 'p3-move-2', 0.87), ('key', 'p3-v2-tell-3')],
     # the thrust's open recovery, asked twice in one take (the head of each walk key laid on), as the rest's third row did: the better of the two is the key
@@ -88,6 +88,11 @@ ROWS = {        # PICK: `at`, the laid head's size over the walk's; of an `own` 
     # the banner's strike came from the first take at the bound's lower edge (its own head made 1.10 times larger and kept so: 20.8 px by the old box carried,
     # under 20.6 by my eye on the new key): asked again alone, twice in one take, its own head made larger toward the walk's middle
     'p2-strike-2nd': [('key', 'p2-move-1'), ('own', 'p2-v6-strike-1', 1.15), ('own', 'p2-v6-strike-1', 1.12), ('key', 'p2-move-2')],
+    # THE BANNER'S TWO MIRRORED KEYS ASKED ANEW WITH THEIR FACE AND THEIR LIGHT TURNED BACK (rows O1670, O1702 and O1653 (2) of the list; the lead's kp21 of Dec 10,
+    # 2026, 4:45 AM MT; the cure this recipe named on Dec 5: `tell 2 and the strike asked anew with tell 4 passed in beside them, the halberd on our right`). The
+    # two keys go in AS THEY LIE, mirrored by the cut (the halberd on our right, the banner on our left, as the tool is to keep them), between the clip's tell 1
+    # and tell 4, which the mirror did not touch: the two yardsticks, and the face and the light the two in the middle are asked to take. No head is laid by code.
+    'p2-banner-side': [('key', 'p2-v6-tell-1'), ('key', 'p2-v6-tell-2'), ('key', 'p2-v6-strike-1'), ('key', 'p2-v6-tell-4')],
 }
 LIKE = RR.LIKE
 

@@ -893,6 +893,50 @@ P2_STRIKE_MEND = swapped(P2_HEADS_MEND, [
 TAKES['t3_p2heads.png'] = 'passed-in/p2-strike-2nd.png'
 WHOLE['t3_p2heads.png'] = P2_STRIKE_MEND
 
+# THE BANNER'S TWO MIRRORED KEYS ASKED ANEW, THEIR FACE AND THEIR LIGHT TURNED BACK (rows O1670, O1702 and O1653 (2) of the list; the lead's kp21 of Dec 10, 2026,
+# 4:45 AM MT; the cure named in RECIPE.md on Dec 5: `tell 2 and the strike asked anew with tell 4 passed in beside them, the halberd on our right`). The row is
+# head-row.py's `p2-banner-side`: the clip's tell 1, tell 2 and the strike as they lie mirrored by the cut, tell 4. New words: the two in the middle keep their
+# pose, their halberd and their banner where they are and take the turn of the head, the helm's size and the light of the two at the ends.
+P2_BANNER_SIDE = (
+    "Image 1 is a sprite sheet on a transparent background that shows the same man four times in one row, all four drawn at one scale: a grizzled knight in battered "
+    "blue-grey steel plate armour trimmed with brass over chain mail. He wears an open-faced half helmet of blue-grey steel with brass edges, a brass band over its "
+    "crown, a small round brass ring at the ear and a short tuft of black horsehair at the back of the crown; his lean lined face and short grey beard are bare under "
+    "the helmet's brow. He has brass-edged shoulder plates, mail sleeves, a short tattered dark-blue cloak torn off at his hips, a blue tabard with a ragged pale hem "
+    "down his front, steel gauntlets, leg plates and boots. In every figure a tall halberd stands planted upright on the ground at the right side of the figure, held "
+    "in the hand on the right side of the picture, and a ragged blue banner with a white castle tower on a short pole is at the left side of the figure. In FIGURE 1, "
+    "the leftmost, he stands with the banner pole slung on his back. In FIGURE 2 his arm on the left side of the picture reaches up over his shoulder and draws the "
+    "banner pole off his back. In FIGURE 3 that arm is thrust high and holds the banner aloft, his head thrown back and his mouth wide open in a shout. In FIGURE 4, "
+    "the rightmost, he holds the banner aloft in the same way, shouting.\n\n"
+    "FIGURES 1 AND 4 ARE RIGHT. In them his head is turned toward the RIGHT side of the picture in three-quarter view: his nose and his beard point to the right, the "
+    "black tuft of horsehair sits at the back of the helmet on the LEFT, and the light falls on him from the upper LEFT, so the bright sides of the helmet, the "
+    "shoulder plates and the breastplate are on the left and the shaded sides on the right.\n\n"
+    "FIGURES 2 AND 3 ARE WRONG IN THREE THINGS, AND ONLY THESE THREE ARE MENDED. First, the head is turned the wrong way: it looks toward the left of the picture, "
+    "with the tuft on the right. Second, the light falls from the upper right. Third, the steel is painted paler and bluer than in figures 1 and 4, and a leather "
+    "strap runs across the chest that figures 1 and 4 do not have.\n\n"
+    "Redraw this sheet with exactly four figures in one row, each in the place where it stands in image 1, with clear empty space between them.\n\n"
+    "FIGURES 1 AND 4 STAY EXACTLY AS THEY ARE IN IMAGE 1: the same place, the same size, the same pose, nothing changed.\n\n"
+    "FIGURES 2 AND 3: THE HEAD IS TURNED TOWARD THE RIGHT SIDE OF THE PICTURE, in the same three-quarter view as the head of figure 4: his nose and his beard point "
+    "to the right, his eyes look to the right, the black tuft sits at the back of the helmet on the LEFT. In figure 2 the head is held up, looking ahead and a little "
+    "upward to the right, the mouth a little open. In figure 3 the head is thrown back, looking up to the right, the mouth wide open in a shout, as in figure 4. Do "
+    "not turn any face toward the viewer. THE HELMETED HEAD IS EXACTLY AS LARGE AS THE HEAD OF FIGURE 4: the same helmet at the same size, as broad and as tall, no "
+    "smaller and no larger, and it sits on the neck where the head sits now. THE LIGHT FALLS FROM THE UPPER LEFT as in figures 1 and 4: the bright sides of the "
+    "helmet, the shoulder plates, the breastplate and the leg plates are on the left, the shaded sides on the right. THE STEEL HAS THE SAME DARK BATTERED BLUE-GREY "
+    "AS IN FIGURES 1 AND 4, no paler and no bluer; the tabard is the same blue with the same ragged pale hem; no strap crosses the chest. THE HEAD IS PAINTED AS "
+    "SHARP AS THE HEAD OF FIGURE 4 AND IN THE SAME HAND: the same thin dark outline round the helmet, the brow, the nose and the beard; the same hard small brush "
+    "strokes in the steel, the brass, the lean lined face and the short grey beard; nothing soft, nothing blurred.\n\n"
+    "EVERYTHING ELSE OF FIGURES 2 AND 3 STAYS EXACTLY AS IT IS IN IMAGE 1: the same place, the same height from the top of the helmet to the boots, the shoulders at "
+    "the same height and as broad, the same stance with the boots where they are, the same arms and hands in the same places, THE HALBERD PLANTED UPRIGHT AT THE "
+    "RIGHT SIDE OF THE FIGURE in the hand on the right, at the same place, as long as it is, its blade at the top turned the same way; THE BANNER AND ITS POLE AT THE "
+    "LEFT SIDE OF THE FIGURE where they are, the same size, the banner flying toward the left. Do not swap the halberd and the banner. Do not mirror the figure. Only "
+    "one halberd and only one banner in each figure. He is a tall, heavy man: his shoulders are broad and his head is small on them, just as in figure 4.\n\n"
+    "Keep the hand-painted medieval fantasy game-sprite style of image 1 exactly: the same dark outline, the same chunky painterly brush texture, the same battered "
+    "blue steel and brass, the same colours. Nothing is cut off by the picture's edge, and no figure touches another.\n\n"
+    "Fully transparent background. No ground, no floor, no cast shadow, no dust, no sparks, no motion lines, no speed streaks, no swing trail, no glow, no sparkle stars, "
+    "no breath cloud, no blood, no text, no letters, no numbers, no labels, no frames, no borders.\n\n"
+    "COLOUR RULE: no magenta, pink, rose or crimson anywhere; warm glints are amber, orange or gold.")
+TAKES['t1_p2bannerside.png'] = 'passed-in/p2-banner-side.png'
+WHOLE['t1_p2bannerside.png'] = P2_BANNER_SIDE
+
 
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
