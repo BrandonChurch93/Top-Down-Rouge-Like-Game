@@ -10,15 +10,15 @@
 // HIS WAY where the test gives none for a step: while a mark of the Breaker's stands he rides out of it by
 // the shortest of sixteen ways if he stands in it, and waits clear of it until it is spent; with none he
 // stands where he is. He reads a mark as a player does: a lane is its card's rectangle; a Quake is left by
-// its gap alone (ENEMIES-bosses.md l.280 "the gap is the way out", l.284 "ride round the Ogre to the gap");
-// no place in the Breaker's body or beyond the ring's wall is a way out.
+// its gap alone (ENEMIES-bosses.md l.280 "the gap is the way out", l.284 "ride round the Ogre to the gap"),
+// never by a hole of its band; no place in the Breaker's body or beyond the ring's wall is a way out.
 //
 // No number of the game is typed: the body and the lengths are read by name.
 import { levels } from '../../../src/data/index';
 import { bossOwn } from '../../../src/sim/boss/index';
 import type { BossOwn } from '../../../src/sim/boss/index';
 import { laneAway, laneOfMark } from '../../../src/sim/boss/lane';
-import { STEER_GRID, ticksOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, ticksOf, wholeOf } from '../../../src/sim/contract/index';
 import type { BossFight, Ctx, Enemy, Hazard, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { EveryTickRider, data, start } from '../integration/bed';
@@ -172,8 +172,11 @@ export function rideFight(where: Where, seed: number, loops: number, each: (step
       return !marks.some((h) => {
         const lane = laneOfMark(h);
         if (lane !== null) return laneAway(lane, q.x, q.y) < body;
-        if (h.mark?.kind === 'ticks' && h.shape.kind === 'sector') {
-          const s = h.shape;
+        // A band's hole is no way of this file's (the contract's 3C: the hole filled, by name): the knight
+        // who is to stand in one is steered there by his test.
+        const whole = wholeOf(h.shape);
+        if (h.mark?.kind === 'ticks' && whole.kind === 'sector') {
+          const s = whole;
           const from = Math.hypot(q.x - s.x, q.y - s.y);
           if (!(from > body)) return true;
           let off = (Math.atan2(q.y - s.y, q.x - s.x) - s.dir) % (2 * Math.PI);
