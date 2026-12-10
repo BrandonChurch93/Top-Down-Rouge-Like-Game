@@ -28,8 +28,10 @@
 //  - THE ONE WHO RETURNS rides straight at the place one body of his beyond the seam's middle until his
 //    whole body lies beyond the seam's line (l.34 "turn on clear ground"), then turns and rides straight
 //    at the place one body of his on the side he came from, until the seam says the return or is gone;
-//  - THE ONE WHO TURNS AT THE LINE rides the same way out and turns on the step the seam says he crossed
-//    ('crossed'), his body still on the line: the least ride the rule can count;
+//  - THE ONE WHO TURNS AT THE LINE rides the same way out and turns on the step his own place has passed
+//    the seam's line, his body still on it, and rides back: the ride the rule counted until the lead's
+//    ruling of Dec 10, 2026, 3:22 AM MT (bb25: "a crossing counts only once his whole body is beyond the
+//    line (his place one rider body radius past it)"; "a turn on the very step shows a player no crossing");
 //  - THE ONE WHO CROSSES ONCE rides the same way out, and stands there;
 //  - THE ONE WHO STANDS does not move for a seam.
 // So the return is the cause of the opening.
@@ -39,10 +41,10 @@
 // returns comes back through EVERY seam offered him before its fill ends (l.35), and the Sentinel stands
 // open in the graft's pose for `sentinel.graft.open_s` a return; the one who crosses once and the one who
 // stands never have that pose. PRINTED, read and not held (`READING ...`): the seams by loop, the ticks to
-// each crossing and the fill's, the Quake Stomps whose recovery ended with no seam and where he stood then,
-// the steps a mark stood through a fill, the hits in and out of the fills; and ALL that the one who turns
-// at the line comes to (of him only what is held of every knight is held: whether so short a ride should
-// earn the opening is the card's to say, and this file does not fix it either way). NOT HELD here: `open_bonus_boss` on the blows landed in the hold (no blow is struck by this
+// each crossing and the fill's, how far past the line his place came, the Quake Stomps whose recovery ended
+// with no seam and where he stood then, the steps a mark stood through a fill, the hits in and out of the
+// fills. HELD of the one who turns at the line: his place passes the line in every fill and never by his
+// body, no seam says a crossing of his, and the Sentinel never stands in the graft's pose. NOT HELD here: `open_bonus_boss` on the blows landed in the hold (no blow is struck by this
 // knight's hand: the fixture's file holds it).
 //
 // No number of the game is typed: the opening is read by name; the seam is read off the fight's ground.
@@ -100,6 +102,8 @@ interface Fill {
   /** The ticks from the lock to the seam's word of the first crossing and of the return; -1: never said. */
   crossedAt: number;
   returnedAt: number;
+  /** How far past the seam's line his own place came in the fill, at the farthest, in L. */
+  farthest: number;
   /** How far he stood from the seam's middle at the lock, in L. */
   away: number;
 }
@@ -211,7 +215,7 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
       const mid = { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
       if (seam.since !== fillSince) {
         fillSince = seam.since;
-        out.fills.push({ loop: frame.loop, after: attackBefore, ticks: seam.until - seam.since, crossedAt: -1, returnedAt: -1, away: Math.hypot(p.x - mid.x, p.y - mid.y) });
+        out.fills.push({ loop: frame.loop, after: attackBefore, ticks: seam.until - seam.since, crossedAt: -1, returnedAt: -1, farthest: 0, away: Math.hypot(p.x - mid.x, p.y - mid.y) });
       }
       const fill = out.fills[out.fills.length - 1]!;
       if (seam.state === CROSSED && fill.crossedAt < 0) fill.crossedAt = state.clock.tick - seam.since;
@@ -234,7 +238,8 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
       const past = -((p.x - mid.x) * home.x + (p.y - mid.y) * home.y);
       // His whole body lies beyond the line: the card's "turn on clear ground".
       const whole = past >= body;
-      if (seam.since !== turnedIn && seam.state !== undefined && (kind === 'turns at the line' || (kind === 'returns' && whole))) turnedIn = seam.since;
+      fill.farthest = Math.max(fill.farthest, past);
+      if (seam.since !== turnedIn && ((kind === 'turns at the line' && past > 0) || (kind === 'returns' && whole && seam.state !== undefined))) turnedIn = seam.since;
       if (seam.since === turnedIn) steer = steerTo(mid.x + home.x * body - p.x, mid.y + home.y * body - p.y);
       else steer = whole ? STAND : steerTo(mid.x - home.x * body - p.x, mid.y - home.y * body - p.y);
       continue;
@@ -294,7 +299,7 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
 
 function say(r: Reading): string {
   const list = (m: Map<string, number>): string => [...m.entries()].sort().map(([k, n]) => `${k} ${n}`).join(', ') || 'none';
-  const fills = r.fills.map((f) => `loop ${f.loop} after ${f.after || 'no attack'}, ${f.away.toFixed(2)} L off, fill ${f.ticks} ticks, crossed at ${f.crossedAt}, back at ${f.returnedAt}`).join('; ') || 'none';
+  const fills = r.fills.map((f) => `loop ${f.loop} after ${f.after || 'no attack'}, ${f.away.toFixed(2)} L off, fill ${f.ticks} ticks, crossed at ${f.crossedAt}, back at ${f.returnedAt}, ${f.farthest.toFixed(3)} L past the line at the farthest`).join('; ') || 'none';
   const bare = r.bare.map((b) => `loop ${b.loop} (${b.fromBoss.toFixed(2)} L from the Sentinel, ${b.toWall.toFixed(2)} L of floor to the wall)`);
   return `READING Crossed Graft's "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight who ${r.kind}: ${r.steps} steps, ended by ${r.ended}; told ${list(r.told)}, ${r.toldInFill} of them in a fill; seams ${r.fills.length}: ${fills}; Quake Stomps told in ${r.quakes.size} loops, those whose recovery ended with no seam ${r.bare.length}: ${bare.join(', ') || 'none'}; the graft's pose began ${r.splits} times, open in it ${r.openTicks} ticks; a mark stood on ${r.markedInFill} steps of the fills; rode out of a mark on ${r.dodged} steps; hits ${list(r.hits)}, ${r.hitsInFill} of them in a fill`;
 }
@@ -331,11 +336,20 @@ describe('Crossed Graft\'s "can do" on the real loop (breaker-la2.ts; LA2-blackw
     expect(r.openTicks).toBe(r.fills.length * openTicks);
   });
 
-  // The least ride the rule can count: read, and not held either way.
-  it.each(RIDES)('$level, fight $fight (the stronger form: $stronger), seed $seed: the knight who turns on the step the seam says he crossed is offered seams as every knight is; what he comes to is printed', (ride0) => {
+  // The lead's ruling of Dec 10, 2026, 3:22 AM MT (bb25) on l.34 and l.33: "a crossing counts only once his whole body is beyond the line (his place one rider body radius past it)".
+  it.each(RIDES)('$level, fight $fight (the stronger form: $stronger), seed $seed: the knight who turns on the step his place has passed the line, his body still on it, crosses no seam, and the Sentinel never stands in the graft\'s pose', (ride0) => {
     const r = ride({ level: ride0.level, fight: ride0.fight, stronger: ride0.stronger }, ride0.seed, 'turns at the line');
     console.log(say(r));
     heldOfEvery(r);
+    const body = data.number('rider_body_radius_L');
+    for (const fill of r.fills) {
+      expect(fill.farthest).toBeGreaterThan(0);
+      expect(fill.farthest).toBeLessThan(body);
+      expect(fill.crossedAt).toBe(-1);
+      expect(fill.returnedAt).toBe(-1);
+    }
+    expect(r.splits).toBe(0);
+    expect(r.openTicks).toBe(0);
   });
 
   // l.33: "Without the return crossing the two tips meet end to end and settle flat as the Sentinel lifts its fingers normally."
