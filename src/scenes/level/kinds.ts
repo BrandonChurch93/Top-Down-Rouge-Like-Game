@@ -2163,6 +2163,22 @@ export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: An
   [PYRE_LOOK, 'ring'],
 ];
 
+/** The Wild Hunt: the look of its shapes, the weapon's id (src/sim/weapons/the_wild_hunt.ts). */
+export const HUNT_LOOK = 'the_wild_hunt';
+/**
+ * The Wild Hunt's word of the shape that marks a body (WeaponShape.what; the weapons' builder's 14e03ea5,
+ * src/sim/weapons/shape_hits.ts, MARK, as the effects' painter quotes it: "one a marked body, r his
+ * hurtRadius, phase live, no flight, hits nothing").
+ * PICK (his file with the word is not under this tree): the word by its name here. To undo: his MARK
+ * imported in its place on the day it is.
+ */
+export const HUNT_MARK = 'mark';
+/**
+ * RED: the rows of the weapons' shapes under the marks that are told by their word too. None yet: the
+ * Hunt's mark lies over the bodies as every other shape (tests/scenes/level/hunt-mark-ground.test.ts).
+ */
+export const SHAPES_UNDER_THE_MARKS_BY_WORD: readonly (readonly [look: string, shape: AnyShape['kind'], what: string])[] = [];
+
 /** The Greatsword: the look of its shapes, the weapon's id (src/sim/weapons/greatsword.ts), plain and evolved alike. */
 export const SWORD_LOOK = 'greatsword';
 
@@ -2213,8 +2229,9 @@ export function isShapeReachUnderTheMarks(look: string, shape: string | undefine
 }
 
 /** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
-export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {
+export function isShapeUnderTheMarks(look: string, shape: string | undefined, what?: string): boolean {
   for (const [l, s] of SHAPES_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  for (const [l, s, w] of SHAPES_UNDER_THE_MARKS_BY_WORD) if (l === look && s === shape && w === what) return true;
   return false;
 }
 
