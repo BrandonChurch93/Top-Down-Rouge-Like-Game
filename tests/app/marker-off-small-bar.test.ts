@@ -27,10 +27,26 @@ import '../ui/fit/limit-loop';
 //     window. So test 2 fails for the overlap alone. The cure is the app builder's: this control is his to
 //     strike or to turn with it.
 // No number of the game is typed: every length is the window's, the view's, the composed files' or a painter's.
+//
+// TURNED TO THE CURE by floor reader 6 on Dec 10, 2026, 3:49 AM MT (floor reader 2's yes of 3:40 AM MT; the
+// screens app builder's order for O1829), in sweep(), in the fields it fills and in what test 3 compares with,
+// and nowhere else:
+//  - THE MARKER OF TEST 2 is laid with the HUD's elements AND the parts of smallBarParts (src/ui/small-bar-part.ts:
+//    the bars the scene lists, of the bodies that carry a marker, as parts of the window's foot), the ONE
+//    function the page is to call for them. So test 2 is green by that function and by nothing else.
+//  - THE BARE MARKER (the HUD's elements alone, as the page laid it before the cure) is kept as a field of its
+//    own, and test 3, the control, compares against IT: against the cured marker it would hold nothing (the
+//    two never meet), and it holds besides that the bare marker does meet his bar at places in every window
+//    at both views. The control's own part is still the box the painter lays, not the cure's.
+// THE PAGE IS HELD TO THE CURE BY READING ALONE: sweep() copies the page's lines (src/app/game.ts, where
+// guideMarkers and then clearOfHud are laid) and does not call them. Until the page's line hands clearOfHud the
+// parts of smallBarParts (the screens app builder's line; the scene's door to what it lists is the scene
+// builder's), this file is green and the page is not cured.
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { cuedOf } from '../../src/app/world';
+import { settingNumber } from '../../src/data/index';
 import { ZOOM_NONE, buildData, fieldZoomStart, firstRideStart, viewAtStart } from '../../src/sim/contract/index';
 import { SceneModel, STANDS_AT, shareOf } from '../../src/scenes/level/model';
 import { layItem } from '../../src/scenes/level/table';
@@ -40,11 +56,13 @@ import { LIVE_SCREENS, freshRunUi, runScreen } from '../../src/ui/flow';
 import { hudRowShare, windowView } from '../../src/ui/hud-top';
 import { REGISTER_FILE, readRegister } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { markerBodies, smallBarParts } from '../../src/ui/small-bar-part';
 import { boxAt } from '../../src/ui/status-row';
 import { layoutWindow, pinnedRect, textScales } from '../../src/ui/window-rule';
 import type { Pin, Rect, WindowLayout } from '../../src/ui/window-rule';
 import { ANY, frameInfo, register, unregister } from '../../src/world/index';
 import { bodyLines } from '../../src/world/bodies/index';
+import { FIELD_UNIT_SETTING, HEALTH_FRAMES } from '../../src/world/marks/field';
 import { MARK_ROWS, installField, installMarks } from '../../src/world/marks/index';
 import { drop, hold } from '../../src/world/sheets/pack';
 import type { PackJson } from '../../src/world/sheets/pack';
@@ -102,9 +120,11 @@ function boxOf(pictures: readonly Pic[]): Rect {
 interface Place {
   /** How far his centre stands under the view's foot, in px of the window. */
   under: number;
-  /** His marker as the page lays it, and the side it names. */
+  /** His marker as the page is to lay it: clear of the HUD's elements and of the parts of smallBarParts. And the side it names. */
   marker: Rect;
   side: string;
+  /** His marker clear of the HUD's elements alone: the page before the cure. */
+  bare: Rect;
   /** His small bar as its painter lays it. */
   bar: Rect;
   /** His marker with the bar handed to clearOfHud as one more part of the foot. */
@@ -151,16 +171,20 @@ function sweep(window: string, zoom: number): Bed {
     const hud = bound(screen.id, own, state, ui, true, sibling).elements;
     const gold = guideMarkers(forms, state, lay, row, cued, cut).filter((el) => el.name.startsWith(ELITE_MARKER));
     if (gold.length === 0) continue;
-    const [marker] = clearOfHud(inDrawOrder([], gold), hud, lay, state.view);
+    const [bare] = clearOfHud(inDrawOrder([], gold), hud, lay, state.view);
+    // The cure: the bars the scene lists, of the bodies that carry a marker, as parts of the foot beside the HUD's elements.
+    const bars = list.filter((o) => o.kind === 'health').map((o) => ({ id: o.id, x: o.x, y: o.y, size: o.size }));
+    const parts = smallBarParts(bars, markerBodies(state), frameInfo(HEALTH_FRAMES.track), settingNumber(FIELD_UNIT_SETTING), cam, lay);
+    const [marker] = clearOfHud(inDrawOrder([], gold), [...hud, ...parts], lay, state.view);
     const mark = recorder();
     layItem({ ...item }, Object.assign(mark.sink, { now: state.clock.tick + shareOf(state, STANDS_AT), pixelL: 1 / Math.max(win.width / cam.w, win.height / cam.h) }));
     const inL = boxOf(mark.pictures);
     const kx = lay.widthPx / cam.w, ky = lay.heightPx / cam.h;
     const bar: Rect = { x: (inL.x - (cam.x - cam.w / HALF)) * kx, y: (inL.y - (cam.y - cam.h / HALF)) * ky, width: inL.width * kx, height: inL.height * ky };
-    const part: LayoutElement = { ...marker!, name: 'the small bar', box: boxAt(lay, { x: bar.x, y: bar.y, w: bar.width, h: bar.height }, FOOT_PIN), pin: FOOT_PIN };
+    const part: LayoutElement = { ...bare!, name: 'the small bar', box: boxAt(lay, { x: bar.x, y: bar.y, w: bar.width, h: bar.height }, FOOT_PIN), pin: FOOT_PIN };
     delete part.children;
     const [control] = clearOfHud(inDrawOrder([], gold), [...hud, part], lay, state.view);
-    out.places.push({ under, marker: rectOf(marker!, lay), side: marker!.name, bar, control: rectOf(control!, lay) });
+    out.places.push({ under, marker: rectOf(marker!, lay), side: marker!.name, bare: rectOf(bare!, lay), bar, control: rectOf(control!, lay) });
   }
   return out;
 }
@@ -222,8 +246,9 @@ describe('the elite\'s edge marker and his small bar, where he stands a little u
   it('the measure\'s own control, no cure: with the bar handed to clearOfHud as one more part of the foot the marker is moved where the two met and nowhere else, meets the bar at no place and stays in the window', () => {
     expect(beds.length).toBeGreaterThan(0);
     for (const b of beds) {
-      const met = b.places.filter((p) => meets(p.marker, p.bar)).map((p) => p.under);
-      const moved = b.places.filter((p) => p.control.y !== p.marker.y || p.control.x !== p.marker.x).map((p) => p.under);
+      const met = b.places.filter((p) => meets(p.bare, p.bar)).map((p) => p.under);
+      expect(met.length, `${b.where}: the bare marker meets his bar at places (the control bites)`).toBeGreaterThan(0);
+      const moved = b.places.filter((p) => p.control.y !== p.bare.y || p.control.x !== p.bare.x).map((p) => p.under);
       expect(moved, `${b.where}: moved where the two met, and nowhere else`).toEqual(met);
       expect(b.places.filter((p) => meets(p.control, p.bar)).map((p) => p.under), `${b.where}: the places the moved marker meets the bar at`).toEqual([]);
       expect(b.places.filter((p) => !inWindow(p.control, b.lay)).map((p) => p.under), `${b.where}: the places the moved marker leaves the window at`).toEqual([]);
