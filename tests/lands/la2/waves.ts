@@ -31,7 +31,7 @@ const ONE = 1;
 /** Seconds in a minute: a unit of time, not a number of the game. */
 const S_PER_MIN = 60;
 /** The card of the Plunderer that holds the role's own measures (src/sim/enemies/plunderer.ts, KICK). */
-const RUNNER_CARD = 'Back Kick, Plunderer';
+export const RUNNER_CARD = 'Back Kick, Plunderer';
 
 /** What a clause of the waves reads of a ride: the level and what the watcher saw. */
 export interface Waved {
@@ -210,7 +210,11 @@ export function goldMinutes(w: Waved): number[] {
  * `plunderer_burst_rest_s` 2.80 s before bursting again"; l.500, "Tougher tier stays Light and shortens
  * `plunderer_burst_rest_s` to 2.40 s"): of every burst the watcher saw, the Sprint that was left when it was
  * first seen is no longer than the data's burst, the rest after it is no shorter than the rest of the
- * body's own tier, and the next burst of the body is first seen after that rest's end. One line a fault.
+ * body's own tier, and the next burst of the body is first seen not before that rest's end (the hand Sprints
+ * on the ticks before the burst's end and Runs on those from it to before the rest's end, so a burst begun
+ * on the tick of the rest's end has had the whole rest of Run; MEASURED on the chase of
+ * relic-stag-chase.test.ts, where the first form of this line asked one tick more than the plan and went
+ * red on it). One line a fault.
  */
 export function burstFaults(w: Waved): string[] {
   const burst = ticksOf(data.number('plunderer_burst_s'));
@@ -222,7 +226,7 @@ export function burstFaults(w: Waved): string[] {
       if (b.until - b.tick > burst || b.until <= b.tick) out.push(`${said}: ${b.until - b.tick} ticks of Sprint left, the burst is ${burst}`);
       if (b.restUntil - b.until < rest) out.push(`${said}: a rest of ${b.restUntil - b.until} ticks, the tier's is ${rest}`);
       const next = r.bursts[i + ONE];
-      if (next !== undefined && next.tick <= b.restUntil) out.push(`${said}: the next burst seen on tick ${next.tick}, the rest ends on ${b.restUntil}`);
+      if (next !== undefined && next.tick < b.restUntil) out.push(`${said}: the next burst seen on tick ${next.tick}, the rest ends on ${b.restUntil}`);
     });
   }
   return out;

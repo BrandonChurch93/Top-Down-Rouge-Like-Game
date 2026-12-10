@@ -3,6 +3,87 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## O2397, the rest: the Relic Stag's burst and its kick ridden; a clause of mine put right by one tick (7:18 PM MT Dec 9, clock read)
+
+WHAT WAS NOT RIDDEN at 516d1b57 (0 bursts on 17 runners, no kick) is ridden now on a chase of its own:
+tests/lands/la2/relic-stag-chase.test.ts, the real loop with the real enemies and field and the stubs of the
+director, the weapons and the cards (the Stag alone with the knight, not killed), on the land's first Open
+Field level from the one that first meets the runner on (LA2.7, read from the data, typed nowhere), at a view
+of one by name (ZOOM_NONE), each test with a time limit of its own. A knight rides at the Stag at full tilt
+while it is farther off than the reach of its kick (the card's range_L) and lets the stick go inside it, for
+the whole escape clock; the same watcher (ride.ts) and the same clause (waves.ts burstFaults) as the level
+rides read it. Two tests, a plain Stag and a tougher one (the contract's SpawnRequest.tougher).
+HELD, MEASURED: one runner seen, of the tier asked; more than one burst; each burst no longer than the data's
+plunderer_burst_s and each rest no shorter than its tier's (the card's tougher_burstRest_s for the tougher;
+ENEMIES-behaviours.md l.488, l.500); one warning of the Back Kick and no more, with the knight inside the
+kick's range tick after tick (l.492 "Once per life, one warning"); the knight alive and the run live at the
+clock's end. What the log said (STATED until a test holds a figure; none is typed): 4 bursts each, 1 warning.
+
+A CLAUSE OF MINE PUT RIGHT, said plainly because it makes a clause ask less: burstFaults (waves.ts) asked
+that the next burst be first seen AFTER the tick of the rest's end; the plan asks a Run of "at least"
+plunderer_burst_rest_s (l.488), and the hand (src/sim/enemies/plunderer.ts gaitAt, READ) Sprints on the ticks
+before burstUntil and Runs on those from it to before restUntil, so a burst begun on the tick restUntil has
+had the whole rest. The first form asked one tick more than the plan and went red on the chase (MEASURED:
+"the next burst seen on tick 744, the rest ends on 744"); it is now "not before". No difference of the build.
+On the 17 level rides the line asked nothing before and asks nothing now (0 bursts there).
+
+NOT A DIFFERENCE, read on the way: a knight who rides INTO the Stag takes the ordinary touch of a regular's
+body each contact_damage_interval_s (ENEMIES-behaviours.md l.27, l.756; BALANCE.md l.87) and MEASURED on the
+first form of the chaser lost the run before the clock's end; the plan's rider answer says so (l.498, "A
+straight chase is the one angle it can ward off"). The kick is counted where its warning begins: a regular's
+Back Kick lays no mark (l.493) and its strike is spent in the step that lands it, so the hazards after a step
+never held it (MEASURED: 0 hazards of the Stag on the watcher's list).
+
+THE KEEPER'S NUMBERS: D8 is O2465, D9 is O2466 (phase1_mapper, rev 224, 6:57 PM MT); the two rows of
+tests/tools/skips.list.ts name them in `lifts`.
+
+MEASURED for this head (7:02 to 7:17 PM MT, niced, the level files three at a time, nothing else running):
+tsc exit 0; relic-stag-chase, relic-stag-purse, relic-stag-left-behind, antler-rush-chevrons, tests/tools/skips,
+tests/sim/contract/writers-named, tests/sim/enemies/plunderer: 7 files, 45 passed, 2 expected fail (D8, D9),
+0 failed; the 17 level files of both riders, each exit 0: 165 passed, 1 expected fail (D2, level 4), 0 failed;
+after the two `lifts` of skips.list.ts: tests/tools/skips.test.ts 14 passed, node tools/skips.mjs --check exit 0
+(146 places, 146 rows). Free disk 2525 MB.
+NOT RUN: tests/sim/enemies/elites and the nine others of D6 (no file of theirs changed since 516d1b57), the
+rest of tests/sim, scenes, capture, bots, the whole npm test, the build.
+STILL OWED OF O2397: the gold spill, which is D8 (O2465, expected fail); the removal, D9 (O2466).
+
+## O2399: the snag's share and its starts a minute read off the rides, for the play review; no test (7:18 PM MT Dec 9, clock read)
+
+The plan (ENEMIES-behaviours.md l.527, levels 4 to 10): Briar Snags "50 to 70% of completed carrier attack
+sequences", "4 to 7" visible starts per active crowd minute; l.535: "These are play-review targets, not
+measured frequencies or per-source RNG." MY PICK, as the lead ruled for Land 5's kin (O2394, his word of
+3:42 PM as that team gives it, STATED): a line of this report for the play review, no red test.
+HOW READ: by a probe of my own over the watcher's dumps of this head's rides (out/work/la2/seen, not
+committed), outside the fights: the strikes of a regular Briar Thrall's Hook, Thorn Archer's Single Bolt and
+Bramble Pod's Shell Snap that the watcher saw go live; the snags of those three bodies (the hazards of the
+site's rest left out); the snags of other makers (elites, a giant); the minutes are the ride's whole length to
+its end, fights and all, so the starts a minute read low against "active crowd minute". A strike seen live is
+not quite a completed sequence (a bolt that ends out of the watcher's sight is not seen). Every figure below
+is of one ride a level a rider, STATED until a test holds it, and typed nowhere else.
+```
+LA2.1        11.03 min | Hook   7, Single Bolt   0, Shell Snap   0 | snags of them   4 (4, 0, 0), of other makers  3 | share 0.57 | starts a minute 0.63
+LA2.1-kiter  15.37 min | Hook  21, Single Bolt   0, Shell Snap   0 | snags of them  18 (18, 0, 0), of other makers  0 | share 0.86 | starts a minute 1.17
+LA2.2        10.90 min | Hook  16, Single Bolt 140, Shell Snap   0 | snags of them  54 (8, 46, 0), of other makers  1 | share 0.35 | starts a minute 5.04
+LA2.2-kiter  14.30 min | Hook  21, Single Bolt  95, Shell Snap   0 | snags of them  64 (16, 48, 0), of other makers  1 | share 0.55 | starts a minute 4.55
+LA2.3        11.43 min | Hook  11, Single Bolt 103, Shell Snap   6 | snags of them  46 (6, 36, 4), of other makers  3 | share 0.38 | starts a minute 4.29
+LA2.3-kiter  14.58 min | Hook  12, Single Bolt  89, Shell Snap   7 | snags of them  42 (6, 33, 3), of other makers  5 | share 0.39 | starts a minute 3.22
+LA2.4        11.72 min | Hook  21, Single Bolt  83, Shell Snap   0 | snags of them  62 (9, 53, 0), of other makers  8 | share 0.60 | starts a minute 5.97
+LA2.5        12.01 min | Hook  21, Single Bolt  77, Shell Snap   1 | snags of them  57 (10, 46, 1), of other makers  4 | share 0.58 | starts a minute 5.08
+LA2.5-kiter  15.09 min | Hook  28, Single Bolt  58, Shell Snap   0 | snags of them  62 (20, 42, 0), of other makers  1 | share 0.72 | starts a minute 4.17
+LA2.6        12.09 min | Hook  22, Single Bolt  65, Shell Snap   5 | snags of them  46 (11, 34, 1), of other makers 13 | share 0.50 | starts a minute 4.88
+LA2.6-kiter  20.00 min | Hook  15, Single Bolt  54, Shell Snap   5 | snags of them  49 (11, 34, 4), of other makers 16 | share 0.66 | starts a minute 3.25
+LA2.7        12.39 min | Hook  25, Single Bolt  80, Shell Snap   3 | snags of them  61 (14, 46, 1), of other makers 12 | share 0.56 | starts a minute 5.89
+LA2.7-kiter  19.86 min | Hook  22, Single Bolt  49, Shell Snap   1 | snags of them  69 (20, 48, 1), of other makers  3 | share 0.96 | starts a minute 3.63
+LA2.8        12.23 min | Hook  27, Single Bolt  70, Shell Snap   2 | snags of them  59 (14, 44, 1), of other makers 13 | share 0.60 | starts a minute 5.89
+LA2.9        12.42 min | Hook  31, Single Bolt  78, Shell Snap   3 | snags of them  61 (16, 44, 1), of other makers 15 | share 0.54 | starts a minute 6.12
+LA2.9-kiter  17.29 min | Hook  19, Single Bolt  61, Shell Snap   3 | snags of them  58 (13, 43, 2), of other makers 11 | share 0.70 | starts a minute 3.99
+LA2.10       19.93 min | Hook  24, Single Bolt 123, Shell Snap  14 | snags of them 106 (17, 80, 9), of other makers  2 | share 0.66 | starts a minute 5.42
+```
+READING, levels 4 to 10. The close fighter's seven rides: share 0.50 to 0.66, starts 4.88 to 6.12 a minute:
+inside both bands. The kiter's four rides (LA2.5, 6, 7, 9): share 0.66 to 0.96, over the band on LA2.7 (0.96)
+and at its top on LA2.5 and LA2.9; starts 3.25 to 4.17 a minute over the whole ride. Levels 1 to 3 (the cap
+of one, no band named for them): share 0.35 to 0.86. For the play review; nothing asked of a builder.
+
 ## O2397: the waves and the gold runner held on every ride; D8 and D9 found; the enemies' ONE sha under; D6 cured (6:55 PM MT Dec 9, clock read)
 
 UNDER THIS HEAD: the enemies builder's ONE sha 2e38a8a59eec77807fd60c078df157a1c2320568 (agent/enemies-lands),
