@@ -18,7 +18,7 @@
 // data set that names one of them not is refused by the data's own word (no number of the card's own).
 import { describe, expect, it, vi } from 'vitest';
 import { bossAttackCards, bossSignature, kitCard, kitCardNumber, kitNumber, soundCues } from '../../../src/data/index';
-import { CLOCKWISE, addEnemy, addHazard } from '../../../src/sim/contract/index';
+import { CLOCKWISE, addEnemy, addHazard, shapeBox, shapeHoled } from '../../../src/sim/contract/index';
 import type { Hazard, HazardEffect, Vec } from '../../../src/sim/contract/index';
 import { HAZARD_EFFECTS } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
@@ -621,6 +621,37 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     door(f);
     lock(f, () => mark(f, seen.exit, NEAR, 'spent'));
     expect(sign(f)).toMatchObject({ formed: [f].length, plain: [].length });
+  });
+
+  // THE MARK WITH A HOLE (the keeper's row O1979; the contract's 3C, shapes.ts: "a reader tests the hole or
+  // fills it by name"). "if any mark is live or showing there" (l.84): the floor a mark leaves unfilled is
+  // shown clear from the first frame of its tell (l.53), so no mark is live or showing in the hole. The hole
+  // is tested by the contract's own rule (touchesHoled): a footprint WHOLLY inside it meets no mark; one
+  // across its edge meets the mark. The mark is the test's own: a circle the footprint's size under his
+  // exit, a box cut out of it along the arches' line, a hair wider than the footprint and a hair narrower.
+  it('Never: a mark with a hole under his exit: his whole footprint inside the hole stops no arches; a footprint a hair over the hole\'s edge stops them', () => {
+    const seen = foreseen();
+    const ux = (seen.exit.x - seen.far.x) / away(seen.exit, seen.far);
+    const uy = (seen.exit.y - seen.far.y) / away(seen.exit, seen.far);
+    const holedMark = (f: F, by: number): Hazard => {
+      const half = footprint(f) + by;
+      const whole = mark(f, seen.exit, footprint(f), 'live');
+      whole.shape = shapeHoled({ kind: 'circle', x: seen.exit.x, y: seen.exit.y, r: footprint(f) }, shapeBox(seen.exit.x - ux * half, seen.exit.y - uy * half, seen.exit.x + ux * half, seen.exit.y + uy * half, half));
+      return whole;
+    };
+    // The control: the same circle with no hole stops the arches.
+    const filled = courtier();
+    door(filled);
+    lock(filled, () => mark(filled, seen.exit, footprint(filled), 'live'));
+    expect(sign(filled)).toMatchObject({ formed: [].length, plain: [filled].length });
+    const over = courtier();
+    door(over);
+    lock(over, () => holedMark(over, -NEAR));
+    expect(sign(over)).toMatchObject({ formed: [].length, plain: [over].length });
+    const inside = courtier();
+    door(inside);
+    lock(inside, () => holedMark(inside, NEAR));
+    expect(sign(inside)).toMatchObject({ formed: [inside].length, plain: [].length });
   });
 
   // THE MANAGER'S READING (BUILD-39 4 (b), passed on by the lead Dec 3, 2026, 11:29 PM MT): "the hoof-mark is
