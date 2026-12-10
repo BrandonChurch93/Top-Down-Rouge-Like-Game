@@ -3,6 +3,99 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 20: THE GLOAMING QUEEN'S LOOP, PLACE BY PLACE AND TICK BY TICK, ON THE REAL LOOP (Dec 9, 2026; written 8:55 PM MT, the clock read)
+
+Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
+and this report touched; no boss land file and no file of the lords edited, so no head merged under. The
+gap showed in the read of this land's cards against the tests: the lords' own ride (ride-suite.ts,
+ride-la7-10.test.ts) holds her phases in order and that each card struck is one of its phase or the
+fallback; no file held the PLACE of each card in its phase's list, nor each time, on the real loop.
+
+### What the sha holds
+
+- `tests/lands/la7/queen-loop.test.ts`, new, 37 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. One test of the data, then nine of each of four rides to her death.
+- The rides: the real loop with every real module, the hand of queen-helpers.test.ts's armed ride. Two
+  knights, each on both seeds of the bed (20261202, 20261203). NEAR rounds her at her body, inside the
+  When of her near cards. FAR rounds her beyond the first card's When and the length of her whole walk up,
+  so that her walk fails and the plain fallback takes the place.
+- Held on each ride (ENEMIES-lords.md): she is killed and every phase was met; each tell is the card of
+  its place in the phase's list or the fallback in that place (l.556, l.40); the phase's entry card is told
+  once, first, and stands in no place of the loop (l.40); each loop comes round whole; each tell lasts its
+  card's time to the tick, the first pass of the first phase adds the kit's hold, the fallback's too, and
+  no later tell has it (l.33); each strike whose time the data names lasts it; each recovery is the plain
+  one, or the open one in the loop's last place or on her signature (l.40); each rest is the kit's, the
+  one after her call the helpers'; a walk up is no longer than the kit's approach (l.40); a break at each
+  gate of the kit's time, and the next phase begins with a tell (l.38).
+- No number of the game is typed: each time is asked of the data by its name.
+
+### MEASURED (this clone, Node 20; each run alone on the machine, nothing beside it; niced 15)
+
+| What | Command | Number |
+| --- | --- | --- |
+| types | `npx tsc --noEmit` | exit 0 |
+| the file | `LA7_SAY=1 npx vitest run tests/lands/la7/queen-loop.test.ts` | 37 passed, 36.37 s, exit 0 |
+| the land and the list's test | `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` | 13 files, 437 passed, 2 expected fail (D1, D2), 97.71 s, exit 0 |
+| the list | `node tools/skips.mjs --check` | exit 0 (read of the command itself), 140 rows |
+| build | `npm run build` | exit 0 |
+| the test bites, 1 | the first pass's hold left out of the tell's time in the file, run, put back | 4 failed, 33 passed |
+| the test bites, 2 | the places moved on by one in the file, run, put back | 8 failed, 29 passed |
+| the test bites, 3 | one tick added to the plain recovery in the file, run, put back | 4 failed, 33 passed |
+| the test bites, 4 | FAR made to ride as NEAR in the file, run, put back (`cmp` same) | 2 failed, 35 passed |
+
+The four bites change the test, not the game (no file of the lords is mine to break). They were run before
+the last paragraph of the file's head (a comment, no code) went in; every other row was run again after
+it, on the file as handed. NOT RUN: the whole `npm test` (the lead's order). NOT RUN: any other folder's tests.
+
+### What the rides read (MEASURED, `LA7_SAY=1`)
+
+| Way | Seed | Steps to her death | Tells (I, II, III) | Fallback tells (I, II, III) | Walks up; whole ones | Ticks held by a freeze |
+| --- | --- | --- | --- | --- | --- | --- |
+| NEAR | 20261202 | 31,170 | 150 (57, 49, 44) | 0 | 1; 0 | 0 |
+| NEAR | 20261203 | 31,248 | 150 (57, 50, 43) | 0 | 1; 0 | 0 |
+| FAR | 20261202 | 44,486 | 195 (72, 62, 61) | 50 (16, 20, 14) | 61; 50 | 0 |
+| FAR | 20261203 | 65,886 | 299 (113, 91, 95) | 3 (3, 0, 0) | 92; 3 | 0 |
+
+- The order, every time: I: G1, G2, G3. II: G4 once on entry, then G6, G1, G5. III: G7, G1, G2, G8.
+- Tells, ticks: G1 56, G2 93, G3 56, G4 66, G5 105, G6 93, G7 93, G8 105. The first pass of phase I: 68,
+  105, 68 (12 more each); on FAR the fallback's G3 in G1's place has it too (68).
+- Strikes, ticks: G1 51, G3 50, G4 24, G5 57, G6 75, G7 75, G8 111. G2's strike ran 3 to 63 ticks: the
+  data names it no time (it is its pace over its length), so it is NOT HELD.
+- Recoveries, ticks: plain 32 everywhere; open only in the last place: G3 51 (I), G5 60 (II), G8 63
+  (III). The fallback's G3 in G1's place recovers plain, 32, never open.
+- Rests 27; the rest after G4's call 93. Breaks 120, twice a ride. Her dying ran 253 ticks (not held).
+- A walk up was never longer than 72 ticks; each whole one (72) was followed by the fallback's tell, but
+  one that her death cut, and each fallback's tell came after a whole one (50 and 50; 3 and 3).
+- On FAR, seed 20261202, G1 was never told in phase II: all 20 of its places went to the fallback.
+- No tick of any ride was held by a freeze, so the allowance the file writes for l.40's freeze (a rest,
+  a recovery or a walk up may run long by the ticks held) is written, not met.
+- A trial not kept (MEASURED, 58.23 s): the bed's AwayRider alone as the far knight did not kill her in
+  the cap: 108,000 steps on each seed, phase II reached, 164 and 173 fallback tells. So FAR rounds her.
+
+### PICKS (rule 24: mine, each easy to undo; marked in the file)
+
+- The two knights, NEAR and FAR, are the test's own; no line of the plan names a rider for a lord.
+- FAR's distance from her middle: the first card's When (l.564), the length she walks in the kit's whole
+  approach, and NEAR's orbit more. Nearer (the When and the orbit only; MEASURED, tried) she reached him
+  every time: 40 and 69 walks up, no fallback.
+- l.40 says open is used "only" on the last place, the signature or a rider's condition. The test also
+  holds that in the last place she is always open where the card lists an open time: that is what the
+  frame does, and the plan's "only" does not forbid it. If the plan means less, one line of the test goes.
+- A tell's time is read of the data's attack card of the lords (`tell_s`): G2's Tell names no `time_s`.
+- The hand of the ride is copied from queen-helpers.test.ts, not shared: two files of mine, no third.
+- A card's place is counted by her rests, not read of the frame's own `slot`, so the frame is not asked
+  to mark itself.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: a ride that freezes her (no weapon of these knights did); G2's strike held to a time; the
+  kit loops of the six bosses on the real loop tick by tick; a knight who is hit (his health is filled).
+- UNKNOWN: whether a rider's condition of a card of hers ever opens her outside the last place: no ride
+  met one (every open recovery stood in the last place).
+- Parked as before: D1 (O2359; the cure is 807f9be3, not named for my round yet), D2 (the lords'
+  915f2457, not taken yet), the lure and runner todos, O1380 step 3, E3 and E4, the wide window, the open
+  cue (O2473), O2435, O2476, O2484, the Level Up cue. Pictures and sound: NOT NOW.
+
 ## LAND-7 19: THE HOLD OF A FROZEN GIANT IS HELD TO THE FREEZE THAT LAID IT (Dec 9, 2026; written 8:35 PM MT, the clock read)
 
 Without the lead's word (rule 24). No stored ride and no MANIFEST moved; no file outside `tests/lands/la7/`
