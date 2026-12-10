@@ -8,6 +8,7 @@ import { showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, growOwnWords, lineCount, needOf } from '../own-words';
 import type { Composed } from '../own-words';
+import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { layCells, layLines, topIn } from './g2/row-lines';
@@ -269,7 +270,7 @@ function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
   // The manager's ruling O10: Save and leave shows, dim, and leads nowhere in Phase 1.
   for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
 }
-export const bind: Binder = (elements, { state, screen, file, ui }) => {
+const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
   if (state === null) return;
   bindHud(elements, state);
   // Under a prompt the Pause it was opened from still shows, dimmed: it holds the run's content too.
@@ -277,4 +278,15 @@ export const bind: Binder = (elements, { state, screen, file, ui }) => {
   bindStalled(elements, file, ui);
   rowLines(elements, file);
   if (screen !== 'pause') bindPrompt(elements, state, ui);
+};
+/**
+ * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
+ * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
+ * PICK (rule 24; the list names the line on the chest and on Defeat, and names none for the heads of Pause, its
+ * prompts and Settings, which hold the same rule by code): every screen G2 binds lays it alike, so that a head's
+ * rule is one look from the Pause to the Defeat of one ride.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindPaused(elements, ctx);
+  layPointedRules(elements);
 };

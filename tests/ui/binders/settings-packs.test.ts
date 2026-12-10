@@ -19,7 +19,7 @@ import { loadLayout } from '../../../src/ui/layouts';
 import { flagWords } from '../../../src/ui/settings-rows';
 import { textScales } from '../../../src/ui/window-rule';
 import type { Family } from '../../../src/ui/window-rule';
-import { FAMILIES, G2_READS_FILES_MS } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS, ruled } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -61,7 +61,7 @@ describe('Settings with packs on: the seam\'s file under the Settings binder (R4
       seen.add([moment, family, pct].join());
       // The Save group holds no row of a setting: nothing of it is the binder's to lay.
       expect(rowsOn(file.elements), at).toEqual([]);
-      for (const view of VIEWS) expect(await bound(file, family, pct, view), at).toEqual(file.elements);
+      for (const view of VIEWS) expect(await bound(file, family, pct, view), at).toEqual(ruled(file.elements));
       // The row is the seam's one control, and no press of the Settings reducer: the frame hands it to `pressRestoreRow`.
       const rows = [...each(file.elements)].filter((el) => el.control === RESTORE_ROW_TEXT);
       expect(rows.map((el) => el.text_key), at).toEqual([RESTORE_ROW_TEXT]);

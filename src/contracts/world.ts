@@ -221,6 +221,12 @@ export interface WorldItem {
    * `speed`: how fast the rules move it, in L a second; 0 where it stands.
    * `since`: the tick it first came on screen (Enemy.onScreenTick); absent while it has not.
    * `hitAt`: the tick of its last hit that no guard halved; absent where it was never hit.
+   * `flinchAt`: on a body of the form `boss` (a boss and a lord), the tick of the hit that began its flinch
+   * in course, a tick as `hitAt` is: a flinch is in course on the ticks of `boss_flinch_s` from that tick,
+   * that tick the first; a hit on one of them moves `hitAt` and not `flinchAt`; the first hit after them
+   * begins the next; once the flinch has run out it stays that tick until then. Absent where the body was
+   * never hit and on every other form. A dead body's item keeps it as it keeps `hitAt`. (The lead's ruling of
+   * Dec 9, 2026, 12:24 PM MT; the scene builder's sentence; the plan: game-plan/ENEMIES-bosses.md l.228.)
    * `deadAt`: the tick it died. A body with a `deadAt` is a dead one: the scene lists it, where a painter
    * answers for it, at the place it died for the longest death of the plan's clip table
    * (game-plan/ENEMIES-behaviours.md, the table `Clip`, the row `Death`), with the look, form, facing, `since`
@@ -256,6 +262,7 @@ export interface WorldItem {
   readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly sweepAt?: number | undefined;
+  readonly flinchAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
    * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now

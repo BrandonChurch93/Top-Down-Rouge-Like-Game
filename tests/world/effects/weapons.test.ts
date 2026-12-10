@@ -265,7 +265,11 @@ describe('R88: the looks that are held down inside a danger mark say so on their
   it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons, the Saint\'s Ray and the Iron Snares; 9:11 AM MT: the Plague Mire; 3:57 AM MT, the fusions: the Comet Flail and the Cathedral of Dawn); every other line is', () => {
     const got0 = named();
     // the Storm Falcons have left it, base and evolved together (the lead, Dec 9, 2026, 9:05 AM MT, row O2275; tests/world/effects/falcons.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual(['pyre_nova', 'saints_ray', 'iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
+    // the Saint's Ray has left it, base and evolved together (my pick by the lead's Rule 24 of Dec 9, 2026, 1:08 PM MT; tests/world/effects/ray.test.ts)
+    // the Pyre Nova has left it, base and evolved together (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "my hold is lifted; your pick stands"; tests/world/effects/pyre.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
+    expect(got0.has('shape|pyre_nova')).toBe(true);
+    expect(got0.has('shape|saints_ray')).toBe(true);
     expect(got0.has('shape|storm_falcons')).toBe(true);
     expect(got0.has('shape|storm_falcons|evolved')).toBe(true);
     const got = got0;

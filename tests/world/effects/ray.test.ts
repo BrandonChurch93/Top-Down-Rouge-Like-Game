@@ -14,9 +14,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import measured from '../../../assets-src/fx-ray/colours.json';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
-import { WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
+import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { RAY, RAY_COLOURS, RAY_LOOK } from '../../../src/world/effects/ray';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -98,8 +98,24 @@ describe('the Saint\'s Ray in the weapons\' register', () => {
     expect(line().painter.dimInMark).toBe(true);
     expect(line().forms).toBeUndefined();
   });
-  it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT)', () => {
-    expect(WAITS_ON_A_LOOK).toContain(RAY_LOOK);
+  // THE LEAD'S RULE 24 of Dec 9, 2026, 1:08 PM MT: "(1) YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan:
+  // looks inside your files ... do not wait for my word and do not mail me a step or a look." "(4) ... A question
+  // of yours still open with me that lies inside your piece: your own pick stands, build on it." MY PICK (the
+  // report's entry of Dec 9, 2026, 1:41 PM MT, (3)): the Saint's Ray leaves the list, base and evolved together,
+  // with the two cures below. It lays no frame of a pack: nothing of it waits on a packer.
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form): the game\'s register is handed the look\'s painter, and it lays what this file\'s clauses measure', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(RAY_LOOK);
+    const got = new Map<string, WorldPainter>();
+    installEffects({ paint: (_pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, painter); }, frameInfo: none, ANY: '*' });
+    const every = got.get(`shape|${RAY_LOOK}|*`);
+    expect(every).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${RAY_LOOK}|`))).toEqual([`shape|${RAY_LOOK}|*`]);
+    expect(every!.dimInMark).toBe(true);
+    for (const [it, now] of [[beam(1), FROM], [beam(WHOLE), FROM + WHOLE - 1], [beam(Math.round(LIFE / 2)), FROM + Math.round(LIFE / 2) - 1], [beam(Math.round(LIFE_EVOLVED / 2), { form: 'evolved' }, 0.4, LENGTH_EVOLVED, LIFE_EVOLVED), FROM + Math.round(LIFE_EVOLVED / 2) - 1]] as [WorldItem, number][]) {
+      const a = sink(now); every!(it, a.sink);
+      expect(a.laid, `${it.form} ${now}`).toEqual(lay(it, now));
+      expect(strips(a.laid).length, `${it.form} ${now}`).toBeGreaterThan(0);
+    }
   });
   it('NO TAKE AND NO PICTURE: the beam is laid by code alone, in two colours MEASURED on the weapon\'s own icon (assets-src/fx-ray/measure.py: the box and the bytes of the item icon `saints_ray` of the items\' recipe)', () => {
     const recipe = JSON.parse(readFileSync(join(__dirname, '../../../assets-src/items/recipe.json'), 'utf8')) as { items?: { id: string; box: number[]; sha256: string; original: string }[] } | { id: string; box: number[]; sha256: string; original: string }[];
@@ -173,6 +189,21 @@ describe('the beam', () => {
     expect(RAY.core.alpha).toBeGreaterThan(Math.max(...RAY.glow.map((g) => g.alpha)));
     expect(Math.max(...RAY.glow.map((g) => g.wide))).toBe(1);
   });
+  // MY FAULT 5 OF REV 1 (the report, Dec 9, 2026, 7:03 AM MT; seen on the stills of the game): "the outer gold
+  // band is faint: the eye reads the beam about half as wide as the box that hits, so a foe can be hit beside the
+  // beam it sees."
+  it('WHAT IS SEEN IS WHAT HITS: out at the box\'s own edge, where the widest layer lies alone, the beam is laid no fainter than the plan\'s most of a ground look (weapon_ground_alpha_max, BALANCE-weapons.md l.1211: the strongest a smoke, a pool or a ring may ever be), so its whole width stands out of whatever lies on the ground under it; and from there every layer inward is stronger', () => {
+    const most = settingNumber('weapon_ground_alpha_max');
+    const it = beam(WHOLE);
+    const s = strips(lay(it, FROM + WHOLE - 1));
+    const widest = Math.max(...s.map((p) => p.sy));
+    expect(near(widest, 2 * HALF)).toBe(true);
+    const edge = s.filter((p) => p.sy === widest && p.shape === 'box');
+    expect(edge.length).toBe(1);
+    expect(edge[0]!.alpha).toBeGreaterThanOrEqual(most);
+    const bodies = s.filter((p) => p.shape === 'box').sort((a, b) => b.sy - a.sy);
+    for (let i = 1; i < bodies.length; i++) expect(bodies[i]!.alpha, `layer ${i}`).toBeGreaterThan(bodies[i - 1]!.alpha);
+  });
   it('grows with Area as its box does (BALANCE-weapons.md l.859: "Area scales it and the length"): a wider, longer box, a wider, longer beam, by the same shares', () => {
     const it = beam(WHOLE, { size: HALF * 1.5 }, 0.4, LENGTH * 1.3);
     const s = strips(lay(it, FROM + WHOLE - 1));
@@ -218,6 +249,17 @@ describe('the beam', () => {
 });
 
 describe('the light the beam leaves behind it', () => {
+  // MY FAULT 2 OF REV 1 (the report, Dec 9, 2026, 7:03 AM MT): "the light behind the beam is three flat wedges:
+  // their steps show as bands".
+  it('FALLS AWAY BEHIND THE BEAM IN STEPS TOO FINE TO COUNT: twice as many steps as the beam has layers of gold or more, each of them alone laid at no more than its even share of the plan\'s cap of a ground look, each narrower step lying inside the wider', () => {
+    const g = glows(at(Math.round(LIFE / 2)));
+    expect(g.length).toBe(RAY.after.steps);
+    expect(g.length).toBeGreaterThanOrEqual(2 * RAY.glow.length);
+    const even = settingNumber('weapon_ground_alpha_max') / g.length;
+    for (const p of g) expect(p.alpha).toBeLessThanOrEqual(even);
+    const wide = g.map((p) => p.p0!).sort((a, b) => b - a);
+    for (let i = 1; i < wide.length; i++) expect(wide[i]!, `step ${i}`).toBeLessThan(wide[i - 1]!);
+  });
   it('lies in the ground the beam has crossed and nowhere else: sectors about the knight, as long as the beam, from the beam BACK against its turn (clockwise: the angle grows on a ground whose y grows down), never ahead of it; pale (the pale of the icon: a gold light is lost on the grass and on the paving alike, seen on the stills of Dec 9, 2026), laid first, under the beam', () => {
     const it = beam(Math.round(LIFE / 2));
     const l = lay(it, FROM + Math.round(LIFE / 2) - 1);

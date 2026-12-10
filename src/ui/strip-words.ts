@@ -1825,7 +1825,25 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       const high = (by: number): number => (lit.last - (last + by - 1) - (first + by - Math.round(caps) - lit.first)) / HALF;
       let up = dy;
       while (short(up) && first + up - unit - Math.round(caps) >= lit.first && high(up - unit) < TOO_HIGH_ROWS) up -= unit;
-      if (!short(up)) dy = up;
+      // THE LIFT FOR A TAIL IS CAPPED AT 2 PX (`TAIL_LIFT_MOST_PX`; ruling (B) of the words rule, the lead, Dec 7, 2026): the block rises for its tail only where the
+      // middle of its ink, the upper word's capitals' top to the lower word's line, then stands no more than that over the middle of the face. On a plate tall enough for
+      // two lines and a tail by the bound above, where the rise is farther (a point of the sideways phone is 3 px: the menu's gold button of two lines stood 2.1 px over
+      // the middle by this sum, 2.5 on the built page; row O2130, the third piece), THE BLOCK CLOSES FROM BELOW INSTEAD: the lower word alone comes up a point at a time
+      // until its tail keeps its rows, half as far over the middle, as long as the lines keep between them the room of the upper line's deepest tail and 2 rows (the
+      // room the block of a stat keeps, above). Where neither is had the block keeps the middle (listed by the test).
+      const over = (by: number): number => (face.top + face.foot) / HALF - (first - caps + last) / HALF - by;
+      if (!short(up) && over(up) <= TAIL_LIFT_MOST_PX + FILL_HAIR_PX) dy = up;
+      else if (!short(up)) {
+        const under = capsOf(lower.sizePx, lower.weight);
+        const least = (deepTail(upper.sizePx, upper.weight) ?? 0) + TAIL_CLEAR_PX;
+        let close = 0;
+        while (under !== null && short(dy - close) && last - close - unit - under - first >= least && over(dy - (close + unit) / HALF) <= TAIL_LIFT_MOST_PX + FILL_HAIR_PX) close += unit;
+        if (close > 0 && !short(dy - close)) {
+          if (dy !== 0) upper.rect = { ...upper.rect, y: upper.rect.y + dy };
+          lower.rect = { ...lower.rect, y: lower.rect.y + dy - close };
+          continue;
+        }
+      }
     }
     if (dy === 0) continue;
     upper.rect = { ...upper.rect, y: upper.rect.y + dy };
