@@ -2,6 +2,7 @@
 // A land is ONE pack.json; a part of bodies lies on sheets of its own, a group; a level loads the land's base
 // and the groups of the bodies it shows; the same level again loads nothing; a group that does not come is
 // the stand-in and is asked again on a slowing clock; the level that follows is fetched and not decoded.
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -286,6 +287,9 @@ describe('the game\'s own pack of land 1', () => {
   });
 });
 
+/** The most the table's maker may print here: a megabyte a land, far over its text. A number of this test. */
+const MAKER_OUT_MAX_BYTES = 16 * 1024 * 1024;
+
 describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
   it('is the one the packs on disk and the made data give today', () => {
     const list = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
@@ -293,6 +297,16 @@ describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
     // with the bodies the scene says a level can show, as the door joins them (levels.mjs, shownOf)
     const shown = shownOf({ sim: { levelBodies }, contract: { buildData, parseLevelId }, kinds: { bodyLook, FURTHER_PICTURE, tougherFromLevel } });
     expect(readFileSync(join(ROOT, LEVELS_FILE), 'utf8'), 'Run: node pipeline/art/dev/levels.mjs --write').toBe(tableOf(packs, levels, groupsOf, shown));
+  });
+
+  // FOUND Dec 10, 2026: since the shared pack holds groups (the weapons') and no level of its own, the maker
+  // threw at its heaviest-level line and wrote no table. It is run here to its end; it writes nothing without --write.
+  it('is made by a maker that runs to its end on the packs on disk: it names the heaviest level of every land and stops at no pack that has groups and no level', () => {
+    const out = execFileSync(process.execPath, [join(ROOT, 'pipeline/art/dev/levels.mjs')], { cwd: ROOT, maxBuffer: MAKER_OUT_MAX_BYTES, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+    const list = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    const lands = list.filter((name) => /^la\d+$/.test(name) && existsSync(join(ROOT, 'public/assets', name, 'pack.json')));
+    expect(lands.length).toBeGreaterThan(0);
+    for (const land of lands) expect(out, land).toMatch(new RegExp(`^levels: ${land}: the heaviest level is ${land.toUpperCase()}\\.\\d+ `, 'm'));
   });
 
   // The lead's rulings of Dec 7, 2026, 9:40 AM and 3:07 PM MT: on a level of the tougher tier the scene's list

@@ -332,7 +332,19 @@ export function layBy(items, pad, width, max, by = LAYS[0]) {
   const [o, r] = String(by).split('/');
   const sort = ORDERS[o], rule = RULES[r];
   if (!sort || !rule) throw new Error(`the lay ${by} is none of ${LAYS.join(', ')}`);
-  const order = [...items].sort(sort);
+  const laid = layIn([...items].sort(sort), pad, width, max, rule);
+  return laid && { ...laid, by };
+}
+
+/** Whether `a` lies whole in `b`. */
+const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
+
+/**
+ * One sheet of `width` by at most `max` with the items placed IN THE ORDER GIVEN, each in the free rectangle
+ * `rule` picks (a rule of RULES); null where one does not fit. `layBy` is this with a way's own order; the
+ * shaken lay (`shaken`) hands it orders of its own.
+ */
+function layIn(order, pad, width, max, rule) {
   let free = [{ x: 0, y: 0, w: width, h: max }];
   const at = new Map();
   let height = 0;
@@ -350,18 +362,20 @@ export function layBy(items, pad, width, max, by = LAYS[0]) {
     height = Math.max(height, y + h);
     // what is left of every free rectangle the frame lies in: the strips to its four sides
     const next = [];
+    const cut = [];
     for (const f of free) {
-      if (x >= f.x + f.w || x + w <= f.x || y >= f.y + f.h || y + h <= f.y) { next.push(f); continue; }
-      if (x > f.x) next.push({ x: f.x, y: f.y, w: x - f.x, h: f.h });
-      if (x + w < f.x + f.w) next.push({ x: x + w, y: f.y, w: f.x + f.w - x - w, h: f.h });
-      if (y > f.y) next.push({ x: f.x, y: f.y, w: f.w, h: y - f.y });
-      if (y + h < f.y + f.h) next.push({ x: f.x, y: y + h, w: f.w, h: f.y + f.h - y - h });
+      if (x >= f.x + f.w || x + w <= f.x || y >= f.y + f.h || y + h <= f.y) { next.push(f); cut.push(false); continue; }
+      if (x > f.x) { next.push({ x: f.x, y: f.y, w: x - f.x, h: f.h }); cut.push(true); }
+      if (x + w < f.x + f.w) { next.push({ x: x + w, y: f.y, w: f.x + f.w - x - w, h: f.h }); cut.push(true); }
+      if (y > f.y) { next.push({ x: f.x, y: f.y, w: f.w, h: y - f.y }); cut.push(true); }
+      if (y + h < f.y + f.h) { next.push({ x: f.x, y: y + h, w: f.w, h: f.y + f.h - y - h }); cut.push(true); }
     }
-    // a strip that lies whole in another says nothing new (of two alike the first is kept)
-    const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
-    free = next.filter((a, i) => !next.some((b, k) => k !== i && inside(a, b) && (k < i || !inside(b, a))));
+    // a strip that lies whole in another says nothing new (of two alike the first is kept). Only a strip cut
+    // now can lie in another: of the rectangles that were free before, none lay in another, and none lies in
+    // a strip, which is a piece of one of them.
+    free = next.filter((a, i) => !cut[i] || !next.some((b, k) => k !== i && inside(a, b) && (k < i || !inside(b, a))));
   }
-  return { width, height: Math.min(max, Math.ceil(height / 4) * 4), at, by };
+  return { width, height: Math.min(max, Math.ceil(height / 4) * 4), at };
 }
 
 /**
@@ -393,13 +407,91 @@ export function tightest(items, pad, max, step = WIDTH_STEP) {
 }
 
 /**
+ * The seed of the shaken lay's own generator: the film's seed (config/showcase.json, `seed`), typed here because
+ * the packer reads no config of the film. A number of the packer: nothing of the game reads it, and no clock
+ * and no Math.random is asked, so the same frames are laid the same way on every machine.
+ */
+export const SHAKE_SEED = 20261202;
+/** From how many of the best lays of `tightest`'s field (each of another way of LAYS) the shaking starts. A number of the packer. */
+export const SHAKE_STARTS = 4;
+/**
+ * The work of one start, in frames placed: a start is shaken `SHAKE_WORK / frames` times, so a sheet of many
+ * frames, whose every lay is long, is shaken less often and the packing of a land stays a matter of minutes.
+ * PICK (measured Dec 10, 2026 on four of la1's sheets, 47.4 MB loaded: 120,000 gave 1.38 MB less in 12 s,
+ * 600,000 gave 1.79 MB in 48 s, 3,000,000 gave 1.91 MB in 212 s: the middle one is where more work stops paying).
+ * A number of the packer.
+ */
+export const SHAKE_WORK = 600000;
+
+/** A generator of numbers from 0 to under 1 by a seed (mulberry32): the same row for the same seed. */
+function numbersBy(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * THE SHAKEN LAY (the sheets' builder's row of Dec 10, 2026, taken by the lead at 2:38 AM MT: "the empty room
+ * of the sheets"): the frames of ONE sheet laid as `tightest` lays them, and then, from each of the
+ * SHAKE_STARTS best lays of that field that are of different ways, the ORDER SHAKEN: one frame is taken out
+ * of the order and put in at another place, the width is moved by up to two steps, and the lay is kept where
+ * the sheet is no larger; SHAKE_WORK / frames times a start. The fewest pixels of all are kept, and where the
+ * shaking finds no fewer than `tightest` its lay stays as it was. Every frame keeps its size and its pixels:
+ * only where it lies changes. The numbers are a seeded row (SHAKE_SEED), begun anew for every sheet, and the
+ * starts are taken in an order the frames' keys settle: the same frames always land in the same places.
+ * Null where no way holds the frames on one sheet.
+ */
+export function shaken(items, pad, max, step = WIDTH_STEP) {
+  const least = Math.max(LEAST_WIDTH, ...items.map((it) => it.w + 2 * pad));
+  // the field of `tightest`, each way's best width kept (the first found of a way keeps a tie, as there)
+  let best = null;
+  const ofWay = new Map();
+  for (let width = max; width >= least; width -= step) {
+    for (const by of LAYS) {
+      const s = layBy(items, pad, width, max, by);
+      if (!s) continue;
+      const px = s.width * s.height;
+      if (!best || px < best.width * best.height) best = s;
+      const mine = ofWay.get(by);
+      if (!mine || px < mine.px) ofWay.set(by, { px, width, by });
+    }
+  }
+  if (!best || items.length < 3) return best;
+  const starts = [...ofWay.values()].sort((a, b) => a.px - b.px || LAYS.indexOf(a.by) - LAYS.indexOf(b.by)).slice(0, SHAKE_STARTS);
+  const next = numbersBy(SHAKE_SEED);
+  const times = Math.max(1, Math.floor(SHAKE_WORK / items.length));
+  for (const start of starts) {
+    const [o, r] = start.by.split('/');
+    const rule = RULES[r];
+    let order = [...items].sort(ORDERS[o]);
+    let width = start.width, px = start.px;
+    for (let k = 0; k < times; k++) {
+      const tried = [...order];
+      const [it] = tried.splice(Math.floor(next() * tried.length), 1);
+      tried.splice(Math.floor(next() * (tried.length + 1)), 0, it);
+      const wide = Math.max(least, Math.min(max, width + step * (Math.floor(next() * 5) - 2)));
+      const s = layIn(tried, pad, wide, max, rule);
+      if (!s || s.width * s.height > px) continue;
+      order = tried; width = wide; px = s.width * s.height;
+      if (px < best.width * best.height) best = { ...s, by: `${start.by}+shaken` };
+    }
+  }
+  return best;
+}
+
+/**
  * Sheets of at most `max` a side on which what belongs together lies together. `items` are
  * `{ key, w, h, kind, set }`: the frames of one `set` (a key's own layers: the picture, its edge, its flash)
  * always lie on ONE sheet, and the sets of one `kind` (a part) follow each other, kind after kind by name and
  * set after set by name, so that a kind lies on one sheet or on sheets in a row. A sheet takes the sets in that
  * order for as long as they fit by the old way of the lay (`layBy`, the first of LAYS: which sets a sheet holds
- * is what it was), then the next begins; its frames are then laid the tightest way (`tightest`: every way of
- * LAYS at every width in steps of WIDTH_STEP, the fewest pixels). Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
+ * is what it was), then the next begins; its frames are then laid the tightest way (`shaken`: every way of
+ * LAYS at every width in steps of WIDTH_STEP, then the best of them with their order shaken, the fewest pixels). Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
  * the same frames always land in the same places, whatever the order they were handed in.
  */
 export function together(items, pad, max) {
@@ -424,7 +516,7 @@ export function together(items, pad, max) {
       let over = left.length;
       while (over - count > 1) { const mid = (count + over) >> 1; const s = one(mid); if (s) { count = mid; best = s; } else over = mid; }
     }
-    sheets.push(tightest(left.slice(0, count).flatMap((s) => s.items), pad, max) ?? best);
+    sheets.push(shaken(left.slice(0, count).flatMap((s) => s.items), pad, max) ?? best);
     left = left.slice(count);
   }
   return sheets;
