@@ -510,6 +510,13 @@ export function handStrip(elements: LayoutElement[], ctx: Pick<BindContext, 'sta
   return room;
 }
 
+/** The air a row keeps under the lowest thing it holds; null where it holds none. */
+function footAir(row: LayoutElement): number | null {
+  const height = row.box?.[H];
+  const ends = kids(row).filter((k) => k.box !== undefined).map((k) => k.box![Y]! + k.box![H]!);
+  return height === undefined || ends.length === 0 ? null : height - Math.max(...ends);
+}
+
 /** The name a hand's file gives the element that lays its open choice beside its rows (the sideways phone at Text 125 and 150: research/round7/compose/look/level_up/RULES.md l.72, l.74). */
 export const PANE = 'card pane';
 
@@ -538,15 +545,46 @@ export const PANE = 'card pane';
  *   that air is the air the file lays over the pane's first line (its name's top). The file's sample ends far
  *   over the pane's foot, so by the sample's own end a card of more words would be set smaller with the pane
  *   half empty. Easiest to undo: `pad` is not handed on.
- * Returns the pane where it says a card, else null.
+ *
+ * THE WHOLE CHOICE BESIDE THE LIST (the keeper's row O2768, Dec 10, 2026; lent again by the second screens
+ * helper, 12:50 PM MT). RULES.md l.74, the iPad at 150%: "two halves, the three closed choices stacked at the
+ * left ..., the choice in focus whole at the right". Such a file names no pane: it lays the choice in focus a
+ * second time as one more row of cards, the last, under the rim of its row in the list. The hand's binder
+ * gives each row the card of its place and hides a row it has no card for, so a hand of three hid the whole
+ * choice. Where a file names no pane, the same read finds it:
+ * - the whole choice is the row left without a card (`cards` holds none for its place) that wears the rim of
+ *   a shown row. A row left without a card that wears no shown row's rim is a short hand's empty
+ *   place and stays as it is; so does every file that lays each card once;
+ * - it is shown and handed to `lay` with the card of the row that wears its rim, as a pane is; where that row
+ *   holds no card of the hand it stays hidden (PICK P1 again);
+ * - `lay` names it by its card, as it names every row: the file names the two alike, and this read knows the
+ *   whole choice by its rim, not by its name;
+ * - PICK P3 (RULES.md l.70 names "the padding" as one size of a hand, and no line gives the air a whole choice
+ *   keeps at its foot): `lay` is told the least air any row of the file keeps under the lowest thing it
+ *   holds, the file's own padding. By the whole choice's own sample (10 pt on ten files, 36.5 and 137 pt on the
+ *   two whose sample is short) a card of more words would be set smaller with the card half empty. Easiest to
+ *   undo: `pad` is the whole choice's own `footAir`;
+ * - NOT HELD here: a hand of more cards than the list has rows is given the whole choice's place by the
+ *   binder's own walk, as before.
+ * Returns the pane, or the whole choice, where it says a card, else null.
  * One line calls it from the hand's binder, after the rows are bound.
  */
 export function handPane(elements: LayoutElement[], cards: readonly (HandCard | undefined)[], lay: (pane: LayoutElement, card: HandCard, pad: number) => void): LayoutElement | null {
-  const pane = elements.find((el) => el.name === PANE);
-  if (pane === undefined) return null;
   // Every row of the hand in the file's order, a hidden one too: a card's place among them is its place in the hand.
   const rows = elements.filter((el) => el.role === 'row' && el.name.startsWith('card '));
-  const at = pane.state === undefined ? -1 : rows.findIndex((row) => row.hidden !== true && row.state === pane.state);
+  /** The place of the first shown row that wears the holder's rim; -1 where none does. */
+  const rimOf = (holder: LayoutElement): number => (holder.state === undefined ? -1 : rows.findIndex((row) => row.hidden !== true && row.state === holder.state));
+  const pane = elements.find((el) => el.name === PANE);
+  if (pane === undefined) {
+    const whole = rows.find((row, i) => cards[i] === undefined && rimOf(row) >= 0);
+    const card = whole === undefined ? undefined : cards[rimOf(whole)];
+    if (whole === undefined || card === undefined) return null;
+    const airs = rows.map(footAir).filter((air): air is number => air !== null);
+    delete whole.hidden;
+    lay(whole, card, airs.length === 0 ? 0 : Math.min(...airs));
+    return whole;
+  }
+  const at = rimOf(pane);
   const card = at < 0 ? undefined : cards[at];
   if (card === undefined) { pane.hidden = true; return null; }
   const tops = kids(pane).filter((k) => k.box !== undefined).map((k) => k.box![Y]!);
