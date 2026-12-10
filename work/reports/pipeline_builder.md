@@ -2,6 +2,28 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 1:19 AM MT: main 817cc4b7 (round B2 of T62) laid under my line by the lead's order (PB15, 1:08 AM MT). NO KNOT. THE DATA SET DOES NOT MOVE over my hand-in (`13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5`). Three corrections to the block below
+
+**Why.** The lead's mail of 1:08 AM MT: "0cae8056... TAKEN for round C, as a pair with the giants keys cd6e3128 (both or neither). Lay main under your line now, by its full sha, and say what knots it had." The hand-in 0cae8056 is not touched: the merge is a new sha over it (8d93f67c5a2c69201107bc8efa2528255d68ea97, parents 0cae8056 and 817cc4b7e9933ebde92fd85ac76a8306f95982e7), and this record a commit over the merge.
+
+**The knots (MEASURED).** None. Since the base 4e5452e1 main changed 1,259 paths and my line 30; no path is in both lists; git merged with no conflict. The merge differs from main in exactly my 30 paths; `work/PICKS.md` in it is main's own, byte for byte (blob 5fedc5ee on both).
+
+**The addenda habit.** One new file of kit/addenda/ came with main: `052-each-piece-has-its-own-team-and-the-lead-checks-finished-pieces-in-batches.md`. Read whole (40 lines): its section "The settings" says "None new, and none read anew." No row. (053 is not on this main.)
+
+**MEASURED on the merge.**
+- `npm run data`: "settings that differ from the plan plus the overrides: 0 (none)"; 310 pipeline tests, 310 pass, 0 fail; data set sha256 `13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5`, the hand-in's; no file of src/data moved by the build. Main's own data set was `1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7` (that of 4e5452e1, STATED by my record of that rev).
+- My own list ALONE (nothing beside it on this machine), 1:10:44 AM to 1:16:07 AM MT: tests/data, tests/engine-math.test.ts, tests/no-clock.test.ts: 138 files, 895 passed, 1 failed, 0 skipped. THE ONE RED, said plainly: tests/data/weapon-mark-colour-in-play.test.ts stopped on "no such file" for assets-src/fx-cathedral/pieces/smoke.png, a picture of eight weapon parts new on main (fx-cathedral, fx-comet, fx-eagle, fx-eaglebolt, fx-falcon, fx-maw, fx-mire, fx-snare) that my narrowed sparse checkout did not hold. I added the eight folders to my checkout and ran the file again alone at 1:17:42 AM: 2 passed of 2. The whole list was not run a second time.
+- tsc exit 0; `npm run build` exit 0 (in the list's run, alone); `npm run data:check` exit 0; `node tools/plan-values.mjs --check` exit 0.
+- NOT MEASURED: the whole npm test (the lead's rule); the pack check (narrowed checkout); main's known red (tests/world/bodies/ice-phial.test.ts l.90, the bodies builder's) is outside my list and was not run here.
+- Disk: 7,280 MB free before the merge, 6,833 MB after (447 MB drawn), 6,668 MB after the eight folders.
+
+**THREE CORRECTIONS to my block of Dec 9, 11:32 PM MT (below; a pushed record is not rewritten, it is set right here).**
+1. The three places of the boss's roles (src/sim/boss/role.ts l.390 and l.420, src/sim/boss/skylord-la7.ts l.79 to l.92) are the boss roles' builder's (/root/boss_roles_builder), not boss_builder's (STATED by boss_builder, 11:36 PM MT; mailed to the right owner and to the keeper at 11:37 PM MT).
+2. The lords' files are `src/sim/boss/lords/archon.ts` and `src/sim/boss/lords/queen.ts` (MEASURED by git ls-tree on main; found by the keeper, 12:32 AM MT). I wrote `src/sim/lords/`; the line numbers stand.
+3. The sixteen plan names I listed as "not examined" are examined (MEASURED on the plan's lines and on settings.json): none needs a row. `w_bell_chain_share`, `w_censer_heal_per_kill`, `w_curse_pestilence_share`, `w_falcons_bolt_share`, `w_glaive_second_throw_L`, `w_hatchets_burst_share`, `w_lance_burst_radius_L`, `w_lance_burst_share`, `w_mire_spread_L` are heads of columns of the weapons' tables (held in weapons.json and as the `*_evolved` settings); `lone_return_total_share` is a family's name (four settings of a weapon each hold it); `boss_rest_s` is a value a land (the bosses' table); `boss_revive_rest_s` is the older name of `revive_boss_rest_s` (held); `elite_cc_share` is retired (LR81), `mutation_line_dps_cap` dropped (LR56), `mutation_strength_cap` replaced by `mutation_damage_cap` (held); `camo_de12_pct` is a measure of a picture and no setting.
+
+**The keeper's rows** of the eleven places: O2536 to O2546 (OWED rev 233, ffe554b8, STATED by the keeper).
+
 ## Dec 9, 2026, 11:32 PM MT: a name in the data for each number the code read off a card's raw words (pb13, the lead's yes of 11:04 PM MT on my own pick by rule 24). THE DATA SET MOVES: `69c4c88c9b784fe43e4ec66ec01e6aff21274bba4d16c93b4fbf50784e313ef4` to `13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5`. ONE head over 949a2880; it rides only the round the lead names
 
 **Why.** The lead's mail of 11:04 PM MT: "a name in the data for each number the code reads off a cards raw words, the values those of the prose, additive, a failing test first, ONE head over 949a2880; the two places that fall back to a typed 0 first", "The move of each place onto its name is its owners half: one line a place to its owner, a row each to the keeper, and no line of another owners file by your hand." I measured the places anew on origin/main c0a13e39 (a search of src/ for a pattern laid over a card's or a cue's words; the list is below).
