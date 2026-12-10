@@ -4,6 +4,38 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O2716: A RIDE'S FIRST MARK NO LONGER WAITS ON THE SOFTWARE CARD (written Dec 10, 2026, 1:18 PM MT)
+
+Head 21d6ade7c84223ef04e22968094322b4dc328ba0 over 86ac8eb55fce80efa4c07e0142aa7eef971b4616, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+- RED 48fc383869b065b84317068f1a8592acceec2518: tests/scenes/level/warm-stencil.test.ts, 4 failed of 4; tsc 0.
+- RED 8caeb3ce897f3eeab80b4568222bd46c3525d2b7: tests/scenes/level/turn-keeps-face.test.ts, 1 failed of 1 (forceState asked 15 times); tsc 0.
+- CURE 21d6ade7: src/scenes/level/view.ts, two parts.
+  Part 1, the warm layer (l.569; layWarm l.1411): before a ride's first step the view lays every turn of the dim, a run laid twice with a part that adds, the wash's gate, and the same in a layer of ground looks drawn into a cap's own texture. Every part lies clear of the canvas (WARM_AT_PX l.50); the cap's texture is empty.
+  Part 2, layBelieved (l.1543): after a turn of the dim (turnDimNow l.1783) or of the gate (turnGate l.1508) the view lays again the stencil and the depth's test and mask (l.1544-1547), no longer the engine's whole state (forceState).
+- THE CAUSE, MEASURED on the built page (software card, wide 1920 by 1080, la1-1-all-seed-0), each draw of step 5770 timed alone by one pixel read back: with part 1 alone four draws still stood 29 to 40 ms where step 5771's stood 1 to 9. Every word of the card read at those draws was the warm layer's but one: FRONT_FACE, 2304 there, 2305 in the warm layer. The call's own stack on the page: frontFace from setFrontFace, from forceState, from turnDimNow. The engine (pixi.js 8.23.0, GlStateSystem.mjs l.32-38) leaves the front face while nothing is culled; forceState lays it to the bound target's. So after a turn in a cap's texture every draw up to the next turn on the canvas ran with the other face.
+- MEASURED, the picture of step 5770 over the middle one of its 18 neighbours (steps 5762 to 5780), ms, each run a fresh browser:
+  neither part, 5 runs: 208.8, 243.7, 246.1, 216.5, 224.1.
+  part 1 alone (parts on the canvas in a faint box), 6 runs: 121.8, 233.9, 127.8, 143.9, 143.0, 129.9.
+  part 1 alone (parts clear of the canvas), 2 runs: 112.2, 231.5.
+  part 2 alone, 5 runs: 195.2, 151.7, 120.8, 177.2, 115.2.
+  both, the head's tree, 5 runs: 10.4, 63.9, 17.6, 34.2, 36.8. Step 5770 itself 340.2 to 390.6 ms; step 5771 352.5 to 429.1.
+  both, the same before its comments, 5 runs: 9.1, 17.2, 22.7, 21.1, 54.0.
+- MEASURED, the pictures' bytes summed (FNV-1a over 1920 by 1080): the picture before the first step and steps 5766 to 5776 the same with part 1 and without; steps 5766 to 5776 the same with forceState and with layBelieved.
+- MEASURED, one run: step 1 stood 335 ms against 268.7 (the middle of steps 1 to 12); nothing is made at step 1 (no texture, frame or store).
+- MEASURED on 21d6ade7: turn-keeps-face 1 of 1; warm-stencil 4 of 4; tests/scenes/level and the 11 files outside it that name the view: 280 files, 1827 passed, 3 skipped; tsc 0.
+- PICK 1: the view's own hands lay the warm layer, no hand-made rows of the model. Reason: rows would have to follow model.ts and every painter by hand. Undo: STENCIL_WARM false, view.ts l.53.
+- PICK 2: the parts clear of the canvas at whole strength. Reason: a box of strength none is not drawn by the engine (MEASURED 526.2 ms, no gain); parts on the canvas in a box fainter than one step of 8 bits measured the same as clear of it (with part 2: 6.4, 42.9, 62.8, 79.9, 10.6) and broke tests/scenes/level/no-wait.test.ts l.150-152. Undo: none needed.
+- PICK 3: layBelieved in place of forceState. Reason: dim.ts moves the stencil alone, wash.ts the stencil and the depth's test, func, range and mask; wash.ts lays func and range back itself; nothing of the scene culls. Undo: view.ts l.1544-1547 back to resetState, believed.data, forceState(believed).
+- PICK 4: the first case of the red 48fc3838 turned (a box of strength none on the canvas, to a whole box clear of it), by PICK 2's measure. tests/scenes/level/wash.test.ts l.323-325: the stand-in renderer answers setDepthTest and setDepthMask.
+- CORRECTION of my O407 entry, "No mask stands in src today": src/ui/paint.ts l.952, l.976, l.977 and l.1001 hold masks of the screens' own children. None stands in src/scenes.
+- CORRECTION of my note of this morning: stencilFunc(514,1,255) is said in every picture of steps 5762 to 5780, not first at 5770 (MEASURED).
+- NOT MEASURED: a real card (UNKNOWN whether the face costs there); other rides and windows; phoneUpright after the cure. The screens helper's clause (319048f1019b92db14521d72ce9534f9cd09737b, tests/ui/programs-made.mjs judgeFirsts) is not under this head and was not run here.
+- WHAT A PLAYER SEES: nothing new. On the software card the picture of a ride's first telling mark stands with its neighbours.
+- NOT RUN: npm test whole, the pipeline, the packer, paint (a narrowed seat).
+- Scratch, not committed: out/work/scene/cone-probe.mjs (--finish, --hash, --scan added), /tmp/runs-*.log, /tmp/sums-*.txt.
+- OPEN, not cured here, STATED by floor reader 10 (his mail of 1:21 PM): the ground cap's texture is made at aim and dropped again and again in a ride, and each new one asks its store of depth and stencil anew (54 stores in the wide small copy, 281 in the upright phone's, whole ride); later pictures of 20 to 110 ms, so no fault of the no-wait rule by time. My next pick after this head: keep one cap's texture alive (ground-cap.ts).
+
 ## O407: THE GROWING FILL OF A TELL'S STAND-IN IS COUNTED; THE RED AT THE JOIN 932aadc7 (written Dec 10, 2026, 11:39 AM MT)
 
 Head ae022d5b3b8510a80dc14b925dd23af934a5431c over 98fc7f1048f62ecd8d55ffe4b0eac0f256352252, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
