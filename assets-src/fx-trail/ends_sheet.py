@@ -5,14 +5,15 @@ THE TRAIL'S ENDS AND TURNS, BEFORE AND AFTER, ON THE GAME'S OWN PAGE: one leaf a
   python3 assets-src/fx-trail/ends_sheet.py --before <dir> --after <dir> --steps 393,640 --main <sha8> --head <sha8> \
       --ride "<what the ride is>" [--times 3] [--pad 24] --out assets-src/fx-trail/proof \
       [--window "the iPad"] [--band "the band of Blazing Hooves"] [--record ends-sheet-ipad.json] \
-      [--before-says "<what the left still is>"] [--after-says "<what the right still is>"] [--what "<the leaf's name>"]
+      [--before-says "<what the left still is>"] [--after-says "<what the right still is>"] [--what "<the leaf's name>"] [--append]
 
 --window: the word of the window the stills were drawn in (the computer when not said); --band: which band of the
 trail the ride had reached at these steps, when it is not the first; both go into the leaf's words and its file's
 name. --record: the name of the record written beside the leaves (ends-sheet.json when not said), so that a
 second run does not write over the record of the first. --before-says, --after-says: what the two stills are, when
 they are not the pack as it stands and the eleven frames (the fourth cut sets the eleven beside the nineteen);
---what: the words of the leaf's head and of its file's name ("its ends and turns" when not said).
+--what: the words of the leaf's head and of its file's name ("its ends and turns" when not said). --append: the
+record holds a list of runs and this run is added to it (a record that is not a list is not written over).
 
 <dir>: what assets-src/fx-pyre/pyre_views.mjs wrote (s<step>.png and views.json), of ONE ride at the same steps:
 --before of the page built of the head with the pack as it stands (the pack holds none of the eleven new frames,
@@ -114,6 +115,11 @@ def main():
         v = os.path.join(ROOT, folder, 'views.json')
         if os.path.exists(v):
             said[which + 'Views'] = json.load(open(v))
+    if '--append' in sys.argv:
+        runs = json.load(open(os.path.join(ROOT, out, record))) if os.path.exists(os.path.join(ROOT, out, record)) else []
+        if not isinstance(runs, list):
+            raise SystemExit(f'ends sheet: {record} holds one run and no list: --append does not write over it')
+        said = runs + [said]
     json.dump(said, open(os.path.join(ROOT, out, record), 'w'), indent=1)
     open(os.path.join(ROOT, out, record), 'a').write('\n')
 

@@ -275,6 +275,9 @@ def main():
         # its long side runs from the point (the strip's left end, on the seam) to the strip's far corner: px inside that line
         far = math.hypot(side, sw)
         inside = (lambda x, y: (side * x + sw * y - sw * side) / far) if name == 'a' else (lambda x, y: (side * x - sw * y) / far)
+        # the narrow triangle keeps the triangle's own TRI_ZERO and TRI_RAMP. TRIED (Dec 10, 2026) and left: beginning 1 px
+        # inside the line it is drawn over the cap (MEASURED by the test: 1.0347 of it); beginning 1.5 px inside it holds
+        # by 8 parts in 100,000 of the cap on a scan of 92 rides of shallow turns, which is no margin to build on
         keep = cover(thin.shape[:2], lambda x, y: smooth(np.clip((inside(x, y) - TRI_ZERO) / TRI_RAMP, 0.0, 1.0)))
         tri = thin.copy()
         tri[:, :, 3] = np.floor(np.minimum(tri[:, :, 3], TOP) * keep + 0.5).astype(np.uint8)
