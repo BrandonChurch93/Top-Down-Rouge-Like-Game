@@ -2,6 +2,67 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## AFTER THE HAND-IN OF D6: MAIN LAID UNDER, THE RULINGS, THE STILL OF PICK (2) (the lead's ld8x of 5:43 AM MT, Dec 10, 2026)
+
+Written Dec 10, 2026, 5:51 AM MT (clock read). The hand-in c81dc9d0b0f9a9387246fa188a00b38fbbe5ba7b stays as
+named (LISTED by the lead in the place of 65fe2caf, STATED by ld8x). My next head stands over main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c by ONE merge of main: ec20193c53cee6e895099580f480b3e87d0580a6
+(pushed 5:44 AM MT; no rebase, no force; `tests/tools/skips.list.ts` merged by git itself, no clash in
+`src/sim/enemies/formation.ts`).
+
+### MEASURED at ec20193c, each run alone on the machine (nothing beside it)
+
+| What | Hours (MT) | Exit | Result |
+| --- | --- | --- | --- |
+| `npx tsc --noEmit` | 5:31:22 to 5:31:44 AM | 1 | 105 lines, all in `tests/world/effects/` (assets-src is not in my clone); 0 outside it |
+| `tests/lands/la8/helper-files-ride.test.ts` (D6) | 5:31:44 to 5:31:58 AM | 0 | 6 passed |
+| the group of 19 files (the 14 of the hand-in, `land-rule-measures-by-name`, `no-clock`, `engine-math`, `picks`, `picks-unnamed`) | 5:31:59 to 5:33:09 AM | 0 | 253 passed, 3 expected fail (O2597, not mine), 3 skipped |
+| `tests/lands/la8/` whole | 5:33:09 to 5:36:14 AM | 0 | 8 files, 99 passed |
+| `tests/sim/enemies/` whole | 5:36:20 to 5:43:39 AM | 0 | 213 files, 5,944 passed, 3 expected fail, 1 skipped, 1 todo |
+| `node tools/skips.mjs --check` | after the run above (hour not noted) | 0 | 148 rows |
+
+`git diff --name-only 57b00891 HEAD` names the same ten files as the hand-in. `src/data/MANIFEST.json` does not
+move. No stored ride moves. NOT RUN: the whole `npm test`, `npm run build` whole (its tsc step stops on the 105
+lines above), the sweep.
+
+### The red of the join is settled, and is not mine (STATED by the enemies' builder, 5:30 and 5:46 AM MT)
+
+`tests/sim/enemies/land-rule-measures-by-name.test.ts` (row O1882): both swaps by name (`fileMost` and
+`parallelLancers` of `formation.ts`, `lessonCap` of `glamour.ts`) with their three expected fails (O2597) are
+the land rules' builder's (agent/land-rules-grace); his cure 5897cf22 lies in main 57b00891 and holds the
+file green with its marks (MEASURED above: 3 expected fail). I write neither half.
+
+### The rulings of ld8x on the five picks
+
+Picks (1), (3), (4), (5) stand. Pick (2) is a WORKING pick: the lead rules whether a dashed grey mark is drawn
+where no Acolyte then enters, after one still.
+
+### The still of pick (2): a working picture, nothing of the look judged (the guard)
+
+- THE RIDE (MEASURED, 5:45:53 to 5:47:53 AM MT, alone): level LA8.4 (the land's first level with the Giant
+  Marble Acolyte), seed 0 (the riders' first seed, FIRST_SEED of `tests/lands/la8/ride.ts`), the test rider
+  `kept-alive` with the start's `keptAlive` true, the window wide (the first of `config/showcase.json`), the
+  cap row computer, on the tree ec20193c. It ended by the route clear after 44,038 steps, 4,166 kills. Its
+  replay is NOT committed (`out/work/e-still/la8-giant.json`, a folder git leaves out; sha256 cf2ef8cd1965):
+  no stored ride moves. The scratch test that rode it is removed.
+- THE GIANT'S FIRST CALL in that ride: world tick 13232, six born. By the rule's own words read back in the
+  ride: one file of three (the bodies 851, 852, 853, bearing up the screen from the lowest mark, 0.80 L
+  apart), two files of one, and the body 854 dead on its mark in the tick of its birth (the knight's swing
+  lay there).
+- THE STILL: `npm run view -- --replay out/work/e-still/la8-giant.json --tick 13233 --clock world --window
+  wide`, 1920 by 1080, sha256 4012c31c3a39, the view's own word "PASS 1 of 1". HOW dist/ WAS MADE, said
+  plainly: `npm run view` builds by `tools/build.mjs`, whose tsc step stops here on the 105 lines of
+  `tests/world/effects/`; I ran the build's own Vite step alone (`node node_modules/vite/bin/vite.js build`
+  with no NODE_ENV, exit 0, 5:48:52 to 5:49:16 AM MT) and copied `replays/*.json` as the build does; no file
+  of tools/ was touched.
+- WHAT IT SHOWS (MEASURED by eye on the PNG): six dashed marks on the ring wall. A body stands on the mark at
+  the upper right, at the lower right and at the lowest; a hit number stands on the top mark (the body 854
+  dying). The two marks at the left hold NO body: they are the marks of the bodies 852 and 853 (by the order born round
+  the ring; I did not read their two birth words back), which stand
+  behind 851 outside the wall, and in this window BELOW THE LOWER EDGE OF THE SCREEN (their places y 27.11
+  and 27.91; the window's lower edge at y 26.72). So a player sees two marks that nothing enters by, and two
+  Acolytes that walk in from beyond the screen's edge behind the one on the lowest mark.
+
 ## D6 CURED: THE FILES A GIANT CALLS (the keeper's row O2391; the lead's order ld8w of 4:45 AM MT, Dec 10, 2026; the door lent by the enemies' builder at 4:56 AM MT)
 
 Written Dec 10, 2026, 5:26 AM MT (clock read). Branch `agent/land-8-door`: the trial join 01ed7086 with my land
