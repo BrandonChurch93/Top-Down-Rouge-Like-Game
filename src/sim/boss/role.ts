@@ -25,7 +25,7 @@ import { TAU, atan2, cos, hypot, sin } from '../../core/math';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, kitCard, proseNumber, soundCues, soundTriggers } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, HazardMark, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
@@ -1465,6 +1465,23 @@ export function leadingBand(lane: LaneLine, wide: number, deep: number, front: n
 /** A whole lane as it is told and as the way-out check asks it: the STAND-IN of `bandOn`, end to end. */
 export function laneTold(lane: LaneLine, wide: number): Shape {
   return bandOn(lane, wide, 0, lane.length);
+}
+
+/**
+ * The printed footprint of a shot that is one Bolt line: a bolt of the Marksman, a knife of the Runner (the
+ * contract's Hazard.mark; the keeper's row O2442, found by the marks' painter, Dec 9, 2026). The plan names
+ * each a Bolt line ("five Bolt lines", l.315; "three single Bolt lines", l.326; "ten Bolt lines", l.349; the
+ * knives, "three Bolt lines in a fan", l.568), and a Bolt's track is shown whole from the first frame of the
+ * tell with round ends (rulings/LR490.md, (12) 2). The word is the maker's (types.ts, DANGER_MARK_KINDS), and
+ * the one the elites' shots and the Breaker's Venom Spray say (src/sim/enemies/elites/play.ts;
+ * breaker-la4.ts): under it the scene lists the ground from the mark and over it the shot from the shape
+ * that hurts (src/scenes/level/footprint.ts, GROUND_AND_SHOT), and the marks' painter rounds its ends. The
+ * shape is the line as it is told, a thing of the mark's own: the hazard's shape is written anew on each
+ * tick of its flight (flownPart, below). `from` is the tick it locks. A piece of a bent bolt says none: its
+ * picture is the path of its pieces (types.ts, Hazard.pieceOf).
+ */
+export function boltMark(told: Shape, from: Tick): HazardMark {
+  return { kind: 'boltLine', shape: { ...told }, from };
 }
 
 /**
