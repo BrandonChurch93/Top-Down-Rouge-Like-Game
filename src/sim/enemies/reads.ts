@@ -9,6 +9,8 @@ import type { AnyShape, DamageClass, Enemy, HazardMark } from '../contract/index
 
 /** The count words of the plan's sentences, each at the place of its count. */
 export const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
+/** The order words of the plan's sentences ("a second allowed"), each at the place of its count. */
+export const ORDER_WORDS = ['zeroth', 'first', 'second', 'third'] as const;
 
 interface Named { numbers: Record<string, number | undefined>; strikeClass?: string | null }
 

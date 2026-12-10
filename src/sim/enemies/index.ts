@@ -28,7 +28,7 @@ import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
-import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
+import { SHOVE_CARD, SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, shoveCap, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
@@ -827,7 +827,37 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
     // The first lesson beat of the role: any beat that runs, by the contract's reading (lessonOf).
     return lessonOf(state) !== null ? planNumber('cut_in_active_cap_lesson') : planNumber('cut_in_active_cap');
   }
+  // The Shield Shove's own (l.167, "one active, with a second allowed from LA6 onward only on a different
+  // rider approach angle"; the lead's en33 of Dec 10, 2026, point 2): the count here, the approach in
+  // approachLets.
+  if (card.heading === SHOVE_CARD) {
+    const own = shoveCap();
+    return state.meta.level.land >= own.fromLand ? own.later : own.cap;
+  }
   return hookCap(state.meta.level.land);
+}
+
+/**
+ * The Shield Shove's second (ENEMIES-behaviours.md l.167, "a second allowed from LA6 onward only on a
+ * different rider approach angle"): true for every other card, and for a Shove while fewer than the early
+ * lands' count are in progress; past that, true only where the bearing the body would lock lies on another
+ * approach than every Shove in progress.
+ * PICK (l.167 names "a different rider approach angle" and no angle): two bearings are of different
+ * approaches when they lie farther apart than the Shove's own fan is wide (the card's Strike, "Cone at 70
+ * degrees", whole): turned onto one apex, the two fans then share no direction, so no one approach of the
+ * rider runs into both. To undo: the angle asked here.
+ */
+function approachLets(state: State, ctx: Ctx, e: Enemy, card: CardDef, dir: Vec): boolean {
+  if (card.heading !== SHOVE_CARD) return true;
+  const others: Ai[] = [];
+  for (const o of state.enemies) {
+    if (o.owner !== 'enemies' || o.gone || o.id === e.id || isPart(o) || handOf(o) !== undefined) continue;
+    const other = aiOf(o);
+    if (other.st !== 'move' && bodyDef(ctx.data, o.body, o.form).cards[other.card]?.heading === card.heading) others.push(other);
+  }
+  if (others.length < shoveCap().cap) return true;
+  const least = cos(card.halfAngle + card.halfAngle);
+  return others.every((other) => dir.x * other.dx + dir.y * other.dy < least);
 }
 
 /**
@@ -1769,6 +1799,8 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       if (!dir) continue;
       // A guard of a square: from its post, and outward alone (./post.ts).
       if (!postLets(e, dir.x, dir.y)) continue;
+      // A Shield Shove beside one in progress: on another approach alone (l.167).
+      if (!approachLets(state, ctx, e, next, dir)) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
       if (!takePlace(state, ctx, e, !next.mark, () => cardLaid(state, ctx, e, next, dir))) continue;
