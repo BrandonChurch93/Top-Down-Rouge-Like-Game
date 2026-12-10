@@ -1,0 +1,348 @@
+{
+ "made": "python3 assets-src/walls-la1/proof50.py",
+ "tree": "c4cf3f5a055fec21fad9fbb502d1bacaa98957cc",
+ "the_stills_tree": "c4cf3f5a055fec21fad9fbb502d1bacaa98957cc",
+ "main": "main d84a114e (T57, Dec 7, 2:13 PM MT) under the tree",
+ "the_datas_start_of_the_view": 0.75,
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "rides": {
+  "upper": "node tests/world/floors/dev/walls-still.mjs --windows ipad,phoneSideways --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --packed",
+  "lower": "node tests/world/floors/dev/walls-still.mjs --windows ipad,phoneSideways --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view --wait 1.5 --packed"
+ },
+ "nothing_of_the_game_moves": true,
+ "windows": {
+  "ipad": {
+   "upper": {
+    "tick": 232,
+    "clock_s": 3.87,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": -15.8458717318234,
+     "w": 15.588457268119896,
+     "h": 11.691342951089922
+    },
+    "px_a_L": 131.38,
+    "the_gate_as_the_scene_lists_it": {
+     "x": 0,
+     "y": -18.75,
+     "x2": 1.75,
+     "y2": 0,
+     "size": 0.75,
+     "id": 16
+    },
+    "the_gates_middle_on_the_still_px": [
+     1024.0,
+     386.5
+    ],
+    "the_items_half_breadth_px": 229.9,
+    "the_iron_read_from_the_picture": {
+     "first_column": 912,
+     "last_column": 1135,
+     "breadth_px": 224,
+     "breadth_L": 1.705,
+     "first_row": 309,
+     "last_row": 437,
+     "height_px": 129,
+     "height_L": 0.982,
+     "px_of_iron_between_the_piers": 7535,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 1098,
+     "rows_of_the_window_over_the_irons_top": 309
+    },
+    "the_scenes_shake_of_the_picture": {
+     "x": 0,
+     "y": 0,
+     "roll": 0,
+     "amplitudeL": 0
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -15.322666666666633
+    },
+    "bodies": 10,
+    "pictures_laid": 229,
+    "stand_ins_laid": 5,
+    "still": {
+     "file": "out/work/floors/gate/cut-upper/walls-ipad-gate-in-the-game.png",
+     "sha256": "50b8f8998679cd0772ee1131f3e8c9c907b16671ab4dd5247fa208bbda5247eb"
+    },
+    "the_still_of_the_stand_ins": {
+     "file": "out/work/floors/gate/cut-upper/walls-ipad-gate-stand-ins.png",
+     "sha256": "bdc335bfa09451ec2631c9abd14451cf2e82e2f1bccfbcbd22a21685e850b25b"
+    }
+   },
+   "lower": {
+    "tick": 322,
+    "clock_s": 5.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": 13.654328524455039,
+     "w": 15.588457268119896,
+     "h": 11.691342951089922
+    },
+    "px_a_L": 131.38,
+    "the_gate_as_the_scene_lists_it": {
+     "x": 0,
+     "y": 18.75,
+     "x2": 1.75,
+     "y2": 0,
+     "size": 0.75,
+     "id": 18
+    },
+    "the_gates_middle_on_the_still_px": [
+     1024.0,
+     1437.5
+    ],
+    "the_items_half_breadth_px": 229.9,
+    "the_iron_read_from_the_picture": {
+     "first_column": 893,
+     "last_column": 1153,
+     "breadth_px": 261,
+     "breadth_L": 1.987,
+     "first_row": 1370,
+     "last_row": 1484,
+     "height_px": 115,
+     "height_L": 0.875,
+     "px_of_iron_between_the_piers": 8170,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 51,
+     "rows_of_the_window_over_the_irons_top": 1370
+    },
+    "the_scenes_shake_of_the_picture": {
+     "x": 0,
+     "y": 0,
+     "roll": 0,
+     "amplitudeL": 0
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": 15.322666666666633
+    },
+    "bodies": 12,
+    "pictures_laid": 220,
+    "stand_ins_laid": 5,
+    "still": {
+     "file": "out/work/floors/gate/cut-lower/walls-ipad-lower-gate-in-the-game.png",
+     "sha256": "483a7d95990f5a40c6d7ce0c46f4e8113a4b02219455f378b1a8cd287c4d12a5"
+    },
+    "the_still_of_the_stand_ins": {
+     "file": "out/work/floors/gate/cut-lower/walls-ipad-lower-gate-stand-ins.png",
+     "sha256": "4f1475a1339c8e98c2a6f1b89d9206f854d00c25301342861cad13bc64931d7e"
+    }
+   }
+  },
+  "phoneSideways": {
+   "upper": {
+    "tick": 232,
+    "clock_s": 3.87,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": -15.750301505895932,
+     "w": 19.87729534491571,
+     "h": 9.168752430225204
+    },
+    "px_a_L": 128.59,
+    "the_gate_as_the_scene_lists_it": {
+     "x": 0,
+     "y": -18.75,
+     "x2": 1.75,
+     "y2": 0,
+     "size": 0.75,
+     "id": 16
+    },
+    "the_gates_middle_on_the_still_px": [
+     1278.0,
+     203.8
+    ],
+    "the_items_half_breadth_px": 225.0,
+    "the_iron_read_from_the_picture": {
+     "first_column": 1168,
+     "last_column": 1387,
+     "breadth_px": 220,
+     "breadth_L": 1.711,
+     "first_row": 128,
+     "last_row": 253,
+     "height_px": 126,
+     "height_L": 0.98,
+     "px_of_iron_between_the_piers": 7428,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 925,
+     "rows_of_the_window_over_the_irons_top": 128
+    },
+    "the_scenes_shake_of_the_picture": {
+     "x": 0,
+     "y": 0,
+     "roll": 0,
+     "amplitudeL": 0
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": -15.327999999999966
+    },
+    "bodies": 9,
+    "pictures_laid": 247,
+    "stand_ins_laid": 5,
+    "still": {
+     "file": "out/work/floors/gate/cut-upper/walls-phoneSideways-gate-in-the-game.png",
+     "sha256": "52a8c59e269e0d54db3cb4943f7a7d97d0457ace39d7e14e68c97c6caa2c8083"
+    },
+    "the_still_of_the_stand_ins": {
+     "file": "out/work/floors/gate/cut-upper/walls-phoneSideways-gate-stand-ins.png",
+     "sha256": "0dfd897be8848d2cf894adb46fcf59869787b51357f11be898f6126e8daad6ee"
+    }
+   },
+   "lower": {
+    "tick": 322,
+    "clock_s": 5.37,
+    "level": "LA1.3",
+    "seed": 20261202,
+    "the_view": {
+     "x": 0,
+     "y": 14.915623784887398,
+     "w": 19.87729534491571,
+     "h": 9.168752430225204
+    },
+    "px_a_L": 128.59,
+    "the_gate_as_the_scene_lists_it": {
+     "x": 0,
+     "y": 18.75,
+     "x2": 1.75,
+     "y2": 0,
+     "size": 0.75,
+     "id": 18
+    },
+    "the_gates_middle_on_the_still_px": [
+     1278.0,
+     1082.6
+    ],
+    "the_items_half_breadth_px": 225.0,
+    "the_iron_read_from_the_picture": {
+     "first_column": 1150,
+     "last_column": 1404,
+     "breadth_px": 255,
+     "breadth_L": 1.983,
+     "first_row": 1016,
+     "last_row": 1128,
+     "height_px": 113,
+     "height_L": 0.879,
+     "px_of_iron_between_the_piers": 8252,
+     "px_of_iron_beside_them_in_a_band_as_broad_as_the_way": 0,
+     "rows_of_the_window_under_the_irons_foot": 50,
+     "rows_of_the_window_over_the_irons_top": 1016
+    },
+    "the_scenes_shake_of_the_picture": {
+     "x": 0,
+     "y": 0,
+     "roll": 0,
+     "amplitudeL": 0
+    },
+    "the_knight_L": {
+     "x": 0,
+     "y": 15.311999999999967
+    },
+    "bodies": 12,
+    "pictures_laid": 218,
+    "stand_ins_laid": 5,
+    "still": {
+     "file": "out/work/floors/gate/cut-lower/walls-phoneSideways-lower-gate-in-the-game.png",
+     "sha256": "2cf4d80753c9c3c449b67d17310b3a5b64423157bfa6cb50743811c1e631fd77"
+    },
+    "the_still_of_the_stand_ins": {
+     "file": "out/work/floors/gate/cut-lower/walls-phoneSideways-lower-gate-stand-ins.png",
+     "sha256": "f008cc02250b38650f9a132847d8dade826b888db30fc00495ca3acd189e0e7a"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The two gates of land 1 as they are cut, LA1.3, at true size, fiftieth sheet, page 1 of 2, the iPad, main d84a114e under the tree - 1970x4028.jpg",
+   "bytes": 2151419,
+   "quality": 92,
+   "size": [
+    1970,
+    4028
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The two gates of land 1 as they are cut, LA1.3, at true size, fiftieth sheet, page 2 of 2, the sideways phone, main d84a114e under the tree - 1970x3790.jpg",
+   "bytes": 2174611,
+   "quality": 92,
+   "size": [
+    1970,
+    3790
+   ]
+  }
+ ],
+ "fault": "ONE THING READS AS ANOTHER: the lower gate's worn threshold shows only between its bars, so the lower gate reads as a grille set into the wall's face more than as a way through; the upper gate reads as a way through. The lower wall's top is one pale straight band from side to side and reads as a kerb, not as a wall's top (known since the eighth sheet). EMPTY OR UNFINISHED AREA: the lower wall stands at the window's foot in both windows with a few dark rows under it and nothing told of what lies outside; on the sideways phone the upper wall stands at the window's head and the pillar past it is cut by the window's edge. FLAT OR PLASTIC MATERIAL: the iron of both gates is one even blue grey with no rust and little light on it; beside the stones it looks drawn, not forged. VISIBLE SEAM OR EDGE: the piers on each side of a gate end in a straight upright line against the wall's run; the lower wall's far edge is one hard dark line against the grass. DOES NOT MATCH THE APPROVED PICTURE: there is no approved picture of a gate; nothing here is approved. NOT SEEN HERE: motion, a device's own chip, the game's own page with its interface over the wall.",
+ "seen": "I looked at each still whole and at its gate at true size before this sheet. In both windows both gates stand whole inside the window, between their piers, in the wall's line, and read as a gate in a wall at true size as they do in the wide window and on the upright phone. The upper gate's worn threshold shows under its bars; the lower gate's hardly shows. The floor under them is the sharpened one of Dec 9. Nothing is judged finished: the walls and the gates are working pictures that wait for the look sample.",
+ "the_panels_cuts": {
+  "ipad": {
+   "upper": {
+    "at_100_percent": [
+     474,
+     76,
+     1574,
+     696
+    ],
+    "at_200_percent": [
+     824,
+     267,
+     1224,
+     547
+    ]
+   },
+   "lower": {
+    "at_100_percent": [
+     474,
+     916,
+     1574,
+     1536
+    ],
+    "at_200_percent": [
+     823,
+     1256,
+     1223,
+     1536
+    ]
+   }
+  },
+  "phoneSideways": {
+   "upper": {
+    "at_100_percent": [
+     728,
+     0,
+     1828,
+     620
+    ],
+    "at_200_percent": [
+     1078,
+     84,
+     1478,
+     364
+    ]
+   },
+   "lower": {
+    "at_100_percent": [
+     728,
+     559,
+     1828,
+     1179
+    ],
+    "at_200_percent": [
+     1077,
+     899,
+     1477,
+     1179
+    ]
+   }
+  }
+ }
+}

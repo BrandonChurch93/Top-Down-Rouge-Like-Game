@@ -21,6 +21,7 @@ import {
   num, ownList, ownNumber, periodS, row, shotStop, show, strikeProps, wallStop, wrap,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
+import { MARK } from './shape_hits';
 import { sized } from './shapes';
 import { flock } from './storm_falcons';
 
@@ -35,8 +36,8 @@ interface Arrow extends JsonObject {
   left: number; hits: number; taken: number[];
   /** The foe it homes on. */
   target: number;
-  /** Taken when it is loosed (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
-  damage: number; step: number; radius: number; turn: number; chill: number; pierces: boolean;
+  /** Taken when it is loosed (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
+  damage: number; gain: number; step: number; radius: number; turn: number; chill: number; pierces: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its volley. */
   share: number; extra: boolean; shot: number;
   /** The tick it was loosed, and its own number for the scene (frame.ts, nameOf). */
@@ -74,7 +75,7 @@ function loose(f: Fire, arrows: Arrow[], marks: Mark[]): boolean {
       // A foe on the knight himself: the arrow leaves on the facing.
       heading: dist(t.pos, at) === 0 ? facingAngle(f.state) : atan2(t.pos.y - at.y, t.pos.x - at.x),
       left: num('w_longbow_range_L'), hits: 1 + pierce, taken: [], target: t.id,
-      damage: row(f, 'arrow_damage'), step: row(f, 'arrow_speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
+      damage: row(f, 'arrow_damage'), gain: f.d.damageMult, step: row(f, 'arrow_speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
       radius: sized(f, num('w_longbow_arrow_radius_L')), turn: row(f, 'turn_deg_s') * DEG * stepSeconds(),
       chill: row(f, 'chill_stacks'), pierces: pierce > 0,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, shot: ownNumber(f.own, 'attackNo', 0),
@@ -139,7 +140,7 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
     a.hits -= 1;
     // For a guard: a direct hit from the arrow's place, the place it came from this tick, as the Longbow's
     // arrow (longbow.ts); it pierces when its pierce count is 1 or more, whatever gave it.
-    hit(f, e, a.damage, { local: a.share, from, pierces: a.pierces });
+    hit(f, e, a.damage, { local: a.share, gain: a.gain, from, pierces: a.pierces });
     if (a.chill > 0) addChill(f, e, a.chill);
   }
   return a.hits > 0 && a.left > 0;
@@ -185,15 +186,47 @@ function tick(f: Fire): void {
     f.own['loosed'] = true;
     // The arrows choose their foes on the tick they are loosed, as the Longbow's do. The beat `volley`: the
     // arrows leave the knight; a volley with nothing left to aim at looses none and says nothing.
-    if (loose(f, arrows, marks)) beat(f, 'volley', f.state.rider.pos);
+    if (loose(f, arrows, marks)) beat(f, 'volley', f.state.rider.pos); else f.own['nextAt'] = f.now; // PICK, l.75: the note at the end of this file.
   }
   // Quiver's hits on one foe in one volley: pairs of volley and foe, kept while an arrow of that volley flies.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => arrows.some((a) => a.shot === q[0]));
   f.own['arrows'] = arrows.filter((a) => fly(f, a, quiver)) as Json;
   f.own['quiver'] = quiver;
+  // THE CIRCLE OF A MARK, for the scene (src/sim/contract/types.ts, WeaponShape.what; the effects painter's ask of
+  // Dec 9, 2026, 6:33 PM MT, by the lead's fx26 of 3:23 PM MT and fx29 of 6:26 PM MT; BALANCE-weapons.md l.1122,
+  // "A falcon dive marks its target for 4.0 s"): one circle on each marked body, said on every tick the mark
+  // stands, at the body's place on this tick, the body's own radius wide; `from` the tick the mark was laid, or
+  // laid again by a later dive, `until` the last tick it stands. It says the weapon's word `mark` (shape_hits.ts,
+  // MARK, where the door answers that it hits nothing). No rule reads it and no arrow aims by it: `aims` reads
+  // the slot's own `marks`.
+  // PICK (the ask names "the foe's own body radius"; the contract's Enemy holds one radius): `hurtRadius`. To
+  // undo: the `r` of the circle.
+  // PICK (the ask: "gone on the tick the foe is gone"): said at the end of this weapon's tick, after its dives and
+  // arrows have hit, for a body that still stands then; a body another slot ends later on this tick keeps its
+  // circle for this tick, as every shape said before a later slot's hit does. To undo: the place of this block.
+  // PICK (the ask names no phase): `live`, as a thing that stands is said; the door tells a rule it is a picture.
+  // To undo: a `phase` in the `show`.
+  // A MARK LAID AGAIN IS A CIRCLE OF ITS OWN: its name holds the body and the mark's end, so a later dive at a
+  // marked body ends the old circle and begins a new one under a new id, `from` the tick of that dive (the
+  // contract: a shape keeps its id and its start for its whole life; tests/sim/weapons/contract3.test.ts).
+  const stands = f.ctx.ticks(row(f, 'mark_s'));
+  for (const m of marks) {
+    const e = foes(f.state).find((b) => b.id === m[0]);
+    if (e !== undefined) show(f, `${MARK}${m[0]}_${m[1]}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m[1] - stands, until: m[1] - 1, what: MARK });
+  }
 }
 
 export const theWildHunt: WeaponDef = {
   id: 'the_wild_hunt', key: 'wildhunt', prefix: 'f', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
 };
+
+// PICK (game-plan/BALANCE-weapons.md l.75, `aim_hold_when_empty`: a weapon "with nothing in reach keeps its
+// cooldown full ... so no attack is wasted"; the line names the attack's start and not the tick its wind-up
+// ends): where the volley has nothing to aim at on the tick its wind-up ends, no arrow leaves and no cooldown
+// is spent: the cooldown of that volley is over as of that tick (frame.ts, cycle: `nextAt`), so the next
+// volley starts on the first tick a foe is in reach and spends its cooldown from its own start. As
+// rime_glaive.ts l.83, and as the lead ruled for longbow.ts on Dec 9, 2026, 8:56 AM MT (BALANCE-weapons.md
+// l.312); the lead's wb34 of Dec 9, 2026, 8:00 PM MT. The falcons' clock is the flock's own and is not
+// touched. The note stands here and not at the line of `tick` it speaks of, so that no line of this file
+// moves under the tests and records that name one. To undo: the `else` of that line taken off.

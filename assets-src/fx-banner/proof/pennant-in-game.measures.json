@@ -1,0 +1,2800 @@
+{
+ "main": "988badfc",
+ "head": "3bb590a0",
+ "pages": {
+  "la1-1-phoneUpright": {
+   "commit": "3bb590a0fe004730e2d4e1518e74fda6fb5b3d00",
+   "dirty": false,
+   "made": "Dec 9, 2026, 9:04 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-1-wide": {
+   "commit": "3bb590a0fe004730e2d4e1518e74fda6fb5b3d00",
+   "dirty": false,
+   "made": "Dec 9, 2026, 9:04 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-5-phoneUpright": {
+   "commit": "3bb590a0fe004730e2d4e1518e74fda6fb5b3d00",
+   "dirty": false,
+   "made": "Dec 9, 2026, 9:04 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "la1-5-wide": {
+   "commit": "3bb590a0fe004730e2d4e1518e74fda6fb5b3d00",
+   "dirty": false,
+   "made": "Dec 9, 2026, 9:05 PM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A WORKING LOOK: no painted look is called finished before Brandon has approved the look sample (Borderland Keep level 1).",
+ "leaves": [
+  {
+   "file": "Dusk Knight - Rally pennant in the game, the darkest floor, upright phone - main 988badfc - 3549x1894.jpg",
+   "bytes": 2957186,
+   "quality": 92,
+   "size": [
+    3549,
+    1894
+   ],
+   "cells": 5,
+   "level": "LA1.1",
+   "window": "phoneUpright"
+  },
+  {
+   "file": "Dusk Knight - Rally pennant in the game, the darkest floor, computer - main 988badfc - 2892x1746.jpg",
+   "bytes": 2764093,
+   "quality": 94,
+   "size": [
+    2892,
+    1746
+   ],
+   "cells": 5,
+   "level": "LA1.1",
+   "window": "wide"
+  },
+  {
+   "file": "Dusk Knight - Rally pennant in the game, the palest paving, upright phone - main 988badfc - 3549x1894.jpg",
+   "bytes": 2859644,
+   "quality": 91,
+   "size": [
+    3549,
+    1894
+   ],
+   "cells": 5,
+   "level": "LA1.5",
+   "window": "phoneUpright"
+  },
+  {
+   "file": "Dusk Knight - Rally pennant in the game, the palest paving, computer - main 988badfc - 2892x1746.jpg",
+   "bytes": 2731290,
+   "quality": 93,
+   "size": [
+    2892,
+    1746
+   ],
+   "cells": 5,
+   "level": "LA1.5",
+   "window": "wide"
+  }
+ ],
+ "colours": {
+  "bone": [
+   242,
+   235,
+   221
+  ],
+  "gold": [
+   217,
+   164,
+   65
+  ],
+  "cloth": [
+   230,
+   200,
+   143
+  ],
+  "staff": [
+   48,
+   52,
+   60
+  ]
+ },
+ "clothGold": 0.5,
+ "reading": {
+  "tol": 2,
+  "seekRadii": 0.6,
+  "tallRadii": 4.0,
+  "reachRadii": 3.0,
+  "minStaffRows": 4,
+  "minClothPx": 6
+ },
+ "windows": {
+  "phoneUpright": {
+   "pennants": 46,
+   "read": 39,
+   "unread": 7,
+   "worstPx": 0.49765748124848497,
+   "meanPx": 0.30158106200342644,
+   "meanOffset": [
+    0.02847423410188937,
+    -0.050677266010534336
+   ],
+   "worstAboutPx": 0.5040344811316263,
+   "moved": [],
+   "twinBodies": 12,
+   "twinWithAPennant": 0,
+   "clothLeast": 39,
+   "clothMean": 55.07692307692308,
+   "pictures": 8,
+   "picturesCovered": 0
+  },
+  "wide": {
+   "pennants": 56,
+   "read": 45,
+   "unread": 11,
+   "worstPx": 5.176995731582864,
+   "meanPx": 0.9224438095337589,
+   "meanOffset": [
+    -0.5043602042467594,
+    -0.2356959926714015
+   ],
+   "worstAboutPx": 0.7746946325506365,
+   "moved": [
+    [
+     "LA1.5",
+     "floor",
+     24356,
+     [
+      -4.036911675366127,
+      -2.2791279772177595
+     ]
+    ]
+   ],
+   "twinBodies": 12,
+   "twinWithAPennant": 0,
+   "clothLeast": 23,
+   "clothMean": 30.822222222222223,
+   "pictures": 8,
+   "picturesCovered": 0
+  }
+ },
+ "cells": [
+  {
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "case": "first",
+   "step": 10428,
+   "tick": 10308,
+   "second": 173.8,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "replaySha256": "bab87dcc624e4a2371314e6797011c460a20b303a354846e2fdf9ceaffc43492",
+   "stillSha256": "e0d9f6de1ebd0299a973dceb446a69c057d38218fd680ff04e9550fb73e2be59",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    1596,
+    1179,
+    720
+   ],
+   "pxPerL": 112.79688368614232,
+   "inView": 51,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 124.12939999999999,
+   "clothPx": 199,
+   "clothPxExact": 195,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.16154619310520957,
+      -0.3556467435472541
+     ],
+     "offsetPx": 0.3906171766609246,
+     "cloth": 49,
+     "staffRows": 30,
+     "staffWide": 5,
+     "id": 86,
+     "inMark": false,
+     "aboutPx": 0.32424026561301367
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.1287209040660855,
+      0.32767974299724756
+     ],
+     "offsetPx": 0.352055514250711,
+     "cloth": 47,
+     "staffRows": 31,
+     "staffWide": 5,
+     "id": 169,
+     "inMark": false,
+     "aboutPx": 0.41873181074855004
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.06456781802580736,
+      -0.1562961901544213
+     ],
+     "offsetPx": 0.1691079601361237,
+     "cloth": 90,
+     "staffRows": 30,
+     "staffWide": 5,
+     "id": 186,
+     "inMark": false,
+     "aboutPx": 0.10257138326165223
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 243,
+     "inMark": false
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.010002381516187597,
+      -0.06791479056926164
+     ],
+     "offsetPx": 0.06864740646275022,
+     "cloth": 49,
+     "staffRows": 30,
+     "staffWide": 5,
+     "id": 260,
+     "inMark": false,
+     "aboutPx": 0.03222027750934495
+    }
+   ],
+   "outside": 1,
+   "staffRows": 31,
+   "shift": [
+    -0.021847681387185958,
+    -0.06304449531842238
+   ],
+   "covered": false,
+   "cellSha256": "9d0bde6b8596e35d3261091b00a8b337fc62d39bbb4c44cf651df3b65a7ec333"
+  },
+  {
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "case": "after",
+   "step": 10548,
+   "tick": 10428,
+   "second": 175.8,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "replaySha256": "bab87dcc624e4a2371314e6797011c460a20b303a354846e2fdf9ceaffc43492",
+   "stillSha256": "d3aa8908b4b1afc37985cb10c9221e388e8e437bdd9386cd68418cd497558d5d",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    772,
+    1179,
+    720
+   ],
+   "pxPerL": 112.50958710940063,
+   "inView": 43,
+   "rallied": 0,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 124.98899999999999,
+   "clothPx": 1,
+   "clothPxExact": 0,
+   "pennants": [
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 86,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 169,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 186,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 243,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 260,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 265,
+     "inMark": false
+    }
+   ],
+   "outside": 0,
+   "staffRows": 0,
+   "shift": null,
+   "covered": false,
+   "cellSha256": "64b67d355c2ab0149c1876e440278f64c2e49ca98b893de98c112bdae6656ecc"
+  },
+  {
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "case": "crowd",
+   "step": 41461,
+   "tick": 40821,
+   "second": 691.0166666666667,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "replaySha256": "bab87dcc624e4a2371314e6797011c460a20b303a354846e2fdf9ceaffc43492",
+   "stillSha256": "4567989c5717914b5bd15b582530622346127120a96b1f282f70efd841543a98",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    1523,
+    1179,
+    720
+   ],
+   "pxPerL": 96.44169222903547,
+   "inView": 156,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 120.86179999999999,
+   "clothPx": 301,
+   "clothPxExact": 300,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.23459028158481487,
+      0.06627835674783
+     ],
+     "offsetPx": 0.24377329793731584,
+     "cloth": 48,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 1187,
+     "inMark": false,
+     "aboutPx": 0.20847047511503994
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.06817605886669753,
+      -0.4623797558141405
+     ],
+     "offsetPx": 0.46737887584842724,
+     "cloth": 104,
+     "staffRows": 28,
+     "staffWide": 4,
+     "id": 1252,
+     "inMark": false,
+     "aboutPx": 0.4025260065921169
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.3181925310121869,
+      0.1314026526173393
+     ],
+     "offsetPx": 0.3442573803229419,
+     "cloth": 56,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 1355,
+     "inMark": false,
+     "aboutPx": 0.3116413626590153
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.35403709676529616,
+      -0.14749116214386504
+     ],
+     "offsetPx": 0.38353084464818155,
+     "cloth": 48,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 1408,
+     "inMark": false,
+     "aboutPx": 0.24575524121993708
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.0851889546709117,
+      -0.35965841621771233
+     ],
+     "offsetPx": 0.369609705438258,
+     "cloth": 72,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 1441,
+     "inMark": false,
+     "aboutPx": 0.3242006897556734
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.07899447311535823,
+      0.1560345433350676
+     ],
+     "offsetPx": 0.17489112469349652,
+     "cloth": 48,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 1505,
+     "inMark": false,
+     "aboutPx": 0.3217855776731973
+    }
+   ],
+   "outside": 0,
+   "staffRows": 28,
+   "shift": [
+    0.11241007045155509,
+    -0.10263563024591349
+   ],
+   "covered": false,
+   "cellSha256": "12afc828a1a8992f0d2ffd9116c0664d8b9f16a453c6d22f25a8efd90af8d097"
+  },
+  {
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "case": "mark",
+   "step": 9615,
+   "tick": 9495,
+   "second": 160.25,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "replaySha256": "bab87dcc624e4a2371314e6797011c460a20b303a354846e2fdf9ceaffc43492",
+   "stillSha256": "221902cb3c5118a1bb1da0bbad75e9aff13cd6a601a33e58ded316c6c2df7ddc",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    1009,
+    1179,
+    720
+   ],
+   "pxPerL": 114.75842475009107,
+   "inView": 38,
+   "rallied": 5,
+   "inMark": 5,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 123.62839999999998,
+   "clothPx": 268,
+   "clothPxExact": 263,
+   "pennants": [
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.1951252684027054,
+      -0.1929859456620875
+     ],
+     "offsetPx": 0.2744402404756234,
+     "cloth": 54,
+     "staffRows": 31,
+     "staffWide": 6,
+     "id": 86,
+     "inMark": true,
+     "aboutPx": 0.12863247455972887
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.2512185369397457,
+      -0.31526296642647367
+     ],
+     "offsetPx": 0.4031147371433675,
+     "cloth": 52,
+     "staffRows": 31,
+     "staffWide": 6,
+     "id": 186,
+     "inMark": true,
+     "aboutPx": 0.2513836400957195
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.12474557380687656,
+      0.17550528158261613
+     ],
+     "offsetPx": 0.2153219962005746,
+     "cloth": 101,
+     "staffRows": 31,
+     "staffWide": 5,
+     "id": 210,
+     "inMark": true,
+     "aboutPx": 0.30499428386179567
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.16712021405800215,
+      -0.15433379016650406
+     ],
+     "offsetPx": 0.22748205365248259,
+     "cloth": 54,
+     "staffRows": 31,
+     "staffWide": 6,
+     "id": 215,
+     "inMark": true,
+     "aboutPx": 0.25340444790181227
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.019983619525987706,
+      -0.14722544264697035
+     ],
+     "offsetPx": 0.14857548927045738,
+     "cloth": 52,
+     "staffRows": 31,
+     "staffWide": 5,
+     "id": 243,
+     "inMark": true,
+     "aboutPx": 0.06793134081017577
+    }
+   ],
+   "outside": 0,
+   "staffRows": 31,
+   "shift": [
+    -0.08479055692346264,
+    -0.1268605726638839
+   ],
+   "covered": false,
+   "cellSha256": "4eed409c162d66015622defd81f5d79daede9e90df703a2d273849857cfd0863"
+  },
+  {
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "case": "floor",
+   "step": 38052,
+   "tick": 37432,
+   "second": 634.2,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "replaySha256": "bab87dcc624e4a2371314e6797011c460a20b303a354846e2fdf9ceaffc43492",
+   "stillSha256": "981dea44c438b537a2eb354122c5f96339cc58706c877dddd6418ab05cf4a237",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    1577,
+    1179,
+    720
+   ],
+   "pxPerL": 96.44169222903547,
+   "inView": 108,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 122.7094,
+   "clothPx": 246,
+   "clothPxExact": 242,
+   "pennants": [
+    {
+     "read": false,
+     "cloth": 1,
+     "staff": false,
+     "id": 1229,
+     "inMark": false
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.073965600927977,
+      -0.12405331495290284
+     ],
+     "offsetPx": 0.1444303814003164,
+     "cloth": 47,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 1261,
+     "inMark": false,
+     "aboutPx": 0.1628600934190545
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.02448212832302943,
+      0.2663665199635261
+     ],
+     "offsetPx": 0.2674892475683926,
+     "cloth": 49,
+     "staffRows": 29,
+     "staffWide": 4,
+     "id": 1265,
+     "inMark": false,
+     "aboutPx": 0.24916802317183473
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.15846801163070268,
+      -0.20646163818116747
+     ],
+     "offsetPx": 0.2602662458918556,
+     "cloth": 99,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 1279,
+     "inMark": false,
+     "aboutPx": 0.27810738619521214
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.045471774717043445,
+      -0.17187195098756547
+     ],
+     "offsetPx": 0.1777854038783546,
+     "cloth": 47,
+     "staffRows": 28,
+     "staffWide": 4,
+     "id": 1303,
+     "inMark": false,
+     "aboutPx": 0.19658987363503902
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.28279041189125564,
+      0.3254921251674432
+     ],
+     "offsetPx": 0.43117924417073294,
+     "cloth": 49,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 1311,
+     "inMark": false,
+     "aboutPx": 0.41388332526018906
+    }
+   ],
+   "outside": 0,
+   "staffRows": 29,
+   "shift": [
+    0.005873430587712392,
+    0.017894348201866705
+   ],
+   "covered": false,
+   "tried": [
+    [
+     7690,
+     125.9,
+     false,
+     3,
+     5
+    ],
+    [
+     9049,
+     125.3,
+     false,
+     4,
+     5
+    ],
+    [
+     12166,
+     125.3,
+     true,
+     1,
+     6
+    ],
+    [
+     14960,
+     123.6,
+     false,
+     6,
+     6
+    ],
+    [
+     27396,
+     124.4,
+     false,
+     3,
+     3
+    ],
+    [
+     31794,
+     123.1,
+     false,
+     4,
+     6
+    ],
+    [
+     34084,
+     123.1,
+     false,
+     4,
+     6
+    ],
+    [
+     38052,
+     122.7,
+     false,
+     5,
+     6
+    ],
+    [
+     39542,
+     120.8,
+     true,
+     1,
+     6
+    ],
+    [
+     42332,
+     124.6,
+     false,
+     5,
+     6
+    ]
+   ],
+   "cellSha256": "09cc5e6c794170008e40ebbdd8b1cce5c11c5be21fb4ab432f322cbe078bcf5d"
+  },
+  {
+   "level": "LA1.1",
+   "window": "wide",
+   "case": "first",
+   "step": 12107,
+   "tick": 11987,
+   "second": 201.78333333333333,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "replaySha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+   "stillSha256": "c66d834469ef4f2c7811ed775573b73a5b0fead6dee93f9fe18c865c56b40eb3",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    723,
+    480,
+    960,
+    600
+   ],
+   "pxPerL": 88.53677889601482,
+   "inView": 65,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 123.6216,
+   "clothPx": 182,
+   "clothPxExact": 182,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.38819497226774047,
+      -0.34984264848225166
+     ],
+     "offsetPx": 0.5225755593127448,
+     "cloth": 30,
+     "staffRows": 24,
+     "staffWide": 4,
+     "id": 106,
+     "inMark": false,
+     "aboutPx": 0.41065280273394184
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.37242063180207197,
+      -0.24809917697808714
+     ],
+     "offsetPx": 0.4474933838718274,
+     "cloth": 30,
+     "staffRows": 24,
+     "staffWide": 4,
+     "id": 154,
+     "inMark": false,
+     "aboutPx": 0.33789699315732247
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.19881303125242766,
+      0.037625990232129425
+     ],
+     "offsetPx": 0.202342127439461,
+     "cloth": 39,
+     "staffRows": 24,
+     "staffWide": 4,
+     "id": 232,
+     "inMark": false,
+     "aboutPx": 0.30229456265658894
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.0476563012679776,
+      0.46246144635625797
+     ],
+     "offsetPx": 0.4649104348328464,
+     "cloth": 28,
+     "staffRows": 24,
+     "staffWide": 5,
+     "id": 237,
+     "inMark": false,
+     "aboutPx": 0.5552720300386588
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.04101777152629893,
+      -0.42655636626790283
+     ],
+     "offsetPx": 0.4285239680398996,
+     "cloth": 29,
+     "staffRows": 23,
+     "staffWide": 4,
+     "id": 259,
+     "inMark": false,
+     "aboutPx": 0.35099195045515974
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.07170348124503789,
+      0.057605875040223964
+     ],
+     "offsetPx": 0.09197731275595845,
+     "cloth": 57,
+     "staffRows": 24,
+     "staffWide": 5,
+     "id": 274,
+     "inMark": false,
+     "aboutPx": 0.20377498184851428
+    }
+   ],
+   "outside": 0,
+   "staffRows": 24,
+   "shift": [
+    -0.08057676030511136,
+    -0.07780081334993838
+   ],
+   "covered": false,
+   "cellSha256": "2199db76cafd5e569f4ccfcaba98ba43405a72c7e3e1615c5a37a468eb45fd51"
+  },
+  {
+   "level": "LA1.1",
+   "window": "wide",
+   "case": "after",
+   "step": 12227,
+   "tick": 12107,
+   "second": 203.78333333333333,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "replaySha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+   "stillSha256": "256f04e68fb0f70d8b799b79456039a0be03333cf4d16ee42ec156321dbeefbd",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    306,
+    480,
+    960,
+    600
+   ],
+   "pxPerL": 88.10126759259539,
+   "inView": 45,
+   "rallied": 0,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 126.13979999999998,
+   "clothPx": 0,
+   "clothPxExact": 0,
+   "pennants": [
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 106,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 154,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 232,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 237,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 259,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 274,
+     "inMark": false
+    }
+   ],
+   "outside": 0,
+   "staffRows": 0,
+   "shift": null,
+   "covered": false,
+   "cellSha256": "e0ded3fb25729a5c30dd3709504b1f803a60ff78d1659c3da385455283928702"
+  },
+  {
+   "level": "LA1.1",
+   "window": "wide",
+   "case": "crowd",
+   "step": 42690,
+   "tick": 42049,
+   "second": 711.5,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "replaySha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+   "stillSha256": "ebe9bded3582f0cfee0e67d41ee5f6d03c2f56d345ff9246353537fb142f584c",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    856,
+    480,
+    960,
+    600
+   ],
+   "pxPerL": 80.0,
+   "inView": 171,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 119.07039999999999,
+   "clothPx": 152,
+   "clothPxExact": 150,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.42372341165275884,
+      0.0817893957432716
+     ],
+     "offsetPx": 0.43154493953550516,
+     "cloth": 23,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 958,
+     "inMark": false,
+     "aboutPx": 0.45822822692751647
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.08261068526587678,
+      -0.2169350163683248
+     ],
+     "offsetPx": 0.23213213187067208,
+     "cloth": 26,
+     "staffRows": 21,
+     "staffWide": 3,
+     "id": 1342,
+     "inMark": false,
+     "aboutPx": 0.352023051282802
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.2400470993171666,
+      0.36571203353889814
+     ],
+     "offsetPx": 0.43745617079399146,
+     "cloth": 26,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 1400,
+     "inMark": false,
+     "aboutPx": 0.3246226370976039
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.2359488634384661,
+      0.35338964525885785
+     ],
+     "offsetPx": 0.42491894231027794,
+     "cloth": 26,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 1402,
+     "inMark": false,
+     "aboutPx": 0.3125483146903777
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.07541918009394522,
+      0.0763062245052879
+     ],
+     "offsetPx": 0.10728789598223251,
+     "cloth": 24,
+     "staffRows": 22,
+     "staffWide": 3,
+     "id": 1414,
+     "inMark": false,
+     "aboutPx": 0.11552539090156817
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.30534947433477555,
+      0.032556596924905534
+     ],
+     "offsetPx": 0.307080174351674,
+     "cloth": 40,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 1417,
+     "inMark": false,
+     "aboutPx": 0.2844369292312382
+    }
+   ],
+   "outside": 0,
+   "staffRows": 22,
+   "shift": [
+    0.033265360012971236,
+    0.11546981326714938
+   ],
+   "covered": false,
+   "cellSha256": "a146b874816252f9accd4e83a7f875882a35e13d3434dec0253132ecfe716004"
+  },
+  {
+   "level": "LA1.1",
+   "window": "wide",
+   "case": "mark",
+   "step": 7565,
+   "tick": 7465,
+   "second": 126.08333333333333,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "replaySha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+   "stillSha256": "dacbc983aaf842e99f8f01108e706d5667c045869b36f9c7141107e6f5cfeb6b",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    661,
+    292,
+    960,
+    600
+   ],
+   "pxPerL": 98.11158980343987,
+   "inView": 57,
+   "rallied": 6,
+   "inMark": 5,
+   "marks": [
+    "Heavy Cleave"
+   ],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 121.851,
+   "clothPx": 200,
+   "clothPxExact": 198,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.01838471661017138,
+      0.33933360612689967
+     ],
+     "offsetPx": 0.3398312729163139,
+     "cloth": 43,
+     "staffRows": 27,
+     "staffWide": 4,
+     "id": 93,
+     "inMark": true,
+     "aboutPx": 0.3207199495335921
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.05995610001014029,
+      -0.44594534514004636
+     ],
+     "offsetPx": 0.44995775888465467,
+     "cloth": 38,
+     "staffRows": 26,
+     "staffWide": 4,
+     "id": 152,
+     "inMark": true,
+     "aboutPx": 0.46845705378633856
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": true,
+     "id": 157,
+     "inMark": true
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.17636176798214365,
+      0.04986463416702236
+     ],
+     "offsetPx": 0.1832756256199892,
+     "cloth": 39,
+     "staffRows": 27,
+     "staffWide": 5,
+     "id": 159,
+     "inMark": false,
+     "aboutPx": 0.16550666124967753
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.002578085094683047,
+      0.023967170902579937
+     ],
+     "offsetPx": 0.024105431002761624,
+     "cloth": 37,
+     "staffRows": 26,
+     "staffWide": 4,
+     "id": 164,
+     "inMark": true,
+     "aboutPx": 0.01654547161410147
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.14768406242114906,
+      0.13380962255078543
+     ],
+     "offsetPx": 0.19928772511220433,
+     "cloth": 80,
+     "staffRows": 27,
+     "staffWide": 5,
+     "id": 167,
+     "inMark": true,
+     "aboutPx": 0.19722354219064184
+    }
+   ],
+   "outside": 0,
+   "staffRows": 27,
+   "shift": [
+    -0.013534200773256089,
+    0.020205937721448207
+   ],
+   "covered": false,
+   "cellSha256": "ea870cc59eeb5e55b666f43dca18db5f177a78ae178cd7f43d2997bbea5b2db2"
+  },
+  {
+   "level": "LA1.1",
+   "window": "wide",
+   "case": "floor",
+   "step": 14547,
+   "tick": 14407,
+   "second": 242.45,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "replaySha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+   "stillSha256": "5b3a4559616f46dbec97e54cf439a3c41301fed268f35b0c790f955d8b17f21b",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    960,
+    213,
+    960,
+    600
+   ],
+   "pxPerL": 81.50909802723088,
+   "inView": 112,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 119.61399999999998,
+   "clothPx": 128,
+   "clothPxExact": 126,
+   "pennants": [
+    {
+     "read": false,
+     "cloth": 22,
+     "staff": false,
+     "id": 106,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 28,
+     "staff": true,
+     "id": 212,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 22,
+     "staff": false,
+     "id": 269,
+     "inMark": false
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.38803713524544037,
+      0.4817378595549826
+     ],
+     "offsetPx": 0.6185823984386432,
+     "cloth": 28,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 287,
+     "inMark": false,
+     "aboutPx": 0.4914673931878452
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.18392419333218868,
+      0.014578420635416478
+     ],
+     "offsetPx": 0.1845010548509668,
+     "cloth": 45,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 295,
+     "inMark": false,
+     "aboutPx": 0.04703342238316943
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.12084180493167196,
+      -0.44814611517875846
+     ],
+     "offsetPx": 0.46415264985665794,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 307,
+     "inMark": false,
+     "aboutPx": 0.4770792893720425
+    }
+   ],
+   "outside": 0,
+   "staffRows": 22,
+   "shift": [
+    0.23093437783643367,
+    0.016056721670546874
+   ],
+   "covered": false,
+   "tried": [
+    [
+     6588,
+     122.3,
+     false,
+     6,
+     6
+    ],
+    [
+     8019,
+     122.6,
+     false,
+     6,
+     6
+    ],
+    [
+     13568,
+     121.5,
+     false,
+     5,
+     6
+    ],
+    [
+     14547,
+     119.6,
+     false,
+     3,
+     6
+    ],
+    [
+     29932,
+     122.2,
+     false,
+     6,
+     6
+    ],
+    [
+     31866,
+     123.6,
+     false,
+     6,
+     6
+    ],
+    [
+     32836,
+     121.6,
+     false,
+     6,
+     6
+    ],
+    [
+     37962,
+     121.1,
+     false,
+     3,
+     5
+    ],
+    [
+     39818,
+     119.8,
+     false,
+     4,
+     6
+    ],
+    [
+     44870,
+     118.8,
+     true,
+     2,
+     6
+    ]
+   ],
+   "cellSha256": "1b01dbda4185ab186e896b34ff7bf94c38482063a2b6400bd064feaf331823e0"
+  },
+  {
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "case": "first",
+   "step": 10343,
+   "tick": 10243,
+   "second": 172.38333333333333,
+   "replay": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "replaySha256": "7c8eaa4df726e43ff7e354de9182981c15679ba2c801634604d5cb581c34b67e",
+   "stillSha256": "b5cb60abda4f84830bcab01d12e1ee36bb79add96ac897684b09785589325025",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    922,
+    1179,
+    720
+   ],
+   "pxPerL": 107.94747125441808,
+   "inView": 63,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 139.9502,
+   "clothPx": 250,
+   "clothPxExact": 250,
+   "pennants": [
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.12341238188008674,
+      -0.4133655683079098
+     ],
+     "offsetPx": 0.43139507306393476,
+     "cloth": 45,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 120,
+     "inMark": false,
+     "aboutPx": 0.5040344811316263
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.11578157292615288,
+      -0.27031433357825563
+     ],
+     "offsetPx": 0.2940666787772979,
+     "cloth": 51,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 154,
+     "inMark": false,
+     "aboutPx": 0.4004438432434839
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.05598483428377676,
+      0.3339584758313663
+     ],
+     "offsetPx": 0.3386186132648222,
+     "cloth": 44,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 198,
+     "inMark": false,
+     "aboutPx": 0.24688610678444625
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.10286076450762494,
+      0.47291778684365227
+     ],
+     "offsetPx": 0.4839747617264677,
+     "cloth": 45,
+     "staffRows": 30,
+     "staffWide": 6,
+     "id": 225,
+     "inMark": false,
+     "aboutPx": 0.38759332365092475
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.15632921773624275,
+      0.31291051388274127
+     ],
+     "offsetPx": 0.3497882416782857,
+     "cloth": 45,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 228,
+     "inMark": false,
+     "aboutPx": 0.2436328595777888
+    },
+    {
+     "read": false,
+     "side": "left",
+     "cloth": 58,
+     "staffRows": 24,
+     "staffWide": 5,
+     "id": 236,
+     "inMark": false,
+     "partCovered": true,
+     "rawOffset": [
+      0.07817187780028689,
+      0.36405082215330253
+     ],
+     "rawOffsetPx": 0.37234908834226854
+    }
+   ],
+   "outside": 0,
+   "staffRows": 30,
+   "shift": [
+    -0.06456112509631566,
+    0.08722137493431888
+   ],
+   "covered": false,
+   "cellSha256": "85c3e6b9d0d65e702de676a112380f73e32fa15c3011c28c4ea8fac7c53f3b30"
+  },
+  {
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "case": "after",
+   "step": 10463,
+   "tick": 10363,
+   "second": 174.38333333333333,
+   "replay": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "replaySha256": "7c8eaa4df726e43ff7e354de9182981c15679ba2c801634604d5cb581c34b67e",
+   "stillSha256": "f006ce9ba887982e74d1e61024dccdaaac594905326424e197b3af5700c72878",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    1381,
+    1179,
+    720
+   ],
+   "pxPerL": 106.98944246022626,
+   "inView": 63,
+   "rallied": 0,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 139.744,
+   "clothPx": 6,
+   "clothPxExact": 0,
+   "pennants": [
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 120,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 154,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 198,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 225,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 228,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 236,
+     "inMark": false
+    }
+   ],
+   "outside": 0,
+   "staffRows": 0,
+   "shift": null,
+   "covered": false,
+   "cellSha256": "c3b37f2fcb6639c64775317f466c7172f3a6c2da3e31ab96e49859aea7ba8394"
+  },
+  {
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "case": "crowd",
+   "step": 11802,
+   "tick": 11682,
+   "second": 196.7,
+   "replay": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "replaySha256": "7c8eaa4df726e43ff7e354de9182981c15679ba2c801634604d5cb581c34b67e",
+   "stillSha256": "7422eb27e3e1a2803eea8e10f6c818f4da4175a986e834e1f3f8fc5b680f2b57",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    1597,
+    1179,
+    720
+   ],
+   "pxPerL": 104.68987593730593,
+   "inView": 84,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 140.75199999999998,
+   "clothPx": 208,
+   "clothPxExact": 208,
+   "pennants": [
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.045556579050355595,
+      -0.15365955719022395
+     ],
+     "offsetPx": 0.16027058810233089,
+     "cloth": 39,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 131,
+     "inMark": false,
+     "aboutPx": 0.09637573095931301
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.014749912233639861,
+      0.06286857432809256
+     ],
+     "offsetPx": 0.06457567304292676,
+     "cloth": 87,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 228,
+     "inMark": false,
+     "aboutPx": 0.2300830084256318
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.17918743756911226,
+      -0.1098271747842432
+     ],
+     "offsetPx": 0.210166948171384,
+     "cloth": 45,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 235,
+     "inMark": false,
+     "aboutPx": 0.1400718415839631
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.0524650933942894,
+      -0.457242853653554
+     ],
+     "offsetPx": 0.460242993691503,
+     "cloth": 42,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 247,
+     "inMark": false,
+     "aboutPx": 0.2927862742397627
+    },
+    {
+     "read": false,
+     "cloth": 40,
+     "staff": false,
+     "id": 271,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "side": "left",
+     "cloth": 40,
+     "staffRows": 19,
+     "staffWide": 2,
+     "id": 276,
+     "inMark": false,
+     "partCovered": true,
+     "rawOffset": [
+      -1.1486960780083564,
+      -9.64092412510459
+     ],
+     "rawOffsetPx": 9.709115338981997
+    }
+   ],
+   "outside": 0,
+   "staffRows": 28,
+   "shift": [
+    0.05021146603667148,
+    -0.16446525282498214
+   ],
+   "covered": false,
+   "cellSha256": "0e486b5b270a7e32bfde77480b747a1da8f32a327439247e3ee5324f601a7464"
+  },
+  {
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "case": "mark",
+   "step": 20972,
+   "tick": 20832,
+   "second": 349.53333333333336,
+   "replay": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "replaySha256": "7c8eaa4df726e43ff7e354de9182981c15679ba2c801634604d5cb581c34b67e",
+   "stillSha256": "08682a1abd414e8a83f4747f81e67600fc9d313e31127bbaa98005387f5ba325",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    858,
+    1179,
+    720
+   ],
+   "pxPerL": 96.44169222903547,
+   "inView": 35,
+   "rallied": 6,
+   "inMark": 1,
+   "marks": [
+    "Single Bolt"
+   ],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 139.6178,
+   "clothPx": 196,
+   "clothPxExact": 195,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.020776168166435127,
+      -0.3091033256889659
+     ],
+     "offsetPx": 0.30980076680934626,
+     "cloth": 49,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 394,
+     "inMark": false,
+     "aboutPx": 0.18077802031940932
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.29874964283544614,
+      -0.04502640261057422
+     ],
+     "offsetPx": 0.302123693255521,
+     "cloth": 49,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 402,
+     "inMark": false,
+     "aboutPx": 0.2340624069739029
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 405,
+     "inMark": true
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.2781415250072996,
+      -0.37290594600131044
+     ],
+     "offsetPx": 0.4652112987627434,
+     "cloth": 52,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 406,
+     "inMark": false,
+     "aboutPx": 0.23180507536098469
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 408,
+     "inMark": false
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.06203200442325851,
+      -0.07377978859335599
+     ],
+     "offsetPx": 0.09639204727386728,
+     "cloth": 45,
+     "staffRows": 28,
+     "staffWide": 4,
+     "id": 422,
+     "inMark": false,
+     "aboutPx": 0.22452810851177435
+    }
+   ],
+   "outside": 0,
+   "staffRows": 28,
+   "shift": [
+    0.12352074881326303,
+    -0.20020386572355164
+   ],
+   "covered": false,
+   "cellSha256": "d7cc9b24565286d3b27d5b9f2a02da455e22c9ef0529ea62d8af509e82f0d492"
+  },
+  {
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "case": "floor",
+   "step": 21966,
+   "tick": 21426,
+   "second": 366.1,
+   "replay": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "replaySha256": "7c8eaa4df726e43ff7e354de9182981c15679ba2c801634604d5cb581c34b67e",
+   "stillSha256": "6f45423a3211be7ec4be83d62356c56cc42b7ba270bca9afbb711845840d0b18",
+   "stillSize": [
+    1179,
+    2556
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    0,
+    1175,
+    1179,
+    720
+   ],
+   "pxPerL": 96.44169222903547,
+   "inView": 37,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 139.3674,
+   "clothPx": 297,
+   "clothPxExact": 283,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.3446219650627427,
+      -0.35902460895999866
+     ],
+     "offsetPx": 0.49765748124848497,
+     "cloth": 51,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 401,
+     "inMark": false,
+     "aboutPx": 0.50399626658561
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.018159377065217086,
+      0.40988073037920003
+     ],
+     "offsetPx": 0.4102828001654264,
+     "cloth": 45,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 402,
+     "inMark": false,
+     "aboutPx": 0.3412448769205329
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.17094475538334564,
+      0.39751300383932175
+     ],
+     "offsetPx": 0.43271087069131103,
+     "cloth": 53,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 406,
+     "inMark": false,
+     "aboutPx": 0.4143149105527717
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.3293292174058138,
+      0.25331913865557
+     ],
+     "offsetPx": 0.4154856428883261,
+     "cloth": 48,
+     "staffRows": 29,
+     "staffWide": 5,
+     "id": 416,
+     "inMark": false,
+     "aboutPx": 0.2967759531198167
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.13675856871952874,
+      0.09671824570875742
+     ],
+     "offsetPx": 0.16750320943550198,
+     "cloth": 47,
+     "staffRows": 28,
+     "staffWide": 5,
+     "id": 425,
+     "inMark": false,
+     "aboutPx": 0.05004474120011925
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.11203654229626636,
+      -0.3394273994518926
+     ],
+     "offsetPx": 0.3574397100328638,
+     "cloth": 51,
+     "staffRows": 28,
+     "staffWide": 4,
+     "id": 438,
+     "inMark": false,
+     "aboutPx": 0.4628271294653614
+    }
+   ],
+   "outside": 0,
+   "staffRows": 29,
+   "shift": [
+    0.09098130509561504,
+    0.07649651836182632
+   ],
+   "covered": false,
+   "tried": [
+    [
+     21966,
+     139.4,
+     false,
+     6,
+     6
+    ]
+   ],
+   "cellSha256": "58c37d3178aff5dfd790b613bb437cd2afad5b6033fb7dbf9ee5c4a4d324cc4a"
+  },
+  {
+   "level": "LA1.5",
+   "window": "wide",
+   "case": "first",
+   "step": 10477,
+   "tick": 10437,
+   "second": 174.61666666666667,
+   "replay": "judged/la1-5-none-seed-20261202-wide.json",
+   "replaySha256": "8aedefb218f7c57c9e46d8a1b71a606e0e9ed340c5bb39cccc8f543cf2c101d6",
+   "stillSha256": "1302ab64c7a245ff7d55613655efec6ae5207e743df6dfe32cbe7339ad1b4690",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    149,
+    399,
+    960,
+    600
+   ],
+   "pxPerL": 80.0,
+   "inView": 163,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 133.4424,
+   "clothPx": 145,
+   "clothPxExact": 145,
+   "pennants": [
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.3553000420641865,
+      -0.33181578936410006
+     ],
+     "offsetPx": 0.48614795892005297,
+     "cloth": 26,
+     "staffRows": 21,
+     "staffWide": 4,
+     "id": 10,
+     "inMark": false,
+     "aboutPx": 0.4652098896822636
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.06073212419948959,
+      -0.06838006104646865
+     ],
+     "offsetPx": 0.09145612969342738,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 52,
+     "inMark": false,
+     "aboutPx": 0.21584250642824365
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.3719883648813038,
+      0.48876869133391665
+     ],
+     "offsetPx": 0.6142232307844889,
+     "cloth": 23,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 65,
+     "inMark": false,
+     "aboutPx": 0.4994049826409811
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -0.4010574682059769,
+      0.37696784290210417
+     ],
+     "offsetPx": 0.5504106170724304,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 92,
+     "inMark": false,
+     "aboutPx": 0.5996096541428686
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.2511029855839979,
+      -0.16695846756329047
+     ],
+     "offsetPx": 0.30154243359812527,
+     "cloth": 24,
+     "staffRows": 21,
+     "staffWide": 4,
+     "id": 100,
+     "inMark": false,
+     "aboutPx": 0.2701965242887804
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      0.1440513946132569,
+      0.08262233452853707
+     ],
+     "offsetPx": 0.1660640070965703,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 227,
+     "inMark": false,
+     "aboutPx": 0.03894170352554116
+    }
+   ],
+   "outside": 0,
+   "staffRows": 22,
+   "shift": [
+    0.11010886578954644,
+    0.06353409179844978
+   ],
+   "covered": false,
+   "cellSha256": "04cf8a944f15598fe0b0328f046e0808912eb15bbab2fa145aee09f3196d2ab6"
+  },
+  {
+   "level": "LA1.5",
+   "window": "wide",
+   "case": "after",
+   "step": 10597,
+   "tick": 10557,
+   "second": 176.61666666666667,
+   "replay": "judged/la1-5-none-seed-20261202-wide.json",
+   "replaySha256": "8aedefb218f7c57c9e46d8a1b71a606e0e9ed340c5bb39cccc8f543cf2c101d6",
+   "stillSha256": "542e825abe01721ba34e0b2ac27a10e1df9c20a6ad2cf0d5f2635273ef81b628",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    173,
+    339,
+    960,
+    600
+   ],
+   "pxPerL": 80.0,
+   "inView": 164,
+   "rallied": 0,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 129.8908,
+   "clothPx": 1,
+   "clothPxExact": 0,
+   "pennants": [
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 10,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 52,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 65,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 92,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 100,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 0,
+     "staff": false,
+     "id": 227,
+     "inMark": false
+    }
+   ],
+   "outside": 0,
+   "staffRows": 0,
+   "shift": null,
+   "covered": false,
+   "cellSha256": "6001de7bb3bc8758213133635e3f9d18c283b8fa8354231bca68892b23bf321d"
+  },
+  {
+   "level": "LA1.5",
+   "window": "wide",
+   "case": "crowd",
+   "step": 27742,
+   "tick": 27101,
+   "second": 462.3666666666667,
+   "replay": "judged/la1-5-none-seed-20261202-wide.json",
+   "replaySha256": "8aedefb218f7c57c9e46d8a1b71a606e0e9ed340c5bb39cccc8f543cf2c101d6",
+   "stillSha256": "8929b9dfe3cf367286ba1932e56e630e66600a85aeea894128c84786e9645d10",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    960,
+    387,
+    960,
+    600
+   ],
+   "pxPerL": 80.0,
+   "inView": 88,
+   "rallied": 14,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 136.2972,
+   "clothPx": 246,
+   "clothPxExact": 240,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.3883003539342553,
+      0.21987348392809736
+     ],
+     "offsetPx": 0.4462303371580055,
+     "cloth": 26,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 355,
+     "inMark": false,
+     "aboutPx": 0.36241317949699603
+    },
+    {
+     "read": false,
+     "cloth": 45,
+     "staff": false,
+     "id": 378,
+     "inMark": false
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.2008610687082637,
+      -0.13883001009192242
+     ],
+     "offsetPx": 0.2441699011441605,
+     "cloth": 30,
+     "staffRows": 21,
+     "staffWide": 4,
+     "id": 410,
+     "inMark": false,
+     "aboutPx": 0.34560615399487016
+    },
+    {
+     "read": false,
+     "cloth": 7,
+     "staff": false,
+     "id": 559,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 25,
+     "staff": false,
+     "id": 665,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "side": "right",
+     "cloth": 26,
+     "staffRows": 10,
+     "staffWide": 1,
+     "id": 705,
+     "inMark": false,
+     "partCovered": true,
+     "rawOffset": [
+      9.851916873547566,
+      8.707858804011494
+     ],
+     "rawOffsetPx": 13.14865282201533
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.07160957561472969,
+      0.2948256984898876
+     ],
+     "offsetPx": 0.3033976331644197,
+     "cloth": 31,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 706,
+     "inMark": false,
+     "aboutPx": 0.19246765579335653
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.4042710952486459,
+      0.3043218947677815
+     ],
+     "offsetPx": 0.5060108043200189,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 709,
+     "inMark": false,
+     "aboutPx": 0.4916618015256645
+    },
+    {
+     "read": false,
+     "cloth": 73,
+     "staff": false,
+     "id": 718,
+     "inMark": false
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.35407033865317317,
+      0.21688902721126624
+     ],
+     "offsetPx": 0.415218803570626,
+     "cloth": 24,
+     "staffRows": 22,
+     "staffWide": 3,
+     "id": 722,
+     "inMark": false,
+     "aboutPx": 0.3291198244411888
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.25644878863545273,
+      0.2927505913239088
+     ],
+     "offsetPx": 0.38919004344033437,
+     "cloth": 26,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 730,
+     "inMark": false,
+     "aboutPx": 0.35540231317359566
+    },
+    {
+     "read": false,
+     "cloth": 42,
+     "staff": false,
+     "id": 735,
+     "inMark": false
+    },
+    {
+     "read": false,
+     "cloth": 44,
+     "staff": false,
+     "id": 762,
+     "inMark": false
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.36143149715360323,
+      -0.4602223715723994
+     ],
+     "offsetPx": 0.5851814747840355,
+     "cloth": 25,
+     "staffRows": 21,
+     "staffWide": 4,
+     "id": 769,
+     "inMark": false,
+     "aboutPx": 0.6471791353364635
+    }
+   ],
+   "outside": 0,
+   "staffRows": 22,
+   "shift": [
+    0.044832973251914154,
+    0.10422975915094566
+   ],
+   "covered": false,
+   "cellSha256": "ee7733485ef861b04d8d714c2847b856672224868c3e5d47f86824a7bd18caef"
+  },
+  {
+   "level": "LA1.5",
+   "window": "wide",
+   "case": "mark",
+   "step": 22280,
+   "tick": 21720,
+   "second": 371.3333333333333,
+   "replay": "judged/la1-5-none-seed-20261202-wide.json",
+   "replaySha256": "8aedefb218f7c57c9e46d8a1b71a606e0e9ed340c5bb39cccc8f543cf2c101d6",
+   "stillSha256": "567da0a20fd0321eeaa12493f6ad245728062bba41a38ce2be7e82a573c504d8",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    937,
+    267,
+    960,
+    600
+   ],
+   "pxPerL": 80.0,
+   "inView": 40,
+   "rallied": 6,
+   "inMark": 2,
+   "marks": [
+    "Ring"
+   ],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 133.9036,
+   "clothPx": 160,
+   "clothPxExact": 155,
+   "pennants": [
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.1996645173833258,
+      -0.10691980168854798
+     ],
+     "offsetPx": 0.22649009579898816,
+     "cloth": 23,
+     "staffRows": 21,
+     "staffWide": 4,
+     "id": 355,
+     "inMark": true,
+     "aboutPx": 0.4056199370081988
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.1297483956452652,
+      0.37713055571458654
+     ],
+     "offsetPx": 0.3988259046578007,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 363,
+     "inMark": false,
+     "aboutPx": 0.19993354274841385
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.1260011971651238,
+      0.41261571477792813
+     ],
+     "offsetPx": 0.43142557848225105,
+     "cloth": 27,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 371,
+     "inMark": false,
+     "aboutPx": 0.17453048715436253
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      -0.012012644925334826,
+      0.5083816990245396
+     ],
+     "offsetPx": 0.5085236037207906,
+     "cloth": 28,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 373,
+     "inMark": false,
+     "aboutPx": 0.24910567472766268
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.002278431724107577,
+      0.12944793535990584
+     ],
+     "offsetPx": 0.1294679853093566,
+     "cloth": 28,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 401,
+     "inMark": true,
+     "aboutPx": 0.13819886602916825
+    },
+    {
+     "read": true,
+     "side": "right",
+     "offset": [
+      0.023330019999775686,
+      0.2617653719356099
+     ],
+     "offsetPx": 0.2628029675969777,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 3,
+     "id": 403,
+     "inMark": false,
+     "aboutPx": 0.011755341438554456
+    }
+   ],
+   "outside": 0,
+   "staffRows": 22,
+   "shift": [
+    0.034918854283622146,
+    0.26373691252067033
+   ],
+   "covered": false,
+   "cellSha256": "b791e891f83f3ea8d94a6c053253bf44d043c0a72af29e659435040bf33c11cc"
+  },
+  {
+   "level": "LA1.5",
+   "window": "wide",
+   "case": "floor",
+   "step": 24356,
+   "tick": 23796,
+   "second": 405.93333333333334,
+   "replay": "judged/la1-5-none-seed-20261202-wide.json",
+   "replaySha256": "8aedefb218f7c57c9e46d8a1b71a606e0e9ed340c5bb39cccc8f543cf2c101d6",
+   "stillSha256": "1c3d3f79c5e36918f6ef69be72599bfe087800e5c790912a2ce664d733ce150f",
+   "stillSize": [
+    1920,
+    1080
+   ],
+   "stateEqual": "checkpoints",
+   "cut": [
+    60,
+    480,
+    960,
+    600
+   ],
+   "pxPerL": 80.0,
+   "inView": 69,
+   "rallied": 6,
+   "inMark": 0,
+   "marks": [],
+   "forms": [
+    "regular"
+   ],
+   "floorLight": 138.2218,
+   "clothPx": 156,
+   "clothPxExact": 151,
+   "pennants": [
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -4.218119190002653,
+      -1.853142662286416
+     ],
+     "offsetPx": 4.6072407390817585,
+     "cloth": 24,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 360,
+     "inMark": false,
+     "aboutPx": 0.4629251039832498
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -3.870233067582376,
+      -2.1076625063835195
+     ],
+     "offsetPx": 4.406920153375024,
+     "cloth": 37,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 368,
+     "inMark": false,
+     "aboutPx": 0.2391279280659983
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -3.98984421141472,
+      -3.052391468881467
+     ],
+     "offsetPx": 5.0235396396027285,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 376,
+     "inMark": false,
+     "aboutPx": 0.7746946325506365
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -3.7433552805778163,
+      -2.059656221200214
+     ],
+     "offsetPx": 4.272574458819713,
+     "cloth": 25,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 416,
+     "inMark": false,
+     "aboutPx": 0.36652859180497194
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -4.597164689011265,
+      -2.3806221092258966
+     ],
+     "offsetPx": 5.176995731582864,
+     "cloth": 24,
+     "staffRows": 22,
+     "staffWide": 4,
+     "id": 563,
+     "inMark": false,
+     "aboutPx": 0.5693720208532767
+    },
+    {
+     "read": true,
+     "side": "left",
+     "offset": [
+      -3.8027536136079334,
+      -2.221292895329043
+     ],
+     "offsetPx": 4.403984238464925,
+     "cloth": 48,
+     "staffRows": 22,
+     "staffWide": 2,
+     "id": 566,
+     "inMark": false,
+     "aboutPx": 0.2411947233739344
+    }
+   ],
+   "outside": 0,
+   "staffRows": 22,
+   "shift": [
+    -4.036911675366127,
+    -2.2791279772177595
+   ],
+   "covered": false,
+   "tried": [
+    [
+     11848,
+     130.3,
+     false,
+     4,
+     6
+    ],
+    [
+     22858,
+     137.8,
+     false,
+     4,
+     6
+    ],
+    [
+     23830,
+     130.7,
+     false,
+     3,
+     3
+    ],
+    [
+     24356,
+     138.2,
+     false,
+     6,
+     6
+    ],
+    [
+     26863,
+     137.4,
+     false,
+     3,
+     6
+    ],
+    [
+     41515,
+     134.6,
+     false,
+     6,
+     6
+    ]
+   ],
+   "cellSha256": "6091747803f31fd3e1ac75155ac009a9ce4d9c053716a51c59f0a5daf6e8fa20"
+  }
+ ]
+}

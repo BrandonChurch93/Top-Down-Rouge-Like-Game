@@ -30,7 +30,8 @@
     },
     "plate.boss_name.tall": {},
     "section.strip.iron.tall": {},
-    "section.strip.iron.tall.bare": {}
+    "section.strip.iron.tall.bare": {},
+    "ribbon.card": {}
   },
   "rows": {
     "plate.level": {
@@ -240,6 +241,20 @@
         22,
         49,
         24
+      ]
+    },
+    "ribbon.card": {
+      "file": "kit/ribbon.card.png",
+      "sha256": "905b142d86e0b7726c20055efe30dd68bce84833c0a46d05c82e850c7179105c",
+      "size": [
+        555,
+        108
+      ],
+      "face": [
+        48,
+        16,
+        49,
+        16
       ]
     }
   }

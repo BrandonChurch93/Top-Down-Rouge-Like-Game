@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
+import { hitPulseRgb } from '../../../src/world/bodies/plan';
 import { HOLY, MOUNT, WING, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook, Proof } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
@@ -138,6 +139,17 @@ describe('the painter at the Holy stage after the wing\'s', () => {
     // the far wing or the ring in no pack: the others are laid all the same
     const noRing: FrameBook = (n) => (n === `${MOUNT}/${raised.ring}` ? null : every(n));
     expect(paint({ look: LOOK }, 0, {}, noRing).filter(mine).map((l) => l.frame)).toEqual([`${MOUNT}/${raised.far}`, `${MOUNT}/${raised.near}`]);
+  });
+
+  // THE COLOUR OF HIS FLASH (the mapper's row O1889, a working pick: src/world/rider/index.ts, riderPlan, `flashRgb`;
+  // the knight's own shapes: painter.test.ts): the data's HitFlash_rgb, read by the bodies' one reader, typed nowhere.
+  it('lays the shape of each of the three in a hit in the colour of the data\'s HitFlash_rgb: with Flashing on and reduced, standing and riding', () => {
+    for (const over of [{}, { speed: 0 }] as Partial<WorldItem>[]) for (const flags of [FLAG.flash, FLAG.hitTint]) {
+      const white = paint({ ...over, look: LOOK, flags }, 3).filter((l) => l.by === 'shapeOf');
+      for (const n of NAMES) expect(white.filter((l) => l.frame === `${MOUNT}/${n}`).map((l) => l.tint), n).toEqual([hitPulseRgb()]);
+      // and every other shape the sink makes of him in that hit
+      expect(new Set(white.map((l) => l.tint))).toEqual(new Set([hitPulseRgb()]));
+    }
   });
 
   it('whitens each of the three in a hit by the sink\'s word, under the picture\'s own name, where and as its picture lies, in the order of the pictures: no stored white shape of them is named', () => {

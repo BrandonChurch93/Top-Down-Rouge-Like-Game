@@ -28,7 +28,7 @@ const REGULAR = 'regular';
 landLevel(FOURTH);
 
 describe('the plan against the ride of the fourth level: the lessons in the order of the first-meeting entry', () => {
-  it.fails('EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.708, l.646; the cure is enemies_builder (the director), on the data\'s view of pipeline_builder\'s): the entry\'s two roles are the roster\'s new roles of this level, and the first of them is met first', () => {
+  it('the entry\'s two roles are the roster\'s new roles of this level, and the first of them is met first', () => {
     const { level, seen } = rideOf(FOURTH);
     expect([...newRoles(data, level)].sort()).toEqual([...ENTRY].sort());
     const firstOf = (role: string): number | undefined => seen.bodies.find((b) => b.role === role && b.form === REGULAR && b.parentBody === null)?.wave;

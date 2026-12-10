@@ -592,6 +592,8 @@ export class WorldBoot {
 
   /** The level whose land is entered or asked for; null between levels. */
   at(): string | null { return this.level; }
+  /** The door of the lands names its count of files (`WorldDoor.coming`): the bar under RIDE fills by it and `landParts` stands in for nothing. */
+  counts(): boolean { return this.door.coming !== undefined; }
   /**
    * The files of a level's land asked of the net and how many have come, by the door's own count where it has
    * one. STAND-IN (the door names no count yet: asked of the sheets builder, see `WorldDoor.coming`): the land
