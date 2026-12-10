@@ -2,6 +2,72 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 8:02 AM (clock read) MT: THE HOUR'S MAIL TO THE LEAD WAS DUE BY 7:54 AM AND WAS NOT SENT IN TIME (my fault: the seats' mails came low and woke no turn of mine); the seats' runs of 6:45 to 7:56 AM: the bodies builder 1,386 to 10,650 MB, the weapons helper 1,537 to 3,880 MB; two more traps after a cure
+
+A SLIP OF MINE: I promised the lead the next mail by 7:54 AM. Between 6:55 and 7:56 AM eight mails of seats came
+to me at low priority; a low mail starts no turn of an idle seat, and I had ended my turn at 6:54 AM without a
+wait. The keeper's high mail of 8:00 AM woke me; the lead names me idle at 7:25 AM. The mail goes at once, late.
+FROM NOW: while a timed mail is owed I do not end the turn; I wait on the clock in it.
+
+THE RUNS (all STATED by the seats' mails, measured by them; the script by its sum dc921cbd…, floor 600, whole, in
+the foreground, the terms held as each says):
+- THE BODIES BUILDER (6:57 AM): 824 packs, 11,795 MB, 1,386 MB free before. Round 1 (the room 743 MB; 423 packs
+  stay): WIN 4,184 MB (399 packs of 4,778 MB go, the new pack 594 MB); 5,526 MB free. Round 2 (the room 4,934 MB;
+  122 stay): WIN 4,148 MB (302 packs of 5,904 MB, new 1,756 MB); 9,683 MB free. Round 3 (no pack stays): WIN 707 MB
+  (123 packs of 3,410 MB, new 2,703 MB); 10,389 MB free, 3 packs. Round 4: STOP, win 0. Then `git prune-packed`
+  (after the STOP, before any round more): prune-packable 2,757, the dry line 210 MB; count 5,486 to 2,729, size
+  662,663 to 439,476 KB; df 10,432 to 10,650 MB. Round 5 after it: STOP. AFTER ALL: 3 packs, 2,749 MB; 10,650 MB
+  FREE: 9,264 MB WON. Before the cure he pushed 16 commits of 4 old local branches under side names and read them
+  back. (His checkout is sparse: 19,931 files' content kept; what went is what he does not check out.)
+  HIS LINE OWED (7:56 AM): three plain commits under the bar fetched nothing. The merge of main 57b00891 (without
+  the bar), the move of his worktree and one read by a test fetched 9 small packs (3 to 12); 8,567 MB free now.
+- THE WEAPONS HELPER (7:05 AM): 339 packs, 8,632 MB, 718,788 objects in packs, 1,537 MB free before. Round 1 (room
+  852): WIN 711 MB (309 packs of 1,352 MB, new 641 MB), 3 min. Round 2 (room 1,588): WIN 1,148 MB (4 packs of 2,401
+  MB, new 1,253 MB), 2 min. Round 3 (room 2,742): WIN 325 MB (13 of 2,476, new 2,150), 2.5 min. Round 4 (room
+  3,090): WIN 141 MB (7 of 2,368, new 2,227), 9.5 MIN ("the verify of a 2,227 MB pack is the long part"). Round 5:
+  STOP (12 MB). AFTER: 10 packs, 6,289 MB, 301,691 objects in packs; 3,880 MB FREE: 2,343 MB WON. Status clean under
+  the bar, tsc exit 0. prune-packed NOT RUN (1,163 prune-packable but 15 MB of loose in all). No narrowing.
+- THE SAMPLE MAPPER (6:54 AM, on the lead's sm24): 479 packs, 6,736 MB, 1,379 MB free before. Round 1 (room 717 MB;
+  6 packs stay, they keep 5,690 MB), 6 min 35 s: WIN 165 MB (465 packs of 642 MB, new 477 MB). Round 2: STOP (46 MB).
+  AFTER: 15 packs, 6,558 MB; 1,556 MB FREE: 177 MB WON; STILL UNDER 1,600. Loose 25 MB (prune-packable 459): left.
+  No narrowing: he builds the whole page and rides the tapes.
+- THE TOOLS BUILDER (7:14 AM, on the lead's tb172, after his whole run): ONE RUN, STOP AT ONCE, nothing changed (the
+  win would be 2 MB): his clone has 15 packs, ONE of 6,393 MB (the content of the checked-out files) and fourteen of
+  290 MB together. 1,649 MB free before and after; 1,952 MB now by 303 MB of his own old scratch under /tmp removed.
+  prune-packable 170: not run.
+- THE GIANTS PAINTER, `git prune-packed` under the terms (7:24 AM): his branch read back; before: count 6,454, size
+  798,625 KB, 562 packs, prune-packable 4,250, the dry line 655 MB, 1,255 MB free; after: count 2,204, size 116,142
+  KB, prune-packable 0; 1,921 MB FREE: 666 MB WON. Status as before.
+- THE MARKS PAINTER (7:13 AM): NOT RUN. prune-packable 3,078, the dry line 184 MB; 9,120 MB free. TERM (0) IS NOT
+  MET AS WRITTEN: every branch of his is at origin BUT THREE scratch branches never to be pushed (merges of others'
+  heads under his, made to film or to try). He asks: do never-pushed scratch branches bar it? THE LEAD'S TO SAY (the
+  term is his). My measure: the command touches no object that is loose only (scratch; the effects painter's two
+  local-only commits were still there after his run).
+WHAT THE RUNS TEACH: the rounds win THOUSANDS where the clone holds much that is not checked out (the bodies
+builder's sparse tree: 9 GB; the weapons helper: 2.3 GB) and HUNDREDS OR NOTHING where one pack already holds the
+checked-out content of a whole tree (floor reader 6: 338 MB; the sample mapper: 177 MB; the tools builder: 0). For
+those three the weight is the checkout itself; only a narrowing wins more, and each of them rides what bars it.
+TWO WARTS OF THE SCRIPT (no change made; a change is another sum): a STOP leaves an empty folder .git/new-pack
+(the bodies builder, the tools builder: rmdir); the verify of a new pack over 2 GB takes most of a round's time.
+
+TWO MORE TRAPS AFTER A CURE (both from seats, STATED; neither made again by me):
+1. FLOOR READER 6 (7:18 AM): `git log -S"<words>" -- <one file>` reads every old version of the file, and in a
+   blob:none clone each comes by a fetch of its own: stopped after about a minute, packs 11 to 117 (106 small ones,
+   4 MB in all), free 1,965 to 1,961 MB; nothing else touched. The same must hold for `git log -G`, `-p` and `git
+   blame`. He uses `git log --oneline -- PATH` and the API instead. He offers a round to fold the 106 packs: NOT
+   WORTH IT (4 MB; the script would say STOP), told him so.
+2. THE BODIES BUILDER (7:56 AM): tests/world/sheets/items.test.ts l.159 reads a file that is not checked out by
+   `git show HEAD:research/round7/compose/art/art_index.json` (280,095 B). After the cure the clone does not hold
+   it. With GIT_NO_LAZY_FETCH=1 exported in the shell that starts vitest: RED ("fatal: bad object HEAD:research/..",
+   1 failed of 343 in his quick list); started without the bar it fetched the one file and was green (343 of 343).
+   By his search, NOT RUN: tests/tools/git-reads.test.ts and tests/data/mutation-pictures.test.ts call git show too
+   (my rg on this tree: 15 test files hold the words git show, cat-file or ls-tree; not read one by one). SO: after
+   a cure a seat starts its tests WITHOUT the bar exported. This stands against the habit of keeping the bar on
+   beside a run; the bar belongs before single git calls that only read, not in the shell of a test run.
+
+THE KEEPER'S MAIL of 8:00 AM (by the lead's pm184 (4)): three rows a probe can serve, O2437, O1759 and O2517, on
+nothing in rev 245 (121eac1e on agent/phase2-map, work/OWED.md): my next piece, after the lead's mail.
+
 ## Dec 10, 2026, 6:53 AM (clock read) MT: pr36: `git prune-packed` RULED YES and carried; the effects painter WON 1,137 MB by it; A HAZARD AFTER THE PACK CURE found by floor reader 6 and made again in the scratch: a switch under GIT_NO_LAZY_FETCH=1 breaks halfway
 
 THE LEAD'S pr36 of 6:51 AM (STATED): 47cf4408 noted as my record over the listed bc93ae19. "RULED on git
