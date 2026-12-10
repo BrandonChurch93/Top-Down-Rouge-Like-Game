@@ -16,6 +16,7 @@ import type { SettingsView } from '../../../src/ui/binders/settings';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { loadLayout } from '../../../src/ui/layouts';
+import { layLinedWells } from '../../../src/ui/lined-well';
 import { flagWords } from '../../../src/ui/settings-rows';
 import { textScales } from '../../../src/ui/window-rule';
 import type { Family } from '../../../src/ui/window-rule';
@@ -23,6 +24,12 @@ import { FAMILIES, G2_READS_FILES_MS, ruled } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
+
+/**
+ * What the Settings binder leaves of a file it lays no row of: the pointed rule laid (`ruled`) and then every lined
+ * well by code laid as the kit's row (src/ui/lined-well.ts). The scaffold builder's lines, lent by G2 (Dec 9, 2026, 7:08 PM MT).
+ */
+const asLaid = (elements: LayoutElement[]): LayoutElement[] => { const copy = ruled(elements); layLinedWells(copy); return copy; };
 
 const PER_CENT = 100; // a unit, not a number of the game
 const SIZES = textScales().map((scale) => Math.round(scale * PER_CENT));
@@ -61,7 +68,7 @@ describe('Settings with packs on: the seam\'s file under the Settings binder (R4
       seen.add([moment, family, pct].join());
       // The Save group holds no row of a setting: nothing of it is the binder's to lay.
       expect(rowsOn(file.elements), at).toEqual([]);
-      for (const view of VIEWS) expect(await bound(file, family, pct, view), at).toEqual(ruled(file.elements));
+      for (const view of VIEWS) expect(await bound(file, family, pct, view), at).toEqual(asLaid(file.elements));
       // The row is the seam's one control, and no press of the Settings reducer: the frame hands it to `pressRestoreRow`.
       const rows = [...each(file.elements)].filter((el) => el.control === RESTORE_ROW_TEXT);
       expect(rows.map((el) => el.text_key), at).toEqual([RESTORE_ROW_TEXT]);

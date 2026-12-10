@@ -5,6 +5,47 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 133, THE KEEPER'S REGISTER MADE ANEW ON THE APP BUILDER'S 3f875a44 (MAIN 57b00891 UNDER IT), THE OWED LIST MADE ANEW, LAY ROW (l) MARKED CURED, THE CODEX FAULT SEEN AND PLACED (written 7:01 AM MT by the clock, Dec 10, 2026); measured sha d297a56678854b78a4b6b24aef0d54cf654ddd35, the handed sha is its one child with this block alone; branch agent/world-kit-parts
+
+STANDING, as before: no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (it ran, exit 0: "base table: 133 files, 59826956 bytes loaded, whole").
+
+THE ORDER: the app builder's ask of 5:29 AM MT (one commit of mine over his 3f875a4449a3b908a581333e37f536a81ac1723f with the register made anew by its own tool, my kit files and the picture-memory peak run on it), the lead's YES in kt37 (5:43 AM), the keeper's yes of 5:35 AM and his word of 5:36 AM to push cada4a77 as it is. It is four commits and this block, not one: each red is a commit of its own before its cure, and parts/PARTS.json is a commit of its own.
+
+WHICH MAIN IT HOLDS: 57b00891ece29f0883179de1aeb3f2093a1a3a6c (MEASURED, `git merge-base --is-ancestor`), by way of the app builder's 3f875a44, on which the line is cut. KIT 131 (b8a3a66a) lies under it (MEASURED). NOT KIT 132 (56a8b028, agent/world-kit-memory): it is not under this head (MEASURED), so the pack here is still 29,679,348 B and the five pictures held over a ride are as cut.
+
+THE COMMITS, the oldest first:
+1. b166187c THE RED: on 3f875a44 `node pipeline/parts.mjs --check` exits 1 and tests/tools/parts fails 7; the two outputs as they came, under assets-src/ui-kit/red/ ("KIT 133 parts --check on the app builder's 3f875a44, exit 1, before the keeper's tool is run.txt", "KIT 133 the keeper's parts tests on the app builder's 3f875a44, 7 failed, before his tool is run.txt").
+2. cada4a77 parts/PARTS.json ALONE, by the keeper's tool and no hand: `npm run parts`, then `npm run parts -- --state weapon:plague_mire=built fusion:cathedral_of_dawn=built fusion:comet_flail=built weapon_effect:plague_mire=built weapon_effect:cathedral_of_dawn=built weapon_effect:comet_flail=built`. 27 rows move: 6 gone and 15 built as parts/struck/screens_helper_2.tsv says, 6 rows of the arsenal. The counts the keeper asked named: built 319, stand-in 1974, fallback 11; parts 2304, gone 33. parts/SCREENS.md does not move. sha256 of parts/PARTS.json 7afae98785c2e9f2e7b1538de1a3f156d8204f070abc33ba936b9c0dfc27a5cd.
+3. 8baca41a THE RED: on cada4a77 the lay test fails 2 of 42 (row (f), row (l)) and the owed list's test 1 of 3; the two outputs as they came, under assets-src/ui-kit/red/ ("KIT 133 the lay test on cada4a77 (the app builder's 3f875a44), 2 failed of 42, ...", "KIT 133 the owed list is stale on cada4a77, 1 failed of 3, before it is made anew.txt").
+4. d297a566 THE CURE: assets-src/ui-kit/owed/ICONS-OWED.md by `python3 assets-src/ui-kit/owed/make.py` (one line moves: 14 to 15 words in quotes that begin `icon.` under src; sha256 a15ee4e3eec64813ee50ebfdc70f0b34780124ad607f7dff72df45d5d8d6d774); 'l' joins `CURED` in tests/world/kit/ui_kit.lay.test.ts. Row (l) was an expected fail that came out red with "Expect test to fail": the Remap list on the phone held sideways ends softly on this tree. The cure is another line's; which head first holds it was not looked for (UNKNOWN). On the join d20f0235 the row still failed as expected (MEASURED there, 3:42 to 4:22 AM). tests/tools/skips.list.ts is not touched; `node tools/skips.mjs --check` PASS. The stamp "6:13 AM MT" in that comment: the last clock read I can show before it is 6:12 AM.
+
+MEASURED ALONE on exactly d297a566, nothing beside any run, Dec 10:
+- 6:25 to 6:50 AM MT: tsc 0; 36 checks, 34 exit 0, 2 exit 1 (below); my 55 files one by one (tests/engine-math, tests/no-clock, the 53 of tests/world/kit): 389 passed, 1 failed, 14 expected fail, 0 skipped.
+- 6:50 to 6:54 AM: the 28 others that read the kit (assets-src/ui-kit/join/others.txt): 444 passed, 0 failed, 3 skipped.
+- 6:54 to 6:59 AM: tests/tools/parts, 9 files: 73 passed; `npm run parts -- --check` exit 0, "parts: PASS: parts/PARTS.json and the data agree by kind, part by part."; `npm run marks` exit 0, its last line begins "marks: PASS  1226 pictures read of this tree (1195 named by a row of ASSETS.md, 31 with no row)"; `npm run build` exit 0.
+- The kit: "ui kit: 257 parts on 255 pictures, 7 by code, 0 lacking, 260 files, 29679348 bytes, whole"; trim --check whole; owed "owed icons: whole"; part-edges "235 parts, as carried".
+- NOT RUN: npm test whole, the page check, anything of tests/ui, tests/app, tests/doorways beyond the 28.
+- The disk: 12,356 MB free at the start, 12,276 at the end; no fetch between.
+
+THE THREE KNOWN REDS on d297a566, word for word, none of them mine to cure:
+- tests/world/kit/ui_kit.lay.test.ts row (f): "codex_achievements/list_save_a wide: no ink of "Dawnbringer count" is found (the two stills are one in its box)". THE CODEX FAULT: on 3f875a44 the Codex's Achievements page is broken on the computer and on the iPad; main 57b00891 alone paints it right; on the app builder's first-parent line the first broken head is f42ff3a78 (his merge of floor reader 8's b1d403e0), 384dcbff2 is right (MEASURED by stills of each head). Mailed to the lead and to him at 6:09 and 6:12 AM. He found it at 6:18 AM (STATED by him: src/ui/paint.ts, the mask of a bar's fill inside a list's soft-end mask) and cures it; my row (f) is his second witness on the sha he mails.
+- `node pipeline/assets-rows.mjs --check` exits 1: "ASSETS.md: 1143 table rows; 1 stand more than once, 1 lines too many". The lead's file; named to the app builder.
+- `node src/app/doorways/picture-memory.mjs --check` exits 1: "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again". THE PEAK by that tool on this tree: 298.6 MB of 300; played 254.8 of the tripwire of 290. The app builder made the ledger anew in his 9f53e5b0 (STATED by him, 6:06 AM: 298.6 of 300, 254.8 of 290, the same two figures); I did not make it and did not run his head.
+
+MEASURED ON cada4a77 before the cure, alone, 5:36 to 6:05 AM: tsc 0; my 55 files 387 passed, 3 failed, 14 expected fail (lay (f), lay (l), the owed list); the 28 others 444 passed, 0 failed, 3 skipped; `owed/make.py --check` exit 1 ("owed icons: 1 faults"), the two reds above as above.
+
+DOES A RIDE'S HASH OR src/data/MANIFEST.json MOVE: no file of src/ moves in my four commits. No hash of a ride was computed by me (UNKNOWN beyond that).
+FILES OUTSIDE MY FOLDERS: parts/PARTS.json alone (the keeper's, by his tool, with his yes), and this report.
+LANDS TOGETHER WITH: the app builder's 3f875a44, which it stands on; he lays it under his one head. A KNOT TO EXPECT at its meeting with KIT 132 (56a8b028): this file, work/reports/kit_builder.md, both heads write a block above KIT 131's; keep both, 133 above 132. At that meeting, by the lead's kt36, the kit's makers run with --check on the joined tree and a made file is made anew only where a check fails; the ledger moves again there (KIT 132 took the peak from 293.7 to 289.6 MB on its own tree) and is its keeper's to make.
+
+THE PEAK IS 1.4 MB UNDER THE CEILING on this tree (298.6 of 300, the tool's figure): the join d20f0235 stood at 293.7. KIT 132's 4.1 MB are not in this head.
+
+O2577 (the clock's box over what stands under it): answered the scene builder B at 5:31 AM, his to thin; the kit moves nothing; the keeper told the row is not mine.
+
+SLIPS OF MINE: the stamp "5:34 AM" on a mail was typed without a fresh clock read. The first words of the comment on row (l) said the row "went red in each of its three cells"; the row is one test over three moments, and the words were set right before the commit.
+
+NOT DONE: the second witness of the Codex cure (waits on the app builder's sha); O2616 (the keeper's row of 4:33 AM, after my head; a pick goes to the lead first, no painting of the map is made without his word); KIT 124 and KIT 125 over a newer main.
+
 ## KIT 131, THE ONE HEAD FOR THE ROUND AFTER THE THIRD: KIT 129 (7f11d16a) JOINED WITH KIT 127'S CHILD (78d6e9ed), KIT 130 UNDER IT, AND THE TWO GLYPHS KEPT BY CODE (written 2:47 AM MT by the clock, Dec 10, 2026); measured sha e8d76dc6b93f73fab7c267c2aa60af9a3a5d29cb, the handed sha is its one child with this block alone
 
 ORDERED by the lead's kt28 (2:02 AM MT) and kt29 (2:04 AM MT, my pick taken): one head of mine, 7f11d16a merged with 78d6e9ed, the three crossing files closed by my makers; icon.arrow and icon.plus kept as drawn by code, a failing test first, on that line; KIT 130 rides under it. It takes the place of fe702a5d in the list of the round after. STANDING, as before: no test of npm test holds BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in and was run here (exit 0).

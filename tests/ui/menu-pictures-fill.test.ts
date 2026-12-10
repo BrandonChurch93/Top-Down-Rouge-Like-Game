@@ -129,14 +129,15 @@ describe('the one answer the composer asks for a picture of the menus that fills
     expect(Object.keys(counts).length).toBeGreaterThan(0);
     // No screen of a ride lays it (the register's own list).
     for (const screen of Object.keys(counts)) expect(register.screens, screen).not.toContain(screen);
-    // A land the pack does not hold: the picture a carried file names for another land (read, not typed).
-    const other = walk().flatMap((file) => file.pictures.map(({ el }) => el)).find((el) => { const row = rowOf(el); return row !== undefined && el.crop === undefined && /^picture\.LA\d+$/.test(row) && rowAddress(row) === undefined; });
-    expect(other, 'no carried file names a land the pack does not hold').toBeDefined();
-    const lacking = { ...one!, picture: other!.picture! };
-    expect(artLaid(lacking)).toBeNull();
+    // A land the pack does not hold. The lacking row is MADE here, not looked for in the tree (the kit's builder's word of
+    // Dec 10, 2026, 9:02 AM MT: the kit comes to hold every land a carried file names, so none is found lacking there):
+    // a register with no row at all and no sheet of the menus' pack, handed to the one reader (as
+    // tests/ui/menu-pictures.test.ts does with a register for a tile).
     const { menuPicture } = await import('../../src/ui/menu-pictures');
-    expect(menuPicture(lacking)).toEqual({ row: rowOf(other!), address: null });
-    console.log(`menu-pictures-fill: the saved run's land answered: ${tally(counts)}; lacking, told by name: ${rowOf(other!)}`);
+    const without = { version: 1, fonts: {}, parts: {} };
+    expect(menuPicture(one!)).toEqual({ row: rowOf(one!), address: rowAddress(rowOf(one!)!) });
+    expect(menuPicture(one!, without, [])).toEqual({ row: rowOf(one!), address: null });
+    console.log(`menu-pictures-fill: the saved run's land answered: ${tally(counts)}; lacking, told by name: ${rowOf(one!)}`);
   });
 
   it('the Loadout\'s rider tile and each mount\'s tile are the portrait\'s file of the kit, filling its box (O1502, the Loadout\'s half)', () => {
