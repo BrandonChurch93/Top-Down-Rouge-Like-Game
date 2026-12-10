@@ -2,6 +2,41 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 56, IN HAND, no sha of the cure yet: the second card after the first (Dec 9, 2026, 8:03 PM MT, clock read)
+
+This note is pushed alone so the measures are not lost; the test and the cure come in ONE sha after it (the
+lead's ld2h of 7:35 PM and ld2i of 7:58 PM). Nothing of src/ moves in this sha.
+THE ORDER: the Judicator of the Gate has no card for a knight who keeps at his feet (found by the team of Land
+8 at 6:50 PM). The Cross was built as "the March is on its cooldown"; the March cannot begin inside its least
+range, so its cooldown never runs again. The lead's ruling (7:35 PM): after the first card means once that card
+has been made in this fight; then the second comes by its own When and its own Cooldown; the first goes first.
+SEVEN cards were built with that word (the look's `cool` of the first card), not two: Pack Snarl (l.119), Belly
+Belch (l.185), Horn-Toss Fissure (l.251), Frost-Wake Drag (l.317), X-Cleave Finish (l.383), Chain-Snare Orbit
+(l.450), Judgement Halberd-Cross (l.518). Only l.450 and l.518 bear the words "after X or while X is on
+cooldown"; l.119, l.251, l.317 and l.383 say "while X is on cooldown" alone, l.185 "after ... Recovery or ...
+while Stampede is on cooldown".
+MEASURED so far, on a tree not pushed (the test tests/sim/enemies/elites/second-card-after-first.test.ts, 13
+tests, and the cure in cards.ts and play.ts for all seven):
+- RED FIRST, 7:56 PM, the test on a copy of the tree with cards.ts and play.ts of bcedab0e: 9 failed, 4 passed,
+  each for its own reason ("Crosses begun with the knight at his feet: expected 0 to be greater than 0"; the
+  seven cards' list of 14 wrongs; five second cards "begun with the first not on its cooldown: expected 0 to be
+  greater than 0"; "Crosses after the return, a March made before: expected 0 to be greater than 1").
+- GREEN on the cure, 7:53 PM: 13 passed. tests/sim/enemies/elites whole, 7:54 PM: 60 files, 2762 passed, 1
+  skipped, 0 failed. tsc exit 0.
+- THE MEASURE the lead asked (a knight who comes in between two axes at his own speed and keeps at half the
+  March's least range, no March made before; 8 approaches, each begun a part of a stride farther out; 2,064
+  ticks each; plain and veteran alike): 7 of 8 approaches, NO CARD AT ALL, before the cure and after it; in the
+  eighth a tick falls on the thin ring where the March's When still holds on that bearing: 1 March, then 1
+  Cross before the cure, 5 Crosses after it. Mailed to the lead 7:55 PM; ruled at 7:58 PM (ld2i: his arrival
+  is a march, so it counts as the March once made). NOT BUILT YET.
+- LAND 2 MOVES under the seven-card cure (the Alpha Dire Wolf's Pack Snarl is one of the seven), the level
+  files of tests/lands/la2 ridden 7:55 PM on: level-5-ride and level-7-ride 1 failed each ("the Hart linked a
+  wall on this ride: expected 0 to be greater than 0": the ride moved and bears no wall now); level-7-kiter 2
+  failed: the kiter reaches the cap (72,000 steps of 72,000, fight 2, the Skylord, never ended; 1,176 kills)
+  where it cleared at 71,594 steps before the cure (1,235 kills), 406 steps under the cap. The rest of the run
+  is not finished as this is written.
+NOT RUN: everything else.
+
 ## ELITES 55, second half: D6 CURED, the glyph's site rests with the module (Dec 9, 2026, 6:55 PM MT, clock read)
 
 OVER WHAT: the enemies builder's ONE sha 2e38a8a59eec77807fd60c078df157a1c2320568 (agent/enemies-lands),
