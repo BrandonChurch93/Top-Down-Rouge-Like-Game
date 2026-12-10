@@ -1,0 +1,70 @@
+{
+ "made": "fx-cathedral/cut.py; no take: the Censer's curls in the colours measured on the fusion's own icon (RECIPE.md)",
+ "item": "cathedral_of_dawn",
+ "tile": "WE-FU4-2",
+ "icon": "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-2 - Clean - 1254x1254.png",
+ "iconSha256": "434643a909792064cee9d4e18fdf6100f63b998583f9f7aaa146d30a354da9a1",
+ "read": {
+  "solid": 128,
+  "smoke": [
+   215,
+   180,
+   100
+  ],
+  "gold": [
+   150,
+   80
+  ],
+  "paleShare": 0.9,
+  "steps": 16,
+  "painted": 8,
+  "smooth": 3.0
+ },
+ "smokePaintPx": 156343,
+ "goldPaintPx": 267425,
+ "ramp": [
+  "0xefbd6e",
+  "0xf8c66e",
+  "0xfacc72",
+  "0xfbd177",
+  "0xfcd57c",
+  "0xfcda82",
+  "0xfcde88",
+  "0xfce38f",
+  "0xfde795",
+  "0xfdeb9d",
+  "0xfdf0a4",
+  "0xfdf4ac",
+  "0xfdf7b7",
+  "0xfdfac7",
+  "0xfdfcdb",
+  "0xfdfdf4"
+ ],
+ "gold": "0xe79f1f",
+ "pale": "0xfdfdec",
+ "curls": "assets-src/fx-censer/pieces/curls.png",
+ "curlsSha256": "5eeddd6f3954215707379750dfacc7811b14ec6f6155cbbbeecc4cdbedd89001",
+ "take": "original/t3_curls.png",
+ "takeSha256": "b544b776e7210c9257912dc417d484c5c47ab50b7abb6c07ddef2e806d3b0f8e",
+ "smoke": {
+  "file": "pieces/smoke.png",
+  "fileSha256": "a98ab9241453776029db906130588c022f383fe2778a718bf21d3165fe28bc90",
+  "frame": [
+   1024,
+   1024
+  ],
+  "middlePx": [
+   512.0,
+   512.0
+  ],
+  "rimPx": 400,
+  "paintedPx": 162336,
+  "alphaAsTheCensers": true,
+  "nearestPaintPx": 237.5,
+  "farthestPaintPx": 395.7,
+  "middleColour": "0xfce592"
+ },
+ "setting": "f_cathedral_smoke_radius_L",
+ "times": 1.65,
+ "largestSmokeL": 1.9799999999999998
+}

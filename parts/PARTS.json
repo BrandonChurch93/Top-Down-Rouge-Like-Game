@@ -232,8 +232,8 @@
       ],
       "parts": 85,
       "by_state": {
-        "stand-in": 71,
-        "built": 14
+        "stand-in": 70,
+        "built": 15
       }
     },
     {
@@ -371,8 +371,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 248,
-      "stand-in": 2061,
+      "built": 249,
+      "stand-in": 2060,
       "fallback": 1
     }
   },
@@ -706,7 +706,7 @@
     {"id":"rune_stones","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"saints_ray","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"spiked_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
-    {"id":"storm_falcons","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"storm_falcons","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"thunder_bell","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"evolved_pestilence","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"evolved_thurible_of_judgement","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},

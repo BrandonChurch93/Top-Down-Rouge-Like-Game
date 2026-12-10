@@ -53,6 +53,7 @@ function paint(kind: ItemKind, painter: WorldPainter): void {
 afterEach(() => {
   for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
   viewModule.setFrameSource(null);
+  viewModule.setInMarkDim(true);
 });
 
 /** A length of the plan to size the test's marks by: a boss's ring. */
@@ -473,6 +474,10 @@ describe('R123, laidBox: the box about every picture laid so far for a body', ()
       scene.markLine = true;
       // The line alone: the edges are laid off by name (mark-edges-view.test.ts holds them on this sink).
       scene.markEdges = false;
+      // And the list's own askings alone: with the dim on, a mark's painter is asked once more for the dim's bit
+      // where the picture holds a thing that thins (dim-view.test.ts holds that), and since row O2162 was
+      // widened the demo's weapons' stand-ins are such things. The dim is laid off by name; afterEach turns it on.
+      viewModule.setInMarkDim(false);
       scene.resize(px.width, px.height);
       scene.tick(state, dev.events);
       const body = state.enemies.find((e) => !e.gone)!;
