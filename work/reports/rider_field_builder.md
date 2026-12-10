@@ -1,3 +1,93 @@
+## Dec 10, 2026, 9:33 AM MT: A SECOND CLAUSE OF ROW O1940 (THE IDLE RULE): A SECOND SNARE OF A DROP AT A LET-GO, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
+
+Branch `agent/rider-field-rows`, over 0c2aafc0c8740a7914137a88d5ce6a6c67dec552 (the lead point of a gliding knight,
+handed in as rf41), main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. The test:
+5441608fcc37ddaf392515e412e3f0a1e0cb0c14 (tree f39916841241e157ed0f083fa48827672fa02d44). Paths since 0c2aafc0
+(MEASURED, `git diff --cached --name-status` before the commit): A tests/sim/rider/second-snare-ride.test.ts (5 tests);
+this report. No rule moved, no file of src/ touched. WHAT A PLAYER SEES: nothing new. src/data/MANIFEST.json NOT
+moved; no stored ride moved (MEASURED below).
+
+### How the row was chosen (rule 24 (6); the lead's idle rule)
+
+After rf41 my own 13 rows were read again: each waits on another or is not owed. Row O1940 keeps open, in the
+contract's builder's own words (tests/sim/integration/forward-lift-ride.test.ts l.32 to l.35): "the evolved forms
+and the fusions; a second snare of a drop (the first rank drops one); ... a stone's way after its first bounce". The
+rule they read is mine (kit/addenda/046, the way he keeps after a let-go). Asked of him direct at 8:48 AM MT, with my
+pick; his YES, 8:48 AM MT: "the clause "a second snare of a drop" of row O1940 ... is yours, as you laid it: one test
+file of your own under tests/sim/rider/, tests alone, my bed read-only, a red to me and the weapons' builder before
+any cure. The evolved forms, the fusions and a stone's way after its first bounce stay mine." His bed is imported
+read-only; no file of his or of the weapons' is touched.
+
+### The plan
+
+kit/addenda/046, rule 2: "The blade and the forward weapons turn with a roll for its ticks and are back on the kept
+way on the let-go tick"; "a turn of more than rider_stop_s steps is kept, as built". `game-plan/GAME-PLAN-systems.md`
+l.92: "Facing is the last direction ridden; he keeps it while standing still. Forward weapons use it".
+`game-plan/BALANCE-weapons.md` l.637: "Aim: Fixed pattern behind the knight"; l.134: "Ranks: a line straight behind
+the knight, first snare 0.8 L behind, then every 0.9 L"; l.632 and l.634: "two snares per drop", "three snares per
+drop" (the column `w_snares_count`: 1, 1, 2, 2, 3 by rank in src/data, read and not typed).
+
+### The test (tests/sim/rider/second-snare-ride.test.ts), a clause a test, and what it MEASURED
+
+The bed's first level, seed the bed's first, the Iron Snares the run's starter, the knight kept alive, at the data's
+own start and at a view of 1 by name. The ranks ridden are read from the data: the first rank of each count of
+snares over one (rank 3, two a drop; rank 5, three). Each lift rides a way of the eight, rolls a quarter turn or a
+half turn for 1 step or rider_stop_s (4), and lets go; its twin rode the same steps straight. The red control: the
+same with a turn of one step more. MEASURED by the test's own prints in the gate's run on 5441608f, below (and before
+the commit, the same file alone: 5 passed, 55.19 s):
+- 128 lifts not kept and 64 kept, each beside its twin; rank 3: 371 steps a ride, 2 drops read after every let-go;
+  rank 5: 443 steps a ride, 1 to 2 drops read; every drop read holds the rank's count, on the twin's tick;
+- after a roll not kept, every snare of a drop, the first and each after it, lies the twin's way from him: 374
+  snares after the first of their drop were read; the widest gap is 0.136 of what rounding allows;
+- every such snare lies on the plan's line straight behind him along the way he RODE, the first the plan's first
+  length behind and each after it the plan's gap farther: the farthest lies 0.225 of what rounding allows off its
+  place (so none of these rides came to a wall, where a snare is laid at the face);
+- the red control: after a kept turn every such snare lies another way than the twin's, on the line along the
+  TURN's way, and off the line along the ride's;
+- the bed's guards: 0 faults on all the rides.
+
+### My picks inside the piece (rule 24 (1)), each with its reason
+
+1. THE RANK IS GIVEN AT THE START, by a twin of the weapons' module made in the test (the real init, the starter's
+   slot set to the rank, the real rebuild), as tests/sim/weapons/real_ride.ts carries a weapon from the start. The
+   other way, a rank come by cards inside a ride, hangs on the hands a seed deals and makes a ride of minutes for a
+   clause of the facing. The test reads the rank back from the state at his first asking. NOT HELD so: a rank come
+   by cards.
+2. THE DROPS READ OF A PAIR ARE THOSE BOTH RIDES CAME TO. The first wording (the lift drops as often as its twin)
+   was RED in the first run: one lift of rank 5 had one drop after its let-go where its twin had two. The cause,
+   MEASURED by the test as it stands: a ride is a count of steps, and a step with a hand open is no tick of the
+   world; 8 pairs of 192 ended on two ticks of the world, 5 of them a drop apart. That is the bound of the ride and
+   no rule of the weapon or of mine, so it was not mailed as a finding. The clause now: the first so many drops of
+   each, on the same ticks; and a pair that ended on one tick of the world dropped as often (held for the other 184).
+3. THE PLAN'S LINE IS HELD TO ROUNDING, not to a share of the gap: the place is his less the way's share of the
+   length behind him, and the test's own sum of the same lengths lies 0.225 of Number.EPSILON of their size off at
+   the most. A first form (nearer its place than half the gap to the next) would have let a snare 0.4 L off pass.
+4. A snare's way is its place less his at the first asking it is seen: he stands by then, and the rider is asked
+   before he moves, so his place is the one the drop read.
+
+No PICK mark is written: no rule of the game is picked here.
+
+### MEASURED on 5441608f, alone on this machine (nothing beside it), Dec 10, 2026, 8:58:25 to 9:31:41 AM MT
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts tests/no-clock.test.ts
+  tests/engine-math.test.ts tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts`: 141 files, 2,647 passed,
+  1 expected fail, 0 failed, 0 skipped, 748.31 s (the run before: 140 files, 2,642 passed; the 5 more are this file's).
+- `npm run build`: exit 0. `node tools/skips.mjs --check`: PASS, 149 of 149 rows.
+- `node tools/replay.mjs`: 23 of 23 replays equal at every checkpoint and at the end; the 23 end hashes equal those
+  of the run on fdc17cec (a diff of the two logs): no stored ride moved. src/data/MANIFEST.json not moved.
+- `node tools/picks.mjs --check` (read-only): the same 3 marks of this branch as before (src/sim/field/solids.ts l.655;
+  src/sim/rider/stand.ts l.63; tests/sim/rider/lord-helper-stand.test.ts l.13); none new.
+- Disk: 12,583 MB free before and after.
+
+### NOT RUN, NOT HELD, UNKNOWN
+
+NOT RUN: the whole `npm test` (the gate's vitest is my folders and the six named files, as before); the bots; the
+play proof; a browser. NOT HELD by this file: a rank come by cards; a drop inside the roll; a snare laid at a wall or
+at a locked ring's wall; the last drop of the longer ride of a pair that ended a drop apart; the Maw of the Pit's
+ring, the evolved forms, the fusions and a stone's way after its first bounce (the contract's builder's, on the
+row); a real thumb. UNKNOWN: lands 2 to 8.
+
 ## Dec 10, 2026, 8:45 AM MT: ONE CLAUSE OF ROW O1940 (THE IDLE RULE): THE LEAD POINT OF A GLIDING KNIGHT IN A PACK FLANKER'S PURSUIT, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
 
 Branch `agent/rider-field-rows`, over bf30755968326fb657194ca86566e5e45454a7ae (O2452, listed by the lead 7:54 AM),
