@@ -67,10 +67,15 @@ twenty-four made small. The stills are the built page's, each file opened from o
 ### O2373 (taken by rule 24 (6)): the pointed rule on twelve menus
 - 843d7130 RED, 6895dbb9 CURE: new `src/ui/binders/g2/pointed.ts`; the menus' `bind` lay the kit's pointed rule
   once, after every other hand. tests/ui/binders/g2-pointed-rule.test.ts 3 of 3.
-- MY FAULT, FOUND BY THE WHOLE LIST BEFORE ANY MAIL: 6895dbb9 was pushed on its own test alone and turned ten test
-  files red (41 clauses: each held a bound file to the file as composed, and the rule is laid now). CURED in the
-  commit after the record's: nine of them read the composed side with the rule laid (`ruled` of g2-kit.ts, or
-  `layPointedRules` where the test builds its own showing); no assertion is dropped.
+- MY FAULT, FOUND BY THE WHOLE LIST BEFORE ANY MAIL: 6895dbb9 was pushed on its own test alone and turned nine test
+  files red (MEASURED on 09518037 by the whole list: 31 clauses of land_view-rule, remap_keys, g2-view, main_menu,
+  land_view-road, abandon_confirm, remap-tabs, loadout-road, mount_won: each held a bound file to the file as
+  composed, and the rule is laid now; the tenth red file of that run, pause-stalled, 1 clause, was O2659's, pick (e)
+  above). CURED in f00d2a31: eight of them read the composed side
+  with the rule laid (`ruled` of g2-kit.ts, or `layPointedRules` where the test builds its own showing); the ninth,
+  Abandon's, by taking my wrap out of G3's binder (next line); no assertion is dropped. THAT COMMIT'S MESSAGE
+  MISCOUNTS (it says ten files and nine cured so): these figures are the right ones; it is pushed and is not
+  rewritten.
 - TWELVE, NOT THIRTEEN: src/ui/binders/abandon_confirm.ts is G3's file and his own piece lays the rule there
   (`layOwnPointedRules`); my wrap of its `bind` is taken out again (the file is as at 05dfed5e) and its test is
   untouched. MEASURED by the test: 1567 files, 4335 stand-in rules, 0 kept, 4223 laid.
