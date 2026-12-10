@@ -109,7 +109,7 @@ describe('Land 8: the Overrides of the Titan\'s Quake and the Bearer\'s Lattice 
     expect(open).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL D5 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.108; the cure is the land\'s team\'s, in src/sim/boss/bombardier-la8.ts, after the boss builder\'s round B head is merged under its line): every ring of the Bearer\'s Lattice lies on a compass point from him (l.108, "turned to the compass points", "not his facing")', () => {
+  it('every ring of the Bearer\'s Lattice lies on a compass point from him (l.108, "turned to the compass points", "not his facing")', () => {
     expect(thrown).toBeNull();
     const off: string[] = [];
     for (const l of lattices) {

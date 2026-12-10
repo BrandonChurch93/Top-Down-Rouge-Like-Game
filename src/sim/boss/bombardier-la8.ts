@@ -24,7 +24,8 @@
 //
 // What it gives the role (bombardier.ts, BombardierSeams): when the Censer Bowl's end ring has burst, the
 // haul-back as ground laid beside the loop (`burst`); the snag's open stand (`staggers`, and `before` while
-// he waits); his wait through the haul (`before`). It moves nobody, and writes nothing of the knight's.
+// he waits); his wait through the haul (`before`); the Lattice's rings on the compass (`rings`, below). It
+// moves nobody, and writes nothing of the knight's.
 //
 // THE HAUL-BACK'S SHAPE is a CAPSULE, the kind the role tells the Censer Bowl's own lane as (bombardier.ts,
 // startRoll; role.ts, laneTold) and every reader reads: no box (the lead's rule of Dec 3, 2026, 9:02 PM MT).
@@ -44,13 +45,20 @@
 // (`travels`, beat.ts Ground.travels, the role's door B9): the role tells the whole lane and, live, has it
 // hurt only at the censer's leading band, hauled from the lane's far end to his hand in the ground's life.
 //
+// THE LATTICE (l.108, the land table's row of the Powder Ring; Land 8's difference D5, the keeper's row
+// O2390): "Four Landing rings in the kit's plus shape, turned to the compass points", its override
+// "`bombardier.powder_ring.orientation` = compass (north, east, south, west, not his facing)". The role lays
+// the kit's plus by his facing and asks the seam `rings` before they lock: where his card sets the word,
+// the answer is the same rings, each as far from him and as wide, on north, east, south and west.
+//
 // WAITS: nothing.
+import { cardOverride } from '../../data/index';
 import type { BossFight, Json, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { bombardierKit, bombardierOwn } from './bombardier';
 import type { BombardierSeams } from './bombardier';
-import { laneTold, laySignOwn, signOwn, spend } from './role';
+import { dist, laneTold, laySignOwn, signOwn, spend } from './role';
 import type { Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -61,6 +69,34 @@ const NAME = 'Snag the Chain';
 /** The cues of the plan's sound list (game-plan/sound/cues.tsv): ids, no measures. */
 const CLANK = 'B377';
 const GRUNT = 'B378';
+
+/** The kit card of the Powder Ring, the plan's name of its orientation and the word the Bearer's card sets (l.108). */
+const RING_CARD = 'Bo3';
+const ORIENTATION = 'bombardier.powder_ring.orientation';
+const COMPASS = 'compass';
+/**
+ * "north, east, south, west" (l.108), the order his censer drops its coals in (the row's wind-up), as ways
+ * out from him on the state's ground, where y grows downward: directions, no measures.
+ */
+const POINTS: readonly Vec[] = [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }];
+
+/**
+ * The Bombardier's seam `rings` for the Lattice (l.108): the rings of a Powder Ring of a body whose card sets
+ * its orientation to the compass stand north, east, south and west of him, "not his facing", each as far
+ * from him and as wide as the kit's ring it takes the place of. Null for every other attack and every
+ * other body, and for a plus of more rings than there are compass points.
+ */
+export const latticeRings: NonNullable<BombardierSeams['rings']> = (_state, _ctx, _fight, body, attack, _nth, rings) => {
+  if (attack !== 'ring' || rings.length > POINTS.length) return null;
+  if (cardOverride(body.body, RING_CARD, ORIENTATION)?.value.value !== COMPASS) return null;
+  return {
+    rings: rings.map((ring, k) => {
+      const away = dist(body.pos, ring);
+      const o = POINTS[k]!;
+      return { x: body.pos.x + o.x * away + 0, y: body.pos.y + o.y * away + 0, r: ring.r };
+    }),
+  };
+};
 
 /** The haul-back as the role is asked for it: ground, and where the censer travels (beat.ts, Ground.travels). */
 export type Haul = Ground & { travels: NonNullable<Ground['travels']> };
@@ -223,6 +259,9 @@ export function snagTheChain(): Signature<BombardierSeams> {
         own.snagged = tick;
         sayMoment(ctx, body, CLANK, GRUNT);
       },
+
+      /** The Lattice (l.108): the Powder Ring's plus turned to the compass points. */
+      rings: latticeRings,
 
       /** "yanked forward onto his knees for `chainbearer.snag_open_s` = 2.0 s, open" (l.113). */
       staggers(_state, ctx, fight) {
