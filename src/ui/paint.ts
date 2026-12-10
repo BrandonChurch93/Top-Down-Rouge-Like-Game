@@ -168,6 +168,8 @@ export interface Kit {
    */
   short?(): Promise<void>;
   bring?(): Promise<void>;
+  /** The rows left whose bytes `bring` would ask for now, in its order: none where no row was skipped, each has come, or the loader keeps no bytes. Absent on a kit that tells none. */
+  toBring?(): readonly string[];
   /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
   lacks?(addresses: readonly string[]): string[];
   /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
@@ -577,10 +579,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (queue === null) { begin(); next(); }
     return round;
   };
+  /** The rows `bring` asks for now (`Kit.toBring`): those skipped by the cut that are neither held, on their way nor failed. */
+  const toBring = (): string[] => io === null || io.keep === undefined ? [] : skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
   const bring = (): Promise<void> => {
     if (io === null || io.keep === undefined) return Promise.resolve();
     const keep = (address: string): Promise<void> => io.keep!(address).catch(() => undefined);
-    const list = skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
+    const list = toBring();
     return new Promise<void>((done) => {
       let flying = 0;
       let reachedOf = 0;
@@ -754,7 +758,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**

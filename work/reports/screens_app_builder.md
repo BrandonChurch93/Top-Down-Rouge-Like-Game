@@ -1,3 +1,61 @@
+## O1666, THE LATE MENU AFTER A SHORT RIDE: THE MENUS' BYTES ARE ASKED FIRST, THE LEVEL AFTER WHEN THEY HAVE COME. RED FIRST. (Dec 10, 2026, 2:16 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. Stored rides: NOT MOVED, none recorded (`git diff --name-only 4d2c51aa HEAD -- src/data/MANIFEST.json replays judged`: 0 lines). src/ui/layouts, src/data/ui, assets-src/ui-kit: NOT MOVED.
+THE HEAD: the commit of this report and of the measure's tool over f00c4beaca4d1347263bb30774f9c520226d8389, on agent/screens-t60-menu (its full sha is in the mail). It stands on my third head 4d2c51aa5314e17b6c2c3a601accaa298158cabe (taken by the lead, sa43) and so on main c0a13e39; it does NOT hold main 817cc4b7.
+- c86027d7638ea54f0837113e4552f299b43a702f RED: tests/app/ride-fetch.test.ts and tests/ui/kit-to-bring.test.ts, with the order as it stood moved into a seam of its own (src/app/ride-fetch.ts) and nothing changed by it. MEASURED: the two files, 13 failed, 3 passed.
+- f00c4beaca4d1347263bb30774f9c520226d8389 GREEN: the cure. MEASURED: the two files, 16 passed.
+- the top: this report and tests/app/ride-end-measure.mjs (a measure, no test; no file of src moved by it).
+
+### 1. THE FAULT (the lead's sa39, 1:08 AM, on the packs' builder's measure, keeper's row O1666)
+At a ride's first step the page told the door `ahead` (the level after's sheets, about 7 MB) before the picture in which it told the kit `bring` (the menus' bytes left, about 7 MB). On a line of 1,500,000 B a second the sheets filled the line first, so a ride left in its first seconds waited for the screen after its end until both had come.
+
+### 2. THE CURE
+- src/app/ride-fetch.ts (new, pure, no clock): `rideFetch(kit)` says WHEN each of the two is asked. `stepped()` asks the menus' bytes itself where the page has not yet and answers whether the level after may be asked at this step: after the bytes have come or failed.
+- src/app/game.ts: `core.onStep` asks the door `ahead` only where `fetches.stepped()` says so; the picture loop tells `fetches.none()` with no ride on hand and `fetches.due()` where the ride may step or has ended.
+- src/ui/paint.ts: `Kit.toBring()`, the very rows `bring` would ask for now (`bring` reads it), so the order knows whether anything is owed.
+PICK (marked in src/app/ride-fetch.ts; the order names the fault and no cure; the ruling of Dec 5, 9:10 PM MT, row (a), names the first step): the level after is asked at the first step after the menus' bytes have come or failed. WHERE NOTHING IS TO BRING (the kit whole at the press, as from every menu after the first screens; a loader that keeps no bytes) the ruling stands as written: the level after at the ride's first step. A ride that ends before the bytes have come and steps no more asks nothing ahead: the level's own beginning asks for what did not come. A kit with `bring` and no `toBring` is waited for. Easiest to undo: `stepped` answering true.
+WHAT IT COSTS, said plainly: on a slow line the level after's sheets begin about 5 s later in the first ride from the Title (MEASURED below: the first asked 5,340 ms after the step in the place of 209 ms; their last byte 13,690 ms in the place of 13,909 ms, so they are whole no later). A player who wins level 1 in under 14 s does not exist.
+
+### 3. THE MEASURE (tests/app/ride-end-measure.mjs, mine, new)
+The packs' builder's tests/doorways/ride-first-measure.mjs walks Pause, Leave, End the run, End the run again TO THE DEFEAT SCREEN. On my line since 774bae59 End the run leaves for the Main menu (the lead's ruling of Dec 9, 3:57 AM), so his tool waits ten minutes a window for a Defeat that never stands and says "the road was not walked" (MEASURED, 1:40 to 1:50 AM, one window; I stopped it). His file is his: NOT TOUCHED. Mine is his file with the road's end as this build walks it, and three figures more (what is asked after the first step that is no file of the menus; the end to the menu laid; the end to the first frame with all its pictures). Named to him.
+MEASURED alone on my machine, 2:07 to 2:16 AM, software drawing (SwiftShader, Chromium 159), the line 1,500,000 B a second, the browser keeping its answers, RIDE pressed as the Title stood. BEFORE is the built site of dfc3a191 (dist identity f093de9ff4b31046ae5738a725a09ba24d57653da53f25160fc18f116138713f), AFTER that of f00c4bea (9ca65098cb0ebb0484dd0582318677c8a873eeb915e50db7aa02e57c427247ef).
+`node tests/app/ride-end-measure.mjs dist=<site> rate=1500000 ridden=3000 tag=<before|after>`, the ride left 3.7 to 4.3 s after its first step:
+
+| window | BEFORE: end to the Main menu laid | to all its pictures | AFTER: laid | all its pictures |
+|---|---|---|---|---|
+| wide | 6,778 ms | 7,066 ms | 2,157 ms | 2,430 ms |
+| ipad | 6,703 ms | 7,109 ms | 2,282 ms | 3,024 ms |
+| phoneUpright | 6,553 ms | 6,798 ms | 1,980 ms | 2,605 ms |
+| phoneSideways | 6,954 ms | 7,296 ms | 2,197 ms | 2,927 ms |
+
+BEFORE, wide: 7 files that are not the menus' (6,997,556 B) asked from 163 ms after the step; the menus' first file asked 2,750 ms after it, their last byte 9,828 ms after it; 59 of the menus' files (6,842,690 B) asked from the ride's end on. AFTER, wide: the menus' first file 90 ms after the step, their last byte 5,088 ms after it; 5 files (772,698 B) from the ride's end on; no sheet of the level after asked in that ride (it ended before the bytes had come).
+`... ridden=12000 windows=wide,phoneUpright`, the ride left 12.7 to 13.2 s after its first step: wide BEFORE 1,644 ms, AFTER 1,640 ms; phoneUpright BEFORE 1,968 ms, AFTER 1,920 ms (to all pictures 2,162 / 2,125 and 2,585 / 2,553). AFTER, wide: the level after's 8 files (7,255,298 B) asked from 5,340 ms after the step, 7 of them before the ride's end, the last byte 13,690 ms after the step (BEFORE: from 209 ms, the last byte 13,909 ms).
+READ OF IT: the wait after a short ride falls from 6.6 to 7.0 s to 2.0 to 2.3 s; about 1.6 to 2.0 s of what is left is this machine's own laying of the menu with every byte at hand (the long ride's figure), the rest the bytes still on the line (7.2 MB cannot come in under 4.8 s at this rate). No frame laid on the Main menu held fewer pictures than it stands with, before or after; page faults 0.
+NOT MEASURED: a real device and a real line (UNKNOWN); a fast line; a ride left in under 3 s; the megabytes at the peak (the tool prints them; not compared here). In the 12 s run the window named phoneUpright printed the iPad's counts of files BEFORE (69 and 4): the tool's, read as printed, not traced.
+
+### 4. WHAT WAS RUN ON f00c4bea, AND WHAT WAS NOT
+MEASURED on my machine, alone: `npx tsc --noEmit` 0; `nice -n 15 npm run build` 0, the identity above; `npm run hostcheck -- --no-build` 0; `npx vitest run tests/doorways`: 23 files passed, 165 tests passed, 3 expected fail, 7.68 s; `npx vitest run tests/app/ride-fetch.test.ts tests/ui/kit-to-bring.test.ts tests/doorways/ride-first-kit* tests/ui/kit-two-parts* tests/app/world-ahead* tests/no-clock*`: 6 files, 56 passed; the trailer check 0 empty lines.
+NOT RUN on my machine on this head: the quick list and the whole page check. I began them at 1:59 AM and stopped the chain at 2:03 AM for the lead's order sa43 (the join with KIT 129 on my machine); the page check had run four minutes, no line of it is quoted. They are asked of floor reader 5's machine with the three files that read assets-src, and the head stays named NOT RUN WHOLE until his answer. NOT RUN anywhere: the whole npm test, npm run replay.
+THE PAGE CHECK'S `net` PART ("at the ride's first step the page asks for N files, each of a land's pack, and no other"; "from the cut on the page asks the site for nothing") reads a page whose kit is whole at the press, where the ruling stands as written: READ, to be MEASURED by the whole page check.
+
+### 5. SET RIGHT FROM THE THIRD HEAD'S RECORD (below)
+Its section 3 says floor reader 5's answer on dfc3a191 "had not come". IT CAME at 1:50 AM, STATED by him, alone on his machine with the whole assets-src: tsc 0; the quick list exit 0, 776 files passed, 1 skipped (777), 7,839 tests passed, 3,751 s; tests/app/level-up-show.test.ts 13 passed; tests/ui/fit/part-edges.py --check exit 0 ("235 parts, as carried"); tests/app/hand-moment/sheets/mount_band_sheet.py: its six steps exit 0, and the sheet it wrote differs in bytes from the tree's (pixels not compared; the cards and chests builder's file, named to him); tests/world/kit and tests/doorways 74 files passed, 525 tests; build 0, hostcheck PASS; the whole page check 823 PASS, 7 NOTE, 2,229 s; no browser died. The lead took 4d2c51aa for the round after the third (sa43, 2:02 AM).
+
+### 6. THE HANDS LENT TO MY ROWS (the lead's sa41, 1:54 AM; RULE 24: my picks, no build of mine)
+Each hand stands on main 817cc4b7 (floor reader 8 on my 4d2c51aa), builds on agent/<seat>-lent, a failing test first, ONE head handed to me. MY PICK where two hands meet in a file: A FILE IS LENT BY ITS NAMED PART, one hand a part (the lead's "one hand a file" kept wherever a new file of the hand's own can hold the work).
+- floor reader 5: O2425 (HANDED IN 2:06 AM: 09cd9dee9275eba901360aa9867169e91c61d582, red ba5204d7); and my whole runs.
+- floor reader 7: O2448; O1844 with the plan's own cure in compose.ts `linesIn` (LR496 l.13).
+- floor reader 10: O2423 (hud-top.ts `twinCard`, `barKindOf` alone); O1745, O1614, O755; the whole-run machine for the lent heads.
+- the tools builder: O884 (a guard with a kept list that can only shrink: 138 tests in 27 files stand under the named least today, his measure), O1600's tests.
+- floor reader 6: O877, O1372 in new files of his; I lay the calls. O1372's form, MY PICK: the composed boss's marker with the kit's icon.gate, a working look.
+- the elites builder: O441 MEASURED built (3 passed); O920: his own page check; I lay the door `edgeCues()` in game.ts and the strict line of page-check.mjs.
+- the weapons helper: O73, O202 in new files; the list of sent signals kept by the SoundSession (my pick); the core's and the game's lines by mail to me.
+- the sample keeper: O2183 (compose.ts `cut` alone), O654, O2184 (the third helper's file: his yes), O639 and O656 as stale checks.
+- floor reader 8: O68 (NOT a proof alone: the iPad's World Map at Text 150 is cut both ways, 12 windows of 6 files; his pick, my yes: a second Scroll sideways), O766, O1523 (the second finger, the slider's knob), O1566, O1740.
+- floor reader 9: O72 (a) the turn keys; O2223 and O495 as red tests with the core's lines by mail (core.ts is in the scaffold builder's hand); O287's R43 as a proof.
+- the data's builder: O1501, O2114, O1502 by one seam (src/ui/menu-pictures.ts); O1503 and O1598 in a second head when compose.ts and paint.ts are free.
+- OWED BY ME to hands: `setScreenShake(pct)` on the app's Game (the capture's builder, 2:00 AM); `edgeCues()` (the elites builder); the calls of floor reader 6's two functions.
+
 ## THE THIRD HEAD: THE RIM OF settings.172 ON WHOLE PX, level_up.131 WITH R209 (THE CARD'S RIBBON), MY HALF OF R210 (A PICTURE DRAWN BY ITS CROPS), OVER THE KIT'S CHILDREN AND THE THIRD SCREENS HELPER'S BRANCH. EACH RED FIRST. (Dec 10, 2026, 1:33 AM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED (`git diff --name-only 774bae59 HEAD -- src/data/MANIFEST.json`: 0 lines). Stored rides: NOT MOVED (the same over replays/ and judged/: 0 and 0). src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json: NOT MOVED BY ME (`git diff --name-only 774bae59 HEAD` over each on dfc3a191: 0, 0, 0). assets-src/ui-kit: MOVED by the kit builder's children alone (36 paths by 5600b358), so the head is named to the sheets' painter.
