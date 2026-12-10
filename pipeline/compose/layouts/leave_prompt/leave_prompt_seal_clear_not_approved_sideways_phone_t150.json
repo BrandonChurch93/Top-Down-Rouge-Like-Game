@@ -1,0 +1,1811 @@
+{
+ "screen": "Leave prompt, leave_prompt_seal_clear_not_approved",
+ "screen_id": "UI26",
+ "shape": "sideways_phone",
+ "proposals": [
+  "CURE (row O2659): the room under the dimmed head does not hold the prompt by its own give-way order, so the prompt stands where the module lays it and the view under it is told the box of the prompt's seal as a cover: it leaves out whole the word of its head that the seal would cut, and the word's rule with it, by its own rule for a notice over it.",
+  "The focus opens on Save and leave. Why: it is the choice that loses nothing, so a press made by habit is safe; the plan names no default for this prompt (the End the run confirm opens on Cancel).",
+  "The prompt is as wide as its longest line asks on one line, up to the plain prompt's named value (SHARED S7 names no width for the Leave prompt). Why: one rule for every prompt that is words and buttons; each choice's line then stands on one line under its button where the shape allows.",
+  "The prompt is sized and placed for the room under the Progress cannot be saved banner whether the banner is up or not. Why: when a save fails the banner appears and no button moves under the thumb."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -164.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      229.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      622.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -164.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      229.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      622.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -164.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      229.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      622.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      306.5,
+      154.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      303.0,
+      120.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      341.5,
+      131.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      338.0,
+      96.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      518.5,
+      140.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      514.5,
+      106.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      496.5,
+      252.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      493.0,
+      217.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      290.5,
+      242.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      287.0,
+      208.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      451.0,
+      114.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      447.5,
+      79.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      368.0,
+      300.5,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      364.5,
+      266.0,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      551.0,
+      181.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      547.5,
+      146.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      404.5,
+      205.0,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      398.0,
+      169.5,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      409.0,
+      216.0,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      410.0,
+      217.0,
+      25.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      446.0,
+      61.5,
+      37.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      449.0,
+      61.5,
+      31.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "164",
+     "free": true
+    },
+    {
+     "name": "damage number 96 shade",
+     "box": [
+      550.0,
+      128.5,
+      28.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 96",
+     "box": [
+      553.0,
+      128.5,
+      22.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "96",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": "play",
+   "bleed": true
+  },
+  {
+   "name": "Pause panel",
+   "box": [
+    59.0,
+    29.0,
+    734.0,
+    340.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Pause panel head crest",
+     "box": [
+      287.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Pause panel head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Pause panel head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Pause panel head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Pause panel head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run so far",
+   "box": [
+    78.0,
+    103.5,
+    397.0,
+    69.0
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat Time label",
+     "box": [
+      12.0,
+      7.5,
+      67.5,
+      22.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_time"
+    },
+    {
+     "name": "stat Time value",
+     "box": [
+      12.0,
+      29.5,
+      67.5,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "text": "07:42",
+     "free": true
+    },
+    {
+     "name": "stat Gold so far label",
+     "box": [
+      88.0,
+      7.5,
+      94.0,
+      22.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_gold"
+    },
+    {
+     "name": "stat Gold so far value",
+     "box": [
+      88.0,
+      29.5,
+      94.0,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "lines": 2,
+     "icon": "icon.coin",
+     "icon_h": 24.5,
+     "gap": 4.0,
+     "text": "624",
+     "free": true
+    },
+    {
+     "name": "stat rule Gold so far",
+     "box": [
+      83.5,
+      18.5,
+      1.0,
+      32.5
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat Hits taken label",
+     "box": [
+      190.5,
+      7.5,
+      90.0,
+      22.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_hits"
+    },
+    {
+     "name": "stat Hits taken value",
+     "box": [
+      190.5,
+      29.5,
+      90.0,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "lines": 2,
+     "icon": "icon.hits_taken",
+     "icon_h": 24.5,
+     "gap": 4.0,
+     "text": "—",
+     "free": true
+    },
+    {
+     "name": "stat rule Hits taken",
+     "box": [
+      186.0,
+      18.5,
+      1.0,
+      32.5
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat Kills label",
+     "box": [
+      289.0,
+      7.5,
+      96.0,
+      22.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_kills"
+    },
+    {
+     "name": "stat Kills value",
+     "box": [
+      289.0,
+      29.5,
+      96.0,
+      31.5
+     ],
+     "style": "number",
+     "size": 18,
+     "scales": true,
+     "lines": 2,
+     "icon": "icon.boss_skull",
+     "icon_h": 24.5,
+     "gap": 4.0,
+     "text": "2,504",
+     "free": true
+    },
+    {
+     "name": "stat rule Kills",
+     "box": [
+      284.5,
+      18.5,
+      1.0,
+      32.5
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    }
+   ]
+  },
+  {
+   "name": "health bar",
+   "box": [
+    78.0,
+    63.5,
+    108.0,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      108.0,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.7900000000000001
+    }
+   ]
+  },
+  {
+   "name": "health",
+   "box": [
+    86.5,
+    63.5,
+    91.0,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   }
+  },
+  {
+   "name": "tabs",
+   "box": [
+    485.0,
+    103.5,
+    289.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab BUILD",
+     "box": [
+      0.0,
+      0.0,
+      140.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "run.pause.tab_build",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): one row of 2, equal widths (140.5); every label 18 pt on one line; 41.7 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab STATS",
+     "box": [
+      148.5,
+      0.0,
+      140.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "run.pause.tab_stats"
+    }
+   ]
+  },
+  {
+   "name": "build list",
+   "clip": "y",
+   "box": [
+    485.0,
+    163.5,
+    289.0,
+    186.5
+   ],
+   "content_h": 731.5,
+   "children": [
+    {
+     "name": "row Greatsword",
+     "box": [
+      0.0,
+      0.0,
+      277.0,
+      193.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "tile Greatsword",
+       "box": [
+        10.0,
+        55.0,
+        87.0,
+        83.5
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Greatsword picture",
+         "box": [
+          6.0,
+          6.0,
+          75.0,
+          71.5
+         ],
+         "picture": "art/cache/greatsword.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Greatsword hairline",
+       "box": [
+        104.5,
+        8.0,
+        1.0,
+        177.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Greatsword name",
+       "box": [
+        113.0,
+        8.0,
+        154.0,
+        29.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "greatsword"
+      },
+      {
+       "name": "Greatsword rank marks",
+       "box": [
+        113.0,
+        45.0,
+        66.0,
+        10.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          14.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          28.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          42.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          56.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Greatsword rank",
+       "box": [
+        187.0,
+        37.0,
+        71.0,
+        25.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "text_key": "run.pause.item_rank",
+       "vars": {
+        "rank": 3
+       }
+      },
+      {
+       "name": "Greatsword partner",
+       "box": [
+        113.0,
+        62.5,
+        154.0,
+        76.0
+       ],
+       "style": "small_dim",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "valign": "top",
+       "lines": 3,
+       "text_key": "run.card.partner_evolve",
+       "vars": {
+        "relic": "Whetstone"
+       }
+      },
+      {
+       "name": "Greatsword damage dealt label",
+       "box": [
+        113.0,
+        138.5,
+        154.0,
+        20.0
+       ],
+       "style": "small_dim",
+       "size": 12,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "line_height": 1.1,
+       "text_key": "run.pause.stat_damage"
+      },
+      {
+       "name": "Greatsword damage dealt",
+       "box": [
+        158.0,
+        158.5,
+        109.0,
+        26.5
+       ],
+       "style": "number_gold",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "—",
+       "free": true
+      }
+     ]
+    },
+    {
+     "name": "row Knight's Lance",
+     "box": [
+      0.0,
+      201.0,
+      277.0,
+      222.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "tile Knight's Lance",
+       "box": [
+        10.0,
+        69.0,
+        87.0,
+        83.5
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Knight's Lance picture",
+         "box": [
+          6.0,
+          6.0,
+          75.0,
+          71.5
+         ],
+         "picture": "art/cache/knight_lance.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Knight's Lance hairline",
+       "box": [
+        104.5,
+        8.0,
+        1.0,
+        206.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Knight's Lance name",
+       "box": [
+        113.0,
+        8.0,
+        154.0,
+        58.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "knight_lance"
+      },
+      {
+       "name": "Knight's Lance rank marks",
+       "box": [
+        113.0,
+        74.0,
+        66.0,
+        10.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          14.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          28.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          42.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          56.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Knight's Lance rank",
+       "box": [
+        187.0,
+        66.0,
+        71.0,
+        25.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "text_key": "run.pause.item_rank",
+       "vars": {
+        "rank": 5
+       }
+      },
+      {
+       "name": "Knight's Lance partner",
+       "box": [
+        113.0,
+        91.5,
+        154.0,
+        76.0
+       ],
+       "style": "small_dim",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "valign": "top",
+       "lines": 3,
+       "text_key": "run.card.partner_evolve",
+       "vars": {
+        "relic": "Gilded Spurs"
+       }
+      },
+      {
+       "name": "Knight's Lance damage dealt label",
+       "box": [
+        113.0,
+        167.5,
+        154.0,
+        20.0
+       ],
+       "style": "small_dim",
+       "size": 12,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "line_height": 1.1,
+       "text_key": "run.pause.stat_damage"
+      },
+      {
+       "name": "Knight's Lance damage dealt",
+       "box": [
+        158.0,
+        187.5,
+        109.0,
+        26.5
+       ],
+       "style": "number_gold",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "line_height": 1.1,
+       "text": "—",
+       "free": true
+      }
+     ]
+    },
+    {
+     "name": "row Gilded Spurs",
+     "box": [
+      0.0,
+      431.0,
+      277.0,
+      121.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "tile Gilded Spurs",
+       "box": [
+        10.0,
+        19.0,
+        87.0,
+        83.5
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Gilded Spurs picture",
+         "box": [
+          6.0,
+          6.0,
+          75.0,
+          71.5
+         ],
+         "picture": "art/cache/relic_gilded_spurs.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Gilded Spurs hairline",
+       "box": [
+        104.5,
+        8.0,
+        1.0,
+        105.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Gilded Spurs name",
+       "box": [
+        113.0,
+        8.0,
+        154.0,
+        29.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "relic_gilded_spurs"
+      },
+      {
+       "name": "Gilded Spurs rank marks",
+       "box": [
+        113.0,
+        45.0,
+        66.0,
+        10.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          14.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          28.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          42.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          56.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Gilded Spurs rank",
+       "box": [
+        187.0,
+        37.0,
+        71.0,
+        25.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "text_key": "run.pause.item_rank",
+       "vars": {
+        "rank": 2
+       }
+      },
+      {
+       "name": "Gilded Spurs partner",
+       "box": [
+        113.0,
+        62.5,
+        154.0,
+        50.5
+       ],
+       "style": "small_dim",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "valign": "top",
+       "lines": 3,
+       "text_key": "run.card.partner_evolves_one",
+       "vars": {
+        "base_weapon": "Knight's Lance"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row Whetstone",
+     "box": [
+      0.0,
+      560.0,
+      277.0,
+      171.5
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "tile Whetstone",
+       "box": [
+        10.0,
+        44.0,
+        87.0,
+        83.5
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Whetstone picture",
+         "box": [
+          6.0,
+          6.0,
+          75.0,
+          71.5
+         ],
+         "picture": "art/cache/relic_whetstone.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Whetstone hairline",
+       "box": [
+        104.5,
+        8.0,
+        1.0,
+        155.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Whetstone name",
+       "box": [
+        113.0,
+        8.0,
+        154.0,
+        29.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "relic_whetstone"
+      },
+      {
+       "name": "Whetstone rank marks",
+       "box": [
+        113.0,
+        45.0,
+        66.0,
+        10.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          14.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          28.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "pip 4",
+         "box": [
+          42.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        },
+        {
+         "name": "pip 5",
+         "box": [
+          56.0,
+          0.0,
+          10.0,
+          10.0
+         ],
+         "part": "pips",
+         "state": "diamond empty"
+        }
+       ]
+      },
+      {
+       "name": "Whetstone rank",
+       "box": [
+        187.0,
+        37.0,
+        71.0,
+        25.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "text_key": "run.pause.item_rank",
+       "vars": {
+        "rank": 1
+       }
+      },
+      {
+       "name": "Whetstone partner",
+       "box": [
+        113.0,
+        62.5,
+        154.0,
+        101.0
+       ],
+       "style": "small_dim",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "valign": "top",
+       "lines": 4,
+       "text_key": "run.card.partner_evolves_two",
+       "vars": {
+        "base_weapon_a": "Greatsword",
+        "base_weapon_b": "Spiked Flail"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RESUME",
+   "box": [
+    78.0,
+    230.0,
+    194.5,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 21.5,
+   "scales": false,
+   "icon": "icon.resume",
+   "icon_h": 26.0,
+   "text_key": "run.pause.resume"
+  },
+  {
+   "name": "SETTINGS",
+   "box": [
+    280.5,
+    230.0,
+    194.5,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.gear",
+   "icon_h": 26.0,
+   "text_key": "run.pause.settings"
+  },
+  {
+   "name": "RESTART",
+   "box": [
+    78.0,
+    298.0,
+    194.5,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.restart",
+   "icon_h": 26.0,
+   "text_key": "run.pause.restart"
+  },
+  {
+   "name": "LEAVE",
+   "box": [
+    280.5,
+    298.0,
+    194.5,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.quit",
+   "icon_h": 26.0,
+   "text_key": "run.pause.leave"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": "panel",
+   "bleed": true
+  },
+  {
+   "name": "Leave prompt",
+   "box": [
+    113.0,
+    93.0,
+    626.0,
+    271.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Leave prompt head crest",
+     "box": [
+      233.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Leave prompt head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Leave prompt head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Leave prompt head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Leave prompt head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Leave prompt head word",
+     "box": [
+      178.5,
+      31.5,
+      269.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "run.pause.leave_title"
+    },
+    {
+     "name": "Leave prompt head rule",
+     "box": [
+      233.0,
+      58.0,
+      160.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "Leave prompt head rule left",
+       "box": [
+        0.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Leave prompt head rule right",
+       "box": [
+        88.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Leave prompt head rule diamond",
+       "box": [
+        76.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "PROMPT CUTS 2: RESUME, RESTART"
+  },
+  {
+   "name": "SAVE AND LEAVE",
+   "box": [
+    132.0,
+    167.5,
+    290.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 21.5,
+   "scales": false,
+   "text_key": "run.pause.leave_save_btn"
+  },
+  {
+   "name": "what Save and leave does",
+   "box": [
+    132.0,
+    227.5,
+    290.0,
+    58.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "valign": "top",
+   "lines": 4,
+   "text_key": "run.pause.leave_save_desc"
+  },
+  {
+   "name": "END THE RUN",
+   "box": [
+    430.0,
+    167.5,
+    290.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.warn",
+   "style": "button_on_warn",
+   "size": 20.0,
+   "scales": false,
+   "text_key": "run.pause.leave_end_btn"
+  },
+  {
+   "name": "what End the run keeps",
+   "box": [
+    430.0,
+    227.5,
+    290.0,
+    58.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "valign": "top",
+   "lines": 4,
+   "text_key": "run.pause.leave_end_desc",
+   "vars": {
+    "amount": "468"
+   }
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    344.5,
+    293.5,
+    163.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "text_key": "run.pause.leave_cancel"
+  }
+ ]
+}
