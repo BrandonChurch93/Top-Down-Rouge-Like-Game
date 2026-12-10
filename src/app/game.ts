@@ -1666,7 +1666,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.step();
   }
 
-  const onKeyDown = (e: KeyboardEvent): void => {
+  /**
+   * A LISTENER OF A PRESS UNDER THE FRAME'S CATCH (O1748; the manager's BUILD-55, point 2; src/app/ride-fault.ts):
+   * a throw inside a press's handler in a ride is told in the console, the page is halted and the plate stands,
+   * as after a throw in the frame (`loop`). With no ride on hand it is thrown on, as before (row O1379).
+   * NOT UNDER IT: the window's own listeners (blur, visibilitychange, resize, pointerleave, a controller gone).
+   */
+  const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => {
+    underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => { listener(e); });
+  };
+  const onKeyDown = caught((e: KeyboardEvent): void => {
     soundDoor.tap();
     if (e.repeat) { e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
@@ -1687,8 +1696,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     else if (i !== null) intent(i);
     if (steers || i !== null) e.preventDefault();
     steerFromKeys();
-  };
-  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); };
+  });
+  const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); });
   const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
@@ -1740,7 +1749,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const overlay = core.state()?.run.overlay ?? null;
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
-  const onPointerDown = (e: PointerEvent): void => {
+  const onPointerDown = caught((e: PointerEvent): void => {
     soundDoor.tap();
     // A finger says where it landed: the first landing in the stick's zone after a Pause the player did not ask for is dropped (src/app/deaf-moment.ts, O1365).
     if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) return;
@@ -1853,7 +1862,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
       core.steer(0, 0);
     }
-  };
+  });
   /**
    * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
    * clock (milliseconds since the page began), so the rest is the picture's stamp less the landing's.
@@ -1884,7 +1893,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const groove = grooveOf(slide.id);
     if (groove !== null) core.act(slide.id, alongOf(groove, x));
   };
-  const onPointerMove = (e: PointerEvent): void => {
+  const onPointerMove = caught((e: PointerEvent): void => {
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
     if (rest === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
@@ -1932,17 +1941,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (stick.pointer !== e.pointerId) { stick.slid(e.pointerId, p.x, p.y); return; }
     stick.move(p.x, p.y);
     steerFromTouch();
-  };
+  });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
   const onPointerLeave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; };
-  const onWheel = (e: WheelEvent): void => {
+  const onWheel = caught((e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
     // A wheel that turns one way alone moves a window that pans sideways too; a window that moves both ways takes each turn its own way.
     for (const m of wheeled(composed!.scrolls, list, e.deltaX * core.window().deviceScale, e.deltaY * core.window().deviceScale)) scrollBy(m.list, m.by);
     e.preventDefault();
-  };
-  const onPointerUp = (e: PointerEvent): void => {
+  });
+  const onPointerUp = caught((e: PointerEvent): void => {
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
     if (pick !== null && pick.pointer === e.pointerId) {
       // The mouse released: the card pressed is chosen where the release lies on it, on the screen that stood
@@ -1997,7 +2006,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (stick.pointer !== e.pointerId) { stick.lifted(e.pointerId); return; }
     stick.end();
     core.steer(0, 0);
-  };
+  });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
     keys.clear();
@@ -2083,6 +2092,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composedKey = '';
     plateFor = '';
     plateWatch();
+    // A throw in a press leaves the loop's frame asked for: it is taken back ("the loop stops for good"); after a throw in the frame none is asked.
+    cancelAnimationFrame(raf);
     raf = requestAnimationFrame(plateLoop);
   }
 
