@@ -97,6 +97,12 @@ function holdBlade(): boolean {
 }
 /** The names of the pictures `show` does not render (`without`): none, the game's own picture. */
 let notDrawn: readonly string[] = [];
+/**
+ * A picture found on the canvas by its name (`toLaid`): its box and the point it is laid at (its own origin), in
+ * pixels of the canvas; that point on the ground of the rules, by the state's view; whether it is laid mirrored;
+ * the foe of the rules nearest that point, the way he faces by the rules, and how far his place lies from it.
+ */
+interface Found { x: number; y: number; w: number; h: number; ox: number; oy: number; gx: number; gy: number; mirrored: boolean; foe: { id: number; body: string; fx: number; fy: number; offPx: number } | null }
 /** A drawn thing of the scene's tree that has no child: a picture or a shape. */
 interface Leaf { node: Container; name: string; path: string }
 /**
@@ -608,6 +614,56 @@ const riderLevel = {
       out.push({ n, name: l.name, path: l.path, x: Math.round(b.minX), y: Math.round(b.minY), w: Math.round(b.maxX - b.minX), h: Math.round(b.maxY - b.minY), alpha: l.node.getGlobalAlpha(false) });
     });
     return out;
+  },
+  /**
+   * THE RIDE STEPPED ON UNTIL A PICTURE OF THAT NAME IS LAID WHOLE ON THE CANVAS (row O1551, the lead's KP14 of
+   * Dec 10, 2026: a still of a foe's own key from the game's own picture, so the key is named by the pack and
+   * never by a tick typed here), `edge` pixels or more inside every side, or `limit` steps are played. The scene
+   * draws each step (nothing is rendered). Told: the picture's box on the canvas, the point it is laid at, on the
+   * canvas and on the ground of the rules (by the state's view), whether it is laid mirrored; the foe of the
+   * rules who stands nearest that point and the way he faces by the rules; and where the rider stands, so a cut
+   * can be laid round it in L from him (`cut`). With `by`: the picture of that name laid nearest that place of
+   * the ground alone counts, and only within `by.within` L of it (the same picture followed from step to step).
+   */
+  toLaid(name: string, limit: number, edge: number, by?: { x: number; y: number; within: number }): { step: number; found: boolean; end: string | null; at: Found | null; rider: { x: number; y: number; pxPerL: number } } {
+    const sim = need();
+    const stopAt = Math.min(played + limit, steps);
+    const px = (): { x: (wx: number) => number; y: (wy: number) => number; pxPerL: number } => {
+      const v = sim.state.view;
+      const pxPerL = Math.max(width / v.w, height / v.h);
+      return { x: (wx) => width / 2 + (wx - v.x) * pxPerL, y: (wy) => height / 2 + (wy - v.y) * pxPerL, pxPerL };
+    };
+    const seek = (): Found | null => {
+      scene.setDiagnostic('none');
+      scene.draw(sim.state, 0);
+      const to = px();
+      const v = sim.state.view;
+      let best: Found | null = null, bestOff = Infinity;
+      for (const l of leaves(scene.root, '', [])) {
+        if (l.name !== name || !l.node.renderable) continue;
+        const b = l.node.getBounds();
+        if (b.minX < edge || b.minY < edge || b.maxX > width - edge || b.maxY > height - edge) continue;
+        const g = l.node.getGlobalPosition();
+        const gx = v.x + (g.x - width / 2) / to.pxPerL, gy = v.y + (g.y - height / 2) / to.pxPerL;
+        let who: Found['foe'] = null;
+        for (const e of sim.state.enemies) {
+          const off = Math.hypot(to.x(e.pos.x) - g.x, to.y(e.pos.y) - g.y);
+          if (who === null || off < who.offPx) who = { id: e.id, body: String(e.body), fx: e.facing?.x ?? 0, fy: e.facing?.y ?? 0, offPx: off };
+        }
+        const here: Found = { x: b.minX, y: b.minY, w: b.maxX - b.minX, h: b.maxY - b.minY, ox: g.x, oy: g.y, gx, gy, mirrored: l.node.scale.x < 0, foe: who };
+        if (by === undefined) return here;
+        const off = Math.hypot(gx - by.x, gy - by.y);
+        if (off <= by.within && off < bestOff) { best = here; bestOff = off; }
+      }
+      return best;
+    };
+    let at = seek();
+    while (at === null && played < stopAt && sim.state.run.end === null) {
+      riderLevel.stepTo(played + 1);
+      at = seek();
+    }
+    const to = px();
+    return { step: played, found: at !== null, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), at, rider: { x: to.x((moment.at ?? sim.state.rider.pos).x), y: to.y((moment.at ?? sim.state.rider.pos).y), pxPerL: to.pxPerL } };
   },
   /**
    * THE LAYERS TURNED OFF, for a still that names a picture (`laid`): the pictures of these names are not rendered
