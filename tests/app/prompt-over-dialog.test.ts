@@ -13,8 +13,9 @@
 //  (2) THE PAGE DRAWS WHAT THE FILE LAYS: with a prompt up, the Pause stands under the prompt's shade as it stood
 //      before the press, part for part; nothing of it is live; and when the prompt goes (Cancel) the Pause stands
 //      again as it stood.
-// Which of the two the game shall show is the app's builder's to say (the ruling's own exception); the red of the
-// ruling's other reading is a file of its own (tests/app/prompt-one-panel-owed.test.ts).
+// Which of the two the game shall show was the app's builder's to say (the ruling's own exception), and he said it
+// (his mail of Dec 10, 2026, 3:51 AM MT): "THE PLAN SHOWS BOTH ON PURPOSE". The red of the ruling's other reading
+// is dropped and stands in no head; it is kept as its sha, 5edf722e.
 // No number of the game is typed here.
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
