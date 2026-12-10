@@ -8,7 +8,7 @@ better one); no code of the game, no take. I rule from the sheet."
 Run: python3 src/world/bodies/big/dev/fall-sheet.py tints <part> <key before>:<key> [<key before>:<key> ...]
         prints the tint trial's colours for still.mjs's --tints: for each pair the mean colour of the key before
         over the mean colour of the key (the pixels with ink of each), brought to its largest part as white.
-     python3 src/world/bodies/big/dev/fall-sheet.py sheet <dir> <part> <the body's name> <main's sha> <further lines, split by |>
+     python3 src/world/bodies/big/dev/fall-sheet.py sheet <dir> <part> <the body's name> <main's sha> <further lines, split by |> [times=2,2]
         <dir> is what src/world/bodies/big/dev/still.mjs left of ONE body with
         `--fall open:<share>:<cells a row> --through <a second ground> --tints ...`: for each way (built, cross, over,
         tint) fall-<way>-wide-1x.png (the fall, a cell a tick, at the wide window's own pixels a L, laid through the
@@ -17,7 +17,8 @@ Run: python3 src/world/bodies/big/dev/fall-sheet.py tints <part> <key before>:<k
 
 The sheet, top to bottom:
   EVERY SWITCH OF A KEY in the fall, a row a way: the tick before the switch, the ticks of the ease and the one after
-  it; the first switch at 300 percent of the wide window, each later one at 200 percent (each pixel so many times, no
+  it; the first switch at 300 percent of the wide window, each later one at 200 percent (`times=2,2`: both at 200
+  percent, where a larger body's sheet is over the proof rule's most bytes) (each pixel so many times, no
   pixel made here; a cell is cut to the box of all that is drawn in any cell of any way, the same box for all);
   THE WHOLE FALL, every tick, at 100 percent, a block a way (the cells cut to the same box).
 MEASURED and said on the sheet, for each way, tick by tick round the first switch, over the pixels where the key
@@ -49,7 +50,7 @@ WAYS = [('built', 'A  AS BUILT', "the game's painter: the key is switched whole 
         ('tint', 'D  TINT', "the page alone: no second picture; the new key is laid times a colour that eases to white")]
 FIRST, LATER = 3, 2               # each pixel of the window so many times (nearest) at the first switch and at a later one: this sheet's
 AFTER = 1                         # the ticks shown after an ease: this sheet's (with two the sheet is over the proof rule's most bytes)
-TIMES = {2: '200', 3: '300'}
+TIMES = {1: '100', 2: '200', 3: '300'}
 LABEL, SIDE, BACK, LINE, WORDS, DIM = 56, 380, (14, 14, 14), (60, 60, 60), (236, 236, 236), (170, 170, 170)
 WARM = 40                         # of 255, red over blue: attacks-sheet.py's measure of a warm pixel
 SEEN, MARGIN = 6, 8                # a pixel that parts from the ground by more than SEEN of 255 is drawn; px of ground left round the box of all that is drawn: this sheet's
@@ -103,6 +104,8 @@ def main():
         print(','.join(f"{p.split(':')[1]}={tint_of(part, *p.split(':'))}" for p in sys.argv[3:]))
         return
     _, _, d, part, body, main_sha, more = sys.argv[:7]
+    # `times=2,2`: a larger body's sheet is over the proof rule's most bytes at 300 percent; the first switch and a later one so many times
+    first, later = (int(v) for v in sys.argv[7].split('=')[1].split(',')) if len(sys.argv) > 7 else (FIRST, LATER)
     facts = json.load(open(os.path.join(d, 'FACTS-fight0.json')))
     falls = [f for f in facts['strips'] if 'fall' in f] if 'strips' in facts else [f for v in facts.values() if isinstance(v, list) for f in v if isinstance(f, dict) and 'fall' in f]
     by = {(f['fall'], bool(f.get('second'))): f for f in falls}
@@ -143,7 +146,7 @@ def main():
     # every switch of a key: a row a way
     shown = []
     for n, t in enumerate(switches):
-        zoom = FIRST if n == 0 else LATER
+        zoom = first if n == 0 else later
         cols = list(range(t - 1, min(t + ease + AFTER, ticks)))
         shown.append((t, cols, zoom))
         width = SIDE + len(cols) * cw * zoom
@@ -172,7 +175,7 @@ def main():
 
     # the whole fall at the window's own size, a block a way
     # the cells cut to the same box, as many a row as the first switch's row is wide
-    per = len(shown[0][1]) * FIRST
+    per = len(shown[0][1]) * first
     blocks.append(head(f'THE WHOLE FALL, every tick (ticks 0 to {ticks - 1}, left to right and row after row, {per} a row), at 100 percent of the {WINDOW}', SIDE + per * cw))
     for way, name, what in WAYS:
         row = Image.new('RGB', (SIDE + per * cw, -(-ticks // per) * ch + 6), BACK)
