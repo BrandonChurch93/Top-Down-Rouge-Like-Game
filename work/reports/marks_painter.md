@@ -42,6 +42,17 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## JOURNAL, 2:02 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+Clock reads: 1:21:40, 1:27:43, 1:39:30, 1:48:20, 2:00:41, 2:02:18 PM. The lead's mp183 (1:20 PM): the sweep by my own order, then O2707.
+- fissure.ts: a new file tests/world/marks/fissure-room.test.ts (32 tests, green; NOT committed yet, no chain run on it). MEASURED (out/work/marks/a20/kill-fissure-2.log): of the 64 copies that lived, 28 fail it, 36 live; the 36 are named by line with their reasons in the file's head (20 a guard behind a guard, 7 the two guards of a bend, 2 the same number of the fixture, 2 a corner never nearest, 5 the same to the last bit).
+- trail.ts: the fast pass is done. MEASURED (sweep.log): 349 copies, 203 failed, 146 passed all. Among the 146: a copy that lays NO whole puff and one that lays NO fleck. A new file tests/world/marks/trail-room.test.ts (37 tests, green; not committed yet). MEASURED at its first writing (kill-trail.log, 36 tests): 101 of the 146 fail it, 45 live; a second kill check runs now on the 37.
+- chevrons.ts: the fast pass runs, 348 of 565 copies asked; bolt-one.ts after it.
+- SEEN, not cured (the sweep is tests alone): on a lane that lies askew with no room across for the crack, each bend of the Fissure wears a triangle of no breadth, a piece that shows nothing. No card of the game known to me is such a lane. To be named to the keeper with the hand-in.
+- The seven sums of numbers.ts: my call is owed in the next finished piece (mp183); not made yet.
+- O2707: not begun.
+NEXT: the kill check's answer, the two heads' counts, the chain on the two new files, then the hand-in.
+
 ## JOURNAL, 1:16 PM MT, Dec 10 (the lead's mp182: "where the piece in hand stands"): NOT A HAND-IN. NOTHING OF src OR OF tests CHANGES.
 
 Clock reads (`TZ=America/Boise date`): 1:16:30 PM, 1:16:51 PM. The tree is clean at fb8afd70 (MARKS 219); no job of mine runs; free disk 8,934 MB (all MEASURED at the first read).
