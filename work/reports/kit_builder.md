@@ -5,6 +5,19 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 129, THE 28 OTHER FILES ON THE TAKEN SHA fe702a5d, ASKED BY THE LEAD (his kt27, 1:48 AM MT; written 1:50 AM MT by the clock, Dec 10, 2026); this block alone lies over the taken sha, which stays fe702a5db99c6cc9d3e39ad728d1140d977e5176
+
+MEASURED ALONE on fe702a5db99c6cc9d3e39ad728d1140d977e5176, 1:45 AM to 1:50 AM MT, nothing beside it on my machine, one file at a time, 1,107 MB free after, the tree clean after: the 28 files of assets-src/ui-kit/join/others.txt: 28 files, 438 passed, 2 failed, 3 skipped, 0 expected fail. 26 files green whole; tests/ui/boxed-plates.test.ts 3 skipped of 3; tests/ui/binders/codex_bestiary.test.ts 2 failed, 33 passed of 35.
+
+THE TWO REDS, word for word, the known two, not of this rev (red on 5600b358 and on 0e8cfd6f before it; cured by the third screens helper's 440bf727, his word, STATED; that head is not under mine):
+- "every body of the Bestiary on the composed page of its kind (the lead's ruling of Dec 3, 1:37 AM MT) > THE PANEL GROWS: on a register whose row names the band as drawn, each head that reached into the padding ...": "AssertionError: panel.frame: expected 13.29 to be close to 14.802083333333334, received difference is 1.5120833333333348, but expected 0.05".
+- "the band of a frame whose picture the kit made smaller (KIT 32, `trimmed`) > the measured frame made smaller as the kit makes its smallest names the four it names as cut, and those are its row's own `band_pt ...": "AssertionError: panel.frame left: expected 13.29 to be close to 14.5, received difference is 1.2100000000000009, but expected 0.05".
+
+The figures of each file, as the run wrote them: tests/app/defeat-art 2; results-rise 11; results 9; tests/ui/bar-in-strip 5; beside-ink 8; binders/codex_bestiary 33 passed 2 failed; binders/g2-row-ink 4; binders/item-ink 2; binders/results-knight-edge 2; boss-name-one-line 2; boss-name-wide 13; boxed-plates 3 skipped; caps-on-plates 24; coin-figure 7; head-room 11; line-frames 3; paint-kit 62; part-edges-size 1; plate-groups 12; seat 63; stacked-words 14; strip-centred 4; tall-kinds 10; words-middle 111; words-tall 6; tests/app/title-art 12; tests/world/rider/title-rider 5; tests/ui/strip-backdrop 2.
+
+WITH THE 55 OF MY OWN on its parent e27bb97b (the block above): 83 files, 824 passed, 2 failed, 3 skipped, 15 expected fail, tsc 0. NOT RUN still: the whole `npm test`, `npm run build`, `npm run marks`; nothing over main 817cc4b7.
+
+
 ## KIT 129, ONE HEAD FOR ROUND C: THE MIRROR (KIT 128 0e8cfd6f) JOINED INTO THE KIT LINES HEAD (07a2afab), THE PACK MADE ANEW (written 1:44 AM MT by the clock, Dec 10, 2026); measured sha e27bb97b2be0a1c237e1748187ba8b1ea22e036f, the handed sha is its one child with this block alone
 
 FIRST LINES. (1) `node pipeline/art/ui_kit.base_table.mjs --check` is in my list and was run on the measured sha (exit 0; the table does not move by the join): no test of `npm test` holds the base table. (2) WHICH MAIN: c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0, the old one. Main 817cc4b7 (B2) is NOT under it: no fetch of main by me, by the lead's word of 10:23 PM MT, Dec 9. (3) It takes the place of 0e8cfd6f AND of 07a2afab in the round's list: it holds both (MEASURED by ancestry).
