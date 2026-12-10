@@ -4,6 +4,121 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE FOUR FIRST ROWS (O407, O617, O697, O760), THE WILD HUNT'S MARK ON THE GROUND, AN AURA BY ITS FAMILY (the lead's sc61; written Dec 9, 2026, 10:38 PM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge of main). Over 61656132: seven commits, 6 paths
+(src/scenes/level/kinds.ts, model.ts, row-figures.ts; tests/scenes/level/aura-family.test.ts,
+hunt-mark-ground.test.ts, lord-figures.test.ts) and this record. src/data/MANIFEST.json: not moved. Stored
+rides: none moved, none stored. public/assets: not written.
+
+    770b81b2  RED: a lord's false figures are not listed (lord-figures.test.ts: 3 of 5 fail)
+    bb33afa9  cure: BossFight.figures listed as bodies, washed pale (5 of 5)
+    e55f862f  RING_LOOKS typed by its own words again (no value moves)
+    3e1745c7  RED: the Wild Hunt's mark is listed over the bodies (hunt-mark-ground.test.ts: 3 of 3 fail)
+    3bbd2c55  cure: the mark on the ground under the danger marks (3 of 3)
+    24e3499f  RED: an aura of a pointed word loses its clear radius (aura-family.test.ts: 1 of 2 fails)
+    b813b5fa  cure: the two places ask markFamilyOf (2 of 2)
+
+MEASURED. tsc 0 on each of the seven. At 3bbd2c55: `npx vitest run tests/scenes/level tests/world/effects
+tests/world/marks`: 415 files, 415 passed; 5,067 tests, 5,059 passed, 5 expected fail, 3 skipped. At
+b813b5fa: aura-family, neutral-aura, aura-clear-of-bar, neutral-hazard: 4 files, 14 tests, 14 passed; the 415
+files not run again after the cure of two lines. `npm run parts -- --check`: PASS. `npm run build` at
+61656132's code: exit 0 (for the still of O617; dist removed after). NOT RUN: the whole `npm test`, the
+stored rides' checks, the tests of tests/app.
+
+THE DISK. Removed: 280 packs of .git/objects/pack whose every object stands in a kept pack, after one new
+pack of 66,288 commits and trees; 141,093 unique objects before and after; `git fsck --connectivity-only`
+clean. Free 1,217 MB before, 1,960 MB at the last read before the 415 files.
+
+### O760: the false figures of a lord (BUILT, held by a test; SEEN in no ride)
+
+BossFight.figures (src/sim/contract/types.ts l.2214, B14; written by src/sim/boss/lords/queen.ts l.83) was
+read by no line of the scene. Now: row-figures.ts l.89 (lordFiguresOf), model.ts l.4215 (putFigure) and
+l.4244. Each figure is ONE item of kind `enemy`, the look of its body, the form and the size of the fight's
+own body, its place, its facing, the scene's word `pale` at a row's figure's strength; no flag, no act, no
+bar, no status mark, no number, no mark on the ground; among the bodies by its foot. Listed only where a
+painter answers the look in that form by the body's own line.
+PICKS (row-figures.ts, at lordFiguresOf, each with its undo): (1) form and size of the fight's own body;
+(2) the strength of a row's figure (game-plan/ENEMIES-lords.md l.575 "translucent", l.619 "pale", no share
+named); (3) no stand-in for a false figure; (4) the item says no tick and no word of the figure.
+The RED test's own fault, mended in the cure: it made its three states before it read the first.
+WHAT A PLAYER SEES: nothing new today. No pack holds the Queen's body, so no figure is listed in the game.
+On the day her painter is named: her copies stand as her own picture, pale and see-through, with no bar.
+STILL OWED of the row: a still of the Pharaoh's travel seam and of the figures: no ride held reaches a lord
+of those lands (rides held: la1 and la7-5; 0 lord steps in la7-5). `ring.next`: drawn through the prop `rim`
+alone, as before.
+BEYOND MY PIECE, not asked: a copy's hollow crown and its bow (ENEMIES-lords.md l.580, l.578) want pictures
+and a word of the contract for the figure's ticks; no painter has asked.
+
+### O617: the entry marks' neutral cue (BUILT; ONE STILL MADE, a working picture, not judged)
+
+Scan (out/work/scene/rows/entry.mjs) of judged/la1-10-all-seed-20261203-ipad.json, window ipad, 62,056
+steps: 288 items of the look `entry`, all of the form `tell`, in 1 run, steps 18749 to 18820, 4 at once at
+most, from state.boss.entryMarks. Still of the built page at step 18785 (2048x1536, picture faults 0, 1
+stand-in listed): out/work/scene/rows/o617/o617-entry.png and o617-entry-cut.png. SEEN: four broken neutral
+rings on the inside of the ring's rim, at its top, left, right and bottom; the Warchief stands by the right
+one. Not judged (the lead's sc44).
+
+### O697: its NOT DONE lines, read again at this head
+
+    line of the row                                   state at this head
+    stills of a Hook's wind-up and a Cut-in           made: this record l.4407 to l.4420 (eight stills)
+    the chest's two closed rings                      dashes: tests/scenes/level/harmless-rings.test.ts l.37
+    the Captain's aura under all danger marks         tests/scenes/level/neutral-aura.test.ts l.50
+    R71's words read by name                          model.ts reads Hazard.mark; neutral-aura.test.ts l.49
+    the item `swing` (R72)                            built in rev 9 (the row's own words)
+    BUILD-30 3 (b)                                    tests/scenes/level/holed.test.ts, quake-hole.test.ts
+    the bar over a painted body                       tests/scenes/level/bar-over-body.test.ts l.101
+    the narrow type of RING_LOOKS                     back: kinds.ts l.1838 (e55f862f); rings.test.ts names
+                                                      `riderHit` 0 times and widens the list itself (l.77)
+    the Warlord's pose `toPlace`                      0 lines in src/scenes/level; not built, not ordered
+    a real graphics card                              UNKNOWN: every count here is software drawing
+PICK: the narrow type is put back now, as the stopgap's own comment said it would be. To undo: kinds.ts l.1838.
+
+### O407: the washes, read again at this head (nothing built)
+
+    part of the row                                   state at this head
+    the stand-in's second fill of a tell stacks       level.hazard and level.warning are in FALLBACKS_NO_PACK
+                                                      (standins.ts l.98), held by fallbacks.test.ts l.74: with
+                                                      the marks' painters named no stand-in tell is laid
+    a picture cannot be a wash                        stands: a limit of the sink (wash.ts); no cure ordered
+    masks                                             0 in src/scenes/level; src/ui/paint.ts l.928 to l.958
+                                                      (the interface's own) and one dev sheet
+    the cross-fade not run with washes                run in node: tests/scenes/level/view.test.ts l.207 to
+                                                      l.235 (the ghost's parts counted less WASH_TURN)
+    the cost in frames                                UNKNOWN: wants a real graphics card
+
+### The Wild Hunt's mark on the ground (the effects' painter's ask of 10:19 PM MT)
+
+kinds.ts l.2167 (HUNT_LOOK), l.2175 (HUNT_MARK), l.2187 (SHAPES_UNDER_THE_MARKS_BY_WORD: one row, the look
+the_wild_hunt, the kind circle, the word 'mark'), l.2241 (isShapeUnderTheMarks takes the word); model.ts
+l.6566. The mark lies over the floor and under every danger mark, every body and the knight, live and kept
+alike. The falcon's dive (a circle of the look with no word), a circle of the look with another word and
+another weapon's circle with the word stay over the knight; the Pyre Nova's ring stays where it is whatever
+word it says.
+PICKS: (1) the word by its name (HUNT_MARK) until the weapons' builder's 14e03ea5 is under this tree; to
+undo: his MARK imported. (2) a list of its own beside the rows that read no word. (3) no order named between
+the Hunt's mark and the Pyre Nova's ring: the rules' own order. To undo: drop the row.
+WHAT A PLAYER SEES: nothing today (no shape says the word on this tree). With 14e03ea5 and the painter's
+96f724c3: the ring of four arcs lies at the foe's feet, under his body.
+
+### An aura is read by its family (the contract's builder's mail of 10:35 PM MT, his f3aa72e1)
+
+model.ts l.2651 and l.5693 ask markFamilyOf (src/sim/contract/marks.ts l.63) where they compared the word
+with AURA_MARK by name. An aura said with a pointed word of the family is listed as the plain word's is,
+with size2, and its item says the full word in `mark`. The test's pointed word is its own: the scene knows
+none of the four by name. WHAT A PLAYER SEES: nothing today (no maker writes a pointed word yet).
+
+### Read, nothing owed
+
+- The lead's sc62: row R214 at a3f704b0 (kit/REQUESTS.md l.230) read against model.ts and kinds.ts: as built.
+- The knight's painter's note of 10:22 PM MT (his c38f9402): no field of the rider's item moved; my
+  stand-in's riderFlash stays as it is until Brandon has kept the look.
+
+### NEXT
+
+The other rows that wait on nothing in the keeper's rev 228, from my table of 11:56 AM MT.
+
 ## R212: A HELD LIVING BODY'S ITEM SAYS heldSince AND heldUntil AND WEARS reduceMotion (the lead's sc58; written Dec 9, 9:31 PM MT by my clock)
 
 The row: kit/REQUESTS.md l.228 at e278afebda097232e69001bcbb3b5063ccbeb4bd. The two words are the contract
