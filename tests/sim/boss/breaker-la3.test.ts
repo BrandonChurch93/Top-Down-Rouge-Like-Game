@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { BELLSIDE_SINKHOLE_KEY, bellsideSinkhole, sinkholeOwn } from '../../../src/sim/boss/breaker-la3';
-import { RIDER_PASSING, solidCircle } from '../../../src/sim/contract/index';
+import { RIDER_PASSING, pushOut, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, BarrierWhat, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
@@ -258,6 +258,30 @@ describe('Bellside Sinkhole: the lip (l.34)', () => {
       tick(f);
       expect(sinkholeOwn(f.state.boss!).reached, c.name).toBe(c.reached);
     }
+  });
+
+  // The real field lets no body stand half in the disk, as onRim puts him: it holds him AT its edge (the
+  // contract's pushOut, the push the field's solids give), to the last digit on either side of it
+  // (solids.ts, liesInSolid). A knight who closes on the disk from outside stands there and nowhere nearer.
+  it('a rider the solid disk holds at its edge, at each of many places across the arc, has reached the lip', () => {
+    /** How many places across the arc are tried: a limit of the test. */
+    const PLACES = 48;
+    const missed: string[] = [];
+    for (let n = 0; n < PLACES; n++) {
+      const f = colossus();
+      const o = offered(f);
+      const body = f.data.number('rider_body_radius_L');
+      untilPhase(f, 'recovery', 'smash');
+      const bearing = o.lip - o.half + NEAR + ((2 * (o.half - NEAR)) * n) / (PLACES - 1);
+      // From a place where his body is half in the disk, pushed straight out of it.
+      const half = at(o.disk, bearing, o.r + body / 2);
+      const held = pushOut(solidCircle(o.disk.x, o.disk.y, o.r), half.x, half.y, body);
+      expect(solidGap(solidCircle(o.disk.x, o.disk.y, o.r), held.x, held.y, body)).toBeCloseTo(0);
+      rideTo(f, held);
+      tick(f);
+      if (!sinkholeOwn(f.state.boss!).reached) missed.push(`place ${n}: ${Math.hypot(held.x - o.disk.x, held.y - o.disk.y) - (o.r + body)} L beyond the rim and his body`);
+    }
+    expect(missed).toEqual([]);
   });
 
   it('the lip counts only in the recovery: a rider on it through the tell and the strike earns nothing', () => {

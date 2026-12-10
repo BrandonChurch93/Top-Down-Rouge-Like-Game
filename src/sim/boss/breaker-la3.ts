@@ -27,7 +27,7 @@
 //
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { firstHit, solidCircle, solidsOf } from '../contract/index';
+import { firstHit, solidCircle, solidGap, solidsOf } from '../contract/index';
 import type { BossFight, Vec } from '../contract/index';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
@@ -147,9 +147,20 @@ export function bellsideSinkhole(): BreakerSignature {
         // PICK (l.34 "If the rider reaches the marked ... arc" names no measure of reaching): he reaches it
         // when his body touches the rim from outside within the arc: his place is no nearer the disk's middle
         // than the rim, no farther than the rim and rider_body_radius_L, and its bearing lies in the arc.
+        // THE TOUCH IS MEASURED AS THE FIELD HOLDS HIM (J 112; the fault: the bound was the bare sum of the
+        // rim and his body, and the field's solid disk holds a knight who closes on it AT that sum to the
+        // last digit, on either side of it; the reach hung on that digit, and at ten of forty-eight places
+        // across the arc a knight held against the disk had not reached the lip). His body touches the rim
+        // where it is not clear of the disk by more than the rounding of the sums that put a body on an
+        // edge: the contract's own measure of that rounding (solids.ts, liesInSolid: the machine's step of a
+        // number, on the size of the places summed), its sum set down here by its side, since the contract
+        // gives it only as "lies in". No number of the game.
         const rider = state.rider.pos;
+        const body = ctx.data.number('rider_body_radius_L');
         const away = hypot(rider.x - own.x, rider.y - own.y);
-        if (away < own.r || away > own.r + ctx.data.number('rider_body_radius_L')) return null;
+        const size = Math.abs(rider.x) + Math.abs(rider.y) + own.r + body;
+        const rounding = Number.EPSILON * (1 + size) * (1 + size);
+        if (away < own.r || solidGap(solidCircle(own.x, own.y, own.r), rider.x, rider.y, body) > rounding) return null;
         if (Math.abs(wrap(atan2(rider.y - own.y, rider.x - own.x) - own.lip)) > own.half) return null;
         own.reached = true;
         // PICK (l.34 "`colossus.sinkhole.open_s` = 2.2 s total B2 recovery from impact, instead of 1.2 s"):
