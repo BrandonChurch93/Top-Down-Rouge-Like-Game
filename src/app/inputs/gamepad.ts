@@ -139,7 +139,8 @@ export function fixedPlaces(family?: string): { confirm: number; back: number } 
 }
 
 /** The setting of the row Button prompts (game-plan/GAME-PLAN-settings.md l.54). */
-const PROMPTS = 'gamepad_prompts';
+export const GAMEPAD_PROMPTS = 'gamepad_prompts';
+const PROMPTS = GAMEPAD_PROMPTS;
 /** The plan's table of the settings (l.28 to l.58), as src/data carries it: the heads of two of its columns, and how the row's cell names the family `auto` falls back to (l.54: "falls back to `xbox`"). */
 const PLAN_SETTINGS = { name: 'Setting name', changes: 'What it changes', fallback: /falls back to `([^`]+)`/ } as const;
 /** The word of a family as the head of its column of the plan's table of the logical actions writes it ("PlayStation (`playstation`)"). */
