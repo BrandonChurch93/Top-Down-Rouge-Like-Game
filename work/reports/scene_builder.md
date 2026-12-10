@@ -109,6 +109,15 @@ with AURA_MARK by name. An aura said with a pointed word of the family is listed
 with size2, and its item says the full word in `mark`. The test's pointed word is its own: the scene knows
 none of the four by name. WHAT A PLAYER SEES: nothing today (no maker writes a pointed word yet).
 
+### O960: the tests that ride the real rules name a limit (added after the mail of 10:40 PM MT; 3fba1c6d)
+
+COUNTED at 3fba1c6d: tests/scenes/level holds 247 test files; 47 named no limit (`_MS`). Of the 47, two ride
+the real rules on a boss's fixture (tests/sim/boss/helpers, role-helpers): lane-ride.test.ts (2 tests) and
+stampede.test.ts (2 tests); each test now ends with RIDE_MS, a named number of the file's own. The other 45:
+0 name createSim, buildModules, a bed, a fixture, a stored ride or openRules (`madeRun` is a run made by hand,
+`rideLevel` sets a facing: tests/scenes/level/run.ts). MEASURED: the 2 files, 4 tests, 4 passed, 0.3 s each
+file; tsc 0. No test's terms move. The row's open part is closed by this count.
+
 ### Read, nothing owed
 
 - The lead's sc62: row R214 at a3f704b0 (kit/REQUESTS.md l.230) read against model.ts and kinds.ts: as built.
