@@ -33,6 +33,7 @@ const until = typeof a.until === 'string' ? Number(a.until) : Infinity;
 const set = typeof a.set === 'string' ? a.set : null;
 if (set !== null && set !== 'evolved') { console.error('rooted ride: --set evolved, or nothing'); process.exit(1); }
 const r5 = (n) => Math.round(n * 1e5) / 1e5;
+const CHEST_WORDS = new Set(['chestDropped', 'chestOpened', 'chestChoice', 'chestCollected', 'evolved', 'fused']);
 
 const rules = await openRules();
 try {
@@ -65,11 +66,16 @@ try {
   let steps = 0;
   let lastForm = null;
   let died = null;
+  const chests = [];
   while (state.run.end === null && steps < until) {
     const told = tell ? tell(state) : null;
     const inputs = bots.decide(state, mind);
-    try { run.step(told === null || told === undefined ? inputs : [...inputs, told]); } catch (e) { died = `${steps + 1}: ${e.message}`; break; }
+    let sent;
+    try { sent = run.step(told === null || told === undefined ? inputs : [...inputs, told]); } catch (e) { died = `${steps + 1}: ${e.message}`; break; }
     steps++;
+    // What a chest gave and what a recipe made, as the rules sent it (the contract's names, src/sim/contract/events.ts
+    // l.162 to l.168): why a form was reached, or was not, is read from this and not guessed.
+    for (const e of sent?.events ?? []) if (CHEST_WORDS.has(e.type)) chests.push({ step: steps, ...e });
     const slot = state.build.weapons.find((w) => w.item === weapon) ?? null;
     const form = slot ? `${slot.form}/${slot.rank}` : 'none';
     if (form !== lastForm) { forms.push({ step: steps, tick: state.clock.tick, form }); lastForm = form; }
@@ -89,8 +95,8 @@ try {
     const name = `${weapon}-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}${set !== null ? `-set-${set}` : ''}`;
     mkdirSync(at(out), { recursive: true });
     if (set === null) writeFileSync(at(out, `${name}.json`), JSON.stringify(run.replay()));
-    writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, weapon, set, until: Number.isFinite(until) ? until : null, steps, end: state.run.end, forms, track, covered, lines }));
-    console.log(`rooted ride: ${weapon} ${level} ${windowName}: ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape`);
+    writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, weapon, set, until: Number.isFinite(until) ? until : null, steps, end: state.run.end, forms, chests, build: { weapons: state.build.weapons.map((w) => ({ item: w.item, form: w.form, rank: w.rank })), relics: state.build.relics.map((r) => ({ item: r.item, rank: r.rank })) }, track, covered, lines }));
+    console.log(`rooted ride: ${weapon} ${level} ${windowName}: ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape; chests collected ${chests.filter((c) => c.type === 'chestCollected').length}, relics at the end ${state.build.relics.map((r) => `${r.item}/${r.rank}`).join(' ') || 'none'}`);
   }
 } finally {
   await rules.close();
