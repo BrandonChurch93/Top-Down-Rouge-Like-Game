@@ -18,12 +18,12 @@ import { describe, expect, it, vi } from 'vitest';
 import cut from '../../../assets-src/fx-cathedral/pieces/index.json';
 import part from '../../../assets-src/fx-cathedral/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber } from '../../../src/data/index';
 import { isGroundShape } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_CUT, CATHEDRAL_LOOK, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART, CATHEDRAL_PART_SETTING, CATHEDRAL_SMOKE, CATHEDRAL_TICK_SETTING } from '../../../src/world/effects/cathedral';
-import { WAITS_ON_A_LOOK, cathedralPartRadiusL, cathedralTurnTicks, censerTurnTicks, weaponLines } from '../../../src/world/effects/index';
+import { PACK, WAITS_ON_A_LOOK, installEffects, cathedralPartRadiusL, cathedralTurnTicks, censerTurnTicks, weaponLines } from '../../../src/world/effects/index';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { dangerPalette } from '../../../src/world/marks/numbers';
@@ -128,9 +128,6 @@ describe('the Cathedral of Dawn in the weapons\' register', () => {
     expect(line().painter.dimInMark).toBe(true);
     expect(line().forms).toBeUndefined();
   });
-  it('waits on the lead\'s look: built and tested, and not handed to the game\'s register (the lead, Dec 9, 2026, 3:57 AM MT: "Each new look goes on the list of looks that wait on my look and rides in no round before it")', () => {
-    expect(WAITS_ON_A_LOOK).toContain(CATHEDRAL_LOOK);
-  });
   it('NO TAKE, ONE PART OF ONE FRAME: the Censer\'s own curls, their alpha untouched, in the colours the cut MEASURED on the fusion\'s icon (assets-src/fx-cathedral/cut.py); the part is sized for THE LARGEST SMOKE THE RULES CAN LAY (the smoke\'s radius by the cap of Area); the painter\'s two colours and its settings are the cut\'s', () => {
     expect(part.part).toBe(CATHEDRAL_PART);
     expect(part.frames.map((f) => `${part.part}/${f.name}`)).toEqual([CATHEDRAL_SMOKE]);
@@ -155,6 +152,61 @@ describe('the Cathedral of Dawn in the weapons\' register', () => {
   it('THE SMOKE LIES ON THE GROUND AND THE BEAMS OVER THE BODIES, by the scene\'s own word (src/scenes/level/kinds.ts, SHAPES_ON_THE_GROUND; row O2110): the look\'s circle is a ground shape, under the bodies and under the ground looks\' one cap, its box is none', () => {
     expect(isGroundShape(CATHEDRAL_LOOK, 'circle')).toBe(true);
     expect(isGroundShape(CATHEDRAL_LOOK, 'box')).toBe(false);
+  });
+});
+
+// THE CATHEDRAL OF DAWN HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT: "(1)
+// YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your files"; "(4) ... A question of yours
+// still open with me that lies inside your piece: your own pick stands, build on it"; my record of 1:41 PM (5):
+// "Each look leaves the list in one sha with its test and a sheet from the pack, as the Falcons did"). Its one
+// frame, the smoke, stands in the shared pack since the sheets builder's f7e6cb2c; the beams are code alone. The
+// scene lists the smoke's circle on the ground, under the bodies and under the ground looks' one cap, and the
+// beams' boxes over the bodies (the clause THE SMOKE LIES ON THE GROUND, above). The smoke stays at the plan's cap
+// (l.1211 names the Censer's smoke, and "From the Censer: smoke" is this one). A WORKING LOOK under the guard of
+// the lead's fx20 (1:51 PM MT), never a finished one.
+describe('the Cathedral of Dawn in the game\'s register', () => {
+  const COMMON = (JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> });
+  const packed: FrameBook = (name) => { const f = COMMON.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+  /** Every state of the look, and a beam in its tell (which lays nothing). */
+  const states: [string, WorldItem, number][] = [...every, ['a beam in its tell', tell(0), FLASH - 2]];
+
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT (one painter for every form, for the common pack): the game\'s register is handed the look\'s painter, it says the word of a look held down inside a danger mark (l.1208, "and all six fusions"), and it lays in every state of the smoke and of the star what this file\'s clauses measure: the smoke one picture and never the smoke of code, a beam parts of code and no picture', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(CATHEDRAL_LOOK);
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    const handed = got.get(`shape|${CATHEDRAL_LOOK}|*`);
+    expect(handed).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${CATHEDRAL_LOOK}|`))).toEqual([`shape|${CATHEDRAL_LOOK}|*`]);
+    expect(handed!.pack).toBe(PACK);
+    expect((handed!.painter as { dimInMark?: boolean }).dimInMark).toBe(true);
+    for (const [what, it, now] of states) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      expect(a.laid, what).toEqual(lay(it, now, {}, packed));
+      if (it.shape === 'circle') {
+        expect(a.laid.pics.map((p) => p.frame), what).toEqual([CATHEDRAL_SMOKE]);
+        expect(a.laid.parts, what).toEqual([]);
+      } else {
+        expect(a.laid.pics, what).toEqual([]);
+        expect(a.laid.parts.length > 0, what).toBe(it.state !== 'tell');
+      }
+    }
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the smoke, and no other; as the pack\'s own script cuts it from its part', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    expect(COMMON.parts[CATHEDRAL_PART]).toBeDefined();
+    const seen = new Set<string>();
+    for (const [what, it, now] of states) {
+      for (const pic of lay(it, now, {}, packed).pics) {
+        seen.add(pic.frame);
+        expect(COMMON.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(COMMON.sheets[COMMON.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    expect([...seen]).toEqual([CATHEDRAL_SMOKE]);
+    const f = COMMON.frames[CATHEDRAL_SMOKE]!, own = FRAMES.get(CATHEDRAL_SMOKE)!;
+    expect([f.wL, f.hL, f.ax, f.ay].every((v, i) => near(v, [own.wL, own.hL, own.ax, own.ay][i]!, 1e-6))).toBe(true);
   });
 });
 

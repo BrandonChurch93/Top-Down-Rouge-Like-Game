@@ -232,8 +232,8 @@
       ],
       "parts": 85,
       "by_state": {
-        "stand-in": 68,
-        "built": 17
+        "stand-in": 64,
+        "built": 21
       }
     },
     {
@@ -371,8 +371,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 251,
-      "stand-in": 2058,
+      "built": 255,
+      "stand-in": 2054,
       "fallback": 1
     }
   },
@@ -697,10 +697,10 @@
     {"id":"frost_horn","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"greatsword","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"iron_bulwark","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
-    {"id":"iron_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"iron_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"knight_lance","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"longbow","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
-    {"id":"plague_mire","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"plague_mire","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"pyre_nova","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"rime_glaive","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"rune_stones","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
@@ -726,8 +726,8 @@
     {"id":"evolved_morning_star_of_ruin","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"evolved_storm_eagles","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"evolved_doom_bell","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"cathedral_of_dawn","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"comet_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"cathedral_of_dawn","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"comet_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"frostfire_maelstrom","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"stormward_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"the_wild_hunt","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},

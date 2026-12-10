@@ -18,6 +18,11 @@ import { encodeWebp } from '../../pipeline/art/lib/webp.mjs';
 // --parts <a,b> lays other parts by the same hands (the Iron Snares' sheet: --parts fx-snare,fx-maw).
 const partsAt = process.argv.indexOf('--parts');
 const PARTS = partsAt < 0 ? ['fx-falcon', 'fx-eagle', 'fx-eaglebolt'] : process.argv[partsAt + 1].split(',');
+// --add <part>:<frame,frame> lays NEW frames of a part the pack holds already (the Frostfire Maelstrom's ice, two
+// more frames of the Frost Horn's part: --parts fx-horn --add fx-horn:front-a,front-b); the part's own row and the
+// frames the pack holds of it stay as they are.
+const addAt = process.argv.indexOf('--add');
+const ADD = new Map(addAt < 0 ? [] : process.argv[addAt + 1].split(';').map((w) => { const [part, names] = w.split(':'); return [part, names.split(',')]; }));
 const DIR = join(ROOT, 'public/assets/common');
 const sheetOf = (key) => `common-scratch-${key.replace('/', '-')}.webp`;
 const PAD = 2; // clear px about the frame on its sheet
@@ -39,7 +44,8 @@ const edge = edgeAt < 0 ? 'soft' : process.argv[edgeAt + 1];
 if (!['band', 'soft', 'none'].includes(edge)) { console.error('falcon pack: --edge band|soft|none'); process.exit(1); }
 const json = JSON.parse(readFileSync(join(DIR, 'pack.json'), 'utf8'));
 for (const PART of PARTS) {
-  if (json.parts[PART]) { console.error(`falcon pack: the pack holds ${PART} already`); process.exit(1); }
+  const more = ADD.get(PART) ?? null;
+  if (json.parts[PART] && !more) { console.error(`falcon pack: the pack holds ${PART} already`); process.exit(1); }
   const read = readPart(join(ROOT, 'assets-src', PART));
   if (read.faults.length) { console.error(read.faults.join('\n')); process.exit(1); }
   const part = read.part;
@@ -47,6 +53,10 @@ for (const PART of PARTS) {
   if (edge === 'band') for (const f of part.frames) if (EDGES.includes(f.name)) { f.src = `../../out/work/falcon/edge-band/${f.name}.png`; if (!existsSync(join(part.dir, f.src))) { console.error(`falcon pack: no ${f.src}`); process.exit(1); } }
   const built = buildPart(part, json.pxPerL);
   for (const f of built.frames) {
+    if (more) {
+      if (!more.includes(f.key.slice(PART.length + 1))) continue;
+      if (json.frames[f.key]) { console.error(`falcon pack: the pack holds ${f.key} already`); process.exit(1); }
+    }
     const index = json.sheets.length;
     const sheet = blank(f.img.width + 2 * PAD, f.img.height + 2 * PAD);
     place(sheet, f.img, PAD, PAD, PAD);
@@ -58,6 +68,6 @@ for (const PART of PARTS) {
     json.frames[f.key] = { sheet: index, x: PAD, y: PAD, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), from: f.from };
     console.log(`falcon pack: ${f.key} ${f.img.width} by ${f.img.height} px, ${round(f.wL)} by ${round(f.hL)} L, anchor ${round(f.ax)}, ${round(f.ay)}; ${built.pxPerL} px a L`);
   }
-  json.parts[PART] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.closerBy ? { closer: part.closerBy } : {}) };
+  if (!more) json.parts[PART] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.closerBy ? { closer: part.closerBy } : {}) };
 }
 writeFileSync(join(DIR, 'pack.json'), JSON.stringify(json, null, 1) + '\n');
