@@ -2009,14 +2009,21 @@ export class SceneModel {
       }
       case 'riderHit': {
         this.riderFlashUntil = e.tick + this.stoodBefore + this.life.riderFlash;
-        // The way the hit throws him: away from the body that struck, where the event names one that stands
-        // on the field at another place than his.
-        // PICK (src/sim/contract/events.ts, riderHit: `from` is -1 for a hit no body dealt, a mark on the
-        // ground or a shot, and the event holds no place of the hit): such a hit is taken as met head on,
-        // and throws him against his facing. A need of the contract: the hit's place.
+        // The way the hit throws him (game-plan/BALANCE-feel.md l.252, "away from the attacker";
+        // kit/REQUESTS.md R9, "or from the hit's place"; the mapper's row O1881): away from the place the hit
+        // came from, where the event names one (src/sim/contract/events.ts, riderHit, `pos`, row O199: a
+        // body's place for its touch; for a mark or a shot hitPlace of src/sim/contract/hits.ts) that is
+        // another place than his; else, as before the event held a place, away from the body that struck,
+        // where the event names one that stands on the field at another place than his.
+        // PICK (src/sim/contract/hits.ts, hitPlace: "A body that stands on the place itself has no side of
+        // it: the reader then reads the hit as it did with no place"; no line says what a hit with no place
+        // and no body is): such a hit is taken as met head on, and throws him against his riding. To undo:
+        // the last arm of riderHitAngle below.
         const by = e.from >= 0 ? enemyById(state, e.from) : undefined;
-        const ax = by ? r.x - by.pos.x : 0;
-        const ay = by ? r.y - by.pos.y : 0;
+        const named = e.pos !== undefined && (e.pos.x !== r.x || e.pos.y !== r.y) ? e.pos : undefined;
+        const at = named ?? by?.pos;
+        const ax = at ? r.x - at.x : 0;
+        const ay = at ? r.y - at.y : 0;
         this.riderHitAt = e.tick;
         // The end of the safety this hit began (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md
         // rule 7: the hurt's outline lasts "to the end of the safety which that hit starts"): the rules write
