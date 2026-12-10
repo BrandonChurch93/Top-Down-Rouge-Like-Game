@@ -15,6 +15,7 @@ import { bind, screens } from '../../../src/ui/binders/evolve_fuse_choice';
 import { LIGHT } from '../../../src/ui/change-light';
 import { artAddress } from '../../../src/ui/item-art';
 import type { LayoutElement } from '../../../src/ui/layouts';
+import { picturesAcross } from './pane-walk';
 import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf } from './screens3_helpers';
 
 const SCREEN = screens[0];
@@ -84,19 +85,24 @@ describe('the choice of a change shown with no run on hand: the file\'s sample c
     expect(cues).toBeGreaterThan(0);
   });
 
-  it('IN THE FOUR WINDOWS EVERY PICTURE A SAMPLE CARD SHOWS IS DRAWN, the item\'s own file whole in its box: as often as the file\'s cards show it (a cut left on it would leave a bare plate)', () => {
+  it('IN THE FOUR WINDOWS EVERY PICTURE A SAMPLE CARD SHOWS IS DRAWN, the item\'s own file whole in its box, at rest or where its pane is moved to it: as often as the file\'s cards show it (a cut left on it would leave a bare plate)', () => {
     let seen = 0;
     for (const window of WINDOWS) {
       for (const moment of momentsOf(SCREEN)) {
         const page = inWindow(bind, SCREEN, moment, window);
         if (page === null) continue;
+        // A moment whose cards lie in a pane that scrolls, or in a window that pans, shows at rest only the cards in sight
+        // (the scaffold builder's find of Dec 10, 2026, 11:14 AM MT): the look is read with each such window walked to its
+        // end, a picture once wherever it is met (tests/ui/binders/pane-walk.ts).
+        const all = picturesAcross((scroll) => inWindow(bind, SCREEN, moment, window, null, scroll) ?? page);
         const cards = sample(boundBy(bind, SCREEN, fileOf(SCREEN, moment, familyOf(window)))).filter(({ picture }) => !isCue(picture));
         // The file of the site a picture is drawn from, by the page's own rule (src/ui/item-art.ts): none for a cut one.
         const files = cards.map(({ picture }) => artAddress(picture));
         for (const file of new Set(files)) {
           expect(file, `${window} ${moment}: a sample card's picture has a file of the site`).not.toBeNull();
-          const drawn = page.items.filter((item) => item.kind !== 'text' && item.art?.address === file);
+          const drawn = all.filter((p) => p.address === file);
           expect(drawn.length, `${window} ${moment}: ${file} drawn`).toBe(files.filter((f) => f === file).length);
+          expect(drawn.filter((p) => !p.whole).length, `${window} ${moment}: ${file} is cut wherever its window stands`).toBe(0);
         }
         seen += cards.length;
       }
