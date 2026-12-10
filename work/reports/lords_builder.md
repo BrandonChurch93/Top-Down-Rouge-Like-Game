@@ -3,6 +3,33 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## A FAULT OF MINE IN THE BOX, CURED: Math.tan in baron.ts (the engine's mathematics), branch agent/land-5-stall over 7b22d387
+
+Written 11:44 AM MT, Dec 10, 2026 (clock read). Found by the bosses' builder at 11:15 AM MT on his join of
+the three heads (his trial/boss-three): tests/engine-math.test.ts, "no file outside the owed list has a
+fault": src/sim/boss/lords/baron.ts:226: Math.tan. MEASURED by reading the file on four heads: it came in with
+the box (66f714d0, the wake's pieces of B4, `more`) and lies in 7b22d387 over it; main 57b00891 and 5acc37a8
+hold none. I HANDED THAT HEAD RED: I ran tests/sim/boss/lords and tests/lands/la5 on it and not
+tests/engine-math.test.ts, which my earlier revs ran beside the lords' folder (this record, the sections of
+LORD 39 and before). From here every rev of mine that moves a file of src runs tests/engine-math.test.ts and
+tests/no-clock.test.ts with the folder.
+
+THE RED: tests/engine-math.test.ts on 7b22d387: 1 failed, 13 passed (the line above). No new test: the
+folder's own rule is the test.
+THE CURE: `tan` of src/core/math in its place, and its name in the import; nothing else moves.
+MEASURED on the cure (each run alone; times by the clock):
+- tests/engine-math.test.ts and tests/sim/boss/lords whole, 11:34:56 to 11:37:30 AM MT: 104 files, 103 passed,
+  1 skipped; 1640 tests, 1621 passed, 19 skipped, 0 failed; 152.15 s.
+- tests/lands/la5 and tests/tools/skips.test.ts, to 11:43:10 AM MT: 16 files passed; 394 tests, 392 passed, 2
+  expected fail (the two D5 rows of sign-hit-place, the boss roles' cure), 0 failed; 324.22 s.
+- tests/engine-math.test.ts with tests/no-clock.test.ts: 2 files, 16 passed. `node tools/skips.mjs --check`
+  exit 0. tsc --noEmit: no error outside tests/world/effects (sparse clone).
+WHAT IT MAY MOVE: the core's tan and the engine's may part in the last bits, so the hash of a fight in which
+the Baron (land 3) lays a wake of more than one piece may be another than on 7b22d387; no test of the two
+folders moved. NOT PLAYED (tests/capture/players-ride.test.ts not run). MEASURED by reading `start.level` of
+the 23 files of replays/ and judged/: they start on LA1.1, LA1.5, LA1.8, LA1.10 and LA7.5, none in the
+Baron's land. NOT RUN: the whole npm test, the build, tests/world.
+
 ## O823, THE BOX: a lord's lane is told and hurts as the contract's box, not the stand-in capsule; branch agent/lords-box, over agent/lords-nine 5acc37a8
 
 Written 8:28 AM MT, Dec 10, 2026 (clock read). The lead's ruling (ld5w, 6:37 AM MT): "O823 is your next

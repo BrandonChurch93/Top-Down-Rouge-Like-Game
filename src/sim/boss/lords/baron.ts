@@ -6,7 +6,7 @@
 // His order (I: B1, B3, B1. II: B4, B3, B2. III: B6, B3, B5), his fallback (B3), his signature (B5), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection). At a gate he stands
 // where it caught him ("sinks him to his hips; he rises dragging it", l.211).
-import { atan2, cos, hypot, sin } from '../../../core/math';
+import { atan2, cos, hypot, sin, tan } from '../../../core/math';
 import { wholeOf } from '../../contract/index';
 import type { BoxShape, Ctx, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, stampCard, timesOf } from './cards';
@@ -223,7 +223,7 @@ function undertowMooring(code: string, heading: string): LordCard {
     // at its middle: read there, so a piece of no length has a heading too.
     const dir = onArc(at, c.own.aim, side, turn, over, (from + to) / 2).dir;
     const run = dist(a, onArc(at, c.own.aim, side, turn, over, to).p);
-    const more = (wide / 2) * Math.tan(((turn * (to - from)) / over) / 2);
+    const more = (wide / 2) * tan(((turn * (to - from)) / over) / 2);
     const back = i > 0 ? more : 0;
     const fore = i < pieces - 1 ? more : 0;
     return { shape: laneBox(along(a, dir, -back), dir, back + run + fore, wide), at: a, dir, from, to, run, back, fore };
