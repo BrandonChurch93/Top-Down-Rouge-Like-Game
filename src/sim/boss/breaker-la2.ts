@@ -36,7 +36,7 @@
 // rider's at the lock (l.32 "light the nearer side's ticks first"). No rule reads that key.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
-import { hypot } from '../../core/math';
+import { cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, FightGround, State, Tick, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
@@ -174,8 +174,8 @@ function waysRound(ux: number, uy: number, rider: Vec, ring: { x: number; y: num
   const fromMiddle = (w: Vec): number => hypot(rider.x + w.x * reach - ring.x, rider.y + w.y * reach - ring.y);
   for (let k = 1; 2 * k < count; k++) {
     const turn = (2 * Math.PI * k) / count;
-    const c = Math.cos(turn);
-    const s = Math.sin(turn);
+    const c = cos(turn);
+    const s = sin(turn);
     const left = { x: ux * c - uy * s, y: ux * s + uy * c };
     const right = { x: ux * c + uy * s, y: uy * c - ux * s };
     if (fromMiddle(right) < fromMiddle(left)) ways.push(right, left);
