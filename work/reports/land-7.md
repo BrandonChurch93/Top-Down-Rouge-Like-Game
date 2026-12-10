@@ -3,6 +3,121 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 5: THE QUEEN'S HOUNDS RIDDEN ON THE REAL LOOP; ONE DIFFERENCE, D2: THE OTHER HOUND DOES NOT PACE (Dec 9, 2026; written 5:16 PM MT, the clock read)
+
+The lead's word of 5:05 PM MT (ld7e): piece 4 (0aa1ab0c) TAKEN for B2; "Your next (the helpers of the Queen
+ridden by the rider of the bots under a switch, head by 6:15 PM): yes."
+
+A PICK OF THE WAY, mine inside my piece (rule 24): NOT the bots' rider under a switch. The ride is the hand of
+the lords' own `tests/sim/boss/lords/ride-suite.ts` (her fight from her warning; 30 levels given through the
+real cards.gainXp; health filled each tick), which needs no switch and rides in every `npm test`. Reason: a
+whole LA7.10 by the bots' rider is minutes long and would sit behind a switch nobody throws; this is 32 s.
+What the pick costs: the knight's build is 30 given levels, not a build earned by play. To undo: `knight()`.
+
+### What the sha holds
+
+- `tests/lands/la7/queen-helpers.test.ts`, new, 19 tests (18 pass, 1 expected fail). The real loop with every
+  real module of the registry, both seeds of the bed (20261202, 20261203). Two rides a seed:
+  THE ARMED ride to her death (his weapons kill the hounds); THE UNARMED ride (his weapons are taken away on
+  the tick the hounds step out, the hand of `tests/sim/boss/lords/union-ride.ts`; ridden to their leaving).
+  In both he circles her, and rides at the first-born living hound to the middle of its card's own range.
+- Armed, a seed (ENEMIES-lords.md l.558, l.556): she calls once in the fight, in the phase her Fight order
+  gives an entry card; the data's cap of hounds step out, each the land's regular as a helper, none tougher,
+  never more; a hound he kills leaves no gem, coin, pickup or chest, moves no gold, says no experience, and
+  counts 1 in the run's kills; no hound lays a copy of Fae Glamour.
+- THE CONTROL of the pay: the same knight on the same level from its first tick kills a regular Gloam Hound
+  of the waves, and that step leaves a gem. (The control of the land rule is the Horse-Thief's hounds, which
+  form their copy: `fights-ride.test.ts`, there since piece 2.)
+- Unarmed, a seed (l.558, l.41): one rest after the call, as long as the data's post-call rest; only the
+  first-born attacks, by the regular card of its body, told once, and no beat of it is said from the rest's
+  end on; a hound hurts him by that card alone, inside the rest; each hound is taken off
+  `lord_helper_lifetime_s` after it stepped out, with no kill and no pay; the first-born moves in the rest.
+- EXPECTED FAIL D2 (R47), one place: "the other hound paces". Its row in `tests/tools/skips.list.ts` in this
+  sha: owner lords_builder, lifts O2434. My row of D1 is as it was.
+- `src/data/MANIFEST.json` NOT moved; no stored ride moved. Touched: the test, the one new row and its note
+  in `tests/tools/skips.list.ts` (R47), this report.
+
+### THE DIFFERENCE D2 (the keeper's row O2434; the cure is the lords builder's, his word of 5:14 PM MT)
+
+- THE PLAN: ENEMIES-lords.md l.558 "one legal Cut-in from the first-born eligible hound. The other paces";
+  l.41 "if none qualify, keep pacing and recheck while time remains".
+- MEASURED: the Queen's second-born Gloam Hound moves 0 L from its entry to its removal 540 ticks (9.0 s)
+  later, on both seeds of the unarmed ride. The first-born moves only from its release to the rest's end
+  (2.78 L and 2.84 L in 92 ticks) and stands again.
+- THE CAUSE, STATED from the code: `src/sim/boss/lords/frame.ts`, holdHelper, holds a helper by
+  `Enemy.stunUntil`, "which stops its pacing too"; the contract's `Enemy.holdAttackUntil` (E7 c: "a helper
+  paces while its boss tells") stands since. Every lord with helpers has it, STATED, not ridden.
+- THE CURE: the lords builder's ("The cure is MINE ... I begin it now: the hold moves to holdAttackUntil ...
+  on agent/land-5 over round B's fac5da5b; it moves every lord's helpers, so the hash of a lord fight with
+  helpers moves. When it is measured I send you its sha; by the lead's R53 you merge it under your line and
+  take your mark and row out"). So it lands after round B. I have not read R53: I do as his sha comes.
+
+### MEASURED (all on this tree, niced 15, one after the other, nothing beside any of them on the machine)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0, 5:13 PM MT.
+- `LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 7 files passed, 89 tests
+  passed and 2 expected fails (D1, D2), 61.47 s, exit 0, 5:14 PM MT. In it `queen-helpers.test.ts`: 19 tests,
+  31.7 s. Alone at 5:12 PM MT (D2 then one place a seed): 18 passed, 2 expected fails, 32.65 s, exit 0.
+- `node tools/skips.mjs --check`: exit 0, "PASS", 140 rows (139 before), 5:15 PM MT.
+- `nice -n 15 npm run build`: exit 0, 5:15 PM MT.
+- Free disk 5,416 MB at 5:15 PM MT.
+
+### The readings (MEASURED from the rides the test says under `LA7_SAY=1`; 60 ticks a second; world ticks of the ride)
+
+| Ride | Seed | Called | The rest | Hound 2, the first-born | Hound 3, the other |
+|---|---|---|---|---|---|
+| armed, 30,776 steps | 20261202 | 10684, phase 2 | 10740 to 10833 | told 10810, killed 10821, pays 0 | killed 10983, pays 0 |
+| armed, 31,980 steps | 20261203 | 10628, phase 2 | 10684 to 10777 | told 10727, struck 10771, killed 10785, pays 0 | killed 10938, pays 0 |
+| unarmed, 11,853 steps | 20261202 | 10684 | 10740 to 10833 | told 10766, struck 10810, hit 10818, recovery 10826; off 11224 | 0 L; off 11224 |
+| unarmed, 11,797 steps | 20261203 | 10628 | 10684 to 10777 | told 10727, struck 10771, cut at 10777; off 11168 | 0 L; off 11168 |
+
+- The rest is 93 ticks (1.55 s) on every ride; the hounds are born on the call's strike; 2 of them, base, no
+  copy; the most alive 2. AGREES with l.558.
+- A killed hound: 0 gems, 0 coins, 0 pickups, 0 chests, 0 gold, no experience said, the run's kills +1, the
+  event says helper and credit. 4 kills in the two armed rides. The control: a regular Gloam Hound killed at
+  tick 3729 (seed 20261202) and 3842 (seed 20261203) leaves 1 gem. AGREES with l.558 and l.41.
+- Removal: 540 ticks (9.0 s) after it stepped out, said `helperRemoved`, no kill. AGREES with l.41.
+- With the first-born killed in the rest, the other is let go on the next tick (the armed way, seed
+  20261202: `helperReleased` again at 10822; MEASURED in a probe at 5:10 PM MT, the test does not hold it).
+  The frame's own word: it "does not pass it on while that helper lives".
+- A NOTE FOR A RULING, no test (the keeper's row O2435): the rest holds one Cut-in only for a knight who
+  rides to the hound. The Cut-in is 44 + 16 + 27 ticks (0.72 + 0.26 + 0.45 s), its range 1.6 L; the hound
+  steps out 2 L or more from the knight and is let go 1 tick into the 93. A knight who circles her or stands
+  still: 0 Cut-ins told in 4 probe rides (5:06 to 5:08 PM MT, a probe file not kept). A knight who rides at
+  the hound: told 25 ticks after the release and the strike lands, its recovery cut by her next tell; or told
+  42 ticks after and cut 6 ticks into its strike. The frame ends a helper's tell or strike with the rest
+  (closeWindow) and cites l.41 "no reservation crosses the next lord tell" (the lords builder, 5:14 PM MT).
+  Whether a Cut-in that cannot end before her next tell may begin is not settled by l.41. Not mine to rule.
+
+### STATED or UNKNOWN
+
+- UNKNOWN: "Kills of helpers still count for weapons that act on a kill" beyond the run's kill count: no
+  weapon's effect on a kill was ridden. "neither can hide behind copies" (her body copies): not read.
+  "never ... block the rider's escape" (l.41): not read.
+- STATED: the entry places 2 L or more from the knight (`tests/sim/boss/lords/queen-cards.test.ts`, the
+  lords' units), not run here.
+- STATED (the keeper, 5:10 PM MT): ROW F (the Pounce Chain) is O2383; ROW G is O2434; ROW H is O2435.
+
+### PICKS (each of the test, none of a rule; each the easiest to undo)
+
+- The way of the ride (above). 30 levels given and the circle 1 L from her body's edge: ride-suite.ts's own.
+- He stands to a hound at the middle of its card's range (between its `minL` and `rangeL`): so the hound is
+  in range and not inside its least range. To undo: `STAND_L`.
+- The unarmed ride takes his weapons away from the tick the hounds step out: union-ride.ts's hand.
+- "G4 calls them once" is read on one fight a seed, with no Rise again in it.
+- "kills still count" is read as the run's kills (state.stats.kills) and the event's `credit`.
+- D2 is one place for both seeds (a place a seed would be two rows of one difference).
+
+### NOT RUN
+
+- The whole `npm test` (the lead's rule). The lords' folder's own tests.
+
+### NOT DONE, and why
+
+- The cure of D2: the lords builder's, after round B. The ruling of O2435: not mine.
+- Still parked: the lure and the runner's todos and any edit of a boss land file (after round B); the store
+  ride (asked of the capture builder, after round B); O1380 step 3; the Level Up cue (Brandon's).
+
 ## LAND-7 4: THE BOGGART'S TANTRUM AND THE COURTIER CAUGHT, RIDDEN ON THE REAL LOOP, EACH WITH ITS CONTROL (Dec 9, 2026; written 5:01 PM MT, the clock read)
 
 The lead's word of 4:42 PM MT (ld7d): "Land 7 is yours to build on without my word (rule 24). Say in one line
