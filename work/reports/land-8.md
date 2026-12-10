@@ -2,6 +2,79 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 7: `src/sim/boss/warlord-la8.ts`
+
+Written Dec 10, 2026, 10:12 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 6.
+385 mutants, 344 killed, 41 live.
+
+- THE FIRST SWEEP (MEASURED, alone, 9:10:43 to 9:52:31 AM MT) against `warlord-la8.test.ts`,
+  `warlord-la8-fields.test.ts` and `warlord-la8-live-mark.test.ts`: 277 killed (4 of them by the 120 s
+  limit: a mending loop of l.480 to l.484 that never ends), 108 lived. NOT RUN against the mutants:
+  `warlord-la8-place-ride.test.ts` (2 tests on the real loop).
+- WHY SO MANY LIVED: the old tests ride a square whose middle is the floor's origin, come in by the east
+  side alone, lay their marks on the south side alone, and try each line a hair to either side and never on
+  it. A sign turned on `- c.x`, on the half of a sum that is nought on an east side, or a `<=` made `<`,
+  changed nothing they saw.
+- TESTS ADDED, one new file, `tests/sim/boss/warlord-la8-edges.test.ts` (51 tests, limit 60,000 ms by name):
+  - the ring moved off the floor's origin and the fight begun on it anew, as the role begins it: the place
+    is the ring's middle (l.404 to l.407), the square opens across from the knight on each of the four
+    sides (l.245), he is in it or out of it a stride either side of each line (l.314);
+  - through each of the four open sides, three slanting strides of one tick: from beyond the end over the
+    line between its ends (through), from a hair outside near the far end to deep inside (through), over
+    the line beyond the end and in by the corner (not through) (l.321 to l.325);
+  - the lines themselves, on the origin where the test's sums are whole: the knight exactly on a side's
+    line is in the square (l.314), a straight stride exactly over the open side's end is through it
+    (l.326), a post exactly its clear length from the knight is not clear (l.275);
+  - a live mark on either end of a side that runs north to south holds it (l.222);
+  - every shape of a mark about the END of a side of a square off the origin, a place that is the middle
+    of nothing: ring, sector, capsule at four turns and of no length, box turned an eighth (l.182 to l.203);
+    and each shape's own rim through a place to the last digit (l.184, l.187, l.190, l.194, l.196, l.203);
+  - the seat's reader `standardFits` against a second reckoning of the test's own, by another road (the
+    turn of three points), for a long solid at ten turns, thirteen lengths off the middle, two radii and
+    both ways round, about a square off the origin (l.342 to l.359); a thick solid through the middle
+    (l.379); a wall and a round solid exactly the clear width away (l.410 to l.413, l.422).
+  The second reckoning and the source agree on every case tried (MEASURED): no fault of the source found.
+- THE RERUN of the 106 that lived (the two noughts of l.157 left out) against the new file alone
+  (MEASURED, alone, 10:05:30 to 10:10:35 AM MT): 67 more killed.
+- THE 41 THAT LIVE:
+  - 4 are a nought's sign (`+ 0` made `- 0`: l.157 twice, l.273, l.274).
+  - 29 give the SAME ANSWER:
+    - l.245 `d > 0`: a knight on the square's very middle makes every side's measure not a number, and a
+      sort whose measure is not a number keeps the order it was given, as the nought does;
+    - l.323 `out0 <= 0`: asked only of a knight who was not in the square, and one on the line and not in
+      the square is beyond its end, which the last line of the function refuses;
+    - l.325 the `+` between the two parts: one part is always nought (a side runs along an axis) and the
+      length is read without its sign;
+    - l.342, l.348, l.353, l.359: a spine that only touches the square is caught by its end on the square or
+      by the corner on the spine, with the same gap;
+    - l.421 twice: the quick no before the long sum; the long sum says the same;
+    - l.463, l.464 (two of four), l.465, l.467 (two of three): they bound the walk; a wider bound walks
+      farther and `fitsWith` is still the judge of every place;
+    - l.480 to l.484 (13) and l.488: the loops that mend a square root never turn, the root of a whole
+      number this small being exact; a key laid twice is one place.
+  - 8 are NOT HELD:
+    - l.408, four times `> inner` made `>=`: a corner exactly on the ring's inner line, an edge of a
+      rounding (the line is a root);
+    - l.464 twice and l.467 once, `half * half` made `half / half`: the same answer for the data's square
+      (its half is 1.5 L); they differ for a square under 2 L across, which no data set has;
+    - l.483 `first > 0` made `>= 0`: it tries the place one step west of the axis on the far row a ring
+      early; it changes the seat only on a field where the same place on the near row does not fit, that
+      one does, and a third of the same length that the walk meets between them fits too. No such field
+      is built here.
+- MEASURED at this tree, alone, 10:11:24 to 10:12:32 AM MT: `npx tsc --noEmit` exit 1 with 105 lines, 0 of
+  them outside tests/world/effects; the five warlord test files with tests/no-clock, tests/engine-math,
+  tests/tools/picks, tests/tools/picks-unnamed, tests/data/picks and tests/tools/skips, 11 files, 274 passed
+  (the new file again after a mend of two test signatures: 51 passed); `node tools/skips.mjs --check` PASS.
+- D8, THE SECOND NAME (the lead's word ld8z of 9:50 AM MT): `agent/land-8-d8-plain` =
+  3d15cc4db1876b7425dbf4f22926a1c793de16e8, one commit over e3dc1852: the two expected rows of
+  `tests/lands/la8/called-marks-ride.test.ts` plain, the row D8 out of `tests/tools/skips.list.ts`. RED
+  alone (MEASURED: 2 of the file's 4 fail); on a scratch join with the boss builder's 89d8363b, never
+  pushed, the file's 4 pass and the skips check passes (MEASURED 9:53 AM MT). It lands with his ONE head,
+  agent/boss-39 = 728676b205ee4c2dc0064d178acc1ee21a8d8b38 (STATED by his mail of 10:08 AM MT), and never
+  without it. This line (agent/land-8-door) keeps the two rows expected to fail until that head is on main.
+- NOT RUN: the whole npm test, a build, any stored ride. src/data/MANIFEST.json does not move. Free disk
+  4,983 MB.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 6: `src/sim/boss/breaker-la8.ts`
 
 Written Dec 10, 2026, 9:09 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 5.
