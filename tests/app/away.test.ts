@@ -14,7 +14,7 @@ import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
 import { frameStallPauseS } from '../../src/data/index';
 import { flagWords } from '../../src/ui/settings-rows';
-import { makeCore, quietField, SEED, windowOf } from './helpers';
+import { makeCore, quietField, SEED, windowOf, toDefeat } from './helpers';
 
 const SWITCH = 'pause_on_focus_loss';
 const [ON, OFF] = flagWords();
@@ -98,7 +98,7 @@ describe('the page goes out of sight', () => {
     core.step();
     expect(core.away()).toBeNull();
     expect(core.state()!.run.pause).not.toBeNull();
-    for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+    toDefeat(core);
     expect(core.state()!.run.end).not.toBeNull();
     const tick = core.state()!.run.gateTick;
     expect(core.away()).toBeNull();

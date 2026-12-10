@@ -3,50 +3,50 @@
   "windows": {
     "wide": {
       "shown": 27020372,
-      "ride": 5763092
+      "ride": 5763096
     },
     "ipad": {
       "shown": 27849812,
-      "ride": 9441300
+      "ride": 9441304
     },
     "phoneUpright": {
       "shown": 10343496,
-      "ride": 8896520
+      "ride": 8896524
     },
     "phoneSideways": {
       "shown": 27841608,
-      "ride": 8241160
+      "ride": 8241164
     }
   },
   "played_what": "What a ride begun after the menus were shown holds beside its land's own sheets, in bytes, at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), by judged window: `beside`, the moment of that count (`at`) and the canvas's size in px. The canvas's own buffers are the browser's and are NOT in the count. Made by the same command; never edited by hand. pipeline/PICTURE-MEMORY.tsv prints it as a row and judges the window ipad with the heaviest land against the tripwire of 290 MB; it moves no sum and no peak.",
   "played": {
     "wide": {
-      "beside": 109860272,
-      "at": "end_run_confirm/end_run_confirm",
+      "beside": 116754596,
+      "at": "pause/pause_build",
       "canvas": {
         "width": 1920,
         "height": 1080
       }
     },
     "ipad": {
-      "beside": 118781352,
-      "at": "end_run_confirm/end_run_confirm",
+      "beside": 124991644,
+      "at": "chest/chest_open",
       "canvas": {
         "width": 2048,
         "height": 1536
       }
     },
     "phoneUpright": {
-      "beside": 123655596,
-      "at": "leave_prompt/leave_prompt",
+      "beside": 124807328,
+      "at": "chest/chest_lands",
       "canvas": {
         "width": 1179,
         "height": 2556
       }
     },
     "phoneSideways": {
-      "beside": 120739236,
-      "at": "end_run_confirm/end_run_confirm",
+      "beside": 125376664,
+      "at": "pause/pause_build",
       "canvas": {
         "width": 2556,
         "height": 1179

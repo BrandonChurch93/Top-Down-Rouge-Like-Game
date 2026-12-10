@@ -1,0 +1,122 @@
+// freePlace and freePlaceAlong beside a solid laid for a time (Contract 3, S1: field.raise; a Sand Ridge,
+// game-plan/ENEMIES-behaviours.md l.561, which asks of a ridge "at least one route around a tip" and so lets
+// its other side stand nearer a wall or a solid than a thing's own width and the pad).
+//  (1) freePlace on a walled map: a thing pushed out of a raised solid that stands beside a wall is still
+//      whole inside the walls (game-plan/BALANCE-build.md l.132, "Breakables exist only while legal on
+//      playable floor"; game-plan/BALANCE-feel.md l.398, "strictly inside the map walls"; the field's own word
+//      at freePlace: "On a walled map the thing is first held whole inside the walls ... the loop holds that
+//      too"). The level's own solids stand prop_min_gap_L from a wall (l.324), so none of them asks this.
+//  (2) freePlaceAlong: where the way out of one solid ends in the pad of the next, the place given is free of
+//      both, whichever of the two the field lists first (src/sim/contract/modules.ts, FieldModule.
+//      freePlaceAlong: "a place it gives is one freePlace leaves as it is. It reads the laid solids and the
+//      live barriers within one cell's side of `pos`").
+// Found by the sweep of Dec 9, 2026: with the hold after the push taken out of freePlace, with freePlaceAlong
+// reading no farther than the thing's own pad, and with its loop cut to one pass, every test was green.
+// No number of the game is typed: every length is a setting's, a sum of settings or the level's own bound.
+import { describe, expect, it, vi } from 'vitest';
+import { planTable, settingNumber } from '../../../src/data/index';
+import { levelId, solidGap } from '../../../src/sim/contract/index';
+import type { Bounds, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
+import { field } from '../../../src/sim/field/index';
+import { OPEN_FIELD } from '../../../src/sim/field/maps';
+import { freePlace, freePlaceAlong, solidsNear, wayClear } from '../../../src/sim/field/solids';
+import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+import { fieldFixture } from './helpers';
+import type { FieldFixture } from './helpers';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
+
+const TWO = 1 + 1;
+/** The raised solid's radius: a small prop's. */
+const R = settingNumber('prop_small_radius_L');
+/** The radii of the things placed: a gem's (none), a breakable's, the knight's, an elite's. */
+const RADII = [0, R, settingNumber('rider_body_radius_L'), settingNumber('enemy_elite_body_radius_L')];
+const WIDEST = Math.max(...RADII);
+/** A hair of a length: what the arithmetic of a place may be off by. */
+const hair = (size: number): number => Math.sqrt(Number.EPSILON) * Math.max(1, Math.abs(size));
+const never = Number.MAX_SAFE_INTEGER;
+const circle = (at: Vec): SolidShape => ({ kind: 'circle', x: at.x, y: at.y, r: R });
+const raise = (f: FieldFixture, at: Vec): number => field.raise(f.state, f.ctx, { shape: circle(at), until: never, owner: 'enemies' });
+const ofEdge = (s: Solid): boolean => s.class === 'wall' || s.class === 'gate';
+
+/** The land whose levels are asked. */
+const LAND = 1;
+/** The plan's levels and their map shapes (GAME-PLAN-systems.md, How the ten levels differ). */
+const SHAPE_OF: ReadonlyMap<number, string> = ((): Map<number, string> => {
+  const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'))!;
+  return new Map(table.rows.map((row) => [Number(row[table.header.indexOf('Level')]), row[table.header.indexOf('Map shape')] as string]));
+})();
+const WALLED = [...SHAPE_OF.keys()].filter((l) => SHAPE_OF.get(l) !== OPEN_FIELD);
+
+describe('freePlace beside a wall, under a solid laid for a time (BALANCE-build.md l.132; BALANCE-feel.md l.398)', () => {
+  it('the land asked holds walled levels', () => {
+    expect(WALLED.length).toBeGreaterThan(0);
+  });
+
+  for (const level of WALLED) {
+    it(`level ${level} (${SHAPE_OF.get(level)}): at each wall along x, a thing of each radius pushed out of the raised solid toward the wall is given back whole inside the walls, and from its far side it goes clear of it`, () => {
+      const f = fieldFixture({ level: levelId({ land: LAND, level }) }, {}, BED_SEEDS[0]);
+      const b = f.state.field.bounds as Bounds;
+      const clear = wayClear(f.ctx);
+      // The ground between the raised solid's edge and the wall's face: half the pad, less than any thing's pad.
+      const ground = clear / TWO;
+      const sides = [{ face: b.y0, way: -1 }, { face: b.y1, way: 1 }].filter((s): s is { face: number; way: number } => s.face !== null);
+      expect(sides).toHaveLength(TWO);
+      for (const side of sides) {
+        const y = side.face - side.way * (ground + R);
+        // A place along the wall with no solid of the level itself within the widest thing's whole way out.
+        const wide = (R + WIDEST + clear) * TWO;
+        let x = 0;
+        while (solidsNear(f.state, f.ctx, { x, y }, wide).some((s) => !ofEdge(s))) x += wide;
+        const at = { x, y };
+        raise(f, at);
+        for (const radius of RADII) {
+          // The bed: with no wall the push would end past where the thing may lie.
+          expect(ground, `radius ${radius}: the bed`).toBeLessThan(clear + radius + radius);
+          const to = freePlace(f.state, f.ctx, { x: at.x, y: at.y + side.way * hair(at.y) }, radius);
+          expect((side.face - to.y) * side.way, `radius ${radius} at the wall ${side.face}: given ${to.x}, ${to.y}`).toBeGreaterThanOrEqual(radius - hair(side.face));
+          if (b.x0 !== null && b.x1 !== null) {
+            expect(to.x - radius).toBeGreaterThanOrEqual(b.x0 - hair(b.x0));
+            expect(to.x + radius).toBeLessThanOrEqual(b.x1 + hair(b.x1));
+          }
+          // From its far side the thing goes out away from the wall, clear of the solid by the pad.
+          const away = freePlace(f.state, f.ctx, { x: at.x, y: at.y - side.way * hair(at.y) }, radius);
+          expect(solidGap(circle(at), away.x, away.y, radius)).toBeGreaterThanOrEqual(clear - hair(clear));
+          expect((side.face - away.y) * side.way).toBeGreaterThan(ground + R);
+        }
+      }
+    });
+  }
+});
+
+describe('freePlaceAlong where the way out of one solid ends in the pad of the next (Contract 3B, FieldModule.freePlaceAlong)', () => {
+  for (const farFirst of [false, true]) {
+    for (const radius of RADII) {
+      it(`a thing of radius ${radius} under the near one, the ${farFirst ? 'far' : 'near'} one raised first: the place given is free of both, lies on the way, and freePlace leaves it as it is`, () => {
+        const f = fieldFixture();
+        const clear = wayClear(f.ctx);
+        const rho = radius + clear;
+        // A place of the open field with no solid of the level within the whole of what is asked.
+        const wide = (R + rho) * TWO * TWO;
+        const at = freePlace(f.state, f.ctx, { x: f.state.view.w, y: 0 }, wide);
+        expect(solidsNear(f.state, f.ctx, at, wide)).toEqual([]);
+        // The far one: past the thing's own pad from where it lies, and nearer than the two pads together.
+        const apart = ((R + rho) * (TWO + 1)) / TWO;
+        const far = { x: at.x + apart, y: at.y };
+        for (const p of farFirst ? [far, at] : [at, far]) raise(f, p);
+        const pos = { x: at.x + hair(at.x), y: at.y };
+        // The bed: the far one is not within the thing's own pad of where it lies, and the near one's way out ends in the far one's pad.
+        expect(solidGap(circle(far), pos.x, pos.y, 0)).toBeGreaterThan(rho);
+        expect(solidGap(circle(far), at.x + R + rho, at.y, rho)).toBeLessThan(0);
+        const to = freePlaceAlong(f.state, f.ctx, pos, radius, 1, 0);
+        expect(to.y).toBe(pos.y);
+        expect(to.x).toBeGreaterThan(pos.x);
+        for (const p of [at, far]) expect(solidGap(circle(p), to.x, to.y, radius), `given ${to.x}, ${to.y}`).toBeGreaterThanOrEqual(clear - hair(clear));
+        const kept = freePlace(f.state, f.ctx, to, radius);
+        expect(Math.abs(kept.x - to.x) + Math.abs(kept.y - to.y)).toBeLessThanOrEqual(hair(to.x));
+      });
+    }
+  }
+});

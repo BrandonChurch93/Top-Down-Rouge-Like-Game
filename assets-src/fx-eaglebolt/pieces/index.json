@@ -1,0 +1,50 @@
+{
+ "made": "fx-eaglebolt/cut.py; one take (RECIPE.md)",
+ "sheet": "original/t1_eagle_bolt.png",
+ "sha256": "b304add62d5910a36ca4b9afb6f95f6bfba7ffd4a0fdc49ed2eb5a1b0327c1c2",
+ "sheetPx": [
+  1774,
+  887
+ ],
+ "strikeBox": [
+  962,
+  152,
+  1681,
+  777
+ ],
+ "strikeRadiusPainted": 219,
+ "level": 0.5,
+ "strikeFrame": [
+  719,
+  625
+ ],
+ "strikeAnchorPx": [
+  359.5,
+  312.5
+ ],
+ "boltBox": [
+  295,
+  0,
+  702,
+  862
+ ],
+ "boltRadii": 1.6,
+ "boltScaled": 0.406497,
+ "boltFrame": [
+  165,
+  350
+ ],
+ "boltAnchorPx": [
+  74.0,
+  350.0
+ ],
+ "boltRunsOffTheSheet": true,
+ "topRowsThinned": 70,
+ "partRadiusPx": 219,
+ "colour": "0x7a17ff",
+ "colourPx": 155021,
+ "files": {
+  "bolt": "70dd92ce0ff006cbef9560bb58a5d99f3e136c057ad368c9010defe6d4358d16",
+  "strike": "fe3fef1bcf387d5aac701e385ea461224546b9630d85b5de09483767815e437c"
+ }
+}

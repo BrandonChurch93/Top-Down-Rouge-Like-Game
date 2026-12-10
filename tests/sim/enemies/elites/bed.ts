@@ -104,6 +104,14 @@ export function walkerOf(land: string): string {
 export const rulesOf = (cards: readonly Card[]): string[] => [...cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), ...(cards.some((c) => c.ridge) ? [RIDGE_RULE] : [])];
 
 /**
+ * The names under which the module rests a site for a hand's cards (../../../../src/sim/enemies/landrule.ts
+ * restSite, the mark's `attack`): the land's rules above, and an elite's own patch that is no rule of the land,
+ * by its own name (the Elder Briar Witch's Hex-Cross Root Glyph: D6 of Land 2, the keeper's row O2392; the hand
+ * lays the rest itself where it lays the glyph, ENEMIES-elites.md l.143, "obeying `LandRule.SiteRest`").
+ */
+export const restsOf = (cards: readonly Card[]): string[] => [...rulesOf(cards), ...cards.filter((c) => c.patch && !c.patch.rule).map((c) => c.patch!.of)];
+
+/**
  * CONTRACT 3, E15 (src/sim/contract/types.ts, EnemyAct), asked on every tick of every bed: the body's `act`
  * reads as the module's keys do. Between cards it holds none; in a card its state is the key's, its `until`
  * the key's (the shifted one on a held tick), its `card` the heading of the card under way, its `dir` a unit
@@ -509,8 +517,11 @@ export function start(bed: EliteBed, heading: string): number {
 export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   // The tell's first tick is the tick the card began on: `start` stepped it.
   const seen: Seen = { laid: [], stages: { [bed.keys().st]: 1 }, end: -1, stood: { ...bed.e.pos } };
+  // The module's mark of a site at rest (`own.rest`; the glyph's, laid by the hand through restSite) is no mark
+  // of the cast: it shows nothing, and the ride neither notes it nor waits for it.
   const note = (): void => {
     for (const h of bed.hazards()) {
+      if (h.own['rest'] === true) continue;
       const known = seen.laid.find((l) => l.id === h.id);
       // A held tick moves a hazard's two ticks: the last the list showed is kept.
       if (known) {
@@ -525,7 +536,7 @@ export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   const bag = bed.bag();
   // A bound of the test, not of the game: no card runs as long as the elite's two cooldowns together.
   const most = bed.cards.reduce((sum, c) => sum + c.cooldown, 0);
-  for (let i = 0; i < most && (seen.end < 0 || bed.hazards().some((h) => h.own['form'] !== 'zone') || bag.later.length > 0); i++) {
+  for (let i = 0; i < most && (seen.end < 0 || bed.hazards().some((h) => h.own['form'] !== 'zone' && h.own['rest'] !== true) || bag.later.length > 0); i++) {
     bed.step(1, () => {
       note();
       if (seen.end < 0) {
@@ -661,7 +672,11 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   if (card.stays === 0) expect(bed.bag().cds[at]).toBe(seen.end + card.cooldown);
   // Nothing of the cast lies on. A planted zone's own circle does, for the zone's time and no longer: one
   // hazard while the bag holds a zone, none without one, and it hurts nobody.
-  const lies = bed.hazards().filter((h) => h.phase !== 'spent');
+  // The rest of an own patch's site (the module's mark, `own.rest`; the Witch's glyph, `restsOf` above) lies on
+  // for its rest: no mark of the cast, it shows nothing and hurts nobody, and it is of a patch the card lays.
+  const rests = bed.hazards().filter((h) => h.phase !== 'spent' && h.own['rest'] === true);
+  for (const h of rests) expect([h.attack, h.effect, h.raw, h.mark], 'a rest is the card\'s own patch\'s, shows nothing, hurts nobody').toEqual([card.patch?.of, 'none', 0, undefined]);
+  const lies = bed.hazards().filter((h) => h.phase !== 'spent' && h.own['rest'] !== true);
   const zones = lies.filter((h) => h.own['form'] === 'zone');
   expect(lies.length - zones.length).toBe(0);
   expect(zones.map((h) => h.id)).toEqual(bed.bag().zone ? [bed.bag().zone!.hz] : []);

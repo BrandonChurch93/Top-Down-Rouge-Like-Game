@@ -1,0 +1,6890 @@
+{
+ "what": "the light begun at the wing: the Holy line's sweep as built beside one offer by paint alone; nothing built",
+ "main": "c367cc51",
+ "under": "57d67d2e",
+ "picks": {
+  "SEEN": 10,
+  "WING_SEEN": 24,
+  "stepsShown": [
+   0,
+   4,
+   11,
+   20
+  ]
+ },
+ "theBeat": {
+  "steps": 42,
+  "spreadFrom": 11,
+  "closingFrom": 32,
+  "stage": 2
+ },
+ "theSweepsTicks": {
+  "R": 524,
+  "L": 876
+ },
+ "standing": "halted 10 ticks before the sweep",
+ "thePlume": {
+  "frame": "fx-greatsword/cut-110-2",
+  "px": [
+   135,
+   228
+  ],
+  "theLongLineOfItsPaintAsSharesOfTheFrame": [
+   [
+    0.285,
+    0.003
+   ],
+   [
+    0.787,
+    1.016
+   ]
+  ],
+  "thePicksOfWingsTs": [
+   [
+    0.378,
+    0.083
+   ],
+   [
+    0.785,
+    0.961
+   ]
+  ],
+  "pxOfTheFrameFromEachPickToThatLine": [
+   6.9,
+   3.3
+  ]
+ },
+ "theHorse": {
+  "frame": "mount-destrier/horse-gallop-1",
+  "wL": 1.017804
+ },
+ "theOffersReachAsAShareOfTheHorse": 0.92,
+ "rides": {
+  "d_wide_R_g": {
+   "theSweepsTick": 524,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 524,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      585
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 3498,
+      "offerAndTwin": 1074,
+      "builtAndOffer": 4302
+     },
+     "wingPx": 899,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -20.5,
+      -37.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.3,
+      -5.9
+     ],
+     "offer": {
+      "lightPx": 737,
+      "strongestStepOf255": 167,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 47.8,
+      "farthestLightFromHisPointPx": 84.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -13.8,
+       12.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       35.0,
+       101.1,
+       78.9
+      ]
+     },
+     "built": {
+      "lightPx": 2508,
+      "strongestStepOf255": 200,
+      "pxOfFloorBetweenTheLightAndTheWing": 11,
+      "farthestLightFromTheDrawnWingsMiddlePx": 139.7,
+      "farthestLightFromHisPointPx": 96.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       30.6,
+       93.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       90.9,
+       33.2,
+       90.7
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 528,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      585
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12281,
+      "offerAndTwin": 3798,
+      "builtAndOffer": 15731
+     },
+     "wingPx": 897,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -20.5,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.3,
+      -0.2
+     ],
+     "offer": {
+      "lightPx": 2827,
+      "strongestStepOf255": 186,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 86.3,
+      "farthestLightFromHisPointPx": 134.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -19.2,
+       31.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       123.3,
+       96.2,
+       63.1
+      ]
+     },
+     "built": {
+      "lightPx": 8976,
+      "strongestStepOf255": 207,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.1,
+      "farthestLightFromHisPointPx": 174.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       26.8,
+       87.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       70.0,
+       79.3,
+       98.1
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 532,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      585
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12108,
+      "offerAndTwin": 6392,
+      "builtAndOffer": 17892
+     },
+     "wingPx": 906,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -20.5,
+      -47.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.4,
+      3.0
+     ],
+     "offer": {
+      "lightPx": 4433,
+      "strongestStepOf255": 183,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.0,
+      "farthestLightFromHisPointPx": 149.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -28.3,
+       25.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       122.3,
+       86.7,
+       59.5
+      ]
+     },
+     "built": {
+      "lightPx": 7839,
+      "strongestStepOf255": 144,
+      "pxOfFloorBetweenTheLightAndTheWing": 13,
+      "farthestLightFromTheDrawnWingsMiddlePx": 222.8,
+      "farthestLightFromHisPointPx": 174.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       25.0,
+       90.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       48.2,
+       48.3,
+       63.6
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 535,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12021,
+      "offerAndTwin": 6687,
+      "builtAndOffer": 18093
+     },
+     "wingPx": 1101,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -42.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.6,
+      -0.7
+     ],
+     "offer": {
+      "lightPx": 4617,
+      "strongestStepOf255": 184,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 100.6,
+      "farthestLightFromHisPointPx": 150.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -26.3,
+       21.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       80.6,
+       87.7,
+       56.2
+      ]
+     },
+     "built": {
+      "lightPx": 7663,
+      "strongestStepOf255": 165,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 219.5,
+      "farthestLightFromHisPointPx": 174.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       29.2,
+       87.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       35.4,
+       46.8,
+       57.4
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 540,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 11684,
+      "offerAndTwin": 6256,
+      "builtAndOffer": 17619
+     },
+     "wingPx": 1102,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.5,
+      -0.0
+     ],
+     "offer": {
+      "lightPx": 4172,
+      "strongestStepOf255": 152,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.7,
+      "farthestLightFromHisPointPx": 149.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -26.4,
+       26.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       74.3,
+       79.2,
+       51.1
+      ]
+     },
+     "built": {
+      "lightPx": 7218,
+      "strongestStepOf255": 125,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 217.9,
+      "farthestLightFromHisPointPx": 172.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       27.9,
+       88.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       22.8,
+       38.4,
+       44.8
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 544,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 11447,
+      "offerAndTwin": 5826,
+      "builtAndOffer": 17045
+     },
+     "wingPx": 1103,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.5,
+      -0.3
+     ],
+     "offer": {
+      "lightPx": 3718,
+      "strongestStepOf255": 158,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.0,
+      "farthestLightFromHisPointPx": 148.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -27.3,
+       24.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       53.7,
+       63.8,
+       42.6
+      ]
+     },
+     "built": {
+      "lightPx": 6728,
+      "strongestStepOf255": 90,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 217.0,
+      "farthestLightFromHisPointPx": 172.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       26.2,
+       84.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       15.8,
+       30.8,
+       34.1
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 556,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      583
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 892,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -21.0,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -88.8,
+      -9.5
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "d_wide_R_s": {
+   "theSweepsTick": 524,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 524,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      958,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 2999,
+      "offerAndTwin": 872,
+      "builtAndOffer": 3856
+     },
+     "wingPx": 768,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -15.5,
+      -49.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -10.1,
+      5.8
+     ],
+     "offer": {
+      "lightPx": 531,
+      "strongestStepOf255": 182,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 60.2,
+      "farthestLightFromHisPointPx": 49.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -14.4,
+       34.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       67.8,
+       89.0,
+       64.2
+      ]
+     },
+     "built": {
+      "lightPx": 2235,
+      "strongestStepOf255": 190,
+      "pxOfFloorBetweenTheLightAndTheWing": 39,
+      "farthestLightFromTheDrawnWingsMiddlePx": 147.2,
+      "farthestLightFromHisPointPx": 96.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       40.9,
+       118.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       0.0,
+       11.9,
+       90.1
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 528,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      958,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12891,
+      "offerAndTwin": 4337,
+      "builtAndOffer": 16124
+     },
+     "wingPx": 759,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -14.5,
+      -49.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -10.4,
+      6.0
+     ],
+     "offer": {
+      "lightPx": 2960,
+      "strongestStepOf255": 172,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 91.2,
+      "farthestLightFromHisPointPx": 133.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -29.0,
+       17.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       101.1,
+       83.7,
+       65.7
+      ]
+     },
+     "built": {
+      "lightPx": 9995,
+      "strongestStepOf255": 215,
+      "pxOfFloorBetweenTheLightAndTheWing": 37,
+      "farthestLightFromTheDrawnWingsMiddlePx": 226.2,
+      "farthestLightFromHisPointPx": 174.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       22.7,
+       75.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       99.9,
+       84.6,
+       95.7
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 532,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      959,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12578,
+      "offerAndTwin": 7230,
+      "builtAndOffer": 18292
+     },
+     "wingPx": 764,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -15.5,
+      -49.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -9.9,
+      5.8
+     ],
+     "offer": {
+      "lightPx": 5270,
+      "strongestStepOf255": 174,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 106.1,
+      "farthestLightFromHisPointPx": 148.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.6,
+       17.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       102.3,
+       87.5,
+       65.6
+      ]
+     },
+     "built": {
+      "lightPx": 8730,
+      "strongestStepOf255": 141,
+      "pxOfFloorBetweenTheLightAndTheWing": 38,
+      "farthestLightFromTheDrawnWingsMiddlePx": 225.2,
+      "farthestLightFromHisPointPx": 174.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       23.1,
+       74.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       58.8,
+       55.1,
+       61.2
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 535,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      959,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12440,
+      "offerAndTwin": 7322,
+      "builtAndOffer": 18273
+     },
+     "wingPx": 1091,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -19.0,
+      -45.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -6.1,
+      1.1
+     ],
+     "offer": {
+      "lightPx": 5357,
+      "strongestStepOf255": 171,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.4,
+      "farthestLightFromHisPointPx": 150.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -30.7,
+       13.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       100.6,
+       81.6,
+       64.2
+      ]
+     },
+     "built": {
+      "lightPx": 8483,
+      "strongestStepOf255": 135,
+      "pxOfFloorBetweenTheLightAndTheWing": 39,
+      "farthestLightFromTheDrawnWingsMiddlePx": 222.2,
+      "farthestLightFromHisPointPx": 173.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       27.1,
+       70.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       51.2,
+       50.3,
+       55.4
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 540,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      959,
+      583
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12010,
+      "offerAndTwin": 7003,
+      "builtAndOffer": 17676
+     },
+     "wingPx": 1127,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -22.5,
+      -36.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -2.2,
+      -6.5
+     ],
+     "offer": {
+      "lightPx": 4948,
+      "strongestStepOf255": 165,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 106.2,
+      "farthestLightFromHisPointPx": 148.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -27.2,
+       7.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       77.9,
+       63.6,
+       53.7
+      ]
+     },
+     "built": {
+      "lightPx": 7912,
+      "strongestStepOf255": 118,
+      "pxOfFloorBetweenTheLightAndTheWing": 46,
+      "farthestLightFromTheDrawnWingsMiddlePx": 215.6,
+      "farthestLightFromHisPointPx": 173.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       31.4,
+       63.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       32.3,
+       40.5,
+       43.9
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 544,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      583
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 11692,
+      "offerAndTwin": 6799,
+      "builtAndOffer": 17264
+     },
+     "wingPx": 1128,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -23.5,
+      -37.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -2.1,
+      -6.1
+     ],
+     "offer": {
+      "lightPx": 4623,
+      "strongestStepOf255": 139,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 105.8,
+      "farthestLightFromHisPointPx": 149.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -26.4,
+       8.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       69.8,
+       49.4,
+       42.8
+      ]
+     },
+     "built": {
+      "lightPx": 7262,
+      "strongestStepOf255": 86,
+      "pxOfFloorBetweenTheLightAndTheWing": 47,
+      "farthestLightFromTheDrawnWingsMiddlePx": 216.1,
+      "farthestLightFromHisPointPx": 173.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       31.7,
+       63.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       25.3,
+       31.9,
+       33.8
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 556,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      583
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 871,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -18.0,
+      -42.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -7.3,
+      -1.2
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "d_wide_L_g": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      965,
+      587
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 4287,
+      "offerAndTwin": 1076,
+      "builtAndOffer": 5114
+     },
+     "wingPx": 913,
+     "theDrawnWingsMiddleFromHisPoint": [
+      20.5,
+      -48.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.4,
+      4.2
+     ],
+     "offer": {
+      "lightPx": 502,
+      "strongestStepOf255": 168,
+      "pxOfFloorBetweenTheLightAndTheWing": 1,
+      "farthestLightFromTheDrawnWingsMiddlePx": 54.6,
+      "farthestLightFromHisPointPx": 81.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       1.1,
+       27.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       94.3,
+       70.1,
+       43.2
+      ]
+     },
+     "built": {
+      "lightPx": 3109,
+      "strongestStepOf255": 197,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 148.5,
+      "farthestLightFromHisPointPx": 96.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -39.8,
+       73.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       89.4,
+       60.8,
+       90.2
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      965,
+      587
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 14051,
+      "offerAndTwin": 4439,
+      "builtAndOffer": 16889
+     },
+     "wingPx": 922,
+     "theDrawnWingsMiddleFromHisPoint": [
+      20.5,
+      -47.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.2,
+      3.9
+     ],
+     "offer": {
+      "lightPx": 2933,
+      "strongestStepOf255": 169,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 86.4,
+      "farthestLightFromHisPointPx": 130.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       13.3,
+       22.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       120.3,
+       72.4,
+       68.3
+      ]
+     },
+     "built": {
+      "lightPx": 10746,
+      "strongestStepOf255": 218,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 224.0,
+      "farthestLightFromHisPointPx": 175.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.8,
+       63.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       76.2,
+       86.2,
+       99.8
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      587
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13765,
+      "offerAndTwin": 6928,
+      "builtAndOffer": 18176
+     },
+     "wingPx": 899,
+     "theDrawnWingsMiddleFromHisPoint": [
+      21.5,
+      -37.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.1,
+      -5.9
+     ],
+     "offer": {
+      "lightPx": 5076,
+      "strongestStepOf255": 186,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 105.5,
+      "farthestLightFromHisPointPx": 144.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       14.2,
+       18.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       105.1,
+       69.9,
+       62.4
+      ]
+     },
+     "built": {
+      "lightPx": 9412,
+      "strongestStepOf255": 165,
+      "pxOfFloorBetweenTheLightAndTheWing": 12,
+      "farthestLightFromTheDrawnWingsMiddlePx": 215.0,
+      "farthestLightFromHisPointPx": 173.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -34.4,
+       52.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       38.4,
+       56.8,
+       65.7
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      587
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13885,
+      "offerAndTwin": 7213,
+      "builtAndOffer": 18421
+     },
+     "wingPx": 1100,
+     "theDrawnWingsMiddleFromHisPoint": [
+      26.0,
+      -40.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.6,
+      -3.2
+     ],
+     "offer": {
+      "lightPx": 5058,
+      "strongestStepOf255": 169,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 101.5,
+      "farthestLightFromHisPointPx": 145.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       16.1,
+       19.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       106.3,
+       65.0,
+       61.1
+      ]
+     },
+     "built": {
+      "lightPx": 9352,
+      "strongestStepOf255": 157,
+      "pxOfFloorBetweenTheLightAndTheWing": 3,
+      "farthestLightFromTheDrawnWingsMiddlePx": 219.3,
+      "farthestLightFromHisPointPx": 173.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -37.7,
+       53.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       38.7,
+       51.3,
+       58.8
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      588
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13784,
+      "offerAndTwin": 6976,
+      "builtAndOffer": 18083
+     },
+     "wingPx": 1116,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.5,
+      -43.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.3,
+      -0.5
+     ],
+     "offer": {
+      "lightPx": 4602,
+      "strongestStepOf255": 156,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.9,
+      "farthestLightFromHisPointPx": 144.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       15.1,
+       19.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       93.5,
+       57.3,
+       51.9
+      ]
+     },
+     "built": {
+      "lightPx": 9053,
+      "strongestStepOf255": 118,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 220.3,
+      "farthestLightFromHisPointPx": 173.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -35.5,
+       53.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       30.7,
+       40.7,
+       45.5
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      588
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13936,
+      "offerAndTwin": 7444,
+      "builtAndOffer": 18478
+     },
+     "wingPx": 1090,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.5,
+      -43.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.5,
+      -0.3
+     ],
+     "offer": {
+      "lightPx": 4816,
+      "strongestStepOf255": 163,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.6,
+      "farthestLightFromHisPointPx": 143.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       13.1,
+       20.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       77.9,
+       49.1,
+       45.2
+      ]
+     },
+     "built": {
+      "lightPx": 8661,
+      "strongestStepOf255": 90,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 218.8,
+      "farthestLightFromHisPointPx": 172.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.1,
+       50.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       24.2,
+       32.2,
+       34.5
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      963,
+      588
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 901,
+     "theDrawnWingsMiddleFromHisPoint": [
+      21.0,
+      -37.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      45.6,
+      68.8
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "d_wide_L_s": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      962,
+      585
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 3259,
+      "offerAndTwin": 878,
+      "builtAndOffer": 4112
+     },
+     "wingPx": 860,
+     "theDrawnWingsMiddleFromHisPoint": [
+      18.5,
+      -43.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.0,
+      -0.9
+     ],
+     "offer": {
+      "lightPx": 547,
+      "strongestStepOf255": 173,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 49.7,
+      "farthestLightFromHisPointPx": 88.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -0.6,
+       27.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       76.7,
+       97.0,
+       43.3
+      ]
+     },
+     "built": {
+      "lightPx": 2344,
+      "strongestStepOf255": 199,
+      "pxOfFloorBetweenTheLightAndTheWing": 13,
+      "farthestLightFromTheDrawnWingsMiddlePx": 142.5,
+      "farthestLightFromHisPointPx": 96.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -54.3,
+       98.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       14.3,
+       43.5,
+       91.2
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      962,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13160,
+      "offerAndTwin": 3791,
+      "builtAndOffer": 15739
+     },
+     "wingPx": 794,
+     "theDrawnWingsMiddleFromHisPoint": [
+      14.5,
+      -49.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      10.3,
+      5.7
+     ],
+     "offer": {
+      "lightPx": 2456,
+      "strongestStepOf255": 180,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 89.0,
+      "farthestLightFromHisPointPx": 132.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       19.0,
+       25.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       113.3,
+       80.8,
+       59.9
+      ]
+     },
+     "built": {
+      "lightPx": 10131,
+      "strongestStepOf255": 219,
+      "pxOfFloorBetweenTheLightAndTheWing": 12,
+      "farthestLightFromTheDrawnWingsMiddlePx": 224.4,
+      "farthestLightFromHisPointPx": 175.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -29.8,
+       69.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       95.5,
+       86.4,
+       99.4
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      961,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12806,
+      "offerAndTwin": 6290,
+      "builtAndOffer": 17333
+     },
+     "wingPx": 769,
+     "theDrawnWingsMiddleFromHisPoint": [
+      14.5,
+      -49.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      10.8,
+      5.9
+     ],
+     "offer": {
+      "lightPx": 4207,
+      "strongestStepOf255": 179,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 104.3,
+      "farthestLightFromHisPointPx": 147.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       25.7,
+       27.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       124.5,
+       70.4,
+       61.6
+      ]
+     },
+     "built": {
+      "lightPx": 8891,
+      "strongestStepOf255": 142,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 223.5,
+      "farthestLightFromHisPointPx": 173.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -28.7,
+       69.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       54.0,
+       56.2,
+       63.5
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      961,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12911,
+      "offerAndTwin": 6593,
+      "builtAndOffer": 17513
+     },
+     "wingPx": 1079,
+     "theDrawnWingsMiddleFromHisPoint": [
+      19.0,
+      -45.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      6.0,
+      1.2
+     ],
+     "offer": {
+      "lightPx": 4603,
+      "strongestStepOf255": 167,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 104.7,
+      "farthestLightFromHisPointPx": 149.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       23.8,
+       20.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       114.2,
+       66.8,
+       62.6
+      ]
+     },
+     "built": {
+      "lightPx": 8907,
+      "strongestStepOf255": 140,
+      "pxOfFloorBetweenTheLightAndTheWing": 7,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.1,
+      "farthestLightFromHisPointPx": 173.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.1,
+       61.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       46.5,
+       51.2,
+       57.2
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      961,
+      584
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12583,
+      "offerAndTwin": 6436,
+      "builtAndOffer": 17061
+     },
+     "wingPx": 1084,
+     "theDrawnWingsMiddleFromHisPoint": [
+      19.0,
+      -45.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.7,
+      1.0
+     ],
+     "offer": {
+      "lightPx": 4308,
+      "strongestStepOf255": 167,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.9,
+      "farthestLightFromHisPointPx": 148.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       23.4,
+       19.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       104.9,
+       57.5,
+       52.4
+      ]
+     },
+     "built": {
+      "lightPx": 8388,
+      "strongestStepOf255": 122,
+      "pxOfFloorBetweenTheLightAndTheWing": 7,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.1,
+      "farthestLightFromHisPointPx": 173.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.1,
+       61.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       36.1,
+       40.6,
+       44.6
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      583
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12297,
+      "offerAndTwin": 6307,
+      "builtAndOffer": 16722
+     },
+     "wingPx": 1086,
+     "theDrawnWingsMiddleFromHisPoint": [
+      20.0,
+      -45.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.6,
+      1.9
+     ],
+     "offer": {
+      "lightPx": 4001,
+      "strongestStepOf255": 150,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 102.5,
+      "farthestLightFromHisPointPx": 147.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       22.8,
+       20.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       91.9,
+       47.7,
+       42.3
+      ]
+     },
+     "built": {
+      "lightPx": 7741,
+      "strongestStepOf255": 91,
+      "pxOfFloorBetweenTheLightAndTheWing": 40,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.9,
+      "farthestLightFromHisPointPx": 173.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -30.7,
+       61.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       28.2,
+       32.1,
+       34.1
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      583
+     ],
+     "lastHitAtTick": null,
+     "hp": [
+      100,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 864,
+     "theDrawnWingsMiddleFromHisPoint": [
+      18.0,
+      -42.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.3,
+      -1.2
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "d_phoneUpright_R_g": {
+   "theSweepsTick": 524,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 524,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1204
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 5090,
+      "offerAndTwin": 1559,
+      "builtAndOffer": 6241
+     },
+     "wingPx": 1304,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.0,
+      -46.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -5.6,
+      -6.9
+     ],
+     "offer": {
+      "lightPx": 1074,
+      "strongestStepOf255": 172,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 58.0,
+      "farthestLightFromHisPointPx": 102.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -17.0,
+       15.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       41.0,
+       99.9,
+       79.2
+      ]
+     },
+     "built": {
+      "lightPx": 3660,
+      "strongestStepOf255": 207,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 168.5,
+      "farthestLightFromHisPointPx": 116.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       36.6,
+       112.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       92.2,
+       33.2,
+       90.0
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 528,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1203
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17852,
+      "offerAndTwin": 5460,
+      "builtAndOffer": 22807
+     },
+     "wingPx": 1313,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -5.2,
+      0.3
+     ],
+     "offer": {
+      "lightPx": 4109,
+      "strongestStepOf255": 186,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.1,
+      "farthestLightFromHisPointPx": 161.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -23.2,
+       38.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       123.2,
+       97.7,
+       63.4
+      ]
+     },
+     "built": {
+      "lightPx": 13068,
+      "strongestStepOf255": 205,
+      "pxOfFloorBetweenTheLightAndTheWing": 17,
+      "farthestLightFromTheDrawnWingsMiddlePx": 267.2,
+      "farthestLightFromHisPointPx": 210.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.3,
+       105.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       72.7,
+       79.0,
+       98.2
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 532,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1203
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17572,
+      "offerAndTwin": 9311,
+      "builtAndOffer": 25969
+     },
+     "wingPx": 1312,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -26.0,
+      -56.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.8,
+      4.0
+     ],
+     "offer": {
+      "lightPx": 6431,
+      "strongestStepOf255": 183,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 124.4,
+      "farthestLightFromHisPointPx": 180.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.7,
+       31.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       122.7,
+       86.3,
+       59.6
+      ]
+     },
+     "built": {
+      "lightPx": 11376,
+      "strongestStepOf255": 145,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 269.4,
+      "farthestLightFromHisPointPx": 209.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       30.8,
+       109.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       48.7,
+       48.4,
+       63.7
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 535,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1203
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17498,
+      "offerAndTwin": 9768,
+      "builtAndOffer": 26415
+     },
+     "wingPx": 1610,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -31.5,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.7,
+      -0.3
+     ],
+     "offer": {
+      "lightPx": 6709,
+      "strongestStepOf255": 179,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 121.1,
+      "farthestLightFromHisPointPx": 181.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.7,
+       26.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       78.9,
+       88.0,
+       56.4
+      ]
+     },
+     "built": {
+      "lightPx": 11143,
+      "strongestStepOf255": 167,
+      "pxOfFloorBetweenTheLightAndTheWing": 19,
+      "farthestLightFromTheDrawnWingsMiddlePx": 265.2,
+      "farthestLightFromHisPointPx": 209.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       35.3,
+       106.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       36.7,
+       46.7,
+       57.4
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 540,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      582,
+      1202
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17012,
+      "offerAndTwin": 9019,
+      "builtAndOffer": 25575
+     },
+     "wingPx": 1583,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -30.5,
+      -52.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.6,
+      -0.2
+     ],
+     "offer": {
+      "lightPx": 6075,
+      "strongestStepOf255": 153,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 120.6,
+      "farthestLightFromHisPointPx": 180.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.8,
+       31.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       74.4,
+       78.9,
+       50.9
+      ]
+     },
+     "built": {
+      "lightPx": 10500,
+      "strongestStepOf255": 120,
+      "pxOfFloorBetweenTheLightAndTheWing": 20,
+      "farthestLightFromTheDrawnWingsMiddlePx": 262.8,
+      "farthestLightFromHisPointPx": 208.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       33.7,
+       105.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       22.5,
+       38.4,
+       44.8
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 544,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      582,
+      1202
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 16652,
+      "offerAndTwin": 8453,
+      "builtAndOffer": 24785
+     },
+     "wingPx": 1611,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -31.0,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      1.1,
+      0.0
+     ],
+     "offer": {
+      "lightPx": 5380,
+      "strongestStepOf255": 159,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 119.7,
+      "farthestLightFromHisPointPx": 179.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.6,
+       29.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       53.8,
+       63.9,
+       42.6
+      ]
+     },
+     "built": {
+      "lightPx": 9782,
+      "strongestStepOf255": 90,
+      "pxOfFloorBetweenTheLightAndTheWing": 20,
+      "farthestLightFromTheDrawnWingsMiddlePx": 262.2,
+      "farthestLightFromHisPointPx": 208.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.1,
+       102.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       16.0,
+       30.8,
+       34.1
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 556,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      582,
+      1201
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1289,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.0,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -107.1,
+      -11.3
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "d_phoneUpright_R_s": {
+   "theSweepsTick": 524,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 524,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      587,
+      1203
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 4357,
+      "offerAndTwin": 1257,
+      "builtAndOffer": 5592
+     },
+     "wingPx": 1122,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -18.5,
+      -59.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -12.3,
+      6.7
+     ],
+     "offer": {
+      "lightPx": 783,
+      "strongestStepOf255": 173,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 72.0,
+      "farthestLightFromHisPointPx": 124.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -17.6,
+       40.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       67.2,
+       88.8,
+       62.7
+      ]
+     },
+     "built": {
+      "lightPx": 3244,
+      "strongestStepOf255": 196,
+      "pxOfFloorBetweenTheLightAndTheWing": 47,
+      "farthestLightFromTheDrawnWingsMiddlePx": 177.1,
+      "farthestLightFromHisPointPx": 116.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       49.2,
+       142.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       0.0,
+       14.0,
+       90.1
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 528,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      587,
+      1202
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 18748,
+      "offerAndTwin": 6309,
+      "builtAndOffer": 23445
+     },
+     "wingPx": 1100,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -17.5,
+      -59.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -12.4,
+      6.8
+     ],
+     "offer": {
+      "lightPx": 4298,
+      "strongestStepOf255": 170,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 109.2,
+      "farthestLightFromHisPointPx": 161.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -34.8,
+       21.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       100.5,
+       83.6,
+       65.9
+      ]
+     },
+     "built": {
+      "lightPx": 14514,
+      "strongestStepOf255": 218,
+      "pxOfFloorBetweenTheLightAndTheWing": 44,
+      "farthestLightFromTheDrawnWingsMiddlePx": 272.5,
+      "farthestLightFromHisPointPx": 211.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       27.4,
+       90.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       100.0,
+       84.7,
+       95.9
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 532,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      588,
+      1202
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 18282,
+      "offerAndTwin": 10427,
+      "builtAndOffer": 26538
+     },
+     "wingPx": 1114,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -18.0,
+      -59.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -12.3,
+      7.0
+     ],
+     "offer": {
+      "lightPx": 7632,
+      "strongestStepOf255": 172,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 127.4,
+      "farthestLightFromHisPointPx": 179.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -41.1,
+       21.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       102.2,
+       87.2,
+       65.9
+      ]
+     },
+     "built": {
+      "lightPx": 12688,
+      "strongestStepOf255": 148,
+      "pxOfFloorBetweenTheLightAndTheWing": 45,
+      "farthestLightFromTheDrawnWingsMiddlePx": 271.3,
+      "farthestLightFromHisPointPx": 209.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       27.5,
+       90.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       59.2,
+       55.0,
+       61.2
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 535,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      588,
+      1202
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 18109,
+      "offerAndTwin": 10346,
+      "builtAndOffer": 26270
+     },
+     "wingPx": 1597,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -23.0,
+      -54.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -6.9,
+      1.9
+     ],
+     "offer": {
+      "lightPx": 7518,
+      "strongestStepOf255": 171,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 124.2,
+      "farthestLightFromHisPointPx": 181.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -36.8,
+       13.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       100.4,
+       82.1,
+       66.6
+      ]
+     },
+     "built": {
+      "lightPx": 12319,
+      "strongestStepOf255": 139,
+      "pxOfFloorBetweenTheLightAndTheWing": 47,
+      "farthestLightFromTheDrawnWingsMiddlePx": 268.0,
+      "farthestLightFromHisPointPx": 209.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       33.1,
+       85.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       51.8,
+       50.3,
+       55.2
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 540,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      589,
+      1202
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17456,
+      "offerAndTwin": 9593,
+      "builtAndOffer": 25109
+     },
+     "wingPx": 1635,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -27.5,
+      -45.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -3.0,
+      -7.3
+     ],
+     "offer": {
+      "lightPx": 6713,
+      "strongestStepOf255": 159,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 128.2,
+      "farthestLightFromHisPointPx": 181.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.8,
+       3.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       78.6,
+       64.4,
+       54.9
+      ]
+     },
+     "built": {
+      "lightPx": 11480,
+      "strongestStepOf255": 116,
+      "pxOfFloorBetweenTheLightAndTheWing": 55,
+      "farthestLightFromTheDrawnWingsMiddlePx": 260.9,
+      "farthestLightFromHisPointPx": 209.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       37.6,
+       77.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       33.2,
+       40.5,
+       43.9
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 544,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      589,
+      1202
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 16968,
+      "offerAndTwin": 9372,
+      "builtAndOffer": 24544
+     },
+     "wingPx": 1630,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -27.5,
+      -45.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -2.8,
+      -7.4
+     ],
+     "offer": {
+      "lightPx": 6315,
+      "strongestStepOf255": 141,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 128.2,
+      "farthestLightFromHisPointPx": 181.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.7,
+       5.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       69.7,
+       50.0,
+       44.0
+      ]
+     },
+     "built": {
+      "lightPx": 10560,
+      "strongestStepOf255": 88,
+      "pxOfFloorBetweenTheLightAndTheWing": 57,
+      "farthestLightFromTheDrawnWingsMiddlePx": 259.9,
+      "farthestLightFromHisPointPx": 208.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       37.8,
+       76.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       25.1,
+       32.0,
+       33.7
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 556,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      589,
+      1201
+     ],
+     "lastHitAtTick": 172,
+     "hp": [
+      95,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1277,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -21.0,
+      -51.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -9.0,
+      -1.0
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "d_phoneUpright_L_g": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      1206
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 6241,
+      "offerAndTwin": 1593,
+      "builtAndOffer": 7471
+     },
+     "wingPx": 1338,
+     "theDrawnWingsMiddleFromHisPoint": [
+      26.0,
+      -57.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.6,
+      4.6
+     ],
+     "offer": {
+      "lightPx": 738,
+      "strongestStepOf255": 159,
+      "pxOfFloorBetweenTheLightAndTheWing": 2,
+      "farthestLightFromTheDrawnWingsMiddlePx": 65.1,
+      "farthestLightFromHisPointPx": 99.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       0.8,
+       32.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       100.3,
+       67.4,
+       43.4
+      ]
+     },
+     "built": {
+      "lightPx": 4516,
+      "strongestStepOf255": 199,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 179.2,
+      "farthestLightFromHisPointPx": 116.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -48.5,
+       87.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       88.1,
+       60.8,
+       90.3
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      1206
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20448,
+      "offerAndTwin": 6444,
+      "builtAndOffer": 24523
+     },
+     "wingPx": 1330,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.0,
+      -57.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.3,
+      4.9
+     ],
+     "offer": {
+      "lightPx": 4202,
+      "strongestStepOf255": 176,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 104.2,
+      "farthestLightFromHisPointPx": 157.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       16.7,
+       26.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       123.6,
+       72.7,
+       68.3
+      ]
+     },
+     "built": {
+      "lightPx": 15576,
+      "strongestStepOf255": 216,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 269.8,
+      "farthestLightFromHisPointPx": 210.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -40.5,
+       77.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       75.6,
+       86.7,
+       99.9
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      1206
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19988,
+      "offerAndTwin": 10133,
+      "builtAndOffer": 26467
+     },
+     "wingPx": 1319,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.0,
+      -45.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.1,
+      -6.9
+     ],
+     "offer": {
+      "lightPx": 7378,
+      "strongestStepOf255": 188,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 127.5,
+      "farthestLightFromHisPointPx": 174.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       17.2,
+       22.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       105.1,
+       69.9,
+       62.2
+      ]
+     },
+     "built": {
+      "lightPx": 13665,
+      "strongestStepOf255": 166,
+      "pxOfFloorBetweenTheLightAndTheWing": 15,
+      "farthestLightFromTheDrawnWingsMiddlePx": 259.2,
+      "farthestLightFromHisPointPx": 209.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -41.3,
+       63.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       38.2,
+       56.8,
+       65.9
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      1206
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20160,
+      "offerAndTwin": 10558,
+      "builtAndOffer": 26851
+     },
+     "wingPx": 1607,
+     "theDrawnWingsMiddleFromHisPoint": [
+      30.5,
+      -48.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.5,
+      -4.2
+     ],
+     "offer": {
+      "lightPx": 7463,
+      "strongestStepOf255": 176,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 123.1,
+      "farthestLightFromHisPointPx": 175.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       19.1,
+       23.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       105.1,
+       64.3,
+       60.8
+      ]
+     },
+     "built": {
+      "lightPx": 13604,
+      "strongestStepOf255": 158,
+      "pxOfFloorBetweenTheLightAndTheWing": 3,
+      "farthestLightFromTheDrawnWingsMiddlePx": 264.3,
+      "farthestLightFromHisPointPx": 209.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -45.1,
+       63.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       38.4,
+       51.3,
+       58.9
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      594,
+      1207
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20076,
+      "offerAndTwin": 10269,
+      "builtAndOffer": 26400
+     },
+     "wingPx": 1624,
+     "theDrawnWingsMiddleFromHisPoint": [
+      31.0,
+      -52.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.3,
+      -0.9
+     ],
+     "offer": {
+      "lightPx": 6742,
+      "strongestStepOf255": 158,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 121.0,
+      "farthestLightFromHisPointPx": 174.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       17.9,
+       23.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       93.4,
+       57.5,
+       51.9
+      ]
+     },
+     "built": {
+      "lightPx": 13194,
+      "strongestStepOf255": 122,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 265.1,
+      "farthestLightFromHisPointPx": 209.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -42.9,
+       63.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       30.5,
+       40.6,
+       45.4
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      594,
+      1207
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20270,
+      "offerAndTwin": 10765,
+      "builtAndOffer": 26786
+     },
+     "wingPx": 1591,
+     "theDrawnWingsMiddleFromHisPoint": [
+      31.0,
+      -52.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.6,
+      -0.2
+     ],
+     "offer": {
+      "lightPx": 6961,
+      "strongestStepOf255": 166,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 120.7,
+      "farthestLightFromHisPointPx": 172.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       16.3,
+       24.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       77.0,
+       49.2,
+       44.9
+      ]
+     },
+     "built": {
+      "lightPx": 12600,
+      "strongestStepOf255": 91,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 263.9,
+      "farthestLightFromHisPointPx": 208.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -39.6,
+       60.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       24.0,
+       32.2,
+       34.5
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      593,
+      1207
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1304,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.0,
+      -45.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      55.5,
+      83.3
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "d_phoneUpright_L_s": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      592,
+      1203
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 4735,
+      "offerAndTwin": 1281,
+      "builtAndOffer": 5979
+     },
+     "wingPx": 1251,
+     "theDrawnWingsMiddleFromHisPoint": [
+      22.0,
+      -51.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      8.7,
+      -1.5
+     ],
+     "offer": {
+      "lightPx": 783,
+      "strongestStepOf255": 179,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 60.5,
+      "farthestLightFromHisPointPx": 106.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -0.7,
+       32.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       76.8,
+       98.4,
+       43.2
+      ]
+     },
+     "built": {
+      "lightPx": 3395,
+      "strongestStepOf255": 202,
+      "pxOfFloorBetweenTheLightAndTheWing": 15,
+      "farthestLightFromTheDrawnWingsMiddlePx": 171.7,
+      "farthestLightFromHisPointPx": 116.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -65.4,
+       118.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       16.0,
+       43.7,
+       91.5
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      591,
+      1202
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20014,
+      "offerAndTwin": 5970,
+      "builtAndOffer": 23796
+     },
+     "wingPx": 1163,
+     "theDrawnWingsMiddleFromHisPoint": [
+      18.5,
+      -59.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      12.3,
+      7.0
+     ],
+     "offer": {
+      "lightPx": 3976,
+      "strongestStepOf255": 181,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 107.1,
+      "farthestLightFromHisPointPx": 160.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       28.9,
+       24.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       113.9,
+       82.2,
+       63.3
+      ]
+     },
+     "built": {
+      "lightPx": 15526,
+      "strongestStepOf255": 221,
+      "pxOfFloorBetweenTheLightAndTheWing": 15,
+      "farthestLightFromTheDrawnWingsMiddlePx": 270.6,
+      "farthestLightFromHisPointPx": 210.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -29.6,
+       78.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       95.9,
+       85.9,
+       99.3
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      591,
+      1202
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19626,
+      "offerAndTwin": 10250,
+      "builtAndOffer": 26318
+     },
+     "wingPx": 1128,
+     "theDrawnWingsMiddleFromHisPoint": [
+      17.5,
+      -59.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      12.7,
+      6.7
+     ],
+     "offer": {
+      "lightPx": 7194,
+      "strongestStepOf255": 181,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 125.7,
+      "farthestLightFromHisPointPx": 177.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       38.0,
+       24.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       123.8,
+       76.0,
+       67.6
+      ]
+     },
+     "built": {
+      "lightPx": 13721,
+      "strongestStepOf255": 147,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 269.2,
+      "farthestLightFromHisPointPx": 209.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -28.2,
+       76.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       53.2,
+       56.5,
+       63.5
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      591,
+      1202
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19510,
+      "offerAndTwin": 10523,
+      "builtAndOffer": 26385
+     },
+     "wingPx": 1580,
+     "theDrawnWingsMiddleFromHisPoint": [
+      23.0,
+      -54.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      6.9,
+      2.0
+     ],
+     "offer": {
+      "lightPx": 7387,
+      "strongestStepOf255": 168,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 125.0,
+      "farthestLightFromHisPointPx": 179.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       33.4,
+       19.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       114.9,
+       72.8,
+       64.5
+      ]
+     },
+     "built": {
+      "lightPx": 13467,
+      "strongestStepOf255": 145,
+      "pxOfFloorBetweenTheLightAndTheWing": 8,
+      "farthestLightFromTheDrawnWingsMiddlePx": 267.5,
+      "farthestLightFromHisPointPx": 209.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.6,
+       70.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       46.9,
+       51.1,
+       57.1
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      590,
+      1202
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19050,
+      "offerAndTwin": 10389,
+      "builtAndOffer": 25855
+     },
+     "wingPx": 1557,
+     "theDrawnWingsMiddleFromHisPoint": [
+      23.0,
+      -54.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.5,
+      1.8
+     ],
+     "offer": {
+      "lightPx": 7017,
+      "strongestStepOf255": 163,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 125.0,
+      "farthestLightFromHisPointPx": 179.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       33.5,
+       18.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       105.3,
+       61.8,
+       54.4
+      ]
+     },
+     "built": {
+      "lightPx": 12659,
+      "strongestStepOf255": 121,
+      "pxOfFloorBetweenTheLightAndTheWing": 10,
+      "farthestLightFromTheDrawnWingsMiddlePx": 266.8,
+      "farthestLightFromHisPointPx": 208.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.9,
+       70.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       35.7,
+       40.6,
+       44.6
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      590,
+      1202
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 18528,
+      "offerAndTwin": 10101,
+      "builtAndOffer": 25238
+     },
+     "wingPx": 1575,
+     "theDrawnWingsMiddleFromHisPoint": [
+      23.0,
+      -54.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.3,
+      1.7
+     ],
+     "offer": {
+      "lightPx": 6545,
+      "strongestStepOf255": 150,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 125.0,
+      "farthestLightFromHisPointPx": 179.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.5,
+       19.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       92.1,
+       49.5,
+       44.1
+      ]
+     },
+     "built": {
+      "lightPx": 11658,
+      "strongestStepOf255": 89,
+      "pxOfFloorBetweenTheLightAndTheWing": 10,
+      "farthestLightFromTheDrawnWingsMiddlePx": 266.1,
+      "farthestLightFromHisPointPx": 208.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.8,
+       69.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       27.3,
+       32.2,
+       34.1
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      590,
+      1201
+     ],
+     "lastHitAtTick": 588,
+     "hp": [
+      90,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1259,
+     "theDrawnWingsMiddleFromHisPoint": [
+      21.0,
+      -51.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      9.0,
+      -1.0
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_wide_R_g": {
+   "theSweepsTick": 524,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 524,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      585
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 3487,
+      "offerAndTwin": 1062,
+      "builtAndOffer": 4278
+     },
+     "wingPx": 906,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -20.5,
+      -37.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.3,
+      -5.9
+     ],
+     "offer": {
+      "lightPx": 735,
+      "strongestStepOf255": 177,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 47.8,
+      "farthestLightFromHisPointPx": 84.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -13.8,
+       12.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       33.7,
+       93.1,
+       75.4
+      ]
+     },
+     "built": {
+      "lightPx": 2503,
+      "strongestStepOf255": 177,
+      "pxOfFloorBetweenTheLightAndTheWing": 11,
+      "farthestLightFromTheDrawnWingsMiddlePx": 139.7,
+      "farthestLightFromHisPointPx": 96.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       30.6,
+       93.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       93.2,
+       33.8,
+       88.0
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 528,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      585
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12277,
+      "offerAndTwin": 3793,
+      "builtAndOffer": 15725
+     },
+     "wingPx": 895,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -20.5,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.3,
+      -0.2
+     ],
+     "offer": {
+      "lightPx": 2821,
+      "strongestStepOf255": 176,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 86.3,
+      "farthestLightFromHisPointPx": 134.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -19.2,
+       31.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       110.0,
+       90.6,
+       61.3
+      ]
+     },
+     "built": {
+      "lightPx": 8944,
+      "strongestStepOf255": 208,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.1,
+      "farthestLightFromHisPointPx": 174.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       26.7,
+       86.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       64.8,
+       75.6,
+       96.1
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 532,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      585
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12113,
+      "offerAndTwin": 6374,
+      "builtAndOffer": 17858
+     },
+     "wingPx": 907,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -20.5,
+      -47.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.4,
+      3.0
+     ],
+     "offer": {
+      "lightPx": 4408,
+      "strongestStepOf255": 188,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.0,
+      "farthestLightFromHisPointPx": 149.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -28.3,
+       25.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       103.1,
+       79.1,
+       58.0
+      ]
+     },
+     "built": {
+      "lightPx": 7781,
+      "strongestStepOf255": 136,
+      "pxOfFloorBetweenTheLightAndTheWing": 13,
+      "farthestLightFromTheDrawnWingsMiddlePx": 222.8,
+      "farthestLightFromHisPointPx": 173.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       25.0,
+       90.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       49.0,
+       47.9,
+       61.0
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 535,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      584
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12004,
+      "offerAndTwin": 6645,
+      "builtAndOffer": 18050
+     },
+     "wingPx": 1100,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -42.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.6,
+      -0.7
+     ],
+     "offer": {
+      "lightPx": 4587,
+      "strongestStepOf255": 182,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 100.6,
+      "farthestLightFromHisPointPx": 150.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -26.4,
+       21.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       74.4,
+       78.8,
+       55.1
+      ]
+     },
+     "built": {
+      "lightPx": 7602,
+      "strongestStepOf255": 129,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 219.5,
+      "farthestLightFromHisPointPx": 174.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       29.1,
+       87.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       34.9,
+       44.6,
+       54.9
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 540,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      584
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 11692,
+      "offerAndTwin": 6219,
+      "builtAndOffer": 17568
+     },
+     "wingPx": 1105,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.5,
+      -0.0
+     ],
+     "offer": {
+      "lightPx": 4112,
+      "strongestStepOf255": 163,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.7,
+      "farthestLightFromHisPointPx": 149.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -26.4,
+       26.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       68.4,
+       72.6,
+       45.5
+      ]
+     },
+     "built": {
+      "lightPx": 7104,
+      "strongestStepOf255": 104,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 217.9,
+      "farthestLightFromHisPointPx": 172.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       27.9,
+       88.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       22.5,
+       37.0,
+       43.3
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 544,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      584
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 11454,
+      "offerAndTwin": 5800,
+      "builtAndOffer": 17010
+     },
+     "wingPx": 1103,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.5,
+      -0.3
+     ],
+     "offer": {
+      "lightPx": 3646,
+      "strongestStepOf255": 155,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.0,
+      "farthestLightFromHisPointPx": 148.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -27.4,
+       24.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       47.5,
+       58.4,
+       38.9
+      ]
+     },
+     "built": {
+      "lightPx": 6639,
+      "strongestStepOf255": 87,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 216.1,
+      "farthestLightFromHisPointPx": 172.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       26.2,
+       85.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       15.4,
+       30.1,
+       33.6
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 556,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      954,
+      583
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 892,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -21.0,
+      -43.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -88.8,
+      -9.5
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_wide_R_s": {
+   "theSweepsTick": 524,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 524,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      958,
+      584
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 2994,
+      "offerAndTwin": 863,
+      "builtAndOffer": 3845
+     },
+     "wingPx": 769,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -15.5,
+      -49.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -10.1,
+      5.8
+     ],
+     "offer": {
+      "lightPx": 521,
+      "strongestStepOf255": 155,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 59.7,
+      "farthestLightFromHisPointPx": 48.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -14.3,
+       33.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       57.3,
+       82.0,
+       58.3
+      ]
+     },
+     "built": {
+      "lightPx": 2222,
+      "strongestStepOf255": 193,
+      "pxOfFloorBetweenTheLightAndTheWing": 39,
+      "farthestLightFromTheDrawnWingsMiddlePx": 147.2,
+      "farthestLightFromHisPointPx": 96.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       40.9,
+       118.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       0.0,
+       11.9,
+       87.4
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 528,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      958,
+      584
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12796,
+      "offerAndTwin": 4154,
+      "builtAndOffer": 15939
+     },
+     "wingPx": 760,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -14.5,
+      -49.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -10.4,
+      6.0
+     ],
+     "offer": {
+      "lightPx": 2726,
+      "strongestStepOf255": 156,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 91.2,
+      "farthestLightFromHisPointPx": 133.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -26.7,
+       21.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       91.9,
+       75.1,
+       55.5
+      ]
+     },
+     "built": {
+      "lightPx": 9866,
+      "strongestStepOf255": 201,
+      "pxOfFloorBetweenTheLightAndTheWing": 37,
+      "farthestLightFromTheDrawnWingsMiddlePx": 226.5,
+      "farthestLightFromHisPointPx": 175.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       23.5,
+       76.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       97.7,
+       79.3,
+       95.1
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 532,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      959,
+      584
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12418,
+      "offerAndTwin": 6706,
+      "builtAndOffer": 17761
+     },
+     "wingPx": 766,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -15.5,
+      -49.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -9.9,
+      5.8
+     ],
+     "offer": {
+      "lightPx": 4730,
+      "strongestStepOf255": 159,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 105.7,
+      "farthestLightFromHisPointPx": 148.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -30.7,
+       22.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       97.0,
+       74.4,
+       56.9
+      ]
+     },
+     "built": {
+      "lightPx": 8609,
+      "strongestStepOf255": 134,
+      "pxOfFloorBetweenTheLightAndTheWing": 38,
+      "farthestLightFromTheDrawnWingsMiddlePx": 225.2,
+      "farthestLightFromHisPointPx": 174.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       24.0,
+       76.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       57.5,
+       51.9,
+       61.1
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 535,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      959,
+      584
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12276,
+      "offerAndTwin": 6760,
+      "builtAndOffer": 17696
+     },
+     "wingPx": 1097,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -19.0,
+      -45.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -6.1,
+      1.1
+     ],
+     "offer": {
+      "lightPx": 4756,
+      "strongestStepOf255": 151,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.4,
+      "farthestLightFromHisPointPx": 150.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -27.5,
+       18.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       94.0,
+       69.1,
+       54.8
+      ]
+     },
+     "built": {
+      "lightPx": 8367,
+      "strongestStepOf255": 129,
+      "pxOfFloorBetweenTheLightAndTheWing": 39,
+      "farthestLightFromTheDrawnWingsMiddlePx": 222.2,
+      "farthestLightFromHisPointPx": 173.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       28.0,
+       72.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       50.4,
+       47.7,
+       55.2
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 540,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      959,
+      583
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12016,
+      "offerAndTwin": 6569,
+      "builtAndOffer": 17247
+     },
+     "wingPx": 1126,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -22.5,
+      -36.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -2.2,
+      -6.5
+     ],
+     "offer": {
+      "lightPx": 4647,
+      "strongestStepOf255": 147,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 106.2,
+      "farthestLightFromHisPointPx": 148.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -25.4,
+       9.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       76.8,
+       57.0,
+       47.9
+      ]
+     },
+     "built": {
+      "lightPx": 7881,
+      "strongestStepOf255": 102,
+      "pxOfFloorBetweenTheLightAndTheWing": 46,
+      "farthestLightFromTheDrawnWingsMiddlePx": 215.6,
+      "farthestLightFromHisPointPx": 173.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       31.8,
+       64.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       31.4,
+       38.8,
+       43.6
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 544,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      583
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 11678,
+      "offerAndTwin": 6572,
+      "builtAndOffer": 17031
+     },
+     "wingPx": 1125,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -23.5,
+      -37.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -2.1,
+      -6.1
+     ],
+     "offer": {
+      "lightPx": 4346,
+      "strongestStepOf255": 130,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 105.8,
+      "farthestLightFromHisPointPx": 149.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -24.9,
+       10.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       68.7,
+       43.8,
+       38.2
+      ]
+     },
+     "built": {
+      "lightPx": 7213,
+      "strongestStepOf255": 77,
+      "pxOfFloorBetweenTheLightAndTheWing": 47,
+      "farthestLightFromTheDrawnWingsMiddlePx": 216.1,
+      "farthestLightFromHisPointPx": 173.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.0,
+       64.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       24.7,
+       31.0,
+       33.6
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 556,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      583
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 873,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -18.0,
+      -42.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -7.3,
+      -1.2
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_wide_L_g": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      965,
+      713
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 4282,
+      "offerAndTwin": 1070,
+      "builtAndOffer": 5105
+     },
+     "wingPx": 913,
+     "theDrawnWingsMiddleFromHisPoint": [
+      20.5,
+      -48.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.4,
+      4.0
+     ],
+     "offer": {
+      "lightPx": 490,
+      "strongestStepOf255": 159,
+      "pxOfFloorBetweenTheLightAndTheWing": 1,
+      "farthestLightFromTheDrawnWingsMiddlePx": 54.1,
+      "farthestLightFromHisPointPx": 82.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       1.2,
+       26.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       77.0,
+       68.3,
+       41.6
+      ]
+     },
+     "built": {
+      "lightPx": 3078,
+      "strongestStepOf255": 199,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 148.5,
+      "farthestLightFromHisPointPx": 96.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -39.6,
+       72.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       88.7,
+       57.1,
+       88.2
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      965,
+      692
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 14069,
+      "offerAndTwin": 4381,
+      "builtAndOffer": 16848
+     },
+     "wingPx": 925,
+     "theDrawnWingsMiddleFromHisPoint": [
+      20.5,
+      -47.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.2,
+      3.9
+     ],
+     "offer": {
+      "lightPx": 2848,
+      "strongestStepOf255": 172,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 86.1,
+      "farthestLightFromHisPointPx": 130.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       13.5,
+       21.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       105.4,
+       69.0,
+       62.3
+      ]
+     },
+     "built": {
+      "lightPx": 10657,
+      "strongestStepOf255": 207,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 223.6,
+      "farthestLightFromHisPointPx": 175.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.9,
+       64.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       72.8,
+       81.2,
+       94.7
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      671
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13724,
+      "offerAndTwin": 6888,
+      "builtAndOffer": 18062
+     },
+     "wingPx": 898,
+     "theDrawnWingsMiddleFromHisPoint": [
+      21.5,
+      -37.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.1,
+      -5.6
+     ],
+     "offer": {
+      "lightPx": 5001,
+      "strongestStepOf255": 181,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 105.5,
+      "farthestLightFromHisPointPx": 144.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       14.1,
+       18.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       97.3,
+       65.8,
+       58.2
+      ]
+     },
+     "built": {
+      "lightPx": 9320,
+      "strongestStepOf255": 155,
+      "pxOfFloorBetweenTheLightAndTheWing": 12,
+      "farthestLightFromTheDrawnWingsMiddlePx": 215.0,
+      "farthestLightFromHisPointPx": 173.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -34.5,
+       52.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       37.9,
+       54.0,
+       62.0
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      655
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13887,
+      "offerAndTwin": 7212,
+      "builtAndOffer": 18455
+     },
+     "wingPx": 1089,
+     "theDrawnWingsMiddleFromHisPoint": [
+      26.0,
+      -40.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.6,
+      -2.9
+     ],
+     "offer": {
+      "lightPx": 5089,
+      "strongestStepOf255": 171,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 101.3,
+      "farthestLightFromHisPointPx": 145.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       15.5,
+       20.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       101.5,
+       63.1,
+       56.0
+      ]
+     },
+     "built": {
+      "lightPx": 9270,
+      "strongestStepOf255": 143,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 219.7,
+      "farthestLightFromHisPointPx": 173.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -37.4,
+       53.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       38.7,
+       48.3,
+       55.3
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      627
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13822,
+      "offerAndTwin": 7035,
+      "builtAndOffer": 18130
+     },
+     "wingPx": 1116,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.5,
+      -42.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.3,
+      -1.2
+     ],
+     "offer": {
+      "lightPx": 4581,
+      "strongestStepOf255": 149,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.7,
+      "farthestLightFromHisPointPx": 144.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       14.8,
+       19.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       89.1,
+       53.1,
+       48.2
+      ]
+     },
+     "built": {
+      "lightPx": 8958,
+      "strongestStepOf255": 124,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 219.7,
+      "farthestLightFromHisPointPx": 173.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -35.3,
+       52.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       29.7,
+       38.7,
+       43.7
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      964,
+      603
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13940,
+      "offerAndTwin": 7329,
+      "builtAndOffer": 18334
+     },
+     "wingPx": 1102,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.5,
+      -42.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.5,
+      -0.7
+     ],
+     "offer": {
+      "lightPx": 4721,
+      "strongestStepOf255": 142,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 99.6,
+      "farthestLightFromHisPointPx": 142.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       13.5,
+       19.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       68.5,
+       44.1,
+       41.0
+      ]
+     },
+     "built": {
+      "lightPx": 8535,
+      "strongestStepOf255": 83,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 218.8,
+      "farthestLightFromHisPointPx": 172.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.7,
+       49.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       23.2,
+       31.3,
+       33.4
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      963,
+      588
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 904,
+     "theDrawnWingsMiddleFromHisPoint": [
+      21.0,
+      -37.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      45.6,
+      68.8
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_wide_L_s": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      962,
+      753
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 3258,
+      "offerAndTwin": 870,
+      "builtAndOffer": 4106
+     },
+     "wingPx": 862,
+     "theDrawnWingsMiddleFromHisPoint": [
+      18.5,
+      -43.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.0,
+      -0.9
+     ],
+     "offer": {
+      "lightPx": 545,
+      "strongestStepOf255": 164,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 50.5,
+      "farthestLightFromHisPointPx": 88.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -0.7,
+       27.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       75.5,
+       92.1,
+       41.1
+      ]
+     },
+     "built": {
+      "lightPx": 2334,
+      "strongestStepOf255": 174,
+      "pxOfFloorBetweenTheLightAndTheWing": 13,
+      "farthestLightFromTheDrawnWingsMiddlePx": 142.5,
+      "farthestLightFromHisPointPx": 96.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -54.3,
+       98.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       15.3,
+       44.9,
+       87.2
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      962,
+      753
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13776,
+      "offerAndTwin": 4078,
+      "builtAndOffer": 16337
+     },
+     "wingPx": 800,
+     "theDrawnWingsMiddleFromHisPoint": [
+      14.5,
+      -49.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      10.3,
+      5.6
+     ],
+     "offer": {
+      "lightPx": 2721,
+      "strongestStepOf255": 172,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 88.8,
+      "farthestLightFromHisPointPx": 132.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       24.2,
+       20.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       110.3,
+       79.1,
+       62.0
+      ]
+     },
+     "built": {
+      "lightPx": 10643,
+      "strongestStepOf255": 210,
+      "pxOfFloorBetweenTheLightAndTheWing": 12,
+      "farthestLightFromTheDrawnWingsMiddlePx": 224.5,
+      "farthestLightFromHisPointPx": 175.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -24.6,
+       64.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       93.5,
+       82.1,
+       94.3
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      961,
+      753
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13466,
+      "offerAndTwin": 6996,
+      "builtAndOffer": 18043
+     },
+     "wingPx": 770,
+     "theDrawnWingsMiddleFromHisPoint": [
+      14.5,
+      -49.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      10.8,
+      5.6
+     ],
+     "offer": {
+      "lightPx": 4914,
+      "strongestStepOf255": 170,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 104.3,
+      "farthestLightFromHisPointPx": 147.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       31.9,
+       20.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       119.0,
+       74.5,
+       66.1
+      ]
+     },
+     "built": {
+      "lightPx": 9381,
+      "strongestStepOf255": 158,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 223.1,
+      "farthestLightFromHisPointPx": 173.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -23.2,
+       63.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       52.3,
+       54.0,
+       61.1
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      961,
+      753
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13433,
+      "offerAndTwin": 7217,
+      "builtAndOffer": 18121
+     },
+     "wingPx": 1081,
+     "theDrawnWingsMiddleFromHisPoint": [
+      19.0,
+      -45.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      6.0,
+      1.1
+     ],
+     "offer": {
+      "lightPx": 5077,
+      "strongestStepOf255": 159,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.9,
+      "farthestLightFromHisPointPx": 148.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       27.8,
+       15.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       109.3,
+       70.9,
+       63.3
+      ]
+     },
+     "built": {
+      "lightPx": 9175,
+      "strongestStepOf255": 143,
+      "pxOfFloorBetweenTheLightAndTheWing": 7,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.1,
+      "farthestLightFromHisPointPx": 173.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -27.7,
+       58.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       45.6,
+       49.3,
+       55.2
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      961,
+      753
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 13079,
+      "offerAndTwin": 7116,
+      "builtAndOffer": 17733
+     },
+     "wingPx": 1085,
+     "theDrawnWingsMiddleFromHisPoint": [
+      19.0,
+      -45.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.7,
+      1.1
+     ],
+     "offer": {
+      "lightPx": 4814,
+      "strongestStepOf255": 142,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.9,
+      "farthestLightFromHisPointPx": 148.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       27.1,
+       15.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       98.6,
+       61.3,
+       52.7
+      ]
+     },
+     "built": {
+      "lightPx": 8646,
+      "strongestStepOf255": 120,
+      "pxOfFloorBetweenTheLightAndTheWing": 7,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.1,
+      "farthestLightFromHisPointPx": 173.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -27.9,
+       58.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       35.4,
+       39.6,
+       43.4
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      753
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 12759,
+      "offerAndTwin": 6895,
+      "builtAndOffer": 17298
+     },
+     "wingPx": 1092,
+     "theDrawnWingsMiddleFromHisPoint": [
+      20.0,
+      -45.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.6,
+      1.6
+     ],
+     "offer": {
+      "lightPx": 4458,
+      "strongestStepOf255": 137,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 102.2,
+      "farthestLightFromHisPointPx": 147.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       26.6,
+       16.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       87.1,
+       49.8,
+       43.2
+      ]
+     },
+     "built": {
+      "lightPx": 7919,
+      "strongestStepOf255": 90,
+      "pxOfFloorBetweenTheLightAndTheWing": 31,
+      "farthestLightFromTheDrawnWingsMiddlePx": 221.5,
+      "farthestLightFromHisPointPx": 172.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -27.9,
+       58.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       27.4,
+       31.7,
+       33.5
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 106.66666666666667,
+     "hisPointInTheWindow": [
+      960,
+      753
+     ],
+     "lastHitAtTick": 117,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 867,
+     "theDrawnWingsMiddleFromHisPoint": [
+      18.0,
+      -43.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 108.57,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.3,
+      -0.9
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_phoneUpright_R_g": {
+   "theSweepsTick": 524,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 524,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1204
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 3357,
+      "offerAndTwin": 1502,
+      "builtAndOffer": 4496
+     },
+     "wingPx": 1309,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.0,
+      -46.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -5.6,
+      -6.9
+     ],
+     "offer": {
+      "lightPx": 1058,
+      "strongestStepOf255": 149,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 58.0,
+      "farthestLightFromHisPointPx": 101.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -16.8,
+       16.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       35.4,
+       91.4,
+       68.9
+      ]
+     },
+     "built": {
+      "lightPx": 1946,
+      "strongestStepOf255": 153,
+      "pxOfFloorBetweenTheLightAndTheWing": 13,
+      "farthestLightFromTheDrawnWingsMiddlePx": 168.5,
+      "farthestLightFromHisPointPx": 116.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       35.1,
+       101.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       91.4,
+       12.2,
+       56.4
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 528,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1203
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17070,
+      "offerAndTwin": 5170,
+      "builtAndOffer": 21737
+     },
+     "wingPx": 1313,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.5,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -5.2,
+      0.3
+     ],
+     "offer": {
+      "lightPx": 3959,
+      "strongestStepOf255": 175,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.1,
+      "farthestLightFromHisPointPx": 161.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -22.4,
+       41.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       110.3,
+       91.7,
+       62.3
+      ]
+     },
+     "built": {
+      "lightPx": 12189,
+      "strongestStepOf255": 208,
+      "pxOfFloorBetweenTheLightAndTheWing": 17,
+      "farthestLightFromTheDrawnWingsMiddlePx": 267.2,
+      "farthestLightFromHisPointPx": 210.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       33.1,
+       102.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       69.6,
+       73.6,
+       96.3
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 532,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1203
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17439,
+      "offerAndTwin": 8373,
+      "builtAndOffer": 24906
+     },
+     "wingPx": 1314,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -26.0,
+      -56.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -4.8,
+      4.0
+     ],
+     "offer": {
+      "lightPx": 5958,
+      "strongestStepOf255": 183,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 123.9,
+      "farthestLightFromHisPointPx": 180.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.5,
+       36.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       103.1,
+       81.0,
+       58.7
+      ]
+     },
+     "built": {
+      "lightPx": 11296,
+      "strongestStepOf255": 138,
+      "pxOfFloorBetweenTheLightAndTheWing": 17,
+      "farthestLightFromTheDrawnWingsMiddlePx": 269.4,
+      "farthestLightFromHisPointPx": 209.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       30.7,
+       110.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       49.9,
+       47.9,
+       61.0
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 535,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      583,
+      1203
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 17489,
+      "offerAndTwin": 9358,
+      "builtAndOffer": 25963
+     },
+     "wingPx": 1610,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -31.5,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.7,
+      -0.3
+     ],
+     "offer": {
+      "lightPx": 6459,
+      "strongestStepOf255": 177,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 120.8,
+      "farthestLightFromHisPointPx": 181.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -30.7,
+       28.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       71.7,
+       79.7,
+       55.2
+      ]
+     },
+     "built": {
+      "lightPx": 11051,
+      "strongestStepOf255": 130,
+      "pxOfFloorBetweenTheLightAndTheWing": 19,
+      "farthestLightFromTheDrawnWingsMiddlePx": 264.9,
+      "farthestLightFromHisPointPx": 209.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       35.2,
+       105.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       36.4,
+       44.5,
+       54.9
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 540,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      582,
+      1202
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 16981,
+      "offerAndTwin": 8995,
+      "builtAndOffer": 25512
+     },
+     "wingPx": 1591,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -30.5,
+      -52.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      0.6,
+      -0.2
+     ],
+     "offer": {
+      "lightPx": 5984,
+      "strongestStepOf255": 168,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 120.6,
+      "farthestLightFromHisPointPx": 180.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.8,
+       31.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       70.3,
+       72.4,
+       45.2
+      ]
+     },
+     "built": {
+      "lightPx": 10375,
+      "strongestStepOf255": 105,
+      "pxOfFloorBetweenTheLightAndTheWing": 20,
+      "farthestLightFromTheDrawnWingsMiddlePx": 262.8,
+      "farthestLightFromHisPointPx": 208.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       33.7,
+       106.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       22.4,
+       36.7,
+       43.3
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 544,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      582,
+      1202
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 16673,
+      "offerAndTwin": 8425,
+      "builtAndOffer": 24746
+     },
+     "wingPx": 1621,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -31.0,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      1.1,
+      0.0
+     ],
+     "offer": {
+      "lightPx": 5282,
+      "strongestStepOf255": 152,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 119.4,
+      "farthestLightFromHisPointPx": 179.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.5,
+       29.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       47.4,
+       58.5,
+       38.8
+      ]
+     },
+     "built": {
+      "lightPx": 9637,
+      "strongestStepOf255": 90,
+      "pxOfFloorBetweenTheLightAndTheWing": 20,
+      "farthestLightFromTheDrawnWingsMiddlePx": 261.3,
+      "farthestLightFromHisPointPx": 208.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.1,
+       103.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       15.5,
+       30.1,
+       33.7
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 556,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      582,
+      1201
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1294,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -25.0,
+      -52.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -107.1,
+      -11.3
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_phoneUpright_R_s": {
+   "theSweepsTick": 500,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 500,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      587,
+      1203
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 5097,
+      "offerAndTwin": 1525,
+      "builtAndOffer": 6487
+     },
+     "wingPx": 1231,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -21.5,
+      -51.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -8.8,
+      -1.0
+     ],
+     "offer": {
+      "lightPx": 917,
+      "strongestStepOf255": 158,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 70.5,
+      "farthestLightFromHisPointPx": 121.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -9.6,
+       21.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       94.9,
+       84.0,
+       47.8
+      ]
+     },
+     "built": {
+      "lightPx": 3599,
+      "strongestStepOf255": 187,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 172.3,
+      "farthestLightFromHisPointPx": 117.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       60.3,
+       108.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       22.6,
+       48.1,
+       86.4
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 504,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      588,
+      1203
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20633,
+      "offerAndTwin": 6305,
+      "builtAndOffer": 24504
+     },
+     "wingPx": 1242,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -22.0,
+      -51.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -8.6,
+      -1.1
+     ],
+     "offer": {
+      "lightPx": 4420,
+      "strongestStepOf255": 170,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 108.4,
+      "farthestLightFromHisPointPx": 159.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -30.3,
+       12.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       109.9,
+       70.8,
+       61.4
+      ]
+     },
+     "built": {
+      "lightPx": 16097,
+      "strongestStepOf255": 198,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 264.9,
+      "farthestLightFromHisPointPx": 210.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       30.8,
+       65.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       81.9,
+       82.8,
+       94.8
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 508,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      588,
+      1202
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19988,
+      "offerAndTwin": 10661,
+      "builtAndOffer": 26553
+     },
+     "wingPx": 1269,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -21.0,
+      -51.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -9.0,
+      -1.1
+     ],
+     "offer": {
+      "lightPx": 7608,
+      "strongestStepOf255": 169,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 127.3,
+      "farthestLightFromHisPointPx": 176.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -36.1,
+       15.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       109.3,
+       72.4,
+       61.7
+      ]
+     },
+     "built": {
+      "lightPx": 14047,
+      "strongestStepOf255": 145,
+      "pxOfFloorBetweenTheLightAndTheWing": 14,
+      "farthestLightFromTheDrawnWingsMiddlePx": 263.6,
+      "farthestLightFromHisPointPx": 209.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       29.9,
+       64.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       44.7,
+       54.3,
+       61.7
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 511,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      589,
+      1202
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19545,
+      "offerAndTwin": 10812,
+      "builtAndOffer": 26093
+     },
+     "wingPx": 1627,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -27.5,
+      -45.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -3.3,
+      -7.3
+     ],
+     "offer": {
+      "lightPx": 7714,
+      "strongestStepOf255": 165,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 128.1,
+      "farthestLightFromHisPointPx": 178.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.3,
+       9.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       100.2,
+       69.6,
+       59.9
+      ]
+     },
+     "built": {
+      "lightPx": 13561,
+      "strongestStepOf255": 140,
+      "pxOfFloorBetweenTheLightAndTheWing": 8,
+      "farthestLightFromTheDrawnWingsMiddlePx": 261.8,
+      "farthestLightFromHisPointPx": 209.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       35.2,
+       57.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       38.8,
+       49.7,
+       55.7
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 516,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      589,
+      1202
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19126,
+      "offerAndTwin": 10602,
+      "builtAndOffer": 25443
+     },
+     "wingPx": 1631,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -27.5,
+      -45.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -2.9,
+      -7.1
+     ],
+     "offer": {
+      "lightPx": 7345,
+      "strongestStepOf255": 158,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 127.0,
+      "farthestLightFromHisPointPx": 178.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -31.2,
+       7.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       92.4,
+       60.7,
+       50.1
+      ]
+     },
+     "built": {
+      "lightPx": 12723,
+      "strongestStepOf255": 108,
+      "pxOfFloorBetweenTheLightAndTheWing": 9,
+      "farthestLightFromTheDrawnWingsMiddlePx": 261.4,
+      "farthestLightFromHisPointPx": 208.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       34.8,
+       56.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       30.0,
+       40.2,
+       43.8
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 520,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      589,
+      1202
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 18411,
+      "offerAndTwin": 9587,
+      "builtAndOffer": 24179
+     },
+     "wingPx": 1586,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -23.0,
+      -54.5
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -7.2,
+      1.7
+     ],
+     "offer": {
+      "lightPx": 6280,
+      "strongestStepOf255": 141,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 125.0,
+      "farthestLightFromHisPointPx": 178.2,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -35.4,
+       15.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       91.5,
+       46.7,
+       40.4
+      ]
+     },
+     "built": {
+      "lightPx": 11445,
+      "strongestStepOf255": 87,
+      "pxOfFloorBetweenTheLightAndTheWing": 21,
+      "farthestLightFromTheDrawnWingsMiddlePx": 266.0,
+      "farthestLightFromHisPointPx": 208.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.7,
+       68.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       25.5,
+       31.8,
+       33.5
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 532,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      589,
+      1201
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1106,
+     "theDrawnWingsMiddleFromHisPoint": [
+      -17.5,
+      -59.0
+     ],
+     "facingSaid": 1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -12.5,
+      7.0
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_phoneUpright_L_g": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      2113
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 6206,
+      "offerAndTwin": 1577,
+      "builtAndOffer": 7434
+     },
+     "wingPx": 1325,
+     "theDrawnWingsMiddleFromHisPoint": [
+      26.0,
+      -57.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      4.6,
+      4.6
+     ],
+     "offer": {
+      "lightPx": 725,
+      "strongestStepOf255": 163,
+      "pxOfFloorBetweenTheLightAndTheWing": 2,
+      "farthestLightFromTheDrawnWingsMiddlePx": 65.6,
+      "farthestLightFromHisPointPx": 98.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       0.5,
+       32.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       75.4,
+       65.1,
+       42.4
+      ]
+     },
+     "built": {
+      "lightPx": 4484,
+      "strongestStepOf255": 198,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 179.1,
+      "farthestLightFromHisPointPx": 116.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -48.6,
+       87.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       88.4,
+       56.1,
+       88.0
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      2089
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20438,
+      "offerAndTwin": 6436,
+      "builtAndOffer": 24518
+     },
+     "wingPx": 1331,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.0,
+      -57.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.3,
+      4.8
+     ],
+     "offer": {
+      "lightPx": 4155,
+      "strongestStepOf255": 177,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 103.8,
+      "farthestLightFromHisPointPx": 157.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       16.6,
+       26.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       106.4,
+       69.1,
+       61.7
+      ]
+     },
+     "built": {
+      "lightPx": 15487,
+      "strongestStepOf255": 207,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 269.8,
+      "farthestLightFromHisPointPx": 210.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -40.7,
+       77.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       72.5,
+       81.4,
+       94.6
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      2063
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19957,
+      "offerAndTwin": 10008,
+      "builtAndOffer": 26332
+     },
+     "wingPx": 1317,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.0,
+      -45.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      5.1,
+      -7.0
+     ],
+     "offer": {
+      "lightPx": 7286,
+      "strongestStepOf255": 176,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 127.3,
+      "farthestLightFromHisPointPx": 173.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       16.7,
+       22.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       97.9,
+       65.8,
+       58.7
+      ]
+     },
+     "built": {
+      "lightPx": 13553,
+      "strongestStepOf255": 155,
+      "pxOfFloorBetweenTheLightAndTheWing": 15,
+      "farthestLightFromTheDrawnWingsMiddlePx": 258.8,
+      "farthestLightFromHisPointPx": 209.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -41.6,
+       63.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       37.7,
+       53.9,
+       62.1
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      595,
+      2044
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20172,
+      "offerAndTwin": 10478,
+      "builtAndOffer": 26746
+     },
+     "wingPx": 1596,
+     "theDrawnWingsMiddleFromHisPoint": [
+      30.5,
+      -49.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.5,
+      -3.7
+     ],
+     "offer": {
+      "lightPx": 7335,
+      "strongestStepOf255": 169,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 122.5,
+      "farthestLightFromHisPointPx": 175.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       19.2,
+       23.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       101.3,
+       63.1,
+       55.9
+      ]
+     },
+     "built": {
+      "lightPx": 13470,
+      "strongestStepOf255": 143,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 264.9,
+      "farthestLightFromHisPointPx": 209.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -45.0,
+       64.2
+      ],
+      "meanStrengthByThirdsOutward": [
+       38.8,
+       48.2,
+       55.4
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      594,
+      2010
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20042,
+      "offerAndTwin": 10107,
+      "builtAndOffer": 26237
+     },
+     "wingPx": 1631,
+     "theDrawnWingsMiddleFromHisPoint": [
+      31.0,
+      -52.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.3,
+      -0.8
+     ],
+     "offer": {
+      "lightPx": 6594,
+      "strongestStepOf255": 150,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 121.0,
+      "farthestLightFromHisPointPx": 174.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       18.4,
+       23.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       90.3,
+       53.5,
+       47.5
+      ]
+     },
+     "built": {
+      "lightPx": 13005,
+      "strongestStepOf255": 120,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 265.1,
+      "farthestLightFromHisPointPx": 208.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -42.6,
+       63.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       29.7,
+       38.9,
+       43.6
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      594,
+      1981
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20254,
+      "offerAndTwin": 10732,
+      "builtAndOffer": 26741
+     },
+     "wingPx": 1601,
+     "theDrawnWingsMiddleFromHisPoint": [
+      31.0,
+      -51.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      -0.6,
+      -0.6
+     ],
+     "offer": {
+      "lightPx": 6887,
+      "strongestStepOf255": 138,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 119.9,
+      "farthestLightFromHisPointPx": 172.5,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       15.9,
+       24.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       69.5,
+       44.1,
+       41.0
+      ]
+     },
+     "built": {
+      "lightPx": 12399,
+      "strongestStepOf255": 84,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 263.9,
+      "farthestLightFromHisPointPx": 208.4,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -39.4,
+       59.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       23.2,
+       31.4,
+       33.4
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      593,
+      1891
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1310,
+     "theDrawnWingsMiddleFromHisPoint": [
+      25.0,
+      -45.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      55.5,
+      83.4
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  },
+  "p_phoneUpright_L_s": {
+   "theSweepsTick": 876,
+   "steps": [
+    {
+     "step": 0,
+     "tick": 876,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      592,
+      2161
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 4755,
+      "offerAndTwin": 1277,
+      "builtAndOffer": 5999
+     },
+     "wingPx": 1255,
+     "theDrawnWingsMiddleFromHisPoint": [
+      21.5,
+      -51.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      9.2,
+      -1.2
+     ],
+     "offer": {
+      "lightPx": 780,
+      "strongestStepOf255": 162,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 60.6,
+      "farthestLightFromHisPointPx": 106.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -0.3,
+       32.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       68.0,
+       94.6,
+       43.8
+      ]
+     },
+     "built": {
+      "lightPx": 3376,
+      "strongestStepOf255": 179,
+      "pxOfFloorBetweenTheLightAndTheWing": 15,
+      "farthestLightFromTheDrawnWingsMiddlePx": 171.6,
+      "farthestLightFromHisPointPx": 116.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -64.8,
+       118.5
+      ],
+      "meanStrengthByThirdsOutward": [
+       11.0,
+       44.5,
+       87.5
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "tick": 880,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      591,
+      2161
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 20020,
+      "offerAndTwin": 5995,
+      "builtAndOffer": 23826
+     },
+     "wingPx": 1161,
+     "theDrawnWingsMiddleFromHisPoint": [
+      18.5,
+      -59.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      12.3,
+      6.8
+     ],
+     "offer": {
+      "lightPx": 3982,
+      "strongestStepOf255": 175,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 107.1,
+      "farthestLightFromHisPointPx": 160.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       28.8,
+       24.6
+      ],
+      "meanStrengthByThirdsOutward": [
+       110.0,
+       80.0,
+       61.9
+      ]
+     },
+     "built": {
+      "lightPx": 15461,
+      "strongestStepOf255": 214,
+      "pxOfFloorBetweenTheLightAndTheWing": 15,
+      "farthestLightFromTheDrawnWingsMiddlePx": 270.2,
+      "farthestLightFromHisPointPx": 210.9,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -29.7,
+       78.0
+      ],
+      "meanStrengthByThirdsOutward": [
+       93.7,
+       82.0,
+       94.4
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "tick": 884,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      591,
+      2161
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19630,
+      "offerAndTwin": 10249,
+      "builtAndOffer": 26330
+     },
+     "wingPx": 1122,
+     "theDrawnWingsMiddleFromHisPoint": [
+      17.5,
+      -59.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      12.7,
+      6.8
+     ],
+     "offer": {
+      "lightPx": 7192,
+      "strongestStepOf255": 174,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 125.4,
+      "farthestLightFromHisPointPx": 177.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       37.7,
+       24.9
+      ],
+      "meanStrengthByThirdsOutward": [
+       117.7,
+       74.8,
+       66.2
+      ]
+     },
+     "built": {
+      "lightPx": 13645,
+      "strongestStepOf255": 157,
+      "pxOfFloorBetweenTheLightAndTheWing": 16,
+      "farthestLightFromTheDrawnWingsMiddlePx": 269.2,
+      "farthestLightFromHisPointPx": 209.8,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -28.2,
+       76.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       52.2,
+       54.0,
+       61.1
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "tick": 887,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      591,
+      2161
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19526,
+      "offerAndTwin": 10595,
+      "builtAndOffer": 26456
+     },
+     "wingPx": 1580,
+     "theDrawnWingsMiddleFromHisPoint": [
+      23.0,
+      -53.5
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      6.9,
+      1.3
+     ],
+     "offer": {
+      "lightPx": 7418,
+      "strongestStepOf255": 159,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 125.6,
+      "farthestLightFromHisPointPx": 179.0,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.7,
+       19.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       110.1,
+       71.0,
+       63.2
+      ]
+     },
+     "built": {
+      "lightPx": 13368,
+      "strongestStepOf255": 145,
+      "pxOfFloorBetweenTheLightAndTheWing": 9,
+      "farthestLightFromTheDrawnWingsMiddlePx": 267.5,
+      "farthestLightFromHisPointPx": 210.1,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -33.7,
+       70.3
+      ],
+      "meanStrengthByThirdsOutward": [
+       45.9,
+       49.1,
+       55.2
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "tick": 892,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      590,
+      2161
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 19014,
+      "offerAndTwin": 10422,
+      "builtAndOffer": 25873
+     },
+     "wingPx": 1550,
+     "theDrawnWingsMiddleFromHisPoint": [
+      23.0,
+      -54.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.5,
+      1.8
+     ],
+     "offer": {
+      "lightPx": 7057,
+      "strongestStepOf255": 140,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 124.7,
+      "farthestLightFromHisPointPx": 178.3,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       33.0,
+       19.8
+      ],
+      "meanStrengthByThirdsOutward": [
+       99.7,
+       61.4,
+       52.8
+      ]
+     },
+     "built": {
+      "lightPx": 12562,
+      "strongestStepOf255": 122,
+      "pxOfFloorBetweenTheLightAndTheWing": 9,
+      "farthestLightFromTheDrawnWingsMiddlePx": 266.5,
+      "farthestLightFromHisPointPx": 208.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.9,
+       70.4
+      ],
+      "meanStrengthByThirdsOutward": [
+       35.4,
+       39.6,
+       43.5
+      ]
+     }
+    },
+    {
+     "step": 20,
+     "tick": 896,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      590,
+      2161
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 18502,
+      "offerAndTwin": 10039,
+      "builtAndOffer": 25149
+     },
+     "wingPx": 1578,
+     "theDrawnWingsMiddleFromHisPoint": [
+      23.0,
+      -54.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      7.3,
+      1.8
+     ],
+     "offer": {
+      "lightPx": 6534,
+      "strongestStepOf255": 137,
+      "pxOfFloorBetweenTheLightAndTheWing": 0,
+      "farthestLightFromTheDrawnWingsMiddlePx": 123.9,
+      "farthestLightFromHisPointPx": 177.6,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       32.3,
+       19.7
+      ],
+      "meanStrengthByThirdsOutward": [
+       87.7,
+       49.5,
+       43.2
+      ]
+     },
+     "built": {
+      "lightPx": 11508,
+      "strongestStepOf255": 91,
+      "pxOfFloorBetweenTheLightAndTheWing": 37,
+      "farthestLightFromTheDrawnWingsMiddlePx": 266.5,
+      "farthestLightFromHisPointPx": 208.7,
+      "theLightsMiddleFromTheDrawnWingsMiddle": [
+       -32.9,
+       70.1
+      ],
+      "meanStrengthByThirdsOutward": [
+       27.3,
+       31.7,
+       33.5
+      ]
+     }
+    },
+    {
+     "step": 32,
+     "tick": 908,
+     "pxPerL": 128.5889229720473,
+     "hisPointInTheWindow": [
+      590,
+      2161
+     ],
+     "lastHitAtTick": 403,
+     "hp": [
+      94.4,
+      100
+     ],
+     "covered": false,
+     "pxUnlike": {
+      "builtAndTwin": 0,
+      "offerAndTwin": 0,
+      "builtAndOffer": 0
+     },
+     "wingPx": 1266,
+     "theDrawnWingsMiddleFromHisPoint": [
+      21.0,
+      -51.0
+     ],
+     "facingSaid": -1,
+     "horsePxStatedByThePack": 130.88,
+     "theRootThePageLaidFromTheDrawnWingsMiddle": [
+      9.0,
+      -1.2
+     ],
+     "offer": null,
+     "built": null
+    }
+   ]
+  }
+ },
+ "leaves": [
+  {
+   "floor": "the darkest floor",
+   "window": "computer",
+   "pictures": 28,
+   "covered": 0,
+   "stepsWithThreeUnlikePictures": 24,
+   "closingStepsWhereAllThreeAreOnePicture": 4,
+   "offer": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     1
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 106.2,
+    "farthestLightFromHisPointPx": 150.3,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     100.4,
+     75.3,
+     61.0
+    ]
+   },
+   "built": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     47
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 226.2,
+    "farthestLightFromHisPointPx": 175.4,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     43.0,
+     49.9,
+     57.2
+    ]
+   },
+   "horsePxStatedByThePack": 108.6,
+   "theRootThePageLaidFromTheDrawnSpreadWingsMiddlePx": [
+    0.5,
+    6.9
+   ],
+   "jpgQuality": 92,
+   "file": "Dusk Knight - The light begun at the wing, as built beside one offer by paint alone, at the gallop and standing, both ways, the darkest floor, computer at true size, nothing built - main c367cc51 under 57d67d2e - 2398x2181.jpg",
+   "bytes": 2545364
+  },
+  {
+   "floor": "the darkest floor",
+   "window": "upright phone",
+   "pictures": 28,
+   "covered": 0,
+   "stepsWithThreeUnlikePictures": 24,
+   "closingStepsWhereAllThreeAreOnePicture": 4,
+   "offer": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     2
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 128.2,
+    "farthestLightFromHisPointPx": 181.8,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     99.8,
+     76.8,
+     62.1
+    ]
+   },
+   "built": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     57
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 272.5,
+    "farthestLightFromHisPointPx": 211.1,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     43.5,
+     49.9,
+     57.1
+    ]
+   },
+   "horsePxStatedByThePack": 130.9,
+   "theRootThePageLaidFromTheDrawnSpreadWingsMiddlePx": [
+    0.6,
+    7.9
+   ],
+   "jpgQuality": 90,
+   "file": "Dusk Knight - The light begun at the wing, as built beside one offer by paint alone, at the gallop and standing, both ways, the darkest floor, upright phone at true size, nothing built - main c367cc51 under 57d67d2e - 2830x2421.jpg",
+   "bytes": 2849116
+  },
+  {
+   "floor": "the palest paving",
+   "window": "computer",
+   "pictures": 28,
+   "covered": 0,
+   "stepsWithThreeUnlikePictures": 24,
+   "closingStepsWhereAllThreeAreOnePicture": 4,
+   "offer": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     1
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 106.2,
+    "farthestLightFromHisPointPx": 150.3,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     94.8,
+     70.5,
+     57.3
+    ]
+   },
+   "built": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     47
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 226.5,
+    "farthestLightFromHisPointPx": 175.4,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     42.4,
+     47.5,
+     55.1
+    ]
+   },
+   "horsePxStatedByThePack": 108.6,
+   "theRootThePageLaidFromTheDrawnSpreadWingsMiddlePx": [
+    0.5,
+    6.9
+   ],
+   "jpgQuality": 92,
+   "file": "Dusk Knight - The light begun at the wing, as built beside one offer by paint alone, at the gallop and standing, both ways, the palest paving, computer at true size, nothing built - main c367cc51 under 57d67d2e - 2398x2181.jpg",
+   "bytes": 2623491
+  },
+  {
+   "floor": "the palest paving",
+   "window": "upright phone",
+   "pictures": 28,
+   "covered": 0,
+   "stepsWithThreeUnlikePictures": 24,
+   "closingStepsWhereAllThreeAreOnePicture": 4,
+   "offer": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     2
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 128.1,
+    "farthestLightFromHisPointPx": 181.8,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     95.8,
+     70.8,
+     58.5
+    ]
+   },
+   "built": {
+    "pxOfFloorBetweenTheLightAndTheWing": [
+     0,
+     37
+    ],
+    "farthestLightFromTheDrawnWingsMiddlePx": 270.2,
+    "farthestLightFromHisPointPx": 210.9,
+    "meanStrengthByThirdsOutwardAtTheSpreadStep": [
+     40.0,
+     47.9,
+     55.3
+    ]
+   },
+   "horsePxStatedByThePack": 130.9,
+   "theRootThePageLaidFromTheDrawnSpreadWingsMiddlePx": [
+    0.6,
+    8.0
+   ],
+   "jpgQuality": 90,
+   "file": "Dusk Knight - The light begun at the wing, as built beside one offer by paint alone, at the gallop and standing, both ways, the palest paving, upright phone at true size, nothing built - main c367cc51 under 57d67d2e - 2830x2421.jpg",
+   "bytes": 2966758
+  }
+ ]
+}

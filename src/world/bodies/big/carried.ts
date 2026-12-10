@@ -25,8 +25,10 @@
 // WHAT A FRESH EYE WOULD FAULT, AND IS NOT CURED HERE:
 //  - the rules move the standard's body to his place on the Roar's first tick, wherever it stood: a standard he
 //    planted a few steps off is in his fist at once (the rules' own; as before this file);
-//  - a Warchief who dies with the standard overhead: through the hitstop it is held in his fist, and from the
-//    hitstop's end the part falls from the ground beside him (./standard.ts), a drop of the lift in one picture.
+//  - a Warchief who dies with the standard overhead: the dead lay none here (`layCarried`), and from the tick
+//    he dies the part's own painter stands it on the ground beside him through the hitstop and lets it fall
+//    with him (./standard.ts, standardInHand: why, and what was found). The drop of the lift is one picture,
+//    the same in which his own key changes from the Roar's to the hit's.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { FLAG } from '../../index';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
@@ -111,6 +113,10 @@ export function shakeAt(now: number, hold: number): number {
  */
 function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, hold: number, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
   const frame = pose.frame;
+  // THE DEAD HOLD NOTHING: the scene lays no state on a dead item, so his hitstop shows no key of FIST, and the
+  // part's painter lays a dead boss's standard itself (./standard.ts, standardInHand). A dead item that still
+  // said the tell (a test's; no scene lays one) would else lay a second standard beside the part's.
+  if (item.deadAt !== undefined) { forgetCarried(item.look); return; }
   if (holdsPaintedStandard(frame)) { tellCarried(sink, item.look); return; }
   // every painting of him says anew whether he holds it
   forgetCarried(item.look);

@@ -9,8 +9,9 @@ import { addHazard } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DevScene } from '../../../src/scenes/level/dev/demo-state';
+import { DIM_TURN } from '../../../src/scenes/level/dim';
 import { CAP_SHOWN, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN } from '../../../src/scenes/level/ground-step';
-import { SHAPE_REACH } from '../../../src/scenes/level/kinds';
+import { SHAPE_LIVE, SHAPE_REACH, WEAPON_SHAPE_PHASES, isGroundShape } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { rowOf } from '../../../src/scenes/level/table';
 import type { PictureSink, ShapeName } from '../../../src/scenes/level/table';
@@ -59,6 +60,29 @@ export function smokeShownOf(box: Container, layer: Container): Container {
 /** True for a child of a picture's box that is of the ground looks' cap (its two turns, its picture) and no part of the list. */
 export function ofTheCap(c: Container): boolean {
   return c.label === CAP_TURN || c.label === CAP_SHOWN;
+}
+
+/**
+ * The children of a box that are the list's parts as they were asked: the dim's turns left out (dim.ts) and,
+ * with them, what the dim lays about its bit in a picture that holds a mark or a missile: the marks laid for
+ * the bit (between the turns `write` and `written`) and a run's second laying at the share (between `in` and
+ * `off`). A hidden turn is of an older picture and turns nothing. What the dim lays is held by
+ * dim-view.test.ts; since row O2162 the stand-in of a ground look is laid so too.
+ */
+export function asAsked(kids: readonly Container[]): Container[] {
+  const out: Container[] = [];
+  let dims = false;
+  for (const c of kids) {
+    if (typeof c.label === 'string' && c.label.startsWith(DIM_TURN)) {
+      if (!c.visible) continue;
+      const mode = c.label.slice(DIM_TURN.length + 1);
+      if (mode === 'write' || mode === 'in') dims = true;
+      else if (mode === 'written' || mode === 'off') dims = false;
+      continue;
+    }
+    if (!dims) out.push(c);
+  }
+  return out;
 }
 
 export interface Part {
@@ -159,4 +183,13 @@ export function madeRun(window: string = PHASE_1_WINDOWS[0]): MadeRun {
       return events;
     },
   };
+}
+
+/**
+ * The phase a shape of that look is laid in where a test asks of the ground: the phase it hits in, and for a
+ * look that leaves the ground in it (kinds.ts, isSprungSnare: a snare that has sprung) the last of the rules'
+ * phases it lies on the ground in. A look that is no ground look by the look alone: the phase it hits in.
+ */
+export function groundPhase(look: string): (typeof WEAPON_SHAPE_PHASES)[number] {
+  return [...WEAPON_SHAPE_PHASES].reverse().find((p) => isGroundShape(look, undefined, undefined, p)) ?? SHAPE_LIVE;
 }
