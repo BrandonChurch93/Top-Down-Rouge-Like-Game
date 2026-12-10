@@ -22,6 +22,14 @@
 // NOT ASKED HERE, and no pick made: l.67's "with `Retry save`". LR489 (a) calls the Save status rows "a
 // read-only fact row ... nothing to press", and no line read says what form a Retry takes there: the owner's
 // or the lead's to say; a clause follows the word.
+//
+// THE ROW HOLDS ITS LINE (the second describe; a red of its own, written before the cure). The carried files
+// hold a moment of Settings composed for each trouble (the moment whose list says the banner's own word in the
+// row: `save_cannot_save`, `save_read_only`), which no line of src opens (READ, Dec 10, 2026). There the longer
+// word takes a taller row where it must (7 of the 24 files: the upright phone, and Text 150 on the computer and
+// the iPad), and every row under it stands lower. So in each of the 12 files of the plain Save group, told each
+// trouble, the list's parts stand in the boxes, with the lines and the height of rows, of that composed moment:
+// the word is never laid in a box composed for a shorter one.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -29,7 +37,17 @@ import showcase from '../../config/showcase.json';
 import { createCore, SETTINGS, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import type { SaveStatus } from '../../src/app/save/index';
+import { bannerOf } from '../../src/app/trouble';
+import { each } from '../../src/ui/bind';
+import type { BindContext } from '../../src/ui/bind';
+import { SAYS } from '../../src/ui/binders/save_notices';
+import { bind, screens, viewOf } from '../../src/ui/binders/settings';
+import type { SettingsView } from '../../src/ui/binders/settings';
+import { freshRunUi } from '../../src/ui/flow';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { words } from '../../src/ui/words';
+import { carried } from '../ui/binders/g2-kit';
+import type { Carried } from '../ui/binders/g2-kit';
 import { READS_FILES_MS } from '../ui/fit/patience';
 import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
 import { faultyDoor, lastingStore } from './save/kit';
@@ -42,7 +60,8 @@ const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record
 /** A control of the Save group, by which the group is known to be open (tests/app/no-dead-control.test.ts has the same). */
 const EXPORT = 'menu.settings.export';
 /** The words of a save that is kept: the two storage scopes of l.67. */
-const SAVED = ['menu.settings.save_ok', 'menu.settings.save_browser'].map((key) => words(key));
+const SAVED_KEYS = ['menu.settings.save_ok', 'menu.settings.save_browser'];
+const SAVED = SAVED_KEYS.map((key) => words(key));
 /** The word l.67 gives each way the save can fail. */
 const TROUBLE: Readonly<Record<Exclude<SaveStatus, 'saved'>, string>> = {
   cannotSave: words('menu.save.cannot_save'),
@@ -101,6 +120,55 @@ describe("the Settings' Save status says how the save stands (O2771; GAME-PLAN-s
       const texts = said(await page('elsewhere', window));
       expect(among(texts, SAVED), 'l.67: one status of the four').toEqual([]);
       expect(texts).toContain(TROUBLE.elsewhere);
+    }, TEST_MS);
+  }
+});
+
+/** What a list and a line of words bear beyond a LayoutElement's own fields. */
+type Placed = LayoutElement & { content_h?: number; lines?: number };
+/** The parts of the list that holds a word, by the word's key (any of those given): the list is the part that bears the height of its rows. */
+function listOf(elements: LayoutElement[], ...keys: string[]): Placed[] | null {
+  let list: LayoutElement | null = null;
+  for (const el of each(elements)) if ((el as Placed).content_h !== undefined && [...each([el])].some((k) => k.text_key !== undefined && keys.includes(k.text_key))) list = el;
+  return list === null ? null : [...each([list])];
+}
+/** Where a list's parts stand: each part's box but the list's own (its screen's), the lines of each, and the height of the rows. */
+const placesOf = (list: Placed[]): unknown => [list[0]!.content_h, list.map((el, i) => [el.name, i === 0 ? null : el.box, el.lines ?? null])];
+
+describe("the Settings' Save status row holds its line (O2771): told a trouble, the Save group's list stands as the moment composed for that trouble", () => {
+  const FILES = carried(screens[0]);
+  const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
+  /** A file bound as the road binds it: a copy of its elements, the view given, its siblings at hand. */
+  const shown = (of: Carried, view: SettingsView): LayoutElement[] => {
+    const elements = structuredClone(of.file.elements);
+    bind(elements, { screen: screens[0], state: null, ui: freshRunUi(), file: { ...of.file, elements }, sibling: sibling(of), view } as BindContext);
+    return elements;
+  };
+
+  for (const status of Object.keys(TROUBLE) as (keyof typeof TROUBLE)[]) {
+    it(`a page that stands "${status}": in every file of the plain Save group the list's parts stand as composed for "${TROUBLE[status]}"`, async () => {
+      const banner = bannerOf(status)!;
+      const key = SAYS[banner]!;
+      expect(words(key)).toBe(TROUBLE[status]);
+      // The plain moment: the one the core shows a page that saves, on the Save group.
+      const core = await page('saved', WINDOWS[0]!);
+      said(core);
+      const plain = FILES.filter((c) => c.moment === core.screen().moment);
+      expect(plain.length).toBeGreaterThan(0);
+      let taller = 0;
+      for (const of of plain) {
+        // The moment composed for the trouble: the one of this family and Text size whose list says the trouble's word.
+        const composedFor = FILES.filter((c) => c.family === of.family && c.size === of.size && listOf(c.file.elements, key) !== null);
+        expect(composedFor.map((c) => c.moment), of.name).toHaveLength(1);
+        const want = listOf(composedFor[0]!.file.elements, key)!;
+        const view = { ...viewOf({}), save: banner } as SettingsView;
+        const got = listOf(shown(of, view), key);
+        expect(got, `${of.name}: the list says ${key}`).not.toBeNull();
+        expect(placesOf(got!), of.name).toEqual(placesOf(want));
+        if (JSON.stringify(placesOf(want)) !== JSON.stringify(placesOf(listOf(of.file.elements, ...SAVED_KEYS)!))) taller++;
+      }
+      // The clause is not empty: the composed moment differs from the plain one in some file.
+      expect(taller).toBeGreaterThan(0);
     }, TEST_MS);
   }
 });
