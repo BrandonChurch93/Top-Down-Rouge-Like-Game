@@ -20,6 +20,13 @@
 // empty until the call's hazard ends, which is the card's Strike after the birth
 // (src/sim/boss/index.ts, keepMarks: "a giant's marks stand through its strike").
 //
+// CURED (the boss builder's mail of Dec 10, 2026, 9:42 AM MT, STATED by it: his head
+// 89d8363b706c25bf9684347a18f62e58ce85dce7, src/sim/boss/index.ts, `marksAtBirth` in callHelpers): on the
+// step the helpers are born the fight's key keeps the marks a body of the call stands on, by this test's
+// own measure, in their order; with none left the key is deleted. The two rows that stood as expected
+// failures are plain from this sha on, by the lead's word ld8z of Dec 10, 2026, 9:50 AM MT: this sha lands
+// in the round of his head and never without it (alone it is red).
+//
 // PICK (the ruling names "stands on it or enters by it" and no measure of either): the test holds the
 // weakest reading, the step of the birth alone, where each first of a file stands on its mark and the others
 // stand behind it outside the wall: there a mark told has a body of the call touching it, its middle no
@@ -110,9 +117,9 @@ describe('Land 8: the entry marks of the Giant Marble Acolyte\'s Warcry Rally on
     expect(birth!.away).toBeGreaterThan([].length);
   });
 
-  // The frame's (src/sim/boss/index.ts, callHelpers and keepMarks, the boss builder's): the key stands as
-  // the tell wrote it through the call's strike, whatever the rule made of the helpers born.
-  it.fails.each(cases)('EXPECTED FAIL D8 (the lead\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, game-plan/ENEMIES-bosses.md l.108; the cure is the boss builder\'s, the frame\'s key of a giant\'s call): $card, seed $seed: on the step of the birth no mark is told that no body of the call stands on', (c) => {
+  // The frame's (src/sim/boss/index.ts, callHelpers, the boss builder's): at the birth the key keeps the
+  // marks a body of the call stands on and no other.
+  it.each(cases)('D8 (the lead\'s ruling ld8y of Dec 10, 2026, 7:54 AM MT; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, game-plan/ENEMIES-bosses.md l.108): $card, seed $seed: on the step of the birth no mark is told that no body of the call stands on', (c) => {
     const birth = birthOf(c);
     expect(birth).not.toBeNull();
     expect(birth!.empty).toEqual([]);
