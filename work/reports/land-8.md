@@ -93,7 +93,7 @@ cure Level 7 said 207 tells, 200 of them running. MEASURED on the join, the six 
 to 15 tells a fight, none on two steps running, none with the chariot standing. So the circling is not seen
 in the cured rides; of what was seen before the cure I hold no figure beyond the 200 tells.
 
-### The Judicator stands with no card at a knight who keeps by him (found Dec 9, 2026, 6:40 to 6:58 PM MT; a question of the plan, no test)
+### The Judicator stands with no card at a knight who keeps by him (found Dec 9, 2026, between 6:34 and 6:49 PM MT, both read from the clock; a question of the plan, no test)
 
 Found while a rider was sought that makes each ride of the veteran tell a Star-Turn. MEASURED, HAND-SET rides
 (`rideElite` of the hand, the rider who keeps by the Judicator, health kept): in all ten rides with no levels
