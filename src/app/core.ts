@@ -65,6 +65,7 @@ import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
+import { deafMoment } from './deaf-moment';
 import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
@@ -233,8 +234,11 @@ export interface Core {
    * A press of the player (a key, a pointer, a button of the controller, a control pressed by its id). False
    * while the drawing context is gone: nothing is seen, so the press is dropped. Else true, and the hold of a
    * lost context ends with it.
+   * THE DEAF MOMENT (src/app/deaf-moment.ts; the keeper's row O1365): `finger` is the place a finger landed at,
+   * told by the page for a finger alone; a key, a button of the controller and the mouse tell none. False too
+   * for the first landing in the stick's zone after a Pause the player did not ask for has opened: dropped.
    */
-  pressed(): boolean;
+  pressed(finger?: { x: number; y: number }): boolean;
   /** True from a context lost until the first press after it has come back: `frame` steps nothing. */
   holding(): boolean;
   /**
@@ -639,6 +643,8 @@ export function createCore(options: CoreOptions): Core {
   /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
   let gone = false;
   let waits = false;
+  /** The deaf moment of a Pause the player did not ask for (src/app/deaf-moment.ts; the keeper's row O1365). */
+  const deaf = deafMoment();
   let deviceCalm = options.deviceReduceMotion ?? false;
   /**
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
@@ -1587,7 +1593,7 @@ export function createCore(options: CoreOptions): Core {
     }
     // The choice of a hand (kit/addenda/037, rule 12: "no other press is taken meanwhile"): Pause neither.
     if (handShut('choice')) return 'none';
-    if (control === 'pause') { sounds.app('pause'); return send({ type: 'pause' }); }
+    if (control === 'pause') { sounds.app('pause'); deaf.asked(); return send({ type: 'pause' }); }
     if (overlay === null) return 'none';
     // card_input_delay_s: the rules take no press on an overlay before its inputFrom; the app sends none.
     if (run.gateTick < overlay.inputFrom) {
@@ -1933,7 +1939,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
-    if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
+    if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) { deaf.owed(); held.push({ type: 'pause' }); }
   }
 
   /**
@@ -2058,11 +2064,14 @@ export function createCore(options: CoreOptions): Core {
       else if (tick >= open.inputFrom) bodies.push({ type: 'skip' });
     }
     const hadOverlay = state.run.overlay;
+    const stood = state.run.pause !== null;
     const sent = handAsks(state, bodies);
     if (sent === null) return true;
     // The stages the build holds before the step: one told that it held already is none gained (`earnDoors`).
     const stages: Stages = { ...state.build.mutation };
     const report = sim.step(sent);
+    // The deaf moment begins where this step opened a Pause the page laid, and is gone with its Pause (src/app/deaf-moment.ts).
+    deaf.stepped(stood, state.run.pause !== null && state.run.end === null);
     // Main's earned doors, heard before the ride's end is settled: a door of the step that ends a ride is the profile's still.
     earnDoors(report.events, stages);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
@@ -2332,6 +2341,7 @@ export function createCore(options: CoreOptions): Core {
     if (halted) return false;
     if (sim === null || sim.state.run.end !== null || playback) return false;
     if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return false;
+    deaf.owed();
     held.push({ type: 'focusLost' });
     return true;
   }
@@ -2569,8 +2579,10 @@ export function createCore(options: CoreOptions): Core {
       return away();
     },
     contextBack() { gone = false; },
-    pressed() {
+    pressed(finger) {
       if (gone) return false;
+      // The deaf moment's one landing is dropped whole: nothing of the page is told of it (src/app/deaf-moment.ts).
+      if (!deaf.hears(finger, win.height, sim !== null && sim.state.run.pause !== null)) return false;
       waits = false;
       return true;
     },
