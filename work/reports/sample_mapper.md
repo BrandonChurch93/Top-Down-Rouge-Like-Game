@@ -6,6 +6,14 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The list at its twentieth text: chest.281 measured in the four windows, KIT 121 handed in; 17 of the 74 lines stand (Dec 9, 2026, 7:09 PM MT, clock read)
+
+- DONE: text 20 of the list at `5e16ef6eb3e02d78b58cecc813707c4e1e245fc8` on `agent/look-sample`; the lead mailed at 7:08 PM (the count and the latest time did not move).
+- MEASURED by me on the page built from main `c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0`: the pointed rule on the real chest's summary in all four windows (each still looked at); the page's list of the scene's stand-ins names `level.weapon.trace` alone in the four windows; the views `none` and `standins` differ at no step sampled (148 on the computer, 30 on each other window).
+- STATED by the owners and laid: KIT 121 handed in at `b5ff70557e63505bf919781440df1078027fbae4` (the kit builder, 6:51 PM); G3's and G2's new words on their heads; banish_confirm.78 laid by the weapons helper in `1b3f632283154e6f25213028573bffdb5092910a` (G's word to G3).
+- NOT RUN: no test of the repo.
+- OPEN: as below; the latest forecast among the owners stays about 10:00 PM.
+
 ## ROUND B1 LANDED: the two leaves drawn anew, chest.281 out of the count, 17 of the 74 lines stand; the list at its nineteenth text (Dec 9, 2026, 6:49 PM MT, clock read)
 
 - ORDER, STATED: the lead's mail of 6:26 PM (sm16): round B1 is on main `c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0`; draw the two leaves anew over it; do not merge main under without need (the disk).
