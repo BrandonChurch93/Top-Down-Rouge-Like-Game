@@ -1315,6 +1315,8 @@ export const RAY_LOOK = 'saints_ray';
 export const FLAIL_LOOK = 'spiked_flail';
 /** The Comet Flail: the look of its shapes, the fusion's id (src/sim/weapons/comet_flail.ts). */
 export const COMET_LOOK = 'comet_flail';
+/** The Fireball: the look of its shapes, the weapon's id (src/sim/weapons/fireball.ts), plain and evolved alike. */
+export const FIREBALL_LOOK = 'fireball';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
@@ -2170,6 +2172,10 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
  *   the same look, tell and live: src/sim/weapons/fireball.ts, burst): the pair, and so the blast with it.
  *   Where a blast lies across him he is drawn over it; it stays over every enemy and its marks. To undo:
  *   drop the row, or a word on the ball's shape from the weapons' builder (WeaponShape.what).
+ *   the Fireball's circle: its own blast, tell and live (src/sim/weapons/fireball.ts, burst), laid by the
+ *   same painters as the Comet's. The effects' painter's pick (his mail of Dec 10, 2026, 4:27 AM MT: where it
+ *   lands on the knight it hides him, as the Comet's did), ordered by the lead (sc167, 4:45 AM MT, point 2:
+ *   "listed in SHAPES_UNDER_THE_KNIGHT as the Comets is").
  * As every shape of this row, the striking parts of winding bodies and the enemy shots lie over them. They
  * rest on that word and on no plan line. To undo: drop a row.
  */
@@ -2184,6 +2190,7 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [CATHEDRAL_LOOK, 'box'],
   [FLAIL_LOOK, 'circle'],
   [COMET_LOOK, 'circle'],
+  [FIREBALL_LOOK, 'circle'],
 ];
 
 /**
