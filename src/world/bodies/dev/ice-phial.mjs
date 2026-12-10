@@ -63,7 +63,7 @@ const CASES = {
   // made one for this measure by his --ride (LA1.1, rider none, the sideways phone, seed 20261203, on the joined head
   // c7b52d26 of round T57) and the bodies builder commits it in dev/rides/. It is no ride of the gate and no judged view.
   // SINCE ROUND B2 OF T62 (main 817cc4b7, Dec 10, 2026): every stored ride was recorded anew; the own ride was made anew
-  // by the capture builder too and bears three Phials (phial-scan.mjs, 1:36 AM MT Dec 10); the judged ride of LA1.5 on
+  // by the capture builder too and bears three Phials (phial-scan.mjs, 1:31 AM MT Dec 10); the judged ride of LA1.5 on
   // this window is now of seed 20261203 and bears none.
   phoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json', 'judged/la1-5-none-seed-20261203-phone-sideways.json', 'src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json'], standIn: false },
   cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
