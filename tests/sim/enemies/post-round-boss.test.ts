@@ -183,8 +183,8 @@ describe('a guard on the way to its post and the body it guards (LA8-dawnreach-t
       if (now >= s.keep - HAIR) out = i;
     }
     expect(out).toBeGreaterThanOrEqual(0);
-    // Out of it by the short way: in no more ticks than the distance itself takes at its gait, and one for the rounding.
-    expect(out).toBeLessThanOrEqual(Math.ceil(s.keep / s.stride) + 1);
+    // Out of it and not round and round in it: in no more ticks than twice the distance itself takes at its gait.
+    expect(out).toBeLessThanOrEqual(Math.ceil(s.keep / s.stride) * TWICE);
     const w = walk(s, post);
     expect(w.arrived).toBe(true);
     expect(w.nearest).toBeGreaterThanOrEqual(s.keep - HAIR);

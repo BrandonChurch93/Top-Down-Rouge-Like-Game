@@ -7,7 +7,7 @@
 // by the boss's move on every living guard that has a post in a standing square, on every tick; deleted on
 // the tick the square breaks and on a guard that has no post. The enemies' move runs before the boss's in a
 // tick (src/sim/contract/steps.ts, step 6): what is read here on a tick was written on the tick before.
-import type { Enemy, EnemyPost } from '../contract/index';
+import type { Enemy, EnemyPost, Vec } from '../contract/index';
 
 /**
  * A post, the contract's own (R73, `EnemyPost`): its point; `face`, the outward unit vector of its side of
@@ -40,4 +40,59 @@ export function onPost(e: Enemy, post: Post): boolean {
  */
 export function outward(post: Post, dx: number, dy: number): boolean {
   return dx * post.face.x + dy * post.face.y > 0;
+}
+
+/** A round place a walk keeps out of: its middle, and the least distance of the walker's centre from it. */
+export interface Round {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/**
+ * The way of a walk from `from` to `to` past a round place it keeps out of (LA8-dawnreach-terrace.md l.170,
+ * the posts lie "on a square ... centred on the Hierarch" and a guard walks to its post; BALANCE-feel.md
+ * l.248, the distance of two centres; the keeper's row O2428). (ux, uy) is the straight way, `d` how far it
+ * is. The answer is a unit vector: the straight way where it does not lead into the place, else the way
+ * that touches the place's edge on the side the straight way lies on.
+ * PICK (l.170 names a walk and no way round the Hierarch; BALANCE-feel.md l.248 names the distance and a
+ * "soft repulsion", which is capped under a body's gait): the walk is bent so that it needs no repulsion.
+ * The side is the nearer one (the side of the middle the straight way passes on), as a body rounds a solid
+ * (ENEMIES-behaviours.md l.25, "the nearer free side"); with the middle on the way itself, `side`, the
+ * body's own (1 or -1). To undo: return the straight way.
+ * PICK (no line of the plan speaks of a body already inside that distance, by a push or its own card): it
+ * walks out and round at once, at its gait and with no leap: the deeper it stands the more of its stride
+ * goes straight out, and at the edge all of it goes along the edge. To undo: the last branch.
+ * A goal inside the place cannot be shut: the place is taken no wider than the goal's own distance from its
+ * middle.
+ */
+export function wayPast(from: Vec, to: Vec, ux: number, uy: number, d: number, round: Round, side: number): Vec {
+  const cx = round.x - from.x;
+  const cy = round.y - from.y;
+  // How far along the straight way its nearest point to the middle lies: behind the walker, or past the goal, nothing is in the way.
+  const along = cx * ux + cy * uy;
+  if (along <= 0 || along >= d) return { x: ux, y: uy };
+  const gx = to.x - round.x;
+  const gy = to.y - round.y;
+  const r = Math.min(round.r, Math.sqrt(gx * gx + gy * gy));
+  // Over 0: the middle lies on the side +1 of the straight way, (-uy, ux).
+  const off = ux * cy - uy * cx;
+  if (off >= r || off <= 0 - r) return { x: ux, y: uy };
+  const far = Math.sqrt(cx * cx + cy * cy);
+  // The way to the middle, and the way square to it on the side the walk passes: away from the middle's side of the straight way.
+  const mx = cx / far;
+  const my = cy / far;
+  const turn = off > 0 ? -1 : off < 0 ? 1 : side < 0 ? -1 : 1;
+  const sx = (0 - my) * turn;
+  const sy = mx * turn;
+  if (far >= r) {
+    // Outside: the line from the walker that touches the edge.
+    const sine = r / far;
+    const cosine = Math.sqrt(1 - sine * sine);
+    return { x: mx * cosine + sx * sine, y: my * cosine + sy * sine };
+  }
+  // Inside: out and round at once.
+  const share = far / r;
+  const out = Math.sqrt(1 - share * share);
+  return { x: sx * share - mx * out, y: sy * share - my * out };
 }

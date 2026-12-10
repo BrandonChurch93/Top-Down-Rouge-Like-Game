@@ -33,8 +33,8 @@ import { escapes, escaping, gatePass, gateRunner, passesGates } from './plundere
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
-import { onPost, outward, postOf } from './post';
-import type { Post } from './post';
+import { onPost, outward, postOf, wayPast } from './post';
+import type { Post, Round } from './post';
 import { holdSummon, inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
@@ -1405,6 +1405,21 @@ function runLane(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): vo
 }
 
 /**
+ * The body a guard with a post guards, as the round place its walk keeps out of (./post.ts, wayPast): the
+ * fight's own body (LA8-dawnreach-terrace.md l.170, the posts lie "on a square ... centred on the Hierarch";
+ * the post is written by the fight's boss alone, the contract's R73), at the distance BALANCE-feel.md l.248
+ * names for two centres ("at least `enemy_sep_factor` ... times `(body_rA + body_rB)` apart"). Null where no
+ * body of a fight stands (the warning, the body fallen).
+ */
+function guarded(state: State, ctx: Ctx, e: Enemy): Round | null {
+  const fight = state.boss;
+  if (!fight || fight.enemyId < 0 || fight.enemyId === e.id) return null;
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone) return null;
+  return { x: body.pos.x, y: body.pos.y, r: ctx.data.number('enemy_sep_factor') * (body.radius + e.radius) };
+}
+
+/**
  * A guard between its attacks (LA8-dawnreach-terrace.md l.170): "called guards do not run at the rider.
  * They take posts"; they "walk to their posts at their normal gait; a guard whose post lies within 2 L of
  * the knight waits where it is until the post is clear". On its post it stands and faces outward (l.171).
@@ -1436,7 +1451,11 @@ function toPost(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
   } else {
     // "waits where it is until the post is clear".
     if (!post.clear) return;
-    const way = wayRound(solids, e, ai, post, (post.x - was.x) / d, (post.y - was.y) / d, d);
+    // Round the body it guards (row O2428), then round a solid as in any walk.
+    const round = guarded(state, ctx, e);
+    const straight = { x: (post.x - was.x) / d, y: (post.y - was.y) / d };
+    const past = round === null ? straight : wayPast(was, post, straight.x, straight.y, d, round, ai.side);
+    const way = wayRound(solids, e, ai, post, past.x, past.y, d);
     e.pos = moveRound(solids, was.x, was.y, e.radius, way.x * reach, way.y * reach);
     ai.fx = way.x;
     ai.fy = way.y;
