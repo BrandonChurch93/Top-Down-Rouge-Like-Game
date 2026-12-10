@@ -6,12 +6,12 @@
 // names it), and the command's refusals. That a set made with `--jobs` is the set made without is MEASURED on
 // the command itself and said in the builder's record: it rides for many minutes and is no test's work.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { childHand, jobsOf, rideKey, ridePool } from '../../tools/lib/judged-jobs.mjs';
-import { WORDS } from '../../tools/judged.mjs';
+import { PLAN, TRIES, WORDS, apartOf, apartTriesOf, apartTriesSeed } from '../../tools/judged.mjs';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -310,6 +310,55 @@ describe('a hand of the pool, a process', () => {
     } finally {
       pool.close();
     }
+  });
+});
+
+describe('the seeds a set asks of the pool before it comes to them, for a view that rides apart', () => {
+  // With `--jobs` the set asks the first seed after the one seed for every view that rides apart, and, while it
+  // waits for a seed, the seed after it AHEAD. Both ask by one rule (apartTriesSeed): a seed is asked where the
+  // view would try it, by the count of its own line of the plan where it holds one (the lead's word of Dec 9,
+  // 2026, 9:20 PM MT: "a cap on the tries written in the table") and by the command's word else. So no hand
+  // rides a seed the view never tries, and the seeds of a view with its own count are ridden ahead to its end.
+  const plan = PLAN as Record<string, { views: Record<string, string>, apart?: Record<string, { rider: string, tries?: number }> }>;
+
+  it('asks a seed where the view tries it: from the first to the last of its own count, or of the word\'s', () => {
+    let withCount = 0;
+    let withWord = 0;
+    for (const [unit, p] of Object.entries(plan)) {
+      for (const [view, line] of Object.entries(p.apart ?? {})) {
+        const tries = apartTriesOf(unit, view, TRIES);
+        expect(apartTriesSeed(unit, view, 0, TRIES), `${unit}.${view}`).toBe(false);
+        expect(apartTriesSeed(unit, view, 1, TRIES), `${unit}.${view}`).toBe(true);
+        expect(apartTriesSeed(unit, view, tries, TRIES), `${unit}.${view}`).toBe(true);
+        expect(apartTriesSeed(unit, view, tries + 1, TRIES), `${unit}.${view}`).toBe(false);
+        if (line.tries !== undefined) {
+          // The table's count stands over the word, fewer or more: the seed after the word's last is asked, and
+          // the seed after the table's last is not, though the word would reach it.
+          expect(apartTriesSeed(unit, view, line.tries, 1), `${unit}.${view}`).toBe(true);
+          expect(apartTriesSeed(unit, view, line.tries + 1, line.tries + 2), `${unit}.${view}`).toBe(false);
+          withCount += 1;
+        } else {
+          expect(apartTriesSeed(unit, view, 2, 1), `${unit}.${view}`).toBe(false);
+          expect(apartTriesSeed(unit, view, TRIES + 2, TRIES + 2), `${unit}.${view}`).toBe(true);
+          withWord += 1;
+        }
+      }
+    }
+    expect(withCount).toBeGreaterThan(0);
+    expect(withWord).toBeGreaterThan(0);
+  });
+
+  it('asks no seed for a view that rides on the one seed', () => {
+    const plain = Object.entries(plan).flatMap(([unit, p]) => Object.keys(p.views).filter((view) => apartOf(unit, view) === null).map((view) => ({ unit, view })));
+    expect(plain.length).toBeGreaterThan(0);
+    for (const { unit, view } of plain) expect(apartTriesSeed(unit, view, 1, TRIES), `${unit}.${view}`).toBe(false);
+  });
+
+  it('is the rule the set asks by, in both places', () => {
+    const code = readFileSync(join(ROOT, 'tools/judged.mjs'), 'utf8');
+    const asks = code.split('\n').filter((line) => line.includes('void pool.ask(') && line.includes('apart'));
+    expect(asks.length).toBeGreaterThan(1);
+    for (const line of asks) expect(line).toContain('apartTriesSeed(');
   });
 });
 

@@ -468,6 +468,14 @@ export const apartOf = (unit, view) => planOf(unit)?.apart?.[view] ?? null;
  */
 export const apartTriesOf = (unit, view, asked) => apartOf(unit, view)?.tries ?? asked;
 /**
+ * Whether a view that rides apart tries its n-th seed after the one seed (n from 1), by the count of its tries
+ * (apartTriesOf): the rule by which a set made with `--jobs` asks a seed of the pool before it comes to it (the
+ * first seed of every such view, and the seed AHEAD of the one it waits for), so that no hand rides a seed the
+ * view never tries. False for a view that rides on the one seed.
+ * @param {string} unit @param {string} view @param {number} n @param {number} asked what the command was asked (`--tries`)
+ */
+export const apartTriesSeed = (unit, view, n, asked) => apartOf(unit, view) !== null && n >= 1 && n <= apartTriesOf(unit, view, asked);
+/**
  * The plain sentence of a view that rides apart and found no ride inside its tries: the count tried, the seed
  * they come after, the ride asked, the view with its rule, the WINDOW by its name, and what each seed lacked.
  * @param {{ tries: number, after: number, level: string, rider: string, window: string, unit: string, view: string, rule: string, lacked: string[] }} a
@@ -999,11 +1007,11 @@ async function ride(units, cfg, rules, ask) {
   const lackedBefore = new Map();
   // With `--jobs`: the first seed after the one seed is ridden for every view that rides apart (each is asked
   // it in any case), side by side.
-  if (pool !== null && ask.tries >= 1) {
+  if (pool !== null) {
     for (const unit of units) {
       for (const view of Object.keys(planOf(unit).views)) {
         const apart = apartOf(unit, view);
-        if (apart !== null) void pool.ask(askFor(apart.rider, windows[unit][view], oneSeed + 1, levelOf(unit, view)));
+        if (apartTriesSeed(unit, view, 1, ask.tries)) void pool.ask(askFor(apart.rider, windows[unit][view], oneSeed + 1, levelOf(unit, view)));
       }
     }
   }
@@ -1027,7 +1035,7 @@ async function ride(units, cfg, rules, ask) {
         const known = others.find((r) => r.name === name);
         // With `--jobs`: the seed after this one is ridden AHEAD, behind every ride asked for itself: it is the
         // ride this view asks next if this one lacks it, and no ride of the set if this one shows it.
-        if (pool !== null && !known && n < ask.tries) void pool.ask(askFor(apart.rider, window, seed + 1, ofLevel), { ahead: true });
+        if (pool !== null && !known && apartTriesSeed(unit, view, n + 1, ask.tries)) void pool.ask(askFor(apart.rider, window, seed + 1, ofLevel), { ahead: true });
         const made = known ?? await rideOnce(apart.rider, window, seed, ofLevel);
         try {
           made.moments.push({ unit, view, rule, ...findIn({ unit, view, rule }, made) });
