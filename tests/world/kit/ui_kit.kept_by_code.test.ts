@@ -19,8 +19,8 @@
 // icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished
 // before the look sample is approved"). A ruling of its own with its own hour: the five's words are not laid on the two.
 //   - the kit names the two under their own ruling (`KEPT_GLYPHS`), in the same kept word;
-//   - each of the two rows of `by_code` says the kept status and that ruling; the record held no word of how far a
-//     glyph was judged, and the row says so (`record_status` null); nothing a painter reads moves.
+//   - each of the two rows of `by_code` says the kept status, that ruling and the record's own word before it
+//     (`record_status`); nothing a painter reads moves.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -102,7 +102,7 @@ describe('the two glyphs the lead keeps by code say so in the register under the
     expect(KEPT_GLYPHS!.ruled).not.toBe(KEPT_BY_CODE?.ruled);
   });
 
-  it('each of the two rows says the kept status and its own ruling, and that the record held no word before', () => {
+  it('each of the two rows says the kept status, its own ruling and the record\'s word before it', () => {
     expect(made.faults).toEqual([]);
     for (const name of TWO) {
       const row = byCode[name];
@@ -110,8 +110,8 @@ describe('the two glyphs the lead keeps by code say so in the register under the
       expect(row.kind, name).toBe('glyph');
       expect(FINAL, `${name}: status ${row.status}`).toContain(row.status);
       expect(row.ruled, name).toBe(KEPT_GLYPHS?.ruled);
-      expect(taken[name].status, `${name}: the record holds a word now, and the row must carry it`).toBeUndefined();
-      expect(row.record_status, name).toBeNull();
+      expect(typeof taken[name].status, `${name}: the record's word`).toBe('string');
+      expect(row.record_status, name).toBe(taken[name].status);
     }
   });
 

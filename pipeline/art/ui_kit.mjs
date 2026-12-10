@@ -1263,6 +1263,27 @@ export const KEPT_BY_CODE = {
   ruled: 'the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper\'s sheet (his mail kt5 of 3:00 PM MT): "the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent"',
   names: ['bar.fill.red', 'bar.fill.cyan', 'bar.fill.gold', 'bar.fill.steel', 'button.tool.spent'],
 };
+/**
+ * KIT 131, THE TWO GLYPHS THE LEAD KEEPS AS DRAWN BY CODE: a ruling of its own, with its own hour, in the same kept
+ * word and the same form as KEPT_BY_CODE (the five's words are not laid on the two). On the sheet of KIT 130
+ * (assets-src/ui-kit/proof_glyphs.py), looked at by the lead whole.
+ *
+ * NOT SAID BY IT, in the ruling's own words: that the two are finished. "a working pick under the guard, not called
+ * finished before the look sample is approved". The record's own word of the two stays in the row as `record_status`.
+ */
+export const KEPT_GLYPHS = {
+  status: KEPT_BY_CODE.status,
+  ruled: 'the lead, Dec 10, 2026, 2:04 AM MT (his mail kt29), on the sheet of KIT 130: "icon.arrow and icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished before the look sample is approved"',
+  names: ['icon.arrow', 'icon.plus'],
+};
+/** Every ruling by which the lead keeps rows by code, the oldest first. */
+export const KEPT_RULINGS = [KEPT_BY_CODE, KEPT_GLYPHS];
+/**
+ * The ruling that keeps a row by code, or null where none names it.
+ * @param {string} name the row's name
+ * @returns {{ status: string, ruled: string, names: string[] } | null}
+ */
+export const keptBy = (name) => KEPT_RULINGS.find((r) => r.names.includes(name)) ?? null;
 /** The compose tool: what it draws a ramp by where the record's row names no number (its `ramp_rows`). */
 export const COMPOSE = 'research/round7/compose/compose.py';
 /** What a ramp's gloss is drawn by: how strong (a share; 0 is no gloss), how high and where (shares of the fill's height). */
@@ -2301,7 +2322,8 @@ export function build(root = ROOT, given = {}) {
     // A row the lead keeps by code (KEPT_BY_CODE) says so: the kept word, his ruling, and the record's word before it.
     if (BY_CODE.includes(row.kind)) {
       const { status, by_code: _b, ...rest } = row;
-      if (KEPT_BY_CODE.names.includes(name)) byCode[name] = { ...rest, status: KEPT_BY_CODE.status, ruled: KEPT_BY_CODE.ruled, record_status: status };
+      const kept = keptBy(name);
+      if (kept) byCode[name] = { ...rest, status: kept.status, ruled: kept.ruled, record_status: status };
       else byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest;
       return true;
     }
@@ -2481,7 +2503,7 @@ export function build(root = ROOT, given = {}) {
   }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
-  for (const name of KEPT_BY_CODE.names) if (!byCode[name]) faults.push(`${name}: kept by code by the lead's ruling (KEPT_BY_CODE), and the register holds no row by code of it`);
+  for (const name of KEPT_RULINGS.flatMap((r) => r.names)) if (!byCode[name]) faults.push(`${name}: kept by code by the lead's ruling (KEPT_RULINGS), and the register holds no row by code of it`);
   // The soft end of a cut list is the one this script names, in kit.json as here.
   { const fault = listFadeFault(kit.rules); if (fault) faults.push(fault); }
   // The height of a plate that holds a word is the one this script names, in kit.json as here, on a row the kit holds.
