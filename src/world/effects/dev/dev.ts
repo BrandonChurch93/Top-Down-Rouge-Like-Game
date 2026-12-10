@@ -3951,11 +3951,15 @@ const effectsDev = {
       }
       if (m.what === 'death' && m.radius) row.addChild(new Graphics().circle(x * px, y * px, bodyL * px).stroke({ width: 1, color: 0x000000, alpha: 0.35 }));
       if (m.body) {
-        // the body under the effect: dying by its own painter at the same share of the scene's death, or
-        // standing where the moment is a hit
-        const lifeTicks = boar.clips.death.ticks;
-        const at = m.what === 'death' ? { deadAt: 0 } : {};
-        boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, ...at } as WorldItem, { ...sink, now: m.what === 'death' ? m.t * Math.min(lifeTicks, hz) : 0 });
+        // the body under the effect: dying by its own painter at the SAME TICK as the burst over it, or standing
+        // where the moment is a hit. The scene shows a death's burst for the plan's Steel fade (deathBurstTicks),
+        // longer than the body's death: from the death's end the body is gone and the burst is not, as in the game
+        // (before Dec 10, 2026 this strip drew the body at the burst's share of the body's OWN death, so a body
+        // stood under a burst that had outlived it).
+        const lifeTicks = Math.min(boar.clips.death.ticks, hz);
+        const burstTick = m.t * deathBurstTicks();
+        if (m.what !== 'death') boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0 } as WorldItem, { ...sink, now: 0 });
+        else if (burstTick < lifeTicks) boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, deadAt: 0 } as WorldItem, { ...sink, now: burstTick });
       }
       if (m.what === 'big' && key && under) {
         // the giants' last death key under the spray, fading over the spray's life as its painter fades it
