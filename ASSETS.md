@@ -46,6 +46,7 @@ Whether the tool's files carry a mark (asked by Partner on Dec 3, 2026, 1:11 AM 
 - What follows for the build: the model of a kept take is read from its own file; the tool's file is never saved again by a program, since a second save drops the block; the nine files were all made with the tool's default choice and the files show it to be OpenAI's, none ByteDance's.
 - With Partner, not ruled by the build: the game's own files (cut keys, packed sheets) are made from the originals by script and carry no block, and the use policy (P5) forbids to "Remove watermarks, metadata or other indicia intended to identify outputs as artificially generated or manipulated". The lead's pick until Partner rules: the originals stay untouched beside each piece with their sha256, every kept row says generated and by which model, and the credits and the stores' forms say so at stage 2.
 - UNKNOWN: whether the pixels carry a mark that cannot be seen; which of the tool's two default models (`gpt_image_2_6_flare`, `gpt_image_2_6_sunburst`) writes the version `gpt-image`.
+- MEASURED, ONE case and no more (giants_painter, Dec 9, 2026, 3:13 PM; the three takes of the title lettering under `references/working/`, their rows at the end of Pictures): the call that named `gpt_image_2_6_sunburst` left a file whose block says `gpt-image` (take 2); the two calls that named `gpt_image_2_6_flare` left files whose blocks say `gpt-image-2.6-flare` (takes 1 and 3). One file of the one kind is one case: the UNKNOWN above stays said until a second.
 
 ## Sounds
 
