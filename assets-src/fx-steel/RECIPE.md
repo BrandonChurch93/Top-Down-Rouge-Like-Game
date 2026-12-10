@@ -111,3 +111,44 @@ Bottom row, left to right:
 - PICKS: 16 of 255 (at 8 one arc hangs on a ray by its soft edge: MEASURED, the star's piece holds 884 px in that arc's box at 8, 318 at 16); 6 px of soft edge.
 - FAULT, named: a nub of a few pixels on the upper right ray where that arc met it.
 - `part.json`: the frame `glint` (13 frames). ASSETS.md: a note row at the file's end.
+
+## The big body's dust (Dec 10, 2026, 8:42 AM MT; no take): the blood reads first, the dust lies low and late
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- THE FAULT (the giants painter, Dec 10, 2026, 7:56 AM MT): "over a big body the dust reads before the blood does, and by the middle of the fade the dust hides most of the wreck". The card: game-plan/boss-cards/LA1-borderland-keep.md l.27, "it crumbles into a short dark-red spray and dust that fades"; the house rule, l.15, "by element, a short fading spray, no pools, no dismemberment". The Giant Boar Raider is the first boss of level 1 of land 1 (src/data/levels.json): a fault of the first ten minutes.
+- NO TAKE, no piece moved: the pieces are `dust-2`, `blood-1`, `blood-2`, `grit` as cut. The cure is in the words of `src/world/effects/steel.ts`, BIG: `puff` 1 to 0.6, `puffDrop` 0.15 to 0.6, new `puffAlpha` 0.8, `puffAfter` 0.35, `puffRise` 0.25; `each` 1.35 to 2, `most` 5 to 6, `spurt` 0.9 to 1.1. Failing test first: tests/world/effects/big-spray.test.ts, three clauses red on 5688f29c, green on 020a31fe.
+- THE OFFERS (a sheet before a build), the game's own painter under other words on the dev page (`effectsDev.bigAs`; `still.mjs --bigwords '<json>' --bigname <word>`; `bigDeathSprayWith` of steel.ts, which a test holds equal to the game's painter under BIG), over the Boar's last key and the Fox's:
+  - `today`: as built. The fault, seen: from share 0.2 a pale cloud over the wreck's lower half; at 0.5 to 0.65 the wreck is a ghost under it.
+  - `low` (puff 0.5, puffDrop 0.8, puffAlpha 0.8): the wreck reads; the dust lies UNDER the body as a strip of its own, apart from it. Dropped.
+  - `late` (low, puffAfter 0.35, puffRise 0.25): the blood alone at first; two or three thin spurts on a boss. Dropped for the blood.
+  - `blood` (late, each 2, most 7, spurt 1.1): the blood reads as a boss's; the dust still apart under the body. Dropped for the place.
+  - `nodust` (puffAlpha 0): not the card's words ("and dust that fades"). Dropped.
+  - `foot` (blood with puff 0.6, puffDrop 0.6): PICKED. The dust lies over the body's lower edge and its foot.
+- THE SHEET: `python3 assets-src/fx-steel/big_dust_sheet.py --offers <offers> --after boar=<dir> --after fox=<dir> --picked foot --asbuilt today --head <sha> --main <sha> --out assets-src/fx-steel/proof` (its head says each strip's call). PICKS of the sheet, l.47 to l.49: TIMES 2, SEEN 12 of 255, NEAR 8 px.
+- MEASURED on the drawn strips (proof/big-dust.measures.json), 106.67 px a L, the wreck's pixels as drawn in the first cell:
+  - the Giant Boar Raider: of the wreck's pixels the dust moves 15% then, 0% now at share 0; 38% then, 0% now at 0.2; 52% then, 0% now at 0.35; 61% then, 7% now at 0.5; 68% then, 19% now at 0.65; 64% then, 26% now at 0.8; 27% then, 14% now at 0.95. Blood pixels at 0.5: 535 then, 1,386 now.
+  - the Fox Plunder-Rider: 12% then, 0% now at 0; 36% then, 0% now at 0.2; 48% then, 0% now at 0.35; 57% then, 14% now at 0.5; 62% then, 27% now at 0.65; 59% then, 36% now at 0.8; 24% then, 20% now at 0.95.
+  - the dust's first cell: share 0 then, 0.5 now (it begins at 0.35 from nothing); the blood's: 0.
+  - the place: the middle of the dust's box 36.5 px under the middle of the Boar's wreck, 38.4 px by the word: offset -1.9 px (0 wanted); the Fox's 36.0 px, offset -2.4 px. The dust's box 211 px wide then, 166 px now; the Boar's wreck 173 px, the Fox's 199 px.
+  - in every cell BEFORE and AFTER are not equal pixel for pixel; AFTER, the strip of the game's own painter, is equal pixel for pixel with the strip of the offer `foot`; BEFORE with the strip made on the page of the words before.
+- THE LEAF: `proof/Dusk Knight - The dust of a big bodys death before and after, the Giant Boar Raider and the Fox Plunder-Rider, on the dev page, the page of 020a31fe - main 57b00891 - 4096x3487.png` (2,621,657 B).
+- WHAT A FRESH EYE WOULD STILL FAULT: blurry where it should be sharp (the dust is soft blur beside crisp pixels); one thing reads as another (the spurts read as lines of specks more than as a spray); empty or unfinished (with blood off the spurts are thin grey grit). Motion: UNKNOWN on stills.
+- NOT DONE: the same on the game's own page (the giants' call of the spray is on his head af1ed6d9, not on main and not in this tree).
+
+## The big body's spray on the game's own page (Dec 10, 2026, 9:12 AM MT; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- WHAT: the spray of the Giant Boar Raider's death in the game itself, before the cure of the dust and after it, on one ride. Leaf: `proof/Dusk Knight - The spray of a big bodys death in the game before and after, the Giant Boar Raider on level 1 of Borderland Keep, the wide window, the page of d1424f29 a local trial over 1fbb22af - main 57b00891 - 3840x3170.jpg` (2,959,840 B, quality 84); its record `proof/big-game.measures.json`.
+- THE PAGES ARE LOCAL TRIALS, never pushed: this folder's head 1fbb22af with the giants painter's `src/world/bodies/big` of af1ed6d9 laid over it by path (`git restore --source <his sha> -- src/world/bodies/big`; his head calls the spray and is not landed) and his `painter.ts` l.8 reading `../../effects/big`. AFTER is that page (d1424f29). BEFORE is the same page with `steel.ts` BIG as its words stood before 020a31fe (985f7ed5: each 1.35, most 5, spurt 0.9, puff 1, puffDrop 0.15, puffAfter 0, puffRise 0, puffAlpha 1).
+- THE RIDE: `node src/world/bodies/big/dev/level-ride.mjs --level LA1.1 --window wide --out <rides>` (the giants painter's tool, on the trial): rider none, seed 20261202, 47,403 steps. The Boar is killed at step 26,371, tick 26,211; the spray is laid on steps 26,464 to 26,478 (ticks 26,263 to 26,277; step less tick is 201 there, not a fixed number: the rules' freezes eat steps).
+- THE STILLS: `npm run build`, then `node assets-src/fx-pyre/pyre_views.mjs --replay <ride> --window wide --steps 26460,...,26482 --out <dir>` on each page (one job at a time).
+- THE SHEET: `python3 assets-src/fx-steel/big_game_sheet.py --before <dir> --after <dir> --head <sha> --giants <sha> --main <sha> --out assets-src/fx-steel/proof`. PICKS of the sheet, `big_game_sheet.py` l.40 to l.44: TIMES 2, SEEN 12 of 255, EDGE 2 equal stills on each side, EVERY 2nd step a cell, CELL 240x220 px. No place and no size is claimed but the box of what differs.
+- MEASURED on the stills (23 of each page): step for step the same ride, tick and hash of the rules' state; NOT equal pixel for pixel on 15 steps (26,464 to 26,478), one run, as many as `boss_death_key_s` by `sim_step_hz` gives (15 ticks); equal pixel for pixel on the 4 steps before and the 4 after; what differs lies in a box of 158 by 126 px at 921,466 of the 1920x1080 still; most at step 26,475, where 5,129 px differ by more than 12 of 255.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): parts pass through each other (the knight stands in the wreck: the rules'); one thing reads as another (the spurts are a few dark specks under the horse; the dust is one pale smudge more beside the Censer's curls; the low dust lies over the chest the Boar leaves); empty or unfinished (small at the whole window's size). Motion UNKNOWN on stills. In the game the whole spray lives 15 ticks.
+

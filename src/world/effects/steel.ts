@@ -412,11 +412,15 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
 // l.27; the giants' painter plays the keys and calls this after the last one): several spurts of the regular
 // size over the lying body, one after another, a puff of dust under each, and no piece drawn larger than the
 // pack holds pixels for (the spray of FX4-3 is the same size on every body).
+// THE DUST LIES LOW AND LATE, THE BLOOD READS FIRST (PICKS of Dec 10, 2026, on the giants painter's fault: "over a big body the dust reads before the
+// blood does, and by the middle of the fade the dust hides most of the wreck"; the card's order of words, l.27 above: the spray, then "dust that fades";
+// the sheet of offers and the measures: assets-src/fx-steel/RECIPE.md, "The big body's dust"). The puffs were as large as the pack holds, a seventh of the
+// radius under the body's middle, as thick as a regular death's and there from the spurt's first moment: a pale cloud over the whole wreck.
 export const BIG = {
   /** This many spurts for each painted body radius of the big body's radius, between these two. */
-  each: 1.35,
+  each: 2,
   fewest: 2,
-  most: 5,
+  most: 6,
   /** The spurts rise within this share of the body's radius to either side of the place given: a lying body is wider than its circle. */
   spread: 1.1,
   /** The last spurt begins at this share of the spray's life; each lasts to the end. */
@@ -424,13 +428,20 @@ export const BIG = {
   /** A spurt's foot above the place, in body radii, from and to: the body lies. */
   lift: [0.1, 0.45],
   /** A spurt beside the regular death's spray. */
-  spurt: 0.9,
-  /** A puff of dust under each spurt, beside the largest the piece is packed for; its foot this share of the body's radius under the place. */
-  puff: 1,
-  puffDrop: 0.15,
+  spurt: 1.1,
+  /** A puff of dust under each spurt, beside the largest the piece is packed for; its middle this share of the body's radius under the place: at the body's foot. */
+  puff: 0.6,
+  puffDrop: 0.6,
   /** A spurt leans within this share of a turn to either side of its line: a lying body's spurts stand every way. */
   lean: 0.11,
+  /** A puff begins this share of its spurt's own life after the spurt, comes in from nothing over this share of its own life, and is this thin beside the regular death's dust. */
+  puffAfter: 0.35,
+  puffRise: 0.25,
+  puffAlpha: 0.8,
 } as const;
+
+/** The words of a big body's spray: BIG's own, each a number or a pair of them. A sheet's offer lays the game's painter under other words (dev); the game lays it under BIG. */
+export type BigWords = { readonly [K in keyof typeof BIG]: (typeof BIG)[K] extends readonly unknown[] ? readonly [number, number] : number };
 
 /**
  * The spray at the end of a big body's death. The caller (the big bodies' painter) gives the body's own item
@@ -441,6 +452,11 @@ export const BIG = {
  * spray's place.
  */
 export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: number, upToL: number, dry?: ReadonlySet<string>): WorldPainter {
+  return bigDeathSprayWith(BIG, book, settings, unitL, upToL, dry);
+}
+
+/** bigDeathSpray under the words given: the game's own painter at BIG (tests/world/effects/big-spray.test.ts holds the two equal there). */
+export function bigDeathSprayWith(BIG: BigWords, book: FrameBook, settings: SettingsOf, unitL: number, upToL: number, dry?: ReadonlySet<string>): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(unitL > 0) || !(upToL > 0)) return;
     const t = clamp01(item.t);
@@ -454,11 +470,13 @@ export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: numb
     // the dust of the crumbling body first, under every spurt: a puff where each rises, none stretched past
     // what the pack holds, thinning to nothing
     for (let i = 0; i < n; i++) {
-      const start = (i / (n - 1)) * BIG.stagger;
-      if (t < start || !kept(item.id, 50 + i, set.dust)) continue;
+      const spurtFrom = (i / (n - 1)) * BIG.stagger;
+      const start = spurtFrom + (1 - spurtFrom) * BIG.puffAfter;
+      if (t < start || !(start < 1) || !kept(item.id, 50 + i, set.dust)) continue;
       const own = (t - start) / (1 - start);
+      const rise = BIG.puffRise > 0 ? clamp01(own / BIG.puffRise) : 1;
       const dx = (shareOf(item.id, 20 + i) * 2 - 1) * item.size * BIG.spread;
-      put(sink, book, 'dust-2', item.x + side * dx, item.y + item.size * BIG.puffDrop, puff * mix(LOOK.dustGrow, thrown(own)), (i % 2 === 1) !== (side === -1), 0, fadeAfter(own, LOOK.fadeFrom) * LOOK.dustAlpha, false);
+      put(sink, book, 'dust-2', item.x + side * dx, item.y + item.size * BIG.puffDrop, puff * mix(LOOK.dustGrow, thrown(own)), (i % 2 === 1) !== (side === -1), 0, rise * fadeAfter(own, LOOK.fadeFrom) * LOOK.dustAlpha * BIG.puffAlpha, false);
     }
     for (let i = 0; i < n; i++) {
       const start = (i / (n - 1)) * BIG.stagger;

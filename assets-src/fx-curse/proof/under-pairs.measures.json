@@ -1,0 +1,2461 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "817cc4b7",
+ "before": [
+  "c025b63e9928c5c30e681a80cc7587a4c557166a",
+  "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+  "cd1f61cc0978312bb057a34d7f55425826141f03",
+  "e8c0de61d1180986b4a827d4db1c55eb0316bff7"
+ ],
+ "after": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+ "seed": 20261202,
+ "underTheKnightOfThePageAfter": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ],
+  [
+   "blight_curse",
+   "capsule"
+  ],
+  [
+   "saints_ray",
+   "box"
+  ],
+  [
+   "cathedral_of_dawn",
+   "box"
+  ],
+  [
+   "spiked_flail",
+   "circle"
+  ],
+  [
+   "comet_flail",
+   "circle"
+  ]
+ ],
+ "rows": {
+  "blight_curse|LA1.1|base|capsule": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the thread now leaves from behind the horse and is seen above his plume only; to the right it no longer crosses the legs or his health bar; down and to the left it starts under the hooves as before. Seen with it on step 1570: the strike's green burst at a foe beside him now lies under another weapon's white burst there and is seen less."
+  },
+  "blight_curse|LA1.1|base|jump": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "A jump that passes him runs behind the horse and the rider in both windows; foe to foe it lies over the foe it leaves, as ruled. Three jumps that do not touch his picture are equal before and after."
+  },
+  "blight_curse|LA1.1|evolved|capsule": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Pestilence: up the screen the thread behind him in both windows; the other ways start under the hooves."
+  },
+  "blight_curse|LA1.5|base|capsule": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "On the palest paving the thread up the screen lies behind him; it is still easy to find on the pale stone beside him."
+  },
+  "blight_curse|LA1.5|base|jump": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "On the palest paving the jump that passes him runs behind the horse's forehand."
+  },
+  "saints_ray|LA1.1|base|box": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the beam rises from behind him and his plume stands before it; to the sides and down it starts under the hooves and no longer crosses the legs."
+  },
+  "saints_ray|LA1.1|evolved|box": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Eye of Dawn: both beams behind him; the level one no longer crosses the horse's legs."
+  },
+  "spiked_flail|LA1.1|base|chain": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the chain rises from behind the rider to the ball; to the left it ends at the horse's chest. One step (the ball down the screen) is equal before and after. What a fresh eye may fault: the chain now leaves from behind his back and not from a hand (one thing reads as another, slight)."
+  },
+  "spiked_flail|LA1.1|evolved|chain": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Morning Star of Ruin: both chains behind him; the lower one starts under the hooves."
+  },
+  "cathedral_of_dawn|LA1.1|base|box": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "The star of six beams and its glow lie behind him in both windows: he is no longer washed pale, and his health bar is clear of the level beam."
+  },
+  "comet_flail|LA1.1|base|chain": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "Up the screen the chain rises from behind the rider to the burning ball. The steps with the ball to the right and down the screen are equal before and after."
+  },
+  "comet_flail|LA1.1|base|blast": {
+   "after": "The knight reads whole",
+   "good": true,
+   "faults": "THE SCENE BUILDER'S ONE THING: the blast goes under him with the ball. Before, a blast that landed on him hid him wholly (the computer, step 5284: no knight to be seen) or by half; after he stands whole over the fire and his health bar is clear, in both windows, landed up and down the screen. The fireball in the air now passes behind the horse where it crossed its neck. My eye faults nothing of it: it reads better than before."
+  }
+ },
+ "pairs": [
+  {
+   "file": "blight_curse-la1-1-phoneUpright-base-capsule-right.png",
+   "window": "phoneUpright",
+   "step": 1375,
+   "tick": 1332,
+   "cut": [
+    428,
+    984,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.35946570838087,
+    211.88025652273654
+   ],
+   "differ": 2358,
+   "box": [
+    150,
+    157,
+    209,
+    219
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "1fb8898bce5da3c9254fc97c6b63ea350f224308abf28e22f2dcf8a9ffe95adf"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "426cb7a185a88ba63d49b09e09e6594191dcbcc61c0943540a10c22c2f7a0b4b"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-base-capsule-down.png",
+   "window": "phoneUpright",
+   "step": 372,
+   "tick": 369,
+   "cut": [
+    425,
+    992,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.94923680981594,
+    211.34257469575846
+   ],
+   "differ": 2521,
+   "box": [
+    112,
+    186,
+    177,
+    244
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "d24ca8e8a6929f2924eabc1ed655536b1f24bcf3d9c3445e5a69562f1f95c620"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "511c6bb24369fc8cbea78e120c85c1094c66797ecfc6356b5befe774d5b07465"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-base-capsule-left.png",
+   "window": "phoneUpright",
+   "step": 75,
+   "tick": 72,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.20852515337424,
+    211.31987141110721
+   ],
+   "differ": 2428,
+   "box": [
+    112,
+    183,
+    174,
+    244
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "4f5376795623b4c3eae87888d947df4df197a900c64ad37dcae324545fbca490"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "52a1376721d4c6e90cd53075987cc1acf8f85a9032811f669498096be9ad8bbd"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-base-capsule-up.png",
+   "window": "phoneUpright",
+   "step": 3520,
+   "tick": 3417,
+   "cut": [
+    432,
+    985,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.6037536167155,
+    210.72465044621663
+   ],
+   "differ": 7099,
+   "box": [
+    143,
+    38,
+    211,
+    191
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "f6cd848e3b26b3179b8c11a4e720d6914a0cca1ac1be061c143e4953130ba833"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "6e92e12f8d403aeef889037429ca089c8b9662db6c0c85b0d0d49f988c9a3e9d"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-right.png",
+   "window": "phoneUpright",
+   "step": 21628,
+   "tick": 21181,
+   "cut": [
+    431,
+    985,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.6621226993865,
+    198.72149329171793
+   ],
+   "differ": 792,
+   "box": [
+    167,
+    167,
+    195,
+    214
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "5ed5e0fe0a16ef4dc2bab5c08105878808cfa8a62189346b20107dfaabfb7f57"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "3b1773fe6a2bfbd3667b4194414c26eb35901740d439d85045f954814f35c801"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-down.png",
+   "window": "phoneUpright",
+   "step": 21119,
+   "tick": 20733,
+   "cut": [
+    447,
+    991,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.45455460122707,
+    198.5378918509789
+   ],
+   "differ": 1744,
+   "box": [
+    154,
+    204,
+    197,
+    269
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "f93e3c0e3fceb35dfe1ba8a61dc34b048a93249d15126de097c3235b4fb4ff28"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "822720bca2c3c18ceedbbe4548d95c87f7a4edb7633c1bf24ffab12469973d13"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-left.png",
+   "window": "phoneUpright",
+   "step": 21796,
+   "tick": 21349,
+   "cut": [
+    444,
+    983,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.78784049079752,
+    198.5525195958503
+   ],
+   "differ": 2758,
+   "box": [
+    93,
+    164,
+    172,
+    212
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "bf81e8e6bea8f66a11009844f91f957408217a61d45f2d96afa8a7e6788d3fe1"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "a3499da2cdc7522b53ddda7e5548ca8118544c9ba45d96e27c28aa1de689d1d7"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-evolved-capsule-up.png",
+   "window": "phoneUpright",
+   "step": 21684,
+   "tick": 21237,
+   "cut": [
+    403,
+    993,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.6043337423314,
+    198.14943255608955
+   ],
+   "differ": 4320,
+   "box": [
+    113,
+    67,
+    164,
+    191
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "3de98bb67c9eeda071619d44f56ef58da9f6bf208e2fa85160692682b80071a6"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "0a40ebf5c886ba7db455d84fa03374e0e2500091065a4c0aa7811a2b57ae1218"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-base-capsule-jump-up-s1092.png",
+   "window": "phoneUpright",
+   "step": 1092,
+   "tick": 1049,
+   "cut": [
+    544,
+    927,
+    480,
+    480
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "1cc43e6d7aba8b0b2f827dec62642f23bc36440fb5dbdbda7a4e748ba7d5d65d"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "1cc43e6d7aba8b0b2f827dec62642f23bc36440fb5dbdbda7a4e748ba7d5d65d"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-base-capsule-jump-up-s3060.png",
+   "window": "phoneUpright",
+   "step": 3060,
+   "tick": 2977,
+   "cut": [
+    699,
+    704,
+    480,
+    480
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "2881ab182a8eb4b294e943e0786849f30c60a8a664c6e24c1ad6c4ddc2925e23"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "2881ab182a8eb4b294e943e0786849f30c60a8a664c6e24c1ad6c4ddc2925e23"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-phoneUpright-base-capsule-jump-past-s5890.png",
+   "window": "phoneUpright",
+   "step": 5890,
+   "tick": 5747,
+   "cut": [
+    377,
+    883,
+    480,
+    480
+   ],
+   "knightAt": [
+    220.32748110293585,
+    318.1661274698845
+   ],
+   "differ": 11364,
+   "box": [
+    188,
+    144,
+    313,
+    351
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "91ffe58e1bcad3f7a81287bbdbeb01e03e2600b30e14d77c8b19bc27a1ffc6f2"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "784f86d28d1d9eba2bd4674587bbe148bc881c780ea6d265b0b6b8b056b5a1bb"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-base-capsule-right.png",
+   "window": "wide",
+   "step": 1570,
+   "tick": 1527,
+   "cut": [
+    803,
+    385,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.74595576922866,
+    202.6676652560028
+   ],
+   "differ": 7712,
+   "box": [
+    167,
+    169,
+    315,
+    277
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "3334afcbe739173fbaa7450407cc013b262ef26e32474b7694248dabdde4051b"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "b61de1dcf47031ed195aa017532e9f08253db1aefbc509a1a7e6d68d65d553ef"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-base-capsule-down.png",
+   "window": "wide",
+   "step": 75,
+   "tick": 72,
+   "cut": [
+    800,
+    380,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.61226666666664
+   ],
+   "differ": 1525,
+   "box": [
+    136,
+    192,
+    191,
+    230
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "40999a8f18d42a243f1108f5bdad03f83afb9f6b4bd0d919daddeb4be727b427"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "5a07dde210345c74245cd34d14c17329761460790cf82527f933da9222066d8c"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-base-capsule-left.png",
+   "window": "wide",
+   "step": 2262,
+   "tick": 2199,
+   "cut": [
+    800,
+    384,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.35969404722312,
+    202.84108101290542
+   ],
+   "differ": 1497,
+   "box": [
+    120,
+    195,
+    170,
+    239
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "41327d7700c51c9e4e56be7f3c30682332dd4bd56a2ad5fcb581210b36917e0d"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "142784901961c7511bb598ac5cf51a60d9402907eec8ba8af55f55067c5c0a90"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-base-capsule-up.png",
+   "window": "wide",
+   "step": 1878,
+   "tick": 1815,
+   "cut": [
+    802,
+    378,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.6752931668682,
+    203.09266733108973
+   ],
+   "differ": 8974,
+   "box": [
+    110,
+    59,
+    224,
+    219
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "383b334d125229017de747644773d3cfff763c2c54e9834cfc688c883a1218d9"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "263cd87b7ab9cc3dfcfb8f3eceda11cae798512b62b8ee6f33713ee94feac54b"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-evolved-capsule-right.png",
+   "window": "wide",
+   "step": 21384,
+   "tick": 20957,
+   "cut": [
+    777,
+    397,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.01760000000013,
+    191.74079999999992
+   ],
+   "differ": 1172,
+   "box": [
+    144,
+    176,
+    190,
+    215
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "2e48645411d39040b8e52d03b8680515a2163f68336ba9d0edc64b70bba9156a"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "69638adc02abfd1ca4d5c174fb28e41a04fa5809cba6a4529ceaf76ceaba2be6"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-evolved-capsule-down.png",
+   "window": "wide",
+   "step": 20839,
+   "tick": 20473,
+   "cut": [
+    802,
+    394,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.38428342701184,
+    192.12569218598946
+   ],
+   "differ": 715,
+   "box": [
+    157,
+    184,
+    192,
+    212
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "853a9c5ac82c9ae4b6df9a3e8d6dd8dc96c7f02e992998c0f6558ed17effb94c"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "f892bb141f32ed50f6cf3f744c55f173c875a442e4e4cb7db5c2b4345fca64d0"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-evolved-capsule-left.png",
+   "window": "wide",
+   "step": 21720,
+   "tick": 21293,
+   "cut": [
+    784,
+    407,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.84719999999993,
+    192.44559999999967
+   ],
+   "differ": 864,
+   "box": [
+    108,
+    184,
+    149,
+    224
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "565947bc3359085f03828dc4b1f0abacd2c794cc402e574b53fe1808d84a427e"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "de84120e5fd7d403e4d65511f12349eb49eac28112f052b96cdf54c1c6d4ab3d"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-evolved-capsule-up.png",
+   "window": "wide",
+   "step": 21169,
+   "tick": 20783,
+   "cut": [
+    806,
+    377,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.11040000000003,
+    191.91039999999975
+   ],
+   "differ": 4008,
+   "box": [
+    99,
+    89,
+    176,
+    200
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "67292be8d132e165738e64d234419bb37223b60b2c173766a5ef311933c21726"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "83f7b7be9fbb72ca849443811155f03e346dd1eeca472e890a5c06858c1a2d9e"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-base-capsule-jump-up-s2171.png",
+   "window": "wide",
+   "step": 2171,
+   "tick": 2108,
+   "cut": [
+    939,
+    453,
+    480,
+    480
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "1a33c1d6917df88cd2a0646e3a6987ea1f27f0b45ee25cb7fa091355ca315ba4"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "1a33c1d6917df88cd2a0646e3a6987ea1f27f0b45ee25cb7fa091355ca315ba4"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-base-capsule-jump-up-s3004.png",
+   "window": "wide",
+   "step": 3004,
+   "tick": 2921,
+   "cut": [
+    685,
+    168,
+    480,
+    480
+   ],
+   "knightAt": [
+    270.3359663291451,
+    418.5597984546621
+   ],
+   "differ": 948,
+   "box": [
+    233,
+    275,
+    283,
+    309
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "28d4488696e77afb5cac510a2706d8050529cca53526fc32ab3bdfd5af551eb4"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "8b711aa04c80e5bdd7ec1ec287878d6b5e97b384d5b0ca7f4d8814a30c27d809"
+   }
+  },
+  {
+   "file": "blight_curse-la1-1-wide-base-capsule-jump-past-s3924.png",
+   "window": "wide",
+   "step": 3924,
+   "tick": 3821,
+   "cut": [
+    772,
+    309,
+    480,
+    480
+   ],
+   "knightAt": [
+    190.58490050770922,
+    270.45231388917273
+   ],
+   "differ": 3747,
+   "box": [
+    164,
+    205,
+    292,
+    284
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "28a9fbffa72eb853e29bc54b935457a5a8f54b8514fd4496f4f60f2e96784d6a"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "9b25b4ab21d8eb1e2689717e557247e60c514f5bef62c9f3a1f39212d234cf9a"
+   }
+  },
+  {
+   "file": "blight_curse-la1-5-wide-base-capsule-right.png",
+   "window": "wide",
+   "step": 2280,
+   "tick": 2217,
+   "cut": [
+    803,
+    383,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.96882533876465,
+    202.94336453036465
+   ],
+   "differ": 619,
+   "box": [
+    167,
+    201,
+    220,
+    230
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "aac97f5c3b61532acd10085a212a30c7fcf7c83a2f5846bd955e4815ac830c29"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "e5364fcbe282527ea7a1073874c450ae6e8733d677fe3c9c83822d96599ae7b6"
+   }
+  },
+  {
+   "file": "blight_curse-la1-5-wide-base-capsule-down.png",
+   "window": "wide",
+   "step": 966,
+   "tick": 963,
+   "cut": [
+    795,
+    383,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.81066666666663,
+    202.86666666666667
+   ],
+   "differ": 608,
+   "box": [
+    121,
+    210,
+    162,
+    230
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "839e072cfaa8a257f36e8d15bf9bc0e51ea5c49cbee06f4276a129e6eaee4e6c"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "b4588348dc46761a45fb52930ec6d46747c174f63192e5681cb33005874ace1b"
+   }
+  },
+  {
+   "file": "blight_curse-la1-5-wide-base-capsule-left.png",
+   "window": "wide",
+   "step": 471,
+   "tick": 468,
+   "cut": [
+    796,
+    385,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.4906666666667,
+    202.82933333333335
+   ],
+   "differ": 974,
+   "box": [
+    80,
+    183,
+    146,
+    230
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "825fa379209962f7ab81a81ec429232019f8a98f2ba06c29e224e4b76fe1eb29"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "f9b4f177b868ffeb58f8727ecc3be5624f8a5890f7e3c995108efd2ce2b82ca1"
+   }
+  },
+  {
+   "file": "blight_curse-la1-5-wide-base-capsule-up.png",
+   "window": "wide",
+   "step": 75,
+   "tick": 72,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.20000000000005
+   ],
+   "differ": 5491,
+   "box": [
+    118,
+    55,
+    184,
+    205
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "04b22bf2a6acbe5810fb78af666d686ad055abaa9f90784151ce29a0fec7ae18"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "21aea1c1dbbe6e8f3ca57d02e32ce1e177fb0848acc8f8718e4936e8bae7aa06"
+   }
+  },
+  {
+   "file": "blight_curse-la1-5-wide-base-capsule-jump-up-s288.png",
+   "window": "wide",
+   "step": 288,
+   "tick": 285,
+   "cut": [
+    552,
+    139,
+    480,
+    480
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "494b0279f5fe362922b0e8d2fea1b1eafc78d8a61267dd16eb173d604706b879"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "494b0279f5fe362922b0e8d2fea1b1eafc78d8a61267dd16eb173d604706b879"
+   }
+  },
+  {
+   "file": "blight_curse-la1-5-wide-base-capsule-jump-up-s3523.png",
+   "window": "wide",
+   "step": 3523,
+   "tick": 3440,
+   "cut": [
+    814,
+    336,
+    480,
+    480
+   ],
+   "knightAt": [
+    142.17617294246793,
+    249.41758843885248
+   ],
+   "differ": 442,
+   "box": [
+    189,
+    147,
+    241,
+    196
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "527f8ea105ed6ecd0dfb09a2c318c8d3956ba2cdef1017112f1db57abd7b406b"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "8dbddddd9f31191798a9430b818cfeafc5c683146cd69fa2c806f27949437dd5"
+   }
+  },
+  {
+   "file": "blight_curse-la1-5-wide-base-capsule-jump-past-s3528.png",
+   "window": "wide",
+   "step": 3528,
+   "tick": 3445,
+   "cut": [
+    722,
+    348,
+    480,
+    480
+   ],
+   "knightAt": [
+    233.2586784686955,
+    235.80684681587513
+   ],
+   "differ": 3489,
+   "box": [
+    197,
+    139,
+    293,
+    263
+   ],
+   "before": {
+    "commit": "e8c0de61d1180986b4a827d4db1c55eb0316bff7",
+    "sha256": "09b656ad88cff99f7ca920207131563570b40761f45e4cfe5228f0b747e034fc"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "c8827e91e306ffca8bf2e6b55b8bec23f46b7e640a69d1cea1c8ddf7bc093ce0"
+   }
+  },
+  {
+   "file": "cathedral_of_dawn-la1-1-phoneUpright-base-box-right.png",
+   "window": "phoneUpright",
+   "step": 1,
+   "tick": 1,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.5,
+    211.31987141110721
+   ],
+   "differ": 15061,
+   "box": [
+    72,
+    78,
+    272,
+    244
+   ],
+   "before": {
+    "commit": "cd1f61cc0978312bb057a34d7f55425826141f03",
+    "sha256": "5b7c3a08f5683fc94a267c676dfe126245c9feb0f11748ae60233bf89e786644"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "c55bd336b3eb44f4c72018eb5c666486e52b87146c222b14c0e65f0ca4873b0d"
+   }
+  },
+  {
+   "file": "cathedral_of_dawn-la1-1-phoneUpright-base-box-down.png",
+   "window": "phoneUpright",
+   "step": 181,
+   "tick": 181,
+   "cut": [
+    432,
+    992,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.3250993865031,
+    211.48016481111608
+   ],
+   "differ": 15772,
+   "box": [
+    93,
+    37,
+    280,
+    244
+   ],
+   "before": {
+    "commit": "cd1f61cc0978312bb057a34d7f55425826141f03",
+    "sha256": "72ec34166ff584c1a6eb73bb1e926c4795d1673497ae529abee7807befdbf0f7"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "dac1f5efeb4edf6502c8f08e3f8a433a02aa6bd85bbbcfdcbb6b0c3791b06e05"
+   }
+  },
+  {
+   "file": "cathedral_of_dawn-la1-1-wide-base-box-right.png",
+   "window": "wide",
+   "step": 1,
+   "tick": 1,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.20000000000005
+   ],
+   "differ": 10297,
+   "box": [
+    88,
+    92,
+    254,
+    229
+   ],
+   "before": {
+    "commit": "cd1f61cc0978312bb057a34d7f55425826141f03",
+    "sha256": "8baed236a7e64d1b1ddb92966479a0704158cd2a5834c49bf3dc73a09e448174"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "cb6f0913ed9f8a095935cf71703c2fe0bf32831dd7bae28c8794fbacf5354129"
+   }
+  },
+  {
+   "file": "cathedral_of_dawn-la1-1-wide-base-box-down.png",
+   "window": "wide",
+   "step": 121,
+   "tick": 121,
+   "cut": [
+    803,
+    376,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.45600000000002,
+    202.81280000000004
+   ],
+   "differ": 10913,
+   "box": [
+    107,
+    64,
+    252,
+    230
+   ],
+   "before": {
+    "commit": "cd1f61cc0978312bb057a34d7f55425826141f03",
+    "sha256": "44b1905717754dd4d695160f2db218502d201c85318a492a74eb20cff6cea983"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "c576182f8e0fd6f53d0777055206498ebfe8d493f6380a8fcbc514b4d5828f6e"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-chain-right.png",
+   "window": "phoneUpright",
+   "step": 60,
+   "tick": 60,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "0f113fd1204fc8eb32dd7d0d9a86e6bc036d2e53891f5e2f85002a3767eb16de"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "0f113fd1204fc8eb32dd7d0d9a86e6bc036d2e53891f5e2f85002a3767eb16de"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-chain-down.png",
+   "window": "phoneUpright",
+   "step": 15,
+   "tick": 15,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "ad145486f909f5e79b03737621551cc7fb34231ca13c368a7064c1ae08ce12a3"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "ad145486f909f5e79b03737621551cc7fb34231ca13c368a7064c1ae08ce12a3"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-chain-left.png",
+   "window": "phoneUpright",
+   "step": 30,
+   "tick": 30,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.5,
+    211.31987141110721
+   ],
+   "differ": 70,
+   "box": [
+    102,
+    203,
+    111,
+    217
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "08324672b6b7e40416ac97a1234ffd1ea66aec89e46416ab8931b6f9a3790fb2"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "6c918f7c54cc81d4ec2e299f976df06cc441880241c66b72b88d406f3be03029"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-chain-up.png",
+   "window": "phoneUpright",
+   "step": 45,
+   "tick": 45,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.5,
+    211.31987141110721
+   ],
+   "differ": 2133,
+   "box": [
+    150,
+    34,
+    169,
+    163
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "af35d3572805e1860649fd40feeed00651a9333eb5b9c2da82c87f5738f17b60"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "8ee6103ba73affce6c4c3a1f33f05727a2f904dce66d83e7b6c133924a9ccfae"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-blast-blast-down-tell.png",
+   "window": "phoneUpright",
+   "step": 412,
+   "tick": 392,
+   "cut": [
+    432,
+    986,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.460117791411,
+    211.14973361573243
+   ],
+   "differ": 6101,
+   "box": [
+    95,
+    94,
+    237,
+    179
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "a161b1e662d01c0ec687112baaa99d9d8dcc1da811e61a3c97f09d6cbb5b71b4"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "3b9a0fd416d2d8f5f9e4905abac5242b662229bd9ed104a25e815cc6bfeaf887"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-blast-blast-down-live.png",
+   "window": "phoneUpright",
+   "step": 424,
+   "tick": 404,
+   "cut": [
+    435,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.79014969325158,
+    211.32501496682153
+   ],
+   "differ": 21855,
+   "box": [
+    60,
+    44,
+    314,
+    244
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "c174f6898456857f53c2e9ffd155c600b1aaeaf405687f831917b837e7e4a057"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "572117551cc9b21a21b13661ded71e8df706955438e7356b02e4ee3bb38fdf7a"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-blast-blast-up-tell.png",
+   "window": "phoneUpright",
+   "step": 4847,
+   "tick": 4707,
+   "cut": [
+    430,
+    986,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.2668969152919,
+    210.48586733028014
+   ],
+   "differ": 4348,
+   "box": [
+    113,
+    101,
+    225,
+    235
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "4030cf4adcfd9b25cb8e2bbb427a4cc4392c40b105209ba256a2451b9ce2d0ed"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "1aea6c956b586691712f8583ae02cdd3c944d802f51eac977b67ea8ae42b1f32"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-phoneUpright-base-blast-blast-up-live.png",
+   "window": "phoneUpright",
+   "step": 4864,
+   "tick": 4724,
+   "cut": [
+    428,
+    983,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.21712332042273,
+    210.37270109900237
+   ],
+   "differ": 18197,
+   "box": [
+    69,
+    42,
+    279,
+    242
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "410a2a304e6397283a0c0807a94e9537700f35f99b4f9a1070067c9e43f6a563"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "1ab5b20e766349209d7a5af8ff41f2d0cf4eaa250d16f93fd211948c57f3c720"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-chain-right.png",
+   "window": "wide",
+   "step": 60,
+   "tick": 60,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "603a0b6eef1b0665e6e4496d8afcd1a00c57a6037ad0c455b8cd90a87410c12b"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "603a0b6eef1b0665e6e4496d8afcd1a00c57a6037ad0c455b8cd90a87410c12b"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-chain-down.png",
+   "window": "wide",
+   "step": 15,
+   "tick": 15,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "970213f92aca099821e1066c1d9551ffea96a5025bd781c4e53392df30265b33"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "970213f92aca099821e1066c1d9551ffea96a5025bd781c4e53392df30265b33"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-chain-left.png",
+   "window": "wide",
+   "step": 30,
+   "tick": 30,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.20000000000005
+   ],
+   "differ": 50,
+   "box": [
+    113,
+    195,
+    120,
+    207
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "a082884c6b3b5b56f3cdc9a12d228bb8f5b700e0499e0d2e0f770ab1a2f88d6e"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "008d21e16122154793584691e397ea044558222dc1b30c67f004ab2ddab897e1"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-chain-up.png",
+   "window": "wide",
+   "step": 45,
+   "tick": 45,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.20000000000005
+   ],
+   "differ": 1418,
+   "box": [
+    152,
+    55,
+    167,
+    162
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "ce5631d5443ece20caeb8074cedfbe6e48119fb2243ff9933d21109e9230e64a"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "98dc9212b439bb49d7100f65f9c7105b332c3c6149eabe7cac3d95d719b06b1c"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-blast-blast-down-tell.png",
+   "window": "wide",
+   "step": 2932,
+   "tick": 2852,
+   "cut": [
+    800,
+    376,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.23003952700105,
+    202.80567069860945
+   ],
+   "differ": 3316,
+   "box": [
+    120,
+    121,
+    183,
+    230
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "883eee858eb4bee2889bfe715589825026b90baa8df60864c23eebf7b5057ae3"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "3678859d03713fece5d3dff4480549da69d5743ec55b40dfc7f8df66530b8052"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-blast-blast-down-live.png",
+   "window": "wide",
+   "step": 2944,
+   "tick": 2864,
+   "cut": [
+    798,
+    376,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.39516376133508,
+    202.72278112026072
+   ],
+   "differ": 13095,
+   "box": [
+    71,
+    66,
+    220,
+    230
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "d1f14f80e34a29870861e77689e144412d20b14ed1831cd811372bd13d09a3ae"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "c5a6aee4a5549ae06f494b20e2494e41cdd94bd8258079d8660c25fad9ca5164"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-blast-blast-up-tell.png",
+   "window": "wide",
+   "step": 5272,
+   "tick": 5132,
+   "cut": [
+    801,
+    375,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.14790144424035,
+    200.8845555553429
+   ],
+   "differ": 3672,
+   "box": [
+    112,
+    79,
+    200,
+    185
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "754a4c66b4227c8e02d07f4689ef91340b3e44fafbae1a8ed74a672f0312d14a"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "f61c493537afd994c1067161ba1ac733a1ef6f3d23af43236ff0b15b4f83c889"
+   }
+  },
+  {
+   "file": "comet_flail-la1-1-wide-base-blast-blast-up-live.png",
+   "window": "wide",
+   "step": 5284,
+   "tick": 5144,
+   "cut": [
+    804,
+    375,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.1910074636503,
+    201.80896671057053
+   ],
+   "differ": 14248,
+   "box": [
+    63,
+    62,
+    253,
+    228
+   ],
+   "before": {
+    "commit": "c025b63e9928c5c30e681a80cc7587a4c557166a",
+    "sha256": "3847a79aa15979a634f72d07b8c8b8f2362cbbae37b400e8895d792daa88fc08"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "667ae972aab99e66882354165737a12d2606941b761da89561f406fc50782b46"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-phoneUpright-base-box-right.png",
+   "window": "phoneUpright",
+   "step": 2994,
+   "tick": 2914,
+   "cut": [
+    435,
+    995,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.2060439768794,
+    211.06197975388022
+   ],
+   "differ": 3396,
+   "box": [
+    159,
+    179,
+    257,
+    244
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "989a20dc24215e0ae85c92f7cdc1a36ff206798d570c565c4e5d0f840591e636"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "578c257aac6d66978d709bcc79a36d39107ee429718b982d659862653a0a3a90"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-phoneUpright-base-box-down.png",
+   "window": "phoneUpright",
+   "step": 1442,
+   "tick": 1402,
+   "cut": [
+    425,
+    985,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.37527113902922,
+    211.87985802266985
+   ],
+   "differ": 1924,
+   "box": [
+    126,
+    211,
+    192,
+    245
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "7d1cac88349368d7981bbbc594d4e2e114acf24d7221d43ffb41d43d8f970633"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "8f5c116e45f8fe800503750ebdf5c6aca17ec9aed917a7be7e868ef0187bb6d5"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-phoneUpright-base-box-left.png",
+   "window": "phoneUpright",
+   "step": 58,
+   "tick": 58,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.5,
+    211.31987141110721
+   ],
+   "differ": 3036,
+   "box": [
+    84,
+    174,
+    161,
+    242
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "4d916604e3c1936965a24e6ef22022256d6ed81ccb3120d21477b8b9425f6030"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "056b2271aba1e1324dac7a8d0a9b95dda1485325a7a5206aa713fd91d3a804ec"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-phoneUpright-base-box-up.png",
+   "window": "phoneUpright",
+   "step": 5910,
+   "tick": 5770,
+   "cut": [
+    434,
+    983,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.66835683884278,
+    209.78294014479502
+   ],
+   "differ": 8595,
+   "box": [
+    109,
+    50,
+    200,
+    210
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "96162d41dcf246ca72b8f189af775445d021ad4a55c3394840edf45fbc5c1729"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "d07fcd3f8c3a061c87c95bdefc13540940cb4a9c4d5887b121a772f1c2a41afd"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-phoneUpright-evolved-box-right.png",
+   "window": "phoneUpright",
+   "step": 21644,
+   "tick": 21118,
+   "cut": [
+    447,
+    1023,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.11604417177898,
+    198.678050760931
+   ],
+   "differ": 2971,
+   "box": [
+    124,
+    172,
+    208,
+    227
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "8cd2ca35bccdcd6d238e9602847360084276122678c4a2543c3637d85b450f68"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "00d99f3e080724f299d56ceb78329d356a54d0811b0d8f36c7792a36daf51dea"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-phoneUpright-evolved-box-down.png",
+   "window": "phoneUpright",
+   "step": 20324,
+   "tick": 19798,
+   "cut": [
+    449,
+    992,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.06995337423302,
+    198.29978123280853
+   ],
+   "differ": 7123,
+   "box": [
+    118,
+    68,
+    195,
+    223
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "ff5b1de76cc50a322ac88b1b20a145c205afa8bf0fe7e29876d8979bfc781577"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "836b75ab45c001a4c825069c8c67775b9dc7506df2b315a8447baa9ab5362738"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-phoneUpright-evolved-box-up.png",
+   "window": "phoneUpright",
+   "step": 20199,
+   "tick": 19673,
+   "cut": [
+    451,
+    1103,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.23217668711652,
+    198.11900286231094
+   ],
+   "differ": 4806,
+   "box": [
+    76,
+    71,
+    183,
+    200
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "c09311407f889b4282326fec0096131dd74381f88f4ef0e2000873bd14a92e24"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "6d079f5d3467e1c477e14475469a2c614677ce30c3472b8197a004f1f3cc8ceb"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-wide-base-box-right.png",
+   "window": "wide",
+   "step": 938,
+   "tick": 898,
+   "cut": [
+    801,
+    384,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.9194666666665,
+    202.3424
+   ],
+   "differ": 1833,
+   "box": [
+    159,
+    176,
+    208,
+    230
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "78673de2d242363505fd14e94d1917dc63365c1b0e44f26e2d21b8e2353e1895"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "4b4dc18a19ca37c66d01a189513e28dbf2ee58b949a9af5cc15fcabfca93a3fa"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-wide-base-box-down.png",
+   "window": "wide",
+   "step": 394,
+   "tick": 394,
+   "cut": [
+    796,
+    383,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.63946666666664,
+    202.1669333333333
+   ],
+   "differ": 1257,
+   "box": [
+    131,
+    202,
+    186,
+    229
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "6c27478a09c18f0517b4cead91f44448c75e6f2c1d4852f8625e736ee35f8f82"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "2dd01a6d7194d926c01d23fcac97f60e9d9670cecbfbc1f39f8b989858a9bfca"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-wide-base-box-left.png",
+   "window": "wide",
+   "step": 58,
+   "tick": 58,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.20000000000005
+   ],
+   "differ": 2094,
+   "box": [
+    96,
+    171,
+    161,
+    229
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "996ac91d17de655348ce3d97bf966bfeaeb0ee7271c7fbb69ccaf0c715b2fa19"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "17977dc820b61ea6d0468edf0250b3f2ef2d36bff93bfe67a6ad9ee4e735f1a1"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-wide-base-box-up.png",
+   "window": "wide",
+   "step": 2490,
+   "tick": 2410,
+   "cut": [
+    803,
+    384,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.79801249334196,
+    202.20867173727095
+   ],
+   "differ": 7005,
+   "box": [
+    112,
+    59,
+    195,
+    203
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "853782daabb66eed5696a1decbe6527c57bc4832c89a00c1739bd43cfcff598e"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "5ae498b20443a79144f7005e80c831a0d8d02e7c58cd520a6b19309c2b31a74c"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-wide-evolved-box-right.png",
+   "window": "wide",
+   "step": 26840,
+   "tick": 26194,
+   "cut": [
+    824,
+    393,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.5616,
+    192.336
+   ],
+   "differ": 2771,
+   "box": [
+    130,
+    166,
+    268,
+    213
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "0f7b139a2a0868c4ec6f8595679b7928e2d8c3e3e9495648dffb7cf94a5061a2"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "759e28874049aa451d193268765fa7458a87c48ea79e9c22d25fb4d413562c35"
+   }
+  },
+  {
+   "file": "saints_ray-la1-1-wide-evolved-box-down.png",
+   "window": "wide",
+   "step": 28630,
+   "tick": 27944,
+   "cut": [
+    786,
+    395,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.8184,
+    192.2023999999999
+   ],
+   "differ": 5473,
+   "box": [
+    118,
+    55,
+    242,
+    213
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "8407ceb5f8904b317b4996e2d6c3d0d41af695cd6b8793635fbeba82e75d9dd5"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "39b31a6d425be45316305804a6a3c86a4c14f83f66cc7ab91ca0e1688be1d705"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-base-chain-right.png",
+   "window": "phoneUpright",
+   "step": 96,
+   "tick": 96,
+   "cut": [
+    433,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.8510282208589,
+    211.31987141110721
+   ],
+   "differ": 147,
+   "box": [
+    197,
+    202,
+    234,
+    219
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "11be214a04b02a382f6c858f5c654e71ca4cd14843d4af52508501b718853a93"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "01ad8fce102aa44e3513f19b5b23542773eb3f9f4a9509f1abcf0122219d3d6d"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-base-chain-down.png",
+   "window": "phoneUpright",
+   "step": 24,
+   "tick": 24,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "b252d625497254ee1c1151bce75f3dbc4d25451f54e37cef7078910035256543"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "b252d625497254ee1c1151bce75f3dbc4d25451f54e37cef7078910035256543"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-base-chain-left.png",
+   "window": "phoneUpright",
+   "step": 48,
+   "tick": 48,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.5,
+    211.31987141110721
+   ],
+   "differ": 421,
+   "box": [
+    91,
+    202,
+    122,
+    220
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "34ca1b08d88d41d9bdff93dfe60e89b534bdb340d2d184a2e39b8d9571bf54c1"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "97390400cde43a53ad8afad5462a829348bc9555685438acb38f688d6cf9e4f6"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-base-chain-up.png",
+   "window": "phoneUpright",
+   "step": 72,
+   "tick": 72,
+   "cut": [
+    430,
+    990,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.5,
+    211.31987141110721
+   ],
+   "differ": 2699,
+   "box": [
+    111,
+    34,
+    172,
+    174
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "95e648a2df759f5ae769f9b1bc62d36f29f87794d9d4d423829380e76abe4e4a"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "a032a781a8efc36c284190299b9bb01f935fafcb7c64603e930538288e35fe03"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-right.png",
+   "window": "phoneUpright",
+   "step": 20953,
+   "tick": 20611,
+   "cut": [
+    415,
+    978,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.49666257668719,
+    198.9561084644563
+   ],
+   "differ": 1,
+   "box": [
+    97,
+    191,
+    98,
+    192
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "0a0122ca6e39a9006056e9019432f4d0d91e7a3f400482be02f7d8fd8acc4910"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "69099f66802566282ef0aa69c19ff0bbeffd978fe9c73216714e3d101e76382b"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-down.png",
+   "window": "phoneUpright",
+   "step": 20970,
+   "tick": 20628,
+   "cut": [
+    414,
+    979,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.6170134969325,
+    198.3900960870178
+   ],
+   "differ": 2257,
+   "box": [
+    149,
+    68,
+    196,
+    223
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "380f1d87b03ebe0e18cce02ab9b8f4680c1be36d8e03092277166a7cdb3e0b43"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "e43c4bdbabceb585f71a3beddc888517636448642c0b5eb286cd93587560e73b"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-left.png",
+   "window": "phoneUpright",
+   "step": 20987,
+   "tick": 20645,
+   "cut": [
+    413,
+    979,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "233d0ca1677377d4b7af468da45eb6033848222d5105cca8969f2884ed7b72f3"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "233d0ca1677377d4b7af468da45eb6033848222d5105cca8969f2884ed7b72f3"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-phoneUpright-evolved-chain-up.png",
+   "window": "phoneUpright",
+   "step": 20936,
+   "tick": 20594,
+   "cut": [
+    424,
+    977,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.59198036809812,
+    198.44583153794292
+   ],
+   "differ": 1103,
+   "box": [
+    154,
+    68,
+    170,
+    162
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "4c7ac1886da08898fd4e2df376dc182c2d77d486338a702aa66a858dfb05394c"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "dbe4514fe6bad6e5ce7b2108854fedd76b9d4202603eaaee88bc900648ad1e1b"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-base-chain-right.png",
+   "window": "wide",
+   "step": 96,
+   "tick": 96,
+   "cut": [
+    800,
+    376,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.32213333333334
+   ],
+   "differ": 66,
+   "box": [
+    191,
+    196,
+    200,
+    208
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "ab79c5e64b8467f24ed7b15816ccf29922ca35fe580f5a983c4c6bb960ffac0c"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "0cef4dc53bac1f6e6da08ea9704a47a4f503bd512430aa16f9341712582a033a"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-base-chain-down.png",
+   "window": "wide",
+   "step": 24,
+   "tick": 24,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "f9c7a3cfa6ca4891fe2d144c5a81c90d15b6dbeb171a121e22525e95378c6715"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "f9c7a3cfa6ca4891fe2d144c5a81c90d15b6dbeb171a121e22525e95378c6715"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-base-chain-left.png",
+   "window": "wide",
+   "step": 48,
+   "tick": 48,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.20000000000005
+   ],
+   "differ": 272,
+   "box": [
+    104,
+    195,
+    129,
+    210
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "26cf85c2494b5807f246d794fa01aa18b6c3a906da51c162776812b7d8d7afb1"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "c4e9d6da8c634ab4185ad6ba442a0d1c4ccb06d2290230f0b7f88304d54a8d23"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-base-chain-up.png",
+   "window": "wide",
+   "step": 72,
+   "tick": 72,
+   "cut": [
+    800,
+    381,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.0,
+    202.20000000000005
+   ],
+   "differ": 1820,
+   "box": [
+    120,
+    55,
+    171,
+    172
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "f5dcc12a3e2168e2cbfac3717d7c1f0ae3d1a73793de6a1c5fdae3c712865398"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "f20aa9224de8760659f4b4ddb48bf06a2fa0f5f868f6886e23545819f6ab78b7"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-evolved-chain-right.png",
+   "window": "wide",
+   "step": 21376,
+   "tick": 21033,
+   "cut": [
+    788,
+    476,
+    320,
+    320
+   ],
+   "differ": 0,
+   "drawn": false,
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "ed91a085d35671b373633ec693644fc78c34abd69e245296949f59ac54889e81"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "ed91a085d35671b373633ec693644fc78c34abd69e245296949f59ac54889e81"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-evolved-chain-down.png",
+   "window": "wide",
+   "step": 21393,
+   "tick": 21050,
+   "cut": [
+    795,
+    458,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.96336294558375,
+    189.94023944464936
+   ],
+   "differ": 641,
+   "box": [
+    155,
+    90,
+    166,
+    161
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "bc4146e6c4921aec18a6fdc8d194bb9fe4a83606390faeb6045dcfbda8a0f285"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "cc9dfb1a1b28c9ff919b0d43cafb16d7c61577f513ce97c080b1cbf209ed5f90"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-evolved-chain-left.png",
+   "window": "wide",
+   "step": 21410,
+   "tick": 21067,
+   "cut": [
+    796,
+    402,
+    320,
+    320
+   ],
+   "knightAt": [
+    160.47591093541985,
+    191.45433090036784
+   ],
+   "differ": 957,
+   "box": [
+    127,
+    165,
+    165,
+    212
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "57c0da611a25f21b196a9d9ddd708b82a5acece60d1c7cc1f553dd748864423b"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "f64750386652318c0ed28929ebbc890f46aa421ae408de0c9302e8f8f5c50446"
+   }
+  },
+  {
+   "file": "spiked_flail-la1-1-wide-evolved-chain-up.png",
+   "window": "wide",
+   "step": 21427,
+   "tick": 21084,
+   "cut": [
+    795,
+    375,
+    320,
+    320
+   ],
+   "knightAt": [
+    159.80640000000005,
+    191.64879999999994
+   ],
+   "differ": 742,
+   "box": [
+    150,
+    83,
+    164,
+    162
+   ],
+   "before": {
+    "commit": "c7493e5c81c7cbdeba3cee3f73cc5aa0dc70db85",
+    "sha256": "1fbfdb8cddd41121e906a86606237603cfbd591463f94de96db589a248d3643e"
+   },
+   "after": {
+    "commit": "cd627dbff9f30ac655e4dad1a6d67e188e3e2762",
+    "sha256": "242351d1022563bbf403dbf6bf2299037a17816c3eb77acace95d992e3e53391"
+   }
+  }
+ ],
+ "proved": {
+  "pagesBeforeOfOneGame": true,
+  "steps": 78,
+  "pairsDrawn": 66,
+  "stepsEqualAndNotDrawn": 12,
+  "everyPairOfOneStepAndCut": true,
+  "noPairDrawnEqual": true,
+  "bothTreesClean": true,
+  "underHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes listed under the knight, the page before and after, Blight Curse - main 817cc4b7 - 3176x2066.jpg",
+   "bytes": 2806852,
+   "quality": 94
+  },
+  {
+   "file": "Dusk Knight - The shapes listed under the knight, the page before and after, Blight Curse, Saints Ray - main 817cc4b7 - 3176x2662.jpg",
+   "bytes": 2919877,
+   "quality": 85
+  },
+  {
+   "file": "Dusk Knight - The shapes listed under the knight, the page before and after, Saints Ray, Spiked Flail - main 817cc4b7 - 3176x2490.jpg",
+   "bytes": 2864042,
+   "quality": 92
+  },
+  {
+   "file": "Dusk Knight - The shapes listed under the knight, the page before and after, Cathedral of Dawn, Comet Flail - main 817cc4b7 - 3176x1794.jpg",
+   "bytes": 2835962,
+   "quality": 92
+  }
+ ]
+}

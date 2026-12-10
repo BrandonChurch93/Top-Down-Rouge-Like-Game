@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { bigDeathSpray as joined, packedUpToL, paintedForL } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { BIG, LOOK, PART, bigDeathSpray } from '../../../src/world/effects/steel';
+import { BIG, LOOK, PART, bigDeathSpray, bigDeathSprayWith } from '../../../src/world/effects/steel';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -33,6 +33,9 @@ const lay = (over: Partial<WorldItem>, s = on, book = every): Laid[] => {
   return k.laid;
 };
 const spurts = (l: Laid[]): Laid[] => l.filter((x) => x.frame !== 'dust-2');
+// The measures of this file's own clauses (no number of the game): the steps a fade is read at; a puff begins at least this share of its spurt's own life
+// after it; a puff's first and last moments are under this share of its fullest.
+const FINE = 2000, AFTER_AT_LEAST = 0.2, FAINT = 0.1;
 
 describe('the spray at the end of a big body\'s death', () => {
   it('throws a spurt for each painted radius of the body\'s, within its bounds, none drawn larger than painted', () => {
@@ -96,22 +99,79 @@ describe('the spray at the end of a big body\'s death', () => {
   });
   it('has a puff of dust under every spurt, none stretched past what the pack holds, thinning to nothing', () => {
     const cap = packedUpToL() / unit;
-    for (const t of [0, 0.3, 0.6, 0.9]) {
+    for (const t of [0, 0.3, 0.6, 0.9, 0.99]) {
       const l = lay({ t });
       const puffs = l.filter((x) => x.frame === 'dust-2');
-      // the puffs lie first, under the spurts, one at each spurt's place
+      // the puffs lie first, under the spurts, each at a spurt's place, in the spurts' order; near the end one for every spurt
       expect(l.slice(0, puffs.length)).toEqual(puffs);
-      expect(puffs.map((p) => p.x)).toEqual([...new Set(spurts(l).map((s) => s.x))]);
+      const places = [...new Set(spurts(l).map((s) => s.x))];
+      expect(places.slice(0, puffs.length)).toEqual(puffs.map((p) => p.x));
+      if (t === 0.99) expect(puffs.length).toBe(places.length);
       for (const p of puffs) {
         expect(Math.abs(p.sx)).toBeLessThanOrEqual(cap * BIG.puff * LOOK.dustGrow[1] + 1e-12);
         expect(p.y - 20).toBeCloseTo(unit * 3 * BIG.puffDrop, 12);
       }
     }
-    const first = lay({ t: 0 })[0]!, late = lay({ t: 0.9 })[0]!;
-    expect(first.sx).toBeCloseTo(Math.min(3, cap) * BIG.puff * LOOK.dustGrow[0], 12);
-    expect(late.alpha).toBeLessThan(first.alpha);
+    // the first puff, at the moment it begins, at its fullest, and near the end
+    const firstAt = BIG.puffAfter, fullAt = firstAt + (1 - firstAt) * Math.max(BIG.puffRise, LOOK.fadeFrom / 2);
+    const first = lay({ t: firstAt + 1e-9 })[0]!, full = lay({ t: fullAt })[0]!, late = lay({ t: 0.99 })[0]!;
+    expect(first.frame).toBe('dust-2');
+    expect(first.sx).toBeCloseTo(Math.min(3, cap) * BIG.puff * LOOK.dustGrow[0], 6);
+    expect(full.alpha).toBeCloseTo(LOOK.dustAlpha * BIG.puffAlpha, 12);
+    expect(late.alpha).toBeLessThan(full.alpha);
     // a small body's puff is the body's own size, not the cap's
-    expect(lay({ t: 0, size: unit })[0]!.sx).toBeCloseTo(BIG.puff * LOOK.dustGrow[0], 12);
+    expect(lay({ t: firstAt + 1e-9, size: unit })[0]!.sx).toBeCloseTo(BIG.puff * LOOK.dustGrow[0], 6);
+  });
+  // THE DUST OF A BIG BODY HID ITS WRECK AND READ BEFORE ITS BLOOD (the giants painter's fault of Dec 10, 2026, 7:56 AM MT: "over a big body the dust
+  // reads before the blood does, and by the middle of the fade the dust hides most of the wreck"; the card, game-plan/boss-cards/LA1-borderland-keep.md
+  // l.27: "it crumbles into a short dark-red spray and dust that fades"). Three clauses of what a player sees, each red before the cure.
+  it('the blood reads first: no puff of dust at a spurt\'s first moment; each puff begins after its own spurt', () => {
+    const only = lay({ t: 0 });
+    expect(only.length).toBeGreaterThan(0);
+    expect(only.some((x) => x.frame === 'dust-2'), 'at the first moment').toBe(false);
+    // the moment each place's spurt and each place's puff is first laid
+    const spurtAt = new Map<number, number>(), puffAt = new Map<number, number>();
+    for (let i = 0; i <= FINE; i++) for (const l of lay({ t: i / FINE })) {
+      const at = l.frame === 'dust-2' ? puffAt : spurtAt;
+      if (!at.has(l.x)) at.set(l.x, i / FINE);
+    }
+    expect(puffAt.size).toBe(spurtAt.size);
+    for (const [x, at] of puffAt) expect(at, `the puff at ${x}`).toBeGreaterThan(spurtAt.get(x)! + AFTER_AT_LEAST * (1 - spurtAt.get(x)!));
+  });
+  it('a puff comes in from nothing and goes out to nothing: none pops in', () => {
+    const first = new Map<number, number>(), most = new Map<number, number>(), last = new Map<number, number>();
+    for (let i = 0; i <= FINE; i++) for (const l of lay({ t: i / FINE })) {
+      if (l.frame !== 'dust-2') continue;
+      if (!first.has(l.x)) first.set(l.x, l.alpha);
+      most.set(l.x, Math.max(most.get(l.x) ?? 0, l.alpha));
+      last.set(l.x, l.alpha);
+    }
+    expect(first.size).toBeGreaterThan(0);
+    for (const [x, a] of first) {
+      expect(a, `the first moment of the puff at ${x}`).toBeLessThan(most.get(x)! * FAINT);
+      expect(last.get(x)!, `the last moment of the puff at ${x}`).toBeLessThan(most.get(x)! * FAINT);
+    }
+  });
+  it('the dust lies low, in the lower half of the body, thinner than a regular death\'s and no larger than the body', () => {
+    const size = unit * 3;
+    for (let i = 0; i <= 50; i++) for (const p of lay({ t: i / 50 }).filter((x) => x.frame === 'dust-2')) {
+      expect(p.y - 20, 'under the place by half the radius or more').toBeGreaterThanOrEqual(size / 2);
+      expect(p.y - 20, 'not under the body').toBeLessThanOrEqual(size);
+      expect(p.alpha).toBeLessThan(LOOK.dustAlpha);
+      // the book of this file holds a piece one L wide (MEASURED on assets-src/fx-steel/original's dust-2: its paint is 0.98 L wide at the size it was
+      // painted for), so a puff's breadth is its `sx`: no puff wider than the body's two radii
+      expect(Math.abs(p.sx), 'no wider than the body').toBeLessThanOrEqual(size * 2);
+    }
+  });
+  it('under BIG the painter of a sheet\'s offer is the game\'s own, and other words move the picture', () => {
+    for (const t of [0, 0.2, 0.5, 0.8, 0.99]) for (const s of [on, off]) {
+      const a = sink(), b = sink(), c = sink();
+      bigDeathSpray(every, s, unit, packedUpToL())(item({ t }), a.sink);
+      bigDeathSprayWith(BIG, every, s, unit, packedUpToL())(item({ t }), b.sink);
+      bigDeathSprayWith({ ...BIG, puffAlpha: 0 }, every, s, unit, packedUpToL())(item({ t }), c.sink);
+      expect(b.laid).toEqual(a.laid);
+      expect(c.laid).toEqual(spurts(a.laid));
+    }
   });
   it('keeps every spurt at a lower word of the graphics quality and thins the puffs of dust only', () => {
     const thin = (dust: number) => (): EffectSettings => ({ blood: true, brightness: 1, dust });

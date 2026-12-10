@@ -236,8 +236,8 @@
       ],
       "parts": 85,
       "by_state": {
-        "built": 42,
-        "stand-in": 43
+        "built": 46,
+        "stand-in": 39
       }
     },
     {
@@ -375,8 +375,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 315,
-      "stand-in": 1978,
+      "built": 319,
+      "stand-in": 1974,
       "fallback": 11
     }
   },
@@ -690,8 +690,8 @@
     {"id":"evolved_doom_bell","kind":"evolved_form","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"cathedral_of_dawn","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"comet_flail","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
-    {"id":"frostfire_maelstrom","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"stormward_snares","kind":"fusion","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"frostfire_maelstrom","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"stormward_snares","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"the_wild_hunt","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"unbroken_charge","kind":"fusion","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"blight_curse","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
@@ -732,8 +732,8 @@
     {"id":"evolved_doom_bell","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"cathedral_of_dawn","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"comet_flail","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
-    {"id":"frostfire_maelstrom","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"stormward_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"frostfire_maelstrom","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
+    {"id":"stormward_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"the_wild_hunt","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"unbroken_charge","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"relic_whetstone","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
