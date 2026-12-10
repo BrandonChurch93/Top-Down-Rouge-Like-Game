@@ -1,5 +1,53 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 126: THE OUTRIDER FORK TELLS NO ENTRY MARK WHERE A GUARD CANNOT STAND (O2753 FOR LAND 4). NO MOVER
+
+WRITTEN 3:23 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this
+record's commit over the GREEN over 1b3782d34 (RED) over my listed head agent/boss_builder-giant-marks
+4387d3f54, which it holds whole. ONE head over my newest (the lead's bb43, 2:39 PM). No stored ride moves by
+it beyond the four that 4387d3f54 moves. Never rebased, never forced.
+
+- THE ROW: the lead's bb43 (3), in the Land 4 seat's stead; that seat's yes for src/sim/boss/warlord-la4.ts
+  came at 2:41 PM by its stamp. The keeper's rev 261 holds the same fault as O2823 too: floor reader 2 began
+  a test on it at 2:59 PM, I said STOP at 3:00 PM, he stopped at 3:01 PM with nothing pushed.
+- THE FAULT: `marksOf` laid each arm's mark at the card's length to his left and his right and asked the
+  field nothing. A mark was told on a solid and the guard was born at the field's nearest free place beside
+  it.
+- THE FAILING TEST FIRST: tests/sim/boss/warlord-la4-marks-free.test.ts, a new file, in the form of the
+  roles' builder's tests/sim/boss/warlord-marks-free.test.ts (whose clause 3 leaves Land 4 out). Clauses 1
+  and 2 ask the signature by hand on the role's fixture with one round post; clause 3 is played by the role;
+  clause 4 is the ridden game, Land 4's two fights of the Warlord (LA4.4, LA4.8), both bed seeds.
+  RED 1b3782d34: 8 failed, 4 passed. The ridden red: LA4.8, seed 20261202, the call of tick 9744 tells one
+  covered place, given twice, moved 0.19 L by the field for a body of 0.34 L. The other three rides: 0 wrong.
+  Floor reader 2's own test on main 57b00891 read the same place (his mail of 3:01 PM, MEASURED by him).
+  GREEN: 12 passed.
+- THE CURE, src/sim/boss/warlord-la4.ts alone: `marksOf` and a new `largestGuard`. It imports `namedOrNull`
+  from ./role and `warlordKit` from ./warlord (the roles' builder's files, read, not written).
+- MY PICK, a working pick (LA4 l.157 "4.0 L left and right of the Khan" names no cure for a covered point;
+  ENEMIES-behaviours.md l.29 "Skip blocked or unsafe points"): an arm whose own point is no free place for
+  the land's largest guard walks round him at the card's length, that guard's body at a step, to the nearest
+  place of its own side that is free and whose trail is clear of the rider. The way to the wall behind him
+  is tried before the way to the rider. Its own side is its half of the turn about him, less a step at each
+  end. With no such place the arm is left out whole, mark and trail, as an arm not clear of the rider is;
+  with no arm left the kit's own marks stand. An arm on a free point is laid as it always was. TO UNDO: take
+  the walk out and leave a covered arm out (one loop in `marksOf`).
+- WHAT IT DOES NOT TOUCH: an arm whose own point is not clear of the rider is left out as before and walks
+  nowhere. A call with no arm laid tells the kit's own marks; those are the roles' builder's cure
+  (c0dbd2175 on agent/boss-2-rows), not on this head.
+- CHECKS on this head (each run alone, niced): tsc 0; the new file 12 passed; 44 files near it (every
+  tests/sim/boss/warlord*.test.ts, tests/lands/la4, roles-wired, entry-call, giant-marks-free, engine-math,
+  enemy-sent-paused) 646 passed, 1 expected fail, 8 skipped, 2 todo; plan-values --check 0; skips --check 0.
+  NOT RUN: the whole `npm test`, the whole build, the page check.
+- THE STORED RIDES (tools/replay.mjs, all 23, 2:54 PM to 3:11 PM; /tmp/q18/la4-replay.json): every one of
+  the 23 records is equal, field by field, to that of 4387d3f54 (/tmp/q18/gm-replay.json). 14 equal, the
+  eight of the box unequal as before, and the four that the giants' cure moves. No ride is named anew.
+- THE COUNT (a probe, not committed; /tmp/q18/zz-la4-marks-count.test.ts, la4-count.log): the real loop,
+  LA4.4 and LA4.8, 20 seeds each, up to 7 calls a ride, read from outside the signature. 257 calls, 514 arms:
+  496 laid, 16 of them walked (the farthest 1.35 L from its own point), 18 left out because the rider stood
+  near the mark or its trail (as before the cure), 0 LEFT OUT FOR WANT OF A FREE PLACE. 5 calls laid no arm
+  and told the kit's own marks. No arm walked from a point the probe read free.
+- No file of another hand is changed. No test of another hand is changed.
+
 ## J 125: A MOVER. A GIANT'S ENTRY MARKS STAND WHERE A HELPER CAN STAND (A SEAM OF THE KEEPER'S O2753)
 
 WRITTEN 2:07 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-giant-marks, this
