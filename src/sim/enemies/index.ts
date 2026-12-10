@@ -1525,6 +1525,48 @@ function postLets(e: Enemy, dx: number, dy: number): boolean {
 }
 
 /**
+ * The way of a chase that heads past the knight to a place beside him (the Pack Flanker's, goal()): straight
+ * where the straight way crosses him nowhere, else round him.
+ * RULED (the lead's wh21, Dec 10, 2026, 1:16 PM MT, on ENEMIES-behaviours.md l.26 and l.125): "May an
+ * Elite-row body pass through a standing knight: in a walk or a run, NO, by l.26: soft body circles, a slide
+ * sideways before a push ... a body that crosses his centre and comes out behind him is a fault"; "Where a
+ * flanker built today walks on to the centre of a standing knight, that is against l.125 itself"; and the
+ * chase's end at touch "stops no flanker short of his side point".
+ * PICK (the ruling names the fault and no way round him; l.26 names the two circles of the crowd's
+ * collision, the body's and `rider_body_radius_L`): the way keeps the body's circle off the knight's body
+ * circle, the two radii together between the centres, and no farther off than the goal itself stands from
+ * him (the side point is reached). Where the straight way comes nearer him than that, the body walks along
+ * the tangent to that circle on the side of him the goal lies on (dead on him: the side picked on arrival,
+ * as wayRound keeps a solid, l.25); a body already inside it walks square to the line to him, which takes it
+ * out. A strike is not a walk and is not turned (l.133, l.144: the card carries the body), and a body its
+ * rush left in him stands at its landed feet through its recovery as the card has it (l.134, l.141: "The
+ * second starts at the landed feet") and walks out of him so, each step farther from his centre. His hit safety
+ * turns nothing off (l.26 lets the mount pass through a body then; it asks no body to walk through him).
+ * To undo: the call in pursue.
+ */
+function roundKnight(state: State, ctx: Ctx, e: Enemy, ai: Ai, to: Vec, straight: Vec, d: number): Vec {
+  const knight = state.rider.pos;
+  const keep = Math.min(e.radius + ctx.data.number('rider_body_radius_L'), dist(to, knight));
+  const cx = knight.x - e.pos.x;
+  const cy = knight.y - e.pos.y;
+  // How far along the straight way he stands, and how far to its side.
+  const along = cx * straight.x + cy * straight.y;
+  const aside = cx * straight.y - cy * straight.x;
+  if (!(keep > 0) || along <= 0 || along >= d || aside >= keep || aside <= 0 - keep) return straight;
+  const dc = hypot(cx, cy);
+  // The side of him the goal lies on; dead on him, the body's own. The sign of a zero is never read.
+  const turn = aside > 0 ? 1 : aside < 0 ? -1 : ai.side;
+  // The line to him (he is ahead on the way, so it has a length), and the tangent from the body to the
+  // circle: that line turned, to the side of `turn`, by the angle whose sine is keep / dc. Inside the circle
+  // (he rode on to it, or a card carried it there) the turn is a quarter: square to the line to him.
+  const s = dc > keep ? keep / dc : 1;
+  const c = Math.sqrt(1 - s * s);
+  const lx = cx / dc;
+  const ly = cy / dc;
+  return { x: lx * c - ly * s * turn, y: ly * c + lx * s * turn };
+}
+
+/**
  * Pursuit at the body's gait: the motion of a body between its attacks.
  * A helper its boss stands still (O297; `Enemy.pausedUntil`, read through the contract's `pausedAt`;
  * LA4-scorched-wastes.md l.158, "pauses that opposite flank's guards"): it takes no step before the tick,
@@ -1561,14 +1603,18 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
   // whose chase heads for the knight himself and whose circle is on his hurt circle (touching) takes no
   // stride: it stands on him no more. A body sent to a place or to a post is in no chase.
   // PICK (the ruling names "the chase"; ENEMIES-behaviours.md l.125 gives the Pack Flanker a goal that is
-  // not the knight, "toward that side"): a body that heads past him to its side walks as it did, through
-  // the touch; a way round him is not built. To undo: drop `to === state.rider.pos` below.
+  // not the knight, "toward that side"): a body that heads past him to its side walks on through the touch
+  // and is stopped nowhere short of its side point; its way goes round him (roundKnight, the lead's wh21).
+  // To undo: drop `to === state.rider.pos` below.
   if (d > 0 && !(!sent && to === state.rider.pos && touching(state, ctx, e))) {
     const stepLen = Math.min(reach, d);
-    // Straight at the goal where the way is clear; round a solid that stands in it (wayRound), sliding
-    // along its edge (moveRound).
-    const sx = (to.x - e.pos.x) / d;
-    const sy = (to.y - e.pos.y) / d;
+    // Straight at the goal where the way is clear; round the knight where a chase that heads past him would
+    // cross him (roundKnight); round a solid that stands in it (wayRound), sliding along its edge
+    // (moveRound).
+    const straight = { x: (to.x - e.pos.x) / d, y: (to.y - e.pos.y) / d };
+    const clear = !sent && to !== state.rider.pos ? roundKnight(state, ctx, e, ai, to, straight, d) : straight;
+    const sx = clear.x;
+    const sy = clear.y;
     const way = wayRound(solids, e, ai, to, sx, sy, d);
     const ux = way.x;
     const uy = way.y;
@@ -1576,7 +1622,7 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
     // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
     // else turned along the body ahead, or not taken where the turn has no room.
-    const held = pack ? packStep(pack, was, laid, solids, ux === sx && uy === sy ? to : null, way) : laid;
+    const held = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
     e.pos = held;
     e.vel = held === laid ? { x: ux * stepLen / dt, y: uy * stepLen / dt } : { x: (held.x - was.x) / dt, y: (held.y - was.y) / dt };
     if (sent && (e.pos.x !== sent.x || e.pos.y !== sent.y)) {
