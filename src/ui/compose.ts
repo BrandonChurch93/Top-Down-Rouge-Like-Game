@@ -73,6 +73,31 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
  * read of the page ... is made with the fade off", "The fade takes no press").
  */
 export interface Fade { rect: Rect; left: number; right: number }
+/**
+ * `ends` on an item kept in a list that scrolls up and down (a window cut at its top and foot, `clip: "y"`, whose
+ * rows are higher than it): THE SOFT END OF A CUT LIST (row O1740 of work/OWED.md; the lead's ruling of Dec 6,
+ * 2026, 4:21 AM MT, as the row holds it: "a list that scrolls may be cut by its window, but NOT by a hard line
+ * through a picture or a button: a soft fade over the last 24 px at a cut edge"; of 4:27 AM MT: "a rule of the
+ * painter, drawn by code"). The list's window in device px, the px of a layout unit where it stands (`unit`: the
+ * kit names the length in that unit, public/assets/ui/kit/register.json `list_fade.pt`, and the painter reads
+ * it: src/ui/paint.ts `endBands`), and which of the window's two edges cuts a thing of the list. One object on
+ * every thing of the list, by which the painter groups them, as `fade` is. The list's own bar carries none. This
+ * file measures nothing by it: a cut row is pressed on the part of it in sight, to the window's edge, as before.
+ * PICK (research/round7/compose/SCHEMA.md l.627, the one line of the plan that speaks of a fade, has it "clear
+ * at the window's edge and whole at that width inward" wherever a window names one; the ruling says "at a cut
+ * edge" and does not say what a cut edge is): an edge is cut where a thing of the list is drawn a pixel or more
+ * on both sides of it (less is the stroke of a face, as `crosses` reads it). So a row that stands whole at the
+ * window's foot, the gap to the next row under it, is whole (the row the keys bring into view is never dimmed),
+ * and a list at its end has no soft foot. Cost: while a list is dragged, the soft end comes and goes as a gap
+ * between two rows passes the edge. To undo: tell `top` where the list is moved at all and `bottom` where rows
+ * lie under the window (`softEnds`).
+ * PICK (the same line; game-plan/LEAD-RULINGS.md l.486, LR363, "one cut row"): a window whose file lays a band
+ * of its own over its cut edge (`FADE_OF`: Victory's and Defeat's pane, the lead's word of Dec 6, 2026, 10:44 AM
+ * MT) is told none, so no edge is softened twice. To undo: `banded`.
+ * NOT BUILT: a window that fades at its sides (`fade`) standing inside such a list keeps its own mask and is
+ * cut hard by the list (no carried file holds one); a map that pans (`Scroll.place`) is no list and is told none.
+ */
+export interface SoftEnds { rect: Rect; unit: number; top: boolean; bottom: boolean }
 /** The fit of a picture drawn whole in its box with its shape kept (SCHEMA.md l.95). */
 const FIT_WHOLE = 'contain';
 
@@ -125,8 +150,8 @@ export interface Highlit { words: readonly string[]; color: Paint }
 export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
 
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; ends?: SoftEnds; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -1108,6 +1133,25 @@ function shrunk(el: LayoutElement, words: string, sizePx: number, room: number):
   return wide > room ? room / wide : null;
 }
 
+/**
+ * The soft ends of a list (`SoftEnds`): which of the window's two edges cuts a thing of `items` from `from` on, a
+ * thing drawn a pixel or more on both sides of the edge and under the window from side to side. `skip` are the
+ * list's own bar.
+ */
+function softEnds(items: readonly Item[], from: number, skip: ReadonlySet<Item>, box: Rect, unit: number): SoftEnds {
+  const [edgeTop, edgeFoot] = [box.y, box.y + box.height];
+  let top = false;
+  let bottom = false;
+  for (let i = from; i < items.length && !(top && bottom); i++) {
+    const item = items[i]!;
+    const r = item.rect;
+    if (skip.has(item) || r.x >= box.x + box.width || r.x + r.width <= box.x) continue;
+    if (r.y <= edgeTop - 1 && r.y + r.height >= edgeTop + 1) top = true;
+    if (r.y <= edgeFoot - 1 && r.y + r.height >= edgeFoot + 1) bottom = true;
+  }
+  return { rect: box, unit, top, bottom };
+}
+
 /** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
 function crosses(part: Rect, box: Rect): boolean {
   const out = part.x <= box.x - 1 || part.y <= box.y - 1 || part.x + part.width >= box.x + box.width + 1 || part.y + part.height >= box.y + box.height + 1;
@@ -1270,6 +1314,14 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const list = scrolls.find((sc) => sc.name === of && sc.place !== true);
     return list === undefined || list.over - list.at < HAIR;
   }
+  // THE SOFT END OF A CUT LIST (`SoftEnds`), its second PICK: the windows a band of the file's own is named for.
+  const banded = new Set<LayoutElement>();
+  (function mark(home: readonly LayoutElement[]): void {
+    for (const el of home) {
+      if (el.name.endsWith(FADE_OF)) for (const other of home) if (other !== el && other.clip === 'y' && other.name === el.name.slice(0, -FADE_OF.length)) banded.add(other);
+      if (el.children !== undefined) mark(el.children);
+    }
+  })(file.elements);
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
     // LAID AT A DEPTH (`at_depth`, a binder's): not here, but where the depth of that name begins; `meet` lays it.
@@ -1591,6 +1643,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT)) && !spentFade(child, el.children!)) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
+    /** The list's own bar where this is a list that scrolls, and null where it is none: what its soft ends are told by (`SoftEnds`). */
+    let listBar: Set<Item> | null = null;
     if (el.clip === 'y') {
       let bottom = rect.y + rect.height;
       for (let i = from; i < items.length; i++) bottom = Math.max(bottom, items[i]!.rect.y + items[i]!.rect.height);
@@ -1606,6 +1660,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // long as the box is of the rows, never under `min_thumb`, and as far down as the list has been moved.
         const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a, options.cut?.(BAR_THUMB) === true);
         if (bar !== null) items.push(...bar.items);
+        listBar = new Set(bar?.items ?? []);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
         // in the window, its top at the window's top where it is taller than the window or lies above it.
@@ -1675,7 +1730,11 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       }
     }
     if (el.clip !== undefined && el.clip !== false) {
+      // The soft ends of a list that scrolls, read before the window cuts its things (a plain plate is shrunk to the window and a thing out of sight is dropped).
+      const ends = listBar !== null && !banded.has(el) ? softEnds(items, from, listBar, rect, scale) : null;
       cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+      // Told to the painter on each thing the list keeps but its bar (`SoftEnds`); a thing a window inside told first keeps that word.
+      if (ends !== null && (ends.top || ends.bottom)) for (let i = from; i < items.length; i++) if (!listBar!.has(items[i]!)) items[i]!.ends ??= ends;
       // The fade of a window whose row scrolls sideways, told to the painter on each thing the window keeps (Fade).
       if (el.clip !== 'y' && Array.isArray(el.fade) && (el.fade[0] > 0 || el.fade[1] > 0)) {
         const fade: Fade = { rect, left: el.fade[0] * scale, right: el.fade[1] * scale };

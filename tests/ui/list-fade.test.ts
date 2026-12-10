@@ -65,7 +65,9 @@ const ROWS_SEEN = 3;
 /** A quarter of a row: what the window's foot hides of the row it cuts at rest. */
 const SLICE = ROW_H / HALF / HALF;
 const LIST_BOX: [number, number, number, number] = [20, 30, 200, ROWS_SEEN * (ROW_H + GAP) + ROW_H - SLICE];
-const rowsOf = (n: number): LayoutElement[] => Array.from({ length: n }, (_, i) => ({ name: `row ${i}`, role: 'button', box: [0, i * (ROW_H + GAP), LIST_BOX[2] - GAP - GAP, ROW_H], fill: '#223344', stroke: '#ffffff', stroke_w: 1, text: `Row ${i}`, color: '#ffffff', size: 14 }) as unknown as LayoutElement);
+/** A role that takes a press, read from a carried file (the Remap list's binding plate): none is typed here. */
+const PRESSED_ROLE = everyElement(layoutsOf('remap_keys')[0]!.file).find(({ el, outer }) => el.role !== undefined && el.part !== undefined && outer.some((o) => o.clip === 'y'))!.el.role!;
+const rowsOf = (n: number): LayoutElement[] => Array.from({ length: n }, (_, i) => ({ name: `row ${i}`, role: PRESSED_ROLE, box: [0, i * (ROW_H + GAP), LIST_BOX[2] - GAP - GAP, ROW_H], fill: '#223344', stroke: '#ffffff', stroke_w: 1, text: `Row ${i}`, color: '#ffffff', size: 14 }) as unknown as LayoutElement);
 const listOf = (n: number, more: LayoutElement[] = []): LayoutFile => {
   const shape = (layoutsOf(screenFolders()[0]!)[0]!.file as LayoutFile).shape;
   return { screen: 'made up', screen_id: 'made_up', shape, text_scale: 1, elements: [{ name: 'ground', box: [0, 0, LIST_BOX[0] + LIST_BOX[2], LIST_BOX[1] + LIST_BOX[3]], fill: '#000000' }, { name: 'list', box: LIST_BOX, clip: 'y', children: rowsOf(n) }, ...more] } as unknown as LayoutFile;
@@ -151,6 +153,8 @@ describe('the composer tells the soft ends of a list that scrolls (O1740; src/ui
     for (const item of told) expect(item.rect.x + item.rect.width).toBeLessThanOrEqual(sc.rect.x + sc.rect.width + NEAR);
     // The row the foot cuts is pressed on the part of it in sight, to the window's edge and no less (game-plan/rulings/LR515.md l.17, (f)).
     const cutRow = out.controls.find((c) => c.name === `row ${ROWS_SEEN}`)!;
+    expect(cutRow, `the controls are ${out.controls.map((c) => c.name).join(', ')}`).toBeDefined();
+    expect(cutRow.stop?.bottom).toBeCloseTo(sc.rect.y + sc.rect.height);
     expect(cutRow.drawn.y + cutRow.drawn.height).toBeCloseTo(sc.rect.y + sc.rect.height);
     expect(cutRow.enabled).toBe(true);
   }, LIST_FADE_MS);
@@ -355,14 +359,21 @@ describe('the painter lays the soft ends of a list by the kit\'s length (O1740; 
     for (const [moment, cutName] of cells) {
       const held = layoutsOf('remap_keys').find((h) => h.name === `${moment}_sideways_phone.json`);
       expect(held, `remap_keys/${moment}_sideways_phone.json`).toBeDefined();
-      const out = composedOf(held!.file);
+      const rest = composedOf(held!.file);
+      const still = rest.scrolls.find((s) => s.name === LIST)!;
+      expect(still, `${moment}: "${LIST}" scrolls`).toBeDefined();
+      // The cut thing, by the file's own name of it: a control of the list. Where the list at rest does not cut it
+      // (the moment's still stands further down its list), the list is moved until the window's foot stands on its middle.
+      const named = rest.controls.find((c) => c.name === cutName);
+      expect(named, `${moment}: "${cutName}" is a control`).toBeDefined();
+      const foot0 = still.rect.y + still.rect.height;
+      const move = named!.stop?.bottom !== undefined ? 0 : Math.min(still.over, Math.max(0, named!.drawn.y + named!.drawn.height / HALF - foot0));
+      const out = move === 0 ? rest : composedOf(held!.file, held!.file.elements, { scroll: { [LIST]: move } });
       const sc = out.scrolls.find((s) => s.name === LIST)!;
-      expect(sc, `${moment}: "${LIST}" scrolls`).toBeDefined();
       const el = everyElement(held!.file).find(({ el: e }) => e.name === LIST)!.el;
       const length = lengthOf(READ)! * sc.rect.width / el.box![2]!;
-      // The cut thing, by the file's own name of it: a control of the list the foot cuts.
       const cutControl = out.controls.find((c) => c.name === cutName);
-      expect(cutControl, `${moment}: "${cutName}" is a control`).toBeDefined();
+      expect(cutControl!.stop?.bottom, `${moment}: the foot of "${LIST}" cuts "${cutName}"`).toBeCloseTo(sc.rect.y + sc.rect.height);
       const painter = new Painter(kitOf(READ));
       painter.show(out, null, null);
       const lists = holders(painter).filter((h) => Math.abs(h.ends.rect.y - sc.rect.y) < NEAR && Math.abs(h.ends.rect.x - sc.rect.x) < NEAR);
