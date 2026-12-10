@@ -287,10 +287,11 @@ export interface HurtPlan {
 /**
  * The gold of the safety after a rise (game-plan/SCREENS-run.md l.1130, l.1143; work/manager/BUILD-43.md, 5).
  * `gold`: the one gold the plan's lines name, `elite_rim_gold_rgb`. `acrossL`: the ring's width across,
- * `revive_aura_across_L` (game-plan/LEAD-RULINGS.md l.658, LR499: `The aura is 3 L across`); nothing where the
- * data holds no such name yet, and then no ring is laid. `riseL`: how high above the ground his picture reaches,
- * `rider_picture_reach_up_L` (kit/addenda/018, l.11), the height the flecks rise to; nothing where the data
- * holds no such name yet, and then the painter measures it on the knight's own frame.
+ * the data's `revive_aura_across_L` (game-plan/LEAD-RULINGS.md l.658, LR499: `The aura is 3 L across`); where a
+ * plan that is not the data's gives none, no ring is laid. `riseL`: how high above the ground his picture reaches,
+ * the data's `rider_picture_reach_up_L` (kit/addenda/018, l.11), the height the flecks rise to; where a plan that
+ * is not the data's gives none, the painter measures it on the knight's own frame. The data holds both names
+ * (tests/world/rider/aura.test.ts, the plan of the gold reads the data).
  */
 export interface AuraPlan {
   gold: number;
@@ -970,7 +971,7 @@ export interface Proof {
    * alone: in his own item it would lie over every body, the rider's layer being above theirs.
    */
   ring?: boolean;
-  /** A plan that is not the data's: the tests' own, and a proof page's where the data holds no width of the aura yet. */
+  /** A plan that is not the data's: the tests' own, and a proof page's with a width of the aura of its own. */
   plan?: RiderPlan;
   /**
    * Another beat of the raised wings tried by a proof page in the place of the rig's `sweep` and `sweepStop`: an
@@ -1236,7 +1237,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // Part (c), THE FLECKS, each as paint and once more as light, so that it is gold on a pale floor and bright on
     // a dark one. None under Reduce Motion (BUILD-43, 5, point 3: `no fleck flies`). They are small and apart: the
     // edge of a danger mark under them is read between them. The height they rise to is the data's
-    // `rider_picture_reach_up_L`; where the data holds none yet, the top of the knight's own frame at a halt above
+    // `rider_picture_reach_up_L`; where a plan that is not the data's gives none, the top of the knight's own frame at a halt above
     // the ground. PICK (no line of the plan gives a fleck a shape): a fleck dims as the root of its age runs out,
     // whole at a quarter of its life, and draws in to half its width.
     // THOSE BORN OF HIM (the lead's ruling of Dec 4, 2026, 7:17 AM MT, `flecksAt`): at his helm (`look.fleckHelm`

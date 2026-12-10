@@ -469,8 +469,8 @@ const riderLevel = {
    * THE GOLD AFTER A RISE ON A SHEET (work/manager/BUILD-43.md, 5; index.ts, `Proof`). `look`: levers of rig.json's
    * `look` changed for this picture (all four strengths at nothing: no aura at the same tick). `ring`: the ring laid
    * in his own item by the page's hand, the scene's item of the form `safetyRing` not being listed yet (R85).
-   * `across`: the ring's width in L where this tree's data holds no `revive_aura_across_L` yet; the sheet's script
-   * reads it from the plan's own line. null: the game's.
+   * `across`: a width of the ring in L in the place of the data's `revive_aura_across_L`, as a sheet's script read
+   * it from the plan's own line before the data held the name. null: the game's.
    */
   gold(how: { look?: Partial<Look>; ring?: boolean; across?: number } | null): void {
     delete proof.look; delete proof.ring; delete proof.plan;
