@@ -32,7 +32,7 @@ TAKEN FROM G2, FOR AFTER THE MEASURE: O2522 (the price of the selected row reads
 
 THE STRIPS' CAUSE: still UNKNOWN. A guess, untested, written so it is not lost: the software renderer counts a texture's coordinates in 65,536ths of the texture's size, so the same crop read from a texture of another size is sampled a part of a texel elsewhere. The trial that would say: one picture in a canvas of its own size against the same picture laid into a larger one, the same crops at the same places.
 
-MEASURED, whole, alone on this head: written under this line after the run.
+MEASURED, whole, alone (nothing beside it on my machine), niced, on f965736895876a0dbfd9e829829cce56e16a68d4 (this entry's commit; the commit after it holds these lines alone), 2:39:46 to 3:09:05 AM MT, 2,164 MB free at its start and 2,161 at its end: plan-values --check 0; tsc --noEmit 0; build 0; skips --check PASS, 165 rows; my own 15 files 121 passed, 1 expected fail; tests/ui + tests/app 436 files: 435 passed, 1 skipped; 5,264 passed, 0 failed, 6 expected fail, 6 skipped, 1 todo; tests/tools 38 files, 726 passed. NOT RUN: tests/ outside ui, app and tools (bots, capture, config.test.ts, core, data, doorways, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world). MANIFEST.json does not move; no stored ride moves (no src file moves over 0e4d4220e).
 
 ## Dec 10, 2026, 1:47 AM MT: O2549, MOUNT WON'S STAND-IN OF THE REVEAL'S PAINTING AFTER THE PANEL'S FRAME: A PROOF, NO FAULT OF THE LOOK; MAIN 817cc4b7e MERGED UNDER (over c2ce29c35, piece 7)
 
