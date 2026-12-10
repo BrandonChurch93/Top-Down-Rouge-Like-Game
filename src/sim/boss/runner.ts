@@ -310,10 +310,11 @@ export function runnerGateShut(g: Footing, ring: Ring, r: number, gate: Vec): bo
 /**
  * Is a gate of a Runner's ring blind to a body of radius `r`: true where the ground behind the gate holds
  * no room for that whole body beyond the ring's band (`bandL`, the band's width outside the ring's wall).
- * Asked of the gate's own place: the body rides straight out from it, along the line from the ring's middle
- * through the gate's point, as far as takes its whole body beyond the band, and the gate is blind where a
- * wall of the map or a solid stops it sooner (role.ts, toSolid: its front edge and its body's own circle).
- * The ring's own wall stops nothing here: the gate is its gap.
+ * Asked from the gate's point on, where the body's middle crosses the wall's line: the body rides straight
+ * out from there, along the line from the ring's middle through the gate's point, as far as takes its whole
+ * body beyond the band, and the gate is blind where a wall of the map or a solid stops it sooner (role.ts,
+ * toSolid: its front edge and its body's own circle). The ring's own wall stops nothing here: the gate is
+ * its gap. The ground inside the wall is not asked here: it is the stand's, which `runnerGateShut` asks.
  * PICK (ENEMIES-bosses.md l.543 "it rides through the gate and is gone" and l.540 "drawn as barred gaps in
  * the wall" name no room behind a gate; kit/addenda/007, rule 5, locks a ring "whole inside the map's walls,
  * measured at the outer edge of its band", which leaves the band's width behind a gate beside a wall, and
@@ -324,15 +325,21 @@ export function runnerGateShut(g: Footing, ring: Ring, r: number, gate: Vec): bo
  * (the scene's builder's O2632, "gone one radius past the line"); with less room than its own width that
  * draws it into the stone, and with less than this it fades inside the wall's band.
  * To undo: `toGate`'s one word `blind(gate)`.
+ * PICK (the same lines; the floors' builder's count of Dec 10, 2026, 6:21 AM MT with this rule laid over
+ * his lattice: the lock slides a ring until the Runner's stand at a gate is free by a hair, index.ts
+ * ringSpot, so a prop often touches the stand from beside; a body ridden out from the stand grazed such a
+ * prop by a hundredth of an L and 161 gates of his Bridges read blind with 3.60 L of clear ground behind
+ * them): the way is asked from the gate's point and not from the stand, so a solid that touches the stand
+ * from beside is none in its way out; one that the body with its middle on the gate's point lies over is.
+ * To undo: start the way at `gateStand` with its own radius more of length.
  */
 export function runnerGateBlind(g: Footing, ring: Ring, r: number, bandL: number, gate: Vec): boolean {
-  const at = gateStand(ring, r, gate);
   const ux = (gate.x - ring.x) / ring.r;
   const uy = (gate.y - ring.y) / ring.r;
-  // From its stand inside the wall to its whole body beyond the band: its own width and the band.
-  const whole = 2 * r + bandL;
-  const goes = toSolid(g, at, ux, uy, r, r, whole);
-  return !samePlace({ x: at.x + ux * goes, y: at.y + uy * goes }, { x: at.x + ux * whole, y: at.y + uy * whole });
+  // From its middle on the wall's line to its whole body beyond the band: its own radius and the band.
+  const whole = r + bandL;
+  const goes = toSolid(g, gate, ux, uy, r, r, whole);
+  return !samePlace({ x: gate.x + ux * goes, y: gate.y + uy * goes }, { x: gate.x + ux * whole, y: gate.y + uy * whole });
 }
 
 /**
