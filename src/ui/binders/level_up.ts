@@ -22,7 +22,7 @@ import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handStrip } from './hand-detail';
-import { layFirstHandLesson } from './first-hand-lesson';
+import { layFirstHandLesson, lowerHandForLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -895,6 +895,10 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // says it (in a chain the rules hold the next hand already); from the swap's half on, and on every other
   // frame, the open hand's (src/ui/binders/hand-parts.ts `laysNew`, the second screens helper's PICK H4).
   const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay.cards;
+  // THE HAND UNDER A LESSON STARTS LOWER (row O2673; KNOWN-ITEMS l.89; the floor reader's
+  // src/ui/binders/first-hand-lesson.ts `handLessonPlan`): the cards are moved as one, their size kept, before
+  // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
+  lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
