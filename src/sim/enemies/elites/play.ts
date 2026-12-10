@@ -16,7 +16,7 @@ import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouch
 import { restSite, ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
-import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
+import { eliteBand, eliteBandOnCooldown, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
@@ -1788,8 +1788,6 @@ export const switches = { backOffToLeastRange: false };
 interface Keep { band: EliteBand | null; gait: Gait; idle: boolean }
 const keeps = new Map<DataId, Keep | null>();
 const GAITS: readonly Gait[] = ['Slow', 'Walk', 'Run', 'Sprint'];
-/** "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (l.67): the one elite whose band is his cooldown's alone. */
-const ON_COOLDOWN: readonly string[] = ['Houndmaster'];
 
 function keepOf(e: Enemy): Keep | null {
   let keep = keeps.get(e.body);
@@ -1799,7 +1797,8 @@ function keepOf(e: Enemy): Keep | null {
     if (name !== undefined) {
       const gait = GAITS.find((g) => g === eliteGait(name));
       if (!gait) throw new Error(`The roster names no gait of "${name}"`);
-      keep = { band: eliteBand(name), gait, idle: ON_COOLDOWN.includes(name) };
+      // "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (l.67): whose band is his cooldown's alone is the data's word.
+      keep = { band: eliteBand(name), gait, idle: eliteBandOnCooldown(name) };
     }
     keeps.set(e.body, keep);
   }
