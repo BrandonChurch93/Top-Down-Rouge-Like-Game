@@ -54,6 +54,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { entriesOf, gitReadList, holdBlobs, holdShas, layBlobs, namedNotWritten, offTheList, redsOfTheClone, tracedReads } from './lib/git-hold.mjs';
 import { boundOf, endWords, freeMbOf, hostOf, hostWords, NOT_MEASURED, printCounts, printWords, redWords, tailOf } from './lib/gate-host.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
+import { againWords, listingOf } from './lib/host-listing.mjs';
 import { MARKS } from './marks.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { BINARY_NAME, KEYS_READ, TEXT_LIMIT_BYTES, blobText, gitBlobOf, holdUnheld, keysReadOf, notWholeWords, readWords, searchUnheld, standingOf, trackedOf, unheldWords, valueAt } from './lib/gate-keys.mjs';
@@ -1215,7 +1216,7 @@ const redNote = (of, code, report, root, out) => {
   const absent = git('ls-files', '-z').stdout.split('\0').filter(Boolean).filter((path) => !existsSync(at(path))).length;
   if (absent && !a['no-remote']) {
     try { first.listing = remoteSizes(); } catch (e) { first.listing = { fault: String(e.message ?? e).split('\n')[0] }; }
-    note(`the host's listing of the tree, for M15: ${first.listing.fault ? `NOT READ: ${first.listing.fault}` : `${first.listing.sizes.size} files of commit ${first.listing.commit}`} (${absent} tracked files are not checked out in this clone)`);
+    note(`the host's listing of the tree, for M15: ${first.listing.fault ? `NOT READ: ${first.listing.fault}` : `${first.listing.sizes.size} files of commit ${first.listing.commit}${againWords(first.listing)}`} (${absent} tracked files are not checked out in this clone)`);
   }
   // The text files this clone did not check out, for M15's search for a key: their blobs are held now, by
   // name (tools/lib/gate-keys.mjs). With --no-remote, or where the listing gave no sizes, nothing is fetched,
@@ -1728,26 +1729,15 @@ function remoteSizes() {
   const commit = git('rev-parse', '--short', 'HEAD').stdout.trim();
   const pushed = git('branch', '-r', '--contains', 'HEAD').stdout.trim();
   if (!pushed) throw new Error(`commit ${commit} is not pushed, so the host cannot list it`);
-  const sizes = new Map();
   const api = (sha, recursive) => {
     const r = spawnSync('gh', ['api', `repos/${m[1]}/${m[2]}/git/trees/${sha}${recursive ? '?recursive=1' : ''}`], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
     if (r.error || r.status !== 0) throw new Error(r.error ? 'the gh command is not on this machine' : (r.stderr || 'gh api failed').trim());
     return JSON.parse(r.stdout);
   };
-  const walk = (sha, prefix) => {
-    const all = api(sha, true);
-    if (!all.truncated) {
-      for (const e of all.tree) if (e.type === 'blob') sizes.set(prefix + e.path, e.size);
-      return;
-    }
-    for (const e of api(sha, false).tree) {
-      if (e.type === 'blob') sizes.set(prefix + e.path, e.size);
-      else if (e.type === 'tree') walk(e.sha, `${prefix}${e.path}/`);
-    }
-  };
-  walk(git('rev-parse', 'HEAD^{tree}').stdout.trim(), '');
+  // A call whose answer comes cut is asked again, a named count of times (tools/lib/host-listing.mjs).
+  const { sizes, calls, again } = listingOf({ api, tree: git('rev-parse', 'HEAD^{tree}').stdout.trim() });
   const tracked = git('ls-files', '-z').stdout.split('\0').filter(Boolean);
-  return { commit, sizes, missing: tracked.filter((p) => !sizes.has(p)).length };
+  return { commit, sizes, calls, again, missing: tracked.filter((p) => !sizes.has(p)).length };
 }
 
 // ---- PLAY: the level plays from Main to its results in the three windows with each of the three inputs.

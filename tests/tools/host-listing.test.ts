@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { HOST_TRIES, listingOf } from '../../tools/lib/host-listing.mjs';
+import { HOST_TRIES, againWords, listingOf } from '../../tools/lib/host-listing.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own (the
@@ -76,6 +76,12 @@ describe('the host\'s listing of the tree', () => {
     const got = listingOf({ api, tree: 'root' });
     expect(Object.fromEntries(got.sizes)).toEqual(WHOLE);
     expect(got.again.map((a) => [a.call, a.tries, a.fault])).toEqual([['root?recursive', 2, 'the answer holds no list of entries']]);
+  });
+
+  it('says in the gate\'s note which calls were asked again, and nothing where none was', () => {
+    expect(againWords(listingOf({ api: host().api, tree: 'root' }))).toBe('');
+    const got = listingOf({ api: host({ 'root?recursive': 1 }).api, tree: 'root' });
+    expect(againWords(got)).toBe(`; 1 of its ${got.calls} calls answered only when asked again (root, whole: at try 2, after "${CUT}")`);
   });
 
   it('asks more than once, by a count that is named', () => {
