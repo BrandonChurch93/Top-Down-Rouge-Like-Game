@@ -2,6 +2,57 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:47 AM (clock read) MT: pr35; the scene builder narrowed BY FOLDER (889 to 3,751 MB); THE LOOSE OBJECTS MEASURED on my clone: 13 MB, a cure would win about 10 MB: NOT WORTH BUILDING by this measure
+
+THE LEAD'S pr35 of 6:44 AM (STATED): 6c80bc87 is noted as my record over the listed bc93ae19 ("the listed head
+stays; a record alone needs no place in the round"). "RULED: (1) THE NARROWING BY FOLDER is NOT held back: it is
+cure 2 of the recipe as ruled in pr34, by the seats own word on the folders its own tests read; the first seat
+that narrows by folder builds main once after and says the sum of dist to you, as the capture builder did after
+his narrowing; the bar stands for the whole test list, the pipeline, the packer and paint. (2) THE TOOLS BUILDER:
+my word goes to him now (tb172): tb168 and tb170 named the first script and stand for it; the third making in
+rounds is open to him on its terms when his whole run has ended; no narrowing for him while he rides whole test
+lists for the app builder. (3) ... the sample mapper asked and has it now (sm24); the same line goes now to the
+bodies builder, the weapons helper and the scene builder, so none waits on me: your script run whole in the
+foreground is the one exception, on its terms. (4) YOUR READING of the first run is taken as STATED ... (5) NEXT:
+yes, the loose objects, measured before anything is built. One mail an hour stands."
+
+THE SEATS SINCE 6:40 AM (STATED by their mails):
+- the sample mapper (6:41 AM): NOT RUN; 1,379 MB free; he asked the lead for his word (he has it now, sm24); NO
+  narrowing: he builds the whole page and rides the tapes for the look sample.
+- THE SCENE BUILDER (6:44 AM), THE FIRST NARROWING BY FOLDER, at his own pick before my mail: he builds and tests
+  src/scenes/level; his list is tests/scenes/level, tests/world/effects, tests/world/marks and 22 named files; no
+  whole test list, no pipeline, no packer, no paint. The merge of main 57b00891 drew 980 MB (1,869 to 889 MB free).
+  He took out the png and jpg of the 57 folders of assets-src that no file of his list names (two lines a folder,
+  `!/assets-src/<folder>/**/*.png` and the same for jpg; json and all else stay; the old patterns file kept): 889
+  to 3,751 MB free (2,862 MB WON), status clean; tsc 0, `npm run parts -- --check` exit 0, his list 470 files
+  passed, 2 skipped, exit 0. Kept whole: marks, ui-kit, walls-la1, items and the fx folders his tests name. The pack
+  cure NOT RUN; 3,736 MB free. By pr35 (1) he owes one build of main in that tree and the sum of dist: asked of him
+  at 6:46 AM (three seats read 1,013 files, 160,878,186 bytes, sha256 6b68bbf8… on main 57b00891; mine read again
+  at 6:46 AM, the same).
+- the rider field builder (6:46 AM), AFTER the second making on his clone: a plain commit of 5 paths 1 s, df 12,595
+  to 12,595 MB; the merge of main 57b00891 (628 commits, fetched by full sha first) 16 s, df 12,916 to 12,604 MB:
+  312 MB drawn by the merge. cure-lists removed (45 MB).
+
+THE LOOSE OBJECTS, MEASURED ON MY CLONE (6:45 to 6:46 AM, reading only; the one thing written was a trial pack in
+/tmp, removed):
+- `git count-objects -v`: count 571, size 13,476 KB; in packs 121,491 objects, 4 packs, 357,374 KB;
+  prune-packable 2 (loose objects a pack holds too).
+- by kind: 374 trees (342 KB on disk), 126 blobs (11,452 KB on disk, 24,835 KB of content), 71 commits (26 KB). The
+  largest are my own work of these days: one blob of 2,798 KB (the proof sheet), the next 1,031 and about 630 KB
+  (versions of this record).
+- reached from a ref, a reflog, a head or an index of the three worktrees: 334 of 571; not reached 237 (187 trees,
+  31 blobs, 19 commits), 1,613 KB on disk: what an amended index or a commit made again leaves behind.
+- THE TRIAL: all 571 written as one pack with deltas into /tmp (`git pack-objects --window=50 --depth=50`): 3,890,464
+  bytes. So the loose objects cost 11,821 KB of bytes (14,293 KB by du, the blocks) and would cost 3,800 KB packed:
+  A CURE WOULD WIN ABOUT 10 MB here.
+ON ANOTHER SEAT (STATED by floor reader 6, 6:37 AM): 6,821 loose objects of 82,136 KB beside 6,483 MB of packs.
+MY READING: loose objects are what a seat itself has made (its commits, its trees, the files it added); what comes
+from origin comes in packs. They are 13 MB and 82 MB on the two seats known, under the 100 MB the third making
+itself calls not worth a round. Text packs to a third; a picture a seat has painted would not shrink at all (a png
+is packed already). SO: NO CURE OF THE LOOSE OBJECTS IS BUILT. Open still: a painter's clone, where they could be
+hundreds of MB; asked of the effects painter and the knight painter at 6:46 AM for the lines of `git count-objects
+-v` (reads only). If a painter's are large it is his own pictures, and those cannot be won by packing.
+
 ## Dec 10, 2026, 6:39 AM (clock read) MT: pr34; THE FIRST SEAT'S RUN of the third making (floor reader 6: 338 MB, the checkout is the weight); the second seat's sum after narrowing; where the weight of assets-src lies, and a narrowing BY FOLDER proven in the scratch
 
 THE LEAD'S pr34 of 6:37 AM (STATED): bc93ae19 stands in the list as ProberThirdMaking in the place of d41ebcc4 (form
