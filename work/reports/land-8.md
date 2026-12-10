@@ -52,6 +52,17 @@ under the rider and field's builder; lent to this seat by the lead's pm192 (8) a
   --check`: PASS.
 - NOT RUN: the whole `npm test`; a build; the pre-push tool; any other folder; any other window (the row
   names the wide one); a ride with a view of no top strip (the bodies' page's case).
+- AT THE JOIN (added 12:20 PM MT, clock read). A scratch join of the first rev of this piece, d4a603ff, with
+  trial/boss-three ca543d31c719d79319361e7efa05187bdcb01cff (the boss builder's ONE head, the lords' and my
+  c15a449d; fetched by its full sha, 4,958 MB free before and 4,943 after) met ONE conflict, in
+  `tests/tools/skips.list.ts`: my new row lay beside the D8 row that c15a449d takes out. A run I made on that
+  half-joined tree (12:18 PM MT) is THROWN AWAY: it measured nothing. CURED in a second rev: the row stands
+  between two rows that nothing lifts. The join made again, clean (merge exit 0), alone, 12:19:50 to 12:20:19
+  PM MT: tsc exit 1, 105 lines, none outside tests/world/effects; this file, tests/tools/skips,
+  tests/tools/picks, tests/tools/picks-unnamed, tests/no-clock, tests/engine-math: 6 files, 80 passed, 1
+  expected fail, exit 0; skips check PASS; the nine READING lines the same to the digit as alone. On the branch
+  after the move, alone, 12:20:33 to 12:20:43 PM MT: this file and tests/tools/skips, 2 files, 16 passed, 1
+  expected fail; skips check PASS. NOT RUN at the join: the whole of tests/lands/la8 and anything else.
 - `src/data/MANIFEST.json` does not move; no stored ride moves. Free disk 4,947 MB.
 
 ## FOUND AT THE JOIN WITH THE BOSS BUILDER'S ONE HEAD: THREE OF MY OWN TESTS READ THE LANE'S STAND-IN SHAPE. MENDED IN THE TEST
