@@ -26,6 +26,33 @@ function bedWith(form: 'regular' | 'elite', ahead: number, body = PLAIN): { bed:
   return { bed, e: bed.put(body.land, body.name, form, { x: 0, y: 0 }) };
 }
 
+/**
+ * The rectangle a hazard hurts in, by its four corners on the floor's axes: the same whichever of its sides
+ * the box's half vector lies along. The Splitter of these beds stands at the origin and faces +x.
+ */
+function rectOf(h: Hazard): { rear: number; front: number; left: number; right: number } {
+  if (h.shape.kind !== 'box') throw new Error(`the snap's shape is a ${h.shape.kind}`);
+  const { x, y, hx, hy, w } = h.shape;
+  const len = Math.hypot(hx, hy);
+  if (len === 0) throw new Error('the snap\'s box has no length');
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+    xs.push(x + a * hx - b * hy / len * w);
+    ys.push(y + a * hy + b * hx / len * w);
+  }
+  return { rear: Math.min(...xs), front: Math.max(...xs), left: Math.min(...ys), right: Math.max(...ys) };
+}
+
+/** A snap's rectangle is the card's: from the body's centre `length` L ahead, half its width to each side. */
+function isCardRect(h: Hazard, length: number, halfWidth: number): void {
+  const rect = rectOf(h);
+  expect(rect.rear).toBeCloseTo(0);
+  expect(rect.front).toBeCloseTo(length);
+  expect(rect.left).toBeCloseTo(0 - halfWidth);
+  expect(rect.right).toBeCloseTo(halfWidth);
+}
+
 const births = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.own['hand'] === 'splitter.birth');
 const children = (bed: HandBed): Enemy[] => bed.children.filter((c) => !c.gone);
 
@@ -67,7 +94,8 @@ describe('Shell Snap, Splitter', () => {
     expect(box.class).toBe(classOf(SNAP));
     expect(box.once).toBe(true);
     expect(box.endAt - box.liveAt).toBe(ctx.ticks(num(SNAP, 'strike_s')));
-    expect(box.shape).toEqual({ kind: 'capsule', x0: r, y0: 0, x1: num(SNAP, 'boxLength_L') - r, y1: 0, r });
+    // What hurts is the card's rectangle itself, from the body's centre along its bearing (the keeper's row O778).
+    isCardRect(box, num(SNAP, 'boxLength_L'), r);
     expect(bed.touches.map((t) => [t.tick, t.class, t.ownerId])).toEqual([[state.clock.tick, classOf(SNAP), e.id]]);
     // The strike's time, the recovery standing, then free with its cooldown from the recovery's end.
     bed.step(ctx.ticks(num(SNAP, 'strike_s')));
@@ -128,7 +156,7 @@ describe('Elite Shell Snap, elite Splitter', () => {
     expect(box.length).toBe(1);
     expect(box[0]!.phase).toBe('tell');
     expect(box[0]!.class).toBe(classOf(ELITE_SNAP));
-    expect(box[0]!.shape).toEqual({ kind: 'capsule', x0: r, y0: 0, x1: num(ELITE_SNAP, 'boxLength_L') - r, y1: 0, r });
+    isCardRect(box[0]!, num(ELITE_SNAP, 'boxLength_L'), r);
     expect(box[0]!.liveAt).toBe(state.clock.tick + ctx.ticks(num(ELITE_SNAP, 'tell_s')));
     expect(box[0]!.endAt - box[0]!.liveAt).toBe(ctx.ticks(num(ELITE_SNAP, 'strike_s')));
     bed.step(ctx.ticks(num(ELITE_SNAP, 'tell_s')));

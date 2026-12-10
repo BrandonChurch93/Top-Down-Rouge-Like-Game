@@ -132,7 +132,8 @@ describe('The land rules\' list: the rules in files of their own', () => {
     expect(s.ticks.length).toBe(3);
     expect(s.ticks).toEqual([s.ticks[0]!, s.ticks[0]! + 1, s.ticks[0]! + 2]);
     expect(s.ticks[2]).toBe(bed.state.clock.tick);
-    const e = own(bed, 'Boar Raider', 'regular');
+    // Set down at the far end of its first card's reach: outside the touch, where a body still walks (O969: the chase ends at touch).
+    const e = put(bed, 'LA1', 'Boar Raider', 'regular', bodyDef(bed.data, bodyId(bed.data, 'LA1', 'Boar Raider'), 'regular').cards[0]!.rangeL);
     const seen: number[] = [];
     s.rule.tick = (state) => void seen.push(state.enemies.find((o) => o.id === e.id)!.pos.x);
     const before = e.pos.x;

@@ -78,8 +78,8 @@ describe('a Burrower whose travel is stopped', () => {
     // "If travel length was zero, use the bearing sampled at dig start" (l.466): the strip lies toward where the rider stood.
     const strip = hazardsOf(bed, e)[0]!;
     expect(strip.attack).toBe('Erupt');
-    if (strip.shape.kind !== 'capsule') throw new Error('The strip is a capsule.');
-    expect([Math.sign(strip.shape.x1 - strip.shape.x0), strip.shape.y1 - strip.shape.y0]).toEqual([toRider, 0]);
+    if (strip.shape.kind !== 'box') throw new Error('The strip is a box.');
+    expect([Math.sign(strip.shape.hx), strip.shape.hy]).toEqual([toRider, 0]);
     // The tell runs on under the root (BALANCE-build.md l.108): the strike and the recovery follow.
     for (let i = bed.ctx.ticks(num(ERUPT, 'tell_s')) + bed.ctx.ticks(num(ERUPT, 'strike_s')) + bed.ctx.ticks(num(ERUPT, 'recovery_s')); i > 0; i--) tick(r, how);
     expect([keysOf(e).st, e.targetable]).toEqual(['move', true]);

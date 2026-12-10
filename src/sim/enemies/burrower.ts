@@ -7,11 +7,11 @@
 // NOT BUILT: the dirt ripple of the trace (a picture); the second site's "visibility" (l.477) beyond the
 // site's own test (open).
 import { CLOCKWISE, addHazard, clipWalls, firstHit } from '../contract/index';
-import type { AnyShape, Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/index';
-import { cos, sin } from '../../core/math';
+import type { BoxShape, Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
+import { cos, hypot, sin } from '../../core/math';
 import { radians } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, cardBox, dist, enter, hasRoom, keysOf, lock, over, shapeTouches, spendOwn, takePlace, tierOf } from './hand';
+import { bagOf, bearing, cardBox, dist, enter, hasRoom, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Burrower';
@@ -80,26 +80,22 @@ export function stripSpan(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec,
 }
 
 /**
- * The Fissure strip of a seam (l.466): "starting 0.35 L behind the seam, extending along that bearing".
- * PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the capsule that lies in the
- * strip, as the other boxes of this folder. A strip a wall cut (stripSpan) is the capsule that lies in what
- * is left of it; where that is shorter than the strip is wide, the circle that lies in it, so that nothing
- * hurts past the wall.
+ * The Fissure strip of a seam (l.466): "starting 0.35 L behind the seam, extending along that bearing";
+ * l.467, "inside a fixed rectangular footprint"; l.468, "No damage beyond the marked strip". The strip's own
+ * rectangle, square at its two ends and at a wall that cut it (stripSpan): what hurts, what is told, what
+ * Keep a way out asks with and the mark of the strip's hazard are this one rectangle, corner to corner (the
+ * contract's `box`; ./hand.ts, cardBox; the keeper's rows O778 and O780: the capsule that lay in the strip
+ * is gone).
  */
-export function stripOf(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): Extract<Shape, { kind: 'capsule' }> {
-  const { len, width } = stripSize(state, ctx, e, nth);
-  const span = stripSpan(state, ctx, e, seam, dir, nth);
-  const r = span.cut ? Math.min(width / 2, (span.back + span.ahead) / 2) : width / 2;
-  const from = r - span.back;
-  const to = span.cut ? span.ahead - r : len - r - span.back;
-  return { kind: 'capsule', x0: seam.x + dir.x * from, y0: seam.y + dir.y * from, x1: seam.x + dir.x * to, y1: seam.y + dir.y * to, r };
-}
-
-/** The strip's own rectangle (l.466), square at its two ends and at a wall that cut it (stripSpan): the mark of the strip's hazard. */
-export function stripBox(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): AnyShape {
+export function stripBox(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): BoxShape {
   const { width } = stripSize(state, ctx, e, nth);
   const { back, ahead } = stripSpan(state, ctx, e, seam, dir, nth);
   return cardBox(seam.x - dir.x * back, seam.y - dir.y * back, seam.x + dir.x * ahead, seam.y + dir.y * ahead, width / 2);
+}
+
+/** What a strip hurts by: its rectangle itself (stripBox). */
+export function stripOf(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): BoxShape {
+  return stripBox(state, ctx, e, seam, dir, nth);
 }
 
 /** How many Burrowers may hold an Erupt at once (l.466, "One active Erupt through LA5, two later"). */
@@ -112,23 +108,32 @@ function holdsPlace(o: Enemy): boolean {
   return o.owner === 'enemies' && !o.gone && o.role === ROLE && (keysOf(o).st !== 'move' || (o.ai['burrower'] as Play | undefined)?.nth === 1);
 }
 
-/** True when two capsules touch: an end of the one on the other, or their spines cross. */
-function stripsTouch(a: Extract<Shape, { kind: 'capsule' }>, b: Extract<Shape, { kind: 'capsule' }>): boolean {
-  if (shapeTouches(a, { x: b.x0, y: b.y0 }, b.r) || shapeTouches(a, { x: b.x1, y: b.y1 }, b.r)) return true;
-  if (shapeTouches(b, { x: a.x0, y: a.y0 }, a.r) || shapeTouches(b, { x: a.x1, y: a.y1 }, a.r)) return true;
-  const side = (px: number, py: number, qx: number, qy: number, x: number, y: number): number => (qx - px) * (y - py) - (qy - py) * (x - px);
-  const s0 = side(a.x0, a.y0, a.x1, a.y1, b.x0, b.y0);
-  const s1 = side(a.x0, a.y0, a.x1, a.y1, b.x1, b.y1);
-  const s2 = side(b.x0, b.y0, b.x1, b.y1, a.x0, a.y0);
-  const s3 = side(b.x0, b.y0, b.x1, b.y1, a.x1, a.y1);
-  return ((s0 > 0 && s1 < 0) || (s0 < 0 && s1 > 0)) && ((s2 > 0 && s3 < 0) || (s2 < 0 && s3 > 0));
+/**
+ * True when two rectangles touch (the contract's `box`: a middle, a half length as a vector, a half width
+ * across): no line along a side of either parts them. A box of no length is its middle point, as
+ * shapeTouches has it.
+ */
+function stripsTouch(a: BoxShape, b: BoxShape): boolean {
+  const frame = (s: BoxShape): { ux: number; uy: number; half: number; wide: number } => {
+    const half = hypot(s.hx, s.hy);
+    return half > 0 ? { ux: s.hx / half, uy: s.hy / half, half, wide: s.w } : { ux: 1, uy: 0, half: 0, wide: 0 };
+  };
+  const fa = frame(a);
+  const fb = frame(b);
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  for (const [ax, ay] of [[fa.ux, fa.uy], [-fa.uy, fa.ux], [fb.ux, fb.uy], [-fb.uy, fb.ux]] as const) {
+    const reach = (f: { ux: number; uy: number; half: number; wide: number }): number => f.half * Math.abs(ax * f.ux + ay * f.uy) + f.wide * Math.abs(ay * f.ux - ax * f.uy);
+    if (Math.abs(dx * ax + dy * ay) > reach(fa) + reach(fb)) return false;
+  }
+  return true;
 }
 
 /** True when a strip may be laid under the cap (l.466): a free place, and beside another's strip only where the two do not overlap. */
-function underCap(state: State, e: Enemy, strip: Extract<Shape, { kind: 'capsule' }>): boolean {
+function underCap(state: State, e: Enemy, strip: BoxShape): boolean {
   const others = state.enemies.filter((o) => o.id !== e.id && holdsPlace(o));
   if (others.length >= eruptCap(state)) return false;
-  return !state.hazards.some((h) => h.own['hand'] === STRIP && h.ownerId !== e.id && h.phase !== 'spent' && h.shape.kind === 'capsule' && stripsTouch(strip, h.shape));
+  return !state.hazards.some((h) => h.own['hand'] === STRIP && h.ownerId !== e.id && h.phase !== 'spent' && h.shape.kind === 'box' && stripsTouch(strip, h.shape));
 }
 
 /** True on ground a body may break out of (l.462, "Never dig across a world edge or a solid foundation"): no solid of the field. */
@@ -245,8 +250,7 @@ function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell', shape: strip,
     liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: { hand: STRIP },
-    // The card's rectangle is the mark (the manager's BUILD-36; ./hand.ts, cardBox); what hurts stays the
-    // capsule that lies in it (stripOf) until the lead's word on the boxes.
+    // The card's rectangle is the mark and what hurts (the manager's BUILD-36; ./hand.ts, cardBox; stripOf).
     mark: { kind: 'fissure', shape: stripBox(state, ctx, e, e.pos, dir, nth), from: state.clock.tick },
   }).id;
 }

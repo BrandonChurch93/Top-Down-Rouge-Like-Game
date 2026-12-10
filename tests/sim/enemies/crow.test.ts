@@ -74,8 +74,8 @@ describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
     expect(lane.once).toBe(true);
     expect(lane.own['stays']).toBe(true);
     expect(lane.liveAt).toBe(state.clock.tick + ctx.ticks(data.number('ev_stampede_warn_s')));
-    // STAND-IN (the lead, Dec 3, 2026, 5:27 PM MT): the tell and the way-out asking is the capsule in the card's rectangle.
-    expect(lane.shape).toEqual({ kind: 'capsule', x0: edge + r, y0: 0, x1: far - r, y1: 0, r });
+    // The tell and the way-out asking is the card's rectangle itself (the keeper's row O778; the stand-in capsule is gone).
+    expect(lane.shape).toEqual(shapeBox(edge, 0, far, 0, r));
     expect(lane.mark).toEqual({ kind: 'stampede', shape: shapeBox(edge, 0, far, 0, r), from: state.clock.tick });
     // The crossing's time is the locked distance at the travel rate.
     expect(lane.endAt - lane.liveAt).toBe(Math.ceil((far - edge) / (sweepSpeed() / data.stepHz)));
@@ -111,17 +111,17 @@ describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
       if (!h) return;
       ticks += 1;
       expect(h.phase).toBe('live');
-      expect(h.shape.kind).toBe('capsule');
-      if (h.shape.kind !== 'capsule') return;
+      expect(h.shape.kind).toBe('box');
+      if (h.shape.kind !== 'box') return;
       const front = Math.min(ticks * perTick, far - edge);
       const rear = Math.max(front - half - half, 0);
       // Across the lane, as deep as the band, inside the lane's width, behind its leading edge and never
-      // behind the lane's start.
-      expect(h.shape.r).toBeCloseTo((front - rear) / 2);
-      expect(h.shape.x0).toBeCloseTo(edge + (front + rear) / 2);
-      expect(h.shape.x1).toBeCloseTo(h.shape.x0);
-      expect(Math.abs(h.shape.y0) + h.shape.r).toBeCloseTo(wide);
-      expect(h.shape.y0).toBeCloseTo(-h.shape.y1);
+      // behind the lane's start: the band's rectangle, its long side across the flight.
+      expect(h.shape.w).toBeCloseTo((front - rear) / 2);
+      expect(h.shape.x).toBeCloseTo(edge + (front + rear) / 2);
+      expect(h.shape.hx).toBeCloseTo(0);
+      expect(Math.abs(h.shape.hy)).toBeCloseTo(wide);
+      expect(h.shape.y).toBeCloseTo(0);
       // The head rank flies at the band's leading edge, within a step of it.
       if (front < far - edge) expect(Math.abs(flock[0]!.pos.x - (edge + front))).toBeLessThanOrEqual(perTick);
     });
@@ -258,12 +258,10 @@ describe('BUILD-36: nothing of the Crow Sweep hurts beyond its card\'s rectangle
       expect(s.x - s.w).toBeCloseTo(edge + Math.max(front - depth, 0));
       expect(s.x - s.w).toBeGreaterThanOrEqual(edge);
       expect(Math.max(s.x + s.w, far)).toBeCloseTo(far);
-      // What hurts (STAND-IN: the capsule in the rectangle) reaches the rectangle's four sides and no farther.
-      if (hurt.kind !== 'capsule') throw new Error(`the band's shape is a ${hurt.kind}`);
-      expect(Math.min(hurt.x0, hurt.x1) - hurt.r).toBeCloseTo(s.x - s.w);
-      expect(Math.max(hurt.x0, hurt.x1) + hurt.r).toBeCloseTo(s.x + s.w);
-      expect(Math.max(Math.abs(hurt.y0), Math.abs(hurt.y1)) + hurt.r).toBeCloseTo(wide);
-      expect(Math.min(hurt.x0, hurt.x1) - hurt.r).toBeGreaterThanOrEqual(edge);
+      // What hurts is the rectangle its mark shows, side for side (the keeper's row O778).
+      if (hurt.kind !== 'box') throw new Error(`the band's shape is a ${hurt.kind}`);
+      expect(hurt).toEqual(s);
+      expect(hurt.x - hurt.w).toBeGreaterThanOrEqual(edge);
     }
     expect(ticks).toBeGreaterThan(0);
   });

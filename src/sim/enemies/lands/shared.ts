@@ -60,8 +60,8 @@ export function ruleInPlay(state: State, rule: string): number {
 /**
  * The disks a rule's footprint is read by: a disk is itself; a capsule is a chain of its own disks along its
  * middle line, no farther apart than its radius; a box (a middle, a half length as a vector, a half width
- * across) is the chain of disks of its half width along its middle line, and its four corners as points; a
- * box of no length is its middle point.
+ * across) is the chain of disks of its shorter half side along the middle line of its longer side, and its
+ * four corners as points; a box of no length is its middle point.
  * PICK (l.519, "may not overlap another pending or live rule footprint", names no test of two shapes, and
  * the module holds a test of a shape against a disk alone): the chain leaves thin slivers of a long shape's
  * edge, between two of its disks, unread; siteFree asks both ways, so only where two long shapes meet
@@ -83,8 +83,15 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
     if (half === 0) return [{ x: shape.x, y: shape.y, r: 0 }];
     const ux = shape.hx / half;
     const uy = shape.hy / half;
-    const inner = Math.max(half - shape.w, 0);
-    const out = chain(shape.x - ux * inner, shape.y - uy * inner, shape.x + ux * inner, shape.y + uy * inner, Math.min(shape.w, half));
+    // The chain runs along the box's longer side, whichever that is: a box shorter than wide (./hand.ts,
+    // cardBox lays one for a stretch shorter than its width) is read across, not as one disk at its middle
+    // (the keeper's row O780; tests/sim/enemies/box-readers-held.test.ts, the two that cross as a plus).
+    const along = half >= shape.w;
+    const ax = along ? ux : -uy;
+    const ay = along ? uy : ux;
+    const short = along ? shape.w : half;
+    const inner = (along ? half : shape.w) - short;
+    const out = chain(shape.x - ax * inner, shape.y - ay * inner, shape.x + ax * inner, shape.y + ay * inner, short);
     for (const a of [-1, 1]) for (const b of [-1, 1]) out.push({ x: shape.x + a * shape.hx - b * uy * shape.w, y: shape.y + a * shape.hy + b * ux * shape.w, r: 0 });
     return out;
   }
