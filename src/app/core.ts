@@ -2728,7 +2728,15 @@ export function createCore(options: CoreOptions): Core {
       acting = control;
       try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
     },
-    setAttached(now) { attached = { ...attached, ...now }; },
+    setAttached(now) {
+      attached = { ...attached, ...now };
+      // Remap keys shows its lists by what is attached now (GAME-PLAN-settings.md l.309): the view that stands is
+      // read again, the list that was open staying while its device stays (src/ui/binders/remap_keys.ts, `viewOf`).
+      const road = roads[menu.id];
+      if (road === undefined || !REMAP_SCREENS.some((id) => id === menu.id) || (sim !== null && !aside)) return;
+      const view = seen(menu.id, road, menuView);
+      if (!stand(menu.id, road, view, menu.moment)) menuView = view;
+    },
     exported(made) {
       if (!made || menu.id !== SETTINGS || aside) return;
       const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
