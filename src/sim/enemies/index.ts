@@ -2359,6 +2359,31 @@ function plainZeros(e: Enemy): void {
   ai.gy += 0;
 }
 
+/**
+ * The side a body is given at its birth, 1 or -1 (`Ai.side`).
+ * A Pack Flanker takes the side other than that of the member of its pack that arrived last before it and is
+ * still on the field (ENEMIES-behaviours.md l.125, "alternating members by arrival order"; row O2253): the
+ * ids are given to every body of the field in one row, so a pack that arrives among other bodies took, by
+ * the id's parity, ids all odd or all even and stood whole on one side of the knight's line.
+ * PICK (ENEMIES-behaviours.md l.125 names "members" and no pack; the contract gives the enemies no bag of
+ * their own in the state to keep a count in): a pack is the living Pack Flankers of one body and one form
+ * (the regulars of a wave; an elite or a helper of the same body is no member of theirs), and the order is
+ * read off the living, so a member that falls leaves the pack even again at the next arrival. A member with
+ * no living fellow, and every body that is no Pack Flanker (its side is the one "picked on arrival" of l.25,
+ * which nothing alternates), keeps the side of its id's parity as before. To undo: `id % 2 === 0 ? 1 : -1`
+ * for every body, at the one place this is called.
+ */
+function packSide(state: State, role: string, request: SpawnRequest, id: number): number {
+  const own = id % 2 === 0 ? 1 : -1;
+  if (role !== 'Pack Flanker') return own;
+  let last: Enemy | null = null;
+  for (const o of state.enemies) {
+    if (o.gone || o.owner !== 'enemies' || o.body !== request.body || o.form !== request.form) continue;
+    if (last === null || o.id > last.id) last = o;
+  }
+  return last === null ? own : -aiOf(last).side;
+}
+
 export const enemies: EnemiesModule = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
@@ -2534,9 +2559,10 @@ export const enemies: EnemiesModule = {
     const ai: Ai = {
       st: 'move', until: 0, cds: def.cards.map(() => 0), card: 0, cut: 0, dx: 0, dy: 0,
       fx: len > 0 ? toRider.x / len : 1, fy: len > 0 ? toRider.y / len : 0,
-      // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
-      // body's id, which rises in arrival order.
-      side: id % 2 === 0 ? 1 : -1,
+      // Row O2253 (ENEMIES-behaviours.md l.125, "on the side assigned at spawn, alternating members by arrival
+      // order"; the lead's ruling en44 of Dec 10, 2026: "a packs sides alternate by the order of its own
+      // arrivals (l.125), not by the parity of the id"): packSide, above.
+      side: packSide(state, def.role, request, id),
       slot: request.slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
     };
     const e = addEnemy(state, {
