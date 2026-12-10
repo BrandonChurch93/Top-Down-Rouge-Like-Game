@@ -239,6 +239,11 @@ export type LordWordCard =${union([...views.lordWords.order])};
 /** The keys of the lords' words: each the code of another card of the same lord, as the card writes it. */
 export type LordWordName =${union([...views.lordWords.names])};
 export interface LordWords { heading: LordWordCard; file: string; words: Partial<Record<LordWordName, string>> }
+/** An elite's card that lists bodies in brackets the view reads by a key of pipeline/elite-names.where.tsv. */
+export type EliteNameCard =${union([...views.eliteNames.order])};
+/** The keys of the elites' lists of bodies: each the names a card lists in brackets, in the card's order. */
+export type EliteNameKey =${union([...views.eliteNames.names])};
+export interface EliteNames { heading: EliteNameCard; file: string; caster: string; land: string; lists: Partial<Record<EliteNameKey, string[]>> }
 /** A cue of the plan's sound list whose row names a number in its words, read by the keys of pipeline/cue-numbers.where.tsv. */
 export type CueNumberCue =${union([...views.cueNumbers.order])};
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
@@ -398,6 +403,7 @@ export interface Views {
   landRuleWords: { order: LandRuleWordCard[]; names: LandRuleWordName[]; cards: Record<LandRuleWordCard, LandRuleWords> };
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   lordWords: { order: LordWordCard[]; names: LordWordName[]; cards: Record<LordWordCard, LordWords> };
+  eliteNames: { order: EliteNameCard[]; names: EliteNameKey[]; cards: Record<EliteNameCard, EliteNames> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
@@ -772,6 +778,14 @@ export function lordWordHas(card: LordWordCard, name: LordWordName): boolean { r
 export function lordWord(card: LordWordCard, name: LordWordName): string {
   const v = views.lordWords.cards[card].words[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
+  return v;
+}
+/** True when the elite's card holds this list of bodies. */
+export function eliteNameListHas(card: EliteNameCard, key: EliteNameKey): boolean { return views.eliteNames.cards[card].lists[key] !== undefined; }
+/** One list of bodies of an elite's card by its key: the names the card lists in brackets, in the card's order (views.eliteNames). Throws when the card holds none. */
+export function eliteNameList(card: EliteNameCard, key: EliteNameKey): readonly string[] {
+  const v = views.eliteNames.cards[card].lists[key];
+  if (v === undefined) throw new Error('the card ' + card + ' names no list ' + key);
   return v;
 }
 /** True when the cue's row of the plan's sound list names this number. */

@@ -12460,6 +12460,35 @@
     "where": "pipeline/elite-move-sounds.where.tsv",
     "words": "a playback rate of 0.89, about"
   },
+  "eliteNames": {
+    "cards": {
+      "Pack Snarl, Alpha Dire Wolf": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 117,
+        "names": {
+          "rallyBodies": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /regular \\(([^()]+)\\)/, whole in their brackets, parted by \", \": each the name of a body of the caster's land or the child of one",
+            "line": 119,
+            "read": "When/regular \\(([^()]+)\\)/",
+            "where": {
+              "file": "pipeline/elite-names.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "cards": 1,
+      "lists": 1
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the list of bodies at its one group (whole in its brackets, parted by \", \"), each a body of the caster's land or the child of one",
+    "line": 117,
+    "where": "pipeline/elite-names.where.tsv"
+  },
   "eliteSummons": {
     "cards": {
       "Briar Ring Call, Elder Briar Witch": {

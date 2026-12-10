@@ -54,6 +54,7 @@ import { readRegularMovePoseRate, RegularMovePoseRateError } from './regularmove
 import { readLandRuleNames, LandRuleNameError } from './landrulenames.mjs';
 import { readLandRuleWords, LandRuleWordError } from './landrulewords.mjs';
 import { readLordWords, LordWordError } from './lordwords.mjs';
+import { readEliteNames, EliteNameError } from './elitenames.mjs';
 import { readLawful, checkLawful } from './lawful.mjs';
 import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
@@ -905,6 +906,21 @@ export function buildData(root, opt = {}) {
     views.provenance.lordWords = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: lordWordsWhere, how: 'the cards of the where file: each key by its read, the plan\'s words of one field of the card as a pattern, the code of another card of the same lord at its one group', counts: r.counts, cards: r.provenance };
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof LordWordError) throw new BuildError(e.message); throw e; }
+
+  // The lists of bodies an elite's card names in its words (views.eliteNames): the bodies a card lists in
+  // brackets, by a key of pipeline/elite-names.where.tsv (the Pack Snarl's When: "Weald regular (...)").
+  // Asked by the elites' builder (Dec 10, 2026, 8:26 AM MT; the remainder of the map's row O2449): the elites'
+  // file bore the names typed. Each name is held to a body of the caster's land or the child of one
+  // (views.rosterChildren). PICK: the key (rallyBodies): the card gives this list no key, so it is the name
+  // the code that reads it gives it. To undo: rename the row.
+  const eliteNamesWhere = 'pipeline/elite-names.where.tsv';
+  try {
+    const r = readEliteNames(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`, firstRun.rosters.values, views.values.rosterChildren, { path: eliteNamesWhere, text: fs.readFileSync(path.join(root, eliteNamesWhere), 'utf8') });
+    views.values.eliteNames = { order: [...r.order], names: [...r.names], cards: r.cards };
+    views.counts.views++;
+    views.provenance.eliteNames = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: eliteNamesWhere, how: 'the cards of the where file: each key by its read, the plan\'s words of one field of the card as a pattern, the list of bodies at its one group (whole in its brackets, parted by ", "), each a body of the caster\'s land or the child of one', counts: r.counts, cards: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof EliteNameError) throw new BuildError(e.message); throw e; }
 
   // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
   // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.

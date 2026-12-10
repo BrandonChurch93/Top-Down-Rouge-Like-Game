@@ -6849,6 +6849,29 @@
     "rate": 0.89,
     "trigger": "attackBeat"
   },
+  "eliteNames": {
+    "cards": {
+      "Pack Snarl, Alpha Dire Wolf": {
+        "caster": "Alpha Dire Wolf",
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Pack Snarl, Alpha Dire Wolf",
+        "land": "LA2",
+        "lists": {
+          "rallyBodies": [
+            "Briar Thrall",
+            "Dire Wolf",
+            "Briarling"
+          ]
+        }
+      }
+    },
+    "names": [
+      "rallyBodies"
+    ],
+    "order": [
+      "Pack Snarl, Alpha Dire Wolf"
+    ]
+  },
   "eliteSummons": {
     "cards": {
       "Briar Ring Call, Elder Briar Witch": {

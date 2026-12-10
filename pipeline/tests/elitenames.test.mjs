@@ -64,8 +64,11 @@ test('elite names: the reader stops by name', () => {
   const stranger = rosters.lands.find((l) => l.code !== view.cards[card].land).bodies.map((b) => b.name).find((n) => landOf(n).length === 1);
   fails(whereText, /is no body of .* and no child of one/, withField(raw.replace(list[0], stranger)));
   fails(whereText, /names .* twice/, withField(raw.replace(list[0], list[1])));
-  // a card whose caster the rosters do not hold
-  fails(row([enemyCards.cards.find((c) => c.file === file && landOf(c.heading.slice(c.heading.lastIndexOf(', ') + 2)).length !== 1 && c.fields[fieldName]).heading, key, read]), /is a body of \d+ lands|no longer holds/);
+  // a card whose caster the rosters do not hold (the same card under a heading that ends in no body's name)
+  const renamed = `${card.slice(0, card.lastIndexOf(', '))}, No such body`;
+  fails(row([renamed, key, read]), /is a body of 0 lands of the rosters/, { cards: { ...enemyCards, cards: enemyCards.cards.map((c) => (c.heading === card && c.file === file ? { ...c, heading: renamed } : c)) } });
+  // the words at the group are not whole in brackets
+  fails(row([card, key, `${fieldName}/^(.+?) \\(/`]), /do not stand whole in brackets/);
 });
 
 test('elite names: a card of the file that lists bodies in brackets and has no row stops the build', () => {
