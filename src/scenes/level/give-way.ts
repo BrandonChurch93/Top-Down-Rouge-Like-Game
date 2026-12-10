@@ -35,16 +35,18 @@ export const END_RAMP_STEPS = 2;
  * draw side, a share of the bodys drawn pixels; no number of the rules moves"): the share of a body's picture
  * that may show beside a standing solid or over its top and the body still counts as hidden, so that the
  * solid gives way to it (model.ts, bodyHidden; shownShare below).
- * NOT YET FIXED: nothing, which is the letter of the ruling of Dec 4, 2026, 2:18 PM MT, point 3 ("only when
- * NO part of its picture shows"), until the lead has seen the sheet he ordered ("Show me a sheet at two or
- * three shares on the stone and on the broken pillar before you fix the number"). A model takes another for
- * a test and a dev page's sheet (SceneModel.bodySliverShare).
+ * FIXED BY THE LEAD from the sheet of Dec 10, 5:29 AM MT (sc168 of 5:43 AM MT, point 1: "MY WORD ON THE
+ * NUMBER: 0.45 ... at 0.25 the stone stands whole over a foe of whom 432 of 2,732 painted pixels show, a
+ * sliver of his back, and a player does not read him; at 0.45 it gives way for him; at 0.65 it would give
+ * way also where 1,250 of 2,745 show, which thins the stones too often"). Before it, nothing: the letter of
+ * the ruling of Dec 4, 2026, 2:18 PM MT, point 3 ("only when NO part of its picture shows"). A model takes
+ * another for a test and a dev page's sheet (SceneModel.bodySliverShare).
  * PICK (the scene holds no outline of a body's picture): the share is reckoned on the body's picture as the
  * scene takes it, a box (model.ts, bodyBox), not on its painted pixels; a mane or a horn that shows is a
  * smaller share of the pixels than of the box. To undo: an outline of the body from its painter.
  * The scene's own drawing rule, no number of the game.
  */
-export const BODY_SLIVER_SHARE = 0;
+export const BODY_SLIVER_SHARE = 0.45;
 
 /**
  * What a standing solid keeps to give way by.

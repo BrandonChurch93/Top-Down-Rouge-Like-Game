@@ -137,6 +137,9 @@ function bed(window: string, painter: WorldPainter, long = false): Bed {
     state.rider.prev = { ...state.rider.pos };
   }
   const model = new SceneModel();
+  // The reading of the tops is proved by the letter: a body of which ANY part shows is not hidden (the share
+  // nothing; the sliver's own share is proved in sliver-hidden.test.ts).
+  model.bodySliverShare = 0;
   model.tick(state, []);
   return { state, model, solid, r };
 }
