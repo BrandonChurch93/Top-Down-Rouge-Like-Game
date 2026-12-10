@@ -4,6 +4,59 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## FX57: THE STORM'S SCAN UNDER THE KNIGHT (a, O2676); A FOE'S SPARK AND THE BURST OF ITS DEATH LIE WITH THEIR BODY (b, O2677); THE MAELSTROM'S RINGS UNDER THE MARKS (O2692) (written Dec 10, 2026, 8:23 AM MT by the machine's clock)
+
+Asked: the lead's fx57 of Dec 10, 7:06 AM MT, as the effects' painter gives it in his mail of 7:07 AM MT, rows (a) and (b); the lead's sc172 of 7:54 AM MT, point (2).
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. Over 126a42291794e5dabc76a65df7eb9bff3b27f634. Measured head: 68376648320cd53817207e50154344c58baa293a.
+
+(a) THE PAIR mutation_storm WITH circle UNDER THE KNIGHT.
+- RED 1b73359c324333818bd6126cdec3d2e99b0f64cc: tests/scenes/level/sweep-under.test.ts (a row of PAIRS) and tests/scenes/level/under-knight-shapes.test.ts; 2 failed, 8 passed in the two files; tsc 0.
+- CURE 2237e9fc05e99ad6e2d96e07c24370dbd6d4acd5: src/scenes/level/kinds.ts, one row of SHAPES_UNDER_THE_KNIGHT. The rules' source of the circle: src/sim/weapons/mutation.ts, `sparks@<tick>`.
+- PICK: the arc and the jumps of the same look are capsules and stay over him (the order names the circle). To undo the row: drop it.
+
+(b) THE SPARK AND THE DEATH BURST OF A FOE, AT THE PLACE OF THEIR BODY IN THE ORDER.
+READ for a line on the order of a spark or a burst, before building. None speaks against it:
+- game-plan/ENEMIES-behaviours.md l.57 to l.69 (the falls by element) and l.614 to l.632 (the animation set; l.618 "attach a separate shadow, hit spark, dust, flash"): parts and times, no order. l.629: "keep the space near the rider clear".
+- game-plan/ENEMIES-animation.md l.25, l.87; game-plan/BALANCE-feel.md l.205 (an enemy's missile, not a spark); kit/02-SUBJECT.md l.82 ("everything that stands is sorted by its ground anchor").
+- kit/addenda 008, 029, 047; game-plan/LEAD-RULINGS.md, game-plan/rulings/, ENEMIES-elites.md, ENEMIES-lords.md, ENEMIES-bosses.md, BALANCE-weapons.md, SCREENS-run.md, kit/04-LOOK.md, kit/05-ARCHITECTURE.md searched for spark and burst with a word of order: nothing.
+- For it: kit/REQUESTS.md R90, "the burst at a death is the dying body's own look, drawn with the body".
+- The place the weapons' shapes had under the sparks was a PICK of mine (model.ts, the comment over SHAPE_LAYER.over), no plan line.
+RED abfdacc46ee79cfddf968b0003035e3151fa4149: tests/scenes/level/spark-with-body.test.ts, 9 failed, 1 passed; tsc 0.
+CURE c8e1154aaf0849943c62b7c3aca6ee089a93a62b:
+- src/scenes/level/model.ts: `isOfBody` (every spark; a burst that is no keg's, no line's splash and is laid), `ofBody` in `list`, laid in the bodies' loop; `Effect.owner` stamped on a spark; the loop of the scene's own marks leaves them out.
+- src/scenes/level/kinds.ts: `SPARKS_LIE` (withBody, underKnight, onTop); the switch `SceneModel.sparksLie`.
+- Tests that held the old order, moved with the cure: tests/scenes/level/model.test.ts (2 places), splash-order.test.ts, weapon-shapes.test.ts, wind-up.test.ts.
+
+WHAT IT COSTS. Before, a spark and a burst lay over everything but the numbers. Now they lie where a body at that place lies, and so UNDER:
+- every body and every standing solid lower down the screen, and every body aloft or winding up;
+- the pale lines of the danger marks, every health mark and status row;
+- the shapes under the knight (kinds.ts, SHAPES_UNDER_THE_KNIGHT), the rings of a take, the knight;
+- the weapons' shapes that are listed over the knight (a sword's cut, a bolt), the enemy shots, a keg in the air. A cut's picture now lies over the spark of the blow it dealt.
+The row's fallback (under the knight, over every enemy) keeps the last line as a cost and drops the first; it is the word `underKnight` of the switch, built and tested.
+
+PICKS (each inside my files; the order says "the place of the body" and no more):
+1. A spark never lies under the body it struck: while that body lives its place is the body's where the body has gone lower or lies at a higher level (aloft, winding up; a held part at its boss's height), else the place of the hit. Reason: a foe walks down the screen at the knight and would cover its own spark. To undo: drop the stamp of `owner` at the hit.
+2. A spark whose body is gone, and a burst: by the place of the event. Reason: the dead body lies under every living body, and "by its place on the ground" is said of the mark.
+3. At one height with a body the mark lies over it; two marks by height, then as they began.
+4. A line's splash (R108), a keg's blast and the Great Barrel's burst are no death burst of a foe: they stay where they were.
+5. In the fallback the sparks and bursts lie over the shapes under the knight and under the rings of a take. To undo: move the one line.
+6. The undo of the whole: `sparksLie = SPARKS_LIE.onTop`.
+
+(c) THE FROSTFIRE MAELSTROM'S RINGS ON THE GROUND UNDER THE DANGER MARKS (O2692).
+- RED b4ce0392bbc1fea7cf55d93cb37bd650bf9b5747: tests/scenes/level/maelstrom-ring-ground.test.ts (3 failed) and the list in tests/scenes/level/pyre-ring-ground.test.ts (1 failed); 5 passed in those two and hunt-mark-ground.test.ts; tsc 0.
+- CURE 68376648320cd53817207e50154344c58baa293a: src/scenes/level/kinds.ts, the row [MAELSTROM_LOOK, 'ring'] in SHAPES_UNDER_THE_MARKS. 17 test files that name the look or the list: 173 passed.
+- PICK: the tell's circle of the same look stays over the bodies, as the shatter's does by the order and the Pyre Nova's tell does. To undo the row: drop it.
+
+MEASURED:
+- On 68376648: the wide set (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files of the other folders that read the scene, 4 of the deaths): 473 files passed, 2 skipped; 5,795 passed, 5 expected fail, 17 skipped; exit 0. `npx tsc --noEmit -p .` exit 0.
+- On c8e1154a (before the Maelstrom's row): the same set, 472 files passed, 2 skipped; 5,792 passed, 5 expected fail, 17 skipped; exit 0.
+- tests/scenes/level/spark-with-body.test.ts: 14 passed.
+- The first run of the wide set on the cure of (b) showed 1 failed (tests/scenes/level/wind-up.test.ts, a list held kind by kind); the 46 files of tests/scenes/level that name a spark or a burst showed 4 failed before it (model.test.ts 2, splash-order.test.ts 1, weapon-shapes.test.ts 1). Each held the old order and is moved in the cure's commit.
+NOT RUN: the whole test list, the pipeline, the packer (a narrowed seat); no build; no ride, no still: nothing of (b) is SEEN in a picture by me.
+MANIFEST not moved. No stored ride moves. No ride stored.
+
+WHAT A PLAYER SEES (STATED from the list, not seen): (a) the Storm line's scan about the mount no longer covers the knight. (b) the spark of a hit and the burst of a death no longer lie over the knight or over a nearer foe; where a foe behind another is struck, the nearer foe covers part of its spark; a cut of the sword lies over the sparks it makes. (c) the Maelstrom's ice ring and fire ring lie on the floor, under the danger marks, the foes and the knight's horse.
+
 ## O1265 RUN DOWN: THE FOOT OF A CUT SOLID DIFFERS BY THE GRID OF THE DRAWING, NO FAULT, NO CURE; O1266 DOES NOT SHOW (written Dec 10, 2026, 7:00 AM MT by the machine's clock)
 
 Asked: the lead's sc171 of Dec 10, 6:53 AM MT ("Go on by your own order, the rows of the keeper that name your files first"). Row O1265 of the keeper (my finding of Dec 4, cause UNKNOWN then).
